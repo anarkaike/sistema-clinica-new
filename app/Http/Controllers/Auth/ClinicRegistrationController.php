@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Services\ClinicRegistrationService;
+use Illuminate\Http\Request;
+
+class ClinicRegistrationController extends Controller
+{
+    public function store(Request $request, ClinicRegistrationService $service)
+    {
+        $validated = $request->validate([
+            'business.name' => 'required|string|max:255|unique:businesses,name',
+            'business.domain' => 'nullable|string|max:255|unique:businesses,domain',
+            'business.slug' => 'nullable|string|max:255|unique:businesses,slug',
+            'unit.email' => 'required|email|max:255|unique:business_units,email',
+            'unit.name' => 'nullable|string|max:255',
+            'unit.timezone' => 'nullable|string|max:64',
+            'user.name' => 'required|string|max:255',
+            'user.email' => 'required|email|max:255|unique:users,email',
+            'user.password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $result = $service->register($validated);
+
+        $token = base64_encode($result['user']->email . '|' . now()->timestamp);
+        $expiresAt = now()->addHours(8)->toIso8601String();
+
+        session([
+            'user' => ['id' => $result['user']->getKey(), 'name' => $result['user']->name],
+            'token' => $token,
+            'expires_at' => $expiresAt,
+        ]);
+
+        return redirect()->route('dashboard');
+    }
+}

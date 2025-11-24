@@ -1,0 +1,1 @@
+- Use o mcp PostgreSQL-sistema-clinica-new para analisar a estrutura da base de dados e fazer conferencias
