@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Business;
+use App\Models\BusinessUnit;
+use App\Models\Membership;
+use App\Models\Role;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+
+class ClinicRegistrationService
+{
+    public function register(array $payload): array
+    {
+        return DB::transaction(function () use ($payload) {
+            $adminRole = Role::firstOrCreate(
+                ['slug' => 'admin'],
+                ['role_name' => 'Administrador']
+            );
+
+            $mvId = DB::table('market_verticals')->value('market_vertical_id');
+            if (!$mvId) {
+                $mvId = DB::table('market_verticals')->insertGetId([
+                    'name' => 'Saude',
+                    'key' => 'healthcare',
+                    'is_active' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+
+            $user = User::create([
+                'name' => $payload['user']['name'],
+                'email' => $payload['user']['email'],
+                'password' => Hash::make($payload['user']['password']),
+            ]);
+
+            $business = Business::create([
+                'market_vertical_id' => $payload['business']['market_vertical_id'] ?? $mvId,
+                'name' => $payload['business']['name'],
+                'plan_id' => $payload['business']['plan_id'] ?? null,
+                'domain' => $payload['business']['domain'] ?? null,
+                'slug' => $payload['business']['slug'] ?? Str::slug($payload['business']['name']),
+                'colors' => $payload['business']['colors'] ?? null,
+                'images' => $payload['business']['images'] ?? null,
+            ]);
+
+            $unit = BusinessUnit::create([
+                'business_id' => $business->getKey(),
+                'name' => $payload['unit']['name'] ?? 'Matriz',
+                'email' => $payload['unit']['email'],
+                'phone' => $payload['unit']['phone'] ?? null,
+                'address' => $payload['unit']['address'] ?? null,
+                'timezone' => $payload['unit']['timezone'] ?? 'America/Sao_Paulo',
+                'opening_time' => $payload['unit']['opening_time'] ?? null,
+                'closing_time' => $payload['unit']['closing_time'] ?? null,
+                'currency' => $payload['unit']['currency'] ?? 'BRL',
+                'tax_rate' => $payload['unit']['tax_rate'] ?? null,
+            ]);
+
+            $membership = Membership::create([
+                'user_id' => $user->getKey(),
+                'business_id' => $business->getKey(),
+                'business_unit_id' => $unit->getKey(),
+                'role_id' => $adminRole->getKey(),
+                'status' => 'active',
+            ]);
+
+            return [
+                'user' => $user,
+                'business' => $business,
+                'unit' => $unit,
+                'membership' => $membership,
+                'role' => $adminRole,
+            ];
+        });
+    }
+}
