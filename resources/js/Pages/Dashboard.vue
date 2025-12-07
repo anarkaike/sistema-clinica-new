@@ -4,7 +4,8 @@
       <PageHeader title="Dashboard" subtitle="Visão geral da sua clínica de estética">
         <template #actions>
           <PeriodPickerButton v-model="period" />
-          <GlobalButton label="Gerar Relatório" color="violet" appearance="solid" size="md" />
+          <GlobalButton label="Atualizar" icon="RefreshCw" size="md" />
+          <GlobalButton label="Gerar Relatório" icon="FileDown" color="violet" appearance="solid" size="md" />
         </template>
       </PageHeader>
 

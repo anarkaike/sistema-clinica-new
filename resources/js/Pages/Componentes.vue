@@ -7,18 +7,18 @@
         </template>
       </PageHeader>
 
-      <Card title="Botões Globais">
-        <div class="flex flex-wrap items-center gap-3">
-          <CreateUpdateButton label="Salvar" @click="onSave" />
-          <ViewButton @click="onView" />
-          <OpenCloseButton v-model:state="openState" />
-          <DeleteConfirmButton @confirm="onDelete" />
-          <PeriodPickerButton v-model="period2" />
-          <TimePickerButton v-model:value="time" />
-          <TimeRangePickerButton v-model:start="timeStart" v-model:end="timeEnd" @apply="applyTimeRange" />
-          <TypeSelectorButton :types="types" :value="selectedType" @select="val => selectedType = val" />
-        </div>
-      </Card>
+  <Card title="Botões Globais">
+    <div class="flex flex-wrap items-center gap-3">
+      <CreateUpdateButton label="Salvar" @click="onSave" />
+      <ViewButton @click="onView" />
+      <OpenCloseButton v-model:state="openState" />
+      <DeleteConfirmButton @confirm="onDelete" />
+      <PeriodPickerButton v-model="period2" />
+      <TimePickerButton v-model:value="time" />
+      <TimeRangePickerButton v-model:start="timeStart" v-model:end="timeEnd" @apply="applyTimeRange" />
+      <SelectorButton :types="types" :value="selectedType" @select="val => selectedType = val" />
+    </div>
+  </Card>
 
       <Card title="StatCards">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -66,7 +66,7 @@ import DeleteConfirmButton from '../components/ui/buttons/DeleteConfirmButton.vu
 import DatePickerButton from '../components/ui/buttons/DatePickerButton.vue'
 import TimePickerButton from '../components/ui/buttons/TimePickerButton.vue'
 import TimeRangePickerButton from '../components/ui/buttons/TimeRangePickerButton.vue'
-import TypeSelectorButton from '../components/ui/buttons/TypeSelectorButton.vue'
+import SelectorButton from '../components/ui/buttons/SelectorButton.vue'
 import { ref } from 'vue'
 
 const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: ['jun','jul','ago','set','out','nov'] }, colors: ['#3b82f6', '#22c55e'] }

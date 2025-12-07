@@ -29,5 +29,7 @@ describe('DashboardV2', () => {
     expect(text).toContain('R$ 390,00')
     expect(text).toContain('R$ 200,00')
     expect(text).toContain('R$ 0,00')
+    expect(text).toContain('Gerar Relatório')
+    expect(text).toContain('Atualizar')
   })
 })
