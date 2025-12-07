@@ -1,8 +1,8 @@
 <template>
   <a-popover v-model:open="open" placement="bottomRight" trigger="click">
     <template #content>
-      <div class="w-[420px] p-2" ref="pickerWrap">
-        <div class="mb-2">
+      <div class="w-[420px]" ref="pickerWrap">
+        <div>
           <a-range-picker
             class="w-full"
             :value="rangeValue"
@@ -12,14 +12,12 @@
             :getPopupContainer="getPickerContainer"
           />
         </div>
-        <a-menu :selectedKeys="selectedKeys" @click="onMenuClick" class="rounded-xl overflow-hidden">
-          <a-menu-item v-for="p in visiblePresets" :key="p.key">
-            <div class="flex items-center justify-between">
-              <span class="text-sm">{{ p.label }}</span>
-              <span class="text-xs text-neutral-500">{{ p.hint }}</span>
-            </div>
-          </a-menu-item>
-        </a-menu>
+        <div class="space-y-1">
+          <button v-for="p in visiblePresets" :key="p.key" @click="applyPreset(p)" :class="['w-full flex items-center justify-between px-3 py-1.5 rounded-lg cursor-pointer', presetButtonClasses(p)]">
+            <span :class="['text-sm', presetLabelClasses(p)]">{{ p.label }}</span>
+            <span :class="['text-xs', presetHintClasses(p)]">{{ p.hint }}</span>
+          </button>
+        </div>
       </div>
     </template>
     <a-button class="py-2 rounded-xl font-semibold" size="middle">
@@ -78,14 +76,18 @@ function applyPreset(p){
   open.value = false
 }
 
-const selectedKeys = computed(() => {
+function isPresetActive(p){
   const v = props.modelValue
-  const match = presets.find(p => sameDay(v.start, p.range[0]) && sameDay(v.end, p.range[1]))
-  return match ? [match.key] : []
-})
-function onMenuClick({ key }){
-  const p = presets.find(x => x.key === key)
-  if (p) applyPreset(p)
+  return sameDay(v.start, p.range[0]) && sameDay(v.end, p.range[1])
+}
+function presetButtonClasses(p){
+  return isPresetActive(p) ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100'
+}
+function presetLabelClasses(p){
+  return isPresetActive(p) ? 'text-white' : ''
+}
+function presetHintClasses(p){
+  return isPresetActive(p) ? 'text-white/90' : 'text-neutral-500'
 }
 
 function onRangeChange(dates){
@@ -121,5 +123,5 @@ const rangeValue = computed(() => {
 
 // removed single date change handlers in favor of range picker
 
-// estilos antigos substituídos por a-menu
+// uso de botões custom para presets
 </script>

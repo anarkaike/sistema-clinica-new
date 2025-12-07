@@ -4,7 +4,7 @@
       <button class="p-2 rounded hover:bg-neutral-100" @click="toggle">
         <Icon name="ChevronLeft" :class="collapsed ? 'rotate-180' : ''" class="w-5 h-5 text-neutral-700" />
       </button>
-      <div v-if="!collapsed" class="flex items-center gap-2">
+      <div v-if="!collapsed && !animating" class="flex items-center gap-2">
         <div class="h-8 w-8 rounded bg-violet-500"></div>
         <div class="leading-tight">
           <div class="text-sm font-semibold">Demo Clinic</div>
