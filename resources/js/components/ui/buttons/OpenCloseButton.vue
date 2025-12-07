@@ -3,7 +3,7 @@
 </template>
 
 <script setup>
-import GlobalButton from '../GlobalButton.vue'
+import GlobalButton from './GlobalButton.vue'
 import { computed } from 'vue'
 const props = defineProps({ state: { type: String, default: 'closed' } })
 const emit = defineEmits(['update:state'])
