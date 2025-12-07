@@ -1,6 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, it, expect } from 'vitest'
 import UsersIndex from '../Index.vue'
+import CreateUpdateButton from '../../../components/ui/buttons/CreateUpdateButton.vue'
 
 describe('Users/Index', () => {
   it('exibe título e botão novo usuário', () => {
@@ -23,7 +24,8 @@ describe('Users/Index', () => {
       }
     })
     expect(wrapper.text()).toContain('Usuários')
-    const btn = wrapper.find('button')
-    expect(btn.text()).toContain('Novo Usuário')
+    const btn = wrapper.findComponent(CreateUpdateButton)
+    expect(btn.exists()).toBe(true)
+    expect(btn.props('label')).toBe('Novo Usuário')
   })
 })

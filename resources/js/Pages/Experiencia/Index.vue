@@ -71,7 +71,7 @@
 <script setup>
 import AppShell from '../../components/layout/AppShell.vue'
 import PageHeader from '../../components/layout/PageHeader.vue'
-import GlobalButton from '../../components/ui/GlobalButton.vue'
+import GlobalButton from '../../components/ui/buttons/GlobalButton.vue'
 import StatCard from '../../components/ui/StatCard.vue'
 import ChartCardLine from '../../components/charts/ChartCardLine.vue'
 import ChartCardDonut from '../../components/charts/ChartCardDonut.vue'

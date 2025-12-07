@@ -1,16 +1,11 @@
 <template>
   <AppShell>
     <div class="space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h1 class="text-2xl font-semibold">Usuários</h1>
-          <p class="text-sm text-neutral-600">Gerencie o cadastro e histórico dos seus usuários</p>
-        </div>
-        <button class="h-9 px-4 rounded-full bg-violet-600 hover:bg-violet-500 shadow-sm text-white text-sm flex items-center gap-2">
-          <Plus class="w-4 h-4" />
-          Novo Usuário
-        </button>
-      </div>
+      <PageHeader title="Usuários" subtitle="Gerencie o cadastro e histórico dos seus usuários">
+        <template #actions>
+          <PrimaryButton label="Novo Usuário" icon="Plus" @click="onCreateUser" />
+        </template>
+      </PageHeader>
 
       <div class="flex items-center gap-2">
         <div class="flex-1 h-11 rounded-full bg-white border border-neutral-200 shadow-sm px-4 text-sm flex items-center gap-2">
@@ -24,48 +19,55 @@
       </div>
 
       <div class="space-y-2.5">
-        <Card v-for="u in users" :key="u.id">
-          <div class="flex items-start gap-3">
-            <div class="h-10 w-10 rounded-full bg-neutral-200 flex items-center justify-center">{{ u.initials }}</div>
-            <div class="flex-1">
-              <div class="flex items-center gap-2">
-                <div class="font-medium">{{ u.name }}</div>
-                <Badge variant="outline">{{ u.role }}</Badge>
+        <ListCardItem v-for="u in users" :key="u.id" :expanded="!!expanded[u.id]" @update:expanded="val => expanded[u.id]=val">
+          <template #default>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center justify-center">
+                <div class="h-10 w-10 rounded-full bg-neutral-200 flex items-center justify-center border border-neutral-300">
+                  {{ u.initials }}
+                </div>
               </div>
-              <div class="grid grid-cols-1 gap-y-1 text-sm text-neutral-600 mt-2">
-                <div class="flex items-center gap-2"><Mail class="w-4 h-4" /> <span class="text-neutral-800">{{ u.email }}</span></div>
-                <div class="flex items-center gap-2"><Phone class="w-4 h-4" /> <span class="text-neutral-800">{{ u.phone }}</span></div>
-              </div>
-            </div>
-            <div class="flex flex-col items-end space-y-2 pr-1">
-              <div class="flex items-center gap-4">
-                <button v-if="u.invite" class="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1">
-                  <Send class="w-4 h-4" />
-                  Enviar Convite
-                </button>
-                <Badge variant="green">Ativo</Badge>
-                <button class="text-sm text-red-600 hover:text-red-700 font-medium flex items-center gap-1">
-                  <Trash2 class="w-4 h-4" />
-                  Excluir
-                </button>
-                <button class="text-sm text-neutral-900 hover:text-neutral-950 font-medium flex items-center gap-1">
-                  <Edit class="w-4 h-4" />
-                  Editar
-                </button>
-              </div>
-              <div class="flex items-center gap-4 justify-end">
-                <button class="text-sm text-neutral-900 hover:text-neutral-950 font-medium flex items-center gap-1">
-                  <Eye class="w-4 h-4" />
-                  Ver
-                </button>
-                <button class="text-sm text-neutral-900 hover:text-neutral-950 font-medium flex items-center gap-1">
-                  <ChevronUp class="w-4 h-4" />
-                  Recolher
-                </button>
+              <div class="flex-1">
+                <div class="flex items-center gap-2">
+                  <div class="font-bold">{{ u.name }}</div>
+                  <Badge variant="outline">{{ u.role }}</Badge>
+                </div>
+                <div class="grid grid-cols-1 text-sm text-neutral-600 mt-1">
+                  <div class="flex items-center gap-5 text-sm text-neutral-600">
+                    <span class="flex items-center gap-1"><Mail class="w-3 h-3" />{{ u.email }}</span>
+                    <span class="flex items-center gap-1"><Phone class="w-3 h-3" />{{ u.phone }}</span>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </Card>
+          </template>
+          <template #actions>
+            <GlobalButton variant="primary" size="small" @click="onCreateUser">
+              Novo Usuário
+            </GlobalButton>
+            <button v-if="u.invite" class="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1">
+              <Send class="w-4 h-4" />
+              Enviar Convite
+            </button>
+            <Badge variant="green">Ativo</Badge>
+            <button class="text-sm text-red-600 hover:text-red-700 font-medium flex items-center gap-1">
+              <Trash2 class="w-4 h-4" />
+              Excluir
+            </button>
+            <button class="text-sm text-neutral-900 hover:text-neutral-950 font-medium flex items-center gap-1">
+              <Edit class="w-4 h-4" />
+              Editar
+            </button>
+          </template>
+          <template #expanded>
+            <div class="text-sm text-neutral-700">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="flex items-center gap-2"><Mail class="w-4 h-4" /> {{ u.email }}</div>
+                <div class="flex items-center gap-2"><Phone class="w-4 h-4" /> {{ u.phone }}</div>
+              </div>
+            </div>
+          </template>
+        </ListCardItem>
       </div>
 
       <div class="flex items-center justify-between text-sm text-neutral-600">
@@ -87,7 +89,12 @@
 
 <script setup>
 import AppShell from '../../components/layout/AppShell.vue'
+import PageHeader from '../../components/layout/PageHeader.vue'
+import PrimaryButton from '../../components/ui/buttons/PrimaryButton.vue'
+import GlobalButton from '../../components/ui/buttons/GlobalButton.vue'
+import ReportButton from '../../components/ui/buttons/ReportButton.vue'
 import Card from '../../components/ui/Card.vue'
+import ListCardItem from '../../components/ui/ListCardItem.vue'
 import Badge from '../../components/ui/Badge.vue'
 import Pagination from '../../components/ui/Pagination.vue'
 import { ref } from 'vue'
@@ -103,4 +110,6 @@ const users = [
 const page = ref(1)
 const pages = 13
 const pageSize = ref(5)
+const onCreateUser = () => {}
+const expanded = ref({})
 </script>
