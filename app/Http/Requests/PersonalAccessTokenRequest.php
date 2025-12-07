@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class PersonalAccessTokenRequest extends Request
 {
@@ -13,11 +14,11 @@ class PersonalAccessTokenRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['token' => 'required|string|max:64|unique:personal_access_tokens,token'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['token' => [Rule::unique('personal_access_tokens', 'token')->ignore($this->route('id'))]];
     }
 }

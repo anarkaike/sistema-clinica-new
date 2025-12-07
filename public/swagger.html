@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>API Docs</title>
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
+    <style> body { margin: 0; } #swagger { height: 100vh; } </style>
+  </head>
+  <body>
+    <div class="bg-neutral-100 border-b border-neutral-200 px-4 py-3 flex items-center justify-between">
+      <div class="text-sm text-neutral-700">
+        Documentação da API v1 —
+        <span id="session-status" class="font-medium"></span>
+        <span id="token-preview" class="ml-2 text-neutral-500"></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <label class="text-sm text-neutral-700 inline-flex items-center gap-2">
+          <input id="use-session-toggle" type="checkbox" class="accent-emerald-600" />
+          Usar token da sessão
+        </label>
+        <button id="clear-auth" class="text-sm px-3 py-1 rounded bg-neutral-200 hover:bg-neutral-300">Limpar autorização</button>
+      </div>
+    </div>
+    <div id="swagger"></div>
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+    <script>
+      const sessionRaw = localStorage.getItem('auth:session')
+      const session = sessionRaw ? JSON.parse(sessionRaw) : null
+      let appToken = session && session.token ? session.token : null
+      let useSessionToken = !!appToken
+
+      window.ui = SwaggerUIBundle({
+        url: '/api/v1/docs',
+        dom_id: '#swagger',
+        presets: [SwaggerUIBundle.presets.apis],
+        layout: 'BaseLayout',
+        deepLinking: true,
+        persistAuthorization: true,
+        defaultModelsExpandDepth: 1,
+        defaultModelExpandDepth: 2,
+        docExpansion: 'list',
+        requestInterceptor: (req) => {
+          if (useSessionToken && appToken) {
+            req.headers = req.headers || {}
+            if (!req.headers.Authorization) {
+              req.headers.Authorization = 'Bearer ' + appToken
+            }
+          }
+          return req
+        },
+      });
+
+      const statusEl = document.getElementById('session-status')
+      const previewEl = document.getElementById('token-preview')
+      const toggleEl = document.getElementById('use-session-toggle')
+      const clearEl = document.getElementById('clear-auth')
+
+      function updateBanner() {
+        if (appToken) {
+          statusEl.textContent = useSessionToken ? 'usando token da sessão' : 'token da sessão disponível'
+          const short = appToken.slice(0, 8) + '…' + appToken.slice(-4)
+          previewEl.textContent = '(' + short + ')'
+        } else {
+          statusEl.textContent = 'sem token da sessão'
+          previewEl.textContent = ''
+        }
+        toggleEl.checked = useSessionToken && !!appToken
+      }
+
+      updateBanner()
+
+      if (appToken && window.ui && window.ui.preauthorizeApiKey) {
+        window.ui.preauthorizeApiKey('bearerAuth', appToken)
+      }
+
+      toggleEl.addEventListener('change', () => {
+        useSessionToken = toggleEl.checked
+        updateBanner()
+      })
+
+      clearEl.addEventListener('click', () => {
+        try { window.ui?.authActions?.logout(['bearerAuth']) } catch {}
+        useSessionToken = false
+        updateBanner()
+      })
+    </script>
+  </body>
+</html>

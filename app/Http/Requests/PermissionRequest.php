@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class PermissionRequest extends Request
 {
@@ -13,11 +14,11 @@ class PermissionRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['permission_name' => 'required|string|max:100|unique:permissions,permission_name', 'slug' => 'required|string|max:255|unique:permissions,slug'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['permission_name' => [Rule::unique('permissions', 'permission_name')->ignore($this->route('id'))], 'slug' => [Rule::unique('permissions', 'slug')->ignore($this->route('id'))]];
     }
 }

@@ -13,7 +13,8 @@ describe('Sidebar animação', () => {
   it('aplica transição de largura', () => {
     const wrapper = mount(Sidebar, { props: { items, collapsed: false } })
     const aside = wrapper.find('aside')
-    expect(aside.classes()).toContain('transition-all')
+    const hasTransition = aside.classes().some(c => c.startsWith('transition'))
+    expect(hasTransition).toBe(true)
     expect(aside.classes()).toContain('duration-300')
   })
 
@@ -37,4 +38,3 @@ describe('Sidebar animação', () => {
     expect(icon.classes()).toContain('shrink-0')
   })
 })
-

@@ -200,6 +200,10 @@ class {{Model}} extends Model
 TPL;
                 $imports = $hasDeletedAt ? "use Illuminate\\Database\\Eloquent\\SoftDeletes;\n" : '';
                 $traits = $hasDeletedAt ? "    use SoftDeletes;\n" : '';
+                if ($table === 'users') {
+                    $imports .= "use Laravel\\Sanctum\\HasApiTokens;\n";
+                    $traits .= "    use HasApiTokens;\n";
+                }
                 $timestampsStr = ($hasCreatedAt && $hasUpdatedAt) ? 'true' : 'false';
                 $modelContent = str_replace(
                     ['{{Model}}','{{table}}','{{pk}}','{{incrementing}}','{{keyType}}','{{timestamps}}','{{fillable}}','{{castsBlock}}','{{relations}}','{{imports}}','{{traits}}'],
@@ -232,6 +236,8 @@ TPL;
                         }
                     }
                     if (str_contains($c, 'email')) { $rule[] = 'email'; }
+                    if (str_contains($c, 'cpf')) { $rule[] = 'regex:/^\\d{11}$/'; }
+                    if (str_contains($c, 'phone') || str_contains($c, 'telefone')) { $rule[] = 'regex:/^\\+?\\d{10,15}$/'; }
                     $commonRules[$c] = implode('|', $rule) ?: '';
                 }
                 $fkMap = collect(DB::select(<<<SQL
@@ -257,10 +263,42 @@ TPL;
                         $commonRules[$colName] = $rules ? ($rules.'|'.$append) : $append;
                     }
                 }
+                $uniqueCols = collect(DB::select(<<<SQL
+                    SELECT kcu.column_name AS column_name
+                    FROM information_schema.table_constraints tc
+                    JOIN information_schema.key_column_usage kcu
+                      ON tc.constraint_name = kcu.constraint_name
+                     AND tc.table_schema = kcu.table_schema
+                     AND tc.table_name = kcu.table_name
+                    WHERE tc.table_schema = 'public'
+                      AND tc.table_name = ?
+                      AND tc.constraint_type = 'UNIQUE'
+                SQL, [$table]))->pluck('column_name')->all();
+                $storeRules = [];
+                foreach ($uniqueCols as $uc) {
+                    if (isset($commonRules[$uc])) {
+                        $storeRules[$uc] = $commonRules[$uc].'|unique:'.$table.','.$uc;
+                    } else {
+                        $storeRules[$uc] = 'unique:'.$table.','.$uc;
+                    }
+                }
                 $rulesExport = '['.implode(', ', array_map(function ($k) use ($commonRules) {
                     $val = $commonRules[$k];
                     return "'{$k}' => " . ($val !== '' ? "'{$val}'" : "''");
                 }, array_keys($commonRules))).']';
+                $storeRulesExport = '['.implode(', ', array_map(function ($k) use ($storeRules) {
+                    $val = $storeRules[$k];
+                    return "'{$k}' => " . ($val !== '' ? "'{$val}'" : "''");
+                }, array_keys($storeRules))).']';
+
+                $updateRules = [];
+                foreach ($uniqueCols as $uc) {
+                    $updateRules[$uc] = "[Rule::unique('{$table}', '{$uc}')->ignore(\$this->route('id'))]";
+                }
+                $updateRulesExport = '['.implode(', ', array_map(function ($k) use ($updateRules) {
+                    $val = $updateRules[$k];
+                    return "'{$k}' => {$val}";
+                }, array_keys($updateRules))).']';
 
                 $requestContent = <<<PHP
 <?php
@@ -268,6 +306,7 @@ TPL;
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class {$model}Request extends Request
 {
@@ -278,12 +317,12 @@ class {$model}Request extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return {$storeRulesExport};
     }
 
     public function updateRules(): array
     {
-        return [];
+        return {$updateRulesExport};
     }
 }
 PHP;
@@ -483,6 +522,7 @@ PHP;
         $this->ensureEventsAndObserversGenerated($tables);
         $this->updateAppServiceProviderObservers($tables);
         $this->updateApiRoutes($tables);
+        $this->generateOpenApiSpec($tables);
 
         $this->info('Scaffolding concluído.');
         return self::SUCCESS;
@@ -577,6 +617,200 @@ class RepositoryServiceProvider extends ServiceProvider
 TPL;
         $content = str_replace('{{bindings}}', $bindingsArray, $template);
         File::put($providerPath, $content);
+    }
+
+    protected function generateOpenApiSpec($tables): void
+    {
+        $paths = [];
+        $schemas = [];
+
+        foreach ($tables as $t) {
+            $cols = collect(DB::select("SELECT column_name, data_type, is_nullable, character_maximum_length FROM information_schema.columns WHERE table_schema='public' AND table_name=? ORDER BY ordinal_position", [$t]));
+            $properties = [];
+            $required = [];
+            foreach ($cols as $col) {
+                $name = $col->column_name;
+                $type = $col->data_type;
+                if (in_array($name, ['created_at','updated_at','deleted_at'])) { continue; }
+                $prop = [];
+                if (in_array($type, ['integer','bigint','smallint'])) { $prop['type'] = 'integer'; }
+                elseif (in_array($type, ['numeric','decimal','real','double precision'])) { $prop['type'] = 'number'; $prop['format'] = 'float'; }
+                elseif ($type === 'boolean') { $prop['type'] = 'boolean'; }
+                elseif ($type === 'date') { $prop['type'] = 'string'; $prop['format'] = 'date'; }
+                elseif (in_array($type, ['timestamp without time zone','timestamp with time zone'])) { $prop['type'] = 'string'; $prop['format'] = 'date-time'; }
+                else { $prop['type'] = 'string'; }
+                if (isset($col->character_maximum_length) && $col->character_maximum_length) { $prop['maxLength'] = (int)$col->character_maximum_length; }
+                if (str_contains($name, 'email')) { $prop['format'] = 'email'; }
+                $prop['nullable'] = strtolower($col->is_nullable ?? 'YES') === 'yes';
+                $properties[$name] = $prop;
+                if (!$prop['nullable'] && $name !== Str::singular($t).'_id' && $name !== 'id') { $required[] = $name; }
+
+                $exval = 'exemplo';
+                if (str_contains($name, 'email')) { $exval = 'user@example.com'; }
+                elseif (str_contains($name, 'phone') || str_contains($name, 'telefone')) { $exval = '+5511999999999'; }
+                elseif ($type === 'boolean') { $exval = true; }
+                elseif (in_array($type, ['integer','bigint','smallint'])) { $exval = 1; }
+                elseif (in_array($type, ['numeric','decimal','real','double precision'])) { $exval = 12.34; }
+                elseif ($type === 'date') { $exval = '2025-01-31'; }
+                elseif (in_array($type, ['timestamp without time zone','timestamp with time zone'])) { $exval = '2025-01-31T10:00:00Z'; }
+                $example[$name] = $exval;
+            }
+            $model = Str::studly(Str::singular($t));
+            $schemas[$model] = [ 'type' => 'object', 'properties' => $properties, 'required' => $required ];
+
+            $base = '/api/v1/'.$t;
+            $listParams = [
+                ['name'=>'page','in'=>'query','schema'=>['type'=>'integer'],'description'=>'Número da página'],
+                ['name'=>'per_page','in'=>'query','schema'=>['type'=>'integer'],'description'=>'Itens por página'],
+                ['name'=>'search','in'=>'query','schema'=>['type'=>'string'],'description'=>'Termo de busca (Orion search)'],
+                ['name'=>'sort','in'=>'query','schema'=>['type'=>'string'],'description'=>'Ordenação (ex.: campo:asc ou campo:desc)'],
+                ['name'=>'include','in'=>'query','schema'=>['type'=>'string'],'description'=>'Relações para inclusão (ex.: relacao1,relacao2)'],
+                ['name'=>'filter','in'=>'query','schema'=>['type'=>'string'],'description'=>'Filtros dinâmicos Orion: use chaves filter[<campo>]=valor; operadores suportados eq, ne, gt, lt, gte, lte, like'],
+            ];
+            $requiredListStr = count($required) ? implode(', ', $required) : 'nenhum';
+            $listDesc = 'Retorna lista paginada de registros de '.$t.'. Use paginação, busca e ordenação.';
+            $createDesc = 'Cria um novo registro. Campos obrigatórios: '.$requiredListStr.'. Envie JSON conforme o esquema.';
+            $updateDesc = 'Atualiza parcialmente o registro. Campos obrigatórios (na criação): '.$requiredListStr.'.';
+
+            $itemResponseExample = array_merge($example, ['id' => 1]);
+            $listResponseExample = [
+                'data' => [ $itemResponseExample ],
+                'links' => [
+                    'first' => url($base.'?page=1'),
+                    'last' => url($base.'?page=1'),
+                    'prev' => null,
+                    'next' => null,
+                ],
+                'meta' => [
+                    'current_page' => 1,
+                    'from' => 1,
+                    'last_page' => 1,
+                    'path' => url($base),
+                    'per_page' => 15,
+                    'to' => 1,
+                    'total' => 1,
+                ],
+            ];
+            $unauthExample = ['message' => 'Não autenticado'];
+            $forbiddenExample = ['message' => 'Ação não permitida'];
+            $notFoundExample = ['message' => 'Registro não encontrado'];
+            $firstRequired = $required[0] ?? array_key_first($properties);
+            $errorValidationExample = [
+                'message' => 'Os dados fornecidos são inválidos.',
+                'errors' => [ $firstRequired => ['Este campo é obrigatório.'] ]
+            ];
+
+            $paths[$base] = [
+                'get' => [
+                    'summary' => 'Listar '.$t,
+                    'description' => $listDesc,
+                    'parameters' => $listParams,
+                    'security' => [['bearerAuth'=>[]],['cookieAuth'=>[]]],
+                    'responses' => [
+                        '200' => [
+                            'description' => 'Sucesso',
+                            'content' => [ 'application/json' => [ 'schema' => [ 'type' => 'object', 'properties' => [ 'data' => [ 'type' => 'array', 'items' => [ '$ref' => '#/components/schemas/'.$model ] ], 'links' => [ 'type' => 'object' ], 'meta' => [ 'type' => 'object' ] ] ], 'example' => $listResponseExample ] ]
+                        ],
+                        '401' => [ 'description' => 'Não autorizado', 'content' => [ 'application/json' => [ 'example' => $unauthExample ] ] ]
+                    ],
+                    'tags' => [$model]
+                ],
+                'post' => [
+                    'summary' => 'Criar '.$t,
+                    'description' => $createDesc,
+                    'security' => [['bearerAuth'=>[]],['cookieAuth'=>[]]],
+                    'requestBody' => [
+                        'required' => true,
+                        'content' => [ 'application/json' => [ 'schema' => [ '$ref' => '#/components/schemas/'.$model ], 'example' => $example ] ]
+                    ],
+                    'responses' => [
+                        '201' => [
+                            'description' => 'Criado',
+                            'content' => [ 'application/json' => [ 'schema' => [ '$ref' => '#/components/schemas/'.$model ], 'example' => $itemResponseExample ] ]
+                        ],
+                        '401' => [ 'description' => 'Não autorizado', 'content' => [ 'application/json' => [ 'example' => $unauthExample ] ] ],
+                        '422' => [ 'description' => 'Dados inválidos', 'content' => [ 'application/json' => [ 'example' => $errorValidationExample ] ] ]
+                    ],
+                    'tags' => [$model]
+                ],
+            ];
+            $paths[$base.'/{id}'] = [
+                'get' => [
+                    'summary' => 'Obter '.$t.' por ID',
+                    'description' => 'Retorna um registro pelo identificador.',
+                    'security' => [['bearerAuth'=>[]],['cookieAuth'=>[]]],
+                    'parameters' => [[ 'name' => 'id', 'in' => 'path', 'required' => true, 'schema' => [ 'type' => 'string' ], 'description' => 'Identificador único' ]],
+                    'responses' => [
+                        '200' => [
+                            'description' => 'Sucesso',
+                            'content' => [ 'application/json' => [ 'schema' => [ '$ref' => '#/components/schemas/'.$model ], 'example' => $itemResponseExample ] ]
+                        ],
+                        '401' => [ 'description' => 'Não autorizado', 'content' => [ 'application/json' => [ 'example' => $unauthExample ] ] ],
+                        '404' => [ 'description' => 'Não encontrado', 'content' => [ 'application/json' => [ 'example' => $notFoundExample ] ] ]
+                    ],
+                    'tags' => [$model]
+                ],
+                'patch' => [
+                    'summary' => 'Atualizar '.$t.' por ID',
+                    'description' => $updateDesc,
+                    'security' => [['bearerAuth'=>[]],['cookieAuth'=>[]]],
+                    'parameters' => [[ 'name' => 'id', 'in' => 'path', 'required' => true, 'schema' => [ 'type' => 'string' ], 'description' => 'Identificador único' ]],
+                    'requestBody' => [
+                        'required' => true,
+                        'content' => [ 'application/json' => [ 'schema' => [ '$ref' => '#/components/schemas/'.$model ], 'example' => $example ] ]
+                    ],
+                    'responses' => [
+                        '200' => [
+                            'description' => 'Sucesso',
+                            'content' => [ 'application/json' => [ 'schema' => [ '$ref' => '#/components/schemas/'.$model ], 'example' => $itemResponseExample ] ]
+                        ],
+                        '401' => [ 'description' => 'Não autorizado', 'content' => [ 'application/json' => [ 'example' => $unauthExample ] ] ],
+                        '404' => [ 'description' => 'Não encontrado', 'content' => [ 'application/json' => [ 'example' => $notFoundExample ] ] ],
+                        '422' => [ 'description' => 'Dados inválidos', 'content' => [ 'application/json' => [ 'example' => $errorValidationExample ] ] ]
+                    ],
+                    'tags' => [$model]
+                ],
+                'delete' => [
+                    'summary' => 'Remover '.$t.' por ID',
+                    'description' => 'Exclui o registro.',
+                    'security' => [['bearerAuth'=>[]],['cookieAuth'=>[]]],
+                    'parameters' => [[ 'name' => 'id', 'in' => 'path', 'required' => true, 'schema' => [ 'type' => 'string' ], 'description' => 'Identificador único' ]],
+                    'responses' => [
+                        '204' => [ 'description' => 'Sem conteúdo' ],
+                        '401' => [ 'description' => 'Não autorizado', 'content' => [ 'application/json' => [ 'example' => $unauthExample ] ] ],
+                        '403' => [ 'description' => 'Proibido', 'content' => [ 'application/json' => [ 'example' => $forbiddenExample ] ] ],
+                        '404' => [ 'description' => 'Não encontrado', 'content' => [ 'application/json' => [ 'example' => $notFoundExample ] ] ]
+                    ],
+                    'tags' => [$model]
+                ],
+            ];
+        }
+
+        $paths['/api/v1/auth/token'] = [
+            'post' => [
+                'summary' => 'Issue Bearer Token',
+                'requestBody' => [ 'required' => true, 'content' => ['application/json' => ['schema' => [ 'type'=>'object', 'properties' => [ 'email' => ['type'=>'string','format'=>'email'], 'password' => ['type'=>'string'] ], 'required' => ['email','password'] ]]]],
+                'responses' => [ '200' => [ 'description' => 'Token issued', 'content' => [ 'application/json' => [ 'schema' => [ 'type'=>'object', 'properties' => [ 'token' => ['type'=>'string', 'description'=>'Use as Bearer token'] ] ] ] ] ] ]
+            ]
+        ];
+        $paths['/api/v1/auth/logout'] = [
+            'post' => [ 'summary' => 'Revoke current token', 'security' => [['bearerAuth'=>[]]], 'responses' => ['200' => ['description' => 'OK']] ]
+        ];
+
+        $spec = [
+            'openapi' => '3.0.3',
+            'info' => [ 'title' => config('app.name'), 'version' => '1.0.0', 'description' => 'API v1 protegida por Sanctum (Bearer) ou cookie de sessão. Se estiver logado no sistema, o token da sessão será usado automaticamente nesta página.' ],
+            'servers' => [ ['url' => url('/api'), 'description' => 'Ambiente atual'] ],
+            'paths' => $paths,
+            'components' => [
+                'schemas' => $schemas,
+                'securitySchemes' => [
+                    'bearerAuth' => [ 'type' => 'http', 'scheme' => 'bearer', 'bearerFormat' => 'Sanctum' ],
+                    'cookieAuth' => [ 'type' => 'apiKey', 'in' => 'cookie', 'name' => 'laravel_session' ]
+                ]
+            ]
+        ];
+        File::put(public_path('openapi.json'), json_encode($spec, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
     }
 
     protected function ensureEventsAndObserversGenerated($tables): void

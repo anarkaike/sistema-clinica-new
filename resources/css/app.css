@@ -65,3 +65,5 @@
 .fc .fc-list { border-radius:12px; }
 .fc .fc-non-business { background-image:repeating-linear-gradient(-45deg,#fff0f0 0 8px,#ffffff 8px 16px) !important }
 .fc .fc-timegrid-col.fc-day-sat .fc-timegrid-bg, .fc .fc-timegrid-col.fc-day-sun .fc-timegrid-bg { background-image:repeating-linear-gradient(-45deg,#fff7f7 0 8px,#ffffff 8px 16px) }
+.ant-popover .ant-popover-inner .ant-popover-inner-content { padding: 0px; }
+.period-picker-centered { left: 50% !important; transform: translateX(-50%) !important; }

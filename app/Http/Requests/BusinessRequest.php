@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class BusinessRequest extends Request
 {
@@ -13,11 +14,11 @@ class BusinessRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['name' => 'required|string|max:255|unique:businesses,name', 'domain' => 'string|max:255|unique:businesses,domain', 'slug' => 'string|max:100|unique:businesses,slug'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['name' => [Rule::unique('businesses', 'name')->ignore($this->route('id'))], 'domain' => [Rule::unique('businesses', 'domain')->ignore($this->route('id'))], 'slug' => [Rule::unique('businesses', 'slug')->ignore($this->route('id'))]];
     }
 }

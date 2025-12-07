@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class LookupRequest extends Request
 {
@@ -13,11 +14,11 @@ class LookupRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['type' => 'required|string|max:100|unique:lookups,type', 'value' => 'required|string|max:100|unique:lookups,value'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['type' => [Rule::unique('lookups', 'type')->ignore($this->route('id'))], 'value' => [Rule::unique('lookups', 'value')->ignore($this->route('id'))]];
     }
 }

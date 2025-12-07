@@ -115,7 +115,7 @@ const hasActiveChild = computed(() => Array.isArray(props.item?.children) && pro
 
 const showGradients = computed(() => (open.value || hasActiveChild.value) && !props.collapsed)
 const showCollapsedGradients = computed(() => (open.value || hasActiveChild.value) && props.collapsed)
-const showBorder = computed(() => open.value && !props.animating)
+const showBorder = computed(() => open.value)
 
 const activeClasses = 'bg-gradient-to-r from-blue-600 to-blue-500 text-white relative'
 const isCollapsing = computed(() => props.animating && props.collapsed)
