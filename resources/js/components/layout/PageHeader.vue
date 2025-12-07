@@ -1,7 +1,7 @@
 <template>
   <div class="flex items-center justify-between">
     <div>
-      <h1 class="text-2xl font-semibold">{{ title }}</h1>
+      <h1 class="text-2xl font-bold">{{ title }}</h1>
       <div v-if="subtitle" class="text-neutral-500 text-sm">{{ subtitle }}</div>
     </div>
     <div class="flex items-center gap-2">

@@ -29,7 +29,7 @@
 </template>
 
 <script setup>
-import GlobalButton from '../GlobalButton.vue'
+import GlobalButton from './GlobalButton.vue'
 import Icon from '../Icon.vue'
 import { computed, ref, watch } from 'vue'
 const props = defineProps({ label: { type: String, default: 'Selecionar tipo' }, value: { type: [String, Number, Array], default: null }, types: { type: Array, default: () => [] }, multiple: { type: Boolean, default: false }, filterable: { type: Boolean, default: false } })

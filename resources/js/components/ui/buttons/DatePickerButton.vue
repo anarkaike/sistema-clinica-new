@@ -12,7 +12,7 @@
 </template>
 
 <script setup>
-import GlobalButton from '../GlobalButton.vue'
+import GlobalButton from './GlobalButton.vue'
 import dayjs from 'dayjs'
 import { computed } from 'vue'
 const props = defineProps({ value: { type: String, default: '' } })
