@@ -7,21 +7,21 @@
         'flex items-center gap-2 px-3 py-2 rounded',
         isActive(item?.href)
           ? activeClasses
-          : 'hover:bg-neutral-100 text-neutral-700'
+          : 'hover:bg-slate-100 text-slate-700'
       ]"
     >
       <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
       <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
       <span v-if="isActive(item?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/40 via-blue-500/10 to-transparent pointer-events-none rounded-[20px]"></span>
     </a>
-    <div v-else data-group="menu-group" :class="['relative rounded-lg overflow-hidden', (showGradients || showCollapsedGradients) ? 'bg-white' : '']">
-      <span v-if="showGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-neutral-400/35 via-neutral-200/8 to-transparent pointer-events-none rounded-[20px]"></span>
-      <span v-if="showCollapsedGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-neutral-400/30 via-neutral-200/6 to-transparent pointer-events-none rounded-[20px]"></span>
+    <div v-else data-group="menu-group" :class="['relative rounded-lg overflow-hidden', (showGradients || showCollapsedGradients) ? 'bg-white border-l border-slate-200' : '', showBorder ? 'border-l border-slate-200' : '']">
+      <span v-if="showGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-slate-400/35 via-slate-200/8 to-transparent pointer-events-none rounded-[20px]"></span>
+      <span v-if="showCollapsedGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-slate-400/30 via-slate-200/6 to-transparent pointer-events-none rounded-[20px]"></span>
       <button
         @click="toggle"
         :class="[
           'w-full flex items-center gap-2 px-3 py-2 rounded',
-          hasActiveChild ? 'bg-neutral-50 text-neutral-800' : 'hover:bg-neutral-100 text-neutral-700'
+          hasActiveChild ? 'bg-slate-50 text-slate-800' : 'hover:bg-slate-100 text-slate-700'
         ]"
       >
         <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
@@ -40,7 +40,7 @@
             'block text-sm px-2 py-1.5 rounded',
             isActive(child?.href)
               ? activeClasses
-              : 'hover:bg-neutral-100 text-neutral-700'
+              : 'hover:bg-slate-100 text-slate-700'
           ]"
         >
           <span class="flex items-center gap-2">
@@ -62,7 +62,7 @@
           :title="child.label"
           :class="[
             'inline-flex items-center justify-center w-8 h-8 rounded-md',
-            isActive(child?.href) ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100 text-neutral-500'
+            isActive(child?.href) ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 text-slate-500'
           ]"
         >
           <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4" />
@@ -113,8 +113,9 @@ function isActive(href) {
 
 const hasActiveChild = computed(() => Array.isArray(props.item?.children) && props.item.children.some(c => isActive(c?.href)))
 
-const showGradients = computed(() => (open.value || hasActiveChild.value) && !props.collapsed && !props.animating)
+const showGradients = computed(() => (open.value || hasActiveChild.value) && !props.collapsed)
 const showCollapsedGradients = computed(() => (open.value || hasActiveChild.value) && props.collapsed)
+const showBorder = computed(() => open.value && !props.animating)
 
 const activeClasses = 'bg-gradient-to-r from-blue-600 to-blue-500 text-white relative'
 const isCollapsing = computed(() => props.animating && props.collapsed)

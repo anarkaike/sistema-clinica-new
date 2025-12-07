@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withProviders([
         \App\Providers\McpServiceProvider::class,
         \App\Providers\AuthServiceProvider::class,
+        \App\Providers\EventServiceProvider::class,
         \App\Providers\RepositoryServiceProvider::class,
     ])
     ->withMiddleware(function (Middleware $middleware): void {

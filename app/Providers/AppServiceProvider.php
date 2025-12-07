@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\URL;
+use App\Observers\ModelObserver;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -23,5 +24,48 @@ class AppServiceProvider extends ServiceProvider
         if (env('APP_ENV') === 'production') {
             URL::forceScheme('https');
         }
+        \App\Models\AnamnesisAnswer::observe(ModelObserver::class);
+        \App\Models\AnamnesisQuestionScope::observe(ModelObserver::class);
+        \App\Models\AnamnesisQuestion::observe(ModelObserver::class);
+        \App\Models\ApiKey::observe(ModelObserver::class);
+        \App\Models\AppointmentIntegration::observe(ModelObserver::class);
+        \App\Models\Appointment::observe(ModelObserver::class);
+        \App\Models\BusinessUnitHour::observe(ModelObserver::class);
+        \App\Models\BusinessUnit::observe(ModelObserver::class);
+        \App\Models\Business::observe(ModelObserver::class);
+        \App\Models\Cache::observe(ModelObserver::class);
+        \App\Models\CacheLock::observe(ModelObserver::class);
+        \App\Models\CalendarIntegration::observe(ModelObserver::class);
+        \App\Models\FailedJob::observe(ModelObserver::class);
+        \App\Models\JobBatch::observe(ModelObserver::class);
+        \App\Models\Job::observe(ModelObserver::class);
+        \App\Models\Lookup::observe(ModelObserver::class);
+        \App\Models\MarketVertical::observe(ModelObserver::class);
+        \App\Models\Membership::observe(ModelObserver::class);
+        \App\Models\Migration::observe(ModelObserver::class);
+        \App\Models\Module::observe(ModelObserver::class);
+        \App\Models\NotificationSetting::observe(ModelObserver::class);
+        \App\Models\PasswordResetToken::observe(ModelObserver::class);
+        \App\Models\PatientFeedback::observe(ModelObserver::class);
+        \App\Models\Permission::observe(ModelObserver::class);
+        \App\Models\PlanModule::observe(ModelObserver::class);
+        \App\Models\Plan::observe(ModelObserver::class);
+        \App\Models\ProfessionalService::observe(ModelObserver::class);
+        \App\Models\RolePermission::observe(ModelObserver::class);
+        \App\Models\Role::observe(ModelObserver::class);
+        \App\Models\SaleItem::observe(ModelObserver::class);
+        \App\Models\Sale::observe(ModelObserver::class);
+        \App\Models\ScheduleOverride::observe(ModelObserver::class);
+        \App\Models\ServiceCategory::observe(ModelObserver::class);
+        \App\Models\ServicePackageItem::observe(ModelObserver::class);
+        \App\Models\ServicePackage::observe(ModelObserver::class);
+        \App\Models\Service::observe(ModelObserver::class);
+        \App\Models\Session::observe(ModelObserver::class);
+        \App\Models\SystemNotification::observe(ModelObserver::class);
+        \App\Models\Transaction::observe(ModelObserver::class);
+        \App\Models\UserPatient::observe(ModelObserver::class);
+        \App\Models\UserProfessional::observe(ModelObserver::class);
+        \App\Models\UserWorkSchedule::observe(ModelObserver::class);
+        \App\Models\User::observe(ModelObserver::class);
     }
 }

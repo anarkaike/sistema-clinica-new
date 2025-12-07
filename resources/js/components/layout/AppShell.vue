@@ -1,9 +1,9 @@
 <template>
   <div class="min-h-svh bg-neutral-50 text-neutral-900">
   <div class="flex w-full h-svh">
-      <Sidebar :items="menuItems" v-model:collapsed="collapsed" />
-      <div v-if="!collapsed" class="fixed inset-0 bg-black/40 md:hidden z-40" @click="collapsed = true"></div>
-      <div class="flex-1 flex flex-col min-w-0">
+      <Sidebar :items="menuItems" v-model:collapsed="collapsed" @animating="sidebarAnimating = $event" />
+      <div v-if="(!collapsed || sidebarAnimating)" class="fixed inset-0 bg-black/40 md:hidden z-40" @click="collapsed = true"></div>
+      <div :class="[contentBase, contentShift]">
         <HeaderBar
           :collapsed="collapsed"
           @toggle-sidebar="collapsed = !collapsed"
@@ -34,6 +34,10 @@ const STORAGE_KEY = 'ui:sidebarCollapsed'
 const initial = localStorage.getItem(STORAGE_KEY)
 const collapsed = ref(initial ? JSON.parse(initial) : false)
 watch(collapsed, v => localStorage.setItem(STORAGE_KEY, JSON.stringify(v)))
+
+const sidebarAnimating = ref(false)
+const contentBase = 'flex-1 flex flex-col min-w-0'
+const contentShift = computed(() => ((!collapsed.value || sidebarAnimating.value) ? 'ml-16 md:ml-0' : 'md:ml-0'))
 
 function onLogout() {
   router.post('/logout')
