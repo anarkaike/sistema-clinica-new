@@ -1,6 +1,6 @@
 <template>
   <aside :class="[baseClasses, desktopPos, desktopWidth, mobilePos, mobileWidth]">
-    <div class="h-14 flex items-center gap-2 px-3 border-b border-neutral-200">
+    <div class="h-17.5 flex items-center gap-2 px-3 border-b border-neutral-200">
       <button class="p-2 rounded hover:bg-neutral-100" @click="toggle">
         <Icon name="ChevronLeft" :class="collapsed ? 'rotate-180' : ''" class="w-5 h-5 text-neutral-700" />
       </button>

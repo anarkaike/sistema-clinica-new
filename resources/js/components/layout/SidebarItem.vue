@@ -14,7 +14,7 @@
       <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
       <span v-if="isActive(item?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/40 via-blue-500/10 to-transparent pointer-events-none rounded-[20px]"></span>
     </a>
-    <div v-else data-group="menu-group" :class="['relative rounded-lg overflow-hidden', (showGradients || showCollapsedGradients) ? 'bg-white border-l border-slate-200' : '', showBorder ? 'border-l border-slate-200' : '']">
+    <div v-else data-group="menu-group" :class="['relative rounded-lg overflow-hidden', (showGradients || showCollapsedGradients) ? 'bg-white' : '', showBorder ? 'border-l-2 border-slate-200' : '']">
       <span v-if="showGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-slate-400/35 via-slate-200/8 to-transparent pointer-events-none rounded-[20px]"></span>
       <span v-if="showCollapsedGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-slate-400/30 via-slate-200/6 to-transparent pointer-events-none rounded-[20px]"></span>
       <button
