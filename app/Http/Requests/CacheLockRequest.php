@@ -8,7 +8,7 @@ class CacheLockRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['owner' => '', 'expiration' => 'integer'];
+        return ['owner' => 'required|string|max:255', 'expiration' => 'required|integer'];
     }
 
     public function storeRules(): array

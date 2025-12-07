@@ -8,7 +8,7 @@ class AnamnesisQuestionScopeRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['question_id' => 'integer', 'business_id' => 'integer', 'business_unit_id' => 'integer', 'question_text_custom' => '', 'options_custom' => '', 'is_required_custom' => 'boolean', 'display_order' => 'integer', 'is_active' => 'boolean', 'question_type_custom' => ''];
+        return ['question_id' => 'required|integer|exists:anamnesis_questions,anamnesis_question_id', 'business_id' => 'required|integer|exists:businesses,business_id', 'business_unit_id' => 'integer|exists:business_units,business_unit_id', 'question_text_custom' => 'string', 'options_custom' => '', 'is_required_custom' => 'boolean', 'display_order' => 'required|integer', 'is_active' => 'required|boolean', 'question_type_custom' => 'string|max:255'];
     }
 
     public function storeRules(): array

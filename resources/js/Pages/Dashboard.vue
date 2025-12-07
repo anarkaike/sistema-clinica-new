@@ -12,30 +12,15 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card title="Receita Mensal">
-          <div class="text-2xl font-semibold">R$ 530</div>
-          <div class="text-xs text-red-500">-90,3% vs mês anterior</div>
-        </Card>
-        <Card title="Agendamentos">
-          <div class="text-2xl font-semibold">65</div>
-          <div class="text-xs text-neutral-500">0,0% vs mês anterior</div>
-        </Card>
-        <Card title="Ticket Médio">
-          <div class="text-2xl font-semibold">R$ 265</div>
-          <div class="text-xs text-red-500">-27,2% vs mês anterior</div>
-        </Card>
-        <Card title="NPS Score">
-          <div class="text-2xl font-semibold">4.9</div>
-          <div class="text-xs text-green-600">+4,9% pontos</div>
-        </Card>
-        <Card title="Confirmados">
-          <div class="text-2xl font-semibold">28</div>
-          <div class="text-xs text-neutral-500">0,0%</div>
-        </Card>
-        <Card title="No-Show">
-          <div class="text-2xl font-semibold">5</div>
-        </Card>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <StatCard title="Receita Mensal" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+        <StatCard title="Agendamentos" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
+        <StatCard title="Ticket Médio" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
+        <StatCard title="NPS Score" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="pontos" icon="HeartHandshake" variant="green" variantStyle="soft" />
+        <StatCard title="Confirmados" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
+        <StatCard title="No-Show" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+        <StatCard title="Taxa de Conversão" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="pontos" icon="TrendingUp" variant="violet" variantStyle="soft" />
+        <StatCard title="Novos Pacientes" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -57,6 +42,7 @@
 <script setup>
 import AppShell from '../components/layout/AppShell.vue'
 import Card from '../components/ui/Card.vue'
+import StatCard from '../components/ui/StatCard.vue'
 import VueApexCharts from 'vue3-apexcharts'
 import { usePage } from '@inertiajs/vue3'
 import { useAuthStore } from '../stores/auth'

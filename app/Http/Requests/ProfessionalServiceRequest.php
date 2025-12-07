@@ -8,7 +8,7 @@ class ProfessionalServiceRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['service_id' => 'integer', 'created_by' => 'integer'];
+        return ['service_id' => 'required|integer|exists:services,service_id', 'created_by' => 'integer'];
     }
 
     public function storeRules(): array

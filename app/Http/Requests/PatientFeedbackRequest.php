@@ -8,7 +8,7 @@ class PatientFeedbackRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['business_id' => 'integer', 'business_unit_id' => 'integer', 'appointment_id' => 'integer', 'user_patient_id' => 'integer', 'rating' => 'integer', 'comment' => '', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
+        return ['business_id' => 'required|integer|exists:businesses,business_id', 'business_unit_id' => 'required|integer|exists:business_units,business_unit_id', 'appointment_id' => 'integer|exists:appointments,appointment_id', 'user_patient_id' => 'required|integer|exists:user_patients,user_patient_id', 'rating' => 'integer', 'comment' => 'string', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
     }
 
     public function storeRules(): array

@@ -21,7 +21,7 @@ class SystemNotificationFactory extends Factory
             'status' => fake()->word(),
             'category_lookup_id' => fake()->randomNumber(),
             'subcategory_lookup_id' => fake()->randomNumber(),
-            'read_at' => fake()->word(),
+            'read_at' => now(),
             'related_entity_type' => fake()->word(),
             'related_entity_id' => fake()->randomNumber(),
         ];

@@ -8,7 +8,7 @@ class UserProfessionalRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['user_id' => 'integer', 'bio' => '', 'specialization' => '', 'license_number' => ''];
+        return ['user_id' => 'required|integer|exists:users,id', 'bio' => 'string', 'specialization' => 'string|max:255', 'license_number' => 'string|max:50'];
     }
 
     public function storeRules(): array

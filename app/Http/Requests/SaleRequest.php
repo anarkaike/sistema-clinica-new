@@ -8,7 +8,7 @@ class SaleRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['business_id' => 'integer', 'business_unit_id' => 'integer', 'user_patient_id' => 'integer', 'total_amount' => 'numeric', 'discount_amount' => 'numeric', 'final_amount' => 'numeric', 'status' => '', 'notes' => '', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
+        return ['business_id' => 'required|integer|exists:businesses,business_id', 'business_unit_id' => 'required|integer|exists:business_units,business_unit_id', 'user_patient_id' => 'required|integer|exists:user_patients,user_patient_id', 'total_amount' => 'required|numeric', 'discount_amount' => 'required|numeric', 'final_amount' => 'required|numeric', 'status' => 'string|max:255', 'notes' => 'string', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
     }
 
     public function storeRules(): array

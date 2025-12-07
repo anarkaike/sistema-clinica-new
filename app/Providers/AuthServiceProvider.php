@@ -32,6 +32,7 @@ class AuthServiceProvider extends ServiceProvider
         \App\Models\PasswordResetToken::class => \App\Policies\PasswordResetTokenPolicy::class,
         \App\Models\PatientFeedback::class => \App\Policies\PatientFeedbackPolicy::class,
         \App\Models\Permission::class => \App\Policies\PermissionPolicy::class,
+        \App\Models\PersonalAccessToken::class => \App\Policies\PersonalAccessTokenPolicy::class,
         \App\Models\PlanModule::class => \App\Policies\PlanModulePolicy::class,
         \App\Models\Plan::class => \App\Policies\PlanPolicy::class,
         \App\Models\ProfessionalService::class => \App\Policies\ProfessionalServicePolicy::class,

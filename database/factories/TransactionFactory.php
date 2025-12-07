@@ -18,7 +18,7 @@ class TransactionFactory extends Factory
             'amount' => fake()->randomFloat(2, 0, 1000),
             'payment_method' => fake()->word(),
             'status' => fake()->word(),
-            'transaction_date' => fake()->word(),
+            'transaction_date' => now(),
             'external_payment_id' => fake()->word(),
             'created_by' => fake()->randomNumber(),
             'updated_by' => fake()->randomNumber(),

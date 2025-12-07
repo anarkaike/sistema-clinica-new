@@ -8,7 +8,7 @@ class NotificationSettingRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['business_unit_id' => 'integer', 'business_id' => 'integer', 'user_id' => 'integer', 'email_alerts' => 'boolean', 'msg_alerts' => 'boolean', 'appointment_reminders' => 'boolean', 'marketing_emails' => 'boolean'];
+        return ['business_unit_id' => 'required|integer|exists:business_units,business_unit_id', 'business_id' => 'required|integer|exists:businesses,business_id', 'user_id' => 'integer|exists:users,id', 'email_alerts' => 'required|boolean|email', 'msg_alerts' => 'required|boolean', 'appointment_reminders' => 'required|boolean', 'marketing_emails' => 'required|boolean|email'];
     }
 
     public function storeRules(): array

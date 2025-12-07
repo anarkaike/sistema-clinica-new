@@ -8,7 +8,7 @@ class LookupRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['type' => '', 'value' => '', 'label' => '', 'display_order' => 'integer', 'is_active' => 'boolean', 'metadata' => '', 'color_hex' => ''];
+        return ['type' => 'required|string|max:100', 'value' => 'required|string|max:100', 'label' => 'required|string|max:255', 'display_order' => 'required|integer', 'is_active' => 'required|boolean', 'metadata' => '', 'color_hex' => 'string|max:9'];
     }
 
     public function storeRules(): array

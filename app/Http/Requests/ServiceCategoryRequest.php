@@ -8,7 +8,7 @@ class ServiceCategoryRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['market_vertical_id' => 'integer', 'business_id' => 'integer', 'business_unit_id' => 'integer', 'name' => '', 'is_active' => 'boolean', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
+        return ['market_vertical_id' => 'integer|exists:market_verticals,market_vertical_id', 'business_id' => 'integer|exists:businesses,business_id', 'business_unit_id' => 'integer|exists:business_units,business_unit_id', 'name' => 'required|string|max:255', 'is_active' => 'required|boolean', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
     }
 
     public function storeRules(): array
