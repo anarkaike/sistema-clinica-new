@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Repositories;
+
+use App\Models\Membership;
+use App\Repositories\Contracts\MembershipRepositoryInterface;
+
+class MembershipRepository implements MembershipRepositoryInterface
+{
+    public function all()
+    {
+        return Membership::query()->paginate();
+    }
+
+    public function find($id): ?Membership
+    {
+        return Membership::query()->find($id);
+    }
+
+    public function create(array $data): Membership
+    {
+        return Membership::create($data);
+    }
+
+    public function update($id, array $data): bool
+    {
+        return Membership::query()->whereKey($id)->update($data) > 0;
+    }
+
+    public function delete($id): bool
+    {
+        return Membership::query()->whereKey($id)->delete() > 0;
+    }
+}

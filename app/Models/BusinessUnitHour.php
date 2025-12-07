@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+
+class BusinessUnitHour extends Model
+{
+    use HasFactory;
+
+
+    protected $table = 'business_unit_hours';
+    protected $primaryKey = 'business_unit_hour_id';
+    public $incrementing = true;
+    protected $keyType = 'int';
+    public $timestamps = true;
+
+    protected $fillable = ['business_unit_id', 'day_of_week', 'opening_time', 'closing_time', 'is_closed'];
+    protected $casts = ['is_closed' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
+
+
+    public function businessUnit()
+    {
+        return $this->belongsTo(\App\Models\BusinessUnit::class, 'business_unit_id', 'business_unit_id');
+    }
+
+}
