@@ -1,7 +1,7 @@
 <template>
   <GlobalButton :label="buttonLabel" icon="Timer" color="neutral" appearance="soft" popover caret>
     <template #popover>
-      <div class="space-y-2 p-2">
+      <div class="space-y-2">
         <div class="grid grid-cols-2 gap-2">
           <a-time-picker class="w-full" :value="startDayjs" :allowClear="false" format="HH:mm" @change="onStartChange" />
           <a-time-picker class="w-full" :value="endDayjs" :allowClear="false" format="HH:mm" @change="onEndChange" />
