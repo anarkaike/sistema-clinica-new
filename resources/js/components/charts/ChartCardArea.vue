@@ -39,7 +39,8 @@ const base = {
   chart: { toolbar: { show: false } },
   stroke: { curve: 'smooth' },
   dataLabels: { enabled: false },
-  fill: { type: 'gradient', gradient: { shadeIntensity: 0.4, opacityFrom: 0.35, opacityTo: 0.1, stops: [0, 90, 100] } }
+  theme: { monochrome: { enabled: false } },
+  fill: { type: 'solid', opacity: 0.25 }
 }
 
 const toHex = (c) => {
@@ -78,6 +79,8 @@ const computedOptions = computed(() => {
   opt.legend = { ...(props.options?.legend || {}), show: false }
   opt.chart = { ...(props.options?.chart || {}), toolbar: { show: false } }
   opt.colors = resolvedColors.value
+  opt.fill = { ...(props.options?.fill || {}), type: 'solid', colors: resolvedColors.value, opacity: (props.options?.fill?.opacity ?? base.fill.opacity) }
+  opt.stroke = { ...(props.options?.stroke || {}), colors: resolvedColors.value }
   return opt
 })
 

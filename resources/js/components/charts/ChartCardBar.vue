@@ -77,7 +77,14 @@ const computedOptions = computed(() => {
   opt.legend = { ...(props.options?.legend || {}), show: false }
   opt.chart = { ...(props.options?.chart || {}), toolbar: { show: false } }
   opt.colors = resolvedColors.value
-  opt.fill = { ...(props.options?.fill || {}), colors: resolvedColors.value }
+  opt.fill = {
+    ...(props.options?.fill || {}),
+    type: 'solid',
+    colors: resolvedColors.value,
+    opacity: 1
+  }
+  opt.stroke = { ...(props.options?.stroke || {}), colors: resolvedColors.value, width: 0 }
+  opt.plotOptions = { ...(props.options?.plotOptions || {}), bar: { ...(props.options?.plotOptions?.bar || {}), colors: { ranges: [], backgroundBarColors: [], backgroundBarOpacity: 1 } } }
   return opt
 })
 
