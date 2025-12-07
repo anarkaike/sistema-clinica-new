@@ -8,7 +8,7 @@ class PlanRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['name' => '', 'description' => '', 'price' => 'numeric', 'billing_cycle' => '', 'is_active' => 'boolean', 'created_by' => 'integer', 'updated_by' => 'integer'];
+        return ['name' => 'required|string|max:100', 'description' => 'string', 'price' => 'numeric', 'billing_cycle' => 'string|max:255', 'is_active' => 'required|boolean', 'created_by' => 'integer', 'updated_by' => 'integer'];
     }
 
     public function storeRules(): array

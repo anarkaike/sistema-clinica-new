@@ -8,7 +8,7 @@ class RoleRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['role_name' => '', 'slug' => '', 'description' => ''];
+        return ['role_name' => 'required|string|max:255', 'slug' => 'required|string|max:255', 'description' => 'string'];
     }
 
     public function storeRules(): array

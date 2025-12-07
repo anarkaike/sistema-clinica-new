@@ -8,7 +8,7 @@ class ModuleRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['module_name' => '', 'module_key' => '', 'description' => '', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
+        return ['module_name' => 'required|string|max:100', 'module_key' => 'required|string|max:50', 'description' => 'string', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
     }
 
     public function storeRules(): array

@@ -8,7 +8,7 @@ class FailedJobRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['uuid' => '', 'connection' => '', 'queue' => '', 'payload' => '', 'exception' => '', 'failed_at' => 'date'];
+        return ['uuid' => 'required|string|max:255', 'connection' => 'required|string', 'queue' => 'required|string', 'payload' => 'required|string', 'exception' => 'required|string', 'failed_at' => 'required|date'];
     }
 
     public function storeRules(): array

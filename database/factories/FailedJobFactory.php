@@ -17,7 +17,7 @@ class FailedJobFactory extends Factory
             'queue' => fake()->word(),
             'payload' => fake()->word(),
             'exception' => fake()->word(),
-            'failed_at' => fake()->word(),
+            'failed_at' => now(),
         ];
     }
 }

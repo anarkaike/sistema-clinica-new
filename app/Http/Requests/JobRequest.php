@@ -8,7 +8,7 @@ class JobRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['queue' => '', 'payload' => '', 'attempts' => 'integer', 'reserved_at' => 'integer', 'available_at' => 'integer'];
+        return ['queue' => 'required|string|max:255', 'payload' => 'required|string', 'attempts' => 'required|integer', 'reserved_at' => 'integer', 'available_at' => 'required|integer'];
     }
 
     public function storeRules(): array

@@ -8,7 +8,7 @@ class CacheRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['value' => '', 'expiration' => 'integer'];
+        return ['value' => 'required|string', 'expiration' => 'required|integer'];
     }
 
     public function storeRules(): array

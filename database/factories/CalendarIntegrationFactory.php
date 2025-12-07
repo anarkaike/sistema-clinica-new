@@ -19,7 +19,7 @@ class CalendarIntegrationFactory extends Factory
             'provider' => fake()->word(),
             'access_token' => fake()->word(),
             'refresh_token' => fake()->word(),
-            'token_expiry' => fake()->word(),
+            'token_expiry' => now(),
             'calendar_id' => fake()->word(),
             'last_sync_status' => fake()->word(),
             'last_sync_error' => fake()->word(),

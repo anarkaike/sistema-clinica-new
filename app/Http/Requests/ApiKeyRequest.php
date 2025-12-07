@@ -8,7 +8,7 @@ class ApiKeyRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['business_id' => 'integer', 'name' => '', 'secret_hash' => '', 'last_four' => '', 'scopes' => '', 'last_used_at' => 'date', 'expires_at' => 'date', 'revoked_at' => 'date', 'created_by' => 'integer', 'updated_by' => 'integer'];
+        return ['business_id' => 'required|integer|exists:businesses,business_id', 'name' => 'required|string|max:120', 'secret_hash' => 'required|string', 'last_four' => 'required', 'scopes' => '', 'last_used_at' => 'date', 'expires_at' => 'date', 'revoked_at' => 'date', 'created_by' => 'integer', 'updated_by' => 'integer'];
     }
 
     public function storeRules(): array
