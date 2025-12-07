@@ -1,6 +1,6 @@
 <template>
-  <a-popover v-model:open="open" placement="bottomRight" trigger="click">
-    <template #content>
+  <GlobalButton :label="label" icon="Calendar" color="neutral" appearance="soft" popover caret>
+    <template #popover>
       <div class="w-[420px]" ref="pickerWrap">
         <div>
           <a-range-picker
@@ -20,14 +20,7 @@
         </div>
       </div>
     </template>
-    <a-button class="py-2 rounded-xl font-semibold" size="middle">
-      <template #icon>
-        <span class="anticon"><Icon name="Calendar" class="w-4 h-4 -mt-[7.5px] -ml-[7px]" /></span>
-      </template>
-      <span class="-mt-[5px] mb-[5px] -mr-[7px] font-semibold">{{ label }}</span>
-      <span class="anticon"><Icon name="ChevronDown" :class="['w-[15px] h-[15px] ml-2 -mt-[7px]  translate-y-[1px] transition-transform duration-200 ease-out', open ? 'rotate-180' : 'rotate-0']" /></span>
-    </a-button>
-  </a-popover>
+  </GlobalButton>
 </template>
 
 <script setup>
@@ -35,8 +28,8 @@ import dayjs from 'dayjs'
 import localizedFormat from 'dayjs/plugin/localizedFormat'
 import updateLocale from 'dayjs/plugin/updateLocale'
 import { computed, ref } from 'vue'
-const open = ref(false)
 import Icon from '../Icon.vue'
+import GlobalButton from './GlobalButton.vue'
 dayjs.extend(localizedFormat)
 dayjs.extend(updateLocale)
 import 'dayjs/locale/pt-br'
@@ -74,7 +67,7 @@ function getPickerContainer(){ return pickerWrap.value }
 
 function applyPreset(p){
   emit('update:modelValue', { start: p.range[0].toDate(), end: p.range[1].toDate(), key: p.key })
-  open.value = false
+  window.dispatchEvent(new CustomEvent('global-popover-open', { detail: 'force-close' }))
 }
 
 function isPresetActive(p){
@@ -95,6 +88,7 @@ function onRangeChange(dates){
   const [s,e] = dates || []
   if (!s || !e) return
   emit('update:modelValue', { start: s.toDate(), end: e.toDate(), key: 'custom' })
+  window.dispatchEvent(new CustomEvent('global-popover-open', { detail: 'force-close' }))
 }
 
 function sameDay(a,b){ return a && b && dayjs(a).isSame(b, 'day') }
