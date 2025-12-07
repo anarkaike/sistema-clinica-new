@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import IndexPage from '../Index.vue'
-import PageHeader from '../../../components/layout/PageHeader.vue'
-import CreateUpdateButton from '../../../components/ui/buttons/CreateUpdateButton.vue'
+import PageHeader from '@components/layout/PageHeader.vue'
+import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 
 describe('Users Index Page', () => {
   it('renderiza PageHeader com botão global Novo Usuário', () => {
@@ -32,4 +32,3 @@ describe('Users Index Page', () => {
     expect(btn.props('label')).toBe('Novo Usuário')
   })
 })
-

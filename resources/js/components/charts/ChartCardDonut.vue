@@ -1,6 +1,6 @@
 <template>
   <Card :title="title">
-    <template #title>
+    <template #subtitle>
       <div class="flex flex-col">
         <span class="text-sm font-semibold">{{ title }}</span>
         <span v-if="subtitle" class="text-xs text-neutral-500 font-normal">{{ subtitle }}</span>

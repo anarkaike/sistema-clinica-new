@@ -58,9 +58,18 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            'options' => extension_loaded('pdo_mysql') ? (function () {
+                $options = [];
+                $value = env('MYSQL_ATTR_SSL_CA');
+                if ($value) {
+                    if (\defined('Pdo\\Mysql::ATTR_SSL_CA')) {
+                        $options[\constant('Pdo\\Mysql::ATTR_SSL_CA')] = $value;
+                    } elseif (\defined('PDO::MYSQL_ATTR_SSL_CA')) {
+                        $options[\constant('PDO::MYSQL_ATTR_SSL_CA')] = $value;
+                    }
+                }
+                return $options;
+            })() : [],
         ],
 
         'mariadb' => [
@@ -78,9 +87,18 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            'options' => extension_loaded('pdo_mysql') ? (function () {
+                $options = [];
+                $value = env('MYSQL_ATTR_SSL_CA');
+                if ($value) {
+                    if (\defined('Pdo\\Mysql::ATTR_SSL_CA')) {
+                        $options[\constant('Pdo\\Mysql::ATTR_SSL_CA')] = $value;
+                    } elseif (\defined('PDO::MYSQL_ATTR_SSL_CA')) {
+                        $options[\constant('PDO::MYSQL_ATTR_SSL_CA')] = $value;
+                    }
+                }
+                return $options;
+            })() : [],
         ],
 
         'pgsql' => [

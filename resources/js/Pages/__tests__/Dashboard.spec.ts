@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import Dashboard from '../Dashboard.vue'
-import GlobalButton from '../../components/ui/buttons/GlobalButton.vue'
+import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import { createPinia } from 'pinia'
 vi.mock('../stores/auth', () => ({
   useAuthStore: () => ({ setSession: vi.fn() })

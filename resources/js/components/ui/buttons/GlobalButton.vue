@@ -27,7 +27,7 @@
         :aria-expanded="open"
       >
         <template #icon>
-          <span v-if="icon && iconPosition==='left'" class="anticon"><Icon :name="icon" :class="onlyicon ? 'w-4 h-4 -mt-[5.5px]' : 'w-4 h-4 -mt-[7.5px] -ml-[7px]'" /></span>
+          <span v-if="icon && iconPosition==='left'" class="anticon"><Icon :name="icon" :class="[onlyicon ? 'w-4 h-4 -mt-[5.5px]' : 'w-4 h-4 -mt-[7.5px] -ml-[7px]', rotated ? 'transition-transform duration-200 rotate-180' : 'transition-transform duration-200 rotate-0']" /></span>
         </template>
         <span v-if="!onlyicon" class="-mt-[8px] mb-[5px] -mr-[7px] font-semibold">{{ label }}</span>
         <Icon v-if="icon && iconPosition==='right'" :name="icon" :class="iconClass" />
@@ -45,7 +45,7 @@
       @mouseleave="onMouse(false)"
     >
       <template #icon>
-        <span v-if="icon && iconPosition==='left'" class="anticon"><Icon :name="icon" :class="onlyicon ? 'w-4 h-4 -mt-[5.5px]' : 'w-4 h-4 -mt-[7.5px] -ml-[7px]'" /></span>
+        <span v-if="icon && iconPosition==='left'" class="anticon"><Icon :name="icon" :class="[onlyicon ? 'w-4 h-4 -mt-[5.5px]' : 'w-4 h-4 -mt-[7.5px] -ml-[7px]', rotated ? 'transition-transform duration-200 rotate-180' : 'transition-transform duration-200 rotate-0']" /></span>
       </template>
       <span v-if="!onlyicon" class="-mt-[5.5px] mb-[5px] -mr-[7px] font-semibold">{{ label }}</span>
       <Icon v-if="icon && iconPosition==='right'" :name="icon" :class="iconClass" />
@@ -73,6 +73,7 @@ const props = defineProps({
   confirmText: { type: String, default: 'Tem certeza desta ação?' },
   buttonStyle: { type: [Object, String], default: null },
   onlyicon: { type: Boolean, default: false },
+  rotated: { type: Boolean, default: false },
 })
 const emit = defineEmits(['click','confirm'])
 
@@ -117,7 +118,11 @@ const colorMap = {
 }
 const appearanceClass = computed(() => colorMap[props.color]?.[props.appearance] || colorMap.neutral.soft)
 const disabledClass = computed(() => (props.disabled || props.loading) ? 'opacity-60 pointer-events-none' : '')
-const iconClass = computed(() => ({ sm:'w-4 h-4', md:'w-4 h-4', lg:'w-5 h-5' }[props.size]))
+const iconClass = computed(() => {
+  const base = { sm:'w-4 h-4', md:'w-4 h-4', lg:'w-5 h-5' }[props.size]
+  const rotate = props.rotated ? 'transition-transform duration-200 rotate-180' : 'transition-transform duration-200 rotate-0'
+  return [base, rotate].join(' ')
+})
 
 const computedButtonStyle = computed(() => {
   if (props.buttonStyle) return props.buttonStyle

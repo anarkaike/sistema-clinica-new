@@ -10,6 +10,8 @@
             :allowClear="false"
             popupClassName="period-picker-centered"
             :getPopupContainer="getPickerContainer"
+            format="DD/MM/YYYY"
+            valueFormat="YYYY-MM-DD"
           />
         </div>
         <div class="space-y-1">

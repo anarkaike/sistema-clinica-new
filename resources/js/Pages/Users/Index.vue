@@ -88,15 +88,15 @@
 </template>
 
 <script setup>
-import AppShell from '../../components/layout/AppShell.vue'
-import PageHeader from '../../components/layout/PageHeader.vue'
-import PrimaryButton from '../../components/ui/buttons/PrimaryButton.vue'
-import GlobalButton from '../../components/ui/buttons/GlobalButton.vue'
-import ReportButton from '../../components/ui/buttons/ReportButton.vue'
-import Card from '../../components/ui/Card.vue'
-import ListCardItem from '../../components/ui/ListCardItem.vue'
-import Badge from '../../components/ui/Badge.vue'
-import Pagination from '../../components/ui/Pagination.vue'
+import AppShell from '@components/layout/AppShell.vue'
+import PageHeader from '@components/layout/PageHeader.vue'
+import PrimaryButton from '@components/ui/buttons/PrimaryButton.vue'
+import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import ReportButton from '@components/ui/buttons/ReportButton.vue'
+import Card from '@components/ui/Card.vue'
+import ListCardItem from '@components/ui/ListCardItem.vue'
+import Badge from '@components/ui/Badge.vue'
+import Pagination from '@components/ui/Pagination.vue'
 import { ref } from 'vue'
 import { Search, Mail, Phone, Send, Eye, Edit, Trash2, Filter, Plus, ChevronUp } from 'lucide-vue-next'
 

@@ -41,12 +41,12 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import AppShell from '../../components/layout/AppShell.vue'
-import Card from '../../components/ui/Card.vue'
-import Tabs from '../../components/ui/Tabs.vue'
-import ExpandableList from '../../components/lists/ExpandableList.vue'
-import PatientRow from '../../components/patients/PatientRow.vue'
-import PatientDetails from '../../components/patients/PatientDetails.vue'
+import AppShell from '@components/layout/AppShell.vue'
+import Card from '@components/ui/Card.vue'
+import Tabs from '@components/ui/Tabs.vue'
+import ExpandableList from '@components/lists/ExpandableList.vue'
+import PatientRow from '@components/patients/PatientRow.vue'
+import PatientDetails from '@components/patients/PatientDetails.vue'
 import { usePage } from '@inertiajs/vue3'
 
 const tabs = [ { label: 'Lista de Pacientes', value: 'lista' }, { label: 'Procedimentos Recentes', value: 'proced' } ]
