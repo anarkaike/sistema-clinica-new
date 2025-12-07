@@ -13,12 +13,12 @@
       <div class="h-3 w-32 bg-neutral-200 rounded"></div>
     </div> 
     <template v-else>
-      <div class="text-2xl font-semibold">{{ formattedValue }}</div>
+      <div class="text-2xl font-semibold -mt-1">{{ formattedValue }}</div>
       <div v-if="deltaDisplay" class="text-xs flex items-center gap-1" :class="deltaClass" :title="deltaTooltip">
         <Icon v-if="showTrendIcon && trendIconName" :name="trendIconName" class="w-3.5 h-3.5" />
         <span>{{ deltaDisplay }}</span>
       </div>
-      <div v-if="footerBadgeText" class="mt-2">
+      <div v-if="footerBadgeText" class="-ml-1">
         <span :class="badgeClass">{{ footerBadgeText }}</span>
       </div>
     </template>
