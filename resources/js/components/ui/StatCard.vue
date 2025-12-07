@@ -173,5 +173,5 @@ const badgeTint = computed(() => {
   return map[props.footerBadgeColor] || map.neutral
 })
 
-const badgeClass = computed(() => `inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${badgeTint.value.bg} ${badgeTint.value.fg}`)
+const badgeClass = computed(() => `inline-flex items-center px-2 py-[2px] rounded-full text-xs font-medium ${badgeTint.value.bg} ${badgeTint.value.fg}`)
 </script>
