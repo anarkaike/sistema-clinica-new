@@ -3,9 +3,10 @@
     <div class="space-y-4">
       <PageHeader title="Dashboard" subtitle="Visão geral da sua clínica de estética">
         <template #actions>
-          <a-switch v-model:checked="fullView" size="small" />
-          <span class="text-xs text-neutral-600">Visão Completa</span>
+          <SelectorButton :types="viewTypes" :value="viewType" label="Tipo de Visão" @select="viewType = $event || 'compact'" />
           <PeriodPickerButton v-model="period" />
+          <GlobalButton label="Atualizar" icon="RefreshCw" color="neutral" appearance="soft" />
+          <GlobalButton label="Gerar Relatório" icon="FileText" color="violet" appearance="solid" />
         </template>
       </PageHeader>
 
@@ -95,14 +96,20 @@ import PageHeader from '../components/layout/PageHeader.vue'
 import StatCard from '../components/ui/StatCard.vue'
 import Card from '../components/ui/Card.vue'
 import PeriodPickerButton from '../components/ui/PeriodPickerButton.vue'
+import GlobalButton from '../components/ui/GlobalButton.vue'
 import ChartCardLine from '../components/charts/ChartCardLine.vue'
 import ChartCardDonut from '../components/charts/ChartCardDonut.vue'
 import ChartCardBar from '../components/charts/ChartCardBar.vue'
 import EmptyState from '../components/ui/EmptyState.vue'
+import SelectorButton from '../components/ui/buttons/SelectorButton.vue'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
 
-const fullView = ref(true)
+const viewTypes = [
+  { label: 'Visão Completa', value: 'full' },
+  { label: 'Visão Compacta', value: 'compact' }
+]
+const viewType = ref('compact')
 
 const period = ref({ start: dayjs().subtract(29,'day').startOf('day').toDate(), end: dayjs().endOf('day').toDate(), key: 'ult_30' })
 

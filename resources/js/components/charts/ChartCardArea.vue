@@ -1,0 +1,96 @@
+<template>
+  <Card :title="title">
+    <template #title>
+      <div class="flex flex-col">
+        <span class="text-sm font-semibold">{{ title }}</span>
+        <span v-if="subtitle" class="text-xs text-neutral-500 font-normal">{{ subtitle }}</span>
+      </div>
+    </template>
+    <div :class="containerClass">
+      <LegendPills v-if="showLegend && legendPositionComputed==='top'" :items="legendItemsComputed" size="sm" position="top" :align="legendAlign" />
+      <div :class="chartWrapClass">
+        <LegendPills v-if="showLegend && legendPositionComputed==='left'" :items="legendItemsComputed" size="sm" position="left" />
+        <apexchart class="flex-1" type="area" :height="height" :options="computedOptions" :series="series" />
+        <LegendPills v-if="showLegend && legendPositionComputed==='right'" :items="legendItemsComputed" size="sm" position="right" />
+      </div>
+      <LegendPills v-if="showLegend && legendPositionComputed==='bottom'" :items="legendItemsComputed" size="sm" position="bottom" :align="legendAlign" />
+    </div>
+  </Card>
+</template>
+
+<script setup>
+import Card from '../ui/Card.vue'
+import LegendPills from './LegendPills.vue'
+import { computed } from 'vue'
+
+const props = defineProps({
+  title: { type: String, required: true },
+  series: { type: Array, required: true },
+  options: { type: Object, default: () => ({}) },
+  height: { type: [Number, String], default: 220 },
+  subtitle: { type: String, default: '' },
+  showLegend: { type: Boolean, default: true },
+  legendPosition: { type: String, default: 'bottom' },
+  legendAlign: { type: String, default: 'start' },
+  legendItems: { type: Array, default: null }
+})
+
+const base = {
+  chart: { toolbar: { show: false } },
+  stroke: { curve: 'smooth' },
+  dataLabels: { enabled: false },
+  fill: { type: 'gradient', gradient: { shadeIntensity: 0.4, opacityFrom: 0.35, opacityTo: 0.1, stops: [0, 90, 100] } }
+}
+
+const toHex = (c) => {
+  if (!c) return c
+  if (c.startsWith('#')) return c
+  const key = c.replace(/^bg-/, '').replace(/^text-/, '')
+  const map = {
+    'green-500': '#22c55e',
+    'amber-500': '#f59e0b',
+    'violet-500': '#7c3aed',
+    'sky-500': '#0ea5e9',
+    'rose-500': '#e11d48',
+    'blue-500': '#3b82f6',
+    'gray-500': '#6b7280',
+    'slate-500': '#64748b',
+    'neutral-500': '#737373',
+    'gray-400': '#9ca3af',
+    'slate-400': '#94a3b8',
+    'neutral-400': '#a3a3a3'
+  }
+  return map[key] || c
+}
+
+const paletteHex = ['#22c55e','#f59e0b','#7c3aed','#0ea5e9','#e11d48','#3b82f6']
+
+const resolvedColors = computed(() => {
+  const optColors = props.options?.colors
+  if (Array.isArray(optColors) && optColors.length) return optColors.map(toHex)
+  const seriesColors = (props.series || []).map(s => toHex(s.color)).filter(Boolean)
+  if (seriesColors.length) return seriesColors
+  return paletteHex.slice(0, (props.series || []).length || paletteHex.length)
+})
+
+const computedOptions = computed(() => {
+  const opt = { ...base, ...props.options }
+  opt.legend = { ...(props.options?.legend || {}), show: false }
+  opt.chart = { ...(props.options?.chart || {}), toolbar: { show: false } }
+  opt.colors = resolvedColors.value
+  return opt
+})
+
+const legendPositionComputed = computed(() => ['top','bottom','left','right'].includes(props.legendPosition) ? props.legendPosition : 'bottom')
+const chartWrapClass = computed(() => {
+  if (legendPositionComputed.value==='left' || legendPositionComputed.value==='right') return 'flex items-start gap-3'
+  return ''
+})
+const containerClass = computed(() => legendPositionComputed.value==='top' || legendPositionComputed.value==='bottom' ? 'space-y-3' : 'space-y-0')
+
+const legendItemsComputed = computed(() => {
+  if (props.legendItems) return props.legendItems
+  const colors = resolvedColors.value
+  return (props.series || []).map((s, i) => ({ label: s.name || `Série ${i+1}`, color: colors[i] }))
+})
+</script>

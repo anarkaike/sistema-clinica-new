@@ -1,0 +1,35 @@
+import { describe, it, expect } from 'vitest'
+import { mount } from '@vue/test-utils'
+import Financeiro from '../Financeiro.vue'
+
+const stubs = {
+  AppShell: { template: '<div><slot /></div>' },
+  apexchart: true,
+  PeriodPickerButton: { template: '<div />' },
+  GlobalButton: { template: '<button>{{$props.label}}</button>' },
+  Badge: { template: '<span><slot /></span>' },
+  Icon: { template: '<i />' },
+  'a-switch': true
+}
+
+describe('Financeiro', () => {
+  it('renderiza seções principais e métricas', () => {
+    const wrapper = mount(Financeiro, { global: { stubs } })
+    const text = wrapper.text()
+    expect(text).toContain('Métricas Financeiras')
+    expect(text).toContain('Receita Recorrente vs Nova')
+    expect(text).toContain('Métodos de Pagamento')
+    expect(text).toContain('Receita por Procedimento')
+    expect(text).toContain('Transações Recentes')
+    expect(text).toContain('Faturamento Total')
+    expect(text).toContain('Receita Recorrente')
+    expect(text).toContain('Ticket Médio')
+    expect(text).toContain('Crescimento')
+    expect(text).toContain('Receita Nova')
+    expect(text).toContain('Conversão')
+    expect(text).toContain('Valor Pendente')
+    expect(text).toContain('Margem de Lucro')
+    expect(text).toContain('credit_card')
+    expect(text).toContain('pix')
+  })
+})
