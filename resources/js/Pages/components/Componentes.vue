@@ -1,0 +1,29 @@
+<template>
+  <AppShell>
+    <div class="space-y-6">
+      <PageHeader title="Componentes Globais" subtitle="Catálogo visual de elementos reutilizáveis" />
+      <a-tabs tabPosition="left" v-model:activeKey="activeTab">
+        <a-tab-pane key="buttons" tab="Botões">
+          <ButtonsTab />
+        </a-tab-pane>
+        <a-tab-pane key="dashboard" tab="Dashboard">
+          <DashboardTab />
+        </a-tab-pane>
+        <a-tab-pane key="icons" tab="Ícones">
+          <IconsTab />
+        </a-tab-pane>
+      </a-tabs>
+    </div>
+  </AppShell>
+</template>
+
+<script setup>
+import AppShell from '../../components/layout/AppShell.vue'
+import PageHeader from '../../components/layout/PageHeader.vue'
+import ButtonsTab from './ButtonsTab.vue'
+import DashboardTab from './DashboardTab.vue'
+import IconsTab from './IconsTab.vue'
+import { ref } from 'vue'
+const activeTab = ref('buttons')
+</script>
+
