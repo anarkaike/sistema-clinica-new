@@ -20,7 +20,7 @@
       <button
         @click="toggle"
         :class="[
-          'w-full flex items-center gap-2 px-3 py-2 rounded',
+          'w-full flex items-center gap-2 px-2.5 py-2 rounded',
           hasActiveChild ? 'bg-slate-50 text-slate-800' : 'hover:bg-slate-100 text-slate-700'
         ]"
       >
@@ -30,7 +30,7 @@
       </button>
       <div
         v-show="open && !collapsed && !animating"
-        class="ml-3 mt-1 space-y-1"
+        class="ml-2 mt-1 space-y-1"
       >
         <a
           v-for="child in item.children"
@@ -53,7 +53,7 @@
 
       <div
         v-show="open && (collapsed || isExpanding)"
-        class="mt-1 flex flex-col items-start gap-1 pl-3"
+        class="mt-1 flex flex-col items-start gap-1 pl-2"
       >
         <a
           v-for="child in item.children"
