@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton :label="currentLabel" :icon="currentIcon" color="neutral" appearance="soft" @click="toggle" />
+  <GlobalButton :label="currentLabel" :icon="currentIcon" color="slate" appearance="outline" @click="toggle" />
 </template>
 
 <script setup>
@@ -8,7 +8,6 @@ import { computed } from 'vue'
 const props = defineProps({ state: { type: String, default: 'closed' } })
 const emit = defineEmits(['update:state'])
 const currentLabel = computed(() => props.state === 'open' ? 'Fechar' : 'Abrir')
-const currentIcon = computed(() => props.state === 'open' ? 'DoorClosed' : 'DoorOpen')
+const currentIcon = computed(() => props.state === 'open' ? 'EyeOff' : 'Eye')
 function toggle(){ emit('update:state', props.state === 'open' ? 'closed' : 'open') }
 </script>
-

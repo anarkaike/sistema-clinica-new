@@ -3,10 +3,9 @@
     <div class="space-y-4">
       <PageHeader title="Métricas Financeiras" subtitle="Acompanhe o desempenho financeiro da sua clínica">
         <template #actions>
-          <a-switch v-model:checked="thisMonth" size="small" />
-          <span class="text-sm text-neutral-600">Este Mês</span>
           <PeriodPickerButton v-model="period" />
           <GlobalButton label="Atualizar" icon="RefreshCw" color="neutral" appearance="soft" />
+          <GlobalButton label="Gerar Relatório" icon="FileText" color="violet" appearance="solid" />
         </template>
       </PageHeader>
 
@@ -118,7 +117,6 @@ import Icon from '../components/ui/Icon.vue'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
 
-const thisMonth = ref(true)
 const period = ref({ start: dayjs().startOf('month').toDate(), end: dayjs().endOf('month').toDate(), key: 'mes' })
 
 const areaOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: ['jul','ago','set','out','nov','dez'] }, colors: ['#22c55e','#3b82f6'] }

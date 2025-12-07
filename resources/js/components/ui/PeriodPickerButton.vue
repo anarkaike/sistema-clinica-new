@@ -24,7 +24,8 @@
       <template #icon>
         <span class="anticon"><Icon name="Calendar" class="w-4 h-4 -mt-[7.5px] -ml-[7px]" /></span>
       </template>
-      <span class="-mt-[5px] mb-[5px] -mr-[7px]">{{ label }}</span>
+      <span class="-mt-[5px] mb-[5px] -mr-[7px] font-semibold">{{ label }}</span>
+      <span class="anticon"><Icon name="ChevronDown" :class="['w-[15px] h-[15px] ml-2 -mt-[7px]  translate-y-[1px] transition-transform duration-200 ease-out', open ? 'rotate-180' : 'rotate-0']" /></span>
     </a-button>
   </a-popover>
 </template>

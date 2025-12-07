@@ -11,6 +11,7 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { pinia } from './stores';
 import { useAuthStore } from './stores/auth';
 import VueApexCharts from 'vue3-apexcharts'
+import '../css/apex-overrides.css'
 
 dayjs.locale('pt-br')
 
@@ -22,6 +23,14 @@ createInertiaApp({
         app.use(Antd)
         app.use(pinia);
         app.component('apexchart', VueApexCharts)
+        if (typeof window !== 'undefined') {
+            window.Apex = {
+                theme: { monochrome: { enabled: false } },
+                chart: { foreColor: '#0f172a' },
+                fill: { type: 'solid', opacity: 0.18 },
+                stroke: { width: 2 }
+            }
+        }
         useAuthStore(pinia).loadFromStorage();
         app.mount(el);
     },
