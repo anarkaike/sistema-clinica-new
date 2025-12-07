@@ -39,6 +39,6 @@ function onApply(){ emit('update:start', pendingStart.value || ''); emit('update
 const buttonLabel = computed(() => {
   if (startBind.value && endBind.value) return `${startBind.value.format('HH:mm')} - ${endBind.value.format('HH:mm')}`
   if (startBind.value) return `${startBind.value.format('HH:mm')} - --:--`
-  return 'Selecionar intervalo'
+  return 'Intervalo de Horário'
 })
 </script>

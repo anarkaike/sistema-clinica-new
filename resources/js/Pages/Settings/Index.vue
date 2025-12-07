@@ -123,13 +123,13 @@
 
 <script setup>
 import { ref } from 'vue'
-import AppShell from '../../components/layout/AppShell.vue'
-import Card from '../../components/ui/Card.vue'
-import Tabs from '../../components/ui/Tabs.vue'
-import ColorField from '../../components/ui/ColorField.vue'
-import UploadBox from '../../components/ui/UploadBox.vue'
-import ToggleSwitch from '../../components/ui/ToggleSwitch.vue'
-import TimeField from '../../components/ui/TimeField.vue'
+import AppShell from '@components/layout/AppShell.vue'
+import Card from '@components/ui/Card.vue'
+import Tabs from '@components/ui/Tabs.vue'
+import ColorField from '@components/ui/ColorField.vue'
+import UploadBox from '@components/ui/UploadBox.vue'
+import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
+import TimeField from '@components/ui/TimeField.vue'
 
 const tabs = [
   { label: 'Geral', value: 'geral' },

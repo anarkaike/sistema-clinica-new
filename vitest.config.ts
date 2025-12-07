@@ -1,0 +1,16 @@
+import { defineConfig } from 'vitest/config'
+import path from 'path'
+import vue from '@vitejs/plugin-vue'
+
+export default defineConfig({
+  test: {
+    environment: 'jsdom',
+    globals: true,
+  },
+  plugins: [vue()],
+  resolve: {
+    alias: {
+      '@components': path.resolve(__dirname, 'resources/js/components'),
+    },
+  },
+})

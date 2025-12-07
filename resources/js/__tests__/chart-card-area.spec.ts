@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import ChartCardArea from '../components/charts/ChartCardArea.vue'
+import ChartCardArea from '@components/charts/ChartCardArea.vue'
 
 describe('ChartCardArea', () => {
   it('renderiza título e legendas', () => {
@@ -22,4 +22,3 @@ describe('ChartCardArea', () => {
     expect(pills.length).toBe(2)
   })
 })
-

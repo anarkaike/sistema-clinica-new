@@ -91,17 +91,17 @@
 </template>
 
 <script setup>
-import AppShell from '../components/layout/AppShell.vue'
-import PageHeader from '../components/layout/PageHeader.vue'
-import StatCard from '../components/ui/StatCard.vue'
-import Card from '../components/ui/Card.vue'
-import PeriodPickerButton from '../components/ui/buttons/PeriodPickerButton.vue'
-import GlobalButton from '../components/ui/buttons/GlobalButton.vue'
-import ChartCardLine from '../components/charts/ChartCardLine.vue'
-import ChartCardDonut from '../components/charts/ChartCardDonut.vue'
-import ChartCardBar from '../components/charts/ChartCardBar.vue'
-import EmptyState from '../components/ui/EmptyState.vue'
-import SelectorButton from '../components/ui/buttons/SelectorButton.vue'
+import AppShell from '@components/layout/AppShell.vue'
+import PageHeader from '@components/layout/PageHeader.vue'
+import StatCard from '@components/ui/StatCard.vue'
+import Card from '@components/ui/Card.vue'
+import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
+import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import ChartCardLine from '@components/charts/ChartCardLine.vue'
+import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
+import ChartCardBar from '@components/charts/ChartCardBar.vue'
+import EmptyState from '@components/ui/EmptyState.vue'
+import SelectorButton from '@components/ui/buttons/SelectorButton.vue'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
 

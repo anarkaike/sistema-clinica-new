@@ -48,10 +48,10 @@
 </template>
 
 <script setup>
-import AppShell from '../../components/layout/AppShell.vue'
-import Card from '../../components/ui/Card.vue'
-import Badge from '../../components/ui/Badge.vue'
-import ExpandableList from '../../components/lists/ExpandableList.vue'
+import AppShell from '@components/layout/AppShell.vue'
+import Card from '@components/ui/Card.vue'
+import Badge from '@components/ui/Badge.vue'
+import ExpandableList from '@components/lists/ExpandableList.vue'
 import { usePage } from '@inertiajs/vue3'
 
 const page = usePage()

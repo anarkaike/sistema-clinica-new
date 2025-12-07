@@ -31,14 +31,14 @@
 </template>
 
 <script setup>
-import AppShell from '../components/layout/AppShell.vue'
-import StatCard from '../components/ui/StatCard.vue'
-import ChartCardLine from '../components/charts/ChartCardLine.vue'
-import ChartCardDonut from '../components/charts/ChartCardDonut.vue'
-import ChartCardBar from '../components/charts/ChartCardBar.vue'
-import PageHeader from '../components/layout/PageHeader.vue'
-import PeriodPickerButton from '../components/ui/buttons/PeriodPickerButton.vue'
-import GlobalButton from '../components/ui/buttons/GlobalButton.vue'
+import AppShell from '@components/layout/AppShell.vue'
+import StatCard from '@components/ui/StatCard.vue'
+import ChartCardLine from '@components/charts/ChartCardLine.vue'
+import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
+import ChartCardBar from '@components/charts/ChartCardBar.vue'
+import PageHeader from '@components/layout/PageHeader.vue'
+import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
+import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import { usePage } from '@inertiajs/vue3'
 import { useAuthStore } from '../stores/auth'
 import { ref } from 'vue'

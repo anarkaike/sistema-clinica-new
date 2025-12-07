@@ -56,16 +56,16 @@
 </template>
 
 <script setup>
-import AppShell from '../../components/layout/AppShell.vue'
-import Card from '../../components/ui/Card.vue'
-import SearchBar from '../../components/ui/SearchBar.vue'
-import FilterDropdown from '../../components/ui/FilterDropdown.vue'
-import MiniMonth from '../../components/calendar/MiniMonth.vue'
-import OccupancyList from '../../components/calendar/OccupancyList.vue'
-import StatusLegend from '../../components/calendar/StatusLegend.vue'
-import ClinicCalendar from '../../components/calendar/ClinicCalendar.vue'
+import AppShell from '@components/layout/AppShell.vue'
+import Card from '@components/ui/Card.vue'
+import SearchBar from '@components/ui/SearchBar.vue'
+import FilterDropdown from '@components/ui/FilterDropdown.vue'
+import MiniMonth from '@components/calendar/MiniMonth.vue'
+import OccupancyList from '@components/calendar/OccupancyList.vue'
+import StatusLegend from '@components/calendar/StatusLegend.vue'
+import ClinicCalendar from '@components/calendar/ClinicCalendar.vue'
 import { ref, computed } from 'vue'
-import Icon from '../../components/ui/Icon.vue'
+import Icon from '@components/ui/Icon.vue'
 
 const selectedDate = ref(new Date())
 function onSelectDate(d){ selectedDate.value = d }

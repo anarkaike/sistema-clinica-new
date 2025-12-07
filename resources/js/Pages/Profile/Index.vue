@@ -19,6 +19,6 @@
 </template>
 
 <script setup>
-import AppShell from '../../components/layout/AppShell.vue'
-import Card from '../../components/ui/Card.vue'
+import AppShell from '@components/layout/AppShell.vue'
+import Card from '@components/ui/Card.vue'
 </script>

@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import Experiencia from '../Pages/Experiencia/Index.vue'
-import ChartCardLine from '../components/charts/ChartCardLine.vue'
-import ChartCardDonut from '../components/charts/ChartCardDonut.vue'
+import ChartCardLine from '@components/charts/ChartCardLine.vue'
+import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
 
 describe('Página Experiência', () => {
   test('renderiza títulos principais e seções', () => {

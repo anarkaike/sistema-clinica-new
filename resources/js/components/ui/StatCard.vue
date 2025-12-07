@@ -1,5 +1,5 @@
 <template>
-  <Card :actions="!!icon" :class="variantClasses" headerClass="pb-2">
+  <Card :actions="!!icon" :variant="variant" :variantStyle="variantStyle" headerClass="pb-2">
     <template #title>
       <span class="flex items-center gap-2">{{ title }}</span>
     </template>
@@ -99,40 +99,7 @@ const deltaTooltip = computed(() => {
   return improved.value ? 'Melhora em relação ao período anterior' : 'Piora em relação ao período anterior'
 })
 
-const variantClasses = computed(() => {
-  const solid = {
-    default: 'bg-white border-neutral-200',
-    green: 'bg-green-50 border-green-200',
-    sky: 'bg-sky-50 border-sky-200',
-    violet: 'bg-violet-50 border-violet-200',
-    amber: 'bg-amber-50 border-amber-200',
-    blue: 'bg-blue-50 border-blue-200',
-    cyan: 'bg-cyan-50 border-cyan-200',
-    rose: 'bg-rose-50 border-rose-200'
-  }
-  const gradient = {
-    default: solid.default,
-    green: 'bg-gradient-to-br from-green-50 to-green-100 border-green-200',
-    sky: 'bg-gradient-to-br from-sky-50 to-sky-100 border-sky-200',
-    violet: 'bg-gradient-to-br from-violet-50 to-violet-100 border-violet-200',
-    amber: 'bg-gradient-to-br from-amber-50 to-amber-100 border-amber-200',
-    blue: 'bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200',
-    cyan: 'bg-gradient-to-br from-cyan-50 to-cyan-100 border-cyan-200',
-    rose: 'bg-gradient-to-br from-rose-50 to-rose-100 border-rose-200'
-  }
-  const soft = {
-    default: solid.default,
-    green: 'bg-gradient-to-br from-white to-green-100 border-green-200',
-    sky: 'bg-gradient-to-br from-white to-sky-100 border-sky-200',
-    violet: 'bg-gradient-to-br from-white to-violet-100 border-violet-200',
-    amber: 'bg-gradient-to-br from-white to-amber-100 border-amber-200',
-    blue: 'bg-gradient-to-br from-white to-blue-100 border-blue-200',
-    cyan: 'bg-gradient-to-br from-white to-cyan-100 border-cyan-200',
-    rose: 'bg-gradient-to-br from-white to-rose-100 border-rose-200'
-  }
-  const map = props.variantStyle === 'solid' ? solid : (props.variantStyle === 'soft' ? soft : gradient)
-  return map[props.variant] || map.default
-})
+// Card agora trata as classes de cor via props variant/variantStyle
 
 const iconTint = computed(() => {
   const tint = {

@@ -69,16 +69,16 @@
   </template>
 
 <script setup>
-import AppShell from '../../components/layout/AppShell.vue'
-import PageHeader from '../../components/layout/PageHeader.vue'
-import GlobalButton from '../../components/ui/buttons/GlobalButton.vue'
-import StatCard from '../../components/ui/StatCard.vue'
-import ChartCardLine from '../../components/charts/ChartCardLine.vue'
-import ChartCardDonut from '../../components/charts/ChartCardDonut.vue'
-import Card from '../../components/ui/Card.vue'
-import Pagination from '../../components/ui/Pagination.vue'
-import Badge from '../../components/ui/Badge.vue'
-import Icon from '../../components/ui/Icon.vue'
+import AppShell from '@components/layout/AppShell.vue'
+import PageHeader from '@components/layout/PageHeader.vue'
+import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import StatCard from '@components/ui/StatCard.vue'
+import ChartCardLine from '@components/charts/ChartCardLine.vue'
+import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
+import Card from '@components/ui/Card.vue'
+import Pagination from '@components/ui/Pagination.vue'
+import Badge from '@components/ui/Badge.vue'
+import Icon from '@components/ui/Icon.vue'
 import { ref, computed } from 'vue'
 
 const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: ['jul','ago','set','out','nov','dez'] }, colors: ['#22c55e'] }

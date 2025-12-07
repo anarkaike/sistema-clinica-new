@@ -18,12 +18,21 @@
 </template>
 
 <script setup>
-import AppShell from '../../components/layout/AppShell.vue'
-import PageHeader from '../../components/layout/PageHeader.vue'
+import AppShell from '@components/layout/AppShell.vue'
+import PageHeader from '@components/layout/PageHeader.vue'
 import ButtonsTab from './ButtonsTab.vue'
 import DashboardTab from './DashboardTab.vue'
 import IconsTab from './IconsTab.vue'
-import { ref } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 const activeTab = ref('buttons')
+onMounted(() => {
+  const params = new URLSearchParams(window.location.search)
+  const t = params.get('tab')
+  if (t) activeTab.value = t
+})
+watch(activeTab, (key) => {
+  const url = new URL(window.location.href)
+  url.searchParams.set('tab', key)
+  window.history.replaceState({}, '', url.toString())
+})
 </script>
-
