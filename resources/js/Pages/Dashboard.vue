@@ -50,7 +50,13 @@ if (auth?.token) {
   store.setSession(auth)
 }
 
-const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: ['jun','jul','ago','set','out','nov'] } }
+const lineOptions = {
+  chart: { toolbar: { show: false } },
+  stroke: { curve: 'smooth' },
+  fill: { type: 'solid', opacity: 0.25 },
+  colors: ['#3b82f6'],
+  xaxis: { categories: ['jun','jul','ago','set','out','nov'] }
+}
 const lineSeries = [ { name: 'Receita', data: [0,0,0,1200,4500,4800] } ]
 const donutOptions = { chart: { toolbar: { show: false } }, labels: ['Botox','Preenchimento','Lipo','Limpeza'], legend: { position: 'bottom' } }
 const donutSeries = [44, 55, 13, 33]

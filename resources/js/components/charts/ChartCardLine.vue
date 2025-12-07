@@ -38,6 +38,7 @@ const props = defineProps({
 const base = {
   chart: { toolbar: { show: false } },
   stroke: { curve: 'smooth' },
+  fill: { type: 'solid', opacity: 0.35 },
 }
 
 const toHex = (c) => {
@@ -70,6 +71,7 @@ const computedOptions = computed(() => {
   opt.legend = { ...(props.options?.legend || {}), show: false }
   opt.chart = { ...(props.options?.chart || {}), toolbar: { show: false } }
   opt.colors = resolvedColors.value
+  opt.markers = { ...(props.options?.markers || {}), size: 0 }
   return opt
 })
 
