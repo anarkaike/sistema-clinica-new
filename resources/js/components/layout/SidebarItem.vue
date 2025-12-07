@@ -14,8 +14,9 @@
       <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
       <span v-if="isActive(item?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/40 via-blue-500/10 to-transparent pointer-events-none rounded-[20px]"></span>
     </a>
-    <div v-else data-group="menu-group" :class="['relative rounded-lg overflow-hidden', showGradients ? 'bg-white' : '']">
+    <div v-else data-group="menu-group" :class="['relative rounded-lg overflow-hidden', (showGradients || showCollapsedGradients) ? 'bg-white' : '']">
       <span v-if="showGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-neutral-400/35 via-neutral-200/8 to-transparent pointer-events-none rounded-[20px]"></span>
+      <span v-if="showCollapsedGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-neutral-400/30 via-neutral-200/6 to-transparent pointer-events-none rounded-[20px]"></span>
       <button
         @click="toggle"
         :class="[
@@ -113,6 +114,7 @@ function isActive(href) {
 const hasActiveChild = computed(() => Array.isArray(props.item?.children) && props.item.children.some(c => isActive(c?.href)))
 
 const showGradients = computed(() => (open.value || hasActiveChild.value) && !props.collapsed && !props.animating)
+const showCollapsedGradients = computed(() => (open.value || hasActiveChild.value) && props.collapsed)
 
 const activeClasses = 'bg-gradient-to-r from-blue-600 to-blue-500 text-white relative'
 const isCollapsing = computed(() => props.animating && props.collapsed)

@@ -1,7 +1,8 @@
 <template>
   <div class="min-h-svh bg-neutral-50 text-neutral-900">
-    <div class="flex w-full h-svh">
+  <div class="flex w-full h-svh">
       <Sidebar :items="menuItems" v-model:collapsed="collapsed" />
+      <div v-if="!collapsed" class="fixed inset-0 bg-black/40 md:hidden z-40" @click="collapsed = true"></div>
       <div class="flex-1 flex flex-col min-w-0">
         <HeaderBar
           :collapsed="collapsed"
