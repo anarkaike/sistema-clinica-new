@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class PlanRequest extends Request
 {
@@ -13,11 +14,11 @@ class PlanRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['name' => 'required|string|max:100|unique:plans,name'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['name' => [Rule::unique('plans', 'name')->ignore($this->route('id'))]];
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class NotificationSettingRequest extends Request
 {
@@ -13,11 +14,11 @@ class NotificationSettingRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['business_unit_id' => 'required|integer|exists:business_units,business_unit_id|unique:notification_settings,business_unit_id'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['business_unit_id' => [Rule::unique('notification_settings', 'business_unit_id')->ignore($this->route('id'))]];
     }
 }

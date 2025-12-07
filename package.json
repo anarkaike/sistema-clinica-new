@@ -19,6 +19,7 @@
         "vitest": "^4.0.13"
     },
     "dependencies": {
+        "@ant-design/icons-vue": "^7.0.1",
         "@fullcalendar/daygrid": "^6.1.19",
         "@fullcalendar/interaction": "^6.1.19",
         "@fullcalendar/list": "^6.1.19",
@@ -27,7 +28,9 @@
         "@headlessui/vue": "^1.7.23",
         "@inertiajs/vue3": "^2.2.18",
         "@vitejs/plugin-vue": "^6.0.2",
+        "ant-design-vue": "^4.2.6",
         "apexcharts": "^5.3.6",
+        "dayjs": "^1.11.19",
         "flowbite": "^4.0.1",
         "lucide-vue-next": "^0.554.0",
         "pinia": "^3.0.4",

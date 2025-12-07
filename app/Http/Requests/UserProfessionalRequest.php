@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class UserProfessionalRequest extends Request
 {
@@ -13,11 +14,11 @@ class UserProfessionalRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['user_id' => 'required|integer|exists:users,id|unique:user_professionals,user_id'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['user_id' => [Rule::unique('user_professionals', 'user_id')->ignore($this->route('id'))]];
     }
 }

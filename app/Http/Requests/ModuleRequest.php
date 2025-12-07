@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class ModuleRequest extends Request
 {
@@ -13,11 +14,11 @@ class ModuleRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['module_name' => 'required|string|max:100|unique:modules,module_name', 'module_key' => 'required|string|max:50|unique:modules,module_key'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['module_name' => [Rule::unique('modules', 'module_name')->ignore($this->route('id'))], 'module_key' => [Rule::unique('modules', 'module_key')->ignore($this->route('id'))]];
     }
 }

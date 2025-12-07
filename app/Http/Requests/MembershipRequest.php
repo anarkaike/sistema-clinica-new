@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class MembershipRequest extends Request
 {
@@ -13,11 +14,11 @@ class MembershipRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['user_id' => 'required|integer|exists:users,id|unique:memberships,user_id', 'business_id' => 'required|integer|exists:businesses,business_id|unique:memberships,business_id'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['user_id' => [Rule::unique('memberships', 'user_id')->ignore($this->route('id'))], 'business_id' => [Rule::unique('memberships', 'business_id')->ignore($this->route('id'))]];
     }
 }

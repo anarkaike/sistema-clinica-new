@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class FailedJobRequest extends Request
 {
@@ -13,11 +14,11 @@ class FailedJobRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['uuid' => 'required|string|max:255|unique:failed_jobs,uuid'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['uuid' => [Rule::unique('failed_jobs', 'uuid')->ignore($this->route('id'))]];
     }
 }

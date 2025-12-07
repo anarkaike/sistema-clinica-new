@@ -1,0 +1,100 @@
+<template>
+  <AppShell>
+    <div class="space-y-6">
+      <PageHeader title="Componentes Globais" subtitle="Catálogo visual de elementos reutilizáveis">
+        <template #actions>
+          <PeriodPickerButton v-model="period" />
+        </template>
+      </PageHeader>
+
+      <Card title="Botões Globais">
+        <div class="flex flex-wrap items-center gap-3">
+          <CreateUpdateButton label="Salvar" @click="onSave" />
+          <ViewButton @click="onView" />
+          <OpenCloseButton v-model:state="openState" />
+          <DeleteConfirmButton @confirm="onDelete" />
+          <PeriodPickerButton v-model="period2" />
+          <TimePickerButton v-model:value="time" />
+          <TimeRangePickerButton v-model:start="timeStart" v-model:end="timeEnd" @apply="applyTimeRange" />
+          <TypeSelectorButton :types="types" :value="selectedType" @select="val => selectedType = val" />
+        </div>
+      </Card>
+
+      <Card title="StatCards">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <StatCard title="Receita Mensal" :value="530" format="currency" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+          <StatCard title="Agendamentos" :value="125" format="number" icon="Calendar" variant="green" variantStyle="soft" />
+          <StatCard title="Ticket Médio" :value="265" format="currency" icon="TrendingUp" variant="violet" variantStyle="soft" />
+          <StatCard title="NPS Score" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pontos'" icon="HeartHandshake" variant="green" variantStyle="soft" />
+        </div>
+      </Card>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Card title="Gráfico de Linha">
+          <ChartCardLine title="Receita vs Agendamentos" subtitle="Evolução mensal da receita e número de procedimentos" :height="220" :options="lineOptions" :series="lineSeries" legendAlign="center" />
+        </Card>
+        <Card title="Gráfico de Donut (direita)">
+          <ChartCardDonut title="Procedimentos" subtitle="Distribuição por tipo" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
+        </Card>
+      </div>
+
+      <Card title="Gráfico de Barras">
+        <ChartCardBar title="Agendamentos da Semana" subtitle="Confirmados vs No-Show por dia" :height="240" :options="barOptions" :series="barSeries" legendAlign="center" />
+      </Card>
+
+      <Card title="Gráfico Misto (linha + barras)">
+        <ChartCardMixed title="Fluxo de caixa" subtitle="Entradas, saídas e saldo por mês" :height="240" :options="mixedOptions" :series="mixedSeries" legendAlign="center" />
+      </Card>
+    </div>
+  </AppShell>
+</template>
+
+<script setup>
+import AppShell from '../components/layout/AppShell.vue'
+import PageHeader from '../components/layout/PageHeader.vue'
+import Card from '../components/ui/Card.vue'
+import StatCard from '../components/ui/StatCard.vue'
+import PeriodPickerButton from '../components/ui/PeriodPickerButton.vue'
+import ChartCardLine from '../components/charts/ChartCardLine.vue'
+import ChartCardDonut from '../components/charts/ChartCardDonut.vue'
+import ChartCardBar from '../components/charts/ChartCardBar.vue'
+import ChartCardMixed from '../components/charts/ChartCardMixed.vue'
+import CreateUpdateButton from '../components/ui/buttons/CreateUpdateButton.vue'
+import ViewButton from '../components/ui/buttons/ViewButton.vue'
+import OpenCloseButton from '../components/ui/buttons/OpenCloseButton.vue'
+import DeleteConfirmButton from '../components/ui/buttons/DeleteConfirmButton.vue'
+import DatePickerButton from '../components/ui/buttons/DatePickerButton.vue'
+import TimePickerButton from '../components/ui/buttons/TimePickerButton.vue'
+import TimeRangePickerButton from '../components/ui/buttons/TimeRangePickerButton.vue'
+import TypeSelectorButton from '../components/ui/buttons/TypeSelectorButton.vue'
+import { ref } from 'vue'
+
+const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: ['jun','jul','ago','set','out','nov'] }, colors: ['#3b82f6', '#22c55e'] }
+const lineSeries = [ { name: 'Receita', data: [0,0,0,1200,4500,4800] }, { name: 'Agendamentos', data: [0,0,0,60,120,150] } ]
+
+const donutOptions = { labels: ['Botox','Preenchimento','Lipo','Limpeza'], colors: ['#22c55e','#f59e0b','#7c3aed','#3b82f6'] }
+const donutSeries = [44, 55, 13, 33]
+
+const barOptions = { xaxis: { categories: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'] }, colors: ['#22c55e','#f59e0b'] }
+const barSeries = [ { name: 'Confirmados', data: [0,4,2,5,3,1,5] }, { name: 'No-Show', data: [0,1,0,1,0,1,0] } ]
+
+const mixedOptions = { xaxis: { categories: ['jul','ago','set','out','nov','dez'] }, colors: ['#22c55e', '#7c3aed', '#f59e0b'] }
+const mixedSeries = [
+  { name: 'Entradas', type: 'column', data: [0,0,0,5000,0,600] },
+  { name: 'Saldo', type: 'line', data: [0,0,0,4800,4800,6000] },
+  { name: 'Saídas', type: 'column', data: [0,0,0,200,0,0] }
+]
+const period = ref({ start: null, end: null, key: 'custom' })
+const period2 = ref({ start: null, end: null, key: 'custom' })
+const time = ref('')
+const timeStart = ref('')
+const timeEnd = ref('')
+const selectedType = ref(null)
+const types = [ { label: 'Consulta', value: 'consulta' }, { label: 'Procedimento', value: 'procedimento' } ]
+const openState = ref('closed')
+
+function onSave(){}
+function onView(){}
+function onDelete(){}
+function applyTimeRange(){}
+</script>

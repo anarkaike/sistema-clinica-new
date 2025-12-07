@@ -15,7 +15,12 @@
         <main class="p-6 space-y-6 overflow-auto">
           <slot />
         </main>
-        <footer class="px-6 py-3 text-xs text-neutral-500">© 2025 Demo Clinic</footer>
+        <footer class="px-6 py-3 text-xs text-neutral-500 flex items-center justify-between">
+          <div>© 2025 Demo Clinic</div>
+          <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700" @click="openDocs" aria-label="API Docs">
+            <Icon name="Book" class="w-4 h-4" />
+          </button>
+        </footer>
       </div>
     </div>
   </div>
@@ -25,6 +30,7 @@
 import { ref, computed, watch } from 'vue'
 import Sidebar from './Sidebar.vue'
 import HeaderBar from './HeaderBar.vue'
+import Icon from '../ui/Icon.vue'
 import { usePage, router } from '@inertiajs/vue3'
 
 const page = usePage()
@@ -49,6 +55,10 @@ function onGoProfile() {
 
 function onGoSettings() {
   router.visit('/settings')
+}
+
+function openDocs() {
+  if (typeof window !== 'undefined') window.open('/api/v1/docs/ui', '_blank')
 }
 
 const menuItems = [
