@@ -1,5 +1,5 @@
 <template>
-  <header class="h-17.5 min-h-17.5 md:h-17.5 md:min-h-17.5 bg-white border-b border-neutral-200 flex items-center px-4 gap-3 sticky top-0 z-10">
+  <header class="h-14 min-h-14 md:h-14 md:min-h-14 bg-white border-b border-neutral-200 flex items-center px-4 gap-3 sticky top-0 z-10">
     <div class="text-sm text-neutral-600">Demo Clinic</div>
     <div class="flex-1 flex justify-center">
       <SearchBar class="w-full max-w-xl" />

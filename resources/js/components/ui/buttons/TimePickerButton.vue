@@ -1,10 +1,10 @@
 <template>
   <GlobalButton :label="buttonLabel" icon="Clock" color="neutral" appearance="soft" popover caret>
     <template #popover>
-      <div class="space-y-2 p-2">
-        <a-time-picker class="w-full" :value="valueDayjs" :allowClear="false" format="HH:mm" @change="onChange" />
-        <div class="flex justify-end">
-          <a-button size="middle" class="py-2 rounded-xl" @click="$emit('clear')">Limpar</a-button>
+      <div class="space-y-3">
+        <a-time-picker class="w-full" :value="valueDayjs" :allowClear="false" format="HH:mm" @change="onChange" @openChange="onOpenChange" />
+        <div class="flex justify-end mt-2">
+          <a-button size="middle" class="py-2 rounded-xl w-full" @click="onClear">Limpar</a-button>
         </div>
       </div>
     </template>
@@ -19,5 +19,8 @@ const props = defineProps({ value: { type: String, default: '' } })
 const emit = defineEmits(['update:value','clear'])
 const valueDayjs = computed(() => (typeof props.value === 'string' && props.value) ? dayjs(props.value, 'HH:mm') : null)
 function onChange(date){ emit('update:value', date ? date.format('HH:mm') : '') }
+function broadcastClose(){ if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('global-popover-open', { detail: `force-close-${Date.now()}` })) }
+function onOpenChange(v){ if (!v) broadcastClose() }
+function onClear(){ emit('update:value', ''); emit('clear'); broadcastClose() }
 const buttonLabel = computed(() => valueDayjs.value ? valueDayjs.value.format('HH:mm') : 'Selecionar horário')
 </script>

@@ -17,9 +17,14 @@
         </main>
         <footer class="px-6 py-3 text-xs text-neutral-500 flex items-center justify-between">
           <div>© 2025 Demo Clinic</div>
-          <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700" @click="openDocs" aria-label="API Docs">
-            <Icon name="Book" class="w-4 h-4" />
-          </button>
+          <div class="inline-flex items-center gap-3">
+            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700" @click="goComponents" aria-label="Componentes">
+              <Icon name="Shapes" class="w-4 h-4" />
+            </button>
+            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700" @click="openDocs" aria-label="API Docs">
+              <Icon name="Book" class="w-4 h-4" />
+            </button>
+          </div>
         </footer>
       </div>
     </div>
@@ -59,6 +64,10 @@ function onGoSettings() {
 
 function openDocs() {
   if (typeof window !== 'undefined') window.open('/api/v1/docs/ui', '_blank')
+}
+
+function goComponents(){
+  router.visit('/componentes')
 }
 
 const menuItems = [

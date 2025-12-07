@@ -1,7 +1,22 @@
 <template>
   <div>
+    <a-tooltip v-if="!item.children && collapsed" :title="item.label" placement="right">
+      <a
+        :href="item.href"
+        :class="[
+          'flex items-center gap-2 px-3 py-2 rounded',
+          isActive(item?.href)
+            ? activeClasses
+            : 'hover:bg-slate-100 text-slate-700'
+        ]"
+      >
+        <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
+        <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
+        <span v-if="isActive(item?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/40 via-blue-500/10 to-transparent pointer-events-none rounded-[20px]"></span>
+      </a>
+    </a-tooltip>
     <a
-      v-if="!item.children"
+      v-else-if="!item.children"
       :href="item.href"
       :class="[
         'flex items-center gap-2 px-3 py-2 rounded',
@@ -17,10 +32,24 @@
     <div v-else data-group="menu-group" :class="['relative rounded-lg overflow-hidden', (showGradients || showCollapsedGradients) ? 'bg-white' : '', showBorder ? 'border-l-2 border-slate-200' : '']">
       <span v-if="showGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-slate-400/35 via-slate-200/8 to-transparent pointer-events-none rounded-[20px]"></span>
       <span v-if="showCollapsedGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-slate-400/30 via-slate-200/6 to-transparent pointer-events-none rounded-[20px]"></span>
+      <a-tooltip v-if="item.children && collapsed" :title="item.label" placement="right">
+        <button
+          @click="toggle"
+          :class="[
+            'w-full flex items-center gap-2 px-3 py-2 rounded',
+            hasActiveChild ? 'bg-slate-50 text-slate-800' : 'hover:bg-slate-100 text-slate-700'
+          ]"
+        >
+          <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
+          <span v-if="!collapsed && !animating" class="flex-1 text-left text-sm">{{ item.label }}</span>
+          <Icon v-if="!collapsed && !animating" name="ChevronDown" class="w-4 h-4 ml-auto" :class="open ? 'rotate-180' : ''" />
+        </button>
+      </a-tooltip>
       <button
+        v-else
         @click="toggle"
         :class="[
-          'w-full flex items-center gap-2 px-2.5 py-2 rounded',
+          'w-full flex items-center gap-2 px-3 py-2 rounded',
           hasActiveChild ? 'bg-slate-50 text-slate-800' : 'hover:bg-slate-100 text-slate-700'
         ]"
       >
@@ -55,19 +84,36 @@
         v-show="open && (collapsed || isExpanding)"
         class="mt-1 flex flex-col items-start gap-1 pl-2"
       >
-        <a
-          v-for="child in item.children"
-          :key="child.key"
-          :href="child.href"
-          :title="child.label"
-          :class="[
-            'inline-flex items-center justify-center w-8 h-8 rounded-md',
-            isActive(child?.href) ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 text-slate-500'
-          ]"
-        >
-          <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4" />
-          <Icon v-else name="Circle" class="w-4 h-4" />
-        </a>
+        <template v-if="collapsed">
+          <a-tooltip v-for="child in item.children" :key="child.key" :title="child.label" placement="right">
+            <a
+              :href="child.href"
+              :title="child.label"
+              :class="[
+                'inline-flex items-center justify-center w-8 h-8 rounded-md',
+                isActive(child?.href) ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 text-slate-500'
+              ]"
+            >
+              <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4" />
+              <Icon v-else name="Circle" class="w-4 h-4" />
+            </a>
+          </a-tooltip>
+        </template>
+        <template v-else>
+          <a
+            v-for="child in item.children"
+            :key="child.key"
+            :href="child.href"
+            :title="child.label"
+            :class="[
+              'inline-flex items-center justify-center w-8 h-8 rounded-md',
+              isActive(child?.href) ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 text-slate-500'
+            ]"
+          >
+            <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4" />
+            <Icon v-else name="Circle" class="w-4 h-4" />
+          </a>
+        </template>
       </div>
     </div>
   </div>
