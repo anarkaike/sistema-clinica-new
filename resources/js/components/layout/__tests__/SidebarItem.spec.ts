@@ -96,4 +96,26 @@ describe('SidebarItem', () => {
     expect(activeLink.exists()).toBe(true)
     expect(activeLink.find('svg').exists()).toBe(true)
   })
+
+  it('não duplica ícones dos submenus quando colapsado', async () => {
+    const wrapper = mount(SidebarItem, {
+      props: {
+        item: {
+          key: 'parent',
+          label: 'Dashboard',
+          icon: 'LayoutDashboard',
+          children: [
+            { key: 'child1', label: 'Geral', href: '/dashboard/geral', icon: 'Home' },
+            { key: 'child2', label: 'Outra', href: '/dashboard/other', icon: 'Circle' }
+          ]
+        },
+        collapsed: true,
+        animating: false
+      }
+    })
+
+    await wrapper.find('button').trigger('click')
+    const collapsedIcons = wrapper.findAll('a[title]')
+    expect(collapsedIcons.length).toBe(2)
+  })
 })

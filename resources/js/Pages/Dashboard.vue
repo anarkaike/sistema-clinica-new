@@ -4,7 +4,7 @@
       <PageHeader title="Dashboard" subtitle="Visão geral da sua clínica de estética">
         <template #actions>
           <PeriodPickerButton v-model="period" />
-          <button class="h-9 px-3 rounded-md bg-violet-600 text-white text-sm">Gerar Relatório</button>
+          <GlobalButton label="Gerar Relatório" color="violet" appearance="solid" size="md" />
         </template>
       </PageHeader>
 
@@ -37,12 +37,13 @@ import ChartCardDonut from '../components/charts/ChartCardDonut.vue'
 import ChartCardBar from '../components/charts/ChartCardBar.vue'
 import PageHeader from '../components/layout/PageHeader.vue'
 import PeriodPickerButton from '../components/ui/PeriodPickerButton.vue'
+import GlobalButton from '../components/ui/GlobalButton.vue'
 import { usePage } from '@inertiajs/vue3'
 import { useAuthStore } from '../stores/auth'
 import { ref } from 'vue'
 
 const page = usePage()
-const auth = page.props.auth
+const auth = page?.props?.auth ?? null
 const store = useAuthStore()
 if (auth?.token) {
   store.setSession(auth)

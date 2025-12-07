@@ -39,6 +39,7 @@
             'w-full flex items-center gap-2 px-3 py-2 rounded',
             hasActiveChild ? 'bg-slate-50 text-slate-800' : 'hover:bg-slate-100 text-slate-700'
           ]"
+          :disabled="hasActiveChild"
         >
           <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
           <span v-if="!collapsed && !animating" class="flex-1 text-left text-sm">{{ item.label }}</span>
@@ -52,6 +53,7 @@
           'w-full flex items-center gap-2 px-3 py-2 rounded',
           hasActiveChild ? 'bg-slate-50 text-slate-800' : 'hover:bg-slate-100 text-slate-700'
         ]"
+        :disabled="hasActiveChild"
       >
         <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
         <span v-if="!collapsed && !animating" class="flex-1 text-left text-sm">{{ item.label }}</span>
@@ -120,7 +122,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import Icon from '../ui/Icon.vue'
 const props = defineProps({ item: Object, collapsed: Boolean, animating: Boolean })
 const STORE_KEY = `ui:submenu:${props.item?.key}`
@@ -135,6 +137,7 @@ function persist() {
 }
 
 function toggle() {
+  if (hasActiveChild.value && open.value) return
   open.value = !open.value
   persist()
 }
@@ -158,6 +161,7 @@ function isActive(href) {
 }
 
 const hasActiveChild = computed(() => Array.isArray(props.item?.children) && props.item.children.some(c => isActive(c?.href)))
+watch(hasActiveChild, v => { if (v) { open.value = true; persist() } }, { immediate: true })
 
 const showGradients = computed(() => (open.value || hasActiveChild.value) && !props.collapsed)
 const showCollapsedGradients = computed(() => (open.value || hasActiveChild.value) && props.collapsed)
