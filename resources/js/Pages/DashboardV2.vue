@@ -71,7 +71,7 @@
         <ChartCardBar title="Agendamentos da Semana" subtitle="Análise detalhada de comparecimento" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
       </div>
 
-      <Card>
+      <Card title="Últimos atendimentos">
         <template #title>
           <div class="flex flex-col">
             <span class="text-sm font-semibold">Últimos atendimentos</span>
