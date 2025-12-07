@@ -60,4 +60,22 @@ describe('StatCard', () => {
     // valida que a classe de borda/variante está aplicada
     expect(root.classes()).toContain('border-green-200')
   })
+
+  it('permite ícone sem fundo e cor customizada', () => {
+    const wrapper = mount(StatCard, { props: { title: 'Confirmados', value: 53, format: 'number', icon: 'CheckCircle', iconBg: false, iconColor: 'text-green-600' } })
+    const iconWrap = wrapper.find('div.w-8.h-8')
+    expect(iconWrap.exists()).toBe(true)
+    // não deve conter classes de bg-
+    expect(iconWrap.classes().some(c => c.startsWith('bg-'))).toBe(false)
+    const svg = wrapper.find('svg')
+    expect(svg.exists()).toBe(true)
+  })
+
+  it('renderiza badge de rodapé com texto e cor', () => {
+    const wrapper = mount(StatCard, { props: { title: 'Confirmados', value: 53, format: 'number', footerBadgeText: 'R$ 390,00', footerBadgeColor: 'green' } })
+    expect(wrapper.text()).toContain('R$ 390,00')
+    const badge = wrapper.find('span.inline-flex')
+    expect(badge.classes()).toContain('bg-green-100')
+    expect(badge.classes()).toContain('text-green-700')
+  })
 })

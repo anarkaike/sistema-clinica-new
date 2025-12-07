@@ -21,5 +21,5 @@ const currentLabel = computed(() => {
   const found = props.types.find(t => String(t.value) === String(props.value))
   return found?.label
 })
-const buttonLabel = computed(() => currentLabel.value ? `Selecionar tipo • ${currentLabel.value}` : props.label)
+const buttonLabel = computed(() => currentLabel.value ? currentLabel.value : props.label)
 </script>

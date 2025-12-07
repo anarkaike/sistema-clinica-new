@@ -1,7 +1,7 @@
 <template>
   <GlobalButton :label="buttonLabel" icon="Calendar" color="neutral" appearance="soft" popover caret>
     <template #popover>
-      <div class="space-y-2">
+      <div class="space-y-2 p-2">
         <a-date-picker class="w-full" :value="valueDayjs" :allowClear="false" @change="onChange" />
         <div class="flex justify-end">
           <a-button size="middle" class="py-2 rounded-xl" @click="$emit('clear')">Limpar</a-button>
@@ -19,5 +19,5 @@ const props = defineProps({ value: { type: String, default: '' } })
 const emit = defineEmits(['update:value','clear'])
 const valueDayjs = computed(() => (typeof props.value === 'string' && props.value) ? dayjs(props.value) : null)
 function onChange(date){ emit('update:value', date ? date.format('YYYY-MM-DD') : '') }
-const buttonLabel = computed(() => valueDayjs.value ? `Selecionar data • ${valueDayjs.value.format('DD/MM/YYYY')}` : 'Selecionar data')
+const buttonLabel = computed(() => valueDayjs.value ? valueDayjs.value.format('DD/MM/YYYY') : 'Selecionar data')
 </script>

@@ -1,7 +1,7 @@
 <template>
-  <a-popover placement="bottomRight" trigger="click">
+  <a-popover v-model:open="open" placement="bottomRight" trigger="click">
     <template #content>
-      <div class="w-[420px]" ref="pickerWrap">
+      <div class="w-[420px] p-2" ref="pickerWrap">
         <div class="mb-2">
           <a-range-picker
             class="w-full"
@@ -12,12 +12,14 @@
             :getPopupContainer="getPickerContainer"
           />
         </div>
-        <div class="space-y-1">
-          <button v-for="p in visiblePresets" :key="p.key" @click="applyPreset(p)" :class="['w-full flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer', presetButtonClasses(p)]">
-            <span :class="['text-sm', presetLabelClasses(p)]">{{ p.label }}</span>
-            <span :class="['text-xs', presetHintClasses(p)]">{{ p.hint }}</span>
-          </button>
-        </div>
+        <a-menu :selectedKeys="selectedKeys" @click="onMenuClick" class="rounded-xl overflow-hidden">
+          <a-menu-item v-for="p in visiblePresets" :key="p.key">
+            <div class="flex items-center justify-between">
+              <span class="text-sm">{{ p.label }}</span>
+              <span class="text-xs text-neutral-500">{{ p.hint }}</span>
+            </div>
+          </a-menu-item>
+        </a-menu>
       </div>
     </template>
     <a-button class="py-2 rounded-xl font-semibold" size="middle">
@@ -34,6 +36,7 @@ import dayjs from 'dayjs'
 import localizedFormat from 'dayjs/plugin/localizedFormat'
 import updateLocale from 'dayjs/plugin/updateLocale'
 import { computed, ref } from 'vue'
+const open = ref(false)
 import Icon from './Icon.vue'
 dayjs.extend(localizedFormat)
 dayjs.extend(updateLocale)
@@ -72,6 +75,17 @@ function getPickerContainer(){ return pickerWrap.value }
 
 function applyPreset(p){
   emit('update:modelValue', { start: p.range[0].toDate(), end: p.range[1].toDate(), key: p.key })
+  open.value = false
+}
+
+const selectedKeys = computed(() => {
+  const v = props.modelValue
+  const match = presets.find(p => sameDay(v.start, p.range[0]) && sameDay(v.end, p.range[1]))
+  return match ? [match.key] : []
+})
+function onMenuClick({ key }){
+  const p = presets.find(x => x.key === key)
+  if (p) applyPreset(p)
 }
 
 function onRangeChange(dates){
@@ -107,17 +121,5 @@ const rangeValue = computed(() => {
 
 // removed single date change handlers in favor of range picker
 
-function isPresetActive(p){
-  const v = props.modelValue
-  return sameDay(v.start, p.range[0]) && sameDay(v.end, p.range[1])
-}
-function presetButtonClasses(p){
-  return isPresetActive(p) ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100'
-}
-function presetLabelClasses(p){
-  return isPresetActive(p) ? 'text-white' : ''
-}
-function presetHintClasses(p){
-  return isPresetActive(p) ? 'text-white/90' : 'text-neutral-500'
-}
+// estilos antigos substituídos por a-menu
 </script>
