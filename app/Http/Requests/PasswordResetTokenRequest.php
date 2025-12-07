@@ -8,7 +8,7 @@ class PasswordResetTokenRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['token' => ''];
+        return ['token' => 'required|string|max:255'];
     }
 
     public function storeRules(): array

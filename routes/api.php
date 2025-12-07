@@ -7,7 +7,11 @@ use App\Http\Controllers\Api\UserController;
 Route::middleware('api')->group(function () {
     Route::get('ping', fn () => response()->json(['ok' => true]));
     Orion::resource('users', UserController::class);
+    Route::post('v1/auth/token', [\App\Http\Controllers\Api\AuthController::class, 'token']);
+    Route::post('v1/auth/logout', [\App\Http\Controllers\Api\AuthController::class, 'logout'])->middleware('auth:sanctum');
 });
+
+
 
 // scaffolded resources
 Route::prefix('v1')->group(function () {
@@ -35,6 +39,7 @@ Route::prefix('v1')->group(function () {
     Orion::resource('password_reset_tokens', \App\Http\Controllers\Api\PasswordResetTokenController::class);
     Orion::resource('patient_feedbacks', \App\Http\Controllers\Api\PatientFeedbackController::class);
     Orion::resource('permissions', \App\Http\Controllers\Api\PermissionController::class);
+    Orion::resource('personal_access_tokens', \App\Http\Controllers\Api\PersonalAccessTokenController::class);
     Orion::resource('plan_modules', \App\Http\Controllers\Api\PlanModuleController::class);
     Orion::resource('plans', \App\Http\Controllers\Api\PlanController::class);
     Orion::resource('professional_services', \App\Http\Controllers\Api\ProfessionalServiceController::class);

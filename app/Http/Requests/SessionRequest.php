@@ -8,7 +8,7 @@ class SessionRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['user_id' => 'integer', 'ip_address' => '', 'user_agent' => '', 'payload' => '', 'last_activity' => 'integer'];
+        return ['user_id' => 'integer', 'ip_address' => 'string|max:45', 'user_agent' => 'string', 'payload' => 'required|string', 'last_activity' => 'required|integer'];
     }
 
     public function storeRules(): array

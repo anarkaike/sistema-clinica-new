@@ -33,6 +33,7 @@ class RepositoryServiceProvider extends ServiceProvider
         \App\Repositories\Contracts\PasswordResetTokenRepositoryInterface::class => \App\Repositories\PasswordResetTokenRepository::class,
         \App\Repositories\Contracts\PatientFeedbackRepositoryInterface::class => \App\Repositories\PatientFeedbackRepository::class,
         \App\Repositories\Contracts\PermissionRepositoryInterface::class => \App\Repositories\PermissionRepository::class,
+        \App\Repositories\Contracts\PersonalAccessTokenRepositoryInterface::class => \App\Repositories\PersonalAccessTokenRepository::class,
         \App\Repositories\Contracts\PlanModuleRepositoryInterface::class => \App\Repositories\PlanModuleRepository::class,
         \App\Repositories\Contracts\PlanRepositoryInterface::class => \App\Repositories\PlanRepository::class,
         \App\Repositories\Contracts\ProfessionalServiceRepositoryInterface::class => \App\Repositories\ProfessionalServiceRepository::class,

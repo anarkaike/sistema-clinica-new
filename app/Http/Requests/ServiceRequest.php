@@ -8,7 +8,7 @@ class ServiceRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['business_id' => 'integer', 'business_unit_id' => 'integer', 'service_categorie_id' => 'integer', 'name' => '', 'description' => '', 'duration_minutes' => 'integer', 'price' => 'numeric', 'price_promotional' => 'numeric', 'min_sessions' => 'integer', 'max_sessions' => 'integer', 'session_frequency_notes' => '', 'pre_service_recommendations' => '', 'post_service_recommendations' => '', 'is_active' => 'boolean', 'is_package_only' => 'boolean', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
+        return ['business_id' => 'required|integer|exists:businesses,business_id', 'business_unit_id' => 'integer|exists:business_units,business_unit_id', 'service_categorie_id' => 'integer|exists:service_categories,service_categorie_id', 'name' => 'required|string|max:255', 'description' => 'string', 'duration_minutes' => 'required|integer', 'price' => 'required|numeric', 'price_promotional' => 'numeric', 'min_sessions' => 'required|integer', 'max_sessions' => 'required|integer', 'session_frequency_notes' => 'string|max:255', 'pre_service_recommendations' => 'string', 'post_service_recommendations' => 'string', 'is_active' => 'required|boolean', 'is_package_only' => 'required|boolean', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
     }
 
     public function storeRules(): array

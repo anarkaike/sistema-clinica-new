@@ -8,7 +8,7 @@ class MembershipRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['user_id' => 'integer', 'business_id' => 'integer', 'business_unit_id' => 'integer', 'role_id' => 'integer', 'status' => ''];
+        return ['user_id' => 'required|integer|exists:users,id', 'business_id' => 'required|integer|exists:businesses,business_id', 'business_unit_id' => 'integer|exists:business_units,business_unit_id', 'role_id' => 'required|integer|exists:roles,role_id', 'status' => 'required|string|max:255'];
     }
 
     public function storeRules(): array

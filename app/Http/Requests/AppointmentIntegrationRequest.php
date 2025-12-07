@@ -8,7 +8,7 @@ class AppointmentIntegrationRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['business_id' => 'integer', 'business_unit_id' => 'integer', 'appointment_id' => 'integer', 'calendar_integration_id' => 'integer', 'external_event_id' => '', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
+        return ['business_id' => 'required|integer|exists:businesses,business_id', 'business_unit_id' => 'required|integer|exists:business_units,business_unit_id', 'appointment_id' => 'required|integer|exists:appointments,appointment_id', 'calendar_integration_id' => 'required|integer|exists:calendar_integrations,calendar_integration_id', 'external_event_id' => 'required|string|max:255', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
     }
 
     public function storeRules(): array

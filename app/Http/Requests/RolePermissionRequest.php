@@ -8,7 +8,7 @@ class RolePermissionRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['permission_id' => 'integer'];
+        return ['permission_id' => 'required|integer|exists:permissions,permission_id'];
     }
 
     public function storeRules(): array

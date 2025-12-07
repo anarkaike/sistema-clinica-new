@@ -42,7 +42,7 @@ class ScaffoldFromDatabase extends Command
             $pk = $pkInfo->column_name ?? (Str::singular($table).'_id');
             $pkType = $pkInfo->data_type ?? 'integer';
 
-            $columns = collect(DB::select("SELECT column_name, data_type, numeric_scale FROM information_schema.columns WHERE table_schema='public' AND table_name=? ORDER BY ordinal_position", [$table]));
+            $columns = collect(DB::select("SELECT column_name, data_type, is_nullable, character_maximum_length, numeric_scale FROM information_schema.columns WHERE table_schema='public' AND table_name=? ORDER BY ordinal_position", [$table]));
             $fillable = $columns->pluck('column_name')->reject(fn ($c) => in_array($c, [$pk, 'created_at', 'updated_at', 'deleted_at']))->values()->all();
             $casts = [];
             foreach ($columns as $col) {
@@ -225,7 +225,37 @@ TPL;
                     elseif (in_array($t, ['numeric','decimal','real','double precision'])) { $rule[] = 'numeric'; }
                     elseif ($t === 'boolean') { $rule[] = 'boolean'; }
                     elseif (in_array($t, ['timestamp without time zone','timestamp with time zone','date'])) { $rule[] = 'date'; }
+                    elseif (in_array($t, ['character varying','text'])) {
+                        $rule[] = 'string';
+                        if (isset($col->character_maximum_length) && $col->character_maximum_length) {
+                            $rule[] = 'max:'.$col->character_maximum_length;
+                        }
+                    }
+                    if (str_contains($c, 'email')) { $rule[] = 'email'; }
                     $commonRules[$c] = implode('|', $rule) ?: '';
+                }
+                $fkMap = collect(DB::select(<<<SQL
+                    SELECT kcu.column_name AS column_name,
+                           ccu.table_name AS foreign_table,
+                           ccu.column_name AS foreign_column
+                    FROM information_schema.table_constraints tc
+                    JOIN information_schema.key_column_usage kcu
+                      ON tc.constraint_name = kcu.constraint_name
+                     AND tc.table_schema = kcu.table_schema
+                     AND tc.table_name = kcu.table_name
+                    JOIN information_schema.constraint_column_usage ccu
+                      ON ccu.constraint_name = tc.constraint_name
+                     AND ccu.table_schema = tc.table_schema
+                    WHERE tc.table_schema = 'public'
+                      AND tc.table_name = ?
+                      AND tc.constraint_type = 'FOREIGN KEY'
+                SQL, [$table]))->keyBy('column_name');
+                foreach ($commonRules as $colName => $rules) {
+                    if ($fkMap->has($colName)) {
+                        $fk = $fkMap->get($colName);
+                        $append = 'exists:'.$fk->foreign_table.','.$fk->foreign_column;
+                        $commonRules[$colName] = $rules ? ($rules.'|'.$append) : $append;
+                    }
                 }
                 $rulesExport = '['.implode(', ', array_map(function ($k) use ($commonRules) {
                     $val = $commonRules[$k];
@@ -277,6 +307,8 @@ PHP;
                     elseif (in_array($t, ['boolean'])) { $val = 'fake()->boolean()'; }
                     elseif (in_array($t, ['real','double precision','numeric','decimal'])) { $val = 'fake()->randomFloat(2, 0, 1000)'; }
                     elseif (in_array($t, ['json','jsonb'])) { $val = '[]'; }
+                    elseif (in_array($t, ['timestamp without time zone','timestamp with time zone'])) { $val = 'now()'; }
+                    elseif ($t === 'date') { $val = 'fake()->date()'; }
                     $defs[] = "            '{$c}' => {$val},";
                 }
                 $defsStr = implode("\n", $defs);

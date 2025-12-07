@@ -17,9 +17,9 @@ class ApiKeyFactory extends Factory
             'secret_hash' => fake()->word(),
             'last_four' => fake()->word(),
             'scopes' => [],
-            'last_used_at' => fake()->word(),
-            'expires_at' => fake()->word(),
-            'revoked_at' => fake()->word(),
+            'last_used_at' => now(),
+            'expires_at' => now(),
+            'revoked_at' => now(),
             'created_by' => fake()->randomNumber(),
             'updated_by' => fake()->randomNumber(),
         ];
