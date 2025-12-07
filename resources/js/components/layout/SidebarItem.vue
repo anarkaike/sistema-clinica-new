@@ -9,6 +9,7 @@
             ? activeClasses
             : 'hover:bg-slate-100 text-slate-700'
         ]"
+        :aria-label="item.label"
       >
         <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
         <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
@@ -24,6 +25,7 @@
           ? activeClasses
           : 'hover:bg-slate-100 text-slate-700'
       ]"
+      :aria-label="item.label"
     >
       <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
       <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
@@ -40,10 +42,11 @@
             hasActiveChild ? 'bg-slate-50 text-slate-800' : 'hover:bg-slate-100 text-slate-700'
           ]"
           :disabled="hasActiveChild"
+          :aria-label="item.label"
         >
           <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
           <span v-if="!collapsed && !animating" class="flex-1 text-left text-sm">{{ item.label }}</span>
-          <Icon v-if="!collapsed && !animating" name="ChevronDown" class="w-4 h-4 ml-auto" :class="open ? 'rotate-180' : ''" />
+          <Icon v-if="!collapsed && !animating && !hasActiveChild" name="ChevronDown" class="w-4 h-4 ml-auto" :class="open ? 'rotate-180' : ''" />
         </button>
       </a-tooltip>
       <button
@@ -54,10 +57,11 @@
           hasActiveChild ? 'bg-slate-50 text-slate-800' : 'hover:bg-slate-100 text-slate-700'
         ]"
         :disabled="hasActiveChild"
+        :aria-label="item.label"
       >
         <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
         <span v-if="!collapsed && !animating" class="flex-1 text-left text-sm">{{ item.label }}</span>
-        <Icon v-if="!collapsed && !animating" name="ChevronDown" class="w-4 h-4 ml-auto" :class="open ? 'rotate-180' : ''" />
+        <Icon v-if="!collapsed && !animating && !hasActiveChild" name="ChevronDown" class="w-4 h-4 ml-auto" :class="open ? 'rotate-180' : ''" />
       </button>
       <div
         v-show="open && !collapsed && !animating"
@@ -95,6 +99,7 @@
                 'inline-flex items-center justify-center w-8 h-8 rounded-md',
                 isActive(child?.href) ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 text-slate-500'
               ]"
+              :aria-label="child.label"
             >
               <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4" />
               <Icon v-else name="Circle" class="w-4 h-4" />
@@ -111,6 +116,7 @@
               'inline-flex items-center justify-center w-8 h-8 rounded-md',
               isActive(child?.href) ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 text-slate-500'
             ]"
+            :aria-label="child.label"
           >
             <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4" />
             <Icon v-else name="Circle" class="w-4 h-4" />

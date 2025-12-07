@@ -35,7 +35,12 @@ const props = defineProps({
   legendItems: { type: Array, default: null }
 })
 
-const base = { chart: { toolbar: { show: false } } }
+const base = {
+  chart: { toolbar: { show: false } },
+  dataLabels: { enabled: false },
+  plotOptions: { bar: { borderRadius: 6, columnWidth: '40%' } },
+  theme: { monochrome: { enabled: false } }
+}
 const toHex = (c) => {
   if (!c) return c
   if (c.startsWith('#')) return c
@@ -46,7 +51,13 @@ const toHex = (c) => {
     'violet-500': '#7c3aed',
     'sky-500': '#0ea5e9',
     'rose-500': '#e11d48',
-    'blue-500': '#3b82f6'
+    'blue-500': '#3b82f6',
+    'gray-500': '#6b7280',
+    'slate-500': '#64748b',
+    'neutral-500': '#737373',
+    'gray-400': '#9ca3af',
+    'slate-400': '#94a3b8',
+    'neutral-400': '#a3a3a3'
   }
   return map[key] || c
 }
@@ -66,6 +77,7 @@ const computedOptions = computed(() => {
   opt.legend = { ...(props.options?.legend || {}), show: false }
   opt.chart = { ...(props.options?.chart || {}), toolbar: { show: false } }
   opt.colors = resolvedColors.value
+  opt.fill = { ...(props.options?.fill || {}), colors: resolvedColors.value }
   return opt
 })
 

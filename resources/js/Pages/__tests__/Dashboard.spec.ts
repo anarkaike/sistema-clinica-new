@@ -6,8 +6,8 @@ vi.mock('../stores/auth', () => ({
   useAuthStore: () => ({ setSession: vi.fn() })
 }))
 
-describe('Dashboard – Botão Gerar Relatório', () => {
-  it('renderiza GlobalButton com label correto', () => {
+describe('Dashboard – Botões de ação', () => {
+  it('renderiza Gerar Relatório com ícone e Atualizar com ícone', () => {
     const wrapper = mount(Dashboard, {
       global: {
         stubs: {
@@ -26,12 +26,15 @@ describe('Dashboard – Botão Gerar Relatório', () => {
       },
     })
 
-    const btnComp = wrapper.findComponent(GlobalButton)
-    expect(btnComp.exists()).toBe(true)
-    expect(btnComp.props('label')).toBe('Gerar Relatório')
+    const buttons = wrapper.findAllComponents(GlobalButton)
+    expect(buttons.length).toBeGreaterThanOrEqual(2)
 
-    const htmlButton = wrapper.find('button')
-    expect(htmlButton.exists()).toBe(true)
-    expect(htmlButton.text()).toContain('Gerar Relatório')
+    const gerar = buttons.find(b => b.props('label') === 'Gerar Relatório')!
+    expect(gerar.exists()).toBe(true)
+    expect(gerar.props('icon')).toBe('FileDown')
+
+    const atualizar = buttons.find(b => b.props('label') === 'Atualizar')!
+    expect(atualizar.exists()).toBe(true)
+    expect(atualizar.props('icon')).toBe('RefreshCw')
   })
 })
