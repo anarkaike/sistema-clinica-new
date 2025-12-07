@@ -1,10 +1,10 @@
 <template>
   <GlobalButton :label="buttonLabel" icon="Calendar" color="neutral" appearance="soft" popover caret>
     <template #popover>
-      <div class="space-y-2 p-2">
+      <div class="space-y-2">
         <a-date-picker class="w-full" :value="valueDayjs" :allowClear="false" @change="onChange" />
-        <div class="flex justify-end">
-          <a-button size="middle" class="py-2 rounded-xl" @click="$emit('clear')">Limpar</a-button>
+        <div class="flex justify-end mt-2 w-full">
+          <a-button size="middle w-full" class="py-2 rounded-xl" @click="$emit('clear')">Limpar</a-button>
         </div>
       </div>
     </template>

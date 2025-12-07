@@ -36,7 +36,7 @@ import localizedFormat from 'dayjs/plugin/localizedFormat'
 import updateLocale from 'dayjs/plugin/updateLocale'
 import { computed, ref } from 'vue'
 const open = ref(false)
-import Icon from './Icon.vue'
+import Icon from '../Icon.vue'
 dayjs.extend(localizedFormat)
 dayjs.extend(updateLocale)
 import 'dayjs/locale/pt-br'
