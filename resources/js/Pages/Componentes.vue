@@ -9,14 +9,17 @@
 
   <Card title="Botões Globais">
     <div class="flex flex-wrap items-center gap-3">
-      <CreateUpdateButton label="Salvar" @click="onSave" />
-      <ViewButton @click="onView" />
-      <OpenCloseButton v-model:state="openState" />
-      <DeleteConfirmButton @confirm="onDelete" />
+          <GlobalButton label="Cadastrar" icon="Save" color="green" appearance="outline" @click="onRegister" />
+          <GlobalButton label="Atualizar" icon="Save" color="green" appearance="outline" @click="onUpdate" />
+          <ViewButton @click="onView" />
+          <DeleteConfirmButton @confirm="onDelete" />
+          <OpenCloseButton v-model:state="openState" />
+          <GlobalButton label="Cancelar" icon="X" color="gray" appearance="outline" @click="onCancel" />
       <PeriodPickerButton v-model="period2" />
       <TimePickerButton v-model:value="time" />
       <TimeRangePickerButton v-model:start="timeStart" v-model:end="timeEnd" @apply="applyTimeRange" />
       <SelectorButton :types="types" :value="selectedType" @select="val => selectedType = val" />
+      <SelectorButton label="Categorias" :types="categories" :value="selectedCategories" multiple @select="val => selectedCategories = val" />
     </div>
   </Card>
 
@@ -67,6 +70,7 @@ import DatePickerButton from '../components/ui/buttons/DatePickerButton.vue'
 import TimePickerButton from '../components/ui/buttons/TimePickerButton.vue'
 import TimeRangePickerButton from '../components/ui/buttons/TimeRangePickerButton.vue'
 import SelectorButton from '../components/ui/buttons/SelectorButton.vue'
+import GlobalButton from '../components/ui/GlobalButton.vue'
 import { ref } from 'vue'
 
 const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: ['jun','jul','ago','set','out','nov'] }, colors: ['#3b82f6', '#22c55e'] }
@@ -91,10 +95,21 @@ const timeStart = ref('')
 const timeEnd = ref('')
 const selectedType = ref(null)
 const types = [ { label: 'Consulta', value: 'consulta' }, { label: 'Procedimento', value: 'procedimento' } ]
+const categories = [
+  { label: 'Promoções', value: 'promo' },
+  { label: 'Novidades', value: 'news' },
+  { label: 'Estéticos', value: 'esthetic' },
+  { label: 'Cirúrgicos', value: 'surgery' },
+  { label: 'Dermatológicos', value: 'derm' },
+]
+const selectedCategories = ref([])
 const openState = ref('closed')
 
 function onSave(){}
 function onView(){}
 function onDelete(){}
 function applyTimeRange(){}
+function onRegister(){}
+function onUpdate(){}
+function onCancel(){}
 </script>

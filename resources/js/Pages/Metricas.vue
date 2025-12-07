@@ -86,12 +86,31 @@ const period = ref({ start: dayjs().startOf('week').toDate(), end: dayjs().endOf
 function refresh(){ /* placeholder para ação de atualização */ }
 function generateReport(){ /* placeholder para ação de relatório */ }
 
-const evolucaoOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'] }, colors: ['#22c55e','#3b82f6'] }
+const evolucaoOptions = {
+  chart: { toolbar: { show: false }, foreColor: '#0f172a' },
+  theme: { mode: 'light' },
+  xaxis: { categories: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'] },
+  colors: ['#22c55e','#3b82f6'],
+  stroke: { colors: ['#22c55e','#3b82f6'] }
+}
 const evolucaoSeries = [
-  { name: 'Agendamentos', data: [0,9,6,6,6,6,6], color: 'green-500' },
-  { name: 'Confirmados', data: [0,3,3,3,3,3,3], color: 'blue-500' }
+  { name: 'Agendamentos', data: [0,9,6,6,6,6,6] },
+  { name: 'Confirmados', data: [0,3,3,3,3,3,3] }
 ]
 
-const horarioOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: ['8h','9h','10h','11h','12h','13h','14h','15h'] }, colors: ['#22c55e'] }
-const horarioSeries = [ { name: 'Agendamentos', data: [4,48,6,3,2,1,1,0], color: 'green-500' } ]
+const horarioOptions = {
+  chart: { toolbar: { show: false }, foreColor: '#0f172a' },
+  theme: { mode: 'light' },
+  xaxis: { categories: ['8h','9h','10h','11h','12h','13h','14h','15h'] },
+  colors: ['#22c55e'],
+  fill: { type: 'solid', opacity: 1, colors: ['#22c55e'] },
+  stroke: { colors: ['#22c55e'], width: 0 },
+  markers: { colors: ['#22c55e'] },
+  plotOptions: { bar: { distributed: true } }
+}
+const horarioSeries = [ {
+  name: 'Agendamentos',
+  color: 'green-500',
+  data: [4,48,6,3,2,1,1,0].map((y, i) => ({ x: ['8h','9h','10h','11h','12h','13h','14h','15h'][i], y, fillColor: '#22c55e', strokeColor: '#22c55e' }))
+} ]
 </script>

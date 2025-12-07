@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton label="Excluir" icon="Trash2" color="red" appearance="solid" confirm :confirmText="confirmText" :loading="loading" @confirm="$emit('confirm')" />
+  <GlobalButton label="Excluir" icon="Trash2" color="red" appearance="outline" confirm :confirmText="confirmText" :loading="loading" @confirm="$emit('confirm')" />
 </template>
 
 <script setup>

@@ -1,7 +1,7 @@
 <template>
   <GlobalButton :label="buttonLabel" icon="ListFilter" color="neutral" appearance="soft" popover caret>
     <template #popover>
-      <div class="min-w-[240px] p-1">
+      <div class="min-w-[240px]">
         <div v-if="filterable" class="mb-2">
           <a-input v-model:value="q" placeholder="Buscar..." allowClear />
         </div>
@@ -16,9 +16,12 @@
             <Icon v-if="multiple" name="Check" class="w-4 h-4" :class="isActive(t) ? 'text-white' : 'text-transparent'" />
           </div>
         </div>
-        <div class="flex justify-end gap-2 mt-2">
-          <a-button size="middle" class="py-2 rounded-xl" @click="onClear">Limpar</a-button>
-          <a-button type="primary" size="middle" class="py-2 rounded-xl" :disabled="multiple ? pendingKeys.length===0 : pendingKey===null" @click="apply">Aplicar</a-button>
+        <div class="mt-2">
+          <a-button v-if="!multiple" size="middle" class="py-2 rounded-xl w-full" @click="onClear">Limpar</a-button>
+          <div v-else class="flex justify-end gap-2">
+            <a-button size="middle" class="py-2 rounded-xl" @click="onClear">Limpar</a-button>
+            <a-button type="primary" size="middle" class="py-2 rounded-xl" :disabled="pendingKeys.length===0" @click="apply">Aplicar</a-button>
+          </div>
         </div>
       </div>
     </template>

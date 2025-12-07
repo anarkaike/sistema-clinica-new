@@ -1,0 +1,14 @@
+/* Força cores corretas nas áreas e barras do ApexCharts, evitando preto/cinza de resets globais */
+.apexcharts-series.apexcharts-series-0 .apexcharts-area {
+  fill: #22c55e !important;
+  stroke: #22c55e !important;
+}
+.apexcharts-series.apexcharts-series-1 .apexcharts-area {
+  fill: #3b82f6 !important;
+  stroke: #3b82f6 !important;
+}
+.apexcharts-series.apexcharts-series-0 .apexcharts-bar-area, 
+.apexcharts-series.apexcharts-series-0 .apexcharts-bar-series path {
+  fill: #22c55e !important;
+  stroke: #22c55e !important;
+}
