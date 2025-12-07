@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class AppointmentIntegrationRequest extends Request
 {
@@ -13,11 +14,11 @@ class AppointmentIntegrationRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['appointment_id' => 'required|integer|exists:appointments,appointment_id|unique:appointment_integrations,appointment_id', 'calendar_integration_id' => 'required|integer|exists:calendar_integrations,calendar_integration_id|unique:appointment_integrations,calendar_integration_id'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['appointment_id' => [Rule::unique('appointment_integrations', 'appointment_id')->ignore($this->route('id'))], 'calendar_integration_id' => [Rule::unique('appointment_integrations', 'calendar_integration_id')->ignore($this->route('id'))]];
     }
 }

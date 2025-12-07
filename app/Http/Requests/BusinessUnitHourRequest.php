@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class BusinessUnitHourRequest extends Request
 {
@@ -13,11 +14,11 @@ class BusinessUnitHourRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['business_unit_id' => 'required|integer|exists:business_units,business_unit_id|unique:business_unit_hours,business_unit_id', 'day_of_week' => 'required|integer|unique:business_unit_hours,day_of_week'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['business_unit_id' => [Rule::unique('business_unit_hours', 'business_unit_id')->ignore($this->route('id'))], 'day_of_week' => [Rule::unique('business_unit_hours', 'day_of_week')->ignore($this->route('id'))]];
     }
 }

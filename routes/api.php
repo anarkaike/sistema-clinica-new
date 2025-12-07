@@ -9,7 +9,19 @@ Route::middleware('api')->group(function () {
     Orion::resource('users', UserController::class);
     Route::post('v1/auth/token', [\App\Http\Controllers\Api\AuthController::class, 'token']);
     Route::post('v1/auth/logout', [\App\Http\Controllers\Api\AuthController::class, 'logout'])->middleware('auth:sanctum');
+    Route::get('v1/docs', fn () => response()->file(public_path('openapi.json')));
+    Route::get('v1/docs/ui', fn () => response()->file(public_path('swagger.html')));
 });
+
+
+
+
+
+
+
+
+
+
 
 
 

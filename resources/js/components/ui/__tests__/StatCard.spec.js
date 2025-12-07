@@ -46,7 +46,7 @@ describe('StatCard', () => {
 
   it('renderiza ícone de cabeçalho e aplica variante de cor com gradient', () => {
     const wrapper = mount(StatCard, { props: { title: 'Receita Mensal', value: 530, format: 'currency', icon: 'CircleDollarSign', variant: 'sky', variantStyle: 'gradient' } })
-    const headerIcon = wrapper.find('div.w-6.h-6')
+    const headerIcon = wrapper.find('div.w-8.h-8')
     expect(headerIcon.exists()).toBe(true)
     const root = wrapper.findComponent(StatCard).find('div.bg-gradient-to-br')
     expect(root.exists()).toBe(true)

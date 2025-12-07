@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class MarketVerticalRequest extends Request
 {
@@ -13,11 +14,11 @@ class MarketVerticalRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return ['name' => 'required|string|max:100|unique:market_verticals,name', 'key' => 'required|string|max:50|unique:market_verticals,key'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['name' => [Rule::unique('market_verticals', 'name')->ignore($this->route('id'))], 'key' => [Rule::unique('market_verticals', 'key')->ignore($this->route('id'))]];
     }
 }

@@ -3,21 +3,22 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
+use Illuminate\Validation\Rule;
 
 class UserRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['name' => 'required|string|max:255', 'email' => 'required|string|max:255|email', 'email_verified_at' => 'date|email', 'password' => 'required|string|max:255', 'remember_token' => 'string|max:100', 'full_name' => 'string|max:255', 'cpf' => 'string|max:14', 'phone' => 'string|max:20', 'birth_date' => 'date', 'avatar_url' => 'string|max:255', 'last_login_at' => 'date', 'is_active' => 'required|boolean', 'force_clear_cache' => 'required|boolean', 'created_by' => 'integer', 'updated_by' => 'integer', 'auth_user_id' => '', 'deleted_by' => 'integer'];
+        return ['name' => 'required|string|max:255', 'email' => 'required|string|max:255|email', 'email_verified_at' => 'date|email', 'password' => 'required|string|max:255', 'remember_token' => 'string|max:100', 'full_name' => 'string|max:255', 'cpf' => 'string|max:14|regex:/^\d{11}$/', 'phone' => 'string|max:20|regex:/^\+?\d{10,15}$/', 'birth_date' => 'date', 'avatar_url' => 'string|max:255', 'last_login_at' => 'date', 'is_active' => 'required|boolean', 'force_clear_cache' => 'required|boolean', 'created_by' => 'integer', 'updated_by' => 'integer', 'auth_user_id' => '', 'deleted_by' => 'integer'];
     }
 
     public function storeRules(): array
     {
-        return [];
+        return ['cpf' => 'string|max:14|regex:/^\d{11}$/|unique:users,cpf', 'auth_user_id' => '|unique:users,auth_user_id', 'email' => 'required|string|max:255|email|unique:users,email'];
     }
 
     public function updateRules(): array
     {
-        return [];
+        return ['cpf' => [Rule::unique('users', 'cpf')->ignore($this->route('id'))], 'auth_user_id' => [Rule::unique('users', 'auth_user_id')->ignore($this->route('id'))], 'email' => [Rule::unique('users', 'email')->ignore($this->route('id'))]];
     }
 }

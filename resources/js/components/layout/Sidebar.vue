@@ -1,5 +1,5 @@
 <template>
-  <aside :class="[baseClasses, desktopPos, desktopWidth, mobilePos, mobileWidth]">
+  <aside :class="[baseClasses, desktopPos, desktopWidth, mobilePos, mobileWidth, mobileTransform]" :style="mobileStyle">
     <div class="h-17.5 flex items-center gap-2 px-3 border-b border-neutral-200">
       <button class="p-2 rounded hover:bg-neutral-100" @click="toggle">
         <Icon name="ChevronLeft" :class="collapsed ? 'rotate-180' : ''" class="w-5 h-5 text-neutral-700" />
@@ -34,19 +34,91 @@ const emit = defineEmits(['update:collapsed', 'animating'])
 const props = defineProps({ items: { type: Array, default: () => [] }, collapsed: { type: Boolean, default: false } })
 
 const animating = ref(false)
+const manualAnimating = ref(false)
 watch(() => props.collapsed, () => {
+  if (manualAnimating.value) return
   animating.value = true
   emit('animating', true)
   setTimeout(() => { animating.value = false; emit('animating', false) }, 300)
 })
 
 function toggle() {
-  emit('update:collapsed', !props.collapsed)
+  if (!props.collapsed) {
+    manualAnimating.value = true
+    animating.value = true
+    emit('animating', true)
+    slidePhase.value = 'from-collapse'
+    requestAnimationFrame(() => { slidePhase.value = 'to-collapse' })
+    setTimeout(() => {
+      emit('update:collapsed', true)
+      animating.value = false
+      emit('animating', false)
+      slidePhase.value = 'idle'
+      manualAnimating.value = false
+    }, 300)
+  } else {
+    emit('update:collapsed', false)
+  }
 }
 
-const baseClasses = 'bg-white border-r border-neutral-200 overflow-hidden ease-in-out transition-all duration-300 md:transition-none md:duration-0'
+const baseClasses = 'bg-white border-r border-neutral-200 overflow-hidden ease-in-out transition-[transform,width] duration-300 md:transition-none md:duration-0'
 const desktopPos = 'md:sticky md:top-0 md:h-svh'
 const desktopWidth = computed(() => (props.collapsed ? 'md:w-16' : 'md:w-64'))
 const mobilePos = computed(() => (animating.value ? 'fixed inset-y-0 left-0 z-50 h-svh' : (props.collapsed ? 'relative h-svh' : 'fixed inset-y-0 left-0 z-50 h-svh')))
-const mobileWidth = computed(() => (props.collapsed ? 'w-16' : 'w-64'))
+const mobileWidth = computed(() => {
+  if (!animating.value) return props.collapsed ? 'w-16' : 'w-64'
+  if (slidePhase.value === 'from-collapse') return 'w-64'
+  if (slidePhase.value === 'to-collapse') return 'w-16'
+  return 'w-64'
+})
+
+const slidePhase = ref('idle')
+watch(() => props.collapsed, (newVal, oldVal) => {
+  animating.value = true
+  emit('animating', true)
+  if (oldVal === true && newVal === false) {
+    slidePhase.value = 'from-expand'
+    requestAnimationFrame(() => { slidePhase.value = 'to-expand' })
+  } else if (oldVal === false && newVal === true) {
+    slidePhase.value = 'from-collapse'
+    requestAnimationFrame(() => { slidePhase.value = 'to-collapse' })
+  }
+  setTimeout(() => { animating.value = false; emit('animating', false); slidePhase.value = 'idle' }, 300)
+})
+
+const mobileTransform = computed(() => {
+  if (!animating.value) {
+    return props.collapsed ? '' : 'translate-x-0'
+  }
+  switch (slidePhase.value) {
+    case 'from-expand':
+      return '-translate-x-full'
+    case 'to-expand':
+      return 'translate-x-0'
+    case 'from-collapse':
+      return 'translate-x-0'
+    case 'to-collapse':
+      return 'translate-x-0'
+    default:
+      return ''
+  }
+})
+
+const mobileStyle = computed(() => {
+  const style = {}
+  if (animating.value || !props.collapsed) {
+    let tx = '0%'
+    switch (slidePhase.value) {
+      case 'from-expand': tx = '-100%'; break
+      case 'to-expand': tx = '0%'; break
+      case 'from-collapse': tx = '0%'; break
+      case 'to-collapse': tx = '0%'; break
+      default: tx = '0%'
+    }
+    // aplica transform apenas no mobile (sem prefixo md)
+    style.transform = `translateX(${tx})`
+    style.transition = 'transform 300ms ease-in-out, width 300ms ease-in-out'
+  }
+  return style
+})
 </script>

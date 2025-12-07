@@ -1,13 +1,19 @@
 <template>
   <Card :title="title">
-    <div :class="containerClass">
-      <LegendPills v-if="showLegend && legendPositionComputed==='top'" :items="legendItemsComputed" />
-      <div :class="chartWrapClass">
-        <LegendPills v-if="showLegend && legendPositionComputed==='left'" :items="legendItemsComputed" />
-        <apexchart type="line" :height="height" :options="computedOptions" :series="series" />
-        <LegendPills v-if="showLegend && legendPositionComputed==='right'" :items="legendItemsComputed" />
+    <template #title>
+      <div class="flex flex-col">
+        <span class="text-sm font-semibold">{{ title }}</span>
+        <span v-if="subtitle" class="text-xs text-neutral-500 font-normal">{{ subtitle }}</span>
       </div>
-      <LegendPills v-if="showLegend && legendPositionComputed==='bottom'" :items="legendItemsComputed" />
+    </template>
+    <div :class="containerClass">
+      <LegendPills v-if="showLegend && legendPositionComputed==='top'" :items="legendItemsComputed" size="sm" position="top" :align="legendAlign" />
+      <div :class="chartWrapClass">
+        <LegendPills v-if="showLegend && legendPositionComputed==='left'" :items="legendItemsComputed" size="sm" position="left" />
+        <apexchart class="flex-1" type="line" :height="height" :options="computedOptions" :series="series" />
+        <LegendPills v-if="showLegend && legendPositionComputed==='right'" :items="legendItemsComputed" size="sm" position="right" />
+      </div>
+      <LegendPills v-if="showLegend && legendPositionComputed==='bottom'" :items="legendItemsComputed" size="sm" position="bottom" :align="legendAlign" />
     </div>
   </Card>
 </template>
@@ -22,8 +28,10 @@ const props = defineProps({
   series: { type: Array, required: true },
   options: { type: Object, default: () => ({}) },
   height: { type: [Number, String], default: 220 },
+  subtitle: { type: String, default: '' },
   showLegend: { type: Boolean, default: true },
   legendPosition: { type: String, default: 'bottom' },
+  legendAlign: { type: String, default: 'start' },
   legendItems: { type: Array, default: null }
 })
 
@@ -32,16 +40,49 @@ const base = {
   stroke: { curve: 'smooth' },
 }
 
-const computedOptions = computed(() => ({ ...base, legend: { show: false }, ...props.options }))
+const toHex = (c) => {
+  if (!c) return c
+  if (c.startsWith('#')) return c
+  const key = c.replace(/^bg-/, '').replace(/^text-/, '')
+  const map = {
+    'green-500': '#22c55e',
+    'amber-500': '#f59e0b',
+    'violet-500': '#7c3aed',
+    'sky-500': '#0ea5e9',
+    'rose-500': '#e11d48',
+    'blue-500': '#3b82f6'
+  }
+  return map[key] || c
+}
+
+const paletteHex = ['#22c55e','#f59e0b','#7c3aed','#0ea5e9','#e11d48','#3b82f6']
+
+const resolvedColors = computed(() => {
+  const optColors = props.options?.colors
+  if (Array.isArray(optColors) && optColors.length) return optColors.map(toHex)
+  const seriesColors = (props.series || []).map(s => toHex(s.color)).filter(Boolean)
+  if (seriesColors.length) return seriesColors
+  return paletteHex.slice(0, (props.series || []).length || paletteHex.length)
+})
+
+const computedOptions = computed(() => {
+  const opt = { ...base, ...props.options }
+  opt.legend = { ...(props.options?.legend || {}), show: false }
+  opt.chart = { ...(props.options?.chart || {}), toolbar: { show: false } }
+  opt.colors = resolvedColors.value
+  return opt
+})
 
 const legendPositionComputed = computed(() => ['top','bottom','left','right'].includes(props.legendPosition) ? props.legendPosition : 'bottom')
-const chartWrapClass = computed(() => legendPositionComputed.value==='left' || legendPositionComputed.value==='right' ? 'grid grid-cols-[auto,1fr] items-start gap-3' : '')
+const chartWrapClass = computed(() => {
+  if (legendPositionComputed.value==='left' || legendPositionComputed.value==='right') return 'flex items-start gap-3'
+  return ''
+})
 const containerClass = computed(() => legendPositionComputed.value==='top' || legendPositionComputed.value==='bottom' ? 'space-y-3' : 'space-y-0')
 
-const palette = ['bg-green-500','bg-amber-500','bg-violet-500','bg-sky-500','bg-rose-500','bg-blue-500']
 const legendItemsComputed = computed(() => {
   if (props.legendItems) return props.legendItems
-  const colors = props.options?.colors || []
-  return (props.series || []).map((s, i) => ({ label: s.name || `Série ${i+1}`, color: s.color || colors[i] || palette[i % palette.length] }))
+  const colors = resolvedColors.value
+  return (props.series || []).map((s, i) => ({ label: s.name || `Série ${i+1}`, color: colors[i] }))
 })
 </script>

@@ -18,6 +18,9 @@
         <Icon v-if="showTrendIcon && trendIconName" :name="trendIconName" class="w-3.5 h-3.5" />
         <span>{{ deltaDisplay }}</span>
       </div>
+      <div v-if="footerBadgeText" class="mt-2">
+        <span :class="badgeClass">{{ footerBadgeText }}</span>
+      </div>
     </template>
   </Card>
 </template>
@@ -43,7 +46,9 @@ const props = defineProps({
   iconBg: { type: Boolean, default: true },
   iconColor: { type: String, default: '' },
   variant: { type: String, default: 'default' },
-  variantStyle: { type: String, default: 'gradient' }
+  variantStyle: { type: String, default: 'gradient' },
+  footerBadgeText: { type: String, default: '' },
+  footerBadgeColor: { type: String, default: 'neutral' }
 })
 
 const formattedValue = computed(() => {
@@ -144,7 +149,7 @@ const iconTint = computed(() => {
 })
 
 const iconWrapClass = computed(() => {
-  const base = 'w-6 h-6 rounded-full flex items-center justify-center'
+  const base = 'w-8 h-8 rounded-[4px] rounded-tr-[10px] flex items-center justify-center -mt-[11px] -mb-[12px] -mr-[11px]'
   return props.iconBg ? `${base} ${iconTint.value.bg}` : base
 })
 
@@ -153,4 +158,20 @@ const iconClass = computed(() => {
   const color = props.iconColor ? props.iconColor : iconTint.value.fg
   return `${size} ${color}`
 })
+
+const badgeTint = computed(() => {
+  const map = {
+    neutral: { bg: 'bg-neutral-100', fg: 'text-neutral-700' },
+    green: { bg: 'bg-green-100', fg: 'text-green-700' },
+    amber: { bg: 'bg-amber-100', fg: 'text-amber-700' },
+    rose: { bg: 'bg-rose-100', fg: 'text-rose-700' },
+    violet: { bg: 'bg-violet-100', fg: 'text-violet-700' },
+    sky: { bg: 'bg-sky-100', fg: 'text-sky-700' },
+    blue: { bg: 'bg-blue-100', fg: 'text-blue-700' },
+    cyan: { bg: 'bg-cyan-100', fg: 'text-cyan-700' }
+  }
+  return map[props.footerBadgeColor] || map.neutral
+})
+
+const badgeClass = computed(() => `inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${badgeTint.value.bg} ${badgeTint.value.fg}`)
 </script>
