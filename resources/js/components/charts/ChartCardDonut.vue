@@ -44,7 +44,8 @@ const base = {
   chart: { toolbar: { show: false } },
   legend: { position: 'bottom', show: false },
   plotOptions: { pie: { donut: { size: undefined } } },
-  dataLabels: { enabled: true }
+  dataLabels: { enabled: true },
+  fill: { opacity: 1 }
 }
 
 const toHex = (c) => {
@@ -80,6 +81,7 @@ const computedOptions = computed(() => {
   }
   merged.legend = { ...(props.options?.legend || {}), show: false, position: merged.legend?.position || 'bottom' }
   merged.colors = resolvedColors.value
+  merged.fill = { ...(props.options?.fill || {}), opacity: 1 }
   return merged
 })
 
