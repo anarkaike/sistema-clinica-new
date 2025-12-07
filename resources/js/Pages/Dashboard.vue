@@ -1,16 +1,12 @@
 <template>
   <AppShell>
     <div class="space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h1 class="text-2xl font-semibold">Dashboard</h1>
-          <div class="text-neutral-500 text-sm">Visão geral da sua clínica de estética</div>
-        </div>
-        <div class="flex items-center gap-2">
+      <PageHeader title="Dashboard" subtitle="Visão geral da sua clínica de estética">
+        <template #actions>
           <button class="h-9 px-3 rounded-md bg-neutral-100 text-sm">Últimos 30 dias</button>
           <button class="h-9 px-3 rounded-md bg-violet-600 text-white text-sm">Gerar Relatório</button>
-        </div>
-      </div>
+        </template>
+      </PageHeader>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard title="Receita Mensal" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
@@ -24,17 +20,11 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card title="Receita vs Agendamentos">
-          <apexchart type="line" height="220" :options="lineOptions" :series="lineSeries" />
-        </Card>
-        <Card title="Procedimentos Mais Realizados (quantidade)">
-          <apexchart type="donut" height="220" :options="donutOptions" :series="donutSeries" />
-        </Card>
+        <ChartCardLine title="Receita vs Agendamentos" :height="220" :options="lineOptions" :series="lineSeries" />
+        <ChartCardDonut title="Procedimentos Mais Realizados (quantidade)" :height="220" :options="donutOptions" :series="donutSeries" />
       </div>
 
-      <Card title="Agendamentos da Semana">
-        <apexchart type="bar" height="240" :options="barOptions" :series="barSeries" />
-      </Card>
+      <ChartCardBar title="Agendamentos da Semana" :height="240" :options="barOptions" :series="barSeries" />
     </div>
   </AppShell>
 </template>
@@ -43,7 +33,10 @@
 import AppShell from '../components/layout/AppShell.vue'
 import Card from '../components/ui/Card.vue'
 import StatCard from '../components/ui/StatCard.vue'
-import VueApexCharts from 'vue3-apexcharts'
+import ChartCardLine from '../components/charts/ChartCardLine.vue'
+import ChartCardDonut from '../components/charts/ChartCardDonut.vue'
+import ChartCardBar from '../components/charts/ChartCardBar.vue'
+import PageHeader from '../components/layout/PageHeader.vue'
 import { usePage } from '@inertiajs/vue3'
 import { useAuthStore } from '../stores/auth'
 
