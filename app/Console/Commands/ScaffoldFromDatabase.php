@@ -209,6 +209,57 @@ TPL;
                 File::put($modelPath, $modelContent);
             }
 
+            $requestsDir = app_path('Http/Requests');
+            File::ensureDirectoryExists($requestsDir);
+            $requestPath = $requestsDir.'/'.$model.'Request.php';
+            if (!File::exists($requestPath) || $this->option('overwrite')) {
+                $commonRules = [];
+                foreach ($columns as $col) {
+                    $c = $col->column_name;
+                    $t = $col->data_type;
+                    $nullable = strtolower($col->is_nullable ?? 'YES') === 'yes';
+                    if (in_array($c, [$pk, 'created_at', 'updated_at', 'deleted_at'])) { continue; }
+                    $rule = [];
+                    if (!$nullable) { $rule[] = 'required'; }
+                    if (in_array($t, ['integer','bigint','smallint'])) { $rule[] = 'integer'; }
+                    elseif (in_array($t, ['numeric','decimal','real','double precision'])) { $rule[] = 'numeric'; }
+                    elseif ($t === 'boolean') { $rule[] = 'boolean'; }
+                    elseif (in_array($t, ['timestamp without time zone','timestamp with time zone','date'])) { $rule[] = 'date'; }
+                    $commonRules[$c] = implode('|', $rule) ?: '';
+                }
+                $rulesExport = '['.implode(', ', array_map(function ($k) use ($commonRules) {
+                    $val = $commonRules[$k];
+                    return "'{$k}' => " . ($val !== '' ? "'{$val}'" : "''");
+                }, array_keys($commonRules))).']';
+
+                $requestContent = <<<PHP
+<?php
+
+namespace App\Http\Requests;
+
+use Orion\Http\Requests\Request;
+
+class {$model}Request extends Request
+{
+    public function commonRules(): array
+    {
+        return {$rulesExport};
+    }
+
+    public function storeRules(): array
+    {
+        return [];
+    }
+
+    public function updateRules(): array
+    {
+        return [];
+    }
+}
+PHP;
+                File::put($requestPath, $requestContent);
+            }
+
             $factoryDir = base_path('database/factories');
             File::ensureDirectoryExists($factoryDir);
             $factoryPath = $factoryDir.'/'.$model.'Factory.php';
@@ -353,19 +404,22 @@ PHP;
 
             $controllerPath = $controllerDir.'/'.$model.'Controller.php';
             if (!File::exists($controllerPath) || $this->option('overwrite')) {
-                $controllerContent = <<<PHP
+                $controllerTemplate = <<<'TPL'
 <?php
 
-namespace App\\Http\\Controllers\\Api;
+namespace App\Http\Controllers\Api;
 
-use Orion\\Http\\Controllers\\Controller;
-use App\\Models\\{$model};
+use Orion\Http\Controllers\Controller;
+use App\Models\{{Model}};
+use App\Http\Requests\{{Model}}Request;
 
-class {$model}Controller extends Controller
+class {{Model}}Controller extends Controller
 {
-    protected \$model = {$model}::class;
+    protected $model = {{Model}}::class;
+    protected $request = {{Model}}Request::class;
 }
-PHP;
+TPL;
+                $controllerContent = str_replace('{{Model}}', $model, $controllerTemplate);
                 File::put($controllerPath, $controllerContent);
             }
 
@@ -394,6 +448,8 @@ PHP;
 
         $this->updateAuthServiceProvider($tables);
         $this->updateRepositoryServiceProvider($tables);
+        $this->ensureEventsAndObserversGenerated($tables);
+        $this->updateAppServiceProviderObservers($tables);
         $this->updateApiRoutes($tables);
 
         $this->info('Scaffolding concluído.');
@@ -438,7 +494,7 @@ PHP;
     {
         $routePath = base_path('routes/api.php');
         $existing = File::get($routePath);
-        $imports = "use Orion\\Facades\\Orion;\n";
+        $imports = "use Orion\\Facades\\Orion;\nuse Illuminate\\Support\\Facades\\Route;\n";
         if (!str_contains($existing, 'Orion\\Facades\\Orion')) {
             $existing = preg_replace('/<\?php\n/', "<?php\n\n{$imports}", $existing, 1);
         }
@@ -450,8 +506,11 @@ PHP;
                 return "    Orion::resource('{$t}', \\App\\Http\\Controllers\\Api\\{$model}Controller::class);";
             })->implode("\n");
 
+        $block = "\n// scaffolded resources\nRoute::prefix('v1')->group(function () {\n{$resources}\n});\n";
         if (!str_contains($existing, "// scaffolded resources")) {
-            $existing .= "\n// scaffolded resources\n".$resources."\n";
+            $existing .= $block;
+        } else {
+            $existing = preg_replace('/\\/\\/ scaffolded resources[\s\S]*?\n(?=\n|$)/', str_replace('\\', '\\\\', $block), $existing);
         }
 
         File::put($routePath, $existing);
@@ -486,5 +545,146 @@ class RepositoryServiceProvider extends ServiceProvider
 TPL;
         $content = str_replace('{{bindings}}', $bindingsArray, $template);
         File::put($providerPath, $content);
+    }
+
+    protected function ensureEventsAndObserversGenerated($tables): void
+    {
+        $eventsDir = app_path('Events');
+        $listenersDir = app_path('Listeners');
+        $jobsDir = app_path('Jobs');
+        $observersDir = app_path('Observers');
+        File::ensureDirectoryExists($eventsDir);
+        File::ensureDirectoryExists($listenersDir);
+        File::ensureDirectoryExists($jobsDir);
+        File::ensureDirectoryExists($observersDir);
+
+        $eventPath = $eventsDir.'/ModelChanged.php';
+        if (!File::exists($eventPath)) {
+            $eventContent = <<<'PHP'
+<?php
+
+namespace App\Events;
+
+use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Foundation\Events\Dispatchable;
+use Illuminate\Queue\SerializesModels;
+
+class ModelChanged
+{
+    use Dispatchable, InteractsWithSockets, SerializesModels;
+
+    public string $modelClass;
+    public string $action; // created|updated|deleted
+    public mixed $model;
+
+    public function __construct(string $modelClass, string $action, mixed $model)
+    {
+        $this->modelClass = $modelClass;
+        $this->action = $action;
+        $this->model = $model;
+    }
+}
+PHP;
+            File::put($eventPath, $eventContent);
+        }
+
+        $listenerPath = $listenersDir.'/ProcessModelChanged.php';
+        if (!File::exists($listenerPath)) {
+            $listenerContent = <<<'PHP'
+<?php
+
+namespace App\Listeners;
+
+use App\Events\ModelChanged;
+use App\Jobs\ProcessModelChangedJob;
+
+class ProcessModelChanged
+{
+    public function handle(ModelChanged $event): void
+    {
+        ProcessModelChangedJob::dispatch($event->modelClass, $event->action, $event->model);
+    }
+}
+PHP;
+            File::put($listenerPath, $listenerContent);
+        }
+
+        $jobPath = $jobsDir.'/ProcessModelChangedJob.php';
+        if (!File::exists($jobPath)) {
+            $jobContent = <<<'PHP'
+<?php
+
+namespace App\Jobs;
+
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
+
+class ProcessModelChangedJob implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public string $modelClass;
+    public string $action;
+    public mixed $model;
+
+    public function __construct(string $modelClass, string $action, mixed $model)
+    {
+        $this->modelClass = $modelClass;
+        $this->action = $action;
+        $this->model = $model;
+    }
+
+    public function handle(): void
+    {
+        // placeholder for async processing (audit, notifications, integrations)
+    }
+}
+PHP;
+            File::put($jobPath, $jobContent);
+        }
+
+        $providerPath = app_path('Providers/EventServiceProvider.php');
+        if (!File::exists($providerPath)) {
+            $providerContent = <<<'PHP'
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use App\Events\ModelChanged;
+use App\Listeners\ProcessModelChanged;
+
+class EventServiceProvider extends ServiceProvider
+{
+    protected $listen = [
+        ModelChanged::class => [
+            ProcessModelChanged::class,
+        ],
+    ];
+}
+PHP;
+            File::put($providerPath, $providerContent);
+        }
+    }
+
+    protected function updateAppServiceProviderObservers($tables): void
+    {
+        $providerPath = app_path('Providers/AppServiceProvider.php');
+        $existing = File::get($providerPath);
+        $import = "use App\\Observers\\ModelObserver;\n";
+        if (!str_contains($existing, 'App\\Observers\\ModelObserver')) {
+            $existing = preg_replace('/namespace App\\\\Providers;[\s\S]*?use Illuminate\\\\Support\\\\Facades\\\\URL;\n/', "$0{$import}", $existing, 1);
+        }
+
+        $lines = collect($tables)->map(function ($t) {
+            $model = Str::studly(Str::singular($t));
+            return "        \\App\\Models\\{$model}::observe(ModelObserver::class);";
+        })->implode("\n");
+
+        $existing = preg_replace('/public function boot\(\): void\n\{[\s\S]*?\n\}/', "public function boot(): void\n{\n        if (env('APP_ENV') === 'production') {\n            \\Illuminate\\Support\\Facades\\URL::forceScheme('https');\n        }\n{$lines}\n}", $existing);
+        File::put($providerPath, $existing);
     }
 }

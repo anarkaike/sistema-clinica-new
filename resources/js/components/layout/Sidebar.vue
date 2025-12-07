@@ -1,5 +1,5 @@
 <template>
-  <aside :class="[baseClasses, desktopPos, desktopWidth, mobilePos]">
+  <aside :class="[baseClasses, desktopPos, desktopWidth, mobilePos, mobileWidth]">
     <div class="h-14 flex items-center gap-2 px-3 border-b border-neutral-200">
       <button class="p-2 rounded hover:bg-neutral-100" @click="toggle">
         <Icon name="ChevronLeft" :class="collapsed ? 'rotate-180' : ''" class="w-5 h-5 text-neutral-700" />
@@ -30,21 +30,23 @@ import { defineProps, defineEmits, ref, watch, computed } from 'vue'
 import Icon from '../ui/Icon.vue'
 import SidebarItem from './SidebarItem.vue'
 
-const emit = defineEmits(['update:collapsed'])
+const emit = defineEmits(['update:collapsed', 'animating'])
 const props = defineProps({ items: { type: Array, default: () => [] }, collapsed: { type: Boolean, default: false } })
 
 const animating = ref(false)
 watch(() => props.collapsed, () => {
   animating.value = true
-  setTimeout(() => { animating.value = false }, 300)
+  emit('animating', true)
+  setTimeout(() => { animating.value = false; emit('animating', false) }, 300)
 })
 
 function toggle() {
   emit('update:collapsed', !props.collapsed)
 }
 
-const baseClasses = 'bg-white border-r border-neutral-200 overflow-hidden transition-all duration-300 ease-in-out'
+const baseClasses = 'bg-white border-r border-neutral-200 overflow-hidden ease-in-out transition-all duration-300 md:transition-none md:duration-0'
 const desktopPos = 'md:sticky md:top-0 md:h-svh'
 const desktopWidth = computed(() => (props.collapsed ? 'md:w-16' : 'md:w-64'))
-const mobilePos = computed(() => (props.collapsed ? 'relative h-svh w-16' : 'fixed inset-y-0 left-0 z-50 h-svh w-64'))
+const mobilePos = computed(() => (animating.value ? 'fixed inset-y-0 left-0 z-50 h-svh' : (props.collapsed ? 'relative h-svh' : 'fixed inset-y-0 left-0 z-50 h-svh')))
+const mobileWidth = computed(() => (props.collapsed ? 'w-16' : 'w-64'))
 </script>

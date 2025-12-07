@@ -48,6 +48,8 @@ describe('SidebarItem', () => {
     expect(group.exists()).toBe(true)
     const classes = group.classes().join(' ')
     expect(classes).toContain('relative')
+    expect(classes).toContain('border-l')
+    expect(classes).toContain('border-neutral-200')
     const gradSpans = group.findAll('span[aria-hidden]')
     expect(gradSpans.length).toBeGreaterThanOrEqual(1)
     expect(classes).toContain('rounded-lg')
