@@ -31,7 +31,6 @@
 
 <script setup>
 import AppShell from '../components/layout/AppShell.vue'
-import Card from '../components/ui/Card.vue'
 import StatCard from '../components/ui/StatCard.vue'
 import ChartCardLine from '../components/charts/ChartCardLine.vue'
 import ChartCardDonut from '../components/charts/ChartCardDonut.vue'
