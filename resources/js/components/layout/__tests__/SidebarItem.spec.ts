@@ -84,6 +84,9 @@ describe('SidebarItem', () => {
 
     await wrapper.find('button').trigger('click')
     const collapsedIcons = wrapper.findAll('a[title]')
+    const group = wrapper.find('[data-group="menu-group"]')
+    const spans = group.findAll('span[aria-hidden]')
+    expect(spans.length).toBeGreaterThanOrEqual(1)
     expect(collapsedIcons.length).toBeGreaterThanOrEqual(2)
     // Ícone do ativo deve existir
     const activeLink = collapsedIcons.find(a => a.attributes('title') === 'Geral')!

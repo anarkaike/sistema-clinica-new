@@ -1,6 +1,6 @@
 <template>
-  <aside :class="['h-svh bg-white border-r border-neutral-200 sticky top-0 overflow-hidden transition-all duration-300 ease-in-out', collapsed ? 'w-16' : 'w-64']">
-    <div class="h-14 flex items-center gap-2 px-3 border-b border-neutral-100">
+  <aside :class="[baseClasses, desktopPos, desktopWidth, mobilePos]">
+    <div class="h-14 flex items-center gap-2 px-3 border-b border-neutral-200">
       <button class="p-2 rounded hover:bg-neutral-100" @click="toggle">
         <Icon name="ChevronLeft" :class="collapsed ? 'rotate-180' : ''" class="w-5 h-5 text-neutral-700" />
       </button>
@@ -26,7 +26,7 @@
 </template>
 
 <script setup>
-import { defineProps, defineEmits, ref, watch } from 'vue'
+import { defineProps, defineEmits, ref, watch, computed } from 'vue'
 import Icon from '../ui/Icon.vue'
 import SidebarItem from './SidebarItem.vue'
 
@@ -42,4 +42,9 @@ watch(() => props.collapsed, () => {
 function toggle() {
   emit('update:collapsed', !props.collapsed)
 }
+
+const baseClasses = 'bg-white border-r border-neutral-200 overflow-hidden transition-all duration-300 ease-in-out'
+const desktopPos = 'md:sticky md:top-0 md:h-svh'
+const desktopWidth = computed(() => (props.collapsed ? 'md:w-16' : 'md:w-64'))
+const mobilePos = computed(() => (props.collapsed ? 'relative h-svh w-16' : 'fixed inset-y-0 left-0 z-50 h-svh w-64'))
 </script>
