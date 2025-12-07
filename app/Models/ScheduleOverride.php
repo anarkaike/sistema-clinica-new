@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+
+class ScheduleOverride extends Model
+{
+    use HasFactory;
+
+
+    protected $table = 'schedule_overrides';
+    protected $primaryKey = 'schedule_override_id';
+    public $incrementing = true;
+    protected $keyType = 'int';
+    public $timestamps = true;
+
+    protected $fillable = ['business_id', 'business_unit_id', 'user_id', 'start_time', 'end_time', 'reason', 'notes', 'created_by', 'updated_by'];
+    protected $casts = ['start_time' => 'datetime', 'end_time' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
+
+
+    public function business()
+    {
+        return $this->belongsTo(\App\Models\Business::class, 'business_id', 'business_id');
+    }
+
+    public function businessUnit()
+    {
+        return $this->belongsTo(\App\Models\BusinessUnit::class, 'business_unit_id', 'business_unit_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(\App\Models\User::class, 'user_id', 'id');
+    }
+
+}

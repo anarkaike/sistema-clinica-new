@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Models\User;
 use Orion\Http\Controllers\Controller;
+use App\Models\User;
 
 class UserController extends Controller
 {

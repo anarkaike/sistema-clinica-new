@@ -1,0 +1,11 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use Orion\Http\Controllers\Controller;
+use App\Models\AnamnesisQuestionScope;
+
+class AnamnesisQuestionScopeController extends Controller
+{
+    protected $model = AnamnesisQuestionScope::class;
+}

@@ -2,47 +2,80 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
-class User extends Authenticatable
+
+class User extends Model
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory;
+    use SoftDeletes;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    protected $table = 'users';
+    protected $primaryKey = 'id';
+    public $incrementing = true;
+    protected $keyType = 'int';
+    public $timestamps = true;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
+    protected $fillable = ['name', 'email', 'email_verified_at', 'password', 'remember_token', 'full_name', 'cpf', 'phone', 'birth_date', 'avatar_url', 'last_login_at', 'is_active', 'force_clear_cache', 'created_by', 'updated_by', 'auth_user_id', 'deleted_by'];
+    protected $casts = ['email_verified_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'birth_date' => 'date', 'last_login_at' => 'datetime', 'is_active' => 'boolean', 'force_clear_cache' => 'boolean', 'deleted_at' => 'datetime'];
+
+
+    public function memberships()
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        return $this->hasMany(\App\Models\Membership::class, 'user_id', 'id');
     }
+
+    public function userPatients()
+    {
+        return $this->hasMany(\App\Models\UserPatient::class, 'user_id', 'id');
+    }
+
+    public function userProfessionals()
+    {
+        return $this->hasMany(\App\Models\UserProfessional::class, 'user_id', 'id');
+    }
+
+    public function notificationSettings()
+    {
+        return $this->hasMany(\App\Models\NotificationSetting::class, 'user_id', 'id');
+    }
+
+    public function systemNotifications()
+    {
+        return $this->hasMany(\App\Models\SystemNotification::class, 'user_id', 'id');
+    }
+
+    public function userWorkSchedules()
+    {
+        return $this->hasMany(\App\Models\UserWorkSchedule::class, 'user_id', 'id');
+    }
+
+    public function professionalServices()
+    {
+        return $this->hasMany(\App\Models\ProfessionalService::class, 'user_id', 'id');
+    }
+
+    public function services()
+    {
+        return $this->belongsToMany(\App\Models\Service::class, 'professional_services', 'user_id', 'service_id');
+    }
+
+    public function scheduleOverrides()
+    {
+        return $this->hasMany(\App\Models\ScheduleOverride::class, 'user_id', 'id');
+    }
+
+    public function appointments()
+    {
+        return $this->hasMany(\App\Models\Appointment::class, 'user_id', 'id');
+    }
+
+    public function calendarIntegrations()
+    {
+        return $this->hasMany(\App\Models\CalendarIntegration::class, 'user_id', 'id');
+    }
+
 }
