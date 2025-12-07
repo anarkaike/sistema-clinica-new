@@ -1,5 +1,5 @@
 <template>
-  <Card :actions="!!icon" :class="variantClasses">
+  <Card :actions="!!icon" :class="variantClasses" headerClass="pb-2">
     <template #title>
       <span class="flex items-center gap-2">{{ title }}</span>
     </template>
