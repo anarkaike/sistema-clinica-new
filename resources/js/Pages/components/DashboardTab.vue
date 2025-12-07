@@ -1,44 +1,141 @@
 <template>
   <div class="space-y-6">
-    <Card title="StatCards">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <StatCard title="Receita Mensal" :value="530" format="currency" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-        <StatCard title="Agendamentos" :value="125" format="number" icon="Calendar" variant="green" variantStyle="soft" />
-        <StatCard title="Ticket Médio" :value="265" format="currency" icon="TrendingUp" variant="violet" variantStyle="soft" />
-        <StatCard title="NPS Score" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pontos'" icon="HeartHandshake" variant="green" variantStyle="soft" />
+  
+    <SessionHeader title="Catálogo de Botões" subtitle="Variações e tipos de botões reutilizaveis do sistema" />
+    <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3">
+
+      <Card title="StatCards">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <StatCard title="Receita Mensal" :value="530" format="currency" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+          <StatCard title="Agendamentos" :value="125" format="number" icon="Calendar" variant="green" variantStyle="soft" />
+          <StatCard title="Ticket Médio" :value="265" format="currency" icon="TrendingUp" variant="violet" variantStyle="soft" />
+          <StatCard title="NPS Score" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pontos'" icon="HeartHandshake" variant="green" variantStyle="soft" />
+        </div>
+      </Card>
+
+
+      <Card title="Cards por Appearance">
+        <div class="space-y-6">
+          <div>
+            <div class="text-sm font-semibold mb-2">Appearance: soft (default)</div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <Card title="Relatório" subtitle="Vendas do mês" appearance="soft" variant="blue" actions>
+                <div>Conteúdo do card</div>
+                <div>Conteúdo do card</div>
+                <div>Conteúdo do card</div>
+              </Card>
+              <Card title="Agendamentos" subtitle="Semana atual" appearance="soft" variant="green" actions>
+                <div>Conteúdo do card</div>
+              </Card>
+              <Card title="Conversão" subtitle="Últimos 30 dias" appearance="soft" variant="violet" actions>
+                <div>Conteúdo do card</div>
+              </Card>
+              <Card title="Alertas" subtitle="Pendências" appearance="soft" variant="amber" actions>
+                <div>Conteúdo do card</div>
+              </Card>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-sm font-semibold mb-2">Appearance: solid</div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <Card title="Relatório" subtitle="Vendas do mês" appearance="solid" variant="blue" actions>
+                <div>Conteúdo do card</div>
+                <div>Conteúdo do card</div>
+                <div>Conteúdo do card</div>
+              </Card>
+              <Card title="Agendamentos" subtitle="Semana atual" appearance="solid" variant="green" actions>
+                <div>Conteúdo do card</div>
+              </Card>
+              <Card title="Conversão" subtitle="Últimos 30 dias" appearance="solid" variant="violet" actions>
+                <div>Conteúdo do card</div>
+              </Card>
+              <Card title="Alertas" subtitle="Pendências" appearance="solid" variant="amber" actions>
+                <div>Conteúdo do card</div>
+              </Card>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-sm font-semibold mb-2">Appearance: outline</div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <Card title="Relatório" subtitle="Vendas do mês" appearance="outline" variant="blue" actions>
+                <div>Conteúdo do card</div>
+                <div>Conteúdo do card</div>
+                <div>Conteúdo do card</div>
+              </Card>
+              <Card title="Agendamentos" subtitle="Semana atual" appearance="outline" variant="green" actions>
+                <div>Conteúdo do card</div>
+              </Card>
+              <Card title="Conversão" subtitle="Últimos 30 dias" appearance="outline" variant="violet" actions>
+                <div>Conteúdo do card</div>
+              </Card>
+              <Card title="Alertas" subtitle="Pendências" appearance="outline" variant="amber" actions>
+                <div>Conteúdo do card</div>
+              </Card>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-sm font-semibold mb-2">Appearance: ghost</div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <Card title="Relatório" subtitle="Vendas do mês" appearance="ghost" variant="blue" actions>
+                <div>Conteúdo do card</div>
+                <div>Conteúdo do card</div>
+                <div>Conteúdo do card</div>
+              </Card>
+              <Card title="Agendamentos" subtitle="Semana atual" appearance="ghost" variant="green" actions>
+                <div>Conteúdo do card</div>
+              </Card>
+              <Card title="Conversão" subtitle="Últimos 30 dias" appearance="ghost" variant="violet" actions>
+                <div>Conteúdo do card</div>
+              </Card>
+              <Card title="Alertas" subtitle="Pendências" appearance="ghost" variant="amber" actions>
+                <div>Conteúdo do card</div>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </Card>
+
+
+      <Card title="StatCards: Variações">
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <StatCard v-for="(v,i) in statVariants" :key="i" :title="v.title" :value="v.value" :format="v.format" :currency="v.currency" :locale="v.locale" :fractionDigits="v.fractionDigits" :delta="v.delta" :deltaSuffix="v.deltaSuffix" :invert="v.invert" :loading="v.loading" :showTrendIcon="v.showTrendIcon" :icon="v.icon" :iconBg="v.iconBg" :iconColor="v.iconColor" :variant="v.variant" :variantStyle="v.variantStyle" :footerBadgeText="v.footerBadgeText" :footerBadgeColor="v.footerBadgeColor" />
+        </div>
+      </Card>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Card title="Gráfico de Linha">
+          <ChartCardLine title="Receita vs Agendamentos" subtitle="Evolução mensal da receita e número de procedimentos" :height="220" :options="lineOptions" :series="lineSeries" legendAlign="center" />
+        </Card>
+        <Card title="Gráfico de Donut (direita)">
+          <ChartCardDonut title="Procedimentos" subtitle="Distribuição por tipo" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
+        </Card>
       </div>
-    </Card>
-    <Card title="StatCards: Variações">
-      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        <StatCard v-for="(v,i) in statVariants" :key="i" :title="v.title" :value="v.value" :format="v.format" :currency="v.currency" :locale="v.locale" :fractionDigits="v.fractionDigits" :delta="v.delta" :deltaSuffix="v.deltaSuffix" :invert="v.invert" :loading="v.loading" :showTrendIcon="v.showTrendIcon" :icon="v.icon" :iconBg="v.iconBg" :iconColor="v.iconColor" :variant="v.variant" :variantStyle="v.variantStyle" :footerBadgeText="v.footerBadgeText" :footerBadgeColor="v.footerBadgeColor" />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Card title="Gráfico de Barras">
+          <ChartCardBar title="Agendamentos da Semana" subtitle="Confirmados vs No-Show por dia" :height="240" :options="barOptions" :series="barSeries" legendAlign="center" />
+        </Card>
+        <Card title="Gráfico Misto (linha + barras)">
+          <ChartCardMixed title="Fluxo de caixa" subtitle="Entradas, saídas e saldo por mês" :height="240" :options="mixedOptions" :series="mixedSeries" legendAlign="center" />
+        </Card>
       </div>
-    </Card>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <Card title="Gráfico de Linha">
-        <ChartCardLine title="Receita vs Agendamentos" subtitle="Evolução mensal da receita e número de procedimentos" :height="220" :options="lineOptions" :series="lineSeries" legendAlign="center" />
-      </Card>
-      <Card title="Gráfico de Donut (direita)">
-        <ChartCardDonut title="Procedimentos" subtitle="Distribuição por tipo" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
-      </Card>
+
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <Card title="Gráfico de Barras">
-        <ChartCardBar title="Agendamentos da Semana" subtitle="Confirmados vs No-Show por dia" :height="240" :options="barOptions" :series="barSeries" legendAlign="center" />
-      </Card>
-      <Card title="Gráfico Misto (linha + barras)">
-        <ChartCardMixed title="Fluxo de caixa" subtitle="Entradas, saídas e saldo por mês" :height="240" :options="mixedOptions" :series="mixedSeries" legendAlign="center" />
-      </Card>
-    </div>
+
+
   </div>
+
 </template>
 
 <script setup>
-import Card from '../../components/ui/Card.vue'
-import StatCard from '../../components/ui/StatCard.vue'
-import ChartCardLine from '../../components/charts/ChartCardLine.vue'
-import ChartCardDonut from '../../components/charts/ChartCardDonut.vue'
-import ChartCardBar from '../../components/charts/ChartCardBar.vue'
-import ChartCardMixed from '../../components/charts/ChartCardMixed.vue'
+import Card from '@components/ui/Card.vue'
+import StatCard from '@components/ui/StatCard.vue'
+import ChartCardLine from '@components/charts/ChartCardLine.vue'
+import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
+import ChartCardBar from '@components/charts/ChartCardBar.vue'
+import ChartCardMixed from '@components/charts/ChartCardMixed.vue'
+import SessionHeader from '@components/layout/SessionHeader.vue'
 import { ref } from 'vue'
 
 const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: ['jun','jul','ago','set','out','nov'] }, colors: ['#3b82f6', '#22c55e'] }
@@ -69,4 +166,3 @@ const statVariants = [
   { title:'Crescimento', value:7.5, format:'percent', fractionDigits:1, delta:1.2, variant:'blue', variantStyle:'soft', icon:'LineChart' },
 ]
 </script>
-

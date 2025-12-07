@@ -103,17 +103,17 @@
   </template>
 
 <script setup>
-import AppShell from '../components/layout/AppShell.vue'
-import PageHeader from '../components/layout/PageHeader.vue'
-import Card from '../components/ui/Card.vue'
-import StatCard from '../components/ui/StatCard.vue'
-import GlobalButton from '../components/ui/buttons/GlobalButton.vue'
-import PeriodPickerButton from '../components/ui/PeriodPickerButton.vue'
-import ChartCardArea from '../components/charts/ChartCardArea.vue'
-import ChartCardDonut from '../components/charts/ChartCardDonut.vue'
-import ChartCardBar from '../components/charts/ChartCardBar.vue'
-import Badge from '../components/ui/Badge.vue'
-import Icon from '../components/ui/Icon.vue'
+import AppShell from '@components/layout/AppShell.vue'
+import PageHeader from '@components/layout/PageHeader.vue'
+import Card from '@components/ui/Card.vue'
+import StatCard from '@components/ui/StatCard.vue'
+import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
+import ChartCardArea from '@components/charts/ChartCardArea.vue'
+import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
+import ChartCardBar from '@components/charts/ChartCardBar.vue'
+import Badge from '@components/ui/Badge.vue'
+import Icon from '@components/ui/Icon.vue'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
 

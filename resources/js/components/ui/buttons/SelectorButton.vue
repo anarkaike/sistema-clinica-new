@@ -32,7 +32,7 @@
 import GlobalButton from './GlobalButton.vue'
 import Icon from '../Icon.vue'
 import { computed, ref, watch } from 'vue'
-const props = defineProps({ label: { type: String, default: 'Selecionar tipo' }, value: { type: [String, Number, Array], default: null }, types: { type: Array, default: () => [] }, multiple: { type: Boolean, default: false }, filterable: { type: Boolean, default: false } })
+const props = defineProps({ label: { type: String, default: 'Selecionar' }, value: { type: [String, Number, Array], default: null }, types: { type: Array, default: () => [] }, multiple: { type: Boolean, default: false }, filterable: { type: Boolean, default: false } })
 const emit = defineEmits(['select'])
 const pendingKey = ref(props.value != null && !Array.isArray(props.value) ? String(props.value) : null)
 const pendingKeys = ref(Array.isArray(props.value) ? props.value.map(v => String(v)) : [])

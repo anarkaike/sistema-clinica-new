@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, it, expect } from 'vitest'
 import UsersIndex from '../Index.vue'
-import CreateUpdateButton from '../../../components/ui/buttons/CreateUpdateButton.vue'
+import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 
 describe('Users/Index', () => {
   it('exibe título e botão novo usuário', () => {
