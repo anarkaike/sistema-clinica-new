@@ -1,5 +1,5 @@
 <template>
-  <header class="h-14 bg-white border-b border-neutral-200 flex items-center px-4 gap-3 sticky top-0 z-10">
+  <header class="h-17.5 bg-white border-b border-neutral-200 flex items-center px-4 gap-3 sticky top-0 z-10">
     <button class="p-2 rounded hover:bg-neutral-100" @click="$emit('toggle-sidebar')">
       <Icon name="Menu" class="w-5 h-5 text-neutral-700" />
     </button>

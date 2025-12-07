@@ -8,7 +8,9 @@ Route::middleware('api')->group(function () {
     Route::get('ping', fn () => response()->json(['ok' => true]));
     Orion::resource('users', UserController::class);
 });
+
 // scaffolded resources
+Route::prefix('v1')->group(function () {
     Orion::resource('anamnesis_answers', \App\Http\Controllers\Api\AnamnesisAnswerController::class);
     Orion::resource('anamnesis_question_scopes', \App\Http\Controllers\Api\AnamnesisQuestionScopeController::class);
     Orion::resource('anamnesis_questions', \App\Http\Controllers\Api\AnamnesisQuestionController::class);
@@ -51,3 +53,4 @@ Route::middleware('api')->group(function () {
     Orion::resource('user_patients', \App\Http\Controllers\Api\UserPatientController::class);
     Orion::resource('user_professionals', \App\Http\Controllers\Api\UserProfessionalController::class);
     Orion::resource('user_work_schedules', \App\Http\Controllers\Api\UserWorkScheduleController::class);
+});

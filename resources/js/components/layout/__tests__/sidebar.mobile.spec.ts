@@ -26,7 +26,8 @@ describe('Sidebar mobile overlay', () => {
 })
 
 describe('AppShell backdrop', () => {
-  it('exibe backdrop no mobile quando sidebar expandida e fecha ao clique', async () => {
+  it('exibe backdrop no mobile quando sidebar expandida e fecha ao clique após animação', async () => {
+    vi.useFakeTimers()
     localStorage.setItem('ui:sidebarCollapsed', 'false')
     const wrapper = mount(AppShell, {
       slots: { default: defineComponent({ template: '<div />' }) }
@@ -35,6 +36,7 @@ describe('AppShell backdrop', () => {
     const backdrop = () => wrapper.find('[class*="bg-black/40"]')
     expect(backdrop().exists()).toBe(true)
     await backdrop().trigger('click')
+    vi.advanceTimersByTime(300)
     await nextTick()
     expect(backdrop().exists()).toBe(false)
   })
