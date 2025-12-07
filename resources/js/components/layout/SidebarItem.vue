@@ -1,25 +1,122 @@
 <template>
   <div>
-    <a v-if="!item.children" :href="item.href" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-neutral-100 text-neutral-700">
-      <Icon :name="item.icon" class="w-5 h-5" />
-      <span v-if="!collapsed" class="text-sm">{{ item.label }}</span>
+    <a
+      v-if="!item.children"
+      :href="item.href"
+      :class="[
+        'flex items-center gap-2 px-3 py-2 rounded',
+        isActive(item?.href)
+          ? activeClasses
+          : 'hover:bg-neutral-100 text-neutral-700'
+      ]"
+    >
+      <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
+      <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
+      <span v-if="isActive(item?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/40 via-blue-500/10 to-transparent pointer-events-none rounded-[20px]"></span>
     </a>
-    <div v-else>
-      <button @click="open = !open" class="w-full flex items-center gap-2 px-3 py-2 rounded hover:bg-neutral-100 text-neutral-700">
-        <Icon :name="item.icon" class="w-5 h-5" />
-        <span v-if="!collapsed" class="flex-1 text-left text-sm">{{ item.label }}</span>
-        <Icon v-if="!collapsed" name="ChevronDown" class="w-4 h-4 ml-auto" :class="open ? 'rotate-180' : ''" />
+    <div v-else data-group="menu-group" :class="['relative rounded-lg overflow-hidden', showGradients ? 'bg-white' : '']">
+      <span v-if="showGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-neutral-400/35 via-neutral-200/8 to-transparent pointer-events-none rounded-[20px]"></span>
+      <button
+        @click="toggle"
+        :class="[
+          'w-full flex items-center gap-2 px-3 py-2 rounded',
+          hasActiveChild ? 'bg-neutral-50 text-neutral-800' : 'hover:bg-neutral-100 text-neutral-700'
+        ]"
+      >
+        <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
+        <span v-if="!collapsed && !animating" class="flex-1 text-left text-sm">{{ item.label }}</span>
+        <Icon v-if="!collapsed && !animating" name="ChevronDown" class="w-4 h-4 ml-auto" :class="open ? 'rotate-180' : ''" />
       </button>
-      <div v-show="open && !collapsed" class="ml-9 mt-1 space-y-1">
-        <a v-for="child in item.children" :key="child.key" :href="child.href" class="block text-sm px-3 py-1.5 rounded hover:bg-neutral-100 text-neutral-700">{{ child.label }}</a>
+      <div
+        v-show="open && !collapsed && !animating"
+        class="ml-3 mt-1 space-y-1"
+      >
+        <a
+          v-for="child in item.children"
+          :key="child.key"
+          :href="child.href"
+          :class="[
+            'block text-sm px-2 py-1.5 rounded',
+            isActive(child?.href)
+              ? activeClasses
+              : 'hover:bg-neutral-100 text-neutral-700'
+          ]"
+        >
+          <span class="flex items-center gap-2">
+            <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4 shrink-0" />
+            <span>{{ child.label }}</span>
+          </span>
+          <span v-if="isActive(child?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/30 via-blue-500/10 to-transparent pointer-events-none"></span>
+        </a>
+      </div>
+
+      <div
+        v-show="open && (collapsed || isExpanding)"
+        class="mt-1 flex flex-col items-start gap-1 pl-3"
+      >
+        <a
+          v-for="child in item.children"
+          :key="child.key"
+          :href="child.href"
+          :title="child.label"
+          :class="[
+            'inline-flex items-center justify-center w-8 h-8 rounded-md',
+            isActive(child?.href) ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100 text-neutral-500'
+          ]"
+        >
+          <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4" />
+          <Icon v-else name="Circle" class="w-4 h-4" />
+        </a>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import Icon from '../ui/Icon.vue'
-defineProps({ item: Object, collapsed: Boolean })
+const props = defineProps({ item: Object, collapsed: Boolean, animating: Boolean })
+const STORE_KEY = `ui:submenu:${props.item?.key}`
 const open = ref(false)
+try {
+  const raw = localStorage.getItem(STORE_KEY)
+  if (raw) open.value = JSON.parse(raw)
+} catch {}
+
+function persist() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(open.value)) } catch {}
+}
+
+function toggle() {
+  open.value = !open.value
+  persist()
+}
+
+function normalizePath(path) {
+  try {
+    const u = new URL(path, window.location.origin)
+    let p = u.pathname
+    if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1)
+    return p
+  } catch {
+    return path || ''
+  }
+}
+
+function isActive(href) {
+  if (!href) return false
+  const current = normalizePath(window.location.pathname)
+  const target = normalizePath(href)
+  return current === target
+}
+
+const hasActiveChild = computed(() => Array.isArray(props.item?.children) && props.item.children.some(c => isActive(c?.href)))
+
+const showGradients = computed(() => (open.value || hasActiveChild.value) && !props.collapsed && !props.animating)
+
+const activeClasses = 'bg-gradient-to-r from-blue-600 to-blue-500 text-white relative'
+const isCollapsing = computed(() => props.animating && props.collapsed)
+const isExpanding = computed(() => props.animating && !props.collapsed)
+
+
 </script>

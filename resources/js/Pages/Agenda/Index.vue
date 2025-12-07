@@ -1,0 +1,162 @@
+<template>
+  <AppShell>
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-semibold">Agenda</h1>
+          <div class="text-neutral-500 text-sm">Gerencie agendamentos e horários disponíveis</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="h-9 px-3 rounded-md bg-violet-600 text-white text-sm whitespace-nowrap inline-flex items-center">+ Novo Agendamento</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+        <div class="lg:col-span-1 space-y-4">
+          <Card :actions="true">
+            <template #title>
+              <div class="flex items-center gap-2">
+                <Icon name="Calendar" class="w-4 h-4 text-neutral-700" />
+                <span>Calendário</span>
+              </div>
+            </template>
+            <template #actions>
+              <button class="h-8 px-2 rounded-md bg-transparent text-sm text-neutral-700 hover:bg-neutral-100">Hoje</button>
+            </template>
+            <MiniMonth :value="selectedDate" :dots="eventDots" :counts="dayCounts" @select="onSelectDate" />
+          </Card>
+          <Card title="Lotação do dia">
+            <OccupancyList :date="selectedDate" :items="occupancy" />
+          </Card>
+          <Card title="Status">
+            <StatusLegend :stats="statusStats" />
+          </Card>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3">
+          <Card>
+            <div class="flex items-center gap-2">
+              <SearchBar class="flex-1" />
+              <FilterDropdown v-model="filters" :categories="filterCategories" />
+            </div>
+          </Card>
+          <div class="flex items-center gap-2">
+            <button :class="view==='day' ? activeTab : ghostTab" @click="view='day'">Visualização do Dia</button>
+            <button :class="view==='week' ? activeTab : ghostTab" @click="view='week'">Visualização da Semana</button>
+            <button :class="view==='list' ? activeTab : ghostTab" @click="view='list'">Lista de Agendamentos</button>
+          </div>
+          <Card>
+            <ClinicCalendar v-if="view==='week'" :events="filteredEvents" :view="view" :date="selectedDate" :totalsByDay="totalsByDay" />
+            <div v-else></div>
+          </Card>
+        </div>
+      </div>
+    </div>
+  </AppShell>
+</template>
+
+<script setup>
+import AppShell from '../../components/layout/AppShell.vue'
+import Card from '../../components/ui/Card.vue'
+import SearchBar from '../../components/ui/SearchBar.vue'
+import FilterDropdown from '../../components/ui/FilterDropdown.vue'
+import MiniMonth from '../../components/calendar/MiniMonth.vue'
+import OccupancyList from '../../components/calendar/OccupancyList.vue'
+import StatusLegend from '../../components/calendar/StatusLegend.vue'
+import ClinicCalendar from '../../components/calendar/ClinicCalendar.vue'
+import { ref, computed } from 'vue'
+import Icon from '../../components/ui/Icon.vue'
+
+const selectedDate = ref(new Date())
+function onSelectDate(d){ selectedDate.value = d }
+const view = ref('week')
+
+const activeTab = 'h-9 px-3 rounded-md bg-blue-600 text-white text-sm'
+const ghostTab = 'h-9 px-3 rounded-md bg-transparent text-sm text-neutral-700 hover:bg-neutral-100'
+
+const events = computed(() => [
+  { title: 'Paciente Demo', start: isoDate(selectedDate.value,'09:00'), end: isoDate(selectedDate.value,'10:00'), extendedProps:{ status:'confirmado', doctor:'Dra. Alice Marins', role:'Dermatologista', procedure:'Drenagem Linfática' } },
+  { title: 'Dr. Caio Menezes', start: isoDate(selectedDate.value,'11:00'), end: isoDate(selectedDate.value,'12:00'), extendedProps:{ status:'pendente', doctor:'Dra. Demo Profissional', role:'Esteticista', procedure:'Limpeza de Pele' } },
+  { title: 'Dr. Henrique Prado', start: isoDate(selectedDate.value,'15:00'), end: isoDate(selectedDate.value,'15:45'), extendedProps:{ status:'concluido', doctor:'Dra. Manuela Rocha', role:'Podóloga', procedure:'Consulta Preventiva de Pele' } },
+])
+
+const filters = ref({})
+
+const filterCategories = computed(() => {
+  const base = events.value
+  const by = (field) => {
+    const m = {}
+    base.forEach(e => { const k = e.extendedProps?.[field]; if(!k) return; m[k] = (m[k]||0)+1 })
+    return Object.entries(m).map(([label,count]) => ({ value: label, label, count }))
+  }
+  const statusLabels = { pendente:'Pendente', confirmado:'Confirmado', reagendado:'Reagendado', concluido:'Concluído', cancelado:'Cancelado', 'no-show':'No-Show' }
+  const statusCounts = Object.keys(statusLabels).map(k => ({ value:k, label:statusLabels[k], count: base.filter(e => e.extendedProps?.status===k).length }))
+  return [
+    { key:'resumo', label:'Resumo', icon:'Filter', type:'summary' },
+    { key:'status', label:'Status', icon:'Tag', type:'options', options: statusCounts },
+    { key:'profissional', label:'Profissional', icon:'Stethoscope', type:'options', searchable:true, searchPlaceholder:'Buscar profissionais...', options: by('doctor') },
+    { key:'categoria', label:'Categoria', icon:'Shapes', type:'options', options: by('role') },
+    { key:'procedimento', label:'Procedimento', icon:'Sparkles', type:'options', searchable:true, searchPlaceholder:'Buscar procedimentos...', options: by('procedure') },
+    { key:'periodo', label:'Período', icon:'Calendar', type:'options', options:[ { value:'hoje', label:'Hoje' }, { value:'semana', label:'Esta Semana' }, { value:'mes', label:'Este Mês' } ] },
+  ]
+})
+
+const filteredEvents = computed(() => {
+  let arr = events.value
+  const f = filters.value
+  if (f.status) arr = arr.filter(e => e.extendedProps?.status === f.status)
+  if (f.profissional) arr = arr.filter(e => e.extendedProps?.doctor === f.profissional)
+  if (f.categoria) arr = arr.filter(e => e.extendedProps?.role === f.categoria)
+  if (f.procedimento) arr = arr.filter(e => e.extendedProps?.procedure === f.procedimento)
+  if (f.periodo==='hoje') {
+    const key = new Date(selectedDate.value).toISOString().slice(0,10)
+    arr = arr.filter(e => e.start.slice(0,10)===key)
+  }
+  if (f.periodo==='semana') {
+    const d = new Date(selectedDate.value)
+    const start = new Date(d); start.setDate(start.getDate()-((start.getDay()+6)%7))
+    const end = new Date(start); end.setDate(end.getDate()+6)
+    arr = arr.filter(e => { const t=new Date(e.start); return t>=start && t<=end })
+  }
+  if (f.periodo==='mes') {
+    const d = new Date(selectedDate.value)
+    arr = arr.filter(e => { const t=new Date(e.start); return t.getFullYear()===d.getFullYear() && t.getMonth()===d.getMonth() })
+  }
+  return arr
+})
+
+function isoDate(base, time){ const d = new Date(base); const [hh,mm] = time.split(':'); d.setHours(hh,mm||'00',0,0); return d.toISOString() }
+
+const eventDots = computed(() => filteredEvents.value.map(e => e.start.slice(0,10)))
+
+const totalsByDay = computed(() => {
+  const map = {}
+  filteredEvents.value.forEach(e => {
+    const k = e.start.slice(0,10)
+    map[k] = map[k] || { count: 0, pill: '' }
+    map[k].count++
+  })
+  const todayKey = new Date(selectedDate.value).toISOString().slice(0,10)
+  if (map[todayKey]) map[todayKey].pill = 'de hoje'
+  return map
+})
+
+const dayCounts = computed(() => {
+  const out = {}
+  Object.keys(totalsByDay.value).forEach(k => { out[k] = totalsByDay.value[k].count })
+  return out
+})
+
+const occupancy = [
+  { name:'Dra. Alice Morais', percent:48, hours:'5h / 11h' },
+  { name:'Dr. Felipe Ramos', percent:61, hours:'6h / 11h' },
+  { name:'Dra. Bianca Azevedo', percent:0, hours:'0h / 11h' },
+]
+const statusStats = [
+  { key:'pendente', label:'Pendente', color:'#f59e0b', value:27 },
+  { key:'confirmado', label:'Confirmado', color:'#22c55e', value:63 },
+  { key:'cancelado', label:'Cancelado', color:'#ef4444', value:8 },
+  { key:'concluido', label:'Concluído', color:'#3b82f6', value:22 },
+  { key:'no-show', label:'No-Show', color:'#7c3aed', value:7 },
+]
+</script>

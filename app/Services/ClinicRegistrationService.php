@@ -15,11 +15,13 @@ class ClinicRegistrationService
 {
     public function register(array $payload): array
     {
-        return DB::transaction(function () use ($payload) {
-            $adminRole = Role::firstOrCreate(
-                ['slug' => 'admin'],
-                ['role_name' => 'Administrador']
-            );
+            $adminRole = Role::where('slug', 'admin')->first();
+            if (!$adminRole) {
+                $adminRole = Role::create([
+                    'slug' => 'admin',
+                    'role_name' => 'Administrador',
+                ]);
+            }
 
             $mvId = DB::table('market_verticals')->value('market_vertical_id');
             if (!$mvId) {
@@ -76,6 +78,5 @@ class ClinicRegistrationService
                 'membership' => $membership,
                 'role' => $adminRole,
             ];
-        });
     }
 }

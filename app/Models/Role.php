@@ -4,24 +4,38 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 class Role extends Model
 {
     use HasFactory;
+    use SoftDeletes;
+
 
     protected $table = 'roles';
     protected $primaryKey = 'role_id';
     public $incrementing = true;
     protected $keyType = 'int';
+    public $timestamps = true;
 
-    protected $fillable = [
-        'role_name',
-        'slug',
-        'description',
-    ];
+    protected $fillable = ['role_name', 'slug', 'description'];
+    protected $casts = ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
+
+
+    public function rolePermissions()
+    {
+        return $this->hasMany(\App\Models\RolePermission::class, 'role_id', 'role_id');
+    }
+
+    public function permissions()
+    {
+        return $this->belongsToMany(\App\Models\Permission::class, 'role_permissions', 'role_id', 'permission_id');
+    }
 
     public function memberships()
     {
-        return $this->hasMany(Membership::class, 'role_id', 'role_id');
+        return $this->hasMany(\App\Models\Membership::class, 'role_id', 'role_id');
     }
+
 }

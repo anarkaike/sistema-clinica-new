@@ -1,7 +1,11 @@
 <template>
-  <div class="bg-white rounded-lg border border-neutral-200 shadow-sm">
-    <div v-if="title || actions" class="px-4 py-3 border-b border-neutral-100 flex items-center justify-between">
-      <div class="font-medium">{{ title }}</div>
+  <div class="bg-white rounded-2xl border border-neutral-200 shadow-[0_1px_1px_rgba(0,0,0,0.06)]">
+    <div v-if="title || actions" class="px-5 py-3.5 border-b border-neutral-100 flex items-center justify-between">
+      <div class="text-sm font-medium flex items-center gap-2">
+        <slot name="title">
+          {{ title }}
+        </slot>
+      </div>
       <div><slot name="actions" /></div>
     </div>
     <div class="p-4"><slot /></div>

@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+
+class NotificationSetting extends Model
+{
+    use HasFactory;
+    use SoftDeletes;
+
+
+    protected $table = 'notification_settings';
+    protected $primaryKey = 'notification_setting_id';
+    public $incrementing = true;
+    protected $keyType = 'int';
+    public $timestamps = true;
+
+    protected $fillable = ['business_unit_id', 'business_id', 'user_id', 'email_alerts', 'msg_alerts', 'appointment_reminders', 'marketing_emails'];
+    protected $casts = ['email_alerts' => 'boolean', 'msg_alerts' => 'boolean', 'appointment_reminders' => 'boolean', 'marketing_emails' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
+
+
+    public function businessUnit()
+    {
+        return $this->belongsTo(\App\Models\BusinessUnit::class, 'business_unit_id', 'business_unit_id');
+    }
+
+    public function business()
+    {
+        return $this->belongsTo(\App\Models\Business::class, 'business_id', 'business_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(\App\Models\User::class, 'user_id', 'id');
+    }
+
+}
