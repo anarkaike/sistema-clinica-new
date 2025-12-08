@@ -230,7 +230,7 @@ const wrapperStyle = computed(() => {
 const headerStyle = computed(() => {
   const appearance = effectiveAppearance.value
   const s = styles.value
-  if (!s) return { borderColor: '#d1d5db' }
+  if (!s) return { backgroundImage: `linear-gradient(45deg, rgba(237, 240, 244, 0.5) 0%, rgba(234, 234, 234, 0.1) 100%)`, borderColor: '#e5e7eb' }
   if (appearance === 'soft') return { backgroundImage: `linear-gradient(140deg, ${lightenHex(s.base, 0)} 0%, ${lightenHex(s.base, 0.6)} 30%, ${lightenHex(s.base, 0.8)} 100%)`, borderColor: '#e5e7eb' }
   if (appearance === 'solid') return { backgroundImage: `linear-gradient(45deg, ${desaturateHex(s.hover, 0.2)} 10%, ${s.bright} 60%, ${s.light || s.bright} 100%)`, borderColor: '#e5e7eb' }
   if (appearance === 'outline') return { backgroundImage: `linear-gradient(45deg, ${s.base} 0%, #ffffff 100%)`, borderColor: lightenHex(s.text, 0.75) }
