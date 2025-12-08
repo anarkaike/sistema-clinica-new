@@ -156,7 +156,7 @@ const styles = computed(() => ({
 const wrapperClass = computed(() => {
   const appearance = effectiveAppearance.value
   if (appearance === 'outline') return 'bg-transparent border'
-  if (appearance === 'ghost') return 'bg-transparent !border-0'
+  if (appearance === 'ghost') return 'bg-transparent border'
   const palette = appearance === 'solid' ? mapSolid : mapSoft
   const base = palette[props.variant] || palette.default
   return appearance === 'solid' ? `${base} text-white` : base
@@ -165,10 +165,11 @@ const wrapperClass = computed(() => {
 const wrapperStyle = computed(() => {
   const appearance = effectiveAppearance.value
   const s = styles.value
-  if (!s) return null
+  if (!s) return { borderColor: '#d1d5db' }
   if (appearance === 'soft') return { backgroundImage: `linear-gradient(-5deg, ${lightenHex(s.base, 1)} 0%, ${lightenHex(s.base, 0.5)} 90%, ${lightenHex(s.base, 0)} 100%)`, borderColor: s.base }
   if (appearance === 'solid') return { backgroundImage: `linear-gradient(45deg, ${s.bright} 0%, ${s.hover} 100%)` }
-  if (appearance === 'outline') return { borderColor: s.text }
+  if (appearance === 'outline') return { borderColor: lightenHex(s.text, 0.65) }
+  if (appearance === 'ghost') return { borderColor: '#e2e8f0' }
   return null
 })
 
@@ -177,10 +178,10 @@ const headerStyle = computed(() => {
   const s = styles.value
   if (!s) return null
   if (appearance === 'soft') return { backgroundImage: `linear-gradient(140deg, ${lightenHex(s.base, 0)} 0%, ${lightenHex(s.base, 0.6)} 30%, ${lightenHex(s.base, 0.8)} 100%)`, borderColor: '#e5e7eb' }
-  if (appearance === 'solid') return { backgroundImage: `linear-gradient(45deg, ${s.light || s.bright} 0%, ${s.bright} 40%, ${s.hover} 100%)`, borderColor: '#e5e7eb' }
-  if (appearance === 'outline') return { backgroundImage: `linear-gradient(45deg, #ffffff 0%, ${s.base} 100%)`, borderColor: '#e5e7eb' }
-  if (appearance === 'ghost') return { backgroundImage: `linear-gradient(45deg, #ffffff 0%, ${s.base} 100%)`, borderColor: '#e5e7eb' }
-  return null
+  if (appearance === 'solid') return { backgroundImage: `linear-gradient(45deg, ${s.hover} 0%, ${s.bright} 60%, ${s.light || s.bright} 100%)`, borderColor: '#e5e7eb' }
+  if (appearance === 'outline') return { backgroundImage: `linear-gradient(45deg, ${s.base} 0%, #ffffff 100%)`, borderColor: lightenHex(s.text, 0.75) }
+  if (appearance === 'ghost') return { backgroundImage: `linear-gradient(45deg, ${lightenHex(s.base, 0.68)} 0%, ${lightenHex(s.base, 0.85)} 55%, #ffffff 100%)`, borderColor: '#e2e8f0' }
+  return { borderColor: '#d1d5db' }
 })
 
 function hexToRgba(hex, alpha){
