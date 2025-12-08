@@ -2,7 +2,7 @@
   <div class="space-y-6">
   
     <SessionHeader title="Cards & Estatisticas" subtitle="Variações e tipos de cards de estatisticas reutilizaveis do sistema" />
-    <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3">
+    <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3 pr-5">
 
 
       <Card title="Exemplo Variados" subtitle="Aparência soft com diferentes tipos de informações">
@@ -18,81 +18,10 @@
         </div>
       </Card>
 
-      <Card title="Aparência solid" subtitle="Aparência mais intensa, com destaque visual">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <Card title="Relatório" subtitle="Vendas do mês" appearance="solid" variant="blue" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-            <div>Conteúdo do card</div>
-            <div>Conteúdo do card</div>
-          </Card>
-          <Card title="Agendamentos" subtitle="Semana atual" appearance="solid" variant="green" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-          </Card>
-          <Card title="Conversão" subtitle="Últimos 30 dias" appearance="solid" variant="violet" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-          </Card>
-          <Card title="Alertas" subtitle="Pendências" appearance="solid" variant="amber" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-          </Card>
-        </div>
-      </Card>
-
-      <Card title="Aparência soft" subtitle="Aparência padrão, clara e discreta">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <Card title="Relatório" subtitle="Vendas do mês" appearance="soft" variant="blue" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-            <div>Conteúdo do card</div>
-            <div>Conteúdo do card</div>
-          </Card>
-          <Card title="Agendamentos" subtitle="Semana atual" appearance="soft" variant="green" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-          </Card>
-          <Card title="Conversão" subtitle="Últimos 30 dias" appearance="soft" variant="violet" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-          </Card>
-          <Card title="Alertas" subtitle="Pendências" appearance="soft" variant="amber" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-          </Card>
-        </div>
-      </Card>
-
-      <Card title="Aparência outline" subtitle="Aparência com contorno visível">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <Card title="Relatório" subtitle="Vendas do mês" appearance="outline" variant="blue" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-            <div>Conteúdo do card</div>
-            <div>Conteúdo do card</div>
-          </Card>
-          <Card title="Agendamentos" subtitle="Semana atual" appearance="outline" variant="green" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-          </Card>
-          <Card title="Conversão" subtitle="Últimos 30 dias" appearance="outline" variant="violet" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-          </Card>
-          <Card title="Alertas" subtitle="Pendências" appearance="outline" variant="amber" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-          </Card>
-        </div>
-      </Card>
-
-      <Card title="Aparência ghost" subtitle="Aparência transparente, sem fundo">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <Card title="Relatório" subtitle="Vendas do mês" appearance="ghost" variant="blue" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-            <div>Conteúdo do card</div>
-            <div>Conteúdo do card</div>
-          </Card>
-          <Card title="Agendamentos" subtitle="Semana atual" appearance="ghost" variant="green" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-          </Card>
-          <Card title="Conversão" subtitle="Últimos 30 dias" appearance="ghost" variant="violet" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-          </Card>
-          <Card title="Alertas" subtitle="Pendências" appearance="ghost" variant="amber" actions headerIcon="CircleDollarSign">
-            <div>Conteúdo do card</div>
-          </Card>
-        </div>
-      </Card>
+      <CardColorPalette appearance="solid" />
+      <CardColorPalette appearance="soft" />
+      <CardColorPalette appearance="outline" />
+      <CardColorPalette appearance="ghost" />
 
     </div>
 
@@ -105,4 +34,5 @@
 import Card from '@components/ui/Card.vue'
 import StatCard from '@components/ui/StatCard.vue'
 import SessionHeader from '@components/layout/SessionHeader.vue'
+import CardColorPalette from './CardColorPalette.vue'
 </script>
