@@ -35,14 +35,7 @@
         />
       </div>
 
-      <Card :actions="true">
-        <template #title>
-          <div class="flex items-center justify-between w-full">
-            <div class="flex flex-col">
-              <span class="text-sm font-semibold">Top Procedimentos</span>
-            </div>
-          </div>
-        </template>
+      <Card :actions="true" title="Top Procedimentos" subtitle="Procedimentos mais realizados">
         <div class="space-y-2">
           <div v-for="(p, idx) in topProcedimentos" :key="p.nome" class="flex items-center justify-between px-3 py-2 rounded-lg border border-neutral-200">
             <div class="flex items-center gap-3">

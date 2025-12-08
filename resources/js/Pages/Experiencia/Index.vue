@@ -24,12 +24,12 @@
         <ChartCardDonut title="Origem dos Pacientes" subtitle="Como os pacientes nos encontram" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
       </div>
 
-      <Card title="Satisfação por Categoria">
+      <Card title="Satisfação por Categoria" subtitle="Distribuição de satisfação por categoria">
         <div class="text-sm text-neutral-600">Estrutura disponível aguardando categorização de feedbacks</div>
         <div class="text-xs text-neutral-500 mt-2">As categorias de satisfação ainda não possuem dados estruturados. Ver estudos em: <code>doc/inputs/REPORTS_METRICS_MAPPING.md</code>.</div>
       </Card>
 
-      <Card actions title="Feedbacks Recentes">
+      <Card actions title="Feedbacks Recentes" subtitle="Últimos feedbacks de satisfação">
         <template #actions>
           <GlobalButton label="Ver Todos" color="neutral" appearance="outline" />
         </template>
