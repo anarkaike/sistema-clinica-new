@@ -69,7 +69,11 @@ const resolvedColors = computed(() => {
 const computedOptions = computed(() => {
   const opt = { ...base, ...props.options }
   opt.legend = { ...(props.options?.legend || {}), show: false }
-  opt.chart = { ...(props.options?.chart || {}), toolbar: { show: false } }
+  opt.chart = {
+    ...(props.options?.chart || {}),
+    toolbar: { ...(props.options?.chart?.toolbar || {}), show: props.options?.chart?.toolbar?.show ?? false },
+    zoom: { ...(props.options?.chart?.zoom || {}), enabled: props.options?.chart?.zoom?.enabled ?? false }
+  }
   opt.colors = resolvedColors.value
   opt.markers = { ...(props.options?.markers || {}), size: 0 }
   return opt
