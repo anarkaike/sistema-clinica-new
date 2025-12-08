@@ -1,6 +1,10 @@
 <template>
   <div :class="['rounded-[10px] shadow-[0_1px_1px_rgba(0,0,0,0.06)]', wrapperClass]" :style="wrapperStyle">
-    <div v-if="title || subtitle || actions" :class="['px-3 py-1.5 flex items-center justify-between bg-gradient-to-br rounded-t-[10px] overflow-hidden relative', 'border-b', headerClass]" :style="headerStyle">
+    <div 
+      v-if="title || subtitle || actions" 
+      :class="['px-3 py-1.5 flex items-center justify-between bg-gradient-to-br rounded-t-[10px] overflow-hidden relative', 'border-b', headerClass]" 
+      :style="headerStyle"
+    >
       <div>
         <div class="text-sm font-bold flex items-center gap-2">
           <slot name="title">
@@ -16,7 +20,7 @@
       <div class="flex items-stretch gap-2">
         <slot name="actions" />
         <GlobalButton 
-          v-if="collapsible" label="Alternar" onlyicon icon="ChevronDown" class="!ml-10"
+          v-if="collapsible" label="Alternar" onlyicon icon="ChevronDown" class="-mr-1"
           color="slate" appearance="ghost" :rotated="collapsed" @click="collapsed = !collapsed" 
         />
         <div 
