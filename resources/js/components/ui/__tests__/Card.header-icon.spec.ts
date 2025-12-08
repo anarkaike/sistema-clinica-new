@@ -9,8 +9,9 @@ describe('Card header icon feature', () => {
     })
     const header = wrapper.findAll('div')[1]
     expect(header.exists()).toBe(true)
-    const icoWrap = header.find('div.w-6.h-6')
-    expect(icoWrap.exists()).toBe(true)
+    const svg = header.find('svg')
+    expect(svg.exists()).toBe(true)
+    const wrapEl = svg.element.parentElement as HTMLElement
+    expect(wrapEl.className).toContain('inset-y-0')
   })
 })
-
