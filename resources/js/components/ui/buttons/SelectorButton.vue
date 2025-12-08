@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton :label="buttonLabel" icon="ListFilter" color="neutral" appearance="soft" popover caret>
+  <GlobalButton v-bind="$attrs" :label="buttonLabel" icon="ListFilter" color="neutral" appearance="soft" popover caret>
     <template #popover>
       <div class="min-w-[240px]">
         <div v-if="filterable" class="mb-2">

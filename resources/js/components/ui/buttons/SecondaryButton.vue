@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton :label="label" :icon="icon" color="neutral" appearance="ghost" :loading="loading" :onlyicon="onlyicon" @click="$emit('click')" />
+  <GlobalButton v-bind="$attrs" :label="label" :icon="icon" color="neutral" appearance="soft" :loading="loading" :onlyicon="onlyicon" @click="$emit('click')" />
 </template>
 
 <script setup>

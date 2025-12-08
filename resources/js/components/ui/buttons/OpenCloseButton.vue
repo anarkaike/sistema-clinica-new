@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton :label="currentLabel" :icon="currentIcon" color="slate" appearance="outline" :onlyicon="onlyicon" @click="toggle" />
+  <GlobalButton v-bind="$attrs" :label="currentLabel" :icon="currentIcon" color="slate" appearance="outline" :onlyicon="onlyicon" @click="toggle" />
 </template>
 
 <script setup>
