@@ -1,7 +1,7 @@
 <template>
   <div>
 
-        <SessionHeader title="Catálogo de Botões" subtitle="Variações e tipos de botões reutilizaveis do sistema" />
+        <SessionHeader title="Botões" subtitle="Variações e tipos de botões reutilizaveis do sistema" />
         <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3">
          
                 

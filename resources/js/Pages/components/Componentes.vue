@@ -1,7 +1,7 @@
 <template>
   <AppShell>
     <div class="space-y-6">
-      <PageHeader title="Componentes Globais" subtitle="Catálogo visual de elementos reutilizáveis" />
+      <PageHeader title="Catálogo de Componentes Globais" subtitle="Amostra dos elementos visuais reutilizáveis do sistema" />
       <a-tabs tabPosition="left" v-model:activeKey="activeTab">
         <a-tab-pane key="buttons" tab="Botões">
           <ButtonsTab />
