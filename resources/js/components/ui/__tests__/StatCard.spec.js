@@ -44,10 +44,12 @@ describe('StatCard', () => {
     expect(delta.find('svg').exists()).toBe(true)
   })
 
-  it('renderiza ícone de cabeçalho e aplica variante de cor com gradient', () => {
-    const wrapper = mount(StatCard, { props: { title: 'Receita Mensal', value: 530, format: 'currency', icon: 'CircleDollarSign', variant: 'sky', variantStyle: 'gradient' } })
-    const headerIcon = wrapper.find('div.w-8.h-8')
-    expect(headerIcon.exists()).toBe(true)
+  it('renderiza ícone de cabeçalho via Card.headerIcon e aplica variante gradient', () => {
+    const wrapper = mount(StatCard, { props: { title: 'Receita Mensal', value: 530, format: 'currency', headerIcon: 'CircleDollarSign', variant: 'sky', variantStyle: 'gradient' } })
+    const svg = wrapper.find('svg')
+    expect(svg.exists()).toBe(true)
+    const wrapEl = svg.element.parentElement
+    expect(wrapEl && wrapEl.className.includes('inset-y-0')).toBe(true)
     const root = wrapper.findComponent(StatCard).find('div.bg-gradient-to-br')
     expect(root.exists()).toBe(true)
     expect(root.classes()).toContain('border-sky-200')
@@ -61,14 +63,13 @@ describe('StatCard', () => {
     expect(root.classes()).toContain('border-green-200')
   })
 
-  it('permite ícone sem fundo e cor customizada', () => {
-    const wrapper = mount(StatCard, { props: { title: 'Confirmados', value: 53, format: 'number', icon: 'CheckCircle', iconBg: false, iconColor: 'text-green-600' } })
-    const iconWrap = wrapper.find('div.w-8.h-8')
-    expect(iconWrap.exists()).toBe(true)
-    // não deve conter classes de bg-
-    expect(iconWrap.classes().some(c => c.startsWith('bg-'))).toBe(false)
+  it('permite ícone sem fundo (headerIconBg=false)', () => {
+    const wrapper = mount(StatCard, { props: { title: 'Confirmados', value: 53, format: 'number', headerIcon: 'CheckCircle', iconBg: false } })
     const svg = wrapper.find('svg')
     expect(svg.exists()).toBe(true)
+    const iconWrap = svg.element.parentElement
+    expect(iconWrap).toBeTruthy()
+    expect(iconWrap.className.includes('bg-')).toBe(false)
   })
 
   it('renderiza badge de rodapé com texto e cor', () => {

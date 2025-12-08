@@ -1,13 +1,9 @@
 <template>
-  <Card :actions="!!icon" :variant="variant" :variantStyle="variantStyle" headerClass="pb-2">
+  <Card :actions="!!(headerIcon || icon)" :variant="variant" :variantStyle="variantStyle" headerClass="pb-2" :headerIcon="headerIcon || icon" :headerIconBg="iconBg">
     <template #title>
       <span class="flex items-center gap-2">{{ title }}</span>
     </template>
-    <template #actions>
-      <div v-if="icon" :class="iconWrapClass">
-        <Icon :name="icon" :class="iconClass" />
-      </div>
-    </template>
+    <template #actions></template>
     <div v-if="loading" class="animate-pulse space-y-2">
       <div class="h-6 w-24 bg-neutral-200 rounded"></div>
       <div class="h-3 w-32 bg-neutral-200 rounded"></div>
@@ -43,6 +39,7 @@ const props = defineProps({
   loading: { type: Boolean, default: false },
   showTrendIcon: { type: Boolean, default: true },
   icon: { type: String, default: null },
+  headerIcon: { type: String, default: null },
   iconBg: { type: Boolean, default: true },
   iconColor: { type: String, default: '' },
   variant: { type: String, default: 'default' },
@@ -101,30 +98,7 @@ const deltaTooltip = computed(() => {
 
 // Card agora trata as classes de cor via props variant/variantStyle
 
-const iconTint = computed(() => {
-  const tint = {
-    default: { bg: 'bg-neutral-100', fg: 'text-neutral-600' },
-    green: { bg: 'bg-green-100', fg: 'text-green-600' },
-    sky: { bg: 'bg-sky-100', fg: 'text-sky-600' },
-    violet: { bg: 'bg-violet-100', fg: 'text-violet-600' },
-    amber: { bg: 'bg-amber-100', fg: 'text-amber-600' },
-    blue: { bg: 'bg-blue-100', fg: 'text-blue-600' },
-    cyan: { bg: 'bg-cyan-100', fg: 'text-cyan-600' },
-    rose: { bg: 'bg-rose-100', fg: 'text-rose-600' }
-  }
-  return tint[props.variant] || tint.default
-})
-
-const iconWrapClass = computed(() => {
-  const base = 'w-8 h-8 rounded-[4px] rounded-tr-[10px] flex items-center justify-center -mt-[11px] -mb-[12px] -mr-[11px]'
-  return props.iconBg ? `${base} ${iconTint.value.bg}` : base
-})
-
-const iconClass = computed(() => {
-  const size = 'w-4 h-4'
-  const color = props.iconColor ? props.iconColor : iconTint.value.fg
-  return `${size} ${color}`
-})
+// Ícone do header agora é gerenciado pelo Card via props headerIcon/headerIconBg
 
 const badgeTint = computed(() => {
   const map = {
