@@ -14,7 +14,7 @@
           </slot>
         </div>
         <slot name="subtitle">
-          <div v-if="subtitle" :class="[ 'text-xs', effectiveAppearance === 'solid' ? 'text-white' : 'text-neutral-500' ]">
+          <div v-if="subtitle" :class="[ 'text-xs', effectiveAppearance === 'solid' ? 'text-white' : 'text-neutral-500 dark:text-neutral-400' ]">
             {{ subtitle }}
           </div>
         </slot>
@@ -38,10 +38,12 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import GlobalButton from './buttons/GlobalButton.vue'
 import Icon from './Icon.vue'
 import { hexToRgba, lightenHex, darkenHex, saturateHex, desaturateHex } from '../../utils/color'
+import { useThemeStore } from '../../stores/theme'
+import { getActivePinia } from 'pinia'
  
 const props = defineProps({
   title: String,
@@ -181,8 +183,14 @@ const mapSoft = {
 }
 
 const effectiveAppearance = computed(() => (props.appearance || props.variantStyle || 'soft'))
+let theme = null
+const localIsDark = ref(false)
+onMounted(() => { localIsDark.value = typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false })
+if (getActivePinia()) { theme = useThemeStore() }
+const isDark = computed(() => theme ? theme.isDark : localIsDark.value)
 const key = computed(() => (props.variant === 'purple') ? 'violet' : props.variant)
 const styles = computed(() => ({
+  default:{ text:'#525252', hover:'#1f2937', bright:'#9ca3af', base:'#f5f5f5', hoverEnd:'#e5e5e5' },
   green:  { text:'#16a34a', hover:'#15803d', bright:'#22c55e', base:'#dcfce7', hoverEnd:'#bbf7d0' },
   blue:   { text:'#2563eb', hover:'#1d4ed8', bright:'#0a66fc', base:'#dbeafe', hoverEnd:'#bfdbfe' },
   amber:  { text:'#f59e0b', hover:'#d97706', bright:'#f59e0b', base:'#fef3c7', hoverEnd:'#fde68a' },
@@ -213,29 +221,42 @@ const wrapperClass = computed(() => {
   if (appearance === 'ghost') return 'bg-transparent border'
   const palette = appearance === 'solid' ? mapSolid : mapSoft
   const base = palette[props.variant] || palette.default
-  return appearance === 'solid' ? `${base} text-white` : base
+  const text = appearance === 'solid' ? 'text-white' : 'dark:text-neutral-100'
+  return `${base} ${text}`
 })
 
 const wrapperStyle = computed(() => {
   const appearance = effectiveAppearance.value
   const s = styles.value
   if (!s) return { borderColor: '#d1d5db' }
-  if (appearance === 'soft') return { backgroundImage: `linear-gradient(-5deg, ${lightenHex(s.base, 1)} 0%, ${lightenHex(s.base, 0.5)} 90%, ${lightenHex(s.base, 0)} 100%)`, borderColor: darkenHex(saturateHex(s.base, 0.3), 0.06) }
-  if (appearance === 'solid') return { backgroundImage: `linear-gradient(-5deg, ${s.bright} 0%, ${s.hover} 100%)` }
-  if (appearance === 'outline') return { borderColor: lightenHex(s.text, 0.65) }
-  if (appearance === 'ghost') return { borderColor: '#e2e8f0' }
+  if (appearance === 'soft') {
+    if (isDark.value) return { backgroundImage: `linear-gradient(-5deg, ${hexToRgba(darkenHex('#111827',0.06), 1)} 0%, ${hexToRgba('#0b0f14', 1)} 100%)`, borderColor: '#262626' }
+    return { backgroundImage: `linear-gradient(-5deg, ${lightenHex(s.base, 1)} 0%, ${lightenHex(s.base, 0.5)} 90%, ${lightenHex(s.base, 0)} 100%)`, borderColor: darkenHex(saturateHex(s.base, 0.3), 0.06) }
+  }
+  if (appearance === 'solid') {
+    if (isDark.value) return { backgroundImage: `linear-gradient(-5deg, ${hexToRgba(s.text, 1)} 0%, ${hexToRgba(s.hover, 1)} 100%)`, borderColor: '#3f3f46' }
+    return { backgroundImage: `linear-gradient(-5deg, ${s.bright} 0%, ${s.hover} 100%)` }
+  }
+  if (appearance === 'outline') return { borderColor: isDark.value ? '#3f3f46' : lightenHex(s.text, 0.65) }
+  if (appearance === 'ghost') return { borderColor: isDark.value ? '#3f3f46' : '#e2e8f0' }
   return null
 })
 
 const headerStyle = computed(() => {
   const appearance = effectiveAppearance.value
   const s = styles.value
-  if (!s) return { backgroundImage: `linear-gradient(45deg, rgba(237, 240, 244, 0.5) 0%, rgba(234, 234, 234, 0.1) 100%)`, borderColor: '#e5e7eb' }
-  if (appearance === 'soft') return { backgroundImage: `linear-gradient(140deg, ${lightenHex(s.base, 0)} 0%, ${lightenHex(s.base, 0.6)} 30%, ${lightenHex(s.base, 0.8)} 100%)`, borderColor: '#e5e7eb' }
-  if (appearance === 'solid') return { backgroundImage: `linear-gradient(45deg, ${desaturateHex(s.hover, 0.2)} 10%, ${s.bright} 60%, ${s.light || s.bright} 100%)`, borderColor: '#e5e7eb' }
-  if (appearance === 'outline') return { backgroundImage: `linear-gradient(45deg, ${s.base} 0%, #ffffff 100%)`, borderColor: lightenHex(s.text, 0.75) }
-  if (appearance === 'ghost') return { backgroundImage: `linear-gradient(45deg, ${lightenHex(saturateHex(s.base, 0.2), 0.65)} 0%, ${lightenHex(s.base, 0.85)} 55%, #ffffff 100%)`, borderColor: '#e2e8f0' }
-  return { borderColor: '#d1d5db' }
+  if (!s) return { backgroundImage: `linear-gradient(45deg, rgba(237, 240, 244, 0.5) 0%, rgba(234, 234, 234, 0.1) 100%)`, borderColor: isDark.value ? '#3f3f46' : '#e5e7eb' }
+  if (appearance === 'soft') {
+    if (isDark.value) return { backgroundImage: `linear-gradient(140deg, #0f1115 0%, #13161c 50%, #171a20 100%)`, borderColor: '#3f3f46' }
+    return { backgroundImage: `linear-gradient(140deg, ${lightenHex(s.base, 0)} 0%, ${lightenHex(s.base, 0.6)} 30%, ${lightenHex(s.base, 0.8)} 100%)`, borderColor: '#e5e7eb' }
+  }
+  if (appearance === 'solid') {
+    if (isDark.value) return { backgroundImage: `linear-gradient(45deg, ${desaturateHex(s.hover, 0.2)} 10%, ${s.bright} 60%, ${s.light || s.bright} 100%)`, borderColor: '#3f3f46' }
+    return { backgroundImage: `linear-gradient(45deg, ${desaturateHex(s.hover, 0.2)} 10%, ${s.bright} 60%, ${s.light || s.bright} 100%)`, borderColor: '#e5e7eb' }
+  }
+  if (appearance === 'outline') return { backgroundImage: `linear-gradient(45deg, ${s.base} 0%, #ffffff 100%)`, borderColor: isDark.value ? '#3f3f46' : lightenHex(s.text, 0.75) }
+  if (appearance === 'ghost') return { backgroundImage: `linear-gradient(45deg, ${lightenHex(saturateHex(s.base, 0.2), 0.65)} 0%, ${lightenHex(s.base, 0.85)} 55%, #ffffff 100%)`, borderColor: isDark.value ? '#3f3f46' : '#e2e8f0' }
+  return { borderColor: isDark.value ? '#3f3f46' : '#d1d5db' }
 })
 
 

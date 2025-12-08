@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-svh bg-neutral-50 text-neutral-900">
+  <div class="min-h-svh bg-neutral-50 text-neutral-900 dark:bg-slate-950 dark:text-neutral-100">
   <div class="flex w-full h-svh">
       <Sidebar :items="menuItems" v-model:collapsed="collapsed" @animating="sidebarAnimating = $event" @logout="onLogout" />
       <div v-if="(!collapsed || sidebarAnimating)" class="fixed inset-0 bg-black/40 md:hidden z-40" @click="collapsed = true"></div>
@@ -12,16 +12,16 @@
           @go-profile="onGoProfile"
           @go-settings="onGoSettings"
         />
-        <main class="p-6 space-y-6 overflow-auto">
+        <main class="p-6 space-y-6 overflow-auto bg-neutral-50 dark:bg-slate-950">
           <slot />
         </main>
-        <footer class="px-6 py-3 text-xs text-neutral-500 flex items-center justify-between">
+        <footer class="px-6 py-3 text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
           <div>© 2025 Demo Clinic</div>
           <div class="inline-flex items-center gap-3">
-            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700" @click="goComponents" aria-label="Componentes">
+            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="goComponents" aria-label="Componentes">
               <Icon name="Shapes" class="w-4 h-4" />
             </button>
-            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700" @click="openDocs" aria-label="API Docs">
+            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="openDocs" aria-label="API Docs">
               <Icon name="Book" class="w-4 h-4" />
             </button>
           </div>
