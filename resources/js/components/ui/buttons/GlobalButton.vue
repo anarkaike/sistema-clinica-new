@@ -67,7 +67,7 @@ const buttonAttrs = computed(() => {
 })
 
 const props = defineProps({
-  label: { type: String, required: true },
+  label: { type: String, default: '' },
   icon: { type: String, default: null },
   iconPosition: { type: String, default: 'left' },
   color: { type: String, default: 'neutral' },
