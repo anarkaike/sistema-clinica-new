@@ -1,5 +1,5 @@
 <template>
-  <Card :title="title" :subtitle="subtitle">
+  <Card :title="title" :subtitle="subtitle" :variant="variant" :variantStyle="variantStyle" :appearance="appearance">
     <div :class="containerClass">
       <LegendPills v-if="showLegend && legendPositionComputed==='top'" :items="legendItemsComputed" size="sm" position="top" :align="legendAlign" />
       <div :class="chartWrapClass">
@@ -16,6 +16,7 @@
 import Card from '../ui/Card.vue'
 import LegendPills from './LegendPills.vue'
 import { computed } from 'vue'
+import { getSeriesColors } from '../../utils/theme'
 
 const props = defineProps({
   title: { type: String, required: true },
@@ -26,8 +27,12 @@ const props = defineProps({
   showLegend: { type: Boolean, default: true },
   legendPosition: { type: String, default: 'bottom' },
   legendAlign: { type: String, default: 'start' },
-  legendItems: { type: Array, default: null }
+  legendItems: { type: Array, default: null },
+  variant: { type: String, default: 'default' },
+  variantStyle: { type: String, default: 'soft' },
+  appearance: { type: String, default: '' }
 })
+const effectiveAppearance = computed(() => (props.appearance || props.variantStyle || 'soft'))
 
 const base = { chart: { toolbar: { show: false } } }
 
@@ -45,7 +50,8 @@ const resolvedColors = computed(() => {
   if (Array.isArray(optColors) && optColors.length) return optColors.map(toHex)
   const seriesColors = (props.series || []).map(s => toHex(s.color)).filter(Boolean)
   if (seriesColors.length) return seriesColors
-  return paletteHex.slice(0, (props.series || []).length || paletteHex.length)
+  const themed = getSeriesColors(props.variant, (props.series || []).length || paletteHex.length, effectiveAppearance.value)
+  return themed.length ? themed : paletteHex.slice(0, (props.series || []).length || paletteHex.length)
 })
 
 const computedOptions = computed(() => {
@@ -69,4 +75,3 @@ const legendItemsComputed = computed(() => {
   return (props.series || []).map((s, i) => ({ label: s.name || `Série ${i+1}`, color: colors[i] }))
 })
 </script>
-
