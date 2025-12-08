@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton :label="label" icon="Calendar" color="neutral" appearance="soft" popover caret>
+  <GlobalButton v-bind="$attrs" :label="label" icon="Calendar" color="neutral" appearance="soft" popover caret>
     <template #popover>
       <div class="w-[420px]" ref="pickerWrap">
         <div>
