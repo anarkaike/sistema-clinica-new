@@ -2,8 +2,10 @@
   <div :class="['rounded-[10px] shadow-[0_1px_1px_rgba(0,0,0,0.06)]', wrapperClass]" :style="wrapperStyle">
     <div 
       v-if="title || subtitle || actions" 
-      :class="['px-3 py-1.5 flex items-center justify-between bg-gradient-to-br rounded-t-[10px] overflow-hidden relative', 'border-b', headerClass]" 
+      :class="['px-3 py-1.5 flex items-center justify-between bg-gradient-to-br rounded-t-[10px] overflow-hidden relative', 'border-b', headerClass, headerClickableClass]" 
       :style="headerStyle"
+      data-testid="card-header"
+      @click="onHeaderClick"
     >
       <div>
         <div class="text-sm font-bold flex items-center gap-2">
@@ -21,7 +23,7 @@
         <slot name="actions" />
         <GlobalButton 
           v-if="collapsible" label="Alternar" onlyicon icon="ChevronDown" class="-mr-1"
-          color="slate" appearance="ghost" :rotated="collapsed" @click="collapsed = !collapsed" 
+          color="slate" appearance="ghost" :rotated="collapsed" data-role="card-toggle" @click="onToggleClick"
         />
         <div 
           v-if="headerIcon" :style="headerIconWrapStyle" 
@@ -36,10 +38,11 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import GlobalButton from './buttons/GlobalButton.vue'
 import Icon from './Icon.vue'
 import { hexToRgba, lightenHex, darkenHex, saturateHex, desaturateHex } from '../../utils/color'
+ 
 const props = defineProps({
   title: String,
   subtitle: String,
@@ -51,9 +54,55 @@ const props = defineProps({
   variantStyle: { type: String, default: 'soft' },
   appearance: { type: String, default: '' },
   headerIcon: { type: String, default: '' },
-  headerIconBg: { type: Boolean, default: true }
+  headerIconBg: { type: Boolean, default: true },
+  persistId: { type: String, default: '' },
+  persistAuto: { type: Boolean, default: true }
 })
 const collapsed = ref(props.collapsedDefault)
+
+function getPath() {
+  try { return new URL(window.location.href).pathname || '' } catch { return '' }
+}
+function normalizeKey(s) {
+  return String(s || '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9-_]/g, '')
+}
+const autoId = computed(() => props.persistAuto ? `${getPath()}:${normalizeKey(props.title || '')}` : '')
+const STORE_KEY = computed(() => {
+  if (!props.collapsible) return null
+  const id = props.persistId || autoId.value
+  return id ? `ui:card:collapsed:${id}` : null
+})
+try {
+  const key = STORE_KEY.value
+  if (key) {
+    const raw = localStorage.getItem(key)
+    if (raw !== null) collapsed.value = JSON.parse(raw)
+  }
+} catch {}
+watch(collapsed, v => {
+  try {
+    const key = STORE_KEY.value
+    if (key) localStorage.setItem(key, JSON.stringify(v))
+  } catch {}
+})
+
+function toggleCollapse() { collapsed.value = !collapsed.value }
+defineExpose({ toggleCollapse })
+
+function onHeaderClick(e) {
+  if (!props.collapsible) return
+  if (props.actions) return
+  const t = e && e.target
+  if (t && t.closest && t.closest('[data-role="card-toggle"]')) return
+  toggleCollapse()
+}
+
+function onToggleClick(e) {
+  try { e?.stopPropagation?.() } catch {}
+  toggleCollapse()
+}
+
+const headerClickableClass = computed(() => (props.collapsible && !props.actions) ? 'cursor-pointer select-none' : '')
 
 const mapSolid = {
   default: 'bg-gradient-to-br from-white via-white to-neutral-50 border border-neutral-200',

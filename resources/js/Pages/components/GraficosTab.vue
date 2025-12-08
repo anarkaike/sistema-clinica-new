@@ -4,19 +4,19 @@
     <SessionHeader title="Catálogo de Botões" subtitle="Variações e tipos de botões reutilizaveis do sistema" />
     <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardLine title="Gráfico de Linha" :height="220" :options="lineOptions" :series="lineSeries" legendAlign="center" />
-        <ChartCardDonut title="Gráfico de Donut (direita)" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
+        <ChartCardLine title="Gráfico de Linha" :height="220" :options="lineOptions" :series="lineSeries" legendPosition="top" legendAlign="center" appearance="soft" variant="sky" />
+        <ChartCardDonut title="Gráfico de Donut (direita)" legendPosition="right" legendAlign="center" :height="220" :options="donutOptions" :series="donutSeries" appearance="soft" variant="violet" />
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardBar title="Gráfico de Barras" :height="240" :options="barOptions" :series="barSeries" legendAlign="center" />
-        <ChartCardMixed title="Gráfico Misto (linha + barras)" :height="240" :options="mixedOptions" :series="mixedSeries" legendAlign="center" />
+        <ChartCardBar title="Gráfico de Barras" :height="240" :options="barOptions" :series="barSeries" legendPosition="left" legendAlign="start" appearance="soft" variant="green" />
+        <ChartCardMixed title="Gráfico Misto (linha + barras)" :height="240" :options="mixedOptions" :series="mixedSeries" legendPosition="bottom" legendAlign="end" appearance="soft" variant="amber" />
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardArea title="Gráfico de Área" :height="220" :options="areaOptions" :series="areaSeries" />
-        <ChartCardRadial title="Gráfico Radial" :height="220" :options="radialOptions" :series="radialSeries" />
+        <ChartCardArea title="Gráfico de Área" :height="220" :options="areaOptions" :series="areaSeries" legendPosition="top" legendAlign="end" appearance="soft" variant="sky" />
+        <ChartCardRadial title="Gráfico Radial" :height="220" :options="radialOptions" :series="radialSeries" legendPosition="right" appearance="soft" variant="green" />
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardRadar title="Gráfico Radar" :height="240" :options="radarOptions" :series="radarSeries" />
+        <ChartCardRadar title="Gráfico Radar" :height="240" :options="radarOptions" :series="radarSeries" legendPosition="bottom" legendAlign="center" appearance="soft" variant="violet" />
       </div>
     </div>
 

@@ -1,5 +1,5 @@
 <template>
-  <Card :title="title" :subtitle="subtitle">
+  <Card :title="title" :subtitle="subtitle" :variant="variant" :variantStyle="variantStyle" :appearance="appearance">
     <div :class="containerClass">
       <LegendPills v-if="showLegend && legendPositionComputed==='top'" :items="legendItemsComputed" size="sm" position="top" :align="legendAlign" />
       <div :class="chartWrapClass">
@@ -16,6 +16,7 @@
 import Card from '../ui/Card.vue'
 import LegendPills from './LegendPills.vue'
 import { computed } from 'vue'
+import { getVariantStyles, getSeriesColors } from '../../utils/theme'
 
 const props = defineProps({
   title: { type: String, required: true },
@@ -26,7 +27,10 @@ const props = defineProps({
   showLegend: { type: Boolean, default: true },
   legendPosition: { type: String, default: 'bottom' },
   legendAlign: { type: String, default: 'start' },
-  legendItems: { type: Array, default: null }
+  legendItems: { type: Array, default: null },
+  variant: { type: String, default: 'default' },
+  variantStyle: { type: String, default: 'soft' },
+  appearance: { type: String, default: '' }
 })
 
 const base = {
@@ -51,13 +55,15 @@ const toHex = (c) => {
 }
 
 const paletteHex = ['#22c55e','#f59e0b','#7c3aed','#0ea5e9','#e11d48','#3b82f6']
+const effectiveAppearance = computed(() => (props.appearance || props.variantStyle || 'soft'))
 
 const resolvedColors = computed(() => {
   const optColors = props.options?.colors
   if (Array.isArray(optColors) && optColors.length) return optColors.map(toHex)
   const seriesColors = (props.series || []).map(s => toHex(s.color)).filter(Boolean)
   if (seriesColors.length) return seriesColors
-  return paletteHex.slice(0, (props.series || []).length || paletteHex.length)
+  const themed = getSeriesColors(props.variant, (props.series || []).length || paletteHex.length, effectiveAppearance.value)
+  return themed.length ? themed : paletteHex.slice(0, (props.series || []).length || paletteHex.length)
 })
 
 const computedOptions = computed(() => {
