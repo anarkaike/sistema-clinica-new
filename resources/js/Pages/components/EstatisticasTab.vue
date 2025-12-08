@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-6">
   
-    <SessionHeader title="Catálogo de Botões" subtitle="Variações e tipos de botões reutilizaveis do sistema" />
+    <SessionHeader title="Cards de Estatisticas" subtitle="Variações e tipos de cards de estatisticas reutilizaveis do sistema" />
     <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3">
 
 
