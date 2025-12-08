@@ -3,7 +3,7 @@
     <div class="space-y-4">
       <PageHeader title="Usuários" subtitle="Gerencie o cadastro e histórico dos seus usuários">
         <template #actions>
-          <PrimaryButton label="Novo Usuário" icon="Plus" @click="onCreateUser" />
+          <CreateUpdateButton label="Novo Usuário" icon="Plus" @click="onCreateUser" />
         </template>
       </PageHeader>
 
@@ -90,7 +90,7 @@
 <script setup>
 import AppShell from '@components/layout/AppShell.vue'
 import PageHeader from '@components/layout/PageHeader.vue'
-import PrimaryButton from '@components/ui/buttons/PrimaryButton.vue'
+import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import ReportButton from '@components/ui/buttons/ReportButton.vue'
 import Card from '@components/ui/Card.vue'

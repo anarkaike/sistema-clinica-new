@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton :label="buttonLabel" icon="Clock" color="neutral" appearance="soft" popover caret>
+  <GlobalButton v-bind="$attrs" :label="buttonLabel" icon="Clock" color="neutral" appearance="soft" popover caret>
     <template #popover>
       <div class="space-y-3">
         <a-time-picker class="w-full" :value="valueDayjs" :allowClear="false" format="HH:mm" @change="onChange" @openChange="onOpenChange" />

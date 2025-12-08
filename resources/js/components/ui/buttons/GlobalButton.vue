@@ -1,5 +1,5 @@
 <template>
-  <div class="inline-block" @keydown.esc="closeAll">
+  <div class="inline-block" :class="attrs.class" :style="attrs.style" @keydown.esc="closeAll">
     <a-popover v-if="hasPopover || confirm" v-model:open="open" placement="bottomRight" trigger="click">
       <template #content>
         <div v-if="hasPopover">
@@ -16,9 +16,10 @@
         </div>
       </template>
       <a-button
+        v-bind="buttonAttrs"
         :disabled="disabled || loading"
-        :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '']"
-        :style="computedButtonStyle"
+        :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
+        :style="mergeStyle(computedButtonStyle, attrs.style)"
         size="middle"
         @click="onClick"
         @mouseenter="onMouse(true)"
@@ -36,9 +37,10 @@
       </a-button>
     </a-popover>
     <a-button v-else
+      v-bind="buttonAttrs"
       :disabled="disabled || loading"
-      :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '']"
-      :style="computedButtonStyle"
+      :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
+      :style="mergeStyle(computedButtonStyle, attrs.style)"
       size="middle"
       @click="emit('click')"
       @mouseenter="onMouse(true)"
@@ -56,7 +58,13 @@
 
 <script setup>
 import Icon from '../Icon.vue'
-import { computed, ref, onMounted, onBeforeUnmount, watch } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount, watch, useAttrs } from 'vue'
+defineOptions({ inheritAttrs: false })
+const attrs = useAttrs()
+const buttonAttrs = computed(() => {
+  const { class: _c, style: _s, ...rest } = attrs
+  return rest
+})
 
 const props = defineProps({
   label: { type: String, required: true },
@@ -184,6 +192,14 @@ const computedButtonStyle = computed(() => {
 
 const hovering = ref(false)
 function onMouse(v){ hovering.value = v }
+
+function mergeStyle(base, extra){
+  if (!base && !extra) return null
+  if (!base) return extra
+  if (!extra) return base
+  if (typeof base === 'string' || typeof extra === 'string') return [base, extra].filter(Boolean).join(';')
+  return { ...base, ...extra }
+}
 
 function broadcastOpen(){
   window.dispatchEvent(new CustomEvent('global-popover-open', { detail: uid }))

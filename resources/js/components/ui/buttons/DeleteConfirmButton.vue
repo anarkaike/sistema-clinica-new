@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton label="Excluir" icon="Trash2" color="red" appearance="solid" confirm :confirmText="confirmText" :loading="loading" :onlyicon="onlyicon" @confirm="$emit('confirm')" />
+  <GlobalButton v-bind="$attrs" label="Excluir" icon="Trash2" color="red" appearance="solid" confirm :confirmText="confirmText" :loading="loading" :onlyicon="onlyicon" @confirm="$emit('confirm')" />
 </template>
 
 <script setup>

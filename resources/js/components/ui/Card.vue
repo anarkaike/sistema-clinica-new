@@ -16,7 +16,7 @@
       <div class="flex items-stretch gap-2">
         <slot name="actions" />
         <GlobalButton 
-          v-if="collapsible" label="Alternar" onlyicon icon="ChevronDown" 
+          v-if="collapsible" label="Alternar" onlyicon icon="ChevronDown" class="!ml-10"
           color="slate" appearance="ghost" :rotated="collapsed" @click="collapsed = !collapsed" 
         />
         <div 
