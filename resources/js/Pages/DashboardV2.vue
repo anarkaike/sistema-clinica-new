@@ -30,13 +30,13 @@
           :options="lineOptions"
           :series="lineSeries"
         />
-        <Card title="Próximos aniversariantes">
+        <Card title="Próximos aniversariantes" subtitle="Lista de aniversariantes próximos a acontecer" headerIcon="UserPlus">
           <EmptyState title="Não há nada aqui!" description="Nenhum aniversariante neste período" icon="Smile" />
         </Card>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card title="Balanço Financeiro">
+        <Card title="Balanço Financeiro" subtitle="Resumo do balanço financeiro anual">
           <div class="space-y-3">
             <div class="bg-violet-600 text-white rounded-xl p-4">
               <div class="text-xs">Saldo Atual</div>

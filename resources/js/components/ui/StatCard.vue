@@ -1,9 +1,8 @@
 <template>
   <Card :actions="!!(headerIcon || icon)" :variant="variant" :variantStyle="variantStyle" headerClass="pb-2" :headerIcon="headerIcon || icon" :headerIconBg="iconBg">
     <template #title>
-      <span class="flex items-center gap-2">{{ title }}</span>
+      {{ title }}
     </template>
-    <template #actions></template>
     <div v-if="loading" class="animate-pulse space-y-2">
       <div class="h-6 w-24 bg-neutral-200 rounded"></div>
       <div class="h-3 w-32 bg-neutral-200 rounded"></div>
