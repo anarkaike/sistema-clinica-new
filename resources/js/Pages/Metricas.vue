@@ -87,8 +87,8 @@ function refresh(){ /* placeholder para ação de atualização */ }
 function generateReport(){ /* placeholder para ação de relatório */ }
 
 const evolucaoOptions = {
-  chart: { toolbar: { show: false }, foreColor: '#0f172a' },
-  theme: { mode: 'light' },
+  chart: { toolbar: { show: false } },
+  theme: {},
   xaxis: { categories: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'] },
   colors: ['#22c55e','#3b82f6'],
   stroke: { colors: ['#22c55e','#3b82f6'] }
@@ -99,8 +99,8 @@ const evolucaoSeries = [
 ]
 
 const horarioOptions = {
-  chart: { toolbar: { show: false }, foreColor: '#0f172a' },
-  theme: { mode: 'light' },
+  chart: { toolbar: { show: false } },
+  theme: {},
   xaxis: { categories: ['8h','9h','10h','11h','12h','13h','14h','15h'] },
   colors: ['#22c55e'],
   fill: { type: 'solid', opacity: 1, colors: ['#22c55e'] },

@@ -10,6 +10,7 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { pinia } from './stores';
 import { useAuthStore } from './stores/auth';
+import { useThemeStore } from './stores/theme';
 import VueApexCharts from 'vue3-apexcharts'
 import '../css/apex-overrides.css'
 
@@ -18,15 +19,22 @@ dayjs.locale('pt-br')
 createInertiaApp({
     resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
-        const app = createApp({ render: () => h(ConfigProvider, { locale: ptBR }, () => h(App, props)) });
+        const Root = {
+            setup() {
+                const theme = useThemeStore(pinia)
+                theme.init()
+                return () => h(ConfigProvider, { locale: ptBR, theme: theme.antdTheme }, () => h(App, props))
+            }
+        }
+        const app = createApp(Root);
         app.use(plugin);
         app.use(Antd)
         app.use(pinia);
         app.component('apexchart', VueApexCharts)
         if (typeof window !== 'undefined') {
             window.Apex = {
-                theme: { monochrome: { enabled: false } },
-                chart: { foreColor: '#0f172a' },
+                theme: { monochrome: { enabled: false }, mode: 'light' },
+                chart: { foreColor: '#0f172a', background: 'transparent' },
                 fill: { type: 'solid', opacity: 0.18 },
                 stroke: { width: 2 }
             }

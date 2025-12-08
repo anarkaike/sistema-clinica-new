@@ -82,6 +82,7 @@ const props = defineProps({
   buttonStyle: { type: [Object, String], default: null },
   onlyicon: { type: Boolean, default: false },
   rotated: { type: Boolean, default: false },
+  darkFactors: { type: Object, default: null },
 })
 const emit = defineEmits(['click','confirm'])
 
@@ -132,47 +133,1049 @@ const iconClass = computed(() => {
   return [base, rotate].join(' ')
 })
 
+const isDark = ref(false)
+function updateDark(){
+  try {
+    const el = document?.documentElement
+    isDark.value = !!(el && (el.classList.contains('dark') || el.getAttribute('data-theme') === 'dark'))
+  } catch {}
+}
+let cleanup = () => {}
+onMounted(() => {
+  updateDark()
+  try {
+    const el = document?.documentElement
+    const obs = new MutationObserver(updateDark)
+    obs.observe(el, { attributes: true, attributeFilter: ['class','data-theme'] })
+    cleanup = () => obs.disconnect()
+  } catch {}
+})
+onBeforeUnmount(() => cleanup())
+
+function hexToRgb(hex){
+  const h = hex.replace('#','')
+  const v = h.length === 3 ? h.split('').map(x => x+x).join('') : h
+  const r = parseInt(v.slice(0,2),16), g = parseInt(v.slice(2,4),16), b = parseInt(v.slice(4,6),16)
+  return { r, g, b }
+}
+function rgbToHsl(r,g,b){
+  r/=255; g/=255; b/=255
+  const max=Math.max(r,g,b), min=Math.min(r,g,b)
+  let h,s; const l=(max+min)/2
+  if(max===min){ h=0; s=0 } else {
+    const d=max-min
+    s=l>0.5? d/(2-max-min) : d/(max+min)
+    switch(max){
+      case r: h=(g-b)/d + (g<b?6:0); break
+      case g: h=(b-r)/d + 2; break
+      default: h=(r-g)/d + 4
+    }
+    h/=6
+  }
+  return { h, s, l }
+}
+function hslToHex(h,s,l){
+  function hue2rgb(p,q,t){ if(t<0) t+=1; if(t>1) t-=1; if(t<1/6) return p+(q-p)*6*t; if(t<1/2) return q; if(t<2/3) return p+(q-p)*(2/3 - t)*6; return p }
+  let r,g,b
+  if(s===0){ r=g=b=l } else {
+    const q=l<0.5? l*(1+s) : l+s - l*s
+    const p=2*l - q
+    r=hue2rgb(p,q,h+1/3)
+    g=hue2rgb(p,q,h)
+    b=hue2rgb(p,q,h-1/3)
+  }
+  const toHex=v=>{ const x=Math.round(v*255).toString(16).padStart(2,'0'); return x }
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`
+}
+function adjust(hex, opts={}){
+  const { r,g,b } = hexToRgb(hex)
+  let { h,s,l } = rgbToHsl(r,g,b)
+  const darken = opts.darken ?? 0
+  const desaturate = opts.desaturate ?? 0
+  s = Math.max(0, Math.min(1, s * (1 - desaturate)))
+  l = Math.max(0, Math.min(1, l * (1 - darken)))
+  return hslToHex(h,s,l)
+}
+
+function themeKey(){ return isDark.value ? 'dark' : 'light' }
+function getSolidFactors(styles){
+  const fStyles = styles?.factors?.[themeKey()]?.solid
+  const fProps = props.darkFactors?.solid
+  return { darken: (fStyles?.darken ?? fProps?.darken ?? 0.24), desaturate: (fStyles?.desaturate ?? fProps?.desaturate ?? 0.25) }
+}
+function adjustDarkWithStyles(styles, hex){ return adjust(hex, getSolidFactors(styles)) }
+function getSoftEndFactors(styles){
+  const fStyles = styles?.factors?.[themeKey()]?.soft?.end
+  const fProps = props.darkFactors?.soft?.end
+  return { darken: (fStyles?.darken ?? fProps?.darken ?? 0.30), desaturate: (fStyles?.desaturate ?? fProps?.desaturate ?? 0.30) }
+}
+function adjustSoftEndWithStyles(styles, hex){ return adjust(hex, getSoftEndFactors(styles)) }
+function getSoftStartDarken(styles){
+  const fStyles = styles?.factors?.[themeKey()]?.soft?.start
+  const fProps = props.darkFactors?.soft?.start
+  return (fStyles?.darken ?? fProps?.darken ?? 0.30)
+}
+function adjustSoftStartWithStyles(styles, hex){ return adjust(hex, { darken: getSoftStartDarken(styles), desaturate: 0 }) }
+
+function applyOps(hex, spec){
+  if (!spec) return hex
+  const { r,g,b } = hexToRgb(hex)
+  let { h,s,l } = rgbToHsl(r,g,b)
+  const ops = Array.isArray(spec.ops) ? spec.ops : []
+  const merged = {
+    darken: spec.darken ?? 0,
+    lighten: spec.lighten ?? 0,
+    desaturate: spec.desaturate ?? 0,
+    saturate: spec.saturate ?? 0
+  }
+  ops.forEach(op => {
+    const t = op?.type
+    const amt = op?.amount ?? 0
+    if (t === 'darken') merged.darken += amt
+    else if (t === 'lighten') merged.lighten += amt
+    else if (t === 'desaturate') merged.desaturate += amt
+    else if (t === 'saturate') merged.saturate += amt
+  })
+  s = Math.max(0, Math.min(1, s * (1 - merged.desaturate)))
+  s = Math.max(0, Math.min(1, s * (1 + merged.saturate)))
+  l = Math.max(0, Math.min(1, l * (1 - merged.darken)))
+  l = Math.max(0, Math.min(1, l * (1 + merged.lighten)))
+  return hslToHex(h,s,l)
+}
+
+const DEFAULT_DARK_FACTORS = {
+  soft: {
+    general: { darken: 0.30, desaturate: 0.30 },
+    start: { darken: 0.30 },
+    end: { darken: 0.30, desaturate: 0.30 },
+    border: { darken: 0.20 },
+    text: {}
+  },
+  solid: {
+    general: { darken: 0.24, desaturate: 0.25 },
+    text: {}
+  }
+}
+
+function resolveSpec(styles, appearance, target){
+  const theme = themeKey()
+  const fromStylesGeneral = styles?.factors?.[theme]?.[appearance]?.general || {}
+  const fromStylesTarget = styles?.factors?.[theme]?.[appearance]?.[target] || {}
+  const fromPropsGeneral = props.darkFactors?.[appearance]?.general || {}
+  const fromPropsTarget = props.darkFactors?.[appearance]?.[target] || {}
+  const defaultsGeneral = DEFAULT_DARK_FACTORS[appearance]?.general || {}
+  const defaultsTarget = DEFAULT_DARK_FACTORS[appearance]?.[target] || {}
+  return { ...defaultsGeneral, ...defaultsTarget, ...fromStylesGeneral, ...fromStylesTarget, ...fromPropsGeneral, ...fromPropsTarget }
+}
+
+function applyFor(styles, appearance, target, hex){
+  if (!isDark.value) return hex
+  const spec = resolveSpec(styles, appearance, target)
+  return applyOps(hex, spec)
+}
+
 const computedButtonStyle = computed(() => {
   if (props.buttonStyle) return props.buttonStyle
   const key = (props.color === 'purple') ? 'violet' : props.color
+  /*
+  {
+    "factors": {
+      "dark": {
+        "soft": {
+          "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+          "start":   { "darken": 0.30, "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] },
+          "end":     { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [] },
+          "border":  { "darken": 0.20, "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] },
+          "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+        },
+        "solid": {
+          "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+          "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+        },
+        "outline": {
+          "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+          "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+          "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+        },
+        "ghost": {
+          "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+          "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+        }
+      },
+      "light": {
+        "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+        "solid":  { "general": {}, "text": {} },
+        "outline":{ "general": {}, "border": {}, "text": {} },
+        "ghost":  { "general": {}, "text": {} }
+      }
+    }
+  }
+  */
   const styles = {
-    green:  { text:'#16a34a', hover:'#15803d', bright:'#22c55e', base:'#dcfce7', hoverEnd:'#bbf7d0' },
-    blue:   { text:'#2563eb', hover:'#1d4ed8', bright:'#0a66fc', base:'#dbeafe', hoverEnd:'#bfdbfe' },
-    amber:  { text:'#f59e0b', hover:'#d97706', bright:'#f59e0b', base:'#fef3c7', hoverEnd:'#fde68a' },
-    orange: { text:'#ea580c', hover:'#c2410c', bright:'#f97316', base:'#ffedd5', hoverEnd:'#fed7aa' },
-    red:    { text:'#dc2626', hover:'#b91c1c', bright:'#ef4444', base:'#fee2e2', hoverEnd:'#fecaca' },
-    black:  { text:'#111827', hover:'#000000', bright:'#4b5563', light:'#9ca3af', base:'#f3f4f6', hoverEnd:'#e5e7eb' },
-    gray:   { text:'#4b5563', hover:'#1f2937', bright:'#9ca3af', base:'#e5e7eb', hoverEnd:'#d1d5db' },
-    violet: { text:'#7c3aed', hover:'#6d28d9', bright:'#8b5cf6', light:'#a78bfa', base:'#ede9fe', hoverEnd:'#ddd6fe' },
-    pink:   { text:'#db2777', hover:'#be185d', bright:'#ec4899', light:'#f9a8d4', base:'#fce7f3', hoverEnd:'#fbcfe8' },
-    neutral:{ text:'#525252', hover:'#1f2937', bright:'#9ca3af', base:'#f5f5f5', hoverEnd:'#e5e5e5' },
-    yellow: { text:'#ca8a04', hover:'#a16207', bright:'#eab308', base:'#fef9c3', hoverEnd:'#fde68a' },
-    lime:   { text:'#65a30d', hover:'#4d7c0f', bright:'#84cc16', base:'#ecfccb', hoverEnd:'#d9f99d' },
-    emerald:{ text:'#059669', hover:'#047857', bright:'#10b981', base:'#d1fae5', hoverEnd:'#a7f3d0' },
-    teal:   { text:'#0d9488', hover:'#0f766e', bright:'#14b8a6', base:'#ccfbf1', hoverEnd:'#99f6e4' },
-    cyan:   { text:'#0891b2', hover:'#0e7490', bright:'#06b6d4', base:'#cffafe', hoverEnd:'#a5f3fc' },
-    sky:    { text:'#0284c7', hover:'#0369a1', bright:'#0ea5e9', base:'#e0f2fe', hoverEnd:'#bae6fd' },
-    indigo: { text:'#4f46e5', hover:'#4338ca', bright:'#6366f1', light:'#a5b4fc', base:'#e0e7ff', hoverEnd:'#c7d2fe' },
-    fuchsia:{ text:'#c026d3', hover:'#a21caf', bright:'#d946ef', base:'#fae8ff', hoverEnd:'#f5d0fe' },
-    rose:   { text:'#e11d48', hover:'#be123c', bright:'#f43f5e', base:'#ffe4e6', hoverEnd:'#fecdd3' },
-    slate:  { text:'#475569', hover:'#1e293b', bright:'#94a3b8', base:'#e2e8f0', hoverEnd:'#cbd5e1' },
-    zinc:   { text:'#52525b', hover:'#27272a', bright:'#a1a1aa', base:'#e4e4e7', hoverEnd:'#d4d4d8' },
-    stone:  { text:'#57534e', hover:'#292524', bright:'#a8a29e', base:'#e7e5e4', hoverEnd:'#d6d3d1' },
+    green:  { 
+      text:'#16a34a', hover:'#15803d', bright:'#22c55e', base:'#dcfce7', hoverEnd:'#bbf7d0', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }  
+    },
+    blue:   { 
+      text:'#2563eb', hover:'#1d4ed8', bright:'#0a66fc', base:'#dbeafe', hoverEnd:'#bfdbfe', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    amber:  { 
+      text:'#f59e0b', hover:'#d97706', bright:'#f59e0b', base:'#fef3c7', hoverEnd:'#fde68a', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    orange: { 
+      text:'#ea580c', hover:'#c2410c', bright:'#f97316', base:'#ffedd5', hoverEnd:'#fed7aa', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    red:    { 
+      text:'#dc2626', hover:'#b91c1c', bright:'#ef4444', base:'#fee2e2', hoverEnd:'#fecaca', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    black:  { 
+      text:'#111827', hover:'#000000', bright:'#4b5563', light:'#9ca3af', base:'#f3f4f6', hoverEnd:'#e5e7eb', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            // "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 1, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    gray:   { 
+      text:'#4b5563', hover:'#1f2937', bright:'#9ca3af', base:'#e5e7eb', hoverEnd:'#d1d5db', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0.9, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    violet: { 
+      text:'#7c3aed', hover:'#6d28d9', bright:'#8b5cf6', light:'#a78bfa', base:'#ede9fe', hoverEnd:'#ddd6fe', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    pink:   { 
+      text:'#db2777', hover:'#be185d', bright:'#ec4899', light:'#f9a8d4', base:'#fce7f3', hoverEnd:'#fbcfe8', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      } 
+    },
+    neutral:{ 
+      text:'#525252', hover:'#1f2937', bright:'#9ca3af', base:'#f5f5f5', hoverEnd:'#e5e5e5', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    yellow: { 
+      text:'#ca8a04', hover:'#a16207', bright:'#eab308', base:'#fef9c3', hoverEnd:'#fde68a', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    lime:   { 
+      text:'#65a30d', hover:'#4d7c0f', bright:'#84cc16', base:'#ecfccb', hoverEnd:'#d9f99d', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    emerald:{ 
+      text:'#059669', hover:'#047857', bright:'#10b981', base:'#d1fae5', hoverEnd:'#a7f3d0', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    teal:   { 
+      text:'#0d9488', hover:'#0f766e', bright:'#14b8a6', base:'#ccfbf1', hoverEnd:'#99f6e4', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    cyan:   { 
+      text:'#0891b2', hover:'#0e7490', bright:'#06b6d4', base:'#cffafe', hoverEnd:'#a5f3fc', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    sky:    { 
+      text:'#0284c7', hover:'#0369a1', bright:'#0ea5e9', base:'#e0f2fe', hoverEnd:'#bae6fd', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    indigo: { 
+      text:'#4f46e5', hover:'#4338ca', bright:'#6366f1', light:'#a5b4fc', base:'#e0e7ff', hoverEnd:'#c7d2fe', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    fuchsia:{ 
+      text:'#c026d3', hover:'#a21caf', bright:'#d946ef', base:'#fae8ff', hoverEnd:'#f5d0fe', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    rose:   { 
+      text:'#e11d48', hover:'#be123c', bright:'#f43f5e', base:'#ffe4e6', hoverEnd:'#fecdd3', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    slate:  { 
+      text:'#475569', hover:'#1e293b', bright:'#94a3b8', base:'#e2e8f0', hoverEnd:'#cbd5e1', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0.9, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    zinc:   { 
+      text:'#52525b', hover:'#27272a', bright:'#a1a1aa', base:'#e4e4e7', hoverEnd:'#d4d4d8', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0.9, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
+    stone:  { 
+      text:'#57534e', hover:'#292524', bright:'#a8a29e', base:'#e7e5e4', hoverEnd:'#d6d3d1', 
+      "factors": {
+        "dark": {
+          "soft": {
+            // "general": { "darken": 0.30, "lighten": 0, "desaturate": 0.30, "saturate": 0, "ops": [ { "type": "darken", "amount": 0 }, { "type": "lighten", "amount": 0 }, { "type": "desaturate", "amount": 0 }, { "type": "saturate", "amount": 0 } ] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0,   "desaturate": 0,   "saturate": 0, "ops": [] }
+          },
+          "solid": {
+            "general": { "darken": 0.24, "lighten": 0, "desaturate": 0.25, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0,    "lighten": 0, "desaturate": 0,    "saturate": 0, "ops": [] }
+          },
+          "outline": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0.9, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          },
+          "ghost": {
+            // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
+            "start":   { "darken": 0.85, "lighten": 0,   "desaturate": 0.5, "saturate": 0, "ops": [] },
+            "end":     { "darken": 0.7,  "lighten": 0,   "desaturate": 0.8, "saturate": 0, "ops": [] },
+            "border":  { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+          }
+        },
+        "light": {
+          "soft":   { "general": {}, "start": {}, "end": {}, "border": {}, "text": {} },
+          "solid":  { "general": {}, "text": {} },
+          "outline":{ "general": {}, "border": {}, "text": {} },
+          "ghost":  { "general": {}, "text": {} }
+        }
+      }
+    },
   }[key]
   if (!styles) return null
   if (props.appearance === 'soft'){
-    const base = { color: '#4b5563', borderColor: '#d5dce5', backgroundImage: `linear-gradient(135deg, #ffffff 0%, ${styles.base} 100%)` }
-    if (hovering.value) return { color: '#000000', borderColor: '#a5acb7', backgroundImage: `linear-gradient(135deg, ${styles.base} 0%, ${styles.hoverEnd} 100%)` }
+    const base = isDark.value
+      ? { color: applyFor(styles,'soft','text','#e5e7eb'), borderColor: applyFor(styles,'soft','border','#334155'), background: `linear-gradient(135deg, ${applyFor(styles,'soft','start', styles.base)} 0%, ${applyFor(styles,'soft','end', styles.hover)} 100%)` }
+      : { color: '#4b5563', borderColor: '#d5dce5', backgroundImage: `linear-gradient(135deg, #ffffff 0%, ${styles.base} 100%)` }
+    if (hovering.value) return isDark.value
+      ? { color: applyFor(styles,'soft','text','#ffffff'), borderColor: applyFor(styles,'soft','border','#475569'), background: `linear-gradient(135deg, ${applyFor(styles,'soft','start', styles.hover)} 0%, ${applyFor(styles,'soft','end', styles.text)} 100%)` }
+      : { color: '#000000', borderColor: '#a5acb7', backgroundImage: `linear-gradient(135deg, ${styles.base} 0%, ${styles.hoverEnd} 100%)` }
     return base
   }
   if (props.appearance === 'outline'){
-    const base = { color: styles.text, borderColor: styles.text }
-    if (hovering.value) return { color: styles.hover, borderColor: styles.hover, backgroundImage: `linear-gradient(135deg, #ffffff 0%, ${styles.base} 100%)` }
+    const base = isDark.value
+      ? { color: applyFor(styles,'outline','text', styles.text), borderColor: applyFor(styles,'outline','border', styles.text) }
+      : { color: styles.text, borderColor: styles.text }
+    if (hovering.value) return isDark.value
+      ? { color: applyFor(styles,'outline','text', styles.hover), borderColor: applyFor(styles,'outline','border', styles.hover), background: `linear-gradient(135deg, ${applyFor(styles,'outline','start', '#1e293b')} 0%, ${applyFor(styles,'outline','end', styles.hover)} 100%)` }
+      : { color: styles.hover, borderColor: styles.hover, backgroundImage: `linear-gradient(135deg, #ffffff 0%, ${styles.base} 100%)` }
     return base
   }
   if (props.appearance === 'ghost'){
-    const base = { color: styles.text }
-    if (hovering.value) return { color: styles.hover, backgroundImage: `linear-gradient(135deg, #ffffff 0%, ${styles.base} 100%)` }
+    const base = isDark.value ? { color: applyFor(styles,'ghost','text', styles.text) } : { color: styles.text }
+    if (hovering.value) return isDark.value
+      ? { color: applyFor(styles,'ghost','text', styles.hover), background: `linear-gradient(135deg, ${applyFor(styles,'ghost','start', '#1e293b')} 0%, ${applyFor(styles,'ghost','end', styles.hover)} 100%)` }
+      : { color: styles.hover, backgroundImage: `linear-gradient(135deg, #ffffff 0%, ${styles.base} 100%)` }
     return base
   }
   if (props.appearance === 'solid'){
@@ -180,10 +1183,27 @@ const computedButtonStyle = computed(() => {
     const filterHover = key === 'black' ? 'brightness(1.15) contrast(1.2)' : (neutralTones.includes(key) ? 'brightness(1.08) contrast(1.08)' : 'saturate(1.25) brightness(1.06)')
     if (hovering.value) {
       const highlightKeys = ['black','pink','violet','indigo']
+      if (isDark.value) {
+        const baseStart = styles.light ? (styles.bright || styles.light) : (styles.bright || styles.text)
+        const startHex = applyFor(styles,'solid','start', adjustDarkWithStyles(styles, baseStart))
+        const midHex = applyFor(styles,'solid','start', adjustDarkWithStyles(styles, styles.bright || styles.text))
+        const endHex = applyFor(styles,'solid','end', adjustDarkWithStyles(styles, styles.hover))
+        const bg = highlightKeys.includes(key)
+          ? `linear-gradient(135deg, ${startHex} 0%, ${midHex} 40%, ${endHex} 100%)`
+          : `linear-gradient(135deg, ${midHex} 0%, ${endHex} 100%)`
+        return { color: applyFor(styles,'solid','text','#ffffff'), background: bg, filter: 'saturate(0.75) brightness(0.94) contrast(0.98)' }
+      }
       const bg = highlightKeys.includes(key)
         ? `linear-gradient(135deg, ${styles.light || styles.bright} 0%, ${styles.bright} 40%, ${styles.hover} 100%)`
         : `linear-gradient(135deg, ${styles.bright} 0%, ${styles.hover} 100%)`
       return { color: '#ffffff', backgroundImage: bg, filter: filterHover }
+    }
+    if (isDark.value) {
+      const dText = adjustDarkWithStyles(styles, styles.text)
+      const dHover = adjustDarkWithStyles(styles, styles.hover)
+      const startHex = applyFor(styles,'solid','start', dText)
+      const endHex = applyFor(styles,'solid','end', dHover)
+      return { color: applyFor(styles,'solid','text','#ffffff'), background: `linear-gradient(135deg, ${startHex} 0%, ${endHex} 100%)` }
     }
     return { color: '#ffffff', backgroundImage: `linear-gradient(135deg, ${styles.text} 0%, ${styles.hover} 100%)` }
   }
