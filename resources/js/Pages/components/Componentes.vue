@@ -6,8 +6,11 @@
         <a-tab-pane key="buttons" tab="Botões">
           <ButtonsTab />
         </a-tab-pane>
-        <a-tab-pane key="dashboard" tab="Dashboard">
-          <DashboardTab />
+        <a-tab-pane key="estatisticas" tab="Estatisticas">
+          <EstatisticasTab />
+        </a-tab-pane>
+        <a-tab-pane key="graficos" tab="Gráficos">
+          <GraficosTab />
         </a-tab-pane>
         <a-tab-pane key="icons" tab="Ícones">
           <IconsTab />
@@ -21,7 +24,8 @@
 import AppShell from '@components/layout/AppShell.vue'
 import PageHeader from '@components/layout/PageHeader.vue'
 import ButtonsTab from './ButtonsTab.vue'
-import DashboardTab from './DashboardTab.vue'
+import GraficosTab from './GraficosTab.vue'
+import EstatisticasTab from './EstatisticasTab.vue'
 import IconsTab from './IconsTab.vue'
 import { ref, onMounted, watch } from 'vue'
 const activeTab = ref('buttons')

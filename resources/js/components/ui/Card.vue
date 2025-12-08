@@ -35,6 +35,7 @@
 import { ref, computed } from 'vue'
 import GlobalButton from './buttons/GlobalButton.vue'
 import Icon from './Icon.vue'
+import { hexToRgba, lightenHex, darkenHex, saturateHex, desaturateHex } from '../../utils/color'
 const props = defineProps({
   title: String,
   subtitle: String,
@@ -166,8 +167,8 @@ const wrapperStyle = computed(() => {
   const appearance = effectiveAppearance.value
   const s = styles.value
   if (!s) return { borderColor: '#d1d5db' }
-  if (appearance === 'soft') return { backgroundImage: `linear-gradient(-5deg, ${lightenHex(s.base, 1)} 0%, ${lightenHex(s.base, 0.5)} 90%, ${lightenHex(s.base, 0)} 100%)`, borderColor: s.base }
-  if (appearance === 'solid') return { backgroundImage: `linear-gradient(45deg, ${s.bright} 0%, ${s.hover} 100%)` }
+  if (appearance === 'soft') return { backgroundImage: `linear-gradient(-5deg, ${lightenHex(s.base, 1)} 0%, ${lightenHex(s.base, 0.5)} 90%, ${lightenHex(s.base, 0)} 100%)`, borderColor: darkenHex(saturateHex(s.base, 0.3), 0.06) }
+  if (appearance === 'solid') return { backgroundImage: `linear-gradient(-5deg, ${s.bright} 0%, ${s.hover} 100%)` }
   if (appearance === 'outline') return { borderColor: lightenHex(s.text, 0.65) }
   if (appearance === 'ghost') return { borderColor: '#e2e8f0' }
   return null
@@ -176,33 +177,14 @@ const wrapperStyle = computed(() => {
 const headerStyle = computed(() => {
   const appearance = effectiveAppearance.value
   const s = styles.value
-  if (!s) return null
+  if (!s) return { borderColor: '#d1d5db' }
   if (appearance === 'soft') return { backgroundImage: `linear-gradient(140deg, ${lightenHex(s.base, 0)} 0%, ${lightenHex(s.base, 0.6)} 30%, ${lightenHex(s.base, 0.8)} 100%)`, borderColor: '#e5e7eb' }
-  if (appearance === 'solid') return { backgroundImage: `linear-gradient(45deg, ${s.hover} 0%, ${s.bright} 60%, ${s.light || s.bright} 100%)`, borderColor: '#e5e7eb' }
+  if (appearance === 'solid') return { backgroundImage: `linear-gradient(45deg, ${desaturateHex(s.hover, 0.2)} 10%, ${s.bright} 60%, ${s.light || s.bright} 100%)`, borderColor: '#e5e7eb' }
   if (appearance === 'outline') return { backgroundImage: `linear-gradient(45deg, ${s.base} 0%, #ffffff 100%)`, borderColor: lightenHex(s.text, 0.75) }
-  if (appearance === 'ghost') return { backgroundImage: `linear-gradient(45deg, ${lightenHex(s.base, 0.68)} 0%, ${lightenHex(s.base, 0.85)} 55%, #ffffff 100%)`, borderColor: '#e2e8f0' }
+  if (appearance === 'ghost') return { backgroundImage: `linear-gradient(45deg, ${lightenHex(saturateHex(s.base, 0.2), 0.65)} 0%, ${lightenHex(s.base, 0.85)} 55%, #ffffff 100%)`, borderColor: '#e2e8f0' }
   return { borderColor: '#d1d5db' }
 })
 
-function hexToRgba(hex, alpha){
-  const h = hex.replace('#','')
-  const r = parseInt(h.substring(0,2),16)
-  const g = parseInt(h.substring(2,4),16)
-  const b = parseInt(h.substring(4,6),16)
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`
-}
-
-function lightenHex(hex, amount){
-  const h = hex.replace('#','')
-  const r = parseInt(h.substring(0,2),16)
-  const g = parseInt(h.substring(2,4),16)
-  const b = parseInt(h.substring(4,6),16)
-  const lr = Math.round(r + (255 - r) * amount)
-  const lg = Math.round(g + (255 - g) * amount)
-  const lb = Math.round(b + (255 - b) * amount)
-  const toHex = (n) => n.toString(16).padStart(2, '0')
-  return `#${toHex(lr)}${toHex(lg)}${toHex(lb)}`
-}
 
 const headerIconWrapStyle = computed(() => {
   const s = styles.value

@@ -1,11 +1,5 @@
 <template>
-  <Card :title="title">
-    <template #title>
-      <div class="flex flex-col">
-        <span class="text-sm font-semibold">{{ title }}</span>
-        <span v-if="subtitle" class="text-xs text-neutral-500 font-normal">{{ subtitle }}</span>
-      </div>
-    </template>
+  <Card :title="title" :subtitle="subtitle">
     <div :class="containerClass">
       <LegendPills v-if="showLegend && legendPositionComputed==='top'" :items="legendItemsComputed" size="sm" position="top" :align="legendAlign" />
       <div :class="chartWrapClass">
