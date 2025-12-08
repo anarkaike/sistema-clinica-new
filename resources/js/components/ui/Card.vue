@@ -241,7 +241,7 @@ const headerStyle = computed(() => {
 
 const headerIconWrapStyle = computed(() => {
   const s = styles.value
-  if (!props.headerIcon || !s) return null
+  if (!props.headerIcon || !s) return { aspectRatio: '1 / 1' }
   if (!props.headerIconBg) return { background: 'transparent', aspectRatio: '1 / 1' }
   const appearance = effectiveAppearance.value
   let bg
