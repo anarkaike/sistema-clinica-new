@@ -1,6 +1,6 @@
 <template>
   <div :class="['rounded-[10px] shadow-[0_1px_1px_rgba(0,0,0,0.06)]', wrapperClass]" :style="wrapperStyle">
-    <div v-if="title || subtitle || actions" :class="['px-3 py-1.5 flex items-center justify-between bg-gradient-to-br rounded-t-[10px]', 'border-b', headerClass]" :style="headerStyle">
+    <div v-if="title || subtitle || actions" :class="['px-3 py-1.5 flex items-center justify-between bg-gradient-to-br rounded-t-[10px] overflow-hidden relative', 'border-b', headerClass]" :style="headerStyle">
       <div>
         <div class="text-sm font-bold flex items-center gap-2">
           <slot name="title">
@@ -13,12 +13,18 @@
           </div>
         </slot>
       </div>
-      <div class="flex items-center gap-2">
-        <div v-if="headerIcon" :style="headerIconWrapStyle" class="w-6 h-6 rounded-[6px] flex items-center justify-center">
-          <Icon :name="headerIcon" class="w-3.5 h-3.5" :style="headerIconIconStyle" />
-        </div>
+      <div class="flex items-stretch gap-2">
         <slot name="actions" />
-        <GlobalButton v-if="collapsible" label="Alternar" onlyicon icon="ChevronDown" color="slate" appearance="ghost" :rotated="collapsed" @click="collapsed = !collapsed" />
+        <GlobalButton 
+          v-if="collapsible" label="Alternar" onlyicon icon="ChevronDown" 
+          color="slate" appearance="ghost" :rotated="collapsed" @click="collapsed = !collapsed" 
+        />
+        <div 
+          v-if="headerIcon" :style="headerIconWrapStyle" 
+          class="absolute inset-y-0 right-0 rounded-tr-[10px] flex items-center justify-center"
+        >
+          <Icon :name="headerIcon" class="w-4 h-4" :style="headerIconIconStyle" />
+        </div>
       </div>
     </div>
     <div class="px-3 py-2" v-show="!collapsed || !collapsible" data-testid="card-content"><slot /></div>
@@ -39,7 +45,8 @@ const props = defineProps({
   variant: { type: String, default: 'default' },
   variantStyle: { type: String, default: 'soft' },
   appearance: { type: String, default: '' },
-  headerIcon: { type: String, default: '' }
+  headerIcon: { type: String, default: '' },
+  headerIconBg: { type: Boolean, default: true }
 })
 const collapsed = ref(props.collapsedDefault)
 
@@ -158,7 +165,7 @@ const wrapperStyle = computed(() => {
   const appearance = effectiveAppearance.value
   const s = styles.value
   if (!s) return null
-  if (appearance === 'soft') return { backgroundImage: `linear-gradient(-5deg, #ffffff 0%, #ffffff 40%, ${s.base} 100%)`, borderColor: s.base }
+  if (appearance === 'soft') return { backgroundImage: `linear-gradient(-5deg, ${lightenHex(s.base, 1)} 0%, ${lightenHex(s.base, 0.5)} 90%, ${lightenHex(s.base, 0)} 100%)`, borderColor: s.base }
   if (appearance === 'solid') return { backgroundImage: `linear-gradient(45deg, ${s.bright} 0%, ${s.hover} 100%)` }
   if (appearance === 'outline') return { borderColor: s.text }
   return null
@@ -168,7 +175,7 @@ const headerStyle = computed(() => {
   const appearance = effectiveAppearance.value
   const s = styles.value
   if (!s) return null
-  if (appearance === 'soft') return { backgroundImage: `linear-gradient(140deg, ${s.base} 0%, #ffffff 60%, #ffffff 100%)`, borderColor: '#e5e7eb' }
+  if (appearance === 'soft') return { backgroundImage: `linear-gradient(140deg, ${lightenHex(s.base, 0.3)} 0%, ${lightenHex(s.base, 0.6)} 50%, ${lightenHex(s.base, 0.8)} 100%)`, borderColor: '#e5e7eb' }
   if (appearance === 'solid') return { backgroundImage: `linear-gradient(45deg, ${s.light || s.bright} 0%, ${s.bright} 40%, ${s.hover} 100%)`, borderColor: '#e5e7eb' }
   if (appearance === 'outline') return { backgroundImage: `linear-gradient(45deg, #ffffff 0%, ${s.base} 100%)`, borderColor: '#e5e7eb' }
   if (appearance === 'ghost') return { backgroundImage: `linear-gradient(45deg, #ffffff 0%, ${s.base} 100%)`, borderColor: '#e5e7eb' }
@@ -183,10 +190,23 @@ function hexToRgba(hex, alpha){
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
+function lightenHex(hex, amount){
+  const h = hex.replace('#','')
+  const r = parseInt(h.substring(0,2),16)
+  const g = parseInt(h.substring(2,4),16)
+  const b = parseInt(h.substring(4,6),16)
+  const lr = Math.round(r + (255 - r) * amount)
+  const lg = Math.round(g + (255 - g) * amount)
+  const lb = Math.round(b + (255 - b) * amount)
+  const toHex = (n) => n.toString(16).padStart(2, '0')
+  return `#${toHex(lr)}${toHex(lg)}${toHex(lb)}`
+}
+
 const headerIconWrapStyle = computed(() => {
   const s = styles.value
   if (!props.headerIcon || !s) return null
-  return { backgroundColor: hexToRgba(s.base, 0.18) }
+  if (!props.headerIconBg) return { background: 'transparent', aspectRatio: '1 / 1' }
+  return { backgroundImage: `linear-gradient(-5deg, ${hexToRgba(s.base, 0.5)} 0%, ${hexToRgba(s.base, 0.1)} 50%)`, aspectRatio: '1 / 1' }
 })
 
 const headerIconIconStyle = computed(() => {
