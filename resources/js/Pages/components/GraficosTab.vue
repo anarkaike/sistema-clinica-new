@@ -1,0 +1,38 @@
+<template>
+  <div class="space-y-6">
+  
+    <SessionHeader title="Catálogo de Botões" subtitle="Variações e tipos de botões reutilizaveis do sistema" />
+    <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <ChartCardLine title="Gráfico de Linha" :height="220" :options="lineOptions" :series="lineSeries" legendAlign="center" />
+        <ChartCardDonut title="Gráfico de Donut (direita)" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <ChartCardBar title="Gráfico de Barras" :height="240" :options="barOptions" :series="barSeries" legendAlign="center" />
+        <ChartCardMixed title="Gráfico Misto (linha + barras)" :height="240" :options="mixedOptions" :series="mixedSeries" legendAlign="center" />
+      </div>
+    </div>
+
+  </div>
+</template>
+
+<script setup>
+import ChartCardLine from '@components/charts/ChartCardLine.vue'
+import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
+import ChartCardBar from '@components/charts/ChartCardBar.vue'
+import ChartCardMixed from '@components/charts/ChartCardMixed.vue'
+import SessionHeader from '@components/layout/SessionHeader.vue'
+
+const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: ['jun','jul','ago','set','out','nov'] }, colors: ['#3b82f6', '#22c55e'] }
+const lineSeries = [ { name: 'Receita', data: [0,0,0,1200,4500,4800] }, { name: 'Agendamentos', data: [0,0,0,60,120,150] } ]
+const donutOptions = { labels: ['Botox','Preenchimento','Lipo','Limpeza'], colors: ['#22c55e','#f59e0b','#7c3aed','#3b82f6'] }
+const donutSeries = [44, 55, 13, 33]
+const barOptions = { xaxis: { categories: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'] }, colors: ['#22c55e','#f59e0b'] }
+const barSeries = [ { name: 'Confirmados', data: [0,4,2,5,3,1,5] }, { name: 'No-Show', data: [0,1,0,1,0,1,0] } ]
+const mixedOptions = { xaxis: { categories: ['jul','ago','set','out','nov','dez'] }, colors: ['#22c55e', '#7c3aed', '#f59e0b'] }
+const mixedSeries = [
+  { name: 'Entradas', type: 'column', data: [0,0,0,5000,0,600] },
+  { name: 'Saldo', type: 'line', data: [0,0,0,4800,4800,6000] },
+  { name: 'Saídas', type: 'column', data: [0,0,0,200,0,0] }
+]
+</script>
