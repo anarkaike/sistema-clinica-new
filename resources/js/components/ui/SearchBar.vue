@@ -1,7 +1,7 @@
 <template>
   <div class="relative w-full">
-    <Icon name="Search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
-    <input type="text" placeholder="Buscar agendamentos e horários..." class="w-full h-10 rounded-full bg-neutral-100 pl-9 pr-3 text-sm outline-none focus:ring-2 focus:ring-violet-300" v-model="q" />
+    <Icon name="Search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 dark:text-neutral-500" />
+    <input type="text" placeholder="Buscar agendamentos e horários..." class="w-full h-10 rounded-full bg-neutral-100 dark:bg-neutral-800 dark:text-neutral-100 pl-9 pr-3 text-sm outline-none focus:ring-2 focus:ring-violet-300" v-model="q" />
   </div>
 </template>
 
