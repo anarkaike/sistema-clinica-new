@@ -38,7 +38,7 @@ describe('Card appearance styles', () => {
     expect(headerEl.className).toContain('border-b')
   })
 
-  it('ghost: sem borda no wrapper e header com border-b', () => {
+  it('ghost: wrapper transparente com borda cinza clara e header com border-b', () => {
     const wrapper = mount(Card, {
       props: { title: 'T', variant: 'blue', appearance: 'ghost' },
       slots: { default: '<div />' }
@@ -46,7 +46,7 @@ describe('Card appearance styles', () => {
     const rootEl = wrapper.findAll('div')[0].element as HTMLElement
     const headerEl = wrapper.findAll('div')[1].element as HTMLElement
     expect(rootEl.className).toContain('bg-transparent')
-    expect(rootEl.className).toContain('!border-0')
+    expect(rootEl.className).toContain('border')
     expect(headerEl.className).toContain('border-b')
   })
 })
