@@ -8,7 +8,7 @@
           </slot>
         </div>
         <slot name="subtitle">
-          <div v-if="subtitle" class="text-neutral-500 text-sm">
+          <div v-if="subtitle" :class="[ 'text-xs', effectiveAppearance === 'solid' ? 'text-white' : 'text-neutral-500' ]">
             {{ subtitle }}
           </div>
         </slot>
@@ -158,7 +158,8 @@ const wrapperClass = computed(() => {
   if (appearance === 'outline') return 'bg-transparent border'
   if (appearance === 'ghost') return 'bg-transparent !border-0'
   const palette = appearance === 'solid' ? mapSolid : mapSoft
-  return palette[props.variant] || palette.default
+  const base = palette[props.variant] || palette.default
+  return appearance === 'solid' ? `${base} text-white` : base
 })
 
 const wrapperStyle = computed(() => {
@@ -175,7 +176,7 @@ const headerStyle = computed(() => {
   const appearance = effectiveAppearance.value
   const s = styles.value
   if (!s) return null
-  if (appearance === 'soft') return { backgroundImage: `linear-gradient(140deg, ${lightenHex(s.base, 0.3)} 0%, ${lightenHex(s.base, 0.6)} 50%, ${lightenHex(s.base, 0.8)} 100%)`, borderColor: '#e5e7eb' }
+  if (appearance === 'soft') return { backgroundImage: `linear-gradient(140deg, ${lightenHex(s.base, 0)} 0%, ${lightenHex(s.base, 0.6)} 30%, ${lightenHex(s.base, 0.8)} 100%)`, borderColor: '#e5e7eb' }
   if (appearance === 'solid') return { backgroundImage: `linear-gradient(45deg, ${s.light || s.bright} 0%, ${s.bright} 40%, ${s.hover} 100%)`, borderColor: '#e5e7eb' }
   if (appearance === 'outline') return { backgroundImage: `linear-gradient(45deg, #ffffff 0%, ${s.base} 100%)`, borderColor: '#e5e7eb' }
   if (appearance === 'ghost') return { backgroundImage: `linear-gradient(45deg, #ffffff 0%, ${s.base} 100%)`, borderColor: '#e5e7eb' }
@@ -206,13 +207,28 @@ const headerIconWrapStyle = computed(() => {
   const s = styles.value
   if (!props.headerIcon || !s) return null
   if (!props.headerIconBg) return { background: 'transparent', aspectRatio: '1 / 1' }
-  return { backgroundImage: `linear-gradient(-5deg, ${hexToRgba(s.base, 0.5)} 0%, ${hexToRgba(s.base, 0.1)} 50%)`, aspectRatio: '1 / 1' }
+  const appearance = effectiveAppearance.value
+  let bg
+  if (appearance === 'solid') {
+    bg = `linear-gradient(120deg, ${hexToRgba(s.base, 0)} 0%, ${hexToRgba(lightenHex(s.base, 0.5), 0.18)} 85%, rgba(255,255,255,0.35) 100%)`
+  } else if (appearance === 'soft') {
+    bg = `linear-gradient(45deg, ${hexToRgba(s.base, 0.22)} 0%, ${hexToRgba(lightenHex(s.base, 0.4), 0.32)} 55%, rgba(255,255,255,0.85) 100%)`
+  } else if (appearance === 'outline') {
+    bg = `linear-gradient(65deg, ${hexToRgba(s.base, 1)} 0%, ${hexToRgba(lightenHex(s.base, 0.6), 0.26)} 25%, rgba(255,255,255,0.25) 100%)`
+  } else if (appearance === 'ghost') {
+    bg = `linear-gradient(45deg, ${hexToRgba(s.base, 0.12)} 0%, ${hexToRgba(lightenHex(s.base, 0.3), 0.2)} 55%, rgba(255,255,255,0.65) 100%)`
+  } else {
+    bg = `linear-gradient(45deg, ${hexToRgba(s.base, 0.2)} 0%, ${hexToRgba(lightenHex(s.base, 0.4), 0.28)} 55%, rgba(255,255,255,0.8) 100%)`
+  }
+  return { backgroundImage: bg, aspectRatio: '1 / 1' }
 })
 
 const headerIconIconStyle = computed(() => {
   const s = styles.value
   if (!props.headerIcon || !s) return null
-  return { color: s.text }
+  const appearance = effectiveAppearance.value
+  const color = appearance === 'solid' ? '#ffffff' : s.text
+  return { color }
 })
 
 // headerStyle includes borderColor; keep class as 'border-b'
