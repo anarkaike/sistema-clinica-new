@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\ScheduleOverride;
 use App\Http\Requests\ScheduleOverrideRequest;
+ 
 
-class ScheduleOverrideController extends Controller
+class ScheduleOverrideController extends ResourceController
 {
     protected $model = ScheduleOverride::class;
     protected $request = ScheduleOverrideRequest::class;

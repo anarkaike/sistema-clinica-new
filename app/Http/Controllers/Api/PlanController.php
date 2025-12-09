@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\Plan;
 use App\Http\Requests\PlanRequest;
+ 
 
-class PlanController extends Controller
+class PlanController extends ResourceController
 {
     protected $model = Plan::class;
     protected $request = PlanRequest::class;
+    protected function businessFilterEnabled(): bool { return false; }
 }

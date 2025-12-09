@@ -20,7 +20,36 @@ return Application::configure(basePath: dirname(__DIR__))
     ])
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [\App\Http\Middleware\HandleInertiaRequests::class]);
+        $middleware->api(append: [\App\Http\Middleware\TenantRequestContext::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(function (\Throwable $e, \Illuminate\Http\Request $request) {
+            if ($request->expectsJson()) {
+                if ($e instanceof \Illuminate\Validation\ValidationException) {
+                    return null;
+                }
+                $requestId = (string)($request->header('X-Request-Id') ?: \Illuminate\Support\Str::uuid()->toString());
+                $tenantId = \App\Services\TenantContext::fromRequest($request)->businessId();
+                $title = class_basename($e);
+                if ($e instanceof \Illuminate\Auth\AuthenticationException) {
+                    $status = 401;
+                    $title = 'Unauthenticated';
+                } elseif ($e instanceof \Illuminate\Auth\Access\AuthorizationException) {
+                    $status = 403;
+                    $title = 'Forbidden';
+                } elseif ($e instanceof \Symfony\Component\HttpKernel\Exception\HttpExceptionInterface) {
+                    $status = $e->getStatusCode();
+                } else {
+                    $status = method_exists($e, 'getStatusCode') ? $e->getStatusCode() : (method_exists($e, 'status') ? $e->status() : 500);
+                }
+                return response()->json([
+                    'type' => 'about:blank',
+                    'title' => $title,
+                    'status' => $status,
+                    'detail' => $e->getMessage(),
+                    'request_id' => $requestId,
+                    'tenant_id' => $tenantId,
+                ], $status);
+            }
+        });
     })->create();

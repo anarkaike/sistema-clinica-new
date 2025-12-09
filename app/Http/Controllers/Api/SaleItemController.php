@@ -2,12 +2,18 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\SaleItem;
 use App\Http\Requests\SaleItemRequest;
+ 
 
-class SaleItemController extends Controller
+class SaleItemController extends ResourceController
 {
     protected $model = SaleItem::class;
     protected $request = SaleItemRequest::class;
+
+    public function __construct()
+    {
+        $this->authorizeResource(SaleItem::class, 'sale_item');
+    }
 }

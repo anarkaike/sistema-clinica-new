@@ -1,7 +1,7 @@
 <template>
   <GlobalButton v-bind="$attrs" :label="label" icon="Filter" color="neutral" appearance="soft" popover caret>
     <template #popover>
-      <FiltersPanel :categories="categories" :modelValue="modelValue" @update:modelValue="onUpdate" @clear="onClear" />
+      <FiltersPanel :categories="enrichedCategories" :modelValue="modelValue" @update:modelValue="onUpdate" @clear="onClear" />
     </template>
   </GlobalButton>
 </template>
@@ -9,13 +9,14 @@
 <script setup>
 import GlobalButton from '../GlobalButton.vue'
 import FiltersPanel from './FiltersPanel.vue'
-import { onMounted, watch } from 'vue'
+import { onMounted, watch, computed } from 'vue'
 const props = defineProps({
   label: { type: String, default: 'Filtros' },
   categories: { type: Array, default: () => [] },
   modelValue: { type: Object, default: () => ({}) },
   persistInUrl: { type: Boolean, default: false },
-  paramPrefix: { type: String, default: 'filter' }
+  paramPrefix: { type: String, default: 'filter' },
+  counts: { type: Object, default: () => ({}) }
 })
 const emit = defineEmits(['update:modelValue','clear'])
 function onUpdate(v){ emit('update:modelValue', v) }
@@ -59,4 +60,14 @@ function readFiltersFromUrl(){
 
 onMounted(() => { if (props.persistInUrl) readFiltersFromUrl() })
 watch(() => props.modelValue, (v) => { if (props.persistInUrl) updateUrlFromFilters(v) }, { deep: true })
+
+const enrichedCategories = computed(() => {
+  const c = Array.isArray(props.categories) ? props.categories : []
+  const counts = props.counts || {}
+  return c.map(cat => {
+    if (cat?.type !== 'options') return cat
+    const opts = Array.isArray(cat.options) ? cat.options.map(o => ({ ...o, count: counts?.[cat.key]?.[o.value] ?? o.count })) : []
+    return { ...cat, options: opts }
+  })
+})
 </script>

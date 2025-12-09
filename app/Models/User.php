@@ -80,4 +80,41 @@ class User extends Model
         return $this->hasMany(\App\Models\CalendarIntegration::class, 'user_id', 'id');
     }
 
+    public function scopeForBusiness($query, int $businessId)
+    {
+        return $query->whereHas('memberships', function ($q) use ($businessId) {
+            $q->where('business_id', $businessId);
+        });
+    }
+
+    public function scopeSearch($query, ?string $term)
+    {
+        $t = trim((string) $term);
+        if ($t === '') return $query;
+        $pattern = "%{$t}%";
+        return $query->where(function ($q) use ($pattern) {
+            $q->whereRaw('users.name ILIKE ?', [$pattern])
+              ->orWhereRaw('users.email ILIKE ?', [$pattern])
+              ->orWhereRaw('users.phone ILIKE ?', [$pattern])
+              ->orWhereRaw('users.full_name ILIKE ?', [$pattern]);
+        });
+    }
+
+    public function scopeChangedSince($query, $since)
+    {
+        if (!$since) return $query;
+        return $query->where('users.updated_at', '>=', $since);
+    }
+
+    public function scopeExcludeIds($query, array $ids)
+    {
+        if (empty($ids)) return $query;
+        return $query->whereNotIn('users.id', $ids);
+    }
+
+    public function scopeOnlyDeleted($query)
+    {
+        return $query->onlyTrashed();
+    }
+
 }

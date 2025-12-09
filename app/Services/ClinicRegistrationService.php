@@ -15,6 +15,7 @@ class ClinicRegistrationService
 {
     public function register(array $payload): array
     {
+        return DB::transaction(function () use ($payload) {
             $adminRole = Role::where('slug', 'admin')->first();
             if (!$adminRole) {
                 $adminRole = Role::create([
@@ -34,16 +35,15 @@ class ClinicRegistrationService
                 ]);
             }
 
-            $user = User::create([
-                'name' => $payload['user']['name'],
-                'email' => $payload['user']['email'],
-                'password' => Hash::make($payload['user']['password']),
-            ]);
+            $planId = $payload['business']['plan_id'] ?? null;
+            if ($planId && !DB::table('plans')->where('plan_id', $planId)->exists()) {
+                throw new \InvalidArgumentException('Invalid plan_id');
+            }
 
             $business = Business::create([
                 'market_vertical_id' => $payload['business']['market_vertical_id'] ?? $mvId,
                 'name' => $payload['business']['name'],
-                'plan_id' => $payload['business']['plan_id'] ?? null,
+                'plan_id' => $planId,
                 'domain' => $payload['business']['domain'] ?? null,
                 'slug' => $payload['business']['slug'] ?? Str::slug($payload['business']['name']),
                 'colors' => $payload['business']['colors'] ?? null,
@@ -63,6 +63,12 @@ class ClinicRegistrationService
                 'tax_rate' => $payload['unit']['tax_rate'] ?? null,
             ]);
 
+            $user = User::create([
+                'name' => $payload['user']['name'],
+                'email' => $payload['user']['email'],
+                'password' => Hash::make($payload['user']['password']),
+            ]);
+
             $membership = Membership::create([
                 'user_id' => $user->getKey(),
                 'business_id' => $business->getKey(),
@@ -78,5 +84,6 @@ class ClinicRegistrationService
                 'membership' => $membership,
                 'role' => $adminRole,
             ];
+        });
     }
 }

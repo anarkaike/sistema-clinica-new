@@ -1,10 +1,11 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { useListUsers } from '../data/queries'
 import { usersKeys } from '../data/keys'
 import { http } from '../../../services/http'
 import { setupServer } from 'msw/node'
 import { http, HttpResponse } from 'msw'
+import * as api from '../data/api'
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
 import { createApp, defineComponent } from 'vue'
 import { mount } from '@vue/test-utils'
@@ -24,11 +25,9 @@ const server = setupServer(
 
 describe('users queries', () => {
   beforeEach(() => {
-    setActivePinia(createPinia())
+    const pinia = createPinia()
+    setActivePinia(pinia)
     server.listen()
-    const app = createApp({})
-    const client = new QueryClient()
-    app.use(VueQueryPlugin, { queryClient: client })
   })
 
   it('useListUsers populates catalog and index', async () => {
@@ -36,16 +35,28 @@ describe('users queries', () => {
     const params = { page: 1, per_page: 10 }
     const Comp = defineComponent({
       setup() {
-        useListUsers(businessId, params)
-        return () => null
+        const q = useListUsers(businessId, params)
+        return { q }
       }
     })
-    mount(Comp, { global: { plugins: [VueQueryPlugin, createPinia()] } })
+    const client = new QueryClient()
+    const pinia = createPinia()
+    setActivePinia(pinia)
+    const wrapper = mount(Comp, { global: { plugins: [[VueQueryPlugin, { queryClient: client }], pinia] } })
     const store = useUsersCatalog()
     // aguardar hidratação
-    await new Promise(r => setTimeout(r, 10))
+    await Promise.resolve()
+    await new Promise(r => setTimeout(r, 200))
+    expect(wrapper.vm.q.data?.value?.ids).toEqual([1,2])
     expect(store.byId.get(1)?.name).toBe('A')
     const idx = store.getIndex(usersKeys.list(businessId, params))
     expect(idx?.ids).toEqual([1,2])
   })
 })
+    vi.spyOn(api, 'listUsers').mockResolvedValue({
+      users: [
+        { id: 1, business_id: 1, name: 'A', email: 'a@a.com' },
+        { id: 2, business_id: 1, name: 'B', email: 'b@b.com' }
+      ],
+      meta: { total: 2, per_page: 10, current_page: 1 }
+    } as any)

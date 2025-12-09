@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 export const UserSchema = z.object({
   id: z.number(),
-  business_id: z.number(),
+  business_id: z.number().optional().nullable(),
   name: z.string().min(1),
   email: z.string().email(),
   phone: z.string().optional().nullable(),
@@ -25,4 +25,3 @@ export const UpdateUserInput = z.object({
   phone: z.string().optional(),
   role: z.string().optional()
 })
-

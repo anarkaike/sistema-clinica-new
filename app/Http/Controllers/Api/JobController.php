@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\Job;
 use App\Http\Requests\JobRequest;
+ 
 
-class JobController extends Controller
+class JobController extends ResourceController
 {
     protected $model = Job::class;
     protected $request = JobRequest::class;
+    protected function businessFilterEnabled(): bool { return false; }
 }

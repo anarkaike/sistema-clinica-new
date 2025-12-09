@@ -1,7 +1,7 @@
 <template>
   <div class="flex items-center gap-2">
     <button
-      class="ant-pagination-item-link flex items-center justify-center"
+      class="ant-pagination-item-link flex items-center justify-center !-mb-0.5"
       :disabled="page <= 1"
       @click="goFirst"
       aria-label="Primeira"
@@ -19,7 +19,7 @@
       @showSizeChange="onShowSizeChange"
     />
     <button
-      class="ant-pagination-item-link flex items-center justify-center"
+      class="ant-pagination-item-link flex items-center justify-center  !-mb-0.5"
       :disabled="page >= pages"
       @click="goLast"
       aria-label="Última"

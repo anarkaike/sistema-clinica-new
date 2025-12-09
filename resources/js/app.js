@@ -15,6 +15,8 @@ import VueApexCharts from 'vue3-apexcharts'
 import '../css/apex-overrides.css'
 import { setupVueQuery } from './app/bootstrap/queryClient'
 import { VueQueryDevtools } from '@tanstack/vue-query-devtools'
+import { useUsersCatalog } from './modules/users/catalog/users.store'
+import { useServicesCatalog } from './modules/services/catalog/services.store'
 
 dayjs.locale('pt-br')
 
@@ -50,6 +52,12 @@ createInertiaApp({
             const fingerprint = `${businessId}:${userId}`
             setupVueQuery(app, fingerprint)
         } catch {}
-        app.mount(el);
+        try {
+            const usersCatalog = useUsersCatalog(pinia)
+            const servicesCatalog = useServicesCatalog(pinia)
+            Promise.all([usersCatalog.hydrate(), servicesCatalog.hydrate()]).finally(() => app.mount(el))
+        } catch {
+            app.mount(el)
+        }
     },
 });
