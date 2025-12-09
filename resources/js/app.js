@@ -13,6 +13,8 @@ import { useAuthStore } from './stores/auth';
 import { useThemeStore } from './stores/theme';
 import VueApexCharts from 'vue3-apexcharts'
 import '../css/apex-overrides.css'
+import { setupVueQuery } from './app/bootstrap/queryClient'
+import { VueQueryDevtools } from '@tanstack/vue-query-devtools'
 
 dayjs.locale('pt-br')
 
@@ -23,7 +25,8 @@ createInertiaApp({
             setup() {
                 const theme = useThemeStore(pinia)
                 theme.init()
-                return () => h(ConfigProvider, { locale: ptBR, theme: theme.antdTheme }, () => h(App, props))
+                const isDev = import.meta.env?.DEV
+                return () => h(ConfigProvider, { locale: ptBR, theme: theme.antdTheme }, () => [h(App, props), isDev ? h(VueQueryDevtools) : null])
             }
         }
         const app = createApp(Root);
@@ -40,6 +43,13 @@ createInertiaApp({
             }
         }
         useAuthStore(pinia).loadFromStorage();
+        try {
+            const auth = useAuthStore(pinia)
+            const businessId = auth?.user?.business_id || 'anon'
+            const userId = auth?.user?.id || 'guest'
+            const fingerprint = `${businessId}:${userId}`
+            setupVueQuery(app, fingerprint)
+        } catch {}
         app.mount(el);
     },
 });

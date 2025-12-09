@@ -2,6 +2,18 @@
 
 use Illuminate\Support\Str;
 
+// Build pgsql DSN url when missing and Neon endpoint is provided
+$__PGSQL_URL = env('DB_URL', env('DATABASE_URL'));
+if (! $__PGSQL_URL && env('DB_ENDPOINT')) {
+    $user = env('DB_USERNAME', 'root');
+    $pass = env('DB_PASSWORD', '');
+    $host = env('DB_HOST', '127.0.0.1');
+    $db   = env('DB_DATABASE', 'laravel');
+    $ssl  = env('DB_SSLMODE', 'require');
+    $endpoint = env('DB_ENDPOINT');
+    $__PGSQL_URL = sprintf('postgresql://%s:%s@%s/%s?options=endpoint%%3D%s&sslmode=%s', $user, $pass, $host, $db, $endpoint, $ssl);
+}
+
 return [
 
     /*
@@ -103,7 +115,7 @@ return [
 
         'pgsql' => [
             'driver' => 'pgsql',
-            'url' => env('DB_URL'),
+            'url' => $__PGSQL_URL,
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '5432'),
             'database' => env('DB_DATABASE', 'laravel'),
