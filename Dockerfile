@@ -16,3 +16,9 @@ ENV SKIP_COMPOSER 1
 WORKDIR /var/www/html
 COPY . .
 COPY --from=node-build /app/public/build ./public/build
+<<<<<<< Updated upstream
+=======
+COPY scripts /scripts
+RUN chmod +x /scripts/*.sh || true
+COPY conf/nginx/nginx-site.conf /etc/nginx/sites-enabled/default.conf
+>>>>>>> Stashed changes
