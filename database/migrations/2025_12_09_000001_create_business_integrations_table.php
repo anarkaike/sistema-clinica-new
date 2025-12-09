@@ -11,12 +11,12 @@ return new class extends Migration {
             $table->id();
             $table->unsignedBigInteger('business_id');
             $table->string('provider');
-            $table->string('status')->default('active');
+            $table->unsignedBigInteger('status_lookup_id')->nullable();
             $table->json('credentials')->nullable();
             $table->json('settings')->nullable();
             $table->timestamps();
             $table->unique(['business_id', 'provider']);
-            $table->foreign('business_id')->references('id')->on('businesses')->onDelete('cascade');
+            $table->foreign('business_id')->references('business_id')->on('businesses')->onDelete('cascade');
         });
     }
 
@@ -25,4 +25,3 @@ return new class extends Migration {
         Schema::dropIfExists('business_integrations');
     }
 };
-

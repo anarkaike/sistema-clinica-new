@@ -151,3 +151,26 @@ export const keys = {
 - Manter serialização canônica no Resource para merges determinísticos.
 - Configurar `staleTime/gcTime/keepPreviousData` por tipo de dado.
 - Usar `buster` na persistência quando houver mudanças de versão/formato.
+
+## Compatibilidade e Autorização
+- Multi-driver: preferir migrations idempotentes com `Schema::hasTable/hasColumn`; evitar FKs em tabelas usadas por testes SQLite.
+- Postgres-only: criar objetos de BD (views/functions) somente quando `DB::getDriverName() === 'pgsql'` e cobrir com testes condicionais.
+- Binding de rotas: definir `getRouteKeyName()` no Model para chaves não padrão (`service_id`, etc.).
+- Controllers Orion: evitar `authorizeResource` redundante quando Orion gerencia policies; confiar no escopo de consulta por `business_id`.
+- Escopo cross-tenant: operações sobre recursos de outro tenant devem retornar `404` sob escopo; nunca vazar existência com `403`.
+
+## Validações e Requests
+- Update parcial: usar `sometimes` nas regras de `update` para permitir PATCH somente dos campos alterados.
+- Store/Update: sempre validar `business_id` e campos relacionados com `exists` para consistência de tenant.
+
+## Integrações HTTP (Evolution)
+- Configurações: `evolution.base_url`, `evolution.default_token`, `evolution.idempotency.header`, `evolution.retry.times`, `evolution.timeout`.
+- Idempotência: enviar cabeçalho configurável quando houver `idempotencyKey` no payload; garantir headers em testes com `Http::fake`.
+- Retry: reexecutar requests em `500` até o limite configurado, retornando sucesso quando disponível.
+- Persistência: condicionar gravação em tabelas de integração à existência da tabela e evitar em SQLite quando a feature não for necessária nos testes.
+
+## Padrões de Testes
+- Autorização: usar `Bearer` + `X-Business-Id`; criar `Membership` com `DB::table('memberships')` quando factories tiverem campos fora do schema.
+- Cross-tenant: validar `404` para operações em entidades de outro `business` (escopo aplicado).
+- Retry/Idempotência: usar `Http::fakeSequence` para simular 500→200 e validar headers/idempotência.
+- Postgres: marcar testes de objetos de BD como skipped quando o driver não for `pgsql`.

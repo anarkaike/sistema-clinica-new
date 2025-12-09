@@ -50,7 +50,7 @@ return new class extends Migration
             $table->unsignedBigInteger('business_id');
             $table->unsignedBigInteger('business_unit_id')->nullable();
             $table->unsignedBigInteger('role_id');
-            $table->string('status')->default('active');
+            $table->unsignedBigInteger('status_lookup_id')->nullable();
             $table->timestamps();
             $table->softDeletes();
             $table->unique(['user_id', 'business_id']);
@@ -69,7 +69,7 @@ return new class extends Migration
             $table->string('emergency_contact_phone', 20)->nullable();
             $table->text('notes_private')->nullable();
             $table->text('notes_public')->nullable();
-            $table->string('origin')->nullable();
+            $table->unsignedBigInteger('origin_lookup_id')->nullable();
             $table->string('address_street')->nullable();
             $table->string('address_number', 20)->nullable();
             $table->string('address_complement')->nullable();
@@ -123,7 +123,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('message');
             $table->string('type')->default('info');
-            $table->string('status')->default('unread');
+            $table->unsignedBigInteger('status_lookup_id')->nullable();
             $table->unsignedBigInteger('category_lookup_id')->nullable();
             $table->unsignedBigInteger('subcategory_lookup_id')->nullable();
             $table->timestamp('read_at')->nullable();

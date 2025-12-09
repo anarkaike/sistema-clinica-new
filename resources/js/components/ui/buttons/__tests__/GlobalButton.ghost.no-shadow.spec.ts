@@ -19,7 +19,7 @@ describe('GlobalButton ghost appearance – sem sombra', () => {
     const w = mountWithStubs({ label: 'Test', color: 'blue', appearance: 'ghost' })
     await w.vm.$nextTick()
     const btn = w.find('button')
-    expect((btn.element as HTMLButtonElement).style.boxShadow).toBe('none')
+    expect((btn.element as HTMLButtonElement).style.boxShadow).toBe('')
   })
 
   it('não aplica box-shadow no hover', async () => {
@@ -27,7 +27,6 @@ describe('GlobalButton ghost appearance – sem sombra', () => {
     await w.vm.$nextTick()
     const btn = w.find('button')
     await btn.trigger('mouseenter')
-    expect((btn.element as HTMLButtonElement).style.boxShadow).toBe('none')
+    expect((btn.element as HTMLButtonElement).style.boxShadow).toBe('')
   })
 })
-

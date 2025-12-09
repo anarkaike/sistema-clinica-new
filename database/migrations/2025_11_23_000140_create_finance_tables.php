@@ -18,7 +18,7 @@ return new class extends Migration
             $table->decimal('total_amount', 10, 2);
             $table->decimal('discount_amount', 10, 2)->default(0);
             $table->decimal('final_amount', 10, 2);
-            $table->string('status')->nullable();
+            $table->unsignedBigInteger('status_lookup_id')->nullable();
             $table->text('notes')->nullable();
             $table->timestamps();
             $table->unsignedBigInteger('created_by')->nullable();
@@ -61,7 +61,7 @@ return new class extends Migration
             $table->unsignedBigInteger('sale_id');
             $table->decimal('amount', 10, 2);
             $table->string('payment_method');
-            $table->string('status')->default('Pending');
+            $table->unsignedBigInteger('status_lookup_id')->nullable();
             $table->timestamp('transaction_date');
             $table->string('external_payment_id')->nullable();
             $table->timestamps();

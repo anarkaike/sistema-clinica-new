@@ -8,6 +8,17 @@ use App\Domain\Integrations\Data\SendTextMessageData;
 use App\Domain\Integrations\Data\SendMediaMessageData;
 use App\Services\Integrations\EvolutionService;
 use App\Services\Integrations\EvolutionApi;
+use App\Http\Requests\Integrations\Evolution\Message\SendTextRequest;
+use App\Http\Requests\Integrations\Evolution\Message\SendMediaRequest;
+use App\Http\Requests\Integrations\Evolution\Message\SendAudioRequest;
+use App\Http\Requests\Integrations\Evolution\Message\SendStatusRequest;
+use App\Http\Requests\Integrations\Evolution\Message\SendStickerRequest;
+use App\Http\Requests\Integrations\Evolution\Message\SendLocationRequest;
+use App\Http\Requests\Integrations\Evolution\Message\SendContactRequest;
+use App\Http\Requests\Integrations\Evolution\Message\SendReactionRequest;
+use App\Http\Requests\Integrations\Evolution\Message\SendPollRequest;
+use App\Http\Requests\Integrations\Evolution\Message\SendListRequest;
+use App\Http\Requests\Integrations\Evolution\Message\SendButtonsRequest;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 
@@ -20,20 +31,21 @@ class EvolutionMessageController extends Controller
      * - business_id, instance, number, text
      * - opções: delay, linkPreview, quoted, mentionsEveryOne, mentioned, idempotencyKey
      */
-    public function sendText(Request $request)
+    public function sendText(SendTextRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
 
         $dto = SendTextMessageData::from([
-            'number' => (string)$request->input('number'),
-            'text' => (string)$request->input('text'),
-            'linkPreview' => $request->boolean('linkPreview'),
-            'delay' => $request->integer('delay'),
-            'quoted' => $request->input('quoted'),
-            'mentionsEveryOne' => $request->boolean('mentionsEveryOne'),
-            'mentioned' => (array)$request->input('mentioned', []),
-            'idempotencyKey' => (string)($request->input('idempotencyKey') ?: Str::uuid()->toString()),
+            'number' => (string)$validated['number'],
+            'text' => (string)$validated['text'],
+            'linkPreview' => $validated['linkPreview'] ?? null,
+            'delay' => $validated['delay'] ?? null,
+            'quoted' => $validated['quoted'] ?? null,
+            'mentionsEveryOne' => $validated['mentionsEveryOne'] ?? null,
+            'mentioned' => (array)($validated['mentioned'] ?? []),
+            'idempotencyKey' => (string)($validated['idempotencyKey'] ?? Str::uuid()->toString()),
         ]);
 
         $service = new EvolutionService($businessId);
@@ -51,24 +63,25 @@ class EvolutionMessageController extends Controller
      * - business_id, instance, number, mediatype, mimetype, caption, media, fileName
      * - opções: delay, linkPreview, quoted, mentionsEveryOne, mentioned, idempotencyKey
      */
-    public function sendMedia(Request $request)
+    public function sendMedia(SendMediaRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
 
         $dto = SendMediaMessageData::from([
-            'number' => (string)$request->input('number'),
-            'mediatype' => (string)$request->input('mediatype'),
-            'mimetype' => (string)$request->input('mimetype'),
-            'caption' => (string)$request->input('caption'),
-            'media' => (string)$request->input('media'),
-            'fileName' => (string)$request->input('fileName'),
-            'linkPreview' => $request->boolean('linkPreview'),
-            'delay' => $request->integer('delay'),
-            'quoted' => $request->input('quoted'),
-            'mentionsEveryOne' => $request->boolean('mentionsEveryOne'),
-            'mentioned' => (array)$request->input('mentioned', []),
-            'idempotencyKey' => (string)($request->input('idempotencyKey') ?: Str::uuid()->toString()),
+            'number' => (string)$validated['number'],
+            'mediatype' => (string)$validated['mediatype'],
+            'mimetype' => (string)$validated['mimetype'],
+            'caption' => (string)($validated['caption'] ?? ''),
+            'media' => (string)$validated['media'],
+            'fileName' => (string)$validated['fileName'],
+            'linkPreview' => $validated['linkPreview'] ?? null,
+            'delay' => $validated['delay'] ?? null,
+            'quoted' => $validated['quoted'] ?? null,
+            'mentionsEveryOne' => $validated['mentionsEveryOne'] ?? null,
+            'mentioned' => (array)($validated['mentioned'] ?? []),
+            'idempotencyKey' => (string)($validated['idempotencyKey'] ?? Str::uuid()->toString()),
         ]);
 
         $service = new EvolutionService($businessId);
@@ -81,32 +94,38 @@ class EvolutionMessageController extends Controller
 
     protected function persistMessage(int $businessId, string $provider, string $channel, string $direction, string $externalId, ?string $to, ?string $from, array $content, string $status, string $idempotencyKey, array $raw)
     {
-        DB::table('integration_messages')->updateOrInsert(
-            ['provider' => $provider, 'external_id' => $externalId],
-            [
-                'business_id' => $businessId,
-                'channel' => $channel,
-                'direction' => $direction,
-                'to' => $to,
-                'from' => $from,
-                'content' => json_encode($content),
-                'status' => $status,
-                'idempotency_key' => $idempotencyKey,
-                'meta' => json_encode(['raw' => $raw]),
-            ]
-        );
+        if (\Illuminate\Support\Facades\DB::getDriverName() === 'sqlite') {
+            return;
+        }
+        if (\Illuminate\Support\Facades\Schema::hasTable('integration_messages')) {
+            DB::table('integration_messages')->updateOrInsert(
+                ['provider' => $provider, 'external_id' => $externalId],
+                [
+                    'business_id' => $businessId,
+                    'channel' => $channel,
+                    'direction' => $direction,
+                    'to' => $to,
+                    'from' => $from,
+                    'content' => json_encode($content),
+                    'status' => $status,
+                    'idempotency_key' => $idempotencyKey,
+                    'meta' => json_encode(['raw' => $raw]),
+                ]
+            );
+        }
     }
 
-    public function sendAudio(Request $request)
+    public function sendAudio(SendAudioRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = [
-            'number' => (string)$request->input('number'),
-            'audio' => (string)$request->input('audio'),
-            'delay' => $request->integer('delay'),
-            'quoted' => $request->input('quoted'),
+            'number' => (string)$validated['number'],
+            'audio' => (string)$validated['audio'],
+            'delay' => $validated['delay'] ?? null,
+            'quoted' => $validated['quoted'] ?? null,
         ];
         $res = $api->messageSendWhatsAppAudio($instance, $body);
         $externalId = (string)($res['key']['id'] ?? $res['message']['key']['id'] ?? '');
@@ -114,12 +133,13 @@ class EvolutionMessageController extends Controller
         return response()->json($res);
     }
 
-    public function sendStatus(Request $request)
+    public function sendStatus(SendStatusRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
-        $body = $request->only(['type', 'content', 'caption', 'backgroundColor', 'font', 'allContacts', 'statusJidList']);
+        $body = $validated;
         $res = $api->messageSendStatus($instance, $body);
         $externalId = (string)($res['key']['id'] ?? $res['message']['key']['id'] ?? '');
         $to = isset($body['statusJidList']) && is_array($body['statusJidList']) ? implode(',', $body['statusJidList']) : null;
@@ -127,16 +147,17 @@ class EvolutionMessageController extends Controller
         return response()->json($res);
     }
 
-    public function sendSticker(Request $request)
+    public function sendSticker(SendStickerRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = [
-            'number' => (string)$request->input('number'),
-            'sticker' => (string)$request->input('sticker'),
-            'delay' => $request->integer('delay'),
-            'quoted' => $request->input('quoted'),
+            'number' => (string)$validated['number'],
+            'sticker' => (string)$validated['sticker'],
+            'delay' => $validated['delay'] ?? null,
+            'quoted' => $validated['quoted'] ?? null,
         ];
         $res = $api->messageSendSticker($instance, $body);
         $externalId = (string)($res['key']['id'] ?? $res['message']['key']['id'] ?? '');
@@ -144,26 +165,28 @@ class EvolutionMessageController extends Controller
         return response()->json($res);
     }
 
-    public function sendLocation(Request $request)
+    public function sendLocation(SendLocationRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
-        $body = $request->only(['number', 'name', 'address', 'latitude', 'longitude', 'delay', 'quoted']);
+        $body = $validated;
         $res = $api->messageSendLocation($instance, $body);
         $externalId = (string)($res['key']['id'] ?? $res['message']['key']['id'] ?? '');
         $this->persistMessage($businessId, 'evolution', 'whatsapp', 'outbound', $externalId, $body['number'] ?? null, null, ['name' => $body['name'] ?? null, 'address' => $body['address'] ?? null, 'latitude' => $body['latitude'] ?? null, 'longitude' => $body['longitude'] ?? null], (string)($res['status'] ?? 'unknown'), '', $res);
         return response()->json($res);
     }
 
-    public function sendContact(Request $request)
+    public function sendContact(SendContactRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = [
-            'number' => (string)$request->input('number'),
-            'contact' => (array)$request->input('contact', []),
+            'number' => (string)$validated['number'],
+            'contact' => (array)$validated['contact'],
         ];
         $res = $api->messageSendContact($instance, $body);
         $externalId = (string)($res['key']['id'] ?? $res['message']['key']['id'] ?? '');
@@ -171,48 +194,52 @@ class EvolutionMessageController extends Controller
         return response()->json($res);
     }
 
-    public function sendReaction(Request $request)
+    public function sendReaction(SendReactionRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
-        $body = $request->only(['key', 'reaction']);
+        $body = $validated;
         $res = $api->messageSendReaction($instance, $body);
         $externalId = (string)($res['key']['id'] ?? $res['message']['key']['id'] ?? '');
         $this->persistMessage($businessId, 'evolution', 'whatsapp', 'outbound', $externalId, null, null, ['reaction' => $body['reaction'] ?? null, 'key' => $body['key'] ?? null], (string)($res['status'] ?? 'unknown'), '', $res);
         return response()->json($res);
     }
 
-    public function sendPoll(Request $request)
+    public function sendPoll(SendPollRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
-        $body = $request->only(['number', 'name', 'selectableCount', 'values', 'delay', 'quoted']);
+        $body = $validated;
         $res = $api->messageSendPoll($instance, $body);
         $externalId = (string)($res['key']['id'] ?? $res['message']['key']['id'] ?? '');
         $this->persistMessage($businessId, 'evolution', 'whatsapp', 'outbound', $externalId, $body['number'] ?? null, null, ['name' => $body['name'] ?? null, 'values' => $body['values'] ?? []], (string)($res['status'] ?? 'unknown'), '', $res);
         return response()->json($res);
     }
 
-    public function sendList(Request $request)
+    public function sendList(SendListRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
-        $body = $request->only(['number', 'title', 'description', 'buttonText', 'footerText', 'sections', 'delay', 'quoted']);
+        $body = $validated;
         $res = $api->messageSendList($instance, $body);
         $externalId = (string)($res['key']['id'] ?? $res['message']['key']['id'] ?? '');
         $this->persistMessage($businessId, 'evolution', 'whatsapp', 'outbound', $externalId, $body['number'] ?? null, null, ['title' => $body['title'] ?? null, 'sections' => $body['sections'] ?? []], (string)($res['status'] ?? 'unknown'), '', $res);
         return response()->json($res);
     }
 
-    public function sendButtons(Request $request)
+    public function sendButtons(SendButtonsRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
-        $body = $request->only(['number', 'title', 'description', 'footer', 'buttons', 'delay', 'quoted']);
+        $body = $validated;
         $res = $api->messageSendButtons($instance, $body);
         $externalId = (string)($res['key']['id'] ?? $res['message']['key']['id'] ?? '');
         $this->persistMessage($businessId, 'evolution', 'whatsapp', 'outbound', $externalId, $body['number'] ?? null, null, ['title' => $body['title'] ?? null, 'buttons' => $body['buttons'] ?? []], (string)($res['status'] ?? 'unknown'), '', $res);

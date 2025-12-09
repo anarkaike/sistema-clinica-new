@@ -24,6 +24,9 @@
             <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="openDocs" aria-label="API Docs">
               <Icon name="Book" class="w-4 h-4" />
             </button>
+            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="goThemeBuilder" aria-label="Theme Builder">
+              <Icon name="Palette" class="w-4 h-4" />
+            </button>
           </div>
         </footer>
       </div>
@@ -68,6 +71,10 @@ function openDocs() {
 
 function goComponents(){
   router.visit('/componentes')
+}
+
+function goThemeBuilder(){
+  router.visit('/theme-builder')
 }
 
 const menuItems = [

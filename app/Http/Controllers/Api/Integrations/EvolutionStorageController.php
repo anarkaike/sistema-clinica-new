@@ -5,25 +5,28 @@ namespace App\Http\Controllers\Api\Integrations;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Services\Integrations\EvolutionApi;
+use App\Http\Requests\Integrations\Evolution\Storage\StorageGetMediaUrlRequest;
+use App\Http\Requests\Integrations\Evolution\Storage\StorageGetMediaRequest;
 
 class EvolutionStorageController extends Controller
 {
-    public function getMedia(Request $request)
+    public function getMedia(StorageGetMediaRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['id', 'type', 'messageId']);
         return response()->json($api->s3GetMedia($instance, $body));
     }
 
-    public function getMediaUrl(Request $request)
+    public function getMediaUrl(StorageGetMediaUrlRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['id', 'type', 'messageId']);
         return response()->json($api->s3GetMediaUrl($instance, $body));
     }
 }
-

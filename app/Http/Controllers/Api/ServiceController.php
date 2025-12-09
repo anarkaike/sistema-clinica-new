@@ -16,7 +16,7 @@ class ServiceController extends ResourceController
 
     public function __construct()
     {
-        $this->authorizeResource(Service::class, 'service');
+        parent::__construct();
     }
 
     public function searchableBy(): array
