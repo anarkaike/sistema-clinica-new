@@ -75,6 +75,11 @@ class Service extends Model
         return $query->where('services.business_id', $businessId);
     }
 
+    public function getRouteKeyName(): string
+    {
+        return 'service_id';
+    }
+
     public function scopeSearch($query, ?string $term)
     {
         $t = trim((string) $term);

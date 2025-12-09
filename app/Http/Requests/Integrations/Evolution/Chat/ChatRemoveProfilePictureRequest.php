@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Http\Requests\Integrations\Evolution\Chat;
+
+use App\Http\Requests\Integrations\Evolution\BaseEvolutionRequest;
+
+class ChatRemoveProfilePictureRequest extends BaseEvolutionRequest
+{
+    public function rules(): array
+    {
+        return [
+            'business_id' => ['required','integer'],
+            'instance' => ['required','string'],
+        ];
+    }
+}
+

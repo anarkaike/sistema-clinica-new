@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\Services\Integrations\EvolutionApi;
+use App\Http\Requests\Integrations\Evolution\Upload\UploadMediaFileRequest;
+use App\Http\Requests\Integrations\Evolution\Upload\UploadPtvFileRequest;
 
 class EvolutionUploadController extends Controller
 {
@@ -13,11 +15,17 @@ class EvolutionUploadController extends Controller
      * Envia mídia via arquivo (multipart/form-data) para Evolution API.
      * Campos: business_id, instance, number; arquivo em form field "file".
      */
-    public function media(Request $request)
+    public function media(UploadMediaFileRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
-        $number = (string)$request->input('number');
+        $validated = $request->validate([
+            'business_id' => ['required','integer'],
+            'instance' => ['required','string'],
+            'number' => ['required','string'],
+            'file' => ['required','file'],
+        ]);
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
+        $number = (string)$validated['number'];
 
         $file = $request->file('file');
         $api = new EvolutionApi($businessId);
@@ -54,11 +62,17 @@ class EvolutionUploadController extends Controller
      * Envia PTV via arquivo (multipart/form-data) para Evolution API.
      * Campos: business_id, instance, number; arquivo em form field "file".
      */
-    public function ptv(Request $request)
+    public function ptv(UploadPtvFileRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
-        $number = (string)$request->input('number');
+        $validated = $request->validate([
+            'business_id' => ['required','integer'],
+            'instance' => ['required','string'],
+            'number' => ['required','string'],
+            'file' => ['required','file'],
+        ]);
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
+        $number = (string)$validated['number'];
 
         $file = $request->file('file');
         $api = new EvolutionApi($businessId);
@@ -91,4 +105,3 @@ class EvolutionUploadController extends Controller
         return response()->json($res);
     }
 }
-

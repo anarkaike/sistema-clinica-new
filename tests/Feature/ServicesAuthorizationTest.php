@@ -32,19 +32,18 @@ class ServicesAuthorizationTest extends TestCase
         $unauth = $this->getJson('/api/v1/services?filter[business_id]='.$b1->business_id);
         $unauth->assertStatus(401);
 
-        $auth = $this->withHeader('Authorization', 'Bearer '.$token)->getJson('/api/v1/services?filter[business_id]='.$b1->business_id);
+        $auth = $this->withHeader('Authorization', 'Bearer '.$token)->withHeader('X-Business-Id', (string)$b1->business_id)->getJson('/api/v1/services?filter[business_id]='.$b1->business_id);
         $auth->assertStatus(200);
-        $ids = collect($auth->json('data'))->pluck('service_id')->all();
+        $ids = collect($auth->json('data'))->pluck('id')->all();
         $this->assertContains($s1->service_id, $ids);
         $this->assertNotContains($s2->service_id, $ids);
 
         if (config('database.default') !== 'sqlite') {
-            $auth2 = $this->withHeader('Authorization', 'Bearer '.$token)->getJson('/api/v1/services?filter[business_id]='.$b1->business_id.'&search=Consulta');
+            $auth2 = $this->withHeader('Authorization', 'Bearer '.$token)->withHeader('X-Business-Id', (string)$b1->business_id)->getJson('/api/v1/services?filter[business_id]='.$b1->business_id.'&search=Consulta');
             $auth2->assertStatus(200);
-            $ids2 = collect($auth2->json('data'))->pluck('service_id')->all();
+            $ids2 = collect($auth2->json('data'))->pluck('id')->all();
             $this->assertContains($s1->service_id, $ids2);
             $this->assertNotContains($s2->service_id, $ids2);
         }
     }
 }
-

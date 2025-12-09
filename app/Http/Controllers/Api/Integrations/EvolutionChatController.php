@@ -5,172 +5,210 @@ namespace App\Http\Controllers\Api\Integrations;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Services\Integrations\EvolutionApi;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatMarkMessageAsReadRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatUpdateMessageRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatFindMessagesRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatFindChatsRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatFetchProfilePictureUrlRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatGetBase64FromMediaMessageRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatSendPresenceRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatFindContactsRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatArchiveChatRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatMarkChatUnreadRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatDeleteMessageForEveryoneRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatFetchBusinessProfileRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatFetchProfileRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatUpdateProfileNameRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatUpdateProfileStatusRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatUpdateProfilePictureRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatRemoveProfilePictureRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatFetchPrivacySettingsRequest;
+use App\Http\Requests\Integrations\Evolution\Chat\ChatUpdatePrivacySettingsRequest;
 
 class EvolutionChatController extends Controller
 {
-    public function markMessageAsRead(Request $request)
+    public function markMessageAsRead(ChatMarkMessageAsReadRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['readMessages']);
         return response()->json($api->chatMarkMessageAsRead($instance, $body));
     }
 
-    public function updateMessage(Request $request)
+    public function updateMessage(ChatUpdateMessageRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['number', 'key', 'text']);
         return response()->json($api->chatUpdateMessage($instance, $body));
     }
 
-    public function fetchProfilePictureUrl(Request $request)
+    public function fetchProfilePictureUrl(ChatFetchProfilePictureUrlRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['number']);
         return response()->json($api->chatFetchProfilePictureUrl($instance, $body));
     }
 
-    public function getBase64FromMediaMessage(Request $request)
+    public function getBase64FromMediaMessage(ChatGetBase64FromMediaMessageRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['message', 'convertToMp4']);
         return response()->json($api->chatGetBase64FromMediaMessage($instance, $body));
     }
 
-    public function sendPresence(Request $request)
+    public function sendPresence(ChatSendPresenceRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['number', 'delay', 'presence']);
         return response()->json($api->chatSendPresence($instance, $body));
     }
 
-    public function findContacts(Request $request)
+    public function findContacts(ChatFindContactsRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['where']);
         return response()->json($api->chatFindContacts($instance, $body));
     }
 
-    public function findMessages(Request $request)
+    public function findMessages(ChatFindMessagesRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['where', 'page', 'offset']);
         return response()->json($api->chatFindMessages($instance, $body));
     }
 
-    public function findChats(Request $request)
+    public function findChats(ChatFindChatsRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         return response()->json($api->chatFindChats($instance));
     }
 
-    public function archiveChat(Request $request)
+    public function archiveChat(ChatArchiveChatRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['lastMessage', 'chat', 'archive']);
         return response()->json($api->chatArchiveChat($instance, $body));
     }
 
-    public function markChatUnread(Request $request)
+    public function markChatUnread(ChatMarkChatUnreadRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['lastMessage', 'chat']);
         return response()->json($api->chatMarkChatUnread($instance, $body));
     }
 
-    public function deleteMessageForEveryone(Request $request)
+    public function deleteMessageForEveryone(ChatDeleteMessageForEveryoneRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['id', 'remoteJid', 'fromMe', 'participant']);
         return response()->json($api->chatDeleteMessageForEveryone($instance, $body));
     }
 
-    public function fetchBusinessProfile(Request $request)
+    public function fetchBusinessProfile(ChatFetchBusinessProfileRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['number']);
         return response()->json($api->chatFetchBusinessProfile($instance, $body));
     }
 
-    public function fetchProfile(Request $request)
+    public function fetchProfile(ChatFetchProfileRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['number']);
         return response()->json($api->chatFetchProfile($instance, $body));
     }
 
-    public function updateProfileName(Request $request)
+    public function updateProfileName(ChatUpdateProfileNameRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['name']);
         return response()->json($api->chatUpdateProfileName($instance, $body));
     }
 
-    public function updateProfileStatus(Request $request)
+    public function updateProfileStatus(ChatUpdateProfileStatusRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['status']);
         return response()->json($api->chatUpdateProfileStatus($instance, $body));
     }
 
-    public function updateProfilePicture(Request $request)
+    public function updateProfilePicture(ChatUpdateProfilePictureRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['picture']);
         return response()->json($api->chatUpdateProfilePicture($instance, $body));
     }
 
-    public function removeProfilePicture(Request $request)
+    public function removeProfilePicture(ChatRemoveProfilePictureRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         return response()->json($api->chatRemoveProfilePicture($instance));
     }
 
-    public function fetchPrivacySettings(Request $request)
+    public function fetchPrivacySettings(ChatFetchPrivacySettingsRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         return response()->json($api->chatFetchPrivacySettings($instance));
     }
 
-    public function updatePrivacySettings(Request $request)
+    public function updatePrivacySettings(ChatUpdatePrivacySettingsRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->all();
         return response()->json($api->chatUpdatePrivacySettings($instance, $body));

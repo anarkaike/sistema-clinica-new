@@ -21,7 +21,6 @@ class UsersDemoSeeder extends Seeder
             Membership::factory()->create([
                 'user_id' => $u->id,
                 'business_id' => $bid,
-                'status' => 'active',
             ]);
         }
     }

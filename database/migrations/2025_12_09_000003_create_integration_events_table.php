@@ -14,13 +14,13 @@ return new class extends Migration {
             $table->string('external_event_id');
             $table->string('type');
             $table->json('payload');
-            $table->string('status')->nullable();
+            $table->unsignedBigInteger('status_lookup_id')->nullable();
             $table->timestamp('received_at')->nullable();
             $table->timestamp('processed_at')->nullable();
             $table->timestamps();
             $table->unique(['provider', 'external_event_id']);
             $table->index(['business_id']);
-            $table->foreign('business_id')->references('id')->on('businesses')->onDelete('cascade');
+            $table->foreign('business_id')->references('business_id')->on('businesses')->onDelete('cascade');
         });
     }
 
@@ -29,4 +29,3 @@ return new class extends Migration {
         Schema::dropIfExists('integration_events');
     }
 };
-

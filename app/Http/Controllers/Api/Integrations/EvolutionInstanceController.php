@@ -5,73 +5,88 @@ namespace App\Http\Controllers\Api\Integrations;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Services\Integrations\EvolutionApi;
+use App\Http\Requests\Integrations\Evolution\Instance\InstanceCreateRequest;
+use App\Http\Requests\Integrations\Evolution\Instance\InstanceFetchRequest;
+use App\Http\Requests\Integrations\Evolution\Instance\InstanceConnectRequest;
+use App\Http\Requests\Integrations\Evolution\Instance\InstanceRestartRequest;
+use App\Http\Requests\Integrations\Evolution\Instance\InstanceSetPresenceRequest;
+use App\Http\Requests\Integrations\Evolution\Instance\InstanceConnectionStateRequest;
+use App\Http\Requests\Integrations\Evolution\Instance\InstanceLogoutRequest;
+use App\Http\Requests\Integrations\Evolution\Instance\InstanceDeleteRequest;
 
 class EvolutionInstanceController extends Controller
 {
-    public function create(Request $request)
+    public function create(InstanceCreateRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
         $api = new EvolutionApi($businessId);
         $payload = $request->all();
         return response()->json($api->instanceCreate($payload));
     }
 
-    public function fetch(Request $request)
+    public function fetch(InstanceFetchRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
         $api = new EvolutionApi($businessId);
         $query = $request->only(['instanceName', 'instanceId']);
         return response()->json($api->instanceFetch($query));
     }
 
-    public function connect(Request $request)
+    public function connect(InstanceConnectRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $query = $request->only(['number']);
         return response()->json($api->instanceConnect($instance, $query));
     }
 
-    public function restart(Request $request)
+    public function restart(InstanceRestartRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         return response()->json($api->instanceRestart($instance));
     }
 
-    public function setPresence(Request $request)
+    public function setPresence(InstanceSetPresenceRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         $body = $request->only(['presence']);
         return response()->json($api->instanceSetPresence($instance, $body));
     }
 
-    public function connectionState(Request $request)
+    public function connectionState(InstanceConnectionStateRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         return response()->json($api->instanceConnectionState($instance));
     }
 
-    public function logout(Request $request)
+    public function logout(InstanceLogoutRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         return response()->json($api->instanceLogout($instance));
     }
 
-    public function delete(Request $request)
+    public function delete(InstanceDeleteRequest $request)
     {
-        $businessId = (int)$request->input('business_id');
-        $instance = (string)$request->input('instance');
+        $validated = $request->validated();
+        $businessId = (int)$validated['business_id'];
+        $instance = (string)$validated['instance'];
         $api = new EvolutionApi($businessId);
         return response()->json($api->instanceDelete($instance));
     }
 }
-
