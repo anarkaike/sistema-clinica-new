@@ -331,8 +331,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -369,8 +369,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -407,8 +407,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -445,8 +445,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -483,8 +483,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -524,8 +524,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.95, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.95, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -563,7 +563,7 @@ const computedButtonStyle = computed(() => {
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
             "border":  { "darken": 0, "lighten": 0.9, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -600,8 +600,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -638,8 +638,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -676,8 +676,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -715,7 +715,7 @@ const computedButtonStyle = computed(() => {
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
             "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -752,8 +752,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -790,8 +790,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -828,8 +828,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -866,8 +866,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -904,8 +904,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -942,8 +942,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.85, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -981,7 +981,7 @@ const computedButtonStyle = computed(() => {
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
             "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -1018,8 +1018,8 @@ const computedButtonStyle = computed(() => {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
-            "border":  { "darken": 0.20, "lighten": 0.5, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "border":  { "darken": 0.20, "lighten": 0.95, "desaturate": 0,   "saturate": 0, "ops": [] },
+            "text":    { "darken": 0, "lighten": 0.95, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -1057,7 +1057,7 @@ const computedButtonStyle = computed(() => {
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
             "border":  { "darken": 0, "lighten": 0.9, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -1095,7 +1095,7 @@ const computedButtonStyle = computed(() => {
             "start":   { "darken": 0.85, "lighten": 0.5,   "desaturate": 0.5, "saturate": 0, "ops": [] },
             "end":     { "darken": 0.7,  "lighten": 0.5,   "desaturate": 0.8, "saturate": 0, "ops": [] },
             "border":  { "darken": 0, "lighten": 0.9, "desaturate": 0,   "saturate": 0, "ops": [] },
-            "text":    { "darken": 0, "lighten": 0.5, "desaturate": 0, "saturate": 0, "ops": [] }
+            "text":    { "darken": 0, "lighten": 0.85, "desaturate": 0, "saturate": 0, "ops": [] }
           },
           "ghost": {
             // "general": { "darken": 0, "lighten": 0, "desaturate": 0, "saturate": 0, "ops": [] },
@@ -1164,17 +1164,26 @@ const computedButtonStyle = computed(() => {
   }
   if (props.appearance === 'outline'){
     const base = isDark.value
-      ? { color: applyFor(styles,'outline','text', styles.text), borderColor: applyFor(styles,'outline','border', styles.text) }
+      ? {
+          color: applyFor(styles,'outline','text', (key === 'black' ? '#e5e7eb' : styles.text)),
+          borderColor: applyFor(styles,'outline','border', (key === 'black' ? '#9ca3af' : styles.text))
+        }
       : { color: styles.text, borderColor: styles.text }
     if (hovering.value) return isDark.value
-      ? { color: applyFor(styles,'outline','text', styles.hover), borderColor: applyFor(styles,'outline','border', styles.hover), background: `linear-gradient(135deg, ${applyFor(styles,'outline','start', '#1e293b')} 0%, ${applyFor(styles,'outline','end', styles.hover)} 100%)` }
+      ? {
+          color: applyFor(styles,'outline','text', (key === 'black' ? '#ffffff' : styles.hover)),
+          borderColor: applyFor(styles,'outline','border', (key === 'black' ? '#e5e7eb' : styles.hover)),
+          background: `linear-gradient(135deg, ${applyFor(styles,'outline','start', '#1e293b')} 0%, ${applyFor(styles,'outline','end', styles.hover)} 100%)`
+        }
       : { color: styles.hover, borderColor: styles.hover, backgroundImage: `linear-gradient(135deg, #ffffff 0%, ${styles.base} 100%)` }
     return base
   }
   if (props.appearance === 'ghost'){
-    const base = isDark.value ? { color: applyFor(styles,'ghost','text', styles.text) } : { color: styles.text }
+    const base = isDark.value
+      ? { color: applyFor(styles,'ghost','text', (key === 'black' ? '#9ca3af' : styles.text)) }
+      : { color: styles.text }
     if (hovering.value) return isDark.value
-      ? { color: applyFor(styles,'ghost','text', styles.hover), background: `linear-gradient(135deg, ${applyFor(styles,'ghost','start', '#1e293b')} 0%, ${applyFor(styles,'ghost','end', styles.hover)} 100%)` }
+      ? { color: applyFor(styles,'ghost','text', (key === 'black' ? '#e5e7eb' : styles.hover)), background: `linear-gradient(135deg, ${applyFor(styles,'ghost','start', '#1e293b')} 0%, ${applyFor(styles,'ghost','end', styles.hover)} 100%)` }
       : { color: styles.hover, backgroundImage: `linear-gradient(135deg, #ffffff 0%, ${styles.base} 100%)` }
     return base
   }
