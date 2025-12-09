@@ -8,13 +8,13 @@
       @click="onHeaderClick"
     >
       <div>
-        <div class="text-sm font-bold flex items-center gap-2">
+        <div :class="['text-sm font-bold flex items-center gap-2', headerTextClass]">
           <slot name="title">
             {{ title }}
           </slot>
         </div>
         <slot name="subtitle">
-          <div v-if="subtitle" :class="[ 'text-xs', effectiveAppearance === 'solid' ? 'text-white' : 'text-neutral-500 dark:text-neutral-400' ]">
+          <div v-if="subtitle" :class="[ 'text-xs', effectiveHeaderAppearance === 'solid' ? 'text-white' : 'text-neutral-500 dark:text-neutral-400' ]">
             {{ subtitle }}
           </div>
         </slot>
@@ -33,7 +33,9 @@
         </div>
       </div>
     </div>
-    <div class="px-3 py-2" v-show="!collapsed || !collapsible" data-testid="card-content"><slot /></div>
+    <div class="px-3 py-2 space-y-3" v-show="!collapsed || !collapsible" data-testid="card-content">
+      <slot />
+    </div>
   </div>
 </template>
 
@@ -55,6 +57,7 @@ const props = defineProps({
   variant: { type: String, default: 'default' },
   variantStyle: { type: String, default: 'soft' },
   appearance: { type: String, default: '' },
+  headerAppearance: { type: String, default: '' },
   headerIcon: { type: String, default: '' },
   headerIconBg: { type: Boolean, default: true },
   persistId: { type: String, default: '' },
@@ -106,6 +109,7 @@ function onToggleClick(e) {
 }
 
 const headerClickableClass = computed(() => (props.collapsible && !props.actions) ? 'cursor-pointer select-none' : '')
+const headerTextClass = computed(() => (effectiveHeaderAppearance.value === 'solid' ? 'text-white' : 'text-neutral-700 dark:text-neutral-200'))
 
 const mapSolid = {
   default: 'bg-gradient-to-br from-white via-white to-neutral-50 border border-neutral-200',
@@ -184,6 +188,7 @@ const mapSoft = {
 }
 
 const effectiveAppearance = computed(() => (props.appearance || props.variantStyle || 'soft'))
+const effectiveHeaderAppearance = computed(() => (props.headerAppearance || effectiveAppearance.value))
 let theme = null
 const localIsDark = ref(false)
 onMounted(() => { localIsDark.value = typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false })
@@ -403,9 +408,13 @@ const wrapperStyle = computed(() => {
       const endHex   = applyFor(s,'soft','end', s.hover)
       const startHexDark = applyOps(startHex, { darken: 0.8 })
       const endHexDark   = applyOps(endHex, { darken: 0.2 })
-      return { backgroundImage: `linear-gradient(35deg, ${hexToRgba(endHexDark, 1)} 0%, ${hexToRgba(startHexDark, 1)} 100%)`, borderColor: applyFor(s,'soft','border', '#262626') }
+      const bc = applyFor(s,'soft','border', '#262626')
+      const borderColor = (!props.appearance && !props.headerAppearance && (props.variant === 'default')) ? lightenHex(bc, 0.20) : bc
+      return { backgroundImage: `linear-gradient(35deg, ${hexToRgba(endHexDark, 1)} 0%, ${hexToRgba(startHexDark, 1)} 100%)`, borderColor }
     }
-    return { backgroundImage: `linear-gradient(-5deg, ${lightenHex(s.base, 1)} 0%, ${lightenHex(s.base, 0.5)} 90%, ${lightenHex(s.base, 0)} 100%)`, borderColor: darkenHex(saturateHex(s.base, 0.3), 0.06) }
+    const bc = darkenHex(saturateHex(s.base, 0.3), 0.06)
+    const borderColor = (!props.appearance && !props.headerAppearance && (props.variant === 'default')) ? lightenHex(bc, 0.20) : bc
+    return { backgroundImage: `linear-gradient(-5deg, ${lightenHex(s.base, 1)} 0%, ${lightenHex(s.base, 0.5)} 90%, ${lightenHex(s.base, 0)} 100%)`, borderColor }
   }
   if (appearance === 'solid') {
     if (isDark.value) {
@@ -435,7 +444,7 @@ const wrapperStyle = computed(() => {
 })
 
 const headerStyle = computed(() => {
-  const appearance = effectiveAppearance.value
+  const appearance = effectiveHeaderAppearance.value
   const s = styles.value
   if (!s) return { backgroundImage: `linear-gradient(45deg, rgba(237, 240, 244, 0.5) 0%, rgba(234, 234, 234, 0.1) 100%)`, borderColor: isDark.value ? '#3f3f46' : '#e5e7eb' }
   if (appearance === 'soft') {
@@ -443,9 +452,13 @@ const headerStyle = computed(() => {
       const startHex = applyFor(s,'soft','start', s.text)
       const endHex   = applyFor(s,'soft','end', s.hover)
       const endHexDark = applyOps(endHex, { darken: 0.40 })
-      return { backgroundImage: `linear-gradient(35deg, ${endHexDark} 0%, ${startHex} 100%)`, borderColor: applyFor(s,'soft','border', '#3f3f46') }
+      const bc = applyFor(s,'soft','border', '#3f3f46')
+      const borderColor = (!props.appearance && !props.headerAppearance && (props.variant === 'default')) ? lightenHex(bc, 0.20) : bc
+      return { backgroundImage: `linear-gradient(35deg, ${endHexDark} 0%, ${startHex} 100%)`, borderColor }
     }
-    return { backgroundImage: `linear-gradient(140deg, ${lightenHex(s.base, 0)} 0%, ${lightenHex(s.base, 0.6)} 30%, ${lightenHex(s.base, 0.8)} 100%)`, borderColor: '#e5e7eb' }
+    const bc = '#e5e7eb'
+    const borderColor = (!props.appearance && !props.headerAppearance && (props.variant === 'default')) ? lightenHex(bc, 0.20) : bc
+    return { backgroundImage: `linear-gradient(140deg, ${lightenHex(s.base, 0)} 0%, ${lightenHex(s.base, 0.6)} 30%, ${lightenHex(s.base, 0.8)} 100%)`, borderColor }
   }
   if (appearance === 'solid') {
     if (isDark.value) {
@@ -487,7 +500,7 @@ const headerIconWrapStyle = computed(() => {
   const s = styles.value
   if (!props.headerIcon || !s) return { aspectRatio: '1 / 1' }
   if (!props.headerIconBg) return { background: 'transparent', aspectRatio: '1 / 1' }
-  const appearance = effectiveAppearance.value
+  const appearance = effectiveHeaderAppearance.value
   let bg
   if (appearance === 'solid') {
     const startHex = applyFor(s,'solid','start', s.base)
@@ -515,7 +528,7 @@ const headerIconWrapStyle = computed(() => {
 const headerIconIconStyle = computed(() => {
   const s = styles.value
   if (!props.headerIcon || !s) return null
-  const appearance = effectiveAppearance.value
+  const appearance = effectiveHeaderAppearance.value
   if (isDark.value && (appearance === 'outline' || appearance === 'soft' || appearance === 'ghost')) {
     const base = s.bright || s.text
     let c = saturateHex(base, 0.5)

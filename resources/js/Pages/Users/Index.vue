@@ -7,20 +7,20 @@
         </template>
       </PageHeader>
 
-      <div class="flex items-center gap-2">
-        <div class="flex-1 h-11 rounded-full bg-white border border-neutral-200 shadow-sm px-4 text-sm flex items-center gap-2">
-          <Search class="w-4 h-4 text-neutral-500" />
-          <input class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" placeholder="Buscar usuários por nome, email ou telefone..." />
+      <Card>
+        <div class="flex items-center gap-2">
+          <div class="flex-1 h-11 rounded-xl bg-white border border-neutral-200 shadow-sm px-4 text-sm flex items-center gap-2">
+            <Search class="w-4 h-4 text-neutral-500" />
+            <input class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" placeholder="Buscar usuários por nome, email ou telefone..." />
+          </div>
+          <button class="h-11 px-3 rounded-md bg-white border border-neutral-200 shadow-sm text-sm flex items-center gap-2">
+            <Filter class="w-4 h-4" />
+            Filtros
+          </button>
         </div>
-        <button class="h-11 px-3 rounded-md bg-white border border-neutral-200 shadow-sm text-sm flex items-center gap-2">
-          <Filter class="w-4 h-4" />
-          Filtros
-        </button>
-      </div>
 
-      <div class="space-y-2.5">
-        <ListCardItem v-for="u in users" :key="u.id" :expanded="!!expanded[u.id]" @update:expanded="val => expanded[u.id]=val">
-          <template #default>
+        <ListCard :items="users" key-field="id" v-model:expandedMap="expanded">
+          <template #item="{ item: u }">
             <div class="flex items-center gap-3">
               <div class="flex items-center justify-center">
                 <div class="h-10 w-10 rounded-full bg-neutral-200 flex items-center justify-center border border-neutral-300">
@@ -41,25 +41,13 @@
               </div>
             </div>
           </template>
-          <template #actions>
-            <GlobalButton variant="primary" size="small" @click="onCreateUser">
-              Novo Usuário
-            </GlobalButton>
-            <button v-if="u.invite" class="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1">
-              <Send class="w-4 h-4" />
-              Enviar Convite
-            </button>
+          <template #item-actions="{ item: u }">
             <Badge variant="green">Ativo</Badge>
-            <button class="text-sm text-red-600 hover:text-red-700 font-medium flex items-center gap-1">
-              <Trash2 class="w-4 h-4" />
-              Excluir
-            </button>
-            <button class="text-sm text-neutral-900 hover:text-neutral-950 font-medium flex items-center gap-1">
-              <Edit class="w-4 h-4" />
-              Editar
-            </button>
+            <DeleteConfirmButton appearance="ghost" label="Excluir" icon="LucideTrash2" tooltip="Excluir usuário" />
+            <EditButton appearance="ghost" label="Editar" icon="LucideEdit" tooltip="Editar usuário" />
+            <GlobalButton appearance="ghost" @click="onCreateUser" label="Enviar Convite" icon="LucideSend" tooltip="Enviar convite ao usuário para criar a própria senha" />
           </template>
-          <template #expanded>
+          <template #item-expanded="{ item: u }">
             <div class="text-sm text-neutral-700">
               <div class="grid grid-cols-2 gap-3">
                 <div class="flex items-center gap-2"><Mail class="w-4 h-4" /> {{ u.email }}</div>
@@ -67,22 +55,23 @@
               </div>
             </div>
           </template>
-        </ListCardItem>
-      </div>
+        </ListCard>
 
-      <div class="flex items-center justify-between text-sm text-neutral-600">
-        <div class="flex items-center gap-2">
-          <span>Página {{ page }} de {{ pages }}</span>
-          <span>·</span>
-          <span>Itens por página:</span>
-          <select v-model="pageSize" class="h-8 rounded-md border border-neutral-200 bg-white px-2">
-            <option value="5">5</option>
-            <option value="10">10</option>
-            <option value="25">25</option>
-          </select>
+        <div class="flex items-center justify-between text-sm text-neutral-600">
+          <div class="flex items-center gap-2">
+            <span>Página {{ page }} de {{ pages }}</span>
+            <span>·</span>
+            <span>Itens por página:</span>
+            <a-select v-model:value="pageSize" size="small" style="width: 80px">
+              <a-select-option :value="5">5</a-select-option>
+              <a-select-option :value="10">10</a-select-option>
+              <a-select-option :value="25">25</a-select-option>
+            </a-select>
+          </div>
+          <Pagination v-model:page="page" :pages="pages" :pageSize="pageSize" />
         </div>
-        <Pagination v-model:page="page" :pages="pages" />
-      </div>
+      </Card>
+
     </div>
   </AppShell>
 </template>
@@ -91,14 +80,16 @@
 import AppShell from '@components/layout/AppShell.vue'
 import PageHeader from '@components/layout/PageHeader.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
-import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
-import ReportButton from '@components/ui/buttons/ReportButton.vue'
-import Card from '@components/ui/Card.vue'
-import ListCardItem from '@components/ui/ListCardItem.vue'
+import ListCard from '@components/lists/ListCard.vue'
 import Badge from '@components/ui/Badge.vue'
 import Pagination from '@components/ui/Pagination.vue'
+import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import DeleteConfirmButton from '@components/ui/buttons/DeleteConfirmButton.vue'
+import EditButton from '@components/ui/buttons/EditButton.vue'
+import Card from '@components/ui/Card.vue'
+
 import { ref } from 'vue'
-import { Search, Mail, Phone, Send, Eye, Edit, Trash2, Filter, Plus, ChevronUp } from 'lucide-vue-next'
+import { Search, Mail, Phone, Filter } from 'lucide-vue-next'
 
 const users = [
   { id: 1, initials: 'DA', name: 'Demo Admin', role: 'Admin', email: 'demo-admin@demo.clinic', phone: '(31) 98888-1000', invite: true },
