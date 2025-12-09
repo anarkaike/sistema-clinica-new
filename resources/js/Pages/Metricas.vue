@@ -56,7 +56,7 @@
               <a-select-option :value="20">20</a-select-option>
             </a-select>
           </div>
-          <Pagination v-model:page="page" :pages="pages" />
+          <Pagination v-model:page="page" :pages="pages" :pageSize="pageSize" />
         </div>
       </Card>
     </div>

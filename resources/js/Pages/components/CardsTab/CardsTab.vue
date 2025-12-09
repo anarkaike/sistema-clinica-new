@@ -23,6 +23,10 @@
       <CardColorPalette appearance="outline" />
       <CardColorPalette appearance="ghost" />
 
+      <Card title="Header vs Card Aparências" subtitle="Demonstra diferenças entre aparência do corpo e do header">
+        <CardHeaderAppearanceGrid :variant="'blue'" />
+      </Card>
+
     </div>
 
 
@@ -35,4 +39,5 @@ import Card from '@components/ui/Card.vue'
 import StatCard from '@components/ui/StatCard.vue'
 import SessionHeader from '@components/layout/SessionHeader.vue'
 import CardColorPalette from './CardColorPalette.vue'
+import CardHeaderAppearanceGrid from './CardHeaderAppearanceGrid.vue'
 </script>

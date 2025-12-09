@@ -15,44 +15,48 @@
           </div>
         </div>
       </template>
+      <component :is="showTooltip ? 'a-tooltip' : 'span'" v-bind="showTooltip ? { title: tooltip, placement: tooltipPlacement, mouseEnterDelay: tooltipDelay } : {}">
+        <a-button
+          v-bind="buttonAttrs"
+          :disabled="disabled || loading"
+          :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
+          :style="mergeStyle(computedButtonStyle, attrs.style)"
+          size="middle"
+          @click="onClick"
+          @mouseenter="onMouse(true)"
+          @mouseleave="onMouse(false)"
+          :aria-haspopup="true"
+          :aria-expanded="open"
+        >
+          <template #icon>
+            <span v-if="icon && iconPosition==='left'" class="anticon"><Icon :name="icon" :class="[onlyicon ? 'w-4 h-4 -mt-[5.5px]' : 'w-4 h-4 -mt-[7.5px] -ml-[7px]', rotated ? 'transition-transform duration-200 rotate-180' : 'transition-transform duration-200 rotate-0']" /></span>
+          </template>
+          <span v-if="!onlyicon" class="-mt-[8px] mb-[5px] -mr-[7px] font-semibold">{{ label }}</span>
+          <Icon v-if="icon && iconPosition==='right'" :name="icon" :class="iconClass" />
+          <Icon v-if="loading" name="Loader" class="w-4 h-4 animate-spin" />
+          <span v-if="hasCaret" class="anticon"><Icon name="ChevronDown" :class="caretClass" /></span>
+        </a-button>
+      </component>
+    </a-popover>
+    <component v-else :is="showTooltip ? 'a-tooltip' : 'span'" v-bind="showTooltip ? { title: tooltip, placement: tooltipPlacement, mouseEnterDelay: tooltipDelay } : {}">
       <a-button
         v-bind="buttonAttrs"
         :disabled="disabled || loading"
         :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
         :style="mergeStyle(computedButtonStyle, attrs.style)"
         size="middle"
-        @click="onClick"
+        @click="emit('click')"
         @mouseenter="onMouse(true)"
         @mouseleave="onMouse(false)"
-        :aria-haspopup="true"
-        :aria-expanded="open"
       >
         <template #icon>
           <span v-if="icon && iconPosition==='left'" class="anticon"><Icon :name="icon" :class="[onlyicon ? 'w-4 h-4 -mt-[5.5px]' : 'w-4 h-4 -mt-[7.5px] -ml-[7px]', rotated ? 'transition-transform duration-200 rotate-180' : 'transition-transform duration-200 rotate-0']" /></span>
         </template>
-        <span v-if="!onlyicon" class="-mt-[8px] mb-[5px] -mr-[7px] font-semibold">{{ label }}</span>
+        <span v-if="!onlyicon" class="-mt-[5.5px] mb-[5px] -mr-[7px] font-semibold">{{ label }}</span>
         <Icon v-if="icon && iconPosition==='right'" :name="icon" :class="iconClass" />
         <Icon v-if="loading" name="Loader" class="w-4 h-4 animate-spin" />
-        <span v-if="hasCaret" class="anticon"><Icon name="ChevronDown" :class="caretClass" /></span>
       </a-button>
-    </a-popover>
-    <a-button v-else
-      v-bind="buttonAttrs"
-      :disabled="disabled || loading"
-      :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
-      :style="mergeStyle(computedButtonStyle, attrs.style)"
-      size="middle"
-      @click="emit('click')"
-      @mouseenter="onMouse(true)"
-      @mouseleave="onMouse(false)"
-    >
-      <template #icon>
-        <span v-if="icon && iconPosition==='left'" class="anticon"><Icon :name="icon" :class="[onlyicon ? 'w-4 h-4 -mt-[5.5px]' : 'w-4 h-4 -mt-[7.5px] -ml-[7px]', rotated ? 'transition-transform duration-200 rotate-180' : 'transition-transform duration-200 rotate-0']" /></span>
-      </template>
-      <span v-if="!onlyicon" class="-mt-[5.5px] mb-[5px] -mr-[7px] font-semibold">{{ label }}</span>
-      <Icon v-if="icon && iconPosition==='right'" :name="icon" :class="iconClass" />
-      <Icon v-if="loading" name="Loader" class="w-4 h-4 animate-spin" />
-    </a-button>
+    </component>
   </div>
 </template>
 
@@ -83,12 +87,16 @@ const props = defineProps({
   onlyicon: { type: Boolean, default: false },
   rotated: { type: Boolean, default: false },
   darkFactors: { type: Object, default: null },
+  tooltip: { type: String, default: '' },
+  tooltipPlacement: { type: String, default: 'top' },
+  tooltipDelay: { type: Number, default: 0.2 },
 })
 const emit = defineEmits(['click','confirm'])
 
 const open = ref(false)
 const uid = Math.random().toString(36).slice(2) + Date.now()
 const hasPopover = computed(() => props.popover)
+const showTooltip = computed(() => !!props.tooltip)
 function onClick(){
   if (props.confirm || hasPopover.value) { open.value = !open.value; if (open.value) broadcastOpen(); return }
   emit('click')
@@ -101,29 +109,29 @@ const hasCaret = computed(() => (props.caret ?? true) && (props.popover || props
 const sizeClass = computed(() => ({ sm: 'h-8 px-3 text-sm', md: 'h-9 px-3 text-sm', lg: 'h-10 px-4 text-base' }[props.size]))
 
 const colorMap = {
-  neutral: { solid: 'bg-neutral-600 text-white', outline: 'bg-transparent border border-neutral-300 text-neutral-700', soft: 'bg-neutral-100 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-neutral-700 !border-0' },
-  green: { solid: 'bg-green-600 text-white', outline: 'bg-transparent border border-green-600 text-green-700', soft: 'bg-green-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-green-700 !border-0' },
-  blue:  { solid: 'bg-blue-600 text-white', outline: 'bg-transparent border border-blue-600 text-blue-700', soft: 'bg-blue-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-blue-700 !border-0' },
-  red:   { solid: 'bg-red-600 text-white', outline: 'bg-transparent border border-red-600 text-red-700', soft: 'bg-red-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-red-700 !border-0' },
-  violet:{ solid: 'bg-violet-600 text-white', outline: 'bg-transparent border border-violet-600 text-violet-700', soft: 'bg-violet-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-violet-700 !border-0' },
-  purple:{ solid: 'bg-violet-600 text-white', outline: 'bg-transparent border border-violet-600 text-violet-700', soft: 'bg-violet-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-violet-700 !border-0' },
-  amber: { solid: 'bg-amber-500 text-white', outline: 'bg-transparent border border-amber-500 text-amber-600', soft: 'bg-amber-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-amber-600 !border-0' },
-  orange:{ solid: 'bg-orange-600 text-white', outline: 'bg-transparent border border-orange-600 text-orange-700', soft: 'bg-orange-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-orange-700 !border-0' },
-  black: { solid: 'bg-black text-white', outline: 'bg-transparent border border-black text-black', soft: 'bg-neutral-900 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-black !border-0' },
-  gray:  { solid: 'bg-gray-600 text-white', outline: 'bg-transparent border border-gray-600 text-gray-700', soft: 'bg-gray-100 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-gray-700 !border-0' },
-  pink:  { solid: 'bg-pink-600 text-white', outline: 'bg-transparent border border-pink-600 text-pink-700', soft: 'bg-pink-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-pink-700 !border-0' },
-  yellow:{ solid: 'bg-yellow-500 text-white', outline: 'bg-transparent border border-yellow-500 text-yellow-600', soft: 'bg-yellow-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-yellow-600 !border-0' },
-  lime:  { solid: 'bg-lime-600 text-white', outline: 'bg-transparent border border-lime-600 text-lime-700', soft: 'bg-lime-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-lime-700 !border-0' },
-  emerald:{ solid: 'bg-emerald-600 text-white', outline: 'bg-transparent border border-emerald-600 text-emerald-700', soft: 'bg-emerald-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-emerald-700 !border-0' },
-  teal:  { solid: 'bg-teal-600 text-white', outline: 'bg-transparent border border-teal-600 text-teal-700', soft: 'bg-teal-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-teal-700 !border-0' },
-  cyan:  { solid: 'bg-cyan-600 text-white', outline: 'bg-transparent border border-cyan-600 text-cyan-700', soft: 'bg-cyan-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-cyan-700 !border-0' },
-  sky:   { solid: 'bg-sky-600 text-white', outline: 'bg-transparent border border-sky-600 text-sky-700', soft: 'bg-sky-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-sky-700 !border-0' },
-  indigo:{ solid: 'bg-indigo-600 text-white', outline: 'bg-transparent border border-indigo-600 text-indigo-700', soft: 'bg-indigo-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-indigo-700 !border-0' },
-  fuchsia:{ solid: 'bg-fuchsia-600 text-white', outline: 'bg-transparent border border-fuchsia-600 text-fuchsia-700', soft: 'bg-fuchsia-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-fuchsia-700 !border-0' },
-  rose:  { solid: 'bg-rose-600 text-white', outline: 'bg-transparent border border-rose-600 text-rose-700', soft: 'bg-rose-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-rose-700 !border-0' },
-  slate: { solid: 'bg-slate-600 text-white', outline: 'bg-transparent border border-slate-600 text-slate-700', soft: 'bg-slate-100 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-slate-700 !border-0' },
-  zinc:  { solid: 'bg-zinc-600 text-white', outline: 'bg-transparent border border-zinc-600 text-zinc-700', soft: 'bg-zinc-100 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-zinc-700 !border-0' },
-  stone: { solid: 'bg-stone-600 text-white', outline: 'bg-transparent border border-stone-600 text-stone-700', soft: 'bg-stone-100 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-stone-700 !border-0' },
+  neutral: { solid: 'bg-neutral-600 text-white', outline: 'bg-transparent border border-neutral-300 text-neutral-700', soft: 'bg-neutral-100 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-neutral-700 !border-0 !shadow-none' },
+  green: { solid: 'bg-green-600 text-white', outline: 'bg-transparent border border-green-600 text-green-700', soft: 'bg-green-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-green-700 !border-0 !shadow-none' },
+  blue:  { solid: 'bg-blue-600 text-white', outline: 'bg-transparent border border-blue-600 text-blue-700', soft: 'bg-blue-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-blue-700 !border-0 !shadow-none' },
+  red:   { solid: 'bg-red-600 text-white', outline: 'bg-transparent border border-red-600 text-red-700', soft: 'bg-red-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-red-700 !border-0 !shadow-none' },
+  violet:{ solid: 'bg-violet-600 text-white', outline: 'bg-transparent border border-violet-600 text-violet-700', soft: 'bg-violet-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-violet-700 !border-0 !shadow-none' },
+  purple:{ solid: 'bg-violet-600 text-white', outline: 'bg-transparent border border-violet-600 text-violet-700', soft: 'bg-violet-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-violet-700 !border-0 !shadow-none' },
+  amber: { solid: 'bg-amber-500 text-white', outline: 'bg-transparent border border-amber-500 text-amber-600', soft: 'bg-amber-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-amber-600 !border-0 !shadow-none' },
+  orange:{ solid: 'bg-orange-600 text-white', outline: 'bg-transparent border border-orange-600 text-orange-700', soft: 'bg-orange-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-orange-700 !border-0 !shadow-none' },
+  black: { solid: 'bg-black text-white', outline: 'bg-transparent border border-black text-black', soft: 'bg-neutral-900 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-black !border-0 !shadow-none' },
+  gray:  { solid: 'bg-gray-600 text-white', outline: 'bg-transparent border border-gray-600 text-gray-700', soft: 'bg-gray-100 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-gray-700 !border-0 !shadow-none' },
+  pink:  { solid: 'bg-pink-600 text-white', outline: 'bg-transparent border border-pink-600 text-pink-700', soft: 'bg-pink-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-pink-700 !border-0 !shadow-none' },
+  yellow:{ solid: 'bg-yellow-500 text-white', outline: 'bg-transparent border border-yellow-500 text-yellow-600', soft: 'bg-yellow-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-yellow-600 !border-0 !shadow-none' },
+  lime:  { solid: 'bg-lime-600 text-white', outline: 'bg-transparent border border-lime-600 text-lime-700', soft: 'bg-lime-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-lime-700 !border-0 !shadow-none' },
+  emerald:{ solid: 'bg-emerald-600 text-white', outline: 'bg-transparent border border-emerald-600 text-emerald-700', soft: 'bg-emerald-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-emerald-700 !border-0 !shadow-none' },
+  teal:  { solid: 'bg-teal-600 text-white', outline: 'bg-transparent border border-teal-600 text-teal-700', soft: 'bg-teal-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-teal-700 !border-0 !shadow-none' },
+  cyan:  { solid: 'bg-cyan-600 text-white', outline: 'bg-transparent border border-cyan-600 text-cyan-700', soft: 'bg-cyan-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-cyan-700 !border-0 !shadow-none' },
+  sky:   { solid: 'bg-sky-600 text-white', outline: 'bg-transparent border border-sky-600 text-sky-700', soft: 'bg-sky-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-sky-700 !border-0 !shadow-none' },
+  indigo:{ solid: 'bg-indigo-600 text-white', outline: 'bg-transparent border border-indigo-600 text-indigo-700', soft: 'bg-indigo-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-indigo-700 !border-0 !shadow-none' },
+  fuchsia:{ solid: 'bg-fuchsia-600 text-white', outline: 'bg-transparent border border-fuchsia-600 text-fuchsia-700', soft: 'bg-fuchsia-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-fuchsia-700 !border-0 !shadow-none' },
+  rose:  { solid: 'bg-rose-600 text-white', outline: 'bg-transparent border border-rose-600 text-rose-700', soft: 'bg-rose-50 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-rose-700 !border-0 !shadow-none' },
+  slate: { solid: 'bg-slate-600 text-white', outline: 'bg-transparent border border-slate-600 text-slate-700', soft: 'bg-slate-100 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-slate-700 !border-0 !shadow-none' },
+  zinc:  { solid: 'bg-zinc-600 text-white', outline: 'bg-transparent border border-zinc-600 text-zinc-700', soft: 'bg-zinc-100 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-zinc-700 !border-0 !shadow-none' },
+  stone: { solid: 'bg-stone-600 text-white', outline: 'bg-transparent border border-stone-600 text-stone-700', soft: 'bg-stone-100 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-stone-700 !border-0 !shadow-none' },
 }
 const appearanceClass = computed(() => colorMap[props.color]?.[props.appearance] || colorMap.neutral.soft)
 const disabledClass = computed(() => (props.disabled || props.loading) ? 'opacity-60 pointer-events-none' : '')
@@ -1180,11 +1188,11 @@ const computedButtonStyle = computed(() => {
   }
   if (props.appearance === 'ghost'){
     const base = isDark.value
-      ? { color: applyFor(styles,'ghost','text', (key === 'black' ? '#9ca3af' : styles.text)) }
-      : { color: styles.text }
+      ? { color: applyFor(styles,'ghost','text', (key === 'black' ? '#9ca3af' : styles.text)), boxShadow: 'none', '--ant-btn-shadow': 'none', '--ant-btn-box-shadow': 'none', '--ant-btn-focus-shadow': 'none' }
+      : { color: styles.text, boxShadow: 'none', '--ant-btn-shadow': 'none', '--ant-btn-box-shadow': 'none', '--ant-btn-focus-shadow': 'none' }
     if (hovering.value) return isDark.value
-      ? { color: applyFor(styles,'ghost','text', (key === 'black' ? '#e5e7eb' : styles.hover)), background: `linear-gradient(135deg, ${applyFor(styles,'ghost','start', '#1e293b')} 0%, ${applyFor(styles,'ghost','end', styles.hover)} 100%)` }
-      : { color: styles.hover, backgroundImage: `linear-gradient(135deg, #ffffff 0%, ${styles.base} 100%)` }
+      ? { color: applyFor(styles,'ghost','text', (key === 'black' ? '#e5e7eb' : styles.hover)), background: `linear-gradient(135deg, ${applyFor(styles,'ghost','start', '#1e293b')} 0%, ${applyFor(styles,'ghost','end', styles.hover)} 100%)`, boxShadow: 'none', '--ant-btn-shadow': 'none', '--ant-btn-box-shadow': 'none', '--ant-btn-focus-shadow': 'none' }
+      : { color: styles.hover, backgroundImage: `linear-gradient(135deg, #ffffff 0%, ${styles.base} 100%)`, boxShadow: 'none', '--ant-btn-shadow': 'none', '--ant-btn-box-shadow': 'none', '--ant-btn-focus-shadow': 'none' }
     return base
   }
   if (props.appearance === 'solid'){

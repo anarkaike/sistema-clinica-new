@@ -1,1 +1,3 @@
 - Use o mcp PostgreSQL-sistema-clinica-new para analisar a estrutura da base de dados e fazer conferencias
+- Neste sistema a tabela tenant chama business, então toda referência a tenant deve ser substituída por business e a coluna id é business_id
+- Sempre que for implementar estrutura laravel use o mcp laravel-boost
