@@ -7,7 +7,7 @@
         "dev": "vite",
         "test": "vitest run"
     },
-    "devDependencies": {
+  "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
         "@vue/test-utils": "^2.4.6",
         "axios": "^1.11.0",
@@ -16,9 +16,9 @@
         "laravel-vite-plugin": "^2.0.0",
         "tailwindcss": "^4.0.0",
         "vite": "^7.0.7",
-        "vitest": "^4.0.13"
-    },
-    "dependencies": {
+    "vitest": "^4.0.13"
+  },
+  "dependencies": {
         "@ant-design/icons-vue": "^7.0.1",
         "@fullcalendar/daygrid": "^6.1.19",
         "@fullcalendar/interaction": "^6.1.19",
@@ -35,6 +35,12 @@
         "lucide-vue-next": "^0.554.0",
         "pinia": "^3.0.4",
         "vue": "^3.5.24",
-        "vue3-apexcharts": "^1.10.0"
-    }
+    "vue3-apexcharts": "^1.10.0",
+    "@tanstack/vue-query": "^5.0.0",
+    "@tanstack/vue-query-devtools": "^6.0.0",
+    "@tanstack/query-persist-client-core": "^5.0.0",
+    "idb-keyval": "^6.2.1",
+    "zod": "^3.23.8",
+    "msw": "^2.6.7"
+  }
 }
