@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\UserController;
 Route::middleware('api')->group(function () {
     Route::get('ping', fn () => response()->json(['ok' => true]));
     Orion::resource('users', UserController::class);
+    Route::get('users/sync', [UserController::class, 'sync']);
     Route::post('v1/auth/token', [\App\Http\Controllers\Api\AuthController::class, 'token']);
     Route::post('v1/auth/logout', [\App\Http\Controllers\Api\AuthController::class, 'logout'])->middleware('auth:sanctum');
     Route::get('v1/docs', fn () => response()->file(public_path('openapi.json')));

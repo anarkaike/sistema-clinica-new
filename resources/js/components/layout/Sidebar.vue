@@ -1,14 +1,14 @@
 <template>
   <aside :class="[baseClasses, desktopPos, desktopWidth, mobilePos, mobileWidth, mobileTransform]" :style="mobileStyle">
-    <div class="h-14 flex items-center gap-2 px-3 border-b border-neutral-200">
-      <button class="p-2 rounded hover:bg-neutral-100" @click="toggle">
-        <Icon name="ChevronLeft" :class="collapsed ? 'rotate-180' : ''" class="w-5 h-5 text-neutral-700" />
+    <div class="h-14 flex items-center gap-2 px-3 border-b border-neutral-200 dark:border-slate-800">
+      <button class="p-2 rounded hover:bg-neutral-100 dark:hover:bg-slate-800" @click="toggle">
+        <Icon name="ChevronLeft" :class="collapsed ? 'rotate-180' : ''" class="w-5 h-5 text-neutral-700 dark:text-white" />
       </button>
       <div v-if="!collapsed && !animating" class="flex items-center gap-2">
         <div class="h-8 w-8 rounded bg-violet-500"></div>
         <div class="leading-tight">
-          <div class="text-sm font-semibold">Demo Clinic</div>
-          <div class="text-[11px] text-neutral-500">Dashboard Inteligente</div>
+          <div class="text-sm font-semibold text-slate-800 dark:text-white">Demo Clinic</div>
+          <div class="text-[11px] text-neutral-600 dark:text-white">Dashboard Inteligente</div>
         </div>
       </div>
     </div>
@@ -25,9 +25,9 @@
       </nav>
     </div>
 
-    <div class="h-12 border-t border-neutral-200 flex items-center justify-between px-3">
-      <div v-if="!collapsed && !animating" data-footer-label class="text-[12px] text-neutral-600">© 2025 Demo Clinic</div>
-      <button class="p-2 rounded hover:bg-neutral-100" @click="emit('logout')" aria-label="Sair">
+    <div class="h-12 border-t border-neutral-200 dark:border-slate-800 flex items-center justify-between px-3">
+      <div v-if="!collapsed && !animating" data-footer-label class="text-[12px] text-neutral-600 dark:text-neutral-400">© 2025 Demo Clinic</div>
+      <button class="p-2 rounded hover:bg-neutral-100 dark:hover:bg-slate-800" @click="emit('logout')" aria-label="Sair">
         <Icon name="LogOut" class="w-5 h-5 text-rose-600" />
       </button>
     </div>
@@ -70,7 +70,7 @@ function toggle() {
   }
 }
 
-const baseClasses = 'bg-white border-r border-neutral-200 overflow-hidden flex flex-col ease-in-out transition-[transform,width] duration-300 md:transition-none md:duration-0'
+const baseClasses = 'bg-white dark:bg-slate-900 border-r border-neutral-200 dark:border-slate-800 overflow-hidden flex flex-col ease-in-out transition-[transform,width] duration-300 md:transition-none md:duration-0'
 const desktopPos = 'md:sticky md:top-0 md:h-svh'
 const desktopWidth = computed(() => (props.collapsed ? 'md:w-16' : 'md:w-64'))
 const mobilePos = computed(() => (animating.value ? 'fixed inset-y-0 left-0 z-50 h-svh' : (props.collapsed ? 'relative h-svh' : 'fixed inset-y-0 left-0 z-50 h-svh')))
