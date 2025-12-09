@@ -1,0 +1,62 @@
+<template>
+  <GlobalButton v-bind="$attrs" :label="label" icon="Filter" color="neutral" appearance="soft" popover caret>
+    <template #popover>
+      <FiltersPanel :categories="categories" :modelValue="modelValue" @update:modelValue="onUpdate" @clear="onClear" />
+    </template>
+  </GlobalButton>
+</template>
+
+<script setup>
+import GlobalButton from '../GlobalButton.vue'
+import FiltersPanel from './FiltersPanel.vue'
+import { onMounted, watch } from 'vue'
+const props = defineProps({
+  label: { type: String, default: 'Filtros' },
+  categories: { type: Array, default: () => [] },
+  modelValue: { type: Object, default: () => ({}) },
+  persistInUrl: { type: Boolean, default: false },
+  paramPrefix: { type: String, default: 'filter' }
+})
+const emit = defineEmits(['update:modelValue','clear'])
+function onUpdate(v){ emit('update:modelValue', v) }
+function onClear(){ emit('clear') }
+
+function updateUrlFromFilters(v){
+  try {
+    const u = new URL(window.location.href)
+    Object.entries(v || {}).forEach(([key, val]) => {
+      const p = `${props.paramPrefix}_${key}`
+      if (val === undefined || val === null || (Array.isArray(val) && val.length === 0) || (typeof val === 'object' && !Array.isArray(val) && !val.start && !val.end)) {
+        u.searchParams.delete(p)
+        return
+      }
+      let s = ''
+      if (Array.isArray(val)) s = val.join(',')
+      else if (typeof val === 'object') s = [val.start || '', val.end || ''].join(',')
+      else s = String(val)
+      u.searchParams.set(p, s)
+    })
+    const relative = `${u.pathname}?${u.searchParams.toString()}${u.hash}`
+    window.history.replaceState(window.history.state, '', relative)
+  } catch {}
+}
+
+function readFiltersFromUrl(){
+  try {
+    const u = new URL(window.location.href)
+    const next = { ...(props.modelValue || {}) }
+    ;(props.categories || []).forEach((c) => {
+      const p = `${props.paramPrefix}_${c.key}`
+      const raw = u.searchParams.get(p)
+      if (!raw) return
+      if (c.type === 'options' && c.selection === 'multiple') next[c.key] = raw.split(',').filter(Boolean)
+      else if (c.type === 'period' || c.type === 'time_range') next[c.key] = raw.split(',')
+      else next[c.key] = raw
+    })
+    emit('update:modelValue', next)
+  } catch {}
+}
+
+onMounted(() => { if (props.persistInUrl) readFiltersFromUrl() })
+watch(() => props.modelValue, (v) => { if (props.persistInUrl) updateUrlFromFilters(v) }, { deep: true })
+</script>

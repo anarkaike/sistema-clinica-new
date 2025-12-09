@@ -4,6 +4,7 @@
       <PageHeader title="Usuários" subtitle="Gerencie o cadastro e histórico dos seus usuários">
         <template #actions>
           <CreateUpdateButton label="Novo Usuário" icon="Plus" @click="onCreateUser" />
+          <GlobalButton :disabled="syncing" @click="onSyncNow" label="Sincronizar" icon="RefreshCcw" />
         </template>
       </PageHeader>
 
@@ -11,51 +12,12 @@
         <div class="flex items-center gap-2">
           <div class="flex-1 h-11 rounded-xl bg-white border border-neutral-200 shadow-sm px-4 text-sm flex items-center gap-2">
             <Search class="w-4 h-4 text-neutral-500" />
-            <input class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" placeholder="Buscar usuários por nome, email ou telefone..." />
+            <input v-model="search" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" placeholder="Buscar usuários por nome, email ou telefone..." />
           </div>
-          <button class="h-11 px-3 rounded-md bg-white border border-neutral-200 shadow-sm text-sm flex items-center gap-2">
-            <Filter class="w-4 h-4" />
-            Filtros
-          </button>
+          <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" />
         </div>
 
-        <ListCard :items="users" key-field="id" v-model:expandedMap="expanded">
-          <template #item="{ item: u }">
-            <div class="flex items-center gap-3">
-              <div class="flex items-center justify-center">
-                <div class="h-10 w-10 rounded-full bg-neutral-200 flex items-center justify-center border border-neutral-300">
-                  {{ u.initials }}
-                </div>
-              </div>
-              <div class="flex-1">
-                <div class="flex items-center gap-2">
-                  <div class="font-bold">{{ u.name }}</div>
-                  <Badge variant="outline">{{ u.role }}</Badge>
-                </div>
-                <div class="grid grid-cols-1 text-sm text-neutral-600 mt-1">
-                  <div class="flex items-center gap-5 text-sm text-neutral-600">
-                    <span class="flex items-center gap-1"><Mail class="w-3 h-3" />{{ u.email }}</span>
-                    <span class="flex items-center gap-1"><Phone class="w-3 h-3" />{{ u.phone }}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </template>
-          <template #item-actions="{ item: u }">
-            <Badge variant="green">Ativo</Badge>
-            <DeleteConfirmButton appearance="ghost" label="Excluir" icon="LucideTrash2" tooltip="Excluir usuário" />
-            <EditButton appearance="ghost" label="Editar" icon="LucideEdit" tooltip="Editar usuário" />
-            <GlobalButton appearance="ghost" @click="onCreateUser" label="Enviar Convite" icon="LucideSend" tooltip="Enviar convite ao usuário para criar a própria senha" />
-          </template>
-          <template #item-expanded="{ item: u }">
-            <div class="text-sm text-neutral-700">
-              <div class="grid grid-cols-2 gap-3">
-                <div class="flex items-center gap-2"><Mail class="w-4 h-4" /> {{ u.email }}</div>
-                <div class="flex items-center gap-2"><Phone class="w-4 h-4" /> {{ u.phone }}</div>
-              </div>
-            </div>
-          </template>
-        </ListCard>
+        <ListUsers :businessId="businessId" :search="search" :page="page" :per_page="pageSize" :filters="filters" />
 
         <div class="flex items-center justify-between text-sm text-neutral-600">
           <div class="flex items-center gap-2">
@@ -68,7 +30,10 @@
               <a-select-option :value="25">25</a-select-option>
             </a-select>
           </div>
-          <Pagination v-model:page="page" :pages="pages" :pageSize="pageSize" />
+          <div class="flex items-center gap-3">
+            <Pagination v-model:page="page" :pages="pages" :pageSize="pageSize" :persistInUrl="true" />
+            <span class="text-xs text-neutral-500">Última sync: {{ lastSyncLabel }}</span>
+          </div>
         </div>
       </Card>
 
@@ -80,27 +45,73 @@
 import AppShell from '@components/layout/AppShell.vue'
 import PageHeader from '@components/layout/PageHeader.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
-import ListCard from '@components/lists/ListCard.vue'
+import ListUsers from '../../modules/users/ui/ListUsers.vue'
 import Badge from '@components/ui/Badge.vue'
 import Pagination from '@components/ui/Pagination.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import FiltersButton from '@components/ui/buttons/FiltersButton'
 import DeleteConfirmButton from '@components/ui/buttons/DeleteConfirmButton.vue'
 import EditButton from '@components/ui/buttons/EditButton.vue'
 import Card from '@components/ui/Card.vue'
 
-import { ref } from 'vue'
-import { Search, Mail, Phone, Filter } from 'lucide-vue-next'
+import { ref, computed, watchEffect } from 'vue'
+import dayjs from 'dayjs'
+import { Search, Filter } from 'lucide-vue-next'
+import { useAuthStore } from '../../stores/auth'
+import { pinia } from '../../stores'
+import { selectList } from '../../modules/users/catalog/selectors'
+import { resyncStale } from '../../modules/users/data/queries'
 
-const users = [
-  { id: 1, initials: 'DA', name: 'Demo Admin', role: 'Admin', email: 'demo-admin@demo.clinic', phone: '(31) 98888-1000', invite: true },
-  { id: 2, initials: 'DA', name: 'Demo Admin', role: 'Admin', email: 'demo-admin@demo.com', phone: '(31) 98888-7300' },
-  { id: 3, initials: 'DF', name: 'Demo Finance', role: 'Financeiro', email: 'demo-finance@demo.clinic', phone: '(31) 98888-7000' },
-  { id: 4, initials: 'DF', name: 'Demo Financeiro', role: 'Financeiro', email: 'demo.financeiro@demo.com', phone: '(31) 98888-7500', invite: true },
-  { id: 5, initials: 'DR', name: 'Demo Receptionist', role: 'Recepcionista', email: 'demo-reception@demo.clinic', phone: '(31) 97777-2000' },
-]
+const search = ref('')
 const page = ref(1)
-const pages = 13
 const pageSize = ref(5)
 const onCreateUser = () => {}
+const filters = ref({})
+const userFilterCategories = [
+  { key:'status', label:'Status', icon:'BadgeCheck', type:'options', selection:'single', options:[
+    { value:'ativo', label:'Ativo' },
+    { value:'inativo', label:'Inativo' }
+  ] },
+  { key:'perfil', label:'Perfil', icon:'Users', type:'options', selection:'multiple', searchable:true, searchPlaceholder:'Buscar perfis...', options:[
+    { value:'admin', label:'Administrador' },
+    { value:'operador', label:'Operador' },
+    { value:'recepcao', label:'Recepção' }
+  ] },
+  { key:'criado_em', label:'Criado em', icon:'Calendar', type:'period', title:'Período de criação' },
+  { key:'hora_acesso', label:'Hora de acesso', icon:'Clock', type:'time_range', title:'Intervalo de hora de acesso' }
+]
 const expanded = ref({})
+const syncing = ref(false)
+
+const auth = useAuthStore(pinia)
+const businessId = computed(() => auth?.user?.business_id || 0)
+const meta = computed(() => selectList(businessId.value, { search: search.value, page: page.value, per_page: pageSize.value }).meta)
+const pages = computed(() => {
+  const total = meta.value?.total || 0
+  const per = meta.value?.per_page || pageSize.value
+  return Math.max(1, Math.ceil(total / per))
+})
+
+const lastSyncLabel = computed(() => {
+  const t = meta.value?.lastSyncAt
+  if (!t) return '—'
+  try { return dayjs(t).format('DD/MM/YYYY HH:mm') } catch { return '—' }
+})
+
+watchEffect(() => {
+  const b = businessId.value
+  if (!b) return
+  resyncStale(b, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
+})
+
+async function onSyncNow(){
+  const b = businessId.value
+  if (!b || syncing.value) return
+  syncing.value = true
+  try {
+    await resyncStale(b, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
+  } finally {
+    syncing.value = false
+  }
+}
 </script>

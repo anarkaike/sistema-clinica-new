@@ -61,4 +61,22 @@ describe('Pagination (Ant Design Vue wrapper)', () => {
     await lastBtn.trigger('click')
     expect(wrapper.emitted('update:page')?.[0]?.[0]).toBe(5)
   })
+
+  it('persiste page e pageSize na URL ao montar e ao mudar', async () => {
+    window.history.replaceState(null, '', '/users?page=4&pageSize=20')
+    const wrapper = mount(Pagination, {
+      props: { page: 1, pages: 10, pageSize: 10, persistInUrl: true },
+      global: { plugins: [Antd] }
+    })
+    expect(wrapper.emitted('update:page')?.[0]?.[0]).toBe(4)
+    expect(wrapper.emitted('update:pageSize')?.[0]?.[0]).toBe(20)
+
+    // muda página e verifica query
+    await wrapper.setProps({ page: 4, pageSize: 20 })
+    const next = wrapper.find('.ant-pagination-next button')
+    await next.trigger('click')
+    expect(wrapper.emitted('update:page')?.[1]?.[0]).toBe(5)
+    expect(new URL(window.location.href).search).toContain('page=5')
+    expect(new URL(window.location.href).search).toContain('pageSize=20')
+  })
 })
