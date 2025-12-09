@@ -37,24 +37,19 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card title="Balanço Financeiro" subtitle="Resumo do balanço financeiro anual">
-          <div class="space-y-3">
-            <div class="bg-violet-600 text-white rounded-xl p-4">
-              <div class="text-xs">Saldo Atual</div>
-              <div class="text-2xl font-semibold">R$ 530,00</div>
-              <div class="text-[11px] opacity-90">até R$ 530,00 previstos</div>
-            </div>
-            <div class="grid grid-cols-2 gap-3 text-xs">
-              <div class="rounded-lg bg-green-50 border border-green-200 p-3">
-                <div class="text-green-700 font-medium">Entradas</div>
-                <div class="text-green-700">R$ 530,00</div>
-                <div class="text-[11px] text-green-700">até R$ 530,00 previstos</div>
-              </div>
-              <div class="rounded-lg bg-rose-50 border border-rose-200 p-3">
-                <div class="text-rose-700 font-medium">Saídas</div>
-                <div class="text-rose-700">-R$ 0,00</div>
-                <div class="text-[11px] text-rose-700">até R$ 0,00 previstos</div>
-              </div>
-            </div>
+          <Card variant="violet" variantStyle="outline" title="Saldo Atual">
+            <div class="text-2xl font-semibold">R$ 530,00</div>
+            <div class="text-[11px] opacity-90">até R$ 530,00 previstos</div>
+          </Card>
+          <div class="grid grid-cols-2 gap-3 text-xs mt-3">
+            <Card variant="green" variantStyle="outline" title="Entrada">
+              <div>R$ 530,00</div>
+              <div class="text-[11px]">até R$ 530,00 previstos</div>
+            </Card>
+            <Card variant="red" variantStyle="outline" title="Saídas">
+              <div>-R$ 0,00</div>
+              <div class="text-[11px]">até R$ 0,00 previstos</div>
+            </Card>
           </div>
         </Card>
         <ChartCardLine
@@ -80,10 +75,10 @@
           </div>
         </template>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <StatCard title="Confirmados" :value="53" format="number" icon="CheckCircle" :iconBg="false" iconColor="text-green-600" variantStyle="solid" footerBadgeText="R$ 390,00" footerBadgeColor="green" />
-          <StatCard title="Pendentes" :value="26" format="number" icon="Clock" :iconBg="false" iconColor="text-amber-600" variantStyle="solid" footerBadgeText="R$ 200,00" footerBadgeColor="amber" />
-          <StatCard title="Cancelados" :value="25" format="number" icon="Ban" :iconBg="false" iconColor="text-rose-600" variantStyle="solid" footerBadgeText="R$ 0,00" footerBadgeColor="rose" />
-          <StatCard title="Reagendados" :value="11" format="number" icon="RotateCcw" :iconBg="false" iconColor="text-violet-600" variantStyle="solid" footerBadgeText="R$ 0,00" footerBadgeColor="violet" />
+          <StatCard title="Confirmados" :value="53" format="number" icon="CheckCircle" :iconBg="false" variant="green" appearance="solid" footerBadgeText="R$ 390,00" footerBadgeColor="green" />
+          <StatCard title="Pendentes" :value="26" format="number" icon="Clock" :iconBg="false" variant="amber" appearance="solid" footerBadgeText="R$ 200,00" footerBadgeColor="amber" />
+          <StatCard title="Cancelados" :value="25" format="number" icon="Ban" :iconBg="false" variant="rose" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="rose" />
+          <StatCard title="Reagendados" :value="11" format="number" icon="RotateCcw" :iconBg="false" variant="violet" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="violet" />
         </div>
       </Card>
     </div>

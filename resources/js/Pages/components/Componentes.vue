@@ -7,7 +7,7 @@
           <ButtonsTab />
         </a-tab-pane>
         <a-tab-pane key="estatisticas" tab="Estatisticas">
-          <EstatisticasTab />
+          <CardsTab />
         </a-tab-pane>
         <a-tab-pane key="graficos" tab="Gráficos">
           <GraficosTab />
@@ -21,13 +21,15 @@
 </template>
 
 <script setup>
+  import { ref, onMounted, watch } from 'vue'
 import AppShell from '@components/layout/AppShell.vue'
 import PageHeader from '@components/layout/PageHeader.vue'
-import ButtonsTab from './ButtonsTab.vue'
+
+import ButtonsTab from './ButtonsTab/ButtonsTab.vue'
+import CardsTab from './CardsTab/CardsTab.vue'
 import GraficosTab from './GraficosTab.vue'
-import EstatisticasTab from './EstatisticasTab.vue'
 import IconsTab from './IconsTab.vue'
-import { ref, onMounted, watch } from 'vue'
+
 const activeTab = ref('buttons')
 onMounted(() => {
   const params = new URLSearchParams(window.location.search)

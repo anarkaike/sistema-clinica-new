@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Log;
 use App\Observers\ModelObserver;
 
 class AppServiceProvider extends ServiceProvider
@@ -67,5 +69,20 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\UserProfessional::observe(ModelObserver::class);
         \App\Models\UserWorkSchedule::observe(ModelObserver::class);
         \App\Models\User::observe(ModelObserver::class);
+
+        if (env('APP_ENV') !== 'production') {
+            try {
+                $conn = Config::get('database.connections.pgsql');
+                $driver = Config::get('database.default');
+                if ($driver === 'pgsql') {
+                    $url = $conn['url'] ?? '';
+                    $endpoint = env('DB_ENDPOINT');
+                    $hasEndpointParam = is_string($url) && str_contains($url, 'options=endpoint%3D');
+                    if (!$hasEndpointParam && !$endpoint) {
+                        Log::warning('[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.');
+                    }
+                }
+            } catch (\Throwable $e) {}
+        }
     }
 }

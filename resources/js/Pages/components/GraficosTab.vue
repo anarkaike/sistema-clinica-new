@@ -2,7 +2,7 @@
   <div class="space-y-6">
   
     <SessionHeader title="Gráficos" subtitle="Variações e tipos de gráficos reutilizaveis do sistema" />
-    <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3">
+    <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3 pr-5">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <ChartCardLine title="Gráfico de Linha" :height="220" :options="lineOptions" :series="lineSeries" legendPosition="top" legendAlign="center" appearance="soft" variant="sky" />
         <ChartCardDonut title="Gráfico de Donut (direita)" legendPosition="right" legendAlign="center" :height="220" :options="donutOptions" :series="donutSeries" appearance="soft" variant="violet" />

@@ -88,7 +88,7 @@ function isPresetActive(p){
   return sameDay(v.start, p.range[0]) && sameDay(v.end, p.range[1])
 }
 function presetButtonClasses(p){
-  return isPresetActive(p) ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100'
+  return isPresetActive(p) ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100 dark:hover:bg-blue-900 dark:hover:text-white'
 }
 function presetLabelClasses(p){
   return isPresetActive(p) ? 'text-white' : ''

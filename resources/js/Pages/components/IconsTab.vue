@@ -2,14 +2,14 @@
   <div>
     <div class="space-y-2">
       <SessionHeader title="Ícones" subtitle="Variações e tipos de ícones reutilizaveis do sistema" />
-      <div class="border border-neutral-200 rounded-lg p-2 bg-white">
+      <div class="border border-neutral-200 rounded-lg p-2 bg-white dark:bg-black dark:border-slate-800">
         <a-input v-model:value="iconQuery" placeholder="Buscar ícone..." allowClear />
       </div>
-      <div class="bg-white p-0.5 pr-0 rounded-lg border border-neutral-200">
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 max-h-[calc(100vh-350px)] overflow-y-auto p-1.5 pr-2">
-          <button v-for="name in filteredIcons" :key="name" class="flex items-center overflow-hidden gap-2 px-3 py-2 rounded-lg border border-neutral-200 hover:bg-neutral-50" @click="copyIcon(name)">
-            <Icon :name="name" class="w-10 h-10" />
-            <span class="text-sm overflow-hidden whitespace-nowrap">{{ name }}</span>
+      <div class="bg-white p-0.5 pr-0 rounded-lg border border-neutral-200 dark:bg-black dark:border-slate-800">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 max-h-[calc(100vh-400px)] overflow-y-auto p-1.5 pr-2">
+          <button v-for="name in filteredIcons" :key="name" class="flex items-center overflow-hidden gap-2 px-3 py-2 rounded-lg border border-neutral-200 hover:bg-neutral-50 dark:bg-black dark:border-slate-800 dark:hover:bg-neutral-900" @click="copyIcon(name)">
+            <Icon :name="name" class="w-10 h-10 dark:text-white" />
+            <span class="text-sm overflow-hidden whitespace-nowrap dark:text-white">{{ name }}</span>
           </button>
         </div>
       </div>
