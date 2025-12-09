@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\Module;
 use App\Http\Requests\ModuleRequest;
+ 
 
-class ModuleController extends Controller
+class ModuleController extends ResourceController
 {
     protected $model = Module::class;
     protected $request = ModuleRequest::class;
+    protected function businessFilterEnabled(): bool { return false; }
 }

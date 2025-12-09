@@ -1,7 +1,20 @@
 <template>
-  <Card :class="[ 'transition-transform duration-200 ease-out', expandedState ? 'shadow-[0_0_8px_rgba(0,0,0,0.12)] scale-[1.003]' : '' ]" :style="expandedState ? expandedStyle : null">
+  <Card 
+    :appearance="cardAppearance"
+    :headerAppearance="cardHeaderAppearance"
+    :variant="cardVariant"
+    :class="['transition-transform duration-200 ease-out']"
+    :style="[
+      expandedState ? expandedStyle : null,
+      expandedState ? { transform: `scale(${expandedScale})`, boxShadow: `0 0 ${expandedShadowBlur}px rgba(0,0,0,${expandedShadowAlpha})` } : null
+    ]"
+  >
     <div class="space-y-2">
-      <div class="flex items-start justify-between gap-3 cursor-pointer" @click="toggle">
+      <div 
+        class="flex items-start justify-between gap-3 cursor-pointer"
+        role="button" tabindex="0" :aria-expanded="expandedState" :aria-controls="expandedId"
+        @click="toggle" @keydown.enter.prevent="toggle" @keydown.space.prevent="toggle"
+      >
         <div class="flex-1">
           <slot />
         </div>
@@ -12,9 +25,11 @@
           </a-tooltip>
         </div>
       </div>
-      <div v-if="expandedState" :class="['pt-2', expandedClass]" @click="stop">
-        <slot name="expanded" />
-      </div>
+      <Transition name="lc-expand">
+        <div v-if="expandedState" :id="expandedId" :class="['pt-2', expandedClass]" @click="stop">
+          <slot name="expanded" />
+        </div>
+      </Transition>
     </div>
   </Card>
 
@@ -24,7 +39,17 @@
 import Card from '@components/ui/Card.vue'
 import ViewButton from '@components/ui/buttons/ViewButton.vue'
 import { ref, watch, computed, onMounted } from 'vue'
-const props = defineProps({ expanded: { type: Boolean, default: false }, actionsClass: { type: String, default: '' }, expandedClass: { type: String, default: '' } })
+const props = defineProps({ 
+  expanded: { type: Boolean, default: false }, 
+  actionsClass: { type: String, default: '' }, 
+  expandedClass: { type: String, default: '' },
+  cardAppearance: { type: String, default: '' },
+  cardHeaderAppearance: { type: String, default: '' },
+  cardVariant: { type: String, default: 'default' },
+  expandedScale: { type: Number, default: 1.003 },
+  expandedShadowBlur: { type: Number, default: 8 },
+  expandedShadowAlpha: { type: Number, default: 0.12 }
+})
 const emit = defineEmits(['update:expanded'])
 const expandedState = ref(props.expanded)
 watch(() => props.expanded, v => expandedState.value = v)
@@ -33,8 +58,15 @@ function stop(e){ try { e?.stopPropagation?.() } catch {} }
 
 const isDark = ref(false)
 onMounted(() => { isDark.value = typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false })
+const expandedId = `lc-exp-${Math.random().toString(36).slice(2,8)}`
 const expandedStyle = computed(() => {
   const borderColor = isDark.value ? '#3f3f46' : '#cbd5e1'
   return { borderColor }
 })
 </script>
+
+<style scoped>
+.lc-expand-enter-active, .lc-expand-leave-active { transition: all 200ms ease-out; }
+.lc-expand-enter-from, .lc-expand-leave-to { opacity: 0; transform: translateY(-2px); }
+.lc-expand-enter-to, .lc-expand-leave-from { opacity: 1; transform: translateY(0); }
+</style>

@@ -14,6 +14,7 @@ class ClinicRegistrationController extends Controller
             'business.name' => 'required|string|max:255|unique:businesses,name',
             'business.domain' => 'nullable|string|max:255|unique:businesses,domain',
             'business.slug' => 'nullable|string|max:255|unique:businesses,slug',
+            'business.plan_id' => 'nullable|integer|exists:plans,plan_id',
             'unit.email' => 'required|email|max:255|unique:business_units,email',
             'unit.name' => 'nullable|string|max:255',
             'unit.timezone' => 'nullable|string|max:64',

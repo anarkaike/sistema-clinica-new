@@ -28,10 +28,15 @@ function buildKey(url: string, params?: any) {
 
 export async function getJSON(url: string, config: any = {}) {
   const key = buildKey(url, config?.params)
-  const etag = key ? await get(key, etagStore) : null
+  const etagPolicy = config?.etagPolicy || 'allow'
+  const etag = etagPolicy === 'allow' && key ? await get(key, etagStore) : null
   const headers = { ...(config?.headers || {}), ...(etag ? { 'If-None-Match': etag } : {}) }
   const res = await http.get(url, { ...config, headers })
   return res.status === 304 ? null : res.data
+}
+
+export async function getJSONNoCache(url: string, config: any = {}) {
+  return await getJSON(url, { ...config, etagPolicy: 'avoid' })
 }
 
 export async function postJSON(url: string, data: any, config: any = {}) {

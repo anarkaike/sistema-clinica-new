@@ -89,6 +89,7 @@ const menuItems = [
       { key: 'config-geral', label: 'Geral', href: '/settings', icon: 'Settings' },
       { key: 'config-pacotes', label: 'Pacotes', href: '/settings/pacotes', icon: 'Package' },
       { key: 'config-proced', label: 'Procedimentos', href: '/settings/procedimentos', icon: 'Scissors' },
+      { key: 'config-servicos', label: 'Serviços', href: '/services', icon: 'Stethoscope' },
       { key: 'config-usuarios', label: 'Usuários', href: '/users', icon: 'Users' },
       { key: 'config-api', label: 'API Reference', href: '/settings/api', icon: 'Book' },
     ]

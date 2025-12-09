@@ -2,12 +2,18 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\Transaction;
 use App\Http\Requests\TransactionRequest;
+ 
 
-class TransactionController extends Controller
+class TransactionController extends ResourceController
 {
     protected $model = Transaction::class;
     protected $request = TransactionRequest::class;
+
+    public function __construct()
+    {
+        $this->authorizeResource(Transaction::class, 'transaction');
+    }
 }

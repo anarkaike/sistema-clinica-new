@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\FailedJob;
 use App\Http\Requests\FailedJobRequest;
+ 
 
-class FailedJobController extends Controller
+class FailedJobController extends ResourceController
 {
     protected $model = FailedJob::class;
     protected $request = FailedJobRequest::class;
+    protected function businessFilterEnabled(): bool { return false; }
 }

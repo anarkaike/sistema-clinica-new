@@ -1,7 +1,8 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { setupServer } from 'msw/node'
 import { http, HttpResponse } from 'msw'
+import * as api from '../data/api'
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
 import { createApp, defineComponent } from 'vue'
 import { mount } from '@vue/test-utils'
@@ -24,26 +25,33 @@ const server = setupServer(
 
 describe('users sync delta', () => {
   beforeEach(() => {
-    setActivePinia(createPinia())
+    const pinia = createPinia()
+    setActivePinia(pinia)
     server.listen()
-    const app = createApp({})
-    const client = new QueryClient()
-    app.use(VueQueryPlugin, { queryClient: client })
   })
 
   it('aplica changed e deleted no catálogo', async () => {
     const Comp = defineComponent({
       setup() {
-        useSyncDelta(1, { updated_since: '2024-12-31T00:00:00Z', params: {} })
-        return () => null
+        const q = useSyncDelta(1, { updated_since: '2024-12-31T00:00:00Z', params: {} })
+        return { q }
       }
     })
-    mount(Comp, { global: { plugins: [VueQueryPlugin, createPinia()] } })
+    const client = new QueryClient()
+    const pinia = createPinia()
+    setActivePinia(pinia)
+    const wrapper = mount(Comp, { global: { plugins: [[VueQueryPlugin, { queryClient: client }], pinia] } })
 
-    await new Promise(r => setTimeout(r, 10))
+    await Promise.resolve()
+    await new Promise(r => setTimeout(r, 200))
     const store = useUsersCatalog()
+    expect(wrapper.vm.q.data?.value?.changedIds).toEqual([1])
     expect(store.byId.get(1)?.name).toBe('A')
     expect(store.byId.has(2)).toBe(false)
   })
 })
-
+    vi.spyOn(api, 'syncDelta').mockResolvedValue({
+      changed: [ { id: 1, business_id: 1, name: 'A', email: 'a@a.com' } ],
+      deleted: [ { id: 2, deleted_at: '2024-01-01T00:00:00Z' } ],
+      serverTime: '2025-01-01T00:00:00Z'
+    } as any)

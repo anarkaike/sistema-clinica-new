@@ -5,12 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Traits\TenantOwned;
 
 
 class Service extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    use TenantOwned;
 
 
     protected $table = 'services';
@@ -66,6 +68,39 @@ class Service extends Model
     public function appointments()
     {
         return $this->hasMany(\App\Models\Appointment::class, 'service_id', 'service_id');
+    }
+
+    public function scopeForBusiness($query, int $businessId)
+    {
+        return $query->where('services.business_id', $businessId);
+    }
+
+    public function scopeSearch($query, ?string $term)
+    {
+        $t = trim((string) $term);
+        if ($t === '') return $query;
+        $pattern = "%{$t}%";
+        return $query->where(function ($q) use ($pattern) {
+            $q->whereRaw('services.name ILIKE ?', [$pattern])
+              ->orWhereRaw('services.description ILIKE ?', [$pattern]);
+        });
+    }
+
+    public function scopeChangedSince($query, $since)
+    {
+        if (!$since) return $query;
+        return $query->where('services.updated_at', '>=', $since);
+    }
+
+    public function scopeExcludeIds($query, array $ids)
+    {
+        if (empty($ids)) return $query;
+        return $query->whereNotIn('services.service_id', $ids);
+    }
+
+    public function scopeOnlyDeleted($query)
+    {
+        return $query->onlyTrashed();
     }
 
 }

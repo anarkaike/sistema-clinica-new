@@ -2,12 +2,18 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\AppointmentIntegration;
 use App\Http\Requests\AppointmentIntegrationRequest;
+ 
 
-class AppointmentIntegrationController extends Controller
+class AppointmentIntegrationController extends ResourceController
 {
     protected $model = AppointmentIntegration::class;
     protected $request = AppointmentIntegrationRequest::class;
+
+    public function __construct()
+    {
+        $this->authorizeResource(AppointmentIntegration::class, 'appointment_integration');
+    }
 }

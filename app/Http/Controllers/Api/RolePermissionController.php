@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\RolePermission;
 use App\Http\Requests\RolePermissionRequest;
+ 
 
-class RolePermissionController extends Controller
+class RolePermissionController extends ResourceController
 {
     protected $model = RolePermission::class;
     protected $request = RolePermissionRequest::class;

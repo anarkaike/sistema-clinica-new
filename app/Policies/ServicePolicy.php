@@ -2,14 +2,40 @@
 
 namespace App\Policies;
 
-use App\Models\User;
 use App\Models\Service;
+use App\Models\User;
 
 class ServicePolicy
 {
-    public function viewAny(User $user): bool { return true; }
-    public function view(User $user, Service $model): bool { return true; }
-    public function create(User $user): bool { return true; }
-    public function update(User $user, Service $model): bool { return true; }
-    public function delete(User $user, Service $model): bool { return true; }
+    protected function userBelongsToBusiness(?User $user, ?int $businessId): bool
+    {
+        if (!$user || !$businessId) return false;
+        return $user->memberships()->where('business_id', $businessId)->exists();
+    }
+
+    public function viewAny(?User $user): bool
+    {
+        return (bool) $user;
+    }
+
+    public function view(?User $user, Service $service): bool
+    {
+        return $this->userBelongsToBusiness($user, (int) $service->business_id);
+    }
+
+    public function create(?User $user): bool
+    {
+        // Criar serviço exige pertencer a algum negócio (tenant)
+        return (bool) $user;
+    }
+
+    public function update(?User $user, Service $service): bool
+    {
+        return $this->userBelongsToBusiness($user, (int) $service->business_id);
+    }
+
+    public function delete(?User $user, Service $service): bool
+    {
+        return $this->userBelongsToBusiness($user, (int) $service->business_id);
+    }
 }

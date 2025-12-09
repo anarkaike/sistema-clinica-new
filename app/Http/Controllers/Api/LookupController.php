@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\Lookup;
 use App\Http\Requests\LookupRequest;
+ 
 
-class LookupController extends Controller
+class LookupController extends ResourceController
 {
     protected $model = Lookup::class;
     protected $request = LookupRequest::class;
+    protected function businessFilterEnabled(): bool { return false; }
 }

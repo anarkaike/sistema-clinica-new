@@ -46,6 +46,10 @@ Route::get('/users', function () {
     return Inertia::render('Users/Index');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
+Route::get('/services', function () {
+    return Inertia::render('Services/Index');
+})->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+
 Route::get('/profile', function () {
     return Inertia::render('Profile/Index');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);

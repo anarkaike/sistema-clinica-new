@@ -12,29 +12,18 @@
         <div class="flex items-center gap-2">
           <div class="flex-1 h-11 rounded-xl bg-white border border-neutral-200 shadow-sm px-4 text-sm flex items-center gap-2">
             <Search class="w-4 h-4 text-neutral-500" />
-            <input v-model="search" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" placeholder="Buscar usuários por nome, email ou telefone..." />
+            <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" placeholder="Buscar usuários por nome, email ou telefone..." />
           </div>
-          <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" />
+          <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
         </div>
 
-        <ListUsers :businessId="businessId" :search="search" :page="page" :per_page="pageSize" :filters="filters" />
+        <ListUsers :businessId="businessId" :search="search" :searchLive="searchInput" :page="page" :per_page="pageSize" :filters="filters" />
 
-        <div class="flex items-center justify-between text-sm text-neutral-600">
-          <div class="flex items-center gap-2">
-            <span>Página {{ page }} de {{ pages }}</span>
-            <span>·</span>
-            <span>Itens por página:</span>
-            <a-select v-model:value="pageSize" size="small" style="width: 80px">
-              <a-select-option :value="5">5</a-select-option>
-              <a-select-option :value="10">10</a-select-option>
-              <a-select-option :value="25">25</a-select-option>
-            </a-select>
-          </div>
-          <div class="flex items-center gap-3">
-            <Pagination v-model:page="page" :pages="pages" :pageSize="pageSize" :persistInUrl="true" />
+        <PaginationBar v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
+          <template #extra>
             <span class="text-xs text-neutral-500">Última sync: {{ lastSyncLabel }}</span>
-          </div>
-        </div>
+          </template>
+        </PaginationBar>
       </Card>
 
     </div>
@@ -46,33 +35,41 @@ import AppShell from '@components/layout/AppShell.vue'
 import PageHeader from '@components/layout/PageHeader.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 import ListUsers from '../../modules/users/ui/ListUsers.vue'
-import Badge from '@components/ui/Badge.vue'
-import Pagination from '@components/ui/Pagination.vue'
+import PaginationBar from '@components/ui/PaginationBar.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
-import DeleteConfirmButton from '@components/ui/buttons/DeleteConfirmButton.vue'
-import EditButton from '@components/ui/buttons/EditButton.vue'
 import Card from '@components/ui/Card.vue'
 
-import { ref, computed, watchEffect } from 'vue'
+import { ref, computed, watchEffect, watch } from 'vue'
+import { useDebounceFn } from '../../common/utils/debounce'
 import dayjs from 'dayjs'
-import { Search, Filter } from 'lucide-vue-next'
+import { Search } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/auth'
 import { pinia } from '../../stores'
-import { selectList } from '../../modules/users/catalog/selectors'
+import { useUsersCatalog } from '../../modules/users/catalog/users.store'
+import { storeToRefs } from 'pinia'
+import { useFilteredPagedList } from '../../common/lists/useFilteredPagedList'
+import { computePages } from '../../common/lists/pagination'
+import { formatLastSync } from '../../common/lists/lastSync'
+import { userMatches, scopeByBusiness } from '../../modules/users/utils/filter'
+import { usersKeys } from '../../modules/users/data/keys'
 import { resyncStale } from '../../modules/users/data/queries'
 
 const search = ref('')
+const searchInput = ref('')
+const updateSearch = useDebounceFn((val) => { search.value = val; page.value = 1 }, 1000)
+watch(searchInput, (val) => { updateSearch(val) })
 const page = ref(1)
 const pageSize = ref(5)
 const onCreateUser = () => {}
 const filters = ref({})
+watch([page, filters], () => { updateSearch.cancel() })
 const userFilterCategories = [
   { key:'status', label:'Status', icon:'BadgeCheck', type:'options', selection:'single', options:[
     { value:'ativo', label:'Ativo' },
     { value:'inativo', label:'Inativo' }
   ] },
-  { key:'perfil', label:'Perfil', icon:'Users', type:'options', selection:'multiple', searchable:true, searchPlaceholder:'Buscar perfis...', options:[
+  { key:'perfil', field:'role', label:'Perfil', icon:'Users', type:'options', selection:'multiple', searchable:true, searchPlaceholder:'Buscar perfis...', options:[
     { value:'admin', label:'Administrador' },
     { value:'operador', label:'Operador' },
     { value:'recepcao', label:'Recepção' }
@@ -80,28 +77,61 @@ const userFilterCategories = [
   { key:'criado_em', label:'Criado em', icon:'Calendar', type:'period', title:'Período de criação' },
   { key:'hora_acesso', label:'Hora de acesso', icon:'Clock', type:'time_range', title:'Intervalo de hora de acesso' }
 ]
-const expanded = ref({})
+
 const syncing = ref(false)
 
 const auth = useAuthStore(pinia)
 const businessId = computed(() => auth?.user?.business_id || 0)
-const meta = computed(() => selectList(businessId.value, { search: search.value, page: page.value, per_page: pageSize.value }).meta)
+const store = useUsersCatalog(pinia)
+const { records } = storeToRefs(store)
+const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: searchInput, pageRef: page, perPageRef: pageSize, matchFn: userMatches, scopeFn: (arr, bid) => scopeByBusiness(arr, bid) })
 const pages = computed(() => {
-  const total = meta.value?.total || 0
-  const per = meta.value?.per_page || pageSize.value
-  return Math.max(1, Math.ceil(total / per))
+  const sumKey = usersKeys.summary(businessId.value, { search: search.value, filters: filters.value })
+  const summary = store.getSummary(sumKey)
+  const totalServer = summary?.meta?.total
+  const totalLocal = meta.value.total || 0
+  const total = totalServer ?? totalLocal
+  return computePages(total, pageSize.value)
+})
+const lastSyncLabel = computed(() => {
+  const key = usersKeys.list(businessId.value, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
+  const idx = store.getIndex(key)
+  if (idx?.meta?.lastSyncAt) return formatLastSync(idx?.meta)
+  const sumKey = usersKeys.summary(businessId.value, { search: search.value, filters: filters.value })
+  const summary = store.getSummary(sumKey)
+  const meta = summary?.meta?.serverTime ? { lastSyncAt: summary.meta.serverTime } : undefined
+  return formatLastSync(meta)
 })
 
-const lastSyncLabel = computed(() => {
-  const t = meta.value?.lastSyncAt
-  if (!t) return '—'
-  try { return dayjs(t).format('DD/MM/YYYY HH:mm') } catch { return '—' }
-})
 
 watchEffect(() => {
   const b = businessId.value
   if (!b) return
   resyncStale(b, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
+})
+
+const filterCounts = computed(() => {
+  const sumKey = usersKeys.summary(businessId.value, { search: search.value, filters: filters.value })
+  const summary = store.getSummary(sumKey)
+  const fromSummary = summary?.counts
+  if (fromSummary && typeof fromSummary === 'object') return fromSummary
+  const all = Array.from(records.value.values())
+  const scoped = scopeByBusiness(all, businessId.value)
+  const filtered = searchInput.value ? scoped.filter(u => userMatches(u, searchInput.value)) : scoped
+  const result: Record<string, Record<string, number>> = {}
+  userFilterCategories.forEach(cat => {
+    if (cat.type !== 'options') return
+    const field = (cat as any).field || cat.key
+    result[cat.key] = {}
+    const opts = Array.isArray(cat.options) ? cat.options : []
+    opts.forEach(o => { result[cat.key][o.value] = 0 })
+    filtered.forEach((u: any) => {
+      const val = String(u?.[field] || '').toLowerCase()
+      const match = opts.find(o => String(o.value).toLowerCase() === val)
+      if (match) result[cat.key][match.value] = (result[cat.key][match.value] || 0) + 1
+    })
+  })
+  return result
 })
 
 async function onSyncNow(){

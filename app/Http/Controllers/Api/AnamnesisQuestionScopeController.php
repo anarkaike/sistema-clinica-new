@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\AnamnesisQuestionScope;
 use App\Http\Requests\AnamnesisQuestionScopeRequest;
+ 
 
-class AnamnesisQuestionScopeController extends Controller
+class AnamnesisQuestionScopeController extends ResourceController
 {
     protected $model = AnamnesisQuestionScope::class;
     protected $request = AnamnesisQuestionScopeRequest::class;

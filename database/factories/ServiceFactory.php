@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{Service};
+use App\Models\Service;
 
 class ServiceFactory extends Factory
 {
@@ -12,24 +12,21 @@ class ServiceFactory extends Factory
     public function definition(): array
     {
         return [
-            'business_id' => fake()->randomNumber(),
-            'business_unit_id' => fake()->randomNumber(),
-            'service_categorie_id' => fake()->randomNumber(),
-            'name' => fake()->name(),
-            'description' => fake()->word(),
-            'duration_minutes' => fake()->randomNumber(),
-            'price' => fake()->randomFloat(2, 0, 1000),
-            'price_promotional' => fake()->randomFloat(2, 0, 1000),
-            'min_sessions' => fake()->randomNumber(),
-            'max_sessions' => fake()->randomNumber(),
-            'session_frequency_notes' => fake()->word(),
-            'pre_service_recommendations' => fake()->word(),
-            'post_service_recommendations' => fake()->word(),
-            'is_active' => fake()->boolean(),
-            'is_package_only' => fake()->boolean(),
-            'created_by' => fake()->randomNumber(),
-            'updated_by' => fake()->randomNumber(),
-            'deleted_by' => fake()->randomNumber(),
+            'business_id' => 1,
+            'business_unit_id' => null,
+            'service_categorie_id' => null,
+            'name' => $this->faker->words(2, true),
+            'description' => $this->faker->sentence(),
+            'duration_minutes' => $this->faker->numberBetween(30, 120),
+            'price' => $this->faker->randomFloat(2, 50, 500),
+            'price_promotional' => $this->faker->randomFloat(2, 30, 400),
+            'min_sessions' => $this->faker->numberBetween(1, 1),
+            'max_sessions' => $this->faker->numberBetween(1, 10),
+            'session_frequency_notes' => $this->faker->sentence(6),
+            'pre_service_recommendations' => $this->faker->sentence(8),
+            'post_service_recommendations' => $this->faker->sentence(8),
+            'is_active' => true,
+            'is_package_only' => false,
         ];
     }
 }
