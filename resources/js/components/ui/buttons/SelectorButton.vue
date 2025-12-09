@@ -10,7 +10,7 @@
             v-for="t in filteredTypes"
             :key="t.value"
             @click="onItemClick(t)"
-            :class="['px-3 py-1.5 rounded-lg cursor-pointer flex items-center justify-between', isActive(t) ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100']"
+            :class="['px-3 py-1.5 rounded-lg cursor-pointer flex items-center justify-between', isActive(t) ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100 dark:hover:bg-blue-900 dark:hover:text-white']"
           >
             <span class="text-sm">{{ t.label }}</span>
             <Icon v-if="multiple" name="Check" class="w-4 h-4" :class="isActive(t) ? 'text-white' : 'text-transparent'" />

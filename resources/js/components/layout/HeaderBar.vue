@@ -1,10 +1,31 @@
 <template>
-  <header class="h-14 min-h-14 md:h-14 md:min-h-14 bg-white border-b border-neutral-200 flex items-center px-4 gap-3 sticky top-0 z-10">
-    <div class="text-sm text-neutral-600">Demo Clinic</div>
+  <header class="h-14 min-h-14 md:h-14 md:min-h-14 bg-white border-b border-neutral-200 dark:bg-slate-900 dark:border-slate-800 flex items-center px-4 gap-3 sticky top-0 z-10">
+    <div class="text-sm text-neutral-600 dark:text-white">Demo Clinic</div>
     <div class="flex-1 flex justify-center">
       <SearchBar class="w-full max-w-xl" />
     </div>
     <NotificationBell class="mr-1" />
+    <a-tooltip :title="tooltipTitle">
+      <a-popover v-model:open="openTheme" placement="bottomRight" trigger="click" :get-popup-container="getContainer">
+        <template #content>
+          <div class="min-w-[180px]">
+            <button class="w-full flex items-center gap-2 px-2 py-1.5 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800" @click="setLight">
+              <Icon name="Sun" class="w-4 h-4" />
+              <span class="text-sm">Claro</span>
+              <Icon v-if="!isDark" name="Check" class="w-4 h-4 ml-auto" />
+            </button>
+            <button class="w-full flex items-center gap-2 px-2 py-1.5 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800" @click="setDark">
+              <Icon name="Moon" class="w-4 h-4" />
+              <span class="text-sm">Escuro</span>
+              <Icon v-if="isDark" name="Check" class="w-4 h-4 ml-auto" />
+            </button>
+          </div>
+        </template>
+        <button class="inline-flex items-center text-neutral-500 hover:text-neutral-800 dark:text-neutral-300 dark:hover:text-neutral-100" aria-label="Tema">
+          <Icon :name="isDark ? 'Sun' : 'Moon'" class="w-5 h-5" />
+        </button>
+      </a-popover>
+    </a-tooltip>
     <AvatarMenu :user="user" @logout="$emit('logout')" @go-profile="$emit('go-profile')" @go-settings="$emit('go-settings')" />
   </header>
 </template>
@@ -13,5 +34,34 @@
 import SearchBar from '../ui/SearchBar.vue'
 import NotificationBell from '../ui/NotificationBell.vue'
 import AvatarMenu from '../ui/AvatarMenu.vue'
+import Icon from '../ui/Icon.vue'
+import { computed, ref, onMounted } from 'vue'
+import { useThemeStore } from '../../stores/theme'
+import { getActivePinia } from 'pinia'
 defineProps({ user: Object, collapsed: Boolean })
+let theme = null
+const localIsDark = ref(false)
+const openTheme = ref(false)
+onMounted(() => { localIsDark.value = typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false })
+if (getActivePinia()) { theme = useThemeStore() }
+const isDark = computed(() => theme ? theme.isDark : localIsDark.value)
+const tooltipTitle = computed(() => (isDark.value ? 'Escuro' : 'Claro'))
+function setLight(){
+  if (theme) theme.setAppearance('light')
+  else applyDomTheme(false)
+  openTheme.value = false
+}
+function setDark(){
+  if (theme) theme.setAppearance('dark')
+  else applyDomTheme(true)
+  openTheme.value = false
+}
+function applyDomTheme(d){
+  localIsDark.value = d
+  if (typeof document !== 'undefined') {
+    document.documentElement.classList.toggle('dark', d)
+    document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light')
+  }
+}
+function getContainer(node){ return node?.parentNode }
 </script>

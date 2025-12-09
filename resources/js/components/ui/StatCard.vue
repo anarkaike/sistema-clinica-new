@@ -4,8 +4,8 @@
       {{ title }}
     </template>
     <div v-if="loading" class="animate-pulse space-y-2">
-      <div class="h-6 w-24 bg-neutral-200 rounded"></div>
-      <div class="h-3 w-32 bg-neutral-200 rounded"></div>
+      <div class="h-6 w-24 bg-neutral-200 dark:bg-neutral-800 rounded"></div>
+      <div class="h-3 w-32 bg-neutral-200 dark:bg-neutral-800 rounded"></div>
     </div> 
     <template v-else>
       <div class="text-2xl font-semibold -mt-1">{{ formattedValue }}</div>
@@ -101,14 +101,14 @@ const deltaTooltip = computed(() => {
 
 const badgeTint = computed(() => {
   const map = {
-    neutral: { bg: 'bg-neutral-100', fg: 'text-neutral-700' },
-    green: { bg: 'bg-green-100', fg: 'text-green-700' },
-    amber: { bg: 'bg-amber-100', fg: 'text-amber-700' },
-    rose: { bg: 'bg-rose-100', fg: 'text-rose-700' },
-    violet: { bg: 'bg-violet-100', fg: 'text-violet-700' },
-    sky: { bg: 'bg-sky-100', fg: 'text-sky-700' },
-    blue: { bg: 'bg-blue-100', fg: 'text-blue-700' },
-    cyan: { bg: 'bg-cyan-100', fg: 'text-cyan-700' }
+    neutral: { bg: 'bg-neutral-100 dark:bg-neutral-800', fg: 'text-neutral-700 dark:text-neutral-200' },
+    green: { bg: 'bg-green-100 dark:bg-green-900/40', fg: 'text-green-700 dark:text-green-300' },
+    amber: { bg: 'bg-amber-100 dark:bg-amber-900/40', fg: 'text-amber-700 dark:text-amber-300' },
+    rose: { bg: 'bg-rose-100 dark:bg-rose-900/40', fg: 'text-rose-700 dark:text-rose-300' },
+    violet: { bg: 'bg-violet-100 dark:bg-violet-900/40', fg: 'text-violet-700 dark:text-violet-300' },
+    sky: { bg: 'bg-sky-100 dark:bg-sky-900/40', fg: 'text-sky-700 dark:text-sky-300' },
+    blue: { bg: 'bg-blue-100 dark:bg-blue-900/40', fg: 'text-blue-700 dark:text-blue-300' },
+    cyan: { bg: 'bg-cyan-100 dark:bg-cyan-900/40', fg: 'text-cyan-700 dark:text-cyan-300' }
   }
   return map[props.footerBadgeColor] || map.neutral
 })

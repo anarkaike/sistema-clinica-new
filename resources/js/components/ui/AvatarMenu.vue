@@ -1,6 +1,6 @@
 <template>
   <Menu as="div" class="relative">
-    <MenuButton class="h-9 w-9 rounded-full bg-neutral-200 text-neutral-700 flex items-center justify-center">
+    <MenuButton class="h-9 w-9 rounded-full bg-neutral-200 text-neutral-700 dark:bg-slate-800 dark:text-slate-950 flex items-center justify-center">
       <span class="text-sm font-medium">{{ initials }}</span>
     </MenuButton>
     <MenuItems class="absolute right-0 mt-2 w-64 rounded-md bg-white shadow border border-neutral-200 overflow-hidden">

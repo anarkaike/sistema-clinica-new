@@ -1,59 +1,93 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+**Visão Geral**
+- Sistema de gestão de clínica com backend Laravel 12 (PHP 8.2), frontend Vue 3 via Inertia e Vite, banco PostgreSQL e testes abrangentes de back e front.
+- Multi-tenant por `business`: toda referência a `tenant` é `business` e chaves usam `business_id`.
+- API REST padronizada com Resources, Policies e Repositories, além de páginas SPA via Inertia.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Tecnologias**
+- Backend: `php` 8.2, `laravel/framework` 12.x, `inertiajs/inertia-laravel` 2.x, `laravel/sanctum` 4.x, `tailflow/laravel-orion`.
+- Ferramentas: `laravel/boost`, `laravel/mcp`, `laravel/pint`, `laravel/pail`, `phpunit` 11.x.
+- Frontend: `vue` 3, `@inertiajs/vue3`, `vite` 7, `tailwindcss` 4, `ant-design-vue`, `pinia`, `@tanstack/vue-query`, `fullcalendar`, `apexcharts`.
+- Testes front: `vitest`, `@vue/test-utils`, `jsdom`, `msw`.
 
-## About Laravel
+**Arquitetura e Camadas**
+- Controllers: recebem HTTP, validam com `Requests`, autorizam com `Policies`, chamam `Repositories`/serviços e retornam `Resources`.
+- Requests: validação/autorização por formulário; centralizam regras e mensagens.
+- Resources: serialização estável de modelos e coleções para JSON.
+- Policies: controle de autorização por entidade/ação.
+- Repositories: acesso a dados isolado; interfaces em `app/Repositories/Contracts` e binds em `app/Providers/RepositoryServiceProvider.php`.
+- Providers: registram binds, observers, eventos e integrações.
+- Middleware: autenticação (`EnsureAuthenticated`), Inertia (`HandleInertiaRequests`) e demais preocupações transversais.
+- Models: entidades com relacionamentos, casts e scopes; observers e eventos para reações a mudanças.
+- Events/Listeners/Jobs: fluxo assíncrono para integrações e processamento.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Multi-Tenancy (Business)**
+- Tabela de tenant é `business`; colunas relacionais usam `business_id`.
+- Escopos e validações preservam o isolamento por negócio nas consultas e operações.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Entidades Principais**
+- Core: `Business`, `MarketVertical`, `Module`, `Lookup`, `SystemNotification`.
+- Unidades: `BusinessUnit`, `BusinessUnitHour`.
+- Usuários e Acesso: `User`, `Role`, `Permission`, `Membership`, `NotificationSetting`, `PersonalAccessToken`.
+- Procedimentos/Serviços: `ServiceCategory`, `Service`, `ProfessionalService`, `ServicePackage`, `ServicePackageItem`.
+- Agendamentos: `Appointment`, `ScheduleOverride`, `Session`, `UserWorkSchedule`.
+- Financeiro: `Sale`, `SaleItem`, `Transaction`.
+- Pacientes: `UserPatient`, `PatientFeedback`, `AnamnesisQuestion`, `AnamnesisQuestionScope`, `AnamnesisAnswer`.
+- Integrações: `AppointmentIntegration`, `CalendarIntegration`, `ApiKey`.
+- Utilidades/Sistema: `Cache`, `CacheLock`, `Job`, `JobBatch`, `FailedJob`, `PasswordResetToken`, `Migration`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**API e Autenticação**
+- Autenticação: `laravel/sanctum` com `PersonalAccessToken` e sessão; endpoints protegidos por `Policies`.
+- API REST: controllers em `app/Http/Controllers/Api/*` com `Resources` e `Repositories`; uso de `laravel-orion` para padrões CRUD.
+- Web SPA: Inertia + Vue 3, páginas em `resources/js/Pages` e componentes reutilizáveis em `resources/js/components`.
 
-## Learning Laravel
+**Frontend**
+- UI: `ant-design-vue` + `tailwindcss`, ícones `lucide-vue-next`, gráficos `apexcharts`.
+- Estado: `pinia` e `@tanstack/vue-query` com persistência (`idb-keyval`).
+- Calendário: `@fullcalendar/vue3` e interações de agenda.
+- Módulos: estrutura modular (ex.: `resources/js/modules/users`) com `domain`, `data`, `ui`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+**Testes**
+- Back-end: PHPUnit em `tests/Unit` e `tests/Feature` (ex.: relações, soft deletes, binds de repositório, cadastro de clínica).
+- Front-end: Vitest + Test Utils em `resources/js/**/__tests__` e `resources/css/__tests__` (UI, layout, calendário, gráficos, stores, utils).
+- Comandos: `composer test` para back; `npm test` para front.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Setup e Execução**
+- Requisitos: `PHP 8.2+`, `Node 18+`, `PostgreSQL 14+`.
+- Instalação: `composer setup` para composer, `.env`, `key:generate`, `migrate`, `npm install` e `npm run build`.
+- Desenvolvimento: `composer dev` inicia `php artisan serve`, fila, logs (`pail`) e `vite` simultaneamente.
+- Scripts frontend: `npm run dev`, `npm run build`, `npm test`.
 
-## Laravel Sponsors
+**Banco de Dados**
+- Engine: `pgsql` por padrão (`.env.example` com `DB_CONNECTION=pgsql`).
+- Migrations: diretório `database/migrations` cobre módulos de negócio, unidades, usuários, procedimentos, financeiro, agenda, pacientes, integrações e utilitários.
+- Factories/Seeders: `database/factories` para todas as entidades; `seeders/InitialAccessSeeder.php` para acesso inicial.
+- Convenção: relações multi-tenant via `business_id`.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**Convenções e Padrões**
+- Repositories: binds em `app/Providers/RepositoryServiceProvider.php` para todas as interfaces/implementações.
+- Requests/Resources/Policies: controllers finos com validação, autorização e serialização separadas.
+- Observers/Events/Jobs: efeitos colaterais e integrações assíncronas desacopladas.
+- Estilo: componentes Vue reutilizáveis; páginas Inertia por domínio; stores e queries com isolamento.
 
-### Premium Partners
+**Estrutura de Pastas (alto nível)**
+- `app/Http/Controllers/Api`: endpoints REST por domínio.
+- `app/Repositories` e `app/Repositories/Contracts`: acesso a dados com interfaces/implementações.
+- `app/Policies`, `app/Http/Requests`, `app/Http/Resources`: autorização, validação e serialização.
+- `app/Providers`: providers de autenticação, eventos e repositórios.
+- `resources/js`: páginas Inertia, componentes, módulos, stores e utilitários.
+- `database/migrations|factories|seeders`: schema, geração e carga de dados.
+- `tests/Unit|Feature`: testes de back-end; testes de front em `resources/js/**/__tests__`.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+**Ferramentas MCP e Boost**
+- `laravel/boost`: inspeção e diagnóstico de aplicação e código.
+- `laravel/mcp`: ferramentas MCP locais para obter versão, pacotes e (quando ativo) estrutura de banco.
+- Uso: relatórios de versão e pacotes via MCP; schema de banco por migrations e ferramentas MCP.
 
-## Contributing
+**Comandos Úteis**
+- `composer setup`: instala dependências, configura `.env`, gera chave, migra, instala e build front.
+- `composer dev`: ambiente completo com servidor, filas, logs e Vite.
+- `composer test`: executa testes de back-end.
+- `npm test`: executa testes de front-end.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Licença**
+- Projeto sob licença MIT.
