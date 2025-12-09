@@ -2735,6 +2735,10 @@
             }
         },
         "/api/v1/appointments": {
+            "parameters": [
+                { "$ref": "#/components/parameters/XRequestId" },
+                { "$ref": "#/components/parameters/XBusinessId" }
+            ],
             "get": {
                 "summary": "Listar appointments",
                 "description": "Retorna lista paginada de registros de appointments. Use pagina\u00e7\u00e3o, busca e ordena\u00e7\u00e3o.",
@@ -27995,6 +27999,10 @@
             }
         },
         "/api/v1/sales": {
+            "parameters": [
+                { "$ref": "#/components/parameters/XRequestId" },
+                { "$ref": "#/components/parameters/XBusinessId" }
+            ],
             "get": {
                 "summary": "Listar sales",
                 "description": "Retorna lista paginada de registros de sales. Use pagina\u00e7\u00e3o, busca e ordena\u00e7\u00e3o.",
@@ -33955,6 +33963,10 @@
             }
         },
         "/api/v1/services": {
+            "parameters": [
+                { "$ref": "#/components/parameters/XRequestId" },
+                { "$ref": "#/components/parameters/XBusinessId" }
+            ],
             "get": {
                 "summary": "Listar services",
                 "description": "Retorna lista paginada de registros de services. Use pagina\u00e7\u00e3o, busca e ordena\u00e7\u00e3o.",
@@ -37795,6 +37807,10 @@
             }
         },
         "/api/v1/transactions": {
+            "parameters": [
+                { "$ref": "#/components/parameters/XRequestId" },
+                { "$ref": "#/components/parameters/XBusinessId" }
+            ],
             "get": {
                 "summary": "Listar transactions",
                 "description": "Retorna lista paginada de registros de transactions. Use pagina\u00e7\u00e3o, busca e ordena\u00e7\u00e3o.",
@@ -44993,6 +45009,51 @@
         }
     },
     "components": {
+        "parameters": {
+            "XRequestId": {
+                "name": "X-Request-Id",
+                "in": "header",
+                "description": "UUID opcional para correlacao de logs",
+                "required": false,
+                "schema": { "type": "string" }
+            },
+            "XBusinessId": {
+                "name": "X-Business-Id",
+                "in": "header",
+                "description": "Identificador do tenant para filtro multi-tenant",
+                "required": false,
+                "schema": { "type": "integer" }
+            }
+        },
+        "responses": {
+            "ErrorJson": {
+                "description": "Erro padrao JSON com request_id e tenant_id",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "type": { "type": "string" },
+                                "title": { "type": "string" },
+                                "status": { "type": "integer" },
+                                "detail": { "type": "string" },
+                                "request_id": { "type": "string" },
+                                "tenant_id": { "type": "integer" }
+                            },
+                            "required": ["type","title","status","detail","request_id"]
+                        },
+                        "example": {
+                            "type": "about:blank",
+                            "title": "Unauthenticated",
+                            "status": 401,
+                            "detail": "Nao autenticado",
+                            "request_id": "3b5f0c50-5f6e-4f8b-9d3d-f2f2e23bfe7d",
+                            "tenant_id": 1
+                        }
+                    }
+                }
+            }
+        },
         "schemas": {
             "AnamnesisAnswer": {
                 "type": "object",

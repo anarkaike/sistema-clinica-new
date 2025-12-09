@@ -1,3 +1,34 @@
+
+<div align="center">
+
+<h1>Sistema de Clínica</h1>
+<h2>Sistema para gerenciar agendamentos</h2>
+<p><strong>Laravel 12 + Vue 3 (Inertia) + PostgreSQL</strong><br/>Arquitetura limpa, multi-tenant por <code>business</code>, APIs padronizadas e testes completos.</p>
+
+<p>
+  <img alt="Laravel" src="https://img.shields.io/badge/Laravel-12.x-FF2D20?logo=laravel&logoColor=white"/>
+  <img alt="PHP" src="https://img.shields.io/badge/PHP-8.2-777BB3?logo=php&logoColor=white"/>
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-14%2B-4169E1?logo=postgresql&logoColor=white"/>
+  <img alt="Vue" src="https://img.shields.io/badge/Vue-3-42b883?logo=vuedotjs&logoColor=white"/>
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white"/>
+  <img alt="Tailwind" src="https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white"/>
+  <img alt="Inertia" src="https://img.shields.io/badge/Inertia-2-5A67D8"/>
+  <img alt="Sanctum" src="https://img.shields.io/badge/Sanctum-4-0EA5E9"/>
+  <img alt="PHPUnit" src="https://img.shields.io/badge/PHPUnit-11-6C757D?logo=php"/>
+  <img alt="Vitest" src="https://img.shields.io/badge/Vitest-4-6E9F18?logo=vitest&logoColor=white"/>
+</p>
+
+<p>
+  <a href="#setup-e-execucao">⚡ Início Rápido</a> •
+  <a href="#arquitetura-e-camadas">🏗️ Arquitetura</a> •
+  <a href="#entidades-principais">📚 Entidades</a> •
+  <a href="#api-e-autenticacao">🔐 API</a> •
+  <a href="#frontend">🎨 Frontend</a> •
+  <a href="#testes">🧪 Testes</a>
+</p>
+
+</div>
+
 **Visão Geral**
 - Sistema de gestão de clínica com backend Laravel 12 (PHP 8.2), frontend Vue 3 via Inertia e Vite, banco PostgreSQL e testes abrangentes de back e front.
 - Multi-tenant por `business`: toda referência a `tenant` é `business` e chaves usam `business_id`.
@@ -91,3 +122,38 @@
 
 **Licença**
 - Projeto sob licença MIT.
+
+---
+## Catálogo Local e Paginação (Users)
+
+Arquitetura de cache e listagem foi padronizada para performance e consistência:
+
+- Catálogo Pinia por entidade (`users.store`):
+  - `records`: Map id → registro
+  - `order`: array de ids na ordem
+  - `indexes`: metadados por chave de consulta (ids, meta, lastSyncAt)
+  - `summaries`: metadados agregados por consulta (meta.total, serverTime)
+- Persistência:
+  - IndexedDB `sistema-clinica/catalog` com chave `users`
+  - Payload: `{ records, order, indexes, summaries }`
+  - Migração automática do legado (`byId/allIds`)
+- Busca:
+  - Client-side instantânea com `searchLive`
+  - Server-side com debounce usando `search` e atualização do catálogo ao retornar
+- Paginação:
+  - UI calcula páginas com `summary.meta.total` do servidor e `pageSize` da UI
+  - Independente de quantas páginas foram carregadas
+- Utilitários comuns:
+  - `common/http/queryParams.ts`: normaliza `search`, `page`, `filters` e mapeia `per_page → limit`
+  - `common/lists/useFilteredPagedList.ts`: filtra, escopa e pagina sobre o catálogo
+  - `common/lists/pagination.ts`: `computePages(total, pageSize)`
+  - `common/lists/lastSync.ts`: `formatLastSync(meta)`
+
+### Fluxo
+1. Hidratar o catálogo no bootstrap antes do `app.mount`
+2. Renderizar sempre do catálogo para resposta instantânea
+3. Disparar request com debounce; ao retornar, atualizar `records`, `indexes` e `summaries`
+4. Calcular páginas com `total` do servidor e `pageSize` da UI
+
+### Replicação
+Para novas entidades, criar `modules/<entidade>/utils/filter.ts`, store `<entidade>.store.ts` com mesmo contrato e usar os utilitários comuns.

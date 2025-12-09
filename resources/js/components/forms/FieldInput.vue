@@ -1,0 +1,63 @@
+<template>
+  <component :is="compName" v-model:value="model" v-bind="compProps">
+    <template v-if="type==='textarea' && rows">
+      <slot />
+    </template>
+  </component>
+</template>
+
+<script setup>
+import { computed } from 'vue'
+import { useAttrs } from 'vue'
+const attrs = useAttrs()
+const props = defineProps({
+  type: { type: String, default: 'text' },
+  value: { type: [String, Number, Object], default: null },
+  placeholder: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  rows: { type: Number, default: 3 },
+  min: { type: Number, default: undefined },
+  max: { type: Number, default: undefined },
+  step: { type: Number, default: 1 },
+  showTime: { type: Boolean, default: false },
+  options: { type: Array, default: () => [] },
+  minWidth: { type: [String, Number], default: '240px' },
+})
+const emit = defineEmits(['update:value','change'])
+const model = computed({
+  get(){ return props.value },
+  set(v){ emit('update:value', v); emit('change', v) }
+})
+const compName = computed(() => ({
+  text: 'a-input',
+  password: 'a-input-password',
+  textarea: 'a-textarea',
+  number: 'a-input-number',
+  date: 'a-date-picker',
+  time: 'a-time-picker',
+  datetime: 'a-date-picker',
+  daterange: 'a-range-picker',
+  'date-week': 'a-date-picker',
+  'date-month': 'a-date-picker',
+  'date-quarter': 'a-date-picker',
+  'date-year': 'a-date-picker',
+  autocomplete: 'a-auto-complete',
+}[props.type] || 'a-input'))
+const compProps = computed(() => {
+  const mw = typeof props.minWidth === 'number' ? props.minWidth + 'px' : props.minWidth
+  const style = attrs.style ? attrs.style : { minWidth: mw }
+  const base = { placeholder: props.placeholder, disabled: props.disabled, style }
+  if (props.type === 'textarea') return { ...base, rows: props.rows, ...attrs }
+  if (props.type === 'number') return { ...base, min: props.min, max: props.max, step: props.step, ...attrs }
+  if (props.type === 'date') return { ...base, ...attrs }
+  if (props.type === 'datetime') return { ...base, showTime: true, ...attrs }
+  if (props.type === 'time') return { ...base, ...attrs }
+  if (props.type === 'daterange') return { ...base, ...attrs }
+  if (props.type === 'date-week') return { ...base, picker: 'week', ...attrs }
+  if (props.type === 'date-month') return { ...base, picker: 'month', ...attrs }
+  if (props.type === 'date-quarter') return { ...base, picker: 'quarter', ...attrs }
+  if (props.type === 'date-year') return { ...base, picker: 'year', ...attrs }
+  if (props.type === 'autocomplete') return { ...base, options: props.options, ...attrs }
+  return { ...base, ...attrs }
+})
+</script>

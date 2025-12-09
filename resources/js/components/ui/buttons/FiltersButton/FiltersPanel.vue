@@ -8,9 +8,13 @@
       <div class="p-3">
         <div class="space-y-1">
           <button v-for="cat in computedCategories" :key="cat.key" @click="active=cat.key"
-                  :class="['w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm', active===cat.key ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100']">
-            <Icon :name="cat.icon || 'Filter'" class="w-4 h-4" />
-            <span>{{ cat.label }}</span>
+                  :class="['w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm', active===cat.key ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100']">
+            <div class="flex items-center gap-2">
+              <Icon :name="cat.icon || 'Filter'" class="w-4 h-4" />
+              <span>{{ cat.label }}</span>
+            </div>
+            <span v-if="categoryActiveCount(cat)>0" class="min-w-[22px] h-6 px-2 rounded-full text-xs font-semibold flex items-center justify-center"
+                  :class="active===cat.key ? 'bg-white text-blue-700' : 'bg-neutral-200 text-neutral-700'">{{ categoryActiveCount(cat) }}</span>
           </button>
         </div>
       </div>
@@ -37,6 +41,7 @@
         <div v-else>
           <div class="flex items-center justify-between">
             <div class="text-sm font-semibold">{{ currentCategory?.title || currentCategory?.label }}</div>
+            <button v-if="hasActiveCurrent" class="text-xs text-blue-600 hover:text-blue-700" @click="clearCurrent">Limpar</button>
           </div>
           <div v-if="currentCategory?.searchable" class="mt-3">
             <div class="relative">
@@ -82,8 +87,28 @@
             <template v-else-if="currentCategory?.type==='period'">
               <div class="space-y-3">
                 <a-range-picker class="w-full" v-model:value="periodValue" format="DD/MM/YYYY" valueFormat="YYYY-MM-DD" :allowClear="false" @change="onPeriodChange" />
+                <div class="grid grid-cols-2 gap-1">
+                  <button v-for="p in visiblePresets" :key="p.key" @click="applyPeriodPreset(p)" :class="['w-full flex items-center justify-between px-3 py-1.5 rounded-lg cursor-pointer', presetClasses(p)]">
+                    <span class="text-xs">{{ p.label }}</span>
+                    <span class="text-[10px] opacity-70">{{ p.hint }}</span>
+                  </button>
+                </div>
                 <div class="flex justify-end">
                   <a-button size="middle" class="py-2 rounded-xl" @click="clearPeriod">Limpar</a-button>
+                </div>
+              </div>
+            </template>
+            <template v-else-if="currentCategory?.type==='hours'">
+              <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                  <a-time-picker :value="addHourBind" format="HH:mm" :allowClear="false" @change="onAddHourChange" />
+                  <a-button type="primary" size="middle" class="py-2 rounded-xl" @click="addHour">Adicionar</a-button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button v-for="h in hoursList" :key="h" @click="removeHour(h)" class="h-7 px-2 rounded-lg bg-neutral-100 border border-neutral-200 text-sm flex items-center gap-2">
+                    <span>{{ h }}</span>
+                    <Icon name="X" class="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
             </template>
@@ -178,6 +203,16 @@ function clearAll(){
   emit('clear')
 }
 
+const hasActiveCurrent = computed(() => {
+  const c = currentCategory.value
+  if (!c || c.key==='resumo') return false
+  const v = state.value[c.key]
+  if (Array.isArray(v)) return v.length>0
+  if (typeof v==='object' && v) return !!(v.start || v.end)
+  return !!v
+})
+function clearCurrent(){ removeFilter(currentCategory.value?.key || '') }
+
 const dateValue = ref('')
 watch(() => state.value[currentCategory.value?.key || ''], v => { if (currentCategory.value?.type==='date') dateValue.value = v || '' })
 function onDateChange(date){
@@ -212,6 +247,33 @@ function onPeriodChange(dates){
   emit('update:modelValue', state.value)
 }
 function clearPeriod(){ state.value = { ...state.value, [currentCategory.value?.key]: [] }; emit('update:modelValue', state.value) }
+
+const visiblePresets = computed(() => {
+  const isSunday = dayjs().day() === 0
+  const presets = [
+    { key:'hoje', label:'Hoje', hint:'1 dia', range:[dayjs().startOf('day'), dayjs().endOf('day')] },
+    { key:'ontem', label:'Ontem', hint:'1 dia', range:[dayjs().subtract(1,'day').startOf('day'), dayjs().subtract(1,'day').endOf('day')] },
+    { key:'ult_7', label:'Últimos 7 dias', hint:'7 dias', range:[dayjs().subtract(6,'day').startOf('day'), dayjs().endOf('day')] },
+    { key:'semana', label:'Esta semana', hint:'seg-dom', range:[dayjs().startOf('week'), dayjs().endOf('week')] },
+    { key:'mes', label:'Este mês', hint:'1º-último', range:[dayjs().startOf('month'), dayjs().endOf('month')] }
+  ]
+  return isSunday ? presets.filter(p => p.key!=='semana') : presets
+})
+function applyPeriodPreset(p){
+  const k = currentCategory.value?.key
+  if (!k) return
+  const start = p.range[0].format('YYYY-MM-DD')
+  const end = p.range[1].format('YYYY-MM-DD')
+  periodValue.value = [start, end]
+  state.value = { ...state.value, [k]: [start, end] }
+  emit('update:modelValue', state.value)
+}
+function presetClasses(p){
+  const k = currentCategory.value?.key
+  const v = state.value[k]
+  const match = Array.isArray(v) && v[0]===p.range[0].format('YYYY-MM-DD') && v[1]===p.range[1].format('YYYY-MM-DD')
+  return match ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100'
+}
 
 const startBind = computed(() => {
   const v = state.value[currentCategory.value?.key]
@@ -270,5 +332,49 @@ const activeSummary = computed(() => {
   })
   return res
 })
-</script>
 
+function categoryActiveCount(cat){
+  const v = state.value[cat.key]
+  if (cat.key==='resumo') return 0
+  if (cat.type==='options'){
+    if (Array.isArray(v)) return v.length
+    return v ? 1 : 0
+  }
+  if (cat.type==='date') return v ? 1 : 0
+  if (cat.type==='time') return v ? 1 : 0
+  if (cat.type==='period') return Array.isArray(v) ? (v.length ? 1 : 0) : 0
+  if (cat.type==='time_range'){
+    if (Array.isArray(v)) return (v[0] || v[1]) ? 1 : 0
+    return (v?.start || v?.end) ? 1 : 0
+  }
+  if (cat.type==='hours') return Array.isArray(v) ? v.length : 0
+  return 0
+}
+
+const addHour = () => {
+  const k = currentCategory.value?.key
+  if (!k) return
+  const v = state.value[k]
+  const arr = Array.isArray(v) ? v.slice() : []
+  if (pendingHour.value && !arr.includes(pendingHour.value)) arr.push(pendingHour.value)
+  state.value = { ...state.value, [k]: arr }
+  emit('update:modelValue', state.value)
+}
+const removeHour = (h) => {
+  const k = currentCategory.value?.key
+  const v = state.value[k]
+  const arr = Array.isArray(v) ? v.slice() : []
+  const i = arr.indexOf(h)
+  if (i>=0) arr.splice(i,1)
+  state.value = { ...state.value, [k]: arr }
+  emit('update:modelValue', state.value)
+}
+const hoursList = computed(() => {
+  const k = currentCategory.value?.key
+  const v = state.value[k]
+  return Array.isArray(v) ? v : []
+})
+const pendingHour = ref('')
+const addHourBind = computed(() => pendingHour.value ? dayjs(pendingHour.value, 'HH:mm') : null)
+function onAddHourChange(date){ pendingHour.value = date ? date.format('HH:mm') : '' }
+</script>

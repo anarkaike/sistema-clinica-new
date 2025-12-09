@@ -2,12 +2,18 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\NotificationSetting;
 use App\Http\Requests\NotificationSettingRequest;
+ 
 
-class NotificationSettingController extends Controller
+class NotificationSettingController extends ResourceController
 {
     protected $model = NotificationSetting::class;
     protected $request = NotificationSettingRequest::class;
+
+    public function __construct()
+    {
+        $this->authorizeResource(NotificationSetting::class, 'notification_setting');
+    }
 }

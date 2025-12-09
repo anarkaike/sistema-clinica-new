@@ -1,14 +1,14 @@
-# Guia para Adicionar Nova Entidade/Tabela
+# Guia Completo para Adicionar Nova Entidade/Tabela
 
 ## Visão Geral
-- Objetivo: definir camadas, arquivos e convenções para incluir uma nova entidade/tabela com escopo multi-tenant (`business_id`) e catálogo global reativo.
+- Objetivo: incluir uma nova entidade/tabela com escopo multi-tenant (`business_id`) e catálogo global reativo persistido.
 - Abrangência: backend (Laravel) e frontend (Vue + Inertia + TanStack Query + Catálogo normalizado).
-- Princípios: fonte única de verdade no catálogo, requests centralizados, chaves de cache com escopo, testes em todas as camadas.
+- Princípios: fonte única de verdade no catálogo, requests centralizados, chaves de cache com escopo, render sempre do catálogo, testes em todas as camadas.
 
 ## Convenções de Escopo
 - Todas as consultas e mutações devem considerar `business_id` (tenant atual), incluído em filtros, policies e escopos.
-- Chaves de cache: prefixar `queryKey` com `['business', businessId, '<entidade>', params]`.
-- Persistência e broadcast: o storage/broadcast devem incluir um fingerprint por usuário e `business_id`.
+- Chaves de cache: prefixar `queryKey` com `['business', businessId, '<entidade>', 'list', params]` e `['business', businessId, '<entidade>', 'byId', id]`.
+- Persistência: IndexedDB database `sistema-clinica`, object store `catalog`, chave por entidade (ex.: `users`, `services`).
 
 ## Backend (Laravel)
 
@@ -73,9 +73,9 @@ public function index(Request $request) {
   - Funções de request: `list`, `getById`, `create`, `update`, `remove`, `syncDelta`.
 - `resources/js/modules/<entidade>/queries.ts`
   - Hooks com TanStack Query: `useList`, `useById`, `useCreate`, `useUpdate`, `useRemove`, `useSyncDelta`.
-- `resources/js/catalog/entities/<entidade>.ts`
-  - Estado normalizado: `byId`, `allIds`, `indexes: Map<queryKeyString, { ids, meta }>`; operações `upsert`, `remove`, atualização de índices.
-- `resources/js/catalog/selectors/<entidade>.ts`
+- `resources/js/modules/<entidade>/catalog/<entidade>.store.ts`
+  - Estado normalizado: `records` (Map id→registro), `order` (ids), `indexes: Record<key, { ids, meta, lastSyncAt }>` e `summaries: Record<key, { meta, lastSyncAt }>`; operações `upsert`, `remove`, `setIndex`, `setSummary` e persistência.
+- `resources/js/modules/<entidade>/catalog/selectors.ts`
   - Seletores reativos para listas/combos/detalhes a partir do catálogo.
 - `resources/js/app/bootstrap/queryClient.ts`
   - Inicializa `QueryClient`, persistência IndexedDB, broadcast entre abas e Devtools.
@@ -84,8 +84,8 @@ public function index(Request $request) {
 - `resources/js/validation/<entidade>.ts`
   - Schemas (ex.: zod) para entrada/saída.
 - Páginas e componentes:
-  - `resources/js/Pages/<Entidade>/Index.vue`, `Create.vue`, `Edit.vue`, `Show.vue`.
-  - `resources/js/components/<entidade>/<Entidade>Form.vue`, `List.vue`, `Combo.vue`.
+- `resources/js/Pages/<Entidade>/Index.vue`, `Create.vue`, `Edit.vue`, `Show.vue`.
+- `resources/js/modules/<entidade>/ui/List<Entidade>.vue`, combos e forms.
 
 ### Estruturas (exemplos simplificados)
 - `api.ts`:
@@ -104,23 +104,19 @@ export const keys = {
   byId: (businessId, id) => ['business', businessId, 'itens', 'byId', id],
 };
 ```
-- `catalog/<entidade>.ts`:
-```ts
-export const state = {
-  byId: new Map<number, any>(),
-  allIds: [] as number[],
-  indexes: new Map<string, { ids: number[]; meta: any }>(),
-};
-export function upsert(entity) { /* atualiza byId/allIds */ }
-export function remove(id) { /* remove byId/allIds/indexes */ }
-```
+### Catálogo e Persistência
+- UI lê sempre do Catálogo via seletores; TanStack Query cuida de estado de rede e revalidação.
+- Persistência do catálogo: IndexedDB `sistema-clinica/catalog`, chave por entidade; payload `{ records, order, indexes, summaries }`.
+- Migração automática de formatos legados (`byId/allIds`).
+- Throttle para gravação (sugestão: 750ms) e logs controlados em dev.
 
-## Catálogo e Cache
-- UI lê sempre do Catálogo via seletores; TanStack Query serve para estado de rede e revalidação (`stale-while-revalidate`).
-- Persistência: IndexedDB para cache de queries; opcional persistir o Catálogo (Pinia) também.
-- Broadcast: sincronizar invalidations/limpezas entre abas por fingerprint (usuário + `business_id`).
+## Busca, Paginação e Sync
+- Busca instantânea: `searchLive` filtra client-side sobre `records` usando `useFilteredPagedList`.
+- Request com debounce: `search` dispara o request; `queryFn` atualiza catálogo, índices e resumo.
+- Paginação: calcular páginas com `summary.meta.total` + `pageSize` da UI; ignorar `last_page` se `pageSize` da UI diferir do backend.
+- `lastSyncLabel`: ler `index.meta.lastSyncAt`; fallback para `summary.meta.serverTime`.
 
-## Sync/Delta Criativo (Desatualizados)
+## Sync/Delta
 - Padrão recomendado: endpoint de delta com `updated_since` e tombstones de exclusão.
   - `GET /api/<entidade>/sync?business_id=...&updated_since=ISO8601`
   - Resposta: `{ changed: [...], deleted: [{id, deleted_at}, ...], serverTime }`.

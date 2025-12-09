@@ -1,0 +1,122 @@
+<template>
+  <component :is="isDrawer ? 'a-drawer' : 'a-modal'"
+    v-model:open="localOpen"
+    :placement="isDrawer ? placement : undefined"
+    :width="modalWidth"
+    :height="drawerHeight"
+    :closable="closable"
+    :maskClosable="maskClosable"
+    :footer-style="isDrawer ? { textAlign: 'right' } : undefined"
+    :root-class-name="isDrawer ? rootClassName : undefined"
+    :wrap-class-name="!isDrawer ? rootClassName : undefined"
+    @close="onCancel"
+    @cancel="onCancel"
+    @ok="onOk"
+  >
+    <template #title>
+      <div class="flex items-center justify-between w-full">
+        <div class="flex items-start gap-2">
+          <Icon v-if="icon" :name="icon" class="w-5 h-5 mt-[2px]" />
+          <div class="leading-tight">
+            <div class="font-semibold text-base">{{ title }}</div>
+            <div v-if="subtitle" class="text-xs text-neutral-500">{{ subtitle }}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <slot name="actions" />
+        </div>
+      </div>
+    </template>
+    <template v-if="isDrawer" #extra>
+      <div class="flex items-center gap-2">
+        <slot name="actions" />
+      </div>
+    </template>
+
+    <div :class="bodyClass" :style="bodyStyle">
+      <slot />
+    </div>
+
+    <template #footer>
+      <div class="flex items-center justify-between w-full">
+        <slot name="footer">
+          <div class="flex justify-end gap-2 w-full">
+            <a-button @click="onCancel">Cancelar</a-button>
+            <a-button type="primary" @click="onOk">Salvar</a-button>
+          </div>
+        </slot>
+      </div>
+    </template>
+  </component>
+</template>
+
+<script setup>
+import { computed, watch, ref } from 'vue'
+import Icon from '../ui/Icon.vue'
+
+const props = defineProps({
+  open: { type: Boolean, default: false },
+  variant: { type: String, default: 'modal' }, // 'modal' | 'drawer'
+  placement: { type: String, default: 'right' }, // for drawer: 'left' | 'right' | 'top' | 'bottom'
+  size: { type: String, default: 'md' }, // 'full'|'xl'|'lg'|'md'|'sm'|'xs'
+  title: { type: String, default: '' },
+  subtitle: { type: String, default: '' },
+  icon: { type: String, default: '' },
+  closable: { type: Boolean, default: true },
+  maskClosable: { type: Boolean, default: true },
+})
+const emit = defineEmits(['update:open','ok','cancel'])
+
+const localOpen = ref(props.open)
+watch(() => props.open, v => { localOpen.value = v })
+watch(localOpen, v => emit('update:open', v))
+
+const isDrawer = computed(() => props.variant === 'drawer')
+
+const rootClassName = computed(() => (props.size === 'full' ? 'app-overlay-full' : ''))
+
+const widthMap = { xs: 360, sm: 480, md: 720, lg: 900, xl: 1200 }
+const modalWidth = computed(() => {
+  if (props.size === 'full') return isDrawer.value ? '100vw' : '100vw'
+  const w = widthMap[props.size]
+  return w || widthMap.md
+})
+
+const drawerHeight = computed(() => {
+  if (!isDrawer.value) return undefined
+  if (props.placement === 'top' || props.placement === 'bottom') {
+    if (props.size === 'full') return '100vh'
+    const map = { xs: 240, sm: 320, md: 420, lg: 520, xl: 620 }
+    return map[props.size] || map.md
+  }
+  return undefined
+})
+
+const bodyClass = computed(() => isDrawer.value ? 'px-3 py-2' : 'px-3 py-2')
+const bodyStyle = computed(() => {
+  if (isDrawer.value) return { maxHeight: 'calc(100vh - 180px)', overflowY: 'auto' }
+  if (props.size === 'full') return { height: 'calc(100vh - 180px)', overflowY: 'auto' }
+  return { maxHeight: 'calc(100vh - 260px)', overflowY: 'auto' }
+})
+
+function onCancel(){ emit('cancel'); localOpen.value = false }
+function onOk(){ emit('ok') }
+</script>
+
+<style scoped>
+:deep(.ant-modal-header) { border-bottom: 1px solid var(--overlay-header-border, #e5e7eb); }
+:deep(.ant-modal-footer) { border-top: 1px solid var(--overlay-footer-border, #e5e7eb); }
+:deep(.ant-drawer-header) { border-bottom: 1px solid var(--overlay-header-border, #e5e7eb); }
+:deep(.ant-drawer-footer) { border-top: 1px solid var(--overlay-footer-border, #e5e7eb); }
+
+.app-overlay-full :deep(.ant-modal) {
+  width: 100vw !important;
+  max-width: 100vw;
+  top: 0;
+  padding-bottom: 0;
+}
+.app-overlay-full :deep(.ant-modal-body) {
+  height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+</style>

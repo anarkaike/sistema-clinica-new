@@ -1,0 +1,62 @@
+<?php
+
+namespace Tests\Feature\Api;
+
+use Tests\TestCase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\User;
+use App\Models\Role;
+use App\Models\Business;
+use App\Models\Membership;
+
+class MembershipControllerTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_index_filters_by_business_id()
+    {
+        $user = User::factory()->create();
+        $token = $user->createToken('test')->plainTextToken;
+
+        $mv = \App\Models\MarketVertical::factory()->create();
+        $plan = \App\Models\Plan::factory()->create();
+        $b1 = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $b2 = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id, 'slug' => 'b2-'.uniqid()]);
+
+        $u1 = User::factory()->create();
+        $u2 = User::factory()->create();
+        $role = Role::factory()->create();
+
+        Membership::factory()->create(['user_id' => $u1->id, 'business_id' => $b1->business_id, 'role_id' => $role->role_id, 'business_unit_id' => null]);
+        Membership::factory()->create(['user_id' => $u2->id, 'business_id' => $b2->business_id, 'role_id' => $role->role_id, 'business_unit_id' => null]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$token)
+            ->getJson('/api/v1/memberships?business_id='.$b1->business_id);
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertCount(1, $data);
+        $this->assertSame($b1->business_id, $data[0]['business_id']);
+    }
+
+    public function test_store_enforces_unique_user_business()
+    {
+        $user = User::factory()->create();
+        $token = $user->createToken('test')->plainTextToken;
+
+        $mv = \App\Models\MarketVertical::factory()->create();
+        $plan = \App\Models\Plan::factory()->create();
+        $b = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $role = Role::factory()->create();
+        $u = User::factory()->create();
+
+        $payload = ['user_id' => $u->id, 'business_id' => $b->business_id, 'role_id' => $role->role_id, 'status' => 'active'];
+        $first = $this->withHeader('Authorization', 'Bearer '.$token)->postJson('/api/v1/memberships', $payload);
+        $first->assertStatus(201);
+
+        $second = $this->withHeader('Authorization', 'Bearer '.$token)->postJson('/api/v1/memberships', $payload);
+        $second->assertStatus(422);
+        $second->assertJsonStructure(['message', 'errors' => ['user_id']]);
+    }
+}

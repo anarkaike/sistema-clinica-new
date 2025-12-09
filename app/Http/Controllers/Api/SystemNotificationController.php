@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\SystemNotification;
 use App\Http\Requests\SystemNotificationRequest;
+ 
 
-class SystemNotificationController extends Controller
+class SystemNotificationController extends ResourceController
 {
     protected $model = SystemNotification::class;
     protected $request = SystemNotificationRequest::class;

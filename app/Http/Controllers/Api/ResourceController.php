@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use Orion\Http\Controllers\Controller;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
+use App\Services\TenantContext;
+
+class ResourceController extends Controller
+{
+    protected static array $columnCache = [];
+    protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
+    {
+        $query = $this->queryBuilder->buildQuery($this->newModelQuery(), $request);
+        if (!$this->businessFilterEnabled()) {
+            return $query;
+        }
+
+        $businessId = $this->businessIdFromContext($request);
+        if (!$businessId) {
+            return $query;
+        }
+
+        $model = $this->resolveModel();
+
+        $scope = $this->businessScopeMethod();
+        $eloquentScopeMethod = $scope ? ('scope'.ucfirst($scope)) : null;
+        if ($scope && $eloquentScopeMethod && method_exists($model, $eloquentScopeMethod)) {
+            return $query->{$scope}($businessId);
+        }
+
+        $table = $model->getTable();
+        foreach ($this->businessColumnCandidates() as $column) {
+            if ($this->tableHasColumnCached($table, $column)) {
+                return $query->where($table.'.'.$column, $businessId);
+            }
+        }
+
+        return $query;
+    }
+
+    protected function businessFilterEnabled(): bool
+    {
+        return true;
+    }
+
+    protected function businessScopeMethod(): ?string
+    {
+        return 'forBusiness';
+    }
+
+    protected function businessColumnCandidates(): array
+    {
+        return ['business_id', 'created_by_business_id'];
+    }
+
+    protected function resolveModel(): Model
+    {
+        $class = $this->model;
+        return new $class;
+    }
+
+    protected function businessIdFromContext(\Orion\Http\Requests\Request $request): ?int
+    {
+        $ctx = TenantContext::fromRequest($request);
+        return $ctx->businessId();
+    }
+
+    protected function tableHasColumnCached(string $table, string $column): bool
+    {
+        $key = $table.'.'.$column;
+        if (!array_key_exists($key, self::$columnCache)) {
+            self::$columnCache[$key] = Schema::hasColumn($table, $column);
+        }
+        return (bool) self::$columnCache[$key];
+    }
+}

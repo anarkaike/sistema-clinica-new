@@ -1,7 +1,7 @@
 <template>
   <div>
     <SessionHeader title="Botões" subtitle="Variações e tipos de botões reutilizaveis do sistema" />
-    <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3 pr-5">
+  <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3 pr-5">
       <SpecializedButtonCard />
       <DefaultButtonCard />
       <ButtonColorPaletteCard appearance="solid" />

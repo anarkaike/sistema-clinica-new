@@ -4,12 +4,9 @@ namespace App\Policies;
 
 use App\Models\User;
 use App\Models\ServiceCategory;
+use App\Policies\Concerns\EnforcesTenantOwnership;
 
 class ServiceCategoryPolicy
 {
-    public function viewAny(User $user): bool { return true; }
-    public function view(User $user, ServiceCategory $model): bool { return true; }
-    public function create(User $user): bool { return true; }
-    public function update(User $user, ServiceCategory $model): bool { return true; }
-    public function delete(User $user, ServiceCategory $model): bool { return true; }
+    use EnforcesTenantOwnership;
 }
