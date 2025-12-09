@@ -62,6 +62,7 @@ Route::get('/financeiro', fn() => Inertia::render('Financeiro'))->middleware(\Ap
 Route::get('/relatorios', fn() => Inertia::render('Relatorios'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/experiencia', fn() => Inertia::render('Experiencia/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/componentes', fn() => Inertia::render('components/Componentes'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/theme-builder', fn() => Inertia::render('ThemeBuilder/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::post('/logout', function () {
     session()->flush();

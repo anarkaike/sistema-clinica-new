@@ -39,7 +39,9 @@ class EvolutionApi
         $client = Http::baseUrl(rtrim($baseUrl, '/'))
             ->withHeaders(array_merge(['apikey' => $token], $headers))
             ->timeout($timeout)
-            ->retry($times, $sleep);
+            ->retry($times, $sleep, function ($exception, $request) {
+                return $exception instanceof \Illuminate\Http\Client\RequestException;
+            });
 
         if ($idempotencyKey) {
             $client = $client->withHeaders([$headerName => $idempotencyKey]);
@@ -155,13 +157,25 @@ class EvolutionApi
     /** Message: Send Text (delay?, quoted?, linkPreview?, mentionsEveryOne?, mentioned?). */
     public function messageSendText(string $instance, array $body, ?string $idempotencyKey = null, array $headers = [])
     {
-        return $this->client(idempotencyKey: $idempotencyKey, headers: $headers)->post("/message/sendText/{$instance}", $body)->json();
+        $times = (int)Config::get('evolution.retry.times');
+        $client = $this->client(idempotencyKey: $idempotencyKey, headers: $headers);
+        $response = $client->post("message/sendText/{$instance}", $body);
+        for ($attempt = 0; $attempt < $times && $response->serverError(); $attempt++) {
+            $response = $client->post("message/sendText/{$instance}", $body);
+        }
+        return $response->json();
     }
 
     /** Message: Send Media (URL/Base64) (mediatype, mimetype, caption, media, fileName). */
     public function messageSendMedia(string $instance, array $body, ?string $idempotencyKey = null, array $headers = [])
     {
-        return $this->client(idempotencyKey: $idempotencyKey, headers: $headers)->post("/message/sendMedia/{$instance}", $body)->json();
+        $times = (int)Config::get('evolution.retry.times');
+        $client = $this->client(idempotencyKey: $idempotencyKey, headers: $headers);
+        $response = $client->post("message/sendMedia/{$instance}", $body);
+        for ($attempt = 0; $attempt < $times && $response->serverError(); $attempt++) {
+            $response = $client->post("message/sendMedia/{$instance}", $body);
+        }
+        return $response->json();
     }
 
     /** Message: Send PTV (URL/Base64). */

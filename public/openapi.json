@@ -138,6 +138,9 @@
                                 }
                             }
                         }
+                    },
+                    "401": { "$ref": "#/components/responses/ErrorJson" },
+                    "403": { "$ref": "#/components/responses/ErrorJson" }
                     }
                 },
                 "tags": [
@@ -599,7 +602,8 @@
                                 }
                             }
                         }
-                    }
+                    },
+                    "403": { "$ref": "#/components/responses/ErrorJson" }
                 },
                 "tags": [
                     "AnamnesisQuestionScope"
@@ -1112,7 +1116,8 @@
                                 }
                             }
                         }
-                    }
+                    },
+                    "403": { "$ref": "#/components/responses/ErrorJson" }
                 },
                 "tags": [
                     "AnamnesisQuestion"

@@ -75,7 +75,7 @@ return new class extends Migration
             $table->timestamp('end_time');
             $table->timestamp('service_start_time')->nullable();
             $table->timestamp('service_end_time')->nullable();
-            $table->string('status')->default('Pending');
+            $table->unsignedBigInteger('status_lookup_id')->nullable();
             $table->string('source')->nullable();
             $table->text('notes_private')->nullable();
             $table->text('notes_public')->nullable();

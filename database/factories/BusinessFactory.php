@@ -11,17 +11,20 @@ class BusinessFactory extends Factory
 
     public function definition(): array
     {
+        $verticalId = \App\Models\MarketVertical::inRandomOrder()->value('market_vertical_id')
+            ?? \App\Models\MarketVertical::factory()->create(['key' => 'estetica', 'name' => 'Estética e Beleza'])->market_vertical_id;
+
         return [
-            'market_vertical_id' => fake()->randomNumber(),
-            'name' => fake()->name(),
-            'plan_id' => fake()->randomNumber(),
-            'domain' => fake()->word(),
-            'slug' => fake()->word(),
+            'market_vertical_id' => $verticalId,
+            'name' => fake()->unique()->company(),
+            'plan_id' => null,
+            'domain' => fake()->unique()->domainWord(),
+            'slug' => fake()->unique()->slug(),
             'colors' => [],
             'images' => [],
-            'created_by' => fake()->randomNumber(),
-            'updated_by' => fake()->randomNumber(),
-            'deleted_by' => fake()->randomNumber(),
+            'created_by' => null,
+            'updated_by' => null,
+            'deleted_by' => null,
         ];
     }
 }

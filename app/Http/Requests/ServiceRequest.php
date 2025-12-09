@@ -19,6 +19,25 @@ class ServiceRequest extends Request
 
     public function updateRules(): array
     {
-        return [];
+        return [
+            'business_id' => 'sometimes|integer|exists:businesses,business_id',
+            'business_unit_id' => 'sometimes|integer|exists:business_units,business_unit_id',
+            'service_categorie_id' => 'sometimes|integer|exists:service_categories,service_categorie_id',
+            'name' => 'sometimes|string|max:255',
+            'description' => 'sometimes|string',
+            'duration_minutes' => 'sometimes|integer',
+            'price' => 'sometimes|numeric',
+            'price_promotional' => 'sometimes|numeric',
+            'min_sessions' => 'sometimes|integer',
+            'max_sessions' => 'sometimes|integer',
+            'session_frequency_notes' => 'sometimes|string|max:255',
+            'pre_service_recommendations' => 'sometimes|string',
+            'post_service_recommendations' => 'sometimes|string',
+            'is_active' => 'sometimes|boolean',
+            'is_package_only' => 'sometimes|boolean',
+            'created_by' => 'sometimes|integer',
+            'updated_by' => 'sometimes|integer',
+            'deleted_by' => 'sometimes|integer',
+        ];
     }
 }

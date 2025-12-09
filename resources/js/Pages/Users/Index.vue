@@ -30,7 +30,7 @@
   </AppShell>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import AppShell from '@components/layout/AppShell.vue'
 import PageHeader from '@components/layout/PageHeader.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
@@ -118,10 +118,10 @@ const filterCounts = computed(() => {
   const all = Array.from(records.value.values())
   const scoped = scopeByBusiness(all, businessId.value)
   const filtered = searchInput.value ? scoped.filter(u => userMatches(u, searchInput.value)) : scoped
-  const result: Record<string, Record<string, number>> = {}
+  const result = {}
   userFilterCategories.forEach(cat => {
     if (cat.type !== 'options') return
-    const field = (cat as any).field || cat.key
+    const field = cat.field || cat.key
     result[cat.key] = {}
     const opts = Array.isArray(cat.options) ? cat.options : []
     opts.forEach(o => { result[cat.key][o.value] = 0 })

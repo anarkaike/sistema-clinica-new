@@ -94,16 +94,18 @@ class EvolutionService
      */
     protected function resolveToken(): string
     {
-        $row = DB::table('business_integrations')
-            ->where('business_id', $this->businessId)
-            ->where('provider', 'evolution')
-            ->where('status', 'active')
-            ->first();
+        if (\Illuminate\Support\Facades\Schema::hasTable('business_integrations')) {
+            $row = DB::table('business_integrations')
+                ->where('business_id', $this->businessId)
+                ->where('provider', 'evolution')
+                ->where('status', 'active')
+                ->first();
 
-        if ($row && isset($row->credentials)) {
-            $credentials = is_array($row->credentials) ? $row->credentials : json_decode($row->credentials, true);
-            if (is_array($credentials) && isset($credentials['token'])) {
-                return (string)$credentials['token'];
+            if ($row && isset($row->credentials)) {
+                $credentials = is_array($row->credentials) ? $row->credentials : json_decode($row->credentials, true);
+                if (is_array($credentials) && isset($credentials['token'])) {
+                    return (string)$credentials['token'];
+                }
             }
         }
 

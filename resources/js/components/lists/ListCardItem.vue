@@ -27,7 +27,14 @@
       </div>
       <Transition name="lc-expand">
         <div v-if="expandedState" :id="expandedId" :class="['pt-2', expandedClass]" @click="stop">
-          <slot name="expanded" />
+          <div v-if="loading" class="animate-pulse h-6 rounded bg-neutral-200 dark:bg-neutral-700" />
+          <template v-else>
+            <slot name="expanded">
+              <slot name="empty">
+                <div class="text-xs text-neutral-500 dark:text-neutral-400">Sem detalhes</div>
+              </slot>
+            </slot>
+          </template>
         </div>
       </Transition>
     </div>
@@ -43,6 +50,8 @@ const props = defineProps({
   expanded: { type: Boolean, default: false }, 
   actionsClass: { type: String, default: '' }, 
   expandedClass: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  loading: { type: Boolean, default: false },
   cardAppearance: { type: String, default: '' },
   cardHeaderAppearance: { type: String, default: '' },
   cardVariant: { type: String, default: 'default' },
@@ -53,7 +62,7 @@ const props = defineProps({
 const emit = defineEmits(['update:expanded'])
 const expandedState = ref(props.expanded)
 watch(() => props.expanded, v => expandedState.value = v)
-function toggle(){ expandedState.value = !expandedState.value; emit('update:expanded', expandedState.value) }
+function toggle(){ if (props.disabled || props.loading) return; expandedState.value = !expandedState.value; emit('update:expanded', expandedState.value) }
 function stop(e){ try { e?.stopPropagation?.() } catch {} }
 
 const isDark = ref(false)

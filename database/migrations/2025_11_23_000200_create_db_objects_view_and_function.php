@@ -22,7 +22,7 @@ SELECT
   COALESCE((SELECT SUM(s.final_amount) FROM sales s WHERE s.user_patient_id = up.user_patient_id AND s.business_id = m.business_id AND s.deleted_at IS NULL), 0) AS total_spent
 FROM user_patients up
 JOIN users u ON u.id = up.user_id
-JOIN memberships m ON m.user_id = up.user_id AND (m.status IS NULL OR m.status = 'active');
+JOIN memberships m ON m.user_id = up.user_id;
 SQL);
 
         DB::statement(<<<SQL

@@ -24,6 +24,9 @@
         <a-tab-pane key="notificacoes" tab="Notificações">
           <NotificationsTab />
         </a-tab-pane>
+        <a-tab-pane key="collapse" tab="Collapse">
+          <CollapseTab />
+        </a-tab-pane>
         <a-tab-pane key="estatisticas" tab="Estatisticas">
           <CardsTab />
         </a-tab-pane>
@@ -50,6 +53,7 @@ import AvatarTab from './AvatarTab/AvatarTab.vue'
 import TabsTab from './TabsTab/TabsTab.vue'
 import TagsBadgesTab from './TagsBadgesTab/TagsBadgesTab.vue'
 import NotificationsTab from './NotificationsTab/NotificationsTab.vue'
+import CollapseTab from './CollapseTab/CollapseTab.vue'
 import CardsTab from './CardsTab/CardsTab.vue'
 import GraficosTab from './GraficosTab.vue'
 import IconsTab from './IconsTab.vue'

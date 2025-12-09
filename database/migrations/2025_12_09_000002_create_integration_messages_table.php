@@ -17,7 +17,7 @@ return new class extends Migration {
             $table->string('to')->nullable();
             $table->string('from')->nullable();
             $table->json('content')->nullable();
-            $table->string('status')->nullable();
+            $table->unsignedBigInteger('status_lookup_id')->nullable();
             $table->string('idempotency_key')->nullable();
             $table->timestamp('sent_at')->nullable();
             $table->timestamp('received_at')->nullable();
@@ -25,7 +25,7 @@ return new class extends Migration {
             $table->timestamps();
             $table->unique(['provider', 'external_id']);
             $table->index(['business_id']);
-            $table->foreign('business_id')->references('id')->on('businesses')->onDelete('cascade');
+            $table->foreign('business_id')->references('business_id')->on('businesses')->onDelete('cascade');
         });
     }
 
@@ -34,4 +34,3 @@ return new class extends Migration {
         Schema::dropIfExists('integration_messages');
     }
 };
-

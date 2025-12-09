@@ -26,6 +26,42 @@ class EvolutionControllersTest extends TestCase
         $res->assertStatus(200)->assertJson(['status' => 'sent']);
     }
 
+    public function test_send_text_validation_fails_when_missing_number()
+    {
+        $res = $this->postJson('/api/v1/integrations/evolution/messages/text', [
+            'business_id' => 1,
+            'instance' => 'my-instance',
+            'text' => 'Olá'
+        ]);
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['number']);
+    }
+
+    public function test_template_create_validation_category_enum()
+    {
+        $res = $this->postJson('/api/v1/integrations/evolution/templates/create', [
+            'business_id' => 1,
+            'instance' => 'my-instance',
+            'name' => 'hello_world',
+            'category' => 'INVALID',
+            'language' => 'en_US',
+            'components' => []
+        ]);
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['category']);
+    }
+
+    public function test_instance_set_presence_requires_enum()
+    {
+        $res = $this->postJson('/api/v1/integrations/evolution/instance/setPresence', [
+            'business_id' => 1,
+            'instance' => 'my-instance',
+            'presence' => 'invalid'
+        ]);
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['presence']);
+    }
+
     public function test_template_create_route()
     {
         Http::fake([
@@ -41,7 +77,9 @@ class EvolutionControllersTest extends TestCase
             'name' => 'hello_world',
             'category' => 'UTILITY',
             'language' => 'en_US',
-            'components' => []
+            'components' => [
+                ['type' => 'BODY', 'text' => 'Hello']
+            ]
         ]);
 
         $res->assertStatus(200)->assertJson(['ok' => true]);
@@ -61,4 +99,3 @@ class EvolutionControllersTest extends TestCase
         $res->assertStatus(200)->assertJsonStructure(['base64']);
     }
 }
-
