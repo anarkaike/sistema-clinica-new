@@ -180,7 +180,7 @@ const mapSoft = {
   zinc: 'bg-gradient-to-br from-white to-zinc-100 border border-zinc-200',
   stone: 'bg-gradient-to-br from-white to-stone-100 border border-stone-200',
   gray: 'bg-gradient-to-br from-white to-gray-100 border border-gray-200',
-  black: mapSolid.black
+  black: 'bg-gradient-to-br from-white via-white to-neutral-100 border border-neutral-300'
 }
 
 const effectiveAppearance = computed(() => (props.appearance || props.variantStyle || 'soft'))
@@ -491,16 +491,21 @@ const headerIconWrapStyle = computed(() => {
   let bg
   if (appearance === 'solid') {
     const startHex = applyFor(s,'solid','start', s.base)
-    bg = `linear-gradient(35deg, ${hexToRgba(startHex, 0.18)} 0%, rgba(255,255,255,0) 100%)`
+    const alpha = isDark.value ? 0.18 : 0.10
+    bg = `linear-gradient(35deg, ${hexToRgba(startHex, alpha)} 0%, rgba(255,255,255,0) 100%)`
   } else if (appearance === 'soft') {
     const startHex = applyFor(s,'soft','start', s.text)
-    bg = `linear-gradient(35deg, ${hexToRgba(startHex, 0.22)} 0%, rgba(255,255,255,0.1) 100%)`
+    const alphaStart = isDark.value ? 0.22 : 0.04
+    const alphaEnd = isDark.value ? 0.10 : 0.00
+    bg = `linear-gradient(35deg, ${hexToRgba(startHex, alphaStart)} 0%, rgba(255,255,255,${alphaEnd}) 100%)`
   } else if (appearance === 'outline') {
     const startHex = applyFor(s,'outline','start', s.text)
-    bg = `linear-gradient(35deg, ${hexToRgba(startHex, 1)} 0%, rgba(255,255,255,0) 100%)`
+    const alpha = isDark.value ? 1 : 0.06
+    bg = `linear-gradient(35deg, ${hexToRgba(startHex, alpha)} 0%, rgba(255,255,255,0) 100%)`
   } else if (appearance === 'ghost') {
     const startHex = applyFor(s,'ghost','start', s.text)
-    bg = `linear-gradient(35deg, ${hexToRgba(startHex, 0.12)} 0%, rgba(255,255,255,0) 100%)`
+    const alpha = isDark.value ? 0.12 : 0.04
+    bg = `linear-gradient(35deg, ${hexToRgba(startHex, alpha)} 0%, rgba(255,255,255,0) 100%)`
   } else {
     bg = `linear-gradient(35deg, ${hexToRgba(s.base, 0.2)} 0%, rgba(255,255,255,0) 100%)`
   }
@@ -520,6 +525,9 @@ const headerIconIconStyle = computed(() => {
   const color = isDark.value
     ? (appearance === 'solid' ? applyFor(s,'solid','text','#ffffff') : applyFor(s,'soft','text', s.text))
     : (appearance === 'solid' ? '#ffffff' : s.text)
+  if (!isDark.value && appearance !== 'solid' && key.value === 'black') {
+    return { color: '#000000' }
+  }
   return { color }
 })
 

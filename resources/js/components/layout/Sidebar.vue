@@ -2,7 +2,7 @@
   <aside :class="[baseClasses, desktopPos, desktopWidth, mobilePos, mobileWidth, mobileTransform]" :style="mobileStyle">
     <div class="h-14 flex items-center gap-2 px-3 border-b border-neutral-200 dark:border-slate-800">
       <button class="p-2 rounded hover:bg-neutral-100 dark:hover:bg-slate-800" @click="toggle">
-        <Icon name="ChevronLeft" :class="collapsed ? 'rotate-180' : ''" class="w-5 h-5 text-neutral-700" />
+        <Icon name="ChevronLeft" :class="collapsed ? 'rotate-180' : ''" class="w-5 h-5 text-neutral-700 dark:text-white" />
       </button>
       <div v-if="!collapsed && !animating" class="flex items-center gap-2">
         <div class="h-8 w-8 rounded bg-violet-500"></div>

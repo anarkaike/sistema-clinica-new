@@ -173,7 +173,7 @@ const showGradients = computed(() => (open.value || hasActiveChild.value) && !pr
 const showCollapsedGradients = computed(() => (open.value || hasActiveChild.value) && props.collapsed)
 const showBorder = computed(() => open.value)
 
-const activeClasses = 'bg-gradient-to-r from-blue-600 to-blue-500 text-white relative'
+const activeClasses = 'bg-gradient-to-r from-blue-600 to-blue-500 text-white relative dark:text-white'
 const isCollapsing = computed(() => props.animating && props.collapsed)
 const isExpanding = computed(() => props.animating && !props.collapsed)
 

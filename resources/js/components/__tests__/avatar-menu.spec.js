@@ -11,4 +11,14 @@ describe('AvatarMenu', () => {
     expect(wrapper.html()).toMatch('Demo Admin')
     expect(wrapper.html()).toMatch('Perfil')
   })
+
+  it('aplica classes de light e dark no avatar', async () => {
+    const wrapper = mount(AvatarMenu, { props: { user: { name: 'A B' } } })
+    const btn = wrapper.find('button')
+    const cls = btn.classes()
+    expect(cls).toContain('bg-neutral-200')
+    expect(cls).toContain('text-neutral-700')
+    expect(cls.join(' ')).toContain('dark:bg-slate-800')
+    expect(cls.join(' ')).toContain('dark:text-slate-950')
+  })
 })
