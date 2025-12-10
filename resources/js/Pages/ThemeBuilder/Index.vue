@@ -2,7 +2,7 @@
     <AppShell>
         <a-tabs v-model:activeKey="jsonTabKey" class="h-[calc(100vh-150px)]">
             <a-tab-pane key="full" :tab="t('themeBuilder.tabs.full')" class="h-full">
-                <ThemeBuilder /> a
+                <ThemeBuilder />
             </a-tab-pane>
             <a-tab-pane key="filtered" :tab="t('themeBuilder.tabs.filtered')" class="h-[calc(100vh-600px)]">
 

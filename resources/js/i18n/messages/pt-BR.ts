@@ -91,6 +91,12 @@ export default {
     title: 'Serviços', subtitle: 'Gerencie os serviços disponíveis', newService: 'Novo Serviço', status: 'Status',
     searchPlaceholder: 'Buscar serviços por nome, código ou descrição...'
   },
+  servicePackages: {
+    createTitle: 'Novo Pacote', createSubtitle: 'Criar pacote de serviços', editTitle: 'Editar Pacote', editSubtitle: 'Atualizar pacote de serviços',
+    fields: { name: 'Nome', description: 'Descrição', totalPrice: 'Preço Total', discount: 'Desconto', active: 'Ativo' },
+    placeholders: { name: 'Pacote Promo' },
+    created: 'Pacote criado com sucesso', updated: 'Pacote atualizado com sucesso', saveFailed: 'Falha ao salvar'
+  },
   settings: {
     title: 'Configurações', subtitle: 'Gerencie as configurações da sua clínica', saveChanges: 'Salvar Alterações',
     tabs: { general: 'Geral', company: 'Empresa', notifications: 'Notificações', proceduresCategory: 'Categoria de Procedimentos', apiKeys: 'API Keys', anamnesis: 'Anamnesis' },

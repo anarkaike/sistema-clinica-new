@@ -21,8 +21,6 @@ import ThemeBuilderMainForm from '@components/ThemeBuilder/components/ThemeBuild
 import ThemeBuilderTests from '@components/ThemeBuilder/components/ThemeBuilderTests.vue'
 import { ref, watch, onMounted } from 'vue'
 
-
-
 const screenForm = ref({
   activeJson: 'partial',
   activeTheme: 'light'

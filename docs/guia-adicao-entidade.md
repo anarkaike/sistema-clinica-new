@@ -106,12 +106,44 @@ public function index(Request $request) {
 - `resources/js/validation/<entidade>.ts`
   - Schemas (ex.: zod) para entrada/saída.
   - Definir schemas para `services` alinhados às migrations (campos `nullable`).
-- Páginas e componentes:
-- `resources/js/Pages/<Entidade>/Index.vue`, `Create.vue`, `Edit.vue`, `Show.vue`.
-- `resources/js/modules/<entidade>/ui/List<Entidade>.vue`, combos e forms.
+ - Páginas e componentes:
+ - `resources/js/Pages/<Entidade>/Index.vue`, `Create.vue`, `Edit.vue`, `Show.vue`.
+ - `resources/js/modules/<entidade>/ui/List<Entidade>.vue`, combos e forms.
  - Componentes globais:
+   - `components/pages/EntityIndexPage.vue`: página base para índices com cabeçalho, busca (debounce), paginação e sincronização; aceita slots `header-actions`, `toolbar` e `default` (lista), e props/v-model `search`, `page`, `pageSize`, `filters`.
+   - `components/pages/EntityFormPage.vue`: página base para formulários Create/Edit com cabeçalho, alerts de sucesso/erro e ações padrão (Salvar/Cancelar). Props: `title`, `subtitle`, `saving`, `success`, `error`, `submitLabel`, `submitIcon`, `cancelLabel`, `cancelIcon`, `onSubmit`, `onCancel`. Slot: `fields` para o conteúdo do formulário.
    - `components/lists/ListEntityItem.vue`: item padrão com avatar inicial, título, subtítulo e ações.
    - `components/ui/Alert.vue`: feedback visual padronizado (sucesso/erro).
+
+### Exemplo: Index.vue usando EntityIndexPage
+```vue
+<template>
+  <EntityIndexPage
+    :title="'Serviços'"
+    :subtitle="'Gerencie seus serviços'"
+    :pages="pages"
+    :lastSyncLabel="lastSyncLabel"
+    :lastSyncText="'Última sincronização'"
+    :syncing="syncing"
+    :onSyncNow="onSyncNow"
+    :searchPlaceholder="'Buscar serviços...'"
+    v-model:search="search"
+    v-model:page="page"
+    v-model:pageSize="pageSize"
+    v-model:filters="filters"
+  >
+    <template #header-actions>
+      <CreateUpdateButton :label="'Novo Serviço'" icon="Plus" />
+    </template>
+    <template #toolbar>
+      <FiltersButton :categories="serviceFilterCategories" v-model:modelValue="filters" />
+    </template>
+    <template #default="{ search, searchLive, page, per_page, filters }">
+      <ListServices :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" />
+    </template>
+  </EntityIndexPage>
+</template>
+```
 
 ### Estruturas (exemplos simplificados)
 - `api.ts`:
@@ -260,3 +292,28 @@ const categories = computed(() => ([
 - Cross-tenant: validar `404` para operações em entidades de outro `business` (escopo aplicado).
 - Retry/Idempotência: usar `Http::fakeSequence` para simular 500→200 e validar headers/idempotência.
 - Postgres: marcar testes de objetos de BD como skipped quando o driver não for `pgsql`.
+### Exemplo: Create/Edit usando EntityFormPage
+```vue
+<template>
+  <EntityFormPage
+    :title="'Editar Serviço'"
+    :subtitle="'Atualizar dados do serviço'"
+    :saving="saving"
+    :success="success"
+    :error="error"
+    :onSubmit="onSubmit"
+    :onCancel="goBack"
+  >
+    <template #fields>
+      <div>
+        <label class="block text-sm">Nome</label>
+        <input v-model="form.name" class="mt-1 w-full h-10 rounded border px-3" />
+      </div>
+      <div>
+        <label class="block text-sm">Descrição</label>
+        <textarea v-model="form.description" class="mt-1 w-full h-24 rounded border px-3" />
+      </div>
+    </template>
+  </EntityFormPage>
+</template>
+```

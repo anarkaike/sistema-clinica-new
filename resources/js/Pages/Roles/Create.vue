@@ -1,39 +1,32 @@
 <template>
-  <AppShell>
-    <div class="space-y-4">
-      <PageHeader :title="'Novo Perfil'" :subtitle="'Criar um novo perfil de acesso'" />
-      <Card>
-        <form @submit.prevent="onSubmit" class="space-y-4">
-          <Alert v-if="success" variant="success">{{ success }}</Alert>
-          <Alert v-if="error" variant="error">{{ error }}</Alert>
-          <div>
-            <label class="block text-sm text-neutral-600">Nome do perfil</label>
-            <input v-model="form.role_name" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" placeholder="Admin" />
-          </div>
-          <div>
-            <label class="block text-sm text-neutral-600">Slug</label>
-            <input v-model="form.slug" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" placeholder="admin" />
-          </div>
-          <div>
-            <label class="block text-sm text-neutral-600">Descrição</label>
-            <textarea v-model="form.description" class="mt-1 w-full h-24 rounded border border-neutral-300 px-3" placeholder="Permissões administrativas"></textarea>
-          </div>
-          <div class="flex items-center gap-2">
-            <GlobalButton :disabled="saving" type="submit" :label="'Salvar'" icon="Save" />
-            <GlobalButton variant="secondary" :disabled="saving" @click="goBack" :label="'Cancelar'" icon="X" />
-          </div>
-        </form>
-      </Card>
-    </div>
-  </AppShell>
+  <EntityFormPage
+    :title="'Novo Perfil'"
+    :subtitle="'Criar um novo perfil de acesso'"
+    :saving="saving"
+    :success="success"
+    :error="error"
+    :onSubmit="onSubmit"
+    :onCancel="goBack"
+  >
+    <template #fields>
+      <div>
+        <label class="block text-sm text-neutral-600">Nome do perfil</label>
+        <input v-model="form.role_name" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" placeholder="Admin" />
+      </div>
+      <div>
+        <label class="block text-sm text-neutral-600">Slug</label>
+        <input v-model="form.slug" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" placeholder="admin" />
+      </div>
+      <div>
+        <label class="block text-sm text-neutral-600">Descrição</label>
+        <textarea v-model="form.description" class="mt-1 w-full h-24 rounded border border-neutral-300 px-3" placeholder="Permissões administrativas"></textarea>
+      </div>
+    </template>
+  </EntityFormPage>
 </template>
 
 <script setup lang="ts">
-import AppShell from '@components/layout/AppShell.vue'
-import PageHeader from '@components/layout/PageHeader.vue'
-import Card from '@components/ui/Card.vue'
-import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
-import Alert from '@components/ui/Alert.vue'
+import EntityFormPage from '@components/pages/EntityFormPage.vue'
 import { reactive, ref } from 'vue'
 import { router } from '@inertiajs/vue3'
 import { CreateRoleInput } from '../../modules/roles/domain/validation'
