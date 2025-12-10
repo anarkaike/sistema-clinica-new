@@ -1,14 +1,17 @@
 <template>
   <a-form layout="vertical">
-    <a-tabs v-model:activeKey="screenForm.activeTheme" type="editable-card" class="w-full" @edit="onEdit">
-      <a-tab-pane v-for="(config, key) in configs" :key="key" :tab="`Tema ${config?.theme?.name ||''}`" :closable="key !== 'light'" class="grid grid-cols-3 sm:grid-cols-3 gap-4">
-        <ThemeBuilderMainForm v-model:configs="configs" v-model:active-theme="screenForm.activeTheme" />
-        <Card class="rounded-sm col-span-2">
-          <ThemeBuilderTests v-model:screenForm="screenForm" v-model:configs="configs" />
-        </Card>
-        <Card class="rounded-sm col-span-1">
-          <ThemeBuilderJson v-model:screenForm="screenForm" :json="configs" />
-        </Card>
+    <a-tabs :activeKey="screenForm.activeTheme" type="editable-card" class="w-full" @edit="onEdit">
+      <a-tab-pane 
+        v-for="(config, key) in configs" :key="key" :tab="`Tema ${config?.theme?.name ||''}`" 
+        :closable="key !== 'light'" class="grid grid-cols-3 sm:grid-cols-3 gap-4"
+      >
+
+        <ThemeBuilderMainForm v-modal:configs="configs" v-modal:active-theme="screenForm.activeTheme" @reset="handleReset" />
+
+        <Card class="rounded-sm col-span-2"><ThemeBuilderTests v-modal:screenForm="screenForm" v-modal:configs="configs" /></Card>
+
+        <Card class="rounded-sm col-span-1"><ThemeBuilderJson v-modal:screenForm="screenForm" v-modal:json="configs" /></Card>
+
       </a-tab-pane>
     </a-tabs>
   </a-form>
@@ -30,193 +33,51 @@ const configs = ref({
   light: {
     theme: {
       name: 'Claro',
-      description: 'Tema padrão claro',
-      status: 1,
-      color: {
-        background: '#FAFAFA',
-        primary: '#0069A9',
-        secondary: '#DBE9FE',
-        bright: '#0036e6'
-      },
-      colorPalette: {
-        green: {
-          color: '#16a34a',
-          appearance: {
-            default: {
-              normal: {
-                bg: { color: '#FAFAFA', darken: 0, lighten: 0, saturate: 0, desaturate: 0 },
-                bgGradient: [
-                  { color: '#16a34a', darken: 0, lighten: 0, saturate: 0, desaturate: 0 },
-                  { color: '#16a34a', darken: 0, lighten: 0, saturate: 0, desaturate: 0 }
-                ],
-                gradientAngle: 0,
-                text: { color: '#16a34a', darken: 0, lighten: 0, saturate: 0, desaturate: 0 },
-                border: { color: '#16a34a', darken: 0, lighten: 0, saturate: 0, desaturate: 0 }
-              },
-              hover: {},
-              active: {},
-              header: {},
-              headerIcon: {},
-              body: {},
-              footer: {}
-            },
-            soft: {
-              normal: {},
-              hover: {},
-              active: {}
-            },
-            solid: {
-              normal: {},
-              hover: {},
-              active: {}
-            },
-            ooutline: {
-              normal: {},
-              hover: {},
-              active: {}
-            },
-            ghost: {
-              normal: {},
-              hover: {},
-              active: {}
-            }
-          }
-        }
+      description: 'Tema claro'
+    },
+    colors: {
+      default: {
+        bg: '#f5f5f5',
+        text: '#333333',
       }
     }
   },
   dark: {
     theme: {
       name: 'Escuro',
-      description: 'Tema escuro',
-      status: 1,
-      color: {
-        background: '#FAFAFA',
-        primary: '#0069A9',
-        secondary: '#DBE9FE',
-        bright: '#0036e6'
-      },
-      colorPalette: {
-        green: {
-          color: '#16a34a',
-          appearance: {
-            default: {
-              normal: {
-                bg: { color: '#FAFAFA', darken: 0, lighten: 0, saturate: 0, desaturate: 0 },
-                bgGradient: [
-                  { color: '#16a34a', darken: 0, lighten: 0, saturate: 0, desaturate: 0 },
-                  { color: '#16a34a', darken: 0, lighten: 0, saturate: 0, desaturate: 0 }
-                ],
-                gradientAngle: 0,
-                text: { color: '#16a34a', darken: 0, lighten: 0, saturate: 0, desaturate: 0 },
-                border: { color: '#16a34a', darken: 0, lighten: 0, saturate: 0, desaturate: 0 }
-              },
-              hover: {},
-              active: {},
-              header: {},
-              headerIcon: {},
-              body: {},
-              footer: {}
-            },
-            soft: {
-              normal: {},
-              hover: {},
-              active: {}
-            },
-            solid: {
-              normal: {},
-              hover: {},
-              active: {}
-            },
-            ooutline: {
-              normal: {},
-              hover: {},
-              active: {}
-            },
-            ghost: {
-              normal: {},
-              hover: {},
-              active: {}
-            }
-          }
-        }
+      description: 'Tema escuro'
+    },
+    colors: {
+      default: {
+        bg: '#333333',
+        text: '#f5f5f5',
       }
     }
   },
-  highContrast: {
-    theme: {
-      name: 'Alto Constraste',
-      description: 'Tema Alto Constraste',
-      status: 1,
-      color: {
-        background: '#FAFAFA',
-        primary: '#0069A9',
-        secondary: '#DBE9FE',
-        bright: '#0036e6'
-      },
-      colorPalette: {
-        green: {
-          color: '#16a34a',
-          appearance: {
-            default: {
-              normal: {
-                bg: { color: '#FAFAFA', darken: 0, lighten: 0, saturate: 0, desaturate: 0 },
-                bgGradient: [
-                  { color: '#16a34a', darken: 0, lighten: 0, saturate: 0, desaturate: 0 },
-                  { color: '#16a34a', darken: 0, lighten: 0, saturate: 0, desaturate: 0 }
-                ],
-                gradientAngle: 0,
-                text: { color: '#16a34a', darken: 0, lighten: 0, saturate: 0, desaturate: 0 },
-                border: { color: '#16a34a', darken: 0, lighten: 0, saturate: 0, desaturate: 0 }
-              },
-              hover: {},
-              active: {},
-              header: {},
-              headerIcon: {},
-              body: {},
-              footer: {}
-            },
-            soft: {
-              normal: {},
-              hover: {},
-              active: {}
-            },
-            solid: {
-              normal: {},
-              hover: {},
-              active: {}
-            },
-            ooutline: {
-              normal: {},
-              hover: {},
-              active: {}
-            },
-            ghost: {
-              normal: {},
-              hover: {},
-              active: {}
-            }
-          }
-        }
-      }
-    }
-  }
 })
 
+// initialize configs with defaults immediately to avoid undefined during first render
+configs.value = JSON.parse(JSON.stringify(configs.value))
 
 onMounted(() => {
   const storedConfigs = localStorage.getItem('themeBuilder_configs');
-  const initialConfigs = configs.value;
-
+  const baseDefaults = JSON.parse(JSON.stringify(configs.value));
   if (storedConfigs) {
-    const parsedStoredConfigs = JSON.parse(storedConfigs);
-    configs.value = { ...initialConfigs, ...parsedStoredConfigs };
+    try {
+      const parsedStoredConfigs = JSON.parse(storedConfigs);
+      configs.value = { ...baseDefaults, ...parsedStoredConfigs };
+    } catch {
+      configs.value = baseDefaults;
+    }
+  } else {
+    configs.value = baseDefaults;
   }
 
   const storedScreenForm = localStorage.getItem('themeBuilder_screenForm');
   if (storedScreenForm) {
-    screenForm.value = JSON.parse(storedScreenForm);
+    try { screenForm.value = JSON.parse(storedScreenForm) } catch {}
   }
+  if (!configs.value[screenForm.value.activeTheme]) screenForm.value.activeTheme = 'light'
 })
 
 watch(
@@ -240,11 +101,11 @@ let newTabIndex = 0;
 const add = () => {
   newTabIndex++;
   const newKey = `newTheme${newTabIndex}`;
-  const themeToClone = configs.value[screenForm.activeTheme.value] || configs.value.light;
+  const themeToClone = configs.value[screenForm.value.activeTheme] || configs.value.light;
   configs.value[newKey] = JSON.parse(JSON.stringify(themeToClone));
   configs.value[newKey].theme.name = `Novo Tema ${newTabIndex}`;
   configs.value[newKey].theme.description = `Cópia de ${themeToClone.theme.name}`;
-  screenForm.activeTheme.value = newKey;
+  screenForm.value.activeTheme = newKey;
 }
 
 const remove = (targetKey) => {
@@ -255,8 +116,8 @@ const remove = (targetKey) => {
   const keys = Object.keys(configs.value);
   const removeIndex = keys.indexOf(targetKey);
 
-  if (screenForm.activeTheme.value === targetKey) {
-    screenForm.activeTheme.value = keys[removeIndex - 1] || keys[removeIndex + 1];
+  if (screenForm.value.activeTheme === targetKey) {
+    screenForm.value.activeTheme = keys[removeIndex - 1] || keys[removeIndex + 1];
   }
 
   delete configs.value[targetKey];
@@ -268,6 +129,15 @@ const onEdit = (targetKeyOrMouseEvent, action) => {
   } else {
     remove(targetKeyOrMouseEvent);
   }
+}
+
+const handleReset = () => {
+  try {
+    localStorage.removeItem('themeBuilder_configs')
+    localStorage.removeItem('themeBuilder_screenForm')
+  } catch {}
+  configs.value = JSON.parse(JSON.stringify(configs2.value))
+  screenForm.value = { activeJson: 'partial', activeTheme: 'light' }
 }
 
 </script>

@@ -1,0 +1,15 @@
+import { describe, it, expect, vi } from 'vitest'
+import { mount } from '@vue/test-utils'
+import { createPinia } from 'pinia'
+vi.mock('@inertiajs/vue3', () => ({ router: { visit: vi.fn() }, usePage: () => ({ props: { auth: { user: { business_id: 1 } } } }) }))
+vi.mock('../../modules/services/data/queries', () => ({ useCreateService: () => ({ mutateAsync: vi.fn().mockResolvedValue({}) }) }))
+import Create from '../Create.vue'
+
+describe('Services Create', () => {
+  it('renderiza formulário e permite preencher campos', async () => {
+    const wrapper = mount(Create, { global: { plugins: [createPinia()], stubs: { AppShell: { template: '<div><slot /></div>' } } } })
+    await wrapper.find('input[placeholder="Consulta"]').setValue('Consulta')
+    expect(wrapper.find('form').exists()).toBe(true)
+  })
+})
+
