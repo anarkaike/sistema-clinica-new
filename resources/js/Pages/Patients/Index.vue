@@ -1,42 +1,29 @@
 <template>
-  <AppShell>
-    <div class="space-y-4">
-      <PageHeader :title="'Pacientes'" :subtitle="'Gerencie seus pacientes'">
-        <template #actions>
-          <GlobalButton :disabled="syncing" @click="onSyncNow" :label="'Sincronizar'" icon="RefreshCcw" />
-        </template>
-      </PageHeader>
-
-      <Card>
-        <div class="flex items-center gap-2">
-          <div class="flex-1 h-11 rounded-xl bg-white border border-neutral-200 shadow-sm px-4 text-sm flex items-center gap-2">
-            <Search class="w-4 h-4 text-neutral-500" />
-            <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" placeholder="Buscar pacientes..." />
-          </div>
-        </div>
-
-        <ListPatients :businessId="businessId" :search="search" :searchLive="searchInput" :page="page" :per_page="pageSize" :filters="filters" />
-
-        <PaginationBar v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
-          <template #extra>
-            <span class="text-xs text-neutral-500">Última sincronização: {{ lastSyncLabel }}</span>
-          </template>
-        </PaginationBar>
-      </Card>
-    </div>
-  </AppShell>
+  <EntityIndexPage
+    :title="'Pacientes'"
+    :subtitle="'Gerencie seus pacientes'"
+    :pages="pages"
+    :lastSyncLabel="lastSyncLabel"
+    :lastSyncText="'Última sincronização'"
+    :syncing="syncing"
+    :onSyncNow="onSyncNow"
+    :searchPlaceholder="'Buscar pacientes...'"
+    v-model:search="search"
+    v-model:page="page"
+    v-model:pageSize="pageSize"
+    v-model:filters="filters"
+  >
+    <template #default="{ search, searchLive, page, per_page, filters }">
+      <ListPatients :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" />
+    </template>
+  </EntityIndexPage>
 </template>
 
 <script setup lang="ts">
-import AppShell from '@components/layout/AppShell.vue'
-import PageHeader from '@components/layout/PageHeader.vue'
-import PaginationBar from '@components/ui/PaginationBar.vue'
-import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
-import Card from '@components/ui/Card.vue'
+import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
 import ListPatients from '../../modules/patients/ui/ListPatients.vue'
-import { ref, computed, watchEffect, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { useDebounceFn } from '../../common/utils/debounce'
-import { Search } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/auth'
 import { pinia } from '../../stores'
 import { usePatientsCatalog } from '../../modules/patients/catalog/patients.store'
@@ -47,25 +34,21 @@ import { patientsKeys } from '../../modules/patients/data/keys'
 import { resyncStalePatients } from '../../modules/patients/data/queries'
 
 const search = ref('')
-const searchInput = ref('')
-const updateSearch = useDebounceFn((val) => { search.value = val; page.value = 1 }, 1000)
-watch(searchInput, (val) => { updateSearch(val) })
 const page = ref(1)
 const pageSize = ref(10)
 const filters = ref({})
-watch([page, filters], () => { updateSearch.cancel() })
 
 const syncing = ref(false)
 const auth = useAuthStore(pinia)
-const businessId = computed(() => auth?.user?.business_id || 0)
+const businessId = computed(() => Number(auth?.user?.business_id || 0))
 const store = usePatientsCatalog(pinia)
 const { records } = storeToRefs(store)
-const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: searchInput, pageRef: page, perPageRef: pageSize, matchFn: (e, t) => {
+const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: ((e, t) => {
   const term = String(t || '').toLowerCase(); if (!term) return true
   const name = String(e?.name || '').toLowerCase()
   const email = String(e?.email || '').toLowerCase()
   const phone = String(e?.phone || '').toLowerCase()
   return name.includes(term) || email.includes(term) || phone.includes(term)
-}, scopeFn: (arr) => arr })
+}) as any, scopeFn: ((arr) => arr) as any })
 const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, patientsKeys, resyncStalePatients, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
 </script>

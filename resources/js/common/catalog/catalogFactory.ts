@@ -67,16 +67,20 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
         persistTimer = setTimeout(async () => {
           const recordsArr = Array.from(this.records.values()).map(e => cloneJSON(e))
           const orderArr = this.order.slice()
-          const idxArr = Object.entries(this.indexes).map(([key, v]) => ({ key, ids: cloneJSON(v.ids), meta: cloneJSON(v.meta), lastSyncAt: v.lastSyncAt }))
-          const sumArr = Object.entries(this.summaries).map(([key, v]) => ({ key, meta: cloneJSON(v.meta), lastSyncAt: v.lastSyncAt }))
+          const idxEntries = Object.entries(this.indexes as Record<string, { ids: number[]; meta: any; lastSyncAt?: number }>)
+          const idxArr = idxEntries.map(([key, v]) => ({ key, ids: cloneJSON(v.ids), meta: cloneJSON(v.meta), lastSyncAt: v.lastSyncAt }))
+          const sumEntries = Object.entries(this.summaries as Record<string, { meta: any; lastSyncAt?: number }>)
+          const sumArr = sumEntries.map(([key, v]) => ({ key, meta: cloneJSON(v.meta), lastSyncAt: v.lastSyncAt }))
           try { await writePersist({ records: recordsArr, order: orderArr, indexes: idxArr, summaries: sumArr }) } catch {}
         }, 750)
       },
       async persistNow() {
         const recordsArr = Array.from(this.records.values()).map(e => cloneJSON(e))
         const orderArr = this.order.slice()
-        const idxArr = Object.entries(this.indexes).map(([key, v]) => ({ key, ids: cloneJSON(v.ids), meta: cloneJSON(v.meta), lastSyncAt: v.lastSyncAt }))
-        const sumArr = Object.entries(this.summaries).map(([key, v]) => ({ key, meta: cloneJSON(v.meta), lastSyncAt: v.lastSyncAt }))
+        const idxEntries = Object.entries(this.indexes as Record<string, { ids: number[]; meta: any; lastSyncAt?: number }>)
+        const idxArr = idxEntries.map(([key, v]) => ({ key, ids: cloneJSON(v.ids), meta: cloneJSON(v.meta), lastSyncAt: v.lastSyncAt }))
+        const sumEntries = Object.entries(this.summaries as Record<string, { meta: any; lastSyncAt?: number }>)
+        const sumArr = sumEntries.map(([key, v]) => ({ key, meta: cloneJSON(v.meta), lastSyncAt: v.lastSyncAt }))
         await writePersist({ records: recordsArr, order: orderArr, indexes: idxArr, summaries: sumArr })
       },
       upsert(entity: T & { id: number }) {
@@ -89,7 +93,7 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
         if (this.records.has(id)) {
           this.records.delete(id)
           this.order = this.order.filter(x => x !== id)
-          for (const [k, v] of Object.entries(this.indexes)) {
+          for (const [k, v] of Object.entries(this.indexes as Record<string, { ids: number[]; meta: any; lastSyncAt?: number }>)) {
             v.ids = v.ids.filter(x => x !== id)
             this.indexes[k] = v
           }

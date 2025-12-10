@@ -1,8 +1,8 @@
 <template>
   <div class="flex items-center justify-between mb-4">
     <div>
-      <h2 class="text-2xl font-bold !mb-0 !pb-0">{{ title }}</h2>
-      <div v-if="subtitle" class="text-neutral-500 text-sm">{{ subtitle }}</div>
+      <h2 class="text-2xl font-bold !mb-0 !pb-0" v-html="title"></h2>
+      <div v-if="subtitle" class="text-neutral-500 text-sm" v-html="subtitle"></div>
     </div>
     <div class="flex items-center gap-2">
       <slot name="actions" />

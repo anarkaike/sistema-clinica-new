@@ -21,5 +21,6 @@ class DatabaseSeeder extends Seeder
         $this->call(BusinessesDemoSeeder::class);
         $this->call(UsersDemoSeeder::class);
         $this->call(ServicesDemoSeeder::class);
+        $this->call(ModelTranslationsSeeder::class);
     }
 }

@@ -1,53 +1,54 @@
 <template>
   <div>
-    <SessionHeader title="Testes de Componentes" />
-
 
     <a-tabs v-model:activeKey="screenForm.activeAppearance">
       <a-tab-pane v-for="(appearance, key) in appearancies" :key="key" :tab="appearance">
-        <div class="grid grid-cols-5 gap-4">
-          <div class="col-span-1">
-            <a-tabs tab-position="left" v-model:activeKey="activeColorKey" :tabBarGutter="0" size="small">
-              <a-tab-pane v-for="c in colorTabs" :key="c.key">
-                <template #tab>
-                  <div class="block w-full px-4 py-1.5 rounded-md font-medium text-right !m-0" :style="{ backgroundColor: c.valor, color: '#000' }">{{ c.label }}</div>
-                </template>
-              </a-tab-pane>
-            </a-tabs>
-          </div>
-          <div class="col-span-4">
-            <div class="p-4 rounded-md border" :style="{ backgroundColor: currentColor?.valor || '#ffffff' }">
-              <div class="flex items-center justify-between">
-                <div class="font-semibold">{{ currentColor?.label }}</div>
-                <div class="text-xs">{{ currentColor?.tonalidade }} • {{ currentColor?.valor }}</div>
+        <a-tabs tab-position="left" v-model:activeKey="activeColorKey" :tabBarGutter="0" size="small">
+          <a-tab-pane v-for="color in colorTabs" :key="color.key">
+
+            <template #tab>
+              <div class="block !w-[100px] px-4 py-1.5 rounded-md font-medium text-right !-my-[7px] !-mx-[20px]" :style="{ backgroundColor: color.valor, color: '#000' }">
+                {{ color.label }}
+              </div>
+            </template>
+
+            <div class="-ml-[12px]">
+              <SessionHeader 
+                :title="`Cor <b>'${color.label}'</b> com aparência <b>'${appearance}'</b>`" 
+                :subtitle="`Testes de visualização de componentes do tema`"
+              />
+
+              <div class="flex gap-2">
+                <GlobalButtonNew :color="color"   :appearance="appearance" label="Botão Solid"     icon="Bolt" :label="color"  />
+                <GlobalButtonNew :color="color"   :appearance="appearance" label="Botão Outline"   icon="Bolt" onlyicon />
+                <CardColorNew    :variant="color" :appearance="appearance" title="Titulo do Card"  subtitle="Subtitulo do Card">
+                  Conteudo do Card<br />
+                  Outro Conteudo do Card<br />
+                  Conteudo do Card<br />
+                  Outro Conteudo do Card
+                </CardColorNew>
+              </div>
+
+              <div v-if="1!==1" class="rounded-md border !mt-10" :style="{ backgroundColor: currentColor?.valor || '#ffffff' }">
+                <div class="flex items-center justify-between">
+                  <div class="font-semibold">{{ currentColor?.label }}</div>
+                  <div class="text-xs">{{ currentColor?.tonalidade }} • {{ currentColor?.valor }}</div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </a-tab-pane>
-    </a-tabs>
 
-    <br /><br /><br />
-
-    <a-tabs v-model:activeKey="screenForm.activeTestes">
-      <a-tab-pane key="buttons" tab="Botões"> 
-        <div class="h-[calc(100vh-700px)] overflow-y-auto">
-          <Buttons v-model:screenForm="screenForm" v-model:configs="configs" />
-        </div>
-      </a-tab-pane>
-      <a-tab-pane key="cards" tab="Cards">
-        <div class="h-[calc(100vh-700px)] overflow-y-auto">
-          <Cards v-model:screenForm="screenForm" v-model:configs="configs" />
-        </div>
+          </a-tab-pane>
+        </a-tabs>
       </a-tab-pane>
     </a-tabs>
   </div>
 </template>
 <script setup>
 import { ref, computed } from 'vue'
-import Buttons from './ButtonsTab/Buttons.vue'
-import Cards from './CardsTab/Cards.vue'
 import SessionHeader from '@components/layout/SessionHeader.vue'
+import GlobalButtonNew from './NewComponents/GlobalButtonNew.vue'
+import CardColorNew from './NewComponents/CardNew.vue'
+
 const screenForm = defineModel('screenForm', {
   type: Object,
   required: true,
