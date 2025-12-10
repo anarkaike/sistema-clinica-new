@@ -1,17 +1,17 @@
 <template>
-  <Card title="Validação" subtitle="Form, regras e estados" headerIcon="FileCheck">
+  <Card :title="t('components.form.validation')" :subtitle="t('components.form.validationSubtitle')" headerIcon="FileCheck">
     <FormWrapper :model="model" :rules="rules" layout="vertical">
-      <a-form-item label="Nome" name="name">
-        <FieldInput v-model:value="model.name" type="text" placeholder="Seu nome" />
+      <a-form-item :label="t('components.form.name')" name="name">
+        <FieldInput v-model:value="model.name" type="text" :placeholder="t('components.form.yourName')" />
       </a-form-item>
-      <a-form-item label="Email" name="email">
-        <FieldInput v-model:value="model.email" type="text" placeholder="email@exemplo.com" />
+      <a-form-item :label="t('components.form.email')" name="email">
+        <FieldInput v-model:value="model.email" type="text" :placeholder="t('components.form.emailPlaceholder')" />
       </a-form-item>
-      <a-form-item label="Idade" name="age">
+      <a-form-item :label="t('components.form.age')" name="age">
         <FieldInput v-model:value="model.age" type="number" :min="0" />
       </a-form-item>
       <a-form-item>
-        <a-button type="primary" @click="submit">Enviar</a-button>
+        <a-button type="primary" @click="submit">{{ t('common.submit') }}</a-button>
       </a-form-item>
     </FormWrapper>
   </Card>
@@ -24,11 +24,13 @@ import FormWrapper from '@components/forms/FormWrapper.vue'
 import FieldInput from '@components/forms/FieldInput.vue'
 const model = reactive({ name: '', email: '', age: null })
 const rules = {
-  name: [{ required: true, message: 'Informe o nome' }],
-  email: [{ type: 'email', required: true, message: 'Email inválido' }],
-  age: [{ type: 'number', required: true, message: 'Idade inválida' }],
+  name: [{ required: true, message: t('components.form.errorName') }],
+  email: [{ type: 'email', required: true, message: t('components.form.errorEmail') }],
+  age: [{ type: 'number', required: true, message: t('components.form.errorAge') }],
 }
 function submit(){
   // AntD valida via form context; para demo, deixamos o envio acoplado ao botão
 }
 </script>
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()

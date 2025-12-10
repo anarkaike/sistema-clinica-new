@@ -12,6 +12,9 @@
               <Badge variant="outline">{{ r.slug }}</Badge>
             </div>
             <div class="text-sm text-neutral-600 mt-1" v-if="r.description">{{ r.description }}</div>
+            <div class="mt-2">
+              <button class="px-2 py-1 text-xs rounded border border-neutral-300 hover:bg-neutral-100" @click="onEdit(r.id)">Editar</button>
+            </div>
           </div>
         </div>
       </template>
@@ -29,6 +32,7 @@ import { storeToRefs } from 'pinia'
 import { pinia } from '../../../stores'
 import { roleMatches, scopeGlobal } from '../utils/filter'
 import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
+import { router } from '@inertiajs/vue3'
 
 const props = defineProps({
   businessId: { type: Number, required: true },
@@ -54,4 +58,6 @@ const { items } = useFilteredPagedList(records, {
 })
 
 watch([() => props.businessId, params], () => { try { query.refetch?.() } catch {} }, { immediate: true })
+
+function onEdit(id){ router.visit(`/roles/${id}/edit`) }
 </script>

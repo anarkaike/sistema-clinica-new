@@ -10,21 +10,23 @@ import dayGridPlugin from '@fullcalendar/daygrid'
 import timeGridPlugin from '@fullcalendar/timegrid'
 import interactionPlugin from '@fullcalendar/interaction'
 import listPlugin from '@fullcalendar/list'
+import { useLocaleStore } from '../../stores/locale'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps({ events: { type: Array, default: () => [] }, view: { type: String, default:'week' }, date: { type: Date, default: () => new Date() }, totalsByDay: { type: Object, default: () => ({}) } })
 
-const options = {
+const localeStore = useLocaleStore()
+const { t } = useI18n()
+const fcLocale = computed(() => localeStore.locale === 'pt-BR' ? 'pt-br' : 'en')
+const options = computed(() => ({
   plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin, listPlugin],
   initialView: props.view==='day' ? 'timeGridDay' : props.view==='list' ? 'listWeek' : 'timeGridWeek',
-  headerToolbar: {
-    left: 'prev,next today',
-    center: 'title',
-    right: 'timeGridWeek,timeGridDay'
-  },
+  headerToolbar: { left: 'prev,next today', center: 'title', right: 'timeGridWeek,timeGridDay' },
   height: 'auto',
   slotDuration: '00:30:00',
   allDaySlot: false,
-  locale: 'pt-br',
+  locale: fcLocale.value,
   events: props.events,
   eventColor: '#ffffff',
   eventTextColor: '#0a0a0a',
@@ -34,13 +36,13 @@ const options = {
   nowIndicator: true,
   dayHeaderFormat: { weekday: 'long' },
   initialDate: props.date,
-  buttonText: { today: 'Hoje', day: 'Dia', week: 'Semana', month: 'Mês' },
   dayHeaderContent(arg){
     const key = arg.date.toISOString().slice(0,10)
     const info = props.totalsByDay[key] || { count: 0, pill: '' }
-    const dayNum = arg.date.toLocaleDateString('pt-BR', { day:'2-digit' })
+    const dayNum = arg.date.toLocaleDateString(localeStore.locale, { day:'2-digit' })
     const pill = info.pill || ''
-    return { html: `<div class="hdr"><div class="hdr-title-num">${dayNum}</div>${pill?`<div class=\"hdr-pill\">${pill}</div>`:''}<div class="hdr-sub">${info.count} agendamentos</div></div>` }
+    const sub = t('agenda.recentAppointmentsCount', { count: info.count })
+    return { html: `<div class="hdr"><div class="hdr-title-num">${dayNum}</div>${pill?`<div class=\"hdr-pill\">${pill}</div>`:''}<div class="hdr-sub">${sub}</div></div>` }
   },
   eventClassNames: arg => {
     const s = arg.event.extendedProps?.status
@@ -69,5 +71,5 @@ const options = {
       </div>
     ` }
   }
-}
+}))
 </script>

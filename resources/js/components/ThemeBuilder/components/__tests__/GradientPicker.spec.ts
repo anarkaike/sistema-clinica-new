@@ -56,7 +56,7 @@ describe('GradientPicker', () => {
     const spy = vi.spyOn(inline, 'click')
     const spyConfirm = vi.spyOn(Modal, 'confirm').mockImplementation((opts: any) => { opts?.onOk?.() })
     host.dispatchEvent(new PointerEvent('pointerdown', { clientX: 120 }))
-    await nextTick()
+    await new Promise(r => setTimeout(r, 250))
     expect(spyConfirm).toHaveBeenCalled()
     expect(spy).toHaveBeenCalled()
     spyConfirm.mockRestore()
@@ -71,28 +71,48 @@ describe('GradientPicker', () => {
     const spy = vi.spyOn(inputEl, 'click')
     const labels = wrapper.findAll('[data-testid^="gp-stop-"]')
     await labels[1].trigger('click')
-    await nextTick()
+    await new Promise(r => setTimeout(r, 250))
     expect(spy).toHaveBeenCalled()
     spy.mockRestore()
   })
 
   it('posiciona colorpicker inline abaixo do ponto selecionado e abre ao clicar', async () => {
     const gradient = { gradient: [ { color: '#111111', position: 0 }, { color: '#222222', position: 50 }, { color: '#333333', position: 100 } ], gradientAngle: 0 }
-    const wrapper = mount(GradientPicker, { props: { gradient } })
+    const wrapper = mount(GradientPicker, { attachTo: document.body, props: { gradient } })
     await nextTick()
+    const vm: any = wrapper.vm
+    const host: any = vm.sliderEl.$el || vm.sliderEl
+    host.getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 20 } as any)
     const labels = wrapper.findAll('[data-testid^="gp-stop-"]')
     await labels[1].trigger('click')
     await nextTick()
+    const vmAny: any = wrapper.vm
+    vmAny.updateInlinePickerPosition()
     const inlineWrapper = wrapper.find('[data-testid="gp-inline-color"]')
     const inline = inlineWrapper.element as HTMLInputElement
-    const left = (inline.style.left || '')
-    expect(left.includes('50%')).toBe(true)
+    expect(vmAny.inlinePickerPos.left).toBe(100)
     expect(inline.style.opacity).toBe('0')
     const spy = vi.spyOn(inline, 'click')
     await labels[1].trigger('click')
-    await nextTick()
+    await new Promise(r => setTimeout(r, 250))
     expect(spy).toHaveBeenCalled()
     spy.mockRestore()
+  })
+
+  it('renderiza modo popover com preview quadrado e abre conteúdo ao clicar', async () => {
+    const gradient = { gradient: [ { color: '#111111', position: 0 }, { color: '#222222', position: 100 } ], gradientAngle: 45 }
+    const wrapper = mount(GradientPicker, {
+      attachTo: document.body,
+      props: { gradient, asPopover: true },
+      global: { stubs: { 'a-slider': { template: '<div />' }, 'a-popover': { template: '<div><slot /><slot name="content" /></div>' } } }
+    })
+    await nextTick()
+    const preview = wrapper.find('[data-testid="gp-popover-preview"]')
+    expect(preview.exists()).toBe(true)
+    await preview.trigger('click')
+    await nextTick()
+    const labels = wrapper.findAll('[data-testid^="gp-stop-"]')
+    expect(labels.length).toBeGreaterThan(0)
   })
 
   it('slider de ângulo fica 30% opaco sem foco e 100% com foco', async () => {

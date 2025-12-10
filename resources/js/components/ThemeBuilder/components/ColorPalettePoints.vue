@@ -124,6 +124,11 @@
       <input type="color" v-model="colorPoints.border" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
     </div>
   </div>
+  <div class="grid grid-cols-6 mt-3">
+    <div class="grid-cols-3 col-span-3">
+      <GradientPicker v-model:gradient="colorPoints" :asPopover="true" :previewSize="48" />
+    </div>
+  </div>
 </template>
 
 <script setup>
