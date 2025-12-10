@@ -9,6 +9,11 @@ export default {
     generateReport: 'Gerar Relatório', lastSync: 'Última sync', today: 'Hoje', create: 'Cadastrar',
     edit: 'Editar', delete: 'Excluir', submit: 'Enviar', all: 'Todas', confirm: 'Confirmar', confirmQuestion: 'Tem certeza desta ação?', clear: 'Limpar', apply: 'Aplicar'
   },
+  validation: {
+    invalid: 'Valor inválido', invalidType: 'Tipo inválido', invalidString: 'Texto inválido', invalidNumber: 'Número inválido',
+    email: 'Email inválido', url: 'URL inválida', minChars: 'Mínimo de {count} caracteres', maxChars: 'Máximo de {count} caracteres',
+    minItems: 'Selecione pelo menos {count} itens', maxItems: 'Selecione no máximo {count} itens', tooSmall: 'Valor abaixo do mínimo', tooBig: 'Valor acima do máximo'
+  }
   menu: {
     dashboard: 'Dashboard', general: 'Geral', dashboardV2: 'Dashboard V2', metrics: 'Métricas Operacionais',
     finance: 'Financeiro', reports: 'Relatórios', patientExperience: 'Experiência do Paciente', agenda: 'Agenda',
