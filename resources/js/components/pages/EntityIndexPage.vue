@@ -4,7 +4,7 @@
       <PageHeader :title="title" :subtitle="subtitle">
         <template #actions>
           <slot name="header-actions" />
-          <GlobalButton :disabled="syncing" @click="onSyncNow" :label="syncLabel" icon="RefreshCcw" />
+          <GlobalButton :disabled="syncing" @click="onSyncNow" :label="(syncLabel && syncLabel.length) ? syncLabel : t('common.sync')" icon="RefreshCcw" />
         </template>
       </PageHeader>
 

@@ -1,7 +1,7 @@
 <template>
   <div>
     <SessionHeader 
-      :title="`Cor <b class='text-${currentColorData.key||''}-500'>'${currentColorData.label||''}'</b> com aparência <b class='text-${currentColorData.key||''}-500'>'${currentAppearance}'</b>`" 
+      :title="`Cor <b style='color: ${currentColorData.valor||''}'>'${currentColorData.label||''}'</b> com aparência <b>'${currentAppearance}'</b>`" 
       :subtitle="t('themeBuilder.componentExamples.subtitle')"
     />
 
