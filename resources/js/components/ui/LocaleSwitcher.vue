@@ -12,5 +12,10 @@ import { useLocaleStore } from '../../stores/locale'
 
 const store = useLocaleStore()
 const locale = computed(() => store.locale)
-function onChange(val: 'pt-BR' | 'en-US') { store.setLocale(val) }
+async function onChange(val: 'pt-BR' | 'en-US') {
+  try {
+    await fetch('/locale', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ locale: val }) })
+  } catch {}
+  store.setLocale(val)
+}
 </script>

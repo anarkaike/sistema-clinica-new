@@ -217,9 +217,19 @@ const gradientPositions = computed({
 })
 
 const selectedGradientIndex = ref(0)
+const DEFAULT_STOPS = [
+  { color: '#ffffff', position: 0 },
+  { color: '#000000', position: 100 }
+]
 const selectedGradientColor = computed({
-  get() { return gradientRef.value.gradient[selectedGradientIndex.value]?.color || '#000000' },
-  set(v) { if (gradientRef.value.gradient[selectedGradientIndex.value]) gradientRef.value.gradient[selectedGradientIndex.value].color = v }
+  get() {
+    const stops = Array.isArray(gradientRef.value.gradient) ? gradientRef.value.gradient : DEFAULT_STOPS
+    return stops[selectedGradientIndex.value]?.color || (selectedGradientIndex.value === 0 ? '#ffffff' : '#000000')
+  },
+  set(v) {
+    const stops = Array.isArray(gradientRef.value.gradient) ? gradientRef.value.gradient : DEFAULT_STOPS
+    if (stops[selectedGradientIndex.value]) stops[selectedGradientIndex.value].color = v
+  }
 })
 
 const gradientStyle = computed(() => {
@@ -446,7 +456,14 @@ const handleLabelDblClick = (index) => {
   confirmDeletePoint(index)
 }
 
-onMounted(() => { nextTick(() => {
+onMounted(() => {
+  const stops = Array.isArray(gradientRef.value.gradient) ? gradientRef.value.gradient : []
+  if (!Array.isArray(gradientRef.value.gradient) || stops.length < 2 || stops.every(s => !s || !s.color)) {
+    gradientRef.value.gradient = DEFAULT_STOPS.map(s => ({ ...s }))
+  }
+  if (gradientRef.value.gradientAngle == null) gradientRef.value.gradientAngle = 0
+  if (selectedGradientIndex.value >= (gradientRef.value.gradient?.length || 0)) selectedGradientIndex.value = 0
+  nextTick(() => {
   bindSliderListeners()
   applyHandleColors(); applyStopHoverColors()
   updateInlinePickerPosition()
@@ -461,7 +478,8 @@ onMounted(() => { nextTick(() => {
   }
   window.addEventListener('resize', updateInlinePickerPosition)
   window.addEventListener('scroll', updateInlinePickerPosition, true)
-}) })
+  })
+})
 
 let listenersBound = false
 const unbindSliderListeners = () => {

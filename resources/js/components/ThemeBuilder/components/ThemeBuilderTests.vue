@@ -1,9 +1,8 @@
 <template>
   <div>
-
     <a-tabs v-model:activeKey="screenForm.activeAppearance">
-      <a-tab-pane v-for="(appearance, key) in appearancies" :key="key" :tab="appearance">
-        <a-tabs tab-position="left" v-model:activeKey="activeColorKey" :tabBarGutter="0" size="small">
+      <a-tab-pane v-for="(appearance, key) in appearancies" :key="appearance" :tab="appearance">
+        <a-tabs tab-position="left" v-model:activeKey="screenForm.activeColor" :tabBarGutter="0" size="small">
           <a-tab-pane v-for="color in colorTabs" :key="color.key">
 
             <template #tab>
@@ -13,28 +12,7 @@
             </template>
 
             <div class="-ml-[12px]">
-              <SessionHeader 
-                :title="`Cor <b>'${color.label}'</b> com aparência <b>'${appearance}'</b>`" 
-                :subtitle="`Testes de visualização de componentes do tema`"
-              />
-
-              <div class="flex gap-2">
-                <GlobalButtonNew :color="color"   :appearance="appearance" label="Botão Solid"     icon="Bolt" :label="color"  />
-                <GlobalButtonNew :color="color"   :appearance="appearance" label="Botão Outline"   icon="Bolt" onlyicon />
-                <CardColorNew    :variant="color" :appearance="appearance" title="Titulo do Card"  subtitle="Subtitulo do Card">
-                  Conteudo do Card<br />
-                  Outro Conteudo do Card<br />
-                  Conteudo do Card<br />
-                  Outro Conteudo do Card
-                </CardColorNew>
-              </div>
-
-              <div v-if="1!==1" class="rounded-md border !mt-10" :style="{ backgroundColor: currentColor?.valor || '#ffffff' }">
-                <div class="flex items-center justify-between">
-                  <div class="font-semibold">{{ currentColor?.label }}</div>
-                  <div class="text-xs">{{ currentColor?.tonalidade }} • {{ currentColor?.valor }}</div>
-                </div>
-              </div>
+              <ComponentExamples v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subconfigs" />
             </div>
 
           </a-tab-pane>
@@ -44,10 +22,8 @@
   </div>
 </template>
 <script setup>
-import { ref, computed } from 'vue'
-import SessionHeader from '@components/layout/SessionHeader.vue'
-import GlobalButtonNew from './NewComponents/GlobalButtonNew.vue'
-import CardColorNew from './NewComponents/CardNew.vue'
+import { ref, computed, onMounted, watch } from 'vue'
+import ComponentExamples from './Components2/ComponentExamples.vue'
 
 const screenForm = defineModel('screenForm', {
   type: Object,
@@ -82,23 +58,30 @@ const colorTabs = ref([
   { key: 'neutral', label: 'Neutral', tonalidade: 300, valor: '#d4d4d4' },
   { key: 'stone', label: 'Stone', tonalidade: 300, valor: '#d6d3d1' }
 ])
-const activeColorKey = ref(colorTabs.value[0]?.key || 'red')
-const currentColor = computed(() => colorTabs.value.find(c => c.key === activeColorKey.value))
+onMounted(() => { if (!screenForm.value?.activeColor) screenForm.value.activeColor = colorTabs.value[0]?.key || 'red' })
+watch(() => screenForm.value?.activeColor, () => { const idx = colorTabs.value.findIndex(x => x.key === screenForm.value?.activeColor); const c = idx >= 0 ? colorTabs.value[idx] : null; if (c) { screenForm.value.activeColorData = c; screenForm.value.activeColorIndex = idx } })
+onMounted(() => { const idx = colorTabs.value.findIndex(x => x.key === (screenForm.value?.activeColor || colorTabs.value[0]?.key)); const c = idx >= 0 ? colorTabs.value[idx] : colorTabs.value[0]; if (c) { screenForm.value.activeColorData = c; screenForm.value.activeColorIndex = idx >= 0 ? idx : 0 } })
+
+const ensureConfigsPath = () => {
+  if (typeof configs.value === 'string') {
+    try { configs.value = JSON.parse(configs.value || '{}') } catch { configs.value = {} }
+  }
+  if (!configs.value || typeof configs.value !== 'object') configs.value = {}
+  const colorKey = screenForm.value?.activeColor || (colorTabs.value[0]?.key || 'red')
+  const appearanceKey = screenForm.value?.activeAppearance || (appearancies[0] || 'solid')
+  if (!configs.value[colorKey]) configs.value[colorKey] = {}
+  if (!configs.value[colorKey][appearanceKey]) configs.value[colorKey][appearanceKey] = {}
+  return { colorKey, appearanceKey }
+}
+
+const subconfigs = computed({
+  get() {
+    const { colorKey, appearanceKey } = ensureConfigsPath()
+    return configs.value[colorKey][appearanceKey]
+  },
+  set(val) {
+    const { colorKey, appearanceKey } = ensureConfigsPath()
+    configs.value[colorKey][appearanceKey] = val || {}
+  }
+})
 </script>
-<style scoped>
-.ant-tabs-left > .ant-tabs-nav .ant-tabs-tab {
-  padding: 0 !important;
-  margin: 0.667px 0 !important;
-}
-.ant-tabs-left > .ant-tabs-nav {
-  padding: 0 !important;
-}
-.ant-tabs-left > .ant-tabs-nav .ant-tabs-tab-btn {
-  display: block;
-  width: 100%;
-  padding: 0 !important;
-}
-.ant-tabs-left > .ant-tabs-nav .ant-tabs-nav-list {
-  gap: 0 !important;
-}
-</style>
