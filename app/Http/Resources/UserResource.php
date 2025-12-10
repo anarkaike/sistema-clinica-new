@@ -2,9 +2,7 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class UserResource extends JsonResource
+class UserResource extends BaseResource
 {
     public function toArray($request): array
     {
@@ -18,8 +16,8 @@ class UserResource extends JsonResource
             'birth_date' => optional($this->birth_date)->toDateString(),
             'avatar_url' => $this->avatar_url,
             'is_active' => (bool) $this->is_active,
-            'created_at' => optional($this->created_at)->toIso8601String(),
-            'updated_at' => optional($this->updated_at)->toIso8601String(),
+            'created_at' => $this->iso($this->created_at),
+            'updated_at' => $this->iso($this->updated_at),
         ];
     }
 }

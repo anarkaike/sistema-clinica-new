@@ -205,11 +205,13 @@ const applyStopHoverColors = () => {
 }
 
 let suppressPickerOpenOnce = false
+let suppressUntil = 0
 const tryShowPicker = (target) => {
   if (typeof target.click === 'function') target.click()
   if (typeof target.focus === 'function') target.focus()
 }
 const openColorPicker = () => {
+  if (Date.now() < suppressUntil) return
   colorPickerVisible.value = true
   nextTick(() => {
     setTimeout(() => {
@@ -251,7 +253,7 @@ const handlePointerDown = (e) => {
       window.removeEventListener('pointerup', onUp, true)
       const dx = Math.abs((ev && (ev.clientX ?? downX)) - downX)
       const dy = Math.abs((ev && (ev.clientY ?? downY)) - downY)
-      if (suppressPickerOpenOnce) { suppressPickerOpenOnce = false; return }
+      if (Date.now() < suppressUntil || suppressPickerOpenOnce) { suppressPickerOpenOnce = false; return }
       if (isHandleDown && dx < 3 && dy < 3) openColorPicker()
     }
     window.addEventListener('pointerup', onUp, true)
@@ -304,6 +306,7 @@ const handleDoubleClick = (e) => {
     const h = handleEls[i]
     if (h === target || (target.closest && target.closest('.ant-slider-handle') === h)) {
       suppressPickerOpenOnce = true
+      suppressUntil = Date.now() + 500
       closeColorPicker()
       confirmDeletePoint(i)
       break
@@ -321,6 +324,7 @@ const handleLabelClick = (evt, index) => {
 const handleLabelDblClick = (index) => {
   if (labelClickTimer) { clearTimeout(labelClickTimer); labelClickTimer = null }
   suppressPickerOpenOnce = true
+  suppressUntil = Date.now() + 500
   closeColorPicker()
   confirmDeletePoint(index)
 }
@@ -388,7 +392,7 @@ const clickMark = (evt, point) => {
 }
 const dblClickMark = (point) => {
   const idx = (gradientRef.value.gradient || []).findIndex(s => s.position === point)
-  if (idx >= 0) { suppressPickerOpenOnce = true; closeColorPicker(); confirmDeletePoint(idx) }
+  if (idx >= 0) { suppressPickerOpenOnce = true; suppressUntil = Date.now() + 500; closeColorPicker(); confirmDeletePoint(idx) }
 }
 watch(gradientPositions, () => nextTick(updateInlinePickerPosition))
 
