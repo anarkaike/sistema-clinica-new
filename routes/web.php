@@ -53,6 +53,8 @@ Route::get('/services', function () {
 Route::get('/roles', function () {
     return Inertia::render('Roles/Index');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/roles/create', function () { return Inertia::render('Roles/Create'); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/roles/:id/edit', function ($id) { return Inertia::render('Roles/Edit', ['id' => $id]); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::get('/profile', function () {
     return Inertia::render('Profile/Index');

@@ -1,6 +1,7 @@
 import { createEntityApi } from '../../../common/api/entityApiFactory'
 import { User } from '../domain/model'
 import { UserSchema, CreateUserInput, UpdateUserInput } from '../domain/validation'
+import { getEntityFieldOptions } from '../../lookups/entity'
 
 const api = createEntityApi({
   basePath: '/users',
@@ -46,4 +47,8 @@ export async function syncDelta(params: { business_id: number; updated_since?: s
   const normalized = (changed || []).map((u: any) => UserSchema.parse({ business_id: params.business_id, ...u })) as User[]
   const tombstones = (deleted || []).map((d: any) => ({ id: Number(d.id), deleted_at: d.deleted_at }))
   return { changed: normalized, deleted: tombstones, serverTime }
+}
+
+export async function getUserFieldOptions(field: string, idMode: 'id' | 'value' = 'id') {
+  return await getEntityFieldOptions('users', field, idMode)
 }
