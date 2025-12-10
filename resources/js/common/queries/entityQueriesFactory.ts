@@ -1,4 +1,5 @@
 import { useQuery, useMutation } from '@tanstack/vue-query'
+import { successT, errorT } from '../../components/ui/notify-i18n'
 import { computed, unref } from 'vue'
 
 export function createEntityQueries<T>(deps: {
@@ -90,7 +91,8 @@ export function createEntityQueries<T>(deps: {
     const store = useCatalog()
     return useMutation({
       mutationFn: async (payload: any) => await api.create(payload),
-      onSuccess(entity) { store.upsert(entity) }
+      onSuccess(entity) { store.upsert(entity); try { successT('components.notifications.saved','components.notifications.savedDesc') } catch {} },
+      onError() { try { errorT('components.notifications.serverError','components.notifications.tryLater') } catch {} }
     })
   }
 
@@ -98,7 +100,8 @@ export function createEntityQueries<T>(deps: {
     const store = useCatalog()
     return useMutation({
       mutationFn: async ({ id, payload }: { id: number; payload: any }) => await api.update(id, payload),
-      onSuccess(entity) { store.upsert(entity) }
+      onSuccess(entity) { store.upsert(entity); try { successT('components.notifications.done','components.notifications.updated') } catch {} },
+      onError() { try { errorT('components.notifications.serverError','components.notifications.tryLater') } catch {} }
     })
   }
 
@@ -106,7 +109,8 @@ export function createEntityQueries<T>(deps: {
     const store = useCatalog()
     return useMutation({
       mutationFn: async (id: number) => await api.remove(id),
-      onSuccess({ id }) { store.remove(id) }
+      onSuccess({ id }) { store.remove(id); try { successT('components.notifications.deleted','components.notifications.deletedDesc') } catch {} },
+      onError() { try { errorT('components.notifications.serverError','components.notifications.tryLater') } catch {} }
     })
   }
 

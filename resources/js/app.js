@@ -32,6 +32,12 @@ createInertiaApp({
                 theme.init()
                 const localeStore = useLocaleStore(pinia)
                 localeStore.init()
+                try {
+                    const serverLocale = props?.initialPage?.props?.locale
+                    if (typeof serverLocale === 'string' && serverLocale) {
+                        localeStore.setLocale(serverLocale)
+                    }
+                } catch {}
                 const isDev = import.meta.env?.DEV
                 const antdLocale = localeStore.locale === 'pt-BR' ? ptBR : enUS
                 return () => h(ConfigProvider, { locale: antdLocale, theme: theme.antdTheme }, () => [h(App, props), isDev ? h(VueQueryDevtools) : null])
