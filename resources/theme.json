@@ -1,0 +1,510 @@
+{
+  "light": {
+    "theme": {
+      "name": "Claro",
+      "description": "Tema claro",
+      "color": {
+        "background": "#FAFAFA",
+        "primary": "#0069A9",
+        "secondary": "#DBE9FE",
+        "bright": "#0036e6"
+      }
+    },
+    "colors": {
+      "red": {
+        "colorMain": {
+          "default": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "header": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "footer": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          }
+        }
+      },
+      "lime": {
+        "colorMain": {
+          "default": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "header": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "footer": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          }
+        }
+      },
+      "emerald": {
+        "colorMain": {
+          "default": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "header": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "footer": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          }
+        }
+      },
+      "cyan": {
+        "colorMain": {
+          "default": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "header": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "footer": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          }
+        }
+      },
+      "indigo": {
+        "colorMain": {
+          "default": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "header": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "footer": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          }
+        }
+      },
+      "pink": {
+        "colorMain": {
+          "default": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "header": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "footer": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          }
+        }
+      },
+      "gray": {
+        "colorMain": {
+          "default": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "header": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "footer": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          }
+        }
+      },
+      "stone": {
+        "colorMain": {
+          "default": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "header": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          },
+          "footer": {
+            "bg": "#CCCCCC",
+            "title": "#000000",
+            "subtitle": "#000000",
+            "icon": "#000000",
+            "gradient": [
+              {
+                "color": "#CCCCCC",
+                "position": 0
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 100
+              }
+            ],
+            "gradientAngle": 0,
+            "border": "#000000",
+            "text": "#000000"
+          }
+        }
+      }
+    }
+  },
+  "dark": {
+    "theme": {
+      "name": "Escuro",
+      "description": "Tema escuro"
+    }
+  }
+}
