@@ -8,15 +8,15 @@
     <a-tabs>
       <a-tab-pane key="default" tab="Padrão">
         <div class="-mt-2 mb-2">Configuração padrão do componente</div>
-        <ColorPalettePoints v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subconfigs" />
+        <ColorPalettePoints v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subDefault" />
       </a-tab-pane>
       <a-tab-pane key="header" tab="Cabeçalho">
         <div class="-mt-2 mb-2">Configuração para header do componente (Exemplo: como nos cards e modais)</div>
-        <ColorPalettePoints v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subconfigs" />
+        <ColorPalettePoints v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subHeader" />
       </a-tab-pane>
       <a-tab-pane key="footer" tab="Rodape">
         <div class="-mt-2 mb-2">Configuração para footer do componente (Exemplo: como nos cards e modais)</div>
-        <ColorPalettePoints v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subconfigs" />
+        <ColorPalettePoints v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subFooter" />
       </a-tab-pane>
     </a-tabs>
 
@@ -69,4 +69,14 @@ const subconfigs = defineModel('subconfigs', {
 const sf = () => (typeof screenForm?.value !== 'undefined' ? screenForm.value : screenForm)
 const currentColorData = computed(() => (sf()?.activeColorData) || {})
 const currentAppearance = computed(() => (sf()?.activeAppearance) || 'solid')
+
+const defaultPreset = () => ({
+  bg: '#CCCCCC', title: '#000000', subtitle: '#000000', icon: '#000000',
+  gradient: [ { color: '#CCCCCC', position: 0 }, { color: '#FFFFFF', position: 100 } ],
+  gradientAngle: 0, border: '#000000', text: '#000000'
+})
+const ensureKey = (key) => { const sc = subconfigs.value || (subconfigs.value = {}); if (!sc[key]) sc[key] = defaultPreset() }
+const subDefault = computed({ get(){ ensureKey('default'); return subconfigs.value.default }, set(v){ ensureKey('default'); subconfigs.value.default = v || defaultPreset() } })
+const subHeader  = computed({ get(){ ensureKey('header');  return subconfigs.value.header },  set(v){ ensureKey('header');  subconfigs.value.header  = v || defaultPreset() } })
+const subFooter  = computed({ get(){ ensureKey('footer');  return subconfigs.value.footer },  set(v){ ensureKey('footer');  subconfigs.value.footer  = v || defaultPreset() } })
 </script>
