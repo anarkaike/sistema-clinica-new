@@ -24,6 +24,15 @@ class TenantRequestContext
             'method' => $request->method(),
         ]);
 
+        if ($businessId) {
+            \Illuminate\Support\Facades\Config::set('cache.prefix', 'business_'.$businessId);
+            if (function_exists('session')) {
+                \Illuminate\Support\Facades\Config::set('session.cookie', 'sess_business_'.$businessId);
+                if (session()) {
+                    session()->put('business_id', $businessId);
+                }
+            }
+        }
         $response = $next($request);
         if (method_exists($response, 'header')) {
             $response->header('X-Request-Id', $requestId);
@@ -31,4 +40,3 @@ class TenantRequestContext
         return $response;
     }
 }
-

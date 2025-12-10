@@ -23,16 +23,20 @@
   - Regras de acesso baseadas em usuário/roles e `business_id`.
 - `app/Http/Resources/<Entidade>Resource.php` e `Resources/<Entidade>Collection.php`
   - Serialização estável/canônica para o frontend.
+  - Nunca expor campos sensíveis; para `users`, ocultar `password/remember_token` e normalizar campos.
 - `app/Services/<Entidade>Service.php` (opcional)
   - Orquestra regras de negócio complexas, evitando lógica no controller.
 - `app/Http/Controllers/<Entidade>Controller.php`
   - Endpoints CRUD; paginar, filtrar por `business_id`, ordenar; usar Resources.
+  - Para entidades sem coluna direta `business_id` (ex.: `users`), use `ResourceController` com escopo por `TenantContext` e aplique policies por posse (membership).
 - `routes/api.php`
-  - Rotas RESTful (`/api/<entidade>`), incluindo sync/delta (ver seção Sync).
+  - Rotas RESTful (`/api/v1/<entidade>`), incluindo sync/delta (ver seção Sync), protegidas por `auth:sanctum`.
+  - Rotas CRUD devem estar versionadas (`/api/v1`) e protegidas por `auth:sanctum` e `throttle:api`.
 - `database/factories/<Entidade>Factory.php` e `database/seeders/<Entidade>Seeder.php`
   - Dados de teste/seed; sempre atribuir `business_id` coerente.
 - `app/Observers/<Entidade>Observer.php` (opcional)
   - Auditoria, normalização ou side-effects ao criar/atualizar/excluir.
+  - Para `users`, criar `Membership` automaticamente no `created` usando `TenantContext`/`business_id` da request.
 
 ### Estruturas (exemplos simplificados)
 - Migration:
@@ -77,12 +81,14 @@ public function index(Request $request) {
   - Estado normalizado: `records` (Map id→registro), `order` (ids), `indexes: Record<key, { ids, meta, lastSyncAt }>` e `summaries: Record<key, { meta, lastSyncAt }>`; operações `upsert`, `remove`, `setIndex`, `setSummary` e persistência.
 - `resources/js/modules/<entidade>/catalog/selectors.ts`
   - Seletores reativos para listas/combos/detalhes a partir do catálogo.
+  - Implementar seletores para todas as entidades (`users`, `services`) com meta derivada do índice.
 - `resources/js/app/bootstrap/queryClient.ts`
   - Inicializa `QueryClient`, persistência IndexedDB, broadcast entre abas e Devtools.
 - `resources/js/utils/keys.ts`
   - Convenções de `queryKey` com escopo `business_id` e filtros.
 - `resources/js/validation/<entidade>.ts`
   - Schemas (ex.: zod) para entrada/saída.
+  - Definir schemas para `services` alinhados às migrations (campos `nullable`).
 - Páginas e componentes:
 - `resources/js/Pages/<Entidade>/Index.vue`, `Create.vue`, `Edit.vue`, `Show.vue`.
 - `resources/js/modules/<entidade>/ui/List<Entidade>.vue`, combos e forms.
@@ -118,10 +124,10 @@ export const keys = {
 
 ## Sync/Delta
 - Padrão recomendado: endpoint de delta com `updated_since` e tombstones de exclusão.
-  - `GET /api/<entidade>/sync?business_id=...&updated_since=ISO8601`
+  - `GET /api/v1/<entidade>/sync?business_id=...&updated_since=ISO8601`
   - Resposta: `{ changed: [...], deleted: [{id, deleted_at}, ...], serverTime }`.
 - Alternativa: enviar mapa de versões do cliente (ids + `updated_at`) ou `exclude_ids[]`.
-  - `GET /api/<entidade>/sync?exclude_ids[]=1&exclude_ids[]=2&business_id=...`
+  - `GET /api/v1/<entidade>/sync?exclude_ids[]=1&exclude_ids[]=2&business_id=...`
 - Otimização: ETag por lista (`queryKey`), `If-None-Match` para 304 sem corpo; para registros individuais, ETag por `id`.
 - No Catálogo: manter `lastSyncAt` por índice e `updatedAt` por item; método `resyncStale(maxAge)` aciona `syncDelta` apenas para itens/índices fora do SLA.
 
@@ -137,6 +143,7 @@ export const keys = {
   - Requests, Policy, Resource e Controller CRUD + `sync`.
   - Rotas em `routes/api.php` (incluindo `sync`).
   - Factory/Seeder.
+  - Para `users`: usar `ResourceController`, aplicar Policy por membership e criar `Membership` no `Observer`.
 - Frontend:
   - `api.ts` com funções CRUD e `syncDelta`.
   - `queries.ts` com `queryKey` escopados.
@@ -144,6 +151,7 @@ export const keys = {
   - Páginas e componentes essenciais.
   - Bootstrap de `QueryClient` com persistência/broadcast.
   - Validações e utils.
+  - Para `services`: incluir `domain/validation.ts` e `catalog/selectors.ts`.
 - Testes: unidade, integração e E2E.
 
 ## Observações

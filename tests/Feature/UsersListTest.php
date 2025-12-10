@@ -29,7 +29,9 @@ class UsersListTest extends TestCase
         Membership::factory()->create(['user_id' => $u3->id, 'business_id' => $b2->business_id, 'role_id' => $role->role_id, 'business_unit_id' => null]);
 
         // filtro por business_id
-        $res = $this->getJson('/api/users?business_id='.$b1->business_id);
+        $actor = User::factory()->create();
+        $token = $actor->createToken('api')->plainTextToken;
+        $res = $this->withHeader('Authorization', 'Bearer '.$token)->getJson('/api/v1/users?business_id='.$b1->business_id);
         $res->assertStatus(200);
         $ids = collect($res->json('data'))->pluck('id')->all();
         $this->assertContains($u1->id, $ids);
@@ -38,7 +40,7 @@ class UsersListTest extends TestCase
 
         // filtro por business_id + search (somente se driver suportar ILIKE)
         if (config('database.default') !== 'sqlite') {
-            $res2 = $this->getJson('/api/users?business_id='.$b1->business_id.'&search=Ana');
+            $res2 = $this->withHeader('Authorization', 'Bearer '.$token)->getJson('/api/v1/users?business_id='.$b1->business_id.'&search=Ana');
             $res2->assertStatus(200);
             $ids2 = collect($res2->json('data'))->pluck('id')->all();
             $this->assertContains($u1->id, $ids2);

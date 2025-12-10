@@ -1,5 +1,9 @@
-import axios from 'axios'
+import axios, { AxiosInstance } from 'axios'
 import { configureAxiosAuth } from './utils/axiosAuth'
+
+declare global {
+  interface Window { axios: AxiosInstance }
+}
 
 if (typeof window !== 'undefined') {
   window.axios = axios

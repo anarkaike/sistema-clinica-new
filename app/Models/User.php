@@ -23,6 +23,7 @@ class User extends Model
 
     protected $fillable = ['name', 'email', 'email_verified_at', 'password', 'remember_token', 'full_name', 'cpf', 'phone', 'birth_date', 'avatar_url', 'last_login_at', 'is_active', 'force_clear_cache', 'created_by', 'updated_by', 'auth_user_id', 'deleted_by'];
     protected $casts = ['email_verified_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'birth_date' => 'date', 'last_login_at' => 'datetime', 'is_active' => 'boolean', 'force_clear_cache' => 'boolean', 'deleted_at' => 'datetime'];
+    protected $hidden = ['password', 'remember_token'];
 
 
     public function memberships()

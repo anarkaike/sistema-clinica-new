@@ -11,7 +11,7 @@ describe('GradientPicker', () => {
       global: { stubs: { 'a-slider': { template: '<div />' } } }
     })
     await nextTick()
-    const colorInput = wrapper.find('[data-testid="gp-color-input"]')
+    const colorInput = wrapper.find('[data-testid="gp-inline-color"]')
     await colorInput.setValue('#abcdef')
     // seleciona ponto 1 para o colorpicker refletir nele
     const labels = wrapper.findAll('[data-testid^="gp-stop-"]')
@@ -39,6 +39,27 @@ describe('GradientPicker', () => {
     host.dispatchEvent(new PointerEvent('pointerdown', { clientX: 120 }))
     await nextTick()
     expect(gradient.gradient.length).toBe(3)
+    spy.mockRestore()
+  })
+
+  it('abre colorpicker após adicionar ponto com confirmação', async () => {
+    const gradient = { gradient: [ { color: '#111111', position: 0 }, { color: '#222222', position: 100 } ], gradientAngle: 0 }
+    const wrapper = mount(GradientPicker, {
+      attachTo: document.body,
+      props: { gradient },
+    })
+    await nextTick()
+    const vm: any = wrapper.vm
+    const host: any = vm.sliderEl.$el || vm.sliderEl
+    host.getBoundingClientRect = () => ({ left: 0, width: 200 } as any)
+    const inline = wrapper.find('[data-testid="gp-inline-color"]').element as HTMLInputElement
+    const spy = vi.spyOn(inline, 'click')
+    const spyConfirm = vi.spyOn(Modal, 'confirm').mockImplementation((opts: any) => { opts?.onOk?.() })
+    host.dispatchEvent(new PointerEvent('pointerdown', { clientX: 120 }))
+    await nextTick()
+    expect(spyConfirm).toHaveBeenCalled()
+    expect(spy).toHaveBeenCalled()
+    spyConfirm.mockRestore()
     spy.mockRestore()
   })
 
