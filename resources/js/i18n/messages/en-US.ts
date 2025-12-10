@@ -182,7 +182,8 @@ export default {
       title: 'Title', description: 'Description', saved: 'Saved successfully', savedDesc: 'Your changes were saved', serverError: 'Server error', tryLater: 'Try again later', tip: 'Tip', useFilters: 'Use filters to refine results', warning: 'Warning', pendingConfig: 'Pending configuration',
       titleHeader: 'Notifications', subtitleHeader: 'Types, positions and duration', types: 'Types', typesSubtitle: 'success, info, warning, error', positions: 'Positions', positionsSubtitle: 'topLeft/topRight/bottomLeft/bottomRight', durationHeader: 'Duration', durationSubtitle: 'auto/long/infinite', auto4s: 'Auto (4s)', long10s: 'Long (10s)', noAutoClose: 'No auto close',
       closableStyle: 'Closable and style', closableStyleSubtitle: 'closable and style', closable: 'Closable', styled: 'Styled', updateByKey: 'Update by key', updateContent: 'update content', update: 'Update', multiple: 'Multiple', batch: 'Batch', open5: 'Open 5', open5Long: 'Open 5 long',
-      messageOf: 'Message of {type}', positionOf: 'Position {pos}', content: 'Content', closeableDesc: 'Closable', customStyle: 'Custom style', loading: 'Loading', wait: 'Wait...', done: 'Done', updated: 'Updated', long: 'Long'
+      messageOf: 'Message of {type}', positionOf: 'Position {pos}', content: 'Content', closeableDesc: 'Closable', customStyle: 'Custom style', loading: 'Loading', wait: 'Wait...', done: 'Done', updated: 'Updated', long: 'Long',
+      deleted: 'Deleted', deletedDesc: 'Record removed successfully'
     }
   }
 }

@@ -12,6 +12,7 @@ describe('Users Index Page', () => {
           Card: { template: '<div><slot /></div>' },
           Badge: { template: '<div><slot /></div>' },
           Pagination: { template: '<div></div>' },
+          PaginationBar: { template: '<div></div>' },
           Search: true,
           Mail: true,
           Phone: true,

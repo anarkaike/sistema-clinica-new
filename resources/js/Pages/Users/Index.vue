@@ -1,50 +1,40 @@
 <template>
-  <AppShell>
-    <div class="space-y-4">
-      <PageHeader :title="t('users.title')" :subtitle="t('users.subtitle')">
-        <template #actions>
-          <CreateUpdateButton :label="t('users.newUser')" icon="Plus" @click="onCreateUser" />
-          <GlobalButton :disabled="syncing" @click="onSyncNow" :label="t('common.sync')" icon="RefreshCcw" />
-        </template>
-      </PageHeader>
-
-      <Card>
-        <div class="flex items-center gap-2">
-          <div class="flex-1 h-11 rounded-xl bg-white border border-neutral-200 shadow-sm px-4 text-sm flex items-center gap-2">
-            <Search class="w-4 h-4 text-neutral-500" />
-            <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" :placeholder="t('users.searchPlaceholder')" />
-          </div>
-          <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
-        </div>
-
-        <ListUsers :businessId="businessId" :search="search" :searchLive="searchInput" :page="page" :per_page="pageSize" :filters="filters" />
-
-        <PaginationBar v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
-          <template #extra>
-            <span class="text-xs text-neutral-500">{{ t('common.lastSync') }}: {{ lastSyncLabel }}</span>
-          </template>
-        </PaginationBar>
-      </Card>
-
-    </div>
-  </AppShell>
+  <EntityIndexPage
+    :title="t('users.title')"
+    :subtitle="t('users.subtitle')"
+    :pages="pages"
+    :lastSyncLabel="lastSyncLabel"
+    :lastSyncText="t('common.lastSync')"
+    :syncing="syncing"
+    :onSyncNow="onSyncNow"
+    :searchPlaceholder="t('users.searchPlaceholder')"
+    v-model:search="search"
+    v-model:page="page"
+    v-model:pageSize="pageSize"
+    v-model:filters="filters"
+  >
+    <template #header-actions>
+      <CreateUpdateButton :label="t('users.newUser')" icon="Plus" @click="onCreateUser" />
+    </template>
+    <template #toolbar>
+      <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
+    </template>
+    <template #default="{ search, searchLive, page, per_page, filters }">
+      <ListUsers :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" />
+    </template>
+  </EntityIndexPage>
 </template>
 
 <script setup lang="ts">
-import AppShell from '@components/layout/AppShell.vue'
-import PageHeader from '@components/layout/PageHeader.vue'
+import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
-import ListUsers from '../../modules/users/ui/ListUsers.vue'
-import PaginationBar from '@components/ui/PaginationBar.vue'
-import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
-import Card from '@components/ui/Card.vue'
+import ListUsers from '../../modules/users/ui/ListUsers.vue'
 
-import { ref, computed, watchEffect, watch } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useDebounceFn } from '../../common/utils/debounce'
 import dayjs from 'dayjs'
-import { Search } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/auth'
 import { pinia } from '../../stores'
 import { useUsersCatalog } from '../../modules/users/catalog/users.store'
@@ -56,15 +46,12 @@ import { usersKeys } from '../../modules/users/data/keys'
 import { resyncStale } from '../../modules/users/data/queries'
 import { useUserStatusOptions } from '../../modules/users/data/lookups'
 
+const { t } = useI18n()
 const search = ref('')
-const searchInput = ref('')
-const updateSearch = useDebounceFn((val) => { search.value = val; page.value = 1 }, 1000)
-watch(searchInput, (val) => { updateSearch(val) })
 const page = ref(1)
 const pageSize = ref(5)
 const onCreateUser = () => {}
 const filters = ref({})
-watch([page, filters], () => { updateSearch.cancel() })
 const userStatusOptions = useUserStatusOptions('value')
 const userFilterCategories = computed(() => ([
   { key:'status', label:'Status', icon:'BadgeCheck', type:'options', selection:'single', options: userStatusOptions.data?.value || [] },
@@ -83,7 +70,7 @@ const auth = useAuthStore(pinia)
 const businessId = computed(() => auth?.user?.business_id || 0)
 const store = useUsersCatalog(pinia)
 const { records } = storeToRefs(store)
-const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: searchInput, pageRef: page, perPageRef: pageSize, matchFn: userMatches, scopeFn: (arr, bid) => scopeByBusiness(arr, bid) })
+const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches, scopeFn: (arr, bid) => scopeByBusiness(arr, bid) })
 const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, usersKeys, resyncStale, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
 
 const filterCounts = computed(() => {
@@ -93,7 +80,7 @@ const filterCounts = computed(() => {
   if (fromSummary && typeof fromSummary === 'object') return fromSummary
   const all = Array.from(records.value.values())
   const scoped = scopeByBusiness(all, businessId.value)
-  const filtered = searchInput.value ? scoped.filter(u => userMatches(u, searchInput.value)) : scoped
+  const filtered = search.value ? scoped.filter(u => userMatches(u, search.value)) : scoped
   const result = {}
   ;(Array.isArray(userFilterCategories.value) ? userFilterCategories.value : []).forEach(cat => {
     if (cat.type !== 'options') return
@@ -111,4 +98,3 @@ const filterCounts = computed(() => {
 })
 
 </script>
-const { t } = useI18n()

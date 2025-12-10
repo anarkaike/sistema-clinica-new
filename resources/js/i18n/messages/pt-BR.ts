@@ -198,7 +198,8 @@ export default {
       title: 'Título', description: 'Descrição', saved: 'Salvo com sucesso', savedDesc: 'Suas alterações foram salvas', serverError: 'Erro no servidor', tryLater: 'Tente novamente mais tarde', tip: 'Dica', useFilters: 'Use filtros para refinar resultados', warning: 'Aviso', pendingConfig: 'Configuração pendente',
       titleHeader: 'Notificações', subtitleHeader: 'Tipos, posição e duração', types: 'Tipos', typesSubtitle: 'success, info, warning, error', positions: 'Posições', positionsSubtitle: 'topLeft/topRight/bottomLeft/bottomRight', durationHeader: 'Duração', durationSubtitle: 'auto/long/infinite', auto4s: 'Auto (4s)', long10s: 'Longa (10s)', noAutoClose: 'Sem auto close',
       closableStyle: 'Closable e estilo', closableStyleSubtitle: 'closable e style', closable: 'Closable', styled: 'Estilizada', updateByKey: 'Atualização por chave', updateContent: 'update content', update: 'Atualizar', multiple: 'Múltiplas', batch: 'Lotes', open5: 'Abrir 5', open5Long: 'Abrir 5 longas',
-      messageOf: 'Mensagem de {type}', positionOf: 'Posição {pos}', content: 'Conteúdo', closeableDesc: 'Fechável', customStyle: 'Custom style', loading: 'Carregando', wait: 'Aguarde...', done: 'Concluído', updated: 'Atualizado', long: 'Long'
+      messageOf: 'Mensagem de {type}', positionOf: 'Posição {pos}', content: 'Conteúdo', closeableDesc: 'Fechável', customStyle: 'Custom style', loading: 'Carregando', wait: 'Aguarde...', done: 'Concluído', updated: 'Atualizado', long: 'Long',
+      deleted: 'Excluído', deletedDesc: 'Registro removido com sucesso'
     }
   },
   filters: { title: 'Filtros', clearAll: 'Limpar filtros', clear: 'Limpar', searchPlaceholder: 'Buscar...', noneActive: 'Nenhum filtro ativo', selectCategoryHint: 'Selecione uma categoria ao lado para começar', summary: 'Resumo', period: 'Período', dermatology: 'Dermatologia', aesthetic: 'Estética' },
