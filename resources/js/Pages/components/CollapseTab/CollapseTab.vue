@@ -1,43 +1,43 @@
 <template>
   <div>
-    <SessionHeader title="Collapse" subtitle="Áreas colapsáveis" />
+    <SessionHeader :title="t('components.collapse.titleHeader')" :subtitle="t('components.collapse.subtitleHeader')" />
     <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3 pr-5">
       <CollapsePlayground />
-      <Card title="Padrão" subtitle="múltiplos abertos" headerIcon="ChevronDown">
+      <Card :title="t('components.collapse.standard')" :subtitle="t('components.collapse.multipleOpen')" headerIcon="ChevronDown">
         <AntCollapseWrap v-model:activeKey="active1" :panels="panels" />
       </Card>
-      <Card title="Accordion" subtitle="apenas um aberto" headerIcon="AccordionHorizontal">
+      <Card :title="t('components.collapse.accordionHeader')" :subtitle="t('components.collapse.onlyOneOpen')" headerIcon="AccordionHorizontal">
         <AntCollapseWrap v-model:activeKey="active2" :panels="panels" accordion />
       </Card>
-      <Card title="Aninhado" subtitle="Collapse dentro de Collapse" headerIcon="Layers">
+      <Card :title="t('components.collapse.nested')" :subtitle="t('components.collapse.nestedInside')" headerIcon="Layers">
         <AntCollapseWrap v-model:activeKey="active3" :panels="nestedPanels" @update:activeKey="onChange" />
-        <div class="text-xs text-neutral-500 mt-2">Ativo: {{ active3 }}</div>
+        <div class="text-xs text-neutral-500 mt-2">{{ t('components.collapse.active') }}: {{ active3 }}</div>
       </Card>
-      <Card title="Sem borda" subtitle="bordered=false" headerIcon="BorderNone">
+      <Card :title="t('components.collapse.noBorder')" :subtitle="'bordered=false'" headerIcon="BorderNone">
         <AntCollapseWrap v-model:activeKey="active4" :panels="panels" :bordered="false" />
       </Card>
-      <Card title="Ícone custom" subtitle="expandIcon slot" headerIcon="Play">
+      <Card :title="t('components.collapse.customIcon')" :subtitle="'expandIcon slot'" headerIcon="Play">
         <AntCollapseWrap v-model:activeKey="active5" :panels="panels" :bordered="false" :expandIcon="ExpandIcon" />
       </Card>
-      <Card title="Collapsible" subtitle="header/disabled" headerIcon="MousePointer">
+      <Card :title="'Collapsible'" :subtitle="'header/disabled'" headerIcon="MousePointer">
         <AntCollapseWrap v-model:activeKey="active6" :panels="[{ key:'1', header:'Header 1', content:text, collapsible:'header' }, { key:'2', header:'Header 2', content:text }, { key:'3', header:'Header 3', content:text, collapsible:'disabled' }]" />
       </Card>
-      <Card title="Dinâmico" subtitle="10 painéis" headerIcon="List">
+      <Card :title="t('components.collapse.dynamic')" :subtitle="t('components.collapse.tenPanels')" headerIcon="List">
         <AntCollapseWrap v-model:activeKey="active7" :panels="Array.from({ length: 10 }).map((_,i)=>({ key:String(i+1), header:`Item ${i+1}`, content:`Texto ${i+1}` }))" />
       </Card>
       <Card title="Controlado" subtitle="Abrir/Fechar todos" headerIcon="Sliders">
         <div class="flex gap-2 mb-2">
-          <a-button @click="openAll">Abrir todos</a-button>
-          <a-button @click="closeAll">Fechar todos</a-button>
-          <a-button @click="openTwoThree">Abrir 2 e 3</a-button>
+          <a-button @click="openAll">{{ t('components.collapse.openAll') }}</a-button>
+          <a-button @click="closeAll">{{ t('components.collapse.closeAll') }}</a-button>
+          <a-button @click="openTwoThree">{{ t('components.collapse.open23') }}</a-button>
         </div>
         <AntCollapseWrap v-model:activeKey="active8" :panels="panels" />
-        <div class="text-xs text-neutral-500 mt-2">Ativos: {{ active8 }}</div>
+        <div class="text-xs text-neutral-500 mt-2">{{ t('components.collapse.actives') }}: {{ active8 }}</div>
       </Card>
-      <Card title="Estilo custom" subtitle="panel style" headerIcon="Brush">
+      <Card :title="t('components.collapse.customStyle')" :subtitle="'panel style'" headerIcon="Brush">
         <AntCollapseWrap v-model:activeKey="active9" :bordered="false" :panels="[{ key:'1', header:'Custom 1', content:text, style: customStyle }, { key:'2', header:'Custom 2', content:text, style: customStyle }, { key:'3', header:'Custom 3', content:text, style: customStyle }]" :expandIcon="ExpandIcon" />
       </Card>
-      <Card title="Duas camadas" subtitle="Aninhado duplo" headerIcon="Layers">
+      <Card :title="t('components.collapse.twoLayers')" :subtitle="t('components.collapse.doubleNested')" headerIcon="Layers">
         <AntCollapseWrap v-model:activeKey="active10" :panels="doubleNestedPanels" />
       </Card>
     </div>
@@ -50,6 +50,8 @@ import Card from '@components/ui/Card.vue'
 import AntCollapseWrap from '@components/ui/AntCollapseWrap.vue'
 import CollapsePlayground from './CollapsePlayground.vue'
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 const text = 'A dog is a type of domesticated animal. Known for its loyalty and faithfulness, it can be found as a welcome guest in many households across the world.'
 const panels = [
   { key: '1', header: 'Header 1', content: text },

@@ -50,8 +50,7 @@ import { pinia } from '../../stores'
 import { useUsersCatalog } from '../../modules/users/catalog/users.store'
 import { storeToRefs } from 'pinia'
 import { useFilteredPagedList } from '../../common/lists/useFilteredPagedList'
-import { computePages } from '../../common/lists/pagination'
-import { formatLastSync } from '../../common/lists/lastSync'
+import { useEntityIndex } from '../../common/lists/useEntityIndex'
 import { userMatches, scopeByBusiness } from '../../modules/users/utils/filter'
 import { usersKeys } from '../../modules/users/data/keys'
 import { resyncStale } from '../../modules/users/data/queries'
@@ -85,30 +84,7 @@ const businessId = computed(() => auth?.user?.business_id || 0)
 const store = useUsersCatalog(pinia)
 const { records } = storeToRefs(store)
 const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: searchInput, pageRef: page, perPageRef: pageSize, matchFn: userMatches, scopeFn: (arr, bid) => scopeByBusiness(arr, bid) })
-const pages = computed(() => {
-  const sumKey = usersKeys.summary(businessId.value, { search: search.value, filters: filters.value })
-  const summary = store.getSummary(sumKey)
-  const totalServer = summary?.meta?.total
-  const totalLocal = meta.value.total || 0
-  const total = totalServer ?? totalLocal
-  return computePages(total, pageSize.value)
-})
-const lastSyncLabel = computed(() => {
-  const key = usersKeys.list(businessId.value, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
-  const idx = store.getIndex(key)
-  if (idx?.meta?.lastSyncAt) return formatLastSync(idx?.meta)
-  const sumKey = usersKeys.summary(businessId.value, { search: search.value, filters: filters.value })
-  const summary = store.getSummary(sumKey)
-  const meta = summary?.meta?.serverTime ? { lastSyncAt: summary.meta.serverTime } : undefined
-  return formatLastSync(meta)
-})
-
-
-watchEffect(() => {
-  const b = businessId.value
-  if (!b) return
-  resyncStale(b, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
-})
+const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, usersKeys, resyncStale, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
 
 const filterCounts = computed(() => {
   const sumKey = usersKeys.summary(businessId.value, { search: search.value, filters: filters.value })
@@ -134,15 +110,5 @@ const filterCounts = computed(() => {
   return result
 })
 
-async function onSyncNow(){
-  const b = businessId.value
-  if (!b || syncing.value) return
-  syncing.value = true
-  try {
-    await resyncStale(b, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
-  } finally {
-    syncing.value = false
-  }
-}
 </script>
 const { t } = useI18n()

@@ -19,7 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
         \App\Providers\RepositoryServiceProvider::class,
     ])
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(append: [\App\Http\Middleware\HandleInertiaRequests::class]);
+        $middleware->web(append: [
+            \App\Http\Middleware\LocaleMiddleware::class,
+            \App\Http\Middleware\HandleInertiaRequests::class,
+        ]);
         $middleware->api(append: [\App\Http\Middleware\TenantRequestContext::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

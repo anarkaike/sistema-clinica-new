@@ -47,8 +47,7 @@ import { useAuthStore } from '../../stores/auth'
 import { useServicesCatalog } from '../../modules/services/catalog/services.store'
 import { storeToRefs } from 'pinia'
 import { useFilteredPagedList } from '../../common/lists/useFilteredPagedList'
-import { computePages } from '../../common/lists/pagination'
-import { formatLastSync } from '../../common/lists/lastSync'
+import { useEntityIndex } from '../../common/lists/useEntityIndex'
 import { serviceMatches, scopeByBusiness } from '../../modules/services/utils/filter'
 import { servicesKeys } from '../../modules/services/data/keys'
 import { resyncStaleServices } from '../../modules/services/data/queries'
@@ -72,39 +71,9 @@ const store = useServicesCatalog(pinia)
 const { records } = storeToRefs(store)
 const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: searchInput, pageRef: page, perPageRef: pageSize, matchFn: serviceMatches, scopeFn: (arr, bid) => scopeByBusiness(arr, bid) })
 
-const pages = computed(() => {
-  const sumKey = servicesKeys.summary(businessId.value, { search: search.value, filters: filters.value })
-  const summary = store.getSummary(sumKey)
-  const totalServer = summary?.meta?.total
-  const totalLocal = meta.value.total || 0
-  const total = totalServer ?? totalLocal
-  return computePages(total, pageSize.value)
-})
+const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, servicesKeys, resyncStaleServices, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
 
-const lastSyncLabel = computed(() => {
-  const key = servicesKeys.list(businessId.value, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
-  const idx = store.getIndex(key)
-  if (idx?.meta?.lastSyncAt) return formatLastSync(idx?.meta)
-  const sumKey = servicesKeys.summary(businessId.value, { search: search.value, filters: filters.value })
-  const summary = store.getSummary(sumKey)
-  const meta = summary?.meta?.serverTime ? { lastSyncAt: summary.meta.serverTime } : undefined
-  return formatLastSync(meta)
-})
-
-watch(() => businessId.value, (b) => {
-  if (b) resyncStaleServices(b, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
-}, { immediate: true })
-
-async function onSyncNow(){
-  const b = businessId.value
-  if (!b || syncing.value) return
-  syncing.value = true
-  try {
-    await resyncStaleServices(b, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
-  } finally {
-    syncing.value = false
-  }
-}
+// onSyncNow provided by useEntityIndex
 </script>
 const serviceStatusOptions = useServiceStatusOptions('value')
 const serviceFilterCategories = computed(() => ([

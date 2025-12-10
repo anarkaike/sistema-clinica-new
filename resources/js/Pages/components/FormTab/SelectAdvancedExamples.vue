@@ -1,27 +1,27 @@
 <template>
-  <Card title="Select Avançado" subtitle="Busca remota e estados" headerIcon="ListFilter">
+  <Card :title="t('components.form.selectAdvancedTitle')" :subtitle="t('components.form.selectAdvancedSubtitle')" headerIcon="ListFilter">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="space-y-2">
-        <div class="text-sm">Filtro remoto</div>
-        <a-select v-model:value="r1" showSearch :filterOption="false" :notFoundContent="loading ? 'Carregando...' : 'Nenhum'" @search="onSearch">
+        <div class="text-sm">{{ t('components.form.remoteFilter') }}</div>
+        <a-select v-model:value="r1" showSearch :filterOption="false" :notFoundContent="loading ? t('components.form.loading') : t('components.form.none')" @search="onSearch">
           <a-select-option v-for="opt in remote" :key="opt.value" :value="opt.value">{{ opt.label }}</a-select-option>
         </a-select>
       </div>
       <div class="space-y-2">
-        <div class="text-sm">Estado erro</div>
-        <FieldInput v-model:value="e1" type="text" status="error" placeholder="Campo com erro" />
+        <div class="text-sm">{{ t('components.form.errorState') }}</div>
+        <FieldInput v-model:value="e1" type="text" status="error" :placeholder="t('components.form.fieldWithError')" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">Estado aviso</div>
-        <FieldInput v-model:value="w1" type="text" status="warning" placeholder="Campo com aviso" />
+        <div class="text-sm">{{ t('components.form.warningState') }}</div>
+        <FieldInput v-model:value="w1" type="text" status="warning" :placeholder="t('components.form.fieldWithWarning')" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">Input com addons</div>
-        <a-input v-model:value="i1" addon-before="http://" addon-after=".com" placeholder="site" />
+        <div class="text-sm">{{ t('components.form.inputWithAddons') }}</div>
+        <a-input v-model:value="i1" addon-before="http://" addon-after=".com" :placeholder="t('components.form.site')" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">Input com prefix/suffix</div>
-        <a-input v-model:value="i2" allowClear placeholder="valor">
+        <div class="text-sm">{{ t('components.form.inputWithPrefixSuffix') }}</div>
+        <a-input v-model:value="i2" allowClear :placeholder="t('components.form.value')">
           <template #prefix>R$</template>
           <template #suffix>,00</template>
         </a-input>
@@ -34,6 +34,8 @@
 import { ref } from 'vue'
 import Card from '@components/ui/Card.vue'
 import FieldInput from '@components/forms/FieldInput.vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 const r1 = ref(null)
 const remote = ref([])
 const loading = ref(false)
