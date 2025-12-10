@@ -2,7 +2,8 @@ export default {
   app: { title: 'ClinicaCare', welcome: 'Bem-vindo!' },
   auth: {
     login: 'Login', register: 'Cadastrar', username: 'Usuário', password: 'Senha',
-    registerClinic: 'Cadastrar Minha Clínica', backToLogin: 'Voltar para Login'
+    registerClinic: 'Cadastrar Minha Clínica', backToLogin: 'Voltar para Login',
+    unitEmail: 'Email da Unidade', yourName: 'Seu Nome', yourEmail: 'Seu Email', passwordConfirm: 'Confirmar Senha'
   },
   common: {
     searchPlaceholder: 'Buscar agendamentos e horários...',

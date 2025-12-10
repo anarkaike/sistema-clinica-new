@@ -7,9 +7,7 @@
       >
 
         <ThemeBuilderMainForm v-model:configs="configs" v-model:activeTheme="screenForm.activeTheme" @reset="handleReset" />
-
         <Card class="rounded-sm col-span-2"><ThemeBuilderTests v-model:screenForm="screenForm" v-model:configs="configs" /></Card>
-
         <Card class="rounded-sm col-span-1"><ThemeBuilderJson v-model:screenForm="screenForm" :json="configs" /></Card>
 
       </a-tab-pane>
@@ -34,24 +32,12 @@ const configs = ref({
     theme: {
       name: 'Claro',
       description: 'Tema claro'
-    },
-    colors: {
-      default: {
-        bg: '#f5f5f5',
-        text: '#333333',
-      }
     }
   },
   dark: {
     theme: {
       name: 'Escuro',
       description: 'Tema escuro'
-    },
-    colors: {
-      default: {
-        bg: '#333333',
-        text: '#f5f5f5',
-      }
     }
   },
 })
@@ -141,24 +127,12 @@ const handleReset = () => {
       theme: {
         name: 'Claro',
         description: 'Tema claro'
-      },
-      colors: {
-        default: {
-          bg: '#f5f5f5',
-          text: '#333333'
-        }
       }
     },
     dark: {
       theme: {
         name: 'Escuro',
         description: 'Tema escuro'
-      },
-      colors: {
-        default: {
-          bg: '#333333',
-          text: '#f5f5f5'
-        }
       }
     }
   }

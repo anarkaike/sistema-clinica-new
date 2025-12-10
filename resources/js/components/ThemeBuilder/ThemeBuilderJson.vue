@@ -3,13 +3,13 @@
     <SessionHeader title="JSON de Configuração" />
     <a-tabs v-model:activeKey="screenForm.activeJson" class="w-full">
       <a-tab-pane key="full" tab="Completo">
-        <div class="overflow-y-auto h-[calc(100vh-590px)]">
-          <pre>{{ formattedFullJson }}</pre>
+        <div class="overflow-y-auto h-[calc(100vh-480px)]">
+          <pre class="!text-[10px]">{{ formattedFullJson }}</pre>
         </div>
       </a-tab-pane>
       <a-tab-pane key="partial" tab="Parcial">
-        <div class="overflow-y-auto h-[calc(100vh-590px)]">
-          <pre>{{ formattedThemeJson }}</pre>
+        <div class="overflow-y-auto h-[calc(100vh-480px)]">
+          <pre class="!text-[10px]">{{ formattedThemeJson }}</pre>
         </div>
       </a-tab-pane>
     </a-tabs>
@@ -49,24 +49,27 @@ const formatJson = (json) => {
 
 const formattedFullJson = computed(() => formatJson(props.json));
 
-const skeletonPartial = computed(() => {
+const filteredPartial = computed(() => {
   const themeKey = screenForm.value?.activeTheme || 'light'
   const colorKey = screenForm.value?.activeColor || 'red'
-  const appearanceKey = screenForm.value?.activeAppearance || 'solid'
-  return {
-    [themeKey]: {
-      colorPalette: {
-        [colorKey]: {
-          appearance: {
-            [appearanceKey]: {}
-          }
-        }
-      }
+  const subKey = screenForm.value?.activeSubKey || 'default'
+  const base = typeof props.json === 'string' ? (() => { try { return JSON.parse(props.json || '{}') } catch { return {} } })() : (props.json || {})
+  const themeData = base?.[themeKey] || {}
+  const colorsData = themeData?.colors || {}
+  const pickedColor = colorsData?.[colorKey]
+  const next = { [themeKey]: { ...themeData } }
+  if (pickedColor) {
+    const cm = pickedColor?.colorMain
+    if (cm && typeof cm === 'object') {
+      next[themeKey].colors = { [colorKey]: { ...pickedColor, colorMain: cm?.[subKey] ? { [subKey]: cm[subKey] } : cm } }
+    } else {
+      next[themeKey].colors = { [colorKey]: pickedColor }
     }
   }
+  return next
 })
 
-const formattedThemeJson = computed(() => formatJson(skeletonPartial.value));
+const formattedThemeJson = computed(() => formatJson(filteredPartial.value));
 </script>
 
 <style scoped>
