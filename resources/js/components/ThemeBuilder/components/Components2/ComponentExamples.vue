@@ -5,10 +5,22 @@
       :subtitle="t('themeBuilder.componentExamples.subtitle')"
     />
 
-    
-    <div class="mt-4">
-      <ColorPalettePoints v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subconfigs" />
-    </div>
+    <a-tabs>
+      <a-tab-pane key="default" tab="Padrão">
+        <div class="-mt-2 mb-2">Configuração padrão do componente</div>
+        <ColorPalettePoints v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subconfigs" />
+      </a-tab-pane>
+      <a-tab-pane key="header" tab="Cabeçalho">
+        <div class="-mt-2 mb-2">Configuração para header do componente (Exemplo: como nos cards e modais)</div>
+        <ColorPalettePoints v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subconfigs" />
+      </a-tab-pane>
+      <a-tab-pane key="footer" tab="Rodape">
+        <div class="-mt-2 mb-2">Configuração para footer do componente (Exemplo: como nos cards e modais)</div>
+        <ColorPalettePoints v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subconfigs" />
+      </a-tab-pane>
+    </a-tabs>
+
+    <SessionHeader type="h3" title="Exemplos dos componentes para visualização do tema:" class="mt-10" />
 
     <div class="flex gap-2 mt-10">
       <GlobalButtonNew :color="currentColorData.valor||''" :appearance="currentAppearance" :label="currentColorData.label||''" icon="Bolt" />
@@ -36,6 +48,7 @@ import SessionHeader from '@components/layout/SessionHeader.vue'
 import GlobalButtonNew from '../NewComponents/GlobalButtonNew.vue'
 import CardColorNew from '../NewComponents/CardNew.vue'
 import ColorPalettePoints from '../ColorPalettePoints.vue'
+import Card from '@components/ui/Card.vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()

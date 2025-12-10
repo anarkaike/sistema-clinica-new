@@ -12,7 +12,7 @@
         <div class="flex items-center gap-2">
           <div class="flex-1 h-11 rounded-xl bg-white border border-neutral-200 shadow-sm px-4 text-sm flex items-center gap-2">
             <Search class="w-4 h-4 text-neutral-500" />
-            <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" :placeholder="computedSearchPlaceholder" />
+            <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" :placeholder="(searchPlaceholder && searchPlaceholder.length) ? searchPlaceholder : t('common.searchPlaceholder')" />
           </div>
           <slot name="toolbar" />
         </div>
@@ -21,7 +21,7 @@
 
         <PaginationBar v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
           <template #extra>
-            <span class="text-xs text-neutral-500">{{ computedLastSyncText }}: {{ lastSyncLabel }}</span>
+            <span class="text-xs text-neutral-500">{{ (lastSyncText && lastSyncText.length) ? lastSyncText : t('common.lastSync') }}: {{ lastSyncLabel }}</span>
           </template>
         </PaginationBar>
       </Card>
@@ -40,6 +40,7 @@ import { ref, watch, type PropType } from 'vue'
 import { useDebounceFn } from '../../common/utils/debounce'
 import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const props = defineProps({
   title: { type: String, required: true },
   subtitle: { type: String, default: '' },
@@ -71,6 +72,3 @@ watch(page, (val) => emit('update:page', val))
 watch(pageSize, (val) => emit('update:pageSize', val))
 watch(filters, (val) => emit('update:filters', val), { deep: true })
 </script>
-const { t } = useI18n()
-const computedSearchPlaceholder = (props.searchPlaceholder && props.searchPlaceholder.length) ? props.searchPlaceholder : t('common.searchPlaceholder')
-const computedLastSyncText = (props.lastSyncText && props.lastSyncText.length) ? props.lastSyncText : t('common.lastSync')

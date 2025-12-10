@@ -217,9 +217,8 @@ export default {
     today: 'Hoje', yesterday: 'Ontem', beforeYesterday: 'Antes de ontem', last3Days: 'Últimos 3 dias', last7Days: 'Últimos 7 dias', last15Days: 'Últimos 15 dias',
     thisWeek: 'Esta semana', thisMonth: 'Este mês', thisYear: 'Este ano', oneDay: '1 dia', threeDays: '3 dias', sevenDays: '7 dias', fifteenDays: '15 dias', monSun: 'seg-dom', firstLast: '1º-último', janDec: 'jan-dez', select: 'Selecionar período'
   },
-  pagination: { page: 'Página', of: 'de', itemsPerPage: 'Itens por página:' },
-  // navegação
   pagination: { page: 'Página', of: 'de', itemsPerPage: 'Itens por página:', prev: 'Anterior', next: 'Próxima' },
+  
   components: {
     form: {
       validation: 'Validação', validationSubtitle: 'Form, regras e estados', name: 'Nome', yourName: 'Seu nome', email: 'Email', emailPlaceholder: 'email@exemplo.com', age: 'Idade',
@@ -276,8 +275,7 @@ export default {
     }
   },
   filters: { title: 'Filtros', clearAll: 'Limpar filtros', clear: 'Limpar', searchPlaceholder: 'Buscar...', noneActive: 'Nenhum filtro ativo', selectCategoryHint: 'Selecione uma categoria ao lado para começar', summary: 'Resumo', period: 'Período', dermatology: 'Dermatologia', aesthetic: 'Estética' },
-  // seleção
-  filters: { title: 'Filtros', clearAll: 'Limpar filtros', clear: 'Limpar', searchPlaceholder: 'Buscar...', noneActive: 'Nenhum filtro ativo', selectCategoryHint: 'Selecione uma categoria ao lado para começar', summary: 'Resumo', period: 'Período', dermatology: 'Dermatologia', aesthetic: 'Estética', select: 'Selecionar' },
+  
   report: { label: 'Relatório' },
   time: { selectTime: 'Selecionar horário', rangeLabel: 'Intervalo de Horário' },
   appearance: {

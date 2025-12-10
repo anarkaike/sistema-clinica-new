@@ -6,8 +6,12 @@
           <a-tab-pane v-for="color in colorTabs" :key="color.key">
 
             <template #tab>
-              <div class="block !w-[100px] px-4 py-1.5 rounded-md font-medium text-right !-my-[7px] !-mx-[20px]" :style="{ backgroundColor: color.valor, color: '#000' }">
-                {{ colorLabel(color.key) }}
+              <div 
+                class="block !w-[120px] px-4 py-0.5 rounded-md font-medium text-right !-my-[7px] !-ml-[25px] pr-2 !-mr-[15px] color-tab-label transition-opacity"
+                :class="{ 'is-active': color.key === activeColorKey }"
+                :style="{ backgroundColor: color.valor, color: '#000' }"
+              >
+                {{ color.label }}
               </div>
             </template>
 
@@ -149,3 +153,9 @@ const activeColorKey = computed({
   }
 })
 </script>
+<style scoped>
+.color-tab-label { opacity: 0.4; transition: opacity 0.5s ease-in-out; }
+.color-tab-label:hover { opacity: 0.7; }
+.color-tab-label.is-active { opacity: 1; border-right: 2px solid #666 !important; border-left: 3px solid #CCC !important; }
+.color-tab-label.is-active:hover { opacity: 1; }
+</style>
