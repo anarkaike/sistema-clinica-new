@@ -1,7 +1,7 @@
 <template>
   <Card 
-    :title="`Botões com paleta de cores de aparencia do tipo '${appearance}'`"
-    :subtitle="`Estilos do tipo '${appearance}' para botões com funcionalidades específicas`"
+    :title="t('components.buttons.paletteTitle', { appearance })"
+    :subtitle="t('components.buttons.paletteSubtitle', { appearance })"
     collapsible
   >
     <div class="flex flex-wrap items-center gap-3">
@@ -60,4 +60,6 @@
 import Card from '@components/ui/Card.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 const props = defineProps({ appearance: { type: String, required: true } })
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 </script>
