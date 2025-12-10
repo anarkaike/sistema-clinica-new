@@ -1,9 +1,9 @@
 <template>
   <div>
     <div class="space-y-2">
-      <SessionHeader title="Ícones" subtitle="Variações e tipos de ícones reutilizaveis do sistema" />
+      <SessionHeader :title="t('components.icons.title')" :subtitle="t('components.icons.subtitle')" />
       <div class="border border-neutral-200 rounded-lg p-2 bg-white dark:bg-black dark:border-slate-800">
-        <a-input v-model:value="iconQuery" placeholder="Buscar ícone..." allowClear />
+        <a-input v-model:value="iconQuery" :placeholder="t('components.icons.search')" allowClear />
       </div>
       <div class="bg-white p-0.5 pr-0 rounded-lg border border-neutral-200 dark:bg-black dark:border-slate-800">
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 max-h-[calc(100vh-400px)] overflow-y-auto p-1.5 pr-2">
@@ -38,6 +38,8 @@ const filteredIcons = computed(() => {
 })
 function copyIcon(name){
   navigator.clipboard?.writeText(name)
-  message.success(`Copiado: ${name}`)
+  message.success(String(t('components.icons.copied', { name })))
 }
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 </script>

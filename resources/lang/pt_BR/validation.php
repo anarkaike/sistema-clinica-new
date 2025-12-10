@@ -155,4 +155,14 @@ return [
     'uppercase'              => 'O campo :attribute deve estar em maiúsculas.',
     'url'                    => 'O formato de URL indicado para o campo :attribute é inválido.',
     'uuid'                   => ':Attribute deve ser um UUID válido.',
+    'attributes' => [
+        'name' => 'Nome',
+        'description' => 'Descrição',
+        'price' => 'Preço',
+        'billing_cycle' => 'Ciclo de cobrança',
+        'key' => 'Chave',
+        'market_vertical_id' => 'Vertical de mercado',
+        'business_id' => 'Empresa',
+        'business_unit_id' => 'Unidade',
+    ],
 ];

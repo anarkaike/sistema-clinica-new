@@ -1,18 +1,18 @@
 <template>
   <div>
-    <a-tabs v-model:activeKey="screenForm.activeAppearance">
-      <a-tab-pane v-for="(appearance, key) in appearancies" :key="appearance" :tab="appearance">
-        <a-tabs tab-position="left" v-model:activeKey="screenForm.activeColor" :tabBarGutter="0" size="small">
+    <a-tabs v-model:activeKey="activeAppearanceKey">
+      <a-tab-pane v-for="(appearance, key) in appearancies" :key="appearance" :tab="appearanceLabel(appearance)">
+        <a-tabs tab-position="left" v-model:activeKey="activeColorKey" :tabBarGutter="0" size="small">
           <a-tab-pane v-for="color in colorTabs" :key="color.key">
 
             <template #tab>
               <div class="block !w-[100px] px-4 py-1.5 rounded-md font-medium text-right !-my-[7px] !-mx-[20px]" :style="{ backgroundColor: color.valor, color: '#000' }">
-                {{ color.label }}
+                {{ colorLabel(color.key) }}
               </div>
             </template>
 
             <div class="-ml-[12px]">
-              <ComponentExamples v-model:screenForm="screenForm" v-model:subconfigs="subconfigs" />
+              <ComponentExamples v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subconfigs" />
             </div>
 
           </a-tab-pane>
@@ -24,6 +24,8 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import ComponentExamples from './Components2/ComponentExamples.vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const screenForm = defineModel('screenForm', {
   type: Object,
@@ -34,17 +36,23 @@ const configs = defineModel('configs', {
   required: true,
 });
 
-const ensureColorMainPath = () => {
-  if (typeof configs.value === 'string') {
+const getCfgObj = () => {
+  const hasValue = typeof configs?.value !== 'undefined'
+  if (hasValue && typeof configs.value === 'string') {
     try { configs.value = JSON.parse(configs.value || '{}') } catch { configs.value = {} }
   }
-  const themeKey = screenForm.value?.activeTheme || 'light'
-  const colorKey = screenForm.value?.activeColor || 'red'
-  if (!configs.value[themeKey]) configs.value[themeKey] = {}
-  if (!configs.value[themeKey].colors) configs.value[themeKey].colors = {}
-  if (!configs.value[themeKey].colors[colorKey]) configs.value[themeKey].colors[colorKey] = {}
-  if (!configs.value[themeKey].colors[colorKey].colorMain) {
-    configs.value[themeKey].colors[colorKey].colorMain = {
+  return hasValue ? configs.value : configs
+}
+const sf = () => (typeof screenForm?.value !== 'undefined' ? screenForm.value : screenForm)
+const ensureColorMainPath = () => {
+  const obj = getCfgObj()
+  const themeKey = sf()?.activeTheme || 'light'
+  const colorKey = sf()?.activeColor || 'red'
+  if (!obj[themeKey]) obj[themeKey] = {}
+  if (!obj[themeKey].colors) obj[themeKey].colors = {}
+  if (!obj[themeKey].colors[colorKey]) obj[themeKey].colors[colorKey] = {}
+  if (!obj[themeKey].colors[colorKey].colorMain) {
+    obj[themeKey].colors[colorKey].colorMain = {
       bg: '#CCCCCC',
       title: '#000000',
       subtitle: '#000000',
@@ -60,21 +68,31 @@ const ensureColorMainPath = () => {
 const subconfigs = computed({
   get() {
     ensureColorMainPath()
-    const themeKey = screenForm.value?.activeTheme || 'light'
-    const colorKey = screenForm.value?.activeColor || 'red'
-    return (configs.value?.[themeKey]?.colors?.[colorKey]?.colorMain) || {}
+    const obj = getCfgObj()
+    const themeKey = sf()?.activeTheme || 'light'
+    const colorKey = sf()?.activeColor || 'red'
+    return (obj?.[themeKey]?.colors?.[colorKey]?.colorMain) || {}
   },
   set(value) {
     ensureColorMainPath()
-    const themeKey = screenForm.value?.activeTheme || 'light'
-    const colorKey = screenForm.value?.activeColor || 'red'
-    if (!configs.value[themeKey].colors[colorKey]) configs.value[themeKey].colors[colorKey] = {}
-    configs.value[themeKey].colors[colorKey].colorMain = value || {}
+    const obj = getCfgObj()
+    const themeKey = sf()?.activeTheme || 'light'
+    const colorKey = sf()?.activeColor || 'red'
+    if (!obj[themeKey].colors[colorKey]) obj[themeKey].colors[colorKey] = {}
+    obj[themeKey].colors[colorKey].colorMain = value || {}
   }
 })
 
 
 const appearancies = ['solid', 'outline', 'soft', 'ghost']
+const appearanceLabel = (a) => ({
+  solid: t('themeBuilder.appearances.solid'),
+  outline: t('themeBuilder.appearances.outline'),
+  soft: t('themeBuilder.appearances.soft'),
+  ghost: t('themeBuilder.appearances.ghost')
+}[a] || a)
+
+const colorLabel = (k) => t(`appearance.colors.${k}`)
 const colorTabs = ref([
   { key: 'red', label: 'Red', tonalidade: 300, valor: '#fca5a5' },
   { key: 'orange', label: 'Orange', tonalidade: 300, valor: '#fdba74' },
@@ -101,9 +119,33 @@ const colorTabs = ref([
 ])
 // subconfigs agora gerenciado em ColorPalettePoints via utils/theme
 
-onMounted(() => { if (!screenForm.value?.activeColor) screenForm.value.activeColor = colorTabs.value[0]?.key || 'red' })
-watch(() => screenForm.value?.activeColor, () => { const idx = colorTabs.value.findIndex(x => x.key === screenForm.value?.activeColor); const c = idx >= 0 ? colorTabs.value[idx] : null; if (c) { screenForm.value.activeColorData = c; screenForm.value.activeColorIndex = idx } })
-onMounted(() => { const idx = colorTabs.value.findIndex(x => x.key === (screenForm.value?.activeColor || colorTabs.value[0]?.key)); const c = idx >= 0 ? colorTabs.value[idx] : colorTabs.value[0]; if (c) { screenForm.value.activeColorData = c; screenForm.value.activeColorIndex = idx >= 0 ? idx : 0 } })
+onMounted(() => { const s = sf(); if (!s?.activeColor) s.activeColor = colorTabs.value[0]?.key || 'red' })
+watch(() => screenForm.value?.activeColor, () => {
+  const idx = colorTabs.value.findIndex(x => x.key === screenForm.value?.activeColor)
+  const c = idx >= 0 ? colorTabs.value[idx] : null
+  if (c) { const c2 = { ...c, label: colorLabel(c.key) }; const s = sf(); s.activeColorData = c2; s.activeColorIndex = idx }
+})
+onMounted(() => {
+  const s = sf()
+  const idx = colorTabs.value.findIndex(x => x.key === (s?.activeColor || colorTabs.value[0]?.key))
+  const c = idx >= 0 ? colorTabs.value[idx] : colorTabs.value[0]
+  if (c) { const c2 = { ...c, label: colorLabel(c.key) }; s.activeColorData = c2; s.activeColorIndex = idx >= 0 ? idx : 0 }
+})
 
 
+const activeAppearanceKey = computed({
+  get() { return (screenForm && screenForm.value && screenForm.value.activeAppearance) ? screenForm.value.activeAppearance : 'solid' },
+  set(v) {
+    const base = (screenForm && screenForm.value) ? screenForm.value : {}
+    screenForm.value = { ...base, activeAppearance: v }
+  }
+})
+
+const activeColorKey = computed({
+  get() { return (screenForm && screenForm.value && screenForm.value.activeColor) ? screenForm.value.activeColor : (colorTabs.value[0]?.key || 'red') },
+  set(v) {
+    const base = (screenForm && screenForm.value) ? screenForm.value : {}
+    screenForm.value = { ...base, activeColor: v }
+  }
+})
 </script>

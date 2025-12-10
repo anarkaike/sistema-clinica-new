@@ -20,6 +20,7 @@ import GlobalButton from './GlobalButton.vue'
 import dayjs from 'dayjs'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 const props = defineProps({ start: { type: String, default: '' }, end: { type: String, default: '' } })
 const emit = defineEmits(['update:start','update:end','clear','apply'])
 
@@ -43,4 +44,3 @@ const buttonLabel = computed(() => {
   return t('time.rangeLabel')
 })
 </script>
-const { t } = useI18n()

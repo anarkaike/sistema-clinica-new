@@ -17,6 +17,8 @@ import Card from '../ui/Card.vue'
 import LegendPills from './LegendPills.vue'
 import { computed } from 'vue'
 import { getSeriesColors } from '../../utils/theme'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const props = defineProps({
   title: { type: String, required: true },
@@ -66,5 +68,5 @@ const chartWrapClass = computed(() => {
 })
 const containerClass = computed(() => legendPositionComputed.value==='top' || legendPositionComputed.value==='bottom' ? 'space-y-3' : 'space-y-0')
 
-const legendItemsComputed = computed(() => props.legendItems || [{ label: 'Contribuições', color: resolvedColors.value[0] }])
+const legendItemsComputed = computed(() => props.legendItems || [{ label: t('charts.waterfall.contributions'), color: resolvedColors.value[0] }])
 </script>

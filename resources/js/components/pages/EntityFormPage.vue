@@ -8,8 +8,8 @@
           <Alert v-if="error" variant="error">{{ error }}</Alert>
           <slot name="fields" />
           <div class="flex items-center gap-2">
-            <GlobalButton :disabled="saving" type="submit" :label="submitLabel" :icon="submitIcon" />
-            <GlobalButton variant="secondary" :disabled="saving" @click="onCancel" :label="cancelLabel" :icon="cancelIcon" />
+            <GlobalButton :disabled="saving" type="submit" :label="computedSubmitLabel" :icon="submitIcon" />
+            <GlobalButton variant="secondary" :disabled="saving" @click="onCancel" :label="computedCancelLabel" :icon="cancelIcon" />
           </div>
         </form>
       </Card>
@@ -25,17 +25,21 @@ import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import Alert from '@components/ui/Alert.vue'
 import type { PropType } from 'vue'
 
-defineProps({
+const props = defineProps({
   title: { type: String, required: true },
   subtitle: { type: String, default: '' },
   saving: { type: Boolean, default: false },
   success: { type: String, default: '' },
   error: { type: String, default: '' },
-  submitLabel: { type: String, default: 'Salvar' },
+  submitLabel: { type: String, default: '' },
   submitIcon: { type: String, default: 'Save' },
-  cancelLabel: { type: String, default: 'Cancelar' },
+  cancelLabel: { type: String, default: '' },
   cancelIcon: { type: String, default: 'X' },
   onSubmit: { type: Function as PropType<() => any>, required: true },
   onCancel: { type: Function as PropType<() => any>, required: true },
 })
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+const computedSubmitLabel = props.submitLabel || (t('common.save') as string)
+const computedCancelLabel = props.cancelLabel || (t('common.cancel') as string)
 </script>

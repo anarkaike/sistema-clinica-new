@@ -14,7 +14,7 @@
     v-model:filters="filters"
   >
     <template #header-actions>
-      <CreateUpdateButton :label="t('services.newService')" icon="Plus" />
+      <CreateUpdateButton :label="t('services.newService')" icon="Plus" @click="onCreateService" />
     </template>
     <template #toolbar>
       <FiltersButton :categories="serviceFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="sf" />
@@ -42,6 +42,8 @@ import { serviceMatches, scopeByBusiness } from '../../modules/services/utils/fi
 import { servicesKeys } from '../../modules/services/data/keys'
 import { resyncStaleServices } from '../../modules/services/data/queries'
 import { useServiceStatusOptions } from '../../modules/services/data/lookups'
+import { router } from '@inertiajs/vue3'
+import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 const search = ref('')
@@ -58,6 +60,7 @@ const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, sear
 
 const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, servicesKeys, resyncStaleServices, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
 
+function onCreateService(){ router.visit('/services/create') }
 </script>
 const serviceStatusOptions = useServiceStatusOptions('value')
 const serviceFilterCategories = computed(() => ([

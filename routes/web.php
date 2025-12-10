@@ -45,10 +45,14 @@ Route::get('/settings/procedimentos', [\App\Http\Controllers\ServiceCategoriesCo
 Route::get('/users', function () {
     return Inertia::render('Users/Index');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/users/create', function () { return Inertia::render('Users/Create'); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/users/{id}/edit', function ($id) { return Inertia::render('Users/Edit', ['id' => $id]); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::get('/services', function () {
     return Inertia::render('Services/Index');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/services/create', function () { return Inertia::render('Services/Create'); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/services/{id}/edit', function ($id) { return Inertia::render('Services/Edit', ['id' => $id]); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/service-packages', function () {
     return Inertia::render('ServicePackages/Index');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
@@ -57,6 +61,8 @@ Route::get('/service-packages/{id}/edit', function ($id) { return Inertia::rende
 Route::get('/patients', function () {
     return Inertia::render('Patients/Index');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/patients/create', function () { return Inertia::render('Patients/Create'); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/patients/{id}/edit', function ($id) { return Inertia::render('Patients/Edit', ['id' => $id]); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::get('/roles', function () {
     return Inertia::render('Roles/Index');
@@ -86,6 +92,17 @@ Route::post('/logout', function () {
 Route::post('/register/clinic', [\App\Http\Controllers\Auth\ClinicRegistrationController::class, 'store'])->name('register.clinic');
 Route::post('/locale', function () {
     request()->validate(['locale' => 'required|string|in:pt-BR,en-US']);
-    session(['locale' => request('locale')]);
-    return response()->json(['ok' => true, 'locale' => request('locale')]);
+    $locale = request('locale');
+    session(['locale' => $locale]);
+    try {
+        if (auth()->check()) {
+            auth()->user()->forceFill(['preferred_locale' => $locale])->save();
+        } else {
+            $user = session('user');
+            if (is_array($user)) session(['user' => array_merge($user, ['preferred_locale' => $locale])]);
+        }
+    } catch (\Throwable $e) {}
+    return response()->json(['ok' => true, 'locale' => $locale]);
 });
+
+Route::get('/debug/locale', function () { return response()->json(['locale' => app()->getLocale()]); });

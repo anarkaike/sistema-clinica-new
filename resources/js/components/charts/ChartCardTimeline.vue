@@ -17,6 +17,8 @@ import Card from '../ui/Card.vue'
 import LegendPills from './LegendPills.vue'
 import { computed } from 'vue'
 import { getSeriesColors } from '../../utils/theme'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const props = defineProps({
   title: { type: String, required: true },
@@ -68,7 +70,6 @@ const containerClass = computed(() => legendPositionComputed.value==='top' || le
 const legendItemsComputed = computed(() => {
   if (props.legendItems) return props.legendItems
   const s = (props.series || []).map((ss) => ss.name).filter(Boolean)
-  return s.length ? s.map((label, i) => ({ label, color: resolvedColors.value[i % resolvedColors.value.length] })) : [{ label: 'Eventos', color: resolvedColors.value[0] }]
+  return s.length ? s.map((label, i) => ({ label, color: resolvedColors.value[i % resolvedColors.value.length] })) : [{ label: t('charts.timeline.events'), color: resolvedColors.value[0] }]
 })
 </script>
-

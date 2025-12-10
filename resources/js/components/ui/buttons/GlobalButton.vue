@@ -128,6 +128,7 @@ const props = defineProps({
   darkFactors: { type: Object, default: null },
 })
 const emit = defineEmits(['click','confirm'])
+const { t } = useI18n()
 
 const open = ref(false)
 const uid = Math.random().toString(36).slice(2) + Date.now()
@@ -966,6 +967,5 @@ onMounted(() => window.addEventListener('global-popover-open', handleGlobalOpen)
 onBeforeUnmount(() => window.removeEventListener('global-popover-open', handleGlobalOpen))
 watch(open, (v) => { if (v) broadcastOpen() })
 const caretClass = computed(() => ['w-[15px] h-[15px] ml-2 -mt-[7px] translate-y-[1px] transition-transform duration-200 ease-out', open.value ? 'rotate-180' : 'rotate-0'].join(' '))
-</script>
-const { t } = useI18n()
 const computedConfirmText = computed(() => props.confirmText || t('common.confirmQuestion'))
+</script>

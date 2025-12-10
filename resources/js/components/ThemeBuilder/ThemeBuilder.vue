@@ -6,11 +6,11 @@
         :closable="key !== 'light'" class="grid grid-cols-3 sm:grid-cols-3 gap-4"
       >
 
-        <ThemeBuilderMainForm v-modal:configs="configs" v-modal:active-theme="screenForm.activeTheme" @reset="handleReset" />
+        <ThemeBuilderMainForm v-model:configs="configs" v-model:activeTheme="screenForm.activeTheme" @reset="handleReset" />
 
-        <Card class="rounded-sm col-span-2"><ThemeBuilderTests v-modal:screenForm="screenForm" v-modal:configs="configs" /></Card>
+        <Card class="rounded-sm col-span-2"><ThemeBuilderTests v-model:screenForm="screenForm" v-model:configs="configs" /></Card>
 
-        <Card class="rounded-sm col-span-1"><ThemeBuilderJson v-modal:screenForm="screenForm" v-modal:json="configs" /></Card>
+        <Card class="rounded-sm col-span-1"><ThemeBuilderJson v-model:screenForm="screenForm" :json="configs" /></Card>
 
       </a-tab-pane>
     </a-tabs>
@@ -136,7 +136,33 @@ const handleReset = () => {
     localStorage.removeItem('themeBuilder_configs')
     localStorage.removeItem('themeBuilder_screenForm')
   } catch {}
-  configs.value = JSON.parse(JSON.stringify(configs2.value))
+  const baseDefaults = {
+    light: {
+      theme: {
+        name: 'Claro',
+        description: 'Tema claro'
+      },
+      colors: {
+        default: {
+          bg: '#f5f5f5',
+          text: '#333333'
+        }
+      }
+    },
+    dark: {
+      theme: {
+        name: 'Escuro',
+        description: 'Tema escuro'
+      },
+      colors: {
+        default: {
+          bg: '#333333',
+          text: '#f5f5f5'
+        }
+      }
+    }
+  }
+  configs.value = JSON.parse(JSON.stringify(baseDefaults))
   screenForm.value = { activeJson: 'partial', activeTheme: 'light' }
 }
 

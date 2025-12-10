@@ -12,7 +12,7 @@
         <div class="flex items-center gap-2">
           <div class="flex-1 h-11 rounded-xl bg-white border border-neutral-200 shadow-sm px-4 text-sm flex items-center gap-2">
             <Search class="w-4 h-4 text-neutral-500" />
-            <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" :placeholder="searchPlaceholder" />
+            <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" :placeholder="computedSearchPlaceholder" />
           </div>
           <slot name="toolbar" />
         </div>
@@ -21,7 +21,7 @@
 
         <PaginationBar v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
           <template #extra>
-            <span class="text-xs text-neutral-500">{{ lastSyncText }}: {{ lastSyncLabel }}</span>
+            <span class="text-xs text-neutral-500">{{ computedLastSyncText }}: {{ lastSyncLabel }}</span>
           </template>
         </PaginationBar>
       </Card>
@@ -38,17 +38,18 @@ import PaginationBar from '@components/ui/PaginationBar.vue'
 import { Search } from 'lucide-vue-next'
 import { ref, watch, type PropType } from 'vue'
 import { useDebounceFn } from '../../common/utils/debounce'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
   title: { type: String, required: true },
   subtitle: { type: String, default: '' },
   pages: { type: Number, required: true },
   lastSyncLabel: { type: String, default: '' },
-  lastSyncText: { type: String, default: 'Última sincronização' },
+  lastSyncText: { type: String, default: '' },
   syncing: { type: Boolean, default: false },
   onSyncNow: { type: Function as PropType<() => void>, required: true },
-  searchPlaceholder: { type: String, default: 'Buscar...' },
-  syncLabel: { type: String, default: 'Sincronizar' },
+  searchPlaceholder: { type: String, default: '' },
+  syncLabel: { type: String, default: '' },
   search: { type: String, default: '' },
   page: { type: Number, default: 1 },
   pageSize: { type: Number, default: 10 },
@@ -70,3 +71,6 @@ watch(page, (val) => emit('update:page', val))
 watch(pageSize, (val) => emit('update:pageSize', val))
 watch(filters, (val) => emit('update:filters', val), { deep: true })
 </script>
+const { t } = useI18n()
+const computedSearchPlaceholder = (props.searchPlaceholder && props.searchPlaceholder.length) ? props.searchPlaceholder : t('common.searchPlaceholder')
+const computedLastSyncText = (props.lastSyncText && props.lastSyncText.length) ? props.lastSyncText : t('common.lastSync')

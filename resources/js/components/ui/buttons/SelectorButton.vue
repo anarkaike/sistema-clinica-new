@@ -3,7 +3,7 @@
     <template #popover>
       <div class="min-w-[240px]">
         <div v-if="filterable" class="mb-2">
-          <a-input v-model:value="q" placeholder="Buscar..." allowClear />
+          <a-input v-model:value="q" :placeholder="t('filters.searchPlaceholder')" allowClear />
         </div>
         <div class="space-y-1 max-h-[150px] overflow-y-auto">
           <div
@@ -17,10 +17,10 @@
           </div>
         </div>
         <div class="mt-2">
-          <a-button v-if="!multiple" size="middle" class="py-2 rounded-xl w-full" @click="onClear">Limpar</a-button>
+          <a-button v-if="!multiple" size="middle" class="py-2 rounded-xl w-full" @click="onClear">{{ t('filters.clear') }}</a-button>
           <div v-else class="flex justify-end gap-2">
-            <a-button size="middle" class="py-2 rounded-xl" @click="onClear">Limpar</a-button>
-            <a-button type="primary" size="middle" class="py-2 rounded-xl" :disabled="pendingKeys.length===0" @click="apply">Aplicar</a-button>
+            <a-button size="middle" class="py-2 rounded-xl" @click="onClear">{{ t('filters.clear') }}</a-button>
+            <a-button type="primary" size="middle" class="py-2 rounded-xl" :disabled="pendingKeys.length===0" @click="apply">{{ t('common.apply') }}</a-button>
           </div>
         </div>
       </div>
@@ -32,7 +32,9 @@
 import GlobalButton from './GlobalButton.vue'
 import Icon from '../Icon.vue'
 import { computed, ref, watch } from 'vue'
-const props = defineProps({ label: { type: String, default: 'Selecionar' }, value: { type: [String, Number, Array], default: null }, types: { type: Array, default: () => [] }, multiple: { type: Boolean, default: false }, filterable: { type: Boolean, default: false } })
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+const props = defineProps({ label: { type: String, default: '' }, value: { type: [String, Number, Array], default: null }, types: { type: Array, default: () => [] }, multiple: { type: Boolean, default: false }, filterable: { type: Boolean, default: false } })
 const emit = defineEmits(['select'])
 const pendingKey = ref(props.value != null && !Array.isArray(props.value) ? String(props.value) : null)
 const pendingKeys = ref(Array.isArray(props.value) ? props.value.map(v => String(v)) : [])
@@ -71,5 +73,5 @@ const currentLabel = computed(() => {
   const found = props.types.find(t => String(t.value) === String(props.value))
   return found?.label
 })
-const buttonLabel = computed(() => currentLabel.value ? currentLabel.value : props.label)
+const buttonLabel = computed(() => currentLabel.value ? currentLabel.value : (props.label || t('filters.select')))
 </script>
