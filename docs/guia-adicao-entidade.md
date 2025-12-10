@@ -243,6 +243,7 @@ const categories = computed(() => ([
 - Hook por entidade/campo: `resources/js/modules/lookups/data/entityQueries.ts`
 - Wrappers: `resources/js/modules/*/data/lookups.ts`
 - Seeder: `database/seeders/LookupSeeder.php`
+- Guia detalhado de Lookups: `docs/lookups.md`
 
 ## Validações e Requests
 - Update parcial: usar `sometimes` nas regras de `update` para permitir PATCH somente dos campos alterados.

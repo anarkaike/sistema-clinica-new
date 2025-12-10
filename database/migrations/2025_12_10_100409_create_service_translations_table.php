@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Models\PlanModule;
+use App\Models\Service;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -10,11 +10,11 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('plan_module_translations', function (Blueprint $table) {
+        Schema::create('service_translations', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignIdFor(PlanModule::class, 'item_id')
-                ->constrained('plan_modules')
+            $table->foreignIdFor(Service::class, 'item_id')
+                ->constrained('services')
                 ->cascadeOnDelete();
 
             $table->string('locale');
@@ -28,6 +28,6 @@ return new class extends Migration {
 
     public function down(): void
     {
-        Schema::dropIfExists('plan_module_translations');
+        Schema::dropIfExists('service_translations');
     }
 };
