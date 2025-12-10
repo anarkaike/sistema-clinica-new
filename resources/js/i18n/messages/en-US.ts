@@ -13,6 +13,11 @@ export default {
     generateReport: 'Generate Report', lastSync: 'Last sync', today: 'Today',
     create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', clear: 'Clear', apply: 'Apply'
   },
+  validation: {
+    invalid: 'Invalid value', invalidType: 'Invalid type', invalidString: 'Invalid text', invalidNumber: 'Invalid number',
+    email: 'Invalid email', url: 'Invalid URL', minChars: 'Minimum of {count} characters', maxChars: 'Maximum of {count} characters',
+    minItems: 'Select at least {count} items', maxItems: 'Select at most {count} items', tooSmall: 'Value below minimum', tooBig: 'Value above maximum'
+  },
   menu: {
     dashboard: 'Dashboard', general: 'General', dashboardV2: 'Dashboard V2', metrics: 'Operational Metrics',
     finance: 'Finance', reports: 'Reports', patientExperience: 'Patient Experience', agenda: 'Schedule',
