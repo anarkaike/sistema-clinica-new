@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use LaravelLang\Models\HasTranslations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 
 class Plan extends Model
 {
+    use HasTranslations;
     use HasFactory;
 
 
