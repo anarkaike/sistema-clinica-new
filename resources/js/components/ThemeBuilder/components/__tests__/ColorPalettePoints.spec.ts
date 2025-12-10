@@ -277,6 +277,26 @@ describe('ColorPalettePoints', () => {
     spy.mockRestore()
   })
 
+  it('abre colorpicker após criar novo ponto via confirmação', async () => {
+    const wrapper = mount(Comp, {
+      attachTo: document.body,
+      global: { stubs: { 'a-slider': { template: '<div class="slider-mock" />' } } }
+    })
+    const vm: any = wrapper.vm
+    await nextTick()
+    const host: any = vm.sliderEl.$el || vm.sliderEl
+    host.getBoundingClientRect = () => ({ left: 0, width: 200 } as any)
+    const inputEl = wrapper.find('[data-testid="gradient-color-input"]').element as HTMLInputElement
+    const spy = vi.spyOn(inputEl, 'click')
+    const spyConfirm = vi.spyOn((await import('ant-design-vue')).Modal, 'confirm').mockImplementation((opts: any) => { opts?.onOk?.() })
+    host.dispatchEvent(new PointerEvent('pointerdown', { clientX: 120 }))
+    await nextTick()
+    expect(spyConfirm).toHaveBeenCalled()
+    expect(spy).toHaveBeenCalled()
+    spyConfirm.mockRestore()
+    spy.mockRestore()
+  })
+
   it('destaca ponto selecionado com contorno colorido e borda arredondada', async () => {
     const wrapper = mount(Comp, {
       global: {

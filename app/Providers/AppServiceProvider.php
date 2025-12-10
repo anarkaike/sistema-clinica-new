@@ -75,6 +75,7 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\UserProfessional::observe(ModelObserver::class);
         \App\Models\UserWorkSchedule::observe(ModelObserver::class);
         \App\Models\User::observe(ModelObserver::class);
+        \App\Models\User::observe(\App\Observers\UserObserver::class);
 
         if (env('APP_ENV') !== 'production') {
             try {

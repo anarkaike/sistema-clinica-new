@@ -6,9 +6,7 @@ use App\Http\Controllers\Api\UserController;
 
 Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->group(function () {
     Route::get('ping', fn () => response()->json(['ok' => true]));
-    Route::get('users/sync', [UserController::class, 'sync']);
-    Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
-    Orion::resource('users', UserController::class);
+    
     Route::post('v1/auth/token', [\App\Http\Controllers\Api\AuthController::class, 'token']);
     Route::post('v1/auth/logout', [\App\Http\Controllers\Api\AuthController::class, 'logout'])->middleware('auth:sanctum');
     Route::get('v1/docs', fn () => response()->file(public_path('openapi.json')));
@@ -44,6 +42,8 @@ Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->gr
 
 // scaffolded resources
 Route::prefix('v1')->middleware(['auth:sanctum','throttle:api'])->group(function () {
+    Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
+    Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
     Orion::resource('anamnesis_answers', \App\Http\Controllers\Api\AnamnesisAnswerController::class);
     Orion::resource('anamnesis_question_scopes', \App\Http\Controllers\Api\AnamnesisQuestionScopeController::class);
     Orion::resource('anamnesis_questions', \App\Http\Controllers\Api\AnamnesisQuestionController::class);
@@ -81,6 +81,7 @@ Route::prefix('v1')->middleware(['auth:sanctum','throttle:api'])->group(function
     Orion::resource('service_package_items', \App\Http\Controllers\Api\ServicePackageItemController::class);
     Orion::resource('service_packages', \App\Http\Controllers\Api\ServicePackageController::class);
     Orion::resource('services', \App\Http\Controllers\Api\ServiceController::class);
+    Orion::resource('users', \App\Http\Controllers\Api\UserController::class);
     Orion::resource('sessions', \App\Http\Controllers\Api\SessionController::class);
     Orion::resource('system_notifications', \App\Http\Controllers\Api\SystemNotificationController::class);
     Orion::resource('transactions', \App\Http\Controllers\Api\TransactionController::class);

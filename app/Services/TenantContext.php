@@ -21,6 +21,22 @@ class TenantContext
         $header = (int) $request->header('X-Business-Id');
         if ($header) return new self($header);
 
+        $host = $request->getHost();
+        if ($host) {
+            $biz = \App\Models\Business::query()->where('domain', $host)->first();
+            if ($biz && (int)$biz->business_id) {
+                return new self((int)$biz->business_id);
+            }
+            $parts = explode('.', $host);
+            if (count($parts) > 2) {
+                $sub = $parts[0];
+                $biz = \App\Models\Business::query()->where('slug', $sub)->first();
+                if ($biz && (int)$biz->business_id) {
+                    return new self((int)$biz->business_id);
+                }
+            }
+        }
+
         $user = $request->user();
         if ($user) {
             $membership = $user->memberships()->orderBy('created_at', 'desc')->first();
@@ -37,4 +53,3 @@ class TenantContext
         return $this->businessId;
     }
 }
-

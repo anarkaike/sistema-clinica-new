@@ -43,7 +43,7 @@ export async function removeUser(id: number) {
 }
 
 export async function syncDelta(params: { business_id: number; updated_since?: string; exclude_ids?: number[] }) {
-  const data = await getJSON('/users/sync', { params })
+  const data = await getJSON('/v1/users/sync', { params })
   const changed = (data?.changed || []).map((u: any) => UserSchema.parse({ business_id: params.business_id, ...u })) as User[]
   const deleted = (data?.deleted || []).map((d: any) => ({ id: Number(d.id), deleted_at: d.deleted_at }))
   return { changed, deleted, serverTime: data?.serverTime }

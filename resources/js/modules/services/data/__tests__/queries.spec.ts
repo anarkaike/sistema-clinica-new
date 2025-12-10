@@ -1,5 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
-import { ref, computed } from 'vue'
+import { ref, computed, defineComponent } from 'vue'
+import { mount } from '@vue/test-utils'
+import { VueQueryPlugin } from '@tanstack/vue-query'
+import { queryClient } from '../../../../app/bootstrap/queryClient'
 import { useListServices } from '../queries'
 import * as api from '../api'
 import { useServicesCatalog } from '../../catalog/services.store'
@@ -14,15 +17,21 @@ describe('useListServices', () => {
     const businessId = 1
     const params = ref({ search: 'con', page: 1, per_page: 10, filters: {} })
 
-    vi.spyOn(api, 'listServices').mockResolvedValue({ services: [{ id: 3, name: 'Consulta Retorno', business_id }], meta: { total: 3, per_page: 10, current_page: 1 } })
+    vi.spyOn(api, 'listServices').mockResolvedValue({ services: [{ id: 3, name: 'Consulta Retorno', business_id: businessId }], meta: { total: 3, per_page: 10, current_page: 1 } })
 
-    const q = useListServices(businessId, params)
-    const placeholder = q.options.placeholderData!()
-    expect(placeholder.ids.length).toBe(1)
-    expect(placeholder.rows[0].name).toContain('Consulta')
+    const Comp = defineComponent({
+      setup() {
+        const q = useListServices(businessId, params)
+        return { q }
+      },
+      template: '<div />'
+    })
+    const wrapper = mount(Comp, { global: { plugins: [[VueQueryPlugin, { queryClient }]] } })
+    expect(wrapper.vm.q.data?.value?.ids.length).toBe(1)
+    expect(wrapper.vm.q.data?.value?.rows[0].name).toContain('Consulta')
 
-    const res = await q.options.queryFn()
-    expect(res.ids.length).toBe(1)
-    expect(res.rows[0].name).toContain('Retorno')
+    await wrapper.vm.q.refetch()
+    expect(wrapper.vm.q.data?.value?.ids.length).toBe(1)
+    expect(wrapper.vm.q.data?.value?.rows[0].name).toContain('Retorno')
   })
 })

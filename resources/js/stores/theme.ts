@@ -3,12 +3,14 @@ import { theme as antdThemeLib } from 'ant-design-vue'
 
 const STORAGE_KEY = 'ui:appearance'
 
-function getSystemPreference(){
+type AppearanceMode = 'system' | 'light' | 'dark'
+
+function getSystemPreference(): 'light' | 'dark' {
   if (typeof window === 'undefined') return 'light'
   return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
-function applyDomTheme(mode){
+function applyDomTheme(mode: 'light' | 'dark'){
   if (typeof document === 'undefined') return
   const isDark = mode === 'dark'
   const el = document.documentElement
@@ -18,11 +20,11 @@ function applyDomTheme(mode){
   if (body) { if (isDark) body.classList.add('dark'); else body.classList.remove('dark') }
 }
 
-function applyApexTheme(mode){
-  if (typeof window === 'undefined' || !window.Apex) return
+function applyApexTheme(mode: 'light' | 'dark'){
+  if (typeof window === 'undefined' || !(window as any).Apex) return
   const isDark = mode === 'dark'
   const fore = isDark ? '#e5e7eb' : '#0f172a'
-  window.Apex = {
+  ;(window as any).Apex = {
     theme: { monochrome: { enabled: false }, mode: isDark ? 'dark' : 'light' },
     chart: { foreColor: fore, background: 'transparent' },
     grid: { borderColor: isDark ? '#334155' : '#e5e7eb' },
@@ -33,9 +35,9 @@ function applyApexTheme(mode){
 }
 
 export const useThemeStore = defineStore('theme', {
-  state: () => ({ appearance: 'system', current: 'light' }),
+  state: () => ({ appearance: 'system' as AppearanceMode, current: 'light' as 'light' | 'dark' }),
   getters: {
-    isDark: (s) => s.current === 'dark',
+    isDark: (s): boolean => s.current === 'dark',
     antdTheme: (s) => {
       try {
         const algo = s.current === 'dark' ? antdThemeLib.darkAlgorithm : antdThemeLib.defaultAlgorithm
@@ -49,7 +51,7 @@ export const useThemeStore = defineStore('theme', {
     init(){
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
-        this.appearance = raw || 'system'
+        this.appearance = (raw as AppearanceMode) || 'system'
       } catch(_e) {}
       this.current = this.appearance === 'system' ? getSystemPreference() : this.appearance
       applyDomTheme(this.current)
@@ -63,10 +65,10 @@ export const useThemeStore = defineStore('theme', {
             applyApexTheme(this.current)
           }
         }
-        mq.addEventListener ? mq.addEventListener('change', handler) : mq.addListener(handler)
+        ;(mq.addEventListener ? mq.addEventListener('change', handler) : mq.addListener(handler))
       }
     },
-    setAppearance(mode){
+    setAppearance(mode: AppearanceMode){
       this.appearance = mode
       try { localStorage.setItem(STORAGE_KEY, mode) } catch(_e) {}
       this.current = this.appearance === 'system' ? getSystemPreference() : this.appearance
