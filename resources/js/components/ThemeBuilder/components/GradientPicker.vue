@@ -1,7 +1,7 @@
 <template>
   <div class="gap-2 w-full">
     <div class="flex">
-      <div class="flex items-center pt-4">
+      <div class="flex items-center pt-2">
         {{ t('theme.gradient.background') }}
       </div>
       <div class=" flex-1 pr-[24px] pl-[10px]">
@@ -17,7 +17,7 @@
               border: selectedGradientIndex === index ? `2px solid ${gradientRef.gradient[index]?.color || '#000'} !important` : 'none',
               borderRadius: selectedGradientIndex === index ? '6px' : '',
               padding: selectedGradientIndex === index ? '0 4px' : '',
-              backgroundColor: selectedGradientIndex === index ? hexToRgba(gradientRef.gradient[index]?.color || '#000000', 0.25) : 'transparent',
+              backgroundColor: labelBgForColor(gradientRef.gradient[index]?.color || '#000000'),
               boxShadow: selectedGradientIndex === index ? `0 0 0 2px ${(gradientRef.gradient[index]?.color || '#000').replace('#', '#')}33` : 'none'
             }"
             :data-testid="`gp-stop-${index}`"
@@ -100,6 +100,7 @@ import { Modal } from 'ant-design-vue'
 import { useI18n } from 'vue-i18n'
 defineOptions({ inheritAttrs: false })
 const gradientRef = defineModel('gradient', { type: Object, default: () => ({ gradient: [], gradientAngle: 0 }) })
+const { t } = useI18n()
 
 const gradientPositions = computed({
   get() { return (gradientRef.value.gradient || []).map(g => g.position) },
@@ -155,6 +156,21 @@ const hexToRgba = (hex, alpha) => {
   const b = parseInt(h.slice(4, 6) || '00', 16)
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
+
+const hexToRgb = (hex) => {
+  const h = hex.startsWith('#') ? hex.slice(1) : hex
+  return {
+    r: parseInt(h.slice(0, 2) || '00', 16),
+    g: parseInt(h.slice(2, 4) || '00', 16),
+    b: parseInt(h.slice(4, 6) || '00', 16),
+  }
+}
+const isLightColor = (hex) => {
+  const { r, g, b } = hexToRgb(hex)
+  const brightness = (r * 0.299 + g * 0.587 + b * 0.114) / 255
+  return brightness > 0.7
+}
+const labelBgForColor = (hex) => (isLightColor(hex) ? '#000000' : '#ffffff')
 
 // removido painel customizado – voltamos ao color picker nativo ancorado
 

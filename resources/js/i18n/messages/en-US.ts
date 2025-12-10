@@ -19,7 +19,10 @@ export default {
     update: 'Update',
     generateReport: 'Generate Report',
     lastSync: 'Last sync',
-    today: 'Today'
+    today: 'Today',
+    create: 'Create',
+    edit: 'Edit',
+    delete: 'Delete'
   },
   menu: {
     dashboard: 'Dashboard',
@@ -217,6 +220,31 @@ export default {
     alertMarketing: 'Marketing Emails', alertMarketingDesc: 'Receive tips and news about aesthetics'
   }
   ,
+  theme: {
+    buttons: {
+      standardAppearance: 'Standard button appearance by function',
+      standardSubtitle: 'Default styles for buttons with specific functions',
+      primary: 'Primary',
+      secondary: 'Secondary',
+      confirm: 'Confirm',
+      info: 'Info',
+      warning: 'Warning',
+      specialTitle: 'Buttons with special functionalities',
+      specialSubtitle: 'Buttons that allow selections and various options',
+      singleSelect: 'Single Select',
+      multiSelect: 'Multi Select'
+    },
+    types: { consultation: 'Consultation', procedure: 'Procedure' },
+    categories: { promotions: 'Promotions', news: 'News', aesthetic: 'Aesthetic', surgery: 'Surgery', derm: 'Dermatological' },
+    gradient: {
+      background: 'Gradient Background:',
+      addPointTitle: 'Add new point?',
+      addPointContent: 'Do you want to add a point at {percent}%?',
+      add: 'Add',
+      deletePointTitle: 'Delete point?',
+      deletePointContent: 'Do you want to delete the point at {percent}%?'
+    }
+  },
   metrics: {
     title: 'Operational Metrics',
     subtitle: 'Track operational performance of your clinic',
