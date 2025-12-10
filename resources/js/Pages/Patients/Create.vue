@@ -11,7 +11,7 @@
     <template #fields>
       <div>
         <label class="block text-sm text-neutral-600">{{ t('patients.fields.userId') }}</label>
-        <input v-model.number="form.user_id" type="number" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" :placeholder="t('patients.placeholders.userId') as string" />
+        <UserSelect v-model="form.user_id" :businessId="businessId" />
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div>
@@ -39,8 +39,13 @@ import { CreatePatientInput } from '../../modules/patients/domain/validation'
 import { useCreatePatient } from '../../modules/patients/data/queries'
 import { useI18n } from 'vue-i18n'
 import { translateIssues } from '../../common/i18n/zod'
+import UserSelect from '@components/forms/UserSelect.vue'
+import { useAuthStore } from '../../stores/auth'
+import { pinia } from '../../stores'
 
 const { t } = useI18n()
+const auth = useAuthStore(pinia)
+const businessId = Number(auth?.user?.business_id || 0)
 const form = reactive({ user_id: 0, emergency_contact_name: '', emergency_contact_phone: '', origin: '' })
 const saving = ref(false)
 const error = ref('')

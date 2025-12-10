@@ -131,7 +131,7 @@
   </div>
   </template>
 
-<script setup>
+<script setup lang="ts">
 import Icon from '../../Icon.vue'
 import dayjs from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
@@ -140,22 +140,21 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
-const props = defineProps({
-  categories: { type: Array, default: () => [] },
-  modelValue: { type: Object, default: () => ({}) }
-})
+type Option = { value: string; label?: string; icon?: string; count?: number }
+type Category = { key: string; label?: string; title?: string; icon?: string; type: 'options'|'date'|'time'|'period'|'hours'|'time_range'; selection?: 'single'|'multiple'; searchable?: boolean; searchPlaceholder?: string; options?: Option[] }
+const props = defineProps<{ categories: Category[]; modelValue: Record<string, any> }>()
 const emit = defineEmits(['update:modelValue','clear'])
 
-const baseCats = computed(() => (props.categories || []).filter(Boolean))
+const baseCats = computed<Category[]>(() => (props.categories || []).filter(Boolean))
 const computedCategories = computed(() => {
   const hasResumo = baseCats.value.some(c => c.key === 'resumo')
-  const resumo = { key:'resumo', label:'Resumo', icon:'Filter', type:'summary', title:'Resumo' }
+const resumo = { key:'resumo', label:'Resumo', icon:'Filter', type:'summary', title:'Resumo' } as any
   return hasResumo ? baseCats.value : [resumo, ...baseCats.value]
 })
 
 const active = ref('resumo')
 const q = ref('')
-const currentCategory = computed(() => computedCategories.value.find(c => c.key===active.value))
+const currentCategory = computed<Category | undefined>(() => computedCategories.value.find(c => c.key===active.value))
 
 const state = ref({ ...props.modelValue })
 watch(() => props.modelValue, v => { state.value = { ...v } })
@@ -200,7 +199,17 @@ function removeFilter(key){
   emit('update:modelValue', state.value)
 }
 function clearAll(){
-  state.value = {}
+  const next: any = {}
+  computedCategories.value.forEach(c => {
+    if (c.key === 'resumo') return
+    if (c.type === 'options') next[c.key] = (c.selection === 'multiple') ? [] : ''
+    else if (c.type === 'date') next[c.key] = ''
+    else if (c.type === 'time') next[c.key] = ''
+    else if (c.type === 'period') next[c.key] = []
+    else if (c.type === 'time_range') next[c.key] = { start:'', end:'' }
+    else if (c.type === 'hours') next[c.key] = []
+  })
+  state.value = next
   emit('update:modelValue', state.value)
   emit('clear')
 }

@@ -22,6 +22,7 @@ class TenantRequestContext
             'user_id' => optional($request->user())->id,
             'route' => $request->path(),
             'method' => $request->method(),
+            'locale' => app()->getLocale(),
         ]);
 
         if ($businessId) {
@@ -30,12 +31,20 @@ class TenantRequestContext
                 \Illuminate\Support\Facades\Config::set('session.cookie', 'sess_business_'.$businessId);
                 if (session()) {
                     session()->put('business_id', $businessId);
+                    try {
+                        if (!session()->get('business_locale')) {
+                            $row = \Illuminate\Support\Facades\DB::table('businesses')->select('locale')->where('business_id', $businessId)->first();
+                            $loc = $row?->locale ?? null;
+                            if (is_string($loc) && $loc !== '') session()->put('business_locale', $loc);
+                        }
+                    } catch (\Throwable $e) {}
                 }
             }
         }
         $response = $next($request);
         if (method_exists($response, 'header')) {
             $response->header('X-Request-Id', $requestId);
+            $response->header('X-Locale', app()->getLocale());
         }
         return $response;
     }

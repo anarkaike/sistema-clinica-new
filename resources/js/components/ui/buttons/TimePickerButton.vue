@@ -18,6 +18,7 @@ import customParseFormat from 'dayjs/plugin/customParseFormat'
 dayjs.extend(customParseFormat)
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 const props = defineProps({ value: { type: String, default: '' } })
 const emit = defineEmits(['update:value','clear'])
 const valueDayjs = computed(() => (typeof props.value === 'string' && props.value) ? dayjs(props.value, 'HH:mm') : null)
@@ -27,4 +28,3 @@ function onOpenChange(v){ if (!v) broadcastClose() }
 function onClear(){ emit('update:value', ''); emit('clear'); broadcastClose() }
 const buttonLabel = computed(() => (valueDayjs.value && valueDayjs.value.isValid()) ? valueDayjs.value.format('HH:mm') : t('time.selectTime'))
 </script>
-const { t } = useI18n()

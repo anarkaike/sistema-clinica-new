@@ -4,14 +4,14 @@ export default {
     login: 'Login', register: 'Register', username: 'Username', password: 'Password',
     registerClinic: 'Register My Clinic', backToLogin: 'Back to Login'
   },
-  filters: { title: 'Filters', clearAll: 'Clear filters', clear: 'Clear', searchPlaceholder: 'Search...', noneActive: 'No active filters', selectCategoryHint: 'Select a category on the side to start', summary: 'Summary', period: 'Period', dermatology: 'Dermatology', aesthetic: 'Aesthetic' },
+  filters: { title: 'Filters', clearAll: 'Clear filters', clear: 'Clear', searchPlaceholder: 'Search...', noneActive: 'No active filters', selectCategoryHint: 'Select a category on the side to start', summary: 'Summary', period: 'Period', dermatology: 'Dermatology', aesthetic: 'Aesthetic', select: 'Select' },
   report: { label: 'Report' },
   time: { selectTime: 'Select time', rangeLabel: 'Time Range' },
   common: {
     searchPlaceholder: 'Search appointments and times...',
     user: 'User', cancel: 'Cancel', save: 'Save', sync: 'Sync', update: 'Update',
     generateReport: 'Generate Report', lastSync: 'Last sync', today: 'Today',
-    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', clear: 'Clear', apply: 'Apply',
+    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', clear: 'Clear', apply: 'Apply', add: 'Add',
     loading: 'Loading...'
   },
   validation: {
@@ -34,7 +34,33 @@ export default {
     editTitle: 'Edit User', editSubtitle: 'Update user data',
     name: 'Name', email: 'Email', phone: 'Phone', role: 'Role',
     placeholders: { name: 'Ana', role: 'operator' },
+    selectUser: 'Select a user',
     created: 'User created successfully', updated: 'User updated successfully', saveFailed: 'Failed to save'
+  },
+  lookups: {
+    status: { active: 'Active', inactive: 'Inactive', draft: 'Draft' },
+    user_status: { active: 'Active', inactive: 'Inactive' },
+    role_status: { active: 'Active', inactive: 'Inactive' },
+    service_status: { active: 'Active', inactive: 'Inactive' },
+    service_category_status: { active: 'Active', inactive: 'Inactive' },
+    appointment_status: { pending: 'Pending', confirmed: 'Confirmed', rescheduled: 'Rescheduled', completed: 'Completed', canceled: 'Canceled', no_show: 'No-Show' },
+    transaction_status: { pending: 'Pending', paid: 'Paid', failed: 'Failed', refunded: 'Refunded' },
+    plan_status: { active: 'Active', inactive: 'Inactive' },
+    module_status: { active: 'Active', inactive: 'Inactive' },
+    notification_status: { unread: 'Unread', read: 'Read' },
+    notification_category: { appointments: 'Schedule', financial: 'Finance', system: 'System', compliance: 'Compliance' },
+    notification_subcategory: { generic: 'Generic', 'booking-created': 'Booking created', 'booking-updated': 'Booking updated', 'booking-cancelled': 'Booking cancelled', 'payment-received': 'Payment received', 'invoice-overdue': 'Invoice overdue', 'system-alert': 'System alert', 'security-warning': 'Security warning' },
+    patient_origin: { indication: 'Indication', google_ads: 'Google Ads', google_search: 'Google/Search', social_media: 'Social Media', instagram: 'Instagram', facebook: 'Facebook', whatsapp: 'WhatsApp', events: 'Events', partnerships: 'Partnerships', website: 'Website', others: 'Others' },
+    schedule_status: { available: 'Available', unavailable: 'Unavailable' },
+    package_status: { active: 'Active', inactive: 'Inactive' },
+    item_status: { active: 'Active', inactive: 'Inactive' }
+  },
+  roles: {
+    createTitle: 'New Role', createSubtitle: 'Create a new access role',
+    editTitle: 'Edit Role', editSubtitle: 'Update access role',
+    roleName: 'Role name', slug: 'Slug', description: 'Description',
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Administrative permissions' },
+    created: 'Role created successfully', updated: 'Role updated successfully', saveFailed: 'Failed to save'
   },
   patients: {
     title: 'Patients', subtitle: 'Manage patient registry and history',
@@ -105,6 +131,16 @@ export default {
     topProcedures: 'Top Procedures', topProceduresSubtitle: 'Most performed procedures',
     barTitle: 'Monthly Performance', barSubtitle: 'Quantity per month', exportPdf: 'Export PDF'
   },
+  charts: {
+    waterfall: { contributions: 'Contributions' },
+    histogram: { distribution: 'Distribution' },
+    candlestick: { price: 'Price' },
+    timeline: { events: 'Events' },
+    common: { series: 'Series {idx}' }
+  },
+  orders: {
+    title: 'Orders', listTitle: 'Orders List', listSubtitle: 'Initial structure for filters and table.'
+  },
   procedures: {
     modeladora360: 'Modeladora 360', limpezaPele: 'Skin Cleaning', massagemRelaxante: 'Relaxing Massage',
     drenagemLinfatica: 'Lymphatic Drainage', consultaPreventiva: 'Preventive Consultation', consultaPreventivaPele: 'Preventive Skin Consultation'
@@ -121,6 +157,7 @@ export default {
     searchPlaceholder: 'Search services by name, code or description...',
     name: 'Name', description: 'Description', duration: 'Duration (min)', price: 'Price', pricePromotional: 'Promotional Price', active: 'Active', packageOnly: 'Package only',
     placeholders: { name: 'Consultation' },
+    selectService: 'Select a service',
     created: 'Service created successfully', updated: 'Service updated successfully', saveFailed: 'Failed to save'
   },
   servicePackages: {
@@ -163,7 +200,20 @@ export default {
   themeBuilder: {
     tabs: { full: 'Full theme', filtered: 'By palette and appearance' }, title: 'Theme Builder', themeLabel: 'Theme',
     paletteLabel: 'Color Palette:', appearanceLabel: 'Appearance', bg1: 'Background 1', bg2: 'Background 2', bg3: 'Background 3',
-    copyJson: 'Copy JSON', copied: 'Copied!', globalAppearance: 'Global Appearance'
+    copyJson: 'Copy JSON', copied: 'Copied!', globalAppearance: 'Global Appearance',
+    appearances: { solid: 'Solid', outline: 'Outline', soft: 'Soft', ghost: 'Ghost' },
+    componentExamples: {
+      subtitle: 'Theme components visualization tests',
+      cardTitle: 'Card Title',
+      cardSubtitle: 'Card Subtitle',
+      cardContent: 'Card Content',
+      cardOtherContent: 'Other Card Content'
+    },
+    main: {
+      name: 'Theme Name:', description: 'Theme Description', status: 'Theme Status:', active: 'Active', inactive: 'Inactive',
+      primary: 'Primary Color:', secondary: 'Secondary Color:', bright: 'Bright Color:', background: 'Background Color:',
+      reset: 'Reset'
+    }
   },
   metrics: {
     title: 'Operational Metrics', subtitle: 'Track operational performance of your clinic',
@@ -179,7 +229,7 @@ export default {
     today: 'Today', yesterday: 'Yesterday', beforeYesterday: 'Day before yesterday', last3Days: 'Last 3 days', last7Days: 'Last 7 days', last15Days: 'Last 15 days',
     thisWeek: 'This week', thisMonth: 'This month', thisYear: 'This year', oneDay: '1 day', threeDays: '3 days', sevenDays: '7 days', fifteenDays: '15 days', monSun: 'mon-sun', firstLast: '1st-last', janDec: 'jan-dec', select: 'Select period'
   },
-  pagination: { page: 'Page', of: 'of', itemsPerPage: 'Items per page:' },
+  pagination: { page: 'Page', of: 'of', itemsPerPage: 'Items per page:', prev: 'Previous', next: 'Next' },
   components: {
     form: {
       validation: 'Validation', validationSubtitle: 'Form, rules and states', name: 'Name', yourName: 'Your name',
@@ -214,6 +264,14 @@ export default {
       closableStyle: 'Closable and style', closableStyleSubtitle: 'closable and style', closable: 'Closable', styled: 'Styled', updateByKey: 'Update by key', updateContent: 'update content', update: 'Update', multiple: 'Multiple', batch: 'Batch', open5: 'Open 5', open5Long: 'Open 5 long',
       messageOf: 'Message of {type}', positionOf: 'Position {pos}', content: 'Content', closeableDesc: 'Closable', customStyle: 'Custom style', loading: 'Loading', wait: 'Wait...', done: 'Done', updated: 'Updated', long: 'Long',
       deleted: 'Deleted', deletedDesc: 'Record removed successfully'
+    },
+    icons: {
+      title: 'Icons', subtitle: 'Variations and types of reusable system icons', search: 'Search icon...', copied: 'Copied: {name}'
+    }
+  },
+  appearance: {
+    colors: {
+      red: 'Red', orange: 'Orange', amber: 'Amber', yellow: 'Yellow', lime: 'Lime', green: 'Green', emerald: 'Emerald', teal: 'Teal', cyan: 'Cyan', sky: 'Sky', blue: 'Blue', indigo: 'Indigo', violet: 'Violet', purple: 'Purple', fuchsia: 'Fuchsia', pink: 'Pink', rose: 'Rose', slate: 'Slate', gray: 'Gray', zinc: 'Zinc', neutral: 'Neutral', stone: 'Stone'
     }
   }
 }

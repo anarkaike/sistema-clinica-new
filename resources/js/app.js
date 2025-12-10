@@ -47,6 +47,16 @@ createInertiaApp({
         app.use(plugin);
         app.use(i18n)
         app.config.globalProperties.t = (...args) => i18n.global.t(...args)
+        app.config.warnHandler = (msg, instance, trace) => {
+            try {
+                if (typeof msg === 'string') {
+                    if (msg.includes('Slot "default" invoked outside of the render function')) return
+                    if (msg.includes('Slot "arrowContent" invoked outside of the render function')) return
+                }
+            } catch {}
+            // eslint-disable-next-line no-console
+            console.warn(msg, trace)
+        }
         app.use(Antd)
         app.use(pinia);
         app.component('apexchart', VueApexCharts)
