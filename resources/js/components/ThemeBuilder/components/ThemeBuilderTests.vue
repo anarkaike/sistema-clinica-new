@@ -12,7 +12,7 @@
             </template>
 
             <div class="-ml-[12px]">
-              <ComponentExamples v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subconfigs" />
+              <ComponentExamples v-model:screenForm="screenForm" v-model:subconfigs="subconfigs" />
             </div>
 
           </a-tab-pane>
@@ -33,6 +33,47 @@ const configs = defineModel('configs', {
   type: [String, Object],
   required: true,
 });
+
+const ensureColorMainPath = () => {
+  if (typeof configs.value === 'string') {
+    try { configs.value = JSON.parse(configs.value || '{}') } catch { configs.value = {} }
+  }
+  const themeKey = screenForm.value?.activeTheme || 'light'
+  const colorKey = screenForm.value?.activeColor || 'red'
+  if (!configs.value[themeKey]) configs.value[themeKey] = {}
+  if (!configs.value[themeKey].colors) configs.value[themeKey].colors = {}
+  if (!configs.value[themeKey].colors[colorKey]) configs.value[themeKey].colors[colorKey] = {}
+  if (!configs.value[themeKey].colors[colorKey].colorMain) {
+    configs.value[themeKey].colors[colorKey].colorMain = {
+      bg: '#CCCCCC',
+      title: '#000000',
+      subtitle: '#000000',
+      icon: '#000000',
+      gradient: [ { color: '#CCCCCC', position: 0 }, { color: '#FFFFFF', position: 100 } ],
+      gradientAngle: 0,
+      border: '#000000',
+      text: '#000000'
+    }
+  }
+}
+
+const subconfigs = computed({
+  get() {
+    ensureColorMainPath()
+    const themeKey = screenForm.value?.activeTheme || 'light'
+    const colorKey = screenForm.value?.activeColor || 'red'
+    return (configs.value?.[themeKey]?.colors?.[colorKey]?.colorMain) || {}
+  },
+  set(value) {
+    ensureColorMainPath()
+    const themeKey = screenForm.value?.activeTheme || 'light'
+    const colorKey = screenForm.value?.activeColor || 'red'
+    if (!configs.value[themeKey].colors[colorKey]) configs.value[themeKey].colors[colorKey] = {}
+    configs.value[themeKey].colors[colorKey].colorMain = value || {}
+  }
+})
+
+
 const appearancies = ['solid', 'outline', 'soft', 'ghost']
 const colorTabs = ref([
   { key: 'red', label: 'Red', tonalidade: 300, valor: '#fca5a5' },
@@ -58,30 +99,11 @@ const colorTabs = ref([
   { key: 'neutral', label: 'Neutral', tonalidade: 300, valor: '#d4d4d4' },
   { key: 'stone', label: 'Stone', tonalidade: 300, valor: '#d6d3d1' }
 ])
+// subconfigs agora gerenciado em ColorPalettePoints via utils/theme
+
 onMounted(() => { if (!screenForm.value?.activeColor) screenForm.value.activeColor = colorTabs.value[0]?.key || 'red' })
 watch(() => screenForm.value?.activeColor, () => { const idx = colorTabs.value.findIndex(x => x.key === screenForm.value?.activeColor); const c = idx >= 0 ? colorTabs.value[idx] : null; if (c) { screenForm.value.activeColorData = c; screenForm.value.activeColorIndex = idx } })
 onMounted(() => { const idx = colorTabs.value.findIndex(x => x.key === (screenForm.value?.activeColor || colorTabs.value[0]?.key)); const c = idx >= 0 ? colorTabs.value[idx] : colorTabs.value[0]; if (c) { screenForm.value.activeColorData = c; screenForm.value.activeColorIndex = idx >= 0 ? idx : 0 } })
 
-const ensureConfigsPath = () => {
-  if (typeof configs.value === 'string') {
-    try { configs.value = JSON.parse(configs.value || '{}') } catch { configs.value = {} }
-  }
-  if (!configs.value || typeof configs.value !== 'object') configs.value = {}
-  const colorKey = screenForm.value?.activeColor || (colorTabs.value[0]?.key || 'red')
-  const appearanceKey = screenForm.value?.activeAppearance || (appearancies[0] || 'solid')
-  if (!configs.value[colorKey]) configs.value[colorKey] = {}
-  if (!configs.value[colorKey][appearanceKey]) configs.value[colorKey][appearanceKey] = {}
-  return { colorKey, appearanceKey }
-}
 
-const subconfigs = computed({
-  get() {
-    const { colorKey, appearanceKey } = ensureConfigsPath()
-    return configs.value[colorKey][appearanceKey]
-  },
-  set(val) {
-    const { colorKey, appearanceKey } = ensureConfigsPath()
-    configs.value[colorKey][appearanceKey] = val || {}
-  }
-})
 </script>

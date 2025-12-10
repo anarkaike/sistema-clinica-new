@@ -7,7 +7,8 @@ export default {
   common: {
     user: 'Usuário', cancel: 'Cancelar', save: 'Salvar', sync: 'Sincronizar', update: 'Atualizar',
     generateReport: 'Gerar Relatório', lastSync: 'Última sync', today: 'Hoje', create: 'Cadastrar',
-    edit: 'Editar', delete: 'Excluir', submit: 'Enviar', all: 'Todas', confirm: 'Confirmar', confirmQuestion: 'Tem certeza desta ação?', clear: 'Limpar', apply: 'Aplicar'
+    edit: 'Editar', delete: 'Excluir', submit: 'Enviar', all: 'Todas', confirm: 'Confirmar', confirmQuestion: 'Tem certeza desta ação?', clear: 'Limpar', apply: 'Aplicar',
+    loading: 'Carregando...'
   },
   validation: {
     invalid: 'Valor inválido', invalidType: 'Tipo inválido', invalidString: 'Texto inválido', invalidNumber: 'Número inválido',
@@ -31,7 +32,20 @@ export default {
   avatar: { profile: 'Perfil', settings: 'Configurações', logout: 'Sair' },
   users: {
     title: 'Usuários', subtitle: 'Gerencie o cadastro e histórico dos seus usuários',
-    newUser: 'Novo Usuário', searchPlaceholder: 'Buscar usuários por nome, email ou telefone...'
+    newUser: 'Novo Usuário', searchPlaceholder: 'Buscar usuários por nome, email ou telefone...',
+    createTitle: 'Novo Usuário', createSubtitle: 'Criar um novo usuário',
+    editTitle: 'Editar Usuário', editSubtitle: 'Atualizar dados do usuário',
+    name: 'Nome', email: 'Email', phone: 'Telefone', role: 'Perfil',
+    placeholders: { name: 'Ana', role: 'operador' },
+    created: 'Usuário criado com sucesso', updated: 'Usuário atualizado com sucesso', saveFailed: 'Falha ao salvar'
+  },
+  patients: {
+    title: 'Pacientes', subtitle: 'Gerencie o cadastro e histórico dos pacientes',
+    createTitle: 'Novo Paciente', createSubtitle: 'Criar um novo paciente',
+    editTitle: 'Editar Paciente', editSubtitle: 'Atualizar dados do paciente',
+    fields: { userId: 'Usuário (ID)', emergencyContactName: 'Contato de Emergência', emergencyContactPhone: 'Telefone de Emergência', origin: 'Origem' },
+    placeholders: { userId: '1', origin: 'indicação' },
+    created: 'Paciente criado com sucesso', updated: 'Paciente atualizado com sucesso', saveFailed: 'Falha ao salvar'
   },
   dashboard: {
     title: 'Dashboard', subtitle: 'Visão geral da sua clínica de estética',
@@ -88,8 +102,18 @@ export default {
     drenagemLinfatica: 'Drenagem Linfática', consultaPreventiva: 'Consulta Preventiva', consultaPreventivaPele: 'Consulta Preventiva de Pele'
   },
   services: {
-    title: 'Serviços', subtitle: 'Gerencie os serviços disponíveis', newService: 'Novo Serviço', status: 'Status',
-    searchPlaceholder: 'Buscar serviços por nome, código ou descrição...'
+    title: 'Serviços',
+    subtitle: 'Gerencie os serviços disponíveis',
+    newService: 'Novo Serviço',
+    createTitle: 'Novo Serviço',
+    createSubtitle: 'Criar novo serviço',
+    editTitle: 'Editar Serviço',
+    editSubtitle: 'Atualizar dados do serviço',
+    status: 'Status',
+    searchPlaceholder: 'Buscar serviços por nome, código ou descrição...',
+    name: 'Nome', description: 'Descrição', duration: 'Duração (min)', price: 'Preço', pricePromotional: 'Preço Promocional', active: 'Ativo', packageOnly: 'Somente pacote',
+    placeholders: { name: 'Consulta' },
+    created: 'Serviço criado com sucesso', updated: 'Serviço atualizado com sucesso', saveFailed: 'Falha ao salvar'
   },
   servicePackages: {
     createTitle: 'Novo Pacote', createSubtitle: 'Criar pacote de serviços', editTitle: 'Editar Pacote', editSubtitle: 'Atualizar pacote de serviços',

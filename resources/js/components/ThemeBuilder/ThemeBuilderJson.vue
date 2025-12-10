@@ -1,6 +1,6 @@
 <template>
   <div>
-    <SessionHeader title="Testes de Componentes" />
+    <SessionHeader title="JSON de Configuração" />
     <a-tabs v-model:activeKey="screenForm.activeJson" class="w-full">
       <a-tab-pane key="full" tab="Completo">
         <div class="overflow-y-auto h-[calc(100vh-590px)]">
@@ -48,7 +48,25 @@ const formatJson = (json) => {
 }
 
 const formattedFullJson = computed(() => formatJson(props.json));
-const formattedThemeJson = computed(() => formatJson(props.json[screenForm.value.activeTheme]));
+
+const skeletonPartial = computed(() => {
+  const themeKey = screenForm.value?.activeTheme || 'light'
+  const colorKey = screenForm.value?.activeColor || 'red'
+  const appearanceKey = screenForm.value?.activeAppearance || 'solid'
+  return {
+    [themeKey]: {
+      colorPalette: {
+        [colorKey]: {
+          appearance: {
+            [appearanceKey]: {}
+          }
+        }
+      }
+    }
+  }
+})
+
+const formattedThemeJson = computed(() => formatJson(skeletonPartial.value));
 </script>
 
 <style scoped>
