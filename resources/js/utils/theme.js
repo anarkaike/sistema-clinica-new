@@ -42,3 +42,50 @@ export function getSeriesColors(variant, count=6, appearance='soft'){
   return arr.slice(0, count)
 }
 
+export const appearancies = ['solid', 'outline', 'soft', 'ghost']
+export const colorTabs = [
+  { key: 'red', label: 'Red', tonalidade: 300, valor: '#fca5a5' },
+  { key: 'orange', label: 'Orange', tonalidade: 300, valor: '#fdba74' },
+  { key: 'amber', label: 'Amber', tonalidade: 300, valor: '#fcd34d' },
+  { key: 'yellow', label: 'Yellow', tonalidade: 300, valor: '#fde047' },
+  { key: 'lime', label: 'Lime', tonalidade: 300, valor: '#bef264' },
+  { key: 'green', label: 'Green', tonalidade: 300, valor: '#86efac' },
+  { key: 'emerald', label: 'Emerald', tonalidade: 300, valor: '#6ee7b7' },
+  { key: 'teal', label: 'Teal', tonalidade: 300, valor: '#5eead4' },
+  { key: 'cyan', label: 'Cyan', tonalidade: 300, valor: '#67e8f9' },
+  { key: 'sky', label: 'Sky', tonalidade: 300, valor: '#7dd3fc' },
+  { key: 'blue', label: 'Blue', tonalidade: 300, valor: '#93c5fd' },
+  { key: 'indigo', label: 'Indigo', tonalidade: 300, valor: '#a5b4fc' },
+  { key: 'violet', label: 'Violet', tonalidade: 300, valor: '#c4b5fd' },
+  { key: 'purple', label: 'Purple', tonalidade: 300, valor: '#d8b4fe' },
+  { key: 'fuchsia', label: 'Fuchsia', tonalidade: 300, valor: '#f0abfc' },
+  { key: 'pink', label: 'Pink', tonalidade: 300, valor: '#f9a8d4' },
+  { key: 'rose', label: 'Rose', tonalidade: 300, valor: '#fda4af' },
+  { key: 'slate', label: 'Slate', tonalidade: 300, valor: '#cbd5e1' },
+  { key: 'gray', label: 'Gray', tonalidade: 300, valor: '#d1d5db' },
+  { key: 'zinc', label: 'Zinc', tonalidade: 300, valor: '#d4d4d8' },
+  { key: 'neutral', label: 'Neutral', tonalidade: 300, valor: '#d4d4d4' },
+  { key: 'stone', label: 'Stone', tonalidade: 300, valor: '#d6d3d1' }
+]
+
+export function ensureConfigsPath(configsRef, screenFormRef){
+  if (typeof configsRef.value === 'string') {
+    try { configsRef.value = JSON.parse(configsRef.value || '{}') } catch { configsRef.value = {} }
+  }
+  if (!configsRef.value || typeof configsRef.value !== 'object') configsRef.value = {}
+  const colorKey = screenFormRef.value?.activeColor || (colorTabs[0]?.key || 'red')
+  const appearanceKey = screenFormRef.value?.activeAppearance || (appearancies[0] || 'solid')
+  if (!configsRef.value[colorKey]) configsRef.value[colorKey] = {}
+  if (!configsRef.value[colorKey][appearanceKey]) configsRef.value[colorKey][appearanceKey] = {}
+  return { colorKey, appearanceKey }
+}
+
+export function getSubconfigs(configsRef, screenFormRef){
+  const { colorKey, appearanceKey } = ensureConfigsPath(configsRef, screenFormRef)
+  return configsRef.value[colorKey][appearanceKey]
+}
+
+export function setSubconfigs(configsRef, screenFormRef, val){
+  const { colorKey, appearanceKey } = ensureConfigsPath(configsRef, screenFormRef)
+  configsRef.value[colorKey][appearanceKey] = val || {}
+}

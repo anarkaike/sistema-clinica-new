@@ -50,7 +50,8 @@ const { t } = useI18n()
 const search = ref('')
 const page = ref(1)
 const pageSize = ref(5)
-const onCreateUser = () => {}
+import { router } from '@inertiajs/vue3'
+const onCreateUser = () => { router.visit('/users/create') }
 const filters = ref({})
 const userStatusOptions = useUserStatusOptions('value')
 const userFilterCategories = computed(() => ([
