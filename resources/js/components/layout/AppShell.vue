@@ -99,6 +99,8 @@ const menuItems = [
       { key: 'config-pacotes', label: t('menu.settingsPackages'), href: '/settings/pacotes', icon: 'Package' },
       { key: 'config-proced', label: t('menu.settingsProcedures'), href: '/settings/procedimentos', icon: 'Scissors' },
       { key: 'config-servicos', label: t('menu.settingsServices'), href: '/services', icon: 'Stethoscope' },
+      { key: 'config-pacotes', label: 'Pacotes', href: '/service-packages', icon: 'Boxes' },
+      { key: 'config-pacientes', label: 'Pacientes', href: '/patients', icon: 'Users' },
       { key: 'config-perfis', label: 'Perfis', href: '/roles', icon: 'Shield' },
       { key: 'config-usuarios', label: t('menu.settingsUsers'), href: '/users', icon: 'Users' },
       { key: 'config-api', label: t('menu.settingsApi'), href: '/settings/api', icon: 'Book' },

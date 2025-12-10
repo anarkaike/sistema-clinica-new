@@ -1,26 +1,26 @@
 <template>
-  <Card title="Playground Abas" subtitle="Configure Tabs" headerIcon="Wrench">
+  <Card :title="t('components.tabs.title')" :subtitle="t('components.tabs.subtitle')" headerIcon="Wrench">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="space-y-3">
         <a-select v-model:value="position" :options="positions" style="width: 200px" />
         <a-select v-model:value="size" :options="sizes" style="width: 200px" />
         <a-select v-model:value="type" :options="types" style="width: 200px" />
-        <a-switch v-model:checked="centered" /><span class="ml-2 text-sm">centered</span>
+        <a-switch v-model:checked="centered" /><span class="ml-2 text-sm">{{ t('components.tabs.centered') }}</span>
         <div class="mt-2">
-          <a-switch v-model:checked="animated" /><span class="ml-2 text-sm">animated</span>
+          <a-switch v-model:checked="animated" /><span class="ml-2 text-sm">{{ t('components.tabs.animated') }}</span>
         </div>
-        <a-input-number v-model:value="tabsCount" :min="1" :max="10" placeholder="Quantidade" />
-        <a-switch v-model:checked="disabledSecond" /><span class="ml-2 text-sm">Desabilitar Tab 2</span>
+        <a-input-number v-model:value="tabsCount" :min="1" :max="10" :placeholder="t('components.tabs.count')" />
+        <a-switch v-model:checked="disabledSecond" /><span class="ml-2 text-sm">{{ t('components.tabs.disableTab2') }}</span>
       </div>
       <div>
-        <AntTabsWrap v-model:activeKey="active" :position="position" :size="size" :type="type" :animated="animated" :centered="centered" :style="containerStyle" :panes="Array.from({ length: tabsCount }).map((_,i)=>({ key:String(i+1), label:`Tab ${i+1}`, content:`Conteúdo ${i+1}`, disabled: disabledSecond && i===1 }))" />
+        <AntTabsWrap v-model:activeKey="active" :position="position" :size="size" :type="type" :animated="animated" :centered="centered" :style="containerStyle" :panes="Array.from({ length: tabsCount }).map((_,i)=>({ key:String(i+1), label:`${t('components.tabs.tab')} ${i+1}`, content:`${t('components.tabs.content')} ${i+1}`, disabled: disabledSecond && i===1 }))" />
       </div>
     </div>
     <div class="mt-4 flex flex-wrap gap-2">
-      <a-button @click="presetDashboard">Dashboard</a-button>
-      <a-button @click="presetCardVertical">Card Vertical</a-button>
-      <a-button @click="presetMuitas">Muitas abas</a-button>
-      <a-button @click="presetCentered">Centered line</a-button>
+      <a-button @click="presetDashboard">{{ t('components.tabs.presetDashboard') }}</a-button>
+      <a-button @click="presetCardVertical">{{ t('components.tabs.presetCardVertical') }}</a-button>
+      <a-button @click="presetMuitas">{{ t('components.tabs.presetMany') }}</a-button>
+      <a-button @click="presetCentered">{{ t('components.tabs.presetCentered') }}</a-button>
     </div>
   </Card>
 </template>
@@ -46,3 +46,5 @@ function presetCardVertical(){ position.value = 'left'; size.value = 'default'; 
 function presetMuitas(){ position.value = 'top'; size.value = 'small'; type.value = 'line'; centered.value = false; animated.value = true; tabsCount.value = 10; disabledSecond.value = false }
 function presetCentered(){ position.value = 'top'; size.value = 'default'; type.value = 'line'; centered.value = true; animated.value = true; tabsCount.value = 3; disabledSecond.value = false }
 </script>
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()

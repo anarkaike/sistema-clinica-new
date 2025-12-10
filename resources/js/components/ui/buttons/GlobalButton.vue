@@ -6,11 +6,11 @@
           <slot name="popover" />
         </div>
         <div v-else class="min-w-[260px]">
-          <div class="text-sm mb-2">{{ confirmText }}</div>
+          <div class="text-sm mb-2">{{ computedConfirmText }}</div>
           <div class="flex justify-end gap-2">
-            <a-button size="middle" class="py-2 rounded-xl" @click="closeAll">Cancelar</a-button>
+            <a-button size="middle" class="py-2 rounded-xl" @click="closeAll">{{ t('common.cancel') }}</a-button>
             <a-button danger type="primary" size="middle" class="py-2 rounded-xl" @click="confirmAction" :disabled="loading">
-              Confirmar
+              {{ t('common.confirm') }}
             </a-button>
           </div>
         </div>
@@ -100,6 +100,7 @@
 <script setup>
 import Icon from '../Icon.vue'
 import { computed, ref, onMounted, onBeforeUnmount, watch, useAttrs, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 defineOptions({ inheritAttrs: false })
 const attrs = useAttrs()
 const buttonAttrs = computed(() => {
@@ -119,7 +120,7 @@ const props = defineProps({
   popover: { type: Boolean, default: false },
   caret: { type: Boolean, default: false },
   confirm: { type: Boolean, default: false },
-  confirmText: { type: String, default: 'Tem certeza desta ação?' },
+  confirmText: { type: String, default: '' },
   buttonStyle: { type: [Object, String], default: null },
   onlyicon: { type: Boolean, default: false },
   rotated: { type: Boolean, default: false },
@@ -966,3 +967,5 @@ onBeforeUnmount(() => window.removeEventListener('global-popover-open', handleGl
 watch(open, (v) => { if (v) broadcastOpen() })
 const caretClass = computed(() => ['w-[15px] h-[15px] ml-2 -mt-[7px] translate-y-[1px] transition-transform duration-200 ease-out', open.value ? 'rotate-180' : 'rotate-0'].join(' '))
 </script>
+const { t } = useI18n()
+const computedConfirmText = computed(() => props.confirmText || t('common.confirmQuestion'))
