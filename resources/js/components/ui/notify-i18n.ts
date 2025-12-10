@@ -34,3 +34,10 @@ export function updateByKeyT(key: string, messageKey: string, descriptionKey?: s
   const { message, description } = resolve(messageKey, descriptionKey, params)
   notify.updateByKey(key, { message, description })
 }
+
+export function successRaw(message: string, description?: string){
+  notify.success({ message, description })
+}
+export function errorRaw(message: string, description?: string){
+  notify.error({ message, description })
+}

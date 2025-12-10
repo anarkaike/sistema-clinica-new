@@ -19,7 +19,7 @@ class PatientsController
                 'u.email',
                 'u.phone',
                 'u.cpf',
-                DB::raw('CASE WHEN u.is_active THEN \"Ativo\" ELSE \"Inativo\" END as status'),
+                'u.is_active',
                 DB::raw('COALESCE(SUM(s.final_amount),0) as spent'),
                 DB::raw('COUNT(si.sale_item_id) as procedimentos_count')
             )
@@ -46,7 +46,7 @@ class PatientsController
                     'name' => $p->name,
                     'email' => $p->email,
                     'phone' => $p->phone,
-                    'status' => $p->status,
+                    'status' => $p->is_active ? __('messages.status_active') : __('messages.status_inactive'),
                     'cpf' => $p->cpf,
                     'spent' => (float) $p->spent,
                     'procedimentos' => array_fill(0, max(0, (int)$p->procedimentos_count), []),

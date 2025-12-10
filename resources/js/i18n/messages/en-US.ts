@@ -99,6 +99,12 @@ export default {
     title: 'Services', subtitle: 'Manage available services', newService: 'New Service', status: 'Status',
     searchPlaceholder: 'Search services by name, code or description...'
   },
+  servicePackages: {
+    createTitle: 'New Package', createSubtitle: 'Create service package', editTitle: 'Edit Package', editSubtitle: 'Update service package',
+    fields: { name: 'Name', description: 'Description', totalPrice: 'Total Price', discount: 'Discount', active: 'Active' },
+    placeholders: { name: 'Promo Package' },
+    created: 'Package created successfully', updated: 'Package updated successfully', saveFailed: 'Failed to save'
+  },
   settings: {
     title: 'Settings', subtitle: 'Manage your clinic settings', saveChanges: 'Save Changes',
     tabs: { general: 'General', company: 'Company', notifications: 'Notifications', proceduresCategory: 'Procedure Category', apiKeys: 'API Keys', anamnesis: 'Anamnesis' },
