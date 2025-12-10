@@ -42,8 +42,7 @@ import { pinia } from '../../stores'
 import { usePatientsCatalog } from '../../modules/patients/catalog/patients.store'
 import { storeToRefs } from 'pinia'
 import { useFilteredPagedList } from '../../common/lists/useFilteredPagedList'
-import { computePages } from '../../common/lists/pagination'
-import { formatLastSync } from '../../common/lists/lastSync'
+import { useEntityIndex } from '../../common/lists/useEntityIndex'
 import { patientsKeys } from '../../modules/patients/data/keys'
 import { resyncStalePatients } from '../../modules/patients/data/queries'
 
@@ -68,38 +67,5 @@ const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, sear
   const phone = String(e?.phone || '').toLowerCase()
   return name.includes(term) || email.includes(term) || phone.includes(term)
 }, scopeFn: (arr) => arr })
-const pages = computed(() => {
-  const sumKey = patientsKeys.summary(businessId.value, { search: search.value, filters: filters.value })
-  const summary = store.getSummary(sumKey)
-  const totalServer = summary?.meta?.total
-  const totalLocal = meta.value.total || 0
-  const total = totalServer ?? totalLocal
-  return computePages(total, pageSize.value)
-})
-const lastSyncLabel = computed(() => {
-  const key = patientsKeys.list(businessId.value, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
-  const idx = store.getIndex(key)
-  if (idx?.meta?.lastSyncAt) return formatLastSync(idx?.meta)
-  const sumKey = patientsKeys.summary(businessId.value, { search: search.value, filters: filters.value })
-  const summary = store.getSummary(sumKey)
-  const meta = summary?.meta?.serverTime ? { lastSyncAt: summary.meta.serverTime } : undefined
-  return formatLastSync(meta)
-})
-
-watchEffect(() => {
-  const b = businessId.value
-  if (!b) return
-  resyncStalePatients(b, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
-})
-
-async function onSyncNow(){
-  const b = businessId.value
-  if (!b || syncing.value) return
-  syncing.value = true
-  try {
-    await resyncStalePatients(b, { search: search.value, page: page.value, per_page: pageSize.value, filters: filters.value })
-  } finally {
-    syncing.value = false
-  }
-}
+const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, patientsKeys, resyncStalePatients, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
 </script>

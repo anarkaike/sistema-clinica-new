@@ -148,7 +148,13 @@ export default {
   components: {
     form: {
       validation: 'Validation', validationSubtitle: 'Form, rules and states', name: 'Name', yourName: 'Your name',
-      email: 'Email', emailPlaceholder: 'email@example.com', age: 'Age', errorName: 'Enter the name', errorEmail: 'Invalid email', errorAge: 'Invalid age'
+      email: 'Email', emailPlaceholder: 'email@example.com', age: 'Age', errorName: 'Enter the name', errorEmail: 'Invalid email', errorAge: 'Invalid age',
+      feedbackTitle: 'Form Feedback', feedbackSubtitle: 'help and validateStatus', user: 'User', ok: 'Ok', min3: 'Minimum 3 characters', emailSuggested: 'Suggested email format: name@domain',
+      dependenciesTitle: 'Form Dependencies', dependenciesSubtitle: 'Conditional fields and dynamic rules', hasPet: 'Has a pet?', yes: 'Yes', no: 'No', petName: 'Pet name', errorPetName: 'Enter the pet name', petNamePlaceholder: 'e.g., Rex', petAge: 'Pet age', errorPetAge: 'Enter the age',
+      advancedTitle: 'Advanced Validation', advancedSubtitle: 'Validate and feedback', password: 'Password', validate: 'Validate', errorUser: 'Enter the user', errorPassMin6: 'Minimum 6 characters', formValid: 'Form valid', fixErrors: 'Fix the errors',
+      uploadBeforeTitle: 'Upload Before', uploadBeforeSubtitle: 'Validations before upload', onlyImagesUnder2mb: 'Only images under 2MB', onlyPdf: 'Only PDF', select: 'Select', errorNotImage: 'File is not an image', errorImageTooBig: 'Image bigger than 2MB', errorOnlyPdf: 'Only PDF',
+      rateAdvancedTitle: 'Advanced Rate', rateAdvancedSubtitle: 'Tooltips and count', tooltipsCustom: 'Custom tooltips', rateWorst: 'worst', rateBad: 'bad', rateOk: 'ok', rateGood: 'good', rateExcellent: 'excellent', count10: 'Count=10',
+      switchAdvancedTitle: 'Advanced Switch', switchAdvancedSubtitle: 'States and loading', loading: 'Loading', disabled: 'Disabled', sizeSmall: 'Size small', withLabels: 'With labels'
     },
     collapse: {
       title: 'Collapse Playground', subtitle: 'Configure and preview', accordion: 'accordion', bordered: 'bordered',
