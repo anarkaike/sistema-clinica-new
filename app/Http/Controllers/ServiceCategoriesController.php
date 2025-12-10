@@ -9,19 +9,28 @@ class ServiceCategoriesController
 {
     public function index()
     {
+        $locale = app()->getLocale();
         $cats = DB::table('service_categories as sc')
+            ->leftJoin('service_category_translations as sct', function ($join) use ($locale) {
+                $join->on('sct.item_id', '=', 'sc.service_categorie_id')
+                    ->where('sct.locale', '=', $locale);
+            })
             ->leftJoin('services as s', 's.service_categorie_id', '=', 'sc.service_categorie_id')
             ->select(
                 'sc.service_categorie_id as id',
-                'sc.name',
+                DB::raw('COALESCE(sct.name, sc.name) as name'),
                 'sc.is_active',
                 DB::raw('COUNT(s.service_id) as count')
             )
-            ->groupBy('sc.service_categorie_id', 'sc.name', 'sc.is_active')
+            ->groupBy('sc.service_categorie_id', 'sct.name', 'sc.name', 'sc.is_active')
             ->get();
 
-        $services = DB::table('services')
-            ->select('service_categorie_id as category_id', 'service_id as id', 'name', DB::raw('COALESCE(price,0) as price'))
+        $services = DB::table('services as sv')
+            ->leftJoin('service_translations as svt', function ($join) use ($locale) {
+                $join->on('svt.item_id', '=', 'sv.service_id')
+                    ->where('svt.locale', '=', $locale);
+            })
+            ->select('sv.service_categorie_id as category_id', 'sv.service_id as id', DB::raw('COALESCE(svt.name, sv.name) as name'), DB::raw('COALESCE(sv.price,0) as price'))
             ->get()
             ->groupBy('category_id');
 

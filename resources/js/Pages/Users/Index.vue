@@ -67,10 +67,11 @@ const userFilterCategories = computed(() => ([
 const syncing = ref(false)
 
 const auth = useAuthStore(pinia)
-const businessId = computed(() => auth?.user?.business_id || 0)
+const businessId = computed(() => Number(auth?.user?.business_id || 0))
 const store = useUsersCatalog(pinia)
 const { records } = storeToRefs(store)
-const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches, scopeFn: (arr, bid) => scopeByBusiness(arr, bid) })
+const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches as any, scopeFn: ((arr, bid) => scopeByBusiness(arr, bid)) as any })
+const onSyncNowVoid = () => { try { onSyncNow() } catch {} }
 const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, usersKeys, resyncStale, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
 
 const filterCounts = computed(() => {

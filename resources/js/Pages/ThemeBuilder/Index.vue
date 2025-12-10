@@ -299,6 +299,8 @@ import CardNew                                                                  
 import Icon                                                                                                   from '../../components/ui/Icon.vue'
 import { loadThemePreset, resolveTokenTheme, composeLinearGradient, pickVariant, type Appearance, type Mode } from '../../utils/paletteEngine'
 import AppShell                                                                                               from '../../components/layout/AppShell.vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const appearance = ref<Appearance>('soft')
 const variant = ref<string>('neutral')

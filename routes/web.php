@@ -84,3 +84,8 @@ Route::post('/logout', function () {
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class)->name('logout');
 
 Route::post('/register/clinic', [\App\Http\Controllers\Auth\ClinicRegistrationController::class, 'store'])->name('register.clinic');
+Route::post('/locale', function () {
+    request()->validate(['locale' => 'required|string|in:pt-BR,en-US']);
+    session(['locale' => request('locale')]);
+    return response()->json(['ok' => true, 'locale' => request('locale')]);
+});

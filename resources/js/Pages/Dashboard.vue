@@ -45,7 +45,7 @@ import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const page = usePage()
-const auth = page?.props?.auth ?? null
+const auth = (page?.props?.auth ?? null) as any
 const store = useAuthStore()
 if (auth?.token) {
   store.setSession(auth)

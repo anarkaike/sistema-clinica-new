@@ -36,7 +36,7 @@ import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import Card from '@components/ui/Card.vue'
 import PaginationBar from '@components/ui/PaginationBar.vue'
 import { Search } from 'lucide-vue-next'
-import { ref, watch } from 'vue'
+import { ref, watch, type PropType } from 'vue'
 import { useDebounceFn } from '../../common/utils/debounce'
 
 const props = defineProps({
@@ -46,7 +46,7 @@ const props = defineProps({
   lastSyncLabel: { type: String, default: '' },
   lastSyncText: { type: String, default: 'Última sincronização' },
   syncing: { type: Boolean, default: false },
-  onSyncNow: { type: Function as unknown as () => void, required: true },
+  onSyncNow: { type: Function as PropType<() => void>, required: true },
   searchPlaceholder: { type: String, default: 'Buscar...' },
   syncLabel: { type: String, default: 'Sincronizar' },
   search: { type: String, default: '' },
@@ -70,4 +70,3 @@ watch(page, (val) => emit('update:page', val))
 watch(pageSize, (val) => emit('update:pageSize', val))
 watch(filters, (val) => emit('update:filters', val), { deep: true })
 </script>
-

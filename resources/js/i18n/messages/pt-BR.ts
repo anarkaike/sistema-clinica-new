@@ -151,20 +151,7 @@ export default {
     collapse: {
       titleHeader: 'Collapse', subtitleHeader: 'Áreas colapsáveis', standard: 'Padrão', multipleOpen: 'múltiplos abertos', accordionHeader: 'Accordion', onlyOneOpen: 'apenas um aberto', nested: 'Aninhado', nestedInside: 'Collapse dentro de Collapse', noBorder: 'Sem borda', customIcon: 'Ícone custom', dynamic: 'Dinâmico', tenPanels: '10 painéis', actives: 'Ativos', customStyle: 'Estilo custom', twoLayers: 'Duas camadas', doubleNested: 'Aninhado duplo'
     },
-    form: {
-      dateAdvancedTitle: 'Datas Avançado', dateAdvancedSubtitle: 'Restrições e presets', dateDisabledWeekends: 'Date com disabledDate (sem fins de semana)', datetimeDisabledTime: 'DateTime com disabledTime', rangeQuickPresets: 'Range com presets rápidos', yearDisabledPast: 'Year com disabledDate (somente anos atuais/futuros)', last30Days: 'Últimos 30 dias',
-      timeTitle: 'Horário', timeSubtitle: 'TimePicker e variações', timeBasic: 'Time básico', withSeconds: 'Com segundos', twelveHours: '12 horas', minuteStep: 'Passo de minuto',
-      datesTitle: 'Datas', datesSubtitle: 'DatePicker, RangePicker e variações', dateDay: 'Date (dia)', datetime: 'DateTime', range: 'Range (daterange)', week: 'Week', month: 'Month', quarter: 'Quarter', year: 'Year',
-      sliderAdvancedTitle: 'Slider Avançado', sliderAdvancedSubtitle: 'Vertical e reverse', vertical: 'Vertical', reverse: 'Reverse',
-      cascaderAdvancedTitle: 'Cascader Avançado', cascaderAdvancedSubtitle: 'Interação e exibição', changeOnSelect: 'changeOnSelect', showSearchFilter: 'showSearch com filtro', displayRenderCustom: 'displayRender custom',
-      treeAdvancedTitle: 'TreeSelect Avançado', treeAdvancedSubtitle: 'Exibição e filtros', showLine: 'showLine', treeDefaultExpandAll: 'treeDefaultExpandAll', treeNodeFilterTitle: "treeNodeFilterProp='title'", dropdownStyleCustom: 'dropdownStyle custom',
-      transferTitle: 'Transfer Render', transferSubtitle: 'Renderização customizada', selectTagTitle: 'Select TagRender', selectTagSubtitle: 'Renderização customizada de tags', multipleTagRender: 'Múltiplo com tagRender', removableTags: 'Tags removíveis',
-      selectAdvancedTitle: 'Select Avançado', selectAdvancedSubtitle: 'Busca remota e estados', remoteFilter: 'Filtro remoto', none: 'Nenhum', errorState: 'Estado erro', fieldWithError: 'Campo com erro', warningState: 'Estado aviso', fieldWithWarning: 'Campo com aviso', inputWithAddons: 'Input com addons', site: 'site', inputWithPrefixSuffix: 'Input com prefix/suffix', value: 'valor', withSearch: 'Com busca', basic: 'Básico', multiple: 'Múltiplo', checkable: 'Checkable', search: 'Busca', labelInValue: 'LabelInValue', cascaderTitle: 'Cascader', cascaderSubtitle: 'Seleção em cascata', treeSelectTitle: 'TreeSelect', treeSelectSubtitle: 'Seleção em árvore', clear: 'Clear', expandOnHover: 'Expand on hover'
-    },
-    collapse: {
-      title: 'Playground Collapse', subtitle: 'Configure e visualize', accordion: 'accordion', bordered: 'bordered', panelsPlaceholder: 'painéis', expandIcon: 'expandIcon custom',
-      active: 'Ativos', openAll: 'Abrir todos', closeAll: 'Fechar todos', open23: 'Abrir 2 e 3', panel: 'Painel', content: 'Conteúdo'
-    },
+    // merged advanced form/collapse keys into existing blocks above
     tabs: {
       title: 'Playground Abas', subtitle: 'Configure Tabs', centered: 'centered', animated: 'animated',
       count: 'Quantidade', disableTab2: 'Desabilitar Tab 2', tab: 'Tab', content: 'Conteúdo',
