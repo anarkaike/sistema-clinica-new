@@ -11,6 +11,6 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 defineProps<{ title: string; subtitle?: string; initials?: string }>()
 </script>

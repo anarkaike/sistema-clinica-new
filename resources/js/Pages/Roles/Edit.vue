@@ -4,8 +4,8 @@
       <PageHeader :title="'Editar Perfil'" :subtitle="'Atualizar perfil de acesso'" />
       <Card>
         <form @submit.prevent="onSubmit" class="space-y-4" v-if="loaded">
-          <div v-if="success" class="p-3 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm">{{ success }}</div>
-          <div v-if="error" class="p-3 rounded bg-rose-50 border border-rose-200 text-rose-700 text-sm">{{ error }}</div>
+          <Alert v-if="success" variant="success">{{ success }}</Alert>
+          <Alert v-if="error" variant="error">{{ error }}</Alert>
           <div>
             <label class="block text-sm text-neutral-600">Nome do perfil</label>
             <input v-model="form.role_name" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" />
@@ -34,6 +34,7 @@ import AppShell from '@components/layout/AppShell.vue'
 import PageHeader from '@components/layout/PageHeader.vue'
 import Card from '@components/ui/Card.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import Alert from '@components/ui/Alert.vue'
 import { reactive, ref, onMounted } from 'vue'
 import { router, usePage } from '@inertiajs/vue3'
 import { UpdateRoleInput } from '../../modules/roles/domain/validation'
@@ -70,7 +71,7 @@ async function onSubmit(){
     await mutation.mutateAsync({ id, payload: { ...form } })
     success.value = 'Perfil atualizado com sucesso'
     router.visit('/roles')
-  } catch { error = 'Falha ao salvar' } finally { saving.value = false }
+  } catch { error.value = 'Falha ao salvar' } finally { saving.value = false }
 }
 
 function goBack(){ router.visit('/roles') }

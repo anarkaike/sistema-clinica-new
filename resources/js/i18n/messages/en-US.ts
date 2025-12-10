@@ -4,11 +4,11 @@ export default {
     login: 'Login', register: 'Register', username: 'Username', password: 'Password',
     registerClinic: 'Register My Clinic', backToLogin: 'Back to Login'
   },
-  filters: { title: 'Filters', clearAll: 'Clear filters', clear: 'Clear', searchPlaceholder: 'Search...' },
+  filters: { title: 'Filters', clearAll: 'Clear filters', clear: 'Clear', searchPlaceholder: 'Search...', noneActive: 'No active filters', selectCategoryHint: 'Select a category on the side to start', summary: 'Summary', period: 'Period', dermatology: 'Dermatology', aesthetic: 'Aesthetic' },
   report: { label: 'Report' },
   time: { selectTime: 'Select time', rangeLabel: 'Time Range' },
-  common: { searchPlaceholder: 'Search appointments and times...' }
   common: {
+    searchPlaceholder: 'Search appointments and times...',
     user: 'User', cancel: 'Cancel', save: 'Save', sync: 'Sync', update: 'Update',
     generateReport: 'Generate Report', lastSync: 'Last sync', today: 'Today',
     create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', clear: 'Clear', apply: 'Apply'
@@ -153,6 +153,25 @@ export default {
     collapse: {
       title: 'Collapse Playground', subtitle: 'Configure and preview', accordion: 'accordion', bordered: 'bordered',
       panelsPlaceholder: 'panels', expandIcon: 'expandIcon custom', active: 'Active', openAll: 'Open all', closeAll: 'Close all', open23: 'Open 2 and 3', panel: 'Panel', content: 'Content'
+    },
+    cardsTab: { title: 'Cards & Statistics', subtitle: 'Variations and types of reusable statistics cards' },
+    cards: {
+      headerGridSubtitle: 'All appearance combinations between body and header',
+      example: 'Example', content: 'Content', paletteCombos: 'Combinations over color palette',
+      paletteTitle: 'Appearance {appearance}', paletteSubtitle: 'More intense appearance with visual highlight', monthSales: 'Monthly sales'
+    },
+    buttons: { title: 'Buttons', subtitle: 'Variations and types of reusable system buttons', paletteTitle: "Buttons with palette '{appearance}'", paletteSubtitle: "'{appearance}' styles for buttons with specific functions" },
+    catalog: {
+      title: 'Global Components Catalog', subtitle: 'Sample of reusable visual elements of the system',
+      tabs: { buttons: 'Buttons', modals: 'Modals', form: 'Form', avatar: 'Avatar', tabs: 'Tabs', tagsBadges: 'Tags & Badges', notifications: 'Notifications', collapse: 'Collapse', stats: 'Statistics', charts: 'Charts', icons: 'Icons' }
+    },
+    notifications: {
+      playgroundTitle: 'Notifications Playground', playgroundSubtitle: 'Configure and open', category: 'Category', subcategory: 'Subcategory', duration: 'duration', actions: 'Actions', open: 'Open', open3: 'Open 3',
+      presetSuccess: 'Save success', presetError: 'Server error', presetInfo: 'Informative tip', presetWarning: 'Persistent warning',
+      title: 'Title', description: 'Description', saved: 'Saved successfully', savedDesc: 'Your changes were saved', serverError: 'Server error', tryLater: 'Try again later', tip: 'Tip', useFilters: 'Use filters to refine results', warning: 'Warning', pendingConfig: 'Pending configuration',
+      titleHeader: 'Notifications', subtitleHeader: 'Types, positions and duration', types: 'Types', typesSubtitle: 'success, info, warning, error', positions: 'Positions', positionsSubtitle: 'topLeft/topRight/bottomLeft/bottomRight', durationHeader: 'Duration', durationSubtitle: 'auto/long/infinite', auto4s: 'Auto (4s)', long10s: 'Long (10s)', noAutoClose: 'No auto close',
+      closableStyle: 'Closable and style', closableStyleSubtitle: 'closable and style', closable: 'Closable', styled: 'Styled', updateByKey: 'Update by key', updateContent: 'update content', update: 'Update', multiple: 'Multiple', batch: 'Batch', open5: 'Open 5', open5Long: 'Open 5 long',
+      messageOf: 'Message of {type}', positionOf: 'Position {pos}', content: 'Content', closeableDesc: 'Closable', customStyle: 'Custom style', loading: 'Loading', wait: 'Wait...', done: 'Done', updated: 'Updated', long: 'Long'
     }
   }
 }

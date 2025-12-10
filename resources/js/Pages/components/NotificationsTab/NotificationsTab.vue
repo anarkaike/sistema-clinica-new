@@ -1,9 +1,9 @@
 <template>
   <div>
-    <SessionHeader title="Notificações" subtitle="Tipos, posição e duração" />
+    <SessionHeader :title="t('components.notifications.titleHeader')" :subtitle="t('components.notifications.subtitleHeader')" />
     <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3 pr-5">
       <NotificationsPlayground />
-      <Card title="Tipos" subtitle="success, info, warning, error" headerIcon="Bell">
+      <Card :title="t('components.notifications.types')" :subtitle="t('components.notifications.typesSubtitle')" headerIcon="Bell">
         <div class="flex flex-wrap gap-2">
           <a-button @click="notify('success')">Success</a-button>
           <a-button @click="notify('info')">Info</a-button>
@@ -11,7 +11,7 @@
           <a-button @click="notify('error')">Error</a-button>
         </div>
       </Card>
-      <Card title="Posições" subtitle="topLeft/topRight/bottomLeft/bottomRight" headerIcon="Layout">
+      <Card :title="t('components.notifications.positions')" :subtitle="t('components.notifications.positionsSubtitle')" headerIcon="Layout">
         <div class="flex flex-wrap gap-2">
           <a-button @click="notifyPos('topLeft')">topLeft</a-button>
           <a-button @click="notifyPos('topRight')">topRight</a-button>
@@ -19,29 +19,29 @@
           <a-button @click="notifyPos('bottomRight')">bottomRight</a-button>
         </div>
       </Card>
-      <Card title="Duração" subtitle="auto/long/infinite" headerIcon="Timer">
+      <Card :title="t('components.notifications.duration')" :subtitle="t('components.notifications.durationSubtitle')" headerIcon="Timer">
         <div class="flex flex-wrap gap-2">
-          <a-button @click="notifyDuration(4)">Auto (4s)</a-button>
-          <a-button @click="notifyDuration(10)">Longa (10s)</a-button>
-          <a-button @click="notifyDuration(0)">Sem auto close</a-button>
+          <a-button @click="notifyDuration(4)">{{ t('components.notifications.auto4s') }}</a-button>
+          <a-button @click="notifyDuration(10)">{{ t('components.notifications.long10s') }}</a-button>
+          <a-button @click="notifyDuration(0)">{{ t('components.notifications.noAutoClose') }}</a-button>
         </div>
       </Card>
-      <Card title="Closable e estilo" subtitle="closable e style" headerIcon="Brush">
+      <Card :title="t('components.notifications.closableStyle')" :subtitle="t('components.notifications.closableStyleSubtitle')" headerIcon="Brush">
         <div class="flex flex-wrap gap-2">
-          <a-button @click="notifyClosable">Closable</a-button>
-          <a-button @click="notifyStyled">Estilizada</a-button>
+          <a-button @click="notifyClosable">{{ t('components.notifications.closable') }}</a-button>
+          <a-button @click="notifyStyled">{{ t('components.notifications.styled') }}</a-button>
         </div>
       </Card>
-      <Card title="Atualização por chave" subtitle="update content" headerIcon="RefreshCw">
+      <Card :title="t('components.notifications.updateByKey')" :subtitle="t('components.notifications.updateContent')" headerIcon="RefreshCw">
         <div class="flex flex-wrap gap-2">
-          <a-button @click="notifyKey">Abrir</a-button>
-          <a-button @click="updateKey">Atualizar</a-button>
+          <a-button @click="notifyKey">{{ t('components.notifications.open') }}</a-button>
+          <a-button @click="updateKey">{{ t('components.notifications.update') }}</a-button>
         </div>
       </Card>
-      <Card title="Múltiplas" subtitle="Lotes" headerIcon="Layers">
+      <Card :title="t('components.notifications.multiple')" :subtitle="t('components.notifications.batch')" headerIcon="Layers">
         <div class="flex flex-wrap gap-2">
-          <a-button @click="openBatch">Abrir 5</a-button>
-          <a-button @click="openBatchLong">Abrir 5 longas</a-button>
+          <a-button @click="openBatch">{{ t('components.notifications.open5') }}</a-button>
+          <a-button @click="openBatchLong">{{ t('components.notifications.open5Long') }}</a-button>
         </div>
       </Card>
     </div>
@@ -53,14 +53,16 @@ import SessionHeader from '@components/layout/SessionHeader.vue'
 import Card from '@components/ui/Card.vue'
 import * as notifyApi from '@components/ui/notify'
 import NotificationsPlayground from './NotificationsPlayground.vue'
-function notify(type){ notifyApi[type]({ message: type.toUpperCase(), description: `Mensagem de ${type}` }) }
-function notifyPos(pos){ notifyApi.open({ message: `Posição ${pos}`, description: 'Conteúdo', placement: pos }) }
-function notifyDuration(d){ notifyApi.open({ message: `Duração ${d}`, description: 'Conteúdo', duration: d }) }
-function notifyClosable(){ notifyApi.open({ message: 'Closable', description: 'Fechável', closable: true }) }
-function notifyStyled(){ notifyApi.open({ message: 'Estilo', description: 'Custom style', style: { background: '#f6ffed' } }) }
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+function notify(type){ notifyApi[type]({ message: type.toUpperCase(), description: t('components.notifications.messageOf', { type }) }) }
+function notifyPos(pos){ notifyApi.open({ message: t('components.notifications.positionOf', { pos }), description: t('components.notifications.content'), placement: pos }) }
+function notifyDuration(d){ notifyApi.open({ message: t('components.notifications.durationOf', { d }), description: t('components.notifications.content'), duration: d }) }
+function notifyClosable(){ notifyApi.open({ message: t('components.notifications.closable'), description: t('components.notifications.closeableDesc'), closable: true }) }
+function notifyStyled(){ notifyApi.open({ message: t('components.notifications.styled'), description: t('components.notifications.customStyle'), style: { background: '#f6ffed' } }) }
 const key = 'updatable'
-function notifyKey(){ notifyApi.open({ key, message: 'Carregando', description: 'Aguarde...', duration: 0 }) }
-function updateKey(){ notifyApi.updateByKey(key, { message: 'Concluído', description: 'Atualizado', duration: 3 }) }
-function openBatch(){ for (let i=1;i<=5;i++) notifyApi.open({ message: `N${i}`, description: 'Batch' }) }
-function openBatchLong(){ for (let i=1;i<=5;i++) notifyApi.open({ message: `L${i}`, description: 'Long', duration: 10 }) }
+function notifyKey(){ notifyApi.open({ key, message: t('components.notifications.loading'), description: t('components.notifications.wait'), duration: 0 }) }
+function updateKey(){ notifyApi.updateByKey(key, { message: t('components.notifications.done'), description: t('components.notifications.updated'), duration: 3 }) }
+function openBatch(){ for (let i=1;i<=5;i++) notifyApi.open({ message: `N${i}`, description: t('components.notifications.batch') }) }
+function openBatchLong(){ for (let i=1;i<=5;i++) notifyApi.open({ message: `L${i}`, description: t('components.notifications.long'), duration: 10 }) }
 </script>

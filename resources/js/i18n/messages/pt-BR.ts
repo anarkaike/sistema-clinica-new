@@ -156,9 +156,28 @@ export default {
       newUserModal: 'Novo Usuário (Modal)', newUserDrawer: 'Novo Usuário (Drawer)', openViaApi: 'Abrir via API',
       newUser: 'Novo Usuário', quickRegister: 'Cadastro rápido', programmaticApi: 'API programática',
       formDemo: 'Form demo', drawerDemo: 'Drawer demo', api: 'API'
+    },
+    cardsTab: { title: 'Cards & Estatisticas', subtitle: 'Variações e tipos de cards de estatisticas reutilizaveis do sistema' },
+    cards: {
+      headerGridSubtitle: 'Todas as combinações de aparência entre corpo e header',
+      example: 'Exemplo', content: 'Conteúdo', paletteCombos: 'Combinações sobre paleta de cores',
+      paletteTitle: 'Aparência {appearance}', paletteSubtitle: 'Aparência mais intensa, com destaque visual', monthSales: 'Vendas do mês'
+    },
+    buttons: { title: 'Botões', subtitle: 'Variações e tipos de botões reutilizaveis do sistema', paletteTitle: "Botões com paleta '{appearance}'", paletteSubtitle: "Estilos '{appearance}' para botões com funcionalidades específicas" },
+    catalog: {
+      title: 'Catálogo de Componentes Globais', subtitle: 'Amostra dos elementos visuais reutilizáveis do sistema',
+      tabs: { buttons: 'Botões', modals: 'Modais', form: 'Formulário', avatar: 'Avatar', tabs: 'Abas', tagsBadges: 'Tags & Badges', notifications: 'Notificações', collapse: 'Collapse', stats: 'Estatisticas', charts: 'Gráficos', icons: 'Ícones' }
+    },
+    notifications: {
+      playgroundTitle: 'Playground Notificações', playgroundSubtitle: 'Configure e abra', category: 'Categoria', subcategory: 'Subcategoria', duration: 'duração', actions: 'Ações', open: 'Abrir', open3: 'Abrir 3',
+      presetSuccess: 'Salvar sucesso', presetError: 'Erro servidor', presetInfo: 'Dica informativa', presetWarning: 'Aviso persistente',
+      title: 'Título', description: 'Descrição', saved: 'Salvo com sucesso', savedDesc: 'Suas alterações foram salvas', serverError: 'Erro no servidor', tryLater: 'Tente novamente mais tarde', tip: 'Dica', useFilters: 'Use filtros para refinar resultados', warning: 'Aviso', pendingConfig: 'Configuração pendente',
+      titleHeader: 'Notificações', subtitleHeader: 'Tipos, posição e duração', types: 'Tipos', typesSubtitle: 'success, info, warning, error', positions: 'Posições', positionsSubtitle: 'topLeft/topRight/bottomLeft/bottomRight', durationHeader: 'Duração', durationSubtitle: 'auto/long/infinite', auto4s: 'Auto (4s)', long10s: 'Longa (10s)', noAutoClose: 'Sem auto close',
+      closableStyle: 'Closable e estilo', closableStyleSubtitle: 'closable e style', closable: 'Closable', styled: 'Estilizada', updateByKey: 'Atualização por chave', updateContent: 'update content', update: 'Atualizar', multiple: 'Múltiplas', batch: 'Lotes', open5: 'Abrir 5', open5Long: 'Abrir 5 longas',
+      messageOf: 'Mensagem de {type}', positionOf: 'Posição {pos}', content: 'Conteúdo', closeableDesc: 'Fechável', customStyle: 'Custom style', loading: 'Carregando', wait: 'Aguarde...', done: 'Concluído', updated: 'Atualizado', long: 'Long'
     }
   },
-  filters: { title: 'Filtros', clearAll: 'Limpar filtros', clear: 'Limpar', searchPlaceholder: 'Buscar...' },
+  filters: { title: 'Filtros', clearAll: 'Limpar filtros', clear: 'Limpar', searchPlaceholder: 'Buscar...', noneActive: 'Nenhum filtro ativo', selectCategoryHint: 'Selecione uma categoria ao lado para começar', summary: 'Resumo', period: 'Período', dermatology: 'Dermatologia', aesthetic: 'Estética' },
   report: { label: 'Relatório' },
   time: { selectTime: 'Selecionar horário', rangeLabel: 'Intervalo de Horário' },
   appearance: { light: 'Claro', dark: 'Escuro', highContrast: 'Alto Contraste', christmas: 'Natal', newYear: 'Ano Novo' }

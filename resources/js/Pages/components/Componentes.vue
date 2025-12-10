@@ -1,39 +1,39 @@
 <template>
   <AppShell>
     <div class="space-y-6">
-      <PageHeader title="Catálogo de Componentes Globais" subtitle="Amostra dos elementos visuais reutilizáveis do sistema" />
+      <PageHeader :title="t('components.catalog.title')" :subtitle="t('components.catalog.subtitle')" />
       <a-tabs tabPosition="left" v-model:activeKey="activeTab">
-        <a-tab-pane key="buttons" tab="Botões">
+        <a-tab-pane key="buttons" :tab="t('components.catalog.tabs.buttons')">
           <ButtonsTab />
         </a-tab-pane>
-        <a-tab-pane key="modais" tab="Modais">
+        <a-tab-pane key="modais" :tab="t('components.catalog.tabs.modals')">
           <ModalsTab />
         </a-tab-pane>
-        <a-tab-pane key="formulario" tab="Formulário">
+        <a-tab-pane key="formulario" :tab="t('components.catalog.tabs.form')">
           <FormTab />
         </a-tab-pane>
-        <a-tab-pane key="avatar" tab="Avatar">
+        <a-tab-pane key="avatar" :tab="t('components.catalog.tabs.avatar')">
           <AvatarTab />
         </a-tab-pane>
-        <a-tab-pane key="abas" tab="Abas">
+        <a-tab-pane key="abas" :tab="t('components.catalog.tabs.tabs')">
           <TabsTab />
         </a-tab-pane>
-        <a-tab-pane key="tagsbadges" tab="Tags & Badges">
+        <a-tab-pane key="tagsbadges" :tab="t('components.catalog.tabs.tagsBadges')">
           <TagsBadgesTab />
         </a-tab-pane>
-        <a-tab-pane key="notificacoes" tab="Notificações">
+        <a-tab-pane key="notificacoes" :tab="t('components.catalog.tabs.notifications')">
           <NotificationsTab />
         </a-tab-pane>
-        <a-tab-pane key="collapse" tab="Collapse">
+        <a-tab-pane key="collapse" :tab="t('components.catalog.tabs.collapse')">
           <CollapseTab />
         </a-tab-pane>
-        <a-tab-pane key="estatisticas" tab="Estatisticas">
+        <a-tab-pane key="estatisticas" :tab="t('components.catalog.tabs.stats')">
           <CardsTab />
         </a-tab-pane>
-        <a-tab-pane key="graficos" tab="Gráficos">
+        <a-tab-pane key="graficos" :tab="t('components.catalog.tabs.charts')">
           <GraficosTab />
         </a-tab-pane>
-        <a-tab-pane key="icons" tab="Ícones">
+        <a-tab-pane key="icons" :tab="t('components.catalog.tabs.icons')">
           <IconsTab />
         </a-tab-pane>
       </a-tabs>
@@ -57,6 +57,8 @@ import CollapseTab from './CollapseTab/CollapseTab.vue'
 import CardsTab from './CardsTab/CardsTab.vue'
 import GraficosTab from './GraficosTab.vue'
 import IconsTab from './IconsTab.vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const activeTab = ref('buttons')
 onMounted(() => {
