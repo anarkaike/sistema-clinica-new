@@ -82,7 +82,10 @@ Route::prefix('v1')->middleware(['auth:sanctum','throttle:api'])->group(function
     Orion::resource('service_packages', \App\Http\Controllers\Api\ServicePackageController::class);
     Orion::resource('services', \App\Http\Controllers\Api\ServiceController::class);
     Orion::resource('users', \App\Http\Controllers\Api\UserController::class);
+    Orion::resource('roles', \App\Http\Controllers\Api\RoleController::class);
     Route::get('roles/sync', [\App\Http\Controllers\Api\RoleController::class, 'sync']);
+    Orion::resource('patients', \App\Http\Controllers\Api\PatientController::class);
+    Route::get('patients/sync', [\App\Http\Controllers\Api\PatientController::class, 'sync']);
     Orion::resource('sessions', \App\Http\Controllers\Api\SessionController::class);
     Orion::resource('system_notifications', \App\Http\Controllers\Api\SystemNotificationController::class);
     Orion::resource('transactions', \App\Http\Controllers\Api\TransactionController::class);

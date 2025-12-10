@@ -7,7 +7,7 @@ export default {
   common: {
     user: 'Usuário', cancel: 'Cancelar', save: 'Salvar', sync: 'Sincronizar', update: 'Atualizar',
     generateReport: 'Gerar Relatório', lastSync: 'Última sync', today: 'Hoje', create: 'Cadastrar',
-    edit: 'Editar', delete: 'Excluir', submit: 'Enviar', all: 'Todas'
+    edit: 'Editar', delete: 'Excluir', submit: 'Enviar', all: 'Todas', confirm: 'Confirmar', confirmQuestion: 'Tem certeza desta ação?'
   },
   menu: {
     dashboard: 'Dashboard', general: 'Geral', dashboardV2: 'Dashboard V2', metrics: 'Métricas Operacionais',
@@ -126,6 +126,11 @@ export default {
     deltaSuffix: 'p.p. vs semana anterior', areaTitle: 'Evolução Semanal', areaSubtitle: 'Acompanhamento de agendamentos por semana',
     barTitle: 'Distribuição por Horário', barSubtitle: 'Agendamentos por horário do dia', recentAppointments: 'Agendamentos Recentes'
   },
+  stat: { vsPrevMonth: 'vs mês anterior', noChange: 'Sem variação', improved: 'Melhora em relação ao período anterior', worsened: 'Piora em relação ao período anterior' },
+  period: {
+    today: 'Hoje', yesterday: 'Ontem', beforeYesterday: 'Antes de ontem', last3Days: 'Últimos 3 dias', last7Days: 'Últimos 7 dias', last15Days: 'Últimos 15 dias',
+    thisWeek: 'Esta semana', thisMonth: 'Este mês', thisYear: 'Este ano', oneDay: '1 dia', threeDays: '3 dias', sevenDays: '7 dias', fifteenDays: '15 dias', monSun: 'seg-dom', firstLast: '1º-último', janDec: 'jan-dez', select: 'Selecionar período'
+  },
   pagination: { page: 'Página', of: 'de', itemsPerPage: 'Itens por página:' },
   components: {
     form: {
@@ -135,6 +140,22 @@ export default {
     collapse: {
       title: 'Playground Collapse', subtitle: 'Configure e visualize', accordion: 'accordion', bordered: 'bordered', panelsPlaceholder: 'painéis', expandIcon: 'expandIcon custom',
       active: 'Ativos', openAll: 'Abrir todos', closeAll: 'Fechar todos', open23: 'Abrir 2 e 3', panel: 'Painel', content: 'Conteúdo'
+    },
+    tabs: {
+      title: 'Playground Abas', subtitle: 'Configure Tabs', centered: 'centered', animated: 'animated',
+      count: 'Quantidade', disableTab2: 'Desabilitar Tab 2', tab: 'Tab', content: 'Conteúdo',
+      presetDashboard: 'Dashboard', presetCardVertical: 'Card Vertical', presetMany: 'Muitas abas', presetCentered: 'Centered line'
+    },
+    tags: {
+      title: 'Playground Tags & Badges', subtitle: 'Customizar', tagText: 'Texto da tag', closable: 'closable', dot: 'dot',
+      count: 'count', overflowCount: 'overflowCount', previewTag: 'Preview Tag', previewBadge: 'Preview Badge', badgeTarget: 'Badge alvo', status: 'Status',
+      presetSuccess: 'Success', presetWarningDot: 'Warning dot', presetCounter: 'Counter 120/99'
+    },
+    modals: {
+      title: 'Modais e Drawers', subtitle: 'Encapsulamento global do Ant Design Vue',
+      newUserModal: 'Novo Usuário (Modal)', newUserDrawer: 'Novo Usuário (Drawer)', openViaApi: 'Abrir via API',
+      newUser: 'Novo Usuário', quickRegister: 'Cadastro rápido', programmaticApi: 'API programática',
+      formDemo: 'Form demo', drawerDemo: 'Drawer demo', api: 'API'
     }
   },
   appearance: { light: 'Claro', dark: 'Escuro', highContrast: 'Alto Contraste', christmas: 'Natal', newYear: 'Ano Novo' }

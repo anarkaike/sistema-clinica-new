@@ -37,6 +37,7 @@ import updateLocale from 'dayjs/plugin/updateLocale'
 import { computed, ref, watch, nextTick } from 'vue'
 import Icon from '../Icon.vue'
 import GlobalButton from './GlobalButton.vue'
+import { useI18n } from 'vue-i18n'
 dayjs.extend(localizedFormat)
 dayjs.extend(updateLocale)
 dayjs.extend(customParseFormat)
@@ -56,15 +57,15 @@ function startOfYear() { return dayjs().startOf('year') }
 function endOfYear() { return dayjs().endOf('year') }
 
 const presets = [
-  { key:'hoje', label:'Hoje', hint:'1 dia', range:[dayjs().startOf('day'), dayjs().endOf('day')] },
-  { key:'ontem', label:'Ontem', hint:'1 dia', range:[dayjs().subtract(1,'day').startOf('day'), dayjs().subtract(1,'day').endOf('day')] },
-  { key:'antes_ontem', label:'Antes de ontem', hint:'1 dia', range:[dayjs().subtract(2,'day').startOf('day'), dayjs().subtract(2,'day').endOf('day')] },
-  { key:'ult_3', label:'Últimos 3 dias', hint:'3 dias', range:[dayjs().subtract(2,'day').startOf('day'), dayjs().endOf('day')] },
-  { key:'ult_7', label:'Últimos 7 dias', hint:'7 dias', range:[dayjs().subtract(6,'day').startOf('day'), dayjs().endOf('day')] },
-  { key:'semana', label:'Esta semana', hint:'seg-dom', range:[startOfWeek(), endOfWeek()] },
-  { key:'ult_15', label:'Últimos 15 dias', hint:'15 dias', range:[dayjs().subtract(14,'day').startOf('day'), dayjs().endOf('day')] },
-  { key:'mes', label:'Este mês', hint:'1º-último', range:[startOfMonth(), endOfMonth()] },
-  { key:'ano', label:'Este ano', hint:'jan-dez', range:[startOfYear(), endOfYear()] },
+  { key:'hoje', label:t('period.today'), hint:t('period.oneDay'), range:[dayjs().startOf('day'), dayjs().endOf('day')] },
+  { key:'ontem', label:t('period.yesterday'), hint:t('period.oneDay'), range:[dayjs().subtract(1,'day').startOf('day'), dayjs().subtract(1,'day').endOf('day')] },
+  { key:'antes_ontem', label:t('period.beforeYesterday'), hint:t('period.oneDay'), range:[dayjs().subtract(2,'day').startOf('day'), dayjs().subtract(2,'day').endOf('day')] },
+  { key:'ult_3', label:t('period.last3Days'), hint:t('period.threeDays'), range:[dayjs().subtract(2,'day').startOf('day'), dayjs().endOf('day')] },
+  { key:'ult_7', label:t('period.last7Days'), hint:t('period.sevenDays'), range:[dayjs().subtract(6,'day').startOf('day'), dayjs().endOf('day')] },
+  { key:'semana', label:t('period.thisWeek'), hint:t('period.monSun'), range:[startOfWeek(), endOfWeek()] },
+  { key:'ult_15', label:t('period.last15Days'), hint:t('period.fifteenDays'), range:[dayjs().subtract(14,'day').startOf('day'), dayjs().endOf('day')] },
+  { key:'mes', label:t('period.thisMonth'), hint:t('period.firstLast'), range:[startOfMonth(), endOfMonth()] },
+  { key:'ano', label:t('period.thisYear'), hint:t('period.janDec'), range:[startOfYear(), endOfYear()] },
 ]
 
 const isSunday = dayjs().day() === 0
@@ -148,7 +149,7 @@ const label = computed(() => {
   const match = presets.find(p => sameDay(v.start, p.range[0]) && sameDay(v.end, p.range[1]))
   if (match && text) return `${match.label} • ${text}`
   if (match) return match.label
-  return text || 'Selecionar período'
+  return text || t('period.select')
 })
 
 watch(() => props.modelValue, (v) => {
@@ -161,3 +162,4 @@ watch(() => props.modelValue, (v) => {
 
 // uso de botões custom para presets
  </script>
+const { t } = useI18n()

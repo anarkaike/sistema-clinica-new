@@ -34,6 +34,8 @@
   - Endpoints CRUD; paginar, filtrar por `business_id`, ordenar; usar Resources.
   - Para entidades sem coluna direta `business_id` (ex.: `users`), use `ResourceController` com escopo por `TenantContext` e aplique policies por posse (membership).
   - Preferir herdar a lógica de `sync` via `SyncableController` definindo apenas colunas de `deleted` (ex.: `services.service_id as id` ou `users.id`) e `Resource` da entidade.
+  - Para entidades globais (ex.: `roles`), desabilitar filtro por `business_id` e expor `sync` global; endpoints CRUD continuam sob `v1` autenticado.
+  - Para entidades derivadas (ex.: `patients` em `user_patients`), escopar por `business_id` via relacionamento (`users.memberships`) e retornar dados combinados (user + patient) no `Resource`.
 - `routes/api.php`
   - Rotas RESTful (`/api/v1/<entidade>`), incluindo sync/delta (ver seção Sync), protegidas por `auth:sanctum`.
   - Rotas CRUD devem estar versionadas (`/api/v1`) e protegidas por `auth:sanctum` e `throttle:api`.
@@ -81,6 +83,8 @@ public function index(Request $request) {
 - `resources/js/modules/<entidade>/api.ts`
   - Funções de request: `list`, `getById`, `create`, `update`, `remove`, `syncDelta`.
   - Usar `entityApiFactory` para criar APIs REST compartilhadas com normalizadores por entidade (ex.: `service_id → id`, zod em `users`).
+  - Para entidades globais (ex.: `roles`), manter `basePath` no factory e `syncPath` em `v1/<entidade>/sync` sem `business_id` obrigatório na consulta.
+  - Para `patients`, normalizar `user_patient_id → id` e incluir campos de `user` no schema.
 - `resources/js/modules/<entidade>/queries.ts`
   - Hooks com TanStack Query: `useList`, `useById`, `useCreate`, `useUpdate`, `useRemove`, `useSyncDelta`.
   - Usar `entityQueriesFactory` para gerar hooks com atualização de catálogo, índice e `placeholderData` com filtro customizável.

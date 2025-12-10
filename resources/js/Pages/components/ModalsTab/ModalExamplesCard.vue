@@ -1,48 +1,48 @@
 <template>
-  <Card title="Modais e Drawers" subtitle="Encapsulamento global do Ant Design Vue" headerIcon="Window">
+  <Card :title="t('components.modals.title')" :subtitle="t('components.modals.subtitle')" headerIcon="Window">
     <div class="flex flex-wrap gap-3">
-      <GlobalButton color="blue" appearance="solid" icon="Plus" label="Novo Usuário (Modal)" @click="openModalSlot = true" />
-      <GlobalButton color="violet" appearance="solid" icon="Plus" label="Novo Usuário (Drawer)" @click="openDrawerSlot = true" />
-      <GlobalButton color="green" appearance="solid" icon="Sparkles" label="Abrir via API" @click="openViaApi" />
+      <GlobalButton color="blue" appearance="solid" icon="Plus" :label="t('components.modals.newUserModal')" @click="openModalSlot = true" />
+      <GlobalButton color="violet" appearance="solid" icon="Plus" :label="t('components.modals.newUserDrawer')" @click="openDrawerSlot = true" />
+      <GlobalButton color="green" appearance="solid" icon="Sparkles" :label="t('components.modals.openViaApi')" @click="openViaApi" />
     </div>
 
-    <AppModal v-model:open="openModalSlot" title="Novo Usuário" subtitle="Cadastro rápido" icon="UserPlus" size="md">
+    <AppModal v-model:open="openModalSlot" :title="t('components.modals.newUser')" :subtitle="t('components.modals.quickRegister')" icon="UserPlus" size="md">
       <a-form layout="vertical" class="space-y-3">
-        <a-form-item label="Nome">
-          <a-input v-model:value="form1.name" placeholder="Digite o nome" />
+        <a-form-item :label="t('components.form.name')">
+          <a-input v-model:value="form1.name" :placeholder="t('components.form.yourName')" />
         </a-form-item>
-        <a-form-item label="E-mail">
-          <a-input v-model:value="form1.email" placeholder="nome@exemplo.com" />
+        <a-form-item :label="t('components.form.email')">
+          <a-input v-model:value="form1.email" :placeholder="t('components.form.emailPlaceholder')" />
         </a-form-item>
       </a-form>
       <template #footer>
         <div class="flex justify-end gap-2 w-full">
-          <a-button @click="openModalSlot = false">Cancelar</a-button>
-          <a-button type="primary" @click="saveForm1">Salvar</a-button>
+          <a-button @click="openModalSlot = false">{{ t('common.cancel') }}</a-button>
+          <a-button type="primary" @click="saveForm1">{{ t('common.save') }}</a-button>
         </div>
       </template>
       <template #actions>
-        <a-tag color="blue">Form demo</a-tag>
+        <a-tag color="blue">{{ t('components.modals.formDemo') }}</a-tag>
       </template>
     </AppModal>
 
-    <AppModal v-model:open="openDrawerSlot" variant="drawer" placement="right" title="Novo Usuário" subtitle="Cadastro rápido" icon="UserPlus" size="lg">
+    <AppModal v-model:open="openDrawerSlot" variant="drawer" placement="right" :title="t('components.modals.newUser')" :subtitle="t('components.modals.quickRegister')" icon="UserPlus" size="lg">
       <a-form layout="vertical" class="space-y-3">
-        <a-form-item label="Nome">
-          <a-input v-model:value="form2.name" placeholder="Digite o nome" />
+        <a-form-item :label="t('components.form.name')">
+          <a-input v-model:value="form2.name" :placeholder="t('components.form.yourName')" />
         </a-form-item>
-        <a-form-item label="E-mail">
-          <a-input v-model:value="form2.email" placeholder="nome@exemplo.com" />
+        <a-form-item :label="t('components.form.email')">
+          <a-input v-model:value="form2.email" :placeholder="t('components.form.emailPlaceholder')" />
         </a-form-item>
       </a-form>
       <template #footer>
         <div class="flex justify-end gap-2 w-full">
-          <a-button @click="openDrawerSlot = false">Cancelar</a-button>
-          <a-button type="primary" @click="saveForm2">Salvar</a-button>
+          <a-button @click="openDrawerSlot = false">{{ t('common.cancel') }}</a-button>
+          <a-button type="primary" @click="saveForm2">{{ t('common.save') }}</a-button>
         </div>
       </template>
       <template #actions>
-        <a-tag color="purple">Drawer demo</a-tag>
+        <a-tag color="purple">{{ t('components.modals.drawerDemo') }}</a-tag>
       </template>
     </AppModal>
   </Card>
@@ -70,8 +70,8 @@ const InlineForm = {
     const f = ref({ name: '', email: '' })
     return () => (
       h('div', { class: 'space-y-3' }, [
-        h('div', [ h('label', { class: 'text-sm block mb-1' }, 'Nome'), h(Input, { value: f.value.name, 'onUpdate:value': (val) => f.value.name = val, placeholder: 'Digite o nome' }) ]),
-        h('div', [ h('label', { class: 'text-sm block mb-1' }, 'E-mail'), h(Input, { value: f.value.email, 'onUpdate:value': (val) => f.value.email = val, placeholder: 'nome@exemplo.com' }) ]),
+        h('div', [ h('label', { class: 'text-sm block mb-1' }, t('components.form.name')), h(Input, { value: f.value.name, 'onUpdate:value': (val) => f.value.name = val, placeholder: t('components.form.yourName') }) ]),
+        h('div', [ h('label', { class: 'text-sm block mb-1' }, t('components.form.email')), h(Input, { value: f.value.email, 'onUpdate:value': (val) => f.value.email = val, placeholder: t('components.form.emailPlaceholder') }) ]),
       ])
     )
   }
@@ -82,15 +82,17 @@ const appContext = getCurrentInstance()?.appContext || null
 async function openViaApi(){
   await openModal({
     component: InlineForm,
-    modalProps: { title: 'Novo Usuário', subtitle: 'API programática', icon: 'UserPlus', size: 'md' },
+    modalProps: { title: t('components.modals.newUser'), subtitle: t('components.modals.programmaticApi'), icon: 'UserPlus', size: 'md' },
     slots: {
       footer: ({ close, ok }) => h('div', { class: 'flex justify-end gap-2 w-full' }, [
-        h(Button, { onClick: close }, { default: () => 'Cancelar' }),
-        h(Button, { type: 'primary', onClick: () => ok() }, { default: () => 'Salvar' })
+        h(Button, { onClick: close }, { default: () => t('common.cancel') }),
+        h(Button, { type: 'primary', onClick: () => ok() }, { default: () => t('common.save') })
       ]),
-      actions: () => h(Tag, { color: 'green' }, { default: () => 'API' })
+      actions: () => h(Tag, { color: 'green' }, { default: () => t('components.modals.api') })
     },
     appContext
   })
 }
 </script>
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()

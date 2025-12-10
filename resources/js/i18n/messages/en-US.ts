@@ -7,7 +7,7 @@ export default {
   common: {
     user: 'User', cancel: 'Cancel', save: 'Save', sync: 'Sync', update: 'Update',
     generateReport: 'Generate Report', lastSync: 'Last sync', today: 'Today',
-    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All'
+    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?'
   },
   menu: {
     dashboard: 'Dashboard', general: 'General', dashboardV2: 'Dashboard V2', metrics: 'Operational Metrics',
@@ -26,6 +26,16 @@ export default {
     cards: {
       monthlyRevenue: 'Monthly Revenue', appointments: 'Appointments', averageTicket: 'Average Ticket',
       nps: 'NPS Score', confirmed: 'Confirmed', noShow: 'No-Show', conversionRate: 'Conversion Rate', newPatients: 'New Patients'
+    },
+    tabs: {
+      title: 'Tabs Playground', subtitle: 'Configure Tabs', centered: 'centered', animated: 'animated',
+      count: 'Quantity', disableTab2: 'Disable Tab 2', tab: 'Tab', content: 'Content',
+      presetDashboard: 'Dashboard', presetCardVertical: 'Card Vertical', presetMany: 'Many tabs', presetCentered: 'Centered line'
+    },
+    tags: {
+      title: 'Tags & Badges Playground', subtitle: 'Customize', tagText: 'Tag text', closable: 'closable', dot: 'dot',
+      count: 'count', overflowCount: 'overflowCount', previewTag: 'Preview Tag', previewBadge: 'Preview Badge', badgeTarget: 'Badge target', status: 'Status',
+      presetSuccess: 'Success', presetWarningDot: 'Warning dot', presetCounter: 'Counter 120/99'
     },
     lineTitle: 'Revenue vs Appointments', lineSubtitle: 'Monthly evolution of revenue and number of procedures',
     donutTitle: 'Most Performed Procedures (count)', donutSubtitle: 'Distribution by procedure type',
@@ -124,6 +134,11 @@ export default {
     },
     deltaSuffix: 'p.p. vs previous week', areaTitle: 'Weekly Evolution', areaSubtitle: 'Weekly appointments tracking',
     barTitle: 'Distribution by Time', barSubtitle: 'Appointments by time of day', recentAppointments: 'Recent Appointments'
+  },
+  stat: { vsPrevMonth: 'vs previous month', noChange: 'No change', improved: 'Improved over previous period', worsened: 'Worsened over previous period' },
+  period: {
+    today: 'Today', yesterday: 'Yesterday', beforeYesterday: 'Day before yesterday', last3Days: 'Last 3 days', last7Days: 'Last 7 days', last15Days: 'Last 15 days',
+    thisWeek: 'This week', thisMonth: 'This month', thisYear: 'This year', oneDay: '1 day', threeDays: '3 days', sevenDays: '7 days', fifteenDays: '15 days', monSun: 'mon-sun', firstLast: '1st-last', janDec: 'jan-dec', select: 'Select period'
   },
   pagination: { page: 'Page', of: 'of', itemsPerPage: 'Items per page:' },
   components: {

@@ -24,6 +24,7 @@
 import CardNew from './CardNew.vue'
 import Icon from './Icon.vue'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
   title: { type: String, required: true },
@@ -33,7 +34,7 @@ const props = defineProps({
   locale: { type: String, default: 'pt-BR' },
   fractionDigits: { type: Number, default: 0 },
   delta: { type: Number, default: null },
-  deltaSuffix: { type: String, default: 'vs mês anterior' },
+  deltaSuffix: { type: String, default: '' },
   invert: { type: Boolean, default: false },
   loading: { type: Boolean, default: false },
   showTrendIcon: { type: Boolean, default: true },
@@ -74,7 +75,8 @@ const deltaDisplay = computed(() => {
   const sign = props.delta > 0 ? '+' : props.delta < 0 ? '' : ''
   const abs = Math.abs(props.delta)
   const num = abs.toLocaleString(props.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
-  const suffix = props.deltaSuffix ? ` ${props.deltaSuffix}` : ''
+  const suffixText = props.deltaSuffix || t('stat.vsPrevMonth')
+  const suffix = suffixText ? ` ${suffixText}` : ''
   return `${sign}${num}%${suffix}`
 })
 
@@ -91,8 +93,8 @@ const trendIconName = computed(() => {
 
 const deltaTooltip = computed(() => {
   if (props.delta === null) return ''
-  if (props.delta === 0) return 'Sem variação'
-  return improved.value ? 'Melhora em relação ao período anterior' : 'Piora em relação ao período anterior'
+  if (props.delta === 0) return t('stat.noChange')
+  return improved.value ? t('stat.improved') : t('stat.worsened')
 })
 
 // Card agora trata as classes de cor via props variant/variantStyle
@@ -115,3 +117,4 @@ const badgeTint = computed(() => {
 
 const badgeClass = computed(() => `inline-flex items-center px-2 py-[2px] rounded-full text-xs font-medium ${badgeTint.value.bg} ${badgeTint.value.fg}`)
 </script>
+const { t } = useI18n()
