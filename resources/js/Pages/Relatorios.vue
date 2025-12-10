@@ -107,7 +107,7 @@ function onExportPdf(){
 const areaOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: ['jul','ago','set','out','nov','dez'] }, colors: ['#3b82f6'] }
 const areaSeries = [ { name: 'Receita', data: [0,0,0,2400,4800,300] } ]
 
-const donutOptions = { chart: { toolbar: { show: false } }, labels: ['Modeladora 360','Limpeza de Pele','Massagem Relaxante','Drenagem Linfática','Consulta Preventiva'], legend: { position: 'bottom' } }
+const donutOptions = { chart: { toolbar: { show: false } }, labels: [t('reports.procedures.modeladora360'), t('reports.procedures.limpezaPele'), t('reports.procedures.massagemRelaxante'), t('reports.procedures.drenagemLinfatica'), t('reports.procedures.consultaPreventiva')], legend: { position: 'bottom' } }
 const donutSeries = [16,15,16,14,12]
 
 const barOptions = {
@@ -118,10 +118,10 @@ const barOptions = {
 const barSeries = [ { name: 'Quantidade', data: [0,0,0,0,0,130] } ]
 
 const topProcedimentos = [
-  { nome: 'Modeladora 360', qtd: 16 },
-  { nome: 'Limpeza de Pele', qtd: 15 },
-  { nome: 'Massagem Relaxante', qtd: 16 },
-  { nome: 'Drenagem Linfática', qtd: 14 },
-  { nome: 'Consulta Preventiva de Pele', qtd: 12 }
+  { nome: t('reports.procedures.modeladora360'), qtd: 16 },
+  { nome: t('reports.procedures.limpezaPele'), qtd: 15 },
+  { nome: t('reports.procedures.massagemRelaxante'), qtd: 16 },
+  { nome: t('reports.procedures.drenagemLinfatica'), qtd: 14 },
+  { nome: t('reports.procedures.consultaPreventivaPele'), qtd: 12 }
 ]
 </script>

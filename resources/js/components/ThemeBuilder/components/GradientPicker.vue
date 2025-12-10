@@ -1,5 +1,5 @@
 <template>
-  <div class="gap-2 w-full">
+  <div v-if="!props.asPopover" class="gap-2 w-full">
     <div class="flex">
       <div class="flex items-center pt-2">
         {{ t('theme.gradient.background') }}
@@ -58,7 +58,6 @@
           </div>
         </div>
       </div>
-      
       <div ref="focusTrapEl" tabindex="-1" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;"></div>
     </div>
     <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 w-[calc(100%-15px)]">
@@ -92,6 +91,105 @@
       </div>
     </div>
   </div>
+  <div v-else>
+    <a-popover v-model:open="popoverOpen" trigger="click" placement="bottomLeft">
+      <template #content>
+        <div class="gap-2 w-[420px]">
+          <div class="flex">
+            <div class="flex items-center pt-2">
+              {{ t('theme.gradient.background') }}
+            </div>
+            <div class=" flex-1 pr-[24px] pl-[10px]">
+              <div class="flex items-center justify-between w-[calc(100%-10px)] relative ml-[10px] mr-[10px]">
+                <div
+                  v-for="(pos, index) in gradientPositions"
+                  :key="index"
+                  class="absolute top-0 text-[12px] -ml-[20px] -mr-[20px] w-[30px] cursor-pointer text-center !px-0 !pt-[1px] gradient-stop rounded-md border !border-transparent !border-[2px]"
+                  :class="{ 'font-bold': selectedGradientIndex === index }"
+                  :style="{
+                    left: `${pos}%`,
+                    color: gradientRef.gradient[index]?.color || '#000',
+                    border: selectedGradientIndex === index ? `2px solid ${gradientRef.gradient[index]?.color || '#000'} !important` : 'none',
+                    borderRadius: selectedGradientIndex === index ? '6px' : '',
+                    padding: selectedGradientIndex === index ? '0 4px' : '',
+                    backgroundColor: labelBgForColor(gradientRef.gradient[index]?.color || '#000000'),
+                    boxShadow: selectedGradientIndex === index ? `0 0 0 2px ${(gradientRef.gradient[index]?.color || '#000').replace('#', '#')}33` : 'none'
+                  }"
+                  :data-testid="`gp-stop-${index}`"
+                  :data-stop-idx="index"
+                  @click="handleLabelClick($event, index)"
+                  @dblclick.stop.prevent="handleLabelDblClick(index)"
+                >
+                  {{ pos }}
+                </div>
+              </div>
+              <div class="mt-[30px]">
+                <a-slider ref="sliderEl" v-model:value="gradientPositions" :range="true" :tooltip="{ open: false }" :marks="marks">
+                  <template #mark="{ point }">
+                    <div :data-testid="`gp-mark-${point}`" class="gp-mark" :style="markStyle(point)" @click="clickMark($event, point)" @dblclick.stop.prevent="dblClickMark(point)">{{ point }}</div>
+                  </template>
+                </a-slider>
+                <div class="relative h-0 mt-1 overflow-visible">
+                  <input
+                    ref="inlineColorEl"
+                    type="color"
+                    v-model="selectedGradientColor"
+                    :data-testid="'gp-inline-color'"
+                    class="fixed"
+                    v-if="colorPickerVisible"
+                    :style="{
+                      left: inlinePickerPos.left + 'px',
+                      top: inlinePickerPos.top + 'px',
+                      opacity: 0,
+                      width: '2px',
+                      height: '2px',
+                      border: 'none',
+                      outline: 'none',
+                      boxShadow: 'none',
+                      background: 'transparent',
+                      pointerEvents: 'none'
+                    }"
+                  />
+                </div>
+              </div>
+            </div>
+            <div ref="focusTrapEl" tabindex="-1" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;"></div>
+          </div>
+          <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 w-[calc(100%-15px)]">
+            <div :style="gradientStyle" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" :data-testid="'gp-preview'">
+              <div ref="angleSliderEl" class="w-[calc(100%-9px)]" :style="{ opacity: angleSliderFocused ? 1 : 0.3 }" :data-testid="'gp-angle-slider-wrapper'">
+                <a-slider class="w-full" :min="0" :max="360" v-model:value="gradientRef.gradientAngle" :tooltipOpen="false" :tooltip="{ open: false }" />
+              </div>
+            </div>
+            <div class="w-[70px] h-full items-center flex text-xs font-bold justify-end gap-2 ml-[5px]">
+              <div
+                ref="angleKnobEl"
+                class="relative w-[18px] h-[18px] rounded-full border border-neutral-300 cursor-pointer mr-1"
+                data-angle-knob
+                :data-testid="'gp-angle-knob'"
+                @pointerdown="startAngleDrag"
+              >
+                <div
+                  class="absolute left-1/2 top-1/2 w-[2px] h-[8px] bg-neutral-600 origin-bottom"
+                  :style="{ transform: `translate(-50%, -100%) rotate(${gradientRef.gradientAngle}deg)` }"
+                ></div>
+                <div
+                  class="absolute left-1/2 top-1/2 w-2 h-2 rounded-full bg-neutral-600 border border-neutral-500 origin-bottom"
+                  :data-testid="'gp-angle-dot'"
+                  :style="{ transform: `translate(-50%, -100%) rotate(${gradientRef.gradientAngle}deg) translateY(-8px)` }"
+                  @pointerdown.stop="startAngleDrag"
+                ></div>
+              </div>
+              <span class="mr-1 w-[30px]">
+                {{ gradientRef.gradientAngle }}°
+              </span>
+            </div>
+          </div>
+        </div>
+      </template>
+      <div :style="previewStyle" :data-testid="'gp-popover-preview'"></div>
+    </a-popover>
+  </div>
   </template>
 
 <script setup>
@@ -99,6 +197,7 @@ import { ref, computed, watch, onMounted, nextTick, onBeforeUnmount } from 'vue'
 import { Modal } from 'ant-design-vue'
 import { useI18n } from 'vue-i18n'
 defineOptions({ inheritAttrs: false })
+const props = defineProps({ asPopover: { type: Boolean, default: false }, previewSize: { type: Number, default: 36 } })
 const gradientRef = defineModel('gradient', { type: Object, default: () => ({ gradient: [], gradientAngle: 0 }) })
 const { t } = useI18n()
 
@@ -132,6 +231,8 @@ const inlineColorEl = ref(null)
 const focusTrapEl = ref(null)
 const colorPickerVisible = ref(true)
 const inlinePickerPos = ref({ left: 0, top: 0 })
+const popoverOpen = ref(false)
+const previewStyle = computed(() => ({ width: props.previewSize + 'px', height: props.previewSize + 'px', border: '1px solid #c9c9c9', borderRadius: '4px', cursor: 'pointer', backgroundImage: gradientStyle.value.backgroundImage }))
 const anchorAtRect = (rect) => {
   if (!rect) return
   inlinePickerPos.value = { left: Math.round(rect.left + rect.width / 2), top: Math.round(rect.bottom + 8) }
@@ -339,26 +440,7 @@ const handleLabelDblClick = (index) => {
 }
 
 onMounted(() => { nextTick(() => {
-  const host = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
-  if (host) {
-    host.addEventListener('pointerdown', handlePointerDown, { capture: true })
-    host.addEventListener('dblclick', handleDoubleClick, { capture: true })
-    host.addEventListener('click', (e) => {
-      const root = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
-      if (!root) return
-      const target = e.target
-      const handleEls = root.querySelectorAll('.ant-slider-handle')
-      for (let i = 0; i < handleEls.length; i++) {
-        const h = handleEls[i]
-        if (h === target || (target.closest && target.closest('.ant-slider-handle') === h)) {
-          anchorAtRect(h.getBoundingClientRect())
-          if (openTimer) clearTimeout(openTimer)
-          openTimer = setTimeout(() => { openColorPicker(); openTimer = null }, 200)
-          break
-        }
-      }
-    }, { capture: true })
-  }
+  bindSliderListeners()
   applyHandleColors(); applyStopHoverColors()
   updateInlinePickerPosition()
   const angleHost = angleSliderEl.value && (angleSliderEl.value.$el || angleSliderEl.value)
@@ -373,6 +455,30 @@ onMounted(() => { nextTick(() => {
   window.addEventListener('resize', updateInlinePickerPosition)
   window.addEventListener('scroll', updateInlinePickerPosition, true)
 }) })
+
+const bindSliderListeners = () => {
+  const host = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
+  if (!host) return
+  host.addEventListener('pointerdown', handlePointerDown, { capture: true })
+  host.addEventListener('dblclick', handleDoubleClick, { capture: true })
+  host.addEventListener('click', (e) => {
+    const root = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
+    if (!root) return
+    const target = e.target
+    const handleEls = root.querySelectorAll('.ant-slider-handle')
+    for (let i = 0; i < handleEls.length; i++) {
+      const h = handleEls[i]
+      if (h === target || (target.closest && target.closest('.ant-slider-handle') === h)) {
+        anchorAtRect(h.getBoundingClientRect())
+        if (openTimer) clearTimeout(openTimer)
+        openTimer = setTimeout(() => { openColorPicker(); openTimer = null }, 200)
+        break
+      }
+    }
+  }, { capture: true })
+}
+
+watch(popoverOpen, (v) => { if (v) nextTick(() => { bindSliderListeners(); applyHandleColors(); applyStopHoverColors(); updateInlinePickerPosition() }) })
 
 onBeforeUnmount(() => {
   const host = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
@@ -445,4 +551,4 @@ const startAngleDrag = (e) => {
   window.addEventListener('pointerup', onUp)
 }
 </script>
-const { t } = useI18n()
+ 
