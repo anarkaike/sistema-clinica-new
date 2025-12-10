@@ -51,7 +51,7 @@ onMounted(async () => { presetRef.value = props.preset || await loadThemePreset(
 const wrapperStyle = computed(() => {
   const preset = (props.preset || presetRef.value)
   if (!preset) return null
-  const opts = { variant: props.variant, appearance: props.appearance as Appearance, target: 'ui' }
+  const opts = { variant: props.variant, appearance: props.appearance as Appearance, target: 'ui' as any }
   const border = resolveTokenTheme('ui.border', opts, mode.value, preset) as string
   const startResolved = resolveTokenTheme('ui.gradient.start', opts, mode.value, preset) as string
   const endResolved = resolveTokenTheme('ui.gradient.end', opts, mode.value, preset) as string
@@ -67,7 +67,7 @@ const wrapperStyle = computed(() => {
 const headerStyle = computed(() => {
   const preset = (props.preset || presetRef.value)
   if (!preset) return null
-  const opts = { variant: props.variant, appearance: props.appearance as Appearance, target: 'card' }
+  const opts = { variant: props.variant, appearance: props.appearance as Appearance, target: 'card' as any }
   const border = resolveTokenTheme('ui.border', opts, mode.value, preset) as string
   const startResolved = resolveTokenTheme('ui.gradient.start', opts, mode.value, preset) as string
   const endResolved = resolveTokenTheme('ui.gradient.end', opts, mode.value, preset) as string

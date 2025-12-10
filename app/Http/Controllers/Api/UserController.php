@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Api\ResourceController;
+use App\Http\Controllers\Concerns\SyncableController;
 use App\Models\User;
 use App\Http\Requests\UserRequest;
 use App\Http\Requests\SyncUsersRequest;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class UserController extends ResourceController
 {
+    use SyncableController;
     protected $model = User::class;
     protected $request = UserRequest::class;
 
@@ -33,25 +35,7 @@ class UserController extends ResourceController
         $updatedSince = $validated['updated_since'] ?? null;
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
-
-        $changedQuery = User::query()
-            ->forBusiness($businessId)
-            ->changedSince($since)
-            ->excludeIds($excludeIds);
-
-        $deletedQuery = User::query()
-            ->select(['users.id', 'users.deleted_at'])
-            ->forBusiness($businessId)
-            ->onlyDeleted()
-            ->when($since, function ($q) use ($since) {
-                $q->where('users.deleted_at', '>=', $since);
-            });
-
-        return response()->json([
-            'changed' => $changedQuery->get(),
-            'deleted' => $deletedQuery->get(),
-            'serverTime' => Carbon::now()->toIso8601String(),
-        ]);
+        return $this->performSync(User::class, $businessId, $since, $excludeIds, ['users.id', 'users.deleted_at'], \App\Http\Resources\UserResource::class);
     }
 
     public function filterableBy(): array

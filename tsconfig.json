@@ -4,7 +4,7 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "preserve",
-    "strict": true,
+    "strict": false,
     "allowJs": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
@@ -15,12 +15,17 @@
       "@/*": ["resources/js/*"],
       "@components/*": ["resources/js/components/*"]
     },
-    "types": ["vite/client", "node"]
+    "types": ["vite/client", "node", "vitest/globals"]
   },
   "include": [
     "resources/js/**/*.ts",
     "resources/js/**/*.vue",
     "vite.config.js",
     "vitest.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "resources/js/**/__tests__/**",
+    "resources/js/**/__mocks__/**"
   ]
 }

@@ -22,7 +22,7 @@
             }"
             :data-testid="`gp-stop-${index}`"
             :data-stop-idx="index"
-            @click="handleLabelClick(index)"
+            @click="handleLabelClick($event, index)"
             @dblclick.stop.prevent="handleLabelDblClick(index)"
           >
             {{ pos }}
@@ -31,7 +31,7 @@
         <div class="mt-[30px]">
           <a-slider ref="sliderEl" v-model:value="gradientPositions" :range="true" :tooltip="{ open: false }" :marks="marks">
             <template #mark="{ point }">
-              <div :data-testid="`gp-mark-${point}`" class="gp-mark" :style="markStyle(point)" @click="clickMark(point)" @dblclick.stop.prevent="dblClickMark(point)">{{ point }}</div>
+              <div :data-testid="`gp-mark-${point}`" class="gp-mark" :style="markStyle(point)" @click="clickMark($event, point)" @dblclick.stop.prevent="dblClickMark(point)">{{ point }}</div>
             </template>
           </a-slider>
           <div class="relative h-0 mt-1 overflow-visible">
@@ -51,12 +51,14 @@
                 border: 'none',
                 outline: 'none',
                 boxShadow: 'none',
-                background: 'transparent'
+                background: 'transparent',
+                pointerEvents: 'none'
               }"
             />
           </div>
         </div>
       </div>
+      
       <div ref="focusTrapEl" tabindex="-1" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;"></div>
     </div>
     <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 w-[calc(100%-15px)]">
@@ -95,7 +97,6 @@
 <script setup>
 import { ref, computed, watch, onMounted, nextTick, onBeforeUnmount } from 'vue'
 import { Modal } from 'ant-design-vue'
-import { DeleteOutlined } from '@ant-design/icons-vue'
 defineOptions({ inheritAttrs: false })
 const gradientRef = defineModel('gradient', { type: Object, default: () => ({ gradient: [], gradientAngle: 0 }) })
 
@@ -129,6 +130,11 @@ const inlineColorEl = ref(null)
 const focusTrapEl = ref(null)
 const colorPickerVisible = ref(true)
 const inlinePickerPos = ref({ left: 0, top: 0 })
+const anchorAtRect = (rect) => {
+  if (!rect) return
+  inlinePickerPos.value = { left: Math.round(rect.left + rect.width / 2), top: Math.round(rect.bottom + 8) }
+}
+const anchorAtPoint = (left, top) => { inlinePickerPos.value = { left: Math.round(left), top: Math.round(top) } }
 const updateInlinePickerPosition = () => {
   const host = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
   if (!host) return
@@ -148,6 +154,8 @@ const hexToRgba = (hex, alpha) => {
   const b = parseInt(h.slice(4, 6) || '00', 16)
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
+
+// removido painel customizado – voltamos ao color picker nativo ancorado
 
 const applyHandleColors = () => {
   const root = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
@@ -196,8 +204,7 @@ const applyStopHoverColors = () => {
   stopsStyleEl.textContent = css
 }
 
-let pendingPickerOpen = false
-let gestureListener = null
+let suppressPickerOpenOnce = false
 const tryShowPicker = (target) => {
   if (typeof target.click === 'function') target.click()
   if (typeof target.focus === 'function') target.focus()
@@ -206,38 +213,17 @@ const openColorPicker = () => {
   colorPickerVisible.value = true
   nextTick(() => {
     setTimeout(() => {
-      updateInlinePickerPosition()
-      const el = inlineColorEl.value || colorInputEl.value
-      const target = el || (document.querySelector('[data-testid="gp-inline-color"]') || document.querySelector('[data-testid="gp-color-input"]'))
+      const target = inlineColorEl.value || document.querySelector('[data-testid="gp-inline-color"]')
       if (!target) return
       tryShowPicker(target)
-      if (!pendingPickerOpen) {
-        pendingPickerOpen = true
-        gestureListener = () => {
-          tryShowPicker(target)
-          pendingPickerOpen = false
-          window.removeEventListener('pointerdown', gestureListener, true)
-          gestureListener = null
-        }
-        window.addEventListener('pointerdown', gestureListener, true)
-      }
     }, 0)
   })
 }
 
 const closeColorPicker = () => {
   colorPickerVisible.value = false
-  const el = inlineColorEl.value || colorInputEl.value
-  const target = el || (document.querySelector('[data-testid="gp-inline-color"]') || document.querySelector('[data-testid="gp-color-input"]'))
-  if (!target) return
-  if (typeof target.blur === 'function') target.blur()
-  const trap = focusTrapEl.value && (focusTrapEl.value.$el || focusTrapEl.value)
-  if (trap && typeof trap.focus === 'function') trap.focus()
-  if (gestureListener) {
-    window.removeEventListener('pointerdown', gestureListener, true)
-    gestureListener = null
-    pendingPickerOpen = false
-  }
+  const target = inlineColorEl.value || document.querySelector('[data-testid="gp-inline-color"]')
+  if (target && typeof target.blur === 'function') target.blur()
 }
 
 const handlePointerDown = (e) => {
@@ -255,6 +241,7 @@ const handlePointerDown = (e) => {
       isHandleDown = true
       downX = e.clientX
       downY = e.clientY
+      anchorAtRect(h.getBoundingClientRect())
       break
     }
   }
@@ -264,6 +251,7 @@ const handlePointerDown = (e) => {
       window.removeEventListener('pointerup', onUp, true)
       const dx = Math.abs((ev && (ev.clientX ?? downX)) - downX)
       const dy = Math.abs((ev && (ev.clientY ?? downY)) - downY)
+      if (suppressPickerOpenOnce) { suppressPickerOpenOnce = false; return }
       if (isHandleDown && dx < 3 && dy < 3) openColorPicker()
     }
     window.addEventListener('pointerup', onUp, true)
@@ -285,6 +273,7 @@ const handlePointerDown = (e) => {
       if (insertIdx === -1) insertIdx = stops.length
       stops.splice(insertIdx, 0, newStop)
       selectedGradientIndex.value = insertIdx
+      anchorAtPoint(rect.left + (rect.width * percent) / 100, rect.bottom + 8)
       nextTick(() => openColorPicker())
     }
   })
@@ -314,6 +303,8 @@ const handleDoubleClick = (e) => {
   for (let i = 0; i < handleEls.length; i++) {
     const h = handleEls[i]
     if (h === target || (target.closest && target.closest('.ant-slider-handle') === h)) {
+      suppressPickerOpenOnce = true
+      closeColorPicker()
       confirmDeletePoint(i)
       break
     }
@@ -321,13 +312,16 @@ const handleDoubleClick = (e) => {
 }
 
 let labelClickTimer = null
-const handleLabelClick = (index) => {
+const handleLabelClick = (evt, index) => {
   selectedGradientIndex.value = index
+  anchorAtRect(evt.currentTarget.getBoundingClientRect())
   if (labelClickTimer) clearTimeout(labelClickTimer)
   labelClickTimer = setTimeout(() => { openColorPicker(); labelClickTimer = null }, 200)
 }
 const handleLabelDblClick = (index) => {
   if (labelClickTimer) { clearTimeout(labelClickTimer); labelClickTimer = null }
+  suppressPickerOpenOnce = true
+  closeColorPicker()
   confirmDeletePoint(index)
 }
 
@@ -394,7 +388,7 @@ const clickMark = (evt, point) => {
 }
 const dblClickMark = (point) => {
   const idx = (gradientRef.value.gradient || []).findIndex(s => s.position === point)
-  if (idx >= 0) confirmDeletePoint(idx)
+  if (idx >= 0) { suppressPickerOpenOnce = true; closeColorPicker(); confirmDeletePoint(idx) }
 }
 watch(gradientPositions, () => nextTick(updateInlinePickerPosition))
 

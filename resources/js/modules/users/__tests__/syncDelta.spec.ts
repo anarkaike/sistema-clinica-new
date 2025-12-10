@@ -10,7 +10,7 @@ import { useUsersCatalog } from '../catalog/users.store'
 import { useSyncDelta } from '../data/queries'
 
 const server = setupServer(
-  http.get('/api/users/sync', () => {
+  http.get('/api/v1/users/sync', () => {
     return HttpResponse.json({
       changed: [
         { id: 1, business_id: 1, name: 'A', email: 'a@a.com' }

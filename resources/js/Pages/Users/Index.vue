@@ -1,10 +1,10 @@
 <template>
   <AppShell>
     <div class="space-y-4">
-      <PageHeader title="Usuários" subtitle="Gerencie o cadastro e histórico dos seus usuários">
+      <PageHeader :title="t('users.title')" :subtitle="t('users.subtitle')">
         <template #actions>
-          <CreateUpdateButton label="Novo Usuário" icon="Plus" @click="onCreateUser" />
-          <GlobalButton :disabled="syncing" @click="onSyncNow" label="Sincronizar" icon="RefreshCcw" />
+          <CreateUpdateButton :label="t('users.newUser')" icon="Plus" @click="onCreateUser" />
+          <GlobalButton :disabled="syncing" @click="onSyncNow" :label="t('common.sync')" icon="RefreshCcw" />
         </template>
       </PageHeader>
 
@@ -12,7 +12,7 @@
         <div class="flex items-center gap-2">
           <div class="flex-1 h-11 rounded-xl bg-white border border-neutral-200 shadow-sm px-4 text-sm flex items-center gap-2">
             <Search class="w-4 h-4 text-neutral-500" />
-            <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" placeholder="Buscar usuários por nome, email ou telefone..." />
+            <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" :placeholder="t('users.searchPlaceholder')" />
           </div>
           <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
         </div>
@@ -21,7 +21,7 @@
 
         <PaginationBar v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
           <template #extra>
-            <span class="text-xs text-neutral-500">Última sync: {{ lastSyncLabel }}</span>
+            <span class="text-xs text-neutral-500">{{ t('common.lastSync') }}: {{ lastSyncLabel }}</span>
           </template>
         </PaginationBar>
       </Card>
@@ -41,6 +41,7 @@ import FiltersButton from '@components/ui/buttons/FiltersButton'
 import Card from '@components/ui/Card.vue'
 
 import { ref, computed, watchEffect, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useDebounceFn } from '../../common/utils/debounce'
 import dayjs from 'dayjs'
 import { Search } from 'lucide-vue-next'
@@ -54,6 +55,7 @@ import { formatLastSync } from '../../common/lists/lastSync'
 import { userMatches, scopeByBusiness } from '../../modules/users/utils/filter'
 import { usersKeys } from '../../modules/users/data/keys'
 import { resyncStale } from '../../modules/users/data/queries'
+import { useUserStatusOptions } from '../../modules/users/data/lookups'
 
 const search = ref('')
 const searchInput = ref('')
@@ -64,11 +66,9 @@ const pageSize = ref(5)
 const onCreateUser = () => {}
 const filters = ref({})
 watch([page, filters], () => { updateSearch.cancel() })
-const userFilterCategories = [
-  { key:'status', label:'Status', icon:'BadgeCheck', type:'options', selection:'single', options:[
-    { value:'ativo', label:'Ativo' },
-    { value:'inativo', label:'Inativo' }
-  ] },
+const userStatusOptions = useUserStatusOptions('value')
+const userFilterCategories = computed(() => ([
+  { key:'status', label:'Status', icon:'BadgeCheck', type:'options', selection:'single', options: userStatusOptions.data?.value || [] },
   { key:'perfil', field:'role', label:'Perfil', icon:'Users', type:'options', selection:'multiple', searchable:true, searchPlaceholder:'Buscar perfis...', options:[
     { value:'admin', label:'Administrador' },
     { value:'operador', label:'Operador' },
@@ -76,7 +76,7 @@ const userFilterCategories = [
   ] },
   { key:'criado_em', label:'Criado em', icon:'Calendar', type:'period', title:'Período de criação' },
   { key:'hora_acesso', label:'Hora de acesso', icon:'Clock', type:'time_range', title:'Intervalo de hora de acesso' }
-]
+]))
 
 const syncing = ref(false)
 
@@ -119,7 +119,7 @@ const filterCounts = computed(() => {
   const scoped = scopeByBusiness(all, businessId.value)
   const filtered = searchInput.value ? scoped.filter(u => userMatches(u, searchInput.value)) : scoped
   const result = {}
-  userFilterCategories.forEach(cat => {
+  ;(Array.isArray(userFilterCategories.value) ? userFilterCategories.value : []).forEach(cat => {
     if (cat.type !== 'options') return
     const field = cat.field || cat.key
     result[cat.key] = {}
@@ -145,3 +145,4 @@ async function onSyncNow(){
   }
 }
 </script>
+const { t } = useI18n()

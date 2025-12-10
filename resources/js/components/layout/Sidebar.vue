@@ -7,8 +7,8 @@
       <div v-if="!collapsed && !animating" class="flex items-center gap-2">
         <div class="h-8 w-8 rounded bg-violet-500"></div>
         <div class="leading-tight">
-          <div class="text-sm font-semibold text-slate-800 dark:text-white">Demo Clinic</div>
-          <div class="text-[11px] text-neutral-600 dark:text-white">Dashboard Inteligente</div>
+          <div class="text-sm font-semibold text-slate-800 dark:text-white">{{ t('app.title') }}</div>
+          <div class="text-[11px] text-neutral-600 dark:text-white">{{ t('menu.dashboard') }}</div>
         </div>
       </div>
     </div>
@@ -26,8 +26,8 @@
     </div>
 
     <div class="h-12 border-t border-neutral-200 dark:border-slate-800 flex items-center justify-between px-3">
-      <div v-if="!collapsed && !animating" data-footer-label class="text-[12px] text-neutral-600 dark:text-neutral-400">© 2025 Demo Clinic</div>
-      <button class="p-2 rounded hover:bg-neutral-100 dark:hover:bg-slate-800" @click="emit('logout')" aria-label="Sair">
+      <div v-if="!collapsed && !animating" data-footer-label class="text-[12px] text-neutral-600 dark:text-neutral-400">© 2025 {{ t('app.title') }}</div>
+      <button class="p-2 rounded hover:bg-neutral-100 dark:hover:bg-slate-800" @click="emit('logout')" :aria-label="t('avatar.logout')">
         <Icon name="LogOut" class="w-5 h-5 text-rose-600" />
       </button>
     </div>
@@ -38,6 +38,9 @@
 import { defineProps, defineEmits, ref, watch, computed } from 'vue'
 import Icon from '../ui/Icon.vue'
 import SidebarItem from './SidebarItem.vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const emit = defineEmits(['update:collapsed', 'animating', 'logout'])
 const props = defineProps({ items: { type: Array, default: () => [] }, collapsed: { type: Boolean, default: false } })

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Traits\TenantOwned;
+use App\Models\Concerns\SyncScopes;
 
 
 class Service extends Model
@@ -13,6 +14,7 @@ class Service extends Model
     use HasFactory;
     use SoftDeletes;
     use TenantOwned;
+    use SyncScopes;
 
 
     protected $table = 'services';
@@ -91,21 +93,6 @@ class Service extends Model
         });
     }
 
-    public function scopeChangedSince($query, $since)
-    {
-        if (!$since) return $query;
-        return $query->where('services.updated_at', '>=', $since);
-    }
-
-    public function scopeExcludeIds($query, array $ids)
-    {
-        if (empty($ids)) return $query;
-        return $query->whereNotIn('services.service_id', $ids);
-    }
-
-    public function scopeOnlyDeleted($query)
-    {
-        return $query->onlyTrashed();
-    }
+    
 
 }

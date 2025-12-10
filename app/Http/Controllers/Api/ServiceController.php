@@ -8,9 +8,11 @@ use App\Http\Requests\ServiceRequest;
 use App\Http\Requests\SyncServicesRequest;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use App\Http\Controllers\Concerns\SyncableController;
 
 class ServiceController extends ResourceController
 {
+    use SyncableController;
     protected $model = Service::class;
     protected $request = ServiceRequest::class;
 
@@ -48,24 +50,6 @@ class ServiceController extends ResourceController
         $updatedSince = $validated['updated_since'] ?? null;
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
-
-        $changedQuery = Service::query()
-            ->forBusiness($businessId)
-            ->changedSince($since)
-            ->excludeIds($excludeIds);
-
-        $deletedQuery = Service::query()
-            ->select(['services.service_id as id', 'services.deleted_at'])
-            ->forBusiness($businessId)
-            ->onlyDeleted()
-            ->when($since, function ($q) use ($since) {
-                $q->where('services.deleted_at', '>=', $since);
-            });
-
-        return response()->json([
-            'changed' => \App\Http\Resources\ServiceResource::collection($changedQuery->get()),
-            'deleted' => $deletedQuery->get(),
-            'serverTime' => Carbon::now()->toIso8601String(),
-        ]);
+        return $this->performSync(Service::class, $businessId, $since, $excludeIds, ['services.service_id as id', 'services.deleted_at'], \App\Http\Resources\ServiceResource::class);
     }
 }

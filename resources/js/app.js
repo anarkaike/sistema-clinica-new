@@ -2,6 +2,7 @@ import './bootstrap';
 import 'flowbite';
 import Antd, { ConfigProvider } from 'ant-design-vue'
 import ptBR from 'ant-design-vue/es/locale/pt_BR'
+import enUS from 'ant-design-vue/es/locale/en_US'
 import 'ant-design-vue/dist/reset.css'
 import dayjs from 'dayjs'
 import 'dayjs/locale/pt-br'
@@ -17,6 +18,8 @@ import { setupVueQuery } from './app/bootstrap/queryClient'
 import { VueQueryDevtools } from '@tanstack/vue-query-devtools'
 import { useUsersCatalog } from './modules/users/catalog/users.store'
 import { useServicesCatalog } from './modules/services/catalog/services.store'
+import { i18n } from './i18n'
+import { useLocaleStore } from './stores/locale'
 
 dayjs.locale('pt-br')
 
@@ -27,12 +30,16 @@ createInertiaApp({
             setup() {
                 const theme = useThemeStore(pinia)
                 theme.init()
+                const localeStore = useLocaleStore(pinia)
+                localeStore.init()
                 const isDev = import.meta.env?.DEV
-                return () => h(ConfigProvider, { locale: ptBR, theme: theme.antdTheme }, () => [h(App, props), isDev ? h(VueQueryDevtools) : null])
+                const antdLocale = localeStore.locale === 'pt-BR' ? ptBR : enUS
+                return () => h(ConfigProvider, { locale: antdLocale, theme: theme.antdTheme }, () => [h(App, props), isDev ? h(VueQueryDevtools) : null])
             }
         }
         const app = createApp(Root);
         app.use(plugin);
+        app.use(i18n)
         app.use(Antd)
         app.use(pinia);
         app.component('apexchart', VueApexCharts)
