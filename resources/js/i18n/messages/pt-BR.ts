@@ -135,7 +135,13 @@ export default {
   components: {
     form: {
       validation: 'Validação', validationSubtitle: 'Form, regras e estados', name: 'Nome', yourName: 'Seu nome', email: 'Email', emailPlaceholder: 'email@exemplo.com', age: 'Idade',
-      errorName: 'Informe o nome', errorEmail: 'Email inválido', errorAge: 'Idade inválida'
+      errorName: 'Informe o nome', errorEmail: 'Email inválido', errorAge: 'Idade inválida',
+      feedbackTitle: 'Feedback do Form', feedbackSubtitle: 'help e validateStatus', user: 'Usuário', ok: 'Ok', min3: 'Mínimo 3 caracteres', emailSuggested: 'Formato de email sugerido: nome@domínio',
+      dependenciesTitle: 'Dependências de Form', dependenciesSubtitle: 'Campos condicionais e regras dinâmicas', hasPet: 'Possui pet?', yes: 'Sim', no: 'Não', petName: 'Nome do pet', errorPetName: 'Informe o nome do pet', petNamePlaceholder: 'Ex: Rex', petAge: 'Idade do pet', errorPetAge: 'Informe a idade',
+      advancedTitle: 'Validação Avançada', advancedSubtitle: 'Validate e feedback', password: 'Senha', validate: 'Validar', errorUser: 'Informe o usuário', errorPassMin6: 'Mínimo 6 caracteres', formValid: 'Form válido', fixErrors: 'Corrija os erros',
+      uploadBeforeTitle: 'Upload Before', uploadBeforeSubtitle: 'Validações antes do upload', onlyImagesUnder2mb: 'Somente imagens menores que 2MB', onlyPdf: 'Somente PDF', select: 'Selecionar', errorNotImage: 'Arquivo não é imagem', errorImageTooBig: 'Imagem maior que 2MB', errorOnlyPdf: 'Somente PDF',
+      rateAdvancedTitle: 'Rate Avançado', rateAdvancedSubtitle: 'Tooltips e count', tooltipsCustom: 'Tooltips custom', rateWorst: 'péssimo', rateBad: 'ruim', rateOk: 'ok', rateGood: 'bom', rateExcellent: 'excelente', count10: 'Count=10',
+      switchAdvancedTitle: 'Switch Avançado', switchAdvancedSubtitle: 'Estados e loading', loading: 'Loading', disabled: 'Disabled', sizeSmall: 'Tamanho small', withLabels: 'Com labels'
     },
     collapse: {
       title: 'Playground Collapse', subtitle: 'Configure e visualize', accordion: 'accordion', bordered: 'bordered', panelsPlaceholder: 'painéis', expandIcon: 'expandIcon custom',
