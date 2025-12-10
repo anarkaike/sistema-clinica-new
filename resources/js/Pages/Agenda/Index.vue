@@ -128,7 +128,7 @@ const filterCategories = computed(() => {
 
 const filteredEvents = computed(() => {
   let arr = events.value
-  const f = filters.value
+  const f = (filters.value || {}) as any
   if (f.status) arr = arr.filter(e => e.extendedProps?.status === f.status)
   if (f.profissional) arr = arr.filter(e => e.extendedProps?.doctor === f.profissional)
   if (f.categoria) arr = arr.filter(e => e.extendedProps?.role === f.categoria)

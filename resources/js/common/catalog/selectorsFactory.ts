@@ -1,10 +1,13 @@
 import { storeToRefs } from 'pinia'
+import type { Ref } from 'vue'
 import { computed } from 'vue'
 
 export function createSelectors<T>(useStore: any, keys: any, keyToString: (key: readonly unknown[]) => string) {
   function selectList(businessId: number, params: any) {
     const store = useStore()
-    const { records, indexes } = storeToRefs(store)
+    const s = storeToRefs(store) as any
+    const records = s.records as Ref<Map<number, T>>
+    const indexes = s.indexes as Ref<Record<string, { ids: number[]; meta: any }>>
     const key = keys.list(businessId, params)
     const keyStr = keyToString(key)
     const items = computed(() => {
@@ -28,8 +31,9 @@ export function createSelectors<T>(useStore: any, keys: any, keyToString: (key: 
 
   function selectById(id: number) {
     const store = useStore()
-    const { records } = storeToRefs(store)
-    return records.value.get(id) || null
+    const s = storeToRefs(store) as any
+    const records = s.records as Ref<Map<number, T>>
+    return (records.value.get(id) || null) as T | null
   }
 
   return { selectList, selectById }
