@@ -2,21 +2,12 @@
   <div>
     <ListCard :items="items" key-field="id" v-model:expandedMap="expanded">
       <template #item="{ item: r }">
-        <div class="flex items-center gap-3">
-          <div class="h-10 w-10 rounded-full bg-neutral-200 flex items-center justify-center border border-neutral-300">
-            {{ (r.role_name?.slice(0,2)?.toUpperCase()) }}
-          </div>
-          <div class="flex-1">
-            <div class="flex items-center gap-2">
-              <div class="font-bold">{{ r.role_name }}</div>
-              <Badge variant="outline">{{ r.slug }}</Badge>
-            </div>
-            <div class="text-sm text-neutral-600 mt-1" v-if="r.description">{{ r.description }}</div>
-            <div class="mt-2">
-              <button class="px-2 py-1 text-xs rounded border border-neutral-300 hover:bg-neutral-100" @click="onEdit(r.id)">Editar</button>
-            </div>
-          </div>
-        </div>
+        <ListEntityItem :title="r.role_name" :subtitle="r.description" :initials="(r.role_name?.slice(0,2)?.toUpperCase())">
+          <template #actions>
+            <Badge variant="outline" class="mr-2">{{ r.slug }}</Badge>
+            <button class="px-2 py-1 text-xs rounded border border-neutral-300 hover:bg-neutral-100" @click="onEdit(r.id)">Editar</button>
+          </template>
+        </ListEntityItem>
       </template>
     </ListCard>
   </div>
@@ -24,6 +15,7 @@
 
 <script setup>
 import ListCard from '@components/lists/ListCard.vue'
+import ListEntityItem from '@components/lists/ListEntityItem.vue'
 import Badge from '@components/ui/Badge.vue'
 import { ref, computed, watch } from 'vue'
 import { useListRoles } from '../data/queries'

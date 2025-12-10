@@ -200,7 +200,7 @@ import { ref, computed, watch, onMounted, nextTick, onBeforeUnmount, useAttrs } 
 import { Modal } from 'ant-design-vue'
 import { useI18n } from 'vue-i18n'
 defineOptions({ inheritAttrs: false })
-const props = defineProps({ asPopover: { type: Boolean, default: false }, previewSize: { type: Number, default: 0 }, previewWidth: { type: Number, default: 72 }, previewHeight: { type: Number, default: 28 }, label: { type: String, default: '' } })
+const props = defineProps({ asPopover: { type: Boolean, default: false }, previewSize: { type: Number, default: 0 }, previewWidth: { type: Number, default: 140 }, previewHeight: { type: Number, default: 24 }, label: { type: String, default: '' } })
 const gradientRef = defineModel('gradient', { type: Object, default: () => ({ gradient: [], gradientAngle: 0 }) })
 const { t } = useI18n()
 const attrs = useAttrs()
@@ -236,7 +236,7 @@ const focusTrapEl = ref(null)
 const colorPickerVisible = ref(true)
 const inlinePickerPos = ref({ left: 0, top: 0 })
 const popoverOpen = ref(false)
-const previewStyle = computed(() => ({ width: (props.previewSize ? props.previewSize : props.previewWidth) + 'px', height: (props.previewSize ? props.previewSize : props.previewHeight) + 'px', border: '1px solid #c9c9c9', borderRadius: '4px', cursor: 'pointer', backgroundImage: gradientStyle.value.backgroundImage }))
+const previewStyle = computed(() => ({ width: (props.previewSize ? props.previewSize : props.previewWidth) + 'px', height: (props.previewSize ? props.previewSize : props.previewHeight) + 'px', border: '1px solid #c9c9c9', borderRadius: '4px', cursor: 'pointer', backgroundImage: gradientStyle.value.backgroundImage, backgroundColor: '#ffffff', boxShadow: 'inset 0 1px 1px rgba(0,0,0,0.06)' }))
 const labelToShow = computed(() => props.label || t('theme.gradient.background'))
 const anchorAtRect = (rect) => {
   if (!rect) return

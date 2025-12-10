@@ -2,15 +2,7 @@
   <div>
     <ListCard :items="items" key-field="id" v-model:expandedMap="expanded">
       <template #item="{ item: p }">
-        <div class="flex items-center gap-3">
-          <div class="h-10 w-10 rounded-full bg-neutral-200 flex items-center justify-center border border-neutral-300">
-            {{ (p.name?.slice(0,2)?.toUpperCase()) }}
-          </div>
-          <div class="flex-1">
-            <div class="font-bold">{{ p.name }}</div>
-            <div class="text-sm text-neutral-600 mt-1">Itens: {{ p.items_count ?? '-' }} • R$ {{ p.total_price.toFixed?.(2) ?? p.total_price }}</div>
-          </div>
-        </div>
+        <ListEntityItem :title="p.name" :subtitle="`Itens: ${p.items_count ?? '-' } • R$ ${p.total_price.toFixed?.(2) ?? p.total_price}`" :initials="(p.name?.slice(0,2)?.toUpperCase())" />
       </template>
     </ListCard>
   </div>
@@ -18,6 +10,7 @@
 
 <script setup>
 import ListCard from '@components/lists/ListCard.vue'
+import ListEntityItem from '@components/lists/ListEntityItem.vue'
 import { ref, computed, watch } from 'vue'
 import { useListServicePackages } from '../data/queries'
 import { useServicePackagesCatalog } from '../catalog/service_packages.store'

@@ -1,8 +1,8 @@
 <template>
   <div class="w-[760px]">
     <div class="flex items-center justify-between px-3 py-2 border-b border-neutral-200">
-      <div class="text-sm font-semibold">{{ currentCategory?.title || currentCategory?.label || 'Filtros' }}</div>
-      <button class="text-sm text-blue-600 hover:text-blue-700" @click="clearAll">Limpar filtros</button>
+      <div class="text-sm font-semibold">{{ currentCategory?.title || currentCategory?.label || t('filters.title') }}</div>
+      <button class="text-sm text-blue-600 hover:text-blue-700" @click="clearAll">{{ t('filters.clearAll') }}</button>
     </div>
     <div class="grid grid-cols-[220px_1px_1fr] h-[360px]">
       <div class="p-3">
@@ -41,12 +41,12 @@
         <div v-else>
           <div class="flex items-center justify-between">
             <div class="text-sm font-semibold">{{ currentCategory?.title || currentCategory?.label }}</div>
-            <button v-if="hasActiveCurrent" class="text-xs text-blue-600 hover:text-blue-700" @click="clearCurrent">Limpar</button>
+            <button v-if="hasActiveCurrent" class="text-xs text-blue-600 hover:text-blue-700" @click="clearCurrent">{{ t('filters.clear') }}</button>
           </div>
           <div v-if="currentCategory?.searchable" class="mt-3">
             <div class="relative">
               <Icon name="Search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
-              <input type="text" v-model="q" :placeholder="currentCategory.searchPlaceholder || 'Buscar...'" class="w-full h-9 rounded-lg bg-neutral-100 pl-9 pr-3 text-sm outline-none" />
+              <input type="text" v-model="q" :placeholder="currentCategory.searchPlaceholder || t('filters.searchPlaceholder')" class="w-full h-9 rounded-lg bg-neutral-100 pl-9 pr-3 text-sm outline-none" />
             </div>
           </div>
           <div class="mt-3">
@@ -72,7 +72,7 @@
               <div class="space-y-3">
                 <a-date-picker class="w-full" v-model:value="dateValue" format="DD/MM/YYYY" valueFormat="YYYY-MM-DD" :allowClear="false" @change="onDateChange" />
                 <div class="flex justify-end">
-                  <a-button size="middle" class="py-2 rounded-xl" @click="clearDate">Limpar</a-button>
+                  <a-button size="middle" class="py-2 rounded-xl" @click="clearDate">{{ t('common.clear') }}</a-button>
                 </div>
               </div>
             </template>
@@ -80,7 +80,7 @@
               <div class="space-y-3">
                 <a-time-picker class="w-full" :value="timeDayjs" format="HH:mm" :allowClear="false" @change="onTimeChange" />
                 <div class="flex justify-end">
-                  <a-button size="middle" class="py-2 rounded-xl" @click="clearTime">Limpar</a-button>
+                  <a-button size="middle" class="py-2 rounded-xl" @click="clearTime">{{ t('common.clear') }}</a-button>
                 </div>
               </div>
             </template>
@@ -94,7 +94,7 @@
                   </button>
                 </div>
                 <div class="flex justify-end">
-                  <a-button size="middle" class="py-2 rounded-xl" @click="clearPeriod">Limpar</a-button>
+                  <a-button size="middle" class="py-2 rounded-xl" @click="clearPeriod">{{ t('common.clear') }}</a-button>
                 </div>
               </div>
             </template>
@@ -102,7 +102,7 @@
               <div class="space-y-3">
                 <div class="flex items-center gap-2">
                   <a-time-picker :value="addHourBind" format="HH:mm" :allowClear="false" @change="onAddHourChange" />
-                  <a-button type="primary" size="middle" class="py-2 rounded-xl" @click="addHour">Adicionar</a-button>
+                  <a-button type="primary" size="middle" class="py-2 rounded-xl" @click="addHour">{{ t('common.add') }}</a-button>
                 </div>
                 <div class="flex flex-wrap gap-2">
                   <button v-for="h in hoursList" :key="h" @click="removeHour(h)" class="h-7 px-2 rounded-lg bg-neutral-100 border border-neutral-200 text-sm flex items-center gap-2">
@@ -119,8 +119,8 @@
                   <a-time-picker class="w-full" :value="endBind" format="HH:mm" :allowClear="false" @change="onEndTimeChange" />
                 </div>
                 <div class="flex justify-end gap-2">
-                  <a-button size="middle" class="py-2 rounded-xl" @click="clearTimeRange">Limpar</a-button>
-                  <a-button type="primary" size="middle" class="py-2 rounded-xl" @click="applyTimeRange">Aplicar</a-button>
+                  <a-button size="middle" class="py-2 rounded-xl" @click="clearTimeRange">{{ t('common.clear') }}</a-button>
+                  <a-button type="primary" size="middle" class="py-2 rounded-xl" @click="applyTimeRange">{{ t('common.apply') }}</a-button>
                 </div>
               </div>
             </template>
@@ -137,6 +137,8 @@ import dayjs from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
 dayjs.extend(customParseFormat)
 import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const props = defineProps({
   categories: { type: Array, default: () => [] },
@@ -251,11 +253,11 @@ function clearPeriod(){ state.value = { ...state.value, [currentCategory.value?.
 const visiblePresets = computed(() => {
   const isSunday = dayjs().day() === 0
   const presets = [
-    { key:'hoje', label:'Hoje', hint:'1 dia', range:[dayjs().startOf('day'), dayjs().endOf('day')] },
-    { key:'ontem', label:'Ontem', hint:'1 dia', range:[dayjs().subtract(1,'day').startOf('day'), dayjs().subtract(1,'day').endOf('day')] },
-    { key:'ult_7', label:'Últimos 7 dias', hint:'7 dias', range:[dayjs().subtract(6,'day').startOf('day'), dayjs().endOf('day')] },
-    { key:'semana', label:'Esta semana', hint:'seg-dom', range:[dayjs().startOf('week'), dayjs().endOf('week')] },
-    { key:'mes', label:'Este mês', hint:'1º-último', range:[dayjs().startOf('month'), dayjs().endOf('month')] }
+    { key:'hoje', label:t('period.today'), hint:t('period.oneDay'), range:[dayjs().startOf('day'), dayjs().endOf('day')] },
+    { key:'ontem', label:t('period.yesterday'), hint:t('period.oneDay'), range:[dayjs().subtract(1,'day').startOf('day'), dayjs().subtract(1,'day').endOf('day')] },
+    { key:'ult_7', label:t('period.last7Days'), hint:t('period.sevenDays'), range:[dayjs().subtract(6,'day').startOf('day'), dayjs().endOf('day')] },
+    { key:'semana', label:t('period.thisWeek'), hint:t('period.monSun'), range:[dayjs().startOf('week'), dayjs().endOf('week')] },
+    { key:'mes', label:t('period.thisMonth'), hint:t('period.firstLast'), range:[dayjs().startOf('month'), dayjs().endOf('month')] }
   ]
   return isSunday ? presets.filter(p => p.key!=='semana') : presets
 })
