@@ -96,7 +96,7 @@
       <template #content>
         <div class="gap-2 w-[420px]">
           <div class="flex">
-            <div class="flex items-center pt-2">
+            <div class="flex items-center !-pt-1">
               {{ t('theme.gradient.background') }}
             </div>
             <div class=" flex-1 pr-[24px] pl-[10px]">
@@ -155,7 +155,7 @@
             </div>
             <div ref="focusTrapEl" tabindex="-1" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;"></div>
           </div>
-          <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 w-[calc(100%-15px)]">
+          <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 w-[calc(100%-15px)] -mt-5">
             <div :style="gradientStyle" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" :data-testid="'gp-preview'">
               <div ref="angleSliderEl" class="w-[calc(100%-9px)]" :style="{ opacity: angleSliderFocused ? 1 : 0.3 }" :data-testid="'gp-angle-slider-wrapper'">
                 <a-slider class="w-full" :min="0" :max="360" v-model:value="gradientRef.gradientAngle" :tooltipOpen="false" :tooltip="{ open: false }" />
