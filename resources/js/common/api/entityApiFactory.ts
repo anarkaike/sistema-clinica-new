@@ -1,0 +1,55 @@
+import { getJSON, getJSONNoCache, postJSON, putJSON, deleteJSON } from '../../services/http'
+import { buildListParams } from '../../common/http/queryParams'
+
+type NormalizeFn = (entity: any, business_id: number) => any
+
+export function createEntityApi(options: {
+  basePath: string
+  syncPath?: string
+  normalizeListItem: NormalizeFn
+  normalizeById: NormalizeFn
+}) {
+  const { basePath, syncPath = `/v1${options.basePath}/sync`, normalizeListItem, normalizeById } = options
+
+  async function list(params: { business_id: number; search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
+    const { business_id, search, page, per_page, filters } = params
+    const flat = buildListParams({ search, page, per_page, filters })
+    const data = await getJSON(basePath, { params: { ...flat, business_id } })
+    const items = (data?.data || []).map((e: any) => normalizeListItem(e, business_id))
+    return { items, meta: data?.meta || {} }
+  }
+
+  async function listNoCache(params: { business_id: number; search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
+    const { business_id, search, page, per_page, filters } = params
+    const flat = buildListParams({ search, page, per_page, filters })
+    const data = await getJSONNoCache(basePath, { params: { ...flat, business_id } })
+    const items = (data?.data || []).map((e: any) => normalizeListItem(e, business_id))
+    return { items, meta: data?.meta || {} }
+  }
+
+  async function getById(business_id: number, id: number) {
+    const data = await getJSON(`${basePath}/${id}`)
+    return data ? normalizeById(data, business_id) : null
+  }
+
+  async function create(payload: any) {
+    return await postJSON(basePath, payload)
+  }
+
+  async function update(id: number, payload: any) {
+    return await putJSON(`${basePath}/${id}`, payload)
+  }
+
+  async function remove(id: number) {
+    return await deleteJSON(`${basePath}/${id}`)
+  }
+
+  async function syncDelta(params: { business_id: number; updated_since?: string; exclude_ids?: number[] }) {
+    const data = await getJSON(syncPath, { params })
+    const changed = (data?.changed || []).map((e: any) => normalizeById(e, params.business_id))
+    const deleted = data?.deleted || []
+    return { changed, deleted, serverTime: data?.serverTime }
+  }
+
+  return { list, listNoCache, getById, create, update, remove, syncDelta }
+}

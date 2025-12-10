@@ -1,37 +1,37 @@
 <template>
   <AppShell>
     <div class="space-y-4">
-      <PageHeader title="Métricas Financeiras" subtitle="Acompanhe o desempenho financeiro da sua clínica">
+      <PageHeader :title="t('finance.title')" :subtitle="t('finance.subtitle')">
         <template #actions>
           <PeriodPickerButton v-model="period" />
-          <GlobalButton label="Atualizar" icon="RefreshCw" color="neutral" appearance="soft" />
-          <GlobalButton label="Gerar Relatório" icon="FileText" color="violet" appearance="solid" />
+          <GlobalButton :label="t('common.update')" icon="RefreshCw" color="neutral" appearance="soft" />
+          <GlobalButton :label="t('common.generateReport')" icon="FileText" color="violet" appearance="solid" />
         </template>
       </PageHeader>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Faturamento Total" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-        <StatCard title="Receita Recorrente" :value="0" format="currency" :fractionDigits="0" :delta="0.0" icon="Repeat" variant="green" variantStyle="soft" />
-        <StatCard title="Ticket Médio" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
-        <StatCard title="Crescimento" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" icon="TrendingUp" variant="green" variantStyle="soft" />
-        <StatCard title="Receita Nova" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="Sparkles" variant="blue" variantStyle="soft" />
-        <StatCard title="Conversão" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" icon="Gauge" variant="violet" variantStyle="soft" />
-        <StatCard title="Valor Pendente" :value="0" format="currency" :fractionDigits="0" :delta="0.0" icon="Wallet" variant="cyan" variantStyle="soft" />
-        <StatCard title="Margem de Lucro" value="Indisponível" format="number" :delta="0.0" icon="Percent" variant="amber" variantStyle="soft" />
+        <StatCard :title="t('finance.cards.totalRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+        <StatCard :title="t('finance.cards.recurringRevenue')" :value="0" format="currency" :fractionDigits="0" :delta="0.0" icon="Repeat" variant="green" variantStyle="soft" />
+        <StatCard :title="t('finance.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
+        <StatCard :title="t('finance.cards.growth')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" icon="TrendingUp" variant="green" variantStyle="soft" />
+        <StatCard :title="t('finance.cards.newRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="Sparkles" variant="blue" variantStyle="soft" />
+        <StatCard :title="t('finance.cards.conversion')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" icon="Gauge" variant="violet" variantStyle="soft" />
+        <StatCard :title="t('finance.cards.pendingValue')" :value="0" format="currency" :fractionDigits="0" :delta="0.0" icon="Wallet" variant="cyan" variantStyle="soft" />
+        <StatCard :title="t('finance.cards.profitMargin')" value="Indisponível" format="number" :delta="0.0" icon="Percent" variant="amber" variantStyle="soft" />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <ChartCardArea
-          title="Receita Recorrente vs Nova"
-          subtitle="Evolução mensal por tipo"
+          :title="t('finance.areaTitle')"
+          :subtitle="t('finance.areaSubtitle')"
           legendAlign="start"
           :height="260"
           :options="areaOptions"
           :series="areaSeries"
         />
         <ChartCardDonut
-          title="Métodos de Pagamento"
-          subtitle="Distribuição por forma de pagamento"
+          :title="t('finance.donutTitle')"
+          :subtitle="t('finance.donutSubtitle')"
           legendPosition="right"
           legendAlign="center"
           :height="260"
@@ -41,17 +41,17 @@
       </div>
 
       <ChartCardBar
-        title="Receita por Procedimento"
-        subtitle="Faturamento e número de sessões por tipo"
+        :title="t('finance.barTitle')"
+        :subtitle="t('finance.barSubtitle')"
         legendAlign="start"
         :height="300"
         :options="barOptions"
         :series="barSeries"
       />
 
-      <Card :actions="true" title="Transações Recentes" subtitle="Últimas movimentações">
+      <Card :actions="true" :title="t('finance.recentTransactions')" :subtitle="t('finance.recentSubtitle')">
         <template #actions>
-          <GlobalButton label="Ver Todas" color="blue" appearance="ghost" />
+          <GlobalButton :label="t('finance.seeAll')" color="blue" appearance="ghost" />
         </template>
         <div class="space-y-2">
           <div class="flex items-center justify-between px-3 py-2 rounded-lg border border-neutral-200">
@@ -60,7 +60,7 @@
                 <Icon name="UserRound" class="w-4 h-4" />
               </div>
               <div class="text-sm">
-                <div class="font-medium">Paciente</div>
+                <div class="font-medium">{{ t('finance.patient') }}</div>
                 <div class="text-neutral-600">Limpeza de Pele</div>
               </div>
             </div>
@@ -78,7 +78,7 @@
                 <Icon name="UserRound" class="w-4 h-4" />
               </div>
               <div class="text-sm">
-                <div class="font-medium">Paciente</div>
+                <div class="font-medium">{{ t('finance.patient') }}</div>
                 <div class="text-neutral-600">Drenagem Linfática</div>
               </div>
             </div>
@@ -110,6 +110,8 @@ import Badge from '@components/ui/Badge.vue'
 import Icon from '@components/ui/Icon.vue'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const period = ref({ start: dayjs().startOf('month').toDate(), end: dayjs().endOf('month').toDate(), key: 'mes' })
 

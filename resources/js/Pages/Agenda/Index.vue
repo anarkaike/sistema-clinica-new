@@ -3,11 +3,11 @@
     <div class="space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h1 class="text-2xl font-semibold">Agenda</h1>
-          <div class="text-neutral-500 text-sm">Gerencie agendamentos e horários disponíveis</div>
+          <h1 class="text-2xl font-semibold">{{ t('agenda.title') }}</h1>
+          <div class="text-neutral-500 text-sm">{{ t('agenda.subtitle') }}</div>
         </div>
         <div class="flex items-center gap-2">
-          <button class="h-9 px-3 rounded-md bg-violet-600 text-white text-sm whitespace-nowrap inline-flex items-center">+ Novo Agendamento</button>
+          <button class="h-9 px-3 rounded-md bg-violet-600 text-white text-sm whitespace-nowrap inline-flex items-center">{{ t('agenda.newAppointment') }}</button>
         </div>
       </div>
 
@@ -17,18 +17,18 @@
             <template #title>
               <div class="flex items-center gap-2">
                 <Icon name="Calendar" class="w-4 h-4 text-neutral-700" />
-                <span>Calendário</span>
+                <span>{{ t('agenda.calendar') }}</span>
               </div>
             </template>
             <template #actions>
-              <button class="h-8 px-2 rounded-md bg-transparent text-sm text-neutral-700 hover:bg-neutral-100">Hoje</button>
+              <button class="h-8 px-2 rounded-md bg-transparent text-sm text-neutral-700 hover:bg-neutral-100">{{ t('common.today') }}</button>
             </template>
             <MiniMonth :value="selectedDate" :dots="eventDots" :counts="dayCounts" @select="onSelectDate" />
           </Card>
-          <Card title="Lotação do dia">
+          <Card :title="t('agenda.dayOccupancy')">
             <OccupancyList :date="selectedDate" :items="occupancy" />
           </Card>
-          <Card title="Status">
+          <Card :title="t('agenda.status')">
             <StatusLegend :stats="statusStats" />
           </Card>
         </div>
@@ -41,9 +41,9 @@
             </div>
           </Card>
           <div class="flex items-center gap-2">
-            <button :class="view==='day' ? activeTab : ghostTab" @click="view='day'">Visualização do Dia</button>
-            <button :class="view==='week' ? activeTab : ghostTab" @click="view='week'">Visualização da Semana</button>
-            <button :class="view==='list' ? activeTab : ghostTab" @click="view='list'">Lista de Agendamentos</button>
+            <button :class="view==='day' ? activeTab : ghostTab" @click="view='day'">{{ t('agenda.viewDay') }}</button>
+            <button :class="view==='week' ? activeTab : ghostTab" @click="view='week'">{{ t('agenda.viewWeek') }}</button>
+            <button :class="view==='list' ? activeTab : ghostTab" @click="view='list'">{{ t('agenda.viewList') }}</button>
           </div>
           <Card>
             <ClinicCalendar v-if="view==='week'" :events="filteredEvents" :view="view" :date="selectedDate" :totalsByDay="totalsByDay" />
@@ -60,12 +60,16 @@ import AppShell from '@components/layout/AppShell.vue'
 import Card from '@components/ui/Card.vue'
 import SearchBar from '@components/ui/SearchBar.vue'
 import FilterDropdown from '@components/ui/FilterDropdown.vue'
+import { useLookupsByType } from '../../modules/lookups/data/queries'
 import MiniMonth from '@components/calendar/MiniMonth.vue'
 import OccupancyList from '@components/calendar/OccupancyList.vue'
 import StatusLegend from '@components/calendar/StatusLegend.vue'
 import ClinicCalendar from '@components/calendar/ClinicCalendar.vue'
 import { ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import Icon from '@components/ui/Icon.vue'
+let t = (k) => k
+try { const ctx = useI18n(); if (ctx && typeof ctx.t === 'function') t = ctx.t } catch {}
 
 const selectedDate = ref(new Date())
 function onSelectDate(d){ selectedDate.value = d }
@@ -81,6 +85,7 @@ const events = computed(() => [
 ])
 
 const filters = ref({})
+const appointmentStatus = useLookupsByType('appointment_status', { idMode: 'value' })
 
 const filterCategories = computed(() => {
   const base = events.value
@@ -89,15 +94,18 @@ const filterCategories = computed(() => {
     base.forEach(e => { const k = e.extendedProps?.[field]; if(!k) return; m[k] = (m[k]||0)+1 })
     return Object.entries(m).map(([label,count]) => ({ value: label, label, count }))
   }
-  const statusLabels = { pendente:'Pendente', confirmado:'Confirmado', reagendado:'Reagendado', concluido:'Concluído', cancelado:'Cancelado', 'no-show':'No-Show' }
-  const statusCounts = Object.keys(statusLabels).map(k => ({ value:k, label:statusLabels[k], count: base.filter(e => e.extendedProps?.status===k).length }))
+  const statusOpts = (appointmentStatus.data?.value || []).map(o => ({
+    value: o.value,
+    label: o.label,
+    count: base.filter(e => e.extendedProps?.status===o.value).length
+  }))
   return [
-    { key:'resumo', label:'Resumo', icon:'Filter', type:'summary' },
-    { key:'status', label:'Status', icon:'Tag', type:'options', options: statusCounts },
-    { key:'profissional', label:'Profissional', icon:'Stethoscope', type:'options', searchable:true, searchPlaceholder:'Buscar profissionais...', options: by('doctor') },
-    { key:'categoria', label:'Categoria', icon:'Shapes', type:'options', options: by('role') },
-    { key:'procedimento', label:'Procedimento', icon:'Sparkles', type:'options', searchable:true, searchPlaceholder:'Buscar procedimentos...', options: by('procedure') },
-    { key:'periodo', label:'Período', icon:'Calendar', type:'options', options:[ { value:'hoje', label:'Hoje' }, { value:'semana', label:'Esta Semana' }, { value:'mes', label:'Este Mês' } ] },
+    { key:'resumo', label:t('agenda.summary'), icon:'Filter', type:'summary' },
+    { key:'status', label:t('agenda.status'), icon:'Tag', type:'options', options: statusOpts },
+    { key:'profissional', label:t('agenda.professional'), icon:'Stethoscope', type:'options', searchable:true, searchPlaceholder:t('agenda.searchProfessionals'), options: by('doctor') },
+    { key:'categoria', label:t('agenda.category'), icon:'Shapes', type:'options', options: by('role') },
+    { key:'procedimento', label:t('agenda.procedure'), icon:'Sparkles', type:'options', searchable:true, searchPlaceholder:t('agenda.searchProcedures'), options: by('procedure') },
+    { key:'periodo', label:t('agenda.period'), icon:'Calendar', type:'options', options:[ { value:'hoje', label:t('common.today') }, { value:'semana', label:t('agenda.thisWeek') }, { value:'mes', label:t('agenda.thisMonth') } ] },
   ]
 })
 
@@ -137,7 +145,7 @@ const totalsByDay = computed(() => {
     map[k].count++
   })
   const todayKey = new Date(selectedDate.value).toISOString().slice(0,10)
-  if (map[todayKey]) map[todayKey].pill = 'de hoje'
+  if (map[todayKey]) map[todayKey].pill = t('agenda.todayPill')
   return map
 })
 

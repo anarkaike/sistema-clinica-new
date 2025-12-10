@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Laravel\Sanctum\HasApiTokens;
+use App\Models\Concerns\SyncScopes;
 
 
 class User extends Model
@@ -13,6 +14,7 @@ class User extends Model
     use HasFactory;
     use SoftDeletes;
     use HasApiTokens;
+    use SyncScopes;
 
 
     protected $table = 'users';
@@ -101,21 +103,6 @@ class User extends Model
         });
     }
 
-    public function scopeChangedSince($query, $since)
-    {
-        if (!$since) return $query;
-        return $query->where('users.updated_at', '>=', $since);
-    }
-
-    public function scopeExcludeIds($query, array $ids)
-    {
-        if (empty($ids)) return $query;
-        return $query->whereNotIn('users.id', $ids);
-    }
-
-    public function scopeOnlyDeleted($query)
-    {
-        return $query->onlyTrashed();
-    }
+    
 
 }

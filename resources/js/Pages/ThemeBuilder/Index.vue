@@ -640,12 +640,12 @@ const testAreaStyle = computed(() => {
     const opts = {
         variant:    containerVariant,
         appearance: appearance.value,
-        target:     'ui',
+        target:     'ui' as any,
     }
     const start = resolveTokenTheme('ui.gradient.start', opts, testMode.value, preset) as string
     const end = resolveTokenTheme('ui.gradient.end', opts, testMode.value, preset) as string
     const border = resolveTokenTheme('ui.border', opts, testMode.value, preset) as string
-    const bg = composeLinearGradient(start, end, editor.angle)
+    const bg = composeLinearGradient(start, end, (editor as any).value?.angle ?? (editor as any).angle)
     const bgs = preset.backgrounds || backgrounds.value
     const style: any = {
         backgroundImage: bg,
@@ -662,7 +662,7 @@ const testCardStyle = computed(() => {
     const opts = {
         variant:    variant.value,
         appearance: appearance.value,
-        target:     'card',
+        target:     'card' as any,
     }
     const border = resolveTokenTheme('ui.border', opts, testMode.value, preset) as string
     const text = resolveTokenTheme('ui.text', opts, testMode.value, preset) as string
