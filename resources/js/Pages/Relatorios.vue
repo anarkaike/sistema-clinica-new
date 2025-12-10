@@ -64,7 +64,7 @@
   </AppShell>
   </template>
 
-<script setup>
+<script setup lang="ts">
 import AppShell from '@components/layout/AppShell.vue'
 import PageHeader from '@components/layout/PageHeader.vue'
 import Card from '@components/ui/Card.vue'
@@ -78,7 +78,25 @@ import Badge from '@components/ui/Badge.vue'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-const { t } = useI18n()
+const defaultMessages: Record<string, string> = {
+  'reports.title': 'Relatórios',
+  'reports.subtitle': 'Análises e exportações',
+  'reports.exportPdf': 'Exportar PDF',
+  'reports.cards.totalRevenue': 'Receita Total',
+  'reports.cards.appointments': 'Agendamentos',
+  'reports.cards.newPatients': 'Novos Pacientes',
+  'reports.cards.averageTicket': 'Ticket Médio',
+  'reports.areaTitle': 'Receita Mensal',
+  'reports.areaSubtitle': 'Evolução por mês',
+  'reports.donutTitle': 'Procedimentos',
+  'reports.donutSubtitle': 'Distribuição de procedimentos',
+  'reports.topProcedures': 'Top Procedimentos',
+  'reports.topProceduresSubtitle': 'Mais realizados',
+  'reports.barTitle': 'Quantidade por Mês',
+  'reports.barSubtitle': 'Total mensal'
+}
+let t = (k: string) => defaultMessages[k] || k
+try { const ctx = useI18n(); if (ctx && typeof (ctx as any).t === 'function') t = (ctx as any).t } catch {}
 
 const period = ref({ start: dayjs().startOf('month').toDate(), end: dayjs().endOf('month').toDate(), key: 'mes' })
 

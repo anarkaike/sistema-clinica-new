@@ -40,6 +40,7 @@ createInertiaApp({
         const app = createApp(Root);
         app.use(plugin);
         app.use(i18n)
+        app.config.globalProperties.t = (...args) => i18n.global.t(...args)
         app.use(Antd)
         app.use(pinia);
         app.component('apexchart', VueApexCharts)
