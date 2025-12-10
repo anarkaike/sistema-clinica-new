@@ -31,7 +31,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 import GradientPicker from './GradientPicker.vue'
 defineOptions({ inheritAttrs: false })
 const screenForm = defineModel('screenForm', {
@@ -43,7 +43,7 @@ const screenForm = defineModel('screenForm', {
   })
 })
 const configs = defineModel('configs', { type: [String, Object] })
-const colorPoints = ref({
+const defaultColorPoints = {
   bg: '',
   gradient: [
     { color: '', position: 0 },
@@ -53,6 +53,53 @@ const colorPoints = ref({
   gradientAngle: 0,
   border: '',
   text: ''
-})
+}
+const colorPoints = ref({ ...defaultColorPoints })
+
+const parseConfigs = (val) => {
+  if (typeof val === 'string') {
+    try { return JSON.parse(val || '{}') } catch { return {} }
+  }
+  return (val && typeof val === 'object') ? val : {}
+}
+
+const normalize = (obj) => ({ ...defaultColorPoints, ...(obj || {}) })
+let updatingFromConfigs = false
+let updatingFromColorPoints = false
+
+const applyFromConfigsOnce = () => {
+  const next = normalize(parseConfigs(configs.value))
+  const currStr = JSON.stringify(colorPoints.value)
+  const nextStr = JSON.stringify(next)
+  if (currStr !== nextStr) colorPoints.value = JSON.parse(nextStr)
+}
+
+onMounted(() => { applyFromConfigsOnce() })
+
+watch(configs, () => {
+  if (updatingFromColorPoints) return
+  const next = normalize(parseConfigs(configs.value))
+  const currStr = JSON.stringify(colorPoints.value)
+  const nextStr = JSON.stringify(next)
+  if (currStr !== nextStr) {
+    updatingFromConfigs = true
+    colorPoints.value = JSON.parse(nextStr)
+    updatingFromConfigs = false
+  }
+}, { deep: true })
+
+watch(colorPoints, (v) => {
+  if (updatingFromConfigs) return
+  const newStr = JSON.stringify(v)
+  const prevStr = typeof configs.value === 'string' ? (configs.value || '') : JSON.stringify(configs.value || {})
+  if (prevStr === newStr) return
+  updatingFromColorPoints = true
+  if (typeof configs.value === 'string') {
+    configs.value = newStr
+  } else {
+    configs.value = JSON.parse(newStr)
+  }
+  updatingFromColorPoints = false
+}, { deep: true })
 defineExpose({ colorPoints })
 </script>
