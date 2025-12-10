@@ -18,9 +18,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted }                                                              from 'vue'
-import Icon                                                                                      from 'resources/js/components/ui/Icon.vue'
-import { loadThemePreset, resolveTokenTheme, composeLinearGradient, type Appearance, type Mode } from 'resources/js/utils/paletteEngine'
+import { computed, ref, onMounted } from 'vue'
+import Icon from '../Icon.vue'
+import { loadThemePreset, resolveTokenTheme, composeLinearGradient, type Appearance, type Mode } from '../../../utils/paletteEngine'
 
 const props = defineProps({
   label: { type: String, default: '' },

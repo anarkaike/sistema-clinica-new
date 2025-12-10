@@ -14,8 +14,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted }                                                              from 'vue'
-import { loadThemePreset, resolveTokenTheme, composeLinearGradient, type Mode, type Appearance } from 'resources/js/utils/paletteEngine'
+import { computed, ref, onMounted } from 'vue'
+import { loadThemePreset, resolveTokenTheme, composeLinearGradient, type Mode, type Appearance } from '../../utils/paletteEngine'
 
 const props = defineProps({
   title: String,

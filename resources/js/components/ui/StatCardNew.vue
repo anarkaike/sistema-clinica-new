@@ -22,7 +22,7 @@
 
 <script setup>
 import CardNew from './CardNew.vue'
-import Icon from '../../ui/Icon.vue'
+import Icon from './Icon.vue'
 import { computed } from 'vue'
 
 const props = defineProps({
