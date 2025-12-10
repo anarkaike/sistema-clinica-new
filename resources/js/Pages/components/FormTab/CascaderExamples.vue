@@ -1,24 +1,24 @@
 <template>
-  <Card title="Cascader" subtitle="Seleção em cascata" headerIcon="Hierarchy">
+  <Card :title="t('components.form.cascaderTitle')" :subtitle="t('components.form.cascaderSubtitle')" headerIcon="Hierarchy">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="space-y-2">
-        <div class="text-sm">Básico</div>
-        <FieldSelect v-model:value="c1" type="cascader" :cascaderOptions="opts" placeholder="Selecione" />
+        <div class="text-sm">{{ t('components.form.basic') }}</div>
+        <FieldSelect v-model:value="c1" type="cascader" :cascaderOptions="opts" :placeholder="t('components.form.select')" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">Com busca</div>
-        <FieldSelect v-model:value="c2" type="cascader" :cascaderOptions="opts" placeholder="Buscar" :showSearch="true" />
+        <div class="text-sm">{{ t('components.form.withSearch') }}</div>
+        <FieldSelect v-model:value="c2" type="cascader" :cascaderOptions="opts" :placeholder="t('components.form.search')" :showSearch="true" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">Disabled</div>
+        <div class="text-sm">{{ t('components.form.disabled') }}</div>
         <FieldSelect v-model:value="c3" type="cascader" :cascaderOptions="opts" :disabled="true" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">Clear</div>
+        <div class="text-sm">{{ t('components.form.clear') }}</div>
         <FieldSelect v-model:value="c4" type="cascader" :cascaderOptions="opts" :allowClear="true" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">Expand on hover</div>
+        <div class="text-sm">{{ t('components.form.expandOnHover') }}</div>
         <FieldSelect v-model:value="c5" type="cascader" :cascaderOptions="opts" expandTrigger="hover" />
       </div>
     </div>
@@ -29,6 +29,8 @@
 import { ref } from 'vue'
 import Card from '@components/ui/Card.vue'
 import FieldSelect from '@components/forms/FieldSelect.vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 const opts = [
   { label: 'Z1', value: 'z1', children: [ { label: 'Z1-A', value: 'z1a' }, { label: 'Z1-B', value: 'z1b' } ] },
   { label: 'Z2', value: 'z2', children: [ { label: 'Z2-A', value: 'z2a' } ] },
