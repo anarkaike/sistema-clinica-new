@@ -1,7 +1,7 @@
 <template>
   <div>
     <SessionHeader 
-      :title="`Cor <b>'${currentColorData.label||''}'</b> com aparência <b>'${currentAppearance}'</b>`" 
+      :title="`Cor <b class='text-${currentColorData.key||''}-500'>'${currentColorData.label||''}'</b> com aparência <b class='text-${currentColorData.key||''}-500'>'${currentAppearance}'</b>`" 
       :subtitle="t('themeBuilder.componentExamples.subtitle')"
     />
 
@@ -33,7 +33,6 @@
       </CardColorNew>
     </div>
 
-
     <div v-if="1!==1" class="rounded-md border !mt-10" :style="{ backgroundColor: screenForm.activeColorData?.valor || '#ffffff' }">
       <div class="flex items-center justify-between">
         <div class="font-semibold">{{ currentColorData.label || '' }}</div>
@@ -48,7 +47,6 @@ import SessionHeader from '@components/layout/SessionHeader.vue'
 import GlobalButtonNew from '../NewComponents/GlobalButtonNew.vue'
 import CardColorNew from '../NewComponents/CardNew.vue'
 import ColorPalettePoints from '../ColorPalettePoints.vue'
-import Card from '@components/ui/Card.vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
