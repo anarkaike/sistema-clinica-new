@@ -1,10 +1,11 @@
 <template>
   <header class="h-14 min-h-14 md:h-14 md:min-h-14 bg-white border-b border-neutral-200 dark:bg-slate-900 dark:border-slate-800 flex items-center px-4 gap-3 sticky top-0 z-10">
-    <div class="text-sm text-neutral-600 dark:text-white">Demo Clinic</div>
+    <div class="text-sm text-neutral-600 dark:text-white">{{ t('app.title') }}</div>
     <div class="flex-1 flex justify-center">
       <SearchBar class="w-full max-w-xl" />
     </div>
     <NotificationBell class="mr-1" />
+    <LocaleSwitcher />
     <a-tooltip :title="tooltipTitle">
       <a-popover v-model:open="openTheme" placement="bottomRight" trigger="click" :get-popup-container="getContainer">
         <template #content>
@@ -38,6 +39,8 @@ import Icon from '../ui/Icon.vue'
 import { computed, ref, onMounted } from 'vue'
 import { useThemeStore } from '../../stores/theme'
 import { getActivePinia } from 'pinia'
+import LocaleSwitcher from '../ui/LocaleSwitcher.vue'
+import { useI18n } from 'vue-i18n'
 defineProps({ user: Object, collapsed: Boolean })
 let theme = null
 const localIsDark = ref(false)
@@ -65,3 +68,4 @@ function applyDomTheme(d){
 }
 function getContainer(node){ return node?.parentNode }
 </script>
+const { t } = useI18n()

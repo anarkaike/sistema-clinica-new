@@ -1,273 +1,139 @@
 export default {
-  app: {
-    title: 'ClinicaCare',
-    welcome: 'Welcome!'
-  },
+  app: { title: 'ClinicaCare', welcome: 'Welcome!' },
   auth: {
-    login: 'Login',
-    register: 'Register',
-    username: 'Username',
-    password: 'Password',
-    registerClinic: 'Register My Clinic',
-    backToLogin: 'Back to Login'
+    login: 'Login', register: 'Register', username: 'Username', password: 'Password',
+    registerClinic: 'Register My Clinic', backToLogin: 'Back to Login'
   },
   common: {
-    user: 'User',
-    cancel: 'Cancel',
-    save: 'Save',
-    sync: 'Sync',
-    update: 'Update',
-    generateReport: 'Generate Report',
-    lastSync: 'Last sync',
-    today: 'Today',
-    create: 'Create',
-    edit: 'Edit',
-    delete: 'Delete'
+    user: 'User', cancel: 'Cancel', save: 'Save', sync: 'Sync', update: 'Update',
+    generateReport: 'Generate Report', lastSync: 'Last sync', today: 'Today',
+    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All'
   },
   menu: {
-    dashboard: 'Dashboard',
-    general: 'General',
-    dashboardV2: 'Dashboard V2',
-    metrics: 'Operational Metrics',
-    finance: 'Finance',
-    reports: 'Reports',
-    patientExperience: 'Patient Experience',
-    agenda: 'Schedule',
-    orders: 'Orders',
-    patients: 'Patients',
-    settings: 'Settings',
-    settingsGeneral: 'General',
-    settingsPackages: 'Packages',
-    settingsProcedures: 'Procedures',
-    settingsServices: 'Services',
-    settingsUsers: 'Users',
-    settingsApi: 'API Reference',
-    components: 'Components',
-    apiDocs: 'API Docs',
-    themeBuilder: 'Theme Builder'
+    dashboard: 'Dashboard', general: 'General', dashboardV2: 'Dashboard V2', metrics: 'Operational Metrics',
+    finance: 'Finance', reports: 'Reports', patientExperience: 'Patient Experience', agenda: 'Schedule',
+    orders: 'Orders', patients: 'Patients', settings: 'Settings', settingsGeneral: 'General',
+    settingsPackages: 'Packages', settingsProcedures: 'Procedures', settingsServices: 'Services',
+    settingsUsers: 'Users', settingsApi: 'API Reference', components: 'Components', apiDocs: 'API Docs', themeBuilder: 'Theme Builder'
   },
-  avatar: {
-    profile: 'Profile',
-    settings: 'Settings',
-    logout: 'Logout'
-  },
+  avatar: { profile: 'Profile', settings: 'Settings', logout: 'Logout' },
   users: {
-    title: 'Users',
-    subtitle: 'Manage registry and history of your users',
-    newUser: 'New User',
+    title: 'Users', subtitle: 'Manage registry and history of your users', newUser: 'New User',
     searchPlaceholder: 'Search users by name, email or phone...'
   },
   dashboard: {
-    title: 'Dashboard',
-    subtitle: 'Overview of your aesthetic clinic',
+    title: 'Dashboard', subtitle: 'Overview of your aesthetic clinic',
     cards: {
-      monthlyRevenue: 'Monthly Revenue',
-      appointments: 'Appointments',
-      averageTicket: 'Average Ticket',
-      nps: 'NPS Score',
-      confirmed: 'Confirmed',
-      noShow: 'No-Show',
-      conversionRate: 'Conversion Rate',
-      newPatients: 'New Patients'
+      monthlyRevenue: 'Monthly Revenue', appointments: 'Appointments', averageTicket: 'Average Ticket',
+      nps: 'NPS Score', confirmed: 'Confirmed', noShow: 'No-Show', conversionRate: 'Conversion Rate', newPatients: 'New Patients'
     },
-    lineTitle: 'Revenue vs Appointments',
-    lineSubtitle: 'Monthly evolution of revenue and number of procedures',
-    donutTitle: 'Most Performed Procedures (count)',
-    donutSubtitle: 'Distribution by procedure type',
-    barTitle: 'Appointments of the Week',
-    barSubtitle: 'Confirmed vs No-Show per day'
-  }
-  ,
-  dashboardV2: {
-    viewType: 'View Type',
-    perPatient: 'per patient',
-    lineTitle: 'Revenue and Appointments Evolution',
-    lineSubtitle: 'Detailed analysis of the last 6 months',
-    nextBirthdays: 'Upcoming birthdays',
-    nextBirthdaysSubtitle: 'List of upcoming birthdays',
-    emptyTitle: 'Nothing here!',
-    emptyDesc: 'No birthdays in this period',
-    financeBalance: 'Financial Balance',
-    financeBalanceSubtitle: 'Annual financial balance summary',
-    currentBalance: 'Current Balance',
-    income: 'Income',
-    expenses: 'Expenses',
-    cashflowTitle: 'Cash flow',
-    cashflowSubtitle: 'Annual cash flow summary',
-    donutTitle: 'Most Performed Procedures',
-    donutSubtitle: 'Detailed analysis by procedure type',
-    lastAppointments: 'Last appointments',
-    lastAppointmentsSubtitle: 'Track status and values of each appointment',
-    viewFull: 'Full View',
-    viewCompact: 'Compact View'
-  }
-  ,
-  agenda: {
-    title: 'Schedule',
-    subtitle: 'Manage appointments and available times',
-    newAppointment: '+ New Appointment',
-    calendar: 'Calendar',
-    dayOccupancy: 'Day occupancy',
-    status: 'Status',
-    viewDay: 'Day View',
-    viewWeek: 'Week View',
-    viewList: 'Appointments List',
-    summary: 'Summary',
-    professional: 'Professional',
-    searchProfessionals: 'Search professionals...',
-    category: 'Category',
-    procedure: 'Procedure',
-    searchProcedures: 'Search procedures...',
-    period: 'Period',
-    thisWeek: 'This Week',
-    thisMonth: 'This Month',
-    todayPill: 'today',
-    statusPending: 'Pending',
-    statusConfirmed: 'Confirmed',
-    statusRescheduled: 'Rescheduled',
-    statusDone: 'Done',
-    statusCanceled: 'Canceled',
-    statusNoShow: 'No-Show'
+    lineTitle: 'Revenue vs Appointments', lineSubtitle: 'Monthly evolution of revenue and number of procedures',
+    donutTitle: 'Most Performed Procedures (count)', donutSubtitle: 'Distribution by procedure type',
+    barTitle: 'Appointments of the Week', barSubtitle: 'Confirmed vs No-Show per day'
   },
+  dashboardV2: {
+    viewType: 'View Type', perPatient: 'per patient',
+    lineTitle: 'Revenue and Appointments Evolution', lineSubtitle: 'Detailed analysis of the last 6 months',
+    nextBirthdays: 'Upcoming birthdays', nextBirthdaysSubtitle: 'List of upcoming birthdays',
+    emptyTitle: 'Nothing here!', emptyDesc: 'No birthdays in this period',
+    financeBalance: 'Financial Balance', financeBalanceSubtitle: 'Annual financial balance summary',
+    currentBalance: 'Current Balance', income: 'Income', expenses: 'Expenses',
+    cashflowTitle: 'Cash flow', cashflowSubtitle: 'Annual cash flow summary',
+    donutTitle: 'Most Performed Procedures', donutSubtitle: 'Detailed analysis by procedure type',
+    lastAppointments: 'Last appointments', lastAppointmentsSubtitle: 'Track status and values of each appointment',
+    viewFull: 'Full View', viewCompact: 'Compact View'
+  },
+  agenda: {
+    title: 'Schedule', subtitle: 'Manage appointments and available times', newAppointment: '+ New Appointment',
+    calendar: 'Calendar', dayOccupancy: 'Day occupancy', status: 'Status', viewDay: 'Day View', viewWeek: 'Week View', viewList: 'Appointments List',
+    summary: 'Summary', professional: 'Professional', searchProfessionals: 'Search professionals...', category: 'Category', procedure: 'Procedure',
+    searchProcedures: 'Search procedures...', period: 'Period', thisWeek: 'This Week', thisMonth: 'This Month', todayPill: 'today',
+    statusPending: 'Pending', statusConfirmed: 'Confirmed', statusRescheduled: 'Rescheduled', statusDone: 'Done', statusCanceled: 'Canceled', statusNoShow: 'No-Show'
+  },
+  recentAppointmentsCount: '{count} appointments',
   finance: {
-    title: 'Financial Metrics',
-    subtitle: 'Track your clinic financial performance',
+    title: 'Financial Metrics', subtitle: 'Track your clinic financial performance',
     cards: {
-      totalRevenue: 'Total Revenue',
-      recurringRevenue: 'Recurring Revenue',
-      averageTicket: 'Average Ticket',
-      growth: 'Growth',
-      newRevenue: 'New Revenue',
-      conversion: 'Conversion',
-      pendingValue: 'Pending Value',
-      profitMargin: 'Profit Margin'
+      totalRevenue: 'Total Revenue', recurringRevenue: 'Recurring Revenue', averageTicket: 'Average Ticket',
+      growth: 'Growth', newRevenue: 'New Revenue', conversion: 'Conversion', pendingValue: 'Pending Value', profitMargin: 'Profit Margin'
     },
-    areaTitle: 'Recurring vs New Revenue',
-    areaSubtitle: 'Monthly evolution by type',
-    donutTitle: 'Payment Methods',
-    donutSubtitle: 'Distribution by payment method',
-    barTitle: 'Revenue by Procedure',
-    barSubtitle: 'Revenue and sessions by type',
-    recentTransactions: 'Recent Transactions',
-    recentSubtitle: 'Latest movements',
-    seeAll: 'See All',
-    patient: 'Patient'
+    areaTitle: 'Recurring vs New Revenue', areaSubtitle: 'Monthly evolution by type',
+    donutTitle: 'Payment Methods', donutSubtitle: 'Distribution by payment method',
+    barTitle: 'Revenue by Procedure', barSubtitle: 'Revenue and sessions by type',
+    recentTransactions: 'Recent Transactions', recentSubtitle: 'Latest movements', seeAll: 'See All', patient: 'Patient'
   },
   reports: {
-    title: 'Reports',
-    subtitle: 'Detailed analysis and insights of your business',
+    title: 'Reports', subtitle: 'Detailed analysis and insights of your business',
     cards: {
-      totalRevenue: 'Total Revenue',
-      appointments: 'Appointments',
-      newPatients: 'New Patients',
-      averageTicket: 'Average Ticket'
+      totalRevenue: 'Total Revenue', appointments: 'Appointments', newPatients: 'New Patients', averageTicket: 'Average Ticket'
     },
-    areaTitle: 'Revenue Evolution',
-    areaSubtitle: 'Monthly revenue',
-    donutTitle: 'Procedures Distribution (Quantity)',
-    donutSubtitle: 'Participation by type',
-    topProcedures: 'Top Procedures',
-    topProceduresSubtitle: 'Most performed procedures',
-    barTitle: 'Monthly Performance',
-    barSubtitle: 'Quantity per month',
-    exportPdf: 'Export PDF'
-  }
-  ,
+    areaTitle: 'Revenue Evolution', areaSubtitle: 'Monthly revenue',
+    donutTitle: 'Procedures Distribution (Quantity)', donutSubtitle: 'Participation by type',
+    topProcedures: 'Top Procedures', topProceduresSubtitle: 'Most performed procedures',
+    barTitle: 'Monthly Performance', barSubtitle: 'Quantity per month', exportPdf: 'Export PDF'
+  },
+  procedures: {
+    modeladora360: 'Modeladora 360', limpezaPele: 'Skin Cleaning', massagemRelaxante: 'Relaxing Massage',
+    drenagemLinfatica: 'Lymphatic Drainage', consultaPreventiva: 'Preventive Consultation', consultaPreventivaPele: 'Preventive Skin Consultation'
+  },
   services: {
-    title: 'Services',
-    subtitle: 'Manage available services',
-    newService: 'New Service',
-    status: 'Status',
+    title: 'Services', subtitle: 'Manage available services', newService: 'New Service', status: 'Status',
     searchPlaceholder: 'Search services by name, code or description...'
-  }
-  ,
+  },
   settings: {
-    title: 'Settings',
-    subtitle: 'Manage your clinic settings',
-    saveChanges: 'Save Changes',
-    tabs: {
-      general: 'General',
-      company: 'Company',
-      notifications: 'Notifications',
-      proceduresCategory: 'Procedure Category',
-      apiKeys: 'API Keys',
-      anamnesis: 'Anamnesis'
-    },
-    brandIdentity: 'Clinic Identity',
-    corporateName: 'Corporate Name',
-    brandColors: 'Brand Colors',
-    brandImages: 'Brand Images',
+    title: 'Settings', subtitle: 'Manage your clinic settings', saveChanges: 'Save Changes',
+    tabs: { general: 'General', company: 'Company', notifications: 'Notifications', proceduresCategory: 'Procedure Category', apiKeys: 'API Keys', anamnesis: 'Anamnesis' },
+    brandIdentity: 'Clinic Identity', corporateName: 'Corporate Name', brandColors: 'Brand Colors', brandImages: 'Brand Images',
     image: { logo: 'Logo', loginBackground: 'Login Screen Background' },
-    color: {
-      brand: 'Brand Color', primary: 'Primary Color', secondary: 'Secondary Color', highlight: 'Highlight Color', textGeneral: 'General Text Color', textSoft: 'Soft Text Color'
-    },
-    clinicInfo: 'Clinic Information',
-    unitName: 'Unit Name',
-    contactEmail: 'Contact Email',
-    phone: 'Phone',
-    timezone: 'Timezone',
-    address: 'Full Address',
-    openingHours: 'Opening Hours',
-    repeatHours: 'Repeat hours',
+    color: { brand: 'Brand Color', primary: 'Primary Color', secondary: 'Secondary Color', highlight: 'Highlight Color', textGeneral: 'General Text Color', textSoft: 'Soft Text Color' },
+    clinicInfo: 'Clinic Information', unitName: 'Unit Name', contactEmail: 'Contact Email', phone: 'Phone', timezone: 'Timezone', address: 'Full Address',
+    openingHours: 'Opening Hours', repeatHours: 'Repeat hours',
     days: { segunda: 'monday', terça: 'tuesday', quarta: 'wednesday', quinta: 'thursday', sexta: 'friday', sabado: 'saturday', domingo: 'sunday' },
-    open: 'Open',
-    close: 'Close',
-    closed: 'Closed',
+    open: 'Open', close: 'Close', closed: 'Closed',
     notificationPrefs: 'Notification Preferences',
     alertEmail: 'Email Alerts', alertEmailDesc: 'Receive important notifications by email',
     alertMessage: 'Message Alerts', alertMessageDesc: 'Receive urgent notifications by WhatsApp',
     alertReminders: 'Appointment Reminders', alertRemindersDesc: 'Send automatic reminders to patients',
     alertMarketing: 'Marketing Emails', alertMarketingDesc: 'Receive tips and news about aesthetics'
-  }
-  ,
+  },
   theme: {
     buttons: {
-      standardAppearance: 'Standard button appearance by function',
-      standardSubtitle: 'Default styles for buttons with specific functions',
-      primary: 'Primary',
-      secondary: 'Secondary',
-      confirm: 'Confirm',
-      info: 'Info',
-      warning: 'Warning',
-      specialTitle: 'Buttons with special functionalities',
-      specialSubtitle: 'Buttons that allow selections and various options',
-      singleSelect: 'Single Select',
-      multiSelect: 'Multi Select'
+      standardAppearance: 'Standard button appearance by function', standardSubtitle: 'Default styles for buttons with specific functions',
+      primary: 'Primary', secondary: 'Secondary', confirm: 'Confirm', info: 'Info', warning: 'Warning',
+      specialTitle: 'Buttons with special functionalities', specialSubtitle: 'Buttons that allow selections and various options',
+      singleSelect: 'Single Select', multiSelect: 'Multi Select'
     },
     types: { consultation: 'Consultation', procedure: 'Procedure' },
     categories: { promotions: 'Promotions', news: 'News', aesthetic: 'Aesthetic', surgery: 'Surgery', derm: 'Dermatological' },
     gradient: {
-      background: 'Gradient Background:',
-      addPointTitle: 'Add new point?',
-      addPointContent: 'Do you want to add a point at {percent}%?',
-      add: 'Add',
-      deletePointTitle: 'Delete point?',
-      deletePointContent: 'Do you want to delete the point at {percent}%?'
-    }
+      background: 'Gradient Background:', addPointTitle: 'Add new point?', addPointContent: 'Do you want to add a point at {percent}%?',
+      add: 'Add', deletePointTitle: 'Delete point?', deletePointContent: 'Do you want to delete the point at {percent}%?'
+    },
+    appearance: { light: 'Light', dark: 'Dark', highContrast: 'High Contrast', christmas: 'Christmas', newYear: 'New Year' }
+  },
+  themeBuilder: {
+    tabs: { full: 'Full theme', filtered: 'By palette and appearance' }, title: 'Theme Builder', themeLabel: 'Theme',
+    paletteLabel: 'Color Palette:', appearanceLabel: 'Appearance', bg1: 'Background 1', bg2: 'Background 2', bg3: 'Background 3',
+    copyJson: 'Copy JSON', copied: 'Copied!', globalAppearance: 'Global Appearance'
   },
   metrics: {
-    title: 'Operational Metrics',
-    subtitle: 'Track operational performance of your clinic',
+    title: 'Operational Metrics', subtitle: 'Track operational performance of your clinic',
     cards: {
-      totalAppointments: 'Total Appointments',
-      confirmationRate: 'Confirmation Rate',
-      noShowRate: 'No-Show Rate',
-      reschedules: 'Reschedules',
-      cancellations: 'Cancellations',
-      newPatients: 'New Patients',
-      occupancyRate: 'Occupancy Rate',
-      avgTimePerConsult: 'Average Time/Consult'
+      totalAppointments: 'Total Appointments', confirmationRate: 'Confirmation Rate', noShowRate: 'No-Show Rate',
+      reschedules: 'Reschedules', cancellations: 'Cancellations', newPatients: 'New Patients', occupancyRate: 'Occupancy Rate', avgTimePerConsult: 'Average Time/Consult'
     },
-    deltaSuffix: 'p.p. vs previous week',
-    areaTitle: 'Weekly Evolution',
-    areaSubtitle: 'Weekly appointments tracking',
-    barTitle: 'Distribution by Time',
-    barSubtitle: 'Appointments by time of day',
-    recentAppointments: 'Recent Appointments'
+    deltaSuffix: 'p.p. vs previous week', areaTitle: 'Weekly Evolution', areaSubtitle: 'Weekly appointments tracking',
+    barTitle: 'Distribution by Time', barSubtitle: 'Appointments by time of day', recentAppointments: 'Recent Appointments'
   },
-  pagination: {
-    page: 'Page',
-    of: 'of',
-    itemsPerPage: 'Items per page:'
+  pagination: { page: 'Page', of: 'of', itemsPerPage: 'Items per page:' },
+  components: {
+    form: {
+      validation: 'Validation', validationSubtitle: 'Form, rules and states', name: 'Name', yourName: 'Your name',
+      email: 'Email', emailPlaceholder: 'email@example.com', age: 'Age', errorName: 'Enter the name', errorEmail: 'Invalid email', errorAge: 'Invalid age'
+    },
+    collapse: {
+      title: 'Collapse Playground', subtitle: 'Configure and preview', accordion: 'accordion', bordered: 'bordered',
+      panelsPlaceholder: 'panels', expandIcon: 'expandIcon custom', active: 'Active', openAll: 'Open all', closeAll: 'Close all', open23: 'Open 2 and 3', panel: 'Panel', content: 'Content'
+    }
   }
 }
