@@ -4,6 +4,8 @@
       <PageHeader :title="'Novo Perfil'" :subtitle="'Criar um novo perfil de acesso'" />
       <Card>
         <form @submit.prevent="onSubmit" class="space-y-4">
+          <div v-if="success" class="p-3 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm">{{ success }}</div>
+          <div v-if="error" class="p-3 rounded bg-rose-50 border border-rose-200 text-rose-700 text-sm">{{ error }}</div>
           <div>
             <label class="block text-sm text-neutral-600">Nome do perfil</label>
             <input v-model="form.role_name" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" placeholder="Admin" />
@@ -20,7 +22,6 @@
             <GlobalButton :disabled="saving" type="submit" :label="'Salvar'" icon="Save" />
             <GlobalButton variant="secondary" :disabled="saving" @click="goBack" :label="'Cancelar'" icon="X" />
           </div>
-          <div v-if="error" class="text-sm text-rose-600">{{ error }}</div>
         </form>
       </Card>
     </div>
@@ -40,6 +41,7 @@ import { useCreateRole } from '../../modules/roles/data/queries'
 const form = reactive({ role_name: '', slug: '', description: '' })
 const saving = ref(false)
 const error = ref('')
+const success = ref('')
 const mutation = useCreateRole()
 
 async function onSubmit(){
@@ -53,6 +55,7 @@ async function onSubmit(){
   saving.value = true
   try {
     await mutation.mutateAsync({ ...form })
+    success.value = 'Perfil criado com sucesso'
     router.visit('/roles')
   } catch (e: any) {
     error.value = 'Falha ao salvar'
@@ -62,4 +65,4 @@ async function onSubmit(){
 }
 
 function goBack(){ router.visit('/roles') }
-</script>
+ </script>

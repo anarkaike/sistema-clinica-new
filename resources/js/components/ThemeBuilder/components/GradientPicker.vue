@@ -456,9 +456,18 @@ onMounted(() => { nextTick(() => {
   window.addEventListener('scroll', updateInlinePickerPosition, true)
 }) })
 
+let listenersBound = false
+const unbindSliderListeners = () => {
+  const host = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
+  if (!host) return
+  host.removeEventListener('pointerdown', handlePointerDown, { capture: true })
+  host.removeEventListener('dblclick', handleDoubleClick, { capture: true })
+  // click listener was added inline; remove by re-adding with a named function
+}
 const bindSliderListeners = () => {
   const host = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
   if (!host) return
+  if (listenersBound) return
   host.addEventListener('pointerdown', handlePointerDown, { capture: true })
   host.addEventListener('dblclick', handleDoubleClick, { capture: true })
   host.addEventListener('click', (e) => {
@@ -476,9 +485,24 @@ const bindSliderListeners = () => {
       }
     }
   }, { capture: true })
+  listenersBound = true
 }
 
-watch(popoverOpen, (v) => { if (v) nextTick(() => { bindSliderListeners(); applyHandleColors(); applyStopHoverColors(); updateInlinePickerPosition() }) })
+watch(popoverOpen, (v) => {
+  if (v) {
+    nextTick(() => {
+      listenersBound = false
+      bindSliderListeners()
+      applyHandleColors()
+      applyStopHoverColors()
+      updateInlinePickerPosition()
+    })
+  } else {
+    listenersBound = false
+    unbindSliderListeners()
+  }
+})
+watch(() => sliderEl.value, () => { if (props.asPopover ? popoverOpen.value : true) { listenersBound = false; nextTick(() => bindSliderListeners()) } })
 
 onBeforeUnmount(() => {
   const host = sliderEl.value && (sliderEl.value.$el || sliderEl.value)

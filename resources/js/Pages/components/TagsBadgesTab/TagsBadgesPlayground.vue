@@ -1,31 +1,31 @@
 <template>
-  <Card title="Playground Tags & Badges" subtitle="Customizar" headerIcon="Wrench">
+  <Card :title="t('components.tags.title')" :subtitle="t('components.tags.subtitle')" headerIcon="Wrench">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="space-y-3">
-        <a-input v-model:value="tagText" placeholder="Texto da tag" />
+        <a-input v-model:value="tagText" :placeholder="t('components.tags.tagText')" />
         <a-select v-model:value="tagColor" :options="tagColors" style="width: 200px" />
-        <a-switch v-model:checked="tagClosable" /><span class="ml-2 text-sm">closable</span>
+        <a-switch v-model:checked="tagClosable" /><span class="ml-2 text-sm">{{ t('components.tags.closable') }}</span>
         <div class="mt-2">
-          <a-switch v-model:checked="badgeDot" /><span class="ml-2 text-sm">dot</span>
+          <a-switch v-model:checked="badgeDot" /><span class="ml-2 text-sm">{{ t('components.tags.dot') }}</span>
         </div>
-        <a-input-number v-model:value="badgeCount" :min="0" :max="500" placeholder="count" />
-        <a-input-number v-model:value="overflowCount" :min="0" :max="999" placeholder="overflowCount" />
+        <a-input-number v-model:value="badgeCount" :min="0" :max="500" :placeholder="t('components.tags.count')" />
+        <a-input-number v-model:value="overflowCount" :min="0" :max="999" :placeholder="t('components.tags.overflowCount')" />
         <a-select v-model:value="badgeStatus" :options="badgeStatuses" style="width: 200px" />
       </div>
       <div class="space-y-4">
-        <div class="text-sm">Preview Tag</div>
+        <div class="text-sm">{{ t('components.tags.previewTag') }}</div>
         <a-tag :color="tagColor" :closable="tagClosable">{{ tagText || 'Tag' }}</a-tag>
-        <div class="text-sm">Preview Badge</div>
+        <div class="text-sm">{{ t('components.tags.previewBadge') }}</div>
         <a-badge v-if="!badgeStatus" :count="badgeDot ? undefined : badgeCount" :dot="badgeDot" :overflow-count="overflowCount">
-          <a-button>Badge alvo</a-button>
+          <a-button>{{ t('components.tags.badgeTarget') }}</a-button>
         </a-badge>
-        <a-badge v-else :status="badgeStatus" text="Status" />
+        <a-badge v-else :status="badgeStatus" :text="t('components.tags.status')" />
       </div>
     </div>
     <div class="mt-4 flex flex-wrap gap-2">
-      <a-button @click="presetSuccess">Success</a-button>
-      <a-button @click="presetWarning">Warning dot</a-button>
-      <a-button @click="presetCounter">Counter 120/99</a-button>
+      <a-button @click="presetSuccess">{{ t('components.tags.presetSuccess') }}</a-button>
+      <a-button @click="presetWarning">{{ t('components.tags.presetWarningDot') }}</a-button>
+      <a-button @click="presetCounter">{{ t('components.tags.presetCounter') }}</a-button>
     </div>
   </Card>
 </template>
@@ -57,3 +57,5 @@ function presetSuccess(){ tagText.value = 'Sucesso'; tagColor.value = 'green'; t
 function presetWarning(){ tagText.value = 'Aviso'; tagColor.value = 'orange'; tagClosable.value = true; badgeStatus.value = ''; badgeDot.value = true }
 function presetCounter(){ tagText.value = 'Notificações'; tagColor.value = 'blue'; tagClosable.value = false; badgeStatus.value = ''; badgeDot.value = false; badgeCount.value = 120; overflowCount.value = 99 }
 </script>
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
