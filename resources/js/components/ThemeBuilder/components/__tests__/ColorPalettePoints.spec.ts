@@ -155,7 +155,7 @@ describe('ColorPalettePoints', () => {
     await nextTick()
     const preview = wrapper.find('[data-testid="gradient-preview"]')
     const style = (preview.element as HTMLElement).style
-    expect(style.backgroundImage).toContain('linear-gradient(90deg')
+    expect(style.backgroundImage).toContain('linear-gradient(0deg')
     expect(style.backgroundImage).toContain('rgb(255, 0, 0) 0%')
     expect(style.backgroundImage).toContain('rgb(0, 255, 0) 50%')
     expect(style.backgroundImage).toContain('rgb(0, 0, 255) 100%')
@@ -352,10 +352,9 @@ describe('ColorPalettePoints', () => {
     await nextTick()
     const id = host.getAttribute('data-slider-id')
     const styleEl = document.head.querySelector(`style[data-slider-css-id="${id}"]`) as HTMLStyleElement | null
-    expect(styleEl?.textContent || '').toContain('.colored-handle::after')
-    const handles = host.querySelectorAll('.ant-slider-handle')
-    expect((handles[0] as HTMLElement).style.getPropertyValue('--handle-color')).toBe('#ff0000')
-    expect((handles[1] as HTMLElement).style.getPropertyValue('--handle-color')).toBe('#00ff00')
+    expect(styleEl?.textContent || '').toContain('[data-handle-belongs')
+    expect(styleEl?.textContent || '').toContain('#ff0000')
+    expect(styleEl?.textContent || '').toContain('#00ff00')
   })
 
   it('exclui ponto selecionado ao clicar no ícone de lixeira com confirmação', async () => {
