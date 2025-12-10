@@ -1,63 +1,63 @@
 <template>
-  <Card 
+  <Card
     :title="`Botões com paleta de cores de aparencia do tipo '${appearance}'`"
     :subtitle="`Estilos do tipo '${appearance}' para botões com funcionalidades específicas`"
     collapsible
   >
     <div class="flex flex-wrap items-center gap-3">
-      <GlobalButton :appearance="appearance" label="green" icon="Bolt" color="green" />
-      <GlobalButton :appearance="appearance" label="amber" icon="Bolt" color="amber" />
-      <GlobalButton :appearance="appearance" label="orange" icon="Bolt" color="orange" />
-      <GlobalButton :appearance="appearance" label="red" icon="Bolt" color="red" />
-      <GlobalButton :appearance="appearance" label="black" icon="Bolt" color="black" />
-      <GlobalButton :appearance="appearance" label="gray" icon="Bolt" color="gray" />
-      <GlobalButton :appearance="appearance" label="violet" icon="Bolt" color="violet" />
-      <GlobalButton :appearance="appearance" label="pink" icon="Bolt" color="pink" />
-      <GlobalButton :appearance="appearance" label="neutral" icon="Bolt" color="neutral" />
-      <GlobalButton :appearance="appearance" label="yellow" icon="Bolt" color="yellow" />
-      <GlobalButton :appearance="appearance" label="lime" icon="Bolt" color="lime" />
-      <GlobalButton :appearance="appearance" label="emerald" icon="Bolt" color="emerald" />
-      <GlobalButton :appearance="appearance" label="teal" icon="Bolt" color="teal" />
-      <GlobalButton :appearance="appearance" label="cyan" icon="Bolt" color="cyan" />
-      <GlobalButton :appearance="appearance" label="sky" icon="Bolt" color="sky" />
-      <GlobalButton :appearance="appearance" label="indigo" icon="Bolt" color="indigo" />
-      <GlobalButton :appearance="appearance" label="blue" icon="Bolt" color="blue" />
-      <GlobalButton :appearance="appearance" label="fuchsia" icon="Bolt" color="fuchsia" />
-      <GlobalButton :appearance="appearance" label="rose" icon="Bolt" color="rose" />
-      <GlobalButton :appearance="appearance" label="slate" icon="Bolt" color="slate" />
-      <GlobalButton :appearance="appearance" label="zinc" icon="Bolt" color="zinc" />
-      <GlobalButton :appearance="appearance" label="stone" icon="Bolt" color="stone" />
+      <GlobalButtonNew :appearance="appearance" label="green" icon="Bolt" color="green" />
+      <GlobalButtonNew :appearance="appearance" label="amber" icon="Bolt" color="amber" />
+      <GlobalButtonNew :appearance="appearance" label="orange" icon="Bolt" color="orange" />
+      <GlobalButtonNew :appearance="appearance" label="red" icon="Bolt" color="red" />
+      <GlobalButtonNew :appearance="appearance" label="black" icon="Bolt" color="black" />
+      <GlobalButtonNew :appearance="appearance" label="gray" icon="Bolt" color="gray" />
+      <GlobalButtonNew :appearance="appearance" label="violet" icon="Bolt" color="violet" />
+      <GlobalButtonNew :appearance="appearance" label="pink" icon="Bolt" color="pink" />
+      <GlobalButtonNew :appearance="appearance" label="neutral" icon="Bolt" color="neutral" />
+      <GlobalButtonNew :appearance="appearance" label="yellow" icon="Bolt" color="yellow" />
+      <GlobalButtonNew :appearance="appearance" label="lime" icon="Bolt" color="lime" />
+      <GlobalButtonNew :appearance="appearance" label="emerald" icon="Bolt" color="emerald" />
+      <GlobalButtonNew :appearance="appearance" label="teal" icon="Bolt" color="teal" />
+      <GlobalButtonNew :appearance="appearance" label="cyan" icon="Bolt" color="cyan" />
+      <GlobalButtonNew :appearance="appearance" label="sky" icon="Bolt" color="sky" />
+      <GlobalButtonNew :appearance="appearance" label="indigo" icon="Bolt" color="indigo" />
+      <GlobalButtonNew :appearance="appearance" label="blue" icon="Bolt" color="blue" />
+      <GlobalButtonNew :appearance="appearance" label="fuchsia" icon="Bolt" color="fuchsia" />
+      <GlobalButtonNew :appearance="appearance" label="rose" icon="Bolt" color="rose" />
+      <GlobalButtonNew :appearance="appearance" label="slate" icon="Bolt" color="slate" />
+      <GlobalButtonNew :appearance="appearance" label="zinc" icon="Bolt" color="zinc" />
+      <GlobalButtonNew :appearance="appearance" label="stone" icon="Bolt" color="stone" />
     </div>
 
     <div class="flex flex-wrap items-center gap-3 mt-3">
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="green" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="amber" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="orange" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="red" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="black" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="gray" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="violet" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="pink" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="neutral" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="yellow" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="lime" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="emerald" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="teal" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="cyan" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="sky" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="indigo" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="blue" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="fuchsia" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="rose" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="slate" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="zinc" />
-      <GlobalButton onlyicon :appearance="appearance" icon="Bolt" color="stone" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="green" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="amber" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="orange" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="red" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="black" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="gray" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="violet" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="pink" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="neutral" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="yellow" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="lime" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="emerald" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="teal" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="cyan" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="sky" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="indigo" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="blue" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="fuchsia" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="rose" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="slate" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="zinc" />
+      <GlobalButtonNew onlyicon :appearance="appearance" icon="Bolt" color="stone" />
     </div>
   </Card>
 </template>
 
 <script setup>
 import Card from '@components/ui/Card.vue'
-import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import GlobalButtonNew from '../NewComponents/GlobalButtonNew.vue'
 const props = defineProps({ appearance: { type: String, required: true } })
 </script>

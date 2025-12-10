@@ -16,16 +16,33 @@
             <a-select-option :value="0">Inativo</a-select-option>
           </a-select>
         </div>
+        <div class="flex-1">
+          Cor Principal:
+          <input type="color" v-model="configs[activeTheme].theme.color.primary" class="mt-1 w-[calc(100%-15px)] border rounded h-9 px-1 py-1 bg-white"/>
+        </div>
+        <div class="flex-1">
+          Cor Secundária:
+          <input type="color" v-model="configs[activeTheme].theme.color.secondary" class="mt-1 w-[calc(100%-15px)] border rounded h-9 px-1 py-1 bg-white"/>
+        </div>
+        <div class="flex-1">
+          Cor Brilhante:
+          <input type="color" v-model="configs[activeTheme].theme.color.bright" class="mt-1 w-[calc(100%-15px)] border rounded h-9 px-1 py-1 bg-white"/>
+        </div>
+        <div class="flex-1">
+          Cor Brilhante:
+          <input type="color" v-model="configs[activeTheme].theme.color.background" class="mt-1 w-[calc(100%-15px)] border rounded h-9 px-1 py-1 bg-white"/>
+        </div>
       </div>
     </Card>
 </template>
 <script setup lang="ts">
+import Card from '@components/ui/Card.vue'
 const activeTheme = defineModel('activeTheme', {
   type: String,
   required: true,
 });
 const configs = defineModel('configs', {
-  type: Object,
+  type: [String, Object],
   required: true,
 });
 </script>
