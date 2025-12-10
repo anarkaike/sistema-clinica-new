@@ -1,7 +1,7 @@
 <template>
-  <div class="gap-2 w-full mt-2">
+  <div class="gap-2 w-full">
     <div class="pr-[24px] pl-[10px]">
-      <div class="flex items-center justify-between w-[calc(100%-10px)] relative ml-[10px] mr-[10px] mt-[2px]">
+      <div class="flex items-center justify-between w-[calc(100%-10px)] relative ml-[10px] mr-[10px]">
         <div
           v-for="(pos, index) in gradientPositions"
           :key="index"
@@ -48,7 +48,7 @@
         </div>
       </div>
     </div>
-    <div class="flex justify-between h-[41px] rounded border border-neutral-200 p-1 w-[calc(100%-15px)] -mt-1">
+    <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 w-[calc(100%-15px)]">
       <div :style="gradientStyle" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" :data-testid="'gp-preview'">
         <div ref="angleSliderEl" class="w-[calc(100%-9px)]" :style="{ opacity: angleSliderFocused ? 1 : 0.3 }" :data-testid="'gp-angle-slider-wrapper'">
           <a-slider class="w-full" :min="0" :max="360" v-model:value="gradientRef.gradientAngle" :tooltipOpen="false" :tooltip="{ open: false }" />

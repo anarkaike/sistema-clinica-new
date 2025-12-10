@@ -78,6 +78,7 @@
       </div>
     </div>
 
+
     <div class="col-span-1">
       Título:
       <input type="color" v-model="colorPoints.text" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
@@ -91,8 +92,35 @@
       <input type="color" v-model="colorPoints.border" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
     </div>
   </div>
-  <div class="mt-3">
-    <GradientPicker v-model:gradient="colorPoints" />
+
+  <div class="grid grid-cols-6 mt-5">
+    <div class="col-span-1">
+      Fundo:
+      <input type="color" v-model="colorPoints.bg" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
+    </div>
+    <div class="col-span-1">
+      Texto:
+      <input type="color" v-model="colorPoints.text" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
+    </div>
+    <div class="col-span-1">
+      Borda:
+      <input type="color" v-model="colorPoints.border" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
+    </div>
+    <div class="grid-cols-3 col-span-3 row-span-2">
+      <GradientPicker v-model:gradient="colorPoints" />
+    </div>
+    <div class="col-span-1 row-span-2">
+      Título:
+      <input type="color" v-model="colorPoints.text" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
+    </div>
+    <div class="col-span-1">
+      Sub Titulo:
+      <input type="color" v-model="colorPoints.bg" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
+    </div>
+    <div class="col-span-1">
+      Icone Principal:
+      <input type="color" v-model="colorPoints.border" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
+    </div>
   </div>
 </template>
 
