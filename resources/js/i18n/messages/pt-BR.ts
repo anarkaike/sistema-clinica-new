@@ -170,6 +170,53 @@ export default {
     exportPdf: 'Exportar PDF'
   }
   ,
+  services: {
+    title: 'Serviços',
+    subtitle: 'Gerencie os serviços disponíveis',
+    newService: 'Novo Serviço',
+    status: 'Status',
+    searchPlaceholder: 'Buscar serviços por nome, código ou descrição...'
+  }
+  ,
+  settings: {
+    title: 'Configurações',
+    subtitle: 'Gerencie as configurações da sua clínica',
+    saveChanges: 'Salvar Alterações',
+    tabs: {
+      general: 'Geral',
+      company: 'Empresa',
+      notifications: 'Notificações',
+      proceduresCategory: 'Categoria de Procedimentos',
+      apiKeys: 'API Keys',
+      anamnesis: 'Anamnesis'
+    },
+    brandIdentity: 'Identidade da Clínica',
+    corporateName: 'Razão Social',
+    brandColors: 'Cores da Marca',
+    brandImages: 'Imagens da Marca',
+    image: { logo: 'Logotipo', loginBackground: 'Fundo da Tela de Login' },
+    color: {
+      brand: 'Cor de Marca', primary: 'Cor Primária', secondary: 'Cor Secundária', highlight: 'Cor para Destaque', textGeneral: 'Cor Geral para Textos', textSoft: 'Cor Suave para Textos'
+    },
+    clinicInfo: 'Informações da Clínica',
+    unitName: 'Nome da Unidade',
+    contactEmail: 'E-mail de Contato',
+    phone: 'Telefone',
+    timezone: 'Fuso Horário',
+    address: 'Endereço Completo',
+    openingHours: 'Horário de Funcionamento',
+    repeatHours: 'Repetir horários',
+    days: { segunda: 'segunda', terça: 'terça', quarta: 'quarta', quinta: 'quinta', sexta: 'sexta', sabado: 'sábado', domingo: 'domingo' },
+    open: 'Abertura',
+    close: 'Fechamento',
+    closed: 'Fechado',
+    notificationPrefs: 'Preferências de Notificação',
+    alertEmail: 'Alertas por E-mail', alertEmailDesc: 'Receba notificações importantes por e-mail',
+    alertMessage: 'Alertas por Mensagem', alertMessageDesc: 'Receba notificações urgentes pelo WhatsApp',
+    alertReminders: 'Lembretes de Agendamento', alertRemindersDesc: 'Envie lembretes automáticos para pacientes',
+    alertMarketing: 'E-mails de Marketing', alertMarketingDesc: 'Receba dicas e novidades sobre estética'
+  }
+  ,
   metrics: {
     title: 'Métricas Operacionais',
     subtitle: 'Acompanhe o desempenho operacional da sua clínica',

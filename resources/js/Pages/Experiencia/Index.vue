@@ -68,7 +68,7 @@
   </AppShell>
   </template>
 
-<script setup>
+<script setup lang="ts">
 import AppShell from '@components/layout/AppShell.vue'
 import PageHeader from '@components/layout/PageHeader.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
@@ -80,12 +80,32 @@ import Pagination from '@components/ui/Pagination.vue'
 import Badge from '@components/ui/Badge.vue'
 import Icon from '@components/ui/Icon.vue'
 import { ref, computed } from 'vue'
+import { useLookupsByType } from '../../modules/lookups/data/queries'
 
 const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: ['jul','ago','set','out','nov','dez'] }, colors: ['#22c55e'] }
 const lineSeries = [ { name: 'NPS', data: [0,0,0,0,1,7] } ]
 
-const donutOptions = { chart: { toolbar: { show: false } }, labels: ['Instagram','Eventos','WhatsApp','Facebook','Google Ads','Indicações','Parcerias'], legend: { position: 'right' } }
-const donutSeries = [17,12,12,8,9,17,25]
+const patientOrigin = useLookupsByType('patient_origin', { idMode: 'value' })
+const defaultLabels = ['Instagram','Eventos','WhatsApp','Facebook','Google Ads','Indicações','Parcerias']
+const defaultCounts: Record<string, number> = {
+  instagram: 17,
+  events: 12,
+  whatsapp: 12,
+  facebook: 8,
+  google_ads: 9,
+  indication: 17,
+  partnerships: 25
+}
+const donutLabels = computed(() => {
+  const opts = patientOrigin.data?.value || []
+  return opts.length ? opts.map(o => o.label) : defaultLabels
+})
+const donutSeries = computed(() => {
+  const opts = patientOrigin.data?.value || []
+  if (!opts.length) return [17,12,12,8,9,17,25]
+  return opts.map(o => defaultCounts[String(o.value)] ?? 0)
+})
+const donutOptions = computed(() => ({ chart: { toolbar: { show: false } }, labels: donutLabels.value, legend: { position: 'right' } }))
 
 const page = ref(1)
 const perPage = ref(5)

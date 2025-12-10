@@ -2,12 +2,17 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class RoleResource extends JsonResource
+class RoleResource extends BaseResource
 {
     public function toArray($request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->role_id ?? $this->id,
+            'role_name' => $this->role_name,
+            'slug' => $this->slug,
+            'description' => $this->description,
+            'created_at' => $this->iso($this->created_at),
+            'updated_at' => $this->iso($this->updated_at),
+        ];
     }
 }

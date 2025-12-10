@@ -170,6 +170,53 @@ export default {
     exportPdf: 'Export PDF'
   }
   ,
+  services: {
+    title: 'Services',
+    subtitle: 'Manage available services',
+    newService: 'New Service',
+    status: 'Status',
+    searchPlaceholder: 'Search services by name, code or description...'
+  }
+  ,
+  settings: {
+    title: 'Settings',
+    subtitle: 'Manage your clinic settings',
+    saveChanges: 'Save Changes',
+    tabs: {
+      general: 'General',
+      company: 'Company',
+      notifications: 'Notifications',
+      proceduresCategory: 'Procedure Category',
+      apiKeys: 'API Keys',
+      anamnesis: 'Anamnesis'
+    },
+    brandIdentity: 'Clinic Identity',
+    corporateName: 'Corporate Name',
+    brandColors: 'Brand Colors',
+    brandImages: 'Brand Images',
+    image: { logo: 'Logo', loginBackground: 'Login Screen Background' },
+    color: {
+      brand: 'Brand Color', primary: 'Primary Color', secondary: 'Secondary Color', highlight: 'Highlight Color', textGeneral: 'General Text Color', textSoft: 'Soft Text Color'
+    },
+    clinicInfo: 'Clinic Information',
+    unitName: 'Unit Name',
+    contactEmail: 'Contact Email',
+    phone: 'Phone',
+    timezone: 'Timezone',
+    address: 'Full Address',
+    openingHours: 'Opening Hours',
+    repeatHours: 'Repeat hours',
+    days: { segunda: 'monday', terça: 'tuesday', quarta: 'wednesday', quinta: 'thursday', sexta: 'friday', sabado: 'saturday', domingo: 'sunday' },
+    open: 'Open',
+    close: 'Close',
+    closed: 'Closed',
+    notificationPrefs: 'Notification Preferences',
+    alertEmail: 'Email Alerts', alertEmailDesc: 'Receive important notifications by email',
+    alertMessage: 'Message Alerts', alertMessageDesc: 'Receive urgent notifications by WhatsApp',
+    alertReminders: 'Appointment Reminders', alertRemindersDesc: 'Send automatic reminders to patients',
+    alertMarketing: 'Marketing Emails', alertMarketingDesc: 'Receive tips and news about aesthetics'
+  }
+  ,
   metrics: {
     title: 'Operational Metrics',
     subtitle: 'Track operational performance of your clinic',
