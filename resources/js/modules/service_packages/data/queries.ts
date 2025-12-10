@@ -3,7 +3,8 @@ import { listServicePackages, listServicePackagesNoCache, getServicePackageById,
 import { useServicePackagesCatalog } from '../catalog/service_packages.store'
 import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
 
-function normalize(val: any) { return String(val || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') }
+import { normalizeText } from '../../../utils/text'
+function normalize(val: any) { return normalizeText(val) }
 
 const q = createEntityQueries<any>({
   keys: servicePackagesKeys,

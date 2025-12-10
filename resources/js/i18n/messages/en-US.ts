@@ -4,10 +4,14 @@ export default {
     login: 'Login', register: 'Register', username: 'Username', password: 'Password',
     registerClinic: 'Register My Clinic', backToLogin: 'Back to Login'
   },
+  filters: { title: 'Filters', clearAll: 'Clear filters', clear: 'Clear', searchPlaceholder: 'Search...' },
+  report: { label: 'Report' },
+  time: { selectTime: 'Select time', rangeLabel: 'Time Range' },
+  common: { searchPlaceholder: 'Search appointments and times...' }
   common: {
     user: 'User', cancel: 'Cancel', save: 'Save', sync: 'Sync', update: 'Update',
     generateReport: 'Generate Report', lastSync: 'Last sync', today: 'Today',
-    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?'
+    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', clear: 'Clear', apply: 'Apply'
   },
   menu: {
     dashboard: 'Dashboard', general: 'General', dashboardV2: 'Dashboard V2', metrics: 'Operational Metrics',

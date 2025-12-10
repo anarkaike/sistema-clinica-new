@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\ResourceController;
 use App\Models\ServicePackage;
 use App\Http\Requests\ServicePackageRequest;
 use Illuminate\Support\Carbon;
+use App\Support\SyncValidator;
 use App\Http\Controllers\Concerns\SyncableController;
  
 
@@ -17,11 +18,7 @@ class ServicePackageController extends ResourceController
 
     public function sync(\Illuminate\Http\Request $request)
     {
-        $validated = $request->validate([
-            'business_id' => 'required|integer',
-            'updated_since' => 'date',
-            'exclude_ids' => 'array'
-        ]);
+        $validated = SyncValidator::validate($request, true);
         $businessId = (int) ($validated['business_id'] ?? 0);
         $updatedSince = $validated['updated_since'] ?? null;
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;
