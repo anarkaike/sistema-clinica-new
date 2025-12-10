@@ -1,41 +1,42 @@
 <template>
   <Card 
-    title="Aparência de botões padronizados por função"
-    subtitle="Estilos padrões para botões com funcionalidades específicas"
+    :title="t('theme.buttons.standardAppearance')"
+    :subtitle="t('theme.buttons.standardSubtitle')"
     collapsible
   >
     <div class="flex flex-wrap items-center gap-3">
-      <CreateUpdateButton label="Cadastrar" />
-      <CreateUpdateButton label="Atualizar" />
+      <CreateUpdateButton :label="t('common.create')" />
+      <CreateUpdateButton :label="t('common.update')" />
       <DeleteConfirmButton />
       <ViewButton />
       <ReportButton />
       <OpenCloseButton v-model:state="openState" />
-      <PrimaryButton label="Primário" icon="Bolt" />
-      <SecondaryButton label="Secundário" icon="X" />
-      <GlobalButton label="Confirmar" icon="Check" />
-      <GlobalButton label="Informação" icon="Info" />
-      <GlobalButton label="Aviso" icon="AlertTriangle" />
+      <PrimaryButton :label="t('theme.buttons.primary')" icon="Bolt" />
+      <SecondaryButton :label="t('theme.buttons.secondary')" icon="X" />
+      <GlobalButton :label="t('theme.buttons.confirm')" icon="Check" />
+      <GlobalButton :label="t('theme.buttons.info')" icon="Info" />
+      <GlobalButton :label="t('theme.buttons.warning')" icon="AlertTriangle" />
     </div>
 
     <div class="flex flex-wrap items-center gap-3 mt-3">
-      <CreateUpdateButton onlyicon label="Cadastrar" />
-      <CreateUpdateButton onlyicon label="Atualizar" />
+      <CreateUpdateButton onlyicon :label="t('common.create')" />
+      <CreateUpdateButton onlyicon :label="t('common.update')" />
       <DeleteConfirmButton onlyicon />
       <ViewButton onlyicon />
       <ReportButton onlyicon />
       <OpenCloseButton onlyicon v-model:state="openState" />
-      <PrimaryButton onlyicon label="Primário" icon="Bolt" />
-      <SecondaryButton onlyicon label="Secundário" icon="X" />
-      <GlobalButton onlyicon label="Confirmar" icon="Check" />
-      <GlobalButton onlyicon label="Informação" icon="Info" />
-      <GlobalButton onlyicon label="Aviso" icon="AlertTriangle" />
+      <PrimaryButton onlyicon :label="t('theme.buttons.primary')" icon="Bolt" />
+      <SecondaryButton onlyicon :label="t('theme.buttons.secondary')" icon="X" />
+      <GlobalButton onlyicon :label="t('theme.buttons.confirm')" icon="Check" />
+      <GlobalButton onlyicon :label="t('theme.buttons.info')" icon="Info" />
+      <GlobalButton onlyicon :label="t('theme.buttons.warning')" icon="AlertTriangle" />
     </div>
   </Card>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 import DeleteConfirmButton from '@components/ui/buttons/DeleteConfirmButton.vue'
 import ViewButton from '@components/ui/buttons/ViewButton.vue'
@@ -48,3 +49,4 @@ import Card from '@components/ui/Card.vue'
 
 const openState = ref(false)
 </script>
+const { t } = useI18n()

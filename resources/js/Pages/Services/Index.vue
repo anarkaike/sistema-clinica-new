@@ -1,10 +1,10 @@
 <template>
   <AppShell>
     <div class="space-y-4">
-      <PageHeader title="Serviços" subtitle="Gerencie os serviços disponíveis">
+      <PageHeader :title="t('services.title')" :subtitle="t('services.subtitle')">
         <template #actions>
-          <CreateUpdateButton label="Novo Serviço" icon="Plus" />
-          <GlobalButton label="Sincronizar" icon="RefreshCcw" />
+          <CreateUpdateButton :label="t('services.newService')" icon="Plus" />
+          <GlobalButton :label="t('common.sync')" icon="RefreshCcw" />
         </template>
       </PageHeader>
 
@@ -12,7 +12,7 @@
         <div class="flex items-center gap-2">
           <div class="flex-1 h-11 rounded-xl bg-white border border-neutral-200 shadow-sm px-4 text-sm flex items-center gap-2">
             <Search class="w-4 h-4 text-neutral-500" />
-            <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" placeholder="Buscar serviços por nome, código ou descrição..." />
+            <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" :placeholder="t('services.searchPlaceholder')" />
           </div>
           <FiltersButton :categories="serviceFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="sf" />
         </div>
@@ -21,7 +21,7 @@
 
         <PaginationBar v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
           <template #extra>
-            <span class="text-xs text-neutral-500">Última sync: {{ lastSyncLabel }}</span>
+            <span class="text-xs text-neutral-500">{{ t('common.lastSync') }}: {{ lastSyncLabel }}</span>
           </template>
         </PaginationBar>
       </Card>
@@ -53,6 +53,8 @@ import { serviceMatches, scopeByBusiness } from '../../modules/services/utils/fi
 import { servicesKeys } from '../../modules/services/data/keys'
 import { resyncStaleServices } from '../../modules/services/data/queries'
 import { useServiceStatusOptions } from '../../modules/services/data/lookups'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const search = ref('')
 const searchInput = ref('')
@@ -106,5 +108,5 @@ async function onSyncNow(){
 </script>
 const serviceStatusOptions = useServiceStatusOptions('value')
 const serviceFilterCategories = computed(() => ([
-  { key:'status', label:'Status', icon:'BadgeCheck', type:'options', selection:'single', options: serviceStatusOptions.data?.value || [] }
+  { key:'status', label: t('services.status'), icon:'BadgeCheck', type:'options', selection:'single', options: serviceStatusOptions.data?.value || [] }
 ]))
