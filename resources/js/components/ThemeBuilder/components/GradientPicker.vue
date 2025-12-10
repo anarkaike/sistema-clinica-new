@@ -1,8 +1,8 @@
 <template>
-  <div v-if="!props.asPopover" class="gap-2 w-full">
+  <div v-if="!props.asPopover" class="gap-2 w-full" :class="attrs.class" :style="attrs.style" :data-testid="'gp-container'">
     <div class="flex">
-      <div class="flex items-center pt-2">
-        {{ t('theme.gradient.background') }}
+      <div class="flex items-center pt-2" :data-testid="'gp-label'">
+        {{ labelToShow }}
       </div>
       <div class=" flex-1 pr-[24px] pl-[10px]">
         <div class="flex items-center justify-between w-[calc(100%-10px)] relative ml-[10px] mr-[10px]">
@@ -187,19 +187,23 @@
           </div>
         </div>
       </template>
-      <div :style="previewStyle" :data-testid="'gp-popover-preview'"></div>
+      <div>
+        <div v-if="labelToShow" class="text-[12px] font-semibold mb-1" :data-testid="'gp-label'">{{ labelToShow }}</div>
+        <div :class="attrs.class" :style="[previewStyle, attrs.style]" :data-testid="'gp-popover-preview'"></div>
+      </div>
     </a-popover>
   </div>
   </template>
 
 <script setup>
-import { ref, computed, watch, onMounted, nextTick, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, onMounted, nextTick, onBeforeUnmount, useAttrs } from 'vue'
 import { Modal } from 'ant-design-vue'
 import { useI18n } from 'vue-i18n'
 defineOptions({ inheritAttrs: false })
-const props = defineProps({ asPopover: { type: Boolean, default: false }, previewSize: { type: Number, default: 36 } })
+const props = defineProps({ asPopover: { type: Boolean, default: false }, previewSize: { type: Number, default: 0 }, previewWidth: { type: Number, default: 72 }, previewHeight: { type: Number, default: 28 }, label: { type: String, default: '' } })
 const gradientRef = defineModel('gradient', { type: Object, default: () => ({ gradient: [], gradientAngle: 0 }) })
 const { t } = useI18n()
+const attrs = useAttrs()
 
 const gradientPositions = computed({
   get() { return (gradientRef.value.gradient || []).map(g => g.position) },
@@ -232,7 +236,8 @@ const focusTrapEl = ref(null)
 const colorPickerVisible = ref(true)
 const inlinePickerPos = ref({ left: 0, top: 0 })
 const popoverOpen = ref(false)
-const previewStyle = computed(() => ({ width: props.previewSize + 'px', height: props.previewSize + 'px', border: '1px solid #c9c9c9', borderRadius: '4px', cursor: 'pointer', backgroundImage: gradientStyle.value.backgroundImage }))
+const previewStyle = computed(() => ({ width: (props.previewSize ? props.previewSize : props.previewWidth) + 'px', height: (props.previewSize ? props.previewSize : props.previewHeight) + 'px', border: '1px solid #c9c9c9', borderRadius: '4px', cursor: 'pointer', backgroundImage: gradientStyle.value.backgroundImage }))
+const labelToShow = computed(() => props.label || t('theme.gradient.background'))
 const anchorAtRect = (rect) => {
   if (!rect) return
   inlinePickerPos.value = { left: Math.round(rect.left + rect.width / 2), top: Math.round(rect.bottom + 8) }

@@ -115,6 +115,39 @@ describe('GradientPicker', () => {
     expect(labels.length).toBeGreaterThan(0)
   })
 
+  it('propaga class/style para o preview no modo popover e mostra label acima', async () => {
+    const gradient = { gradient: [ { color: '#111111', position: 0 }, { color: '#222222', position: 100 } ], gradientAngle: 45 }
+    const wrapper = mount(GradientPicker, {
+      attachTo: document.body,
+      props: { gradient, asPopover: true, label: 'Meu Label' },
+      attrs: { class: 'my-preview', style: 'width: 120px; height: 24px' },
+      global: { stubs: { 'a-slider': { template: '<div />' }, 'a-popover': { template: '<div><slot /><slot name="content" /></div>' } } }
+    })
+    await nextTick()
+    const label = wrapper.find('[data-testid="gp-label"]')
+    expect(label.text()).toContain('Meu Label')
+    const preview = wrapper.find('[data-testid="gp-popover-preview"]').element as HTMLElement
+    expect(preview.classList.contains('my-preview')).toBe(true)
+    expect((preview.style.width || '')).toBe('120px')
+    expect((preview.style.height || '')).toBe('24px')
+  })
+
+  it('propaga class/style para o container no modo expandido e usa label customizado', async () => {
+    const gradient = { gradient: [ { color: '#111111', position: 0 }, { color: '#222222', position: 100 } ], gradientAngle: 0 }
+    const wrapper = mount(GradientPicker, {
+      attachTo: document.body,
+      props: { gradient, label: 'Label Expandido' },
+      attrs: { class: 'w-custom', style: 'width: 500px' },
+      global: { stubs: { 'a-slider': { template: '<div />' } } }
+    })
+    await nextTick()
+    const container = wrapper.find('[data-testid="gp-container"]').element as HTMLElement
+    expect(container.classList.contains('w-custom')).toBe(true)
+    expect((container.style.width || '')).toBe('500px')
+    const label = wrapper.find('[data-testid="gp-label"]')
+    expect(label.text()).toContain('Label Expandido')
+  })
+
   it('slider de ângulo fica 30% opaco sem foco e 100% com foco', async () => {
     const gradient = { gradient: [ { color: '#111111', position: 0 }, { color: '#222222', position: 50 }, { color: '#333333', position: 100 } ], gradientAngle: 0 }
     const wrapper = mount(GradientPicker, {
