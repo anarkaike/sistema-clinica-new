@@ -188,6 +188,62 @@ export const keys = {
 - Controllers Orion: evitar `authorizeResource` redundante quando Orion gerencia policies; confiar no escopo de consulta por `business_id`.
 - Escopo cross-tenant: operações sobre recursos de outro tenant devem retornar `404` sob escopo; nunca vazar existência com `403`.
 
+## Campos com Lookups (FK) — Padrões e Auxiliares
+
+### Backend
+- Migration: criar coluna FK para lookup quando o campo for catálogo (ex.: `status_lookup_id`, `category_lookup_id`).
+  - `foreign('status_lookup_id')->references('lookup_id')->on('lookups')` (quando suportado pelo driver).
+- Validação: usar `exists:lookups,lookup_id` para FKs de lookups em `Store/UpdateRequest`.
+- Seeds: garantir que o `type` usado pela entidade exista em `LookupSeeder` e tenha `label`, `display_order`, `is_active` e, quando aplicável, `color_hex`.
+
+### Frontend — Obtenção de Opções
+- Por tipo (simples):
+  - `useLookupsByType('<type>', { idMode })` retorna `{ value, label, color? }` já mapeados.
+  - Use `idMode: 'id'` para selects de FK (envia `lookup_id`); `idMode: 'value'` para filtros/enums textuais.
+- Por entidade/campo (convencional):
+  - `useEntityFieldOptions('<entidade>', '<campo>', { idMode })` mapeia entidade/campo para o `type` correto (ex.: `users.status → user_status`).
+- Wrappers por entidade (preferível quando já existente):
+  - Users: `useUserStatusOptions(idMode)`
+  - Services: `useServiceStatusOptions(idMode)`
+  - Appointments: `useAppointmentStatusOptions(idMode)`
+  - Notifications: `useNotificationCategoryOptions(idMode)`, `useNotificationSubcategoryOptions(idMode)`
+
+### Exemplos de Uso
+- Select com FK (services.status → `service_status`):
+```ts
+import { computed, ref } from 'vue'
+import FieldSelect from '@components/forms/FieldSelect.vue'
+import { useLookupsByType } from '@/modules/lookups/data/queries'
+
+const status = ref<number|null>(null)
+const serviceStatus = useLookupsByType('service_status', { idMode: 'id' })
+const options = computed(() => serviceStatus.data?.value || [])
+```
+- Filtro por entidade/campo (users.status → `user_status`):
+```ts
+import { computed, ref } from 'vue'
+import FiltersButton from '@components/ui/buttons/FiltersButton'
+import { useEntityFieldOptions } from '@/modules/lookups/data/entityQueries'
+
+const filters = ref({})
+const userStatus = useEntityFieldOptions('users', 'status', { idMode: 'value' })
+const categories = computed(() => ([
+  { key:'status', label:'Status', icon:'BadgeCheck', type:'options', selection:'single', options: userStatus.data?.value || [] }
+]))
+```
+
+### Testes
+- Dados: usar `msw` para simular `/api/v1/lookups?filter[type]=...` e validar que hooks retornam opções mapeadas.
+- UI: validar que selects/filtros renderizam rótulos e aplicam cores (`color_hex`) quando disponíveis.
+- Integração: quando o campo é FK, garantir que o `value` do select é `lookup_id` (`idMode: 'id'`) e que o envio ao backend reflete essa escolha.
+
+### Referências
+- Núcleo Lookups (frontend): `resources/js/modules/lookups/*`
+- Hooks por tipo: `resources/js/modules/lookups/data/queries.ts`
+- Hook por entidade/campo: `resources/js/modules/lookups/data/entityQueries.ts`
+- Wrappers: `resources/js/modules/*/data/lookups.ts`
+- Seeder: `database/seeders/LookupSeeder.php`
+
 ## Validações e Requests
 - Update parcial: usar `sometimes` nas regras de `update` para permitir PATCH somente dos campos alterados.
 - Store/Update: sempre validar `business_id` e campos relacionados com `exists` para consistência de tenant.
