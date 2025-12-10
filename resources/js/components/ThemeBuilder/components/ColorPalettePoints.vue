@@ -38,7 +38,7 @@
           </div>
         </div>
         <div class="mt-[30px]">
-          <a-slider ref="sliderEl" v-model:value="gradientPositions" :range="true" />
+          <a-slider ref="sliderEl" v-model:value="gradientPositions" :range="true" :tooltip="{ open: false }" />
         </div>
       </div>
       <div class="col-span-1">
@@ -69,7 +69,7 @@
         </div>
         <div :style="gradientStyle" class="flex-1 h-full p-1 flex items-center justify-between rounded-md" :data-testid="'gradient-preview'">
           <div ref="angleSliderEl" :data-testid="'angle-slider-wrapper'" class="w-full" :style="{ opacity: angleSliderFocused ? 1 : 0.3 }">
-            <a-slider class="w-full" :min="0" :max="360" v-model:value="gradientAngle" />
+          <a-slider class="w-full" :min="0" :max="360" v-model:value="gradientAngle" :tooltip="{ open: false }" />
           </div>
         </div>
         <div class="w-[80px] h-full items-center flex text-xs text-right ml-[10px]">
@@ -91,12 +91,16 @@
       <input type="color" v-model="colorPoints.border" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
     </div>
   </div>
+  <div class="mt-3">
+    <GradientPicker v-model:gradient="colorPoints" />
+  </div>
 </template>
 
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { Modal } from 'ant-design-vue'
 import { DeleteOutlined } from '@ant-design/icons-vue'
+import GradientPicker from './GradientPicker.vue'
 const screenForm = defineModel('screenForm', {
   type: Object,
   // required: true,
@@ -115,6 +119,24 @@ const gradientSettings = computed(() => ({
   gradient: colorPoints.value.gradient || [],
   gradientAngle: colorPoints.value.gradientAngle || 0,
 }))
+
+const gradient = {
+  gradient: [
+    {
+      color: '',
+      position: 0,
+    },
+    {
+      color: '',
+      position: 50,
+    },
+    {
+      color: '',
+      position: 100,
+    }
+  ],
+  gradientAngle: 0,
+}
 
 const colorPoints = ref({
   bg: '',
@@ -151,7 +173,10 @@ const gradientPositions = computed({
 })
 
 const selectedGradientIndex = ref(0)
-const gradientAngle = ref(90)
+const gradientAngle = computed({
+  get() { return colorPoints.value.gradientAngle ?? 0 },
+  set(v) { colorPoints.value.gradientAngle = v }
+})
 const selectedGradientColor = computed({
   get() {
     return colorPoints.value.gradient[selectedGradientIndex.value]?.color || '#000000'
@@ -207,6 +232,7 @@ const applyHandleColors = () => {
       [data-handle-belongs="${id}"][data-handle-index="${i}"]:active::after { background: ${c} !important; border-color: ${c} !important; box-shadow: ${shadow} !important; }
     `
   }
+  css += ` [data-slider-id="${id}"] .ant-slider-tooltip { display: none !important; } `
   if (!sliderStyleEl) {
     sliderStyleEl = document.createElement('style')
     sliderStyleEl.setAttribute('data-slider-css-id', id)
@@ -335,6 +361,12 @@ onMounted(() => {
     }
     applyHandleColors()
     applyStopHoverColors()
+    if (!document.head.querySelector('style[data-hide-slider-tooltip]')) {
+      const st = document.createElement('style')
+      st.setAttribute('data-hide-slider-tooltip', 'true')
+      st.textContent = '.ant-slider-tooltip{display:none !important;}'
+      document.head.appendChild(st)
+    }
     const angleHost = angleSliderEl.value && (angleSliderEl.value.$el || angleSliderEl.value)
     if (angleHost) {
       const focusIn = () => { angleSliderFocused.value = true }
