@@ -14,7 +14,7 @@
     </div>
     <div class="col-span-1">
       Sombra:
-      <input type="color" v-model="subconfigs.border" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
+      <input type="color" v-model="subconfigs.shadow" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
     </div>
 
     <div class="grid-cols-2 col-span-2 row-span-2">
@@ -34,8 +34,8 @@
       <input type="color" v-model="subconfigs.icon" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
     </div>
     <div class="col-span-1">
-      Emphasis:
-      <input type="color" v-model="subconfigs.icon" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
+      Destaque:
+      <input type="color" v-model="subconfigs.emphasis" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
     </div>
   </div>
 </template>
