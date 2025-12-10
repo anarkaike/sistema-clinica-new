@@ -1,52 +1,63 @@
 <template>
   <div class="gap-2 w-full">
-    <div class="pr-[24px] pl-[10px]">
-      <div class="flex items-center justify-between w-[calc(100%-10px)] relative ml-[10px] mr-[10px]">
-        <div
-          v-for="(pos, index) in gradientPositions"
-          :key="index"
-          class="absolute top-0 text-[12px] -ml-[20px] -mr-[20px] w-[30px] cursor-pointer text-center !px-0 !pt-[1px] gradient-stop rounded-md border !border-transparent !border-[2px]"
-          :class="{ 'font-bold': selectedGradientIndex === index }"
-          :style="{
-            left: `${pos}%`,
-            color: gradientRef.gradient[index]?.color || '#000',
-            border: selectedGradientIndex === index ? `2px solid ${gradientRef.gradient[index]?.color || '#000'} !important` : 'none',
-            borderRadius: selectedGradientIndex === index ? '6px' : '',
-            padding: selectedGradientIndex === index ? '0 4px' : '',
-            backgroundColor: selectedGradientIndex === index ? hexToRgba(gradientRef.gradient[index]?.color || '#000000', 0.25) : 'transparent',
-            boxShadow: selectedGradientIndex === index ? `0 0 0 2px ${(gradientRef.gradient[index]?.color || '#000').replace('#', '#')}33` : 'none'
-          }"
-          :data-testid="`gp-stop-${index}`"
-          :data-stop-idx="index"
-          @click="handleSelectPoint(index)"
-          @dblclick="confirmDeletePoint(index)"
-        >
-          {{ pos }}
-        </div>
+    <div class="flex">
+      <div class="flex items-center pt-4">
+        Fundo Gradiente:
       </div>
-      <div class="mt-[30px]">
-        <a-slider ref="sliderEl" v-model:value="gradientPositions" :range="true" :tooltip="{ open: false }" />
-        <div class="relative h-0 mt-1 overflow-visible">
-          <input
-            ref="inlineColorEl"
-            type="color"
-            v-model="selectedGradientColor"
-            :data-testid="'gp-inline-color'"
-            class="absolute"
+      <div class=" flex-1 pr-[24px] pl-[10px]">
+        <div class="flex items-center justify-between w-[calc(100%-10px)] relative ml-[10px] mr-[10px]">
+          <div
+            v-for="(pos, index) in gradientPositions"
+            :key="index"
+            class="absolute top-0 text-[12px] -ml-[20px] -mr-[20px] w-[30px] cursor-pointer text-center !px-0 !pt-[1px] gradient-stop rounded-md border !border-transparent !border-[2px]"
+            :class="{ 'font-bold': selectedGradientIndex === index }"
             :style="{
-              left: `${gradientPositions[selectedGradientIndex]}%`,
-              transform: 'translateX(-50%)',
-              opacity: 0,
-              width: '1px',
-              height: '1px',
-              border: 'none',
-              outline: 'none',
-              boxShadow: 'none',
-              background: 'transparent'
+              left: `${pos}%`,
+              color: gradientRef.gradient[index]?.color || '#000',
+              border: selectedGradientIndex === index ? `2px solid ${gradientRef.gradient[index]?.color || '#000'} !important` : 'none',
+              borderRadius: selectedGradientIndex === index ? '6px' : '',
+              padding: selectedGradientIndex === index ? '0 4px' : '',
+              backgroundColor: selectedGradientIndex === index ? hexToRgba(gradientRef.gradient[index]?.color || '#000000', 0.25) : 'transparent',
+              boxShadow: selectedGradientIndex === index ? `0 0 0 2px ${(gradientRef.gradient[index]?.color || '#000').replace('#', '#')}33` : 'none'
             }"
-          />
+            :data-testid="`gp-stop-${index}`"
+            :data-stop-idx="index"
+            @click="handleLabelClick(index)"
+            @dblclick.stop.prevent="handleLabelDblClick(index)"
+          >
+            {{ pos }}
+          </div>
+        </div>
+        <div class="mt-[30px]">
+          <a-slider ref="sliderEl" v-model:value="gradientPositions" :range="true" :tooltip="{ open: false }" :marks="marks">
+            <template #mark="{ point }">
+              <div :data-testid="`gp-mark-${point}`" class="gp-mark" :style="markStyle(point)" @click="clickMark(point)" @dblclick.stop.prevent="dblClickMark(point)">{{ point }}</div>
+            </template>
+          </a-slider>
+          <div class="relative h-0 mt-1 overflow-visible">
+            <input
+              ref="inlineColorEl"
+              type="color"
+              v-model="selectedGradientColor"
+              :data-testid="'gp-inline-color'"
+              class="fixed"
+              v-if="colorPickerVisible"
+              :style="{
+                left: inlinePickerPos.left + 'px',
+                top: inlinePickerPos.top + 'px',
+                opacity: 0,
+                width: '2px',
+                height: '2px',
+                border: 'none',
+                outline: 'none',
+                boxShadow: 'none',
+                background: 'transparent'
+              }"
+            />
+          </div>
         </div>
       </div>
+      <div ref="focusTrapEl" tabindex="-1" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;"></div>
     </div>
     <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 w-[calc(100%-15px)]">
       <div :style="gradientStyle" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" :data-testid="'gp-preview'">
@@ -85,6 +96,7 @@
 import { ref, computed, watch, onMounted, nextTick, onBeforeUnmount } from 'vue'
 import { Modal } from 'ant-design-vue'
 import { DeleteOutlined } from '@ant-design/icons-vue'
+defineOptions({ inheritAttrs: false })
 const gradientRef = defineModel('gradient', { type: Object, default: () => ({ gradient: [], gradientAngle: 0 }) })
 
 const gradientPositions = computed({
@@ -114,6 +126,18 @@ const angleSliderFocused = ref(false)
 const angleKnobEl = ref(null)
 const colorInputEl = ref(null)
 const inlineColorEl = ref(null)
+const focusTrapEl = ref(null)
+const colorPickerVisible = ref(true)
+const inlinePickerPos = ref({ left: 0, top: 0 })
+const updateInlinePickerPosition = () => {
+  const host = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
+  if (!host) return
+  const rect = host.getBoundingClientRect()
+  const percent = Number(gradientPositions.value?.[selectedGradientIndex.value] ?? 0)
+  const x = rect.left + (rect.width * percent) / 100
+  const y = rect.top + rect.height + 8
+  inlinePickerPos.value = { left: Math.round(x), top: Math.round(y) }
+}
 const sliderCSSId = ref('gradient-picker-' + Math.random().toString(36).slice(2))
 let sliderStyleEl = null
 let stopsStyleEl = null
@@ -172,13 +196,48 @@ const applyStopHoverColors = () => {
   stopsStyleEl.textContent = css
 }
 
+let pendingPickerOpen = false
+let gestureListener = null
+const tryShowPicker = (target) => {
+  if (typeof target.click === 'function') target.click()
+  if (typeof target.focus === 'function') target.focus()
+}
 const openColorPicker = () => {
+  colorPickerVisible.value = true
+  nextTick(() => {
+    setTimeout(() => {
+      updateInlinePickerPosition()
+      const el = inlineColorEl.value || colorInputEl.value
+      const target = el || (document.querySelector('[data-testid="gp-inline-color"]') || document.querySelector('[data-testid="gp-color-input"]'))
+      if (!target) return
+      tryShowPicker(target)
+      if (!pendingPickerOpen) {
+        pendingPickerOpen = true
+        gestureListener = () => {
+          tryShowPicker(target)
+          pendingPickerOpen = false
+          window.removeEventListener('pointerdown', gestureListener, true)
+          gestureListener = null
+        }
+        window.addEventListener('pointerdown', gestureListener, true)
+      }
+    }, 0)
+  })
+}
+
+const closeColorPicker = () => {
+  colorPickerVisible.value = false
   const el = inlineColorEl.value || colorInputEl.value
   const target = el || (document.querySelector('[data-testid="gp-inline-color"]') || document.querySelector('[data-testid="gp-color-input"]'))
   if (!target) return
-  try { if (typeof (target).showPicker === 'function') (target).showPicker() } catch {}
-  if (typeof (target).click === 'function') (target).click()
-  if (typeof (target).focus === 'function') (target).focus()
+  if (typeof target.blur === 'function') target.blur()
+  const trap = focusTrapEl.value && (focusTrapEl.value.$el || focusTrapEl.value)
+  if (trap && typeof trap.focus === 'function') trap.focus()
+  if (gestureListener) {
+    window.removeEventListener('pointerdown', gestureListener, true)
+    gestureListener = null
+    pendingPickerOpen = false
+  }
 }
 
 const handlePointerDown = (e) => {
@@ -226,29 +285,60 @@ const handlePointerDown = (e) => {
       if (insertIdx === -1) insertIdx = stops.length
       stops.splice(insertIdx, 0, newStop)
       selectedGradientIndex.value = insertIdx
+      nextTick(() => openColorPicker())
     }
   })
 }
 
 const confirmDeletePoint = (index) => {
+  closeColorPicker()
   const stops = gradientRef.value.gradient
   const pos = stops[index]?.position ?? 0
-  Modal.confirm({
-    title: 'Excluir ponto?', content: `Deseja excluir o ponto em ${pos}%?`, okText: 'Excluir', okType: 'danger', cancelText: 'Cancelar', centered: true,
-    onOk: () => {
-      stops.splice(index, 1)
-      const nextIdx = Math.max(0, Math.min(index, stops.length - 1))
-      selectedGradientIndex.value = nextIdx
-    }
-  })
+  setTimeout(() => {
+    Modal.confirm({
+      title: 'Excluir ponto?', content: `Deseja excluir o ponto em ${pos}%?`, okText: 'Excluir', okType: 'danger', cancelText: 'Cancelar', centered: true,
+      onOk: () => {
+        stops.splice(index, 1)
+        const nextIdx = Math.max(0, Math.min(index, stops.length - 1))
+        selectedGradientIndex.value = nextIdx
+      }
+    })
+  }, 0)
 }
 
-const handleSelectPoint = (index) => { selectedGradientIndex.value = index; nextTick(openColorPicker) }
+const handleDoubleClick = (e) => {
+  const root = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
+  if (!root) return
+  const target = e.target
+  const handleEls = root.querySelectorAll('.ant-slider-handle')
+  for (let i = 0; i < handleEls.length; i++) {
+    const h = handleEls[i]
+    if (h === target || (target.closest && target.closest('.ant-slider-handle') === h)) {
+      confirmDeletePoint(i)
+      break
+    }
+  }
+}
+
+let labelClickTimer = null
+const handleLabelClick = (index) => {
+  selectedGradientIndex.value = index
+  if (labelClickTimer) clearTimeout(labelClickTimer)
+  labelClickTimer = setTimeout(() => { openColorPicker(); labelClickTimer = null }, 200)
+}
+const handleLabelDblClick = (index) => {
+  if (labelClickTimer) { clearTimeout(labelClickTimer); labelClickTimer = null }
+  confirmDeletePoint(index)
+}
 
 onMounted(() => { nextTick(() => {
   const host = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
-  if (host) host.addEventListener('pointerdown', handlePointerDown, { capture: true })
+  if (host) {
+    host.addEventListener('pointerdown', handlePointerDown, { capture: true })
+    host.addEventListener('dblclick', handleDoubleClick, { capture: true })
+  }
   applyHandleColors(); applyStopHoverColors()
+  updateInlinePickerPosition()
   const angleHost = angleSliderEl.value && (angleSliderEl.value.$el || angleSliderEl.value)
   if (angleHost) {
     const focusIn = () => { angleSliderFocused.value = true }
@@ -258,11 +348,16 @@ onMounted(() => { nextTick(() => {
     angleHost.addEventListener('focusout', focusOut)
     angleHost.addEventListener('pointerdown', pointerDown)
   }
+  window.addEventListener('resize', updateInlinePickerPosition)
+  window.addEventListener('scroll', updateInlinePickerPosition, true)
 }) })
 
 onBeforeUnmount(() => {
   const host = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
-  if (host) host.removeEventListener('pointerdown', handlePointerDown, { capture: true })
+  if (host) {
+    host.removeEventListener('pointerdown', handlePointerDown, { capture: true })
+    host.removeEventListener('dblclick', handleDoubleClick, { capture: true })
+  }
   if (sliderStyleEl && sliderStyleEl.parentNode) sliderStyleEl.parentNode.removeChild(sliderStyleEl)
   if (stopsStyleEl && stopsStyleEl.parentNode) stopsStyleEl.parentNode.removeChild(stopsStyleEl)
   const angleHost = angleSliderEl.value && (angleSliderEl.value.$el || angleSliderEl.value)
@@ -271,10 +366,37 @@ onBeforeUnmount(() => {
     angleHost.removeEventListener('focusout', () => {})
     angleHost.removeEventListener('pointerdown', () => {})
   }
+  window.removeEventListener('resize', updateInlinePickerPosition)
+  window.removeEventListener('scroll', updateInlinePickerPosition, true)
 })
 
 watch(() => (gradientRef.value.gradient || []).map(g => g.color), () => { nextTick(applyHandleColors); nextTick(applyStopHoverColors) })
 watch(selectedGradientIndex, () => nextTick(applyHandleColors))
+const marks = computed(() => {
+  const m = {}
+  ;(gradientRef.value.gradient || []).forEach(s => { m[s.position] = '' })
+  return m
+})
+
+const markStyle = (point) => {
+  const idx = (gradientRef.value.gradient || []).findIndex(s => s.position === point)
+  const c = gradientRef.value.gradient?.[idx]?.color || '#000000'
+  return {
+    width: '22px', height: '22px', lineHeight: '22px', borderRadius: '50%',
+    border: `2px solid ${c}`, background: '#ffffff', textAlign: 'center',
+    fontSize: '10px', fontWeight: '600', color: c, transform: 'translateY(-8px)'
+  }
+}
+
+const clickMark = (evt, point) => {
+  const idx = (gradientRef.value.gradient || []).findIndex(s => s.position === point)
+  if (idx >= 0) handleLabelClick(evt, idx)
+}
+const dblClickMark = (point) => {
+  const idx = (gradientRef.value.gradient || []).findIndex(s => s.position === point)
+  if (idx >= 0) confirmDeletePoint(idx)
+}
+watch(gradientPositions, () => nextTick(updateInlinePickerPosition))
 
 // Angle knob drag
 let draggingAngle = false

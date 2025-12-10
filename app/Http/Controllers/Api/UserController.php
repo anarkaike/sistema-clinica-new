@@ -2,18 +2,17 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ResourceController;
 use App\Models\User;
 use App\Http\Requests\UserRequest;
 use App\Http\Requests\SyncUsersRequest;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 
-class UserController extends Controller
+class UserController extends ResourceController
 {
     protected $model = User::class;
     protected $request = UserRequest::class;
-    protected $authorizationDisabled = true;
 
     public function searchableBy(): array
     {
@@ -22,14 +21,9 @@ class UserController extends Controller
 
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
     {
-        $query = $this->queryBuilder->buildQuery($this->newModelQuery(), $request);
-        $businessId = (int) $request->get('business_id');
-        if ($businessId) {
-            $query->forBusiness($businessId);
-        }
+        $query = parent::buildFetchQueryBase($request, $requestedRelations);
         $term = $request->get('search');
-        $query->search($term);
-        return $query;
+        return $query->search($term);
     }
 
     public function sync(SyncUsersRequest $request)

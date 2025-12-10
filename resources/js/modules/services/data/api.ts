@@ -35,7 +35,7 @@ export async function removeService(id: number) {
 }
 
 export async function syncDelta(params: { business_id: number; updated_since?: string; exclude_ids?: number[] }) {
-  const data = await getJSON('/services/sync', { params })
+  const data = await getJSON('/v1/services/sync', { params })
   const changed = (data?.changed || []).map((e: any) => ({ business_id: params.business_id, ...e }))
   const deleted = data?.deleted || []
   return { changed, deleted, serverTime: data?.serverTime }

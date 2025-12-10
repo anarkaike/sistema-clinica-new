@@ -31,22 +31,23 @@
             }"
             :data-testid="`gradient-stop-${index}`"
             :data-stop-idx="index"
-            @click="handleSelectPoint(index)"
-            @dblclick="confirmDeletePoint(index)"
+            @click="handleLabelClick(index)"
+            @dblclick.stop.prevent="handleLabelDblClick(index)"
           >
             {{ pos }}
           </div>
         </div>
         <div class="mt-[30px]">
           <a-slider ref="sliderEl" v-model:value="gradientPositions" :range="true" :tooltip="{ open: false }" />
-        </div>
       </div>
-      <div class="col-span-1">
+    </div>
+
+    <div class="col-span-1">
         <div class="flex justify-between items-center gap-2">
           <span>Degrade:</span>
           <DeleteOutlined :data-testid="'gradient-delete-button'" class="cursor-pointer text-neutral-700 hover:text-red-600 mr-[20px]" @click="confirmDeletePoint(selectedGradientIndex)" />
         </div>
-        <input ref="colorInputEl" type="color" v-model="selectedGradientColor" :data-testid="'gradient-color-input'" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
+        <input ref="colorInputEl" type="color" v-model="selectedGradientColor" :data-testid="'gradient-color-input'" v-if="colorPickerVisible" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
       </div>
       <div class="flex justify-between col-span-3 h-[41px] rounded border border-neutral-200 p-1 w-[calc(100%-15px)] -mt-2">
         <div
@@ -91,6 +92,7 @@
       Icone Principal:
       <input type="color" v-model="colorPoints.border" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
     </div>
+    <div ref="focusTrapEl" tabindex="-1" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;"></div>
   </div>
 
   <div class="grid grid-cols-6 mt-5">
@@ -129,6 +131,7 @@ import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { Modal } from 'ant-design-vue'
 import { DeleteOutlined } from '@ant-design/icons-vue'
 import GradientPicker from './GradientPicker.vue'
+defineOptions({ inheritAttrs: false })
 const screenForm = defineModel('screenForm', {
   type: Object,
   // required: true,
@@ -229,6 +232,8 @@ const gradientStyle = computed(() => {
 
 const sliderEl = ref(null)
 const colorInputEl = ref(null)
+const focusTrapEl = ref(null)
+const colorPickerVisible = ref(true)
 const sliderCSSId = ref('gradient-slider-' + Math.random().toString(36).slice(2))
 let sliderStyleEl = null
 let stopsStyleEl = null
@@ -285,13 +290,43 @@ const applyStopHoverColors = () => {
   }
   stopsStyleEl.textContent = css
 }
+let pendingPickerOpen = false
+let gestureListener = null
+const tryShowPicker = (target) => {
+  if (typeof target.click === 'function') target.click()
+  if (typeof target.focus === 'function') target.focus()
+}
 const openColorPicker = () => {
+  colorPickerVisible.value = true
   const el = colorInputEl.value
   const target = el || (document.querySelector('[data-testid="gradient-color-input"]'))
   if (!target) return
-  try { if (typeof (target).showPicker === 'function') (target).showPicker() } catch {}
-  if (typeof (target).click === 'function') (target).click()
-  if (typeof (target).focus === 'function') (target).focus()
+  tryShowPicker(target)
+  if (!pendingPickerOpen) {
+    pendingPickerOpen = true
+    gestureListener = () => {
+      tryShowPicker(target)
+      pendingPickerOpen = false
+      window.removeEventListener('pointerdown', gestureListener, true)
+      gestureListener = null
+    }
+    window.addEventListener('pointerdown', gestureListener, true)
+  }
+}
+
+const closeColorPicker = () => {
+  colorPickerVisible.value = false
+  const el = colorInputEl.value
+  const target = el || (document.querySelector('[data-testid="gradient-color-input"]'))
+  if (!target) return
+  if (typeof target.blur === 'function') target.blur()
+  const trap = focusTrapEl.value && (focusTrapEl.value.$el || focusTrapEl.value)
+  if (trap && typeof trap.focus === 'function') trap.focus()
+  if (gestureListener) {
+    window.removeEventListener('pointerdown', gestureListener, true)
+    gestureListener = null
+    pendingPickerOpen = false
+  }
 }
 const handlePointerDown = (e) => {
   const root = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
@@ -344,6 +379,7 @@ const handlePointerDown = (e) => {
       if (insertIdx === -1) insertIdx = stops.length
       stops.splice(insertIdx, 0, newStop)
       selectedGradientIndex.value = insertIdx
+      nextTick(() => openColorPicker())
     }
   })
 }
@@ -363,21 +399,24 @@ const handleDoubleClick = (e) => {
 }
 
 const confirmDeletePoint = (index) => {
+  closeColorPicker()
   const stops = colorPoints.value.gradient
   const pos = stops[index]?.position ?? 0
-  Modal.confirm({
-    title: 'Excluir ponto?',
-    content: `Deseja excluir o ponto em ${pos}%?`,
-    okText: 'Excluir',
-    okType: 'danger',
-    cancelText: 'Cancelar',
-    centered: true,
-    onOk: () => {
-      stops.splice(index, 1)
-      const nextIdx = Math.max(0, Math.min(index, stops.length - 1))
-      selectedGradientIndex.value = nextIdx
-    }
-  })
+  setTimeout(() => {
+    Modal.confirm({
+      title: 'Excluir ponto?',
+      content: `Deseja excluir o ponto em ${pos}%?`,
+      okText: 'Excluir',
+      okType: 'danger',
+      cancelText: 'Cancelar',
+      centered: true,
+      onOk: () => {
+        stops.splice(index, 1)
+        const nextIdx = Math.max(0, Math.min(index, stops.length - 1))
+        selectedGradientIndex.value = nextIdx
+      }
+    })
+  }, 0)
 }
 
 onMounted(() => {
@@ -467,5 +506,16 @@ const handleSelectPoint = (index) => {
   nextTick(() => {
     openColorPicker()
   })
+}
+
+let labelClickTimer = null
+const handleLabelClick = (index) => {
+  selectedGradientIndex.value = index
+  if (labelClickTimer) clearTimeout(labelClickTimer)
+  labelClickTimer = setTimeout(() => { openColorPicker(); labelClickTimer = null }, 200)
+}
+const handleLabelDblClick = (index) => {
+  if (labelClickTimer) { clearTimeout(labelClickTimer); labelClickTimer = null }
+  confirmDeletePoint(index)
 }
 </script>
