@@ -18,9 +18,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue'
-import Icon from '../Icon.vue'
-import { loadThemePreset, resolveTokenTheme, composeLinearGradient, type Appearance, type Mode } from '../../../utils/paletteEngine'
+import { computed, ref, onMounted }                                                              from 'vue'
+import Icon                                                                                      from 'resources/js/components/ui/Icon.vue'
+import { loadThemePreset, resolveTokenTheme, composeLinearGradient, type Appearance, type Mode } from 'resources/js/utils/paletteEngine'
 
 const props = defineProps({
   label: { type: String, default: '' },
@@ -35,7 +35,10 @@ const props = defineProps({
   preset: { type: Object as () => any, default: undefined },
   overrideBase: { type: String, default: '' },
   overrideText: { type: String, default: '' },
-  overrideBorder: { type: String, default: '' }
+  overrideBorder: { type: String, default: '' },
+  overrideStart: { type: String, default: '' },
+  overrideEnd: { type: String, default: '' },
+  overrideAngle: { type: Number, default: undefined }
 })
 const emit = defineEmits(['click'])
 
@@ -61,8 +64,11 @@ const buttonStyleComputed = computed(() => {
   const bgBase = resolveTokenTheme('btn.bg', baseOpts, mode.value, preset) as string
   const text = resolveTokenTheme('btn.text', baseOpts, mode.value, preset) as string
   const border = resolveTokenTheme('btn.border', baseOpts, mode.value, preset) as string
-  const gStart = resolveTokenTheme('ui.gradient.start', baseOpts, mode.value, preset) as string
-  const gEnd = resolveTokenTheme('ui.gradient.end', baseOpts, mode.value, preset) as string
+  const gStartResolved = resolveTokenTheme('ui.gradient.start', baseOpts, mode.value, preset) as string
+  const gEndResolved = resolveTokenTheme('ui.gradient.end', baseOpts, mode.value, preset) as string
+  const gStart = props.overrideStart || gStartResolved
+  const gEnd = props.overrideEnd || gEndResolved
+  const angle = (props.overrideAngle ?? (props as any).gradientAngle) ?? 135
   const useOverride = !!(props.overrideBase || props.overrideText || props.overrideBorder)
   const styleBase: any = {
     color: props.overrideText || text,
@@ -71,7 +77,8 @@ const buttonStyleComputed = computed(() => {
   if (useOverride && props.overrideBase) {
     styleBase.backgroundColor = props.overrideBase
   } else {
-    const background = props.appearance === 'soft' ? composeLinearGradient(gStart, gEnd, (props as any).gradientAngle ?? 135) : bgBase
+    const hasGradientOverride = !!(props.overrideStart || props.overrideEnd || (props.overrideAngle !== undefined))
+    const background = hasGradientOverride ? composeLinearGradient(gStart, gEnd, angle) : (props.appearance === 'soft' ? composeLinearGradient(gStartResolved, gEndResolved, angle) : bgBase)
     styleBase.backgroundImage = background
   }
   if (hovering.value) return { ...styleBase, filter: 'brightness(1.04) saturate(1.08)' }
