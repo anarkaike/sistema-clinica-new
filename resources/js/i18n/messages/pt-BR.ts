@@ -7,7 +7,7 @@ export default {
   common: {
     user: 'Usuário', cancel: 'Cancelar', save: 'Salvar', sync: 'Sincronizar', update: 'Atualizar',
     generateReport: 'Gerar Relatório', lastSync: 'Última sync', today: 'Hoje', create: 'Cadastrar',
-    edit: 'Editar', delete: 'Excluir', submit: 'Enviar', all: 'Todas', confirm: 'Confirmar', confirmQuestion: 'Tem certeza desta ação?'
+    edit: 'Editar', delete: 'Excluir', submit: 'Enviar', all: 'Todas', confirm: 'Confirmar', confirmQuestion: 'Tem certeza desta ação?', clear: 'Limpar', apply: 'Aplicar'
   },
   menu: {
     dashboard: 'Dashboard', general: 'Geral', dashboardV2: 'Dashboard V2', metrics: 'Métricas Operacionais',
@@ -158,5 +158,8 @@ export default {
       formDemo: 'Form demo', drawerDemo: 'Drawer demo', api: 'API'
     }
   },
+  filters: { title: 'Filtros', clearAll: 'Limpar filtros', clear: 'Limpar', searchPlaceholder: 'Buscar...' },
+  report: { label: 'Relatório' },
+  time: { selectTime: 'Selecionar horário', rangeLabel: 'Intervalo de Horário' },
   appearance: { light: 'Claro', dark: 'Escuro', highContrast: 'Alto Contraste', christmas: 'Natal', newYear: 'Ano Novo' }
 }

@@ -3,7 +3,8 @@ import { listPatients, listPatientsNoCache, getPatientById, createPatient, updat
 import { usePatientsCatalog } from '../catalog/patients.store'
 import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
 
-function normalize(val: any) { return String(val || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') }
+import { normalizeText } from '../../../utils/text'
+function normalize(val: any) { return normalizeText(val) }
 
 const q = createEntityQueries<any>({
   keys: patientsKeys,

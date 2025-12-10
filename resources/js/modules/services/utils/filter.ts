@@ -1,7 +1,5 @@
-export function normalize(val) {
-  const s = String(val || '').toLowerCase()
-  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-}
+import { normalizeText } from '../../../utils/text'
+export function normalize(val) { return normalizeText(val) }
 export function serviceMatches(s, term) {
   const t = normalize(term); if (!t) return true
   const name = normalize(s?.name)

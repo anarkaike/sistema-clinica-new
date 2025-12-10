@@ -19,6 +19,7 @@
 import GlobalButton from './GlobalButton.vue'
 import dayjs from 'dayjs'
 import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 const props = defineProps({ start: { type: String, default: '' }, end: { type: String, default: '' } })
 const emit = defineEmits(['update:start','update:end','clear','apply'])
 
@@ -39,6 +40,7 @@ function onApply(){ emit('update:start', pendingStart.value || ''); emit('update
 const buttonLabel = computed(() => {
   if (startBind.value && endBind.value) return `${startBind.value.format('HH:mm')} - ${endBind.value.format('HH:mm')}`
   if (startBind.value) return `${startBind.value.format('HH:mm')} - --:--`
-  return 'Intervalo de Horário'
+  return t('time.rangeLabel')
 })
 </script>
+const { t } = useI18n()

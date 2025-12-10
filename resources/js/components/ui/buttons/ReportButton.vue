@@ -4,6 +4,8 @@
 
 <script setup>
 import GlobalButton from './GlobalButton.vue'
-defineProps({ label: { type: String, default: 'Relatório' }, loading: { type: Boolean, default: false }, onlyicon: { type: Boolean, default: false } })
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+defineProps({ label: { type: String, default: () => t('report.label') }, loading: { type: Boolean, default: false }, onlyicon: { type: Boolean, default: false } })
 defineEmits(['click'])
 </script>
