@@ -23,7 +23,10 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\LocaleMiddleware::class,
             \App\Http\Middleware\HandleInertiaRequests::class,
         ]);
-        $middleware->api(append: [\App\Http\Middleware\TenantRequestContext::class]);
+        $middleware->api(append: [
+            \App\Http\Middleware\TenantRequestContext::class,
+            \App\Http\Middleware\LocaleMiddleware::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (\Throwable $e, \Illuminate\Http\Request $request) {
@@ -52,6 +55,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     'detail' => $e->getMessage(),
                     'request_id' => $requestId,
                     'tenant_id' => $tenantId,
+                    'locale' => app()->getLocale(),
                 ], $status);
             }
         });

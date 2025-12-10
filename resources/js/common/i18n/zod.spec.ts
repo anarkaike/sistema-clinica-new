@@ -4,7 +4,7 @@ import type { ZodIssue } from 'zod'
 import { i18n } from '../../i18n'
 
 describe('translateIssue(s)', () => {
-  beforeAll(() => { i18n.global.locale = 'pt-BR' })
+beforeAll(() => { (i18n.global.locale as any).value = 'pt-BR' })
 
   it('traduz email inválido', () => {
     const issue: ZodIssue = { code: 'invalid_string', validation: 'email', path: [], message: '' } as any
@@ -26,4 +26,3 @@ describe('translateIssue(s)', () => {
     expect(msgs[1]).toBe(i18n.global.t('validation.maxItems', { count: 5 }))
   })
 })
-

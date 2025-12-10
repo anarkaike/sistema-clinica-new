@@ -1,8 +1,8 @@
 <template>
   <div>
     <SessionHeader 
-      :title="`Cor <b>'${screenForm.activeColorData?.label||''}'</b> com aparência <b>'${screenForm.activeAppearance||''}'</b>`" 
-      :subtitle="`Testes de visualização de componentes do tema`"
+      :title="`Cor <b>'${currentColorData.label||''}'</b> com aparência <b>'${currentAppearance}'</b>`" 
+      :subtitle="t('themeBuilder.componentExamples.subtitle')"
     />
 
     
@@ -11,21 +11,21 @@
     </div>
 
     <div class="flex gap-2 mt-10">
-      <GlobalButtonNew :color="screenForm.activeColorData?.valor||''"   :appearance="screenForm.activeAppearance" label="Botão Solid"     icon="Bolt" :label="screenForm.activeColorData?.label||''"  />
-      <GlobalButtonNew :color="screenForm.activeColorData?.valor||''"   :appearance="screenForm.activeAppearance" label="Botão Outline"   icon="Bolt" onlyicon />
-      <CardColorNew    :variant="screenForm.activeColorData?.valor||''" :appearance="screenForm.activeAppearance" title="Titulo do Card"  subtitle="Subtitulo do Card">
-        Conteudo do Card<br />
-        Outro Conteudo do Card<br />
-        Conteudo do Card<br />
-        Outro Conteudo do Card
+      <GlobalButtonNew :color="currentColorData.valor||''" :appearance="currentAppearance" :label="currentColorData.label||''" icon="Bolt" />
+      <GlobalButtonNew :color="currentColorData.valor||''" :appearance="currentAppearance" icon="Bolt" onlyicon />
+      <CardColorNew :variant="currentColorData.valor||''" :appearance="currentAppearance" :title="t('themeBuilder.componentExamples.cardTitle')" :subtitle="t('themeBuilder.componentExamples.cardSubtitle')">
+        {{ t('themeBuilder.componentExamples.cardContent') }}<br />
+        {{ t('themeBuilder.componentExamples.cardOtherContent') }}<br />
+        {{ t('themeBuilder.componentExamples.cardContent') }}<br />
+        {{ t('themeBuilder.componentExamples.cardOtherContent') }}
       </CardColorNew>
     </div>
 
 
     <div v-if="1!==1" class="rounded-md border !mt-10" :style="{ backgroundColor: screenForm.activeColorData?.valor || '#ffffff' }">
       <div class="flex items-center justify-between">
-        <div class="font-semibold">{{ screenForm.activeColorData?.label || '' }}</div>
-        <div class="text-xs">{{ screenForm.activeColorData?.tonalidade || '' }} • {{ screenForm.activeColorData?.valor || '' }}</div>
+        <div class="font-semibold">{{ currentColorData.label || '' }}</div>
+        <div class="text-xs">{{ currentColorData.tonalidade || '' }} • {{ currentColorData.valor || '' }}</div>
       </div>
     </div>
   </div>
@@ -36,6 +36,9 @@ import SessionHeader from '@components/layout/SessionHeader.vue'
 import GlobalButtonNew from '../NewComponents/GlobalButtonNew.vue'
 import CardColorNew from '../NewComponents/CardNew.vue'
 import ColorPalettePoints from '../ColorPalettePoints.vue'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const screenForm = defineModel('screenForm', {
   type: Object,
@@ -49,4 +52,8 @@ const subconfigs = defineModel('subconfigs', {
   type: Object,
   default: () => ({})
 })
+
+const sf = () => (typeof screenForm?.value !== 'undefined' ? screenForm.value : screenForm)
+const currentColorData = computed(() => (sf()?.activeColorData) || {})
+const currentAppearance = computed(() => (sf()?.activeAppearance) || 'solid')
 </script>

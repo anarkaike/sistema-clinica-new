@@ -5,9 +5,10 @@ export default {
     registerClinic: 'Cadastrar Minha Clínica', backToLogin: 'Voltar para Login'
   },
   common: {
+    searchPlaceholder: 'Buscar agendamentos e horários...',
     user: 'Usuário', cancel: 'Cancelar', save: 'Salvar', sync: 'Sincronizar', update: 'Atualizar',
     generateReport: 'Gerar Relatório', lastSync: 'Última sync', today: 'Hoje', create: 'Cadastrar',
-    edit: 'Editar', delete: 'Excluir', submit: 'Enviar', all: 'Todas', confirm: 'Confirmar', confirmQuestion: 'Tem certeza desta ação?', clear: 'Limpar', apply: 'Aplicar',
+    edit: 'Editar', delete: 'Excluir', submit: 'Enviar', all: 'Todas', confirm: 'Confirmar', confirmQuestion: 'Tem certeza desta ação?', clear: 'Limpar', apply: 'Aplicar', add: 'Adicionar',
     loading: 'Carregando...'
   },
   validation: {
@@ -27,7 +28,20 @@ export default {
     tabs: { full: 'Tema completo', filtered: 'Por paleta e aparência' }, title: 'Construtor de Temas',
     themeLabel: 'Tema', paletteLabel: 'Paleta de Cores:', appearanceLabel: 'Aparência',
     bg1: 'Fundo 1', bg2: 'Fundo 2', bg3: 'Fundo 3', copyJson: 'Copiar JSON', copied: 'Copiado!',
-    globalAppearance: 'Aparência Global'
+    globalAppearance: 'Aparência Global',
+    appearances: { solid: 'Sólido', outline: 'Contorno', soft: 'Suave', ghost: 'Fantasma' },
+    componentExamples: {
+      subtitle: 'Testes de visualização de componentes do tema',
+      cardTitle: 'Título do Card',
+      cardSubtitle: 'Subtítulo do Card',
+      cardContent: 'Conteúdo do Card',
+      cardOtherContent: 'Outro Conteúdo do Card'
+    },
+    main: {
+      name: 'Nome do Tema:', description: 'Descrição do Tema', status: 'Status do Tema:', active: 'Ativo', inactive: 'Inativo',
+      primary: 'Cor Principal:', secondary: 'Cor Secundária:', bright: 'Cor Brilhante:', background: 'Cor de Fundo:',
+      reset: 'Resetar'
+    }
   },
   avatar: { profile: 'Perfil', settings: 'Configurações', logout: 'Sair' },
   users: {
@@ -37,7 +51,15 @@ export default {
     editTitle: 'Editar Usuário', editSubtitle: 'Atualizar dados do usuário',
     name: 'Nome', email: 'Email', phone: 'Telefone', role: 'Perfil',
     placeholders: { name: 'Ana', role: 'operador' },
+    selectUser: 'Selecione um usuário',
     created: 'Usuário criado com sucesso', updated: 'Usuário atualizado com sucesso', saveFailed: 'Falha ao salvar'
+  },
+  roles: {
+    createTitle: 'Novo Perfil', createSubtitle: 'Criar um novo perfil de acesso',
+    editTitle: 'Editar Perfil', editSubtitle: 'Atualizar perfil de acesso',
+    roleName: 'Nome do perfil', slug: 'Slug', description: 'Descrição',
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Permissões administrativas' },
+    created: 'Perfil criado com sucesso', updated: 'Perfil atualizado com sucesso', saveFailed: 'Falha ao salvar'
   },
   patients: {
     title: 'Pacientes', subtitle: 'Gerencie o cadastro e histórico dos pacientes',
@@ -97,6 +119,16 @@ export default {
     topProcedures: 'Top Procedimentos', topProceduresSubtitle: 'Procedimentos mais realizados',
     barTitle: 'Performance Mensal', barSubtitle: 'Quantidade por mês', exportPdf: 'Exportar PDF'
   },
+  orders: {
+    title: 'Comandas', listTitle: 'Listagem de Comandas', listSubtitle: 'Estrutura inicial para filtros e tabela.'
+  },
+  charts: {
+    waterfall: { contributions: 'Contribuições' },
+    histogram: { distribution: 'Distribuição' },
+    candlestick: { price: 'Preço' },
+    timeline: { events: 'Eventos' },
+    common: { series: 'Série {idx}' }
+  },
   procedures: {
     modeladora360: 'Modeladora 360', limpezaPele: 'Limpeza de Pele', massagemRelaxante: 'Massagem Relaxante',
     drenagemLinfatica: 'Drenagem Linfática', consultaPreventiva: 'Consulta Preventiva', consultaPreventivaPele: 'Consulta Preventiva de Pele'
@@ -113,7 +145,26 @@ export default {
     searchPlaceholder: 'Buscar serviços por nome, código ou descrição...',
     name: 'Nome', description: 'Descrição', duration: 'Duração (min)', price: 'Preço', pricePromotional: 'Preço Promocional', active: 'Ativo', packageOnly: 'Somente pacote',
     placeholders: { name: 'Consulta' },
+    selectService: 'Selecione um serviço',
     created: 'Serviço criado com sucesso', updated: 'Serviço atualizado com sucesso', saveFailed: 'Falha ao salvar'
+  },
+  lookups: {
+    status: { active: 'Ativo', inactive: 'Inativo', draft: 'Rascunho' },
+    user_status: { active: 'Ativo', inactive: 'Inativo' },
+    role_status: { active: 'Ativo', inactive: 'Inativo' },
+    service_status: { active: 'Ativo', inactive: 'Inativo' },
+    service_category_status: { active: 'Ativo', inactive: 'Inativo' },
+    appointment_status: { pending: 'Pendente', confirmed: 'Confirmado', rescheduled: 'Reagendado', completed: 'Concluído', canceled: 'Cancelado', no_show: 'No-Show' },
+    transaction_status: { pending: 'Pendente', paid: 'Pago', failed: 'Falhou', refunded: 'Estornado' },
+    plan_status: { active: 'Ativo', inactive: 'Inativo' },
+    module_status: { active: 'Ativo', inactive: 'Inativo' },
+    notification_status: { unread: 'Não lida', read: 'Lida' },
+    notification_category: { appointments: 'Agenda', financial: 'Financeiro', system: 'Sistema', compliance: 'Compliance' },
+    notification_subcategory: { generic: 'Genérica', 'booking-created': 'Agendamento criado', 'booking-updated': 'Agendamento atualizado', 'booking-cancelled': 'Agendamento cancelado', 'payment-received': 'Pagamento recebido', 'invoice-overdue': 'Fatura em atraso', 'system-alert': 'Alerta do sistema', 'security-warning': 'Aviso de segurança' },
+    patient_origin: { indication: 'Indicação', google_ads: 'Google Ads', google_search: 'Google/Busca', social_media: 'Redes Sociais', instagram: 'Instagram', facebook: 'Facebook', whatsapp: 'WhatsApp', events: 'Eventos', partnerships: 'Parcerias', website: 'Website', others: 'Outros' },
+    schedule_status: { available: 'Disponível', unavailable: 'Indisponível' },
+    package_status: { active: 'Ativo', inactive: 'Inativo' },
+    item_status: { active: 'Ativo', inactive: 'Inativo' }
   },
   servicePackages: {
     createTitle: 'Novo Pacote', createSubtitle: 'Criar pacote de serviços', editTitle: 'Editar Pacote', editSubtitle: 'Atualizar pacote de serviços',
@@ -167,6 +218,8 @@ export default {
     thisWeek: 'Esta semana', thisMonth: 'Este mês', thisYear: 'Este ano', oneDay: '1 dia', threeDays: '3 dias', sevenDays: '7 dias', fifteenDays: '15 dias', monSun: 'seg-dom', firstLast: '1º-último', janDec: 'jan-dez', select: 'Selecionar período'
   },
   pagination: { page: 'Página', of: 'de', itemsPerPage: 'Itens por página:' },
+  // navegação
+  pagination: { page: 'Página', of: 'de', itemsPerPage: 'Itens por página:', prev: 'Anterior', next: 'Próxima' },
   components: {
     form: {
       validation: 'Validação', validationSubtitle: 'Form, regras e estados', name: 'Nome', yourName: 'Seu nome', email: 'Email', emailPlaceholder: 'email@exemplo.com', age: 'Idade',
@@ -217,10 +270,20 @@ export default {
       closableStyle: 'Closable e estilo', closableStyleSubtitle: 'closable e style', closable: 'Closable', styled: 'Estilizada', updateByKey: 'Atualização por chave', updateContent: 'update content', update: 'Atualizar', multiple: 'Múltiplas', batch: 'Lotes', open5: 'Abrir 5', open5Long: 'Abrir 5 longas',
       messageOf: 'Mensagem de {type}', positionOf: 'Posição {pos}', content: 'Conteúdo', closeableDesc: 'Fechável', customStyle: 'Custom style', loading: 'Carregando', wait: 'Aguarde...', done: 'Concluído', updated: 'Atualizado', long: 'Long',
       deleted: 'Excluído', deletedDesc: 'Registro removido com sucesso'
+    },
+    icons: {
+      title: 'Ícones', subtitle: 'Variações e tipos de ícones reutilizáveis do sistema', search: 'Buscar ícone...', copied: 'Copiado: {name}'
     }
   },
   filters: { title: 'Filtros', clearAll: 'Limpar filtros', clear: 'Limpar', searchPlaceholder: 'Buscar...', noneActive: 'Nenhum filtro ativo', selectCategoryHint: 'Selecione uma categoria ao lado para começar', summary: 'Resumo', period: 'Período', dermatology: 'Dermatologia', aesthetic: 'Estética' },
+  // seleção
+  filters: { title: 'Filtros', clearAll: 'Limpar filtros', clear: 'Limpar', searchPlaceholder: 'Buscar...', noneActive: 'Nenhum filtro ativo', selectCategoryHint: 'Selecione uma categoria ao lado para começar', summary: 'Resumo', period: 'Período', dermatology: 'Dermatologia', aesthetic: 'Estética', select: 'Selecionar' },
   report: { label: 'Relatório' },
   time: { selectTime: 'Selecionar horário', rangeLabel: 'Intervalo de Horário' },
-  appearance: { light: 'Claro', dark: 'Escuro', highContrast: 'Alto Contraste', christmas: 'Natal', newYear: 'Ano Novo' }
+  appearance: {
+    light: 'Claro', dark: 'Escuro', highContrast: 'Alto Contraste', christmas: 'Natal', newYear: 'Ano Novo',
+    colors: {
+      red: 'Vermelho', orange: 'Laranja', amber: 'Âmbar', yellow: 'Amarelo', lime: 'Lima', green: 'Verde', emerald: 'Esmeralda', teal: 'Azul-petróleo', cyan: 'Ciano', sky: 'Sky', blue: 'Azul', indigo: 'Índigo', violet: 'Violeta', purple: 'Roxo', fuchsia: 'Fúcsia', pink: 'Rosa', rose: 'Rose', slate: 'Ardósia', gray: 'Cinza', zinc: 'Zinco', neutral: 'Neutro', stone: 'Pedra'
+    }
+  }
 }

@@ -155,4 +155,14 @@ return [
     'uppercase'              => 'The :attribute field must be uppercase.',
     'url'                    => 'The :attribute field must be a valid URL.',
     'uuid'                   => 'The :attribute field must be a valid UUID.',
+    'attributes' => [
+        'name' => 'Name',
+        'description' => 'Description',
+        'price' => 'Price',
+        'billing_cycle' => 'Billing cycle',
+        'key' => 'Key',
+        'market_vertical_id' => 'Market vertical',
+        'business_id' => 'Business',
+        'business_unit_id' => 'Business unit',
+    ],
 ];

@@ -130,6 +130,8 @@ import ColorField from '@components/ui/ColorField.vue'
 import UploadBox from '@components/ui/UploadBox.vue'
 import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
 import TimeField from '@components/ui/TimeField.vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const tabs = [
   { label: t('settings.tabs.general'), value: 'geral' },
@@ -144,5 +146,3 @@ const days = ['segunda','terça','quarta','quinta','sexta','sabado','domingo']
 const closed = ref({})
 const prefs = ref({ email: true, whatsapp: true, reminders: true, marketing: false })
 </script>
-import { useI18n } from 'vue-i18n'
-const { t } = useI18n()
