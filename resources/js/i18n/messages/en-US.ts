@@ -75,6 +75,30 @@ export default {
     barSubtitle: 'Confirmed vs No-Show per day'
   }
   ,
+  dashboardV2: {
+    viewType: 'View Type',
+    perPatient: 'per patient',
+    lineTitle: 'Revenue and Appointments Evolution',
+    lineSubtitle: 'Detailed analysis of the last 6 months',
+    nextBirthdays: 'Upcoming birthdays',
+    nextBirthdaysSubtitle: 'List of upcoming birthdays',
+    emptyTitle: 'Nothing here!',
+    emptyDesc: 'No birthdays in this period',
+    financeBalance: 'Financial Balance',
+    financeBalanceSubtitle: 'Annual financial balance summary',
+    currentBalance: 'Current Balance',
+    income: 'Income',
+    expenses: 'Expenses',
+    cashflowTitle: 'Cash flow',
+    cashflowSubtitle: 'Annual cash flow summary',
+    donutTitle: 'Most Performed Procedures',
+    donutSubtitle: 'Detailed analysis by procedure type',
+    lastAppointments: 'Last appointments',
+    lastAppointmentsSubtitle: 'Track status and values of each appointment',
+    viewFull: 'Full View',
+    viewCompact: 'Compact View'
+  }
+  ,
   agenda: {
     title: 'Schedule',
     subtitle: 'Manage appointments and available times',
@@ -144,5 +168,31 @@ export default {
     barTitle: 'Monthly Performance',
     barSubtitle: 'Quantity per month',
     exportPdf: 'Export PDF'
+  }
+  ,
+  metrics: {
+    title: 'Operational Metrics',
+    subtitle: 'Track operational performance of your clinic',
+    cards: {
+      totalAppointments: 'Total Appointments',
+      confirmationRate: 'Confirmation Rate',
+      noShowRate: 'No-Show Rate',
+      reschedules: 'Reschedules',
+      cancellations: 'Cancellations',
+      newPatients: 'New Patients',
+      occupancyRate: 'Occupancy Rate',
+      avgTimePerConsult: 'Average Time/Consult'
+    },
+    deltaSuffix: 'p.p. vs previous week',
+    areaTitle: 'Weekly Evolution',
+    areaSubtitle: 'Weekly appointments tracking',
+    barTitle: 'Distribution by Time',
+    barSubtitle: 'Appointments by time of day',
+    recentAppointments: 'Recent Appointments'
+  },
+  pagination: {
+    page: 'Page',
+    of: 'of',
+    itemsPerPage: 'Items per page:'
   }
 }

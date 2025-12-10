@@ -1,20 +1,20 @@
 <template>
   <AppShell>
     <div class="space-y-4">
-      <PageHeader title="Dashboard" subtitle="Visão geral da sua clínica de estética">
+      <PageHeader :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
         <template #actions>
-          <SelectorButton :types="viewTypes" :value="viewType" label="Tipo de Visão" @select="viewType = $event || 'compact'" />
+          <SelectorButton :types="viewTypes" :value="viewType" :label="t('dashboardV2.viewType')" @select="viewType = $event || 'compact'" />
           <PeriodPickerButton v-model="period" />
-          <GlobalButton label="Atualizar" icon="RefreshCw" color="neutral" appearance="soft" />
-          <GlobalButton label="Gerar Relatório" icon="FileText" color="violet" appearance="solid" />
+          <GlobalButton :label="t('common.update')" icon="RefreshCw" color="neutral" appearance="soft" />
+          <GlobalButton :label="t('common.generateReport')" icon="FileText" color="violet" appearance="solid" />
         </template>
       </PageHeader>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Receita Mensal" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-        <StatCard title="Agendamentos" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
-        <StatCard title="por paciente" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
-        <StatCard title="NPS" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="pontos" icon="HeartHandshake" variant="green" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
+        <StatCard :title="t('dashboardV2.perPatient')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
         <StatCard title="Confirmados" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
         <StatCard title="No-Show" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
         <StatCard title="Taxa de Conversão" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="pontos" icon="TrendingUp" variant="violet" variantStyle="soft" />
@@ -23,38 +23,38 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <ChartCardLine
-          title="Evolução de Receita e Agendamentos"
-          subtitle="Análise detalhada dos últimos 6 meses"
+          :title="t('dashboardV2.lineTitle')"
+          :subtitle="t('dashboardV2.lineSubtitle')"
           legendAlign="center"
           :height="220"
           :options="lineOptions"
           :series="lineSeries"
         />
-        <Card title="Próximos aniversariantes" subtitle="Lista de aniversariantes próximos a acontecer" headerIcon="UserPlus">
-          <EmptyState title="Não há nada aqui!" description="Nenhum aniversariante neste período" icon="Smile" />
+        <Card :title="t('dashboardV2.nextBirthdays')" :subtitle="t('dashboardV2.nextBirthdaysSubtitle')" headerIcon="UserPlus">
+          <EmptyState :title="t('dashboardV2.emptyTitle')" :description="t('dashboardV2.emptyDesc')" icon="Smile" />
         </Card>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card title="Balanço Financeiro" subtitle="Resumo do balanço financeiro anual">
-          <Card variant="violet" variantStyle="outline" title="Saldo Atual">
+        <Card :title="t('dashboardV2.financeBalance')" :subtitle="t('dashboardV2.financeBalanceSubtitle')">
+          <Card variant="violet" variantStyle="outline" :title="t('dashboardV2.currentBalance')">
             <div class="text-2xl font-semibold">R$ 530,00</div>
             <div class="text-[11px] opacity-90">até R$ 530,00 previstos</div>
           </Card>
           <div class="grid grid-cols-2 gap-3 text-xs mt-3">
-            <Card variant="green" variantStyle="outline" title="Entrada">
+            <Card variant="green" variantStyle="outline" :title="t('dashboardV2.income')">
               <div>R$ 530,00</div>
               <div class="text-[11px]">até R$ 530,00 previstos</div>
             </Card>
-            <Card variant="red" variantStyle="outline" title="Saídas">
+            <Card variant="red" variantStyle="outline" :title="t('dashboardV2.expenses')">
               <div>-R$ 0,00</div>
               <div class="text-[11px]">até R$ 0,00 previstos</div>
             </Card>
           </div>
         </Card>
         <ChartCardLine
-          title="Fluxo de caixa"
-          subtitle="Resumo do fluxo do caixa anual"
+          :title="t('dashboardV2.cashflowTitle')"
+          :subtitle="t('dashboardV2.cashflowSubtitle')"
           legendAlign="center"
           :height="240"
           :options="cashflowOptions"
@@ -63,15 +63,15 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardDonut title="Procedimentos Mais Realizados" subtitle="Análise detalhada por tipo de procedimento" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
-        <ChartCardBar title="Agendamentos da Semana" subtitle="Análise detalhada de comparecimento" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
+        <ChartCardDonut :title="t('dashboardV2.donutTitle')" :subtitle="t('dashboardV2.donutSubtitle')" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
+        <ChartCardBar :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
       </div>
 
-      <Card title="Últimos atendimentos">
+      <Card :title="t('dashboardV2.lastAppointments')">
         <template #title>
           <div class="flex flex-col">
-            <span class="text-sm font-semibold">Últimos atendimentos</span>
-            <span class="text-xs text-neutral-500 font-normal">Acompanhe status e valores de cada atendimento</span>
+            <span class="text-sm font-semibold">{{ t('dashboardV2.lastAppointments') }}</span>
+            <span class="text-xs text-neutral-500 font-normal">{{ t('dashboardV2.lastAppointmentsSubtitle') }}</span>
           </div>
         </template>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
@@ -99,10 +99,12 @@ import EmptyState from '@components/ui/EmptyState.vue'
 import SelectorButton from '@components/ui/buttons/SelectorButton.vue'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const viewTypes = [
-  { label: 'Visão Completa', value: 'full' },
-  { label: 'Visão Compacta', value: 'compact' }
+  { label: t('dashboardV2.viewFull'), value: 'full' },
+  { label: t('dashboardV2.viewCompact'), value: 'compact' }
 ]
 const viewType = ref('compact')
 

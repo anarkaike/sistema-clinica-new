@@ -75,6 +75,30 @@ export default {
     barSubtitle: 'Confirmados vs No-Show por dia'
   }
   ,
+  dashboardV2: {
+    viewType: 'Tipo de Visão',
+    perPatient: 'por paciente',
+    lineTitle: 'Evolução de Receita e Agendamentos',
+    lineSubtitle: 'Análise detalhada dos últimos 6 meses',
+    nextBirthdays: 'Próximos aniversariantes',
+    nextBirthdaysSubtitle: 'Lista de aniversariantes próximos a acontecer',
+    emptyTitle: 'Não há nada aqui!',
+    emptyDesc: 'Nenhum aniversariante neste período',
+    financeBalance: 'Balanço Financeiro',
+    financeBalanceSubtitle: 'Resumo do balanço financeiro anual',
+    currentBalance: 'Saldo Atual',
+    income: 'Entrada',
+    expenses: 'Saídas',
+    cashflowTitle: 'Fluxo de caixa',
+    cashflowSubtitle: 'Resumo do fluxo do caixa anual',
+    donutTitle: 'Procedimentos Mais Realizados',
+    donutSubtitle: 'Análise detalhada por tipo de procedimento',
+    lastAppointments: 'Últimos atendimentos',
+    lastAppointmentsSubtitle: 'Acompanhe status e valores de cada atendimento',
+    viewFull: 'Visão Completa',
+    viewCompact: 'Visão Compacta'
+  }
+  ,
   agenda: {
     title: 'Agenda',
     subtitle: 'Gerencie agendamentos e horários disponíveis',
@@ -144,5 +168,31 @@ export default {
     barTitle: 'Performance Mensal',
     barSubtitle: 'Quantidade por mês',
     exportPdf: 'Exportar PDF'
+  }
+  ,
+  metrics: {
+    title: 'Métricas Operacionais',
+    subtitle: 'Acompanhe o desempenho operacional da sua clínica',
+    cards: {
+      totalAppointments: 'Agendamentos Totais',
+      confirmationRate: 'Taxa de Confirmação',
+      noShowRate: 'Taxa de No-Show',
+      reschedules: 'Reagendamentos',
+      cancellations: 'Cancelamentos',
+      newPatients: 'Novos Pacientes',
+      occupancyRate: 'Taxa de Ocupação',
+      avgTimePerConsult: 'Tempo Médio/Consulta'
+    },
+    deltaSuffix: 'p.p. vs semana anterior',
+    areaTitle: 'Evolução Semanal',
+    areaSubtitle: 'Acompanhamento de agendamentos por semana',
+    barTitle: 'Distribuição por Horário',
+    barSubtitle: 'Agendamentos por horário do dia',
+    recentAppointments: 'Agendamentos Recentes'
+  },
+  pagination: {
+    page: 'Página',
+    of: 'de',
+    itemsPerPage: 'Itens por página:'
   }
 }
