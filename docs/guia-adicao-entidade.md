@@ -28,6 +28,8 @@
 - Traits reutilizáveis:
   - `App/Models/Concerns/SyncScopes`: fornece `changedSince/excludeIds/onlyDeleted` genéricos por tabela/modelo.
   - `App/Http/Controllers/Concerns/SyncableController`: padroniza o endpoint `sync` com `{changed, deleted, serverTime}` usando scopes do modelo e `Resource` opcional.
+  - `App/Support/SyncValidator`: validação compartilhada para `updated_since/exclude_ids` e `business_id` (opcional/obrigatório).
+  - `App/Support/SearchBuilder`: helper para aplicar busca `LIKE` em múltiplas colunas com normalização de case.
 - `app/Services/<Entidade>Service.php` (opcional)
   - Orquestra regras de negócio complexas, evitando lógica no controller.
 - `app/Http/Controllers/<Entidade>Controller.php`
@@ -99,12 +101,17 @@ public function index(Request $request) {
   - Inicializa `QueryClient`, persistência IndexedDB, broadcast entre abas e Devtools.
 - `resources/js/utils/keys.ts`
   - Convenções de `queryKey` com escopo `business_id` e filtros.
+ - `resources/js/utils/text.ts`
+  - `normalizeText` para buscas acento-insensíveis.
 - `resources/js/validation/<entidade>.ts`
   - Schemas (ex.: zod) para entrada/saída.
   - Definir schemas para `services` alinhados às migrations (campos `nullable`).
 - Páginas e componentes:
 - `resources/js/Pages/<Entidade>/Index.vue`, `Create.vue`, `Edit.vue`, `Show.vue`.
 - `resources/js/modules/<entidade>/ui/List<Entidade>.vue`, combos e forms.
+ - Componentes globais:
+   - `components/lists/ListEntityItem.vue`: item padrão com avatar inicial, título, subtítulo e ações.
+   - `components/ui/Alert.vue`: feedback visual padronizado (sucesso/erro).
 
 ### Estruturas (exemplos simplificados)
 - `api.ts`:

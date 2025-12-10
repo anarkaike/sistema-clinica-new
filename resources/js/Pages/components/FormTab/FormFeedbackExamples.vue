@@ -1,11 +1,11 @@
 <template>
-  <Card title="Feedback do Form" subtitle="help e validateStatus" headerIcon="Info">
+  <Card :title="t('components.form.feedbackTitle')" :subtitle="t('components.form.feedbackSubtitle')" headerIcon="Info">
     <a-form :model="model" layout="vertical">
-      <a-form-item label="Usuário" :validateStatus="userStatus" :help="userHelp">
-        <a-input v-model:value="model.user" placeholder="Usuário" />
+      <a-form-item :label="t('components.form.user')" :validateStatus="userStatus" :help="userHelp">
+        <a-input v-model:value="model.user" :placeholder="t('components.form.user')" />
       </a-form-item>
-      <a-form-item label="Email" :validateStatus="emailStatus" :help="emailHelp">
-        <a-input v-model:value="model.email" placeholder="email@exemplo.com" />
+      <a-form-item :label="t('components.form.email')" :validateStatus="emailStatus" :help="emailHelp">
+        <a-input v-model:value="model.email" :placeholder="t('components.form.emailPlaceholder')" />
       </a-form-item>
     </a-form>
   </Card>
@@ -14,9 +14,11 @@
 <script setup>
 import { reactive, computed } from 'vue'
 import Card from '@components/ui/Card.vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 const model = reactive({ user: '', email: '' })
 const userStatus = computed(() => model.user.length < 3 ? 'error' : 'success')
-const userHelp = computed(() => model.user.length < 3 ? 'Mínimo 3 caracteres' : 'Ok')
+const userHelp = computed(() => model.user.length < 3 ? t('components.form.min3') : t('components.form.ok'))
 const emailStatus = computed(() => (/^[^@]+@[^@]+\.[^@]+$/.test(model.email) ? 'success' : 'warning'))
-const emailHelp = computed(() => (/^[^@]+@[^@]+\.[^@]+$/.test(model.email) ? 'Ok' : 'Formato de email sugerido: nome@domínio'))
+const emailHelp = computed(() => (/^[^@]+@[^@]+\.[^@]+$/.test(model.email) ? t('components.form.ok') : t('components.form.emailSuggested')))
 </script>

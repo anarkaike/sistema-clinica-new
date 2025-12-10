@@ -1,10 +1,10 @@
 <template>
   <div v-if="!props.asPopover" class="gap-2 w-full" :class="attrs.class" :style="attrs.style" :data-testid="'gp-container'">
     <div class="flex">
-      <div class="flex items-center pt-2" :data-testid="'gp-label'">
+      <div class="flex items-center -pt-1" :data-testid="'gp-label'">
         {{ labelToShow }}
       </div>
-      <div class=" flex-1 pr-[24px] pl-[10px]">
+      <div class="flex-1 pr-[24px] pl-[10px]">
         <div class="flex items-center justify-between w-[calc(100%-10px)] relative ml-[10px] mr-[10px]">
           <div
             v-for="(pos, index) in gradientPositions"
@@ -60,7 +60,7 @@
       </div>
       <div ref="focusTrapEl" tabindex="-1" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;"></div>
     </div>
-    <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 w-[calc(100%-15px)]">
+    <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 -mt-5 w-[calc(100%-15px)]">
       <div :style="gradientStyle" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" :data-testid="'gp-preview'">
         <div ref="angleSliderEl" class="w-[calc(100%-9px)]" :style="{ opacity: angleSliderFocused ? 1 : 0.3 }" :data-testid="'gp-angle-slider-wrapper'">
           <a-slider class="w-full" :min="0" :max="360" v-model:value="gradientRef.gradientAngle" :tooltipOpen="false" :tooltip="{ open: false }" />
@@ -188,8 +188,10 @@
         </div>
       </template>
       <div>
-        <div v-if="labelToShow" class="text-[12px] font-semibold mb-1" :data-testid="'gp-label'">{{ labelToShow }}</div>
-        <div :class="attrs.class" :style="[previewStyle, attrs.style]" :data-testid="'gp-popover-preview'"></div>
+        <div v-if="labelToShow" :data-testid="'gp-label'">{{ labelToShow }}</div>
+        <div class="border border-neutral-200 rounded-md p-1 !w-[calc(100%-4px)]"> 
+          <div :class="attrs.class" class=" !w-full" :style="[previewStyle, attrs.style]" :data-testid="'gp-popover-preview'"></div>
+        </div>
       </div>
     </a-popover>
   </div>
@@ -200,7 +202,7 @@ import { ref, computed, watch, onMounted, nextTick, onBeforeUnmount, useAttrs } 
 import { Modal } from 'ant-design-vue'
 import { useI18n } from 'vue-i18n'
 defineOptions({ inheritAttrs: false })
-const props = defineProps({ asPopover: { type: Boolean, default: false }, previewSize: { type: Number, default: 0 }, previewWidth: { type: Number, default: 140 }, previewHeight: { type: Number, default: 24 }, label: { type: String, default: '' } })
+const props = defineProps({ asPopover: { type: Boolean, default: false }, previewSize: { type: Number, default: 0 }, previewWidth: { type: Number, default: 140 }, previewHeight: { type: Number, default: 20 }, label: { type: String, default: '' } })
 const gradientRef = defineModel('gradient', { type: Object, default: () => ({ gradient: [], gradientAngle: 0 }) })
 const { t } = useI18n()
 const attrs = useAttrs()
