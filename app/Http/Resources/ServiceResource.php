@@ -2,9 +2,7 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class ServiceResource extends JsonResource
+class ServiceResource extends BaseResource
 {
     public function toArray($request): array
     {
@@ -25,9 +23,9 @@ class ServiceResource extends JsonResource
             'post_service_recommendations' => $this->post_service_recommendations,
             'is_active' => $this->is_active,
             'is_package_only' => $this->is_package_only,
-            'created_at' => optional($this->created_at)->toIso8601String(),
-            'updated_at' => optional($this->updated_at)->toIso8601String(),
-            'deleted_at' => optional($this->deleted_at)->toIso8601String(),
+            'created_at' => $this->iso($this->created_at),
+            'updated_at' => $this->iso($this->updated_at),
+            'deleted_at' => $this->iso($this->deleted_at),
         ];
     }
 }

@@ -24,6 +24,7 @@
 - `app/Http/Resources/<Entidade>Resource.php` e `Resources/<Entidade>Collection.php`
   - Serialização estável/canônica para o frontend.
   - Nunca expor campos sensíveis; para `users`, ocultar `password/remember_token` e normalizar campos.
+  - Usar `BaseResource` para helpers de serialização (ex.: `ISO8601` via `iso()`), mantendo consistência de timestamps.
 - Traits reutilizáveis:
   - `App/Models/Concerns/SyncScopes`: fornece `changedSince/excludeIds/onlyDeleted` genéricos por tabela/modelo.
   - `App/Http/Controllers/Concerns/SyncableController`: padroniza o endpoint `sync` com `{changed, deleted, serverTime}` usando scopes do modelo e `Resource` opcional.

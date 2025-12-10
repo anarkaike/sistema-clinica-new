@@ -1,37 +1,37 @@
 <template>
   <AppShell>
     <div class="space-y-4">
-      <PageHeader title="Métricas Operacionais" subtitle="Acompanhe o desempenho operacional da sua clínica">
+      <PageHeader :title="t('metrics.title')" :subtitle="t('metrics.subtitle')">
         <template #actions>
           <PeriodPickerButton v-model="period" />
-          <GlobalButton label="Atualizar" icon="RefreshCcw" color="blue" appearance="solid" @click="refresh" />
-          <GlobalButton label="Gerar Relatório" icon="FileText" color="violet" appearance="solid" @click="generateReport" />
+          <GlobalButton :label="t('common.update')" icon="RefreshCcw" color="blue" appearance="solid" @click="refresh" />
+          <GlobalButton :label="t('common.generateReport')" icon="FileText" color="violet" appearance="solid" @click="generateReport" />
         </template>
       </PageHeader>
 
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-        <StatCard title="Agendamentos Totais" :value="0" format="number" :delta="0.0" icon="Calendar" variant="default" variantStyle="soft" />
-        <StatCard title="Taxa de Confirmação" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="'p.p. vs semana anterior'" icon="CheckCircle" variant="green" variantStyle="soft" />
-        <StatCard title="Taxa de No-Show" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="'p.p. vs semana anterior'" invert icon="XOctagon" variant="amber" variantStyle="soft" />
-        <StatCard title="Reagendamentos" :value="0" format="number" :delta="0.0" icon="RotateCcw" variant="violet" variantStyle="soft" />
-        <StatCard title="Cancelamentos" :value="0" format="number" :delta="0.0" icon="CircleX" variant="rose" variantStyle="soft" />
-        <StatCard title="Novos Pacientes" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="green" variantStyle="soft" />
-        <StatCard title="Taxa de Ocupação" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="'p.p. vs semana anterior'" icon="TrendingUp" variant="blue" variantStyle="soft" />
-        <StatCard title="Tempo Médio/Consulta" :value="0" format="number" :delta="0.0" icon="Timer" variant="violet" variantStyle="soft" />
+        <StatCard :title="t('metrics.cards.totalAppointments')" :value="0" format="number" :delta="0.0" icon="Calendar" variant="default" variantStyle="soft" />
+        <StatCard :title="t('metrics.cards.confirmationRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="CheckCircle" variant="green" variantStyle="soft" />
+        <StatCard :title="t('metrics.cards.noShowRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+        <StatCard :title="t('metrics.cards.reschedules')" :value="0" format="number" :delta="0.0" icon="RotateCcw" variant="violet" variantStyle="soft" />
+        <StatCard :title="t('metrics.cards.cancellations')" :value="0" format="number" :delta="0.0" icon="CircleX" variant="rose" variantStyle="soft" />
+        <StatCard :title="t('metrics.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="green" variantStyle="soft" />
+        <StatCard :title="t('metrics.cards.occupancyRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="TrendingUp" variant="blue" variantStyle="soft" />
+        <StatCard :title="t('metrics.cards.avgTimePerConsult')" :value="0" format="number" :delta="0.0" icon="Timer" variant="violet" variantStyle="soft" />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <ChartCardArea
-          title="Evolução Semanal"
-          subtitle="Acompanhamento de agendamentos por semana"
+          :title="t('metrics.areaTitle')"
+          :subtitle="t('metrics.areaSubtitle')"
           legendAlign="center"
           :height="220"
           :options="evolucaoOptions"
           :series="evolucaoSeries"
         />
         <ChartCardBar
-          title="Distribuição por Horário"
-          subtitle="Agendamentos por horário do dia"
+          :title="t('metrics.barTitle')"
+          :subtitle="t('metrics.barSubtitle')"
           legendAlign="center"
           :height="240"
           :options="horarioOptions"
@@ -42,14 +42,14 @@
       <Card>
         <template #title>
           <div class="flex flex-col">
-            <span class="text-sm font-semibold">Agendamentos Recentes</span>
+            <span class="text-sm font-semibold">{{ t('metrics.recentAppointments') }}</span>
           </div>
         </template>
         <div class="flex items-center justify-between">
           <div class="text-sm text-neutral-600 flex items-center gap-2">
-            <span>Página {{ page }} de {{ pages }}</span>
+            <span>{{ t('pagination.page') }} {{ page }} {{ t('pagination.of') }} {{ pages }}</span>
             <span>·</span>
-            <span>Itens por página:</span>
+            <span>{{ t('pagination.itemsPerPage') }}</span>
             <a-select v-model:value="pageSize" size="small" style="width: 80px">
               <a-select-option :value="5">5</a-select-option>
               <a-select-option :value="10">10</a-select-option>
@@ -76,6 +76,8 @@ import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
 import Icon from '@components/ui/Icon.vue'
 import { ref } from 'vue'
 import dayjs from 'dayjs'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const page = ref(1)
 const pages = ref(1)
