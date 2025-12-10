@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use LaravelLang\Models\HasTranslations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -10,6 +11,7 @@ use App\Models\Traits\TenantOwned;
 
 class ServiceCategory extends Model
 {
+    use HasTranslations;
     use HasFactory;
     use SoftDeletes;
     use TenantOwned;
