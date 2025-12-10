@@ -14,6 +14,7 @@
             <Search class="w-4 h-4 text-neutral-500" />
             <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" placeholder="Buscar serviços por nome, código ou descrição..." />
           </div>
+          <FiltersButton :categories="serviceFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="sf" />
         </div>
 
         <ListServices :businessId="businessId" :search="search" :searchLive="searchInput" :page="page" :per_page="pageSize" :filters="filters" />
@@ -33,6 +34,7 @@ import AppShell from '@components/layout/AppShell.vue'
 import PageHeader from '@components/layout/PageHeader.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import FiltersButton from '@components/ui/buttons/FiltersButton'
 import Card from '@components/ui/Card.vue'
 import PaginationBar from '@components/ui/PaginationBar.vue'
 import ListServices from '../../modules/services/ui/ListServices.vue'
@@ -50,6 +52,7 @@ import { formatLastSync } from '../../common/lists/lastSync'
 import { serviceMatches, scopeByBusiness } from '../../modules/services/utils/filter'
 import { servicesKeys } from '../../modules/services/data/keys'
 import { resyncStaleServices } from '../../modules/services/data/queries'
+import { useServiceStatusOptions } from '../../modules/services/data/lookups'
 
 const search = ref('')
 const searchInput = ref('')
@@ -101,3 +104,7 @@ async function onSyncNow(){
   }
 }
 </script>
+const serviceStatusOptions = useServiceStatusOptions('value')
+const serviceFilterCategories = computed(() => ([
+  { key:'status', label:'Status', icon:'BadgeCheck', type:'options', selection:'single', options: serviceStatusOptions.data?.value || [] }
+]))

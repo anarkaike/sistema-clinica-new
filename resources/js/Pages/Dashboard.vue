@@ -1,31 +1,31 @@
 <template>
   <AppShell>
     <div class="space-y-4">
-      <PageHeader title="Dashboard" subtitle="Visão geral da sua clínica de estética">
+      <PageHeader :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
         <template #actions>
           <PeriodPickerButton v-model="period" />
-          <GlobalButton label="Atualizar" icon="RefreshCw" size="md" />
-          <GlobalButton label="Gerar Relatório" icon="FileDown" color="violet" appearance="solid" size="md" />
+          <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" />
+          <GlobalButton :label="t('common.generateReport')" icon="FileDown" color="violet" appearance="solid" size="md" />
         </template>
       </PageHeader>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Receita Mensal" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-        <StatCard title="Agendamentos" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
-        <StatCard title="Ticket Médio" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
-        <StatCard title="NPS Score" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="pontos" icon="HeartHandshake" variant="green" variantStyle="soft" />
-        <StatCard title="Confirmados" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
-        <StatCard title="No-Show" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
-        <StatCard title="Taxa de Conversão" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="pontos" icon="TrendingUp" variant="violet" variantStyle="soft" />
-        <StatCard title="Novos Pacientes" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.confirmed')" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="'pt'" icon="TrendingUp" variant="violet" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardLine title="Receita vs Agendamentos" subtitle="Evolução mensal da receita e número de procedimentos" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
-        <ChartCardDonut title="Procedimentos Mais Realizados (quantidade)" subtitle="Distribuição por tipo de procedimento" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
+        <ChartCardLine :title="t('dashboard.lineTitle')" :subtitle="t('dashboard.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
+        <ChartCardDonut :title="t('dashboard.donutTitle')" :subtitle="t('dashboard.donutSubtitle')" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
       </div>
 
-      <ChartCardBar title="Agendamentos da Semana" subtitle="Confirmados vs No-Show por dia" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
+      <ChartCardBar :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
     </div>
   </AppShell>
 </template>
@@ -42,6 +42,7 @@ import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import { usePage } from '@inertiajs/vue3'
 import { useAuthStore } from '../stores/auth'
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const page = usePage()
 const auth = page?.props?.auth ?? null
@@ -67,3 +68,4 @@ const period = ref({ start: null, end: null, key: 'custom' })
 
 
 </script>
+const { t } = useI18n()

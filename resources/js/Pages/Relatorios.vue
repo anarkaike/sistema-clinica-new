@@ -1,32 +1,32 @@
 <template>
   <AppShell>
     <div class="space-y-4">
-      <PageHeader title="Relatórios" subtitle="Análises detalhadas e insights do seu negócio">
+      <PageHeader :title="t('reports.title')" :subtitle="t('reports.subtitle')">
         <template #actions>
           <PeriodPickerButton v-model="period" />
-          <GlobalButton label="Exportar PDF" icon="FileDown" color="violet" appearance="solid" @click="onExportPdf" />
+          <GlobalButton :label="t('reports.exportPdf')" icon="FileDown" color="violet" appearance="solid" @click="onExportPdf" />
         </template>
       </PageHeader>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="Receita Total" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-        <StatCard title="Agendamentos" :value="81" format="number" :fractionDigits="0" :delta="0.0" icon="CalendarCheck" variant="green" variantStyle="soft" />
-        <StatCard title="Novos Pacientes" :value="49" format="number" :fractionDigits="0" :delta="0.0" icon="UserPlus" variant="violet" variantStyle="soft" />
-        <StatCard title="Ticket Médio" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="Ticket" variant="amber" variantStyle="soft" />
+        <StatCard :title="t('reports.cards.totalRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+        <StatCard :title="t('reports.cards.appointments')" :value="81" format="number" :fractionDigits="0" :delta="0.0" icon="CalendarCheck" variant="green" variantStyle="soft" />
+        <StatCard :title="t('reports.cards.newPatients')" :value="49" format="number" :fractionDigits="0" :delta="0.0" icon="UserPlus" variant="violet" variantStyle="soft" />
+        <StatCard :title="t('reports.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="Ticket" variant="amber" variantStyle="soft" />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <ChartCardArea
-          title="Evolução da Receita"
-          subtitle="Receita mensal"
+          :title="t('reports.areaTitle')"
+          :subtitle="t('reports.areaSubtitle')"
           legendAlign="start"
           :height="260"
           :options="areaOptions"
           :series="areaSeries"
         />
         <ChartCardDonut
-          title="Distribuição de Procedimentos (Quantidade)"
-          subtitle="Participação por tipo"
+          :title="t('reports.donutTitle')"
+          :subtitle="t('reports.donutSubtitle')"
           legendPosition="right"
           legendAlign="center"
           :height="260"
@@ -35,7 +35,7 @@
         />
       </div>
 
-      <Card :actions="true" title="Top Procedimentos" subtitle="Procedimentos mais realizados">
+      <Card :actions="true" :title="t('reports.topProcedures')" :subtitle="t('reports.topProceduresSubtitle')">
         <div class="space-y-2">
           <div v-for="(p, idx) in topProcedimentos" :key="p.nome" class="flex items-center justify-between px-3 py-2 rounded-lg border border-neutral-200">
             <div class="flex items-center gap-3">
@@ -53,8 +53,8 @@
       </Card>
 
       <ChartCardBar
-        title="Performance Mensal"
-        subtitle="Quantidade por mês"
+        :title="t('reports.barTitle')"
+        :subtitle="t('reports.barSubtitle')"
         legendAlign="start"
         :height="300"
         :options="barOptions"
@@ -77,6 +77,8 @@ import ChartCardBar from '@components/charts/ChartCardBar.vue'
 import Badge from '@components/ui/Badge.vue'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const period = ref({ start: dayjs().startOf('month').toDate(), end: dayjs().endOf('month').toDate(), key: 'mes' })
 

@@ -1,4 +1,4 @@
-import type { AxiosInstance, AxiosRequestConfig, AxiosError } from 'axios'
+import type { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios'
 import { pinia } from '../stores'
 import { useAuthStore } from '../stores/auth'
 import { postJSON } from '../services/http'
@@ -31,11 +31,11 @@ async function tryRefreshToken(): Promise<string | null> {
 }
 
 export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn) {
-  client.interceptors.request.use((config: AxiosRequestConfig) => {
+  client.interceptors.request.use((config: InternalAxiosRequestConfig) => {
     const auth = useAuthStore(pinia)
     const token = auth.token
     if (token) {
-      config.headers = config.headers || {}
+      config.headers = (config.headers || ({} as any)) as any
       ;(config.headers as any).Authorization = `Bearer ${token}`
     } else if ((config?.headers as any)?.Authorization) {
       delete (config.headers as any).Authorization
@@ -51,7 +51,7 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
       if (status === 401 && original) {
         const newToken = await tryRefreshToken()
         if (newToken) {
-          original.headers = original.headers || {}
+          original.headers = (original.headers || ({} as any)) as any
           ;(original.headers as any).Authorization = `Bearer ${newToken}`
           return client.request(original)
         }

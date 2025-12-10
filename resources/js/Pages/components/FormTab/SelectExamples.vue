@@ -26,10 +26,15 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import Card from '@components/ui/Card.vue'
 import FieldSelect from '@components/forms/FieldSelect.vue'
-const opts = [ { label: 'Alpha', value: 'a' }, { label: 'Beta', value: 'b' }, { label: 'Gamma', value: 'c' } ]
+import { useUserStatusOptions } from '../../modules/users/data/lookups'
+import { useServiceStatusOptions } from '../../modules/services/data/lookups'
+
+const userStatus = useUserStatusOptions('value')
+const serviceStatus = useServiceStatusOptions('id')
+const opts = computed(() => userStatus.data?.value || [])
 const tree = [ { title: 'Node 1', value: 'n1', children: [ { title: 'Child 1', value: 'n1-1' } ] } ]
 const casc = [ { label: 'Z1', value: 'z1', children: [ { label: 'Z1-A', value: 'z1a' } ] } ]
 const s1 = ref(null)

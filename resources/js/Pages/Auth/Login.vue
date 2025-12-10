@@ -8,32 +8,35 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M7 8h8M7 12h8M7 16h5" />
             </svg>
           </div>
-          <h1 class="text-white text-xl font-semibold">Bem Vindo!</h1>
-          <p class="text-white/60 text-sm">ClinicaCare</p>
+          <h1 class="text-white text-xl font-semibold">{{ t('app.welcome') }}</h1>
+          <p class="text-white/60 text-sm">{{ t('app.title') }}</p>
+          <div class="mt-2">
+            <LocaleSwitcher />
+          </div>
         </div>
 
         <form class="mt-6 space-y-4" @submit.prevent="submit">
           <div>
-            <label class="sr-only" for="username">Usuário</label>
+            <label class="sr-only" for="username">{{ t('auth.username') }}</label>
             <input
               id="username"
               type="text"
               v-model="form.username"
               class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2"
-              placeholder="Usuário"
+              :placeholder="t('auth.username')"
               autocomplete="username"
               v-if="!isRegister"
             />
           </div>
 
           <div class="relative" v-if="!isRegister">
-            <label class="sr-only" for="password">Senha</label>
+            <label class="sr-only" for="password">{{ t('auth.password') }}</label>
             <input
               :type="showPassword ? 'text' : 'password'"
               id="password"
               v-model="form.password"
               class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2 pr-10"
-              placeholder="Senha"
+              :placeholder="t('auth.password')"
               autocomplete="current-password"
             />
             <button type="button" @click="showPassword = !showPassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-white/70 hover:text-white">
@@ -49,8 +52,8 @@
 
           <div v-if="isRegister" class="space-y-3">
             <div>
-              <label class="sr-only" for="business_name">Nome da Clínica</label>
-              <input id="business_name" type="text" v-model="register.business.name" class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2" placeholder="Nome da Clínica" />
+              <label class="sr-only" for="business_name">{{ t('auth.registerClinic') }}</label>
+              <input id="business_name" type="text" v-model="register.business.name" class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2" :placeholder="t('auth.registerClinic')" />
               <p v-if="errors['business.name']" class="text-red-400 text-xs mt-1">{{ errors['business.name'] }}</p>
             </div>
             <div class="grid grid-cols-1 gap-3">
@@ -88,12 +91,12 @@
             </div>
           </div>
 
-          <button v-if="!isRegister" type="submit" class="w-full rounded-md bg-blue-600 hover:bg-blue-500 text-white font-medium py-2">Login</button>
-          <button v-else type="submit" class="w-full rounded-md bg-blue-600 hover:bg-blue-500 text-white font-medium py-2">Cadastrar</button>
-          <button type="button" class="w-full bg-transparent text-white/90 hover:text-white font-medium py-2" @click="toggleMode">{{ isRegister ? 'Voltar para Login' : 'Cadastrar Minha Clinica' }}</button>
+          <button v-if="!isRegister" type="submit" class="w-full rounded-md bg-blue-600 hover:bg-blue-500 text-white font-medium py-2">{{ t('auth.login') }}</button>
+          <button v-else type="submit" class="w-full rounded-md bg-blue-600 hover:bg-blue-500 text-white font-medium py-2">{{ t('auth.register') }}</button>
+          <button type="button" class="w-full bg-transparent text-white/90 hover:text-white font-medium py-2" @click="toggleMode">{{ isRegister ? t('auth.backToLogin') : t('auth.registerClinic') }}</button>
         </form>
 
-        <div class="mt-6 text-center text-white/60 text-xs">ClinicaCare</div>
+        <div class="mt-6 text-center text-white/60 text-xs">{{ t('app.title') }}</div>
       </div>
     </div>
   </div>
@@ -101,9 +104,13 @@
 
 <script setup>
 import { reactive, ref, computed } from 'vue';
+import { useI18n } from 'vue-i18n'
 import { router, usePage } from '@inertiajs/vue3';
 import { useAuthStore } from '../../stores/auth';
 import { getPasswordScore, getStrengthColor, getStrengthPercent } from '../../utils/passwordStrength';
+import LocaleSwitcher from '../../components/ui/LocaleSwitcher.vue'
+
+const { t } = useI18n()
 
 const form = reactive({ username: '', password: '' });
 const register = reactive({

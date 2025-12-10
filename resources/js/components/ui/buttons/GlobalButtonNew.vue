@@ -60,7 +60,7 @@ onMounted(async () => { presetRef.value = props.preset || await loadThemePreset(
 const buttonStyleComputed = computed(() => {
   const preset = (props.preset || presetRef.value)
   if (!preset) return null
-  const baseOpts = { variant: props.variant, appearance: props.appearance as Appearance, target: 'button' }
+  const baseOpts = { variant: props.variant, appearance: props.appearance as Appearance, target: 'button' as any }
   const bgBase = resolveTokenTheme('btn.bg', baseOpts, mode.value, preset) as string
   const text = resolveTokenTheme('btn.text', baseOpts, mode.value, preset) as string
   const border = resolveTokenTheme('btn.border', baseOpts, mode.value, preset) as string

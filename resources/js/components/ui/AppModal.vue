@@ -41,8 +41,8 @@
       <div class="flex items-center justify-between w-full">
         <slot name="footer">
           <div class="flex justify-end gap-2 w-full">
-            <a-button @click="onCancel">Cancelar</a-button>
-            <a-button type="primary" @click="onOk">Salvar</a-button>
+            <a-button @click="onCancel">{{ t('common.cancel') }}</a-button>
+            <a-button type="primary" @click="onOk">{{ t('common.save') }}</a-button>
           </div>
         </slot>
       </div>
@@ -53,6 +53,7 @@
 <script setup>
 import { computed, watch, ref } from 'vue'
 import Icon from '../ui/Icon.vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
   open: { type: Boolean, default: false },
@@ -120,3 +121,4 @@ function onOk(){ emit('ok') }
   overflow-y: auto;
 }
 </style>
+const { t } = useI18n()

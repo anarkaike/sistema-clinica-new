@@ -24,11 +24,15 @@
 - `app/Http/Resources/<Entidade>Resource.php` e `Resources/<Entidade>Collection.php`
   - Serialização estável/canônica para o frontend.
   - Nunca expor campos sensíveis; para `users`, ocultar `password/remember_token` e normalizar campos.
+- Traits reutilizáveis:
+  - `App/Models/Concerns/SyncScopes`: fornece `changedSince/excludeIds/onlyDeleted` genéricos por tabela/modelo.
+  - `App/Http/Controllers/Concerns/SyncableController`: padroniza o endpoint `sync` com `{changed, deleted, serverTime}` usando scopes do modelo e `Resource` opcional.
 - `app/Services/<Entidade>Service.php` (opcional)
   - Orquestra regras de negócio complexas, evitando lógica no controller.
 - `app/Http/Controllers/<Entidade>Controller.php`
   - Endpoints CRUD; paginar, filtrar por `business_id`, ordenar; usar Resources.
   - Para entidades sem coluna direta `business_id` (ex.: `users`), use `ResourceController` com escopo por `TenantContext` e aplique policies por posse (membership).
+  - Preferir herdar a lógica de `sync` via `SyncableController` definindo apenas colunas de `deleted` (ex.: `services.service_id as id` ou `users.id`) e `Resource` da entidade.
 - `routes/api.php`
   - Rotas RESTful (`/api/v1/<entidade>`), incluindo sync/delta (ver seção Sync), protegidas por `auth:sanctum`.
   - Rotas CRUD devem estar versionadas (`/api/v1`) e protegidas por `auth:sanctum` e `throttle:api`.
@@ -75,13 +79,17 @@ public function index(Request $request) {
   - Cliente HTTP único (fetch/axios) com interceptors de auth, ETag/If-None-Match, cancelamento.
 - `resources/js/modules/<entidade>/api.ts`
   - Funções de request: `list`, `getById`, `create`, `update`, `remove`, `syncDelta`.
+  - Usar `entityApiFactory` para criar APIs REST compartilhadas com normalizadores por entidade (ex.: `service_id → id`, zod em `users`).
 - `resources/js/modules/<entidade>/queries.ts`
   - Hooks com TanStack Query: `useList`, `useById`, `useCreate`, `useUpdate`, `useRemove`, `useSyncDelta`.
+  - Usar `entityQueriesFactory` para gerar hooks com atualização de catálogo, índice e `placeholderData` com filtro customizável.
 - `resources/js/modules/<entidade>/catalog/<entidade>.store.ts`
   - Estado normalizado: `records` (Map id→registro), `order` (ids), `indexes: Record<key, { ids, meta, lastSyncAt }>` e `summaries: Record<key, { meta, lastSyncAt }>`; operações `upsert`, `remove`, `setIndex`, `setSummary` e persistência.
+  - Usar `catalogFactory` para criar stores: `resources/js/common/catalog/catalogFactory.ts` (`createCatalogStore(entityKey, storeName, keyToString)`).
 - `resources/js/modules/<entidade>/catalog/selectors.ts`
   - Seletores reativos para listas/combos/detalhes a partir do catálogo.
   - Implementar seletores para todas as entidades (`users`, `services`) com meta derivada do índice.
+  - Usar `selectorsFactory`: `resources/js/common/catalog/selectorsFactory.ts` para `selectList/selectById` com `useStore`, `keys` e `keyToString`.
 - `resources/js/app/bootstrap/queryClient.ts`
   - Inicializa `QueryClient`, persistência IndexedDB, broadcast entre abas e Devtools.
 - `resources/js/utils/keys.ts`
@@ -144,10 +152,11 @@ export const keys = {
   - Rotas em `routes/api.php` (incluindo `sync`).
   - Factory/Seeder.
   - Para `users`: usar `ResourceController`, aplicar Policy por membership e criar `Membership` no `Observer`.
+  - Reutilizar `SyncScopes` no Model e `SyncableController` no Controller.
 - Frontend:
   - `api.ts` com funções CRUD e `syncDelta`.
   - `queries.ts` com `queryKey` escopados.
-  - `catalog` entidade + seletores.
+  - `catalog` entidade + seletores (preferir `catalogFactory` e `selectorsFactory`).
   - Páginas e componentes essenciais.
   - Bootstrap de `QueryClient` com persistência/broadcast.
   - Validações e utils.

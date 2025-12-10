@@ -16,15 +16,15 @@
           <slot />
         </main>
         <footer class="px-6 py-3 text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
-          <div>© 2025 Demo Clinic</div>
+          <div>© 2025 {{ t('app.title') }}</div>
           <div class="inline-flex items-center gap-3">
-            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="goComponents" aria-label="Componentes">
+            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="goComponents" :aria-label="t('menu.components')">
               <Icon name="Shapes" class="w-4 h-4" />
             </button>
-            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="openDocs" aria-label="API Docs">
+            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="openDocs" :aria-label="t('menu.apiDocs')">
               <Icon name="Book" class="w-4 h-4" />
             </button>
-            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="goThemeBuilder" aria-label="Theme Builder">
+            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="goThemeBuilder" :aria-label="t('menu.themeBuilder')">
               <Icon name="Palette" class="w-4 h-4" />
             </button>
           </div>
@@ -40,9 +40,11 @@ import Sidebar from './Sidebar.vue'
 import HeaderBar from './HeaderBar.vue'
 import Icon from '../ui/Icon.vue'
 import { usePage, router } from '@inertiajs/vue3'
+import { useI18n } from 'vue-i18n'
 
 const page = usePage()
-const user = computed(() => page.props.auth?.user || { name: 'Usuário' })
+const { t } = useI18n()
+const user = computed(() => page.props.auth?.user || { name: t('common.user') })
 
 const STORAGE_KEY = 'ui:sidebarCollapsed'
 const initial = localStorage.getItem(STORAGE_KEY)
@@ -79,28 +81,27 @@ function goThemeBuilder(){
 
 const menuItems = [
   {
-    key: 'dashboard', label: 'Dashboard', icon: 'LayoutDashboard', children: [
-      { key: 'dash-geral', label: 'Geral', href: '/dashboard', icon: 'Home' },
-      { key: 'dash-v2', label: 'Dashboard V2', href: '/dashboard-v2', icon: 'LayoutDashboard' },
-      { key: 'dash-metricas', label: 'Métricas Operacionais', href: '/metricas', icon: 'LineChart' },
-      { key: 'dash-financeiro', label: 'Financeiro', href: '/financeiro', icon: 'DollarSign' },
-      { key: 'dash-relatorios', label: 'Relatórios', href: '/relatorios', icon: 'BarChart3' },
-      { key: 'dash-experiencia', label: 'Experiência do Paciente', href: '/experiencia', icon: 'Heart' },
+    key: 'dashboard', label: t('menu.dashboard'), icon: 'LayoutDashboard', children: [
+      { key: 'dash-geral', label: t('menu.general'), href: '/dashboard', icon: 'Home' },
+      { key: 'dash-v2', label: t('menu.dashboardV2'), href: '/dashboard-v2', icon: 'LayoutDashboard' },
+      { key: 'dash-metricas', label: t('menu.metrics'), href: '/metricas', icon: 'LineChart' },
+      { key: 'dash-financeiro', label: t('menu.finance'), href: '/financeiro', icon: 'DollarSign' },
+      { key: 'dash-relatorios', label: t('menu.reports'), href: '/relatorios', icon: 'BarChart3' },
+      { key: 'dash-experiencia', label: t('menu.patientExperience'), href: '/experiencia', icon: 'Heart' },
     ]
   },
-  { key: 'agenda', label: 'Agenda', icon: 'Calendar', href: '/agenda' },
-  { key: 'comandas', label: 'Comandas', icon: 'ReceiptText', href: '/comandas' },
-  { key: 'pacientes', label: 'Pacientes', icon: 'Users', href: '/pacientes' },
+  { key: 'agenda', label: t('menu.agenda'), icon: 'Calendar', href: '/agenda' },
+  { key: 'comandas', label: t('menu.orders'), icon: 'ReceiptText', href: '/comandas' },
+  { key: 'pacientes', label: t('menu.patients'), icon: 'Users', href: '/pacientes' },
   {
-    key: 'config', label: 'Configurações', icon: 'Settings', children: [
-      { key: 'config-geral', label: 'Geral', href: '/settings', icon: 'Settings' },
-      { key: 'config-pacotes', label: 'Pacotes', href: '/settings/pacotes', icon: 'Package' },
-      { key: 'config-proced', label: 'Procedimentos', href: '/settings/procedimentos', icon: 'Scissors' },
-      { key: 'config-servicos', label: 'Serviços', href: '/services', icon: 'Stethoscope' },
-      { key: 'config-usuarios', label: 'Usuários', href: '/users', icon: 'Users' },
-      { key: 'config-api', label: 'API Reference', href: '/settings/api', icon: 'Book' },
+    key: 'config', label: t('menu.settings'), icon: 'Settings', children: [
+      { key: 'config-geral', label: t('menu.settingsGeneral'), href: '/settings', icon: 'Settings' },
+      { key: 'config-pacotes', label: t('menu.settingsPackages'), href: '/settings/pacotes', icon: 'Package' },
+      { key: 'config-proced', label: t('menu.settingsProcedures'), href: '/settings/procedimentos', icon: 'Scissors' },
+      { key: 'config-servicos', label: t('menu.settingsServices'), href: '/services', icon: 'Stethoscope' },
+      { key: 'config-usuarios', label: t('menu.settingsUsers'), href: '/users', icon: 'Users' },
+      { key: 'config-api', label: t('menu.settingsApi'), href: '/settings/api', icon: 'Book' },
     ]
   }
 ]
-
 </script>

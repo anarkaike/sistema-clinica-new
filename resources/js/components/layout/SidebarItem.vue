@@ -10,6 +10,8 @@
             : 'hover:bg-slate-100 text-slate-700 dark:hover:bg-blue-900 dark:text-neutral-200'
         ]"
         :aria-label="item.label"
+        role="menuitem"
+        tabindex="0"
       >
         <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
         <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
@@ -26,23 +28,28 @@
           : 'hover:bg-slate-100 text-slate-700 dark:hover:bg-blue-900 dark:text-neutral-200'
       ]"
       :aria-label="item.label"
+      role="menuitem"
+      tabindex="0"
     >
       <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
       <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
       <span v-if="isActive(item?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/40 via-blue-500/10 to-transparent pointer-events-none rounded-[20px]"></span>
     </a>
-    <div v-else data-group="menu-group" :class="['relative rounded-lg overflow-hidden', (showGradients || showCollapsedGradients) ? 'bg-white dark:bg-gradient-to-br dark:from-sky-950 dark:to-slate-900' : '', showBorder ? 'border-l-2 border-slate-200 dark:border-slate-800' : '']">
+    <div v-else data-group="menu-group" :class="['relative rounded-lg overflow-hidden', (showGradients || showCollapsedGradients) ? 'bg-white dark:bg-gradient-to-br dark:from-sky-950 dark:to-slate-900' : '', showBorder ? 'border-l-2 border-slate-200 dark:border-slate-800' : '']" role="menu" aria-label="Submenu">
       <span v-if="showGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-slate-400/35 via-slate-200/8 to-transparent pointer-events-none rounded-[20px] dark:hidden"></span>
       <span v-if="showCollapsedGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-slate-400/30 via-slate-200/6 to-transparent pointer-events-none rounded-[20px] dark:hidden"></span>
       <a-tooltip v-if="item.children && collapsed" :title="item.label" placement="right">
         <button
           @click="toggle"
+          @keydown.enter.prevent="toggle"
+          @keydown.space.prevent="toggle"
           :class="[
             'w-full flex items-center gap-2 px-3 py-2 rounded',
             hasActiveChild ? 'bg-slate-50 text-slate-800 dark:bg-neutral-800 dark:text-neutral-200' : 'hover:bg-slate-100 text-slate-700 dark:hover:bg-blue-900 dark:text-neutral-200'
           ]"
           :disabled="hasActiveChild"
           :aria-label="item.label"
+          :aria-expanded="open"
         >
           <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
           <span v-if="!collapsed && !animating" class="flex-1 text-left text-sm">{{ item.label }}</span>
@@ -52,12 +59,15 @@
       <button
         v-else
         @click="toggle"
+        @keydown.enter.prevent="toggle"
+        @keydown.space.prevent="toggle"
         :class="[
           'w-full flex items-center gap-2 px-3 py-2 rounded',
             hasActiveChild ? 'bg-slate-50 text-slate-800 dark:bg-neutral-800 dark:text-neutral-200' : 'hover:bg-slate-100 text-slate-700 dark:hover:bg-blue-900 dark:text-neutral-200'
         ]"
         :disabled="hasActiveChild"
         :aria-label="item.label"
+        :aria-expanded="open"
       >
         <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
         <span v-if="!collapsed && !animating" class="flex-1 text-left text-sm">{{ item.label }}</span>
@@ -66,6 +76,7 @@
       <div
         v-show="open && !collapsed && !animating"
         class="ml-2 mt-1 space-y-1"
+        role="menu"
       >
         <a
           v-for="child in item.children"
@@ -77,6 +88,8 @@
               ? activeClasses
               : 'hover:bg-slate-100 text-slate-700 dark:hover:bg-blue-900 dark:text-neutral-200'
           ]"
+          role="menuitem"
+          tabindex="0"
         >
           <span class="flex items-center gap-2">
             <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4 shrink-0" />
@@ -100,6 +113,8 @@
                 isActive(child?.href) ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 text-slate-500 dark:hover:bg-blue-900 dark:text-neutral-300'
               ]"
               :aria-label="child.label"
+              role="menuitem"
+              tabindex="0"
             >
               <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4" />
               <Icon v-else name="Circle" class="w-4 h-4" />
@@ -117,6 +132,8 @@
               isActive(child?.href) ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 text-slate-500 dark:hover:bg-blue-900 dark:text-neutral-300'
             ]"
             :aria-label="child.label"
+            role="menuitem"
+            tabindex="0"
           >
             <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4" />
             <Icon v-else name="Circle" class="w-4 h-4" />
