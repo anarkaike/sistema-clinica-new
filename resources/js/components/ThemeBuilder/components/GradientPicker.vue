@@ -208,7 +208,12 @@ const { t } = useI18n()
 const attrs = useAttrs()
 
 const gradientPositions = computed({
-  get() { return (gradientRef.value.gradient || []).map(g => g.position) },
+  get() {
+    const stops = Array.isArray(gradientRef.value.gradient) && (gradientRef.value.gradient.length > 0)
+      ? gradientRef.value.gradient
+      : DEFAULT_STOPS
+    return stops.map(g => g.position)
+  },
   set(val) {
     const stops = gradientRef.value.gradient || []
     const len = Math.min(stops.length, Array.isArray(val) ? val.length : 0)
@@ -464,20 +469,20 @@ onMounted(() => {
   if (gradientRef.value.gradientAngle == null) gradientRef.value.gradientAngle = 0
   if (selectedGradientIndex.value >= (gradientRef.value.gradient?.length || 0)) selectedGradientIndex.value = 0
   nextTick(() => {
-  bindSliderListeners()
-  applyHandleColors(); applyStopHoverColors()
-  updateInlinePickerPosition()
-  const angleHost = angleSliderEl.value && (angleSliderEl.value.$el || angleSliderEl.value)
-  if (angleHost) {
-    const focusIn = () => { angleSliderFocused.value = true }
-    const focusOut = () => { angleSliderFocused.value = false }
-    const pointerDown = () => { angleSliderFocused.value = true }
-    angleHost.addEventListener('focusin', focusIn)
-    angleHost.addEventListener('focusout', focusOut)
-    angleHost.addEventListener('pointerdown', pointerDown)
-  }
-  window.addEventListener('resize', updateInlinePickerPosition)
-  window.addEventListener('scroll', updateInlinePickerPosition, true)
+    bindSliderListeners()
+    applyHandleColors(); applyStopHoverColors()
+    updateInlinePickerPosition()
+    const angleHost = angleSliderEl.value && (angleSliderEl.value.$el || angleSliderEl.value)
+    if (angleHost) {
+      const focusIn = () => { angleSliderFocused.value = true }
+      const focusOut = () => { angleSliderFocused.value = false }
+      const pointerDown = () => { angleSliderFocused.value = true }
+      angleHost.addEventListener('focusin', focusIn)
+      angleHost.addEventListener('focusout', focusOut)
+      angleHost.addEventListener('pointerdown', pointerDown)
+    }
+    window.addEventListener('resize', updateInlinePickerPosition)
+    window.addEventListener('scroll', updateInlinePickerPosition, true)
   })
 })
 

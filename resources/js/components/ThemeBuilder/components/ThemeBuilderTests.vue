@@ -48,6 +48,16 @@ const getCfgObj = () => {
   return hasValue ? configs.value : configs
 }
 const sf = () => (typeof screenForm?.value !== 'undefined' ? screenForm.value : screenForm)
+const defaultPreset = () => ({
+  bg: '#CCCCCC',
+  title: '#000000',
+  subtitle: '#000000',
+  icon: '#000000',
+  gradient: [ { color: '#CCCCCC', position: 0 }, { color: '#FFFFFF', position: 100 } ],
+  gradientAngle: 0,
+  border: '#000000',
+  text: '#000000'
+})
 const ensureColorMainPath = () => {
   const obj = getCfgObj()
   const themeKey = sf()?.activeTheme || 'light'
@@ -55,17 +65,20 @@ const ensureColorMainPath = () => {
   if (!obj[themeKey]) obj[themeKey] = {}
   if (!obj[themeKey].colors) obj[themeKey].colors = {}
   if (!obj[themeKey].colors[colorKey]) obj[themeKey].colors[colorKey] = {}
-  if (!obj[themeKey].colors[colorKey].colorMain) {
-    obj[themeKey].colors[colorKey].colorMain = {
-      bg: '#CCCCCC',
-      title: '#000000',
-      subtitle: '#000000',
-      icon: '#000000',
-      gradient: [ { color: '#CCCCCC', position: 0 }, { color: '#FFFFFF', position: 100 } ],
-      gradientAngle: 0,
-      border: '#000000',
-      text: '#000000'
+  const cm = obj[themeKey].colors[colorKey].colorMain
+  if (!cm || typeof cm !== 'object') {
+    obj[themeKey].colors[colorKey].colorMain = { default: defaultPreset(), header: defaultPreset(), footer: defaultPreset() }
+  } else {
+    const rootKeys = ['bg','title','subtitle','icon','gradient','gradientAngle','border','text']
+    const hasRoot = rootKeys.some(k => k in cm)
+    if (hasRoot) {
+      const next = { ...(cm.default || defaultPreset()) }
+      rootKeys.forEach(k => { if (k in cm) next[k] = cm[k] })
+      cm.default = next
+      rootKeys.forEach(k => { if (k in cm) delete cm[k] })
     }
+    if (!cm.header) cm.header = defaultPreset()
+    if (!cm.footer) cm.footer = defaultPreset()
   }
 }
 
@@ -152,6 +165,8 @@ const activeColorKey = computed({
     screenForm.value = { ...base, activeColor: v }
   }
 })
+
+// JSON parcial é filtrado em ThemeBuilderJson.vue; as abas permanecem completas
 </script>
 <style scoped>
 .color-tab-label { opacity: 0.4; transition: opacity 0.5s ease-in-out; }

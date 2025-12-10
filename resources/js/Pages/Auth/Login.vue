@@ -58,22 +58,22 @@
             </div>
             <div class="grid grid-cols-1 gap-3">
               <div>
-                <label class="sr-only" for="unit_email">Email da Unidade</label>
-                <input id="unit_email" type="email" v-model="register.unit.email" class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2" placeholder="Email da Unidade" />
+                <label class="sr-only" for="unit_email">{{ t('auth.unitEmail') }}</label>
+                <input id="unit_email" type="email" v-model="register.unit.email" class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2" :placeholder="t('auth.unitEmail')" />
                 <p v-if="errors['unit.email']" class="text-red-400 text-xs mt-1">{{ errors['unit.email'] }}</p>
               </div>
               <div>
-                <label class="sr-only" for="user_name">Seu Nome</label>
-                <input id="user_name" type="text" v-model="register.user.name" class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2" placeholder="Seu Nome" />
+                <label class="sr-only" for="user_name">{{ t('auth.yourName') }}</label>
+                <input id="user_name" type="text" v-model="register.user.name" class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2" :placeholder="t('auth.yourName')" />
                 <p v-if="errors['user.name']" class="text-red-400 text-xs mt-1">{{ errors['user.name'] }}</p>
               </div>
               <div>
-                <label class="sr-only" for="user_email">Seu Email</label>
-                <input id="user_email" type="email" v-model="register.user.email" class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2" placeholder="Seu Email" />
+                <label class="sr-only" for="user_email">{{ t('auth.yourEmail') }}</label>
+                <input id="user_email" type="email" v-model="register.user.email" class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2" :placeholder="t('auth.yourEmail')" />
                 <p v-if="errors['user.email']" class="text-red-400 text-xs mt-1">{{ errors['user.email'] }}</p>
               </div>
               <div class="relative">
-                <label class="sr-only" for="user_password">Senha</label>
+                <label class="sr-only" for="user_password">{{ t('auth.password') }}</label>
                 <input :type="showPassword ? 'text' : 'password'" id="user_password" v-model="register.user.password" class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2 pr-10" placeholder="Senha" autocomplete="new-password" />
                 <button type="button" @click="showPassword = !showPassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-white/70 hover:text-white">
                   <svg v-if="!showPassword" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.644C3.423 7.51 7.36 4.5 12 4.5c4.64 0 8.577 3.01 9.964 7.178.07.207.07.437 0 .644C20.577 16.49 16.64 19.5 12 19.5c-4.64 0-8.577-3.01-9.964-7.178z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
@@ -84,8 +84,8 @@
                 </div>
               </div>
               <div>
-                <label class="sr-only" for="user_password_confirmation">Confirmar Senha</label>
-                <input :type="showPassword ? 'text' : 'password'" id="user_password_confirmation" v-model="register.user.password_confirmation" class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2" placeholder="Confirmar Senha" autocomplete="new-password" />
+                <label class="sr-only" for="user_password_confirmation">{{ t('auth.passwordConfirm') }}</label>
+                <input :type="showPassword ? 'text' : 'password'" id="user_password_confirmation" v-model="register.user.password_confirmation" class="w-full rounded-md bg-neutral-800 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 px-4 py-2" :placeholder="t('auth.passwordConfirm')" autocomplete="new-password" />
                 <p v-if="errors['user.password']" class="text-red-400 text-xs mt-1">{{ errors['user.password'] }}</p>
               </div>
             </div>

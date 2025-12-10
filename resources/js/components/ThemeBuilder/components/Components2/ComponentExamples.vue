@@ -5,7 +5,7 @@
       :subtitle="t('themeBuilder.componentExamples.subtitle')"
     />
 
-    <a-tabs>
+    <a-tabs v-model:activeKey="activeSubKey">
       <a-tab-pane key="default" tab="Padrão">
         <div class="-mt-2 mb-2">Configuração padrão do componente</div>
         <ColorPalettePoints v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subDefault" />
@@ -79,4 +79,9 @@ const ensureKey = (key) => { const sc = subconfigs.value || (subconfigs.value = 
 const subDefault = computed({ get(){ ensureKey('default'); return subconfigs.value.default }, set(v){ ensureKey('default'); subconfigs.value.default = v || defaultPreset() } })
 const subHeader  = computed({ get(){ ensureKey('header');  return subconfigs.value.header },  set(v){ ensureKey('header');  subconfigs.value.header  = v || defaultPreset() } })
 const subFooter  = computed({ get(){ ensureKey('footer');  return subconfigs.value.footer },  set(v){ ensureKey('footer');  subconfigs.value.footer  = v || defaultPreset() } })
+
+const activeSubKey = computed({
+  get() { return (sf()?.activeSubKey) || 'default' },
+  set(v) { const s = sf(); s.activeSubKey = v }
+})
 </script>
