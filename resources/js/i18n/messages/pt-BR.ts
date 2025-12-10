@@ -19,7 +19,10 @@ export default {
     update: 'Atualizar',
     generateReport: 'Gerar Relatório',
     lastSync: 'Última sync',
-    today: 'Hoje'
+    today: 'Hoje',
+    create: 'Cadastrar',
+    edit: 'Editar',
+    delete: 'Excluir'
   },
   menu: {
     dashboard: 'Dashboard',
@@ -217,6 +220,31 @@ export default {
     alertMarketing: 'E-mails de Marketing', alertMarketingDesc: 'Receba dicas e novidades sobre estética'
   }
   ,
+  theme: {
+    buttons: {
+      standardAppearance: 'Aparência de botões padronizados por função',
+      standardSubtitle: 'Estilos padrões para botões com funcionalidades específicas',
+      primary: 'Primário',
+      secondary: 'Secundário',
+      confirm: 'Confirmar',
+      info: 'Informação',
+      warning: 'Aviso',
+      specialTitle: 'Botões com funcionalidades especiais',
+      specialSubtitle: 'Botões que permitem seleções e opções diversas',
+      singleSelect: 'Seleção Única',
+      multiSelect: 'Seleção Múltipla'
+    },
+    types: { consultation: 'Consulta', procedure: 'Procedimento' },
+    categories: { promotions: 'Promoções', news: 'Novidades', aesthetic: 'Estéticos', surgery: 'Cirúrgicos', derm: 'Dermatológicos' },
+    gradient: {
+      background: 'Fundo Gradiente:',
+      addPointTitle: 'Adicionar novo ponto?',
+      addPointContent: 'Deseja adicionar um ponto em {percent}%?',
+      add: 'Adicionar',
+      deletePointTitle: 'Excluir ponto?',
+      deletePointContent: 'Deseja excluir o ponto em {percent}%?'
+    }
+  },
   metrics: {
     title: 'Métricas Operacionais',
     subtitle: 'Acompanhe o desempenho operacional da sua clínica',

@@ -20,7 +20,7 @@
 
       <div class="flex items-center gap-2">
         <input class="flex-1 h-10 rounded-full bg-neutral-100 px-4 text-sm" placeholder="Buscar pacientes por nome, email, telefone..." v-model="q" />
-        <button class="h-10 px-3 rounded-md bg-neutral-100 text-sm">Filtros</button>
+        <FiltersButton :categories="patientFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="pf" />
       </div>
 
       <ExpandableList :items="filtered" key-field="id">
@@ -48,14 +48,26 @@ import ExpandableList from '@components/lists/ExpandableList.vue'
 import PatientRow from '@components/patients/PatientRow.vue'
 import PatientDetails from '@components/patients/PatientDetails.vue'
 import { usePage } from '@inertiajs/vue3'
+import FiltersButton from '@components/ui/buttons/FiltersButton'
+import { useLookupsByType } from '../../modules/lookups/data/queries'
 
 const tabs = [ { label: 'Lista de Pacientes', value: 'lista' }, { label: 'Procedimentos Recentes', value: 'proced' } ]
 const tab = ref('lista')
 const q = ref('')
+const filters = ref({})
 
 const page = usePage()
 const patients = page.props.patients || []
 
-const filtered = computed(() => (patients || []).filter(p => (p.name||'').toLowerCase().includes(q.value.toLowerCase()) || (p.email||'').toLowerCase().includes(q.value.toLowerCase())))
+const patientOrigin = useLookupsByType('patient_origin', { idMode: 'value' })
+const patientFilterCategories = computed(() => ([
+  { key:'origem', label:'Origem', icon:'Tag', type:'options', selection:'single', options: patientOrigin.data?.value || [] }
+]))
+const filtered = computed(() => {
+  let arr = (patients || []).filter(p => (p.name||'').toLowerCase().includes(q.value.toLowerCase()) || (p.email||'').toLowerCase().includes(q.value.toLowerCase()))
+  const f = filters.value
+  if (f?.origem) arr = arr.filter(p => String(p?.origin || '').toLowerCase() === String(f.origem).toLowerCase())
+  return arr
+})
 const metrics = page.props.metrics || { total: (patients||[]).length, ativos: (patients||[]).length, gastoTotal: (patients||[]).reduce((a,b)=>a+(b.spent||0),0), gastoMedio: 0 }
 </script>

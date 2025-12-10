@@ -30,7 +30,7 @@
   </AppShell>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import AppShell from '@components/layout/AppShell.vue'
 import StatCard from '@components/ui/StatCard.vue'
 import ChartCardLine from '@components/charts/ChartCardLine.vue'
@@ -67,5 +67,26 @@ const barSeries = [ { name: 'Confirmados', data: [0,4,2,5,3,1,5] }, { name: 'No-
 const period = ref({ start: null, end: null, key: 'custom' })
 
 
+const defaultMessages: Record<string, string> = {
+  'dashboard.title': 'Dashboard',
+  'dashboard.subtitle': 'Visão geral de desempenho',
+  'common.update': 'Atualizar',
+  'common.generateReport': 'Gerar Relatório',
+  'dashboard.cards.monthlyRevenue': 'Receita Mensal',
+  'dashboard.cards.appointments': 'Agendamentos',
+  'dashboard.cards.averageTicket': 'Ticket Médio',
+  'dashboard.cards.nps': 'NPS',
+  'dashboard.cards.confirmed': 'Confirmados',
+  'dashboard.cards.noShow': 'No-Show',
+  'dashboard.cards.conversionRate': 'Taxa de Conversão',
+  'dashboard.cards.newPatients': 'Novos Pacientes',
+  'dashboard.lineTitle': 'Receitas por Mês',
+  'dashboard.lineSubtitle': 'Evolução mensal',
+  'dashboard.donutTitle': 'Serviços',
+  'dashboard.donutSubtitle': 'Distribuição de serviços',
+  'dashboard.barTitle': 'Agendamentos por Dia',
+  'dashboard.barSubtitle': 'Confirmados e No-Show'
+}
+let t = (k: string) => defaultMessages[k] || k
+try { const ctx = useI18n(); if (ctx && typeof (ctx as any).t === 'function') t = (ctx as any).t } catch {}
 </script>
-const { t } = useI18n()

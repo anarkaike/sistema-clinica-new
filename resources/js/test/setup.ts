@@ -1,6 +1,7 @@
 import { config } from '@vue/test-utils'
 import { VueQueryPlugin, QueryClient } from '@tanstack/vue-query'
 import Antd from 'ant-design-vue'
+import { i18n } from '../i18n'
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false } }
@@ -8,7 +9,8 @@ const queryClient = new QueryClient({
 
 config.global.plugins = [
   [VueQueryPlugin, { queryClient }],
-  Antd
+  Antd,
+  i18n
 ]
 
 // Polyfill para matchMedia exigido pelo Ant Design Vue
