@@ -1,4 +1,5 @@
 import { createEntityApi } from '../../../common/api/entityApiFactory'
+import { getEntityFieldOptions } from '../../lookups/entity'
 
 const api = createEntityApi({
   basePath: '/services',
@@ -35,4 +36,8 @@ export async function removeService(id: number) {
 
 export async function syncDelta(params: { business_id: number; updated_since?: string; exclude_ids?: number[] }) {
   return await api.syncDelta(params)
+}
+
+export async function getServiceFieldOptions(field: string, idMode: 'id' | 'value' = 'id') {
+  return await getEntityFieldOptions('services', field, idMode)
 }
