@@ -55,7 +55,7 @@
   </AppShell>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import AppShell from '@components/layout/AppShell.vue'
 import Card from '@components/ui/Card.vue'
 import SearchBar from '@components/ui/SearchBar.vue'
@@ -68,8 +68,25 @@ import ClinicCalendar from '@components/calendar/ClinicCalendar.vue'
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Icon from '@components/ui/Icon.vue'
-let t = (k) => k
-try { const ctx = useI18n(); if (ctx && typeof ctx.t === 'function') t = ctx.t } catch {}
+const defaultMessages: Record<string, string> = {
+  'agenda.viewWeek': 'Visualização da Semana',
+  'agenda.viewDay': 'Visualização do Dia',
+  'agenda.viewList': 'Visualização em Lista',
+  'common.today': 'Hoje',
+  'agenda.summary': 'Resumo',
+  'agenda.status': 'Status',
+  'agenda.professional': 'Profissional',
+  'agenda.category': 'Categoria',
+  'agenda.procedure': 'Procedimento',
+  'agenda.period': 'Período',
+  'agenda.thisWeek': 'Esta Semana',
+  'agenda.thisMonth': 'Este Mês',
+  'agenda.searchProfessionals': 'Buscar profissionais',
+  'agenda.searchProcedures': 'Buscar procedimentos',
+  'agenda.todayPill': 'Hoje'
+}
+let t = (k: string) => defaultMessages[k] || k
+try { const ctx = useI18n(); if (ctx && typeof ctx.t === 'function') t = ctx.t as any } catch {}
 
 const selectedDate = ref(new Date())
 function onSelectDate(d){ selectedDate.value = d }
@@ -160,11 +177,13 @@ const occupancy = [
   { name:'Dr. Felipe Ramos', percent:61, hours:'6h / 11h' },
   { name:'Dra. Bianca Azevedo', percent:0, hours:'0h / 11h' },
 ]
-const statusStats = [
-  { key:'pendente', label:'Pendente', color:'#f59e0b', value:27 },
-  { key:'confirmado', label:'Confirmado', color:'#22c55e', value:63 },
-  { key:'cancelado', label:'Cancelado', color:'#ef4444', value:8 },
-  { key:'concluido', label:'Concluído', color:'#3b82f6', value:22 },
-  { key:'no-show', label:'No-Show', color:'#7c3aed', value:7 },
-]
+const statusStats = computed(() => {
+  const opts = appointmentStatus.data?.value || []
+  return opts.map(o => ({
+    key: String(o.value),
+    label: o.label,
+    color: o.color || '#6b7280',
+    value: filteredEvents.value.filter(e => e.extendedProps?.status === o.value).length
+  }))
+})
 </script>

@@ -2,7 +2,7 @@
   <div class="gap-2 w-full">
     <div class="flex">
       <div class="flex items-center pt-4">
-        Fundo Gradiente:
+        {{ t('theme.gradient.background') }}
       </div>
       <div class=" flex-1 pr-[24px] pl-[10px]">
         <div class="flex items-center justify-between w-[calc(100%-10px)] relative ml-[10px] mr-[10px]">
@@ -97,6 +97,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, nextTick, onBeforeUnmount } from 'vue'
 import { Modal } from 'ant-design-vue'
+import { useI18n } from 'vue-i18n'
 defineOptions({ inheritAttrs: false })
 const gradientRef = defineModel('gradient', { type: Object, default: () => ({ gradient: [], gradientAngle: 0 }) })
 
@@ -249,14 +250,6 @@ const handlePointerDown = (e) => {
   }
   const isHandle = target.closest && target.closest('.ant-slider-handle')
   if (isHandle) {
-    const onUp = (ev) => {
-      window.removeEventListener('pointerup', onUp, true)
-      const dx = Math.abs((ev && (ev.clientX ?? downX)) - downX)
-      const dy = Math.abs((ev && (ev.clientY ?? downY)) - downY)
-      if (Date.now() < suppressUntil || suppressPickerOpenOnce) { suppressPickerOpenOnce = false; return }
-      if (isHandleDown && dx < 3 && dy < 3) openColorPicker()
-    }
-    window.addEventListener('pointerup', onUp, true)
     return
   }
 
@@ -265,9 +258,9 @@ const handlePointerDown = (e) => {
   const x = e.clientX - rect.left
   const percent = Math.max(0, Math.min(100, (x / rect.width) * 100))
   Modal.confirm({
-    title: 'Adicionar novo ponto?',
-    content: `Deseja adicionar um ponto em ${Math.round(percent)}%?`,
-    okText: 'Adicionar', cancelText: 'Cancelar', centered: true,
+    title: t('theme.gradient.addPointTitle'),
+    content: t('theme.gradient.addPointContent', { percent: Math.round(percent) }),
+    okText: t('theme.gradient.add'), cancelText: t('common.cancel'), centered: true,
     onOk: () => {
       const stops = gradientRef.value.gradient
       const newStop = { color: selectedGradientColor.value || '#000000', position: Math.round(percent) }
@@ -287,7 +280,7 @@ const confirmDeletePoint = (index) => {
   const pos = stops[index]?.position ?? 0
   setTimeout(() => {
     Modal.confirm({
-      title: 'Excluir ponto?', content: `Deseja excluir o ponto em ${pos}%?`, okText: 'Excluir', okType: 'danger', cancelText: 'Cancelar', centered: true,
+      title: t('theme.gradient.deletePointTitle'), content: t('theme.gradient.deletePointContent', { percent: pos }), okText: t('common.delete'), okType: 'danger', cancelText: t('common.cancel'), centered: true,
       onOk: () => {
         stops.splice(index, 1)
         const nextIdx = Math.max(0, Math.min(index, stops.length - 1))
@@ -314,15 +307,15 @@ const handleDoubleClick = (e) => {
   }
 }
 
-let labelClickTimer = null
+let openTimer = null
 const handleLabelClick = (evt, index) => {
   selectedGradientIndex.value = index
   anchorAtRect(evt.currentTarget.getBoundingClientRect())
-  if (labelClickTimer) clearTimeout(labelClickTimer)
-  labelClickTimer = setTimeout(() => { openColorPicker(); labelClickTimer = null }, 200)
+  if (openTimer) clearTimeout(openTimer)
+  openTimer = setTimeout(() => { openColorPicker(); openTimer = null }, 200)
 }
 const handleLabelDblClick = (index) => {
-  if (labelClickTimer) { clearTimeout(labelClickTimer); labelClickTimer = null }
+  if (openTimer) { clearTimeout(openTimer); openTimer = null }
   suppressPickerOpenOnce = true
   suppressUntil = Date.now() + 500
   closeColorPicker()
@@ -334,6 +327,21 @@ onMounted(() => { nextTick(() => {
   if (host) {
     host.addEventListener('pointerdown', handlePointerDown, { capture: true })
     host.addEventListener('dblclick', handleDoubleClick, { capture: true })
+    host.addEventListener('click', (e) => {
+      const root = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
+      if (!root) return
+      const target = e.target
+      const handleEls = root.querySelectorAll('.ant-slider-handle')
+      for (let i = 0; i < handleEls.length; i++) {
+        const h = handleEls[i]
+        if (h === target || (target.closest && target.closest('.ant-slider-handle') === h)) {
+          anchorAtRect(h.getBoundingClientRect())
+          if (openTimer) clearTimeout(openTimer)
+          openTimer = setTimeout(() => { openColorPicker(); openTimer = null }, 200)
+          break
+        }
+      }
+    }, { capture: true })
   }
   applyHandleColors(); applyStopHoverColors()
   updateInlinePickerPosition()
@@ -392,7 +400,7 @@ const clickMark = (evt, point) => {
 }
 const dblClickMark = (point) => {
   const idx = (gradientRef.value.gradient || []).findIndex(s => s.position === point)
-  if (idx >= 0) { suppressPickerOpenOnce = true; suppressUntil = Date.now() + 500; closeColorPicker(); confirmDeletePoint(idx) }
+  if (idx >= 0) { if (openTimer) { clearTimeout(openTimer); openTimer = null } suppressPickerOpenOnce = true; suppressUntil = Date.now() + 500; closeColorPicker(); confirmDeletePoint(idx) }
 }
 watch(gradientPositions, () => nextTick(updateInlinePickerPosition))
 
@@ -421,3 +429,4 @@ const startAngleDrag = (e) => {
   window.addEventListener('pointerup', onUp)
 }
 </script>
+const { t } = useI18n()
