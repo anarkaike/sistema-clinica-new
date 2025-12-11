@@ -18,7 +18,9 @@ const deDE: MessageSchema = {
     firstLast: '1. bis letzter Tag',
     thisYear: 'Dieses Jahr',
     janDec: 'Jan bis Dez',
-    select: 'Zeitraum auswählen'
+    select: 'Zeitraum auswählen',
+    startDate: 'Startdatum',
+    endDate: 'Enddatum'
   },
   app: {
     title: 'Anwendungsname',

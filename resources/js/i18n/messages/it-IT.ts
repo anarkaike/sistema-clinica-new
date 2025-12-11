@@ -18,7 +18,9 @@ const itIT: MessageSchema = {
     firstLast: '1° all\'ultimo giorno',
     thisYear: 'Quest\'anno',
     janDec: 'Gen a Dic',
-    select: 'Seleziona periodo'
+    select: 'Seleziona periodo',
+    startDate: 'Data iniziale',
+    endDate: 'Data finale'
   },
   app: {
     title: 'Nome Applicazione',

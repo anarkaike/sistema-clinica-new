@@ -18,7 +18,9 @@ const jaJP: MessageSchema = {
     firstLast: '1日から末日まで',
     thisYear: '今年',
     janDec: '1月〜12月',
-    select: '期間を選択'
+    select: '期間を選択',
+    startDate: '開始日',
+    endDate: '終了日'
   },
   app: {
     title: 'アプリケーション名',
