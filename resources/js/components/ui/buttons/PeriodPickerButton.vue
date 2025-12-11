@@ -10,6 +10,7 @@
             @calendarChange="onCalendarChange"
             :allowClear="false"
             popupClassName="period-picker-centered"
+            :placeholder="[t('period.startDate'), t('period.endDate')]"
             
             format="DD/MM/YYYY"
             valueFormat="YYYY-MM-DD"
