@@ -1,5 +1,5 @@
 <template>
-  <Card :title="t('components.form.transferTitle')" :subtitle="t('components.form.transferSubtitle')" headerIcon="Rows">
+  <Card :title="t('components.form.transfer.title')" :subtitle="t('components.form.transfer.subtitle')" headerIcon="Rows">
     <div class="space-y-2">
       <FieldTransfer v-model:value="val" :dataSource="ds" :render="renderItem" />
     </div>

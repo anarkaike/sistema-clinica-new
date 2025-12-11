@@ -8,7 +8,7 @@ export function createSelectors<T>(useStore: any, keys: any, keyToString: (key: 
     const s = storeToRefs(store) as any
     const records = s.records as Ref<Map<number, T>>
     const indexes = s.indexes as Ref<Record<string, { ids: number[]; meta: any }>>
-    const key = keys.list(businessId, params)
+    const key = (keys.indexes ? keys.indexes(businessId, params) : keys.list(businessId, params))
     const keyStr = keyToString(key)
     const items = computed(() => {
       const index = indexes.value[keyStr]

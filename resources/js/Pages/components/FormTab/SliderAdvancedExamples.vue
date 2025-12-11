@@ -1,12 +1,12 @@
 <template>
-  <Card :title="t('components.form.sliderAdvancedTitle')" :subtitle="t('components.form.sliderAdvancedSubtitle')" headerIcon="Sliders">
+  <Card :title="t('components.form.sliderAdvanced.title')" :subtitle="t('components.form.sliderAdvanced.subtitle')" headerIcon="Sliders">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.vertical') }}</div>
+        <div class="text-sm">{{ t('components.form.sliderAdvanced.vertical') }}</div>
         <a-slider v-model:value="v1" vertical :min="0" :max="100" style="height: 140px" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.reverse') }}</div>
+        <div class="text-sm">{{ t('components.form.sliderAdvanced.reverse') }}</div>
         <a-slider v-model:value="v2" :reverse="true" :min="0" :max="100" />
       </div>
     </div>

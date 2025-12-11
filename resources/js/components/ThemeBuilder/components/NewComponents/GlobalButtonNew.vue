@@ -7,6 +7,7 @@
     @mouseenter="onMouse(true)"
     @mouseleave="onMouse(false)"
     @click="emit('click')"
+    ref="btnEl"
   >
     <template #icon>
       <span v-if="icon && iconPosition==='left'" class="anticon"><Icon :name="icon" class="w-4 h-4" /></span>
@@ -18,9 +19,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue'
+import { computed, ref } from 'vue'
 import Icon from '../../../ui/Icon.vue'
-import { loadThemePreset, resolveTokenTheme, composeLinearGradient, type Mode, type Appearance } from '../../../../../../resources/js/utils/paletteEngine'
+import { type Appearance } from '../../../../../../resources/js/utils/paletteEngine'
 
 const props = defineProps({
   label: { type: String, default: '' },
@@ -31,7 +32,7 @@ const props = defineProps({
   loading: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
   onlyicon: { type: Boolean, default: false },
-  mode: { type: String as () => Mode, default: undefined },
+  mode: { type: String as () => String, default: undefined },
   preset: { type: Object as () => any, default: undefined },
   overrideBase: { type: String, default: '' },
   overrideText: { type: String, default: '' },
@@ -45,41 +46,20 @@ const emit = defineEmits(['click'])
 const hovering = ref(false)
 function onMouse(v: boolean){ hovering.value = v }
 
-const mode = ref<Mode>('light')
-onMounted(() => {
-  if (props.mode) { mode.value = props.mode; return }
-  try {
-    const el = document?.documentElement
-    mode.value = (el && (el.classList.contains('dark') || el.getAttribute('data-theme') === 'dark')) ? 'dark' : 'light'
-  } catch {}
-})
-
-const presetRef = ref<any>(null)
-onMounted(async () => { presetRef.value = props.preset || await loadThemePreset(mode.value) })
-
+const btnEl = ref<HTMLElement | null>(null)
 const buttonStyleComputed = computed(() => {
-  const preset = (props.preset || presetRef.value)
-  if (!preset) return null
-  const baseOpts = { variant: props.variant, appearance: props.appearance as Appearance, target: 'button' as any }
-  const bgBase = resolveTokenTheme('btn.bg', baseOpts, mode.value, preset) as string
-  const text = resolveTokenTheme('btn.text', baseOpts, mode.value, preset) as string
-  const border = resolveTokenTheme('btn.border', baseOpts, mode.value, preset) as string
-  const gStartResolved = resolveTokenTheme('ui.gradient.start', baseOpts, mode.value, preset) as string
-  const gEndResolved = resolveTokenTheme('ui.gradient.end', baseOpts, mode.value, preset) as string
-  const gStart = props.overrideStart || gStartResolved
-  const gEnd = props.overrideEnd || gEndResolved
-  const angle = (props.overrideAngle ?? (props as any).gradientAngle) ?? 135
-  const useOverride = !!(props.overrideBase || props.overrideText || props.overrideBorder)
+  const base = props.overrideBase || 'var(--btn-base, #CCCCCC)'
+  const text = props.overrideText || 'var(--btn-text, #000000)'
+  const border = props.overrideBorder || 'var(--btn-border, #000000)'
+  const start = props.overrideStart || 'var(--btn-grad-start, var(--btn-base, #CCCCCC))'
+  const end = props.overrideEnd || 'var(--btn-grad-end, var(--btn-base, #CCCCCC))'
+  const angle = props.overrideAngle !== undefined ? `${props.overrideAngle}deg` : 'var(--btn-grad-angle, 0deg)'
   const styleBase: any = {
-    color: props.overrideText || text,
-    borderColor: props.overrideBorder || border
-  }
-  if (useOverride && props.overrideBase) {
-    styleBase.backgroundColor = props.overrideBase
-  } else {
-    const hasGradientOverride = !!(props.overrideStart || props.overrideEnd || (props.overrideAngle !== undefined))
-    const background = hasGradientOverride ? composeLinearGradient(gStart, gEnd, angle) : (props.appearance === 'soft' ? composeLinearGradient(gStartResolved, gEndResolved, angle) : bgBase)
-    styleBase.backgroundImage = background
+    color: text,
+    borderColor: border,
+    backgroundColor: base,
+    backgroundImage: `linear-gradient(${angle}, ${start}, ${end})`,
+    boxShadow: '0 1px 1px var(--ui-shadow, rgba(0,0,0,0))'
   }
   if (hovering.value) return { ...styleBase, filter: 'brightness(1.04) saturate(1.08)' }
   return styleBase

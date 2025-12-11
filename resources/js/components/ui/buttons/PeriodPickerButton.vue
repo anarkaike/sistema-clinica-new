@@ -44,6 +44,8 @@ dayjs.extend(customParseFormat)
 import 'dayjs/locale/pt-br'
 dayjs.updateLocale('pt-br', { weekStart: 1 })
 
+const { t } = useI18n()
+
 const props = defineProps({
   modelValue: { type: Object, default: () => ({ start: null, end: null, key: 'custom' }) }
 })
@@ -162,4 +164,3 @@ watch(() => props.modelValue, (v) => {
 
 // uso de botões custom para presets
  </script>
-const { t } = useI18n()

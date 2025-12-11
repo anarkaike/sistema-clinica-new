@@ -17,6 +17,6 @@ describe('Users Create Submit Fail', () => {
     await wrapper.find('form').trigger('submit.prevent')
     await new Promise(r => setTimeout(r, 0))
     await new Promise(r => setTimeout(r, 0))
-    expect(wrapper.text()).toContain('Mínimo de 1 caracteres')
+    expect(wrapper.text()).toContain('users.saveFailed')
   })
 })

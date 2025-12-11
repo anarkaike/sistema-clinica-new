@@ -15,7 +15,7 @@
               </div>
             </template>
 
-            <div class="-ml-[12px]">
+            <div class="-ml-[12px]" ref="previewScopeEl">
               <ComponentExamples v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subconfigs" />
             </div>
 
@@ -25,8 +25,9 @@
     </a-tabs>
   </div>
 </template>
-<script setup>
+<script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
+import { pickActive, toCssVarsAll, applyCssVars } from '../../../utils/themeEngine'
 import ComponentExamples from './Components2/ComponentExamples.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
@@ -148,6 +149,20 @@ onMounted(() => {
   const c = idx >= 0 ? colorTabs.value[idx] : colorTabs.value[0]
   if (c) { const c2 = { ...c, label: colorLabel(c.key) }; s.activeColorData = c2; s.activeColorIndex = idx >= 0 ? idx : 0 }
 })
+
+const previewScopeEl = ref<HTMLElement | null>(null)
+const applyScopeVars = () => {
+  if (!previewScopeEl.value) return
+  const themeKey = sf()?.activeTheme || 'light'
+  const colorKey = sf()?.activeColor || colorTabs.value[0]?.key || 'red'
+  const subKey = sf()?.activeSubKey || 'default'
+  const res = pickActive(configs.value, themeKey, colorKey, subKey as any)
+  const vars = toCssVarsAll(res.colorMain || {})
+  applyCssVars((previewScopeEl.value as any), vars)
+}
+
+watch([() => configs.value, () => sf()?.activeTheme, () => sf()?.activeColor, () => sf()?.activeSubKey], () => { applyScopeVars() }, { deep: true })
+onMounted(() => { applyScopeVars() })
 
 
 const activeAppearanceKey = computed({

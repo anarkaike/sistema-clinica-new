@@ -12,8 +12,9 @@ export default {
     searchPlaceholder: 'Search appointments and times...',
     user: 'User', cancel: 'Cancel', save: 'Save', sync: 'Sync', update: 'Update',
     generateReport: 'Generate Report', lastSync: 'Last sync', today: 'Today',
-    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', clear: 'Clear', apply: 'Apply', add: 'Add',
-    loading: 'Loading...'
+    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', clear: 'Clear', apply: 'Apply', add: 'Add', close: 'Close',
+    loading: 'Loading...',
+    alpha: 'Alpha', beta: 'Beta', gamma: 'Gamma', delta: 'Delta'
   },
   validation: {
     invalid: 'Invalid value', invalidType: 'Invalid type', invalidString: 'Invalid text', invalidNumber: 'Invalid number',
@@ -36,7 +37,12 @@ export default {
     name: 'Name', email: 'Email', phone: 'Phone', role: 'Role',
     placeholders: { name: 'Ana', role: 'operator' },
     selectUser: 'Select a user',
-    created: 'User created successfully', updated: 'User updated successfully', saveFailed: 'Failed to save'
+    created: 'User created successfully', updated: 'User updated successfully', saveFailed: 'Failed to save',
+    filters: {
+      status: 'Status', profile: 'Profile', searchProfiles: 'Search profiles...',
+      admin: 'Administrator', operator: 'Operator', reception: 'Reception',
+      createdAt: 'Created at', createdPeriod: 'Creation period', accessTime: 'Access time', accessTimeRange: 'Access time range'
+    }
   },
   lookups: {
     status: { active: 'Active', inactive: 'Inactive', draft: 'Draft' },
@@ -144,7 +150,7 @@ export default {
   },
   procedures: {
     modeladora360: 'Modeladora 360', limpezaPele: 'Skin Cleaning', massagemRelaxante: 'Relaxing Massage',
-    drenagemLinfatica: 'Lymphatic Drainage', consultaPreventiva: 'Preventive Consultation', consultaPreventivaPele: 'Preventive Skin Consultation'
+    drenagemLinfatica: 'Lymphatic Drainage', consultaPreventiva: 'Preventive Consultation', consultaPreventivaPele: 'Preventive Skin Consultation', botox: 'Botox'
   },
   services: {
     title: 'Services',
@@ -162,9 +168,11 @@ export default {
     created: 'Service created successfully', updated: 'Service updated successfully', saveFailed: 'Failed to save'
   },
   servicePackages: {
+    title: 'Service Packages', subtitle: 'Groupings of services with total price', searchPlaceholder: 'Search packages...',
     createTitle: 'New Package', createSubtitle: 'Create service package', editTitle: 'Edit Package', editSubtitle: 'Update service package',
     fields: { name: 'Name', description: 'Description', totalPrice: 'Total Price', discount: 'Discount', active: 'Active' },
     placeholders: { name: 'Promo Package' },
+    itemsLabel: 'Items',
     created: 'Package created successfully', updated: 'Package updated successfully', saveFailed: 'Failed to save'
   },
   settings: {
@@ -194,7 +202,8 @@ export default {
     categories: { promotions: 'Promotions', news: 'News', aesthetic: 'Aesthetic', surgery: 'Surgery', derm: 'Dermatological' },
     gradient: {
       background: 'Gradient Background:', addPointTitle: 'Add new point?', addPointContent: 'Do you want to add a point at {percent}%?',
-      add: 'Add', deletePointTitle: 'Delete point?', deletePointContent: 'Do you want to delete the point at {percent}%?'
+      add: 'Add', deletePointTitle: 'Delete point?', deletePointContent: 'Do you want to delete the point at {percent}%?',
+      customizeFromBase: 'Customize from base color', baseColor: 'Base Color:', darken: 'Darken:', lighten: 'Lighten:', saturate: 'Saturate:', desaturate: 'Desaturate:'
     },
     appearance: { light: 'Light', dark: 'Dark', highContrast: 'High Contrast', christmas: 'Christmas', newYear: 'New Year' }
   },
@@ -214,6 +223,10 @@ export default {
       name: 'Theme Name:', description: 'Theme Description', status: 'Theme Status:', active: 'Active', inactive: 'Inactive',
       primary: 'Primary Color:', secondary: 'Secondary Color:', bright: 'Bright Color:', background: 'Background Color:',
       reset: 'Reset'
+    }
+    ,
+    colorFields: {
+      background: 'Background:', text: 'Text:', border: 'Border:', shadow: 'Shadow:', title: 'Title:', subtitle: 'Subtitle:', icon: 'Main Icon:', emphasis: 'Emphasis:'
     }
   },
   metrics: {
@@ -238,9 +251,65 @@ export default {
       feedbackTitle: 'Form Feedback', feedbackSubtitle: 'help and validateStatus', user: 'User', ok: 'Ok', min3: 'Minimum 3 characters', emailSuggested: 'Suggested email format: name@domain',
       dependenciesTitle: 'Form Dependencies', dependenciesSubtitle: 'Conditional fields and dynamic rules', hasPet: 'Has a pet?', yes: 'Yes', no: 'No', petName: 'Pet name', errorPetName: 'Enter the pet name', petNamePlaceholder: 'e.g., Rex', petAge: 'Pet age', errorPetAge: 'Enter the age',
       advancedTitle: 'Advanced Validation', advancedSubtitle: 'Validate and feedback', password: 'Password', validate: 'Validate', errorUser: 'Enter the user', errorPassMin6: 'Minimum 6 characters', formValid: 'Form valid', fixErrors: 'Fix the errors',
-      uploadBeforeTitle: 'Upload Before', uploadBeforeSubtitle: 'Validations before upload', onlyImagesUnder2mb: 'Only images under 2MB', onlyPdf: 'Only PDF', select: 'Select', errorNotImage: 'File is not an image', errorImageTooBig: 'Image bigger than 2MB', errorOnlyPdf: 'Only PDF',
+      uploadBeforeTitle: 'Upload Before', uploadBeforeSubtitle: 'Validations before upload', onlyImagesUnder2mb: 'Only images under 2MB', onlyPdf: 'Only PDF', selectFile: 'Select', errorNotImage: 'File is not an image', errorImageTooBig: 'Image bigger than 2MB', errorOnlyPdf: 'Only PDF',
       rateAdvancedTitle: 'Advanced Rate', rateAdvancedSubtitle: 'Tooltips and count', tooltipsCustom: 'Custom tooltips', rateWorst: 'worst', rateBad: 'bad', rateOk: 'ok', rateGood: 'good', rateExcellent: 'excellent', count10: 'Count=10',
-      switchAdvancedTitle: 'Advanced Switch', switchAdvancedSubtitle: 'States and loading', loading: 'Loading', disabled: 'Disabled', sizeSmall: 'Size small', withLabels: 'With labels'
+      switchAdvancedTitle: 'Advanced Switch', switchAdvancedSubtitle: 'States and loading', loading: 'Loading', disabled: 'Disabled', sizeSmall: 'Size small', withLabels: 'With labels',
+      inputTitle: 'Input', inputSubtitle: 'Input, Number, Date/Time and AutoComplete', text: 'Text', textPlaceholder: 'Type', textarea: 'Textarea', describePlaceholder: 'Describe', number: 'Number', date: 'Date', datetime: 'Date/Time', time: 'Time', autocomplete: 'AutoComplete',
+      autocompleteSubtitle: 'Assisted search', basic: 'Basic', manyOptions: 'With many options', noOptionsFree: 'No options (free)', typeFreely: 'Type freely', placeholderCustom: 'Custom placeholder', searchTechnologies: 'Search technologies',
+      toggleTitle: 'Toggle', toggleSubtitle: 'Checkbox and Switch', checkboxBasic: 'Basic checkbox', acceptTerms: 'Accept terms', checkboxDisabled: 'Disabled checkbox', option: 'Option', switchBasic: 'Basic switch', switchWithLabels: 'Switch with labels', on: 'On', off: 'Off', switchSmall: 'Small switch',
+      choiceTitle: 'Choice', choiceSubtitle: 'Radio and Checkbox Group', radioHorizontal: 'Horizontal radio', radioVertical: 'Vertical radio', radioButtons: 'Radio with buttons', checkboxGroup: 'Checkbox Group', checkboxGroupVertical: 'Checkbox Group (vertical)', optionA: 'Option A', optionB: 'Option B', optionC: 'Option C',
+      scaleTitle: 'Scale', scaleSubtitle: 'Rate and Slider', rateBasic: 'Basic rate', rateAllowHalf: 'Rate allow half', sliderBasic: 'Basic slider', sliderRange: 'Slider range', sliderWithMarks: 'Slider with marks',
+      uploadTitle: 'Upload', uploadSubtitle: 'Upload variations', uploadSimple: 'Simple upload (button)', uploadMultiple: 'Multiple upload', uploadPictureCard: 'Upload picture-card', uploadWithAccept: 'Upload with accept', uploadWithMaxCount: 'Upload with maxCount',
+      selectMaxTag: {
+        title: 'Select maxTag', subtitle: 'Tag limits', count2: 'maxTagCount=2', textLength4: 'maxTagTextLength=4', placeholder: 'maxTagPlaceholder', more: '+ more'
+      },
+      selectResponsive: {
+        title: 'Responsive Select', subtitle: 'Width controlled by container', container: 'Responsive container', fullWidth: 'Full width'
+      },
+      selectVirtual: {
+        title: 'Select width/virtual', subtitle: 'dropdownMatchSelectWidth and virtual', noMatchWidth: 'dropdownMatchSelectWidth=false', noVirtual: 'virtual=false', item: 'Item'
+      },
+      selectTag: {
+        title: 'Select Tag Render', subtitle: 'Tag customization', multipleRender: 'Multiple render', removable: 'Removable tags'
+      },
+      selectLabelInValue: {
+        title: 'Select labelInValue', subtitle: 'Values with coupled label', single: 'Single with labelInValue', multiple: 'Multiple with labelInValue', searchLabel: 'Search by label', searchValue: 'Search by value', allowClear: 'With allowClear'
+      },
+      select: {
+        title: 'Select', subtitle: 'Select, TreeSelect and Cascader', simple: 'Simple Select', multiple: 'Multiple Select', tags: 'Tags Select', tree: 'TreeSelect', cascader: 'Cascader', placeholder: 'Choose', multiPlaceholder: 'Multi', tagsPlaceholder: 'Tags', treePlaceholder: 'Tree', cascaderPlaceholder: 'Cascade'
+      },
+      selectDropdown: {
+        title: 'Select dropdownRender', subtitle: 'Custom Dropdown', extraAction: 'Dropdown with extra action', newItemPlaceholder: 'New item', add: 'Add', infoContent: 'Dropdown with info content', selectItem: 'Select an item', endMenu: 'End of menu'
+      },
+      selectAdvanced: {
+        title: 'Advanced Select', subtitle: 'Remote filters and states', remoteFilter: 'Remote filter', loading: 'Loading', none: 'No result', errorState: 'Error state', fieldWithError: 'Field with error', warningState: 'Warning state', fieldWithWarning: 'Field with warning', inputWithAddons: 'Input with addons', site: 'Site', inputWithPrefixSuffix: 'Input with prefix/suffix', value: 'Value'
+      },
+      datesTitle: 'Dates', datesSubtitle: 'Date, Time and Range Input', dateDay: 'Date (Day)', range: 'Range', week: 'Week', month: 'Month', quarter: 'Quarter', year: 'Year',
+      dateAdvancedTitle: 'Advanced Dates', dateAdvancedSubtitle: 'Dates with rules and presets', dateDisabledWeekends: 'Date (Weekends disabled)', datetimeDisabledTime: 'Date and Time (Disabled times)', rangeQuickPresets: 'Range with Presets', yearDisabledPast: 'Year (Past disabled)', last30Days: 'Last 30 days',
+      timeTitle: 'Time', timeSubtitle: 'Time Input', timeBasic: 'Basic time', withSeconds: 'With seconds', twelveHours: '12 Hours', minuteStep: 'Minute step',
+      uploadDraggerTitle: 'Upload Dragger', uploadDraggerSubtitle: 'Drag and drop area', draggerSimple: 'Simple Dragger', draggerMultiple: 'Multiple Dragger', draggerWithAccept: 'Dragger with accept', draggerWithMaxCount: 'Dragger with maxCount', draggerWithPictureList: 'Dragger with picture list',
+      uploadPreviewTitle: 'Upload Preview', uploadPreviewSubtitle: 'Image preview', pictureListWithPreview: 'Picture list with preview', pictureCardWithPreview: 'Picture card with preview', preview: 'Preview',
+      formLayout: {
+        title: 'Form Layouts', subtitle: 'Horizontal and inline', horizontal: 'Horizontal', inline: 'Inline', search: 'Search', filter: 'Filter', active: 'Active', inactive: 'Inactive'
+      },
+      transfer: {
+        title: 'Transfer', subtitle: 'Move items between lists', disabledItems: 'Transfer with disabled items', noSearch: 'Transfer without search', manyItems: 'Transfer with many items', customTitles: 'Transfer custom titles', source: 'Source', target: 'Target', available: 'Available', selected: 'Selected'
+      },
+      cascader: {
+        title: 'Cascader', subtitle: 'Cascade selection', basic: 'Basic', withSearch: 'With search', disabled: 'Disabled', clear: 'Clear', expandOnHover: 'Expand on hover', advancedTitle: 'Advanced Cascader', advancedSubtitle: 'Advanced selection', changeOnSelect: 'Change on select', showSearchFilter: 'Show search filter', displayRenderCustom: 'Display render custom'
+      },
+      treeSelect: {
+        title: 'TreeSelect', subtitle: 'Tree selection', basic: 'Basic', multiple: 'Multiple', checkable: 'Checkable', search: 'Search', labelInValue: 'Label In Value', advancedTitle: 'Advanced TreeSelect', advancedSubtitle: 'Advanced tree', showLine: 'Show line', treeDefaultExpandAll: 'Expand all by default', treeNodeFilterTitle: 'Filter by title', dropdownStyleCustom: 'Custom dropdown style'
+      },
+      sliderAdvanced: {
+        title: 'Advanced Slider', subtitle: 'Slider variations', vertical: 'Vertical', reverse: 'Reverse'
+      },
+      formPlayground: {
+        title: 'Fields Playground', subtitle: 'Adjust props and visualize', input: 'Input', select: 'Select', toggle: 'Toggle', upload: 'Upload', placeholder: 'Placeholder', min: 'Min', max: 'Max', step: 'Step', preview: 'Preview', choose: 'Choose', accept: 'Accept', adjustProps: 'Adjust props'
+      },
+      formTab: {
+        title: 'Form', subtitle: 'Global fields collection'
+      }
     },
     collapse: {
       title: 'Collapse Playground', subtitle: 'Configure and preview', accordion: 'accordion', bordered: 'bordered',
