@@ -111,14 +111,23 @@ const viewType = ref('compact')
 const period = ref({ start: dayjs().subtract(29,'day').startOf('day').toDate(), end: dayjs().endOf('day').toDate(), key: 'ult_30' })
 
 const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: ['jun','jul','ago','set','out','nov'] } }
-const lineSeries = [ { name: 'Receita', data: [0,0,0,1200,4500,4800] }, { name: 'Agendamentos', data: [0,0,0,40,80,90] } ]
+const lineSeries = [ { name: t('dashboard.cards.monthlyRevenue'), data: [0,0,0,1200,4500,4800] }, { name: t('dashboard.cards.appointments'), data: [0,0,0,40,80,90] } ]
 
 const cashflowOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: ['jul','ago','set','out','nov','dez'] } }
-const cashflowSeries = [ { name: 'Entradas', data: [0,0,0,5000,0,600] }, { name: 'Saídas', data: [0,0,0,200,200,0] }, { name: 'Saldo', data: [0,0,0,4800,4800,6000] } ]
+const cashflowSeries = [ { name: t('dashboardV2.income'), data: [0,0,0,5000,0,600] }, { name: t('dashboardV2.expenses'), data: [0,0,0,200,200,0] }, { name: t('dashboardV2.balance'), data: [0,0,0,4800,4800,6000] } ]
 
-const donutOptions = { chart: { toolbar: { show: false } }, labels: ['Desconhecido','Desconhecido','Desconhecido','Desconhecido','Desconhecido'], legend: { position: 'bottom' } }
+const donutOptions = { chart: { toolbar: { show: false } }, labels: [t('dashboardV2.unknown'),t('dashboardV2.unknown'),t('dashboardV2.unknown'),t('dashboardV2.unknown'),t('dashboardV2.unknown')], legend: { position: 'bottom' } }
 const donutSeries = [16,15,15,14,12]
 
-const barOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'] } }
-const barSeries = [ { name: 'Confirmados', data: [3,5,2,6,3,4,5] }, { name: 'No-Show', data: [1,1,0,1,0,1,0] }, { name: 'Pendentes', data: [2,3,1,2,2,1,3] } ]
+let weekdaysShort = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
+try {
+  const ctx = useI18n()
+  if (ctx && typeof ctx.tm === 'function') {
+    const arr = ctx.tm('common.weekdaysShort')
+    if (Array.isArray(arr) && arr.length === 7) weekdaysShort = arr
+  }
+} catch {}
+
+const barOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: weekdaysShort } }
+const barSeries = [ { name: t('dashboard.cards.confirmed'), data: [3,5,2,6,3,4,5] }, { name: t('dashboard.cards.noShow'), data: [1,1,0,1,0,1,0] }, { name: t('dashboard.cards.pending'), data: [2,3,1,2,2,1,3] } ]
 </script>

@@ -57,11 +57,15 @@ export default {
     add: 'Añadir', 
     close: 'Cerrar',
     loading: 'Cargando...',
+    noResults: 'Sin resultados encontrados',
     alpha: 'Alfa', 
     beta: 'Beta', 
     gamma: 'Gamma', 
-    delta: 'Delta'
+    delta: 'Delta',
+    monthsShort: ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],
+    weekdaysShort: ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb']
   },
+  report: { label: 'Informe' },
   validation: {
     invalid: 'Valor no válido', 
     invalidType: 'Tipo no válido', 
@@ -139,7 +143,10 @@ export default {
       confirmed: 'Confirmadas',
       noShow: 'No-Show',
       conversionRate: 'Tasa de Conversión',
-      newPatients: 'Nuevos Pacientes'
+      newPatients: 'Nuevos Pacientes',
+      pending: 'Pendientes',
+      cancelled: 'Canceladas',
+      rescheduled: 'Reprogramadas'
     },
     lineTitle: 'Ingresos por Mes',
     lineSubtitle: 'Evolución mensual',
@@ -152,10 +159,145 @@ export default {
     forecast: 'proyección'
   }
   ,
+  dashboardV2: {
+    viewType: 'Tipo de visualización',
+    perPatient: 'por paciente',
+    lineTitle: 'Evolución de Ingresos y Citas',
+    lineSubtitle: 'Análisis detallado de los últimos 6 meses',
+    nextBirthdays: 'Próximos Cumpleaños',
+    nextBirthdaysSubtitle: 'Lista de cumpleaños próximos',
+    emptyTitle: '¡Nada por aquí!',
+    emptyDesc: 'Sin cumpleaños en este período',
+    financeBalance: 'Balance Financiero',
+    financeBalanceSubtitle: 'Resumen financiero mensual',
+    currentBalance: 'Saldo Actual',
+    income: 'Ingresos',
+    expenses: 'Gastos',
+    balance: 'Saldo',
+    cashflowTitle: 'Flujo de Caja',
+    cashflowSubtitle: 'Entradas y salidas mensuales',
+    donutTitle: 'Distribución por Categoría',
+    donutSubtitle: 'Procedimientos más realizados',
+    lastAppointments: 'Citas Recientes',
+    lastAppointmentsSubtitle: 'Sigue las últimas citas',
+    viewFull: 'Vista Completa',
+    viewCompact: 'Vista Compacta',
+    unknown: 'Desconocido'
+  },
   stat: {
     vsPrevMonth: 'vs mes anterior',
     noChange: 'Sin cambios',
     improved: 'Mejoró respecto al período anterior',
     worsened: 'Empeoró respecto al período anterior'
   }
+  ,
+  themeBuilder: {
+    tabs: { full: 'Tema completo', filtered: 'Por paleta y apariencia' },
+    title: 'Generador de Tema',
+    themeLabel: 'Tema',
+    paletteLabel: 'Paleta de Colores:',
+    appearanceLabel: 'Apariencia',
+    bg1: 'Fondo 1', bg2: 'Fondo 2', bg3: 'Fondo 3',
+    copyJson: 'Copiar JSON', copied: '¡Copiado!', globalAppearance: 'Apariencia Global',
+    appearances: { solid: 'Sólido', outline: 'Contorno', soft: 'Suave', ghost: 'Fantasma' },
+    componentExamples: {
+      subtitle: 'Pruebas de visualización de componentes del tema',
+      cardTitle: 'Título de la Tarjeta',
+      cardSubtitle: 'Subtítulo de la Tarjeta',
+      cardContent: 'Contenido de la Tarjeta',
+      cardOtherContent: 'Otro contenido de la Tarjeta'
+    },
+    main: {
+      name: 'Nombre del Tema:', description: 'Descripción del Tema', status: 'Estado del Tema:',
+      active: 'Activo', inactive: 'Inactivo',
+      primary: 'Color Primario:', secondary: 'Color Secundario:', bright: 'Color de Destacado:', background: 'Color de Fondo:',
+      reset: 'Reiniciar'
+    },
+    colorFields: { background: 'Fondo:', text: 'Texto:', border: 'Borde:', shadow: 'Sombra:', title: 'Título:', subtitle: 'Subtítulo:', icon: 'Ícono Principal:', emphasis: 'Énfasis:' }
+  }
+  ,
+  finance: {
+    title: 'Métricas Financieras',
+    subtitle: 'Sigue el desempeño financiero de la clínica',
+    cards: {
+      totalRevenue: 'Ingresos Totales',
+      recurringRevenue: 'Ingresos Recurrentes',
+      averageTicket: 'Ticket Promedio',
+      growth: 'Crecimiento',
+      newRevenue: 'Ingresos Nuevos',
+      conversion: 'Conversión',
+      pendingValue: 'Valor Pendiente',
+      profitMargin: 'Margen de Beneficio'
+    },
+    areaTitle: 'Recurrente vs Ingreso Nuevo',
+    areaSubtitle: 'Evolución por tipo',
+    donutTitle: 'Métodos de Pago',
+    donutSubtitle: 'Distribución por método de pago',
+    barTitle: 'Ingresos por Procedimiento',
+    barSubtitle: 'Ingresos y sesiones por tipo',
+    recentTransactions: 'Transacciones Recientes',
+    recentSubtitle: 'Últimos movimientos',
+    seeAll: 'Ver todos',
+    patient: 'Paciente',
+    series: { recurring: 'Recurrente', new: 'Nueva', revenue: 'Ingresos', sessions: 'Sesiones' },
+    paymentMethods: { credit_card: 'Tarjeta de crédito', pix: 'Pix' }
+  },
+  metrics: {
+    title: 'Métricas Operativas',
+    subtitle: 'Sigue el desempeño operativo de tu clínica',
+    cards: {
+      totalAppointments: 'Total de Citas',
+      confirmationRate: 'Tasa de Confirmación',
+      noShowRate: 'Tasa de No-Show',
+      reschedules: 'Reprogramaciones',
+      cancellations: 'Cancelaciones',
+      newPatients: 'Nuevos Pacientes',
+      occupancyRate: 'Tasa de Ocupación',
+      avgTimePerConsult: 'Tiempo Medio/Consulta'
+    },
+    deltaSuffix: 'p.p. vs semana anterior',
+    areaTitle: 'Evolución Semanal',
+    areaSubtitle: 'Seguimiento de citas por semana',
+    barTitle: 'Distribución por Horario',
+    barSubtitle: 'Citas por momento del día',
+    recentAppointments: 'Citas Recientes',
+    series: {
+      appointments: 'Citas',
+      confirmed: 'Confirmadas',
+      noShow: 'No-Show',
+      cancelled: 'Canceladas',
+      rescheduled: 'Reprogramadas'
+    }
+  },
+  reports: {
+    title: 'Informes',
+    subtitle: 'Análisis y exportaciones',
+    exportPdf: 'Exportar PDF',
+    cards: {
+      totalRevenue: 'Ingresos Totales',
+      appointments: 'Citas',
+      newPatients: 'Nuevos Pacientes',
+      averageTicket: 'Ticket Promedio'
+    },
+    areaTitle: 'Ingresos Mensuales',
+    areaSubtitle: 'Evolución por mes',
+    donutTitle: 'Procedimientos',
+    donutSubtitle: 'Distribución de procedimientos',
+    topProcedures: 'Top Procedimientos',
+    topProceduresSubtitle: 'Más realizados',
+    barTitle: 'Cantidad por Mes',
+    barSubtitle: 'Total mensual',
+    procedures: {
+      modeladora360: 'Modeladora 360',
+      limpezaPele: 'Limpieza de Piel',
+      massagemRelaxante: 'Masaje Relajante',
+      drenagemLinfatica: 'Drenaje Linfático',
+      consultaPreventiva: 'Consulta Preventiva'
+    },
+    series: { revenue: 'Ingresos', sessions: 'Sesiones', recurring: 'Recurrente', new: 'Nueva' },
+    paymentMethods: { credit_card: 'Tarjeta de crédito', pix: 'Pix' },
+    topBadge: 'Top',
+    performedCount: '{count} procedimientos realizados'
+  },
+  pagination: { page: 'Página', of: 'de', itemsPerPage: 'Elementos por página:', prev: 'Anterior', next: 'Siguiente' }
 }
