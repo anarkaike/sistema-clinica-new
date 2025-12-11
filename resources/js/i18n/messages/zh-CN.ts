@@ -26,6 +26,8 @@ const zhCN: MessageSchema = {
     title: '应用程序名称',
     welcome: '欢迎',
   },
+  avatar: { profile: '个人资料', settings: '设置', logout: '退出登录' },
+  appearance: { light: '浅色', dark: '深色' },
   auth: {
     login: '登录',
     register: '注册',
@@ -103,6 +105,35 @@ const zhCN: MessageSchema = {
     sales: '销售',
     transactions: '交易',
     roles: '角色'
+  },
+  dashboard: {
+    title: '仪表盘',
+    subtitle: '指标与性能概览',
+    cards: {
+      monthlyRevenue: '月度收入',
+      appointments: '预约',
+      averageTicket: '平均客单价',
+      nps: '净推荐值',
+      confirmed: '已确认',
+      noShow: '未到诊',
+      conversionRate: '转化率',
+      newPatients: '新患者'
+    },
+    lineTitle: '按月收入',
+    lineSubtitle: '月度趋势',
+    donutTitle: '服务',
+    donutSubtitle: '服务分布',
+    barTitle: '按日预约',
+    barSubtitle: '每日已确认与未到诊',
+    points: '分',
+    upTo: '最高',
+    forecast: '预测'
+  },
+  stat: {
+    vsPrevMonth: '与上月相比',
+    noChange: '无变化',
+    improved: '较上期改善',
+    worsened: '较上期恶化'
   },
   themeBuilder: {
     tabs: {

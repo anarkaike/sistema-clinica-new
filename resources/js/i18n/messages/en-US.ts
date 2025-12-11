@@ -122,50 +122,6 @@ export default {
     donutTitle: 'Most Performed Procedures (count)', donutSubtitle: 'Distribution by procedure type',
     barTitle: 'Appointments of the Week', barSubtitle: 'Confirmed vs No-Show per day'
   },
-  dashboard: {
-    title: 'Dashboard',
-    subtitle: 'Business Overview',
-    cards: {
-      monthlyRevenue: 'Monthly Revenue',
-      appointments: 'Appointments',
-      nps: 'NPS',
-      confirmed: 'Confirmed',
-      noShow: 'No-Show',
-      conversionRate: 'Conversion Rate',
-      newPatients: 'New Patients',
-      pending: 'Pending',
-      cancelled: 'Cancelled',
-      rescheduled: 'Rescheduled'
-    },
-    viewType: 'View Type',
-    perPatient: 'per patient',
-    lineTitle: 'Revenue and Appointments',
-    lineSubtitle: 'Detailed analysis of the last 6 months',
-    nextBirthdays: 'Upcoming Birthdays',
-    nextBirthdaysSubtitle: 'List of upcoming birthdays',
-    emptyTitle: 'Nothing here!',
-    emptyDesc: 'No birthdays in this period',
-    financeBalance: 'Financial Balance',
-    financeBalanceSubtitle: 'Monthly financial summary',
-    currentBalance: 'Current Balance',
-    income: 'Income',
-    expenses: 'Expenses',
-    cashflowTitle: 'Cash Flow',
-    cashflowSubtitle: 'Monthly income and expenses',
-    donutTitle: 'Category Distribution',
-    donutSubtitle: 'Most performed procedures',
-    barTitle: 'Performance by Period',
-    barSubtitle: 'Monthly comparison',
-    lastAppointments: 'Recent Appointments',
-    lastAppointmentsSubtitle: 'Track recent appointments',
-    forecast: 'forecast',
-    upTo: 'up to',
-    points: 'points',
-    donutTitle: 'Most Performed Procedures (quantity)',
-    donutSubtitle: 'Distribution by procedure type',
-    barTitle: 'Weekly Appointments',
-    barSubtitle: 'Confirmed vs No-Show by day'
-  },
   dashboardV2: {
     viewType: 'View Type',
     perPatient: 'per patient',
@@ -336,10 +292,6 @@ export default {
     barTitle: 'Distribution by Time', barSubtitle: 'Appointments by time of day', recentAppointments: 'Recent Appointments'
   },
   stat: { vsPrevMonth: 'vs previous month', noChange: 'No change', improved: 'Improved over previous period', worsened: 'Worsened over previous period' },
-  period: {
-    today: 'Today', yesterday: 'Yesterday', beforeYesterday: 'Day before yesterday', last3Days: 'Last 3 days', last7Days: 'Last 7 days', last15Days: 'Last 15 days',
-    thisWeek: 'This week', thisMonth: 'This month', thisYear: 'This year', oneDay: '1 day', threeDays: '3 days', sevenDays: '7 days', fifteenDays: '15 days', monSun: 'mon-sun', firstLast: '1st-last', janDec: 'jan-dec', select: 'Select period'
-  },
   pagination: { page: 'Page', of: 'of', itemsPerPage: 'Items per page:', prev: 'Previous', next: 'Next' },
   components: {
     form: {
@@ -437,6 +389,8 @@ export default {
     }
   },
   appearance: {
+    light: 'Light',
+    dark: 'Dark',
     colors: {
       red: 'Red', orange: 'Orange', amber: 'Amber', yellow: 'Yellow', lime: 'Lime', green: 'Green', emerald: 'Emerald', teal: 'Teal', cyan: 'Cyan', sky: 'Sky', blue: 'Blue', indigo: 'Indigo', violet: 'Violet', purple: 'Purple', fuchsia: 'Fuchsia', pink: 'Pink', rose: 'Rose', slate: 'Slate', gray: 'Gray', zinc: 'Zinc', neutral: 'Neutral', stone: 'Stone'
     }

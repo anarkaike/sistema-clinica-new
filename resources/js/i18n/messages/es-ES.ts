@@ -21,6 +21,8 @@ export default {
     endDate: 'Fecha final'
   },
   app: { title: 'ClinicaCare', welcome: '¡Bienvenido!' },
+  avatar: { profile: 'Perfil', settings: 'Configuración', logout: 'Salir' },
+  appearance: { light: 'Claro', dark: 'Oscuro' },
   auth: {
     login: 'Iniciar sesión', 
     register: 'Registrarse', 
@@ -124,5 +126,36 @@ export default {
     title: 'Transacciones', 
     subtitle: 'Gestionar transacciones', 
     searchPlaceholder: 'Buscar transacciones...' 
+  }
+  ,
+  dashboard: {
+    title: 'Panel de Control',
+    subtitle: 'Vista general de métricas y rendimiento',
+    cards: {
+      monthlyRevenue: 'Ingresos Mensuales',
+      appointments: 'Citas',
+      averageTicket: 'Ticket Promedio',
+      nps: 'Puntuación NPS',
+      confirmed: 'Confirmadas',
+      noShow: 'No-Show',
+      conversionRate: 'Tasa de Conversión',
+      newPatients: 'Nuevos Pacientes'
+    },
+    lineTitle: 'Ingresos por Mes',
+    lineSubtitle: 'Evolución mensual',
+    donutTitle: 'Servicios',
+    donutSubtitle: 'Distribución de servicios',
+    barTitle: 'Citas por Día',
+    barSubtitle: 'Confirmadas y No-Show por día',
+    points: 'pt',
+    upTo: 'hasta',
+    forecast: 'proyección'
+  }
+  ,
+  stat: {
+    vsPrevMonth: 'vs mes anterior',
+    noChange: 'Sin cambios',
+    improved: 'Mejoró respecto al período anterior',
+    worsened: 'Empeoró respecto al período anterior'
   }
 }

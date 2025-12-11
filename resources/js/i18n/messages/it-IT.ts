@@ -26,6 +26,8 @@ const itIT: MessageSchema = {
     title: 'Nome Applicazione',
     welcome: 'Benvenuto',
   },
+  avatar: { profile: 'Profilo', settings: 'Impostazioni', logout: 'Esci' },
+  appearance: { light: 'Chiaro', dark: 'Scuro' },
   auth: {
     login: 'Accedi',
     register: 'Registrati',
@@ -103,6 +105,35 @@ const itIT: MessageSchema = {
     sales: 'Vendite',
     transactions: 'Transazioni',
     roles: 'Ruoli'
+  },
+  dashboard: {
+    title: 'Dashboard',
+    subtitle: 'Panoramica di metriche e prestazioni',
+    cards: {
+      monthlyRevenue: 'Ricavi Mensili',
+      appointments: 'Appuntamenti',
+      averageTicket: 'Ticket Medio',
+      nps: 'Punteggio NPS',
+      confirmed: 'Confermati',
+      noShow: 'Assenti',
+      conversionRate: 'Tasso di Conversione',
+      newPatients: 'Nuovi Pazienti'
+    },
+    lineTitle: 'Ricavi per Mese',
+    lineSubtitle: 'Evoluzione mensile',
+    donutTitle: 'Servizi',
+    donutSubtitle: 'Distribuzione dei servizi',
+    barTitle: 'Appuntamenti per Giorno',
+    barSubtitle: 'Confermati e Assenti per giorno',
+    points: 'pt',
+    upTo: 'fino a',
+    forecast: 'previsione'
+  },
+  stat: {
+    vsPrevMonth: 'rispetto al mese precedente',
+    noChange: 'Senza variazioni',
+    improved: 'Migliorato rispetto al periodo precedente',
+    worsened: 'Peggiorato rispetto al periodo precedente'
   },
   themeBuilder: {
     tabs: {

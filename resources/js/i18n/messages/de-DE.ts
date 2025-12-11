@@ -26,6 +26,8 @@ const deDE: MessageSchema = {
     title: 'Anwendungsname',
     welcome: 'Willkommen',
   },
+  avatar: { profile: 'Profil', settings: 'Einstellungen', logout: 'Abmelden' },
+  appearance: { light: 'Hell', dark: 'Dunkel' },
   auth: {
     login: 'Anmelden',
     register: 'Registrieren',
@@ -103,6 +105,35 @@ const deDE: MessageSchema = {
     sales: 'Verkäufe',
     transactions: 'Transaktionen',
     roles: 'Rollen'
+  },
+  dashboard: {
+    title: 'Dashboard',
+    subtitle: 'Übersicht über Kennzahlen und Leistung',
+    cards: {
+      monthlyRevenue: 'Monatlicher Umsatz',
+      appointments: 'Termine',
+      averageTicket: 'Durchschnittlicher Ticketwert',
+      nps: 'NPS‑Score',
+      confirmed: 'Bestätigt',
+      noShow: 'Nicht erschienen',
+      conversionRate: 'Konversionsrate',
+      newPatients: 'Neue Patienten'
+    },
+    lineTitle: 'Umsatz nach Monat',
+    lineSubtitle: 'Monatliche Entwicklung',
+    donutTitle: 'Leistungen',
+    donutSubtitle: 'Verteilung der Leistungen',
+    barTitle: 'Termine pro Tag',
+    barSubtitle: 'Bestätigt und Nicht erschienen pro Tag',
+    points: 'Pkt',
+    upTo: 'bis',
+    forecast: 'Prognose'
+  },
+  stat: {
+    vsPrevMonth: 'im Vergleich zum Vormonat',
+    noChange: 'Keine Veränderung',
+    improved: 'Verbessert zum vorherigen Zeitraum',
+    worsened: 'Verschlechtert zum vorherigen Zeitraum'
   },
   themeBuilder: {
     tabs: {

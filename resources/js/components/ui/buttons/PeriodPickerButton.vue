@@ -21,8 +21,12 @@
         </div>
         <div class="space-y-1">
           <button v-for="p in visiblePresets" :key="p.key" @click="applyPreset(p)" :class="['w-full flex items-center justify-between px-3 py-1.5 rounded-lg cursor-pointer', presetButtonClasses(p)]">
-            <span :class="['text-sm', presetLabelClasses(p)]">{{ p.label }}</span>
-            <span :class="['text-xs', presetHintClasses(p)]">{{ p.hint }}</span>
+            <span :class="['text-sm', presetLabelClasses(p)]">
+              {{ p.label }}
+            </span>
+            <span :class="['text-xs', presetHintClasses(p)]">
+              {{ p.hint }}
+            </span>
           </button>
         </div>
       </div>
@@ -36,7 +40,6 @@ import customParseFormat from 'dayjs/plugin/customParseFormat'
 import localizedFormat from 'dayjs/plugin/localizedFormat'
 import updateLocale from 'dayjs/plugin/updateLocale'
 import { computed, ref, watch, nextTick, onMounted } from 'vue'
-import Icon from '../Icon.vue'
 import GlobalButton from './GlobalButton.vue'
 import { useI18n } from 'vue-i18n'
 import { useLocaleStore } from '@/stores/locale'
@@ -51,7 +54,12 @@ const { t, locale } = useI18n()
 
 // Get locale store
 const localeStore = useLocaleStore()
-const currentLocale = computed(() => localeStore.currentLocale || 'pt-BR')
+const currentLocale = computed(() => localeStore.current || 'pt-BR')
+
+function normalizeLocale(l){
+  const map = { 'pt':'pt-BR','en':'en-US','es':'es-ES','fr':'fr-FR','de':'de-DE','it':'it-IT','ja':'ja-JP','zh':'zh-CN' }
+  return map[l] || l
+}
 
 // Function to load dayjs locale
 const loadDayJsLocale = async (localeToLoad) => {
@@ -70,8 +78,17 @@ const loadDayJsLocale = async (localeToLoad) => {
     
     const dayjsLocale = localeMap[localeToLoad] || localeToLoad.toLowerCase()
     
-    // Import the locale
-    await import(`dayjs/locale/${dayjsLocale}.js`)
+    const LOCALE_IMPORTS = {
+      'pt-br': () => import('dayjs/locale/pt-br'),
+      'en': () => import('dayjs/locale/en'),
+      'es': () => import('dayjs/locale/es'),
+      'fr': () => import('dayjs/locale/fr'),
+      'de': () => import('dayjs/locale/de'),
+      'it': () => import('dayjs/locale/it'),
+      'ja': () => import('dayjs/locale/ja'),
+      'zh-cn': () => import('dayjs/locale/zh-cn')
+    }
+    if (LOCALE_IMPORTS[dayjsLocale]) await LOCALE_IMPORTS[dayjsLocale]()
     
     // Set the locale
     dayjs.locale(dayjsLocale)
@@ -95,13 +112,14 @@ const loadDayJsLocale = async (localeToLoad) => {
 
 // Initialize dayjs locale
 onMounted(async () => {
-  await loadDayJsLocale(currentLocale.value)
+  await loadDayJsLocale(normalizeLocale(currentLocale.value))
 })
 
 // Watch for locale changes
 watch(currentLocale, async (newLocale) => {
-  await loadDayJsLocale(newLocale)
-  locale.value = newLocale
+  const norm = normalizeLocale(newLocale)
+  await loadDayJsLocale(norm)
+  locale.value = norm
 }, { immediate: true })
 
 const props = defineProps({
