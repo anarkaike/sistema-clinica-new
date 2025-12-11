@@ -14,7 +14,7 @@
         <span>{{ deltaDisplay }}</span>
       </div>
       <div v-if="footerBadgeText" class="-ml-1">
-        <span :class="badgeClass">{{ footerBadgeText }}</span>
+        <span :class="badgeClass" :style="badgeStyle">{{ footerBadgeText }}</span>
       </div>
     </template>
   </CardNew>
@@ -114,4 +114,9 @@ const badgeTint = computed(() => {
 })
 
 const badgeClass = computed(() => `inline-flex items-center px-2 py-[2px] rounded-full text-xs font-medium ${badgeTint.value.bg} ${badgeTint.value.fg}`)
+
+const badgeStyle = computed(() => ({
+  backgroundColor: 'var(--badge-bg, transparent)',
+  color: 'var(--badge-fg, inherit)'
+}))
 </script>

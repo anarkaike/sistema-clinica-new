@@ -1,6 +1,11 @@
 <template>
   <div>
-    <SessionHeader title="JSON de Configuração" />
+    <SessionHeader title="JSON de Configuração">
+      <template #actions>
+        <a-button size="small" @click="copyJson">Copiar JSON</a-button>
+        <a-button size="small" @click="exportCss">Exportar CSS</a-button>
+      </template>
+    </SessionHeader>
     <a-tabs v-model:activeKey="screenForm.activeJson" class="w-full">
       <a-tab-pane key="full" tab="Completo">
         <div class="overflow-y-auto h-[calc(100vh-480px)]">
@@ -18,6 +23,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import { buildCssFromTheme } from '../../utils/themeEngine'
 import SessionHeader from '@components/layout/SessionHeader.vue'
 const screenForm = defineModel('screenForm', {
   type: Object,
@@ -70,6 +76,26 @@ const filteredPartial = computed(() => {
 })
 
 const formattedThemeJson = computed(() => formatJson(filteredPartial.value));
+
+const copyJson = async () => {
+  try {
+    const txt = screenForm.value?.activeJson === 'partial' ? formattedThemeJson.value : formattedFullJson.value
+    await navigator.clipboard.writeText(txt)
+  } catch {}
+}
+
+const exportCss = () => {
+  const css = buildCssFromTheme(props.json)
+  const blob = new Blob([css], { type: 'text/css' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'theme.css'
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  URL.revokeObjectURL(url)
+}
 </script>
 
 <style scoped>

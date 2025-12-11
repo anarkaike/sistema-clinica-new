@@ -1,24 +1,24 @@
 <template>
-  <Card :title="t('components.form.treeSelectTitle')" :subtitle="t('components.form.treeSelectSubtitle')" headerIcon="TreeDeciduous">
+  <Card :title="t('components.form.treeSelect.title')" :subtitle="t('components.form.treeSelect.subtitle')" headerIcon="TreeDeciduous">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.basic') }}</div>
+        <div class="text-sm">{{ t('components.form.treeSelect.basic') }}</div>
         <FieldSelect v-model:value="v1" type="tree" :treeData="tree" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.multiple') }}</div>
+        <div class="text-sm">{{ t('components.form.treeSelect.multiple') }}</div>
         <FieldSelect v-model:value="v2" type="tree" :treeData="tree" multiple />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.checkable') }}</div>
+        <div class="text-sm">{{ t('components.form.treeSelect.checkable') }}</div>
         <FieldSelect v-model:value="v3" type="tree" :treeData="tree" treeCheckable />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.search') }}</div>
+        <div class="text-sm">{{ t('components.form.treeSelect.search') }}</div>
         <FieldSelect v-model:value="v4" type="tree" :treeData="tree" :showSearch="true" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.labelInValue') }}</div>
+        <div class="text-sm">{{ t('components.form.treeSelect.labelInValue') }}</div>
         <FieldSelect v-model:value="v5" type="tree" :treeData="tree" labelInValue />
       </div>
     </div>

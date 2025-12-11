@@ -111,32 +111,13 @@ export async function loadThemePreset(name: string): Promise<ThemePreset> {
     outline: { general: {}, border: {} },
     ghost: { general: {}, text: {} },
   }
-  try {
-    const mod = await import(/* @vite-ignore */ `../themes/${n}.json`)
-    const preset = mod.default as ThemePreset
-    // Se o preset não definir variantes, preencher a partir de getVariantStyles
-    if (!preset.variants || Object.keys(preset.variants).length === 0) {
-      const variants: Record<string, VariantSpec> = {}
-      ;['neutral','green','blue','amber','orange','red','violet','pink','yellow','lime','emerald','teal','cyan','sky','indigo','fuchsia','rose','slate','zinc','stone','gray','black'].forEach(k => {
-        const s = getVariantStyles(k) || getVariantStyles('neutral')
-        variants[k] = { base: s.base, text: s.text, hover: s.hover, hoverEnd: s.hoverEnd, bright: s.bright, light: (s as any).light }
-      })
-      const defaults = n === 'dark' ? { bg1: '#0f172a', bg2: '#111827', bg3: '#1f2937' } : { bg1: '#ffffff', bg2: '#f5f5f5', bg3: '#fafafa' }
-      return { name: preset.name || n, variants, appearance: preset.appearance || baseAppearance, targets: preset.targets, backgrounds: preset.backgrounds || defaults }
-    }
-    // Garantir backgrounds padrão
-    if (!preset.backgrounds) preset.backgrounds = n === 'dark' ? { bg1: '#0f172a', bg2: '#111827', bg3: '#1f2937' } : { bg1: '#ffffff', bg2: '#f5f5f5', bg3: '#fafafa' }
-    return preset
-  } catch {
-    // Fallback: construir a partir de getVariantStyles
-    const variants: Record<string, VariantSpec> = {}
-    ;['neutral','green','blue','amber','orange','red','violet','pink','yellow','lime','emerald','teal','cyan','sky','indigo','fuchsia','rose','slate','zinc','stone','gray','black'].forEach(k => {
-      const s = getVariantStyles(k) || getVariantStyles('neutral')
-      variants[k] = { base: s.base, text: s.text, hover: s.hover, hoverEnd: s.hoverEnd, bright: s.bright, light: (s as any).light }
-    })
-    const defaults = n === 'dark' ? { bg1: '#0f172a', bg2: '#111827', bg3: '#1f2937' } : { bg1: '#ffffff', bg2: '#f5f5f5', bg3: '#fafafa' }
-    return { name: n, variants, appearance: baseAppearance, backgrounds: defaults }
-  }
+  const variants: Record<string, VariantSpec> = {}
+  ;['neutral','green','blue','amber','orange','red','violet','pink','yellow','lime','emerald','teal','cyan','sky','indigo','fuchsia','rose','slate','zinc','stone','gray','black'].forEach(k => {
+    const s = getVariantStyles(k) || getVariantStyles('neutral')
+    variants[k] = { base: s.base, text: s.text, hover: s.hover, hoverEnd: s.hoverEnd, bright: s.bright, light: (s as any).light }
+  })
+  const defaults = n === 'dark' ? { bg1: '#0f172a', bg2: '#111827', bg3: '#1f2937' } : { bg1: '#ffffff', bg2: '#f5f5f5', bg3: '#fafafa' }
+  return { name: n, variants, appearance: baseAppearance, backgrounds: defaults }
 }
 
 /**

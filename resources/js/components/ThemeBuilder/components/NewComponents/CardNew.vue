@@ -1,5 +1,5 @@
 <template>
-  <div :class="['rounded-[10px] shadow-[0_1px_1px_rgba(0,0,0,0.06)]']" :style="wrapperStyle">
+  <div :class="['rounded-[10px] shadow-[0_1px_1px_rgba(0,0,0,0.06)]']" :style="wrapperStyle" ref="cardEl">
     <div v-if="title || subtitle || actions" :class="['px-3 py-1.5 flex items-center justify-between rounded-t-[10px] overflow-hidden relative border-b']" :style="headerStyle">
       <div>
         <div class="text-sm font-bold flex items-center gap-2">{{ title }}</div>
@@ -9,13 +9,13 @@
         <slot name="actions" />
       </div>
     </div>
-    <div class="px-3 py-2"><slot /></div>
+    <div class="px-3 py-2 content-body"><slot /></div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue'
-import { loadThemePreset, resolveTokenTheme, composeLinearGradient, type Mode, type Appearance, type ResolveOptions } from '../../../../../../resources/js/utils/paletteEngine'
+import { computed, ref } from 'vue'
+import { type Appearance } from '../../../../../../resources/js/utils/paletteEngine'
 
 const props = defineProps({
   title: String,
@@ -23,7 +23,7 @@ const props = defineProps({
   actions: Boolean,
   variant: { type: String, default: 'neutral' },
   appearance: { type: String as () => Appearance, default: 'soft' },
-  mode: { type: String as () => Mode, default: undefined },
+  mode: { type: String as () => String, default: undefined },
   preset: { type: Object as () => any, default: undefined },
   overrideBase: { type: String, default: '' },
   overrideText: { type: String, default: '' },
@@ -36,48 +36,44 @@ const props = defineProps({
   overrideHeaderAngle: { type: Number, default: undefined }
 })
 
-const mode = ref<Mode>('light')
-onMounted(() => {
-  if (props.mode) { mode.value = props.mode; return }
-  try {
-    const el = document?.documentElement
-    mode.value = (el && (el.classList.contains('dark') || el.getAttribute('data-theme') === 'dark')) ? 'dark' : 'light'
-  } catch {}
-})
-
-const presetRef = ref<any>(null)
-onMounted(async () => { presetRef.value = props.preset || await loadThemePreset(mode.value) })
-
+const cardEl = ref<HTMLElement | null>(null)
 const wrapperStyle = computed(() => {
-  const preset = (props.preset || presetRef.value)
-  if (!preset) return null
-  const opts: ResolveOptions = { variant: props.variant, appearance: props.appearance as Appearance, target: 'ui' }
-  const border = resolveTokenTheme('ui.border', opts, mode.value, preset) as string
-  const startResolved = resolveTokenTheme('ui.gradient.start', opts, mode.value, preset) as string
-  const endResolved = resolveTokenTheme('ui.gradient.end', opts, mode.value, preset) as string
-  const start = props.overrideStart || startResolved
-  const end = props.overrideEnd || endResolved
-  const angle = (props.overrideAngle ?? (props as any).gradientAngle) ?? 35
-  const styleBase: any = { borderColor: props.overrideBorder || border }
-  if (props.overrideBase) styleBase.backgroundColor = props.overrideBase
-  else styleBase.backgroundImage = composeLinearGradient(start, end, angle)
+  const base = props.overrideBase || 'var(--card-base, #FFFFFF)'
+  const text = props.overrideText || 'var(--card-text, #000000)'
+  const border = props.overrideBorder || 'var(--card-border, #000000)'
+  const start = props.overrideStart || 'var(--card-grad-start, var(--card-base, #FFFFFF))'
+  const end = props.overrideEnd || 'var(--card-grad-end, var(--card-base, #FFFFFF))'
+  const angle = props.overrideAngle !== undefined ? `${props.overrideAngle}deg` : 'var(--card-grad-angle, 0deg)'
+  const styleBase: any = {
+    borderColor: border,
+    color: text,
+    backgroundColor: base,
+    backgroundImage: `linear-gradient(${angle}, ${start}, ${end})`,
+    boxShadow: '0 1px 1px var(--ui-shadow, rgba(0,0,0,0))'
+  }
   return styleBase
 })
 
 const headerStyle = computed(() => {
-  const preset = (props.preset || presetRef.value)
-  if (!preset) return null
-  const opts: ResolveOptions = { variant: props.variant, appearance: props.appearance as Appearance, target: 'card' }
-  const border = resolveTokenTheme('ui.border', opts, mode.value, preset) as string
-  const startResolved = resolveTokenTheme('ui.gradient.start', opts, mode.value, preset) as string
-  const endResolved = resolveTokenTheme('ui.gradient.end', opts, mode.value, preset) as string
-  const start = props.overrideHeaderStart || startResolved
-  const end = props.overrideHeaderEnd || endResolved
-  const text = resolveTokenTheme('ui.text', opts, mode.value, preset) as string
-  const angle = (props.overrideHeaderAngle ?? (props as any).headerGradientAngle) ?? 45
-  const styleBase: any = { borderColor: props.overrideBorder || border, color: props.overrideText || text }
-  if (props.overrideBase) styleBase.backgroundColor = props.overrideBase
-  else styleBase.backgroundImage = composeLinearGradient(start, end, angle)
+  const base = props.overrideBase || 'var(--card-header-base, var(--card-base, #FFFFFF))'
+  const text = props.overrideText || 'var(--card-header-text, var(--card-text, #000000))'
+  const border = props.overrideBorder || 'var(--card-header-border, var(--card-border, #000000))'
+  const start = props.overrideHeaderStart || 'var(--card-header-grad-start, var(--card-header-base, var(--card-base, #FFFFFF)))'
+  const end = props.overrideHeaderEnd || 'var(--card-header-grad-end, var(--card-header-base, var(--card-base, #FFFFFF)))'
+  const angle = props.overrideHeaderAngle !== undefined ? `${props.overrideHeaderAngle}deg` : 'var(--card-header-grad-angle, 0deg)'
+  const styleBase: any = {
+    borderColor: border,
+    color: text,
+    backgroundColor: base,
+    backgroundImage: `linear-gradient(${angle}, ${start}, ${end})`
+  }
   return styleBase
 })
 </script>
+
+<style scoped>
+.content-body :is(h1, h2) { color: var(--ui-title, inherit); }
+.content-body :is(h3, h4) { color: var(--ui-subtitle, inherit); }
+.content-body b { color: var(--ui-highlight, inherit); }
+.content-body :is(svg, .anticon) { color: var(--ui-icon, inherit); }
+</style>

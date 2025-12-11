@@ -87,7 +87,7 @@ function buildDefaultCategories(){
     ] },
     { key:'procedimento', label:t('agenda.procedure'), icon:'Sparkles', type:'options', searchable:true, searchPlaceholder:t('agenda.searchProcedures'), options:[
       { value:'limpeza', label:t('procedures.limpezaPele'), count:24 },
-      { value:'botox', label:'Botox', count:8 },
+      { value:'botox', label:t('procedures.botox'), count:8 },
       { value:'drenagem', label:t('procedures.drenagemLinfatica'), count:14 },
     ] },
     { key:'periodo', label:t('filters.period'), icon:'Calendar', type:'options', options:[

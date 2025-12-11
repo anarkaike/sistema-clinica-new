@@ -4,13 +4,13 @@
       <div class="space-y-2">
         <div class="text-sm">{{ t('components.form.onlyImagesUnder2mb') }}</div>
         <a-upload v-model:fileList="f1" :beforeUpload="beforeImage" accept="image/*">
-          <a-button>{{ t('components.form.select') }}</a-button>
+          <a-button>{{ t('components.form.selectFile') }}</a-button>
         </a-upload>
       </div>
       <div class="space-y-2">
         <div class="text-sm">{{ t('components.form.onlyPdf') }}</div>
         <a-upload v-model:fileList="f2" :beforeUpload="beforePdf" accept="application/pdf">
-          <a-button>{{ t('components.form.select') }}</a-button>
+          <a-button>{{ t('components.form.selectFile') }}</a-button>
         </a-upload>
       </div>
     </div>

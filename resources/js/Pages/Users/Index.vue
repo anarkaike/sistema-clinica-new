@@ -55,14 +55,14 @@ const onCreateUser = () => { router.visit('/users/create') }
 const filters = ref({})
 const userStatusOptions = useUserStatusOptions('value')
 const userFilterCategories = computed(() => ([
-  { key:'status', label:'Status', icon:'BadgeCheck', type:'options', selection:'single', options: userStatusOptions.data?.value || [] },
-  { key:'perfil', field:'role', label:'Perfil', icon:'Users', type:'options', selection:'multiple', searchable:true, searchPlaceholder:'Buscar perfis...', options:[
-    { value:'admin', label:'Administrador' },
-    { value:'operador', label:'Operador' },
-    { value:'recepcao', label:'Recepção' }
+  { key:'status', label: t('users.filters.status'), icon:'BadgeCheck', type:'options', selection:'single', options: userStatusOptions.data?.value || [] },
+  { key:'perfil', field:'role', label: t('users.filters.profile'), icon:'Users', type:'options', selection:'multiple', searchable:true, searchPlaceholder: t('users.filters.searchProfiles'), options:[
+    { value:'admin', label: t('users.filters.admin') },
+    { value:'operador', label: t('users.filters.operator') },
+    { value:'recepcao', label: t('users.filters.reception') }
   ] },
-  { key:'criado_em', label:'Criado em', icon:'Calendar', type:'period', title:'Período de criação' },
-  { key:'hora_acesso', label:'Hora de acesso', icon:'Clock', type:'time_range', title:'Intervalo de hora de acesso' }
+  { key:'criado_em', label: t('users.filters.createdAt'), icon:'Calendar', type:'period', title: t('users.filters.createdPeriod') },
+  { key:'hora_acesso', label: t('users.filters.accessTime'), icon:'Clock', type:'time_range', title: t('users.filters.accessTimeRange') }
 ]))
 
 const syncing = ref(false)

@@ -31,8 +31,10 @@ const props = defineProps({
 })
 
 const expanded = ref({})
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 const formatSubtitle = (u) => {
-  const parts = [u.role || 'Usuário', u.email, u.phone].filter(Boolean)
+  const parts = [u.role || t('common.user'), u.email, u.phone].filter(Boolean)
   return parts.join(' • ')
 }
 const params = computed(() => ({ search: props.search, page: props.page, per_page: props.per_page, filters: props.filters }))

@@ -1,20 +1,20 @@
 <template>
-  <Card :title="t('components.form.treeAdvancedTitle')" :subtitle="t('components.form.treeAdvancedSubtitle')" headerIcon="Trees">
+  <Card :title="t('components.form.treeSelect.advancedTitle')" :subtitle="t('components.form.treeSelect.advancedSubtitle')" headerIcon="Trees">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.showLine') }}</div>
+        <div class="text-sm">{{ t('components.form.treeSelect.showLine') }}</div>
         <FieldSelect v-model:value="v1" type="tree" :treeData="tree" showLine />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.treeDefaultExpandAll') }}</div>
+        <div class="text-sm">{{ t('components.form.treeSelect.treeDefaultExpandAll') }}</div>
         <FieldSelect v-model:value="v2" type="tree" :treeData="tree" treeDefaultExpandAll />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.treeNodeFilterTitle') }}</div>
+        <div class="text-sm">{{ t('components.form.treeSelect.treeNodeFilterTitle') }}</div>
         <FieldSelect v-model:value="v3" type="tree" :treeData="tree" :showSearch="true" treeNodeFilterProp="title" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.dropdownStyleCustom') }}</div>
+        <div class="text-sm">{{ t('components.form.treeSelect.dropdownStyleCustom') }}</div>
         <FieldSelect v-model:value="v4" type="tree" :treeData="tree" :dropdownStyle="{ maxHeight: '120px', overflow: 'auto' }" />
       </div>
     </div>

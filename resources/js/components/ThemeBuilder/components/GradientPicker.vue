@@ -552,8 +552,16 @@ onBeforeUnmount(() => {
   window.removeEventListener('scroll', updateInlinePickerPosition, true)
 })
 
-watch(() => (gradientRef.value.gradient || []).map(g => g.color), () => { nextTick(applyHandleColors); nextTick(applyStopHoverColors) })
-watch(selectedGradientIndex, () => nextTick(applyHandleColors))
+watch(
+  () => (gradientRef.value.gradient || []).map(g => g.color),
+  (newColors, oldColors) => {
+    const n = Array.isArray(newColors) ? newColors.join('|') : ''
+    const o = Array.isArray(oldColors) ? oldColors.join('|') : ''
+    if (n !== o) { applyHandleColors(); applyStopHoverColors() }
+  },
+  { flush: 'post' }
+)
+watch(selectedGradientIndex, () => { applyHandleColors() }, { flush: 'post' })
 const marks = computed(() => {
   const m = {}
   ;(gradientRef.value.gradient || []).forEach(s => { m[s.position] = '' })
@@ -578,7 +586,7 @@ const dblClickMark = (point) => {
   const idx = (gradientRef.value.gradient || []).findIndex(s => s.position === point)
   if (idx >= 0) { if (openTimer) { clearTimeout(openTimer); openTimer = null } suppressPickerOpenOnce = true; suppressUntil = Date.now() + 500; closeColorPicker(); confirmDeletePoint(idx) }
 }
-watch(gradientPositions, () => nextTick(updateInlinePickerPosition))
+watch(gradientPositions, () => { updateInlinePickerPosition() }, { flush: 'post' })
 
 // Angle knob drag
 let draggingAngle = false

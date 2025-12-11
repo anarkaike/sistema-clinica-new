@@ -16,4 +16,14 @@ class SaleItemController extends ResourceController
     {
         $this->authorizeResource(SaleItem::class, 'sale_item');
     }
+
+    public function searchableBy(): array
+    {
+        return [];
+    }
+
+    public function filterableBy(): array
+    {
+        return ['sale_item_id','business_id','business_unit_id','sale_id','service_id','created_at','updated_at'];
+    }
 }

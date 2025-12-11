@@ -1,24 +1,24 @@
 <template>
-  <Card :title="t('components.form.cascaderTitle')" :subtitle="t('components.form.cascaderSubtitle')" headerIcon="Hierarchy">
+  <Card :title="t('components.form.cascader.title')" :subtitle="t('components.form.cascader.subtitle')" headerIcon="Hierarchy">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.basic') }}</div>
-        <FieldSelect v-model:value="c1" type="cascader" :cascaderOptions="opts" :placeholder="t('components.form.select')" />
+        <div class="text-sm">{{ t('components.form.cascader.basic') }}</div>
+        <FieldSelect v-model:value="c1" type="cascader" :cascaderOptions="opts" :placeholder="t('components.form.select.placeholder')" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.withSearch') }}</div>
-        <FieldSelect v-model:value="c2" type="cascader" :cascaderOptions="opts" :placeholder="t('components.form.search')" :showSearch="true" />
+        <div class="text-sm">{{ t('components.form.cascader.withSearch') }}</div>
+        <FieldSelect v-model:value="c2" type="cascader" :cascaderOptions="opts" :placeholder="t('components.form.formLayout.search')" :showSearch="true" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.disabled') }}</div>
+        <div class="text-sm">{{ t('components.form.cascader.disabled') }}</div>
         <FieldSelect v-model:value="c3" type="cascader" :cascaderOptions="opts" :disabled="true" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.clear') }}</div>
+        <div class="text-sm">{{ t('components.form.cascader.clear') }}</div>
         <FieldSelect v-model:value="c4" type="cascader" :cascaderOptions="opts" :allowClear="true" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.expandOnHover') }}</div>
+        <div class="text-sm">{{ t('components.form.cascader.expandOnHover') }}</div>
         <FieldSelect v-model:value="c5" type="cascader" :cascaderOptions="opts" expandTrigger="hover" />
       </div>
     </div>

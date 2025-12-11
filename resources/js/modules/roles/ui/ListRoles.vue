@@ -5,7 +5,7 @@
         <ListEntityItem :title="r.role_name" :subtitle="r.description" :initials="(r.role_name?.slice(0,2)?.toUpperCase())">
           <template #actions>
             <Badge variant="outline" class="mr-2">{{ r.slug }}</Badge>
-            <button class="px-2 py-1 text-xs rounded border border-neutral-300 hover:bg-neutral-100" @click="onEdit(r.id)">Editar</button>
+            <button class="px-2 py-1 text-xs rounded border border-neutral-300 hover:bg-neutral-100" @click="onEdit(r.id)">{{ t('common.edit') }}</button>
           </template>
         </ListEntityItem>
       </template>
@@ -25,6 +25,8 @@ import { pinia } from '../../../stores'
 import { roleMatches, scopeGlobal } from '../utils/filter'
 import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
 import { router } from '@inertiajs/vue3'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const props = defineProps({
   businessId: { type: Number, required: true },

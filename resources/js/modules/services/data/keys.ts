@@ -1,6 +1,4 @@
-export const servicesKeys = {
-  list: (businessId: number, q: Record<string, any>) => ['business', businessId, 'services', 'list', q] as const,
-  byId: (businessId: number, id: number) => ['business', businessId, 'services', 'byId', id] as const,
-  summary: (businessId: number, q: Record<string, any>) => ['business', businessId, 'services', 'summary', { search: q?.search || '', filters: q?.filters || {} }] as const
-}
+import { createEntityKeys } from '../../../utils/keys'
+
+export const servicesKeys = createEntityKeys('services')
 export { keyToString } from '../../../utils/keys'

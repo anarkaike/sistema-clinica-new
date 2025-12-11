@@ -2,7 +2,7 @@
   <div>
     <ListCard :items="items" key-field="id" v-model:expandedMap="expanded">
       <template #item="{ item: p }">
-        <ListEntityItem :title="p.name" :subtitle="`Itens: ${p.items_count ?? '-' } • R$ ${p.total_price.toFixed?.(2) ?? p.total_price}`" :initials="(p.name?.slice(0,2)?.toUpperCase())" />
+        <ListEntityItem :title="p.name" :subtitle="`${t('servicePackages.itemsLabel')}: ${p.items_count ?? '-' } • R$ ${p.total_price.toFixed?.(2) ?? p.total_price}`" :initials="(p.name?.slice(0,2)?.toUpperCase())" />
       </template>
     </ListCard>
   </div>
@@ -17,6 +17,8 @@ import { useServicePackagesCatalog } from '../catalog/service_packages.store'
 import { storeToRefs } from 'pinia'
 import { pinia } from '../../../stores'
 import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const props = defineProps({
   businessId: { type: Number, required: true },

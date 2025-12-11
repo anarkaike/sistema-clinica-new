@@ -16,4 +16,14 @@ class BusinessUnitController extends ResourceController
     {
         $this->authorizeResource(BusinessUnit::class, 'business_unit');
     }
+
+    public function searchableBy(): array
+    {
+        return ['name','email','phone','address'];
+    }
+
+    public function filterableBy(): array
+    {
+        return ['business_unit_id','business_id','name','created_at','updated_at'];
+    }
 }
