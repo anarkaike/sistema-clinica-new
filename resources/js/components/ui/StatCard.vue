@@ -26,6 +26,8 @@ import Icon from './Icon.vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
+
 const props = defineProps({
   title: { type: String, required: true },
   value: { type: [Number, String], required: true },
@@ -117,4 +119,3 @@ const badgeTint = computed(() => {
 
 const badgeClass = computed(() => `inline-flex items-center px-2 py-[2px] rounded-full text-xs font-medium ${badgeTint.value.bg} ${badgeTint.value.fg}`)
 </script>
-const { t } = useI18n()

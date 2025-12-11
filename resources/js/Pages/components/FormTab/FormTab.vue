@@ -1,6 +1,6 @@
 <template>
   <div>
-    <SessionHeader title="Formulário" subtitle="Coleção de campos globais" />
+    <SessionHeader :title="t('components.form.formTab.title')" :subtitle="t('components.form.formTab.subtitle')" />
     <div class="max-h-[calc(100vh-350px)] overflow-y-auto space-y-3 pr-5">
       <FormPlayground />
       <ToggleExamples />
@@ -70,6 +70,10 @@ import SelectTagRenderExamples from './SelectTagRenderExamples.vue'
 import TransferRenderExamples from './TransferRenderExamples.vue'
 import DateAdvancedExamples from './DateAdvancedExamples.vue'
 import FormValidationAdvancedExamples from './FormValidationAdvancedExamples.vue'
+import UploadErrorExamples from './UploadErrorExamples.vue'
+import FormDependenciesExamples from './FormDependenciesExamples.vue'
+import FormFeedbackExamples from './FormFeedbackExamples.vue'
+import SelectResponsiveWidthExamples from './SelectResponsiveWidthExamples.vue'
 import SelectWidthVirtualExamples from './SelectWidthVirtualExamples.vue'
 import SelectMaxTagExamples from './SelectMaxTagExamples.vue'
 import TreeSelectAdvancedExamples from './TreeSelectAdvancedExamples.vue'
@@ -78,8 +82,6 @@ import SliderAdvancedExamples from './SliderAdvancedExamples.vue'
 import SwitchAdvancedExamples from './SwitchAdvancedExamples.vue'
 import RateAdvancedExamples from './RateAdvancedExamples.vue'
 import FormLayoutExamples from './FormLayoutExamples.vue'
-import UploadErrorExamples from './UploadErrorExamples.vue'
-import FormDependenciesExamples from './FormDependenciesExamples.vue'
-import FormFeedbackExamples from './FormFeedbackExamples.vue'
-import SelectResponsiveWidthExamples from './SelectResponsiveWidthExamples.vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 </script>

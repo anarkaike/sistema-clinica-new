@@ -17,6 +17,8 @@ import Card from '../ui/Card.vue'
 import LegendPills from './LegendPills.vue'
 import { computed } from 'vue'
 import { getSeriesColors } from '../../utils/theme'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const props = defineProps({
   title: { type: String, required: true },
@@ -68,7 +70,6 @@ const legendItemsComputed = computed(() => {
   if (props.legendItems) return props.legendItems
   const firstSeries = (props.series || [])[0]
   const items = (firstSeries?.data || []).map((d) => d.x)
-  return items.map((label, i) => ({ label, color: resolvedColors.value[i % resolvedColors.value.length] }))
+  return items.map((label, i) => ({ label: label || t('charts.common.series', { idx: i+1 }), color: resolvedColors.value[i % resolvedColors.value.length] }))
 })
 </script>
-

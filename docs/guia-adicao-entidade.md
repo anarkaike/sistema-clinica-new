@@ -317,30 +317,3 @@ const categories = computed(() => ([
   </EntityFormPage>
 </template>
 ```
-
-### Componentes de Seleção (EntitySelect)
-- Objetivo: facilitar a escolha de registros relacionados (FK) com busca e paginação leve.
-- Padrões:
-  - Carregar catálogo via TanStack Query para popular o store.
-  - Filtrar/paginar client-side com `useFilteredPagedList` e match/scope da entidade.
-- Componentes:
-  - `components/forms/UserSelect.vue`: busca por nome/email, paginação client-side, v-model do `user_id`.
-  - `components/forms/ServiceSelect.vue`: busca por nome/código, paginação client-side, v-model do `service_id`.
-
-#### Exemplo de uso em um formulário
-```vue
-<template>
-  <EntityFormPage
-    :title="'Vincular Serviço'"
-    :subtitle="'Selecione um serviço'"
-    :saving="saving"
-    :onSubmit="onSubmit"
-    :onCancel="goBack"
-  >
-    <template #fields>
-      <ServiceSelect v-model="form.service_id" :businessId="businessId" />
-      <UserSelect v-model="form.user_id" :businessId="businessId" />
-    </template>
-  </EntityFormPage>
-</template>
-```

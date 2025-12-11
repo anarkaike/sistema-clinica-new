@@ -1,13 +1,13 @@
 <template>
   <EntityIndexPage
-    :title="'Pacotes de Serviço'"
-    :subtitle="'Agrupamentos de serviços com preço total'"
+    :title="t('servicePackages.title')"
+    :subtitle="t('servicePackages.subtitle')"
     :pages="pages"
     :lastSyncLabel="lastSyncLabel"
-    :lastSyncText="'Última sincronização'"
+    :lastSyncText="t('common.lastSync')"
     :syncing="syncing"
     :onSyncNow="onSyncNow"
-    :searchPlaceholder="'Buscar pacotes...'"
+    :searchPlaceholder="t('servicePackages.searchPlaceholder')"
     v-model:search="search"
     v-model:page="page"
     v-model:pageSize="pageSize"
@@ -32,6 +32,8 @@ import { useFilteredPagedList } from '../../common/lists/useFilteredPagedList'
 import { useEntityIndex } from '../../common/lists/useEntityIndex'
 import { servicePackagesKeys } from '../../modules/service_packages/data/keys'
 import { resyncStaleServicePackages } from '../../modules/service_packages/data/queries'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const search = ref('')
 const page = ref(1)

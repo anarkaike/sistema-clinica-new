@@ -23,7 +23,7 @@ export function createEntityQueries<T>(deps: {
   function useList(businessId: number, params: any) {
     const store = useCatalog()
     return useQuery({
-      queryKey: computed(() => keys.list(businessId, unref(params))),
+      queryKey: computed(() => (keys.indexes ? keys.indexes(businessId, unref(params)) : keys.list(businessId, unref(params)))),
       queryFn: async () => {
         const p = unref(params)
         const res = await api.list({ business_id: businessId, ...p })
@@ -31,12 +31,14 @@ export function createEntityQueries<T>(deps: {
           const { items, meta } = res
           items.forEach((e: any) => store.upsert(e))
           const ids = items.map((e: any) => e.id)
-          store.setIndex(keys.list(businessId, p), ids, meta)
+          const idxKey = (keys.indexes ? keys.indexes(businessId, p) : keys.list(businessId, p))
+          store.setIndex(idxKey, ids, meta)
           store.setSummary(keys.summary(businessId, p), meta)
           try { await store.persistNow() } catch {}
           return { ids, meta, rows: items }
         } else {
-          const idx = store.getIndex(keys.list(businessId, p))
+          const idxKey = (keys.indexes ? keys.indexes(businessId, p) : keys.list(businessId, p))
+          const idx = store.getIndex(idxKey)
           const ids = idx?.ids || []
           const meta = idx?.meta || {}
           if (!ids.length) {
@@ -44,7 +46,8 @@ export function createEntityQueries<T>(deps: {
             const { items, meta: meta2 } = res2
             items.forEach((e: any) => store.upsert(e))
             const ids2 = items.map((e: any) => e.id)
-            store.setIndex(keys.list(businessId, p), ids2, meta2)
+            const idxKey2 = (keys.indexes ? keys.indexes(businessId, p) : keys.list(businessId, p))
+            store.setIndex(idxKey2, ids2, meta2)
             store.setSummary(keys.summary(businessId, p), meta2)
             try { await store.persistNow() } catch {}
             return { ids: ids2, meta: meta2, rows: items }
@@ -80,7 +83,7 @@ export function createEntityQueries<T>(deps: {
   function useById(businessId: number, id: number) {
     const store = useCatalog()
     return useQuery({
-      queryKey: keys.byId(businessId, id),
+      queryKey: (keys.record ? keys.record(businessId, id) : keys.byId(businessId, id)),
       queryFn: async () => {
         const entity = await api.getById(businessId, id)
         if (entity) store.upsert(entity)
@@ -151,7 +154,7 @@ export function createEntityQueries<T>(deps: {
         const { changed, deleted, serverTime } = await api.syncDelta({ business_id: businessId, updated_since: opts.updated_since, exclude_ids: opts.exclude_ids })
         changed.forEach((e: any) => store.upsert(e))
         deleted.forEach((d: { id: number }) => store.remove(d.id))
-        const key = keys.list(businessId, opts.params || {})
+        const key = (keys.indexes ? keys.indexes(businessId, opts.params || {}) : keys.list(businessId, opts.params || {}))
         const idx = store.getIndex(key)
         if (idx) store.setIndex(key, idx.ids, { ...idx.meta, lastSyncAt: serverTime })
         return { changedIds: changed.map((c: any) => c.id), deletedIds: deleted.map((d: { id: any }) => d.id) }
@@ -162,7 +165,7 @@ export function createEntityQueries<T>(deps: {
 
   async function resyncStale(businessId: number, params: { search?: string; page?: number; per_page?: number; filters?: Record<string, any> }, maxAgeMs = 60000) {
     const store = useCatalog()
-    const key = keys.list(businessId, params)
+    const key = (keys.indexes ? keys.indexes(businessId, params) : keys.list(businessId, params))
     const idx = store.getIndex(key)
     const lastSyncAt = idx?.meta?.lastSyncAt
     const since = typeof lastSyncAt === 'string' ? lastSyncAt : undefined

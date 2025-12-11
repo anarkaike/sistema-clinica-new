@@ -68,6 +68,8 @@ export const colorTabs = [
   { key: 'stone', label: 'Stone', tonalidade: 300, valor: '#d6d3d1' }
 ]
 
+export const subScopes = ['default', 'header', 'footer']
+
 export function ensureConfigsPath(configsRef, screenFormRef){
   if (typeof configsRef.value === 'string') {
     try { configsRef.value = JSON.parse(configsRef.value || '{}') } catch { configsRef.value = {} }

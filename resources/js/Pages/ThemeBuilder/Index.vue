@@ -4,6 +4,9 @@
             <a-tab-pane key="full" :tab="t('themeBuilder.tabs.full')" class="h-full">
                 <ThemeBuilder />
             </a-tab-pane>
+            <a-tab-pane key="globals" :tab="'Modificadores Globais'" class="h-full">
+                <div class="p-4"><GlobalModifies /></div>
+            </a-tab-pane>
             <a-tab-pane key="filtered" :tab="t('themeBuilder.tabs.filtered')" class="h-[calc(100vh-600px)]">
 
                 <div class="space-y-6">
@@ -293,6 +296,7 @@
 
 <script setup lang="ts">
 import ThemeBuilder                                                                                           from '../../components/ThemeBuilder/ThemeBuilder.vue'
+import GlobalModifies                                                                                         from '../../components/ThemeBuilder/components/GlobalModifies.vue'
 import { ref, watch, computed, onMounted }                                                                    from 'vue'
 import GlobalButtonNew                                                                                        from '../../components/ui/buttons/GlobalButtonNew.vue'
 import CardNew                                                                                                from '../../components/ui/CardNew.vue'

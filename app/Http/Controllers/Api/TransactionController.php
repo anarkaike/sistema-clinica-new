@@ -16,4 +16,14 @@ class TransactionController extends ResourceController
     {
         $this->authorizeResource(Transaction::class, 'transaction');
     }
+
+    public function searchableBy(): array
+    {
+        return ['payment_method','status'];
+    }
+
+    public function filterableBy(): array
+    {
+        return ['transaction_id','business_id','business_unit_id','sale_id','status','created_at','updated_at'];
+    }
 }

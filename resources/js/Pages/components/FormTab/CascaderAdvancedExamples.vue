@@ -1,16 +1,16 @@
 <template>
-  <Card :title="t('components.form.cascaderAdvancedTitle')" :subtitle="t('components.form.cascaderAdvancedSubtitle')" headerIcon="ListTree">
+  <Card :title="t('components.form.cascader.advancedTitle')" :subtitle="t('components.form.cascader.advancedSubtitle')" headerIcon="ListTree">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.changeOnSelect') }}</div>
+        <div class="text-sm">{{ t('components.form.cascader.changeOnSelect') }}</div>
         <FieldSelect v-model:value="c1" type="cascader" :cascaderOptions="opts" changeOnSelect />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.showSearchFilter') }}</div>
+        <div class="text-sm">{{ t('components.form.cascader.showSearchFilter') }}</div>
         <FieldSelect v-model:value="c2" type="cascader" :cascaderOptions="opts" :showSearch="{ filter }" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">{{ t('components.form.displayRenderCustom') }}</div>
+        <div class="text-sm">{{ t('components.form.cascader.displayRenderCustom') }}</div>
         <a-cascader v-model:value="c3" :options="opts" :displayRender="displayRender" />
       </div>
     </div>
