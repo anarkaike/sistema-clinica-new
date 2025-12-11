@@ -1,11 +1,21 @@
 {
-    "mcpServers": {
-        "laravel-boost": {
-            "command": "php",
-            "args": [
-                "artisan",
-                "boost:mcp"
-            ]
-        }
+  "mcpServers": {
+    "laravel-boost": {
+      "command": "php",
+      "args": [
+        "artisan",
+        "boost:mcp"
+      ]
+    },
+    "todo2": {
+      "command": "node",
+      "args": [
+        "/Users/junio/.trae/extensions/todo2.todo2-0.0.9-universal/dist/mcp-server.js",
+        "--workspace-id=f310b250"
+      ],
+      "env": {
+        "TODO2_WORKSPACE_PATH": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new"
+      }
     }
+  }
 }

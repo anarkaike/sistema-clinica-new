@@ -77,7 +77,8 @@ createInertiaApp({
                 // Se houver um idioma vindo do servidor, sobrescreve
                 try {
                     const serverLocale = props?.initialPage?.props?.locale
-                    if (typeof serverLocale === 'string' && serverLocale) {
+                    const saved = typeof window !== 'undefined' ? localStorage.getItem('userLocale') : null
+                    if (typeof serverLocale === 'string' && serverLocale && !saved) {
                         localeStore.setLocale(serverLocale)
                     }
                 } catch (error) {

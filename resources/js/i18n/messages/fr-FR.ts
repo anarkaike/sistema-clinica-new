@@ -26,6 +26,8 @@ const frFR: MessageSchema = {
     title: 'Nom de l\'application',
     welcome: 'Bienvenue',
   },
+  avatar: { profile: 'Profil', settings: 'Paramètres', logout: 'Déconnexion' },
+  appearance: { light: 'Clair', dark: 'Sombre' },
   auth: {
     login: 'Connexion',
     register: 'S\'inscrire',
@@ -103,6 +105,35 @@ const frFR: MessageSchema = {
     sales: 'Ventes',
     transactions: 'Transactions',
     roles: 'Rôles'
+  },
+  dashboard: {
+    title: 'Tableau de bord',
+    subtitle: 'Vue d’ensemble des métriques et performances',
+    cards: {
+      monthlyRevenue: 'Revenu Mensuel',
+      appointments: 'Rendez-vous',
+      averageTicket: 'Ticket Moyen',
+      nps: 'Score NPS',
+      confirmed: 'Confirmés',
+      noShow: 'Absences',
+      conversionRate: 'Taux de Conversion',
+      newPatients: 'Nouveaux Patients'
+    },
+    lineTitle: 'Revenus par Mois',
+    lineSubtitle: 'Évolution mensuelle',
+    donutTitle: 'Services',
+    donutSubtitle: 'Répartition des services',
+    barTitle: 'Rendez-vous par Jour',
+    barSubtitle: 'Confirmés et Absences par jour',
+    points: 'pts',
+    upTo: 'jusqu’à',
+    forecast: 'prévision'
+  },
+  stat: {
+    vsPrevMonth: 'par rapport au mois précédent',
+    noChange: 'Sans changement',
+    improved: 'Amélioration par rapport à la période précédente',
+    worsened: 'Détérioration par rapport à la période précédente'
   },
   themeBuilder: {
     tabs: {

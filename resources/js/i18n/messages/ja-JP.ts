@@ -26,6 +26,8 @@ const jaJP: MessageSchema = {
     title: 'アプリケーション名',
     welcome: 'ようこそ',
   },
+  avatar: { profile: 'プロフィール', settings: '設定', logout: 'ログアウト' },
+  appearance: { light: 'ライト', dark: 'ダーク' },
   auth: {
     login: 'ログイン',
     register: '登録',
@@ -103,6 +105,35 @@ const jaJP: MessageSchema = {
     sales: '販売',
     transactions: '取引',
     roles: '役割'
+  },
+  dashboard: {
+    title: 'ダッシュボード',
+    subtitle: '指標とパフォーマンスの概要',
+    cards: {
+      monthlyRevenue: '月次売上',
+      appointments: '予約',
+      averageTicket: '平均単価',
+      nps: 'NPS スコア',
+      confirmed: '確定',
+      noShow: '未来院',
+      conversionRate: '転換率',
+      newPatients: '新規患者'
+    },
+    lineTitle: '月別売上',
+    lineSubtitle: '月次推移',
+    donutTitle: 'サービス',
+    donutSubtitle: 'サービスの内訳',
+    barTitle: '日別予約数',
+    barSubtitle: '確定・未来院/日',
+    points: 'pt',
+    upTo: '最大',
+    forecast: '予測'
+  },
+  stat: {
+    vsPrevMonth: '前月比',
+    noChange: '変化なし',
+    improved: '前期間より改善',
+    worsened: '前期間より悪化'
   },
   themeBuilder: {
     tabs: {
