@@ -234,6 +234,65 @@ const deDE: MessageSchema = {
     viewCompact: 'Kompakte Ansicht',
     unknown: 'Unbekannt'
   },
+  settings: {
+    title: 'Einstellungen',
+    subtitle: 'Identität und Präferenzen der Klinik anpassen',
+    saveChanges: 'Änderungen speichern',
+    tabs: {
+      general: 'Allgemein',
+      company: 'Unternehmen',
+      notifications: 'Benachrichtigungen',
+      proceduresCategory: 'Verfahrenskategorien',
+      apiKeys: 'API‑Schlüssel',
+      anamnesis: 'Anamnese'
+    },
+    brandIdentity: 'Markenidentität',
+    corporateName: 'Firmenname',
+    brandColors: 'Markenfarben',
+    color: {
+      brand: 'Markenfarbe',
+      primary: 'Primär',
+      secondary: 'Sekundär',
+      highlight: 'Hervorhebung',
+      textGeneral: 'Text (Allgemein)',
+      textSoft: 'Text (Sanft)'
+    },
+    brandImages: 'Markenbilder',
+    image: {
+      logo: 'Logo',
+      loginBackground: 'Login‑Hintergrund'
+    },
+    clinicInfo: 'Klinikinformationen',
+    unitName: 'Einheitsname',
+    contactEmail: 'Kontakt‑E‑Mail',
+    phone: 'Telefon',
+    timezone: 'Zeitzone',
+    timezones: { sao_paulo_utc3: 'São Paulo (UTC-3)' },
+    address: 'Adresse',
+    openingHours: 'Öffnungszeiten',
+    repeatHours: 'Zeiten wiederholen',
+    days: {
+      segunda: 'Montag',
+      terça: 'Dienstag',
+      quarta: 'Mittwoch',
+      quinta: 'Donnerstag',
+      sexta: 'Freitag',
+      sabado: 'Samstag',
+      domingo: 'Sonntag'
+    },
+    open: 'Öffnen',
+    close: 'Schließen',
+    closed: 'Geschlossen',
+    notificationPrefs: 'Benachrichtigungseinstellungen',
+    alertEmail: 'E‑Mail‑Warnungen',
+    alertEmailDesc: 'E‑Mail‑Benachrichtigungen zu wichtigen Ereignissen erhalten.',
+    alertMessage: 'Nachrichten‑Warnungen',
+    alertMessageDesc: 'Benachrichtigungen über WhatsApp/SMS erhalten.',
+    alertReminders: 'Terminerinnerungen',
+    alertRemindersDesc: 'Automatische Erinnerungen für Termine senden.',
+    alertMarketing: 'Marketing‑Kommunikation',
+    alertMarketingDesc: 'Kampagnen und Aktionen für Patienten erhalten.'
+  },
   stat: {
     vsPrevMonth: 'im Vergleich zum Vormonat',
     noChange: 'Keine Veränderung',
