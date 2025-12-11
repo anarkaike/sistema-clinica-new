@@ -15,7 +15,8 @@ export default {
     thisMonth: 'Este mes',
     firstLast: '1º al último día',
     thisYear: 'Este año',
-    janDec: 'Ene a Dic'
+    janDec: 'Ene a Dic',
+    select: 'Seleccionar período'
   },
   app: { title: 'ClinicaCare', welcome: '¡Bienvenido!' },
   auth: {
