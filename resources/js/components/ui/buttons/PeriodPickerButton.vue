@@ -34,17 +34,74 @@ import dayjs from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
 import localizedFormat from 'dayjs/plugin/localizedFormat'
 import updateLocale from 'dayjs/plugin/updateLocale'
-import { computed, ref, watch, nextTick } from 'vue'
+import { computed, ref, watch, nextTick, onMounted } from 'vue'
 import Icon from '../Icon.vue'
 import GlobalButton from './GlobalButton.vue'
 import { useI18n } from 'vue-i18n'
+import { useLocaleStore } from '@/stores/locale'
+
+// Configure dayjs plugins
 dayjs.extend(localizedFormat)
 dayjs.extend(updateLocale)
 dayjs.extend(customParseFormat)
-import 'dayjs/locale/pt-br'
-dayjs.updateLocale('pt-br', { weekStart: 1 })
 
-const { t } = useI18n()
+// Get i18n instance
+const { t, locale } = useI18n()
+
+// Get locale store
+const localeStore = useLocaleStore()
+const currentLocale = computed(() => localeStore.currentLocale || 'pt-BR')
+
+// Function to load dayjs locale
+const loadDayJsLocale = async (localeToLoad) => {
+  try {
+    // Map locale codes to dayjs format
+    const localeMap = {
+      'pt-BR': 'pt-br',
+      'en-US': 'en',
+      'es-ES': 'es',
+      'fr-FR': 'fr',
+      'de-DE': 'de',
+      'it-IT': 'it',
+      'ja-JP': 'ja',
+      'zh-CN': 'zh-cn'
+    }
+    
+    const dayjsLocale = localeMap[localeToLoad] || localeToLoad.toLowerCase()
+    
+    // Import the locale
+    await import(`dayjs/locale/${dayjsLocale}.js`)
+    
+    // Set the locale
+    dayjs.locale(dayjsLocale)
+    
+    // Update week start if needed
+    if (['pt-br', 'pt-BR', 'es-ES', 'it-IT', 'fr-FR', 'de-DE'].includes(dayjsLocale)) {
+      dayjs.updateLocale(dayjsLocale, { weekStart: 1 })
+    }
+    
+    console.log(`Day.js locale set to: ${dayjsLocale}`)
+    return true
+  } catch (error) {
+    console.warn(`Failed to load dayjs locale: ${localeToLoad}`, error)
+    // Fallback to 'en' if locale not found
+    if (localeToLoad !== 'en') {
+      return loadDayJsLocale('en')
+    }
+    return false
+  }
+}
+
+// Initialize dayjs locale
+onMounted(async () => {
+  await loadDayJsLocale(currentLocale.value)
+})
+
+// Watch for locale changes
+watch(currentLocale, async (newLocale) => {
+  await loadDayJsLocale(newLocale)
+  locale.value = newLocale
+}, { immediate: true })
 
 const props = defineProps({
   modelValue: { type: Object, default: () => ({ start: null, end: null, key: 'custom' }) }
@@ -58,67 +115,265 @@ function endOfMonth() { return dayjs().endOf('month') }
 function startOfYear() { return dayjs().startOf('year') }
 function endOfYear() { return dayjs().endOf('year') }
 
-const presets = [
-  { key:'hoje', label:t('period.today'), hint:t('period.oneDay'), range:[dayjs().startOf('day'), dayjs().endOf('day')] },
-  { key:'ontem', label:t('period.yesterday'), hint:t('period.oneDay'), range:[dayjs().subtract(1,'day').startOf('day'), dayjs().subtract(1,'day').endOf('day')] },
-  { key:'antes_ontem', label:t('period.beforeYesterday'), hint:t('period.oneDay'), range:[dayjs().subtract(2,'day').startOf('day'), dayjs().subtract(2,'day').endOf('day')] },
-  { key:'ult_3', label:t('period.last3Days'), hint:t('period.threeDays'), range:[dayjs().subtract(2,'day').startOf('day'), dayjs().endOf('day')] },
-  { key:'ult_7', label:t('period.last7Days'), hint:t('period.sevenDays'), range:[dayjs().subtract(6,'day').startOf('day'), dayjs().endOf('day')] },
-  { key:'semana', label:t('period.thisWeek'), hint:t('period.monSun'), range:[startOfWeek(), endOfWeek()] },
-  { key:'ult_15', label:t('period.last15Days'), hint:t('period.fifteenDays'), range:[dayjs().subtract(14,'day').startOf('day'), dayjs().endOf('day')] },
-  { key:'mes', label:t('period.thisMonth'), hint:t('period.firstLast'), range:[startOfMonth(), endOfMonth()] },
-  { key:'ano', label:t('period.thisYear'), hint:t('period.janDec'), range:[startOfYear(), endOfYear()] },
-]
+// Reactive presets that update with locale changes
+const presets = computed(() => {
+  const now = dayjs()
+  return [
+    { 
+      key: 'hoje', 
+      label: t('period.today'), 
+      hint: t('period.oneDay'), 
+      range: [now.startOf('day'), now.endOf('day')] 
+    },
+    { 
+      key: 'ontem', 
+      label: t('period.yesterday'), 
+      hint: t('period.oneDay'), 
+      range: [now.subtract(1, 'day').startOf('day'), now.subtract(1, 'day').endOf('day')] 
+    },
+    { 
+      key: 'antes_ontem', 
+      label: t('period.beforeYesterday'), 
+      hint: t('period.oneDay'), 
+      range: [now.subtract(2, 'day').startOf('day'), now.subtract(2, 'day').endOf('day')] 
+    },
+    { 
+      key: 'ult_3', 
+      label: t('period.last3Days'), 
+      hint: t('period.threeDays'), 
+      range: [now.subtract(2, 'day').startOf('day'), now.endOf('day')] 
+    },
+    { 
+      key: 'ult_7', 
+      label: t('period.last7Days'), 
+      hint: t('period.sevenDays'), 
+      range: [now.subtract(6, 'day').startOf('day'), now.endOf('day')] 
+    },
+    { 
+      key: 'semana', 
+      label: t('period.thisWeek'), 
+      hint: t('period.monSun'), 
+      range: [startOfWeek(), endOfWeek()] 
+    },
+    { 
+      key: 'ult_15', 
+      label: t('period.last15Days'), 
+      hint: t('period.fifteenDays'), 
+      range: [now.subtract(14, 'day').startOf('day'), now.endOf('day')] 
+    },
+    { 
+      key: 'mes', 
+      label: t('period.thisMonth'), 
+      hint: t('period.firstLast'), 
+      range: [startOfMonth(), endOfMonth()] 
+    },
+    { 
+      key: 'ano', 
+      label: t('period.thisYear'), 
+      hint: t('period.janDec'), 
+      range: [startOfYear(), endOfYear()] 
+    },
+  ]
+})
 
-const isSunday = dayjs().day() === 0
-const visiblePresets = computed(() => isSunday ? presets.filter(p => p.key !== 'semana') : presets)
+// Track if today is Sunday to conditionally show/hide week view
+const isSunday = computed(() => dayjs().day() === 0)
 
+// Filter out week view on Sundays
+const visiblePresets = computed(() => 
+  isSunday.value 
+    ? presets.value.filter(p => p.key !== 'semana') 
+    : presets.value
+)
+
+// Refs for the date picker
 const pickerWrap = ref(null)
 const rpOpen = ref(false)
 const rpKey = ref(0)
 const rpRef = ref(null)
-const rpValue = ref(null)
+const rpValue = ref([
+  props.modelValue?.start ? dayjs(props.modelValue.start) : null,
+  props.modelValue?.end ? dayjs(props.modelValue.end) : null
+])
 
-function applyPreset(p){
-  rpValue.value = [p.range[0].format('YYYY-MM-DD'), p.range[1].format('YYYY-MM-DD')]
-  emit('update:modelValue', { start: p.range[0].toDate(), end: p.range[1].toDate(), key: p.key })
-  rpOpen.value = false
-  nextTick(() => window.dispatchEvent(new CustomEvent('global-popover-open', { detail: 'force-close' })))
+// Watch for modelValue changes to update the internal rpValue
+watch(() => props.modelValue, (newVal) => {
+  if (newVal) {
+    rpValue.value = [
+      newVal.start ? dayjs(newVal.start) : null,
+      newVal.end ? dayjs(newVal.end) : null
+    ]
+  }
+}, { deep: true })
+
+// Apply a preset date range
+function applyPreset(preset) {
+  if (!preset || !preset.range || !Array.isArray(preset.range) || preset.range.length !== 2) {
+    console.error('Invalid preset format', preset)
+    return
+  }
+  
+  try {
+    const startDate = preset.range[0]
+    const endDate = preset.range[1]
+    
+    // Update the internal value for the date picker
+    rpValue.value = [startDate, endDate]
+    
+    // Emit the update to the parent component
+    emit('update:modelValue', { 
+      start: startDate.toDate(), 
+      end: endDate.toDate(), 
+      key: preset.key 
+    })
+    
+    // Close the picker
+    rpOpen.value = false
+    
+    // Notify any other components that might need to close
+    nextTick(() => {
+      window.dispatchEvent(new CustomEvent('global-popover-open', { 
+        detail: 'force-close' 
+      }))
+    })
+  } catch (error) {
+    console.error('Error applying preset:', error)
+  }
 }
 
-function isPresetActive(p){
+// Check if a preset is currently active
+function isPresetActive(preset) {
+  if (!preset || !preset.range || !Array.isArray(preset.range) || preset.range.length !== 2) {
+    return false
+  }
+  
   const v = props.modelValue
-  return sameDay(v.start, p.range[0]) && sameDay(v.end, p.range[1])
-}
-function presetButtonClasses(p){
-  return isPresetActive(p) ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100 dark:hover:bg-blue-900 dark:hover:text-white'
-}
-function presetLabelClasses(p){
-  return isPresetActive(p) ? 'text-white' : ''
-}
-function presetHintClasses(p){
-  return isPresetActive(p) ? 'text-white/90' : 'text-neutral-500'
+  if (!v || !v.start || !v.end) return false
+  
+  try {
+    const presetStart = preset.range[0].startOf('day')
+    const presetEnd = preset.range[1].endOf('day')
+    const currentStart = dayjs(v.start).startOf('day')
+    const currentEnd = dayjs(v.end).endOf('day')
+    
+    return (
+      presetStart.isSame(currentStart, 'day') && 
+      presetEnd.isSame(currentEnd, 'day')
+    )
+  } catch (error) {
+    console.error('Error checking preset active state:', error)
+    return false
+  }
 }
 
-function onRangeChange(dates, dateStrings){
-  const [s,e] = Array.isArray(dates) ? dates : []
-  const [ss,ee] = Array.isArray(dateStrings) ? dateStrings : []
-  const start = s && typeof s?.toDate === 'function' ? s.toDate() : (ss ? dayjs(ss, 'DD/MM/YYYY').toDate() : null)
-  const end = e && typeof e?.toDate === 'function' ? e.toDate() : (ee ? dayjs(ee, 'DD/MM/YYYY').toDate() : null)
-  if (!start || !end) return
-  emit('update:modelValue', { start, end, key: 'custom' })
-  rpOpen.value = false
-  rpKey.value += 1
-  nextTick(() => {
-    try {
-      const inputs = rpRef.value?.$el?.querySelectorAll('.ant-picker-input input') || []
-      inputs.forEach((el) => el.blur())
-    } catch {}
-    setTimeout(() => {
-      try { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })) } catch {}
-      window.dispatchEvent(new CustomEvent('global-popover-open', { detail: 'force-close' }))
-    }, 0)
-  })
+// Helper function to check if two dates are the same day
+function sameDay(date1, date2) {
+  if (!date1 || !date2) return false
+  const d1 = dayjs.isDayjs(date1) ? date1 : dayjs(date1)
+  const d2 = dayjs.isDayjs(date2) ? date2 : dayjs(date2)
+  return d1.isSame(d2, 'day')
+}
+
+// Styling functions for the preset buttons
+function presetButtonClasses(preset) {
+  return isPresetActive(preset) 
+    ? 'bg-blue-600 text-white' 
+    : 'hover:bg-neutral-100 dark:hover:bg-blue-900 dark:hover:text-white'
+}
+
+function presetLabelClasses(preset) {
+  return isPresetActive(preset) 
+    ? 'text-white font-medium' 
+    : 'text-gray-900 dark:text-white'
+}
+
+function presetHintClasses(preset) {
+  return isPresetActive(preset) 
+    ? 'text-white/90 text-opacity-90' 
+    : 'text-neutral-500 dark:text-neutral-400'
+}
+
+// Handle date range selection from the date picker
+// Handle date range selection from the date picker
+function onRangeChange(dates, dateStrings) {
+  try {
+    // Get the selected dates
+    const [startDate, endDate] = Array.isArray(dates) ? dates : []
+    const [startStr, endStr] = Array.isArray(dateStrings) ? dateStrings : []
+    
+    // Parse the dates, handling both Day.js objects and string formats
+    let start, end
+    
+    if (startDate && typeof startDate.isValid === 'function' && startDate.isValid()) {
+      start = startDate.startOf('day').toDate()
+    } else if (startStr) {
+      start = dayjs(startStr, 'DD/MM/YYYY').startOf('day').toDate()
+    }
+    
+    if (endDate && typeof endDate.isValid === 'function' && endDate.isValid()) {
+      end = endDate.endOf('day').toDate()
+    } else if (endStr) {
+      end = dayjs(endStr, 'DD/MM/YYYY').endOf('day').toDate()
+    }
+    
+    // Only update if we have both valid dates
+    if (start && end) {
+      // Update the internal value
+      rpValue.value = [dayjs(start), dayjs(end)]
+      
+      // Emit the update to the parent component
+      emit('update:modelValue', { 
+        start, 
+        end, 
+        key: 'custom' 
+      })
+      
+      // Close the picker after a short delay to allow the UI to update
+      setTimeout(() => {
+        rpOpen.value = false
+        
+        // Force close any open popovers or dropdowns
+        try {
+          // Blur any active input elements
+          const activeElement = document.activeElement
+          if (activeElement && activeElement.blur) {
+            activeElement.blur()
+          }
+          
+          // Dispatch escape key to close any open dropdowns
+          window.dispatchEvent(new KeyboardEvent('keydown', { 
+            key: 'Escape',
+            keyCode: 27,
+            which: 27,
+            code: 'Escape',
+            bubbles: true
+          }))
+          
+          // Notify other components to close
+          window.dispatchEvent(new CustomEvent('global-popover-open', { 
+            detail: 'force-close' 
+          }))
+          
+          // Increment the key to force re-render if needed
+          rpKey.value += 1
+          
+          // Blur any date picker inputs
+          nextTick(() => {
+            try {
+              const inputs = rpRef.value?.$el?.querySelectorAll('.ant-picker-input input') || []
+              inputs.forEach((el) => el.blur())
+            } catch (error) {
+              console.error('Error blurring inputs:', error)
+            }
+          })
+        } catch (error) {
+          console.error('Error cleaning up after date selection:', error)
+        }
+      }, 100)
+    }
+  } catch (error) {
+    console.error('Error in onRangeChange:', error)
+  }
 }
 
 
@@ -131,8 +386,6 @@ function onCalendarChange(dates, dateStrings){
   emit('update:modelValue', { start, end, key: 'custom' })
   // não fechar no calendarChange; aguardar evento change final
 }
-
-function sameDay(a,b){ return a && b && dayjs(a).isValid() && dayjs(b).isValid() && dayjs(a).isSame(b, 'day') }
 
 function formatRangeText(start, end){
   if (!start || !end) return ''
@@ -148,7 +401,7 @@ function formatRangeText(start, end){
 const label = computed(() => {
   const v = props.modelValue
   const text = formatRangeText(v.start, v.end)
-  const match = presets.find(p => sameDay(v.start, p.range[0]) && sameDay(v.end, p.range[1]))
+  const match = presets.value.find(p => sameDay(v.start, p.range[0]) && sameDay(v.end, p.range[1]))
   if (match && text) return `${match.label} • ${text}`
   if (match) return match.label
   return text || t('period.select')

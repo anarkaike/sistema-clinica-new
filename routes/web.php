@@ -7,6 +7,10 @@ Route::get('/', function () {
     return redirect('/login');
 });
 
+// Rota para alterar o idioma
+Route::post('/locale', [\App\Http\Controllers\LocaleController::class, 'setLocale'])
+    ->name('locale.set');
+
 Route::get('/login', function () {
     return Inertia::render('Auth/Login');
 })->name('login');
@@ -45,30 +49,24 @@ Route::get('/settings/procedimentos', [\App\Http\Controllers\ServiceCategoriesCo
 Route::get('/users', function () {
     return Inertia::render('Users/Index');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/users/create', function () { return Inertia::render('Users/Create'); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/users/{id}/edit', function ($id) { return Inertia::render('Users/Edit', ['id' => $id]); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::get('/services', function () {
     return Inertia::render('Services/Index');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/services/create', function () { return Inertia::render('Services/Create'); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/services/{id}/edit', function ($id) { return Inertia::render('Services/Edit', ['id' => $id]); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/service-packages', function () {
-    return Inertia::render('ServicePackages/Index');
-})->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/service-packages/create', function () { return Inertia::render('ServicePackages/Create'); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/service-packages/{id}/edit', function ($id) { return Inertia::render('ServicePackages/Edit', ['id' => $id]); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/patients', function () {
-    return Inertia::render('Patients/Index');
-})->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/patients/create', function () { return Inertia::render('Patients/Create'); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/patients/{id}/edit', function ($id) { return Inertia::render('Patients/Edit', ['id' => $id]); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
-Route::get('/roles', function () {
-    return Inertia::render('Roles/Index');
+Route::get('/sales', function () {
+    return Inertia::render('Sales/Index');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/roles/create', function () { return Inertia::render('Roles/Create'); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/roles/{id}/edit', function ($id) { return Inertia::render('Roles/Edit', ['id' => $id]); })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/sales/create', function () {
+    return Inertia::render('Sales/Create');
+})->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/sales/{id}/edit', function ($id) {
+    return Inertia::render('Sales/Edit', ['id' => $id]);
+})->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+
+Route::get('/transactions', function () {
+    return Inertia::render('Transactions/Index');
+})->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::get('/profile', function () {
     return Inertia::render('Profile/Index');
@@ -90,19 +88,3 @@ Route::post('/logout', function () {
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class)->name('logout');
 
 Route::post('/register/clinic', [\App\Http\Controllers\Auth\ClinicRegistrationController::class, 'store'])->name('register.clinic');
-Route::post('/locale', function () {
-    request()->validate(['locale' => 'required|string|in:pt-BR,en-US']);
-    $locale = request('locale');
-    session(['locale' => $locale]);
-    try {
-        if (auth()->check()) {
-            auth()->user()->forceFill(['preferred_locale' => $locale])->save();
-        } else {
-            $user = session('user');
-            if (is_array($user)) session(['user' => array_merge($user, ['preferred_locale' => $locale])]);
-        }
-    } catch (\Throwable $e) {}
-    return response()->json(['ok' => true, 'locale' => $locale]);
-});
-
-Route::get('/debug/locale', function () { return response()->json(['locale' => app()->getLocale()]); });

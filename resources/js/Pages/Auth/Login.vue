@@ -8,16 +8,22 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M7 8h8M7 12h8M7 16h5" />
             </svg>
           </div>
-          <h1 class="text-white text-xl font-semibold">{{ t('app.welcome') }}</h1>
-          <p class="text-white/60 text-sm">{{ t('app.title') }}</p>
-          <div class="mt-2">
-            <LocaleSwitcher />
+          <h1 class="text-white text-xl font-semibold">
+            {{ t('app.welcome') }}
+          </h1>
+          <p class="text-white/60 text-sm">
+            {{ t('app.title') }}
+          </p>
+          <div class="w-full mt-4">
+            <LocaleSwitcher fullWidth size="large" />
           </div>
         </div>
 
         <form class="mt-6 space-y-4" @submit.prevent="submit">
           <div>
-            <label class="sr-only" for="username">{{ t('auth.username') }}</label>
+            <label class="sr-only" for="username">
+              {{ t('auth.username') }}
+            </label>
             <input
               id="username"
               type="text"
@@ -30,7 +36,9 @@
           </div>
 
           <div class="relative" v-if="!isRegister">
-            <label class="sr-only" for="password">{{ t('auth.password') }}</label>
+            <label class="sr-only" for="password">
+              {{ t('auth.password') }}
+            </label>
             <input
               :type="showPassword ? 'text' : 'password'"
               id="password"
@@ -106,9 +114,9 @@
 import { reactive, ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n'
 import { router, usePage } from '@inertiajs/vue3';
-import { useAuthStore } from '../../stores/auth';
-import { getPasswordScore, getStrengthColor, getStrengthPercent } from '../../utils/passwordStrength';
-import LocaleSwitcher from '../../components/ui/LocaleSwitcher.vue'
+import { useAuthStore } from '@/stores/auth.js';
+import { getPasswordScore, getStrengthColor, getStrengthPercent } from '@/utils/passwordStrength.js';
+import LocaleSwitcher from '@/components/ui/LocaleSwitcher.vue'
 
 const { t } = useI18n()
 

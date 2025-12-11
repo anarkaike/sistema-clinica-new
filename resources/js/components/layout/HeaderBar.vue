@@ -5,7 +5,9 @@
       <SearchBar class="w-full max-w-xl" />
     </div>
     <NotificationBell class="mr-1" />
-    <LocaleSwitcher />
+    <div class="w-[120px] flex items-center h-full">
+      <LocaleSwitcher class="text-black" />
+    </div>
     <a-tooltip :title="tooltipTitle">
       <a-popover v-model:open="openTheme" placement="bottomRight" trigger="click" :get-popup-container="getContainer">
         <template #content>

@@ -1,32 +1,29 @@
 <template>
     <AppShell>
         <a-tabs v-model:activeKey="jsonTabKey" class="h-[calc(100vh-150px)]">
-            <a-tab-pane key="full" :tab="t('themeBuilder.tabs.full')" class="h-full">
+            <a-tab-pane key="full" tab="Tema completo" class="h-full">
                 <ThemeBuilder />
             </a-tab-pane>
-            <a-tab-pane key="globals" :tab="'Modificadores Globais'" class="h-full">
-                <div class="p-4"><GlobalModifies /></div>
-            </a-tab-pane>
-            <a-tab-pane key="filtered" :tab="t('themeBuilder.tabs.filtered')" class="h-[calc(100vh-600px)]">
+            <a-tab-pane key="filtered" tab="Por paleta e aparência" class="h-[calc(100vh-600px)]">
 
                 <div class="space-y-6">
                     <div class="rounded-[10px] px-4 py-3 bg-white">
-                        <div class="text-sm font-bold mb-2">{{ t('themeBuilder.title') }}</div>
+                        <div class="text-sm font-bold mb-2">Construtor de Temas</div>
                         <div class="flex gap-3 items-end">
                             <div>
-                                <label class="text-xs font-semibold">{{ t('themeBuilder.themeLabel') }}</label>
+                                <label class="text-xs font-semibold">Tema</label>
                                 <select v-model="testThemeDisplay"
                                         class="mt-1 w-full border rounded px-2 py-1 text-sm bg-white">
-                                    <option value="Claro">{{ t('theme.appearance.light') }}</option>
-                                    <option value="Escuro">{{ t('theme.appearance.dark') }}</option>
-                                    <option value="Alto Contraste">{{ t('theme.appearance.highContrast') }}</option>
-                                    <option value="Natal">{{ t('theme.appearance.christmas') }}</option>
-                                    <option value="Ano Novo">{{ t('theme.appearance.newYear') }}</option>
+                                    <option value="Claro">Claro</option>
+                                    <option value="Escuro">Escuro</option>
+                                    <option value="Alto Contraste">Alto Contraste</option>
+                                    <option value="Natal">Natal</option>
+                                    <option value="Ano Novo">Ano Novo</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="text-xs font-semibold mr-2">
-                                    {{ t('themeBuilder.paletteLabel') }}
+                                    Paleta de Cores:
                                 </label>
                                 <br/>
                                 <a-popover v-model:open="palettePopoverOpen" placement="bottom" trigger="click">
@@ -35,9 +32,9 @@
                                             <div class="grid grid-cols-2 gap-2">
                                                 <div :style="{ backgroundColor: '#e5e7eb', color: '#111827' }"
                                                      class="rounded px-2 py-2 cursor-pointer flex items-center gap-2"
-                                                     @click="selectPalette(t('common.all'))">
+                                                     @click="selectPalette('Todas')">
                                                     <Icon name="Palette" class="w-4 h-4"/>
-                                                    <span class="text-xs font-semibold">{{ t('common.all') }}</span>
+                                                    <span class="text-xs font-semibold">Todas</span>
                                                 </div>
                                                 <div v-for="v in variants" :key="'tile-'+v"
                                                      :style="variantOptionStyle(v)"
@@ -55,13 +52,13 @@
                                     <a-button class="mt-2 w-[150px]" :style="paletteButtonStyle">
                                         <div class="flex items-center justify-between">
                                             {{ paletteSelected[ 0 ].toUpperCase() + paletteSelected.substring(1) }}
-                                            <Icon name="Check" v-if="paletteSelected !== t('common.all')" class="w-4 h-4"/>
+                                            <Icon name="Check" v-if="paletteSelected !== 'Todas'" class="w-4 h-4"/>
                                         </div>
                                     </a-button>
                                 </a-popover>
                             </div>
                             <div>
-                                <label class="text-xs font-semibold">{{ t('themeBuilder.appearanceLabel') }}</label>
+                                <label class="text-xs font-semibold">Aparência</label>
                                 <select v-model="appearance"
                                         class="mt-1 w-full border rounded px-2 py-1 text-sm bg-white">
                                     <option value="soft">Soft</option>
@@ -71,30 +68,30 @@
                                 </select>
                             </div>
                             <div class="w-[50px]">
-                                <label class="text-xs font-semibold">{{ t('themeBuilder.bg1') }}</label>
+                                <label class="text-xs font-semibold">Fundo 1</label>
                                 <br/>
                                 <input type="color" v-model="backgrounds.bg1" id="bg1" name="bg1"
                                        class="mt-1 w-full border rounded h-9 px-1 py-1 bg-white"/>
                             </div>
                             <div>
-                                <label class="text-xs font-semibold">{{ t('themeBuilder.bg2') }}</label>
+                                <label class="text-xs font-semibold">Fundo 2</label>
                                 <br/>
                                 <input type="color" v-model="backgrounds.bg2" id="bg2" name="bg2"
                                        class="mt-1 w-full border rounded h-9 px-1 py-1 bg-white"/>
                             </div>
                             <div class="w-[50px]">
-                                <label class="text-xs font-semibold">{{ t('themeBuilder.bg3') }}</label>
+                                <label class="text-xs font-semibold">Fundo 3</label>
                                 <br/>
                                 <input type="color" v-model="backgrounds.bg3" id="bg3" name="bg3"
                                        class="mt-1 w-full border rounded h-9 px-1 py-1 bg-white"/>
                             </div>
                         </div>
                         <div class="mt-3 flex items-center gap-2">
-                            <GlobalButtonNew :label="t('themeBuilder.copyJson')" icon="Clipboard" @click="copyJson"/>
-                            <span class="text-xs" v-if="copied">{{ t('themeBuilder.copied') }}</span>
+                            <GlobalButtonNew :label="'Copiar JSON'" icon="Clipboard" @click="copyJson"/>
+                            <span class="text-xs" v-if="copied">Copiado!</span>
                         </div>
                         <div class="mt-3 rounded-[10px] border px-4 py-3">
-                            <div class="text-sm font-bold mb-2">{{ t('themeBuilder.globalAppearance') }}</div>
+                            <div class="text-sm font-bold mb-2">Aparência Global</div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <div class="text-xs font-semibold mb-1">Soft</div>
@@ -295,16 +292,13 @@
 </template>
 
 <script setup lang="ts">
-import ThemeBuilder                                                                                           from '../../components/ThemeBuilder/ThemeBuilder.vue'
-import GlobalModifies                                                                                         from '../../components/ThemeBuilder/components/GlobalModifies.vue'
+import ThemeBuilder                                                                                           from '@components/ThemeBuilder/ThemeBuilder.vue'
 import { ref, watch, computed, onMounted }                                                                    from 'vue'
 import GlobalButtonNew                                                                                        from '../../components/ui/buttons/GlobalButtonNew.vue'
 import CardNew                                                                                                from '../../components/ui/CardNew.vue'
 import Icon                                                                                                   from '../../components/ui/Icon.vue'
 import { loadThemePreset, resolveTokenTheme, composeLinearGradient, pickVariant, type Appearance, type Mode } from '../../utils/paletteEngine'
-import AppShell                                                                                               from '../../components/layout/AppShell.vue'
-import { useI18n } from 'vue-i18n'
-const { t } = useI18n()
+import AppShell                                                                                               from '@components/layout/AppShell.vue'
 
 const appearance = ref<Appearance>('soft')
 const variant = ref<string>('neutral')
@@ -646,12 +640,12 @@ const testAreaStyle = computed(() => {
     const opts = {
         variant:    containerVariant,
         appearance: appearance.value,
-        target:     'ui' as any,
+        target:     'ui',
     }
     const start = resolveTokenTheme('ui.gradient.start', opts, testMode.value, preset) as string
     const end = resolveTokenTheme('ui.gradient.end', opts, testMode.value, preset) as string
     const border = resolveTokenTheme('ui.border', opts, testMode.value, preset) as string
-    const bg = composeLinearGradient(start, end, (editor as any).value?.angle ?? (editor as any).angle)
+    const bg = composeLinearGradient(start, end, editor.angle)
     const bgs = preset.backgrounds || backgrounds.value
     const style: any = {
         backgroundImage: bg,
@@ -668,7 +662,7 @@ const testCardStyle = computed(() => {
     const opts = {
         variant:    variant.value,
         appearance: appearance.value,
-        target:     'card' as any,
+        target:     'card',
     }
     const border = resolveTokenTheme('ui.border', opts, testMode.value, preset) as string
     const text = resolveTokenTheme('ui.text', opts, testMode.value, preset) as string

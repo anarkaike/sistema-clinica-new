@@ -15,10 +15,10 @@
         <StatCard :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
         <StatCard :title="t('dashboardV2.perPatient')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
         <StatCard :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
-        <StatCard title="Confirmados" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
-        <StatCard title="No-Show" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
-        <StatCard title="Taxa de Conversão" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="pontos" icon="TrendingUp" variant="violet" variantStyle="soft" />
-        <StatCard title="Novos Pacientes" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.confirmed')" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('dashboard.points')" icon="TrendingUp" variant="violet" variantStyle="soft" />
+        <StatCard :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -39,16 +39,16 @@
         <Card :title="t('dashboardV2.financeBalance')" :subtitle="t('dashboardV2.financeBalanceSubtitle')">
           <Card variant="violet" variantStyle="outline" :title="t('dashboardV2.currentBalance')">
             <div class="text-2xl font-semibold">R$ 530,00</div>
-            <div class="text-[11px] opacity-90">até R$ 530,00 previstos</div>
+            <div class="text-[11px] opacity-90">{{ t('dashboard.upTo') }} R$ 530,00 {{ t('dashboard.forecast') }}</div>
           </Card>
           <div class="grid grid-cols-2 gap-3 text-xs mt-3">
             <Card variant="green" variantStyle="outline" :title="t('dashboardV2.income')">
               <div>R$ 530,00</div>
-              <div class="text-[11px]">até R$ 530,00 previstos</div>
+              <div class="text-[11px]">{{ t('dashboard.upTo') }} R$ 530,00 {{ t('dashboard.forecast') }}</div>
             </Card>
             <Card variant="red" variantStyle="outline" :title="t('dashboardV2.expenses')">
               <div>-R$ 0,00</div>
-              <div class="text-[11px]">até R$ 0,00 previstos</div>
+              <div class="text-[11px]">{{ t('dashboard.upTo') }} R$ 0,00 {{ t('dashboard.forecast') }}</div>
             </Card>
           </div>
         </Card>
@@ -75,10 +75,10 @@
           </div>
         </template>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <StatCard title="Confirmados" :value="53" format="number" icon="CheckCircle" :iconBg="false" variant="green" appearance="solid" footerBadgeText="R$ 390,00" footerBadgeColor="green" />
-          <StatCard title="Pendentes" :value="26" format="number" icon="Clock" :iconBg="false" variant="amber" appearance="solid" footerBadgeText="R$ 200,00" footerBadgeColor="amber" />
-          <StatCard title="Cancelados" :value="25" format="number" icon="Ban" :iconBg="false" variant="rose" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="rose" />
-          <StatCard title="Reagendados" :value="11" format="number" icon="RotateCcw" :iconBg="false" variant="violet" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="violet" />
+          <StatCard :title="t('dashboard.cards.confirmed')" :value="53" format="number" icon="CheckCircle" :iconBg="false" variant="green" appearance="solid" footerBadgeText="R$ 390,00" footerBadgeColor="green" />
+          <StatCard :title="t('dashboard.cards.pending')" :value="26" format="number" icon="Clock" :iconBg="false" variant="amber" appearance="solid" footerBadgeText="R$ 200,00" footerBadgeColor="amber" />
+          <StatCard :title="t('dashboard.cards.cancelled')" :value="25" format="number" icon="Ban" :iconBg="false" variant="rose" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="rose" />
+          <StatCard :title="t('dashboard.cards.rescheduled')" :value="11" format="number" icon="RotateCcw" :iconBg="false" variant="violet" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="violet" />
         </div>
       </Card>
     </div>

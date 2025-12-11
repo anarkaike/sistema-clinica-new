@@ -79,7 +79,7 @@ function goThemeBuilder(){
   router.visit('/theme-builder')
 }
 
-const menuItems = [
+const menuItems = computed(() => [
   {
     key: 'dashboard', label: t('menu.dashboard'), icon: 'LayoutDashboard', children: [
       { key: 'dash-geral', label: t('menu.general'), href: '/dashboard', icon: 'Home' },
@@ -99,12 +99,14 @@ const menuItems = [
       { key: 'config-pacotes', label: t('menu.settingsPackages'), href: '/settings/pacotes', icon: 'Package' },
       { key: 'config-proced', label: t('menu.settingsProcedures'), href: '/settings/procedimentos', icon: 'Scissors' },
       { key: 'config-servicos', label: t('menu.settingsServices'), href: '/services', icon: 'Stethoscope' },
-      { key: 'config-pacotes', label: 'Pacotes', href: '/service-packages', icon: 'Boxes' },
-      { key: 'config-pacientes', label: 'Pacientes', href: '/patients', icon: 'Users' },
-      { key: 'config-perfis', label: 'Perfis', href: '/roles', icon: 'Shield' },
+      { key: 'config-vendas', label: t('menu.sales'), href: '/sales', icon: 'HandCoins' },
+      { key: 'config-transacoes', label: t('menu.transactions'), href: '/transactions', icon: 'CreditCard' },
+      { key: 'config-pacotes', label: t('menu.settingsPackages'), href: '/service-packages', icon: 'Boxes' },
+      { key: 'config-pacientes', label: t('menu.patients'), href: '/patients', icon: 'Users' },
+      { key: 'config-perfis', label: t('menu.roles'), href: '/roles', icon: 'Shield' },
       { key: 'config-usuarios', label: t('menu.settingsUsers'), href: '/users', icon: 'Users' },
       { key: 'config-api', label: t('menu.settingsApi'), href: '/settings/api', icon: 'Book' },
     ]
   }
-]
+])
 </script>
