@@ -62,6 +62,7 @@ const zhCN: MessageSchema = {
     add: '添加',
     close: '关闭',
     loading: '加载中...',
+    unavailable: '不可用',
     alpha: '阿尔法',
     beta: '贝塔',
     gamma: '伽马',
@@ -84,7 +85,12 @@ const zhCN: MessageSchema = {
       botox: '肉毒',
       preenchimento: '填充',
       lipo: '吸脂',
-      limpeza: '清洁'
+      limpeza: '清洁',
+      drenagemLinfatica: '淋巴引流',
+      massagemRelaxante: '放松按摩',
+      limpezaPele: '皮肤清洁',
+      modeladora360: '360塑形',
+      drenagemRedutoraTermoterapia: '热疗减脂引流'
     }
   },
   report: { label: '报告' },
@@ -126,6 +132,55 @@ const zhCN: MessageSchema = {
     sales: '销售',
     transactions: '交易',
     roles: '角色'
+  },
+  experience: {
+    title: '患者体验',
+    subtitle: '患者满意度与关系指标',
+    actions: { feedback: '反馈', npsSurvey: 'NPS 调查' },
+    cards: {
+      npsScore: 'NPS 评分',
+      returnRate: '复诊率',
+      averageRating: '平均评分',
+      recommendations: '推荐',
+      newPatients: '新患者',
+      responseTime: '响应时间',
+      complaints: '投诉',
+      loyalty: '忠诚度'
+    },
+    deltaSuffix: '分',
+    metricsUnavailable: '指标不可用',
+    lineTitle: 'NPS 趋势',
+    lineSubtitle: '每月满意度 NPS 分数',
+    donutTitle: '患者来源',
+    donutSubtitle: '患者如何找到我们',
+    categorySatisfaction: {
+      title: '按类别的满意度',
+      subtitle: '按类别的满意度分布',
+      emptyText: '结构已就绪，等待反馈分类',
+      linkNote: '满意度类别尚无结构化数据。参考：{path}。'
+    },
+    recentFeedbacks: { title: '近期反馈', subtitle: '最新满意度反馈' },
+    seeAll: '查看全部',
+    item: { patient: '患者' },
+    badge: { procedure: '项目' },
+    feedback: {
+      sampleExcellentResults: '体验极佳，效果明显。'
+    }
+  },
+  lookups: {
+    patient_origin: {
+      indication: '推荐',
+      google_ads: 'Google 广告',
+      google_search: 'Google/搜索',
+      social_media: '社交媒体',
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      whatsapp: 'WhatsApp',
+      events: '活动',
+      partnerships: '合作',
+      website: '网站',
+      others: '其他'
+    }
   },
   dashboard: {
     title: '仪表盘',

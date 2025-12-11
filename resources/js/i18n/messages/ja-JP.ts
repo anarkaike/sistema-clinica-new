@@ -63,6 +63,7 @@ const jaJP: MessageSchema = {
     close: '閉じる',
     loading: '読み込み中...',
     noResults: '結果が見つかりません',
+    unavailable: '利用不可',
     alpha: 'アルファ',
     beta: 'ベータ',
     gamma: 'ガンマ',
@@ -85,7 +86,12 @@ const jaJP: MessageSchema = {
       botox: 'ボトックス',
       preenchimento: 'フィラー',
       lipo: 'リポ',
-      limpeza: 'クリーニング'
+      limpeza: 'クリーニング',
+      drenagemLinfatica: 'リンパドレナージ',
+      massagemRelaxante: 'リラクゼーションマッサージ',
+      limpezaPele: 'スキンクリーニング',
+      modeladora360: 'モデルドーラ 360',
+      drenagemRedutoraTermoterapia: '温熱療法による減量ドレナージ'
     }
   },
   report: { label: 'レポート' },
@@ -127,6 +133,55 @@ const jaJP: MessageSchema = {
     sales: '販売',
     transactions: '取引',
     roles: '役割'
+  },
+  experience: {
+    title: '患者体験',
+    subtitle: '満足度と患者関係の指標',
+    actions: { feedback: 'フィードバック', npsSurvey: 'NPS調査' },
+    cards: {
+      npsScore: 'NPSスコア',
+      returnRate: '再来率',
+      averageRating: '平均評価',
+      recommendations: '推薦',
+      newPatients: '新規患者',
+      responseTime: '応答時間',
+      complaints: '苦情',
+      loyalty: 'ロイヤリティ'
+    },
+    deltaSuffix: 'ポイント',
+    metricsUnavailable: 'メトリクス利用不可',
+    lineTitle: 'NPSの推移',
+    lineSubtitle: '満足度の月次NPSスコア',
+    donutTitle: '患者の来院経路',
+    donutSubtitle: '患者が当院を見つける方法',
+    categorySatisfaction: {
+      title: 'カテゴリ別満足度',
+      subtitle: 'カテゴリ別満足度の分布',
+      emptyText: 'フィードバックの分類待ちのため構造のみ利用可能',
+      linkNote: '満足度カテゴリにはまだ構造化データがありません。参照: {path}。'
+    },
+    recentFeedbacks: { title: '最近のフィードバック', subtitle: '満足度フィードバックの最新一覧' },
+    seeAll: 'すべて表示',
+    item: { patient: '患者' },
+    badge: { procedure: '施術' },
+    feedback: {
+      sampleExcellentResults: '素晴らしい体験、目に見える結果。'
+    }
+  },
+  lookups: {
+    patient_origin: {
+      indication: '紹介',
+      google_ads: 'Google広告',
+      google_search: 'Google/検索',
+      social_media: 'ソーシャルメディア',
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      whatsapp: 'WhatsApp',
+      events: 'イベント',
+      partnerships: '提携',
+      website: 'ウェブサイト',
+      others: 'その他'
+    }
   },
   dashboard: {
     title: 'ダッシュボード',

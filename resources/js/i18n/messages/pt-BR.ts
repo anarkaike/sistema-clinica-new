@@ -206,6 +206,55 @@ export default {
     series: { recurring: 'Recorrente', new: 'Nova', revenue: 'Faturamento', sessions: 'Sessões' },
     paymentMethods: { credit_card: 'Cartão de Crédito', pix: 'Pix' }
   },
+  experience: {
+    title: 'Experiência do Paciente',
+    subtitle: 'Métricas de satisfação e relacionamento com pacientes',
+    actions: { feedback: 'Feedback', npsSurvey: 'Pesquisa NPS' },
+    cards: {
+      npsScore: 'Pontuação NPS',
+      returnRate: 'Taxa de Retorno',
+      averageRating: 'Avaliação Média',
+      recommendations: 'Recomendações',
+      newPatients: 'Novos Pacientes',
+      responseTime: 'Tempo de Resposta',
+      complaints: 'Reclamações',
+      loyalty: 'Fidelização'
+    },
+    deltaSuffix: 'pontos',
+    metricsUnavailable: 'métrica indisponível',
+    lineTitle: 'Evolução do NPS',
+    lineSubtitle: 'Score NPS mensal de satisfação',
+    donutTitle: 'Origem dos Pacientes',
+    donutSubtitle: 'Como os pacientes nos encontram',
+    categorySatisfaction: {
+      title: 'Satisfação por Categoria',
+      subtitle: 'Distribuição de satisfação por categoria',
+      emptyText: 'Estrutura disponível aguardando categorização de feedbacks',
+      linkNote: 'As categorias de satisfação ainda não possuem dados estruturados. Ver estudos em: {path}.'
+    },
+    recentFeedbacks: { title: 'Feedbacks Recentes', subtitle: 'Últimos feedbacks de satisfação' },
+    seeAll: 'Ver Todos',
+    item: { patient: 'Paciente' },
+    badge: { procedure: 'Procedimento' },
+    feedback: {
+      sampleExcellentResults: 'Experiência excelente, resultados perceptíveis.'
+    }
+  },
+  lookups: {
+    patient_origin: {
+      indication: 'Indicações',
+      google_ads: 'Google Ads',
+      google_search: 'Google/Pesquisa',
+      social_media: 'Redes Sociais',
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      whatsapp: 'WhatsApp',
+      events: 'Eventos',
+      partnerships: 'Parcerias',
+      website: 'Site',
+      others: 'Outros'
+    }
+  },
   reports: {
     title: 'Relatórios',
     subtitle: 'Análises e exportações',
@@ -472,6 +521,7 @@ export default {
     noDataAvailable: 'Nenhum dado disponível',
     noTransactions: 'Nenhuma transação encontrada',
     noData: 'Sem dados',
+    unavailable: 'Indisponível',
     save: 'Salvar',
     cancel: 'Cancelar',
     edit: 'Editar',
@@ -550,7 +600,12 @@ export default {
       botox: 'Botox',
       preenchimento: 'Preenchimento',
       lipo: 'Lipo',
-      limpeza: 'Limpeza'
+      limpeza: 'Limpeza',
+      drenagemLinfatica: 'Drenagem Linfática',
+      massagemRelaxante: 'Massagem Relaxante',
+      limpezaPele: 'Limpeza de Pele',
+      modeladora360: 'Modeladora 360',
+      drenagemRedutoraTermoterapia: 'Drenagem Redutora com Termoterapia'
     }
   }
 }

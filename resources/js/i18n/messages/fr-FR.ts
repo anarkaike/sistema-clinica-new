@@ -63,6 +63,7 @@ const frFR: MessageSchema = {
     close: 'Fermer',
     loading: 'Chargement...',
     noResults: 'Aucun résultat trouvé',
+    unavailable: 'Indisponible',
     alpha: 'Alpha',
     beta: 'Bêta',
     gamma: 'Gamma',
@@ -85,7 +86,12 @@ const frFR: MessageSchema = {
       botox: 'Botox',
       preenchimento: 'Injections',
       lipo: 'Lipo',
-      limpeza: 'Nettoyage'
+      limpeza: 'Nettoyage',
+      drenagemLinfatica: 'Drainage lymphatique',
+      massagemRelaxante: 'Massage relaxant',
+      limpezaPele: 'Nettoyage de peau',
+      modeladora360: 'Modeladora 360',
+      drenagemRedutoraTermoterapia: 'Drainage réducteur avec thermothérapie'
     }
   },
   report: { label: 'Rapport' },
@@ -127,6 +133,55 @@ const frFR: MessageSchema = {
     sales: 'Ventes',
     transactions: 'Transactions',
     roles: 'Rôles'
+  },
+  experience: {
+    title: 'Expérience du Patient',
+    subtitle: 'Mesures de satisfaction et relation avec les patients',
+    actions: { feedback: 'Retour', npsSurvey: 'Enquête NPS' },
+    cards: {
+      npsScore: 'Score NPS',
+      returnRate: 'Taux de Retour',
+      averageRating: 'Note Moyenne',
+      recommendations: 'Recommandations',
+      newPatients: 'Nouveaux Patients',
+      responseTime: 'Temps de Réponse',
+      complaints: 'Réclamations',
+      loyalty: 'Fidélisation'
+    },
+    deltaSuffix: 'points',
+    metricsUnavailable: 'métrique indisponible',
+    lineTitle: 'Évolution du NPS',
+    lineSubtitle: 'Score NPS mensuel de satisfaction',
+    donutTitle: 'Origine des Patients',
+    donutSubtitle: 'Comment les patients nous trouvent',
+    categorySatisfaction: {
+      title: 'Satisfaction par Catégorie',
+      subtitle: 'Répartition de la satisfaction par catégorie',
+      emptyText: 'Structure disponible en attente de catégorisation des retours',
+      linkNote: 'Les catégories de satisfaction n’ont pas encore de données structurées. Voir études : {path}.'
+    },
+    recentFeedbacks: { title: 'Retours Récents', subtitle: 'Derniers retours de satisfaction' },
+    seeAll: 'Voir tous',
+    item: { patient: 'Patient' },
+    badge: { procedure: 'Procédure' },
+    feedback: {
+      sampleExcellentResults: 'Expérience excellente, résultats perceptibles.'
+    }
+  },
+  lookups: {
+    patient_origin: {
+      indication: 'Indication',
+      google_ads: 'Google Ads',
+      google_search: 'Google/Recherche',
+      social_media: 'Réseaux sociaux',
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      whatsapp: 'WhatsApp',
+      events: 'Événements',
+      partnerships: 'Partenariats',
+      website: 'Site Web',
+      others: 'Autres'
+    }
   },
   dashboard: {
     title: 'Tableau de bord',
