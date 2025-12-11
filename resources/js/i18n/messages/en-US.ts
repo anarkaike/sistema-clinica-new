@@ -35,6 +35,7 @@ export default {
     generateReport: 'Generate Report', lastSync: 'Last sync', today: 'Today',
     create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', clear: 'Clear', apply: 'Apply', add: 'Add', close: 'Close',
     loading: 'Loading...', noResults: 'No results found',
+    unavailable: 'Unavailable',
     alpha: 'Alpha', beta: 'Beta', gamma: 'Gamma', delta: 'Delta',
     monthsShort: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     weekdaysShort: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
@@ -54,7 +55,12 @@ export default {
       botox: 'Botox',
       preenchimento: 'Fillers',
       lipo: 'Lipo',
-      limpeza: 'Cleansing'
+      limpeza: 'Cleansing',
+      drenagemLinfatica: 'Lymphatic Drainage',
+      massagemRelaxante: 'Relaxing Massage',
+      limpezaPele: 'Skin Cleansing',
+      modeladora360: '360 Body Shaping',
+      drenagemRedutoraTermoterapia: 'Reducing Drainage with Thermotherapy'
     }
   },
   validation: {
@@ -181,6 +187,40 @@ export default {
     recentTransactions: 'Recent Transactions', recentSubtitle: 'Latest movements', seeAll: 'See All', patient: 'Patient',
     series: { recurring: 'Recurring', new: 'New', revenue: 'Revenue', sessions: 'Sessions' },
     paymentMethods: { credit_card: 'Credit Card', pix: 'Pix' }
+  },
+  experience: {
+    title: 'Patient Experience',
+    subtitle: 'Satisfaction and patient relationship metrics',
+    actions: { feedback: 'Feedback', npsSurvey: 'NPS Survey' },
+    cards: {
+      npsScore: 'NPS Score',
+      returnRate: 'Return Rate',
+      averageRating: 'Average Rating',
+      recommendations: 'Recommendations',
+      newPatients: 'New Patients',
+      responseTime: 'Response Time',
+      complaints: 'Complaints',
+      loyalty: 'Loyalty'
+    },
+    deltaSuffix: 'points',
+    metricsUnavailable: 'metric unavailable',
+    lineTitle: 'NPS Evolution',
+    lineSubtitle: 'Monthly satisfaction NPS score',
+    donutTitle: 'Patients Origin',
+    donutSubtitle: 'How patients find us',
+    categorySatisfaction: {
+      title: 'Satisfaction by Category',
+      subtitle: 'Satisfaction distribution by category',
+      emptyText: 'Structure available, awaiting feedback categorization',
+      linkNote: 'Satisfaction categories do not have structured data yet. See studies at: {path}.'
+    },
+    recentFeedbacks: { title: 'Recent Feedbacks', subtitle: 'Latest satisfaction feedbacks' },
+    seeAll: 'See All',
+    item: { patient: 'Patient' },
+    badge: { procedure: 'Procedure' },
+    feedback: {
+      sampleExcellentResults: 'Excellent experience, noticeable results.'
+    }
   },
   reports: {
     title: 'Reports', subtitle: 'Detailed analysis and insights of your business',

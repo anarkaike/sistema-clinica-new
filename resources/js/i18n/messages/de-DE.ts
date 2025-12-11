@@ -63,6 +63,7 @@ const deDE: MessageSchema = {
     close: 'Schließen',
     loading: 'Wird geladen...',
     noResults: 'Keine Ergebnisse gefunden',
+    unavailable: 'Nicht verfügbar',
     alpha: 'Alpha',
     beta: 'Beta',
     gamma: 'Gamma',
@@ -85,7 +86,12 @@ const deDE: MessageSchema = {
       botox: 'Botox',
       preenchimento: 'Filler',
       lipo: 'Lipo',
-      limpeza: 'Reinigung'
+      limpeza: 'Reinigung',
+      drenagemLinfatica: 'Lymphdrainage',
+      massagemRelaxante: 'Entspannungsmassage',
+      limpezaPele: 'Hautreinigung',
+      modeladora360: 'Modeladora 360',
+      drenagemRedutoraTermoterapia: 'Reduzierende Drainage mit Thermotherapie'
     }
   },
   report: { label: 'Bericht' },
@@ -127,6 +133,55 @@ const deDE: MessageSchema = {
     sales: 'Verkäufe',
     transactions: 'Transaktionen',
     roles: 'Rollen'
+  },
+  experience: {
+    title: 'Patientenerlebnis',
+    subtitle: 'Kennzahlen zur Zufriedenheit und Patientenbeziehung',
+    actions: { feedback: 'Feedback', npsSurvey: 'NPS‑Umfrage' },
+    cards: {
+      npsScore: 'NPS‑Score',
+      returnRate: 'Wiederkehrquote',
+      averageRating: 'Durchschnittsbewertung',
+      recommendations: 'Empfehlungen',
+      newPatients: 'Neue Patienten',
+      responseTime: 'Antwortzeit',
+      complaints: 'Beschwerden',
+      loyalty: 'Loyalität'
+    },
+    deltaSuffix: 'Punkte',
+    metricsUnavailable: 'Metrik nicht verfügbar',
+    lineTitle: 'NPS‑Entwicklung',
+    lineSubtitle: 'Monatlicher Zufriedenheits‑NPS‑Score',
+    donutTitle: 'Herkunft der Patienten',
+    donutSubtitle: 'Wie Patienten uns finden',
+    categorySatisfaction: {
+      title: 'Zufriedenheit nach Kategorie',
+      subtitle: 'Verteilung der Zufriedenheit nach Kategorie',
+      emptyText: 'Struktur vorhanden, wartet auf Kategorisierung der Feedbacks',
+      linkNote: 'Zufriedenheitskategorien haben noch keine strukturierten Daten. Siehe Studien: {path}.'
+    },
+    recentFeedbacks: { title: 'Aktuelle Feedbacks', subtitle: 'Neueste Zufriedenheits‑Feedbacks' },
+    seeAll: 'Alle anzeigen',
+    item: { patient: 'Patient' },
+    badge: { procedure: 'Prozedur' },
+    feedback: {
+      sampleExcellentResults: 'Ausgezeichnete Erfahrung, wahrnehmbare Ergebnisse.'
+    }
+  },
+  lookups: {
+    patient_origin: {
+      indication: 'Empfehlung',
+      google_ads: 'Google Ads',
+      google_search: 'Google/Suche',
+      social_media: 'Soziale Medien',
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      whatsapp: 'WhatsApp',
+      events: 'Veranstaltungen',
+      partnerships: 'Partnerschaften',
+      website: 'Website',
+      others: 'Andere'
+    }
   },
   dashboard: {
     title: 'Dashboard',

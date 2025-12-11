@@ -17,7 +17,7 @@
         <StatCard :title="t('finance.cards.newRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="Sparkles" variant="blue" variantStyle="soft" />
         <StatCard :title="t('finance.cards.conversion')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" icon="Gauge" variant="violet" variantStyle="soft" />
         <StatCard :title="t('finance.cards.pendingValue')" :value="0" format="currency" :fractionDigits="0" :delta="0.0" icon="Wallet" variant="cyan" variantStyle="soft" />
-        <StatCard :title="t('finance.cards.profitMargin')" value="Indisponível" format="number" :delta="0.0" icon="Percent" variant="amber" variantStyle="soft" />
+        <StatCard :title="t('finance.cards.profitMargin')" :value="t('common.unavailable')" format="number" :delta="0.0" icon="Percent" variant="amber" variantStyle="soft" />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -61,7 +61,7 @@
               </div>
               <div class="text-sm">
                 <div class="font-medium">{{ t('finance.patient') }}</div>
-                <div class="text-neutral-600">Limpeza de Pele</div>
+                <div class="text-neutral-600">{{ t('common.procedures.limpezaPele') }}</div>
               </div>
             </div>
             <div class="flex items-center gap-3">
@@ -79,7 +79,7 @@
               </div>
               <div class="text-sm">
                 <div class="font-medium">{{ t('finance.patient') }}</div>
-                <div class="text-neutral-600">Drenagem Linfática</div>
+                <div class="text-neutral-600">{{ t('common.procedures.drenagemLinfatica') }}</div>
               </div>
             </div>
             <div class="flex items-center gap-3">
@@ -132,7 +132,13 @@ const donutSeries = [58.5, 41.5]
 
 const barOptions = {
   chart: { toolbar: { show: false } },
-  xaxis: { categories: ['Drenagem Linfática','Massagem Relaxante','Limpeza de Pele','Modeladora 360','Drenagem Redutora com Termoterapia'] },
+  xaxis: { categories: [
+    t('common.procedures.drenagemLinfatica'),
+    t('common.procedures.massagemRelaxante'),
+    t('common.procedures.limpezaPele'),
+    t('common.procedures.modeladora360'),
+    t('common.procedures.drenagemRedutoraTermoterapia')
+  ] },
   yaxis: [
     { title: { text: 'R$' } },
     { opposite: true, title: { text: t('finance.series.sessions') } }

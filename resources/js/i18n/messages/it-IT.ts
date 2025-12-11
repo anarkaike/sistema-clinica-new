@@ -63,6 +63,7 @@ const itIT: MessageSchema = {
     close: 'Chiudi',
     loading: 'Caricamento...',
     noResults: 'Nessun risultato trovato',
+    unavailable: 'Non disponibile',
     alpha: 'Alfa',
     beta: 'Beta',
     gamma: 'Gamma',
@@ -85,7 +86,12 @@ const itIT: MessageSchema = {
       botox: 'Botox',
       preenchimento: 'Filler',
       lipo: 'Lipo',
-      limpeza: 'Pulizia'
+      limpeza: 'Pulizia',
+      drenagemLinfatica: 'Drenaggio linfatico',
+      massagemRelaxante: 'Massaggio rilassante',
+      limpezaPele: 'Pulizia della pelle',
+      modeladora360: 'Modeladora 360',
+      drenagemRedutoraTermoterapia: 'Drenaggio riduttivo con termoterapia'
     }
   },
   report: { label: 'Report' },
@@ -127,6 +133,55 @@ const itIT: MessageSchema = {
     sales: 'Vendite',
     transactions: 'Transazioni',
     roles: 'Ruoli'
+  },
+  experience: {
+    title: 'Esperienza del Paziente',
+    subtitle: 'Metriche di soddisfazione e relazione con i pazienti',
+    actions: { feedback: 'Feedback', npsSurvey: 'Sondaggio NPS' },
+    cards: {
+      npsScore: 'Punteggio NPS',
+      returnRate: 'Tasso di Ritorno',
+      averageRating: 'Valutazione Media',
+      recommendations: 'Raccomandazioni',
+      newPatients: 'Nuovi Pazienti',
+      responseTime: 'Tempo di Risposta',
+      complaints: 'Reclami',
+      loyalty: 'Fidelizzazione'
+    },
+    deltaSuffix: 'punti',
+    metricsUnavailable: 'metrica non disponibile',
+    lineTitle: 'Evoluzione del NPS',
+    lineSubtitle: 'Punteggio NPS mensile di soddisfazione',
+    donutTitle: 'Origine dei Pazienti',
+    donutSubtitle: 'Come i pazienti ci trovano',
+    categorySatisfaction: {
+      title: 'Soddisfazione per Categoria',
+      subtitle: 'Distribuzione della soddisfazione per categoria',
+      emptyText: 'Struttura disponibile in attesa di categorizzazione dei feedback',
+      linkNote: 'Le categorie di soddisfazione non hanno ancora dati strutturati. Vedi studi: {path}.'
+    },
+    recentFeedbacks: { title: 'Feedback Recenti', subtitle: 'Ultimi feedback di soddisfazione' },
+    seeAll: 'Vedi tutto',
+    item: { patient: 'Paziente' },
+    badge: { procedure: 'Procedura' },
+    feedback: {
+      sampleExcellentResults: 'Esperienza eccellente, risultati percepibili.'
+    }
+  },
+  lookups: {
+    patient_origin: {
+      indication: 'Indicazione',
+      google_ads: 'Google Ads',
+      google_search: 'Ricerca Google',
+      social_media: 'Social Media',
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      whatsapp: 'WhatsApp',
+      events: 'Eventi',
+      partnerships: 'Partnership',
+      website: 'Sito Web',
+      others: 'Altro'
+    }
   },
   dashboard: {
     title: 'Dashboard',

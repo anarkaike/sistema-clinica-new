@@ -58,6 +58,7 @@ export default {
     close: 'Cerrar',
     loading: 'Cargando...',
     noResults: 'Sin resultados encontrados',
+    unavailable: 'No disponible',
     alpha: 'Alfa', 
     beta: 'Beta', 
     gamma: 'Gamma', 
@@ -80,7 +81,12 @@ export default {
       botox: 'Botox',
       preenchimento: 'Relleno',
       lipo: 'Lipo',
-      limpeza: 'Limpieza'
+      limpeza: 'Limpieza',
+      drenagemLinfatica: 'Drenaje Linfático',
+      massagemRelaxante: 'Masaje Relajante',
+      limpezaPele: 'Limpieza de Piel',
+      modeladora360: 'Modeladora 360',
+      drenagemRedutoraTermoterapia: 'Drenaje Reductor con Termoterapia'
     }
   },
   report: { label: 'Informe' },
@@ -122,6 +128,55 @@ export default {
     sales: 'Ventas',
     transactions: 'Transacciones',
     roles: 'Roles'
+  },
+  experience: {
+    title: 'Experiencia del Paciente',
+    subtitle: 'Métricas de satisfacción y relación con pacientes',
+    actions: { feedback: 'Comentarios', npsSurvey: 'Encuesta NPS' },
+    cards: {
+      npsScore: 'Puntuación NPS',
+      returnRate: 'Tasa de Retorno',
+      averageRating: 'Valoración Media',
+      recommendations: 'Recomendaciones',
+      newPatients: 'Nuevos Pacientes',
+      responseTime: 'Tiempo de Respuesta',
+      complaints: 'Reclamaciones',
+      loyalty: 'Fidelización'
+    },
+    deltaSuffix: 'puntos',
+    metricsUnavailable: 'métrica no disponible',
+    lineTitle: 'Evolución del NPS',
+    lineSubtitle: 'Puntuación NPS mensual de satisfacción',
+    donutTitle: 'Origen de los Pacientes',
+    donutSubtitle: 'Cómo nos encuentran los pacientes',
+    categorySatisfaction: {
+      title: 'Satisfacción por Categoría',
+      subtitle: 'Distribución de satisfacción por categoría',
+      emptyText: 'Estructura disponible a la espera de categorización de comentarios',
+      linkNote: 'Las categorías de satisfacción aún no tienen datos estructurados. Ver estudios en: {path}.'
+    },
+    recentFeedbacks: { title: 'Comentarios Recientes', subtitle: 'Últimos comentarios de satisfacción' },
+    seeAll: 'Ver todos',
+    item: { patient: 'Paciente' },
+    badge: { procedure: 'Procedimiento' },
+    feedback: {
+      sampleExcellentResults: 'Experiencia excelente, resultados perceptibles.'
+    }
+  },
+  lookups: {
+    patient_origin: {
+      indication: 'Indicación',
+      google_ads: 'Google Ads',
+      google_search: 'Búsqueda de Google',
+      social_media: 'Redes Sociales',
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      whatsapp: 'WhatsApp',
+      events: 'Eventos',
+      partnerships: 'Alianzas',
+      website: 'Sitio Web',
+      others: 'Otros'
+    }
   },
   // Adicione as outras seções conforme necessário, seguindo a estrutura dos arquivos pt-BR.ts e en-US.ts
   

@@ -1,45 +1,45 @@
 <template>
   <AppShell>
     <div class="space-y-6">
-      <PageHeader title="Experiência do Paciente" subtitle="Métricas de satisfação e relacionamento com pacientes">
+      <PageHeader :title="t('experience.title')" :subtitle="t('experience.subtitle')">
         <template #actions>
-          <GlobalButton label="Feedback" icon="MessageSquare" color="neutral" appearance="outline" />
-          <GlobalButton label="Pesquisa NPS" icon="HeartHandshake" color="violet" appearance="solid" />
+          <GlobalButton :label="t('experience.actions.feedback')" icon="MessageSquare" color="neutral" appearance="outline" />
+          <GlobalButton :label="t('experience.actions.npsSurvey')" icon="HeartHandshake" color="violet" appearance="solid" />
         </template>
       </PageHeader>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard title="NPS Score" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" deltaSuffix="pontos" icon="HeartHandshake" variant="green" variantStyle="soft" />
-        <StatCard title="Taxa de Retorno" :value="69.4" format="percent" :fractionDigits="1" :delta="0.0" deltaSuffix="pontos" icon="RotateCcw" variant="sky" variantStyle="soft" />
-        <StatCard title="Avaliação Média" value="4.9/5" format="number" :delta="0.0" deltaSuffix="pontos" icon="Star" variant="violet" variantStyle="soft" />
-        <StatCard title="Recomendações" :value="100" format="percent" :fractionDigits="1" :delta="0.0" deltaSuffix="pontos" icon="ThumbsUp" variant="amber" variantStyle="soft" />
-        <StatCard title="Novos Pacientes" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
-        <StatCard title="Tempo de Resposta" value="—" format="number" :delta="null" icon="MessagesSquare" variant="green" variantStyle="soft" footerBadgeText="métrica indisponível" footerBadgeColor="neutral" />
-        <StatCard title="Reclamações" :value="0" format="number" :delta="0.0" icon="CircleAlert" variant="violet" variantStyle="soft" />
-        <StatCard title="Fidelização" :value="69.4" format="percent" :fractionDigits="1" :delta="0.0" deltaSuffix="pontos" icon="Recycling" variant="rose" variantStyle="soft" />
+        <StatCard :title="t('experience.cards.npsScore')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="t('experience.deltaSuffix')" icon="HeartHandshake" variant="green" variantStyle="soft" />
+        <StatCard :title="t('experience.cards.returnRate')" :value="69.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="RotateCcw" variant="sky" variantStyle="soft" />
+        <StatCard :title="t('experience.cards.averageRating')" value="4.9/5" format="number" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="Star" variant="violet" variantStyle="soft" />
+        <StatCard :title="t('experience.cards.recommendations')" :value="100" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="ThumbsUp" variant="amber" variantStyle="soft" />
+        <StatCard :title="t('experience.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
+        <StatCard :title="t('experience.cards.responseTime')" value="—" format="number" :delta="null" icon="MessagesSquare" variant="green" variantStyle="soft" :footerBadgeText="t('experience.metricsUnavailable')" footerBadgeColor="neutral" />
+        <StatCard :title="t('experience.cards.complaints')" :value="0" format="number" :delta="0.0" icon="CircleAlert" variant="violet" variantStyle="soft" />
+        <StatCard :title="t('experience.cards.loyalty')" :value="69.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="Recycling" variant="rose" variantStyle="soft" />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardLine title="Evolução do NPS" subtitle="Score NPS mensal de satisfação" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
-        <ChartCardDonut title="Origem dos Pacientes" subtitle="Como os pacientes nos encontram" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
+        <ChartCardLine :title="t('experience.lineTitle')" :subtitle="t('experience.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
+        <ChartCardDonut :title="t('experience.donutTitle')" :subtitle="t('experience.donutSubtitle')" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
       </div>
 
-      <Card title="Satisfação por Categoria" subtitle="Distribuição de satisfação por categoria">
-        <div class="text-sm text-neutral-600">Estrutura disponível aguardando categorização de feedbacks</div>
-        <div class="text-xs text-neutral-500 mt-2">As categorias de satisfação ainda não possuem dados estruturados. Ver estudos em: <code>doc/inputs/REPORTS_METRICS_MAPPING.md</code>.</div>
+      <Card :title="t('experience.categorySatisfaction.title')" :subtitle="t('experience.categorySatisfaction.subtitle')">
+        <div class="text-sm text-neutral-600">{{ t('experience.categorySatisfaction.emptyText') }}</div>
+        <div class="text-xs text-neutral-500 mt-2">{{ t('experience.categorySatisfaction.linkNote', { path: 'doc/inputs/REPORTS_METRICS_MAPPING.md' }) }}</div>
       </Card>
 
-      <Card actions title="Feedbacks Recentes" subtitle="Últimos feedbacks de satisfação">
+      <Card actions :title="t('experience.recentFeedbacks.title')" :subtitle="t('experience.recentFeedbacks.subtitle')">
         <template #actions>
-          <GlobalButton label="Ver Todos" color="neutral" appearance="outline" />
+          <GlobalButton :label="t('experience.seeAll')" color="neutral" appearance="outline" />
         </template>
         <div class="space-y-3">
           <div v-for="it in pagedFeedbacks" :key="it.id" class="flex items-center justify-between rounded-lg border border-neutral-200 bg-white px-4 py-3">
             <div class="flex items-center gap-3">
               <div class="w-8 h-8 rounded-full bg-neutral-100 text-neutral-700 flex items-center justify-center font-semibold">{{ it.initials }}</div>
               <div class="space-y-0.5">
-                <div class="text-sm font-medium">Paciente <Badge variant="outline">Procedimento</Badge></div>
-                <div class="text-xs text-neutral-500">{{ it.text }}</div>
+                <div class="text-sm font-medium">{{ t('experience.item.patient') }} <Badge variant="outline">{{ t('experience.badge.procedure') }}</Badge></div>
+                <div class="text-xs text-neutral-500">{{ t(it.textKey) }}</div>
               </div>
             </div>
             <div class="flex items-center gap-4">
@@ -55,7 +55,7 @@
           </div>
         </div>
         <div class="flex items-center justify-between mt-3">
-          <div class="text-xs text-neutral-500">Página {{ page }} de {{ pages }} · Itens por página:
+          <div class="text-xs text-neutral-500">{{ t('pagination.page') }} {{ page }} {{ t('pagination.of') }} {{ pages }} · {{ t('pagination.itemsPerPage') }}
             <select v-model="perPage" class="ml-1 border border-neutral-300 rounded-md text-xs px-1 py-0.5 bg-white">
               <option :value="5">5</option>
               <option :value="10">10</option>
@@ -81,12 +81,24 @@ import Badge from '@components/ui/Badge.vue'
 import Icon from '@components/ui/Icon.vue'
 import { ref, computed } from 'vue'
 import { useLookupsByType } from '../../modules/lookups/data/queries'
+import { useI18n } from 'vue-i18n'
 
-const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: ['jul','ago','set','out','nov','dez'] }, colors: ['#22c55e'] }
+let t = (k: string, ...args: any[]) => k
+let monthsShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
+try {
+  const ctx = useI18n()
+  if (ctx && typeof ctx.t === 'function') t = ctx.t as any
+  if (ctx && typeof ctx.tm === 'function') {
+    const arr: any = ctx.tm('common.monthsShort')
+    if (Array.isArray(arr) && arr.length === 12) monthsShort = arr as string[]
+  }
+} catch {}
+
+const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: monthsShort.slice(6) }, colors: ['#22c55e'] }
 const lineSeries = [ { name: 'NPS', data: [0,0,0,0,1,7] } ]
 
 const patientOrigin = useLookupsByType('patient_origin', { idMode: 'value' })
-const defaultLabels = ['Instagram','Eventos','WhatsApp','Facebook','Google Ads','Indicações','Parcerias']
+const defaultLabelKeys = ['instagram','events','whatsapp','facebook','google_ads','indication','partnerships']
 const defaultCounts: Record<string, number> = {
   instagram: 17,
   events: 12,
@@ -98,7 +110,7 @@ const defaultCounts: Record<string, number> = {
 }
 const donutLabels = computed(() => {
   const opts = patientOrigin.data?.value || []
-  return opts.length ? opts.map(o => o.label) : defaultLabels
+  return opts.length ? opts.map(o => o.label) : defaultLabelKeys.map(k => t(`lookups.patient_origin.${k}`))
 })
 const donutSeries = computed(() => {
   const opts = patientOrigin.data?.value || []
@@ -110,11 +122,11 @@ const donutOptions = computed(() => ({ chart: { toolbar: { show: false } }, labe
 const page = ref(1)
 const perPage = ref(5)
 const feedbacks = ref([
-  { id: 1, initials: 'P', text: 'Experiência excelente, resultados perceptíveis.', date: '15/01/2026' },
-  { id: 2, initials: 'P', text: 'Experiência excelente, resultados perceptíveis.', date: '13/01/2026' },
-  { id: 3, initials: 'P', text: 'Experiência excelente, resultados perceptíveis.', date: '08/01/2026' },
-  { id: 4, initials: 'P', text: 'Experiência excelente, resultados perceptíveis.', date: '07/01/2026' },
-  { id: 5, initials: 'P', text: 'Experiência excelente, resultados perceptíveis.', date: '05/01/2026' },
+  { id: 1, initials: 'P', textKey: 'experience.feedback.sampleExcellentResults', date: '15/01/2026' },
+  { id: 2, initials: 'P', textKey: 'experience.feedback.sampleExcellentResults', date: '13/01/2026' },
+  { id: 3, initials: 'P', textKey: 'experience.feedback.sampleExcellentResults', date: '08/01/2026' },
+  { id: 4, initials: 'P', textKey: 'experience.feedback.sampleExcellentResults', date: '07/01/2026' },
+  { id: 5, initials: 'P', textKey: 'experience.feedback.sampleExcellentResults', date: '05/01/2026' },
 ])
 const pages = computed(() => Math.max(1, Math.ceil(feedbacks.value.length / perPage.value)))
 const pagedFeedbacks = computed(() => {
