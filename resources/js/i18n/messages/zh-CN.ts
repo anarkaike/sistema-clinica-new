@@ -17,7 +17,8 @@ const zhCN: MessageSchema = {
     thisMonth: '本月',
     firstLast: '1日至月底',
     thisYear: '今年',
-    janDec: '1月至12月'
+    janDec: '1月至12月',
+    select: '选择期间'
   },
   app: {
     title: '应用程序名称',

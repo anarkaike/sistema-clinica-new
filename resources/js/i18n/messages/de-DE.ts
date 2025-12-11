@@ -17,7 +17,8 @@ const deDE: MessageSchema = {
     thisMonth: 'Diesen Monat',
     firstLast: '1. bis letzter Tag',
     thisYear: 'Dieses Jahr',
-    janDec: 'Jan bis Dez'
+    janDec: 'Jan bis Dez',
+    select: 'Zeitraum auswählen'
   },
   app: {
     title: 'Anwendungsname',

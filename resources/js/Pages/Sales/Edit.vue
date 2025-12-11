@@ -55,8 +55,12 @@
           </div>
         </div>
         <div class="flex items-center gap-3">
-          <button class="px-3 py-2 rounded bg-neutral-800 text-white text-sm" @click.prevent="onAddItem">Adicionar item</button>
-          <span class="text-sm text-neutral-600">Total do item: R$ {{ (newItem.quantity * newItem.unit_price).toFixed?.(2) ?? (newItem.quantity * newItem.unit_price) }}</span>
+          <button class="px-3 py-2 rounded bg-neutral-800 text-white text-sm" @click.prevent="onAddItem">
+            Adicionar item
+          </button>
+          <span class="text-sm text-neutral-600">
+            Total do item: R$ {{ (newItem.quantity * newItem.unit_price).toFixed?.(2) ?? (newItem.quantity * newItem.unit_price) }}
+          </span>
         </div>
         <div class="mt-3">
           <ListSaleItems :businessId="businessId" :saleId="id" />
