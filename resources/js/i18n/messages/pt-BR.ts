@@ -1,4 +1,7 @@
 export default {
+  app: { title: 'ClinicaCare', welcome: 'Bem-vindo!' },
+  avatar: { profile: 'Perfil', settings: 'Configurações', logout: 'Sair' },
+  appearance: { light: 'Claro', dark: 'Escuro' },
   period: {
     today: 'Hoje',
     yesterday: 'Ontem',
@@ -117,6 +120,65 @@ export default {
     transactions: 'Transações',
     roles: 'Perfis'
   },
+  theme: {
+    buttons: {
+      standardAppearance: 'Aparência padrão por função',
+      standardSubtitle: 'Estilos padrão para botões com funções específicas',
+      primary: 'Primário',
+      secondary: 'Secundário',
+      confirm: 'Confirmar',
+      info: 'Info',
+      warning: 'Alerta',
+      specialTitle: 'Botões com funcionalidades especiais',
+      specialSubtitle: 'Botões que permitem seleções e várias opções',
+      singleSelect: 'Seleção única',
+      multiSelect: 'Seleção múltipla'
+    },
+    types: { consultation: 'Consulta', procedure: 'Procedimento' },
+    categories: { promotions: 'Promoções', news: 'Novidades', aesthetic: 'Estética', surgery: 'Cirurgia', derm: 'Dermatologia' },
+    gradient: {
+      background: 'Fundo do degradê:',
+      addPointTitle: 'Adicionar novo ponto?',
+      addPointContent: 'Deseja adicionar um ponto em {percent}%?',
+      add: 'Adicionar',
+      deletePointTitle: 'Remover ponto?',
+      deletePointContent: 'Deseja remover o ponto em {percent}%?',
+      result: 'Resultado:',
+      customizeFromBase: 'Personalizar a partir da cor base',
+      baseColor: 'Cor base:',
+      brightness: 'Brilho:',
+      saturation: 'Saturação:',
+      darken: 'Escurecer:',
+      lighten: 'Clarear:',
+      saturate: 'Saturar:',
+      desaturate: 'Dessaturar:'
+    },
+    appearance: { light: 'Claro', dark: 'Escuro', highContrast: 'Alto Contraste', christmas: 'Natal', newYear: 'Ano Novo' }
+  },
+  themeBuilder: {
+    tabs: { full: 'Tema completo', filtered: 'Por paleta e aparência' },
+    title: 'Construtor de Tema',
+    themeLabel: 'Tema',
+    paletteLabel: 'Paleta de Cores:',
+    appearanceLabel: 'Aparência',
+    bg1: 'Fundo 1', bg2: 'Fundo 2', bg3: 'Fundo 3',
+    copyJson: 'Copiar JSON', copied: 'Copiado!', globalAppearance: 'Aparência Global',
+    appearances: { solid: 'Sólido', outline: 'Contorno', soft: 'Suave', ghost: 'Fantasma' },
+    componentExamples: {
+      subtitle: 'Testes de visualização de componentes do tema',
+      cardTitle: 'Título do Card',
+      cardSubtitle: 'Subtítulo do Card',
+      cardContent: 'Conteúdo do Card',
+      cardOtherContent: 'Outro conteúdo do Card'
+    },
+    main: {
+      name: 'Nome do Tema:', description: 'Descrição do Tema', status: 'Status do Tema:',
+      active: 'Ativo', inactive: 'Inativo',
+      primary: 'Cor Primária:', secondary: 'Cor Secundária:', bright: 'Cor de Destaque:', background: 'Cor de Fundo:',
+      reset: 'Redefinir'
+    },
+    colorFields: { background: 'Fundo:', text: 'Texto:', border: 'Borda:', shadow: 'Sombra:', title: 'Título:', subtitle: 'Subtítulo:', icon: 'Ícone Principal:', emphasis: 'Ênfase:' }
+  },
   sales: {
     title: 'Vendas',
     subtitle: 'Gerencie vendas concluídas e transações',
@@ -149,14 +211,33 @@ export default {
       monthlyRevenue: 'Receita Mensal',
       appointments: 'Consultas',
       averageTicket: 'Ticket Médio',
-      nps: 'NPS',
+      nps: 'Pontuação NPS',
+      confirmed: 'Confirmados',
+      noShow: 'No-Show',
+      conversionRate: 'Taxa de Conversão',
+      newPatients: 'Novos Pacientes',
+      pending: 'Pendentes',
+      cancelled: 'Cancelados',
+      rescheduled: 'Reagendados'
     }
+    ,
+    lineTitle: 'Receitas por Mês',
+    lineSubtitle: 'Evolução mensal',
+    donutTitle: 'Serviços',
+    donutSubtitle: 'Distribuição de serviços',
+    barTitle: 'Agendamentos por Dia',
+    barSubtitle: 'Confirmados e No-Show por dia',
+    points: 'pt',
+    upTo: 'até',
+    forecast: 'projeção'
   },
   stat: {
     vsPrevMonth: 'em relação ao mês anterior',
     noChange: 'Sem alteração',
     increase: 'aumento',
-    decrease: 'diminuição'
+    decrease: 'diminuição',
+    improved: 'melhorou',
+    worsened: 'piorou'
   },
   transactions: {
     title: 'Transações',
@@ -275,6 +356,7 @@ export default {
   // Textos comuns da aplicação
   common: {
     search: 'Pesquisar...',
+    searchPlaceholder: 'Pesquisar agendamentos e horários...',
     loading: 'Carregando...',
     noResults: 'Nenhum resultado encontrado',
     noDataAvailable: 'Nenhum dado disponível',
@@ -322,6 +404,7 @@ export default {
     print: 'Imprimir',
     export: 'Exportar',
     import: 'Importar',
+    generateReport: 'Gerar relatório',
     status: 'Status',
     date: 'Data',
     time: 'Hora',
