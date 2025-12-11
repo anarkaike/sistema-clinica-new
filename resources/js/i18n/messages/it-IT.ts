@@ -62,11 +62,15 @@ const itIT: MessageSchema = {
     add: 'Aggiungi',
     close: 'Chiudi',
     loading: 'Caricamento...',
+    noResults: 'Nessun risultato trovato',
     alpha: 'Alfa',
     beta: 'Beta',
     gamma: 'Gamma',
     delta: 'Delta',
+    monthsShort: ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],
+    weekdaysShort: ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'],
   },
+  report: { label: 'Report' },
   validation: {
     invalid: 'Valore non valido',
     invalidType: 'Tipo non valido',
@@ -117,7 +121,10 @@ const itIT: MessageSchema = {
       confirmed: 'Confermati',
       noShow: 'Assenti',
       conversionRate: 'Tasso di Conversione',
-      newPatients: 'Nuovi Pazienti'
+      newPatients: 'Nuovi Pazienti',
+      pending: 'In attesa',
+      cancelled: 'Annullati',
+      rescheduled: 'Riprogrammati'
     },
     lineTitle: 'Ricavi per Mese',
     lineSubtitle: 'Evoluzione mensile',
@@ -128,6 +135,31 @@ const itIT: MessageSchema = {
     points: 'pt',
     upTo: 'fino a',
     forecast: 'previsione'
+  },
+  dashboardV2: {
+    viewType: 'Tipo di visualizzazione',
+    perPatient: 'per paziente',
+    lineTitle: 'Evoluzione di Ricavi e Appuntamenti',
+    lineSubtitle: 'Analisi dettagliata degli ultimi 6 mesi',
+    nextBirthdays: 'Prossimi Compleanni',
+    nextBirthdaysSubtitle: 'Elenco dei compleanni prossimi',
+    emptyTitle: 'Niente qui!',
+    emptyDesc: 'Nessun compleanno in questo periodo',
+    financeBalance: 'Bilancio Finanziario',
+    financeBalanceSubtitle: 'Riepilogo finanziario mensile',
+    currentBalance: 'Saldo Attuale',
+    income: 'Entrate',
+    expenses: 'Uscite',
+    balance: 'Saldo',
+    cashflowTitle: 'Flusso di Cassa',
+    cashflowSubtitle: 'Entrate e uscite mensili',
+    donutTitle: 'Distribuzione per Categoria',
+    donutSubtitle: 'Procedure più eseguite',
+    lastAppointments: 'Ultimi appuntamenti',
+    lastAppointmentsSubtitle: 'Segui gli ultimi appuntamenti',
+    viewFull: 'Vista Completa',
+    viewCompact: 'Vista Compatta',
+    unknown: 'Sconosciuto'
   },
   stat: {
     vsPrevMonth: 'rispetto al mese precedente',
@@ -186,6 +218,90 @@ const itIT: MessageSchema = {
       emphasis: 'Enfasi:',
     },
   },
+  finance: {
+    title: 'Metriche finanziarie',
+    subtitle: 'Monitora le prestazioni finanziarie della clinica',
+    cards: {
+      totalRevenue: 'Ricavi Totali',
+      recurringRevenue: 'Ricavi Ricorrenti',
+      averageTicket: 'Ticket Medio',
+      growth: 'Crescita',
+      newRevenue: 'Nuovi Ricavi',
+      conversion: 'Conversione',
+      pendingValue: 'Valore in Sospeso',
+      profitMargin: 'Margine di Profitto'
+    },
+    areaTitle: 'Ricavi Ricorrenti vs Nuovi',
+    areaSubtitle: 'Evoluzione per tipologia',
+    donutTitle: 'Metodi di Pagamento',
+    donutSubtitle: 'Distribuzione per metodo di pagamento',
+    barTitle: 'Ricavi per Procedura',
+    barSubtitle: 'Ricavi e sessioni per tipologia',
+    recentTransactions: 'Transazioni Recenti',
+    recentSubtitle: 'Ultimi movimenti',
+    seeAll: 'Vedi tutto',
+    patient: 'Paziente',
+    series: { recurring: 'Ricorrente', new: 'Nuovo', revenue: 'Fatturato', sessions: 'Sessioni' },
+    paymentMethods: { credit_card: 'Carta di credito', pix: 'Pix' }
+  },
+  reports: {
+    title: 'Report',
+    subtitle: 'Analisi ed esportazioni',
+    exportPdf: 'Esporta PDF',
+    cards: {
+      totalRevenue: 'Ricavi Totali',
+      appointments: 'Appuntamenti',
+      newPatients: 'Nuovi Pazienti',
+      averageTicket: 'Ticket Medio'
+    },
+    areaTitle: 'Ricavi Mensili',
+    areaSubtitle: 'Evoluzione per mese',
+    donutTitle: 'Procedure',
+    donutSubtitle: 'Distribuzione delle procedure',
+    topProcedures: 'Top Procedure',
+    topProceduresSubtitle: 'Più eseguite',
+    barTitle: 'Quantità per Mese',
+    barSubtitle: 'Totale mensile',
+    procedures: {
+      modeladora360: 'Modeladora 360',
+      limpezaPele: 'Pulizia della Pelle',
+      massagemRelaxante: 'Massaggio Rilassante',
+      drenagemLinfatica: 'Drenaggio Linfatico',
+      consultaPreventiva: 'Consulto Preventivo'
+    },
+    series: { revenue: 'Fatturato', sessions: 'Sessioni', recurring: 'Ricorrente', new: 'Nuovo' },
+    paymentMethods: { credit_card: 'Carta di credito', pix: 'Pix' },
+    topBadge: 'Top',
+    performedCount: '{count} procedure eseguite'
+  },
+  metrics: {
+    title: 'Metriche operative',
+    subtitle: 'Monitora le prestazioni operative della clinica',
+    cards: {
+      totalAppointments: 'Appuntamenti Totali',
+      confirmationRate: 'Tasso di Conferma',
+      noShowRate: 'Tasso di No-Show',
+      reschedules: 'Riprogrammazioni',
+      cancellations: 'Annullamenti',
+      newPatients: 'Nuovi Pazienti',
+      occupancyRate: 'Tasso di Occupazione',
+      avgTimePerConsult: 'Tempo Medio/Consultazione'
+    },
+    deltaSuffix: 'p.p. vs settimana precedente',
+    areaTitle: 'Evoluzione Settimanale',
+    areaSubtitle: 'Monitoraggio settimanale degli appuntamenti',
+    barTitle: 'Distribuzione per Orario',
+    barSubtitle: 'Appuntamenti per fascia oraria',
+    recentAppointments: 'Appuntamenti Recenti',
+    series: {
+      appointments: 'Appuntamenti',
+      confirmed: 'Confermati',
+      noShow: 'No-Show',
+      cancelled: 'Annullati',
+      rescheduled: 'Riprogrammati'
+    }
+  },
+  pagination: { page: 'Pagina', of: 'di', itemsPerPage: 'Elementi per pagina:', prev: 'Precedente', next: 'Successivo' },
 };
 
 export default itIT;

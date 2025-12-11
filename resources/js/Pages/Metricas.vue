@@ -88,16 +88,25 @@ const period = ref({ start: dayjs().startOf('week').toDate(), end: dayjs().endOf
 function refresh(){ /* placeholder para ação de atualização */ }
 function generateReport(){ /* placeholder para ação de relatório */ }
 
+let weekdaysShort = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
+try {
+  const ctx = useI18n()
+  if (ctx && typeof ctx.tm === 'function') {
+    const arr = ctx.tm('common.weekdaysShort')
+    if (Array.isArray(arr) && arr.length === 7) weekdaysShort = arr
+  }
+} catch {}
+
 const evolucaoOptions = {
   chart: { toolbar: { show: false } },
   theme: {},
-  xaxis: { categories: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'] },
+  xaxis: { categories: weekdaysShort },
   colors: ['#22c55e','#3b82f6'],
   stroke: { colors: ['#22c55e','#3b82f6'] }
 }
 const evolucaoSeries = [
-  { name: 'Agendamentos', data: [0,9,6,6,6,6,6] },
-  { name: 'Confirmados', data: [0,3,3,3,3,3,3] }
+  { name: t('metrics.series.appointments'), data: [0,9,6,6,6,6,6] },
+  { name: t('metrics.series.confirmed'), data: [0,3,3,3,3,3,3] }
 ]
 
 const horarioOptions = {
@@ -111,7 +120,7 @@ const horarioOptions = {
   plotOptions: { bar: { distributed: true } }
 }
 const horarioSeries = [ {
-  name: 'Agendamentos',
+  name: t('metrics.series.appointments'),
   color: 'green-500',
   data: [4,48,6,3,2,1,1,0].map((y, i) => ({ x: ['8h','9h','10h','11h','12h','13h','14h','15h'][i], y, fillColor: '#22c55e', strokeColor: '#22c55e' }))
 } ]

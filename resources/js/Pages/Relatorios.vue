@@ -44,10 +44,10 @@
               </div>
               <div class="text-sm">
                 <div class="font-medium">{{ p.nome }}</div>
-                <div class="text-neutral-600">{{ p.qtd }} procedimentos realizados</div>
+                <div class="text-neutral-600">{{ t('reports.performedCount', { count: p.qtd }) }}</div>
               </div>
             </div>
-            <Badge variant="green">Top</Badge>
+            <Badge variant="green">{{ t('reports.topBadge') }}</Badge>
           </div>
         </div>
       </Card>
@@ -95,8 +95,16 @@ const defaultMessages: Record<string, string> = {
   'reports.barTitle': 'Quantidade por Mês',
   'reports.barSubtitle': 'Total mensal'
 }
-let t = (k: string) => defaultMessages[k] || k
-try { const ctx = useI18n(); if (ctx && typeof (ctx as any).t === 'function') t = (ctx as any).t } catch {}
+let t = (k: string, args?: Record<string, any>) => defaultMessages[k] || k
+let monthsShort: string[] = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
+try { 
+  const ctx = useI18n(); 
+  if (ctx && typeof (ctx as any).t === 'function') t = (ctx as any).t 
+  if (ctx && typeof (ctx as any).tm === 'function') {
+    const arr = (ctx as any).tm('common.monthsShort') as string[]
+    if (Array.isArray(arr) && arr.length === 12) monthsShort = arr
+  }
+} catch {}
 
 const period = ref({ start: dayjs().startOf('month').toDate(), end: dayjs().endOf('month').toDate(), key: 'mes' })
 
@@ -104,24 +112,24 @@ function onExportPdf(){
   window.print()
 }
 
-const areaOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: ['jul','ago','set','out','nov','dez'] }, colors: ['#3b82f6'] }
-const areaSeries = [ { name: 'Receita', data: [0,0,0,2400,4800,300] } ]
+const areaOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: monthsShort.slice(6) }, colors: ['#3b82f6'] }
+const areaSeries = [ { name: t('reports.series.revenue'), data: [0,0,0,2400,4800,300] } ]
 
 const donutOptions = { chart: { toolbar: { show: false } }, labels: [t('reports.procedures.modeladora360'), t('reports.procedures.limpezaPele'), t('reports.procedures.massagemRelaxante'), t('reports.procedures.drenagemLinfatica'), t('reports.procedures.consultaPreventiva')], legend: { position: 'bottom' } }
 const donutSeries = [16,15,16,14,12]
 
 const barOptions = {
   chart: { toolbar: { show: false } },
-  xaxis: { categories: ['jul','ago','set','out','nov','dez'] },
+  xaxis: { categories: monthsShort.slice(6) },
   colors: ['#3b82f6']
 }
-const barSeries = [ { name: 'Quantidade', data: [0,0,0,0,0,130] } ]
+const barSeries = [ { name: t('reports.series.sessions'), data: [0,0,0,0,0,130] } ]
 
 const topProcedimentos = [
   { nome: t('reports.procedures.modeladora360'), qtd: 16 },
   { nome: t('reports.procedures.limpezaPele'), qtd: 15 },
   { nome: t('reports.procedures.massagemRelaxante'), qtd: 16 },
   { nome: t('reports.procedures.drenagemLinfatica'), qtd: 14 },
-  { nome: t('reports.procedures.consultaPreventivaPele'), qtd: 12 }
+  { nome: t('reports.procedures.consultaPreventiva'), qtd: 12 }
 ]
 </script>

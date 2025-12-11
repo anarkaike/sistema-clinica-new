@@ -66,7 +66,10 @@ const zhCN: MessageSchema = {
     beta: '贝塔',
     gamma: '伽马',
     delta: '德尔塔',
+    monthsShort: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+    weekdaysShort: ['周日','周一','周二','周三','周四','周五','周六'],
   },
+  report: { label: '报告' },
   validation: {
     invalid: '无效的值',
     invalidType: '无效的类型',
@@ -117,7 +120,10 @@ const zhCN: MessageSchema = {
       confirmed: '已确认',
       noShow: '未到诊',
       conversionRate: '转化率',
-      newPatients: '新患者'
+      newPatients: '新患者',
+      pending: '待处理',
+      cancelled: '已取消',
+      rescheduled: '已改期'
     },
     lineTitle: '按月收入',
     lineSubtitle: '月度趋势',
@@ -128,6 +134,31 @@ const zhCN: MessageSchema = {
     points: '分',
     upTo: '最高',
     forecast: '预测'
+  },
+  dashboardV2: {
+    viewType: '视图类型',
+    perPatient: '每位患者',
+    lineTitle: '收入与预约趋势',
+    lineSubtitle: '最近6个月的详细分析',
+    nextBirthdays: '即将到来的生日',
+    nextBirthdaysSubtitle: '近期生日列表',
+    emptyTitle: '这里空空如也！',
+    emptyDesc: '本期没有生日',
+    financeBalance: '财务结余',
+    financeBalanceSubtitle: '月度财务摘要',
+    currentBalance: '当前余额',
+    income: '收入',
+    expenses: '支出',
+    balance: '余额',
+    cashflowTitle: '现金流',
+    cashflowSubtitle: '每月收入与支出',
+    donutTitle: '按类别分布',
+    donutSubtitle: '最常执行的项目',
+    lastAppointments: '最近的预约',
+    lastAppointmentsSubtitle: '跟踪最新预约',
+    viewFull: '完整视图',
+    viewCompact: '紧凑视图',
+    unknown: '未知'
   },
   stat: {
     vsPrevMonth: '与上月相比',
@@ -186,6 +217,90 @@ const zhCN: MessageSchema = {
       emphasis: '强调:',
     },
   },
+  finance: {
+    title: '财务指标',
+    subtitle: '跟踪诊所的财务表现',
+    cards: {
+      totalRevenue: '总收入',
+      recurringRevenue: '经常性收入',
+      averageTicket: '平均客单价',
+      growth: '增长',
+      newRevenue: '新增收入',
+      conversion: '转化',
+      pendingValue: '待收金额',
+      profitMargin: '利润率'
+    },
+    areaTitle: '经常性 vs 新增收入',
+    areaSubtitle: '按类型的趋势',
+    donutTitle: '支付方式',
+    donutSubtitle: '按支付方式分布',
+    barTitle: '按项目收入',
+    barSubtitle: '按类型的收入与次数',
+    recentTransactions: '最近的交易',
+    recentSubtitle: '最新变动',
+    seeAll: '查看全部',
+    patient: '患者',
+    series: { recurring: '经常性', new: '新增', revenue: '收入', sessions: '次数' },
+    paymentMethods: { credit_card: '信用卡', pix: 'Pix' }
+  },
+  reports: {
+    title: '报告',
+    subtitle: '分析与导出',
+    exportPdf: '导出 PDF',
+    cards: {
+      totalRevenue: '总收入',
+      appointments: '预约',
+      newPatients: '新患者',
+      averageTicket: '平均客单价'
+    },
+    areaTitle: '月度收入',
+    areaSubtitle: '按月变化',
+    donutTitle: '项目',
+    donutSubtitle: '项目分布',
+    topProcedures: '热门项目',
+    topProceduresSubtitle: '执行最多',
+    barTitle: '每月数量',
+    barSubtitle: '月度总计',
+    procedures: {
+      modeladora360: '塑形360',
+      limpezaPele: '皮肤清洁',
+      massagemRelaxante: '放松按摩',
+      drenagemLinfatica: '淋巴引流',
+      consultaPreventiva: '预防性咨询'
+    },
+    series: { revenue: '收入', sessions: '次数', recurring: '经常性', new: '新增' },
+    paymentMethods: { credit_card: '信用卡', pix: 'Pix' },
+    topBadge: '热门',
+    performedCount: '{count} 次已执行'
+  },
+  metrics: {
+    title: '运营指标',
+    subtitle: '跟踪诊所的运营表现',
+    cards: {
+      totalAppointments: '总预约数',
+      confirmationRate: '确认率',
+      noShowRate: '未到诊率',
+      reschedules: '改期数',
+      cancellations: '取消数',
+      newPatients: '新患者',
+      occupancyRate: '占用率',
+      avgTimePerConsult: '平均时间/次诊'
+    },
+    deltaSuffix: '百分点 vs 上周',
+    areaTitle: '每周趋势',
+    areaSubtitle: '每周预约追踪',
+    barTitle: '按时间分布',
+    barSubtitle: '一天各时段预约',
+    recentAppointments: '最近的预约',
+    series: {
+      appointments: '预约',
+      confirmed: '已确认',
+      noShow: '未到诊',
+      cancelled: '已取消',
+      rescheduled: '改期'
+    }
+  },
+  pagination: { page: '页', of: '的', itemsPerPage: '每页条目数:', prev: '上一页', next: '下一页' },
 };
 
 export default zhCN;

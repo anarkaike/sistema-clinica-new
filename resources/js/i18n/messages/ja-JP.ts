@@ -62,11 +62,15 @@ const jaJP: MessageSchema = {
     add: '追加',
     close: '閉じる',
     loading: '読み込み中...',
+    noResults: '結果が見つかりません',
     alpha: 'アルファ',
     beta: 'ベータ',
     gamma: 'ガンマ',
     delta: 'デルタ',
+    monthsShort: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+    weekdaysShort: ['日','月','火','水','木','金','土'],
   },
+  report: { label: 'レポート' },
   validation: {
     invalid: '無効な値',
     invalidType: '無効な型',
@@ -117,7 +121,10 @@ const jaJP: MessageSchema = {
       confirmed: '確定',
       noShow: '未来院',
       conversionRate: '転換率',
-      newPatients: '新規患者'
+      newPatients: '新規患者',
+      pending: '保留中',
+      cancelled: 'キャンセル',
+      rescheduled: '再予約'
     },
     lineTitle: '月別売上',
     lineSubtitle: '月次推移',
@@ -128,6 +135,31 @@ const jaJP: MessageSchema = {
     points: 'pt',
     upTo: '最大',
     forecast: '予測'
+  },
+  dashboardV2: {
+    viewType: '表示タイプ',
+    perPatient: '患者あたり',
+    lineTitle: '売上と予約の推移',
+    lineSubtitle: '直近6ヶ月の詳細分析',
+    nextBirthdays: '近日の誕生日',
+    nextBirthdaysSubtitle: '近い誕生日の一覧',
+    emptyTitle: '何もありません！',
+    emptyDesc: 'この期間に誕生日はありません',
+    financeBalance: '財務収支',
+    financeBalanceSubtitle: '月次の財務概要',
+    currentBalance: '現在残高',
+    income: '収入',
+    expenses: '支出',
+    balance: '残高',
+    cashflowTitle: 'キャッシュフロー',
+    cashflowSubtitle: '月次の入出金',
+    donutTitle: 'カテゴリー別内訳',
+    donutSubtitle: '実施件数の多い手技',
+    lastAppointments: '最近の予約',
+    lastAppointmentsSubtitle: '直近の予約を確認',
+    viewFull: 'フルビュー',
+    viewCompact: 'コンパクトビュー',
+    unknown: '不明'
   },
   stat: {
     vsPrevMonth: '前月比',
@@ -186,6 +218,90 @@ const jaJP: MessageSchema = {
       emphasis: '強調:',
     },
   },
+  finance: {
+    title: '財務メトリクス',
+    subtitle: 'クリニックの財務パフォーマンスを追跡',
+    cards: {
+      totalRevenue: '総売上',
+      recurringRevenue: '継続収益',
+      averageTicket: '平均単価',
+      growth: '成長率',
+      newRevenue: '新規収益',
+      conversion: 'コンバージョン',
+      pendingValue: '未決金額',
+      profitMargin: '利益率'
+    },
+    areaTitle: '継続収益 vs 新規収益',
+    areaSubtitle: 'タイプ別の推移',
+    donutTitle: '支払い方法',
+    donutSubtitle: '支払い方法の内訳',
+    barTitle: '施術別売上',
+    barSubtitle: 'タイプ別の売上とセッション',
+    recentTransactions: '最近の取引',
+    recentSubtitle: '最新の動き',
+    seeAll: 'すべて表示',
+    patient: '患者',
+    series: { recurring: '継続', new: '新規', revenue: '売上', sessions: 'セッション' },
+    paymentMethods: { credit_card: 'クレジットカード', pix: 'Pix' }
+  },
+  reports: {
+    title: 'レポート',
+    subtitle: '分析とエクスポート',
+    exportPdf: 'PDFをエクスポート',
+    cards: {
+      totalRevenue: '総売上',
+      appointments: '予約',
+      newPatients: '新規患者',
+      averageTicket: '平均単価'
+    },
+    areaTitle: '月次売上',
+    areaSubtitle: '月別推移',
+    donutTitle: '手技',
+    donutSubtitle: '手技の内訳',
+    topProcedures: 'トップ手技',
+    topProceduresSubtitle: '実施件数が多い',
+    barTitle: '月別件数',
+    barSubtitle: '月合計',
+    procedures: {
+      modeladora360: 'ボディモデリング360',
+      limpezaPele: 'フェイシャルクレンジング',
+      massagemRelaxante: 'リラクゼーションマッサージ',
+      drenagemLinfatica: 'リンパドレナージュ',
+      consultaPreventiva: '予防相談'
+    },
+    series: { revenue: '売上', sessions: 'セッション', recurring: '継続', new: '新規' },
+    paymentMethods: { credit_card: 'クレジットカード', pix: 'Pix' },
+    topBadge: 'トップ',
+    performedCount: '{count} 件実施'
+  },
+  metrics: {
+    title: '運用メトリクス',
+    subtitle: 'クリニックの運用パフォーマンスを追跡',
+    cards: {
+      totalAppointments: '総予約数',
+      confirmationRate: '確認率',
+      noShowRate: '未来院率',
+      reschedules: '再予約件数',
+      cancellations: 'キャンセル件数',
+      newPatients: '新規患者数',
+      occupancyRate: '稼働率',
+      avgTimePerConsult: '平均時間/診察'
+    },
+    deltaSuffix: 'p.p. 前週比',
+    areaTitle: '週間推移',
+    areaSubtitle: '週次の予約推移',
+    barTitle: '時間帯別分布',
+    barSubtitle: '時間帯別の予約',
+    recentAppointments: '最近の予約',
+    series: {
+      appointments: '予約',
+      confirmed: '確認済み',
+      noShow: '未来院',
+      cancelled: 'キャンセル',
+      rescheduled: '再予約'
+    }
+  },
+  pagination: { page: 'ページ', of: 'の', itemsPerPage: '1ページあたりの件数:', prev: '前へ', next: '次へ' },
 };
 
 export default jaJP;
