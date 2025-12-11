@@ -257,6 +257,65 @@ export default {
     viewCompact: 'Vista Compacta',
     unknown: 'Desconocido'
   },
+  settings: {
+    title: 'Configuración',
+    subtitle: 'Personaliza la identidad y preferencias de la clínica',
+    saveChanges: 'Guardar Cambios',
+    tabs: {
+      general: 'General',
+      company: 'Empresa',
+      notifications: 'Notificaciones',
+      proceduresCategory: 'Categorías de Procedimientos',
+      apiKeys: 'Claves de API',
+      anamnesis: 'Anamnesis'
+    },
+    brandIdentity: 'Identidad de Marca',
+    corporateName: 'Razón Social',
+    brandColors: 'Colores de la Marca',
+    color: {
+      brand: 'Color de Marca',
+      primary: 'Primario',
+      secondary: 'Secundario',
+      highlight: 'Destacado',
+      textGeneral: 'Texto (General)',
+      textSoft: 'Texto (Suave)'
+    },
+    brandImages: 'Imágenes de la Marca',
+    image: {
+      logo: 'Logo',
+      loginBackground: 'Fondo de la pantalla de Inicio de Sesión'
+    },
+    clinicInfo: 'Información de la Clínica',
+    unitName: 'Nombre de la Unidad',
+    contactEmail: 'Correo de Contacto',
+    phone: 'Teléfono',
+    timezone: 'Zona Horaria',
+    timezones: { sao_paulo_utc3: 'São Paulo (UTC-3)' },
+    address: 'Dirección',
+    openingHours: 'Horario de Atención',
+    repeatHours: 'Repetir horarios',
+    days: {
+      segunda: 'Lunes',
+      terça: 'Martes',
+      quarta: 'Miércoles',
+      quinta: 'Jueves',
+      sexta: 'Viernes',
+      sabado: 'Sábado',
+      domingo: 'Domingo'
+    },
+    open: 'Abrir',
+    close: 'Cerrar',
+    closed: 'Cerrado',
+    notificationPrefs: 'Preferencias de Notificación',
+    alertEmail: 'Alertas por Correo',
+    alertEmailDesc: 'Recibir notificaciones por correo sobre eventos importantes.',
+    alertMessage: 'Alertas por Mensajes',
+    alertMessageDesc: 'Recibir notificaciones vía WhatsApp/SMS.',
+    alertReminders: 'Recordatorios de Cita',
+    alertRemindersDesc: 'Enviar recordatorios automáticos para citas.',
+    alertMarketing: 'Comunicaciones de Marketing',
+    alertMarketingDesc: 'Recibir campañas y promociones para pacientes.'
+  },
   stat: {
     vsPrevMonth: 'vs mes anterior',
     noChange: 'Sin cambios',

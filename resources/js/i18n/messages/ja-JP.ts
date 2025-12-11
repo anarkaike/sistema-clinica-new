@@ -234,6 +234,65 @@ const jaJP: MessageSchema = {
     viewCompact: 'コンパクトビュー',
     unknown: '不明'
   },
+  settings: {
+    title: '設定',
+    subtitle: 'クリニックのアイデンティティと設定をカスタマイズ',
+    saveChanges: '変更を保存',
+    tabs: {
+      general: '一般',
+      company: '事業情報',
+      notifications: '通知',
+      proceduresCategory: '施術カテゴリ',
+      apiKeys: 'APIキー',
+      anamnesis: '問診'
+    },
+    brandIdentity: 'ブランドアイデンティティ',
+    corporateName: '法人名',
+    brandColors: 'ブランドカラー',
+    color: {
+      brand: 'ブランドカラー',
+      primary: 'プライマリ',
+      secondary: 'セカンダリ',
+      highlight: 'ハイライト',
+      textGeneral: 'テキスト（一般）',
+      textSoft: 'テキスト（ソフト）'
+    },
+    brandImages: 'ブランド画像',
+    image: {
+      logo: 'ロゴ',
+      loginBackground: 'ログイン画面の背景'
+    },
+    clinicInfo: 'クリニック情報',
+    unitName: '拠点名',
+    contactEmail: '連絡用メール',
+    phone: '電話番号',
+    timezone: 'タイムゾーン',
+    timezones: { sao_paulo_utc3: 'サンパウロ (UTC-3)' },
+    address: '住所',
+    openingHours: '営業時間',
+    repeatHours: '営業時間の繰り返し',
+    days: {
+      segunda: '月曜日',
+      terça: '火曜日',
+      quarta: '水曜日',
+      quinta: '木曜日',
+      sexta: '金曜日',
+      sabado: '土曜日',
+      domingo: '日曜日'
+    },
+    open: '開店',
+    close: '閉店',
+    closed: '休業',
+    notificationPrefs: '通知設定',
+    alertEmail: 'メール通知',
+    alertEmailDesc: '重要なイベントのメール通知を受け取る。',
+    alertMessage: 'メッセージ通知',
+    alertMessageDesc: 'WhatsApp/SMSで通知を受け取る。',
+    alertReminders: '予約リマインダー',
+    alertRemindersDesc: '予約の自動リマインダーを送信。',
+    alertMarketing: 'マーケティング通知',
+    alertMarketingDesc: '患者向けのキャンペーンやプロモーションを受け取る。'
+  },
   stat: {
     vsPrevMonth: '前月比',
     noChange: '変化なし',

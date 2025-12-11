@@ -234,6 +234,65 @@ const frFR: MessageSchema = {
     viewCompact: 'Vue compacte',
     unknown: 'Inconnu'
   },
+  settings: {
+    title: 'Paramètres',
+    subtitle: 'Personnaliser l’identité et les préférences de la clinique',
+    saveChanges: 'Enregistrer les modifications',
+    tabs: {
+      general: 'Général',
+      company: 'Entreprise',
+      notifications: 'Notifications',
+      proceduresCategory: 'Catégories de Procédures',
+      apiKeys: 'Clés API',
+      anamnesis: 'Anamnèse'
+    },
+    brandIdentity: 'Identité de Marque',
+    corporateName: 'Raison Sociale',
+    brandColors: 'Couleurs de la Marque',
+    color: {
+      brand: 'Couleur de Marque',
+      primary: 'Primaire',
+      secondary: 'Secondaire',
+      highlight: 'Accent',
+      textGeneral: 'Texte (Général)',
+      textSoft: 'Texte (Doux)'
+    },
+    brandImages: 'Images de Marque',
+    image: {
+      logo: 'Logo',
+      loginBackground: 'Fond de l’écran de Connexion'
+    },
+    clinicInfo: 'Informations de la Clinique',
+    unitName: 'Nom de l’Unité',
+    contactEmail: 'E‑mail de Contact',
+    phone: 'Téléphone',
+    timezone: 'Fuseau Horaire',
+    timezones: { sao_paulo_utc3: 'São Paulo (UTC-3)' },
+    address: 'Adresse',
+    openingHours: 'Heures d’Ouverture',
+    repeatHours: 'Répéter les horaires',
+    days: {
+      segunda: 'Lundi',
+      terça: 'Mardi',
+      quarta: 'Mercredi',
+      quinta: 'Jeudi',
+      sexta: 'Vendredi',
+      sabado: 'Samedi',
+      domingo: 'Dimanche'
+    },
+    open: 'Ouvrir',
+    close: 'Fermer',
+    closed: 'Fermé',
+    notificationPrefs: 'Préférences de Notification',
+    alertEmail: 'Alertes par E‑mail',
+    alertEmailDesc: 'Recevoir des notifications par e‑mail sur les événements importants.',
+    alertMessage: 'Alertes par Messages',
+    alertMessageDesc: 'Recevoir des notifications via WhatsApp/SMS.',
+    alertReminders: 'Rappels de Rendez‑vous',
+    alertRemindersDesc: 'Envoyer des rappels automatiques pour les rendez‑vous.',
+    alertMarketing: 'Communications Marketing',
+    alertMarketingDesc: 'Recevoir des campagnes et promotions pour les patients.'
+  },
   stat: {
     vsPrevMonth: 'par rapport au mois précédent',
     noChange: 'Sans changement',

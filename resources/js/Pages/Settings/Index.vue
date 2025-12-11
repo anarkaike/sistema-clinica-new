@@ -54,7 +54,7 @@
               </div>
               <div>
                 <label class="text-xs text-neutral-500">{{ t('settings.timezone') }}</label>
-                <select class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm"><option>São Paulo (UTC-3)</option></select>
+                <select class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm"><option>{{ t('settings.timezones.sao_paulo_utc3') }}</option></select>
               </div>
               <div class="md:col-span-2">
                 <label class="text-xs text-neutral-500">{{ t('settings.address') }}</label>

@@ -311,6 +311,7 @@ export default {
     image: { logo: 'Logo', loginBackground: 'Login Screen Background' },
     color: { brand: 'Brand Color', primary: 'Primary Color', secondary: 'Secondary Color', highlight: 'Highlight Color', textGeneral: 'General Text Color', textSoft: 'Soft Text Color' },
     clinicInfo: 'Clinic Information', unitName: 'Unit Name', contactEmail: 'Contact Email', phone: 'Phone', timezone: 'Timezone', address: 'Full Address',
+    timezones: { sao_paulo_utc3: 'São Paulo (UTC-3)' },
     openingHours: 'Opening Hours', repeatHours: 'Repeat hours',
     days: { segunda: 'monday', terça: 'tuesday', quarta: 'wednesday', quinta: 'thursday', sexta: 'friday', sabado: 'saturday', domingo: 'sunday' },
     open: 'Open', close: 'Close', closed: 'Closed',
