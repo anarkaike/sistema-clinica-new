@@ -68,7 +68,25 @@ const frFR: MessageSchema = {
     gamma: 'Gamma',
     delta: 'Delta',
     monthsShort: ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
-    weekdaysShort: ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam']
+    weekdaysShort: ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],
+    statusLabels: {
+      confirmed: 'Confirmés',
+      noShow: 'Absences',
+      pending: 'En attente',
+      cancelled: 'Annulés',
+      rescheduled: 'Replanifiés'
+    },
+    finance: {
+      income: 'Recettes',
+      expenses: 'Dépenses',
+      balance: 'Solde'
+    },
+    procedures: {
+      botox: 'Botox',
+      preenchimento: 'Injections',
+      lipo: 'Lipo',
+      limpeza: 'Nettoyage'
+    }
   },
   report: { label: 'Rapport' },
   validation: {

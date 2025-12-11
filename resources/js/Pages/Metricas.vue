@@ -106,7 +106,7 @@ const evolucaoOptions = {
 }
 const evolucaoSeries = [
   { name: t('metrics.series.appointments'), data: [0,9,6,6,6,6,6] },
-  { name: t('metrics.series.confirmed'), data: [0,3,3,3,3,3,3] }
+  { name: t('common.statusLabels.confirmed'), data: [0,3,3,3,3,3,3] }
 ]
 
 const horarioOptions = {

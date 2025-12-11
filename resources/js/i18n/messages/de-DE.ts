@@ -69,6 +69,24 @@ const deDE: MessageSchema = {
     delta: 'Delta',
     monthsShort: ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],
     weekdaysShort: ['So','Mo','Di','Mi','Do','Fr','Sa'],
+    statusLabels: {
+      confirmed: 'Bestätigt',
+      noShow: 'Nicht erschienen',
+      pending: 'Ausstehend',
+      cancelled: 'Abgesagt',
+      rescheduled: 'Verschoben'
+    },
+    finance: {
+      income: 'Einnahmen',
+      expenses: 'Ausgaben',
+      balance: 'Saldo'
+    },
+    procedures: {
+      botox: 'Botox',
+      preenchimento: 'Filler',
+      lipo: 'Lipo',
+      limpeza: 'Reinigung'
+    }
   },
   report: { label: 'Bericht' },
   validation: {
