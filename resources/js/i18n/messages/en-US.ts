@@ -39,6 +39,15 @@ export default {
     alpha: 'Alpha', beta: 'Beta', gamma: 'Gamma', delta: 'Delta',
     monthsShort: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     weekdaysShort: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    weekdaysFull: {
+      monday: 'Monday',
+      tuesday: 'Tuesday',
+      wednesday: 'Wednesday',
+      thursday: 'Thursday',
+      friday: 'Friday',
+      saturday: 'Saturday',
+      sunday: 'Sunday'
+    },
     statusLabels: {
       confirmed: 'Confirmed',
       noShow: 'No-Show',
@@ -53,14 +62,25 @@ export default {
     },
     procedures: {
       botox: 'Botox',
-      preenchimento: 'Fillers',
+      preenchimento: 'Filler',
       lipo: 'Lipo',
-      limpeza: 'Cleansing',
+      limpeza: 'Cleaning',
       drenagemLinfatica: 'Lymphatic Drainage',
       massagemRelaxante: 'Relaxing Massage',
-      limpezaPele: 'Skin Cleansing',
-      modeladora360: '360 Body Shaping',
-      drenagemRedutoraTermoterapia: 'Reducing Drainage with Thermotherapy'
+      limpezaPele: 'Skin Cleaning',
+      modeladora360: 'Modeladora 360',
+      drenagemRedutoraTermoterapia: 'Reducing Drainage with Thermotherapy',
+      consultaPreventiva: 'Preventive Consultation',
+      consultaPreventivaPele: 'Preventive Skin Consultation',
+      laser: 'Laser',
+      microagulhamento: 'Microneedling',
+      peeling: 'Peeling',
+      fiosPDO: 'PDO Threads',
+      bioestimulador: 'Biostimulator',
+      criolipolise: 'Cryolipolysis',
+      harmonizacao: 'Harmonization',
+      depilacaoLaser: 'Laser Hair Removal',
+      mesoterapia: 'Mesotherapy'
     }
   },
   validation: {
@@ -126,8 +146,12 @@ export default {
     editTitle: 'Edit Patient', editSubtitle: 'Update patient data',
     fields: { userId: 'User (ID)', emergencyContactName: 'Emergency Contact', emergencyContactPhone: 'Emergency Phone', origin: 'Origin' },
     placeholders: { userId: '1', origin: 'indication' },
-    created: 'Patient created successfully', updated: 'Patient updated successfully', saveFailed: 'Failed to save'
+    created: 'Patient created successfully', updated: 'Patient updated successfully', saveFailed: 'Failed to save',
+    tabs: { list: 'Patients List', recentProcedures: 'Recent Procedures' },
+    metrics: { totalPatients: 'Total Patients', activePatients: 'Active Patients', totalSpend: 'Total Spend', averageSpend: 'Average Spend' },
+    searchPlaceholder: 'Search patients by name, email, phone...'
   },
+  profile: { title: 'Profile', userData: 'User Data', name: 'Name', email: 'Email' },
   dashboard: {
     title: 'Dashboard', subtitle: 'Overview of your aesthetic clinic',
     cards: {
@@ -455,6 +479,70 @@ export default {
       paletteTitle: 'Appearance {appearance}', paletteSubtitle: 'More intense appearance with visual highlight', monthSales: 'Monthly sales'
     },
     buttons: { title: 'Buttons', subtitle: 'Variations and types of reusable system buttons', paletteTitle: "Buttons with palette '{appearance}'", paletteSubtitle: "'{appearance}' styles for buttons with specific functions" },
+    charts: {
+      headerTitle: 'Charts',
+      headerSubtitle: 'Reusable chart types and variations',
+      lineTitle: 'Line Chart',
+      donutRightTitle: 'Donut Chart (right)',
+      barTitle: 'Bar Chart',
+      mixedTitle: 'Mixed Chart (line + bars)',
+      areaTitle: 'Area Chart',
+      radialTitle: 'Radial Chart',
+      heatmapTitle: 'Traffic Heatmap (week × hours)',
+      radarTitle: 'Radar Chart',
+      histogramTitle: 'Age Distribution',
+      scatterTitle: 'Scatter Chart',
+      bubbleTitle: 'Bubble Chart',
+      treemapTitle: 'Revenue Treemap',
+      boxplotTitle: 'Procedures BoxPlot',
+      timelineTitle: 'Occupancy Timeline',
+      gaugeTitle: 'Revenue Goal (Month)',
+      waterfallTitle: 'Revenue – Contributions',
+      candleTitle: 'Average Price per Day',
+      annotations: {
+        revenueGoal4000: 'Revenue Goal 4000',
+        octoberCampaign: 'October Campaign',
+        peakIncomeAlert: 'Peak income alert',
+        novemberCampaign: 'November Campaign',
+        appointmentsGoal100: 'Appointments Goal 100',
+        blackFriday: 'Black Friday',
+        maintenanceWindow: 'Maintenance window'
+      },
+      series: {
+        consultations: 'Consultations',
+        procedures: 'Procedures',
+        revenue: 'Revenue',
+        appointments: 'Appointments',
+        completed: 'Completed',
+        planned: 'Planned',
+        actual: 'Actual',
+        deltaRevenue: 'Δ Revenue',
+        patients: 'Patients'
+      },
+      labels: {
+        aesthetics: 'Aesthetics',
+        health: 'Health',
+        marketing: 'Marketing',
+        finance: 'Finance',
+        operations: 'Operations',
+        consulta: 'Consultation',
+        procedimento: 'Procedure',
+        retorno: 'Return',
+        appointment: 'Appointment',
+        room1: 'Room 1',
+        room2: 'Room 2',
+        room3: 'Room 3'
+      },
+      waterfallCategories: {
+        base: 'Base',
+        promotions: 'Promotions',
+        noShow: 'No-Show',
+        upSell: 'Up-sell',
+        cancellations: 'Cancellations',
+        campaigns: 'Campaigns',
+        adjustments: 'Adjustments'
+      }
+    },
     catalog: {
       title: 'Global Components Catalog', subtitle: 'Sample of reusable visual elements of the system',
       tabs: { buttons: 'Buttons', modals: 'Modals', form: 'Form', avatar: 'Avatar', tabs: 'Tabs', tagsBadges: 'Tags & Badges', notifications: 'Notifications', collapse: 'Collapse', stats: 'Statistics', charts: 'Charts', icons: 'Icons' }

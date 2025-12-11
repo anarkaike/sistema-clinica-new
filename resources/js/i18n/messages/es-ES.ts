@@ -65,6 +65,15 @@ export default {
     delta: 'Delta',
     monthsShort: ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],
     weekdaysShort: ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],
+    weekdaysFull: {
+      monday: 'Lunes',
+      tuesday: 'Martes',
+      wednesday: 'Miércoles',
+      thursday: 'Jueves',
+      friday: 'Viernes',
+      saturday: 'Sábado',
+      sunday: 'Domingo'
+    },
     statusLabels: {
       confirmed: 'Confirmadas',
       noShow: 'No-Show',
@@ -86,7 +95,18 @@ export default {
       massagemRelaxante: 'Masaje Relajante',
       limpezaPele: 'Limpieza de Piel',
       modeladora360: 'Modeladora 360',
-      drenagemRedutoraTermoterapia: 'Drenaje Reductor con Termoterapia'
+      drenagemRedutoraTermoterapia: 'Drenaje Reductor con Termoterapia',
+      consultaPreventiva: 'Consulta Preventiva',
+      consultaPreventivaPele: 'Consulta Preventiva de Piel',
+      laser: 'Láser',
+      microagulhamento: 'Microneedling',
+      peeling: 'Peeling',
+      fiosPDO: 'Hilos PDO',
+      bioestimulador: 'Bioestimulador',
+      criolipolise: 'Criolipólisis',
+      harmonizacao: 'Armonización',
+      depilacaoLaser: 'Depilación Láser',
+      mesoterapia: 'Mesoterapia'
     }
   },
   report: { label: 'Informe' },
@@ -129,6 +149,66 @@ export default {
     transactions: 'Transacciones',
     roles: 'Roles'
   },
+  profile: { title: 'Perfil', userData: 'Datos del Usuario', name: 'Nombre', email: 'Correo' },
+  patients: {
+    title: 'Pacientes',
+    subtitle: 'Gestiona el registro e historial de tus pacientes',
+    createTitle: '+ Nuevo Paciente',
+    tabs: { list: 'Lista de Pacientes', recentProcedures: 'Procedimientos Recientes' },
+    metrics: { totalPatients: 'Total de Pacientes', activePatients: 'Pacientes Activos', totalSpend: 'Gasto Total', averageSpend: 'Gasto Medio' },
+    searchPlaceholder: 'Buscar pacientes por nombre, correo, teléfono...'
+  },
+  users: {
+    title: 'Usuarios',
+    subtitle: 'Gestionar cuentas y roles',
+    newUser: '+ Nuevo Usuario',
+    searchPlaceholder: 'Buscar usuarios por nombre, correo, teléfono...',
+    filters: {
+      status: 'Estado',
+      profile: 'Perfil',
+      searchProfiles: 'Buscar perfiles',
+      admin: 'Administrador',
+      operator: 'Operador',
+      reception: 'Recepción',
+      createdAt: 'Creado el',
+      createdPeriod: 'Período de creación',
+      accessTime: 'Hora de acceso',
+      accessTimeRange: 'Rango de acceso'
+    },
+    createTitle: 'Crear Usuario',
+    createSubtitle: 'Crear un nuevo usuario',
+    editTitle: 'Editar Usuario',
+    editSubtitle: 'Actualizar datos del usuario',
+    fields: { name: 'Nombre', email: 'Correo', phone: 'Teléfono', role: 'Rol' },
+    placeholders: { name: 'Juan Pérez', role: 'admin' },
+    selectUser: 'Seleccionar usuario',
+    created: 'Usuario creado con éxito',
+    updated: 'Usuario actualizado con éxito',
+    saveFailed: 'Error al guardar'
+  },
+  services: {
+    title: 'Servicios',
+    subtitle: 'Gestionar servicios y procedimientos',
+    newService: '+ Nuevo Servicio',
+    searchPlaceholder: 'Buscar servicios...',
+    createTitle: 'Crear Servicio',
+    createSubtitle: 'Crear un nuevo servicio',
+    editTitle: 'Editar Servicio',
+    editSubtitle: 'Actualizar servicio',
+    status: 'Estado',
+    fields: { name: 'Nombre', description: 'Descripción', duration: 'Duración', price: 'Precio', pricePromotional: 'Precio promocional', active: 'Activo', packageOnly: 'Solo en paquete' },
+    placeholders: { name: 'Drenaje linfático' },
+    selectService: 'Seleccionar servicio',
+    created: 'Servicio creado con éxito',
+    updated: 'Servicio actualizado con éxito',
+    saveFailed: 'Error al guardar'
+  },
+  agenda: {
+    title: 'Agenda', subtitle: 'Gestionar citas y disponibilidades', newAppointment: '+ Nueva Cita',
+    calendar: 'Calendario', dayOccupancy: 'Ocupación del día', status: 'Estado', viewDay: 'Vista diaria', viewWeek: 'Vista semanal', viewList: 'Lista de citas',
+    summary: 'Resumen', professional: 'Profesional', searchProfessionals: 'Buscar profesionales...', category: 'Categoría', procedure: 'Procedimiento',
+    searchProcedures: 'Buscar procedimientos...', period: 'Período', thisWeek: 'Esta semana', thisMonth: 'Este mes', todayPill: 'hoy'
+  },
   experience: {
     title: 'Experiencia del Paciente',
     subtitle: 'Métricas de satisfacción y relación con pacientes',
@@ -161,6 +241,76 @@ export default {
     badge: { procedure: 'Procedimiento' },
     feedback: {
       sampleExcellentResults: 'Experiencia excelente, resultados perceptibles.'
+    }
+  },
+  components: {
+    cards: {
+      monthSales: 'Ventas del mes',
+      content: 'Contenido de la tarjeta'
+    },
+    charts: {
+      headerTitle: 'Gráficos',
+      headerSubtitle: 'Tipos y variaciones de gráficos reutilizables',
+      lineTitle: 'Gráfico de Líneas',
+      donutRightTitle: 'Gráfico de Donut (derecha)',
+      barTitle: 'Gráfico de Barras',
+      mixedTitle: 'Gráfico Mixto (línea + barras)',
+      areaTitle: 'Gráfico de Área',
+      radialTitle: 'Gráfico Radial',
+      heatmapTitle: 'Heatmap de Tráfico (semana × horas)',
+      radarTitle: 'Gráfico Radar',
+      histogramTitle: 'Distribución de Edad',
+      scatterTitle: 'Gráfico Scatter',
+      bubbleTitle: 'Gráfico Bubble',
+      treemapTitle: 'Treemap de Ingresos',
+      boxplotTitle: 'BoxPlot de Procedimientos',
+      timelineTitle: 'Timeline de Ocupación',
+      gaugeTitle: 'Meta de Ingresos (Mes)',
+      waterfallTitle: 'Ingresos – Contribuciones',
+      candleTitle: 'Precio Promedio por Día',
+      annotations: {
+        revenueGoal4000: 'Meta de ingresos 4000',
+        octoberCampaign: 'Campaña de Octubre',
+        peakIncomeAlert: 'Alerta de pico de ingresos',
+        novemberCampaign: 'Campaña de Noviembre',
+        appointmentsGoal100: 'Meta de citas 100',
+        blackFriday: 'Black Friday',
+        maintenanceWindow: 'Ventana de mantenimiento'
+      },
+      series: {
+        consultations: 'Consultas',
+        procedures: 'Procedimientos',
+        revenue: 'Ingresos',
+        appointments: 'Citas',
+        completed: 'Completado',
+        planned: 'Planificado',
+        actual: 'Real',
+        deltaRevenue: 'Δ Ingresos',
+        patients: 'Pacientes'
+      },
+      labels: {
+        aesthetics: 'Estética',
+        health: 'Salud',
+        marketing: 'Marketing',
+        finance: 'Finanzas',
+        operations: 'Operación',
+        consulta: 'Consulta',
+        procedimento: 'Procedimiento',
+        retorno: 'Retorno',
+        appointment: 'Atención',
+        room1: 'Sala 1',
+        room2: 'Sala 2',
+        room3: 'Sala 3'
+      },
+      waterfallCategories: {
+        base: 'Base',
+        promotions: 'Promociones',
+        noShow: 'No-Show',
+        upSell: 'Up-sell',
+        cancellations: 'Cancelaciones',
+        campaigns: 'Campañas',
+        adjustments: 'Ajustes'
+      }
     }
   },
   lookups: {
