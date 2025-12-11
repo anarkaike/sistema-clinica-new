@@ -121,6 +121,71 @@ export default {
     transactions: 'Transações',
     roles: 'Perfis'
   },
+  profile: {
+    title: 'Perfil',
+    userData: 'Dados do Usuário',
+    name: 'Nome',
+    email: 'E-mail'
+  },
+  patients: {
+    title: 'Pacientes',
+    subtitle: 'Gerencie o cadastro e histórico dos seus pacientes',
+    createTitle: '+ Novo Paciente',
+    tabs: { list: 'Lista de Pacientes', recentProcedures: 'Procedimentos Recentes' },
+    metrics: { totalPatients: 'Total de Pacientes', activePatients: 'Pacientes Ativos', totalSpend: 'Gasto Total', averageSpend: 'Gasto Médio' },
+    searchPlaceholder: 'Buscar pacientes por nome, email, telefone...'
+  },
+  users: {
+    title: 'Usuários',
+    subtitle: 'Gerencie contas e papéis',
+    newUser: '+ Novo Usuário',
+    searchPlaceholder: 'Buscar usuários por nome, e‑mail, telefone...',
+    filters: {
+      status: 'Status',
+      profile: 'Perfil',
+      searchProfiles: 'Buscar perfis',
+      admin: 'Admin',
+      operator: 'Operador',
+      reception: 'Recepção',
+      createdAt: 'Criado em',
+      createdPeriod: 'Período de criação',
+      accessTime: 'Hora de acesso',
+      accessTimeRange: 'Faixa de acesso'
+    },
+    createTitle: 'Criar Usuário',
+    createSubtitle: 'Criar um novo usuário',
+    editTitle: 'Editar Usuário',
+    editSubtitle: 'Atualizar dados do usuário',
+    fields: { name: 'Nome', email: 'E‑mail', phone: 'Telefone', role: 'Papel' },
+    placeholders: { name: 'Fulano da Silva', role: 'admin' },
+    selectUser: 'Selecionar usuário',
+    created: 'Usuário criado com sucesso',
+    updated: 'Usuário atualizado com sucesso',
+    saveFailed: 'Falha ao salvar'
+  },
+  services: {
+    title: 'Serviços',
+    subtitle: 'Gerencie serviços e procedimentos',
+    newService: '+ Novo Serviço',
+    searchPlaceholder: 'Buscar serviços...',
+    createTitle: 'Criar Serviço',
+    createSubtitle: 'Criar um novo serviço',
+    editTitle: 'Editar Serviço',
+    editSubtitle: 'Atualizar serviço',
+    status: 'Status',
+    fields: { name: 'Nome', description: 'Descrição', duration: 'Duração', price: 'Preço', pricePromotional: 'Preço promocional', active: 'Ativo', packageOnly: 'Somente em pacote' },
+    placeholders: { name: 'Drenagem linfática' },
+    selectService: 'Selecionar serviço',
+    created: 'Serviço criado com sucesso',
+    updated: 'Serviço atualizado com sucesso',
+    saveFailed: 'Falha ao salvar'
+  },
+  agenda: {
+    title: 'Agenda', subtitle: 'Gerencie seus compromissos e disponibilidades', newAppointment: '+ Novo Agendamento',
+    calendar: 'Calendário', dayOccupancy: 'Ocupação do Dia', status: 'Status', viewDay: 'Visualização do Dia', viewWeek: 'Visualização da Semana', viewList: 'Lista de Agendamentos',
+    summary: 'Resumo', professional: 'Profissional', searchProfessionals: 'Buscar profissionais...', category: 'Categoria', procedure: 'Procedimento',
+    searchProcedures: 'Buscar procedimentos...', period: 'Período', thisWeek: 'Esta Semana', thisMonth: 'Este Mês', todayPill: 'Hoje'
+  },
   theme: {
     buttons: {
       standardAppearance: 'Aparência padrão por função',
@@ -643,6 +708,15 @@ export default {
     customRange: 'Período personalizado',
     monthsShort: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
     weekdaysShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],
+    weekdaysFull: {
+      monday: 'Segunda-feira',
+      tuesday: 'Terça-feira',
+      wednesday: 'Quarta-feira',
+      thursday: 'Quinta-feira',
+      friday: 'Sexta-feira',
+      saturday: 'Sábado',
+      sunday: 'Domingo'
+    },
     statusLabels: {
       confirmed: 'Confirmados',
       noShow: 'No-Show',
@@ -664,7 +738,88 @@ export default {
       massagemRelaxante: 'Massagem Relaxante',
       limpezaPele: 'Limpeza de Pele',
       modeladora360: 'Modeladora 360',
-      drenagemRedutoraTermoterapia: 'Drenagem Redutora com Termoterapia'
+      drenagemRedutoraTermoterapia: 'Drenagem Redutora com Termoterapia',
+      consultaPreventiva: 'Consulta Preventiva',
+      consultaPreventivaPele: 'Consulta Preventiva de Pele',
+      laser: 'Laser',
+      microagulhamento: 'Microagulhamento',
+      peeling: 'Peeling',
+      fiosPDO: 'Fios de PDO',
+      bioestimulador: 'Bioestimulador',
+      criolipolise: 'Criolipólise',
+      harmonizacao: 'Harmonização',
+      depilacaoLaser: 'Depilação a Laser',
+      mesoterapia: 'Mesoterapia'
+    }
+  },
+  components: {
+    cards: {
+      monthSales: 'Vendas do mês',
+      content: 'Conteúdo do card'
+    },
+    charts: {
+      headerTitle: 'Gráficos',
+      headerSubtitle: 'Variações e tipos de gráficos reutilizáveis do sistema',
+      lineTitle: 'Gráfico de Linha',
+      donutRightTitle: 'Gráfico de Donut (direita)',
+      barTitle: 'Gráfico de Barras',
+      mixedTitle: 'Gráfico Misto (linha + barras)',
+      areaTitle: 'Gráfico de Área',
+      radialTitle: 'Gráfico Radial',
+      heatmapTitle: 'Heatmap de Tráfego (semana × horas)',
+      radarTitle: 'Gráfico Radar',
+      histogramTitle: 'Distribuição de Idade',
+      scatterTitle: 'Gráfico Scatter',
+      bubbleTitle: 'Gráfico Bubble',
+      treemapTitle: 'Treemap de Receita',
+      boxplotTitle: 'BoxPlot de Procedimentos',
+      timelineTitle: 'Timeline de Ocupação',
+      gaugeTitle: 'Meta de Receita (Mês)',
+      waterfallTitle: 'Receita – Contribuições',
+      candleTitle: 'Preço Médio por Dia',
+      annotations: {
+        revenueGoal4000: 'Meta Receita 4000',
+        octoberCampaign: 'Campanha Outubro',
+        peakIncomeAlert: 'Alerta pico de entradas',
+        novemberCampaign: 'Campanha Novembro',
+        appointmentsGoal100: 'Meta Agendamentos 100',
+        blackFriday: 'Black Friday',
+        maintenanceWindow: 'Janela de manutenção'
+      },
+      series: {
+        consultations: 'Consultas',
+        procedures: 'Procedimentos',
+        revenue: 'Receita',
+        appointments: 'Agendamentos',
+        completed: 'Concluído',
+        planned: 'Planejado',
+        actual: 'Realizado',
+        deltaRevenue: 'Δ Receita',
+        patients: 'Pacientes'
+      },
+      labels: {
+        aesthetics: 'Estética',
+        health: 'Saúde',
+        marketing: 'Marketing',
+        finance: 'Finanças',
+        operations: 'Operação',
+        consulta: 'Consulta',
+        procedimento: 'Procedimento',
+        retorno: 'Retorno',
+        appointment: 'Atendimento',
+        room1: 'Sala 1',
+        room2: 'Sala 2',
+        room3: 'Sala 3'
+      },
+      waterfallCategories: {
+        base: 'Base',
+        promotions: 'Promoções',
+        noShow: 'No-Show',
+        upSell: 'Up-sell',
+        cancellations: 'Cancelamentos',
+        campaigns: 'Campanhas',
+        adjustments: 'Ajustes'
+      }
     }
   }
 }

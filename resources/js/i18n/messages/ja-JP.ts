@@ -91,7 +91,9 @@ const jaJP: MessageSchema = {
       massagemRelaxante: 'リラクゼーションマッサージ',
       limpezaPele: 'スキンクリーニング',
       modeladora360: 'モデルドーラ 360',
-      drenagemRedutoraTermoterapia: '温熱療法による減量ドレナージ'
+      drenagemRedutoraTermoterapia: '温熱療法による減量ドレナージ',
+      consultaPreventiva: '予防相談',
+      consultaPreventivaPele: '皮膚の予防相談'
     }
   },
   report: { label: 'レポート' },
@@ -133,6 +135,66 @@ const jaJP: MessageSchema = {
     sales: '販売',
     transactions: '取引',
     roles: '役割'
+  },
+  profile: { title: 'プロフィール', userData: 'ユーザーデータ', name: '氏名', email: 'メール' },
+  patients: {
+    title: '患者',
+    subtitle: '患者の登録と履歴を管理',
+    createTitle: '+ 新規患者',
+    tabs: { list: '患者一覧', recentProcedures: '最近の施術' },
+    metrics: { totalPatients: '患者総数', activePatients: 'アクティブ患者', totalSpend: '合計支出', averageSpend: '平均支出' },
+    searchPlaceholder: '氏名・メール・電話で患者を検索...'
+  },
+  users: {
+    title: 'ユーザー',
+    subtitle: 'アカウントと役割を管理',
+    newUser: '+ 新規ユーザー',
+    searchPlaceholder: '氏名・メール・電話でユーザーを検索...',
+    filters: {
+      status: 'ステータス',
+      profile: 'プロフィール',
+      searchProfiles: 'プロフィールを検索',
+      admin: '管理者',
+      operator: 'オペレーター',
+      reception: '受付',
+      createdAt: '作成日',
+      createdPeriod: '作成期間',
+      accessTime: 'アクセス時間',
+      accessTimeRange: 'アクセス範囲'
+    },
+    createTitle: 'ユーザー作成',
+    createSubtitle: '新規ユーザーを作成',
+    editTitle: 'ユーザー編集',
+    editSubtitle: 'ユーザーデータを更新',
+    fields: { name: '氏名', email: 'メール', phone: '電話', role: '役割' },
+    placeholders: { name: '山田 太郎', role: 'admin' },
+    selectUser: 'ユーザーを選択',
+    created: 'ユーザーを作成しました',
+    updated: 'ユーザーを更新しました',
+    saveFailed: '保存に失敗しました'
+  },
+  services: {
+    title: 'サービス',
+    subtitle: 'サービスと施術を管理',
+    newService: '+ 新規サービス',
+    searchPlaceholder: 'サービスを検索...',
+    createTitle: 'サービス作成',
+    createSubtitle: '新規サービスを作成',
+    editTitle: 'サービス編集',
+    editSubtitle: 'サービスを更新',
+    status: 'ステータス',
+    fields: { name: '名称', description: '説明', duration: '所要時間', price: '価格', pricePromotional: 'プロモーション価格', active: '有効', packageOnly: 'パッケージのみ' },
+    placeholders: { name: 'リンパドレナージ' },
+    selectService: 'サービスを選択',
+    created: 'サービスを作成しました',
+    updated: 'サービスを更新しました',
+    saveFailed: '保存に失敗しました'
+  },
+  agenda: {
+    title: 'スケジュール', subtitle: '予約と空き状況を管理', newAppointment: '+ 新規予約',
+    calendar: 'カレンダー', dayOccupancy: '当日の稼働', status: 'ステータス', viewDay: '日表示', viewWeek: '週表示', viewList: '予約一覧',
+    summary: '概要', professional: '担当者', searchProfessionals: '担当者を検索...', category: 'カテゴリ', procedure: '施術',
+    searchProcedures: '施術を検索...', period: '期間', thisWeek: '今週', thisMonth: '今月', todayPill: '今日'
   },
   experience: {
     title: '患者体験',

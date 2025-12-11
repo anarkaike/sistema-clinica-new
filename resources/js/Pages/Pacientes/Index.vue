@@ -3,23 +3,23 @@
     <div class="space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h1 class="text-2xl font-semibold">Pacientes</h1>
-          <div class="text-neutral-500 text-sm">Gerencie o cadastro e histórico dos seus pacientes</div>
+          <h1 class="text-2xl font-semibold">{{ t('patients.title') }}</h1>
+          <div class="text-neutral-500 text-sm">{{ t('patients.subtitle') }}</div>
         </div>
-        <button class="h-9 px-3 rounded-md bg-violet-600 text-white text-sm">+ Novo Paciente</button>
+        <button class="h-9 px-3 rounded-md bg-violet-600 text-white text-sm">{{ t('patients.createTitle') }}</button>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card title="Total de Pacientes"><div class="text-2xl font-semibold">{{ metrics.total }}</div></Card>
-        <Card title="Pacientes Ativos"><div class="text-2xl font-semibold">{{ metrics.ativos }}</div></Card>
-        <Card title="Gasto Total"><div class="text-2xl font-semibold">R$ {{ metrics.gastoTotal.toLocaleString('pt-BR') }}</div></Card>
-        <Card title="Gasto Médio"><div class="text-2xl font-semibold">R$ {{ metrics.gastoMedio.toLocaleString('pt-BR') }}</div></Card>
+        <Card :title="t('patients.metrics.totalPatients')"><div class="text-2xl font-semibold">{{ metrics.total }}</div></Card>
+        <Card :title="t('patients.metrics.activePatients')"><div class="text-2xl font-semibold">{{ metrics.ativos }}</div></Card>
+        <Card :title="t('patients.metrics.totalSpend')"><div class="text-2xl font-semibold">R$ {{ metrics.gastoTotal.toLocaleString('pt-BR') }}</div></Card>
+        <Card :title="t('patients.metrics.averageSpend')"><div class="text-2xl font-semibold">R$ {{ metrics.gastoMedio.toLocaleString('pt-BR') }}</div></Card>
       </div>
 
       <Tabs :items="tabs" v-model:value="tab" />
 
       <div class="flex items-center gap-2">
-        <input class="flex-1 h-10 rounded-full bg-neutral-100 px-4 text-sm" placeholder="Buscar pacientes por nome, email, telefone..." v-model="q" />
+        <input class="flex-1 h-10 rounded-full bg-neutral-100 px-4 text-sm" :placeholder="t('patients.searchPlaceholder')" v-model="q" />
         <FiltersButton :categories="patientFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="pf" />
       </div>
 
@@ -33,7 +33,7 @@
       </ExpandableList>
 
       <div class="flex items-center justify-between text-sm text-neutral-600">
-        <div>Página 1 de 9 · Itens por página: 5</div>
+        <div>{{ t('pagination.page') }} 1 {{ t('pagination.of') }} 9 · {{ t('pagination.itemsPerPage') }}: 5</div>
       </div>
     </div>
   </AppShell>
@@ -50,8 +50,10 @@ import PatientDetails from '@components/patients/PatientDetails.vue'
 import { usePage } from '@inertiajs/vue3'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
 import { useLookupsByType } from '../../modules/lookups/data/queries'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
-const tabs = [ { label: 'Lista de Pacientes', value: 'lista' }, { label: 'Procedimentos Recentes', value: 'proced' } ]
+const tabs = [ { label: t('patients.tabs.list'), value: 'lista' }, { label: t('patients.tabs.recentProcedures'), value: 'proced' } ]
 const tab = ref('lista')
 const q = ref('')
 const filters = ref({})

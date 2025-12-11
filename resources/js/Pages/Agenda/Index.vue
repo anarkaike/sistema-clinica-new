@@ -98,7 +98,7 @@ const ghostTab = 'h-9 px-3 rounded-md bg-transparent text-sm text-neutral-700 ho
 const events = computed(() => [
   { title: 'Paciente Demo', start: isoDate(selectedDate.value,'09:00'), end: isoDate(selectedDate.value,'10:00'), extendedProps:{ status:'confirmado', doctor:'Dra. Alice Marins', role:'Dermatologista', procedure: t('common.procedures.drenagemLinfatica') } },
   { title: 'Dr. Caio Menezes', start: isoDate(selectedDate.value,'11:00'), end: isoDate(selectedDate.value,'12:00'), extendedProps:{ status:'pendente', doctor:'Dra. Demo Profissional', role:'Esteticista', procedure: t('common.procedures.limpezaPele') } },
-  { title: 'Dr. Henrique Prado', start: isoDate(selectedDate.value,'15:00'), end: isoDate(selectedDate.value,'15:45'), extendedProps:{ status:'concluido', doctor:'Dra. Manuela Rocha', role:'Podóloga', procedure:'Consulta Preventiva de Pele' } },
+  { title: 'Dr. Henrique Prado', start: isoDate(selectedDate.value,'15:00'), end: isoDate(selectedDate.value,'15:45'), extendedProps:{ status:'concluido', doctor:'Dra. Manuela Rocha', role:'Podóloga', procedure: t('common.procedures.consultaPreventivaPele') } },
 ])
 
 const filters = ref({})
