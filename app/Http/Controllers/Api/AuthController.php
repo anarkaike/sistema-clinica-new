@@ -5,32 +5,59 @@ namespace App\Http\Controllers\Api;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use App\Http\Traits\ApiResponseTrait;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
 
 class AuthController
 {
+    use ApiResponseTrait;
+    /**
+     * Gera um token de acesso para o usuário
+     * 
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\JsonResponse
+     */
     public function token(Request $request)
     {
         $request->validate([
-            'email' => 'required',
-            'password' => 'required',
+            'email' => 'required|email',
+            'password' => 'required|string|min:6',
+        ], [], [
+            'email' => __('api.attributes.email'),
+            'password' => __('api.attributes.password'),
         ]);
 
         $user = User::where('email', $request->input('email'))->first();
+        
         if (!$user || !Hash::check($request->input('password'), $user->password)) {
-            return response()->json(['message' => 'Invalid credentials'], 401);
+            return $this->unauthorizedResponse(__('api.invalid_credentials'));
         }
 
         $token = $user->createToken('api')->plainTextToken;
-        return response()->json(['token' => $token]);
+        
+        return $this->successResponse([
+            'token' => $token,
+            'user' => $user->only(['id', 'name', 'email'])
+        ], __('api.login_success'));
     }
 
+    /**
+     * Revoga o token de acesso do usuário
+     * 
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\JsonResponse
+     */
     public function logout(Request $request)
     {
         $user = $request->user();
+        
         if ($user && $user->currentAccessToken()) {
             $user->currentAccessToken()->delete();
+            return $this->successResponse(null, __('api.logout_success'));
         }
-        return response()->json(['ok' => true]);
+        
+        return $this->successResponse(null, __('api.logout_success'));
     }
 }
 

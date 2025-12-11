@@ -7,9 +7,16 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Schema;
 use App\Services\TenantContext;
+use App\Http\Traits\ApiResponseTrait;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Orion\Http\Requests\Request as OrionRequest;
 
 class ResourceController extends Controller
 {
+    use ApiResponseTrait;
+    
     protected static array $columnCache = [];
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
     {

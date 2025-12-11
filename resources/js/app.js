@@ -1,11 +1,29 @@
 import './bootstrap';
 import 'flowbite';
-import Antd, { ConfigProvider } from 'ant-design-vue'
-import ptBR from 'ant-design-vue/es/locale/pt_BR'
-import enUS from 'ant-design-vue/es/locale/en_US'
-import 'ant-design-vue/dist/reset.css'
-import dayjs from 'dayjs'
-import 'dayjs/locale/pt-br'
+
+// Configuração simplificada do Day.js
+import dayjs from 'dayjs';
+import 'dayjs/locale/pt-br';
+
+// Configuração básica do Day.js
+dayjs.locale('pt-br');
+
+// Torna o Day.js disponível globalmente
+window.dayjs = dayjs;
+
+console.log('Day.js configurado com sucesso!');
+
+// Agora importamos o Ant Design Vue e suas dependências
+import Antd, { ConfigProvider } from 'ant-design-vue';
+import ptBR from 'ant-design-vue/es/locale/pt_BR';
+import enUS from 'ant-design-vue/es/locale/en_US';
+import esES from 'ant-design-vue/es/locale/es_ES';
+import jaJP from 'ant-design-vue/es/locale/ja_JP';
+import zhCN from 'ant-design-vue/es/locale/zh_CN';
+import frFR from 'ant-design-vue/es/locale/fr_FR';
+import itIT from 'ant-design-vue/es/locale/it_IT';
+import deDE from 'ant-design-vue/es/locale/de_DE';
+import 'ant-design-vue/dist/reset.css';
 import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
@@ -21,26 +39,104 @@ import { useServicesCatalog } from './modules/services/catalog/services.store'
 import { i18n } from './i18n'
 import { useLocaleStore } from './stores/locale'
 
-dayjs.locale('pt-br')
-
 createInertiaApp({
     resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
+        const theme = useThemeStore(pinia);
+        theme.init();
+        
+        const localeStore = useLocaleStore(pinia);
+        localeStore.init();
+        
         const Root = {
             setup() {
-                const theme = useThemeStore(pinia)
-                theme.init()
-                const localeStore = useLocaleStore(pinia)
-                localeStore.init()
+                const dayjs = window.dayjs;
+                
+                // Mapeamento de idiomas
+                const localeMap = {
+                    'pt-BR': 'pt-br',
+                    'en-US': 'en',
+                    'es-ES': 'es',
+                    'ja-JP': 'ja',
+                    'zh-CN': 'zh-cn',
+                    'fr-FR': 'fr',
+                    'it-IT': 'it',
+                    'de-DE': 'de'
+                };
+                
+                // Atualiza o locale do dayjs baseado no store
+                const dayjsLocale = localeMap[localeStore.current] || 'en';
+                try {
+                    dayjs.locale(dayjsLocale);
+                    console.log(`Day.js locale atualizado para: ${dayjsLocale}`);
+                } catch (err) {
+                    console.warn(`Falha ao definir o locale do Day.js para: ${dayjsLocale}`, err);
+                    dayjs.locale('en'); // Fallback para inglês
+                }
+                
+                // Se houver um idioma vindo do servidor, sobrescreve
                 try {
                     const serverLocale = props?.initialPage?.props?.locale
                     if (typeof serverLocale === 'string' && serverLocale) {
                         localeStore.setLocale(serverLocale)
                     }
-                } catch {}
-                const isDev = import.meta.env?.DEV
-                const antdLocale = localeStore.locale === 'pt-BR' ? ptBR : enUS
-                return () => h(ConfigProvider, { locale: antdLocale, theme: theme.antdTheme }, () => [h(App, props), isDev ? h(VueQueryDevtools) : null])
+                } catch (error) {
+                    console.error('Error setting server locale:', error)
+                }
+                
+                const isDev = import.meta.env?.DEV;
+                
+                // Configura o locale do Ant Design Vue
+                const antdLocale =
+                  localeStore.current === 'pt-BR' ? ptBR :
+                  localeStore.current === 'es-ES' ? esES :
+                  localeStore.current === 'ja-JP' ? jaJP :
+                  localeStore.current === 'zh-CN' ? zhCN :
+                  localeStore.current === 'fr-FR' ? frFR :
+                  localeStore.current === 'it-IT' ? itIT :
+                  localeStore.current === 'de-DE' ? deDE : enUS
+                
+                // O locale do dayjs já foi configurado anteriormente
+                
+                return () => h(
+                    ConfigProvider, 
+                    { 
+                        locale: antdLocale, 
+                        theme: theme.antdTheme,
+                        componentSize: 'middle',
+                        autoInsertSpaceInButton: true,
+                        prefixCls: 'ant',
+                        iconPrefixCls: 'anticon',
+                        getPopupContainer: () => document.body,
+                        input: {
+                            autoComplete: 'off',
+                        },
+                        form: {
+                            validateMessages: {
+                                required: 'Este campo é obrigatório',
+                                types: {
+                                    email: 'Por favor, insira um e-mail válido',
+                                    number: 'Por favor, insira um número válido',
+                                },
+                                number: {
+                                    min: 'O valor não pode ser menor que ${min}',
+                                    max: 'O valor não pode ser maior que ${max}',
+                                    range: 'O valor deve estar entre ${min} e ${max}',
+                                },
+                                string: {
+                                    len: 'Deve ter exatamente ${len} caracteres',
+                                    min: 'Deve ter pelo menos ${min} caracteres',
+                                    max: 'Não pode ter mais que ${max} caracteres',
+                                    range: 'Deve ter entre ${min} e ${max} caracteres',
+                                },
+                                pattern: {
+                                    mismatch: 'Formato inválido',
+                                },
+                            },
+                        },
+                    }, 
+                    () => [h(App, props), isDev ? h(VueQueryDevtools) : null]
+                )
             }
         }
         const app = createApp(Root);
