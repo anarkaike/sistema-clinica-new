@@ -285,6 +285,65 @@ export default {
     topBadge: 'Top',
     performedCount: '{count} procedimentos realizados'
   },
+  settings: {
+    title: 'Configurações',
+    subtitle: 'Personalize a identidade e preferências da clínica',
+    saveChanges: 'Salvar Alterações',
+    tabs: {
+      general: 'Geral',
+      company: 'Empresa',
+      notifications: 'Notificações',
+      proceduresCategory: 'Categorias de Procedimentos',
+      apiKeys: 'Chaves de API',
+      anamnesis: 'Anamnese'
+    },
+    brandIdentity: 'Identidade da Marca',
+    corporateName: 'Razão Social',
+    brandColors: 'Cores da Marca',
+    color: {
+      brand: 'Cor da Marca',
+      primary: 'Primária',
+      secondary: 'Secundária',
+      highlight: 'Destaque',
+      textGeneral: 'Texto (Geral)',
+      textSoft: 'Texto (Suave)'
+    },
+    brandImages: 'Imagens da Marca',
+    image: {
+      logo: 'Logo',
+      loginBackground: 'Fundo da tela de Login'
+    },
+    clinicInfo: 'Informações da Clínica',
+    unitName: 'Nome da Unidade',
+    contactEmail: 'E-mail de Contato',
+    phone: 'Telefone',
+    timezone: 'Fuso Horário',
+    timezones: { sao_paulo_utc3: 'São Paulo (UTC-3)' },
+    address: 'Endereço',
+    openingHours: 'Horário de Funcionamento',
+    repeatHours: 'Repetir horários',
+    days: {
+      segunda: 'Segunda-feira',
+      terça: 'Terça-feira',
+      quarta: 'Quarta-feira',
+      quinta: 'Quinta-feira',
+      sexta: 'Sexta-feira',
+      sabado: 'Sábado',
+      domingo: 'Domingo'
+    },
+    open: 'Abrir',
+    close: 'Fechar',
+    closed: 'Fechado',
+    notificationPrefs: 'Preferências de Notificação',
+    alertEmail: 'Alertas por E-mail',
+    alertEmailDesc: 'Receber notificações por e-mail sobre eventos importantes.',
+    alertMessage: 'Alertas por Mensagens',
+    alertMessageDesc: 'Receber notificações via WhatsApp/SMS.',
+    alertReminders: 'Lembretes de Consulta',
+    alertRemindersDesc: 'Enviar lembretes automáticos para consultas.',
+    alertMarketing: 'Comunicações de Marketing',
+    alertMarketingDesc: 'Receber campanhas e promoções para pacientes.'
+  },
   metrics: {
     title: 'Métricas Operacionais',
     subtitle: 'Acompanhe o desempenho operacional da sua clínica',

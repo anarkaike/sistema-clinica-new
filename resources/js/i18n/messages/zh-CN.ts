@@ -233,6 +233,65 @@ const zhCN: MessageSchema = {
     viewCompact: '紧凑视图',
     unknown: '未知'
   },
+  settings: {
+    title: '设置',
+    subtitle: '自定义诊所的品牌与偏好',
+    saveChanges: '保存更改',
+    tabs: {
+      general: '常规',
+      company: '机构',
+      notifications: '通知',
+      proceduresCategory: '项目分类',
+      apiKeys: 'API 密钥',
+      anamnesis: '问诊'
+    },
+    brandIdentity: '品牌标识',
+    corporateName: '公司名称',
+    brandColors: '品牌配色',
+    color: {
+      brand: '品牌色',
+      primary: '主色',
+      secondary: '辅色',
+      highlight: '高亮',
+      textGeneral: '文本（通用）',
+      textSoft: '文本（柔和）'
+    },
+    brandImages: '品牌图片',
+    image: {
+      logo: '标志',
+      loginBackground: '登录页背景'
+    },
+    clinicInfo: '诊所信息',
+    unitName: '机构名称',
+    contactEmail: '联系邮箱',
+    phone: '电话',
+    timezone: '时区',
+    timezones: { sao_paulo_utc3: '圣保罗（UTC-3）' },
+    address: '地址',
+    openingHours: '营业时间',
+    repeatHours: '重复时间',
+    days: {
+      segunda: '星期一',
+      terça: '星期二',
+      quarta: '星期三',
+      quinta: '星期四',
+      sexta: '星期五',
+      sabado: '星期六',
+      domingo: '星期日'
+    },
+    open: '开门',
+    close: '关门',
+    closed: '休息',
+    notificationPrefs: '通知偏好',
+    alertEmail: '邮件提醒',
+    alertEmailDesc: '接收重要事件的邮件通知。',
+    alertMessage: '消息提醒',
+    alertMessageDesc: '通过 WhatsApp/SMS 接收通知。',
+    alertReminders: '预约提醒',
+    alertRemindersDesc: '自动发送预约提醒。',
+    alertMarketing: '营销沟通',
+    alertMarketingDesc: '接收面向患者的活动与促销。'
+  },
   stat: {
     vsPrevMonth: '与上月相比',
     noChange: '无变化',

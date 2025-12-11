@@ -234,6 +234,65 @@ const itIT: MessageSchema = {
     viewCompact: 'Vista Compatta',
     unknown: 'Sconosciuto'
   },
+  settings: {
+    title: 'Impostazioni',
+    subtitle: 'Personalizza identità e preferenze della clinica',
+    saveChanges: 'Salva modifiche',
+    tabs: {
+      general: 'Generale',
+      company: 'Azienda',
+      notifications: 'Notifiche',
+      proceduresCategory: 'Categorie di Procedure',
+      apiKeys: 'Chiavi API',
+      anamnesis: 'Anamnesi'
+    },
+    brandIdentity: 'Identità del Brand',
+    corporateName: 'Ragione Sociale',
+    brandColors: 'Colori del Brand',
+    color: {
+      brand: 'Colore del Brand',
+      primary: 'Primario',
+      secondary: 'Secondario',
+      highlight: 'Evidenziazione',
+      textGeneral: 'Testo (Generale)',
+      textSoft: 'Testo (Soft)'
+    },
+    brandImages: 'Immagini del Brand',
+    image: {
+      logo: 'Logo',
+      loginBackground: 'Sfondo della schermata di Login'
+    },
+    clinicInfo: 'Informazioni della Clinica',
+    unitName: 'Nome dell’Unità',
+    contactEmail: 'Email di Contatto',
+    phone: 'Telefono',
+    timezone: 'Fuso orario',
+    timezones: { sao_paulo_utc3: 'San Paolo (UTC-3)' },
+    address: 'Indirizzo',
+    openingHours: 'Orari di Apertura',
+    repeatHours: 'Ripeti orari',
+    days: {
+      segunda: 'Lunedì',
+      terça: 'Martedì',
+      quarta: 'Mercoledì',
+      quinta: 'Giovedì',
+      sexta: 'Venerdì',
+      sabado: 'Sabato',
+      domingo: 'Domenica'
+    },
+    open: 'Apri',
+    close: 'Chiudi',
+    closed: 'Chiuso',
+    notificationPrefs: 'Preferenze di Notifica',
+    alertEmail: 'Avvisi via Email',
+    alertEmailDesc: 'Ricevi notifiche via email su eventi importanti.',
+    alertMessage: 'Avvisi via Messaggi',
+    alertMessageDesc: 'Ricevi notifiche tramite WhatsApp/SMS.',
+    alertReminders: 'Promemoria Appuntamenti',
+    alertRemindersDesc: 'Invia promemoria automatici per gli appuntamenti.',
+    alertMarketing: 'Comunicazioni di Marketing',
+    alertMarketingDesc: 'Ricevi campagne e promozioni per i pazienti.'
+  },
   stat: {
     vsPrevMonth: 'rispetto al mese precedente',
     noChange: 'Senza variazioni',
