@@ -90,7 +90,9 @@ const zhCN: MessageSchema = {
       massagemRelaxante: '放松按摩',
       limpezaPele: '皮肤清洁',
       modeladora360: '360塑形',
-      drenagemRedutoraTermoterapia: '热疗减脂引流'
+      drenagemRedutoraTermoterapia: '热疗减脂引流',
+      consultaPreventiva: '预防咨询',
+      consultaPreventivaPele: '皮肤预防咨询'
     }
   },
   report: { label: '报告' },
@@ -132,6 +134,66 @@ const zhCN: MessageSchema = {
     sales: '销售',
     transactions: '交易',
     roles: '角色'
+  },
+  profile: { title: '个人资料', userData: '用户资料', name: '姓名', email: '邮箱' },
+  patients: {
+    title: '患者',
+    subtitle: '管理患者登记与历史',
+    createTitle: '+ 新患者',
+    tabs: { list: '患者列表', recentProcedures: '近期项目' },
+    metrics: { totalPatients: '患者总数', activePatients: '活跃患者', totalSpend: '总支出', averageSpend: '平均支出' },
+    searchPlaceholder: '按姓名、邮箱、电话搜索患者...'
+  },
+  users: {
+    title: '用户',
+    subtitle: '管理账户与角色',
+    newUser: '+ 新用户',
+    searchPlaceholder: '按姓名、邮箱、电话搜索用户...',
+    filters: {
+      status: '状态',
+      profile: '档案',
+      searchProfiles: '搜索档案',
+      admin: '管理员',
+      operator: '操作员',
+      reception: '前台',
+      createdAt: '创建时间',
+      createdPeriod: '创建区间',
+      accessTime: '访问时间',
+      accessTimeRange: '访问区间'
+    },
+    createTitle: '创建用户',
+    createSubtitle: '创建新用户',
+    editTitle: '编辑用户',
+    editSubtitle: '更新用户数据',
+    fields: { name: '姓名', email: '邮箱', phone: '电话', role: '角色' },
+    placeholders: { name: '张伟', role: 'admin' },
+    selectUser: '选择用户',
+    created: '用户创建成功',
+    updated: '用户更新成功',
+    saveFailed: '保存失败'
+  },
+  services: {
+    title: '服务',
+    subtitle: '管理服务与项目',
+    newService: '+ 新服务',
+    searchPlaceholder: '搜索服务...',
+    createTitle: '创建服务',
+    createSubtitle: '创建新服务',
+    editTitle: '编辑服务',
+    editSubtitle: '更新服务',
+    status: '状态',
+    fields: { name: '名称', description: '描述', duration: '时长', price: '价格', pricePromotional: '促销价', active: '启用', packageOnly: '仅套餐内' },
+    placeholders: { name: '淋巴引流' },
+    selectService: '选择服务',
+    created: '服务创建成功',
+    updated: '服务更新成功',
+    saveFailed: '保存失败'
+  },
+  agenda: {
+    title: '日程', subtitle: '管理预约与可用时段', newAppointment: '+ 新预约',
+    calendar: '日历', dayOccupancy: '当日占用', status: '状态', viewDay: '日视图', viewWeek: '周视图', viewList: '预约列表',
+    summary: '概要', professional: '专业人员', searchProfessionals: '搜索专业人员...', category: '类别', procedure: '项目',
+    searchProcedures: '搜索项目...', period: '周期', thisWeek: '本周', thisMonth: '本月', todayPill: '今天'
   },
   experience: {
     title: '患者体验',

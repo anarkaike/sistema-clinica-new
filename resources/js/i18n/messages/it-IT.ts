@@ -91,7 +91,9 @@ const itIT: MessageSchema = {
       massagemRelaxante: 'Massaggio rilassante',
       limpezaPele: 'Pulizia della pelle',
       modeladora360: 'Modeladora 360',
-      drenagemRedutoraTermoterapia: 'Drenaggio riduttivo con termoterapia'
+      drenagemRedutoraTermoterapia: 'Drenaggio riduttivo con termoterapia',
+      consultaPreventiva: 'Consulto Preventivo',
+      consultaPreventivaPele: 'Consulto Preventivo della Pelle'
     }
   },
   report: { label: 'Report' },
@@ -133,6 +135,66 @@ const itIT: MessageSchema = {
     sales: 'Vendite',
     transactions: 'Transazioni',
     roles: 'Ruoli'
+  },
+  profile: { title: 'Profilo', userData: 'Dati Utente', name: 'Nome', email: 'E‑mail' },
+  patients: {
+    title: 'Pazienti',
+    subtitle: 'Gestisci registro e cronologia dei pazienti',
+    createTitle: '+ Nuovo Paziente',
+    tabs: { list: 'Elenco Pazienti', recentProcedures: 'Procedure Recenti' },
+    metrics: { totalPatients: 'Pazienti Totali', activePatients: 'Pazienti Attivi', totalSpend: 'Spesa Totale', averageSpend: 'Spesa Media' },
+    searchPlaceholder: 'Cerca pazienti per nome, e‑mail, telefono...'
+  },
+  users: {
+    title: 'Utenti',
+    subtitle: 'Gestire account e ruoli',
+    newUser: '+ Nuovo Utente',
+    searchPlaceholder: 'Cerca utenti per nome, e‑mail, telefono...',
+    filters: {
+      status: 'Stato',
+      profile: 'Profilo',
+      searchProfiles: 'Cerca profili',
+      admin: 'Admin',
+      operator: 'Operatore',
+      reception: 'Reception',
+      createdAt: 'Creato il',
+      createdPeriod: 'Periodo di creazione',
+      accessTime: 'Ora di accesso',
+      accessTimeRange: 'Intervallo di accesso'
+    },
+    createTitle: 'Crea Utente',
+    createSubtitle: 'Crea un nuovo utente',
+    editTitle: 'Modifica Utente',
+    editSubtitle: 'Aggiorna dati utente',
+    fields: { name: 'Nome', email: 'E‑mail', phone: 'Telefono', role: 'Ruolo' },
+    placeholders: { name: 'Mario Rossi', role: 'admin' },
+    selectUser: 'Seleziona utente',
+    created: 'Utente creato con successo',
+    updated: 'Utente aggiornato con successo',
+    saveFailed: 'Salvataggio non riuscito'
+  },
+  services: {
+    title: 'Servizi',
+    subtitle: 'Gestire servizi e procedure',
+    newService: '+ Nuovo Servizio',
+    searchPlaceholder: 'Cerca servizi...',
+    createTitle: 'Crea Servizio',
+    createSubtitle: 'Crea un nuovo servizio',
+    editTitle: 'Modifica Servizio',
+    editSubtitle: 'Aggiorna servizio',
+    status: 'Stato',
+    fields: { name: 'Nome', description: 'Descrizione', duration: 'Durata', price: 'Prezzo', pricePromotional: 'Prezzo promozionale', active: 'Attivo', packageOnly: 'Solo in pacchetto' },
+    placeholders: { name: 'Drenaggio linfatico' },
+    selectService: 'Seleziona servizio',
+    created: 'Servizio creato con successo',
+    updated: 'Servizio aggiornato con successo',
+    saveFailed: 'Salvataggio non riuscito'
+  },
+  agenda: {
+    title: 'Agenda', subtitle: 'Gestire appuntamenti e disponibilità', newAppointment: '+ Nuovo Appuntamento',
+    calendar: 'Calendario', dayOccupancy: 'Occupazione del giorno', status: 'Stato', viewDay: 'Vista giorno', viewWeek: 'Vista settimana', viewList: 'Elenco appuntamenti',
+    summary: 'Riepilogo', professional: 'Professionista', searchProfessionals: 'Cerca professionisti...', category: 'Categoria', procedure: 'Procedura',
+    searchProcedures: 'Cerca procedure...', period: 'Periodo', thisWeek: 'Questa settimana', thisMonth: 'Questo mese', todayPill: 'oggi'
   },
   experience: {
     title: 'Esperienza del Paziente',
