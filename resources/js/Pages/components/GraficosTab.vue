@@ -76,13 +76,27 @@ const lineOptions = {
     xaxis: [ { x: 'out', borderColor: '#2563eb', label: { text: 'Campanha Outubro', style: { background: '#2563eb', color: '#ffffff' } } } ]
   }
 }
-const lineSeries = [ { name: 'Receita', data: [0,0,0,1200,4500,4800] }, { name: 'Agendamentos', data: [0,0,0,60,120,150] } ]
-const donutOptions = { labels: ['Botox','Preenchimento','Lipo','Limpeza'], colors: ['#22c55e','#f59e0b','#7c3aed','#3b82f6'] }
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+let monthsShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
+let weekdaysShort = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
+try {
+  const ctx = useI18n()
+  if (ctx && typeof ctx.tm === 'function') {
+    const m = ctx.tm('common.monthsShort')
+    if (Array.isArray(m) && m.length === 12) monthsShort = m
+    const w = ctx.tm('common.weekdaysShort')
+    if (Array.isArray(w) && w.length === 7) weekdaysShort = w
+  }
+} catch {}
+
+const lineSeries = [ { name: t('dashboard.cards.monthlyRevenue'), data: [0,0,0,1200,4500,4800] }, { name: t('metrics.series.appointments'), data: [0,0,0,60,120,150] } ]
+const donutOptions = { labels: [t('common.procedures.botox'), t('common.procedures.preenchimento'), t('common.procedures.lipo'), t('common.procedures.limpeza')], colors: ['#22c55e','#f59e0b','#7c3aed','#3b82f6'] }
 const donutSeries = [44, 55, 13, 33]
-const barOptions = { xaxis: { categories: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'] }, colors: ['#22c55e','#f59e0b'] }
-const barSeries = [ { name: 'Confirmados', data: [0,4,2,5,3,1,5] }, { name: 'No-Show', data: [0,1,0,1,0,1,0] } ]
+const barOptions = { xaxis: { categories: weekdaysShort }, colors: ['#22c55e','#f59e0b'] }
+const barSeries = [ { name: t('common.statusLabels.confirmed'), data: [0,4,2,5,3,1,5] }, { name: t('common.statusLabels.noShow'), data: [0,1,0,1,0,1,0] } ]
 const mixedOptions = {
-  xaxis: { categories: ['jul','ago','set','out','nov','dez'] },
+  xaxis: { categories: monthsShort.slice(6) },
   colors: ['#22c55e', '#7c3aed', '#f59e0b'],
   annotations: {
     yaxis: [ { y: 5500, borderColor: '#ef4444', label: { text: 'Alerta pico de entradas', style: { background: '#ef4444', color: '#ffffff' } } } ],
@@ -90,9 +104,9 @@ const mixedOptions = {
   }
 }
 const mixedSeries = [
-  { name: 'Entradas', type: 'column', data: [0,0,0,5000,0,600] },
-  { name: 'Saldo', type: 'line', data: [0,0,0,4800,4800,6000] },
-  { name: 'Saídas', type: 'column', data: [0,0,0,200,0,0] }
+  { name: t('common.finance.income'), type: 'column', data: [0,0,0,5000,0,600] },
+  { name: t('common.finance.balance'), type: 'line', data: [0,0,0,4800,4800,6000] },
+  { name: t('common.finance.expenses'), type: 'column', data: [0,0,0,200,0,0] }
 ]
 
 const areaOptions = {
@@ -108,7 +122,7 @@ const areaOptions = {
     xaxis: [ { x: 'nov', borderColor: '#7c3aed', label: { text: 'Black Friday', style: { background: '#7c3aed', color: '#ffffff' } } } ]
   }
 }
-const areaSeries = [ { name: 'Receita', data: [0,0,0,3000,4200,5300] }, { name: 'Agendamentos', data: [0,0,0,80,110,140] } ]
+const areaSeries = [ { name: t('dashboard.cards.monthlyRevenue'), data: [0,0,0,3000,4200,5300] }, { name: t('metrics.series.appointments'), data: [0,0,0,80,110,140] } ]
 
 const radialOptions = { labels: ['Concluído'], colors: ['#22c55e'] }
 const radialSeries = [68]

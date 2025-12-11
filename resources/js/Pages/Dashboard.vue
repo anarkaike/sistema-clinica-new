@@ -44,29 +44,6 @@ import { useAuthStore } from '../stores/auth'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const page = usePage()
-const auth = (page?.props?.auth ?? null) as any
-const store = useAuthStore()
-if (auth?.token) {
-  store.setSession(auth)
-}
-
-const lineOptions = {
-  chart: { toolbar: { show: false } },
-  stroke: { curve: 'smooth' },
-  fill: { type: 'solid', opacity: 0.25 },
-  colors: ['#3b82f6'],
-  xaxis: { categories: ['jun','jul','ago','set','out','nov'] }
-}
-const lineSeries = [ { name: 'Receita', data: [0,0,0,1200,4500,4800] } ]
-const donutOptions = { chart: { toolbar: { show: false } }, labels: ['Botox','Preenchimento','Lipo','Limpeza'], legend: { position: 'bottom' } }
-const donutSeries = [44, 55, 13, 33]
-const barOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'] }, colors: ['#22c55e','#f59e0b'] }
-const barSeries = [ { name: 'Confirmados', data: [0,4,2,5,3,1,5] }, { name: 'No-Show', data: [0,1,0,1,0,1,0] } ]
-
-const period = ref({ start: null, end: null, key: 'custom' })
-
-
 const defaultMessages: Record<string, string> = {
   'dashboard.title': 'Dashboard',
   'dashboard.subtitle': 'Visão geral de desempenho',
@@ -85,8 +62,50 @@ const defaultMessages: Record<string, string> = {
   'dashboard.donutTitle': 'Serviços',
   'dashboard.donutSubtitle': 'Distribuição de serviços',
   'dashboard.barTitle': 'Agendamentos por Dia',
-  'dashboard.barSubtitle': 'Confirmados e No-Show'
+  'dashboard.barSubtitle': 'Confirmados e No-Show',
+  'common.procedures.botox': 'Botox',
+  'common.procedures.preenchimento': 'Preenchimento',
+  'common.procedures.lipo': 'Lipo',
+  'common.procedures.limpeza': 'Limpeza',
+  'common.statusLabels.confirmed': 'Confirmados',
+  'common.statusLabels.noShow': 'No-Show'
 }
 let t = (k: string) => defaultMessages[k] || k
 try { const ctx = useI18n(); if (ctx && typeof (ctx as any).t === 'function') t = (ctx as any).t } catch {}
+
+const page = usePage()
+const auth = (page?.props?.auth ?? null) as any
+const store = useAuthStore()
+if (auth?.token) {
+  store.setSession(auth)
+}
+
+let monthsShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
+let weekdaysShort = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
+try {
+  const ctx = useI18n()
+  if (ctx && typeof ctx.tm === 'function') {
+    const m = ctx.tm('common.monthsShort') as string[]
+    if (Array.isArray(m) && m.length === 12) monthsShort = m
+    const w = ctx.tm('common.weekdaysShort') as string[]
+    if (Array.isArray(w) && w.length === 7) weekdaysShort = w
+  }
+} catch {}
+
+const lineOptions = {
+  chart: { toolbar: { show: false } },
+  stroke: { curve: 'smooth' },
+  fill: { type: 'solid', opacity: 0.25 },
+  colors: ['#3b82f6'],
+  xaxis: { categories: monthsShort.slice(5,11) }
+}
+const lineSeries = [ { name: t('dashboard.cards.monthlyRevenue'), data: [0,0,0,1200,4500,4800] } ]
+const donutOptions = { chart: { toolbar: { show: false } }, labels: [t('common.procedures.botox'), t('common.procedures.preenchimento'), t('common.procedures.lipo'), t('common.procedures.limpeza')], legend: { position: 'bottom' } }
+const donutSeries = [44, 55, 13, 33]
+const barOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: weekdaysShort }, colors: ['#22c55e','#f59e0b'] }
+const barSeries = [ { name: t('common.statusLabels.confirmed'), data: [0,4,2,5,3,1,5] }, { name: t('common.statusLabels.noShow'), data: [0,1,0,1,0,1,0] } ]
+
+const period = ref({ start: null, end: null, key: 'custom' })
+
+
 </script>

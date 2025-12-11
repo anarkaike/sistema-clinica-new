@@ -69,6 +69,24 @@ const jaJP: MessageSchema = {
     delta: 'デルタ',
     monthsShort: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
     weekdaysShort: ['日','月','火','水','木','金','土'],
+    statusLabels: {
+      confirmed: '確定',
+      noShow: '未来院',
+      pending: '保留中',
+      cancelled: 'キャンセル',
+      rescheduled: '再予約'
+    },
+    finance: {
+      income: '収入',
+      expenses: '支出',
+      balance: '残高'
+    },
+    procedures: {
+      botox: 'ボトックス',
+      preenchimento: 'フィラー',
+      lipo: 'リポ',
+      limpeza: 'クリーニング'
+    }
   },
   report: { label: 'レポート' },
   validation: {

@@ -37,7 +37,25 @@ export default {
     loading: 'Loading...', noResults: 'No results found',
     alpha: 'Alpha', beta: 'Beta', gamma: 'Gamma', delta: 'Delta',
     monthsShort: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-    weekdaysShort: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+    weekdaysShort: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    statusLabels: {
+      confirmed: 'Confirmed',
+      noShow: 'No-Show',
+      pending: 'Pending',
+      cancelled: 'Cancelled',
+      rescheduled: 'Rescheduled'
+    },
+    finance: {
+      income: 'Income',
+      expenses: 'Expenses',
+      balance: 'Balance'
+    },
+    procedures: {
+      botox: 'Botox',
+      preenchimento: 'Fillers',
+      lipo: 'Lipo',
+      limpeza: 'Cleansing'
+    }
   },
   validation: {
     invalid: 'Invalid value', invalidType: 'Invalid type', invalidString: 'Invalid text', invalidNumber: 'Invalid number',
