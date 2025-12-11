@@ -68,6 +68,24 @@ const zhCN: MessageSchema = {
     delta: '德尔塔',
     monthsShort: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
     weekdaysShort: ['周日','周一','周二','周三','周四','周五','周六'],
+    statusLabels: {
+      confirmed: '已确认',
+      noShow: '未到诊',
+      pending: '待处理',
+      cancelled: '已取消',
+      rescheduled: '改期'
+    },
+    finance: {
+      income: '收入',
+      expenses: '支出',
+      balance: '余额'
+    },
+    procedures: {
+      botox: '肉毒',
+      preenchimento: '填充',
+      lipo: '吸脂',
+      limpeza: '清洁'
+    }
   },
   report: { label: '报告' },
   validation: {

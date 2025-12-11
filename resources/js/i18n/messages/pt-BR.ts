@@ -533,6 +533,24 @@ export default {
     lastYear: 'Ano passado',
     customRange: 'Período personalizado',
     monthsShort: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
-    weekdaysShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
+    weekdaysShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],
+    statusLabels: {
+      confirmed: 'Confirmados',
+      noShow: 'No-Show',
+      pending: 'Pendentes',
+      cancelled: 'Cancelados',
+      rescheduled: 'Reagendados'
+    },
+    finance: {
+      income: 'Entradas',
+      expenses: 'Saídas',
+      balance: 'Saldo'
+    },
+    procedures: {
+      botox: 'Botox',
+      preenchimento: 'Preenchimento',
+      lipo: 'Lipo',
+      limpeza: 'Limpeza'
+    }
   }
 }

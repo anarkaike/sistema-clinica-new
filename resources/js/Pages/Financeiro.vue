@@ -115,7 +115,16 @@ const { t } = useI18n()
 
 const period = ref({ start: dayjs().startOf('month').toDate(), end: dayjs().endOf('month').toDate(), key: 'mes' })
 
-const areaOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: ['jul','ago','set','out','nov','dez'] }, colors: ['#22c55e','#3b82f6'] }
+let monthsShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
+try {
+  const ctx = useI18n()
+  if (ctx && typeof ctx.tm === 'function') {
+    const arr = ctx.tm('common.monthsShort')
+    if (Array.isArray(arr) && arr.length === 12) monthsShort = arr
+  }
+} catch {}
+
+const areaOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: monthsShort.slice(6) }, colors: ['#22c55e','#3b82f6'] }
 const areaSeries = [ { name: t('finance.series.recurring'), data: [0,0,0,600,1200,0] }, { name: t('finance.series.new'), data: [0,0,0,1800,4800,0] } ]
 
 const donutOptions = { chart: { toolbar: { show: false } }, labels: [t('finance.paymentMethods.credit_card'), t('finance.paymentMethods.pix')], legend: { position: 'bottom' } }

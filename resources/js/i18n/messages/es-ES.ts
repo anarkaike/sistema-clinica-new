@@ -63,7 +63,25 @@ export default {
     gamma: 'Gamma', 
     delta: 'Delta',
     monthsShort: ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],
-    weekdaysShort: ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb']
+    weekdaysShort: ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],
+    statusLabels: {
+      confirmed: 'Confirmadas',
+      noShow: 'No-Show',
+      pending: 'Pendientes',
+      cancelled: 'Canceladas',
+      rescheduled: 'Reprogramadas'
+    },
+    finance: {
+      income: 'Ingresos',
+      expenses: 'Gastos',
+      balance: 'Saldo'
+    },
+    procedures: {
+      botox: 'Botox',
+      preenchimento: 'Relleno',
+      lipo: 'Lipo',
+      limpeza: 'Limpieza'
+    }
   },
   report: { label: 'Informe' },
   validation: {

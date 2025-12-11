@@ -110,11 +110,20 @@ const viewType = ref('compact')
 
 const period = ref({ start: dayjs().subtract(29,'day').startOf('day').toDate(), end: dayjs().endOf('day').toDate(), key: 'ult_30' })
 
-const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: ['jun','jul','ago','set','out','nov'] } }
+let monthsShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
+try {
+  const ctx = useI18n()
+  if (ctx && typeof ctx.tm === 'function') {
+    const arr = ctx.tm('common.monthsShort')
+    if (Array.isArray(arr) && arr.length === 12) monthsShort = arr
+  }
+} catch {}
+
+const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: monthsShort.slice(5,11) } }
 const lineSeries = [ { name: t('dashboard.cards.monthlyRevenue'), data: [0,0,0,1200,4500,4800] }, { name: t('dashboard.cards.appointments'), data: [0,0,0,40,80,90] } ]
 
-const cashflowOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: ['jul','ago','set','out','nov','dez'] } }
-const cashflowSeries = [ { name: t('dashboardV2.income'), data: [0,0,0,5000,0,600] }, { name: t('dashboardV2.expenses'), data: [0,0,0,200,200,0] }, { name: t('dashboardV2.balance'), data: [0,0,0,4800,4800,6000] } ]
+const cashflowOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: monthsShort.slice(6) } }
+const cashflowSeries = [ { name: t('common.finance.income'), data: [0,0,0,5000,0,600] }, { name: t('common.finance.expenses'), data: [0,0,0,200,200,0] }, { name: t('common.finance.balance'), data: [0,0,0,4800,4800,6000] } ]
 
 const donutOptions = { chart: { toolbar: { show: false } }, labels: [t('dashboardV2.unknown'),t('dashboardV2.unknown'),t('dashboardV2.unknown'),t('dashboardV2.unknown'),t('dashboardV2.unknown')], legend: { position: 'bottom' } }
 const donutSeries = [16,15,15,14,12]
@@ -129,5 +138,5 @@ try {
 } catch {}
 
 const barOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: weekdaysShort } }
-const barSeries = [ { name: t('dashboard.cards.confirmed'), data: [3,5,2,6,3,4,5] }, { name: t('dashboard.cards.noShow'), data: [1,1,0,1,0,1,0] }, { name: t('dashboard.cards.pending'), data: [2,3,1,2,2,1,3] } ]
+const barSeries = [ { name: t('common.statusLabels.confirmed'), data: [3,5,2,6,3,4,5] }, { name: t('common.statusLabels.noShow'), data: [1,1,0,1,0,1,0] }, { name: t('common.statusLabels.pending'), data: [2,3,1,2,2,1,3] } ]
 </script>

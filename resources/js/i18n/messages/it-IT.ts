@@ -69,6 +69,24 @@ const itIT: MessageSchema = {
     delta: 'Delta',
     monthsShort: ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],
     weekdaysShort: ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'],
+    statusLabels: {
+      confirmed: 'Confermati',
+      noShow: 'Assenti',
+      pending: 'In attesa',
+      cancelled: 'Annullati',
+      rescheduled: 'Riprogrammati'
+    },
+    finance: {
+      income: 'Entrate',
+      expenses: 'Uscite',
+      balance: 'Saldo'
+    },
+    procedures: {
+      botox: 'Botox',
+      preenchimento: 'Filler',
+      lipo: 'Lipo',
+      limpeza: 'Pulizia'
+    }
   },
   report: { label: 'Report' },
   validation: {
