@@ -65,7 +65,7 @@
               </div>
             </div>
             <div class="flex items-center gap-3">
-              <Badge variant="outline">credit_card</Badge>
+              <Badge variant="outline">{{ t('finance.paymentMethods.credit_card') }}</Badge>
               <div class="text-right">
                 <div class="text-sm font-semibold">R$ 310,00</div>
                 <div class="text-xs text-neutral-500">2025-12-07</div>
@@ -83,7 +83,7 @@
               </div>
             </div>
             <div class="flex items-center gap-3">
-              <Badge variant="green">pix</Badge>
+              <Badge variant="green">{{ t('finance.paymentMethods.pix') }}</Badge>
               <div class="text-right">
                 <div class="text-sm font-semibold">R$ 220,00</div>
                 <div class="text-xs text-neutral-500">2025-12-07</div>
@@ -116,9 +116,9 @@ const { t } = useI18n()
 const period = ref({ start: dayjs().startOf('month').toDate(), end: dayjs().endOf('month').toDate(), key: 'mes' })
 
 const areaOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: ['jul','ago','set','out','nov','dez'] }, colors: ['#22c55e','#3b82f6'] }
-const areaSeries = [ { name: 'Recorrente', data: [0,0,0,600,1200,0] }, { name: 'Nova', data: [0,0,0,1800,4800,0] } ]
+const areaSeries = [ { name: t('finance.series.recurring'), data: [0,0,0,600,1200,0] }, { name: t('finance.series.new'), data: [0,0,0,1800,4800,0] } ]
 
-const donutOptions = { chart: { toolbar: { show: false } }, labels: ['credit_card','pix'], legend: { position: 'bottom' } }
+const donutOptions = { chart: { toolbar: { show: false } }, labels: [t('finance.paymentMethods.credit_card'), t('finance.paymentMethods.pix')], legend: { position: 'bottom' } }
 const donutSeries = [58.5, 41.5]
 
 const barOptions = {
@@ -126,12 +126,12 @@ const barOptions = {
   xaxis: { categories: ['Drenagem Linfática','Massagem Relaxante','Limpeza de Pele','Modeladora 360','Drenagem Redutora com Termoterapia'] },
   yaxis: [
     { title: { text: 'R$' } },
-    { opposite: true, title: { text: 'Sessões' } }
+    { opposite: true, title: { text: t('finance.series.sessions') } }
   ],
   colors: ['#3b82f6', '#22c55e']
 }
 const barSeries = [
-  { name: 'Faturamento', data: [220,180,200,190,180] },
-  { name: 'Sessões', data: [16,14,15,16,6] }
+  { name: t('finance.series.revenue'), data: [220,180,200,190,180] },
+  { name: t('finance.series.sessions'), data: [16,14,15,16,6] }
 ]
 </script>

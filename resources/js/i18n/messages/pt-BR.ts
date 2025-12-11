@@ -95,6 +95,7 @@ export default {
       }
     }
   },
+  report: { label: 'Relatório' },
   menu: {
     dashboard: 'Dashboard', 
     general: 'Geral', 
@@ -179,6 +180,90 @@ export default {
     },
     colorFields: { background: 'Fundo:', text: 'Texto:', border: 'Borda:', shadow: 'Sombra:', title: 'Título:', subtitle: 'Subtítulo:', icon: 'Ícone Principal:', emphasis: 'Ênfase:' }
   },
+  finance: {
+    title: 'Métricas Financeiras',
+    subtitle: 'Acompanhe o desempenho financeiro da clínica',
+    cards: {
+      totalRevenue: 'Faturamento Total',
+      recurringRevenue: 'Receita Recorrente',
+      averageTicket: 'Ticket Médio',
+      growth: 'Crescimento',
+      newRevenue: 'Receita Nova',
+      conversion: 'Conversão',
+      pendingValue: 'Valor Pendente',
+      profitMargin: 'Margem de Lucro'
+    },
+    areaTitle: 'Receita Recorrente vs Nova',
+    areaSubtitle: 'Evolução por tipo',
+    donutTitle: 'Métodos de Pagamento',
+    donutSubtitle: 'Distribuição por método',
+    barTitle: 'Receita por Procedimento',
+    barSubtitle: 'Receita e sessões por tipo',
+    recentTransactions: 'Transações Recentes',
+    recentSubtitle: 'Últimos movimentos',
+    seeAll: 'Ver todos',
+    patient: 'Paciente',
+    series: { recurring: 'Recorrente', new: 'Nova', revenue: 'Faturamento', sessions: 'Sessões' },
+    paymentMethods: { credit_card: 'Cartão de Crédito', pix: 'Pix' }
+  },
+  reports: {
+    title: 'Relatórios',
+    subtitle: 'Análises e exportações',
+    exportPdf: 'Exportar PDF',
+    cards: {
+      totalRevenue: 'Receita Total',
+      appointments: 'Agendamentos',
+      newPatients: 'Novos Pacientes',
+      averageTicket: 'Ticket Médio'
+    },
+    areaTitle: 'Receita Mensal',
+    areaSubtitle: 'Evolução por mês',
+    donutTitle: 'Procedimentos',
+    donutSubtitle: 'Distribuição de procedimentos',
+    topProcedures: 'Top Procedimentos',
+    topProceduresSubtitle: 'Mais realizados',
+    barTitle: 'Quantidade por Mês',
+    barSubtitle: 'Total mensal',
+    procedures: {
+      modeladora360: 'Modeladora 360',
+      limpezaPele: 'Limpeza de Pele',
+      massagemRelaxante: 'Massagem Relaxante',
+      drenagemLinfatica: 'Drenagem Linfática',
+      consultaPreventiva: 'Consulta Preventiva'
+    },
+    series: { revenue: 'Faturamento', sessions: 'Sessões', recurring: 'Recorrente', new: 'Nova' },
+    paymentMethods: { credit_card: 'Cartão de Crédito', pix: 'Pix' },
+    topBadge: 'Top',
+    performedCount: '{count} procedimentos realizados'
+  },
+  metrics: {
+    title: 'Métricas Operacionais',
+    subtitle: 'Acompanhe o desempenho operacional da sua clínica',
+    cards: {
+      totalAppointments: 'Total de Consultas',
+      confirmationRate: 'Taxa de Confirmação',
+      noShowRate: 'Taxa de No-Show',
+      reschedules: 'Reagendamentos',
+      cancellations: 'Cancelamentos',
+      newPatients: 'Novos Pacientes',
+      occupancyRate: 'Taxa de Ocupação',
+      avgTimePerConsult: 'Tempo Médio/Consulta'
+    },
+    deltaSuffix: 'p.p. vs semana anterior',
+    areaTitle: 'Evolução Semanal',
+    areaSubtitle: 'Acompanhamento de agendamentos por semana',
+    barTitle: 'Distribuição por Horário',
+    barSubtitle: 'Agendamentos por período do dia',
+    recentAppointments: 'Atendimentos Recentes',
+    series: {
+      appointments: 'Agendamentos',
+      confirmed: 'Confirmados',
+      noShow: 'No-Show',
+      cancelled: 'Cancelados',
+      rescheduled: 'Reagendados'
+    }
+  },
+  pagination: { page: 'Página', of: 'de', itemsPerPage: 'Itens por página:', prev: 'Anterior', next: 'Próximo' },
   sales: {
     title: 'Vendas',
     subtitle: 'Gerencie vendas concluídas e transações',
@@ -230,6 +315,31 @@ export default {
     points: 'pt',
     upTo: 'até',
     forecast: 'projeção'
+  },
+  dashboardV2: {
+    viewType: 'Tipo de visualização',
+    perPatient: 'por paciente',
+    lineTitle: 'Evolução de Receita e Agendamentos',
+    lineSubtitle: 'Análise detalhada dos últimos 6 meses',
+    nextBirthdays: 'Próximos Aniversários',
+    nextBirthdaysSubtitle: 'Lista de aniversários próximos',
+    emptyTitle: 'Nada por aqui!',
+    emptyDesc: 'Sem aniversários neste período',
+    financeBalance: 'Balanço Financeiro',
+    financeBalanceSubtitle: 'Resumo financeiro mensal',
+    currentBalance: 'Saldo Atual',
+    income: 'Entradas',
+    expenses: 'Saídas',
+    balance: 'Saldo',
+    cashflowTitle: 'Fluxo de Caixa',
+    cashflowSubtitle: 'Entradas e saídas mensais',
+    donutTitle: 'Distribuição por Categoria',
+    donutSubtitle: 'Procedimentos mais realizados',
+    lastAppointments: 'Atendimentos Recentes',
+    lastAppointmentsSubtitle: 'Acompanhe os últimos atendimentos',
+    viewFull: 'Visão Completa',
+    viewCompact: 'Visão Compacta',
+    unknown: 'Desconhecido'
   },
   stat: {
     vsPrevMonth: 'em relação ao mês anterior',
@@ -421,6 +531,8 @@ export default {
     lastMonth: 'Mês passado',
     thisYear: 'Este ano',
     lastYear: 'Ano passado',
-    customRange: 'Período personalizado'
+    customRange: 'Período personalizado',
+    monthsShort: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
+    weekdaysShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
   }
 }

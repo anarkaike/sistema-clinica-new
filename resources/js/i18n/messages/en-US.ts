@@ -35,7 +35,9 @@ export default {
     generateReport: 'Generate Report', lastSync: 'Last sync', today: 'Today',
     create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', clear: 'Clear', apply: 'Apply', add: 'Add', close: 'Close',
     loading: 'Loading...', noResults: 'No results found',
-    alpha: 'Alpha', beta: 'Beta', gamma: 'Gamma', delta: 'Delta'
+    alpha: 'Alpha', beta: 'Beta', gamma: 'Gamma', delta: 'Delta',
+    monthsShort: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    weekdaysShort: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
   },
   validation: {
     invalid: 'Invalid value', invalidType: 'Invalid type', invalidString: 'Invalid text', invalidNumber: 'Invalid number',
@@ -106,7 +108,8 @@ export default {
     title: 'Dashboard', subtitle: 'Overview of your aesthetic clinic',
     cards: {
       monthlyRevenue: 'Monthly Revenue', appointments: 'Appointments', averageTicket: 'Average Ticket',
-      nps: 'NPS Score', confirmed: 'Confirmed', noShow: 'No-Show', conversionRate: 'Conversion Rate', newPatients: 'New Patients'
+      nps: 'NPS Score', confirmed: 'Confirmed', noShow: 'No-Show', conversionRate: 'Conversion Rate', newPatients: 'New Patients',
+      pending: 'Pending', cancelled: 'Canceled', rescheduled: 'Rescheduled'
     },
     tabs: {
       title: 'Tabs Playground', subtitle: 'Configure Tabs', centered: 'centered', animated: 'animated',
@@ -120,7 +123,8 @@ export default {
     },
     lineTitle: 'Revenue vs Appointments', lineSubtitle: 'Monthly evolution of revenue and number of procedures',
     donutTitle: 'Most Performed Procedures (count)', donutSubtitle: 'Distribution by procedure type',
-    barTitle: 'Appointments of the Week', barSubtitle: 'Confirmed vs No-Show per day'
+    barTitle: 'Appointments of the Week', barSubtitle: 'Confirmed vs No-Show per day',
+    points: 'pts', upTo: 'up to', forecast: 'forecast'
   },
   dashboardV2: {
     viewType: 'View Type',
@@ -132,10 +136,11 @@ export default {
     emptyTitle: 'Nothing here!',
     emptyDesc: 'No birthdays in this period',
     financeBalance: 'Financial Balance', financeBalanceSubtitle: 'Annual financial balance summary',
-    currentBalance: 'Current Balance', income: 'Income', expenses: 'Expenses',
+    currentBalance: 'Current Balance', income: 'Income', expenses: 'Expenses', balance: 'Balance',
     cashflowTitle: 'Cash flow', cashflowSubtitle: 'Annual cash flow summary',
     donutTitle: 'Most Performed Procedures', donutSubtitle: 'Detailed analysis by procedure type',
     lastAppointments: 'Last appointments', lastAppointmentsSubtitle: 'Track status and values of each appointment',
+    unknown: 'Unknown',
     viewFull: 'Full View', viewCompact: 'Compact View'
   },
   agenda: {
@@ -155,7 +160,9 @@ export default {
     areaTitle: 'Recurring vs New Revenue', areaSubtitle: 'Monthly evolution by type',
     donutTitle: 'Payment Methods', donutSubtitle: 'Distribution by payment method',
     barTitle: 'Revenue by Procedure', barSubtitle: 'Revenue and sessions by type',
-    recentTransactions: 'Recent Transactions', recentSubtitle: 'Latest movements', seeAll: 'See All', patient: 'Patient'
+    recentTransactions: 'Recent Transactions', recentSubtitle: 'Latest movements', seeAll: 'See All', patient: 'Patient',
+    series: { recurring: 'Recurring', new: 'New', revenue: 'Revenue', sessions: 'Sessions' },
+    paymentMethods: { credit_card: 'Credit Card', pix: 'Pix' }
   },
   reports: {
     title: 'Reports', subtitle: 'Detailed analysis and insights of your business',
@@ -165,7 +172,18 @@ export default {
     areaTitle: 'Revenue Evolution', areaSubtitle: 'Monthly revenue',
     donutTitle: 'Procedures Distribution (Quantity)', donutSubtitle: 'Participation by type',
     topProcedures: 'Top Procedures', topProceduresSubtitle: 'Most performed procedures',
-    barTitle: 'Monthly Performance', barSubtitle: 'Quantity per month', exportPdf: 'Export PDF'
+    barTitle: 'Monthly Performance', barSubtitle: 'Quantity per month', exportPdf: 'Export PDF',
+    procedures: {
+      modeladora360: 'Modeladora 360',
+      limpezaPele: 'Skin Cleaning',
+      massagemRelaxante: 'Relaxing Massage',
+      drenagemLinfatica: 'Lymphatic Drainage',
+      consultaPreventiva: 'Preventive Consultation'
+    },
+    series: { revenue: 'Revenue', sessions: 'Sessions', recurring: 'Recurring', new: 'New' },
+    paymentMethods: { credit_card: 'Credit Card', pix: 'Pix' },
+    topBadge: 'Top',
+    performedCount: '{count} procedures performed'
   },
   charts: {
     waterfall: { contributions: 'Contributions' },
@@ -289,7 +307,14 @@ export default {
       reschedules: 'Reschedules', cancellations: 'Cancellations', newPatients: 'New Patients', occupancyRate: 'Occupancy Rate', avgTimePerConsult: 'Average Time/Consult'
     },
     deltaSuffix: 'p.p. vs previous week', areaTitle: 'Weekly Evolution', areaSubtitle: 'Weekly appointments tracking',
-    barTitle: 'Distribution by Time', barSubtitle: 'Appointments by time of day', recentAppointments: 'Recent Appointments'
+    barTitle: 'Distribution by Time', barSubtitle: 'Appointments by time of day', recentAppointments: 'Recent Appointments',
+    series: {
+      appointments: 'Appointments',
+      confirmed: 'Confirmed',
+      noShow: 'No-Show',
+      cancelled: 'Cancellations',
+      rescheduled: 'Reschedules'
+    }
   },
   stat: { vsPrevMonth: 'vs previous month', noChange: 'No change', improved: 'Improved over previous period', worsened: 'Worsened over previous period' },
   pagination: { page: 'Page', of: 'of', itemsPerPage: 'Items per page:', prev: 'Previous', next: 'Next' },
