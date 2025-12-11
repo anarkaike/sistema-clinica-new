@@ -70,8 +70,20 @@ class LocaleMiddleware
         $map = [
             'pt-BR' => 'pt_BR',
             'en-US' => 'en',
+            'es-ES' => 'es_ES',
+            'ja-JP' => 'ja_JP',
+            'zh-CN' => 'zh_CN',
+            'fr-FR' => 'fr_FR',
+            'it-IT' => 'it_IT',
+            'de-DE' => 'de_DE',
             'en' => 'en',
             'pt_BR' => 'pt_BR',
+            'es_ES' => 'es_ES',
+            'ja_JP' => 'ja_JP',
+            'zh_CN' => 'zh_CN',
+            'fr_FR' => 'fr_FR',
+            'it_IT' => 'it_IT',
+            'de_DE' => 'de_DE',
         ];
         return $map[$code] ?? config('app.locale');
     }
@@ -81,6 +93,12 @@ class LocaleMiddleware
         $map = [
             'pt_BR' => 'pt-BR',
             'en' => 'en-US',
+            'es_ES' => 'es-ES',
+            'ja_JP' => 'ja-JP',
+            'zh_CN' => 'zh-CN',
+            'fr_FR' => 'fr-FR',
+            'it_IT' => 'it-IT',
+            'de_DE' => 'de-DE',
         ];
         return $map[$code] ?? 'en-US';
     }

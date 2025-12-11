@@ -1,8 +1,9 @@
 import type { ZodIssue } from 'zod'
 import { i18n } from '../../i18n'
+const i18nAny: any = i18n
 
 export function translateIssue(issue: ZodIssue): string {
-  const t = i18n.global.t
+  const t = i18nAny.global.t as (key: string, params?: any) => string
   const code = issue.code
   switch (code) {
     case 'invalid_type': {
