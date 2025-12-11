@@ -18,7 +18,9 @@ const frFR: MessageSchema = {
     firstLast: '1er au dernier jour',
     thisYear: 'Cette année',
     janDec: 'Jan à Déc',
-    select: 'Sélectionner la période'
+    select: 'Sélectionner la période',
+    startDate: 'Date de début',
+    endDate: 'Date de fin'
   },
   app: {
     title: 'Nom de l\'application',

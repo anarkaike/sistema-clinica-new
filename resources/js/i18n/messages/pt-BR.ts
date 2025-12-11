@@ -17,6 +17,8 @@ export default {
     thisYear: 'Este ano',
     janDec: 'Jan a Dez',
     select: 'Selecionar período',
+    startDate: 'Data inicial',
+    endDate: 'Data final',
     // Traduções para o PeriodPickerButton
     periodPicker: {
       today: 'Hoje',
