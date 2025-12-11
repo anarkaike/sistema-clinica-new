@@ -42,7 +42,7 @@
     </a-select>
     
     <!-- Exibição personalizada do item selecionado -->
-    <div class="selected-locale">
+    <div class="selected-locale" :style="selectedStyle">
       <img 
         :src="'https://flagcdn.com/24x18/' + (localeToCountry[selectedLocale] || 'us') + '.png'" 
         :alt="getLocalizedLanguageName(selectedLocale)"
@@ -76,18 +76,30 @@ type LocaleCode = 'pt-BR' | 'en-US' | 'es-ES' | 'ja-JP' | 'zh-CN' | 'fr-FR' | 'i
 interface Props {
   fullWidth?: boolean
   size?: 'large' | 'middle' | 'small'
+  backgroundColor?: string
+  textColor?: string
 }
 
 const { t } = useI18n()
 
 const props = withDefaults(defineProps<Props>(), {
   fullWidth: false,
-  size: 'middle'
+  size: 'middle',
+  backgroundColor: undefined,
+  textColor: undefined
 })
 
 const store = useLocaleStore()
 const selectedLocale = ref(store.current)
 const availableLocales = computed(() => store.availableLocales)
+
+// Estilo aplicado ao item selecionado permitindo customização de cores
+const selectedStyle = computed<Record<string, string>>(() => {
+  const style: Record<string, string> = {}
+  if (props.backgroundColor) style.backgroundColor = props.backgroundColor
+  if (props.textColor) style.color = props.textColor
+  return style
+})
 
 // Sincroniza o valor selecionado com a store
 watch(() => store.current, (newVal) => {

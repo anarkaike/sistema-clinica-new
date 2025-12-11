@@ -14,9 +14,6 @@
           <p class="text-white/60 text-sm">
             {{ t('app.title') }}
           </p>
-          <div class="w-full mt-4">
-            <LocaleSwitcher fullWidth size="large" />
-          </div>
         </div>
 
         <form class="mt-6 space-y-4" @submit.prevent="submit">
@@ -104,7 +101,10 @@
           <button type="button" class="w-full bg-transparent text-white/90 hover:text-white font-medium py-2" @click="toggleMode">{{ isRegister ? t('auth.backToLogin') : t('auth.registerClinic') }}</button>
         </form>
 
-        <div class="mt-6 text-center text-white/60 text-xs">{{ t('app.title') }}</div>
+        <div class="mt-6 text-center text-white/60 text-xs">
+          {{ t('app.title') }}
+          <LocaleSwitcher fullWidth size="large" />
+        </div>
       </div>
     </div>
   </div>
