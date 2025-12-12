@@ -65,6 +65,7 @@ const deDE: MessageSchema = {
     yourName: 'Ihr Name',
     seuEmail: 'Ihre E-Mail',
     passwordConfirm: 'Passwort bestätigen',
+    sendResetLink:   'Passwort zurücksetzen'
   },
   common: {
     searchPlaceholder: 'Termine und Zeiten suchen...',
