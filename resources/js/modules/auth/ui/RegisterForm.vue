@@ -4,6 +4,7 @@
     <FormField :name="['business','name']" id="business_name" :label="t('entities.business.name.label')" theme="dark" icon-left="Building"
       v-model:value="register.business.name" :placeholder="t('entities.business.name.placeholder')" autocomplete="organization"
     />
+    <p v-if="serverErrors['business.name']" class="text-red-400 text-xs mt-1">{{ serverErrors['business.name'][0] }}</p>
     <FormField :name="['business','market_vertical_id']" id="market_vertical_id" :label="t('entities.marketVertical.label')" theme="dark" type="select" icon-left="Building"
       v-model:value="register.business.market_vertical_id" :placeholder="t('entities.marketVertical.placeholder')" :options="mvOptions" :searchable="false"
     />
@@ -14,6 +15,8 @@
       v-model:value="register.user.email" :placeholder="t('entities.user.email.placeholder')"
     />
     <p v-if="errors['user.email'] || errors['unit.email'] || errors['email']" class="text-red-400 text-xs mt-1">{{ errors['user.email'] || errors['unit.email'] || errors['email'] }}</p>
+    <p v-if="serverErrors['unit.email']" class="text-red-400 text-xs mt-1">{{ serverErrors['unit.email'][0] }}</p>
+    <p v-if="serverErrors['user.email']" class="text-red-400 text-xs mt-1">{{ serverErrors['user.email'][0] }}</p>
     
     <FormField :name="['user','password']" id="password" :label="t('entities.user.password.label')" theme="dark" type="password" icon-left="Lock"
       v-model:value="register.user.password" :placeholder="t('entities.user.password.placeholder')" autocomplete="new-password"
@@ -21,6 +24,9 @@
     <FormField :name="['user','password_confirmation']" id="password_confirmation" :label="t('entities.user.passwordConfirmation.label')" theme="dark" type="password" icon-left="Lock"
       v-model:value="register.user.password_confirmation" :placeholder="t('entities.user.passwordConfirmation.placeholder')" autocomplete="new-password"
     />
+
+    <p v-if="serverErrors['business.slug']" class="text-red-400 text-xs mt-1">{{ serverErrors['business.slug'][0] }}</p>
+    <p v-if="serverMessage" class="text-red-400 text-xs mt-2">{{ serverMessage }}</p>
 
     <div class="flex flex-col sm:flex-row mt-7 gap-2">
       <GlobalButton :label="t('auth.backToLogin')" icon="LogIn" class="order-2 sm:order-1 w-full !border-0 !text-white/80 !bg-transparent !pl-1 !md:text-left hover:!text-white" @click="emit('click-back-to-login')" />
@@ -34,11 +40,12 @@
 import { reactive, computed, ref }         from 'vue'
 import { useI18n }          from 'vue-i18n'
 import { registerBusiness } from '../data/api'
-import { usePage }          from '@inertiajs/vue3'
+import { usePage, router }  from '@inertiajs/vue3'
 import { useAuthStore }     from '@/stores/auth.js'
 import FormField           from '@components/forms/FormField.vue'
 import GlobalButton         from '@components/ui/buttons/GlobalButton.vue'
 import { useListMarketVerticals } from '../../market_verticals/data/queries'
+import { slugify } from '@/utils/slugify'
 
 const { t }     = useI18n()
 const emit      = defineEmits(['click-back-to-login'])
@@ -49,6 +56,8 @@ const register  = reactive({
   user:         { name: '', email: '', password: '', password_confirmation: '' }
 })
 const isLoading = ref(false)
+const serverErrors = ref<Record<string, string[]>>({})
+const serverMessage = ref('')
 const mvParams = computed(() => ({ search: '', page: 1, per_page: 100 }))
 const mvQuery  = useListMarketVerticals(0, mvParams)
 const mvOptions = computed(() => (mvQuery.data?.value?.rows || []).map((v: any) => ({ label: v.name, value: v.id })))
@@ -90,6 +99,7 @@ const rules     = computed(() => ({
 
 async function submit() {
   const store   = useAuthStore()
+  register.business.slug = slugify(register.business.name || '')
   const payload = {
     business:   register.business,
     unit:       { ...register.unit, email: register.user.email },
@@ -97,13 +107,34 @@ async function submit() {
   } as any
   try {
     isLoading.value = true
+    serverErrors.value = {}
+    serverMessage.value = ''
     const session = await registerBusiness(payload)
     if ((session as any)?.token) {
-      store.setSession(session as any)
+      const u = (session as any)?.user || null
+      const business = u?.business_id != null ? { business_id: Number(u.business_id) } : null
+      const businessUnit = u?.business_unit_id != null ? { business_unit_id: Number(u.business_unit_id), business_id: u?.business_id != null ? Number(u.business_id) : undefined } : null
+      store.setSession({ ...(session as any), business, businessUnit } as any)
+      await createWebSession(register.user.email, register.user.password)
+      router.visit('/dashboard')
+    } else if ((session as any)?.errors) {
+      serverErrors.value = (session as any).errors || {}
+      serverMessage.value = (session as any).message || ''
     }
   } finally {
     isLoading.value = false
   }
+}
+
+async function createWebSession(email: string, password: string) {
+  try {
+    const token = typeof document !== 'undefined' ? (document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement | null)?.content : ''
+    await fetch('/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token || '' },
+      body: JSON.stringify({ username: email, password })
+    })
+  } catch {}
 }
 </script>
 

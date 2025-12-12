@@ -126,3 +126,21 @@
 .period-picker-centered { left: 50% !important; transform: translateX(-50%) !important; }
 html[data-theme="light"] body { background-color: #f8fafc; }
 html[data-theme="dark"] body { background-color: #0a0a0a; }
+
+/* Evitar zoom automático em iOS ao focar campos (font-size >=16px no mobile) */
+html { -webkit-text-size-adjust: 100%; }
+@media (max-width: 640px) {
+  .ant-input,
+  .ant-input-affix-wrapper .ant-input,
+  .ant-input-number,
+  .ant-picker,
+  .ant-textarea,
+  .ant-select .ant-select-selector,
+  .ant-select-selection-search-input,
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+    line-height: 1.25 !important;
+  }
+}
