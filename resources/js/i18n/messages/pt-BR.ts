@@ -1,5 +1,40 @@
 export default {
-  app: { title: 'ClinicaCare', welcome: 'Bem-vindo!' },
+  entities: {
+    business: {
+      name: {
+        label: 'Nome da Empresa',
+        placeholder: 'Clinica Care Ltda.'
+      }
+    },
+    user: {
+      name: {
+        label: 'Nome Completo',
+        placeholder: 'Tomares Fernanes'
+      },
+      email: {
+        label: 'E-mail',
+        placeholder: 'E-mail',
+      },
+      password: {
+        label: 'Senha',
+        placeholder: '••••••',
+      },
+      passwordConfirmation: {
+        label: 'Repetir Senha',
+        placeholder: '••••••',
+      }
+    }
+  },
+  auth: {
+    login:           'Entrar',
+    registerClinic:  'ClinicaCare',
+    backToLogin:     'Voltar ao login',
+    register:        'Cadastre-se',
+    forgotPassword:  'Esqueci minha senha',
+    resetPassword:   'Redefinir senha',
+    registerSuccess: 'Registrado com sucesso!',
+  },
+  app: { title: 'ClinicaCare', welcome: 'Bem-vindo!', footer: 'ClinicaCare © 2023' },
   avatar: { profile: 'Perfil', settings: 'Configurações', logout: 'Sair' },
   appearance: { light: 'Claro', dark: 'Escuro' },
   period: {
@@ -97,24 +132,24 @@ export default {
   },
   report: { label: 'Relatório' },
   menu: {
-    dashboard: 'Dashboard', 
-    general: 'Geral', 
-    dashboardV2: 'Dashboard V2', 
+    dashboard: 'Dashboard',
+    general: 'Geral',
+    dashboardV2: 'Dashboard V2',
     metrics: 'Métricas Operacionais',
-    finance: 'Financeiro', 
-    reports: 'Relatórios', 
-    patientExperience: 'Experiência do Paciente', 
+    finance: 'Financeiro',
+    reports: 'Relatórios',
+    patientExperience: 'Experiência do Paciente',
     agenda: 'Agenda',
-    orders: 'Comandas', 
-    patients: 'Pacientes', 
-    settings: 'Configurações', 
+    orders: 'Comandas',
+    patients: 'Pacientes',
+    settings: 'Configurações',
     settingsGeneral: 'Geral',
-    settingsPackages: 'Pacotes', 
-    settingsProcedures: 'Procedimentos', 
+    settingsPackages: 'Pacotes',
+    settingsProcedures: 'Procedimentos',
     settingsServices: 'Serviços',
-    settingsUsers: 'Usuários', 
-    settingsApi: 'API Reference', 
-    components: 'Componentes', 
+    settingsUsers: 'Usuários',
+    settingsApi: 'API Reference',
+    components: 'Componentes',
     apiDocs: 'API Docs',
     themeBuilder: 'Theme Builder',
     sales: 'Vendas',
@@ -445,12 +480,12 @@ export default {
     createSubtitle: 'Criar nova venda',
     editTitle: 'Editar Venda',
     editSubtitle: 'Atualizar dados da venda',
-    fields: { 
-      total: 'Valor Total', 
-      discount: 'Desconto', 
-      final: 'Valor Final', 
-      status: 'Status', 
-      notes: 'Observações' 
+    fields: {
+      total: 'Valor Total',
+      discount: 'Desconto',
+      final: 'Valor Final',
+      status: 'Status',
+      notes: 'Observações'
     },
     created: 'Venda criada com sucesso',
     updated: 'Venda atualizada com sucesso',
@@ -635,7 +670,7 @@ export default {
     nextButton: 'Próximo',
     yearSuffix: ''
   },
-  
+
   // Textos comuns da aplicação
   common: {
     search: 'Pesquisar...',

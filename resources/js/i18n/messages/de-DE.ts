@@ -1,6 +1,32 @@
 import { MessageSchema } from '../index';
 
 const deDE: MessageSchema = {
+  entities: {
+    business: {
+      name: {
+        label: 'Firmenname',
+        placeholder: 'Clinica Care GmbH'
+      }
+    },
+    user: {
+      name: {
+        label: 'Vollständiger Name',
+        placeholder: 'Max Mustermann'
+      },
+      email: {
+        label: 'E‑Mail',
+        placeholder: 'E‑Mail',
+      },
+      password: {
+        label: 'Passwort',
+        placeholder: '••••••',
+      },
+      passwordConfirmation: {
+        label: 'Passwort wiederholen',
+        placeholder: '••••••',
+      }
+    }
+  },
   period: {
     today: 'Heute',
     yesterday: 'Gestern',

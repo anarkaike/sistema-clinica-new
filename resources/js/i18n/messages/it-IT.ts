@@ -1,6 +1,32 @@
 import { MessageSchema } from '../index';
 
 const itIT: MessageSchema = {
+  entities: {
+    business: {
+      name: {
+        label: "Nome dell'azienda",
+        placeholder: 'Clinica Care S.r.l.'
+      }
+    },
+    user: {
+      name: {
+        label: 'Nome completo',
+        placeholder: 'Mario Rossi'
+      },
+      email: {
+        label: 'E‑mail',
+        placeholder: 'E‑mail',
+      },
+      password: {
+        label: 'Password',
+        placeholder: '••••••',
+      },
+      passwordConfirmation: {
+        label: 'Conferma password',
+        placeholder: '••••••',
+      }
+    }
+  },
   period: {
     today: 'Oggi',
     yesterday: 'Ieri',

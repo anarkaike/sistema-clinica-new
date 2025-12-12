@@ -1,5 +1,5 @@
 <template>
-  <div class="locale-switcher-container" :class="{ 'w-full': fullWidth, 'w-[140px]': !fullWidth }">
+  <div class="locale-switcher-container" :class="[ props.iconOnlyClosed ? 'icon-only' : '', { 'w-full': fullWidth && !props.iconOnlyClosed, 'w-[140px]': !fullWidth && !props.iconOnlyClosed }]">
     <a-select
       v-model:value="selectedLocale"
       class="locale-select"
@@ -42,13 +42,13 @@
     </a-select>
     
     <!-- Exibição personalizada do item selecionado -->
-    <div class="selected-locale" :style="selectedStyle">
+    <div class="selected-locale" :class="{ 'icon-only': props.iconOnlyClosed }" :style="selectedStyle">
       <img 
         :src="'https://flagcdn.com/24x18/' + (localeToCountry[selectedLocale] || 'us') + '.png'" 
         :alt="getLocalizedLanguageName(selectedLocale)"
         class="country-flag small"
       />
-      <span class="ml-2">{{ getLocalizedLanguageName(selectedLocale) }}</span>
+      <span v-if="!props.iconOnlyClosed" class="ml-2">{{ getLocalizedLanguageName(selectedLocale) }}</span>
     </div>
   </div>
 </template>
@@ -78,6 +78,7 @@ interface Props {
   size?: 'large' | 'middle' | 'small'
   backgroundColor?: string
   textColor?: string
+  iconOnlyClosed?: boolean
 }
 
 const { t } = useI18n()
@@ -86,7 +87,8 @@ const props = withDefaults(defineProps<Props>(), {
   fullWidth: false,
   size: 'middle',
   backgroundColor: undefined,
-  textColor: undefined
+  textColor: undefined,
+  iconOnlyClosed: false
 })
 
 const store = useLocaleStore()
@@ -153,11 +155,21 @@ async function onChange(val: LocaleCode) {
   width: 100%;
 }
 
+.locale-switcher-container.icon-only {
+  display: inline-block;
+  width: 24px;
+  height: 20px;
+}
+
 .locale-select {
   width: 100%;
   position: relative;
   z-index: 2;
   opacity: 0;
+}
+
+.locale-switcher-container.icon-only .locale-select {
+  width: 24px;
 }
 
 .selected-locale {
@@ -180,6 +192,15 @@ async function onChange(val: LocaleCode) {
   border-radius: 4px;
   transition: background-color 0.2s;
   height: 32px;
+}
+
+.selected-locale.icon-only {
+  right: auto;
+  bottom: auto;
+  width: 24px;
+  height: 20px;
+  padding: 0;
+  gap: 0;
 }
 
 .selected-locale .country-flag {
@@ -215,6 +236,10 @@ async function onChange(val: LocaleCode) {
   padding: 0 !important;
   height: 32px !important;
   cursor: pointer;
+}
+
+.locale-switcher-container.icon-only :deep(.ant-select-selector) {
+  height: 20px !important;
 }
 
 /* Estilo para o item selecionado */

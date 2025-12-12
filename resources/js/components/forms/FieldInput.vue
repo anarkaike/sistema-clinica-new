@@ -1,5 +1,5 @@
 <template>
-  <component :is="compName" v-model:value="model" v-bind="compProps">
+  <component :is="compName" v-model:value="model" v-bind="compProps" class="!rounded-xl">
     <template v-if="type==='textarea' && rows">
       <slot />
     </template>
