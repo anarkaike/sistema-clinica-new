@@ -11,8 +11,8 @@ class MarketVerticalSeeder extends Seeder
     {
         $verticals = [
             ['name' => 'Estética e Beleza', 'key' => 'estetica'],
-            ['name' => 'Saúde', 'key' => 'saude'],
-            ['name' => 'Podologia', 'key' => 'podologia'],
+            ['name' => 'Clinica Médica', 'key' => 'clinica_medica'],
+            ['name' => 'Odontologia', 'key' => 'odontologia'],
         ];
 
         foreach ($verticals as $v) {
@@ -23,4 +23,3 @@ class MarketVerticalSeeder extends Seeder
         }
     }
 }
-

@@ -35,6 +35,11 @@ Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->gr
     ]));
     Route::post('v1/integrations/evolution/messages/text', [\App\Http\Controllers\Api\Integrations\EvolutionMessageController::class, 'sendText']);
     Route::post('v1/integrations/evolution/messages/media', [\App\Http\Controllers\Api\Integrations\EvolutionMessageController::class, 'sendMedia']);
+
+    // Recursos públicos necessários para registro (apenas listagem e consulta)
+    Route::prefix('v1')->group(function () {
+        Orion::resource('market-verticals', \App\Http\Controllers\Api\MarketVerticalController::class)->only(['index','show']);
+    });
 });
 
 
@@ -69,7 +74,7 @@ Route::prefix('v1')->middleware(['auth:sanctum','throttle:api'])->group(function
     Orion::resource('job_batches',                  \App\Http\Controllers\Api\JobBatchController::class);
     Orion::resource('jobs',                         \App\Http\Controllers\Api\JobController::class);
     Orion::resource('lookups',                      \App\Http\Controllers\Api\LookupController::class);
-    Orion::resource('market_verticals',             \App\Http\Controllers\Api\MarketVerticalController::class);
+    Orion::resource('market-verticals',             \App\Http\Controllers\Api\MarketVerticalController::class)->except(['index','show']);
     Orion::resource('memberships',                  \App\Http\Controllers\Api\MembershipController::class);
     Orion::resource('migrations',                   \App\Http\Controllers\Api\MigrationController::class);
     Orion::resource('modules',                      \App\Http\Controllers\Api\ModuleController::class);

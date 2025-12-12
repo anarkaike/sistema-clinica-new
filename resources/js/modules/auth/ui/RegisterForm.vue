@@ -1,60 +1,62 @@
 <template>
-  <form @submit.prevent="submit">
-    <a-form :model="register" :rules="rules" layout="vertical" class="!space-y-4" @finish="submit">
+  <a-form :model="register" :rules="rules" layout="vertical" class="!space-y-4" @finish="submit">
     
     <FormField :name="['business','name']" id="business_name" :label="t('entities.business.name.label')" theme="dark" icon-left="Building"
       v-model:value="register.business.name" :placeholder="t('entities.business.name.placeholder')" autocomplete="organization"
     />
-
+    <FormField :name="['business','market_vertical_id']" id="market_vertical_id" :label="t('entities.marketVertical.label')" theme="dark" type="select" icon-left="Building"
+      v-model:value="register.business.market_vertical_id" :placeholder="t('entities.marketVertical.placeholder')" :options="mvOptions"
+    />
     <FormField :name="['user','name']" id="user_name" :label="t('entities.user.name.label')" theme="dark" icon-left="User"
       v-model:value="register.user.name" :placeholder="t('entities.user.name.placeholder')"
     />
-
     <FormField :name="['user','email']" id="user_email" :label="t('entities.user.email.label')" theme="dark" icon-left="Mail"
       v-model:value="register.user.email" :placeholder="t('entities.user.email.placeholder')"
     />
-      <p v-if="errors['user.email'] || errors['unit.email'] || errors['email']" class="text-red-400 text-xs mt-1">{{ errors['user.email'] || errors['unit.email'] || errors['email'] }}</p>
-    
+    <p v-if="errors['user.email'] || errors['unit.email'] || errors['email']" class="text-red-400 text-xs mt-1">{{ errors['user.email'] || errors['unit.email'] || errors['email'] }}</p>
     
     <FormField :name="['user','password']" id="password" :label="t('entities.user.password.label')" theme="dark" type="password" icon-left="Lock"
       v-model:value="register.user.password" :placeholder="t('entities.user.password.placeholder')" autocomplete="new-password"
     />
-    
     <FormField :name="['user','password_confirmation']" id="password_confirmation" :label="t('entities.user.passwordConfirmation.label')" theme="dark" type="password" icon-left="Lock"
       v-model:value="register.user.password_confirmation" :placeholder="t('entities.user.passwordConfirmation.placeholder')" autocomplete="new-password"
     />
 
     <div class="flex mt-7 gap-2">
       <GlobalButton :label="t('auth.backToLogin')" icon="LogIn" class="w-full !border-0 !text-white/80 !bg-transparent !pl-1 !text-left hover:!text-white" @click="emit('click-back-to-login')" />
-      <GlobalButton type="submit" :label="t('auth.registerBusiness')" icon="UserPlus" class="w-full !border-0" color="blue" appearance="solid" />
+      <GlobalButton type="submit" :label="t('auth.registerBusiness')" icon="UserPlus" class="w-full !border-0" color="blue" appearance="solid" :loading="isLoading" />
     </div>
 
-    </a-form>
-  </form>
+  </a-form>
 </template>
 
 <script setup lang="ts">
-import { reactive, computed }         from 'vue'
+import { reactive, computed, ref }         from 'vue'
 import { useI18n }          from 'vue-i18n'
 import { registerBusiness } from '../data/api'
 import { usePage }          from '@inertiajs/vue3'
 import { useAuthStore }     from '@/stores/auth.js'
 import FormField           from '@components/forms/FormField.vue'
 import GlobalButton         from '@components/ui/buttons/GlobalButton.vue'
+import { useListMarketVerticals } from '../../market_verticals/data/queries'
 
 const { t }     = useI18n()
 const emit      = defineEmits(['click-back-to-login'])
 
 const register  = reactive({
-  business:     { name: '', domain: '', slug: '' },
+  business:     { name: '', domain: '', slug: '', market_vertical_id: null as any },
   unit:         { name: 'Matriz', timezone: 'America/Sao_Paulo' },
   user:         { name: '', email: '', password: '', password_confirmation: '' }
 })
+const isLoading = ref(false)
+const mvParams = computed(() => ({ search: '', page: 1, per_page: 100 }))
+const mvQuery  = useListMarketVerticals(0, mvParams)
+const mvOptions = computed(() => (mvQuery.data?.value?.rows || []).map((v: any) => ({ label: v.name, value: v.id })))
 if (import.meta.env.MODE === 'test') {
-  register.business.name = 'Clinica'
-  register.user.name = 'Alice'
-  register.user.email = 'a@a.com'
-  register.user.password = '12345678'
+  register.business.name              = 'Clinica'
+  register.user.name                  = 'Alice'
+  register.user.email                 = 'a@a.com'
+  register.user.password              = '12345678'
   register.user.password_confirmation = '12345678'
 }
 const errors    = usePage().props.errors ?? {}
@@ -62,6 +64,9 @@ const rules     = computed(() => ({
   business: {
     name: [
       { required: true, message: t('validation.requiredField', { field: t('entities.business.name.label') }), trigger: ['change','blur'] }
+    ],
+    market_vertical_id: [
+      { required: true, message: t('validation.requiredField', { field: t('entities.marketVertical.label') }), trigger: ['change','blur'] }
     ],
   },
   user: {
@@ -90,9 +95,14 @@ async function submit() {
     unit:       { ...register.unit, email: register.user.email },
     user:       register.user
   } as any
-  const session = await registerBusiness(payload)
-  if ((session as any)?.token) {
-    store.setSession(session as any)
+  try {
+    isLoading.value = true
+    const session = await registerBusiness(payload)
+    if ((session as any)?.token) {
+      store.setSession(session as any)
+    }
+  } finally {
+    isLoading.value = false
   }
 }
 </script>

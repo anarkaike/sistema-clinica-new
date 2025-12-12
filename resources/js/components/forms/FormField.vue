@@ -23,7 +23,8 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
   inputClass: { type: String, default: '' },
   iconLeft: { type: String, default: '' },
-  iconRight: { type: String, default: '' }
+  iconRight: { type: String, default: '' },
+  options: { type: Array, default: () => [] }
 })
 const emit = defineEmits(['update:value','change'])
 const model = computed({
@@ -43,11 +44,15 @@ const inputProps = computed(() => ({
   disabled: props.disabled,
   class: inputClass.value,
   'icon-left': props.iconLeft,
-  'icon-right': props.iconRight
+  'icon-right': props.iconRight,
+  options: props.options
 }))
 </script>
 
 <style scoped>
+:deep(.ant-select .ant-select-selector) {
+  border-radius: 0.75rem !important;
+}
 .formfield-dark :deep(.ant-input),
 .formfield-dark :deep(.ant-input-affix-wrapper),
 .formfield-dark :deep(.ant-input-number),
@@ -88,5 +93,31 @@ const inputProps = computed(() => ({
 .formfield-dark:focus-within :deep(.ant-auto-complete .ant-input) {
   border-color: rgb(255 255 255 / 0.6) !important;
   box-shadow: none !important;
+}
+
+.formfield-dark :deep(.ant-select .ant-select-selector) {
+  background-color: #4B5455 !important;
+  color: #ffffff !important;
+  border-radius: 0.75rem !important;
+}
+.formfield-dark :deep(.ant-select-selection-item),
+.formfield-dark :deep(.ant-select-selection-placeholder) {
+  color: rgba(255,255,255,0.7) !important;
+}
+.formfield-dark :deep(.ant-select-arrow .anticon),
+.formfield-dark :deep(.ant-select-clear .anticon) {
+  color: #ffffff !important;
+}
+.formfield-dark :deep(.ant-select-clear),
+.formfield-dark :deep(.ant-select-clear:hover),
+.formfield-dark :deep(.ant-select-clear:focus),
+.formfield-dark :deep(.ant-select-clear:active) {
+  background-color: transparent !important;
+  margin-right: 1.2rem;
+}
+.formfield-dark :deep(.ant-select-arrow),
+.formfield-dark :deep(.ant-select-arrow:hover),
+.formfield-dark :deep(.ant-select-arrow:focus) {
+  background-color: transparent !important;
 }
 </style>

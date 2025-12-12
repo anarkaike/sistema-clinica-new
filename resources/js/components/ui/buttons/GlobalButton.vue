@@ -64,17 +64,17 @@
         <span v-if="hasCaret" class="anticon"><Icon name="ChevronDown" :class="caretClass" /></span>
       </a-button>
     </a-popover>
-    <a-tooltip v-else-if="tooltip" :title="tooltip" placement="bottom" :mouseEnterDelay="0.3">
-    <a-button
-      v-bind="buttonAttrs"
-      :disabled="disabled || loading"
-      :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
-      :style="mergeStyle(computedButtonStyle, attrs.style)"
-      size="middle"
-      @click="emit('click')"
-      @mouseenter="onMouse(true)"
-      @mouseleave="onMouse(false)"
-    >
+      <a-tooltip v-if="tooltip" :title="tooltip" placement="bottom" :mouseEnterDelay="0.3">
+      <a-button
+        v-bind="buttonAttrs"
+        :disabled="disabled || loading"
+        :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
+        :style="mergeStyle(computedButtonStyle, attrs.style)"
+        size="middle"
+        @click="onClick"
+        @mouseenter="onMouse(true)"
+        @mouseleave="onMouse(false)"
+      >
       <template #icon>
         <span v-if="iconPosition==='left'" class="anticon">
           <Icon v-if="loading" name="Loader" :class="[onlyicon ? 'w-4 h-4 -mt-[5.5px]' : 'w-4 h-4 -mt-[7.5px] -ml-[7px]','animate-spin']" />
@@ -92,7 +92,7 @@
       :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
       :style="mergeStyle(computedButtonStyle, attrs.style)"
       size="middle"
-      @click="emit('click')"
+      @click="onClick"
       @mouseenter="onMouse(true)"
       @mouseleave="onMouse(false)"
     >
@@ -117,7 +117,8 @@ defineOptions({ inheritAttrs: false })
 const attrs = useAttrs()
 const buttonAttrs = computed(() => {
   const { class: _c, style: _s, type: btnType, ...rest } = attrs
-  const mapped = btnType ? { ...rest, htmlType: btnType } : rest
+  const htmlType = btnType || 'button'
+  const mapped = { ...rest, htmlType }
   return mapped
 })
 
@@ -147,9 +148,9 @@ const open = ref(false)
 const uid = Math.random().toString(36).slice(2) + Date.now()
 const hasPopover = computed(() => props.popover)
 const rootRef = ref(null)
-function onClick(){
+function onClick(e){
   if (props.confirm || hasPopover.value) { open.value = !open.value; if (open.value) broadcastOpen(); return }
-  emit('click')
+  emit('click', e)
 }
 function closeAll(){
   open.value = false

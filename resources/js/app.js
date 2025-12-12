@@ -39,6 +39,7 @@ import { setupVueQuery } from './app/bootstrap/queryClient'
 import { VueQueryDevtools } from '@tanstack/vue-query-devtools'
 import { useUsersCatalog } from './modules/users/catalog/users.store'
 import { useServicesCatalog } from './modules/services/catalog/services.store'
+import { useMarketVerticalsCatalog } from './modules/market_verticals/catalog/market_verticals.store'
 import { i18n } from './i18n'
 import { useLocaleStore } from './stores/locale'
 
@@ -179,7 +180,8 @@ createInertiaApp({
         try {
             const usersCatalog = useUsersCatalog(pinia)
             const servicesCatalog = useServicesCatalog(pinia)
-            Promise.all([usersCatalog.hydrate(), servicesCatalog.hydrate()]).finally(() => app.mount(el))
+            const marketCatalog = useMarketVerticalsCatalog(pinia)
+            Promise.all([usersCatalog.hydrate(), servicesCatalog.hydrate(), marketCatalog.hydrate()]).finally(() => app.mount(el))
         } catch {
             app.mount(el)
         }

@@ -8,6 +8,10 @@ const jaJP: MessageSchema = {
         placeholder: 'Clinica Care 株式会社'
       }
     },
+    marketVertical: {
+      label: '市場',
+      placeholder: '市場を選択'
+    },
     user: {
       name: {
         label: '氏名',

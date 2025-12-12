@@ -8,6 +8,10 @@ const zhCN: MessageSchema = {
         placeholder: 'Clinica Care 有限公司'
       }
     },
+    marketVertical: {
+      label: '市场',
+      placeholder: '选择市场'
+    },
     user: {
       name: {
         label: '姓名',
