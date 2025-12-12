@@ -52,7 +52,7 @@ const jaJP: MessageSchema = {
     title: 'アプリケーション名',
     welcome: 'ようこそ',
   },
-  filters: { title: 'フィルター', clearAll: 'フィルターをクリア', clear: 'クリア', searchPlaceholder: '検索...', noneActive: '有効なフィルターはありません', selectCategoryHint: '右側のカテゴリを選択して開始してください', summary: '概要' },
+  filters: { title: 'フィルター', clearAll: 'フィルターをクリア', clear: 'クリア', searchPlaceholder: '検索...', noneActive: '有効なフィルターはありません', selectCategoryHint: '右側のカテゴリを選択して開始してください', summary: '概要', period: '期間', dermatology: '皮膚科', aesthetic: '美容', select: '選択' },
   avatar: { profile: 'プロフィール', settings: '設定', logout: 'ログアウト' },
   appearance: { light: 'ライト', dark: 'ダーク' },
   auth: {

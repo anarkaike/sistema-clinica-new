@@ -59,7 +59,7 @@ const zhCN: MessageSchema = {
   date: {
     selectLabel: '选择日期'
   },
-  filters: { title: '筛选', clearAll: '清除筛选', clear: '清除', searchPlaceholder: '搜索...', noneActive: '没有活动的筛选', selectCategoryHint: '请在右侧选择一个类别开始', summary: '摘要' },
+  filters: { title: '筛选', clearAll: '清除筛选', clear: '清除', searchPlaceholder: '搜索...', noneActive: '没有活动的筛选', selectCategoryHint: '请在右侧选择一个类别开始', summary: '摘要', period: '期间', dermatology: '皮肤科', aesthetic: '美容', select: '选择' },
   avatar: { profile: '个人资料', settings: '设置', logout: '退出登录' },
   appearance: { light: '浅色', dark: '深色' },
   auth: {

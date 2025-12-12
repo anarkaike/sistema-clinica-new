@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton v-bind="$attrs" :label="label" icon="Filter" color="neutral" appearance="soft" popover caret :loading="loading">
+  <GlobalButton v-bind="$attrs" :label="resolvedLabel" icon="Filter" color="neutral" appearance="soft" popover caret :loading="loading">
     <template #popover>
       <FiltersPanel :categories="enrichedCategories" :modelValue="modelValue" @update:modelValue="onUpdate" @clear="onClear" />
     </template>
@@ -10,8 +10,10 @@
 import GlobalButton from '../GlobalButton.vue'
 import FiltersPanel from './FiltersPanel.vue'
 import { onMounted, watch, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 const props = defineProps({
-  label: { type: String, default: 'Filtros' },
+  label: { type: String, default: '' },
   categories: { type: Array, default: () => [] },
   modelValue: { type: Object, default: () => ({}) },
   persistInUrl: { type: Boolean, default: false },
@@ -22,6 +24,8 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue','clear'])
 function onUpdate(v){ emit('update:modelValue', v) }
 function onClear(){ emit('clear') }
+
+const resolvedLabel = computed(() => props.label || t('filters.title'))
 
 function updateUrlFromFilters(v){
   try {
