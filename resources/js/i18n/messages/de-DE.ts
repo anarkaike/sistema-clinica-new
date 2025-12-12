@@ -59,7 +59,7 @@ const deDE: MessageSchema = {
   date: {
     selectLabel: 'Datum auswählen'
   },
-  filters: { title: 'Filter', clearAll: 'Filter löschen', clear: 'Löschen', searchPlaceholder: 'Suchen...', noneActive: 'Keine aktiven Filter', selectCategoryHint: 'Wählen Sie rechts eine Kategorie aus, um zu beginnen', summary: 'Zusammenfassung' },
+  filters: { title: 'Filter', clearAll: 'Filter löschen', clear: 'Löschen', searchPlaceholder: 'Suchen...', noneActive: 'Keine aktiven Filter', selectCategoryHint: 'Wählen Sie rechts eine Kategorie aus, um zu beginnen', summary: 'Zusammenfassung', period: 'Zeitraum', dermatology: 'Dermatologie', aesthetic: 'Ästhetik', select: 'Auswählen' },
   avatar: { profile: 'Profil', settings: 'Einstellungen', logout: 'Abmelden' },
   appearance: { light: 'Hell', dark: 'Dunkel' },
   auth: {

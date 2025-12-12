@@ -52,7 +52,7 @@ const frFR: MessageSchema = {
     title: 'Nom de l\'application',
     welcome: 'Bienvenue',
   },
-  filters: { title: 'Filtres', clearAll: 'Effacer les filtres', clear: 'Effacer', searchPlaceholder: 'Rechercher...', noneActive: 'Aucun filtre actif', selectCategoryHint: 'Sélectionnez une catégorie à droite pour commencer', summary: 'Résumé' },
+  filters: { title: 'Filtres', clearAll: 'Effacer les filtres', clear: 'Effacer', searchPlaceholder: 'Rechercher...', noneActive: 'Aucun filtre actif', selectCategoryHint: 'Sélectionnez une catégorie à droite pour commencer', summary: 'Résumé', period: 'Période', dermatology: 'Dermatologie', aesthetic: 'Esthétique', select: 'Sélectionner' },
   avatar: { profile: 'Profil', settings: 'Paramètres', logout: 'Déconnexion' },
   appearance: { light: 'Clair', dark: 'Sombre' },
   auth: {
