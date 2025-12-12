@@ -12,7 +12,8 @@ Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->gr
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
 
     Route::post('v1/auth/token', [\App\Http\Controllers\Api\AuthController::class, 'token']);
-    Route::post('v1/auth/register-business', [\App\Http\Controllers\Auth\BusinessRegistrationController::class, 'store']);
+    Route::post('v1/auth/register-business', [\App\Http\Controllers\Auth\BusinessRegistrationController::class, 'store'])
+        ->middleware([\App\Http\Middleware\ApiAuditLogger::class]);
     Route::post('v1/auth/forgot-password', function (\Illuminate\Http\Request $request) {
         $request->validate(['email' => 'required|email']);
         return response()->json(['success' => true, 'message' => __('api.success')]);
