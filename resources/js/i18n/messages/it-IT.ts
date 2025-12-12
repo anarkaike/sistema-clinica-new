@@ -124,6 +124,13 @@ const itIT: MessageSchema = {
     }
   },
   report: { label: 'Report' },
+  time: {
+    selectTime: 'Seleziona orario',
+    rangeLabel: 'Intervallo di orario'
+  },
+  date: {
+    selectLabel: 'Seleziona data'
+  },
   validation: {
     invalid: 'Valore non valido',
     requiredField: '{field} è obbligatorio',

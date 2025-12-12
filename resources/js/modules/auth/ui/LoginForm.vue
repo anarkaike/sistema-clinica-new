@@ -11,7 +11,7 @@
       icon-left="Lock"
     />
     
-    <GlobalButton type="submit" :label="t('auth.login')" icon="LogIn" class="w-full !border-0 !mt-2" color="blue" appearance="solid" />
+    <GlobalButton type="submit" :label="t('auth.login')" icon="LogIn" class="w-full !border-0 !mt-2" color="blue" appearance="solid" :loading="loading" :disabled="loading" />
 
     <div class="flex gap-2 mt-5"> 
       <GlobalButton @click="emit('click-forgot-password')" :label="t('auth.forgotPassword')" icon="KeyRound" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 hover:!text-white" />
@@ -34,6 +34,7 @@ const emit        = defineEmits(['click-forgot-password', 'click-register'])
 
 const form        = reactive({ email: '', password: '' })
 const error       = ref('')
+const loading     = ref(false)
 const rules       = computed(() => ({
   email: [
     { required: true, message: t('validation.requiredField', { field: t('entities.user.email.label') }), trigger: ['change','blur'] },
@@ -47,12 +48,18 @@ const rules       = computed(() => ({
 
 async function submit()   {
   const store     = useAuthStore()
-  const session   = await login({ username: form.email, password: form.password })
-  if ((session as any)?.token) {
-    store.setSession(session as any)
-    error.value = ''
-  } else {
-    error.value = t('auth.loginFailed') as string
+  error.value     = ''
+  loading.value   = true
+  try {
+    const session   = await login({ username: form.email, password: form.password })
+    if ((session as any)?.token) {
+      store.setSession(session as any)
+      error.value = ''
+    } else {
+      error.value = t('auth.loginFailed') as string
+    }
+  } finally {
+    loading.value = false
   }
 }
 </script>

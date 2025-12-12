@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton v-bind="$attrs" :label="buttonLabel" icon="Timer" color="neutral" appearance="soft" popover caret>
+  <GlobalButton v-bind="$attrs" :label="buttonLabel" icon="Timer" color="neutral" appearance="soft" popover caret :loading="loading">
     <template #popover>
       <div class="space-y-2">
         <div class="grid grid-cols-2 gap-2">
@@ -21,7 +21,7 @@ import dayjs from 'dayjs'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
-const props = defineProps({ start: { type: String, default: '' }, end: { type: String, default: '' } })
+const props = defineProps({ start: { type: String, default: '' }, end: { type: String, default: '' }, loading: { type: Boolean, default: false } })
 const emit = defineEmits(['update:start','update:end','clear','apply'])
 
 const pendingStart = ref(props.start || '')

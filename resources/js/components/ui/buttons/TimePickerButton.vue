@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton v-bind="$attrs" :label="buttonLabel" icon="Clock" color="neutral" appearance="soft" popover caret>
+  <GlobalButton v-bind="$attrs" :label="buttonLabel" icon="Clock" color="neutral" appearance="soft" popover caret :loading="loading">
     <template #popover>
       <div class="space-y-3">
         <a-time-picker class="w-full" :value="valueDayjs" :allowClear="false" format="HH:mm" @change="onChange" @openChange="onOpenChange" />
@@ -19,7 +19,7 @@ dayjs.extend(customParseFormat)
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
-const props = defineProps({ value: { type: String, default: '' } })
+const props = defineProps({ value: { type: String, default: '' }, loading: { type: Boolean, default: false } })
 const emit = defineEmits(['update:value','clear'])
 const valueDayjs = computed(() => (typeof props.value === 'string' && props.value) ? dayjs(props.value, 'HH:mm') : null)
 function onChange(date){ emit('update:value', date ? date.format('HH:mm') : '') }

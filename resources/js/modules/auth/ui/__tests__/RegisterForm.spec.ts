@@ -5,11 +5,9 @@ import { i18n } from '../../../../i18n'
 import { setActivePinia } from 'pinia'
 import { pinia } from '../../../../stores'
 import { useAuthStore } from '../../../../stores/auth'
+import * as httpMod from '../../../../services/http'
 
-vi.mock('@inertiajs/vue3', () => ({
-  router: { post: (_url: string, _data: any, opts: any) => { opts?.onSuccess?.() } },
-  usePage: () => ({ props: { auth: { token: 't', user: { id: 1 }, errors: {} } } })
-}))
+vi.mock('@inertiajs/vue3', () => ({ usePage: () => ({ props: { errors: {} } }) }))
 
 describe('RegisterForm', () => {
   beforeEach(() => {
@@ -18,6 +16,7 @@ describe('RegisterForm', () => {
   })
 
   it('chama setSession ao registrar com sucesso', async () => {
+    vi.spyOn(httpMod, 'postJSON').mockResolvedValueOnce({ success: true, data: { token: 't', user: { id: 1 }, expiresAt: 123 } } as any)
     const wrapper = mount(RegisterForm, { global: { plugins: [i18n] } })
     await wrapper.find('form').trigger('submit.prevent')
     const store = useAuthStore(pinia)

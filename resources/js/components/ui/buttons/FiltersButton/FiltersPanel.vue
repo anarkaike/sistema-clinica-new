@@ -24,8 +24,8 @@
           <div v-if="activeSummary.length===0" class="h-full flex items-center justify-center text-center text-sm text-neutral-500">
             <div>
               <Icon name="Filter" class="w-8 h-8 mx-auto text-neutral-300" />
-              <div class="mt-2 font-medium">Nenhum filtro ativo</div>
-              <div class="text-xs">Selecione uma categoria ao lado para começar</div>
+              <div class="mt-2 font-medium">{{ t('filters.noneActive') }}</div>
+              <div class="text-xs">{{ t('filters.selectCategoryHint') }}</div>
             </div>
           </div>
           <div v-else class="flex flex-wrap gap-2">
@@ -148,7 +148,7 @@ const emit = defineEmits(['update:modelValue','clear'])
 const baseCats = computed<Category[]>(() => (props.categories || []).filter(Boolean))
 const computedCategories = computed(() => {
   const hasResumo = baseCats.value.some(c => c.key === 'resumo')
-const resumo = { key:'resumo', label:'Resumo', icon:'Filter', type:'summary', title:'Resumo' } as any
+  const resumo = { key:'resumo', label: t('filters.summary'), icon:'Filter', type:'summary', title: t('filters.summary') } as any
   return hasResumo ? baseCats.value : [resumo, ...baseCats.value]
 })
 

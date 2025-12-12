@@ -52,6 +52,13 @@ const zhCN: MessageSchema = {
     title: '应用程序名称',
     welcome: '欢迎',
   },
+  time: {
+    selectTime: '选择时间',
+    rangeLabel: '时间范围'
+  },
+  date: {
+    selectLabel: '选择日期'
+  },
   avatar: { profile: '个人资料', settings: '设置', logout: '退出登录' },
   appearance: { light: '浅色', dark: '深色' },
   auth: {

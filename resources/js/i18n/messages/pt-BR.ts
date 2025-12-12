@@ -37,6 +37,9 @@ export default {
     loginFailed:     'Falha no login. Verifique suas credenciais.'
   },
   app: { title: 'ClinicaCare', welcome: 'Bem-vindo!', footer: 'ClinicaCare © 2023' },
+  time: { selectTime: 'Selecionar horário', rangeLabel: 'Intervalo de Horário' },
+  date: { selectLabel: 'Selecionar data' },
+  filters: { title: 'Filtros', clearAll: 'Limpar filtros', clear: 'Limpar', searchPlaceholder: 'Buscar...', noneActive: 'Nenhum filtro ativo', selectCategoryHint: 'Selecione uma categoria ao lado para começar', summary: 'Resumo' },
   avatar: { profile: 'Perfil', settings: 'Configurações', logout: 'Sair' },
   appearance: { light: 'Claro', dark: 'Escuro' },
   period: {
@@ -148,6 +151,7 @@ export default {
     tooSmall: 'Valor muito pequeno',
     tooBig: 'Valor muito grande'
   },
+  
   menu: {
     dashboard: 'Dashboard',
     general: 'Geral',
@@ -721,6 +725,7 @@ export default {
     filters: 'Filtros',
     clear: 'Limpar',
     apply: 'Aplicar',
+    add: 'Adicionar',
     reset: 'Redefinir',
     show: 'Mostrar',
     hide: 'Ocultar',
@@ -774,7 +779,7 @@ export default {
       noShow: 'No-Show',
       pending: 'Pendentes',
       cancelled: 'Cancelados',
-      rescheduled: 'Reagendados'
+    rescheduled: 'Reagendados'
     },
     finance: {
       income: 'Entradas',
@@ -791,7 +796,7 @@ export default {
       limpezaPele: 'Limpeza de Pele',
       modeladora360: 'Modeladora 360',
       drenagemRedutoraTermoterapia: 'Drenagem Redutora com Termoterapia',
-      consultaPreventiva: 'Consulta Preventiva',
+    consultaPreventiva: 'Consulta Preventiva',
       consultaPreventivaPele: 'Consulta Preventiva de Pele',
       laser: 'Laser',
       microagulhamento: 'Microagulhamento',

@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton v-bind="$attrs" :label="label" icon="Filter" color="neutral" appearance="soft" popover caret>
+  <GlobalButton v-bind="$attrs" :label="label" icon="Filter" color="neutral" appearance="soft" popover caret :loading="loading">
     <template #popover>
       <FiltersPanel :categories="enrichedCategories" :modelValue="modelValue" @update:modelValue="onUpdate" @clear="onClear" />
     </template>
@@ -16,7 +16,8 @@ const props = defineProps({
   modelValue: { type: Object, default: () => ({}) },
   persistInUrl: { type: Boolean, default: false },
   paramPrefix: { type: String, default: 'filter' },
-  counts: { type: Object, default: () => ({}) }
+  counts: { type: Object, default: () => ({}) },
+  loading: { type: Boolean, default: false }
 })
 const emit = defineEmits(['update:modelValue','clear'])
 function onUpdate(v){ emit('update:modelValue', v) }

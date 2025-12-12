@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton v-bind="$attrs" :label="label" icon="Calendar" color="neutral" appearance="soft" popover caret>
+  <GlobalButton v-bind="$attrs" :label="label" icon="Calendar" color="neutral" appearance="soft" popover caret :loading="loading">
     <template #popover>
       <div class="w-[420px]" ref="pickerWrap">
         <div>
@@ -123,7 +123,8 @@ watch(currentLocale, async (newLocale) => {
 }, { immediate: true })
 
 const props = defineProps({
-  modelValue: { type: Object, default: () => ({ start: null, end: null, key: 'custom' }) }
+  modelValue: { type: Object, default: () => ({ start: null, end: null, key: 'custom' }) },
+  loading: { type: Boolean, default: false }
 })
 const emit = defineEmits(['update:modelValue'])
 

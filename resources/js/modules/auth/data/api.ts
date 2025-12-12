@@ -1,5 +1,4 @@
 import { postJSON } from '../../../services/http'
-import { router, usePage } from '@inertiajs/vue3'
 import type { AuthSession } from '../../../stores/auth'
 import type { infer as Infer } from 'zod'
 import { RegisterBusinessInput } from '../domain/validation'
@@ -14,34 +13,35 @@ export async function refreshToken(refreshToken: string) {
 }
 
 export async function login(payload: { username: string; password: string }): Promise<Partial<AuthSession> | null> {
-  return await new Promise((resolve) => {
-    router.post('/login', payload, {
-      onSuccess: () => {
-        const page = usePage()
-        resolve((page.props as any)?.auth || null)
-      },
-      onError: () => resolve(null)
-    })
-  })
+  try {
+    const res = await postJSON('/v1/auth/token', { email: payload.username, password: payload.password })
+    const data = (res?.data ?? res) as any
+    if (!data || !data.token) return null
+    const expiresAt = (data.expiresAt as number) ?? null
+    return { token: data.token || null, user: data.user || null, expiresAt }
+  } catch {
+    return null
+  }
 }
 
 export async function registerBusiness(payload: Infer<typeof RegisterBusinessInput>): Promise<Partial<AuthSession> | null> {
-  return await new Promise((resolve) => {
-    router.post('/register/business', payload as any, {
-      onSuccess: () => {
-        const page = usePage()
-        resolve((page.props as any)?.auth || null)
-      },
-      onError: () => resolve(null)
-    })
-  })
+  try {
+    const res = await postJSON('/v1/auth/register-business', payload as any)
+    const data = (res?.data ?? res) as any
+    if (!data || !data.token) return null
+    const expiresAt = (data.expiresAt as number) ?? null
+    return { token: data.token || null, user: data.user || null, expiresAt }
+  } catch {
+    return null
+  }
 }
 
 export async function requestPasswordReset(payload: { email: string }): Promise<boolean> {
-  return await new Promise((resolve) => {
-    router.post('/forgot-password', payload, {
-      onSuccess: () => resolve(true),
-      onError: () => resolve(false)
-    })
-  })
+  try {
+    const res = await postJSON('/v1/auth/forgot-password', payload)
+    const ok = !!((res?.success ?? (res?.data != null)) as any)
+    return ok
+  } catch {
+    return false
+  }
 }
