@@ -33,7 +33,8 @@ export default {
     forgotPassword:  'Esqueci minha senha',
     resetPassword:   'Redefinir senha',
     registerSuccess: 'Registrado com sucesso!',
-    sendResetLink:   'Enviar link de reset de senha'
+    sendResetLink:   'Enviar link de reset de senha',
+    loginFailed:     'Falha no login. Verifique suas credenciais.'
   },
   app: { title: 'ClinicaCare', welcome: 'Bem-vindo!', footer: 'ClinicaCare © 2023' },
   avatar: { profile: 'Perfil', settings: 'Configurações', logout: 'Sair' },
@@ -132,6 +133,21 @@ export default {
     }
   },
   report: { label: 'Relatório' },
+  validation: {
+    invalid: 'Valor inválido',
+    requiredField: '{field} é obrigatório',
+    invalidType: 'Tipo inválido',
+    invalidString: 'Texto inválido',
+    invalidNumber: 'Número inválido',
+    email: 'E-mail inválido',
+    url: 'URL inválida',
+    minChars: 'Mínimo de {count} caracteres',
+    maxChars: 'Máximo de {count} caracteres',
+    minItems: 'Selecione pelo menos {count} itens',
+    maxItems: 'Selecione no máximo {count} itens',
+    tooSmall: 'Valor muito pequeno',
+    tooBig: 'Valor muito grande'
+  },
   menu: {
     dashboard: 'Dashboard',
     general: 'Geral',

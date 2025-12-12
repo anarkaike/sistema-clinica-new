@@ -126,6 +126,7 @@ const frFR: MessageSchema = {
   report: { label: 'Rapport' },
   validation: {
     invalid: 'Valeur invalide',
+    requiredField: '{field} est obligatoire',
     invalidType: 'Type invalide',
     invalidString: 'Chaîne invalide',
     invalidNumber: 'Nombre invalide',

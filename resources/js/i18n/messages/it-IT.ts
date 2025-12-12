@@ -126,6 +126,7 @@ const itIT: MessageSchema = {
   report: { label: 'Report' },
   validation: {
     invalid: 'Valore non valido',
+    requiredField: '{field} è obbligatorio',
     invalidType: 'Tipo non valido',
     invalidString: 'Stringa non valida',
     invalidNumber: 'Numero non valido',

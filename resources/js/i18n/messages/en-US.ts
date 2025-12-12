@@ -111,7 +111,7 @@ export default {
     }
   },
   validation: {
-    invalid: 'Invalid value', invalidType: 'Invalid type', invalidString: 'Invalid text', invalidNumber: 'Invalid number',
+    invalid: 'Invalid value', requiredField: '{field} is required', invalidType: 'Invalid type', invalidString: 'Invalid text', invalidNumber: 'Invalid number',
     email: 'Invalid email', url: 'Invalid URL', minChars: 'Minimum of {count} characters', maxChars: 'Maximum of {count} characters',
     minItems: 'Select at least {count} items', maxItems: 'Select at most {count} items', tooSmall: 'Value below minimum', tooBig: 'Value above maximum'
   },
