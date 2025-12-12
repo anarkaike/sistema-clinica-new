@@ -3,12 +3,21 @@
     <template v-if="type==='textarea' && rows">
       <slot />
     </template>
+    <template #prefix>
+      <Icon v-if="iconLeft" :name="iconLeft" class="w-4 h-4 mr-2 text-white/70" />
+      <slot name="prefix" />
+    </template>
+    <template #suffix>
+      <slot name="suffix" />
+      <Icon v-if="iconRight" :name="iconRight" class="w-4 h-4 ml-2 text-white/70" />
+    </template>
   </component>
 </template>
 
 <script setup>
 import { computed } from 'vue'
 import { useAttrs } from 'vue'
+import Icon from '@components/ui/Icon.vue'
 const attrs = useAttrs()
 const props = defineProps({
   type: { type: String, default: 'text' },
@@ -22,6 +31,8 @@ const props = defineProps({
   showTime: { type: Boolean, default: false },
   options: { type: Array, default: () => [] },
   minWidth: { type: [String, Number], default: '240px' },
+  iconLeft: { type: String, default: '' },
+  iconRight: { type: String, default: '' },
 })
 const emit = defineEmits(['update:value','change'])
 const model = computed({
