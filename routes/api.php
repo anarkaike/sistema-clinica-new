@@ -40,6 +40,8 @@ Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->gr
     // Recursos públicos necessários para registro (apenas listagem e consulta)
     Route::prefix('v1')->group(function () {
         Orion::resource('market-verticals', \App\Http\Controllers\Api\MarketVerticalController::class)->only(['index','show']);
+        Route::get('patients/sync',                     [\App\Http\Controllers\Api\PatientController::class, 'sync']);
+        Route::get('roles/sync',                        [\App\Http\Controllers\Api\RoleController::class, 'sync']);
     });
 });
 

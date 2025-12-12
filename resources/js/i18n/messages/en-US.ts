@@ -56,7 +56,8 @@ export default {
     registerBusiness: 'Register My Business', backToLogin: 'Back to Login',
     unitEmail: 'Unit Email', yourName: 'Your Name', yourEmail: 'Your Email', passwordConfirm: 'Confirm Password',
     sendResetLink:   'Reset password',
-    forgotPassword:  'Forgot password'
+    forgotPassword:  'Forgot password',
+    creatingSession: 'Creating session...'
   },
   filters: { title: 'Filters', clearAll: 'Clear filters', clear: 'Clear', searchPlaceholder: 'Search...', noneActive: 'No active filters', selectCategoryHint: 'Select a category on the side to start', summary: 'Summary', period: 'Period', dermatology: 'Dermatology', aesthetic: 'Aesthetic', select: 'Select' },
   report: { label: 'Report' },

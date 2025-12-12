@@ -15,6 +15,9 @@ Route::post('/locale', [\App\Http\Controllers\LocaleController::class, 'setLocal
     ->name('locale.set');
 
 Route::get('/login', function () {
+    if (session()->has('token')) {
+        return redirect()->route('dashboard');
+    }
     return Inertia::render('Auth/LoginPage');
 })->name('login');
 

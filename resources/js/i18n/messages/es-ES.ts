@@ -66,7 +66,8 @@ export default {
     yourEmail: 'Tu Correo Electrónico', 
     passwordConfirm: 'Confirmar Contraseña',
     sendResetLink:   'Restablecer contraseña',
-    forgotPassword:  '¿Olvidaste tu contraseña?'
+    forgotPassword:  '¿Olvidaste tu contraseña?',
+    creatingSession: 'Creando sesión...'
   },
   common: {
     searchPlaceholder: 'Buscar citas y horarios...',

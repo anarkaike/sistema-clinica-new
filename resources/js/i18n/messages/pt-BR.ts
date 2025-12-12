@@ -38,7 +38,8 @@ export default {
     resetPassword:   'Redefinir senha',
     registerSuccess: 'Registrado com sucesso!',
     sendResetLink:   'Enviar link de reset de senha',
-    loginFailed:     'Falha no login. Verifique suas credenciais.'
+    loginFailed:     'Falha no login. Verifique suas credenciais.',
+    creatingSession: 'Criando sessão...'
   },
   app: { title: 'ClinicaCare', welcome: 'Bem-vindo!', footer: 'ClinicaCare © 2023' },
   time: { selectTime: 'Selecionar horário', rangeLabel: 'Intervalo de Horário' },
