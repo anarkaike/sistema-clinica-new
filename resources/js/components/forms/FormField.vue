@@ -1,0 +1,92 @@
+<template>
+  <a-form-item :name="name">
+    <FormLabel :for-id="id" :text="label" :theme="theme" />
+    <div :class="themeClass">
+      <FieldInput v-model:value="model" v-bind="inputProps" />
+    </div>
+  </a-form-item>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import FieldInput from '@components/forms/FieldInput.vue'
+import FormLabel from './FormLabel.vue'
+const props = defineProps({
+  name: { type: [String, Array], default: undefined },
+  id: { type: String, required: true },
+  label: { type: String, default: '' },
+  theme: { type: String, default: 'light' },
+  type: { type: String, default: 'text' },
+  value: { type: [String, Number, Object], default: null },
+  placeholder: { type: String, default: '' },
+  autocomplete: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  inputClass: { type: String, default: '' },
+  iconLeft: { type: String, default: '' },
+  iconRight: { type: String, default: '' }
+})
+const emit = defineEmits(['update:value','change'])
+const model = computed({
+  get(){ return (props as any).value },
+  set(v){ emit('update:value', v); emit('change', v) }
+})
+const inputClass = computed(() => {
+  const dark = props.theme === 'dark' ? '!border-white/20 !focus:border-white/60' : ''
+  return [props.inputClass, dark].filter(Boolean).join(' ')
+})
+const themeClass = computed(() => (props.theme === 'dark' ? 'formfield-dark' : ''))
+const inputProps = computed(() => ({
+  id: props.id,
+  type: props.type,
+  placeholder: props.placeholder,
+  autocomplete: props.autocomplete,
+  disabled: props.disabled,
+  class: inputClass.value,
+  'icon-left': props.iconLeft,
+  'icon-right': props.iconRight
+}))
+</script>
+
+<style scoped>
+.formfield-dark :deep(.ant-input),
+.formfield-dark :deep(.ant-input-affix-wrapper),
+.formfield-dark :deep(.ant-input-number),
+.formfield-dark :deep(.ant-picker),
+.formfield-dark :deep(.ant-select .ant-select-selector),
+.formfield-dark :deep(.ant-cascader-picker),
+.formfield-dark :deep(.ant-textarea) {
+  border-color: rgb(255 255 255 / 0.2) !important;
+  box-shadow: none !important;
+}
+.formfield-dark :deep(.ant-input:hover),
+.formfield-dark :deep(.ant-input:focus),
+.formfield-dark :deep(.ant-input-affix-wrapper:hover),
+.formfield-dark :deep(.ant-input-affix-wrapper:focus),
+.formfield-dark :deep(.ant-input-affix-wrapper:focus-within),
+.formfield-dark :deep(.ant-input-affix-wrapper-focused),
+.formfield-dark :deep(.ant-input-number:hover),
+.formfield-dark :deep(.ant-input-number-focused),
+.formfield-dark :deep(.ant-picker:hover),
+.formfield-dark :deep(.ant-picker-focused),
+.formfield-dark :deep(.ant-select:hover .ant-select-selector),
+.formfield-dark :deep(.ant-select-focused .ant-select-selector),
+.formfield-dark :deep(.ant-cascader-picker:hover),
+.formfield-dark :deep(.ant-cascader-picker-focused),
+.formfield-dark :deep(.ant-auto-complete .ant-input:hover),
+.formfield-dark :deep(.ant-auto-complete .ant-input:focus) {
+  border-color: rgb(255 255 255 / 0.6) !important;
+  box-shadow: none !important;
+}
+
+/* Garantir foco via parent */
+.formfield-dark:focus-within :deep(.ant-input),
+.formfield-dark:focus-within :deep(.ant-input-affix-wrapper),
+.formfield-dark:focus-within :deep(.ant-input-number),
+.formfield-dark:focus-within :deep(.ant-picker),
+.formfield-dark:focus-within :deep(.ant-select .ant-select-selector),
+.formfield-dark:focus-within :deep(.ant-cascader-picker),
+.formfield-dark:focus-within :deep(.ant-auto-complete .ant-input) {
+  border-color: rgb(255 255 255 / 0.6) !important;
+  box-shadow: none !important;
+}
+</style>

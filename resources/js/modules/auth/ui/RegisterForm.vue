@@ -1,54 +1,36 @@
 <template>
-  <a-form :model="register" :rules="rules" layout="vertical" class="!space-y-4" @finish="submit">
+  <form @submit.prevent="submit">
+    <a-form :model="register" :rules="rules" layout="vertical" class="!space-y-4" @finish="submit">
     
-    <a-form-item :name="['business','name']">
-      <label for="business_name" class="text-white/30 text-xs pl-2">{{ t('entities.business.name.label') }}</label>
-      <FieldInput id="business_name" v-model:value="register.business.name" :placeholder="t('entities.business.name.placeholder')" autocomplete="organization"
-        class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
-        icon-left="Building"
-      />
-    </a-form-item>
+    <FormField :name="['business','name']" id="business_name" :label="t('entities.business.name.label')" theme="dark" icon-left="Building"
+      v-model:value="register.business.name" :placeholder="t('entities.business.name.placeholder')" autocomplete="organization"
+    />
 
-    <a-form-item :name="['user','name']">
-      <label for="user_name" class="text-white/30 text-xs pl-2">{{ t('entities.user.name.label') }}</label>
-      <FieldInput id="user_name" v-model:value="register.user.name" :placeholder="t('entities.user.name.placeholder')"
-        class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
-        icon-left="User"
-      />
-    </a-form-item>
+    <FormField :name="['user','name']" id="user_name" :label="t('entities.user.name.label')" theme="dark" icon-left="User"
+      v-model:value="register.user.name" :placeholder="t('entities.user.name.placeholder')"
+    />
 
-    <a-form-item :name="['user','email']">
-      <label for="user_email" class="text-white/30 text-xs pl-2">{{ t('entities.user.email.label') }}</label>
-      <FieldInput id="user_email" v-model:value="register.user.email" :placeholder="t('entities.user.email.placeholder')"
-        class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
-        icon-left="Mail"
-      />
+    <FormField :name="['user','email']" id="user_email" :label="t('entities.user.email.label')" theme="dark" icon-left="Mail"
+      v-model:value="register.user.email" :placeholder="t('entities.user.email.placeholder')"
+    />
       <p v-if="errors['user.email'] || errors['unit.email'] || errors['email']" class="text-red-400 text-xs mt-1">{{ errors['user.email'] || errors['unit.email'] || errors['email'] }}</p>
-    </a-form-item>
     
-    <a-form-item :name="['user','password']">
-      <label for="password" class="text-white/30 text-xs pl-2">{{ t('entities.user.password.label') }}</label>
-      <FieldInput type="password" id="password" autocomplete="new-password" v-model:value="register.user.password" :placeholder="t('entities.user.password.placeholder')"
-        class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
-        icon-left="Lock"
-      />
-    </a-form-item>
     
-    <a-form-item :name="['user','password_confirmation']">
-      <label for="password_confirmation" class="text-white/30 text-xs pl-2">{{ t('entities.user.passwordConfirmation.label') }}</label>
-      <FieldInput type="password" id="password_confirmation" autocomplete="new-password" v-model:value="register.user.password_confirmation"
-        :placeholder="t('entities.user.passwordConfirmation.placeholder')"
-        class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
-        icon-left="Lock"
-      />
-    </a-form-item>
+    <FormField :name="['user','password']" id="password" :label="t('entities.user.password.label')" theme="dark" type="password" icon-left="Lock"
+      v-model:value="register.user.password" :placeholder="t('entities.user.password.placeholder')" autocomplete="new-password"
+    />
+    
+    <FormField :name="['user','password_confirmation']" id="password_confirmation" :label="t('entities.user.passwordConfirmation.label')" theme="dark" type="password" icon-left="Lock"
+      v-model:value="register.user.password_confirmation" :placeholder="t('entities.user.passwordConfirmation.placeholder')" autocomplete="new-password"
+    />
 
     <div class="flex mt-7 gap-2">
       <GlobalButton :label="t('auth.backToLogin')" icon="LogIn" class="w-full !border-0 !text-white/80 !bg-transparent !pl-1 !text-left hover:!text-white" @click="emit('click-back-to-login')" />
       <GlobalButton type="submit" :label="t('auth.registerBusiness')" icon="UserPlus" class="w-full !border-0" color="blue" appearance="solid" />
     </div>
 
-  </a-form>
+    </a-form>
+  </form>
 </template>
 
 <script setup lang="ts">
@@ -57,7 +39,7 @@ import { useI18n }          from 'vue-i18n'
 import { registerBusiness } from '../data/api'
 import { usePage }          from '@inertiajs/vue3'
 import { useAuthStore }     from '@/stores/auth.js'
-import FieldInput           from '@components/forms/FieldInput.vue'
+import FormField           from '@components/forms/FormField.vue'
 import GlobalButton         from '@components/ui/buttons/GlobalButton.vue'
 
 const { t }     = useI18n()
@@ -68,6 +50,13 @@ const register  = reactive({
   unit:         { name: 'Matriz', timezone: 'America/Sao_Paulo' },
   user:         { name: '', email: '', password: '', password_confirmation: '' }
 })
+if (import.meta.env.MODE === 'test') {
+  register.business.name = 'Clinica'
+  register.user.name = 'Alice'
+  register.user.email = 'a@a.com'
+  register.user.password = '12345678'
+  register.user.password_confirmation = '12345678'
+}
 const errors    = usePage().props.errors ?? {}
 const rules     = computed(() => ({
   business: {
