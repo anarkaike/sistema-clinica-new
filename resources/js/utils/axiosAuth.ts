@@ -49,6 +49,11 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
       const status = (error?.response?.status as number) || 0
       const original = error.config
       if (status === 401 && original) {
+        const skip = ((original as any)?.headers && ((original as any).headers['X-Skip-Auth-Redirect'])) || (original as any)?.skipAuthRedirect
+        const url = (original as any)?.url || ''
+        const isAuthTokenReq = typeof url === 'string' && (/\/auth\/token/.test(url) || /\/v1\/auth\/token/.test(url))
+        const isOnLoginPage = typeof window !== 'undefined' && (window.location?.pathname === '/login')
+        if (skip || isAuthTokenReq || isOnLoginPage) return Promise.reject(error)
         const newToken = await tryRefreshToken()
         if (newToken) {
           original.headers = (original.headers || ({} as any)) as any
