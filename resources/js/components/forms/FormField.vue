@@ -24,7 +24,8 @@ const props = defineProps({
   inputClass: { type: String, default: '' },
   iconLeft: { type: String, default: '' },
   iconRight: { type: String, default: '' },
-  options: { type: Array, default: () => [] }
+  options: { type: Array, default: () => [] },
+  searchable: { type: Boolean, default: true }
 })
 const emit = defineEmits(['update:value','change'])
 const model = computed({
@@ -45,7 +46,8 @@ const inputProps = computed(() => ({
   class: inputClass.value,
   'icon-left': props.iconLeft,
   'icon-right': props.iconRight,
-  options: props.options
+  options: props.options,
+  searchable: (props as any).searchable === false ? false : true
 }))
 </script>
 
