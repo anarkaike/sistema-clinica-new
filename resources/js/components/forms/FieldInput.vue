@@ -37,6 +37,7 @@ const props = defineProps({
   minWidth: { type: [String, Number], default: '240px' },
   iconLeft: { type: String, default: '' },
   iconRight: { type: String, default: '' },
+  searchable: { type: Boolean, default: true },
 })
 const emit = defineEmits(['update:value','change'])
 const model = computed({
@@ -75,7 +76,7 @@ const compProps = computed(() => {
   if (props.type === 'date-quarter') return { ...base, picker: 'quarter', ...attrs }
   if (props.type === 'date-year') return { ...base, picker: 'year', ...attrs }
   if (props.type === 'autocomplete') return { ...base, options: props.options, ...attrs }
-  if (props.type === 'select') return { ...base, options: props.options, allowClear: true, showSearch: true, ...attrs }
+  if (props.type === 'select') return { ...base, options: props.options, allowClear: true, showSearch: props.searchable, filterOption: props.searchable ? undefined : false, ...attrs }
   return { ...base, ...attrs }
 })
 </script>
