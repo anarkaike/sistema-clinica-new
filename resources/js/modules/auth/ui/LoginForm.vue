@@ -24,6 +24,7 @@ import { reactive, computed, ref }       from 'vue'
 import { useI18n }        from 'vue-i18n'
 import { login }          from '../data/api'
 import { useAuthStore }   from '@/stores/auth.js'
+import { router }         from '@inertiajs/vue3'
 import FormField          from '@components/forms/FormField.vue'
 import GlobalButton       from '@components/ui/buttons/GlobalButton.vue'
 
@@ -53,12 +54,25 @@ async function submit()   {
     if ((session as any)?.token) {
       store.setSession(session as any)
       error.value = ''
+      await createWebSession(form.email, form.password)
+      router.visit('/dashboard')
     } else {
       error.value = t('auth.loginFailed') as string
     }
   } finally {
     loading.value = false
   }
+}
+
+async function createWebSession(email: string, password: string) {
+  try {
+    const token = typeof document !== 'undefined' ? (document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement | null)?.content : ''
+    await fetch('/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token || '' },
+      body: JSON.stringify({ username: email, password })
+    })
+  } catch {}
 }
 </script>
 

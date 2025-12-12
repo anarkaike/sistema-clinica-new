@@ -71,7 +71,8 @@ const frFR: MessageSchema = {
     seuEmail: 'Votre email',
     passwordConfirm: 'Confirmer le mot de passe',
     sendResetLink:   'Réinitialiser le mot de passe',
-    forgotPassword:  'Mot de passe oublié'
+    forgotPassword:  'Mot de passe oublié',
+    creatingSession: 'Création de session...'
   },
   common: {
     searchPlaceholder: 'Rechercher des rendez-vous et des horaires...',

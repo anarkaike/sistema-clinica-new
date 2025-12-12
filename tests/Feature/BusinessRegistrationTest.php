@@ -58,3 +58,4 @@ class BusinessRegistrationTest extends TestCase
         ]);
     }
 }
+

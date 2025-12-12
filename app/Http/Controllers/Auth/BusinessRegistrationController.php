@@ -28,18 +28,18 @@ class BusinessRegistrationController extends Controller
         $result     = $service->register($validated);
 
         $token      = base64_encode($result['user']->email . '|' . now()->timestamp);
-        $expiresAt  = now()->addHours(8)->getTimestamp();
+        $expiresAt  = now()->addHours(8)->toIso8601String();
 
-        return $this->createdResponse([
-            'token' => $token,
-            'user'  => [
-                'id'                => $result['user']->getKey(),
-                'name'              => $result['user']->name,
-                'email'             => $result['user']->email,
-                'business_id'       => $result['membership']->business_id,
-                'business_unit_id'  => $result['membership']->business_unit_id,
+        session([
+            'user' => [
+                'id'    => $result['user']->getKey(),
+                'name'  => $result['user']->name,
+                'email' => $result['user']->email,
             ],
-            'expiresAt' => $expiresAt,
-        ], __('api.login_success'));
+            'token' => $token,
+            'expires_at' => $expiresAt,
+        ]);
+
+        return redirect()->route('dashboard');
     }
 }

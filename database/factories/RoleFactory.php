@@ -13,8 +13,8 @@ class RoleFactory extends Factory
     {
         return [
             'role_name' => fake()->word(),
-            'slug' => fake()->word(),
-            'description' => fake()->word(),
+            'slug' => fake()->unique()->slug(),
+            'description' => fake()->sentence(3),
         ];
     }
 }

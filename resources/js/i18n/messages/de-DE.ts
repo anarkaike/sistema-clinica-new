@@ -78,7 +78,8 @@ const deDE: MessageSchema = {
     seuEmail:     'Ihre E-Mail',
     passwordConfirm: 'Passwort bestätigen',
     sendResetLink:   'Passwort zurücksetzen',
-    forgotPassword:  'Passwort vergessen'
+    forgotPassword:  'Passwort vergessen',
+    creatingSession: 'Sitzung wird erstellt...'
   },
   common: {
     searchPlaceholder: 'Termine und Zeiten suchen...',

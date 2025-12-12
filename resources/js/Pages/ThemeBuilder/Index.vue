@@ -297,7 +297,7 @@ import { ref, watch, computed, onMounted }                                      
 import GlobalButtonNew                                                                                        from '../../components/ui/buttons/GlobalButtonNew.vue'
 import CardNew                                                                                                from '../../components/ui/CardNew.vue'
 import Icon                                                                                                   from '../../components/ui/Icon.vue'
-import { loadThemePreset, resolveTokenTheme, composeLinearGradient, pickVariant, type Appearance, type Mode } from '../../utils/paletteEngine'
+import { loadThemePreset, resolveTokenTheme, composeLinearGradient, pickVariant, type Appearance, type Mode, type ResolveOptions } from '../../utils/paletteEngine'
 import AppShell                                                                                               from '@components/layout/AppShell.vue'
 
 const appearance = ref<Appearance>('soft')
@@ -637,7 +637,7 @@ const testAreaStyle = computed(() => {
         return null
     }
     const containerVariant = paletteSelected.value === 'Todas' ? 'neutral' : paletteSelected.value
-    const opts = {
+    const opts: ResolveOptions = {
         variant:    containerVariant,
         appearance: appearance.value,
         target:     'ui',
@@ -645,7 +645,7 @@ const testAreaStyle = computed(() => {
     const start = resolveTokenTheme('ui.gradient.start', opts, testMode.value, preset) as string
     const end = resolveTokenTheme('ui.gradient.end', opts, testMode.value, preset) as string
     const border = resolveTokenTheme('ui.border', opts, testMode.value, preset) as string
-    const bg = composeLinearGradient(start, end, editor.angle)
+    const bg = composeLinearGradient(start, end, editor.value.angle)
     const bgs = preset.backgrounds || backgrounds.value
     const style: any = {
         backgroundImage: bg,
@@ -659,7 +659,7 @@ const testCardStyle = computed(() => {
     if ( !preset ) {
         return null
     }
-    const opts = {
+    const opts: ResolveOptions = {
         variant:    variant.value,
         appearance: appearance.value,
         target:     'card',
