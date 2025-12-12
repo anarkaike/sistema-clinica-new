@@ -65,6 +65,7 @@ const jaJP: MessageSchema = {
     yourName: 'お名前',
     seuEmail: 'メールアドレス',
     passwordConfirm: 'パスワード確認',
+    sendResetLink:   'パスワードをリセットする'
   },
   common: {
     searchPlaceholder: '予定と時間を検索...',

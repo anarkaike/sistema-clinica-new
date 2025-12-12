@@ -33,6 +33,7 @@ export default {
     forgotPassword:  'Esqueci minha senha',
     resetPassword:   'Redefinir senha',
     registerSuccess: 'Registrado com sucesso!',
+    sendResetLink:   'Enviar link de reset de senha'
   },
   app: { title: 'ClinicaCare', welcome: 'Bem-vindo!', footer: 'ClinicaCare © 2023' },
   avatar: { profile: 'Perfil', settings: 'Configurações', logout: 'Sair' },

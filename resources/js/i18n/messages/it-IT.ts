@@ -65,6 +65,7 @@ const itIT: MessageSchema = {
     yourName: 'Il tuo nome',
     seuEmail: 'La tua email',
     passwordConfirm: 'Conferma password',
+    sendResetLink:   'Reimposta password'
   },
   common: {
     searchPlaceholder: 'Cerca appuntamenti e orari...',
