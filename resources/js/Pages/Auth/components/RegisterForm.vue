@@ -47,7 +47,7 @@
       </label>
       <FieldInput
         type="password"
-        id="unit_email"
+        id="password"
         autocomplete="new-password"
         v-model:value="register.user.password"
         :placeholder="t('entities.user.password.placeholder')"
@@ -60,8 +60,8 @@
       </label>
       <FieldInput
         type="password"
-        id="unit_email"
-        autocomplete="confirm-password"
+        id="password_confirmation"
+        autocomplete="new-password"
         v-model:value="register.user.password_confirmation"
         :placeholder="t('entities.user.passwordConfirmation.placeholder')"
         @click="emit('click')"
@@ -129,31 +129,41 @@ function submit() {
 </script>
 
 <style>
-.ant-input-password .anticon {
-  color: #FFF !important;
+.ant-input-password .anticon { color: #FFF !important; }
+
+/* Fundo e cor do input interno do Ant Design */
+.ant-input,
+.ant-input-affix-wrapper .ant-input {
+  background-color: #4B5455 !important;
+  color: #ffffff !important;
 }
-/* Seleciona campos de texto e senha para o truque de anulação do autofill */
+
+/* Wrapper com ícone (olho) */
+.ant-input-affix-wrapper {
+  background-color: #4B5455 !important;
+}
+
+/* Placeholder coerente no tema escuro */
+.ant-input::placeholder { color: rgba(255,255,255,0.6) !important; }
+
+/* Autofill do Chrome/Safari aplicado ao input interno */
+.ant-input:-webkit-autofill,
+.ant-input-affix-wrapper input:-webkit-autofill,
 input[type="text"]:-webkit-autofill,
 input[type="email"]:-webkit-autofill,
 input[type="password"]:-webkit-autofill,
-
-/* Garante a aplicação para todos os estados (hover, focus) */
+.ant-input:-webkit-autofill:hover,
+.ant-input-affix-wrapper input:-webkit-autofill:hover,
 input[type="text"]:-webkit-autofill:hover,
 input[type="email"]:-webkit-autofill:hover,
 input[type="password"]:-webkit-autofill:hover,
+.ant-input:-webkit-autofill:focus,
+.ant-input-affix-wrapper input:-webkit-autofill:focus,
 input[type="text"]:-webkit-autofill:focus,
 input[type="email"]:-webkit-autofill:focus,
 input[type="password"]:-webkit-autofill:focus {
-
-    /* 1. ANULAR O FUNDO BRANCO/AMARELO */
-    /* Substitua #2c2c2c pela cor de fundo exata do seu campo de input. */
-    -webkit-box-shadow: 0 0 0px 1000px #4B5455 inset !important;
-
-    /* 2. ANULAR A COR DO TEXTO PADRÃO (PRETO) */
-    /* Força o texto para branco ou a cor de texto desejada. */
-    -webkit-text-fill-color: #ffffff !important;
-
-    /* 3. Previne o flash de cor durante a transição */
-    transition: background-color 5000s ease-in-out 0s;
+  -webkit-box-shadow: 0 0 0 1000px #4B5455 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
 }
 </style>
