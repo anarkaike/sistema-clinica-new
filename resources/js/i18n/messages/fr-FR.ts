@@ -52,6 +52,7 @@ const frFR: MessageSchema = {
     title: 'Nom de l\'application',
     welcome: 'Bienvenue',
   },
+  filters: { title: 'Filtres', clearAll: 'Effacer les filtres', clear: 'Effacer', searchPlaceholder: 'Rechercher...', noneActive: 'Aucun filtre actif', selectCategoryHint: 'Sélectionnez une catégorie à droite pour commencer', summary: 'Résumé' },
   avatar: { profile: 'Profil', settings: 'Paramètres', logout: 'Déconnexion' },
   appearance: { light: 'Clair', dark: 'Sombre' },
   auth: {
@@ -60,12 +61,13 @@ const frFR: MessageSchema = {
     username: 'Nom d\'utilisateur',
     password: 'Mot de passe',
     registerBusiness: 'Enregistrer mon entreprise',
-    backToLogin: 'Retour à la connexion',
+    backToLogin: 'Retour',
     unitEmail: 'Email de l\'unité',
     yourName: 'Votre nom',
     seuEmail: 'Votre email',
     passwordConfirm: 'Confirmer le mot de passe',
-    sendResetLink:   'Réinitialiser le mot de passe'
+    sendResetLink:   'Réinitialiser le mot de passe',
+    forgotPassword:  'Mot de passe oublié'
   },
   common: {
     searchPlaceholder: 'Rechercher des rendez-vous et des horaires...',

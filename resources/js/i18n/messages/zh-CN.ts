@@ -59,6 +59,7 @@ const zhCN: MessageSchema = {
   date: {
     selectLabel: '选择日期'
   },
+  filters: { title: '筛选', clearAll: '清除筛选', clear: '清除', searchPlaceholder: '搜索...', noneActive: '没有活动的筛选', selectCategoryHint: '请在右侧选择一个类别开始', summary: '摘要' },
   avatar: { profile: '个人资料', settings: '设置', logout: '退出登录' },
   appearance: { light: '浅色', dark: '深色' },
   auth: {
@@ -72,7 +73,8 @@ const zhCN: MessageSchema = {
     yourName: '您的姓名',
     seuEmail: '您的邮箱',
     passwordConfirm: '确认密码',
-    sendResetLink:   '重設密碼'
+    sendResetLink:   '重設密碼',
+    forgotPassword:  '我忘了密碼。'
   },
   common: {
     searchPlaceholder: '搜索预约和时间...',

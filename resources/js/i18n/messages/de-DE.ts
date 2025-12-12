@@ -59,6 +59,7 @@ const deDE: MessageSchema = {
   date: {
     selectLabel: 'Datum auswählen'
   },
+  filters: { title: 'Filter', clearAll: 'Filter löschen', clear: 'Löschen', searchPlaceholder: 'Suchen...', noneActive: 'Keine aktiven Filter', selectCategoryHint: 'Wählen Sie rechts eine Kategorie aus, um zu beginnen', summary: 'Zusammenfassung' },
   avatar: { profile: 'Profil', settings: 'Einstellungen', logout: 'Abmelden' },
   appearance: { light: 'Hell', dark: 'Dunkel' },
   auth: {
@@ -66,13 +67,14 @@ const deDE: MessageSchema = {
     register:     'Registrieren',
     username:     'Benutzername',
     password:     'Passwort',
-    registerBusiness: 'Mein Unternehmen registrieren',
+    registerBusiness: 'Registrieren',
     backToLogin:  'Zurück zur Anmeldung',
     unitEmail:    'Einheit E-Mail',
     yourName:     'Ihr Name',
     seuEmail:     'Ihre E-Mail',
     passwordConfirm: 'Passwort bestätigen',
-    sendResetLink:   'Passwort zurücksetzen'
+    sendResetLink:   'Passwort zurücksetzen',
+    forgotPassword:  'Passwort vergessen'
   },
   common: {
     searchPlaceholder: 'Termine und Zeiten suchen...',

@@ -52,6 +52,7 @@ const jaJP: MessageSchema = {
     title: 'アプリケーション名',
     welcome: 'ようこそ',
   },
+  filters: { title: 'フィルター', clearAll: 'フィルターをクリア', clear: 'クリア', searchPlaceholder: '検索...', noneActive: '有効なフィルターはありません', selectCategoryHint: '右側のカテゴリを選択して開始してください', summary: '概要' },
   avatar: { profile: 'プロフィール', settings: '設定', logout: 'ログアウト' },
   appearance: { light: 'ライト', dark: 'ダーク' },
   auth: {
@@ -65,7 +66,8 @@ const jaJP: MessageSchema = {
     yourName: 'お名前',
     seuEmail: 'メールアドレス',
     passwordConfirm: 'パスワード確認',
-    sendResetLink:   'パスワードをリセットする'
+    sendResetLink:   'パスワードをリセットする',
+    forgotPassword:  'パスワードを忘れた場合はこちら',
   },
   common: {
     searchPlaceholder: '予定と時間を検索...',
