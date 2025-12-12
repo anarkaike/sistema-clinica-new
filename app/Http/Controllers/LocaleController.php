@@ -35,9 +35,9 @@ class LocaleController extends Controller
         }
         
         return response()->json([
-            'success' => true,
-            'message' => 'Idioma alterado com sucesso',
-            'locale' => $locale
+            'ok'        => true,
+            'message'   => __('locale.changed'),
+            'locale'    => $locale,
         ]);
     }
 }

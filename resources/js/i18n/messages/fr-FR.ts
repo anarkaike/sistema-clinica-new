@@ -59,7 +59,7 @@ const frFR: MessageSchema = {
     register: 'S\'inscrire',
     username: 'Nom d\'utilisateur',
     password: 'Mot de passe',
-    registerClinic: 'Enregistrer ma clinique',
+    registerBusiness: 'Enregistrer mon entreprise',
     backToLogin: 'Retour à la connexion',
     unitEmail: 'Email de l\'unité',
     yourName: 'Votre nom',
@@ -338,7 +338,7 @@ const frFR: MessageSchema = {
   },
   settings: {
     title: 'Paramètres',
-    subtitle: 'Personnaliser l’identité et les préférences de la clinique',
+    subtitle: 'Personnaliser l’identité et les préférences de l’entreprise',
     saveChanges: 'Enregistrer les modifications',
     tabs: {
       general: 'Général',
@@ -364,7 +364,7 @@ const frFR: MessageSchema = {
       logo: 'Logo',
       loginBackground: 'Fond de l’écran de Connexion'
     },
-    clinicInfo: 'Informations de la Clinique',
+    clinicInfo: 'Informations de l’Entreprise',
     unitName: 'Nom de l’Unité',
     contactEmail: 'E‑mail de Contact',
     phone: 'Téléphone',
@@ -454,7 +454,7 @@ const frFR: MessageSchema = {
   },
   finance: {
     title: 'Métriques financières',
-    subtitle: 'Suivez la performance financière de la clinique',
+    subtitle: 'Suivez la performance financière de l’entreprise',
     cards: {
       totalRevenue: 'Revenu Total',
       recurringRevenue: 'Revenu Récurrent',
@@ -510,7 +510,7 @@ const frFR: MessageSchema = {
   },
   metrics: {
     title: 'Métriques opérationnelles',
-    subtitle: 'Suivez la performance opérationnelle de votre clinique',
+    subtitle: 'Suivez la performance opérationnelle de votre entreprise',
     cards: {
       totalAppointments: 'Total des rendez-vous',
       confirmationRate: 'Taux de confirmation',

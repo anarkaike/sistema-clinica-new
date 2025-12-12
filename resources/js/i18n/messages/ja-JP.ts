@@ -59,7 +59,7 @@ const jaJP: MessageSchema = {
     register: '登録',
     username: 'ユーザー名',
     password: 'パスワード',
-    registerClinic: 'クリニックを登録',
+    registerBusiness: '事業を登録',
     backToLogin: 'ログインに戻る',
     unitEmail: 'ユニットメール',
     yourName: 'お名前',

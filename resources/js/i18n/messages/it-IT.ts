@@ -59,7 +59,7 @@ const itIT: MessageSchema = {
     register: 'Registrati',
     username: 'Nome utente',
     password: 'Password',
-    registerClinic: 'Registra la mia clinica',
+    registerBusiness: 'Registra la mia azienda',
     backToLogin: 'Torna al login',
     unitEmail: 'Email dell\'unità',
     yourName: 'Il tuo nome',

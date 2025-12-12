@@ -17,28 +17,27 @@ class TenantRequestContext
         $businessId = $tenant->businessId();
 
         Log::withContext([
-            'request_id' => $requestId,
-            'tenant_id' => $businessId,
-            'user_id' => optional($request->user())->id,
-            'route' => $request->path(),
-            'method' => $request->method(),
-            'locale' => app()->getLocale(),
+            'request_id'    => $requestId,
+            'tenant_id'     => $businessId,
+            'user_id'       => optional($request->user())->id,
+            'route'         => $request->path(),
+            'method'        => $request->method(),
+            'locale'        => app()->getLocale(),
         ]);
 
         if ($businessId) {
             \Illuminate\Support\Facades\Config::set('cache.prefix', 'business_'.$businessId);
-            if (function_exists('session')) {
+            if (method_exists($request, 'hasSession') && $request->hasSession()) {
                 \Illuminate\Support\Facades\Config::set('session.cookie', 'sess_business_'.$businessId);
-                if (session()) {
-                    session()->put('business_id', $businessId);
-                    try {
-                        if (!session()->get('business_locale')) {
-                            $row = \Illuminate\Support\Facades\DB::table('businesses')->select('locale')->where('business_id', $businessId)->first();
-                            $loc = $row?->locale ?? null;
-                            if (is_string($loc) && $loc !== '') session()->put('business_locale', $loc);
-                        }
-                    } catch (\Throwable $e) {}
-                }
+                $session = $request->session();
+                $session->put('business_id', $businessId);
+                try {
+                    if (!$session->get('business_locale')) {
+                        $row = \Illuminate\Support\Facades\DB::table('businesses')->select('locale')->where('business_id', $businessId)->first();
+                        $loc = $row?->locale ?? null;
+                        if (is_string($loc) && $loc !== '') { $session->put('business_locale', $loc); }
+                    }
+                } catch (\Throwable $e) {}
             }
         }
         $response = $next($request);

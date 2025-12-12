@@ -49,7 +49,7 @@ export default {
   app: { title: 'ClinicaCare', welcome: 'Welcome!' },
   auth: {
     login: 'Login', register: 'Register', username: 'Username', password: 'Password',
-    registerClinic: 'Register My Clinic', backToLogin: 'Back to Login',
+    registerBusiness: 'Register My Business', backToLogin: 'Back to Login',
     unitEmail: 'Unit Email', yourName: 'Your Name', yourEmail: 'Your Email', passwordConfirm: 'Confirm Password',
     sendResetLink:   'Reset password'
   },
@@ -356,12 +356,12 @@ export default {
     created: 'Package created successfully', updated: 'Package updated successfully', saveFailed: 'Failed to save'
   },
   settings: {
-    title: 'Settings', subtitle: 'Manage your clinic settings', saveChanges: 'Save Changes',
+    title: 'Settings', subtitle: 'Manage your business settings', saveChanges: 'Save Changes',
     tabs: { general: 'General', company: 'Company', notifications: 'Notifications', proceduresCategory: 'Procedure Category', apiKeys: 'API Keys', anamnesis: 'Anamnesis' },
-    brandIdentity: 'Clinic Identity', corporateName: 'Corporate Name', brandColors: 'Brand Colors', brandImages: 'Brand Images',
+    brandIdentity: 'Business Identity', corporateName: 'Corporate Name', brandColors: 'Brand Colors', brandImages: 'Brand Images',
     image: { logo: 'Logo', loginBackground: 'Login Screen Background' },
     color: { brand: 'Brand Color', primary: 'Primary Color', secondary: 'Secondary Color', highlight: 'Highlight Color', textGeneral: 'General Text Color', textSoft: 'Soft Text Color' },
-    clinicInfo: 'Clinic Information', unitName: 'Unit Name', contactEmail: 'Contact Email', phone: 'Phone', timezone: 'Timezone', address: 'Full Address',
+    clinicInfo: 'Business Information', unitName: 'Unit Name', contactEmail: 'Contact Email', phone: 'Phone', timezone: 'Timezone', address: 'Full Address',
     timezones: { sao_paulo_utc3: 'São Paulo (UTC-3)' },
     openingHours: 'Opening Hours', repeatHours: 'Repeat hours',
     days: { segunda: 'monday', terça: 'tuesday', quarta: 'wednesday', quinta: 'thursday', sexta: 'friday', sabado: 'saturday', domingo: 'sunday' },
@@ -411,7 +411,7 @@ export default {
     }
   },
   metrics: {
-    title: 'Operational Metrics', subtitle: 'Track operational performance of your clinic',
+    title: 'Operational Metrics', subtitle: 'Track operational performance of your business',
     cards: {
       totalAppointments: 'Total Appointments', confirmationRate: 'Confirmation Rate', noShowRate: 'No-Show Rate',
       reschedules: 'Reschedules', cancellations: 'Cancellations', newPatients: 'New Patients', occupancyRate: 'Occupancy Rate', avgTimePerConsult: 'Average Time/Consult'

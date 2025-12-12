@@ -12,7 +12,7 @@ return new class extends Migration
         if (!Schema::hasTable('market_verticals')) {
         Schema::create('market_verticals', function (Blueprint $table) {
             $table->bigIncrements('market_vertical_id');
-            $table->string('name', 100)->unique();
+            $table->string('name', 100)->nullable()->unique();
             $table->string('key', 50)->unique();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
@@ -26,7 +26,7 @@ return new class extends Migration
         if (!Schema::hasTable('plans')) {
         Schema::create('plans', function (Blueprint $table) {
             $table->bigIncrements('plan_id');
-            $table->string('name', 100)->unique();
+            $table->string('name', 100)->nullable()->unique();
             $table->text('description')->nullable();
             $table->decimal('price', 10, 2)->nullable();
             $table->string('billing_cycle')->nullable();
