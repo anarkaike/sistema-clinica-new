@@ -8,6 +8,10 @@ const frFR: MessageSchema = {
         placeholder: 'Clinica Care SARL'
       }
     },
+    marketVertical: {
+      label: 'Marché',
+      placeholder: 'Sélectionnez le marché'
+    },
     user: {
       name: {
         label: 'Nom complet',

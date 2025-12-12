@@ -32,7 +32,7 @@ class BusinessRegistrationService
                     'is_active'         => true,
                     'created_at'        => now(),
                     'updated_at'        => now(),
-                ]);
+                ], 'market_vertical_id');
             }
 
             $planId = $payload['business']['plan_id'] ?? null;
@@ -87,4 +87,3 @@ class BusinessRegistrationService
         });
     }
 }
-

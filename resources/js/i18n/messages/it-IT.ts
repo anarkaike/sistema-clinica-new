@@ -8,6 +8,10 @@ const itIT: MessageSchema = {
         placeholder: 'Clinica Care S.r.l.'
       }
     },
+    marketVertical: {
+      label: 'Mercato',
+      placeholder: 'Seleziona il mercato'
+    },
     user: {
       name: {
         label: 'Nome completo',
