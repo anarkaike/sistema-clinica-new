@@ -12,7 +12,7 @@ Route::post('/locale', [\App\Http\Controllers\LocaleController::class, 'setLocal
     ->name('locale.set');
 
 Route::get('/login', function () {
-    return Inertia::render('Auth/Login');
+    return Inertia::render('Auth/LoginPage');
 })->name('login');
 
 Route::post('/login', function () {

@@ -1,4 +1,30 @@
 export default {
+  entities: {
+    business: {
+      name: {
+        label: 'Company Name',
+        placeholder: 'Clinica Care LLC'
+      }
+    },
+    user: {
+      name: {
+        label: 'Full Name',
+        placeholder: 'John Doe'
+      },
+      email: {
+        label: 'Email',
+        placeholder: 'Email',
+      },
+      password: {
+        label: 'Password',
+        placeholder: '••••••',
+      },
+      passwordConfirmation: {
+        label: 'Confirm Password',
+        placeholder: '••••••',
+      }
+    }
+  },
   period: {
     today: 'Today',
     yesterday: 'Yesterday',
