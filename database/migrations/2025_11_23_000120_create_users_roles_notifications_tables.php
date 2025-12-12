@@ -64,11 +64,12 @@ return new class extends Migration
         if (!Schema::hasTable('user_patients')) {
         Schema::create('user_patients', function (Blueprint $table) {
             $table->bigIncrements('user_patient_id');
-            $table->unsignedBigInteger('user_id')->unique();
+            $table->unsignedBigInteger('user_id');
             $table->string('emergency_contact_name')->nullable();
             $table->string('emergency_contact_phone', 20)->nullable();
             $table->text('notes_private')->nullable();
             $table->text('notes_public')->nullable();
+            $table->string('origin')->nullable();
             $table->unsignedBigInteger('origin_lookup_id')->nullable();
             $table->string('address_street')->nullable();
             $table->string('address_number', 20)->nullable();

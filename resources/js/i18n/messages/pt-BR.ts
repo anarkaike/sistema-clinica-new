@@ -27,7 +27,7 @@ export default {
   },
   auth: {
     login:           'Entrar',
-    registerClinic:  'Registrar',
+    registerBusiness:'Registrar',
     backToLogin:     'Voltar ao login',
     register:        'Cadastre-se',
     forgotPassword:  'Esqueci minha senha',
@@ -388,7 +388,7 @@ export default {
   },
   settings: {
     title: 'Configurações',
-    subtitle: 'Personalize a identidade e preferências da clínica',
+    subtitle: 'Personalize a identidade e preferências da empresa',
     saveChanges: 'Salvar Alterações',
     tabs: {
       general: 'Geral',
@@ -414,7 +414,7 @@ export default {
       logo: 'Logo',
       loginBackground: 'Fundo da tela de Login'
     },
-    clinicInfo: 'Informações da Clínica',
+    clinicInfo: 'Informações da Empresa',
     unitName: 'Nome da Unidade',
     contactEmail: 'E-mail de Contato',
     phone: 'Telefone',
@@ -447,7 +447,7 @@ export default {
   },
   metrics: {
     title: 'Métricas Operacionais',
-    subtitle: 'Acompanhe o desempenho operacional da sua clínica',
+    subtitle: 'Acompanhe o desempenho operacional da sua empresa',
     cards: {
       totalAppointments: 'Total de Consultas',
       confirmationRate: 'Taxa de Confirmação',

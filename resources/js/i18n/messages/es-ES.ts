@@ -54,7 +54,7 @@ export default {
     register: 'Registrarse', 
     username: 'Usuario', 
     password: 'Contraseña',
-    registerClinic: 'Registrar Mi Clínica', 
+    registerBusiness: 'Registrar Mi Empresa', 
     backToLogin: 'Volver al Inicio de Sesión',
     unitEmail: 'Correo de la Unidad', 
     yourName: 'Tu Nombre', 

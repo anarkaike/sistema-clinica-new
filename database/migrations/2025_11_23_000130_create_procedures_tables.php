@@ -15,7 +15,7 @@ return new class extends Migration
             $table->unsignedBigInteger('market_vertical_id')->nullable();
             $table->unsignedBigInteger('business_id')->nullable();
             $table->unsignedBigInteger('business_unit_id')->nullable();
-            $table->string('name');
+            $table->string('name')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
             $table->unsignedBigInteger('created_by')->nullable();
@@ -34,7 +34,7 @@ return new class extends Migration
             $table->unsignedBigInteger('business_id');
             $table->unsignedBigInteger('business_unit_id')->nullable();
             $table->unsignedBigInteger('service_categorie_id')->nullable();
-            $table->string('name');
+            $table->string('name')->nullable();
             $table->text('description')->nullable();
             $table->integer('duration_minutes');
             $table->decimal('price', 10, 2);
@@ -62,7 +62,7 @@ return new class extends Migration
             $table->bigIncrements('service_package_id');
             $table->unsignedBigInteger('business_id');
             $table->unsignedBigInteger('business_unit_id');
-            $table->string('name');
+            $table->string('name')->nullable();
             $table->text('description')->nullable();
             $table->decimal('total_price', 10, 2);
             $table->decimal('discount_amount', 10, 2)->default(0);

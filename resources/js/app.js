@@ -40,7 +40,7 @@ import { i18n } from './i18n'
 import { useLocaleStore } from './stores/locale'
 
 createInertiaApp({
-    resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
+    resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue', { eager: true })),
     setup({ el, App, props, plugin }) {
         const theme = useThemeStore(pinia);
         theme.init();

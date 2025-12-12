@@ -59,7 +59,7 @@ const zhCN: MessageSchema = {
     register: '注册',
     username: '用户名',
     password: '密码',
-    registerClinic: '注册诊所',
+    registerBusiness: '注册企业',
     backToLogin: '返回登录',
     unitEmail: '单位邮箱',
     yourName: '您的姓名',
@@ -350,7 +350,7 @@ const zhCN: MessageSchema = {
       logo: '标志',
       loginBackground: '登录页背景'
     },
-    clinicInfo: '诊所信息',
+    clinicInfo: '企业信息',
     unitName: '机构名称',
     contactEmail: '联系邮箱',
     phone: '电话',
