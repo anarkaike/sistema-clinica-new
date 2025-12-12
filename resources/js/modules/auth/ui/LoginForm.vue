@@ -1,10 +1,11 @@
 <template>
   <a-form :model="form" :rules="rules" layout="vertical" @finish="submit" class="!space-y-4">
 
-    <a-form-item name="username">
-      <label for="username" class="text-white/30 text-xs pl-2">{{ t('entities.user.email.label') }}</label>
-      <FieldInput id="username" v-model:value="form.username" :placeholder="t('entities.user.email.placeholder')" autocomplete="username"
+    <a-form-item name="email">
+      <label for="email" class="text-white/50 pl-2">{{ t('entities.user.email.label') }}</label>
+      <FieldInput id="email" v-model:value="form.email" :placeholder="t('entities.user.email.placeholder')" autocomplete="email"
         class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/70 placeholder-white-500 "
+        icon-left="Mail"
       />
     </a-form-item>
 
@@ -12,6 +13,7 @@
       <label for="password" class="text-white/30 text-xs pl-2">{{ t('entities.user.password.label') }}</label>
       <FieldInput type="password" id="password" v-model:value="form.password" :placeholder="t('entities.user.password.placeholder')" autocomplete="current-password"
         class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
+        icon-left="Lock"
       />
     </a-form-item>
     
@@ -36,10 +38,10 @@ import GlobalButton       from '@components/ui/buttons/GlobalButton.vue'
 const { t }       = useI18n()
 const emit        = defineEmits(['click-forgot-password', 'click-register'])
 
-const form        = reactive({ username: '', password: '' })
+const form        = reactive({ email: '', password: '' })
 const error       = ref('')
 const rules       = computed(() => ({
-  username: [
+  email: [
     { required: true, message: t('validation.requiredField', { field: t('entities.user.email.label') }), trigger: ['change','blur'] },
     { type: 'email', message: t('validation.email'), trigger: ['change','blur'] }
   ],
@@ -51,7 +53,7 @@ const rules       = computed(() => ({
 
 async function submit()   {
   const store     = useAuthStore()
-  const session   = await login(form)
+  const session   = await login({ username: form.email, password: form.password })
   if ((session as any)?.token) {
     store.setSession(session as any)
     error.value = ''

@@ -5,6 +5,7 @@
       <label for="business_name" class="text-white/30 text-xs pl-2">{{ t('entities.business.name.label') }}</label>
       <FieldInput id="business_name" v-model:value="register.business.name" :placeholder="t('entities.business.name.placeholder')" autocomplete="organization"
         class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
+        icon-left="Building"
       />
     </a-form-item>
 
@@ -12,6 +13,7 @@
       <label for="user_name" class="text-white/30 text-xs pl-2">{{ t('entities.user.name.label') }}</label>
       <FieldInput id="user_name" v-model:value="register.user.name" :placeholder="t('entities.user.name.placeholder')"
         class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
+        icon-left="User"
       />
     </a-form-item>
 
@@ -19,6 +21,7 @@
       <label for="user_email" class="text-white/30 text-xs pl-2">{{ t('entities.user.email.label') }}</label>
       <FieldInput id="user_email" v-model:value="register.user.email" :placeholder="t('entities.user.email.placeholder')"
         class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
+        icon-left="Mail"
       />
       <p v-if="errors['user.email'] || errors['unit.email'] || errors['email']" class="text-red-400 text-xs mt-1">{{ errors['user.email'] || errors['unit.email'] || errors['email'] }}</p>
     </a-form-item>
@@ -27,6 +30,7 @@
       <label for="password" class="text-white/30 text-xs pl-2">{{ t('entities.user.password.label') }}</label>
       <FieldInput type="password" id="password" autocomplete="new-password" v-model:value="register.user.password" :placeholder="t('entities.user.password.placeholder')"
         class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
+        icon-left="Lock"
       />
     </a-form-item>
     
@@ -35,6 +39,7 @@
       <FieldInput type="password" id="password_confirmation" autocomplete="new-password" v-model:value="register.user.password_confirmation"
         :placeholder="t('entities.user.passwordConfirmation.placeholder')"
         class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
+        icon-left="Lock"
       />
     </a-form-item>
 

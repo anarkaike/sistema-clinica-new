@@ -5,6 +5,7 @@
       <label for="email" class="text-white/30 text-xs pl-2">{{ t('entities.user.email.label') }}</label>
       <FieldInput id="email" v-model:value="form.email" :placeholder="t('entities.user.email.placeholder')" autocomplete="email"
         class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
+        icon-left="Mail"
       /> 
     </a-form-item>
       
