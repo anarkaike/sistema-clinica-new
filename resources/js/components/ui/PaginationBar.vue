@@ -21,6 +21,7 @@
 import { ref, watch } from 'vue'
 import Pagination from './Pagination.vue'
 import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const props = defineProps({
   page: { type: Number, default: 1 },
@@ -37,4 +38,3 @@ watch(() => props.pageSize, v => { localPageSize.value = v })
 watch(localPage, v => emit('update:page', v))
 watch(localPageSize, v => emit('update:pageSize', v))
 </script>
-const { t } = useI18n()

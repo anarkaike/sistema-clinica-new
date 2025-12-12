@@ -47,6 +47,7 @@ export default {
     endDate: 'Fecha final'
   },
   app: { title: 'ClinicaCare', welcome: '¡Bienvenido!' },
+  filters: { title: 'Filtros', clearAll: 'Limpiar filtros', clear: 'Limpiar', searchPlaceholder: 'Buscar...', noneActive: 'No hay filtros activos', selectCategoryHint: 'Seleccione una categoría a la derecha para empezar', summary: 'Resumen' },
   avatar: { profile: 'Perfil', settings: 'Configuración', logout: 'Salir' },
   appearance: { light: 'Claro', dark: 'Oscuro' },
   auth: {
@@ -55,12 +56,13 @@ export default {
     username: 'Usuario', 
     password: 'Contraseña',
     registerBusiness: 'Registrar Mi Empresa', 
-    backToLogin: 'Volver al Inicio de Sesión',
+    backToLogin: 'Volver al Inicio',
     unitEmail: 'Correo de la Unidad', 
     yourName: 'Tu Nombre', 
     yourEmail: 'Tu Correo Electrónico', 
     passwordConfirm: 'Confirmar Contraseña',
-    sendResetLink:   'Restablecer contraseña'
+    sendResetLink:   'Restablecer contraseña',
+    forgotPassword:  '¿Olvidaste tu contraseña?'
   },
   common: {
     searchPlaceholder: 'Buscar citas y horarios...',
