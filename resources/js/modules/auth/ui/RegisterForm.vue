@@ -39,8 +39,8 @@
     </a-form-item>
 
     <div class="flex mt-7 gap-2">
-      <GlobalButton :label="t('auth.backToLogin')" class="w-full !border-0 !text-white/80 !bg-transparent !pl-1 !text-left hover:!text-white" @click="emit('click-back-to-login')" />
-      <GlobalButton type="submit" :label="t('auth.registerBusiness')" class="w-full !border-0" color="blue" appearance="solid" />
+      <GlobalButton :label="t('auth.backToLogin')" icon="LogIn" class="w-full !border-0 !text-white/80 !bg-transparent !pl-1 !text-left hover:!text-white" @click="emit('click-back-to-login')" />
+      <GlobalButton type="submit" :label="t('auth.registerBusiness')" icon="UserPlus" class="w-full !border-0" color="blue" appearance="solid" />
     </div>
 
   </a-form>

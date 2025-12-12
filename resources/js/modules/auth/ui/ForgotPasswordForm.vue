@@ -8,8 +8,8 @@
       /> 
     </a-form-item>
       
-    <GlobalButton type="submit" :label="t('auth.sendResetLink')" class="w-full !border-0 !mt-1" color="blue" appearance="solid" />
-    <GlobalButton :label="t('auth.backToLogin')" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 mt-5 hover:!text-white" @click="emit('click-back-to-login')" />
+    <GlobalButton type="submit" :label="t('auth.sendResetLink')" icon="Mail" class="w-full !border-0 !mt-1" color="blue" appearance="solid" />
+    <GlobalButton :label="t('auth.backToLogin')" icon="LogIn" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 mt-5 hover:!text-white" @click="emit('click-back-to-login')" />
 
     <p v-if="message" class="text-white/70 text-xs mt-2">{{ message }}</p>
 
@@ -30,7 +30,8 @@ const form      = reactive({ email: '' })
 const message   = ref('')
 const rules     = computed(() => ({
   email: [
-    { type: 'email', required: true, message: t('validation.email') }
+    { required: true, message: t('validation.requiredField', { field: t('entities.user.email.label') }), trigger: ['change','blur'] },
+    { type: 'email', message: t('validation.email'), trigger: ['change','blur'] }
   ]
 }))
 
