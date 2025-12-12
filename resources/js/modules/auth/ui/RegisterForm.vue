@@ -5,7 +5,7 @@
       v-model:value="register.business.name" :placeholder="t('entities.business.name.placeholder')" autocomplete="organization"
     />
     <FormField :name="['business','market_vertical_id']" id="market_vertical_id" :label="t('entities.marketVertical.label')" theme="dark" type="select" icon-left="Building"
-      v-model:value="register.business.market_vertical_id" :placeholder="t('entities.marketVertical.placeholder')" :options="mvOptions"
+      v-model:value="register.business.market_vertical_id" :placeholder="t('entities.marketVertical.placeholder')" :options="mvOptions" :searchable="false"
     />
     <FormField :name="['user','name']" id="user_name" :label="t('entities.user.name.label')" theme="dark" icon-left="User"
       v-model:value="register.user.name" :placeholder="t('entities.user.name.placeholder')"
