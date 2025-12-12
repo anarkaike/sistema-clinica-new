@@ -27,7 +27,7 @@ export default {
   },
   auth: {
     login:           'Entrar',
-    registerClinic:  'ClinicaCare',
+    registerClinic:  'Registrar',
     backToLogin:     'Voltar ao login',
     register:        'Cadastre-se',
     forgotPassword:  'Esqueci minha senha',
