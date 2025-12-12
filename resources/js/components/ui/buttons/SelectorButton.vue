@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton v-bind="$attrs" :label="buttonLabel" icon="ListFilter" color="neutral" appearance="soft" popover caret>
+  <GlobalButton v-bind="$attrs" :label="buttonLabel" icon="ListFilter" color="neutral" appearance="soft" popover caret :loading="loading">
     <template #popover>
       <div class="min-w-[240px]">
         <div v-if="filterable" class="mb-2">
@@ -34,7 +34,7 @@ import Icon from '../Icon.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
-const props = defineProps({ label: { type: String, default: '' }, value: { type: [String, Number, Array], default: null }, types: { type: Array, default: () => [] }, multiple: { type: Boolean, default: false }, filterable: { type: Boolean, default: false } })
+const props = defineProps({ label: { type: String, default: '' }, value: { type: [String, Number, Array], default: null }, types: { type: Array, default: () => [] }, multiple: { type: Boolean, default: false }, filterable: { type: Boolean, default: false }, loading: { type: Boolean, default: false } })
 const emit = defineEmits(['select'])
 const pendingKey = ref(props.value != null && !Array.isArray(props.value) ? String(props.value) : null)
 const pendingKeys = ref(Array.isArray(props.value) ? props.value.map(v => String(v)) : [])

@@ -44,7 +44,7 @@ describe('FiltersPanel', () => {
     const clear = w.findAll('button').find(b => b.text().includes('Limpar filtros'))
     await clear?.trigger('click')
     emits = w.emitted('clear')
-    expect(emits?.length).toBeGreaterThan(0)
+    expect((emits?.length || 0)).toBeGreaterThan(0)
   })
 
   it('define data e limpa', async () => {

@@ -501,6 +501,13 @@ export default {
     worsened: 'Empeoró respecto al período anterior'
   }
   ,
+  time: {
+    selectTime: 'Seleccionar horario',
+    rangeLabel: 'Intervalo de horario'
+  },
+  date: {
+    selectLabel: 'Seleccionar fecha'
+  },
   themeBuilder: {
     tabs: { full: 'Tema completo', filtered: 'Por paleta y apariencia' },
     title: 'Generador de Tema',

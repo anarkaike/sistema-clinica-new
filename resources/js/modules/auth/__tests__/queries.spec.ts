@@ -16,7 +16,7 @@ describe('auth queries', () => {
     })
     const client    = new QueryClient()
     const wrapper   = mount(Comp, { global: { plugins: [[VueQueryPlugin, { queryClient: client }]] } })
-    const out       ß= await wrapper.vm.q.mutateAsync('rt')
+    const out       = await wrapper.vm.q.mutateAsync('rt')
     expect(out).toHaveProperty('token')
   })
 })
