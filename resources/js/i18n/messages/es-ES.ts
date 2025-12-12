@@ -59,7 +59,8 @@ export default {
     unitEmail: 'Correo de la Unidad', 
     yourName: 'Tu Nombre', 
     yourEmail: 'Tu Correo Electrónico', 
-    passwordConfirm: 'Confirmar Contraseña'
+    passwordConfirm: 'Confirmar Contraseña',
+    sendResetLink:   'Restablecer contraseña'
   },
   common: {
     searchPlaceholder: 'Buscar citas y horarios...',

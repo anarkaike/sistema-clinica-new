@@ -65,6 +65,7 @@ const zhCN: MessageSchema = {
     yourName: '您的姓名',
     seuEmail: '您的邮箱',
     passwordConfirm: '确认密码',
+    sendResetLink:   '重設密碼'
   },
   common: {
     searchPlaceholder: '搜索预约和时间...',
