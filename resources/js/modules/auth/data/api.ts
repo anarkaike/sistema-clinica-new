@@ -14,7 +14,7 @@ export async function refreshToken(refreshToken: string) {
 
 export async function login(payload: { username: string; password: string }): Promise<Partial<AuthSession> | null> {
   try {
-    const res = await postJSON('/v1/auth/token', { email: payload.username, password: payload.password })
+    const res = await postJSON('/v1/auth/token', { email: payload.username, password: payload.password }, { headers: { 'X-Skip-Auth-Redirect': '1' } })
     const data = (res?.data ?? res) as any
     if (!data || !data.token) return null
     const expiresAt = (data.expiresAt as number) ?? null

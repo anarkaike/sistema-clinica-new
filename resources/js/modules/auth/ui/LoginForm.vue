@@ -1,15 +1,15 @@
 <template>
-  <a-form :model="form" :rules="rules" layout="vertical" @finish="submit" class="!space-y-4">
+  <a-form ref="formRef" :model="form" :rules="rules" layout="vertical" @submit.prevent @keydown.enter.prevent="submit" class="!space-y-4">
 
     <FormField name="email" id="email" :label="t('entities.user.email.label')" theme="dark" icon-left="Mail"
-      v-model:value="form.email" :placeholder="t('entities.user.email.placeholder')" autocomplete="email"
+      v-model:value="form.email" :placeholder="t('entities.user.email.placeholder')" autocomplete="email" @keydown.enter.prevent
     />
 
     <FormField name="password" id="password" :label="t('entities.user.password.label')" theme="dark" type="password" icon-left="Lock"
-      v-model:value="form.password" :placeholder="t('entities.user.password.placeholder')" autocomplete="current-password"
+      v-model:value="form.password" :placeholder="t('entities.user.password.placeholder')" autocomplete="current-password" @keydown.enter.prevent
     />
     
-    <GlobalButton type="submit" :label="t('auth.login')" icon="LogIn" class="w-full !border-0 !mt-2" color="blue" appearance="solid" :loading="loading" :disabled="loading" />
+    <GlobalButton type="button" @click="submit" :label="t('auth.login')" icon="LogIn" class="w-full !border-0 !mt-2" color="blue" appearance="solid" :loading="loading" :disabled="loading" />
 
     <div class="md:flex space-y-5 md:space-y-0 gap-2 mt-5"> 
       <GlobalButton @click.stop="emit('click-forgot-password')" :label="t('auth.forgotPassword')" icon="KeyRound" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 hover:!text-white" />
@@ -31,6 +31,7 @@ import GlobalButton       from '@components/ui/buttons/GlobalButton.vue'
 const { t }       = useI18n()
 const emit        = defineEmits(['click-forgot-password', 'click-register'])
 
+const formRef     = ref()
 const form        = reactive({ email: '', password: '' })
 const error       = ref('')
 const loading     = ref(false)
@@ -50,6 +51,7 @@ async function submit()   {
   error.value     = ''
   loading.value   = true
   try {
+    try { await (formRef.value as any)?.validate() } catch { return }
     const session   = await login({ username: form.email, password: form.password })
     if ((session as any)?.token) {
       store.setSession(session as any)
@@ -70,6 +72,7 @@ async function createWebSession(email: string, password: string) {
     await fetch('/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token || '' },
+      redirect: 'manual',
       body: JSON.stringify({ username: email, password })
     })
   } catch {}
