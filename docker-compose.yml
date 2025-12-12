@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sistema-clinica-db
+    environment:
+      - POSTGRES_DB=clinica
+      - POSTGRES_USER=clinica
+      - POSTGRES_PASSWORD=clinica
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinica -d clinica"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+    container_name: sistema-clinica-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - APP_URL=http://localhost:8080
+      - DB_CONNECTION=pgsql
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_DATABASE=clinica
+      - DB_USERNAME=clinica
+      - DB_PASSWORD=clinica
+      - SESSION_DRIVER=database
+      - QUEUE_CONNECTION=database
+      - CACHE_STORE=database
+    ports:
+      - "8080:80"
+    volumes:
+      - storage:/var/www/html/storage
+      - public-storage:/var/www/html/public/storage
+
+volumes:
+  db-data:
+  storage:
+  public-storage:
+

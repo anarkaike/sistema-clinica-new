@@ -7,17 +7,29 @@ COPY vite.config.js ./vite.config.js
 COPY public ./public
 RUN npm run build
 
+FROM composer:2 AS php-build
+WORKDIR /app
+COPY composer.json composer.lock ./
+COPY app ./app
+COPY config ./config
+COPY bootstrap ./bootstrap
+COPY routes ./routes
+COPY database ./database
+COPY resources/lang ./resources/lang
+RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --no-scripts --ignore-platform-req=ext-bcmath
+
 FROM richarvey/nginx-php-fpm:3.1.6
 ENV WEBROOT /var/www/html/public
 ENV PHP_ERRORS_STDERR 1
 ENV RUN_SCRIPTS 1
 ENV REAL_IP_HEADER 1
 ENV SKIP_COMPOSER 1
+RUN docker-php-ext-install bcmath
 WORKDIR /var/www/html
 COPY . .
 COPY --from=node-build /app/public/build ./public/build
+COPY --from=php-build /app/vendor ./vendor
 
 COPY scripts /scripts
 RUN chmod +x /scripts/*.sh || true
 COPY conf/nginx/nginx-site.conf /etc/nginx/sites-enabled/default.conf
-
