@@ -2,6 +2,10 @@ import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import Antd from 'ant-design-vue'
 
+vi.mock('@inertiajs/vue3', () => ({
+  router: { visit: vi.fn() }
+}))
+
 vi.mock('../../data/api', () => ({
   login: vi.fn(async () => ({ token: 'tok' }))
 }))
