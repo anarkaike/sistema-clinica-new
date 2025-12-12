@@ -1,6 +1,32 @@
 import { MessageSchema } from '../index';
 
 const jaJP: MessageSchema = {
+  entities: {
+    business: {
+      name: {
+        label: '会社名',
+        placeholder: 'Clinica Care 株式会社'
+      }
+    },
+    user: {
+      name: {
+        label: '氏名',
+        placeholder: '山田 太郎'
+      },
+      email: {
+        label: 'メールアドレス',
+        placeholder: 'メールアドレス',
+      },
+      password: {
+        label: 'パスワード',
+        placeholder: '••••••',
+      },
+      passwordConfirmation: {
+        label: 'パスワードの確認',
+        placeholder: '••••••',
+      }
+    }
+  },
   period: {
     today: '今日',
     yesterday: '昨日',

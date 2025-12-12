@@ -1,4 +1,30 @@
 export default {
+  entities: {
+    business: {
+      name: {
+        label: 'Nombre de la empresa',
+        placeholder: 'Clinica Care S.L.'
+      }
+    },
+    user: {
+      name: {
+        label: 'Nombre completo',
+        placeholder: 'Juan Pérez'
+      },
+      email: {
+        label: 'Correo electrónico',
+        placeholder: 'Correo electrónico',
+      },
+      password: {
+        label: 'Contraseña',
+        placeholder: '••••••',
+      },
+      passwordConfirmation: {
+        label: 'Confirmar contraseña',
+        placeholder: '••••••',
+      }
+    }
+  },
   period: {
     today: 'Hoy',
     yesterday: 'Ayer',

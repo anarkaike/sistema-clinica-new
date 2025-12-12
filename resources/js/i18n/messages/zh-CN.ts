@@ -1,6 +1,32 @@
 import { MessageSchema } from '../index';
 
 const zhCN: MessageSchema = {
+  entities: {
+    business: {
+      name: {
+        label: '公司名称',
+        placeholder: 'Clinica Care 有限公司'
+      }
+    },
+    user: {
+      name: {
+        label: '姓名',
+        placeholder: '张伟'
+      },
+      email: {
+        label: '电子邮箱',
+        placeholder: '电子邮箱',
+      },
+      password: {
+        label: '密码',
+        placeholder: '••••••',
+      },
+      passwordConfirmation: {
+        label: '确认密码',
+        placeholder: '••••••',
+      }
+    }
+  },
   period: {
     today: '今天',
     yesterday: '昨天',
