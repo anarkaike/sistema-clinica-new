@@ -1,5 +1,8 @@
 import './bootstrap';
 import 'flowbite';
+import '../css/tailwind.css'
+import '../css/app.scss'
+// estilos globais são carregados via entrada CSS do Vite
 
 // Configuração simplificada do Day.js
 import dayjs from 'dayjs';

@@ -125,6 +125,7 @@ const zhCN: MessageSchema = {
   report: { label: '报告' },
   validation: {
     invalid: '无效的值',
+    requiredField: '{field}是必填项',
     invalidType: '无效的类型',
     invalidString: '无效的字符串',
     invalidNumber: '无效的数字',
