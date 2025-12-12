@@ -1,21 +1,15 @@
 <template>
   <a-form :model="form" :rules="rules" layout="vertical" @finish="submit" class="!space-y-4">
 
-    <a-form-item name="email">
-      <label for="email" class="text-white/50 pl-2">{{ t('entities.user.email.label') }}</label>
-      <FieldInput id="email" v-model:value="form.email" :placeholder="t('entities.user.email.placeholder')" autocomplete="email"
-        class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/70 placeholder-white-500 "
-        icon-left="Mail"
-      />
-    </a-form-item>
+    <FormField name="email" id="email" :label="t('entities.user.email.label')" theme="dark"
+      v-model:value="form.email" :placeholder="t('entities.user.email.placeholder')" autocomplete="email"
+      icon-left="Mail"
+    />
 
-    <a-form-item name="password">
-      <label for="password" class="text-white/30 text-xs pl-2">{{ t('entities.user.password.label') }}</label>
-      <FieldInput type="password" id="password" v-model:value="form.password" :placeholder="t('entities.user.password.placeholder')" autocomplete="current-password"
-        class="!bg-neutral-50/20 !focus:bg-neutral-50/30 !text-white !focus:text-white !border-white/20 !focus:border-white/40 placeholder-white-500"
-        icon-left="Lock"
-      />
-    </a-form-item>
+    <FormField name="password" id="password" :label="t('entities.user.password.label')" theme="dark" type="password"
+      v-model:value="form.password" :placeholder="t('entities.user.password.placeholder')" autocomplete="current-password"
+      icon-left="Lock"
+    />
     
     <GlobalButton type="submit" :label="t('auth.login')" icon="LogIn" class="w-full !border-0 !mt-2" color="blue" appearance="solid" />
 
@@ -32,7 +26,7 @@ import { reactive, computed, ref }       from 'vue'
 import { useI18n }        from 'vue-i18n'
 import { login }          from '../data/api'
 import { useAuthStore }   from '@/stores/auth.js'
-import FieldInput         from '@components/forms/FieldInput.vue'
+import FormField          from '@components/forms/FormField.vue'
 import GlobalButton       from '@components/ui/buttons/GlobalButton.vue'
 
 const { t }       = useI18n()
