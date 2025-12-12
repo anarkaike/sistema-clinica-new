@@ -21,11 +21,11 @@ class AuthController
     public function token(Request $request)
     {
         $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string|min:6',
+            'email'     => 'required|email',
+            'password'  => 'required|string|min:6',
         ], [], [
-            'email' => __('api.attributes.email'),
-            'password' => __('api.attributes.password'),
+            'email'     => __('api.attributes.email'),
+            'password'  => __('api.attributes.password'),
         ]);
 
         $user = User::where('email', $request->input('email'))->first();
@@ -35,11 +35,10 @@ class AuthController
         }
 
         $token = $user->createToken('api')->plainTextToken;
-        
-        return $this->successResponse([
+        return response()->json([
             'token' => $token,
-            'user' => $user->only(['id', 'name', 'email'])
-        ], __('api.login_success'));
+            'user'  => $user->only(['id', 'name', 'email', 'preferred_locale']),
+        ]);
     }
 
     /**
@@ -60,4 +59,3 @@ class AuthController
         return $this->successResponse(null, __('api.logout_success'));
     }
 }
-

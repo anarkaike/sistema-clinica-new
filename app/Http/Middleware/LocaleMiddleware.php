@@ -11,16 +11,24 @@ class LocaleMiddleware
     {
         $locale = $this->resolveLocale($request);
         app()->setLocale($locale);
-        try { session(['locale' => $this->toFrontendLocale($locale)]); } catch (\Throwable $e) {}
+        try {
+            if (method_exists($request, 'hasSession') && $request->hasSession()) {
+                $request->session()->put('locale', $this->toFrontendLocale($locale));
+            }
+        } catch (\Throwable $e) {}
         return $next($request);
     }
 
     private function resolveLocale(Request $request): string
     {
-        $fromSession = $request->session()->get('locale');
-        if (is_string($fromSession) && $fromSession !== '') {
-            return $this->toBackendLocale($fromSession);
-        }
+        try {
+            if (method_exists($request, 'hasSession') && $request->hasSession()) {
+                $fromSession = $request->session()->get('locale');
+                if (is_string($fromSession) && $fromSession !== '') {
+                    return $this->toBackendLocale($fromSession);
+                }
+            }
+        } catch (\Throwable $e) {}
         $userPref = $this->userPreferredLocale($request);
         if ($userPref) {
             return $this->toBackendLocale($userPref);
@@ -45,21 +53,27 @@ class LocaleMiddleware
                 if ($pref) return $pref;
             }
         } catch (\Throwable $e) {}
-        $sessionUser = $request->session()->get('user');
-        if (is_array($sessionUser) && is_string($sessionUser['preferred_locale'] ?? null)) {
-            return $sessionUser['preferred_locale'];
-        }
+        try {
+            if (method_exists($request, 'hasSession') && $request->hasSession()) {
+                $sessionUser = $request->session()->get('user');
+                if (is_array($sessionUser) && is_string($sessionUser['preferred_locale'] ?? null)) {
+                    return $sessionUser['preferred_locale'];
+                }
+            }
+        } catch (\Throwable $e) {}
         return null;
     }
 
     private function businessLocale(Request $request): ?string
     {
         try {
-            $bizId = $request->session()->get('business_id');
-            if ($bizId) {
-                $row = \Illuminate\Support\Facades\DB::table('businesses')->select('locale')->where('business_id', $bizId)->first();
-                $loc = $row?->locale ?? null;
-                if (is_string($loc) && $loc !== '') return $loc;
+            if (method_exists($request, 'hasSession') && $request->hasSession()) {
+                $bizId = $request->session()->get('business_id');
+                if ($bizId) {
+                    $row = \Illuminate\Support\Facades\DB::table('businesses')->select('locale')->where('business_id', $bizId)->first();
+                    $loc = $row?->locale ?? null;
+                    if (is_string($loc) && $loc !== '') return $loc;
+                }
             }
         } catch (\Throwable $e) {}
         return null;
@@ -76,7 +90,7 @@ class LocaleMiddleware
             'fr-FR' => 'fr_FR',
             'it-IT' => 'it_IT',
             'de-DE' => 'de_DE',
-            'en' => 'en',
+            'en'    => 'en',
             'pt_BR' => 'pt_BR',
             'es_ES' => 'es_ES',
             'ja_JP' => 'ja_JP',
@@ -92,7 +106,7 @@ class LocaleMiddleware
     {
         $map = [
             'pt_BR' => 'pt-BR',
-            'en' => 'en-US',
+            'en'    => 'en-US',
             'es_ES' => 'es-ES',
             'ja_JP' => 'ja-JP',
             'zh_CN' => 'zh-CN',

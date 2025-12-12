@@ -10,11 +10,11 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class ClinicRegistrationTest extends TestCase
+class BusinessRegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_register_clinic_creates_all_entities_and_logs_in(): void
+    public function test_register_business_creates_all_entities_and_logs_in(): void
     {
         $payload = [
             'business' => [
@@ -31,7 +31,7 @@ class ClinicRegistrationTest extends TestCase
             ],
         ];
 
-        $response = $this->post('/register/clinic', $payload);
+        $response = $this->post('/register/business', $payload);
         $response->assertRedirect('/dashboard');
 
         $this->assertDatabaseHas('users', ['email' => 'admin@aurora.com']);

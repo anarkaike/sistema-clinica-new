@@ -16,20 +16,18 @@
         <RegisterForm       v-else-if="activeRegisterPage"        @click-back-to-login="toPageLogin" />
         <ForgotPasswordForm v-else-if="activeForgotPasswordPage"  @click-back-to-login="toPageLogin" />
       </div>
-      <div class="mt-6 text-center text-white/60 text-xs">
-        {{ t('app.footer') }}
-      </div>
+      <div class="mt-6 text-center text-white/60 text-xs">{{ t('app.footer') }}</div>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import ForgotPasswordForm       from '@/Pages/Auth/components/ForgotPasswordForm.vue'
 import { computed, ref }        from 'vue'
 import { useI18n }              from 'vue-i18n'
 import LocaleSwitcher           from '@/components/ui/LocaleSwitcher.vue'
-import LoginForm                from '@/Pages/Auth/components/LoginForm.vue'
-import RegisterForm             from '@/Pages/Auth/components/RegisterForm.vue'
+import LoginForm                from '@/modules/auth/ui/LoginForm.vue'
+import RegisterForm             from '@/modules/auth/ui/RegisterForm.vue'
+import ForgotPasswordForm       from '@/modules/auth/ui/ForgotPasswordForm.vue'
 
 const { t }                     = useI18n()
 enum PAGES {

@@ -104,8 +104,9 @@ import { useI18n } from 'vue-i18n'
 defineOptions({ inheritAttrs: false })
 const attrs = useAttrs()
 const buttonAttrs = computed(() => {
-  const { class: _c, style: _s, ...rest } = attrs
-  return rest
+  const { class: _c, style: _s, type: btnType, ...rest } = attrs
+  const mapped = btnType ? { ...rest, htmlType: btnType } : rest
+  return mapped
 })
 
 const props = defineProps({
