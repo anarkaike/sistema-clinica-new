@@ -1,21 +1,19 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { login, registerBusiness, requestPasswordReset } from '../data/api'
-import { i18n } from '../../../i18n'
-
-vi.mock('@inertiajs/vue3', () => ({
-  router: { post: (_url: string, _data: any, opts: any) => { opts?.onSuccess?.() } },
-  usePage: () => ({ props: { auth: { token: 't', user: { id: 1 } } } })
-}))
+import * as httpMod from '../../../services/http'
 
 describe('auth api forms', () => {
-  beforeEach(() => { vi.resetModules() })
+  beforeEach(() => { vi.resetModules(); vi.restoreAllMocks() })
 
-  it('login retorna sessão via Inertia', async () => {
+  it('login retorna sessão via API', async () => {
+    vi.spyOn(httpMod, 'postJSON').mockResolvedValueOnce({ success: true, data: { token: 't', user: { id: 1 }, expiresAt: 123 } } as any)
     const session = await login({ username: 'a', password: 'b' })
     expect((session as any)?.token).toBe('t')
+    expect((session as any)?.user?.id).toBe(1)
   })
 
-  it('registerBusiness retorna sessão via Inertia', async () => {
+  it('registerBusiness retorna sessão via API', async () => {
+    vi.spyOn(httpMod, 'postJSON').mockResolvedValueOnce({ success: true, data: { token: 't', user: { id: 1 }, expiresAt: 123 } } as any)
     const session = await registerBusiness({
       business: { name: 'Clinica' },
       unit:     { email: 'u@ex.com' },
@@ -25,6 +23,7 @@ describe('auth api forms', () => {
   })
 
   it('requestPasswordReset resolve boolean conforme resultado', async () => {
+    vi.spyOn(httpMod, 'postJSON').mockResolvedValueOnce({ success: true })
     const ok = await requestPasswordReset({ email: 'a@a.com' })
     expect(ok).toBe(true)
   })

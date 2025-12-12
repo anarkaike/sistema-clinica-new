@@ -352,12 +352,19 @@ const jaJP: MessageSchema = {
       logo: 'ロゴ',
       loginBackground: 'ログイン画面の背景'
     },
-    clinicInfo: 'クリニック情報',
-    unitName: '拠点名',
-    contactEmail: '連絡用メール',
-    phone: '電話番号',
-    timezone: 'タイムゾーン',
-    timezones: { sao_paulo_utc3: 'サンパウロ (UTC-3)' },
+  clinicInfo: 'クリニック情報',
+  unitName: '拠点名',
+  contactEmail: '連絡用メール',
+  phone: '電話番号',
+  timezone: 'タイムゾーン',
+  time: {
+    selectTime: '時間を選択',
+    rangeLabel: '時間範囲'
+  },
+  date: {
+    selectLabel: '日付を選択'
+  },
+  timezones: { sao_paulo_utc3: 'サンパウロ (UTC-3)' },
     address: '住所',
     openingHours: '営業時間',
     repeatHours: '営業時間の繰り返し',

@@ -35,10 +35,15 @@ class AuthController
         }
 
         $token = $user->createToken('api')->plainTextToken;
-        return response()->json([
-            'token' => $token,
-            'user'  => $user->only(['id', 'name', 'email', 'preferred_locale']),
-        ]);
+        $expiresAt = now()->addHours(8)->getTimestamp();
+        return $this->successResponse(
+            [
+                'token' => $token,
+                'user'  => $user->only(['id', 'name', 'email', 'preferred_locale']),
+                'expiresAt' => $expiresAt,
+            ],
+            __('api.login_success')
+        );
     }
 
     /**

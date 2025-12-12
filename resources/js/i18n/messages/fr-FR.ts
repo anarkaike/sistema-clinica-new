@@ -402,6 +402,13 @@ const frFR: MessageSchema = {
     improved: 'Amélioration par rapport à la période précédente',
     worsened: 'Détérioration par rapport à la période précédente'
   },
+  time: {
+    selectTime: 'Sélectionner l’heure',
+    rangeLabel: 'Intervalle horaire'
+  },
+  date: {
+    selectLabel: 'Sélectionner la date'
+  },
   themeBuilder: {
     tabs: {
       full: 'Thème complet',

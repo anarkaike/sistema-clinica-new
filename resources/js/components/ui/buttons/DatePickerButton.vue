@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton v-bind="$attrs" :label="buttonLabel" icon="Calendar" color="neutral" appearance="soft" popover caret>
+  <GlobalButton v-bind="$attrs" :label="buttonLabel" icon="Calendar" color="neutral" appearance="soft" popover caret :loading="loading">
     <template #popover>
       <div class="space-y-2">
         <a-date-picker class="w-full" v-model:open="dpOpen" v-model:value="innerValue" format="DD/MM/YYYY" valueFormat="YYYY-MM-DD" :allowClear="false" @change="onChange" />
@@ -17,7 +17,10 @@ import dayjs from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
 dayjs.extend(customParseFormat)
 import { computed, ref, watch } from 'vue'
-const props = defineProps({ value: { type: String, default: '' }, modelValue: { type: String, default: '' } })
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+const props = defineProps({ value: { type: String, default: '' }, modelValue: { type: String, default: '' }, loading: { type: Boolean, default: false } })
 const emit = defineEmits(['update:value','update:modelValue','clear'])
 const currentValue = computed(() => props.modelValue || props.value)
 const innerValue = ref('')
@@ -25,5 +28,5 @@ watch(currentValue, (v) => { innerValue.value = v || '' }, { immediate: true })
 const valueDayjs = computed(() => (typeof currentValue.value === 'string' && currentValue.value) ? dayjs(currentValue.value, 'YYYY-MM-DD') : null)
 const dpOpen = ref(true)
 function onChange(date){ const v = (typeof date === 'string') ? date : (date ? date.format('YYYY-MM-DD') : ''); emit('update:value', v); emit('update:modelValue', v); dpOpen.value = false; window.dispatchEvent(new CustomEvent('global-popover-open', { detail: 'force-close' })) }
-const buttonLabel = computed(() => (valueDayjs.value && valueDayjs.value.isValid()) ? valueDayjs.value.format('DD/MM/YYYY') : 'Selecionar data')
+const buttonLabel = computed(() => (valueDayjs.value && valueDayjs.value.isValid()) ? valueDayjs.value.format('DD/MM/YYYY') : t('date.selectLabel'))
 </script>

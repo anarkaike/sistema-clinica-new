@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Services\BusinessRegistrationService;
 use Illuminate\Http\Request;
+use App\Http\Traits\ApiResponseTrait;
 
 class BusinessRegistrationController extends Controller
 {
+    use ApiResponseTrait;
     public function store(Request $request, BusinessRegistrationService $service)
     {
         $validated = $request->validate([
@@ -26,20 +28,18 @@ class BusinessRegistrationController extends Controller
         $result     = $service->register($validated);
 
         $token      = base64_encode($result['user']->email . '|' . now()->timestamp);
-        $expiresAt  = now()->addHours(8)->toIso8601String();
+        $expiresAt  = now()->addHours(8)->getTimestamp();
 
-        session([
-            'user' => [
+        return $this->createdResponse([
+            'token' => $token,
+            'user'  => [
                 'id'                => $result['user']->getKey(),
                 'name'              => $result['user']->name,
                 'email'             => $result['user']->email,
                 'business_id'       => $result['membership']->business_id,
                 'business_unit_id'  => $result['membership']->business_unit_id,
             ],
-            'token'         => $token,
-            'expires_at'    => $expiresAt,
-        ]);
-
-        return redirect()->route('dashboard');
+            'expiresAt' => $expiresAt,
+        ], __('api.login_success'));
     }
 }

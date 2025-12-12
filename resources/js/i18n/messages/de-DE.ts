@@ -52,6 +52,13 @@ const deDE: MessageSchema = {
     title:        'Anwendungsname',
     welcome:      'Willkommen',
   },
+  time: {
+    selectTime: 'Uhrzeit auswählen',
+    rangeLabel: 'Zeitintervall'
+  },
+  date: {
+    selectLabel: 'Datum auswählen'
+  },
   avatar: { profile: 'Profil', settings: 'Einstellungen', logout: 'Abmelden' },
   appearance: { light: 'Hell', dark: 'Dunkel' },
   auth: {

@@ -56,6 +56,7 @@ export default {
   filters: { title: 'Filters', clearAll: 'Clear filters', clear: 'Clear', searchPlaceholder: 'Search...', noneActive: 'No active filters', selectCategoryHint: 'Select a category on the side to start', summary: 'Summary', period: 'Period', dermatology: 'Dermatology', aesthetic: 'Aesthetic', select: 'Select' },
   report: { label: 'Report' },
   time: { selectTime: 'Select time', rangeLabel: 'Time Range' },
+  date: { selectLabel: 'Select date' },
   common: {
     searchPlaceholder: 'Search appointments and times...',
     user: 'User', cancel: 'Cancel', save: 'Save', sync: 'Sync', update: 'Update',
