@@ -1,5 +1,5 @@
 <template>
-  <component :is="compName" v-model:value="model" v-bind="compProps" class="!rounded-xl">
+  <component v-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" class="!rounded-xl">
     <template v-if="type==='textarea' && rows">
       <slot />
     </template>
@@ -12,6 +12,10 @@
       <Icon v-if="iconRight" :name="iconRight" class="w-4 h-4 ml-2 text-white/70" />
     </template>
   </component>
+  <div v-else class="relative">
+    <Icon v-if="iconLeft" :name="iconLeft" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-white/70 pointer-events-none z-10" />
+    <component :is="compName" v-model:value="model" v-bind="compProps" class="!rounded-xl has-prefix-icon" />
+  </div>
 </template>
 
 <script setup>
@@ -53,7 +57,9 @@ const compName = computed(() => ({
   'date-quarter': 'a-date-picker',
   'date-year': 'a-date-picker',
   autocomplete: 'a-auto-complete',
+  select: 'a-select',
 }[props.type] || 'a-input'))
+const isSelectWithIcon = computed(() => props.type === 'select' && !!props.iconLeft)
 const compProps = computed(() => {
   const mw = typeof props.minWidth === 'number' ? props.minWidth + 'px' : props.minWidth
   const style = attrs.style ? attrs.style : { minWidth: mw }
@@ -69,6 +75,12 @@ const compProps = computed(() => {
   if (props.type === 'date-quarter') return { ...base, picker: 'quarter', ...attrs }
   if (props.type === 'date-year') return { ...base, picker: 'year', ...attrs }
   if (props.type === 'autocomplete') return { ...base, options: props.options, ...attrs }
+  if (props.type === 'select') return { ...base, options: props.options, allowClear: true, showSearch: true, ...attrs }
   return { ...base, ...attrs }
 })
 </script>
+
+<style scoped>
+:deep(.has-prefix-icon .ant-select-selector) { padding-left: 40px !important; }
+:deep(.ant-select-selection-search-input) { padding-left: 30px !important; }
+</style>

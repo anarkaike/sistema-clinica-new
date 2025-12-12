@@ -6,6 +6,10 @@ export default {
         placeholder: 'Clinica Care S.L.'
       }
     },
+    marketVertical: {
+      label: 'Mercado',
+      placeholder: 'Seleccione el mercado'
+    },
     user: {
       name: {
         label: 'Nombre completo',
