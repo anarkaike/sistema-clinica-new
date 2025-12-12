@@ -1,0 +1,22 @@
+import { describe, it, expect, vi } from 'vitest'
+import { mount } from '@vue/test-utils'
+import Antd from 'ant-design-vue'
+
+vi.mock('../data/api', () => ({
+  login: vi.fn(async () => ({ token: 'tok' }))
+}))
+vi.mock('@/stores/auth.js', () => ({
+  useAuthStore: () => ({ setSession: vi.fn() })
+}))
+
+import LoginForm from '../LoginForm.vue'
+import { login } from '../data/api'
+
+describe('LoginForm submit', () => {
+  it('clica no botão e dispara submit via a-form', async () => {
+    const w = mount(LoginForm, { global: { plugins: [Antd] } })
+    await w.find('button[type="submit"]').trigger('click')
+    expect(login).toHaveBeenCalled()
+  })
+})
+

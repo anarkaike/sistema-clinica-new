@@ -126,6 +126,7 @@ const jaJP: MessageSchema = {
   report: { label: 'レポート' },
   validation: {
     invalid: '無効な値',
+    requiredField: '{field} は必須です',
     invalidType: '無効な型',
     invalidString: '無効な文字列',
     invalidNumber: '無効な数字',

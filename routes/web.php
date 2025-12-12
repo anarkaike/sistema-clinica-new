@@ -2,6 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
+use App\Models\User;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -16,20 +19,21 @@ Route::get('/login', function () {
 })->name('login');
 
 Route::post('/login', function () {
-    request()->validate([
-        'username' => 'required',
-        'password' => 'required',
+    $data = request()->validate([
+        'username' => ['required','email'],
+        'password' => ['required','string']
     ]);
 
-    $user = [
-        'id' => 1,
-        'name' => request('username'),
-    ];
-    $token = base64_encode(request('username') . '|' . now()->timestamp);
+    $user = User::query()->where('email', $data['username'])->first();
+    if (!$user || !Hash::check($data['password'], (string)($user->password))) {
+        throw ValidationException::withMessages(['username' => __('auth.failed')]);
+    }
+
+    $token = base64_encode($user->email . '|' . now()->timestamp);
     $expiresAt = now()->addHours(8)->toIso8601String();
 
     session([
-        'user' => $user,
+        'user' => [ 'id' => $user->id, 'name' => $user->name, 'email' => $user->email ],
         'token' => $token,
         'expires_at' => $expiresAt,
     ]);

@@ -126,6 +126,7 @@ const deDE: MessageSchema = {
   report: { label: 'Bericht' },
   validation: {
     invalid: 'Ungültiger Wert',
+    requiredField: '{field} ist erforderlich',
     invalidType: 'Ungültiger Typ',
     invalidString: 'Ungültige Zeichenkette',
     invalidNumber: 'Ungültige Nummer',

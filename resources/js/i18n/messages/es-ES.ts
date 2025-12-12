@@ -139,6 +139,7 @@ export default {
   report: { label: 'Informe' },
   validation: {
     invalid: 'Valor no válido', 
+    requiredField: '{field} es obligatorio',
     invalidType: 'Tipo no válido', 
     invalidString: 'Texto no válido', 
     invalidNumber: 'Número no válido',
