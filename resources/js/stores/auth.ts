@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import type { Business, BusinessUnit } from '../modules/auth/domain/model'
 
 const STORAGE_KEY = 'auth:session'
 
@@ -14,6 +15,8 @@ export interface AuthSession {
   token: string | null
   refreshToken?: string | null
   user: SessionUser | null
+  business?: Business | null
+  businessUnit?: BusinessUnit | null
   expiresAt: number | null
 }
 
@@ -27,6 +30,8 @@ export const useAuthStore = defineStore('auth', {
     token: null as string | null,
     refreshToken: null as string | null,
     user: null as SessionUser | null,
+    business: null as Business | null,
+    businessUnit: null as BusinessUnit | null,
     expiresAt: null as number | null,
     _expiryTimer: null as any
   }),
@@ -38,11 +43,13 @@ export const useAuthStore = defineStore('auth', {
       this.token = payload.token ?? null
       this.refreshToken = payload.refreshToken ?? null
       this.user = (payload.user as SessionUser) ?? null
+      this.business = (payload.business as Business) ?? (this.user?.business_id != null ? ({ business_id: Number(this.user.business_id) } as Business) : null)
+      this.businessUnit = (payload.businessUnit as BusinessUnit) ?? (this.user?.business_unit_id != null ? ({ business_unit_id: Number(this.user.business_unit_id), business_id: this.user.business_id != null ? Number(this.user.business_id) : undefined } as BusinessUnit) : null)
       this.expiresAt = (payload.expiresAt as number) ?? null
       try {
         localStorage.setItem(
           STORAGE_KEY,
-          JSON.stringify({ token: this.token, refreshToken: this.refreshToken, user: this.user, expiresAt: this.expiresAt })
+          JSON.stringify({ token: this.token, refreshToken: this.refreshToken, user: this.user, business: this.business, businessUnit: this.businessUnit, expiresAt: this.expiresAt })
         )
       } catch {}
       this._scheduleExpiry()
@@ -53,6 +60,8 @@ export const useAuthStore = defineStore('auth', {
         this.token = data.token ?? null
         this.refreshToken = data.refreshToken ?? null
         this.user = (data.user as SessionUser) ?? null
+        this.business = (data.business as Business) ?? null
+        this.businessUnit = (data.businessUnit as BusinessUnit) ?? null
         this.expiresAt = (data.expiresAt as number) ?? null
         this._scheduleExpiry()
       }
@@ -61,6 +70,8 @@ export const useAuthStore = defineStore('auth', {
       this.token = null
       this.refreshToken = null
       this.user = null
+      this.business = null
+      this.businessUnit = null
       this.expiresAt = null
       try { localStorage.removeItem(STORAGE_KEY) } catch {}
       if (this._expiryTimer) { clearTimeout(this._expiryTimer); this._expiryTimer = null }

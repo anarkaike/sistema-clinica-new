@@ -24,14 +24,19 @@ export async function login(payload: { username: string; password: string }): Pr
   }
 }
 
-export async function registerBusiness(payload: Infer<typeof RegisterBusinessInput>): Promise<Partial<AuthSession> | null> {
+export async function registerBusiness(payload: Infer<typeof RegisterBusinessInput>): Promise<Partial<AuthSession> | { errors?: Record<string, string[]>; message?: string } | null> {
   try {
     const res = await postJSON('/v1/auth/register-business', payload as any)
     const data = (res?.data ?? res) as any
     if (!data || !data.token) return null
     const expiresAt = (data.expiresAt as number) ?? null
     return { token: data.token || null, user: data.user || null, expiresAt }
-  } catch {
+  } catch (e: any) {
+    const status = e?.response?.status
+    const body = e?.response?.data
+    if (status === 422 && body) {
+      return { errors: body.errors || {}, message: body.message || '' }
+    }
     return null
   }
 }
