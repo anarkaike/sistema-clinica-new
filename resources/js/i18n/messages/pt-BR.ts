@@ -13,7 +13,7 @@ export default {
       },
       email: {
         label: 'E-mail',
-        placeholder: 'E-mail',
+        placeholder: 'E-mail Profissional',
       },
       password: {
         label: 'Senha',
