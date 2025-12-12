@@ -14,7 +14,6 @@ class Membership extends Model
     use SoftDeletes;
     use TenantOwned;
 
-
     protected $table = 'memberships';
     protected $primaryKey = 'membership_id';
     public $incrementing = true;
