@@ -52,7 +52,7 @@ const itIT: MessageSchema = {
     title: 'Nome Applicazione',
     welcome: 'Benvenuto',
   },
-  filters: { title: 'Filtri', clearAll: 'Pulisci filtri', clear: 'Pulisci', searchPlaceholder: 'Cerca...', noneActive: 'Nessun filtro attivo', selectCategoryHint: 'Seleziona una categoria a destra per iniziare', summary: 'Riepilogo' },
+  filters: { title: 'Filtri', clearAll: 'Pulisci filtri', clear: 'Pulisci', searchPlaceholder: 'Cerca...', noneActive: 'Nessun filtro attivo', selectCategoryHint: 'Seleziona una categoria a destra per iniziare', summary: 'Riepilogo', period: 'Periodo', dermatology: 'Dermatologia', aesthetic: 'Estetica', select: 'Seleziona' },
   avatar: { profile: 'Profilo', settings: 'Impostazioni', logout: 'Esci' },
   appearance: { light: 'Chiaro', dark: 'Scuro' },
   auth: {
