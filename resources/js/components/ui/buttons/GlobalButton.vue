@@ -19,7 +19,7 @@
       <a-button
         v-bind="buttonAttrs"
         :disabled="disabled || loading"
-        :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
+        :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', sizeClass, appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
         :style="mergeStyle(computedButtonStyle, attrs.style)"
         size="middle"
         @click="onClick"
@@ -43,7 +43,7 @@
       <a-button v-else
         v-bind="buttonAttrs"
         :disabled="disabled || loading"
-        :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
+        :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', sizeClass, appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
         :style="mergeStyle(computedButtonStyle, attrs.style)"
         size="middle"
         @click="onClick"
@@ -68,7 +68,7 @@
       <a-button
         v-bind="buttonAttrs"
         :disabled="disabled || loading"
-        :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
+        :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', sizeClass, appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
         :style="mergeStyle(computedButtonStyle, attrs.style)"
         size="middle"
         @click="onClick"
@@ -89,7 +89,7 @@
     <a-button v-else
       v-bind="buttonAttrs"
       :disabled="disabled || loading"
-      :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
+      :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', sizeClass, appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
       :style="mergeStyle(computedButtonStyle, attrs.style)"
       size="middle"
       @click="onClick"
@@ -165,7 +165,7 @@ function confirmAction(){ emit('confirm'); closeAll() }
 
 const hasCaret = computed(() => (props.caret ?? true) && (props.popover || props.confirm))
 
-const sizeClass = computed(() => ({ sm: 'h-8 px-3 text-sm', md: 'h-9 px-3 text-sm', lg: 'h-10 px-4 text-base' }[props.size]))
+const sizeClass = computed(() => ({ sm: 'h-8 px-3 text-xs sm:text-sm', md: 'h-9 px-3 text-sm sm:text-base', lg: 'h-10 px-4 text-base sm:text-lg' }[props.size]))
 
 const colorMap = {
   neutral: { solid: 'bg-neutral-600 text-white', outline: 'bg-transparent border border-neutral-300 text-neutral-700', soft: 'bg-neutral-100 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-neutral-700 !border-0' },

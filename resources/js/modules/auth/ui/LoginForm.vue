@@ -11,7 +11,7 @@
     
     <GlobalButton type="submit" :label="t('auth.login')" icon="LogIn" class="w-full !border-0 !mt-2" color="blue" appearance="solid" :loading="loading" :disabled="loading" />
 
-    <div class="flex gap-2 mt-5"> 
+    <div class="md:flex space-y-5 md:space-y-0 gap-2 mt-5"> 
       <GlobalButton @click.stop="emit('click-forgot-password')" :label="t('auth.forgotPassword')" icon="KeyRound" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 hover:!text-white" />
       <GlobalButton @click.stop="emit('click-register')" :label="t('auth.register')" icon="UserPlus" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 hover:!text-white" />
     </div>

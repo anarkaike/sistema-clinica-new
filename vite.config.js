@@ -1,8 +1,20 @@
-import { defineConfig } from 'vite';
-import path from 'path';
-import laravel from 'laravel-vite-plugin';
-import tailwindcss from '@tailwindcss/vite';
-import vue from '@vitejs/plugin-vue';
+import { defineConfig } from 'vite'
+import path from 'path'
+import laravel from 'laravel-vite-plugin'
+import tailwindcss from '@tailwindcss/vite'
+import vue from '@vitejs/plugin-vue'
+import os from 'os'
+
+function getLocalIPv4() {
+  const nets = os.networkInterfaces()
+  for (const name of Object.keys(nets)) {
+    for (const net of nets[name] || []) {
+      if (net.family === 'IPv4' && !net.internal) return net.address
+    }
+  }
+  return null
+}
+const devHost = process.env.VITE_DEV_HOST || getLocalIPv4() || '0.0.0.0'
 
 export default defineConfig({
     resolve: {
@@ -33,4 +45,10 @@ export default defineConfig({
         vue(),
         tailwindcss(),
     ],
+    server: {
+        host: true,
+        port: 5173,
+        cors: true,
+        hmr: { host: devHost },
+    },
 });
