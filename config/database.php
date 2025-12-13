@@ -8,8 +8,8 @@ if (! $__PGSQL_URL && env('DB_ENDPOINT')) {
     $user = env('DB_USERNAME', 'root');
     $pass = env('DB_PASSWORD', '');
     $host = env('DB_HOST', '127.0.0.1');
-    $db   = env('DB_DATABASE', 'laravel');
-    $ssl  = env('DB_SSLMODE', 'require');
+    $db = env('DB_DATABASE', 'laravel');
+    $ssl = env('DB_SSLMODE', 'require');
     $endpoint = env('DB_ENDPOINT');
     $__PGSQL_URL = sprintf('postgresql://%s:%s@%s/%s?options=endpoint%%3D%s&sslmode=%s', $user, $pass, $host, $db, $endpoint, $ssl);
 }
@@ -80,6 +80,7 @@ return [
                         $options[\constant('PDO::MYSQL_ATTR_SSL_CA')] = $value;
                     }
                 }
+
                 return $options;
             })() : [],
         ],
@@ -109,6 +110,7 @@ return [
                         $options[\constant('PDO::MYSQL_ATTR_SSL_CA')] = $value;
                     }
                 }
+
                 return $options;
             })() : [],
         ],

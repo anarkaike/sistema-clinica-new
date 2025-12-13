@@ -12,4 +12,3 @@ class RepositoryBindingTest extends TestCase
         $this->assertInstanceOf(\App\Repositories\BusinessRepository::class, $repo);
     }
 }
-

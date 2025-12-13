@@ -2,18 +2,18 @@
 
 namespace App\Exceptions;
 
-use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
-use Throwable;
-use Illuminate\Validation\ValidationException;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Http\Exceptions\ThrottleRequestsException;
+use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Throwable;
 
 class Handler extends ExceptionHandler
 {
@@ -53,7 +53,6 @@ class Handler extends ExceptionHandler
      * Render an exception into an HTTP response.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \Throwable  $e
      * @return \Symfony\Component\HttpFoundation\Response
      *
      * @throws \Throwable
@@ -71,9 +70,7 @@ class Handler extends ExceptionHandler
     /**
      * Handle API exceptions
      *
-     * @param Request $request
-     * @param Throwable $exception
-     * @return JsonResponse
+     * @param  Request  $request
      */
     private function handleApiException($request, Throwable $exception): JsonResponse
     {
@@ -118,7 +115,7 @@ class Handler extends ExceptionHandler
         if ($exception instanceof HttpException) {
             $statusCode = $exception->getStatusCode();
             $message = $exception->getMessage() ?: __('api.error_occurred');
-            
+
             return $this->errorResponse($message, $statusCode);
         }
 
@@ -131,7 +128,7 @@ class Handler extends ExceptionHandler
                     'exception' => get_class($exception),
                     'file' => $exception->getFile(),
                     'line' => $exception->getLine(),
-                    'trace' => $exception->getTraceAsString()
+                    'trace' => $exception->getTraceAsString(),
                 ]
             );
         }
@@ -141,11 +138,6 @@ class Handler extends ExceptionHandler
 
     /**
      * Return a standardized JSON error response
-     *
-     * @param string $message
-     * @param int $code
-     * @param array $errors
-     * @return JsonResponse
      */
     private function errorResponse(string $message, int $code, array $errors = []): JsonResponse
     {
@@ -154,7 +146,7 @@ class Handler extends ExceptionHandler
             'message' => $message,
         ];
 
-        if (!empty($errors)) {
+        if (! empty($errors)) {
             $response['errors'] = $errors;
         }
 

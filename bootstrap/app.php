@@ -1,4 +1,5 @@
 <?php
+
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 
 use Illuminate\Foundation\Application;
@@ -34,7 +35,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 if ($e instanceof \Illuminate\Validation\ValidationException) {
                     return null;
                 }
-                $requestId = (string)($request->header('X-Request-Id') ?: \Illuminate\Support\Str::uuid()->toString());
+                $requestId = (string) ($request->header('X-Request-Id') ?: \Illuminate\Support\Str::uuid()->toString());
                 $tenantId = \App\Services\TenantContext::fromRequest($request)->businessId();
                 $title = class_basename($e);
                 if ($e instanceof \Illuminate\Auth\AuthenticationException) {
@@ -48,6 +49,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 } else {
                     $status = method_exists($e, 'getStatusCode') ? $e->getStatusCode() : (method_exists($e, 'status') ? $e->status() : 500);
                 }
+
                 return response()->json([
                     'type' => 'about:blank',
                     'title' => $title,

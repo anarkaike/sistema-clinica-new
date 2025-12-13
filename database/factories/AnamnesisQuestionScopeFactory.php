@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\AnamnesisQuestionScope;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{AnamnesisQuestionScope};
 
 class AnamnesisQuestionScopeFactory extends Factory
 {

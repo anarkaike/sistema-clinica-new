@@ -2,11 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Traits\TenantOwned;
-
 
 class NotificationSetting extends Model
 {
@@ -14,16 +13,19 @@ class NotificationSetting extends Model
     use SoftDeletes;
     use TenantOwned;
 
-
     protected $table = 'notification_settings';
+
     protected $primaryKey = 'notification_setting_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['business_unit_id', 'business_id', 'user_id', 'email_alerts', 'msg_alerts', 'appointment_reminders', 'marketing_emails'];
-    protected $casts = ['email_alerts' => 'boolean', 'msg_alerts' => 'boolean', 'appointment_reminders' => 'boolean', 'marketing_emails' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['email_alerts' => 'boolean', 'msg_alerts' => 'boolean', 'appointment_reminders' => 'boolean', 'marketing_emails' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function businessUnit()
     {
@@ -39,5 +41,4 @@ class NotificationSetting extends Model
     {
         return $this->belongsTo(\App\Models\User::class, 'user_id', 'id');
     }
-
 }

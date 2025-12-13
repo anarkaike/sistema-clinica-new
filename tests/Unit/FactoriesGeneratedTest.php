@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use Tests\TestCase;
 use Database\Factories\PlanFactory;
+use Tests\TestCase;
 
 class FactoriesGeneratedTest extends TestCase
 {
@@ -12,4 +12,3 @@ class FactoriesGeneratedTest extends TestCase
         $this->assertTrue(class_exists(PlanFactory::class));
     }
 }
-

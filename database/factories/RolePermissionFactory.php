@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\RolePermission;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{RolePermission};
 
 class RolePermissionFactory extends Factory
 {

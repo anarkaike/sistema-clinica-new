@@ -7,7 +7,9 @@ use Laravel\Mcp\Server;
 class LaravelBoost extends Server
 {
     protected string $name = 'laravel-boost';
+
     protected string $version = '0.0.1';
+
     protected string $instructions = <<<'MARKDOWN'
         Instructions describing how to use the server and its features.
     MARKDOWN;
@@ -18,6 +20,8 @@ class LaravelBoost extends Server
         \App\Mcp\Tools\ListEnvVars::class,
         \App\Mcp\Tools\GetConfig::class,
     ];
+
     protected array $resources = [];
+
     protected array $prompts = [];
 }

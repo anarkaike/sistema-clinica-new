@@ -2,32 +2,34 @@
 
 namespace App\Models;
 
-use LaravelLang\Models\HasTranslations;
+use App\Models\Concerns\SyncScopes;
+use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Traits\TenantOwned;
-use App\Models\Concerns\SyncScopes;
-
+use LaravelLang\Models\HasTranslations;
 
 class Service extends Model
 {
-    use HasTranslations;
     use HasFactory;
+    use HasTranslations;
     use SoftDeletes;
-    use TenantOwned;
     use SyncScopes;
-
+    use TenantOwned;
 
     protected $table = 'services';
+
     protected $primaryKey = 'service_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'business_unit_id', 'service_categorie_id', 'name', 'description', 'duration_minutes', 'price', 'price_promotional', 'min_sessions', 'max_sessions', 'session_frequency_notes', 'pre_service_recommendations', 'post_service_recommendations', 'is_active', 'is_package_only', 'created_by', 'updated_by', 'deleted_by'];
-    protected $casts = ['price' => 'decimal:2', 'price_promotional' => 'decimal:2', 'is_active' => 'boolean', 'is_package_only' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['price' => 'decimal:2', 'price_promotional' => 'decimal:2', 'is_active' => 'boolean', 'is_package_only' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function business()
     {
@@ -87,14 +89,14 @@ class Service extends Model
     public function scopeSearch($query, ?string $term)
     {
         $t = trim((string) $term);
-        if ($t === '') return $query;
+        if ($t === '') {
+            return $query;
+        }
         $pattern = "%{$t}%";
+
         return $query->where(function ($q) use ($pattern) {
             $q->whereRaw('services.name ILIKE ?', [$pattern])
-              ->orWhereRaw('services.description ILIKE ?', [$pattern]);
+                ->orWhereRaw('services.description ILIKE ?', [$pattern]);
         });
     }
-
-    
-
 }

@@ -2,31 +2,28 @@
 
 namespace App\Http\Controllers\Api;
 
-use Orion\Http\Controllers\Controller;
+use App\Http\Traits\ApiResponseTrait;
+use App\Services\TenantContext;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Schema;
-use App\Services\TenantContext;
-use App\Http\Traits\ApiResponseTrait;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Orion\Http\Requests\Request as OrionRequest;
+use Orion\Http\Controllers\Controller;
 
 class ResourceController extends Controller
 {
     use ApiResponseTrait;
-    
+
     protected static array $columnCache = [];
+
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
     {
         $query = $this->queryBuilder->buildQuery($this->newModelQuery(), $request);
-        if (!$this->businessFilterEnabled()) {
+        if (! $this->businessFilterEnabled()) {
             return $query;
         }
 
         $businessId = $this->businessIdFromContext($request);
-        if (!$businessId) {
+        if (! $businessId) {
             return $query;
         }
 
@@ -66,21 +63,24 @@ class ResourceController extends Controller
     protected function resolveModel(): Model
     {
         $class = $this->model;
+
         return new $class;
     }
 
     protected function businessIdFromContext(\Orion\Http\Requests\Request $request): ?int
     {
         $ctx = TenantContext::fromRequest($request);
+
         return $ctx->businessId();
     }
 
     protected function tableHasColumnCached(string $table, string $column): bool
     {
         $key = $table.'.'.$column;
-        if (!array_key_exists($key, self::$columnCache)) {
+        if (! array_key_exists($key, self::$columnCache)) {
             self::$columnCache[$key] = Schema::hasColumn($table, $column);
         }
+
         return (bool) self::$columnCache[$key];
     }
 }

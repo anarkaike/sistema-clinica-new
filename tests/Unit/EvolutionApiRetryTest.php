@@ -2,9 +2,9 @@
 
 namespace Tests\Unit;
 
-use Tests\TestCase;
-use Illuminate\Support\Facades\Http;
 use App\Services\Integrations\EvolutionApi;
+use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
 
 class EvolutionApiRetryTest extends TestCase
 {
@@ -24,8 +24,7 @@ class EvolutionApiRetryTest extends TestCase
         $api = new EvolutionApi(1);
         $res = $api->messageSendText('inst1', ['number' => '5599', 'text' => 'hello'], 'IDEMP-RETRY');
 
-        $this->assertSame('sent', (string)($res['status'] ?? ''));
-        $this->assertSame('MSG999', (string)($res['key']['id'] ?? ''));
+        $this->assertSame('sent', (string) ($res['status'] ?? ''));
+        $this->assertSame('MSG999', (string) ($res['key']['id'] ?? ''));
     }
 }
-

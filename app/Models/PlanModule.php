@@ -2,26 +2,28 @@
 
 namespace App\Models;
 
-use LaravelLang\Models\HasTranslations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
+use LaravelLang\Models\HasTranslations;
 
 class PlanModule extends Model
 {
-    use HasTranslations;
     use HasFactory;
-
+    use HasTranslations;
 
     protected $table = 'plan_modules';
+
     protected $primaryKey = 'plan_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = false;
 
     protected $fillable = ['module_id', 'created_by'];
-    protected $casts = ['created_at' => 'datetime'];
 
+    protected $casts = ['created_at' => 'datetime'];
 
     public function plan()
     {
@@ -32,5 +34,4 @@ class PlanModule extends Model
     {
         return $this->belongsTo(\App\Models\Module::class, 'module_id', 'module_id');
     }
-
 }

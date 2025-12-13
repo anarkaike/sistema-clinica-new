@@ -2,12 +2,11 @@
 
 namespace Tests\Feature\Api\Integrations;
 
-use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
 
 class EvolutionMessageControllerTest extends TestCase
 {
@@ -15,7 +14,7 @@ class EvolutionMessageControllerTest extends TestCase
 
     public function test_send_text_persists_message_and_uses_idempotency_header()
     {
-        if (!class_exists(\Spatie\LaravelData\Data::class)) {
+        if (! class_exists(\Spatie\LaravelData\Data::class)) {
             $this->markTestSkipped('Spatie LaravelData não instalado');
         }
         Config::set('evolution.base_url', 'https://evolution.local/api/');
@@ -26,7 +25,7 @@ class EvolutionMessageControllerTest extends TestCase
         Http::fake([
             'evolution.local/api/message/sendText' => Http::response([
                 'status' => 'sent',
-                'message' => [ 'key' => [ 'id' => 'MSG123' ] ],
+                'message' => ['key' => ['id' => 'MSG123']],
                 'messageTimestamp' => '1733700000',
             ], 200),
         ]);
@@ -56,7 +55,7 @@ class EvolutionMessageControllerTest extends TestCase
 
     public function test_send_media_persists_message_with_caption_and_filename()
     {
-        if (!class_exists(\Spatie\LaravelData\Data::class)) {
+        if (! class_exists(\Spatie\LaravelData\Data::class)) {
             $this->markTestSkipped('Spatie LaravelData não instalado');
         }
         Config::set('evolution.base_url', 'https://evolution.local/api/');
@@ -65,7 +64,7 @@ class EvolutionMessageControllerTest extends TestCase
         Http::fake([
             'evolution.local/api/message/sendMedia' => Http::response([
                 'status' => 'queued',
-                'message' => [ 'key' => [ 'id' => 'MSG999' ] ],
+                'message' => ['key' => ['id' => 'MSG999']],
             ], 200),
         ]);
 

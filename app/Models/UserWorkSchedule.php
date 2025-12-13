@@ -2,11 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Traits\TenantOwned;
-
 
 class UserWorkSchedule extends Model
 {
@@ -14,16 +13,19 @@ class UserWorkSchedule extends Model
     use SoftDeletes;
     use TenantOwned;
 
-
     protected $table = 'user_work_schedules';
+
     protected $primaryKey = 'user_work_schedule_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'business_unit_id', 'user_id', 'day_of_week', 'period_type', 'start_time', 'end_time', 'created_by', 'updated_by', 'deleted_by'];
-    protected $casts = ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function business()
     {
@@ -39,5 +41,4 @@ class UserWorkSchedule extends Model
     {
         return $this->belongsTo(\App\Models\User::class, 'user_id', 'id');
     }
-
 }

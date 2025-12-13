@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\UserWorkSchedule;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{UserWorkSchedule};
 
 class UserWorkScheduleFactory extends Factory
 {

@@ -19,6 +19,7 @@ abstract class BaseSyncRequest extends FormRequest
         if ($this->requireBusinessExists) {
             $businessRules[] = 'exists:businesses,business_id';
         }
+
         return [
             'business_id' => $businessRules,
             'updated_since' => ['nullable', 'date'],
@@ -27,4 +28,3 @@ abstract class BaseSyncRequest extends FormRequest
         ];
     }
 }
-

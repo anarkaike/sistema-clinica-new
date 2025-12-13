@@ -27,7 +27,7 @@ class ListEnvVars extends Tool
                 }
             }
         }
+
         return Response::json($vars);
     }
 }
-

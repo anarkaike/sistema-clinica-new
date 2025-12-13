@@ -21,4 +21,3 @@ class LocaleMiddlewareTest extends TestCase
         $this->assertSame(config('app.locale'), App::getLocale());
     }
 }
-

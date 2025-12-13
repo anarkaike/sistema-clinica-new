@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\SystemNotification;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{SystemNotification};
 
 class SystemNotificationFactory extends Factory
 {

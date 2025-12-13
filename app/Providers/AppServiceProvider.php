@@ -2,14 +2,14 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\URL;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Cache\RateLimiting\Limit;
 use App\Observers\ModelObserver;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -28,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
     {
         RateLimiter::for('api', function ($request) {
             $key = optional($request->user())->id ?: $request->ip();
+
             return Limit::perMinute(120)->by($key);
         });
         if (env('APP_ENV') === 'production') {
@@ -86,11 +87,12 @@ class AppServiceProvider extends ServiceProvider
                     $url = $conn['url'] ?? '';
                     $endpoint = env('DB_ENDPOINT');
                     $hasEndpointParam = is_string($url) && str_contains($url, 'options=endpoint%3D');
-                    if (!$hasEndpointParam && !$endpoint) {
+                    if (! $hasEndpointParam && ! $endpoint) {
                         Log::warning('[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.');
                     }
                 }
-            } catch (\Throwable $e) {}
+            } catch (\Throwable $e) {
+            }
 
             try {
                 DB::listen(function ($query) {
@@ -98,10 +100,11 @@ class AppServiceProvider extends ServiceProvider
                     $time = $query->time; // ms
                     $bindings = $query->bindings;
                     if ($time >= 50) { // só logar queries mais lentas
-                        Log::debug('[DB] Query', [ 'sql' => $sql, 'bindings' => $bindings, 'time_ms' => $time ]);
+                        Log::debug('[DB] Query', ['sql' => $sql, 'bindings' => $bindings, 'time_ms' => $time]);
                     }
                 });
-            } catch (\Throwable $e) {}
+            } catch (\Throwable $e) {
+            }
         }
     }
 }

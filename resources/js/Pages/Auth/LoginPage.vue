@@ -15,6 +15,7 @@
         <LoginForm          v-if="activeLoginPage"                @click-forgot-password="toPageForgotPassword" @click-register="toPageRegister" />
         <RegisterForm       v-else-if="activeRegisterPage"        @click-back-to-login="toPageLogin" />
         <ForgotPasswordForm v-else-if="activeForgotPasswordPage"  @click-back-to-login="toPageLogin" />
+        <RegisterNewPasswordForm v-else-if="activeForgotNewPasswordPage" />
       </div>
       <div class="mt-6 text-center text-white/60 text-xs">{{ t('app.footer') }}</div>
     </div>
@@ -28,12 +29,14 @@ import LocaleSwitcher           from '@/components/ui/LocaleSwitcher.vue'
 import LoginForm                from '@/modules/auth/ui/LoginForm.vue'
 import RegisterForm             from '@/modules/auth/ui/RegisterForm.vue'
 import ForgotPasswordForm       from '@/modules/auth/ui/ForgotPasswordForm.vue'
+import RegisterNewPasswordForm  from '@/modules/auth/ui/RegisterNewPasswordForm.vue'
 
 const { t }                     = useI18n()
 enum PAGES {
   LOGIN                         = 'login',
   REGISTER                      = 'register',
   FORGOT_PASSWORD               = 'forgot_password'
+  ,FORGOT_NEW_PASSWORD          = 'forgot-new-password'
 }
 
 function readPageFromUrl(): PAGES | null {
@@ -43,6 +46,7 @@ function readPageFromUrl(): PAGES | null {
     if (p === PAGES.LOGIN) return PAGES.LOGIN
     if (p === PAGES.REGISTER) return PAGES.REGISTER
     if (p === PAGES.FORGOT_PASSWORD) return PAGES.FORGOT_PASSWORD
+    if (p === PAGES.FORGOT_NEW_PASSWORD) return PAGES.FORGOT_NEW_PASSWORD
   } catch {}
   return null
 }
@@ -63,8 +67,10 @@ onMounted(() => { writePageToUrl(activePage.value) })
 const activeLoginPage           = computed(() => activePage.value === PAGES.LOGIN)
 const activeRegisterPage        = computed(() => activePage.value === PAGES.REGISTER)
 const activeForgotPasswordPage  = computed(() => activePage.value === PAGES.FORGOT_PASSWORD)
+const activeForgotNewPasswordPage  = computed(() => activePage.value === PAGES.FORGOT_NEW_PASSWORD)
 
 const toPageLogin               = () => changePage(PAGES.LOGIN)
 const toPageRegister            = () => changePage(PAGES.REGISTER)
 const toPageForgotPassword      = () => changePage(PAGES.FORGOT_PASSWORD)
+const toPageForgotNewPassword   = () => changePage(PAGES.FORGOT_NEW_PASSWORD)
 </script>

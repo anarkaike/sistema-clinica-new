@@ -10,13 +10,14 @@ class SyncValidator
     {
         $rules = [
             'updated_since' => 'date',
-            'exclude_ids' => 'array'
+            'exclude_ids' => 'array',
         ];
         if ($requireBusiness) {
             $rules['business_id'] = 'required|integer';
         } else {
             $rules['business_id'] = 'integer';
         }
+
         return $request->validate($rules);
     }
 }

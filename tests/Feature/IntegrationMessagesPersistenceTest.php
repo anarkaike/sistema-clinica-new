@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
 
 class IntegrationMessagesPersistenceTest extends TestCase
 {
@@ -19,7 +19,7 @@ class IntegrationMessagesPersistenceTest extends TestCase
         Http::fake([
             '*' => function ($request) {
                 return Http::response(['status' => 'sent', 'key' => ['id' => 'MSG123']], 200);
-            }
+            },
         ]);
 
         $mv = \App\Models\MarketVertical::factory()->create();
@@ -30,7 +30,7 @@ class IntegrationMessagesPersistenceTest extends TestCase
             'business_id' => $business->business_id,
             'instance' => 'my-instance',
             'number' => '5599',
-            'audio' => 'https://example.com/audio.mp3'
+            'audio' => 'https://example.com/audio.mp3',
         ]);
 
         $res->assertStatus(200)->assertJson(['status' => 'sent']);

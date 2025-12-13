@@ -14,12 +14,13 @@ trait EnforcesTenantOwnership
 
     protected function modelTenantId(Model $model): ?int
     {
-        if (isset($model->business_id) && (int)$model->business_id) {
-            return (int)$model->business_id;
+        if (isset($model->business_id) && (int) $model->business_id) {
+            return (int) $model->business_id;
         }
-        if (isset($model->created_by_business_id) && (int)$model->created_by_business_id) {
-            return (int)$model->created_by_business_id;
+        if (isset($model->created_by_business_id) && (int) $model->created_by_business_id) {
+            return (int) $model->created_by_business_id;
         }
+
         return null;
     }
 
@@ -27,14 +28,35 @@ trait EnforcesTenantOwnership
     {
         $userBiz = $this->userBusinessId($user);
         $modelBiz = $this->modelTenantId($model);
-        if ($modelBiz === null) return true;
+        if ($modelBiz === null) {
+            return true;
+        }
+
         return $userBiz !== null && $userBiz === $modelBiz;
     }
 
-    public function viewAny(User $user): bool { return true; }
-    public function view(User $user, Model $model): bool { return $this->owns($user, $model); }
-    public function create(User $user): bool { return $this->userBusinessId($user) !== null; }
-    public function update(User $user, Model $model): bool { return $this->owns($user, $model); }
-    public function delete(User $user, Model $model): bool { return $this->owns($user, $model); }
-}
+    public function viewAny(User $user): bool
+    {
+        return true;
+    }
 
+    public function view(User $user, Model $model): bool
+    {
+        return $this->owns($user, $model);
+    }
+
+    public function create(User $user): bool
+    {
+        return $this->userBusinessId($user) !== null;
+    }
+
+    public function update(User $user, Model $model): bool
+    {
+        return $this->owns($user, $model);
+    }
+
+    public function delete(User $user, Model $model): bool
+    {
+        return $this->owns($user, $model);
+    }
+}

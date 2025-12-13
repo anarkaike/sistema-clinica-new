@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\ServicePackageItem;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{ServicePackageItem};
 
 class ServicePackageItemFactory extends Factory
 {

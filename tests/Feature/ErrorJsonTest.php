@@ -18,7 +18,6 @@ class ErrorJsonTest extends TestCase
             ->get('/api/boom');
 
         $resp->assertStatus(500);
-        $resp->assertJsonStructure(['type','title','status','detail','request_id','tenant_id']);
+        $resp->assertJsonStructure(['type', 'title', 'status', 'detail', 'request_id', 'tenant_id']);
     }
 }
-

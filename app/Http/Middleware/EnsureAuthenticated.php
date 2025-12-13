@@ -10,9 +10,10 @@ class EnsureAuthenticated
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!$request->session()->has('token')) {
+        if (! $request->session()->has('token')) {
             return redirect()->route('login');
         }
+
         return $next($request);
     }
 }

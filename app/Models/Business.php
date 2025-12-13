@@ -6,22 +6,24 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-
 class Business extends Model
 {
     use HasFactory;
     use SoftDeletes;
 
-
     protected $table = 'businesses';
+
     protected $primaryKey = 'business_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['market_vertical_id', 'name', 'plan_id', 'domain', 'slug', 'colors', 'images', 'created_by', 'updated_by', 'deleted_by'];
-    protected $casts = ['colors' => 'array', 'images' => 'array', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['colors' => 'array', 'images' => 'array', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function marketVertical()
     {
@@ -137,5 +139,4 @@ class Business extends Model
     {
         return $this->hasMany(\App\Models\AppointmentIntegration::class, 'business_id', 'business_id');
     }
-
 }

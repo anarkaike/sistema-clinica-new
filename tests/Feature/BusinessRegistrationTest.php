@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\Business;
 use App\Models\BusinessUnit;
-use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -58,4 +57,3 @@ class BusinessRegistrationTest extends TestCase
         ]);
     }
 }
-

@@ -2,26 +2,28 @@
 
 namespace App\Models;
 
+use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Traits\TenantOwned;
-
 
 class ScheduleOverride extends Model
 {
     use HasFactory;
     use TenantOwned;
 
-
     protected $table = 'schedule_overrides';
+
     protected $primaryKey = 'schedule_override_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'business_unit_id', 'user_id', 'start_time', 'end_time', 'reason', 'notes', 'created_by', 'updated_by'];
-    protected $casts = ['start_time' => 'datetime', 'end_time' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
 
+    protected $casts = ['start_time' => 'datetime', 'end_time' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
 
     public function business()
     {
@@ -37,5 +39,4 @@ class ScheduleOverride extends Model
     {
         return $this->belongsTo(\App\Models\User::class, 'user_id', 'id');
     }
-
 }

@@ -2,13 +2,12 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use App\Models\User;
-use App\Models\Role;
 use App\Models\Business;
-use App\Models\Membership;
+use App\Models\Role;
 use App\Models\Service;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class ServicesPatchMultiFieldTest extends TestCase
 {
@@ -49,12 +48,12 @@ class ServicesPatchMultiFieldTest extends TestCase
         ];
 
         $res = $this->withHeader('Authorization', 'Bearer '.$token)
-            ->withHeader('X-Business-Id', (string)$b1->business_id)
+            ->withHeader('X-Business-Id', (string) $b1->business_id)
             ->patchJson('/api/v1/services/'.$service->service_id, $payload);
 
         $res->assertStatus(200);
         $data = $res->json('data') ?: $res->json('data.attributes');
-        $this->assertSame('Proc X Editado', (string)$data['name']);
-        $this->assertSame('Nova desc', (string)$data['description']);
+        $this->assertSame('Proc X Editado', (string) $data['name']);
+        $this->assertSame('Nova desc', (string) $data['description']);
     }
 }

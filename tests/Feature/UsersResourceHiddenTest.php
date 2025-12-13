@@ -2,15 +2,14 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use App\Models\Business;
-use App\Models\Plan;
 use App\Models\MarketVertical;
-use App\Models\User;
 use App\Models\Membership;
+use App\Models\Plan;
 use App\Models\Role;
-use Laravel\Sanctum\Sanctum;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class UsersResourceHiddenTest extends TestCase
 {

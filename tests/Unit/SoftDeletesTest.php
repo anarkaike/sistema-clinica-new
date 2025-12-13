@@ -2,9 +2,9 @@
 
 namespace Tests\Unit;
 
-use Tests\TestCase;
 use App\Models\Business;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Tests\TestCase;
 
 class SoftDeletesTest extends TestCase
 {
@@ -14,4 +14,3 @@ class SoftDeletesTest extends TestCase
         $this->assertArrayHasKey(SoftDeletes::class, $uses);
     }
 }
-

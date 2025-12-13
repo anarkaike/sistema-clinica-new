@@ -17,7 +17,7 @@ class DatabaseSchema extends Tool
     {
         $engine = config('database.default');
 
-        $rows = DB::select(<<<SQL
+        $rows = DB::select(<<<'SQL'
             SELECT table_schema, table_name
             FROM information_schema.tables
             WHERE table_type = 'BASE TABLE'
@@ -36,4 +36,3 @@ class DatabaseSchema extends Tool
         ]);
     }
 }
-

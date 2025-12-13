@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
+use App\Models\Business;
+use App\Models\Role;
+use App\Models\Service;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use App\Models\{User, Role, Business, Membership, Service};
+use Tests\TestCase;
 
 class ServicesPatchCrossTenantForbiddenTest extends TestCase
 {
@@ -33,7 +36,7 @@ class ServicesPatchCrossTenantForbiddenTest extends TestCase
         $token = $user->createToken('test')->plainTextToken;
 
         $res = $this->withHeader('Authorization', 'Bearer '.$token)
-            ->withHeader('X-Business-Id', (string)$b1->business_id)
+            ->withHeader('X-Business-Id', (string) $b1->business_id)
             ->patchJson('/api/v1/services/'.$s2->service_id, ['name' => 'Nao Deve Atualizar']);
 
         $res->assertStatus(404);

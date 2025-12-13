@@ -23,4 +23,3 @@ class LocaleResolutionOrderTest extends TestCase
         $this->assertSame('pt_BR', $json['locale']);
     }
 }
-

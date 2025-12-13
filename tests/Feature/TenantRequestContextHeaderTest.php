@@ -14,4 +14,3 @@ class TenantRequestContextHeaderTest extends TestCase
         $this->assertSame($uuid, $resp->headers->get('X-Request-Id'));
     }
 }
-

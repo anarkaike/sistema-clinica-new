@@ -8,4 +8,4 @@ php artisan key:generate --force
 php artisan package:discover --ansi || true
 php artisan config:cache
 php artisan route:cache
-php artisan migrate --force
+if [ "${RUN_MIGRATIONS:-1}" = "1" ]; then php artisan migrate --force; fi

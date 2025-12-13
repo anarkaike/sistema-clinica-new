@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\SaleItem;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{SaleItem};
 
 class SaleItemFactory extends Factory
 {

@@ -10,7 +10,11 @@ class BaseSyncRequestTest extends TestCase
 {
     private function getRules(): array
     {
-        $req = new class extends BaseSyncRequest { protected bool $requireBusinessExists = false; };
+        $req = new class extends BaseSyncRequest
+        {
+            protected bool $requireBusinessExists = false;
+        };
+
         return $req->rules();
     }
 
@@ -29,7 +33,7 @@ class BaseSyncRequestTest extends TestCase
         $data = [
             'business_id' => 1,
             'updated_since' => now()->toDateTimeString(),
-            'exclude_ids' => [1,2,3]
+            'exclude_ids' => [1, 2, 3],
         ];
         $v = Validator::make($data, $rules);
         $this->assertTrue($v->passes());
@@ -40,7 +44,7 @@ class BaseSyncRequestTest extends TestCase
         $rules = $this->getRules();
         $data = [
             'business_id' => 1,
-            'exclude_ids' => ['a']
+            'exclude_ids' => ['a'],
         ];
         $v = Validator::make($data, $rules);
         $this->assertTrue($v->fails());

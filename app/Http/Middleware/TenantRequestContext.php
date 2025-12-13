@@ -2,27 +2,27 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\TenantContext;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-use App\Services\TenantContext;
 
 class TenantRequestContext
 {
     public function handle(Request $request, Closure $next)
     {
-        $requestId = (string)($request->header('X-Request-Id') ?: Str::uuid()->toString());
+        $requestId = (string) ($request->header('X-Request-Id') ?: Str::uuid()->toString());
         $tenant = TenantContext::fromRequest($request);
         $businessId = $tenant->businessId();
 
         Log::withContext([
-            'request_id'    => $requestId,
-            'tenant_id'     => $businessId,
-            'user_id'       => optional($request->user())->id,
-            'route'         => $request->path(),
-            'method'        => $request->method(),
-            'locale'        => app()->getLocale(),
+            'request_id' => $requestId,
+            'tenant_id' => $businessId,
+            'user_id' => optional($request->user())->id,
+            'route' => $request->path(),
+            'method' => $request->method(),
+            'locale' => app()->getLocale(),
         ]);
 
         if ($businessId) {
@@ -32,12 +32,15 @@ class TenantRequestContext
                 $session = $request->session();
                 $session->put('business_id', $businessId);
                 try {
-                    if (!$session->get('business_locale')) {
+                    if (! $session->get('business_locale')) {
                         $row = \Illuminate\Support\Facades\DB::table('businesses')->select('locale')->where('business_id', $businessId)->first();
                         $loc = $row?->locale ?? null;
-                        if (is_string($loc) && $loc !== '') { $session->put('business_locale', $loc); }
+                        if (is_string($loc) && $loc !== '') {
+                            $session->put('business_locale', $loc);
+                        }
                     }
-                } catch (\Throwable $e) {}
+                } catch (\Throwable $e) {
+                }
             }
         }
         $response = $next($request);
@@ -45,6 +48,7 @@ class TenantRequestContext
             $response->header('X-Request-Id', $requestId);
             $response->header('X-Locale', app()->getLocale());
         }
+
         return $response;
     }
 }

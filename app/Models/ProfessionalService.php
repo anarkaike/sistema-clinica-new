@@ -5,21 +5,23 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-
 class ProfessionalService extends Model
 {
     use HasFactory;
 
-
     protected $table = 'professional_services';
+
     protected $primaryKey = 'user_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = false;
 
     protected $fillable = ['service_id', 'created_by'];
-    protected $casts = ['created_at' => 'datetime'];
 
+    protected $casts = ['created_at' => 'datetime'];
 
     public function user()
     {
@@ -30,5 +32,4 @@ class ProfessionalService extends Model
     {
         return $this->belongsTo(\App\Models\Service::class, 'service_id', 'service_id');
     }
-
 }

@@ -2,8 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Validation\Rule;
-
 class PatientRequest extends Request
 {
     public function commonRules(): array

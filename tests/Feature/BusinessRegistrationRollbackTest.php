@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use App\Models\User;
 use App\Models\Business;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class BusinessRegistrationRollbackTest extends TestCase
 {
@@ -17,17 +17,17 @@ class BusinessRegistrationRollbackTest extends TestCase
         config()->set('database.connections.sqlite.database', ':memory:');
         $this->artisan('migrate');
         $payload = [
-            'business'  => [
-                'name'                  => 'Clinica Rollback',
-                'plan_id'               => 999999,
+            'business' => [
+                'name' => 'Clinica Rollback',
+                'plan_id' => 999999,
             ],
-            'unit'      => [
-                'email'                 => 'rollback@aurora.com',
+            'unit' => [
+                'email' => 'rollback@aurora.com',
             ],
-            'user'      => [
-                'name'                  => 'Admin RB',
-                'email'                 => 'admin.rollback@aurora.com',
-                'password'              => 'password123',
+            'user' => [
+                'name' => 'Admin RB',
+                'email' => 'admin.rollback@aurora.com',
+                'password' => 'password123',
                 'password_confirmation' => 'password123',
             ],
         ];
@@ -39,4 +39,3 @@ class BusinessRegistrationRollbackTest extends TestCase
         $this->assertNull(Business::where('name', 'Clinica Rollback')->first());
     }
 }
-

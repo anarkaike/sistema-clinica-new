@@ -10,20 +10,21 @@ use Illuminate\Support\Str;
 class ScaffoldFromDatabase extends Command
 {
     protected $signature = 'scaffold:db {--overwrite}';
+
     protected $description = 'Gera Models, Resources, Collections, Controllers, Repositories e Policies para cada tabela do Postgres';
 
     public function handle(): int
     {
         $tables = collect(DB::select("SELECT tablename FROM pg_catalog.pg_tables WHERE schemaname = 'public' ORDER BY tablename"))
             ->map(fn ($r) => $r->tablename)
-            ->filter(fn ($t) => !in_array($t, ['pg_statistic', 'pg_type']))
+            ->filter(fn ($t) => ! in_array($t, ['pg_statistic', 'pg_type']))
             ->values();
 
         $basePath = base_path();
 
         foreach ($tables as $table) {
             $model = Str::studly(Str::singular($table));
-            $pkInfo = DB::selectOne(<<<SQL
+            $pkInfo = DB::selectOne(<<<'SQL'
                 SELECT kcu.column_name, c.data_type
                 FROM information_schema.table_constraints tc
                 JOIN information_schema.key_column_usage kcu
@@ -48,21 +49,32 @@ class ScaffoldFromDatabase extends Command
             foreach ($columns as $col) {
                 $c = $col->column_name;
                 $t = $col->data_type;
-                if ($c === $pk) { continue; }
+                if ($c === $pk) {
+                    continue;
+                }
                 $cast = null;
-                if (in_array($t, ['boolean'])) { $cast = 'boolean'; }
-                elseif (in_array($t, ['json', 'jsonb'])) { $cast = 'array'; }
-                elseif (in_array($t, ['timestamp without time zone', 'timestamp with time zone'])) { $cast = 'datetime'; }
-                elseif ($t === 'date') { $cast = 'date'; }
-                elseif (in_array($t, ['real', 'double precision'])) { $cast = 'float'; }
-                elseif (in_array($t, ['numeric', 'decimal'])) { $cast = isset($col->numeric_scale) && $col->numeric_scale !== null ? 'decimal:'.$col->numeric_scale : 'float'; }
-                if ($cast) { $casts[$c] = $cast; }
+                if (in_array($t, ['boolean'])) {
+                    $cast = 'boolean';
+                } elseif (in_array($t, ['json', 'jsonb'])) {
+                    $cast = 'array';
+                } elseif (in_array($t, ['timestamp without time zone', 'timestamp with time zone'])) {
+                    $cast = 'datetime';
+                } elseif ($t === 'date') {
+                    $cast = 'date';
+                } elseif (in_array($t, ['real', 'double precision'])) {
+                    $cast = 'float';
+                } elseif (in_array($t, ['numeric', 'decimal'])) {
+                    $cast = isset($col->numeric_scale) && $col->numeric_scale !== null ? 'decimal:'.$col->numeric_scale : 'float';
+                }
+                if ($cast) {
+                    $casts[$c] = $cast;
+                }
             }
             $hasDeletedAt = $columns->contains(fn ($col) => $col->column_name === 'deleted_at');
             $hasCreatedAt = $columns->contains(fn ($col) => $col->column_name === 'created_at');
             $hasUpdatedAt = $columns->contains(fn ($col) => $col->column_name === 'updated_at');
 
-            $foreignKeys = collect(DB::select(<<<SQL
+            $foreignKeys = collect(DB::select(<<<'SQL'
                 SELECT kcu.column_name AS column_name,
                        ccu.table_name AS foreign_table,
                        ccu.column_name AS foreign_column
@@ -86,12 +98,14 @@ class ScaffoldFromDatabase extends Command
                 $targetModel = Str::studly(Str::singular($targetTable));
                 $targetPk = $fk->foreign_column ?? (Str::singular($targetTable).'_id');
                 $name = Str::camel(preg_replace('/_id$/', '', $col)) ?: Str::camel(Str::singular($targetTable));
-                if (in_array($name, $methodNames)) { $name .= 'Rel'; }
+                if (in_array($name, $methodNames)) {
+                    $name .= 'Rel';
+                }
                 $relationMethods .= "\n    public function {$name}()\n    {\n        return ".'$this'."->belongsTo(\\App\\Models\\{$targetModel}::class, '{$col}', '{$targetPk}');\n    }\n";
                 $methodNames[] = $name;
             }
 
-            $reverseFKs = collect(DB::select(<<<SQL
+            $reverseFKs = collect(DB::select(<<<'SQL'
                 SELECT tc.table_name AS child_table,
                        kcu.column_name AS child_fk,
                        ccu.column_name AS parent_pk
@@ -113,11 +127,13 @@ class ScaffoldFromDatabase extends Command
                 $childFk = $rfk->child_fk;
                 $parentPk = $rfk->parent_pk ?? $pk;
                 $name = Str::camel(Str::plural(Str::singular($childTable)));
-                if (in_array($name, $methodNames)) { $name .= 'List'; }
+                if (in_array($name, $methodNames)) {
+                    $name .= 'List';
+                }
                 $relationMethods .= "\n    public function {$name}()\n    {\n        return ".'$this'."->hasMany(\\App\\Models\\{$childModel}::class, '{$childFk}', '{$parentPk}');\n    }\n";
                 $methodNames[] = $name;
 
-                $childFks = collect(DB::select(<<<SQL
+                $childFks = collect(DB::select(<<<'SQL'
                     SELECT ccu.table_name AS foreign_table,
                            kcu.column_name AS fk_column,
                            ccu.column_name AS ref_column
@@ -139,7 +155,9 @@ class ScaffoldFromDatabase extends Command
                         $otherTable = $other->foreign_table;
                         $otherModel = Str::studly(Str::singular($otherTable));
                         $otherName = Str::camel(Str::plural(Str::singular($otherTable)));
-                        if (in_array($otherName, $methodNames)) { $otherName .= 'Pivot'; }
+                        if (in_array($otherName, $methodNames)) {
+                            $otherName .= 'Pivot';
+                        }
                         $currentFkCol = $childFks->firstWhere('foreign_table', $table)->fk_column;
                         $otherFkCol = $other->fk_column;
                         $relationMethods .= "\n    public function {$otherName}()\n    {\n        return ".'$this'."->belongsToMany(\\App\\Models\\{$otherModel}::class, '{$childTable}', '{$currentFkCol}', '{$otherFkCol}');\n    }\n";
@@ -166,11 +184,13 @@ class ScaffoldFromDatabase extends Command
             File::ensureDirectoryExists($policyDir);
 
             $modelPath = $modelDir.'/'.$model.'.php';
-            if (!File::exists($modelPath) || $this->option('overwrite')) {
+            if (! File::exists($modelPath) || $this->option('overwrite')) {
                 $fillableExport = '['.implode(', ', array_map(fn ($c) => "'{$c}'", $fillable)).']';
                 $castsExport = '';
                 if (count($casts) > 0) {
-                    $castsExport = '['.implode(', ', array_map(function ($k) use ($casts) { return "'{$k}' => '{$casts[$k]}'"; }, array_keys($casts))).']';
+                    $castsExport = '['.implode(', ', array_map(function ($k) use ($casts) {
+                        return "'{$k}' => '{$casts[$k]}'";
+                    }, array_keys($casts))).']';
                 }
                 $castsBlockStr = $castsExport ? "    protected \$casts = {$castsExport};\n" : '';
                 $template = <<<'TPL'
@@ -206,7 +226,7 @@ TPL;
                 }
                 $timestampsStr = ($hasCreatedAt && $hasUpdatedAt) ? 'true' : 'false';
                 $modelContent = str_replace(
-                    ['{{Model}}','{{table}}','{{pk}}','{{incrementing}}','{{keyType}}','{{timestamps}}','{{fillable}}','{{castsBlock}}','{{relations}}','{{imports}}','{{traits}}'],
+                    ['{{Model}}', '{{table}}', '{{pk}}', '{{incrementing}}', '{{keyType}}', '{{timestamps}}', '{{fillable}}', '{{castsBlock}}', '{{relations}}', '{{imports}}', '{{traits}}'],
                     [$model, $table, $pk, $incrementing, $keyType, $timestampsStr, $fillableExport, $castsBlockStr, $relationMethods, $imports, $traits],
                     $template
                 );
@@ -216,31 +236,45 @@ TPL;
             $requestsDir = app_path('Http/Requests');
             File::ensureDirectoryExists($requestsDir);
             $requestPath = $requestsDir.'/'.$model.'Request.php';
-            if (!File::exists($requestPath) || $this->option('overwrite')) {
+            if (! File::exists($requestPath) || $this->option('overwrite')) {
                 $commonRules = [];
                 foreach ($columns as $col) {
                     $c = $col->column_name;
                     $t = $col->data_type;
                     $nullable = strtolower($col->is_nullable ?? 'YES') === 'yes';
-                    if (in_array($c, [$pk, 'created_at', 'updated_at', 'deleted_at'])) { continue; }
+                    if (in_array($c, [$pk, 'created_at', 'updated_at', 'deleted_at'])) {
+                        continue;
+                    }
                     $rule = [];
-                    if (!$nullable) { $rule[] = 'required'; }
-                    if (in_array($t, ['integer','bigint','smallint'])) { $rule[] = 'integer'; }
-                    elseif (in_array($t, ['numeric','decimal','real','double precision'])) { $rule[] = 'numeric'; }
-                    elseif ($t === 'boolean') { $rule[] = 'boolean'; }
-                    elseif (in_array($t, ['timestamp without time zone','timestamp with time zone','date'])) { $rule[] = 'date'; }
-                    elseif (in_array($t, ['character varying','text'])) {
+                    if (! $nullable) {
+                        $rule[] = 'required';
+                    }
+                    if (in_array($t, ['integer', 'bigint', 'smallint'])) {
+                        $rule[] = 'integer';
+                    } elseif (in_array($t, ['numeric', 'decimal', 'real', 'double precision'])) {
+                        $rule[] = 'numeric';
+                    } elseif ($t === 'boolean') {
+                        $rule[] = 'boolean';
+                    } elseif (in_array($t, ['timestamp without time zone', 'timestamp with time zone', 'date'])) {
+                        $rule[] = 'date';
+                    } elseif (in_array($t, ['character varying', 'text'])) {
                         $rule[] = 'string';
                         if (isset($col->character_maximum_length) && $col->character_maximum_length) {
                             $rule[] = 'max:'.$col->character_maximum_length;
                         }
                     }
-                    if (str_contains($c, 'email')) { $rule[] = 'email'; }
-                    if (str_contains($c, 'cpf')) { $rule[] = 'regex:/^\\d{11}$/'; }
-                    if (str_contains($c, 'phone') || str_contains($c, 'telefone')) { $rule[] = 'regex:/^\\+?\\d{10,15}$/'; }
+                    if (str_contains($c, 'email')) {
+                        $rule[] = 'email';
+                    }
+                    if (str_contains($c, 'cpf')) {
+                        $rule[] = 'regex:/^\\d{11}$/';
+                    }
+                    if (str_contains($c, 'phone') || str_contains($c, 'telefone')) {
+                        $rule[] = 'regex:/^\\+?\\d{10,15}$/';
+                    }
                     $commonRules[$c] = implode('|', $rule) ?: '';
                 }
-                $fkMap = collect(DB::select(<<<SQL
+                $fkMap = collect(DB::select(<<<'SQL'
                     SELECT kcu.column_name AS column_name,
                            ccu.table_name AS foreign_table,
                            ccu.column_name AS foreign_column
@@ -263,7 +297,7 @@ TPL;
                         $commonRules[$colName] = $rules ? ($rules.'|'.$append) : $append;
                     }
                 }
-                $uniqueCols = collect(DB::select(<<<SQL
+                $uniqueCols = collect(DB::select(<<<'SQL'
                     SELECT kcu.column_name AS column_name
                     FROM information_schema.table_constraints tc
                     JOIN information_schema.key_column_usage kcu
@@ -284,11 +318,13 @@ TPL;
                 }
                 $rulesExport = '['.implode(', ', array_map(function ($k) use ($commonRules) {
                     $val = $commonRules[$k];
-                    return "'{$k}' => " . ($val !== '' ? "'{$val}'" : "''");
+
+                    return "'{$k}' => ".($val !== '' ? "'{$val}'" : "''");
                 }, array_keys($commonRules))).']';
                 $storeRulesExport = '['.implode(', ', array_map(function ($k) use ($storeRules) {
                     $val = $storeRules[$k];
-                    return "'{$k}' => " . ($val !== '' ? "'{$val}'" : "''");
+
+                    return "'{$k}' => ".($val !== '' ? "'{$val}'" : "''");
                 }, array_keys($storeRules))).']';
 
                 $updateRules = [];
@@ -297,6 +333,7 @@ TPL;
                 }
                 $updateRulesExport = '['.implode(', ', array_map(function ($k) use ($updateRules) {
                     $val = $updateRules[$k];
+
                     return "'{$k}' => {$val}";
                 }, array_keys($updateRules))).']';
 
@@ -332,22 +369,34 @@ PHP;
             $factoryDir = base_path('database/factories');
             File::ensureDirectoryExists($factoryDir);
             $factoryPath = $factoryDir.'/'.$model.'Factory.php';
-            if (!File::exists($factoryPath) || $this->option('overwrite')) {
+            if (! File::exists($factoryPath) || $this->option('overwrite')) {
                 $defs = [];
                 foreach ($columns as $col) {
                     $c = $col->column_name;
-                    if (!in_array($c, $fillable)) { continue; }
+                    if (! in_array($c, $fillable)) {
+                        continue;
+                    }
                     $t = $col->data_type;
                     $val = 'fake()->word()';
-                    if ($c === 'name') { $val = 'fake()->name()'; }
-                    elseif ($c === 'email') { $val = 'fake()->safeEmail()'; }
-                    elseif (str_contains($c, 'phone')) { $val = 'fake()->phoneNumber()'; }
-                    elseif (in_array($t, ['integer','bigint','smallint'])) { $val = 'fake()->randomNumber()'; }
-                    elseif (in_array($t, ['boolean'])) { $val = 'fake()->boolean()'; }
-                    elseif (in_array($t, ['real','double precision','numeric','decimal'])) { $val = 'fake()->randomFloat(2, 0, 1000)'; }
-                    elseif (in_array($t, ['json','jsonb'])) { $val = '[]'; }
-                    elseif (in_array($t, ['timestamp without time zone','timestamp with time zone'])) { $val = 'now()'; }
-                    elseif ($t === 'date') { $val = 'fake()->date()'; }
+                    if ($c === 'name') {
+                        $val = 'fake()->name()';
+                    } elseif ($c === 'email') {
+                        $val = 'fake()->safeEmail()';
+                    } elseif (str_contains($c, 'phone')) {
+                        $val = 'fake()->phoneNumber()';
+                    } elseif (in_array($t, ['integer', 'bigint', 'smallint'])) {
+                        $val = 'fake()->randomNumber()';
+                    } elseif (in_array($t, ['boolean'])) {
+                        $val = 'fake()->boolean()';
+                    } elseif (in_array($t, ['real', 'double precision', 'numeric', 'decimal'])) {
+                        $val = 'fake()->randomFloat(2, 0, 1000)';
+                    } elseif (in_array($t, ['json', 'jsonb'])) {
+                        $val = '[]';
+                    } elseif (in_array($t, ['timestamp without time zone', 'timestamp with time zone'])) {
+                        $val = 'now()';
+                    } elseif ($t === 'date') {
+                        $val = 'fake()->date()';
+                    }
                     $defs[] = "            '{$c}' => {$val},";
                 }
                 $defsStr = implode("\n", $defs);
@@ -375,7 +424,7 @@ PHP;
             }
 
             $resourcePath = $resourceDir.'/'.$model.'Resource.php';
-            if (!File::exists($resourcePath) || $this->option('overwrite')) {
+            if (! File::exists($resourcePath) || $this->option('overwrite')) {
                 $resourceContent = <<<PHP
 <?php
 
@@ -395,7 +444,7 @@ PHP;
             }
 
             $collectionPath = $resourceDir.'/'.$model.'Collection.php';
-            if (!File::exists($collectionPath) || $this->option('overwrite')) {
+            if (! File::exists($collectionPath) || $this->option('overwrite')) {
                 $collectionContent = <<<PHP
 <?php
 
@@ -412,7 +461,7 @@ PHP;
             }
 
             $repoInterfacePath = $repoContractsDir.'/'.$model.'RepositoryInterface.php';
-            if (!File::exists($repoInterfacePath) || $this->option('overwrite')) {
+            if (! File::exists($repoInterfacePath) || $this->option('overwrite')) {
                 $repoInterfaceContent = <<<PHP
 <?php
 
@@ -433,7 +482,7 @@ PHP;
             }
 
             $repoPath = $repoDir.'/'.$model.'Repository.php';
-            if (!File::exists($repoPath) || $this->option('overwrite')) {
+            if (! File::exists($repoPath) || $this->option('overwrite')) {
                 $repoContent = <<<PHP
 <?php
 
@@ -474,7 +523,7 @@ PHP;
             }
 
             $controllerPath = $controllerDir.'/'.$model.'Controller.php';
-            if (!File::exists($controllerPath) || $this->option('overwrite')) {
+            if (! File::exists($controllerPath) || $this->option('overwrite')) {
                 $controllerTemplate = <<<'TPL'
 <?php
 
@@ -495,7 +544,7 @@ TPL;
             }
 
             $policyPath = $policyDir.'/'.$model.'Policy.php';
-            if (!File::exists($policyPath) || $this->option('overwrite')) {
+            if (! File::exists($policyPath) || $this->option('overwrite')) {
                 $policyContent = <<<PHP
 <?php
 
@@ -525,6 +574,7 @@ PHP;
         $this->generateOpenApiSpec($tables);
 
         $this->info('Scaffolding concluído.');
+
         return self::SUCCESS;
     }
 
@@ -533,6 +583,7 @@ PHP;
         $providerPath = app_path('Providers/AuthServiceProvider.php');
         $mappings = collect($tables)->map(function ($t) {
             $model = Str::studly(Str::singular($t));
+
             return "        \\App\\Models\\{$model}::class => \\App\\Policies\\{$model}Policy::class,";
         })->implode("\n");
 
@@ -567,7 +618,7 @@ PHP;
         $routePath = base_path('routes/api.php');
         $existing = File::get($routePath);
         $imports = "use Orion\\Facades\\Orion;\nuse Illuminate\\Support\\Facades\\Route;\n";
-        if (!str_contains($existing, 'Orion\\Facades\\Orion')) {
+        if (! str_contains($existing, 'Orion\\Facades\\Orion')) {
             $existing = preg_replace('/<\?php\n/', "<?php\n\n{$imports}", $existing, 1);
         }
 
@@ -575,11 +626,12 @@ PHP;
             ->reject(fn ($t) => $t === 'users')
             ->map(function ($t) {
                 $model = Str::studly(Str::singular($t));
+
                 return "    Orion::resource('{$t}', \\App\\Http\\Controllers\\Api\\{$model}Controller::class);";
             })->implode("\n");
 
         $block = "\n// scaffolded resources\nRoute::prefix('v1')->group(function () {\n{$resources}\n});\n";
-        if (!str_contains($existing, "// scaffolded resources")) {
+        if (! str_contains($existing, '// scaffolded resources')) {
             $existing .= $block;
         } else {
             $existing = preg_replace('/\\/\\/ scaffolded resources[\s\S]*?\n(?=\n|$)/', str_replace('\\', '\\\\', $block), $existing);
@@ -593,6 +645,7 @@ PHP;
         $providerPath = app_path('Providers/RepositoryServiceProvider.php');
         $bindingsArray = collect($tables)->map(function ($t) {
             $model = Str::studly(Str::singular($t));
+
             return "        \\App\\Repositories\\Contracts\\{$model}RepositoryInterface::class => \\App\\Repositories\\{$model}Repository::class,";
         })->implode("\n");
 
@@ -631,41 +684,67 @@ TPL;
             foreach ($cols as $col) {
                 $name = $col->column_name;
                 $type = $col->data_type;
-                if (in_array($name, ['created_at','updated_at','deleted_at'])) { continue; }
+                if (in_array($name, ['created_at', 'updated_at', 'deleted_at'])) {
+                    continue;
+                }
                 $prop = [];
-                if (in_array($type, ['integer','bigint','smallint'])) { $prop['type'] = 'integer'; }
-                elseif (in_array($type, ['numeric','decimal','real','double precision'])) { $prop['type'] = 'number'; $prop['format'] = 'float'; }
-                elseif ($type === 'boolean') { $prop['type'] = 'boolean'; }
-                elseif ($type === 'date') { $prop['type'] = 'string'; $prop['format'] = 'date'; }
-                elseif (in_array($type, ['timestamp without time zone','timestamp with time zone'])) { $prop['type'] = 'string'; $prop['format'] = 'date-time'; }
-                else { $prop['type'] = 'string'; }
-                if (isset($col->character_maximum_length) && $col->character_maximum_length) { $prop['maxLength'] = (int)$col->character_maximum_length; }
-                if (str_contains($name, 'email')) { $prop['format'] = 'email'; }
+                if (in_array($type, ['integer', 'bigint', 'smallint'])) {
+                    $prop['type'] = 'integer';
+                } elseif (in_array($type, ['numeric', 'decimal', 'real', 'double precision'])) {
+                    $prop['type'] = 'number';
+                    $prop['format'] = 'float';
+                } elseif ($type === 'boolean') {
+                    $prop['type'] = 'boolean';
+                } elseif ($type === 'date') {
+                    $prop['type'] = 'string';
+                    $prop['format'] = 'date';
+                } elseif (in_array($type, ['timestamp without time zone', 'timestamp with time zone'])) {
+                    $prop['type'] = 'string';
+                    $prop['format'] = 'date-time';
+                } else {
+                    $prop['type'] = 'string';
+                }
+                if (isset($col->character_maximum_length) && $col->character_maximum_length) {
+                    $prop['maxLength'] = (int) $col->character_maximum_length;
+                }
+                if (str_contains($name, 'email')) {
+                    $prop['format'] = 'email';
+                }
                 $prop['nullable'] = strtolower($col->is_nullable ?? 'YES') === 'yes';
                 $properties[$name] = $prop;
-                if (!$prop['nullable'] && $name !== Str::singular($t).'_id' && $name !== 'id') { $required[] = $name; }
+                if (! $prop['nullable'] && $name !== Str::singular($t).'_id' && $name !== 'id') {
+                    $required[] = $name;
+                }
 
                 $exval = 'exemplo';
-                if (str_contains($name, 'email')) { $exval = 'user@example.com'; }
-                elseif (str_contains($name, 'phone') || str_contains($name, 'telefone')) { $exval = '+5511999999999'; }
-                elseif ($type === 'boolean') { $exval = true; }
-                elseif (in_array($type, ['integer','bigint','smallint'])) { $exval = 1; }
-                elseif (in_array($type, ['numeric','decimal','real','double precision'])) { $exval = 12.34; }
-                elseif ($type === 'date') { $exval = '2025-01-31'; }
-                elseif (in_array($type, ['timestamp without time zone','timestamp with time zone'])) { $exval = '2025-01-31T10:00:00Z'; }
+                if (str_contains($name, 'email')) {
+                    $exval = 'user@example.com';
+                } elseif (str_contains($name, 'phone') || str_contains($name, 'telefone')) {
+                    $exval = '+5511999999999';
+                } elseif ($type === 'boolean') {
+                    $exval = true;
+                } elseif (in_array($type, ['integer', 'bigint', 'smallint'])) {
+                    $exval = 1;
+                } elseif (in_array($type, ['numeric', 'decimal', 'real', 'double precision'])) {
+                    $exval = 12.34;
+                } elseif ($type === 'date') {
+                    $exval = '2025-01-31';
+                } elseif (in_array($type, ['timestamp without time zone', 'timestamp with time zone'])) {
+                    $exval = '2025-01-31T10:00:00Z';
+                }
                 $example[$name] = $exval;
             }
             $model = Str::studly(Str::singular($t));
-            $schemas[$model] = [ 'type' => 'object', 'properties' => $properties, 'required' => $required ];
+            $schemas[$model] = ['type' => 'object', 'properties' => $properties, 'required' => $required];
 
             $base = '/api/v1/'.$t;
             $listParams = [
-                ['name'=>'page','in'=>'query','schema'=>['type'=>'integer'],'description'=>'Número da página'],
-                ['name'=>'per_page','in'=>'query','schema'=>['type'=>'integer'],'description'=>'Itens por página'],
-                ['name'=>'search','in'=>'query','schema'=>['type'=>'string'],'description'=>'Termo de busca (Orion search)'],
-                ['name'=>'sort','in'=>'query','schema'=>['type'=>'string'],'description'=>'Ordenação (ex.: campo:asc ou campo:desc)'],
-                ['name'=>'include','in'=>'query','schema'=>['type'=>'string'],'description'=>'Relações para inclusão (ex.: relacao1,relacao2)'],
-                ['name'=>'filter','in'=>'query','schema'=>['type'=>'string'],'description'=>'Filtros dinâmicos Orion: use chaves filter[<campo>]=valor; operadores suportados eq, ne, gt, lt, gte, lte, like'],
+                ['name' => 'page', 'in' => 'query', 'schema' => ['type' => 'integer'], 'description' => 'Número da página'],
+                ['name' => 'per_page', 'in' => 'query', 'schema' => ['type' => 'integer'], 'description' => 'Itens por página'],
+                ['name' => 'search', 'in' => 'query', 'schema' => ['type' => 'string'], 'description' => 'Termo de busca (Orion search)'],
+                ['name' => 'sort', 'in' => 'query', 'schema' => ['type' => 'string'], 'description' => 'Ordenação (ex.: campo:asc ou campo:desc)'],
+                ['name' => 'include', 'in' => 'query', 'schema' => ['type' => 'string'], 'description' => 'Relações para inclusão (ex.: relacao1,relacao2)'],
+                ['name' => 'filter', 'in' => 'query', 'schema' => ['type' => 'string'], 'description' => 'Filtros dinâmicos Orion: use chaves filter[<campo>]=valor; operadores suportados eq, ne, gt, lt, gte, lte, like'],
             ];
             $requiredListStr = count($required) ? implode(', ', $required) : 'nenhum';
             $listDesc = 'Retorna lista paginada de registros de '.$t.'. Use paginação, busca e ordenação.';
@@ -674,7 +753,7 @@ TPL;
 
             $itemResponseExample = array_merge($example, ['id' => 1]);
             $listResponseExample = [
-                'data' => [ $itemResponseExample ],
+                'data' => [$itemResponseExample],
                 'links' => [
                     'first' => url($base.'?page=1'),
                     'last' => url($base.'?page=1'),
@@ -697,7 +776,7 @@ TPL;
             $firstRequired = $required[0] ?? array_key_first($properties);
             $errorValidationExample = [
                 'message' => 'Os dados fornecidos são inválidos.',
-                'errors' => [ $firstRequired => ['Este campo é obrigatório.'] ]
+                'errors' => [$firstRequired => ['Este campo é obrigatório.']],
             ];
 
             $paths[$base] = [
@@ -705,83 +784,83 @@ TPL;
                     'summary' => 'Listar '.$t,
                     'description' => $listDesc,
                     'parameters' => $listParams,
-                    'security' => [['bearerAuth'=>[]],['cookieAuth'=>[]]],
+                    'security' => [['bearerAuth' => []], ['cookieAuth' => []]],
                     'responses' => [
                         '200' => [
                             'description' => 'Sucesso',
-                            'content' => [ 'application/json' => [ 'schema' => [ 'type' => 'object', 'properties' => [ 'data' => [ 'type' => 'array', 'items' => [ '$ref' => '#/components/schemas/'.$model ] ], 'links' => [ 'type' => 'object' ], 'meta' => [ 'type' => 'object' ] ] ], 'example' => $listResponseExample ] ]
+                            'content' => ['application/json' => ['schema' => ['type' => 'object', 'properties' => ['data' => ['type' => 'array', 'items' => ['$ref' => '#/components/schemas/'.$model]], 'links' => ['type' => 'object'], 'meta' => ['type' => 'object']]], 'example' => $listResponseExample]],
                         ],
-                        '401' => [ 'description' => 'Não autorizado', 'content' => [ 'application/json' => [ 'example' => $unauthExample ] ] ]
+                        '401' => ['description' => 'Não autorizado', 'content' => ['application/json' => ['example' => $unauthExample]]],
                     ],
-                    'tags' => [$model]
+                    'tags' => [$model],
                 ],
                 'post' => [
                     'summary' => 'Criar '.$t,
                     'description' => $createDesc,
-                    'security' => [['bearerAuth'=>[]],['cookieAuth'=>[]]],
+                    'security' => [['bearerAuth' => []], ['cookieAuth' => []]],
                     'requestBody' => [
                         'required' => true,
-                        'content' => [ 'application/json' => [ 'schema' => [ '$ref' => '#/components/schemas/'.$model ], 'example' => $example ] ]
+                        'content' => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/'.$model], 'example' => $example]],
                     ],
                     'responses' => [
                         '201' => [
                             'description' => 'Criado',
-                            'content' => [ 'application/json' => [ 'schema' => [ '$ref' => '#/components/schemas/'.$model ], 'example' => $itemResponseExample ] ]
+                            'content' => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/'.$model], 'example' => $itemResponseExample]],
                         ],
-                        '401' => [ 'description' => 'Não autorizado', 'content' => [ 'application/json' => [ 'example' => $unauthExample ] ] ],
-                        '422' => [ 'description' => 'Dados inválidos', 'content' => [ 'application/json' => [ 'example' => $errorValidationExample ] ] ]
+                        '401' => ['description' => 'Não autorizado', 'content' => ['application/json' => ['example' => $unauthExample]]],
+                        '422' => ['description' => 'Dados inválidos', 'content' => ['application/json' => ['example' => $errorValidationExample]]],
                     ],
-                    'tags' => [$model]
+                    'tags' => [$model],
                 ],
             ];
             $paths[$base.'/{id}'] = [
                 'get' => [
                     'summary' => 'Obter '.$t.' por ID',
                     'description' => 'Retorna um registro pelo identificador.',
-                    'security' => [['bearerAuth'=>[]],['cookieAuth'=>[]]],
-                    'parameters' => [[ 'name' => 'id', 'in' => 'path', 'required' => true, 'schema' => [ 'type' => 'string' ], 'description' => 'Identificador único' ]],
+                    'security' => [['bearerAuth' => []], ['cookieAuth' => []]],
+                    'parameters' => [['name' => 'id', 'in' => 'path', 'required' => true, 'schema' => ['type' => 'string'], 'description' => 'Identificador único']],
                     'responses' => [
                         '200' => [
                             'description' => 'Sucesso',
-                            'content' => [ 'application/json' => [ 'schema' => [ '$ref' => '#/components/schemas/'.$model ], 'example' => $itemResponseExample ] ]
+                            'content' => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/'.$model], 'example' => $itemResponseExample]],
                         ],
-                        '401' => [ 'description' => 'Não autorizado', 'content' => [ 'application/json' => [ 'example' => $unauthExample ] ] ],
-                        '404' => [ 'description' => 'Não encontrado', 'content' => [ 'application/json' => [ 'example' => $notFoundExample ] ] ]
+                        '401' => ['description' => 'Não autorizado', 'content' => ['application/json' => ['example' => $unauthExample]]],
+                        '404' => ['description' => 'Não encontrado', 'content' => ['application/json' => ['example' => $notFoundExample]]],
                     ],
-                    'tags' => [$model]
+                    'tags' => [$model],
                 ],
                 'patch' => [
                     'summary' => 'Atualizar '.$t.' por ID',
                     'description' => $updateDesc,
-                    'security' => [['bearerAuth'=>[]],['cookieAuth'=>[]]],
-                    'parameters' => [[ 'name' => 'id', 'in' => 'path', 'required' => true, 'schema' => [ 'type' => 'string' ], 'description' => 'Identificador único' ]],
+                    'security' => [['bearerAuth' => []], ['cookieAuth' => []]],
+                    'parameters' => [['name' => 'id', 'in' => 'path', 'required' => true, 'schema' => ['type' => 'string'], 'description' => 'Identificador único']],
                     'requestBody' => [
                         'required' => true,
-                        'content' => [ 'application/json' => [ 'schema' => [ '$ref' => '#/components/schemas/'.$model ], 'example' => $example ] ]
+                        'content' => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/'.$model], 'example' => $example]],
                     ],
                     'responses' => [
                         '200' => [
                             'description' => 'Sucesso',
-                            'content' => [ 'application/json' => [ 'schema' => [ '$ref' => '#/components/schemas/'.$model ], 'example' => $itemResponseExample ] ]
+                            'content' => ['application/json' => ['schema' => ['$ref' => '#/components/schemas/'.$model], 'example' => $itemResponseExample]],
                         ],
-                        '401' => [ 'description' => 'Não autorizado', 'content' => [ 'application/json' => [ 'example' => $unauthExample ] ] ],
-                        '404' => [ 'description' => 'Não encontrado', 'content' => [ 'application/json' => [ 'example' => $notFoundExample ] ] ],
-                        '422' => [ 'description' => 'Dados inválidos', 'content' => [ 'application/json' => [ 'example' => $errorValidationExample ] ] ]
+                        '401' => ['description' => 'Não autorizado', 'content' => ['application/json' => ['example' => $unauthExample]]],
+                        '404' => ['description' => 'Não encontrado', 'content' => ['application/json' => ['example' => $notFoundExample]]],
+                        '422' => ['description' => 'Dados inválidos', 'content' => ['application/json' => ['example' => $errorValidationExample]]],
                     ],
-                    'tags' => [$model]
+                    'tags' => [$model],
                 ],
                 'delete' => [
                     'summary' => 'Remover '.$t.' por ID',
                     'description' => 'Exclui o registro.',
-                    'security' => [['bearerAuth'=>[]],['cookieAuth'=>[]]],
-                    'parameters' => [[ 'name' => 'id', 'in' => 'path', 'required' => true, 'schema' => [ 'type' => 'string' ], 'description' => 'Identificador único' ]],
+                    'security' => [['bearerAuth' => []], ['cookieAuth' => []]],
+                    'parameters' => [['name' => 'id', 'in' => 'path', 'required' => true, 'schema' => ['type' => 'string'], 'description' => 'Identificador único']],
                     'responses' => [
-                        '204' => [ 'description' => 'Sem conteúdo' ],
-                        '401' => [ 'description' => 'Não autorizado', 'content' => [ 'application/json' => [ 'example' => $unauthExample ] ] ],
-                        '403' => [ 'description' => 'Proibido', 'content' => [ 'application/json' => [ 'example' => $forbiddenExample ] ] ],
-                        '404' => [ 'description' => 'Não encontrado', 'content' => [ 'application/json' => [ 'example' => $notFoundExample ] ] ]
+                        '204' => ['description' => 'Sem conteúdo'],
+                        '401' => ['description' => 'Não autorizado', 'content' => ['application/json' => ['example' => $unauthExample]]],
+                        '403' => ['description' => 'Proibido', 'content' => ['application/json' => ['example' => $forbiddenExample]]],
+                        '404' => ['description' => 'Não encontrado', 'content' => ['application/json' => ['example' => $notFoundExample]]],
                     ],
-                    'tags' => [$model]
+                    'tags' => [$model],
                 ],
             ];
         }
@@ -789,26 +868,26 @@ TPL;
         $paths['/api/v1/auth/token'] = [
             'post' => [
                 'summary' => 'Issue Bearer Token',
-                'requestBody' => [ 'required' => true, 'content' => ['application/json' => ['schema' => [ 'type'=>'object', 'properties' => [ 'email' => ['type'=>'string','format'=>'email'], 'password' => ['type'=>'string'] ], 'required' => ['email','password'] ]]]],
-                'responses' => [ '200' => [ 'description' => 'Token issued', 'content' => [ 'application/json' => [ 'schema' => [ 'type'=>'object', 'properties' => [ 'token' => ['type'=>'string', 'description'=>'Use as Bearer token'] ] ] ] ] ] ]
-            ]
+                'requestBody' => ['required' => true, 'content' => ['application/json' => ['schema' => ['type' => 'object', 'properties' => ['email' => ['type' => 'string', 'format' => 'email'], 'password' => ['type' => 'string']], 'required' => ['email', 'password']]]]],
+                'responses' => ['200' => ['description' => 'Token issued', 'content' => ['application/json' => ['schema' => ['type' => 'object', 'properties' => ['token' => ['type' => 'string', 'description' => 'Use as Bearer token']]]]]]],
+            ],
         ];
         $paths['/api/v1/auth/logout'] = [
-            'post' => [ 'summary' => 'Revoke current token', 'security' => [['bearerAuth'=>[]]], 'responses' => ['200' => ['description' => 'OK']] ]
+            'post' => ['summary' => 'Revoke current token', 'security' => [['bearerAuth' => []]], 'responses' => ['200' => ['description' => 'OK']]],
         ];
 
         $spec = [
             'openapi' => '3.0.3',
-            'info' => [ 'title' => config('app.name'), 'version' => '1.0.0', 'description' => 'API v1 protegida por Sanctum (Bearer) ou cookie de sessão. Se estiver logado no sistema, o token da sessão será usado automaticamente nesta página.' ],
-            'servers' => [ ['url' => url('/api'), 'description' => 'Ambiente atual'] ],
+            'info' => ['title' => config('app.name'), 'version' => '1.0.0', 'description' => 'API v1 protegida por Sanctum (Bearer) ou cookie de sessão. Se estiver logado no sistema, o token da sessão será usado automaticamente nesta página.'],
+            'servers' => [['url' => url('/api'), 'description' => 'Ambiente atual']],
             'paths' => $paths,
             'components' => [
                 'schemas' => $schemas,
                 'securitySchemes' => [
-                    'bearerAuth' => [ 'type' => 'http', 'scheme' => 'bearer', 'bearerFormat' => 'Sanctum' ],
-                    'cookieAuth' => [ 'type' => 'apiKey', 'in' => 'cookie', 'name' => 'laravel_session' ]
-                ]
-            ]
+                    'bearerAuth' => ['type' => 'http', 'scheme' => 'bearer', 'bearerFormat' => 'Sanctum'],
+                    'cookieAuth' => ['type' => 'apiKey', 'in' => 'cookie', 'name' => 'laravel_session'],
+                ],
+            ],
         ];
         File::put(public_path('openapi.json'), json_encode($spec, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
     }
@@ -825,7 +904,7 @@ TPL;
         File::ensureDirectoryExists($observersDir);
 
         $eventPath = $eventsDir.'/ModelChanged.php';
-        if (!File::exists($eventPath)) {
+        if (! File::exists($eventPath)) {
             $eventContent = <<<'PHP'
 <?php
 
@@ -855,7 +934,7 @@ PHP;
         }
 
         $listenerPath = $listenersDir.'/ProcessModelChanged.php';
-        if (!File::exists($listenerPath)) {
+        if (! File::exists($listenerPath)) {
             $listenerContent = <<<'PHP'
 <?php
 
@@ -876,7 +955,7 @@ PHP;
         }
 
         $jobPath = $jobsDir.'/ProcessModelChangedJob.php';
-        if (!File::exists($jobPath)) {
+        if (! File::exists($jobPath)) {
             $jobContent = <<<'PHP'
 <?php
 
@@ -913,7 +992,7 @@ PHP;
         }
 
         $providerPath = app_path('Providers/EventServiceProvider.php');
-        if (!File::exists($providerPath)) {
+        if (! File::exists($providerPath)) {
             $providerContent = <<<'PHP'
 <?php
 
@@ -941,12 +1020,13 @@ PHP;
         $providerPath = app_path('Providers/AppServiceProvider.php');
         $existing = File::get($providerPath);
         $import = "use App\\Observers\\ModelObserver;\n";
-        if (!str_contains($existing, 'App\\Observers\\ModelObserver')) {
+        if (! str_contains($existing, 'App\\Observers\\ModelObserver')) {
             $existing = preg_replace('/namespace App\\\\Providers;[\s\S]*?use Illuminate\\\\Support\\\\Facades\\\\URL;\n/', "$0{$import}", $existing, 1);
         }
 
         $lines = collect($tables)->map(function ($t) {
             $model = Str::studly(Str::singular($t));
+
             return "        \\App\\Models\\{$model}::observe(ModelObserver::class);";
         })->implode("\n");
 
