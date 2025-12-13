@@ -1,8 +1,17 @@
 <template>
-  <header class="h-14 min-h-14 md:h-14 md:min-h-14 bg-white border-b border-neutral-200 dark:bg-slate-900 dark:border-slate-800 flex items-center px-4 gap-3 sticky top-0 z-10">
+  <header class="h-14 min-h-14 md:h-14 md:min-h-14 bg-white border-b border-neutral-200 dark:bg-slate-900 dark:border-slate-800 flex items-center px-4 gap-5 sticky top-0 z-10">
     <div class="text-sm text-neutral-600 dark:text-white">{{ t('app.title') }}</div>
+    <div class="flex-2 flex items-center">
+      <slot name="header-left">
+        <Icon :name="titleIcon" class="w-5 h-5 mr-5" />
+        <div class="!space-y-0 w-full">
+          {{ title }}
+          <div class="!text-[12px] text-neutral-500 dark:text-neutral-500">{{ subtitle }}</div>
+        </div>
+      </slot>
+    </div>
     <div class="flex-1 flex justify-center">
-      <SearchBar class="w-full max-w-xl" />
+      <SearchBar v-model:search="search" class="w-full max-w-xl" />
     </div>
     <NotificationBell class="mr-1" />
     <div class="w-[120px] flex items-center h-full">
@@ -44,7 +53,11 @@ import { getActivePinia } from 'pinia'
 import LocaleSwitcher from '../ui/LocaleSwitcher.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
-defineProps({ user: Object, collapsed: Boolean })
+defineProps({ user: Object, collapsed: Boolean, title: String, subtitle: String, titleIcon: String })
+const search = defineModel('search', {
+  type: String,
+  default: ''
+})
 let theme = null
 const localIsDark = ref(false)
 const openTheme = ref(false)

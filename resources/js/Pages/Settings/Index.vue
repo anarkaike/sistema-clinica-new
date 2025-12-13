@@ -1,13 +1,11 @@
 <template>
   <AppShell>
     <div class="space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h1 class="text-2xl font-semibold">{{ t('settings.title') }}</h1>
-          <div class="text-neutral-500 text-sm">{{ t('settings.subtitle') }}</div>
-        </div>
-        <button class="h-9 px-3 rounded-md bg-violet-600 text-white text-sm">{{ t('settings.saveChanges') }}</button>
-      </div>
+      <PageHeader :title="t('settings.title')" :subtitle="t('settings.subtitle')">
+        <template #actions>
+          <CreateUpdateButton />
+        </template>
+      </PageHeader>
 
       <Tabs :items="tabs" v-model:value="tab">
         <div v-if="tab==='geral'" class="space-y-6">
@@ -31,7 +29,10 @@
           </Card>
           <Card :title="t('settings.brandImages')">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <UploadBox :label="t('settings.image.logo')" />
+
+              <Card :title="t('settings.brandImages')">
+                <UploadBox :label="t('settings.image.logo')" />
+              </Card>
               <UploadBox :label="t('settings.image.loginBackground')" />
             </div>
           </Card>
@@ -131,6 +132,8 @@ import UploadBox from '@components/ui/UploadBox.vue'
 import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
 import TimeField from '@components/ui/TimeField.vue'
 import { useI18n } from 'vue-i18n'
+import PageHeader from '@/components/layout/PageHeader.vue'
+import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'
 const { t } = useI18n()
 
 const tabs = [
