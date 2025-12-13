@@ -14,10 +14,11 @@ services:
           name: sistema-clinica-postgre
           property: connectionString
 
-cronJobs:
-  - name: sistema-clinica-scheduler
-    schedule: "* * * * *"
-    command: php artisan schedule:run
+  - type: worker
+    name: sistema-clinica-scheduler
+    env: docker
+    dockerfilePath: Dockerfile
+    dockerCommand: sh -c "while true; do php artisan schedule:run; sleep 60; done"
     envVars:
       - key: RUN_MIGRATIONS
         value: "0"
