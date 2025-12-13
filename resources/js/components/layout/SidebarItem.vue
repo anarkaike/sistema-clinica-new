@@ -1,7 +1,7 @@
 <template>
   <div>
     <a-tooltip v-if="!item.children && collapsed" :title="item.label" placement="right">
-      <a
+      <Link
         :href="item.href"
         :class="[
           'flex items-center gap-2 px-3 py-2 rounded',
@@ -16,9 +16,9 @@
         <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
         <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
         <span v-if="isActive(item?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/40 via-blue-500/10 to-transparent pointer-events-none rounded-[20px]"></span>
-      </a>
+      </Link>
     </a-tooltip>
-    <a
+    <Link
       v-else-if="!item.children"
       :href="item.href"
         :class="[
@@ -34,7 +34,7 @@
       <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
       <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
       <span v-if="isActive(item?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/40 via-blue-500/10 to-transparent pointer-events-none rounded-[20px]"></span>
-    </a>
+    </Link>
     <div v-else data-group="menu-group" :class="['relative rounded-lg overflow-hidden', (showGradients || showCollapsedGradients) ? 'bg-white dark:bg-gradient-to-br dark:from-sky-950 dark:to-slate-900' : '', showBorder ? 'border-l-2 border-slate-200 dark:border-slate-800' : '']" role="menu" aria-label="Submenu">
       <span v-if="showGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-slate-400/35 via-slate-200/8 to-transparent pointer-events-none rounded-[20px] dark:hidden"></span>
       <span v-if="showCollapsedGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-slate-400/30 via-slate-200/6 to-transparent pointer-events-none rounded-[20px] dark:hidden"></span>
@@ -78,7 +78,7 @@
         class="ml-2 mt-1 space-y-1"
         role="menu"
       >
-        <a
+        <Link
           v-for="child in item.children"
           :key="child.key"
           :href="child.href"
@@ -96,7 +96,7 @@
             <span>{{ child.label }}</span>
           </span>
           <span v-if="isActive(child?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/30 via-blue-500/10 to-transparent pointer-events-none"></span>
-        </a>
+        </Link>
       </div>
 
       <div
@@ -105,7 +105,7 @@
       >
         <template v-if="collapsed">
           <a-tooltip v-for="child in item.children" :key="child.key" :title="child.label" placement="right">
-            <a
+            <Link
               :href="child.href"
               :title="child.label"
               :class="[
@@ -118,11 +118,11 @@
             >
               <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4" />
               <Icon v-else name="Circle" class="w-4 h-4" />
-            </a>
+            </Link>
           </a-tooltip>
         </template>
         <template v-else>
-          <a
+          <Link
             v-for="child in item.children"
             :key="child.key"
             :href="child.href"
@@ -137,7 +137,7 @@
           >
             <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4" />
             <Icon v-else name="Circle" class="w-4 h-4" />
-          </a>
+          </Link>
         </template>
       </div>
     </div>
@@ -146,6 +146,7 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
+import { Link } from '@inertiajs/vue3'
 import Icon from '../ui/Icon.vue'
 const props = defineProps({ item: Object, collapsed: Boolean, animating: Boolean })
 const STORE_KEY = `ui:submenu:${props.item?.key}`

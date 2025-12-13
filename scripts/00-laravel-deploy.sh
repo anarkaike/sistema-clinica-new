@@ -3,8 +3,13 @@ set -e
 if [ ! -d "/var/www/html/vendor" ]; then
   composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --working-dir=/var/www/html --no-scripts
 fi
-php -r "file_exists('/var/www/html/.env') || copy('/var/www/html/.env.example','/var/www/html/.env');"
-php artisan key:generate --force
+php -r "file_exists('/var/www/html/.env') || copy('/var/www/html/.env.example.render','/var/www/html/.env');"
+# Use APP_KEY from environment if provided, otherwise generate
+if [ -n "$APP_KEY" ]; then
+  php artisan key:force --key=${APP_KEY}
+else
+  php artisan key:generate --force
+fi
 php artisan package:discover --ansi || true
 php artisan config:cache
 php artisan route:cache
