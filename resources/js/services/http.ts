@@ -1,6 +1,7 @@
 import axios, { AxiosRequestConfig } from 'axios'
 import { configureAxiosAuth } from '../utils/axiosAuth'
 import { buildKey, getEtag, setEtag } from '../common/http/cache'
+import { router } from '@inertiajs/vue3'
 
 export const http = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
@@ -8,7 +9,7 @@ export const http = axios.create({
   validateStatus: (status) => (status >= 200 && status < 300) || status === 304
 })
 
-configureAxiosAuth(http)
+configureAxiosAuth(http, (url) => router.visit(url))
 
 http.interceptors.response.use(async (res) => {
   try {
