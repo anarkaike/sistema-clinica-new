@@ -1,14 +1,22 @@
 <template>
-  <AppShell>
-    <div class="space-y-4">
-      <PageHeader :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
-        <template #actions>
-          <PeriodPickerButton v-model="period" />
-          <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" />
-          <GlobalButton :label="t('common.generateReport')" icon="FileDown" color="violet" appearance="solid" size="md" />
-        </template>
-      </PageHeader>
-
+  <AppShell 
+    title-icon="LayoutDashboard"
+    :title="t('dashboard.title')"
+    subtitle="Subtitulo da Dashboard"
+    :footerInfos="[
+      { label: '200 agendamentos', value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
+      { label: '150 confirmados', value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
+      { label: '45 no-show', value: 'appointment_no_show', props: { class: '!text-amber-500 !bg-amber-50' } },
+      { label: '5 cancelados', value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
+    ]  
+    "
+  >
+    <template #header-actions>
+      <PeriodPickerButton v-model="period" />
+      <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" />
+      <GlobalButton :label="t('common.generateReport')" icon="FileDown" color="violet" appearance="solid" size="md" />
+    </template>
+    <template #body-content>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
         <StatCard :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
@@ -19,14 +27,12 @@
         <StatCard :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="'pt'" icon="TrendingUp" variant="violet" variantStyle="soft" />
         <StatCard :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <ChartCardLine :title="t('dashboard.lineTitle')" :subtitle="t('dashboard.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
         <ChartCardDonut :title="t('dashboard.donutTitle')" :subtitle="t('dashboard.donutSubtitle')" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
       </div>
-
       <ChartCardBar :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
-    </div>
+    </template>
   </AppShell>
 </template>
 
@@ -36,7 +42,6 @@ import StatCard from '@components/ui/StatCard.vue'
 import ChartCardLine from '@components/charts/ChartCardLine.vue'
 import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
 import ChartCardBar from '@components/charts/ChartCardBar.vue'
-import PageHeader from '@components/layout/PageHeader.vue'
 import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import { usePage } from '@inertiajs/vue3'

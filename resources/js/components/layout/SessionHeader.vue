@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center justify-between mb-4">
+  <div class="flex items-center justify-between mb-4" v-bind="$attrs">
     <div>
       <component :is="tag" :class="titleClass" v-html="title"></component>
       <div v-if="subtitle" class="text-neutral-500 text-sm" v-html="subtitle"></div>

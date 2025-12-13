@@ -1,16 +1,20 @@
 <template>
-  <ColorPicker v-model:value="local" format="hex" :disabledAlpha="true">
-    <template #trigger>
-      <a-button :style="{ backgroundColor: local, color: readableText(local) }" class="w-full h-9">{{ local }}</a-button>
-    </template>
-  </ColorPicker>
-  </template>
+  <div class="relative w-full">
+    <input type="color" v-model="local" ref="colorInput" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+    <a-button :style="{ backgroundColor: local, color: readableText(local) }" class="w-full h-9" @click="openColorPicker">{{ local }}</a-button>
+  </div>
+</template>
 
 <script setup>
 import { ref, watch } from 'vue'
-import { ColorPicker } from 'ant-design-vue'
 const props = defineProps({ modelValue: { type: String, default: '' } })
 const emit = defineEmits(['update:modelValue'])
+
+const colorInput = ref(null)
+
+const openColorPicker = () => {
+  colorInput.value.click()
+}
 const local = ref(props.modelValue || '#000000')
 watch(() => props.modelValue, (v) => { if (v) local.value = v })
 watch(local, (v) => emit('update:modelValue', normalizeHex(v)))
