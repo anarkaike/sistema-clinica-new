@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Api\ResourceController;
-use App\Models\SaleItem;
 use App\Http\Requests\SaleItemRequest;
- 
+use App\Models\SaleItem;
 
 class SaleItemController extends ResourceController
 {
     protected $model = SaleItem::class;
+
     protected $request = SaleItemRequest::class;
 
     public function __construct()
@@ -24,6 +23,6 @@ class SaleItemController extends ResourceController
 
     public function filterableBy(): array
     {
-        return ['sale_item_id','business_id','business_unit_id','sale_id','service_id','created_at','updated_at'];
+        return ['sale_item_id', 'business_id', 'business_unit_id', 'sale_id', 'service_id', 'created_at', 'updated_at'];
     }
 }

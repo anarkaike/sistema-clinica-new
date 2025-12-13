@@ -18,6 +18,7 @@ trait TenantOwned
     {
         $column = $this->getTenantColumn();
         $table = $this->getTable();
+
         return $query->where($table.'.'.$column, $businessId);
     }
 
@@ -27,10 +28,10 @@ trait TenantOwned
             $column = method_exists($model, 'getTenantColumn') ? $model->getTenantColumn() : 'business_id';
             $table = $model->getTable();
             $key = $table.'.'.$column;
-            if (!array_key_exists($key, self::$tenantColumnCache)) {
+            if (! array_key_exists($key, self::$tenantColumnCache)) {
                 self::$tenantColumnCache[$key] = Schema::hasColumn($table, $column);
             }
-            if (!self::$tenantColumnCache[$key]) {
+            if (! self::$tenantColumnCache[$key]) {
                 return;
             }
             if (empty($model->{$column})) {
@@ -43,4 +44,3 @@ trait TenantOwned
         });
     }
 }
-

@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\MarketVertical;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{MarketVertical};
 
 class MarketVerticalFactory extends Factory
 {

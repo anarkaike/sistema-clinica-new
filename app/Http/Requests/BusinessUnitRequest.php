@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
-use Orion\Http\Requests\Request;
 use Illuminate\Validation\Rule;
+use Orion\Http\Requests\Request;
 
 class BusinessUnitRequest extends Request
 {

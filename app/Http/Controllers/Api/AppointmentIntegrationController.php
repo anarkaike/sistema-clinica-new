@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Api\ResourceController;
-use App\Models\AppointmentIntegration;
 use App\Http\Requests\AppointmentIntegrationRequest;
- 
+use App\Models\AppointmentIntegration;
 
 class AppointmentIntegrationController extends ResourceController
 {
     protected $model = AppointmentIntegration::class;
+
     protected $request = AppointmentIntegrationRequest::class;
 
     public function __construct()

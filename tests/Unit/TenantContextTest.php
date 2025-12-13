@@ -2,13 +2,13 @@
 
 namespace Tests\Unit;
 
-use Tests\TestCase;
+use App\Models\Business;
+use App\Models\Membership;
+use App\Models\User;
+use App\Services\TenantContext;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
-use App\Services\TenantContext;
-use App\Models\User;
-use App\Models\Membership;
-use App\Models\Business;
+use Tests\TestCase;
 
 class TenantContextTest extends TestCase
 {

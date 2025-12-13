@@ -8,7 +8,7 @@ return [
     'not_implemented' => 'Funcionalidad no implementada',
     'maintenance' => 'Sistema en mantenimiento',
     'service_unavailable' => 'Servicio temporalmente no disponible',
-    
+
     // Autenticación
     'invalid_credentials' => 'Credenciales inválidas',
     'login_success' => 'Inicio de sesión exitoso',
@@ -21,7 +21,7 @@ return [
     'token_blacklisted' => 'Token en lista negra',
     'token_not_provided' => 'Token no proporcionado',
     'too_many_attempts' => 'Demasiados intentos de inicio de sesión. Inténtelo de nuevo en :seconds segundos.',
-    
+
     // Recursos
     'not_found' => 'Recurso no encontrado',
     'method_not_allowed' => 'Método no permitido para este recurso',
@@ -30,13 +30,13 @@ return [
     'validation_error' => 'Error de validación',
     'server_error' => 'Error interno del servidor',
     'too_many_requests' => 'Demasiadas peticiones. Por favor, inténtelo de nuevo más tarde.',
-    
+
     // Operaciones CRUD
     'created' => 'Registro creado con éxito',
     'updated' => 'Registro actualizado con éxito',
     'deleted' => 'Registro eliminado con éxito',
     'not_found_model' => 'Registro no encontrado',
-    
+
     // Validaciones
     'required' => 'El campo :attribute es obligatorio',
     'email' => 'El campo :attribute debe ser un correo electrónico válido',
@@ -47,7 +47,7 @@ return [
     'max' => [
         'string' => 'El campo :attribute no puede tener más de :max caracteres',
     ],
-    
+
     // Atributos
     'attributes' => [
         'email' => 'correo electrónico',

@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Api\ResourceController;
-use App\Models\CalendarIntegration;
 use App\Http\Requests\CalendarIntegrationRequest;
- 
+use App\Models\CalendarIntegration;
 
 class CalendarIntegrationController extends ResourceController
 {
     protected $model = CalendarIntegration::class;
+
     protected $request = CalendarIntegrationRequest::class;
 
     public function __construct()

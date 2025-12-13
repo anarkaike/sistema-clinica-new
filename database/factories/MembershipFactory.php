@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Membership;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{Membership};
 
 class MembershipFactory extends Factory
 {

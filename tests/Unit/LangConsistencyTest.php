@@ -14,4 +14,3 @@ class LangConsistencyTest extends TestCase
         $this->assertFileExists(base_path('resources/lang/pt_BR/messages.php'));
     }
 }
-

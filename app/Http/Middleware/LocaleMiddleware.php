@@ -15,7 +15,9 @@ class LocaleMiddleware
             if (method_exists($request, 'hasSession') && $request->hasSession()) {
                 $request->session()->put('locale', $this->toFrontendLocale($locale));
             }
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
+
         return $next($request);
     }
 
@@ -28,7 +30,8 @@ class LocaleMiddleware
                     return $this->toBackendLocale($fromSession);
                 }
             }
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
         $userPref = $this->userPreferredLocale($request);
         if ($userPref) {
             return $this->toBackendLocale($userPref);
@@ -40,8 +43,10 @@ class LocaleMiddleware
         $accept = (string) $request->header('Accept-Language', '');
         if ($accept) {
             $code = substr($accept, 0, 5);
+
             return $this->toBackendLocale($code);
         }
+
         return config('app.locale');
     }
 
@@ -49,10 +54,13 @@ class LocaleMiddleware
     {
         try {
             if (method_exists($request, 'user') && $request->user()) {
-                $pref = (string)($request->user()->preferred_locale ?? '');
-                if ($pref) return $pref;
+                $pref = (string) ($request->user()->preferred_locale ?? '');
+                if ($pref) {
+                    return $pref;
+                }
             }
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
         try {
             if (method_exists($request, 'hasSession') && $request->hasSession()) {
                 $sessionUser = $request->session()->get('user');
@@ -60,7 +68,9 @@ class LocaleMiddleware
                     return $sessionUser['preferred_locale'];
                 }
             }
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
+
         return null;
     }
 
@@ -72,10 +82,14 @@ class LocaleMiddleware
                 if ($bizId) {
                     $row = \Illuminate\Support\Facades\DB::table('businesses')->select('locale')->where('business_id', $bizId)->first();
                     $loc = $row?->locale ?? null;
-                    if (is_string($loc) && $loc !== '') return $loc;
+                    if (is_string($loc) && $loc !== '') {
+                        return $loc;
+                    }
                 }
             }
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
+
         return null;
     }
 
@@ -90,7 +104,7 @@ class LocaleMiddleware
             'fr-FR' => 'fr_FR',
             'it-IT' => 'it_IT',
             'de-DE' => 'de_DE',
-            'en'    => 'en',
+            'en' => 'en',
             'pt_BR' => 'pt_BR',
             'es_ES' => 'es_ES',
             'ja_JP' => 'ja_JP',
@@ -99,6 +113,7 @@ class LocaleMiddleware
             'it_IT' => 'it_IT',
             'de_DE' => 'de_DE',
         ];
+
         return $map[$code] ?? config('app.locale');
     }
 
@@ -106,7 +121,7 @@ class LocaleMiddleware
     {
         $map = [
             'pt_BR' => 'pt-BR',
-            'en'    => 'en-US',
+            'en' => 'en-US',
             'es_ES' => 'es-ES',
             'ja_JP' => 'ja-JP',
             'zh_CN' => 'zh-CN',
@@ -114,6 +129,7 @@ class LocaleMiddleware
             'it_IT' => 'it-IT',
             'de_DE' => 'de-DE',
         ];
+
         return $map[$code] ?? 'en-US';
     }
 }

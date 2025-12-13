@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use App\Models\User;
-use App\Models\Role;
 use App\Models\Business;
 use App\Models\Membership;
+use App\Models\Role;
 use App\Models\Service;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class ServicesPartialUpdateTest extends TestCase
 {
@@ -28,11 +28,10 @@ class ServicesPartialUpdateTest extends TestCase
         $token = $user->createToken('test')->plainTextToken;
 
         $res = $this->withHeader('Authorization', 'Bearer '.$token)
-            ->withHeader('X-Business-Id', (string)$b1->business_id)
+            ->withHeader('X-Business-Id', (string) $b1->business_id)
             ->patchJson('/api/v1/services/'.$service->service_id, ['name' => 'Novo Nome']);
 
         $res->assertStatus(200);
-        $this->assertSame('Novo Nome', (string)($res->json('data.name') ?? $res->json('data.attributes.name')));
+        $this->assertSame('Novo Nome', (string) ($res->json('data.name') ?? $res->json('data.attributes.name')));
     }
 }
-

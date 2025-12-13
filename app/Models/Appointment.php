@@ -2,11 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Traits\TenantOwned;
-
 
 class Appointment extends Model
 {
@@ -14,16 +13,19 @@ class Appointment extends Model
     use SoftDeletes;
     use TenantOwned;
 
-
     protected $table = 'appointments';
+
     protected $primaryKey = 'appointment_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['user_patient_id', 'business_id', 'business_unit_id', 'user_id', 'service_id', 'sale_item_id', 'start_time', 'end_time', 'service_start_time', 'service_end_time', 'status', 'source', 'notes_private', 'notes_public', 'created_by', 'updated_by', 'deleted_by'];
-    protected $casts = ['start_time' => 'datetime', 'end_time' => 'datetime', 'service_start_time' => 'datetime', 'service_end_time' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['start_time' => 'datetime', 'end_time' => 'datetime', 'service_start_time' => 'datetime', 'service_end_time' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function userPatient()
     {
@@ -64,5 +66,4 @@ class Appointment extends Model
     {
         return $this->hasMany(\App\Models\AppointmentIntegration::class, 'appointment_id', 'appointment_id');
     }
-
 }

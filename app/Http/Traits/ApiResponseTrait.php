@@ -14,10 +14,7 @@ trait ApiResponseTrait
     /**
      * Retorna uma resposta de sucesso
      *
-     * @param mixed $data
-     * @param string $message
-     * @param int $statusCode
-     * @return JsonResponse
+     * @param  mixed  $data
      */
     protected function successResponse($data = null, string $message = '', int $statusCode = Response::HTTP_OK): JsonResponse
     {
@@ -26,7 +23,7 @@ trait ApiResponseTrait
             'message' => $message ?: __('api.success'),
         ];
 
-        if (!is_null($data)) {
+        if (! is_null($data)) {
             $response['data'] = $data;
         }
 
@@ -35,11 +32,6 @@ trait ApiResponseTrait
 
     /**
      * Retorna uma resposta de erro
-     *
-     * @param string $message
-     * @param int $statusCode
-     * @param array $errors
-     * @return JsonResponse
      */
     protected function errorResponse(string $message = '', int $statusCode = Response::HTTP_BAD_REQUEST, array $errors = []): JsonResponse
     {
@@ -48,7 +40,7 @@ trait ApiResponseTrait
             'message' => $message ?: __('api.error_occurred'),
         ];
 
-        if (!empty($errors)) {
+        if (! empty($errors)) {
             $response['errors'] = $errors;
         }
 
@@ -57,7 +49,7 @@ trait ApiResponseTrait
             Log::error($message, [
                 'status_code' => $statusCode,
                 'errors' => $errors,
-                'trace' => debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 5)
+                'trace' => debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 5),
             ]);
         }
 
@@ -67,9 +59,7 @@ trait ApiResponseTrait
     /**
      * Retorna uma resposta de sucesso para criação de recurso
      *
-     * @param mixed $data
-     * @param string $message
-     * @return JsonResponse
+     * @param  mixed  $data
      */
     protected function createdResponse($data = null, string $message = ''): JsonResponse
     {
@@ -82,9 +72,6 @@ trait ApiResponseTrait
 
     /**
      * Retorna uma resposta de sucesso sem conteúdo
-     *
-     * @param string $message
-     * @return JsonResponse
      */
     protected function noContentResponse(string $message = ''): JsonResponse
     {
@@ -97,10 +84,6 @@ trait ApiResponseTrait
 
     /**
      * Retorna uma resposta de validação
-     *
-     * @param array $errors
-     * @param string $message
-     * @return JsonResponse
      */
     protected function validationErrorResponse(array $errors, string $message = ''): JsonResponse
     {
@@ -113,9 +96,6 @@ trait ApiResponseTrait
 
     /**
      * Retorna uma resposta de recurso não encontrado
-     *
-     * @param string $message
-     * @return JsonResponse
      */
     protected function notFoundResponse(string $message = ''): JsonResponse
     {
@@ -127,9 +107,6 @@ trait ApiResponseTrait
 
     /**
      * Retorna uma resposta de não autorizado
-     *
-     * @param string $message
-     * @return JsonResponse
      */
     protected function unauthorizedResponse(string $message = ''): JsonResponse
     {
@@ -141,9 +118,6 @@ trait ApiResponseTrait
 
     /**
      * Retorna uma resposta de acesso negado
-     *
-     * @param string $message
-     * @return JsonResponse
      */
     protected function forbiddenResponse(string $message = ''): JsonResponse
     {

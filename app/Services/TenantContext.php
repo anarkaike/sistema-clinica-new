@@ -16,10 +16,14 @@ class TenantContext
     public static function fromRequest(Request $request): self
     {
         $id = (int) $request->get('business_id');
-        if ($id) return new self($id);
+        if ($id) {
+            return new self($id);
+        }
 
         $header = (int) $request->header('X-Business-Id');
-        if ($header) return new self($header);
+        if ($header) {
+            return new self($header);
+        }
 
         $user = $request->user();
         if ($user) {
@@ -37,4 +41,3 @@ class TenantContext
         return $this->businessId;
     }
 }
-

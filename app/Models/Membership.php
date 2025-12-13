@@ -2,11 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Traits\TenantOwned;
-
 
 class Membership extends Model
 {
@@ -15,14 +14,18 @@ class Membership extends Model
     use TenantOwned;
 
     protected $table = 'memberships';
+
     protected $primaryKey = 'membership_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['user_id', 'business_id', 'business_unit_id', 'role_id', 'status'];
-    protected $casts = ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function user()
     {
@@ -43,5 +46,4 @@ class Membership extends Model
     {
         return $this->belongsTo(\App\Models\Role::class, 'role_id', 'role_id');
     }
-
 }

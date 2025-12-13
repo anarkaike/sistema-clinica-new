@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Permission;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{Permission};
 
 class PermissionFactory extends Factory
 {

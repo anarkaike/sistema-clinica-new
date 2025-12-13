@@ -49,7 +49,7 @@ class PatientsController
                     'status' => $p->is_active ? __('messages.status_active') : __('messages.status_inactive'),
                     'cpf' => $p->cpf,
                     'spent' => (float) $p->spent,
-                    'procedimentos' => array_fill(0, max(0, (int)$p->procedimentos_count), []),
+                    'procedimentos' => array_fill(0, max(0, (int) $p->procedimentos_count), []),
                     'comandas' => [],
                     'feedbacks' => [],
                     'anamnesis' => [],
@@ -57,10 +57,10 @@ class PatientsController
                 ];
             }),
             'metrics' => [
-                'total' => (int)($metricsRow->total ?? 0),
-                'ativos' => (int)($metricsRow->ativos ?? 0),
-                'gastoTotal' => (float)($metricsRow->gasto_total ?? 0),
-                'gastoMedio' => (float)$gastoMedio,
+                'total' => (int) ($metricsRow->total ?? 0),
+                'ativos' => (int) ($metricsRow->ativos ?? 0),
+                'gastoTotal' => (float) ($metricsRow->gasto_total ?? 0),
+                'gastoMedio' => (float) $gastoMedio,
             ],
         ]);
     }

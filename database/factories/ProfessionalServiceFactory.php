@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\ProfessionalService;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{ProfessionalService};
 
 class ProfessionalServiceFactory extends Factory
 {

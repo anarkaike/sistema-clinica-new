@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\BusinessUnit;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{BusinessUnit};
 
 class BusinessUnitFactory extends Factory
 {

@@ -2,11 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SyncScopes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Concerns\SyncScopes;
-
 
 class UserPatient extends Model
 {
@@ -14,16 +13,19 @@ class UserPatient extends Model
     use SoftDeletes;
     use SyncScopes;
 
-
     protected $table = 'user_patients';
+
     protected $primaryKey = 'user_patient_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['user_id', 'emergency_contact_name', 'emergency_contact_phone', 'notes_private', 'notes_public', 'origin', 'address_street', 'address_number', 'address_complement', 'address_neighborhood', 'address_city', 'address_state', 'address_zip_code'];
-    protected $casts = ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function user()
     {
@@ -49,5 +51,4 @@ class UserPatient extends Model
     {
         return $this->hasMany(\App\Models\PatientFeedback::class, 'user_patient_id', 'user_patient_id');
     }
-
 }

@@ -2,26 +2,28 @@
 
 namespace App\Models;
 
-use LaravelLang\Models\HasTranslations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
+use LaravelLang\Models\HasTranslations;
 
 class Plan extends Model
 {
-    use HasTranslations;
     use HasFactory;
-
+    use HasTranslations;
 
     protected $table = 'plans';
+
     protected $primaryKey = 'plan_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['name', 'description', 'price', 'billing_cycle', 'is_active', 'created_by', 'updated_by'];
-    protected $casts = ['price' => 'decimal:2', 'is_active' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
 
+    protected $casts = ['price' => 'decimal:2', 'is_active' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
 
     public function planModules()
     {
@@ -42,5 +44,4 @@ class Plan extends Model
     {
         return $this->belongsToMany(\App\Models\MarketVertical::class, 'businesses', 'plan_id', 'market_vertical_id');
     }
-
 }

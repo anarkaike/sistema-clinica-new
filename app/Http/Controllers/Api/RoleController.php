@@ -2,17 +2,20 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Api\ResourceController;
-use App\Models\Role;
 use App\Http\Requests\RoleRequest;
+use App\Models\Role;
 use Illuminate\Support\Carbon;
- 
 
 class RoleController extends ResourceController
 {
     protected $model = Role::class;
+
     protected $request = RoleRequest::class;
-    protected function businessFilterEnabled(): bool { return false; }
+
+    protected function businessFilterEnabled(): bool
+    {
+        return false;
+    }
 
     public function sync(\Illuminate\Http\Request $request)
     {
@@ -23,7 +26,10 @@ class RoleController extends ResourceController
         $deletedQuery = Role::query()
             ->select(['roles.role_id as id', 'roles.deleted_at'])
             ->onlyDeleted()
-            ->when($since, function ($q) use ($since) { $q->where('roles.deleted_at', '>=', $since); });
+            ->when($since, function ($q) use ($since) {
+                $q->where('roles.deleted_at', '>=', $since);
+            });
+
         return response()->json([
             'changed' => \App\Http\Resources\RoleResource::collection($changedQuery->get()),
             'deleted' => $deletedQuery->get(),

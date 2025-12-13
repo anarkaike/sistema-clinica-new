@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Appointment;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{Appointment};
 
 class AppointmentFactory extends Factory
 {

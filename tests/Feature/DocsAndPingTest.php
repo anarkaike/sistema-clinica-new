@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class DocsAndPingTest extends TestCase
 {
@@ -30,7 +30,6 @@ class DocsAndPingTest extends TestCase
     {
         $resp = $this->getJson('/api/v1/docs/headers');
         $resp->assertStatus(200);
-        $resp->assertJsonStructure(['X-Request-Id','X-Business-Id','Authorization']);
+        $resp->assertJsonStructure(['X-Request-Id', 'X-Business-Id', 'Authorization']);
     }
 }
-

@@ -83,7 +83,7 @@ return [
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'pt_BR'),
-    
+
     'available_locales' => [
         'pt_BR' => 'Português (Brasil)',
         'es_ES' => 'Español (España)',

@@ -6,22 +6,24 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-
 class AnamnesisQuestion extends Model
 {
     use HasFactory;
     use SoftDeletes;
 
-
     protected $table = 'anamnesis_questions';
+
     protected $primaryKey = 'anamnesis_question_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['market_vertical_id', 'created_by_business_id', 'created_by_business_unit_id', 'question_text', 'question_type', 'options', 'display_order', 'is_required', 'is_active', 'created_by', 'updated_by', 'deleted_by'];
-    protected $casts = ['options' => 'array', 'is_required' => 'boolean', 'is_active' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['options' => 'array', 'is_required' => 'boolean', 'is_active' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function marketVertical()
     {
@@ -47,5 +49,4 @@ class AnamnesisQuestion extends Model
     {
         return $this->hasMany(\App\Models\AnamnesisAnswer::class, 'anamnesis_question_id', 'anamnesis_question_id');
     }
-
 }

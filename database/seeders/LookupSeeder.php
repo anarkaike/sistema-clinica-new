@@ -9,7 +9,7 @@ class LookupSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::statement(<<<SQL
+        DB::statement(<<<'SQL'
 INSERT INTO lookups (type, value, label, display_order, is_active, color_hex, created_at) VALUES
   ('status', 'active', 'Ativo', 1, true, NULL, NOW()),
   ('status', 'inactive', 'Inativo', 2, true, NULL, NOW()),
@@ -70,7 +70,7 @@ INSERT INTO lookups (type, value, label, display_order, is_active, color_hex, cr
 ON CONFLICT (type, value) DO NOTHING;
 SQL);
 
-        DB::statement(<<<SQL
+        DB::statement(<<<'SQL'
 INSERT INTO lookups (type, value, label, display_order, is_active, color_hex, metadata, updated_at)
 VALUES
   ('sale_status', 'open', 'Aberta', 1, true, '#3B82F6', '{"domain":"sales"}'::jsonb, NOW()),
@@ -90,7 +90,7 @@ SET
   updated_at = NOW();
 SQL);
 
-        DB::statement(<<<SQL
+        DB::statement(<<<'SQL'
 WITH upsert_category AS (
   INSERT INTO lookups (type, value, label, display_order, is_active, metadata, created_at, updated_at)
   VALUES
@@ -108,7 +108,7 @@ WITH upsert_category AS (
 SELECT 1;
 SQL);
 
-        DB::statement(<<<SQL
+        DB::statement(<<<'SQL'
 WITH upsert_subcategory AS (
   INSERT INTO lookups (type, value, label, display_order, is_active, metadata, created_at, updated_at)
   VALUES
@@ -131,4 +131,3 @@ SELECT 1;
 SQL);
     }
 }
-

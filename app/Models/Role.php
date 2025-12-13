@@ -2,11 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SyncScopes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Concerns\SyncScopes;
-
 
 class Role extends Model
 {
@@ -14,16 +13,19 @@ class Role extends Model
     use SoftDeletes;
     use SyncScopes;
 
-
     protected $table = 'roles';
+
     protected $primaryKey = 'role_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['role_name', 'slug', 'description'];
-    protected $casts = ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function rolePermissions()
     {
@@ -39,5 +41,4 @@ class Role extends Model
     {
         return $this->hasMany(\App\Models\Membership::class, 'role_id', 'role_id');
     }
-
 }

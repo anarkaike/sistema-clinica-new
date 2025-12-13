@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\UserProfessional;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{UserProfessional};
 
 class UserProfessionalFactory extends Factory
 {

@@ -3,7 +3,6 @@
 namespace App\Http\Requests;
 
 use Orion\Http\Requests\Request;
-use Illuminate\Validation\Rule;
 
 class RolePermissionRequest extends Request
 {

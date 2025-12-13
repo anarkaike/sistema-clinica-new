@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Cache;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{Cache};
 
 class CacheFactory extends Factory
 {

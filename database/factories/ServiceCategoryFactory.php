@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\ServiceCategory;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{ServiceCategory};
 
 class ServiceCategoryFactory extends Factory
 {

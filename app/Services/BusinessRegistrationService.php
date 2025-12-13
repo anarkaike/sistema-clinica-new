@@ -17,37 +17,37 @@ class BusinessRegistrationService
     {
         return DB::transaction(function () use ($payload) {
             $adminRole = Role::where('slug', 'admin')->first();
-            if (!$adminRole) {
+            if (! $adminRole) {
                 $adminRole = Role::create([
-                    'slug'              => 'admin',
-                    'role_name'         => 'Administrador',
+                    'slug' => 'admin',
+                    'role_name' => 'Administrador',
                 ]);
             }
 
             $mvId = DB::table('market_verticals')->value('market_vertical_id');
-            if (!$mvId) {
+            if (! $mvId) {
                 $mvId = DB::table('market_verticals')->insertGetId([
-                    'name'              => 'Saude',
-                    'key'               => 'healthcare',
-                    'is_active'         => true,
-                    'created_at'        => now(),
-                    'updated_at'        => now(),
+                    'name' => 'Saude',
+                    'key' => 'healthcare',
+                    'is_active' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
                 ], 'market_vertical_id');
             }
 
             $planId = $payload['business']['plan_id'] ?? null;
-            if ($planId && !DB::table('plans')->where('plan_id', $planId)->exists()) {
+            if ($planId && ! DB::table('plans')->where('plan_id', $planId)->exists()) {
                 throw new \InvalidArgumentException('Invalid plan_id');
             }
 
             $business = Business::create([
-                'market_vertical_id'    => $payload['business']['market_vertical_id'] ?? $mvId,
-                'name'                  => $payload['business']['name'],
-                'plan_id'               => $planId,
-                'domain'                => $payload['business']['domain'] ?? null,
-                'slug'                  => $payload['business']['slug'] ?? Str::slug($payload['business']['name']),
-                'colors'                => $payload['business']['colors'] ?? null,
-                'images'                => $payload['business']['images'] ?? null,
+                'market_vertical_id' => $payload['business']['market_vertical_id'] ?? $mvId,
+                'name' => $payload['business']['name'],
+                'plan_id' => $planId,
+                'domain' => $payload['business']['domain'] ?? null,
+                'slug' => $payload['business']['slug'] ?? Str::slug($payload['business']['name']),
+                'colors' => $payload['business']['colors'] ?? null,
+                'images' => $payload['business']['images'] ?? null,
             ]);
 
             $unit = BusinessUnit::create([

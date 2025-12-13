@@ -11,7 +11,6 @@ class LocaleController extends Controller
     /**
      * Altera o idioma da aplicação
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function setLocale(Request $request)
@@ -21,23 +20,23 @@ class LocaleController extends Controller
         ]);
 
         $locale = $request->input('locale');
-        
+
         // Define o locale na sessão
         Session::put('locale', $locale);
-        
+
         // Define o locale atual da aplicação
         App::setLocale($locale);
-        
+
         // Se o usuário estiver autenticado, podemos salvar a preferência
         if ($user = $request->user()) {
             $user->preferred_locale = $locale;
             $user->save();
         }
-        
+
         return response()->json([
-            'ok'        => true,
-            'message'   => __('locale.changed'),
-            'locale'    => $locale,
+            'ok' => true,
+            'message' => __('locale.changed'),
+            'locale' => $locale,
         ]);
     }
 }

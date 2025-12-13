@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\CacheLock;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{CacheLock};
 
 class CacheLockFactory extends Factory
 {

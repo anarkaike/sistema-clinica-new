@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Api\ResourceController;
-use App\Models\PatientFeedback;
 use App\Http\Requests\PatientFeedbackRequest;
- 
+use App\Models\PatientFeedback;
 
 class PatientFeedbackController extends ResourceController
 {
     protected $model = PatientFeedback::class;
+
     protected $request = PatientFeedbackRequest::class;
 
     public function __construct()

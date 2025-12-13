@@ -2,9 +2,9 @@
 
 namespace Tests\Unit;
 
-use Tests\TestCase;
-use Illuminate\Support\Facades\Http;
 use App\Services\Integrations\EvolutionApi;
+use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
 
 class EvolutionApiRetrySendMediaTest extends TestCase
 {
@@ -25,8 +25,7 @@ class EvolutionApiRetrySendMediaTest extends TestCase
         $body = ['number' => '5599', 'mediatype' => 'image', 'mimetype' => 'image/png', 'caption' => 'hi', 'media' => 'https://example.com/a.png', 'fileName' => 'a.png'];
         $res = $api->messageSendMedia('inst1', $body, 'IDEMP-MEDIA');
 
-        $this->assertSame('sent', (string)($res['status'] ?? ''));
-        $this->assertSame('MSG777', (string)($res['key']['id'] ?? ''));
+        $this->assertSame('sent', (string) ($res['status'] ?? ''));
+        $this->assertSame('MSG777', (string) ($res['key']['id'] ?? ''));
     }
 }
-

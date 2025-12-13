@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Api;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use App\Models\Module;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class ModuleControllerTest extends TestCase
 {
@@ -40,7 +40,7 @@ class ModuleControllerTest extends TestCase
         $payload = [
             'module_name' => 'Relatorios',
             'module_key' => 'reports',
-            'description' => 'Módulo de relatórios'
+            'description' => 'Módulo de relatórios',
         ];
         $res = $this->withHeader('Authorization', 'Bearer '.$token)->postJson('/api/v1/modules', $payload);
         $res->assertStatus(201);

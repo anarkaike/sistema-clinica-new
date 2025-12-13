@@ -2,24 +2,33 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Models\UserPatient;
-use App\Http\Requests\PatientRequest;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Carbon;
 use App\Http\Controllers\Concerns\SyncableController;
-use Illuminate\Support\Facades\DB;
+use App\Http\Requests\PatientRequest;
+use App\Models\UserPatient;
 use App\Services\TenantContext;
 use App\Support\SearchBuilder;
 use App\Support\SyncValidator;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class PatientController extends ResourceController
 {
     use SyncableController;
 
     protected $model = UserPatient::class;
+
     protected $request = PatientRequest::class;
-    protected function businessFilterEnabled(): bool { return true; }
-    protected function businessScopeMethod(): ?string { return null; }
+
+    protected function businessFilterEnabled(): bool
+    {
+        return true;
+    }
+
+    protected function businessScopeMethod(): ?string
+    {
+        return null;
+    }
 
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
     {
@@ -42,6 +51,7 @@ class PatientController extends ResourceController
                 SearchBuilder::applyLike($q, ['name', 'email', 'phone'], $term);
             });
         }
+
         return $query;
     }
 
@@ -55,6 +65,7 @@ class PatientController extends ResourceController
         $deletedQuery = UserPatient::query()->select(['user_patients.user_patient_id as id', 'user_patients.deleted_at'])->onlyDeleted()->when($since, function ($q) use ($since) {
             $q->where('user_patients.deleted_at', '>=', $since);
         });
+
         return response()->json([
             'changed' => \App\Http\Resources\PatientResource::collection($changedQuery->get()),
             'deleted' => $deletedQuery->get(),

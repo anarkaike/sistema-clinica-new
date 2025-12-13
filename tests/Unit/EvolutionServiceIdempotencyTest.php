@@ -2,9 +2,9 @@
 
 namespace Tests\Unit;
 
-use Tests\TestCase;
-use Illuminate\Support\Facades\Http;
 use App\Services\Integrations\EvolutionApi;
+use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
 
 class EvolutionServiceIdempotencyTest extends TestCase
 {
@@ -21,18 +21,19 @@ class EvolutionServiceIdempotencyTest extends TestCase
         Http::fake([
             '*' => function ($request) use (&$captured) {
                 $captured['headers'] = $request->headers();
+
                 return Http::response(['status' => 'sent', 'key' => ['id' => 'MSG123']], 200);
-            }
+            },
         ]);
 
         $api = new EvolutionApi(1);
         $res = $api->messageSendText('inst1', ['number' => '5599', 'text' => 'hello'], 'IDEMP-123');
 
-        $this->assertSame('MSG123', (string)($res['key']['id'] ?? ''));
-        $this->assertSame('sent', (string)($res['status'] ?? ''));
+        $this->assertSame('MSG123', (string) ($res['key']['id'] ?? ''));
+        $this->assertSame('sent', (string) ($res['status'] ?? ''));
         $this->assertArrayHasKey('X-Idempotency-Key', $captured['headers']);
         $this->assertArrayHasKey('apikey', $captured['headers']);
-        $this->assertSame(['IDEMP-123'], (array)$captured['headers']['X-Idempotency-Key']);
-        $this->assertSame(['token-xyz'], (array)$captured['headers']['apikey']);
+        $this->assertSame(['IDEMP-123'], (array) $captured['headers']['X-Idempotency-Key']);
+        $this->assertSame(['token-xyz'], (array) $captured['headers']['apikey']);
     }
 }

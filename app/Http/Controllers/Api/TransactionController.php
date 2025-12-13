@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Api\ResourceController;
-use App\Models\Transaction;
 use App\Http\Requests\TransactionRequest;
- 
+use App\Models\Transaction;
 
 class TransactionController extends ResourceController
 {
     protected $model = Transaction::class;
+
     protected $request = TransactionRequest::class;
 
     public function __construct()
@@ -19,11 +18,11 @@ class TransactionController extends ResourceController
 
     public function searchableBy(): array
     {
-        return ['payment_method','status'];
+        return ['payment_method', 'status'];
     }
 
     public function filterableBy(): array
     {
-        return ['transaction_id','business_id','business_unit_id','sale_id','status','created_at','updated_at'];
+        return ['transaction_id', 'business_id', 'business_unit_id', 'sale_id', 'status', 'created_at', 'updated_at'];
     }
 }

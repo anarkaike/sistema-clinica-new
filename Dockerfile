@@ -24,7 +24,10 @@ ENV PHP_ERRORS_STDERR 1
 ENV RUN_SCRIPTS 1
 ENV REAL_IP_HEADER 1
 ENV SKIP_COMPOSER 1
-RUN docker-php-ext-install bcmath
+RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev php-redis \
+ && docker-php-ext-install pdo_pgsql \
+ && docker-php-ext-install bcmath \
+ && rm -rf /var/lib/apt/lists/*
 WORKDIR /var/www/html
 COPY . .
 COPY --from=node-build /app/public/build ./public/build

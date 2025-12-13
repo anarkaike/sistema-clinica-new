@@ -2,29 +2,31 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Api\ResourceController;
 use App\Http\Controllers\Concerns\SyncableController;
-use App\Models\User;
-use App\Http\Requests\UserRequest;
 use App\Http\Requests\SyncUsersRequest;
-use Illuminate\Support\Carbon;
+use App\Http\Requests\UserRequest;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 
 class UserController extends ResourceController
 {
     use SyncableController;
+
     protected $model = User::class;
+
     protected $request = UserRequest::class;
 
     public function searchableBy(): array
     {
-        return ['name','email','phone','full_name'];
+        return ['name', 'email', 'phone', 'full_name'];
     }
 
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
     {
         $query = parent::buildFetchQueryBase($request, $requestedRelations);
         $term = $request->get('search');
+
         return $query->search($term);
     }
 
@@ -35,6 +37,7 @@ class UserController extends ResourceController
         $updatedSince = $validated['updated_since'] ?? null;
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
+
         return $this->performSync(User::class, $businessId, $since, $excludeIds, ['users.id', 'users.deleted_at'], \App\Http\Resources\UserResource::class);
     }
 

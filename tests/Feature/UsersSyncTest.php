@@ -2,12 +2,12 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use App\Models\Business;
-use App\Models\User;
 use App\Models\Membership;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Tests\TestCase;
 
 class UsersSyncTest extends TestCase
 {
@@ -43,7 +43,7 @@ class UsersSyncTest extends TestCase
 
         $this->get('/api/ping')->assertStatus(200);
 
-        $response = $this->getJson('/api/users/sync?business_id=' . $business->business_id . '&updated_since=' . urlencode($since) . '&exclude_ids[]=' . $u1->id);
+        $response = $this->getJson('/api/users/sync?business_id='.$business->business_id.'&updated_since='.urlencode($since).'&exclude_ids[]='.$u1->id);
 
         $response->assertStatus(200);
 
