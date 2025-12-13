@@ -1,13 +1,14 @@
 <template>
-  <a-color-picker v-model:value="local" format="hex" :disabledAlpha="true">
+  <ColorPicker v-model:value="local" format="hex" :disabledAlpha="true">
     <template #trigger>
       <a-button :style="{ backgroundColor: local, color: readableText(local) }" class="w-full h-9">{{ local }}</a-button>
     </template>
-  </a-color-picker>
-</template>
+  </ColorPicker>
+  </template>
 
 <script setup>
 import { ref, watch } from 'vue'
+import { ColorPicker } from 'ant-design-vue'
 const props = defineProps({ modelValue: { type: String, default: '' } })
 const emit = defineEmits(['update:modelValue'])
 const local = ref(props.modelValue || '#000000')
