@@ -1,5 +1,6 @@
 import axios, { AxiosInstance } from 'axios'
 import { configureAxiosAuth } from './utils/axiosAuth'
+import { router } from '@inertiajs/vue3'
 
 declare global {
   interface Window { axios: AxiosInstance }
@@ -8,5 +9,5 @@ declare global {
 if (typeof window !== 'undefined') {
   window.axios = axios
   window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest'
-  configureAxiosAuth(window.axios)
+  configureAxiosAuth(window.axios, (url) => router.visit(url))
 }

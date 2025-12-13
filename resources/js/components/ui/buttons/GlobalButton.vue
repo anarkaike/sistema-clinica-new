@@ -64,7 +64,7 @@
         <span v-if="hasCaret" class="anticon"><Icon name="ChevronDown" :class="caretClass" /></span>
       </a-button>
     </a-popover>
-      <a-tooltip v-if="tooltip" :title="tooltip" placement="bottom" :mouseEnterDelay="0.3">
+    <a-tooltip v-else-if="tooltip" :title="tooltip" placement="bottom" :mouseEnterDelay="0.3">
       <a-button
         v-bind="buttonAttrs"
         :disabled="disabled || loading"
@@ -75,16 +75,16 @@
         @mouseenter="onMouse(true)"
         @mouseleave="onMouse(false)"
       >
-      <template #icon>
-        <span v-if="iconPosition==='left'" class="anticon">
-          <Icon v-if="loading" name="Loader" :class="[onlyicon ? 'w-4 h-4 -mt-[5.5px]' : 'w-4 h-4 -mt-[7.5px] -ml-[7px]','animate-spin']" />
-          <Icon v-else-if="icon" :name="icon" :class="[onlyicon ? 'w-4 h-4 -mt-[5.5px]' : 'w-4 h-4 -mt-[7.5px] -ml-[7px]', rotated ? 'transition-transform duration-200 rotate-180' : 'transition-transform duration-200 rotate-0']" />
-        </span>
-      </template>
-      <span v-if="!onlyicon" class="-mt-[5.5px] mb-[5px] -mr-[7px] font-semibold">{{ label }}</span>
-      <Icon v-if="iconPosition==='right' && loading" name="Loader" :class="[iconClass,'animate-spin']" />
-      <Icon v-else-if="icon && iconPosition==='right'" :name="icon" :class="iconClass" />
-    </a-button>
+        <template #icon>
+          <span v-if="iconPosition==='left'" class="anticon">
+            <Icon v-if="loading" name="Loader" :class="[onlyicon ? 'w-4 h-4 -mt-[5.5px]' : 'w-4 h-4 -mt-[7.5px] -ml-[7px]','animate-spin']" />
+            <Icon v-else-if="icon" :name="icon" :class="[onlyicon ? 'w-4 h-4 -mt-[5.5px]' : 'w-4 h-4 -mt-[7.5px] -ml-[7px]', rotated ? 'transition-transform duration-200 rotate-180' : 'transition-transform duration-200 rotate-0']" />
+          </span>
+        </template>
+        <span v-if="!onlyicon" class="-mt-[5.5px] mb-[5px] -mr-[7px] font-semibold">{{ label }}</span>
+        <Icon v-if="iconPosition==='right' && loading" name="Loader" :class="[iconClass,'animate-spin']" />
+        <Icon v-else-if="icon && iconPosition==='right'" :name="icon" :class="iconClass" />
+      </a-button>
     </a-tooltip>
     <a-button v-else
       v-bind="buttonAttrs"

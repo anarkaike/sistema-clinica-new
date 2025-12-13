@@ -3,9 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use Orion\Facades\Orion;
 
-Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->group(function () {
-    Route::get('ping', fn () => response()->json(['ok' => true]));
+// Health check endpoint without tenant middleware
+Route::get('ping', fn () => response()->json(['ok' => true, 'timestamp' => now()->toISOString()]));
 
+Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->group(function () {
     // Alias públicos de sync (sem autenticação) para testes e bootstrap
     Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
