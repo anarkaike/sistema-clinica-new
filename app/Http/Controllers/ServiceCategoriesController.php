@@ -45,13 +45,14 @@ class ServiceCategoriesController
 
         $payload = $cats->map(function ($c) use ($services) {
             $items = collect($services->get($c->id, []))->map(function ($s) {
-                return ['id' => $s->id, 'name' => $s->name, 'price' => (float)$s->price];
+                return ['id' => $s->id, 'name' => $s->name, 'price' => (float) $s->price];
             });
+
             return [
                 'id' => $c->id,
                 'name' => $c->name,
-                'active' => (bool)$c->is_active,
-                'count' => (int)$c->count,
+                'active' => (bool) $c->is_active,
+                'count' => (int) $c->count,
                 'items' => $items,
             ];
         });

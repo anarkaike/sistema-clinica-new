@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use App\Models\User;
-use App\Models\Role;
 use App\Models\Business;
 use App\Models\Membership;
+use App\Models\Role;
 use App\Models\Service;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class ServicesCrudAuthorizationTest extends TestCase
 {
@@ -24,7 +24,8 @@ class ServicesCrudAuthorizationTest extends TestCase
         $role = Role::factory()->create();
         Membership::factory()->create(['user_id' => $user->id, 'business_id' => $b1->business_id, 'role_id' => $role->role_id, 'business_unit_id' => null]);
         $token = $user->createToken('test')->plainTextToken;
-        return compact('mv','plan','b1','b2','user','role','token');
+
+        return compact('mv', 'plan', 'b1', 'b2', 'user', 'role', 'token');
     }
 
     public function test_create_requires_auth_and_succeeds_with_membership()
@@ -50,10 +51,10 @@ class ServicesCrudAuthorizationTest extends TestCase
         $unauth->assertStatus(401);
 
         $auth = $this->withHeader('Authorization', 'Bearer '.$ctx['token'])
-            ->withHeader('X-Business-Id', (string)$ctx['b1']->business_id)
+            ->withHeader('X-Business-Id', (string) $ctx['b1']->business_id)
             ->postJson('/api/v1/services', $payload);
         $auth->assertStatus(201);
-        $this->assertSame($ctx['b1']->business_id, (int)$auth->json('data.business_id'));
+        $this->assertSame($ctx['b1']->business_id, (int) $auth->json('data.business_id'));
     }
 
     public function test_update_requires_membership_same_business()
@@ -79,14 +80,14 @@ class ServicesCrudAuthorizationTest extends TestCase
         ];
 
         $ok = $this->withHeader('Authorization', 'Bearer '.$ctx['token'])
-            ->withHeader('X-Business-Id', (string)$ctx['b1']->business_id)
+            ->withHeader('X-Business-Id', (string) $ctx['b1']->business_id)
             ->putJson('/api/v1/services/'.$s1->service_id, $payload);
         $ok->assertStatus(200);
 
         $payload2 = $payload;
         $payload2['business_id'] = $ctx['b2']->business_id;
         $forbidden = $this->withHeader('Authorization', 'Bearer '.$ctx['token'])
-            ->withHeader('X-Business-Id', (string)$ctx['b2']->business_id)
+            ->withHeader('X-Business-Id', (string) $ctx['b2']->business_id)
             ->putJson('/api/v1/services/'.$s2->service_id, $payload2);
         $forbidden->assertStatus(403);
     }
@@ -98,12 +99,12 @@ class ServicesCrudAuthorizationTest extends TestCase
         $s2 = Service::factory()->create(['business_id' => $ctx['b2']->business_id, 'name' => 'B']);
 
         $ok = $this->withHeader('Authorization', 'Bearer '.$ctx['token'])
-            ->withHeader('X-Business-Id', (string)$ctx['b1']->business_id)
+            ->withHeader('X-Business-Id', (string) $ctx['b1']->business_id)
             ->deleteJson('/api/v1/services/'.$s1->service_id);
         $ok->assertStatus(200);
 
         $forbidden = $this->withHeader('Authorization', 'Bearer '.$ctx['token'])
-            ->withHeader('X-Business-Id', (string)$ctx['b2']->business_id)
+            ->withHeader('X-Business-Id', (string) $ctx['b2']->business_id)
             ->deleteJson('/api/v1/services/'.$s2->service_id);
         $forbidden->assertStatus(403);
     }

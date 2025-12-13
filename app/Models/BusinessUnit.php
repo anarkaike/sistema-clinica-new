@@ -2,11 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Traits\TenantOwned;
-
 
 class BusinessUnit extends Model
 {
@@ -14,16 +13,19 @@ class BusinessUnit extends Model
     use SoftDeletes;
     use TenantOwned;
 
-
     protected $table = 'business_units';
+
     protected $primaryKey = 'business_unit_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'name', 'email', 'phone', 'address', 'timezone', 'opening_time', 'closing_time', 'currency', 'tax_rate', 'created_by', 'updated_by', 'deleted_by'];
-    protected $casts = ['tax_rate' => 'decimal:2', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['tax_rate' => 'decimal:2', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function business()
     {
@@ -124,5 +126,4 @@ class BusinessUnit extends Model
     {
         return $this->hasMany(\App\Models\AppointmentIntegration::class, 'business_unit_id', 'business_unit_id');
     }
-
 }

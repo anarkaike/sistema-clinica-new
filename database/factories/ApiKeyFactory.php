@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\ApiKey;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{ApiKey};
 
 class ApiKeyFactory extends Factory
 {

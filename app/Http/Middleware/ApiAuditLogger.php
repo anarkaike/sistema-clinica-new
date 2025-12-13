@@ -46,40 +46,52 @@ class ApiAuditLogger
         ]);
 
         $response->headers->set('X-Request-Id', $requestId);
+
         return $response;
     }
 
     private function sanitize(array $data): array
     {
-        $keysToRedact = ['password','password_confirmation'];
+        $keysToRedact = ['password', 'password_confirmation'];
         $masked = $data;
         foreach ($keysToRedact as $k) {
-            if (array_key_exists($k, $masked)) $masked[$k] = '[redacted]';
+            if (array_key_exists($k, $masked)) {
+                $masked[$k] = '[redacted]';
+            }
         }
         // Deep keys (nested arrays)
-        foreach (['user','unit','business'] as $root) {
+        foreach (['user', 'unit', 'business'] as $root) {
             if (isset($masked[$root]) && is_array($masked[$root])) {
                 foreach ($keysToRedact as $k) {
-                    if (array_key_exists($k, $masked[$root])) $masked[$root][$k] = '[redacted]';
+                    if (array_key_exists($k, $masked[$root])) {
+                        $masked[$root][$k] = '[redacted]';
+                    }
                 }
                 if (array_key_exists('email', $masked[$root])) {
                     $masked[$root]['email'] = $this->maskEmail($masked[$root]['email']);
                 }
             }
         }
-        if (isset($masked['email'])) $masked['email'] = $this->maskEmail($masked['email']);
+        if (isset($masked['email'])) {
+            $masked['email'] = $this->maskEmail($masked['email']);
+        }
+
         return $masked;
     }
 
     private function maskEmail($email): string
     {
-        if (!is_string($email)) return '[redacted]';
+        if (! is_string($email)) {
+            return '[redacted]';
+        }
         $parts = explode('@', $email);
-        if (count($parts) !== 2) return '[redacted]';
+        if (count($parts) !== 2) {
+            return '[redacted]';
+        }
         $name = $parts[0];
         $domain = $parts[1];
         $visible = substr($name, 0, 2);
-        return $visible . str_repeat('*', max(strlen($name) - 2, 0)) . '@' . $domain;
+
+        return $visible.str_repeat('*', max(strlen($name) - 2, 0)).'@'.$domain;
     }
 }
-

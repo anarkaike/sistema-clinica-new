@@ -8,13 +8,13 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (Schema::hasTable('users') && !Schema::hasColumn('users', 'preferred_locale')) {
+        if (Schema::hasTable('users') && ! Schema::hasColumn('users', 'preferred_locale')) {
             Schema::table('users', function (Blueprint $table) {
                 $table->string('preferred_locale', 10)->nullable()->after('is_active');
                 $table->index('preferred_locale');
             });
         }
-        if (Schema::hasTable('businesses') && !Schema::hasColumn('businesses', 'locale')) {
+        if (Schema::hasTable('businesses') && ! Schema::hasColumn('businesses', 'locale')) {
             Schema::table('businesses', function (Blueprint $table) {
                 $table->string('locale', 10)->nullable()->after('slug');
                 $table->index('locale');
@@ -38,4 +38,3 @@ return new class extends Migration
         }
     }
 };
-

@@ -37,6 +37,10 @@ return [
 
     'mailers' => [
 
+        'mailersend' => [
+            'transport' => 'mailersend',
+        ],
+
         'smtp' => [
             'transport' => 'smtp',
             'scheme' => env('MAIL_SCHEME'),
@@ -82,6 +86,7 @@ return [
         'failover' => [
             'transport' => 'failover',
             'mailers' => [
+                'mailersend',
                 'smtp',
                 'log',
             ],

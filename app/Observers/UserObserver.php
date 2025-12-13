@@ -2,8 +2,8 @@
 
 namespace App\Observers;
 
-use App\Models\User;
 use App\Models\Membership;
+use App\Models\User;
 use App\Services\TenantContext;
 
 class UserObserver
@@ -14,7 +14,7 @@ class UserObserver
         $businessId = null;
         if ($req) {
             $businessId = (int) ($req->input('business_id') ?: 0);
-            if (!$businessId) {
+            if (! $businessId) {
                 $ctx = TenantContext::fromRequest($req);
                 $businessId = (int) ($ctx->businessId() ?: 0);
             }
@@ -24,7 +24,7 @@ class UserObserver
                 ->where('user_id', $user->id)
                 ->where('business_id', $businessId)
                 ->exists();
-            if (!$exists) {
+            if (! $exists) {
                 Membership::query()->create([
                     'user_id' => $user->id,
                     'business_id' => $businessId,

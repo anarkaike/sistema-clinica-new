@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Lookup;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{Lookup};
 
 class LookupFactory extends Factory
 {

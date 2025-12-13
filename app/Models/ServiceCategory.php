@@ -2,30 +2,32 @@
 
 namespace App\Models;
 
-use LaravelLang\Models\HasTranslations;
+use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Traits\TenantOwned;
-
+use LaravelLang\Models\HasTranslations;
 
 class ServiceCategory extends Model
 {
-    use HasTranslations;
     use HasFactory;
+    use HasTranslations;
     use SoftDeletes;
     use TenantOwned;
 
-
     protected $table = 'service_categories';
+
     protected $primaryKey = 'service_categorie_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['market_vertical_id', 'business_id', 'business_unit_id', 'name', 'is_active', 'created_by', 'updated_by', 'deleted_by'];
-    protected $casts = ['is_active' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['is_active' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function marketVertical()
     {
@@ -46,5 +48,4 @@ class ServiceCategory extends Model
     {
         return $this->hasMany(\App\Models\Service::class, 'service_categorie_id', 'service_categorie_id');
     }
-
 }

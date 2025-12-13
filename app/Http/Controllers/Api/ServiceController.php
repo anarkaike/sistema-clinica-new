@@ -2,18 +2,19 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Api\ResourceController;
-use App\Models\Service;
+use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\ServiceRequest;
 use App\Http\Requests\SyncServicesRequest;
-use Illuminate\Support\Carbon;
+use App\Models\Service;
 use Illuminate\Database\Eloquent\Builder;
-use App\Http\Controllers\Concerns\SyncableController;
+use Illuminate\Support\Carbon;
 
 class ServiceController extends ResourceController
 {
     use SyncableController;
+
     protected $model = Service::class;
+
     protected $request = ServiceRequest::class;
 
     public function __construct()
@@ -23,19 +24,20 @@ class ServiceController extends ResourceController
 
     public function searchableBy(): array
     {
-        return ['name','description'];
+        return ['name', 'description'];
     }
 
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
     {
         $query = parent::buildFetchQueryBase($request, $requestedRelations);
         $term = $request->get('search');
+
         return $query->search($term);
     }
 
     public function filterableBy(): array
     {
-        return ['service_id','name','description','created_at','updated_at','business_id'];
+        return ['service_id', 'name', 'description', 'created_at', 'updated_at', 'business_id'];
     }
 
     public function exposedScopes(): array
@@ -50,6 +52,7 @@ class ServiceController extends ResourceController
         $updatedSince = $validated['updated_since'] ?? null;
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
+
         return $this->performSync(Service::class, $businessId, $since, $excludeIds, ['services.service_id as id', 'services.deleted_at'], \App\Http\Resources\ServiceResource::class);
     }
 }

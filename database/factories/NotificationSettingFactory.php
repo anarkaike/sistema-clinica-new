@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\NotificationSetting;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{NotificationSetting};
 
 class NotificationSettingFactory extends Factory
 {

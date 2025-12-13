@@ -17,6 +17,7 @@ class GetConfig extends Tool
     {
         $key = (string) $request->get('key');
         $value = config($key);
+
         return Response::json(['key' => $key, 'value' => $value]);
     }
 
@@ -27,4 +28,3 @@ class GetConfig extends Tool
         ];
     }
 }
-

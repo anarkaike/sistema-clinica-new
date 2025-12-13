@@ -17,4 +17,3 @@ class SetLocaleEndpointTest extends TestCase
         $resp->assertSessionHas('locale', 'en-US');
     }
 }
-

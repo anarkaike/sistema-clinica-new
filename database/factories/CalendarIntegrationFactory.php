@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\CalendarIntegration;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{CalendarIntegration};
 
 class CalendarIntegrationFactory extends Factory
 {

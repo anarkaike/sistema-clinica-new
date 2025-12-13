@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     public $withinTransaction = false;
+
     public function up(): void
     {
         try {
@@ -18,7 +19,8 @@ return new class extends Migration
                     $table->foreign('status_lookup_id')->references('lookup_id')->on('lookups');
                 }
             });
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
 
         try {
             Schema::table('system_notifications', function (Blueprint $table) {
@@ -26,7 +28,8 @@ return new class extends Migration
                     $table->foreign('subcategory_lookup_id')->references('lookup_id')->on('lookups');
                 }
             });
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
 
         try {
             Schema::table('memberships', function (Blueprint $table) {
@@ -34,7 +37,8 @@ return new class extends Migration
                     $table->foreign('status_lookup_id')->references('lookup_id')->on('lookups');
                 }
             });
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
 
         try {
             Schema::table('user_patients', function (Blueprint $table) {
@@ -42,7 +46,8 @@ return new class extends Migration
                     $table->foreign('origin_lookup_id')->references('lookup_id')->on('lookups');
                 }
             });
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
 
         try {
             Schema::table('appointments', function (Blueprint $table) {
@@ -50,7 +55,8 @@ return new class extends Migration
                     $table->foreign('status_lookup_id')->references('lookup_id')->on('lookups');
                 }
             });
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
 
         try {
             Schema::table('sales', function (Blueprint $table) {
@@ -58,7 +64,8 @@ return new class extends Migration
                     $table->foreign('status_lookup_id')->references('lookup_id')->on('lookups');
                 }
             });
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
 
         try {
             Schema::table('transactions', function (Blueprint $table) {
@@ -66,7 +73,8 @@ return new class extends Migration
                     $table->foreign('status_lookup_id')->references('lookup_id')->on('lookups');
                 }
             });
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
 
         try {
             Schema::table('business_integrations', function (Blueprint $table) {
@@ -74,7 +82,8 @@ return new class extends Migration
                     $table->foreign('status_lookup_id')->references('lookup_id')->on('lookups');
                 }
             });
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
 
         try {
             Schema::table('integration_messages', function (Blueprint $table) {
@@ -82,7 +91,8 @@ return new class extends Migration
                     $table->foreign('status_lookup_id')->references('lookup_id')->on('lookups');
                 }
             });
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
 
         try {
             Schema::table('integration_events', function (Blueprint $table) {
@@ -90,7 +100,8 @@ return new class extends Migration
                     $table->foreign('status_lookup_id')->references('lookup_id')->on('lookups');
                 }
             });
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+        }
     }
 
     public function down(): void

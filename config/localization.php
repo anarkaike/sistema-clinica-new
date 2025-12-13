@@ -11,7 +11,7 @@ return [
         // Fallback locale used when current locale value is missing
         'locale' => env('APP_FALLBACK_LOCALE', 'en'),
     ],
-    
+
     // Available locales in the application
     'available_locales' => [
         'pt_BR' => 'Português (Brasil)',
@@ -23,7 +23,7 @@ return [
         'it_IT' => 'Italiano (Italia)',
         'de_DE' => 'Deutsch (Deutschland)',
     ],
-    
+
     // Locale mapping between frontend and backend
     'locale_mapping' => [
         'pt-BR' => 'pt_BR',
@@ -36,4 +36,3 @@ return [
         'de-DE' => 'de_DE',
     ],
 ];
-

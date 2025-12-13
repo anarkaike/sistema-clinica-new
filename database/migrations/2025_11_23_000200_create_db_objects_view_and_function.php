@@ -6,12 +6,13 @@ use Illuminate\Support\Facades\DB;
 return new class extends Migration
 {
     public $withinTransaction = false;
+
     public function up(): void
     {
         if (DB::getDriverName() !== 'pgsql') {
             return;
         }
-        DB::statement(<<<SQL
+        DB::statement(<<<'SQL'
 CREATE OR REPLACE VIEW user_patient_business_stats AS
 SELECT
   up.user_patient_id,
@@ -25,7 +26,7 @@ JOIN users u ON u.id = up.user_id
 JOIN memberships m ON m.user_id = up.user_id;
 SQL);
 
-        DB::statement(<<<SQL
+        DB::statement(<<<'SQL'
 CREATE OR REPLACE FUNCTION get_patient_stats(
   p_user_patient_ids INTEGER[],
   p_business_id INTEGER

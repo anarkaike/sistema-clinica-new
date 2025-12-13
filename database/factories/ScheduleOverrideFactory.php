@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\ScheduleOverride;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{ScheduleOverride};
 
 class ScheduleOverrideFactory extends Factory
 {

@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Session;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{Session};
 
 class SessionFactory extends Factory
 {

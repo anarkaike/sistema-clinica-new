@@ -2,12 +2,12 @@
 
 namespace App\Services\Integrations;
 
-use Illuminate\Support\Facades\Http;
+use App\Domain\Integrations\Data\MessageResponseData;
+use App\Domain\Integrations\Data\SendMediaMessageData;
+use App\Domain\Integrations\Data\SendTextMessageData;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
-use App\Domain\Integrations\Data\SendTextMessageData;
-use App\Domain\Integrations\Data\SendMediaMessageData;
-use App\Domain\Integrations\Data\MessageResponseData;
+use Illuminate\Support\Facades\Http;
 
 /**
  * Serviço de alto nível para envio de mensagens via Evolution API.
@@ -15,16 +15,13 @@ use App\Domain\Integrations\Data\MessageResponseData;
  */
 class EvolutionService
 {
-    public function __construct(protected int $businessId)
-    {
-    }
+    public function __construct(protected int $businessId) {}
 
     /**
      * Envia mensagem de texto.
      *
-     * @param SendTextMessageData $data Campos: number, text, delay?, linkPreview?, quoted?, mentionsEveryOne?, mentioned?, idempotencyKey?
-     * @param string $instance Nome da instância Evolution ({{instance}})
-     * @return MessageResponseData
+     * @param  SendTextMessageData  $data  Campos: number, text, delay?, linkPreview?, quoted?, mentionsEveryOne?, mentioned?, idempotencyKey?
+     * @param  string  $instance  Nome da instância Evolution ({{instance}})
      */
     public function sendText(SendTextMessageData $data, string $instance): MessageResponseData
     {
@@ -34,9 +31,9 @@ class EvolutionService
         $body = $response->json();
 
         return new MessageResponseData(
-            externalId: (string)($body['key']['id'] ?? $body['message']['key']['id'] ?? ''),
-            status: (string)($body['status'] ?? 'unknown'),
-            timestamp: isset($body['messageTimestamp']) ? (string)$body['messageTimestamp'] : null,
+            externalId: (string) ($body['key']['id'] ?? $body['message']['key']['id'] ?? ''),
+            status: (string) ($body['status'] ?? 'unknown'),
+            timestamp: isset($body['messageTimestamp']) ? (string) $body['messageTimestamp'] : null,
             raw: $body ?? []
         );
     }
@@ -44,9 +41,8 @@ class EvolutionService
     /**
      * Envia mídia (image|video|document).
      *
-     * @param SendMediaMessageData $data Campos: number, mediatype, mimetype, caption, media, fileName, delay?, linkPreview?, quoted?, mentionsEveryOne?, mentioned?, idempotencyKey?
-     * @param string $instance Nome da instância Evolution ({{instance}})
-     * @return MessageResponseData
+     * @param  SendMediaMessageData  $data  Campos: number, mediatype, mimetype, caption, media, fileName, delay?, linkPreview?, quoted?, mentionsEveryOne?, mentioned?, idempotencyKey?
+     * @param  string  $instance  Nome da instância Evolution ({{instance}})
      */
     public function sendMedia(SendMediaMessageData $data, string $instance): MessageResponseData
     {
@@ -56,9 +52,9 @@ class EvolutionService
         $body = $response->json();
 
         return new MessageResponseData(
-            externalId: (string)($body['key']['id'] ?? $body['message']['key']['id'] ?? ''),
-            status: (string)($body['status'] ?? 'unknown'),
-            timestamp: isset($body['messageTimestamp']) ? (string)$body['messageTimestamp'] : null,
+            externalId: (string) ($body['key']['id'] ?? $body['message']['key']['id'] ?? ''),
+            status: (string) ($body['status'] ?? 'unknown'),
+            timestamp: isset($body['messageTimestamp']) ? (string) $body['messageTimestamp'] : null,
             raw: $body ?? []
         );
     }
@@ -71,10 +67,10 @@ class EvolutionService
     {
         $baseUrl = Config::get('evolution.base_url');
         $token = $this->resolveToken();
-        $times = (int)Config::get('evolution.retry.times');
-        $sleep = (int)Config::get('evolution.retry.sleep');
-        $timeout = (int)Config::get('evolution.timeout');
-        $headerName = (string)Config::get('evolution.idempotency.header');
+        $times = (int) Config::get('evolution.retry.times');
+        $sleep = (int) Config::get('evolution.retry.sleep');
+        $timeout = (int) Config::get('evolution.timeout');
+        $headerName = (string) Config::get('evolution.idempotency.header');
 
         $client = Http::baseUrl($baseUrl)
             ->withHeaders(['apikey' => $token])
@@ -104,11 +100,11 @@ class EvolutionService
             if ($row && isset($row->credentials)) {
                 $credentials = is_array($row->credentials) ? $row->credentials : json_decode($row->credentials, true);
                 if (is_array($credentials) && isset($credentials['token'])) {
-                    return (string)$credentials['token'];
+                    return (string) $credentials['token'];
                 }
             }
         }
 
-        return (string)Config::get('evolution.default_token');
+        return (string) Config::get('evolution.default_token');
     }
 }

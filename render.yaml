@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: sistema-clinica-new
+    env: docker
+    dockerfilePath: Dockerfile
+    autoDeploy: true
+    healthCheckPath: /api/ping
+
+  - type: worker
+    name: sistema-clinica-queue
+    env: docker
+    dockerfilePath: Dockerfile
+    dockerCommand: php artisan queue:work --sleep=1 --tries=3 --no-interaction
+    envVars:
+      - key: RUN_MIGRATIONS
+        value: "0"
+
+cronJobs:
+  - name: sistema-clinica-schedule
+    schedule: "* * * * *"
+    command: php artisan schedule:run
+    envVars:
+      - key: RUN_MIGRATIONS
+        value: "0"

@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Plan;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{Plan};
 
 class PlanFactory extends Factory
 {

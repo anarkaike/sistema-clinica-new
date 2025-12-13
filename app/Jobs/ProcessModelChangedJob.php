@@ -13,10 +13,15 @@ class ProcessModelChangedJob implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public string $modelClass;
+
     public string $action;
+
     public mixed $model;
+
     public ?string $requestId;
+
     public ?int $tenantId;
+
     public ?int $userId;
 
     public function __construct(string $modelClass, string $action, mixed $model, ?string $requestId = null, ?int $tenantId = null, ?int $userId = null)

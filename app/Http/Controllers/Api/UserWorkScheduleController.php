@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Api\ResourceController;
-use App\Models\UserWorkSchedule;
 use App\Http\Requests\UserWorkScheduleRequest;
- 
+use App\Models\UserWorkSchedule;
 
 class UserWorkScheduleController extends ResourceController
 {
     protected $model = UserWorkSchedule::class;
+
     protected $request = UserWorkScheduleRequest::class;
 
     public function __construct()

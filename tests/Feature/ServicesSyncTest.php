@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use App\Models\Business;
 use App\Models\Service;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Tests\TestCase;
 
 class ServicesSyncTest extends TestCase
 {
@@ -32,7 +32,7 @@ class ServicesSyncTest extends TestCase
         $s3->deleted_at = Carbon::now()->subMinutes(2);
         $s3->save();
 
-        $response = $this->getJson('/api/services/sync?business_id=' . $business->business_id . '&updated_since=' . urlencode($since) . '&exclude_ids[]=' . $s1->service_id);
+        $response = $this->getJson('/api/services/sync?business_id='.$business->business_id.'&updated_since='.urlencode($since).'&exclude_ids[]='.$s1->service_id);
 
         $response->assertStatus(200);
 
@@ -60,7 +60,7 @@ class ServicesSyncTest extends TestCase
         $sb = Service::factory()->create(['business_id' => $b1->business_id, 'name' => 'Consulta Retorno']);
         $sc = Service::factory()->create(['business_id' => $b2->business_id, 'name' => 'Exame Laboratorial']);
 
-        $res = $this->getJson('/api/v1/services?filter[business_id]=' . $b1->business_id);
+        $res = $this->getJson('/api/v1/services?filter[business_id]='.$b1->business_id);
         $res->assertStatus(200);
         $ids = collect($res->json('data'))->pluck('service_id')->all();
         $this->assertContains($sa->service_id, $ids);
@@ -68,7 +68,7 @@ class ServicesSyncTest extends TestCase
         $this->assertNotContains($sc->service_id, $ids);
 
         if (config('database.default') !== 'sqlite') {
-            $res2 = $this->getJson('/api/v1/services?filter[business_id]=' . $b1->business_id . '&search=Aval');
+            $res2 = $this->getJson('/api/v1/services?filter[business_id]='.$b1->business_id.'&search=Aval');
             $res2->assertStatus(200);
             $ids2 = collect($res2->json('data'))->pluck('service_id')->all();
             $this->assertContains($sa->service_id, $ids2);

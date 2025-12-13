@@ -4,8 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Plan;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class ModelTranslationsTest extends TestCase

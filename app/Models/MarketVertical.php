@@ -2,28 +2,30 @@
 
 namespace App\Models;
 
-use LaravelLang\Models\HasTranslations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
+use LaravelLang\Models\HasTranslations;
 
 class MarketVertical extends Model
 {
-    use HasTranslations;
     use HasFactory;
+    use HasTranslations;
     use SoftDeletes;
 
-
     protected $table = 'market_verticals';
+
     protected $primaryKey = 'market_vertical_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['name', 'key', 'is_active', 'created_by', 'updated_by', 'deleted_by'];
-    protected $casts = ['is_active' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['is_active' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function serviceCategories()
     {
@@ -44,5 +46,4 @@ class MarketVertical extends Model
     {
         return $this->belongsToMany(\App\Models\Plan::class, 'businesses', 'market_vertical_id', 'plan_id');
     }
-
 }

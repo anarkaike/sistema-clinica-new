@@ -2,13 +2,13 @@
 
 namespace Tests\Unit;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Config;
-use App\Services\Integrations\EvolutionService;
-use App\Domain\Integrations\Data\SendTextMessageData;
 use App\Domain\Integrations\Data\SendMediaMessageData;
+use App\Domain\Integrations\Data\SendTextMessageData;
+use App\Services\Integrations\EvolutionService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
 
 class EvolutionServiceClientTest extends TestCase
 {
@@ -17,7 +17,7 @@ class EvolutionServiceClientTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        if (!class_exists(\Spatie\LaravelData\Data::class)) {
+        if (! class_exists(\Spatie\LaravelData\Data::class)) {
             $this->markTestSkipped('Spatie LaravelData não instalado');
         }
         Config::set('evolution.base_url', 'https://evolution.local/api/');
@@ -33,7 +33,7 @@ class EvolutionServiceClientTest extends TestCase
         Http::fake([
             'evolution.local/api/message/sendText/*' => Http::response([
                 'status' => 'sent',
-                'message' => [ 'key' => [ 'id' => 'MSG123' ] ],
+                'message' => ['key' => ['id' => 'MSG123']],
                 'messageTimestamp' => '1733700000',
             ], 200),
         ]);
@@ -60,7 +60,7 @@ class EvolutionServiceClientTest extends TestCase
         Http::fake([
             'evolution.local/api/message/sendMedia/*' => Http::response([
                 'status' => 'queued',
-                'message' => [ 'key' => [ 'id' => 'MSG999' ] ],
+                'message' => ['key' => ['id' => 'MSG999']],
             ], 200),
         ]);
 
@@ -80,7 +80,7 @@ class EvolutionServiceClientTest extends TestCase
 
         Http::assertSent(function ($request) {
             return $request->hasHeader('apikey', 'TEST_TOKEN')
-                && !$request->hasHeader('X-Idempotency-Key');
+                && ! $request->hasHeader('X-Idempotency-Key');
         });
     }
 }

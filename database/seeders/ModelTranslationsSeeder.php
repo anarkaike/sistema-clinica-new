@@ -27,8 +27,8 @@ class ModelTranslationsSeeder extends Seeder
     {
         $rows = DB::table('service_categories')->select('service_categorie_id as id', 'name')->get();
         foreach ($rows as $r) {
-            $this->upsert('service_category_translations', (int)$r->id, 'pt_BR', ['name' => $r->name]);
-            $this->upsert('service_category_translations', (int)$r->id, 'en', ['name' => $r->name]);
+            $this->upsert('service_category_translations', (int) $r->id, 'pt_BR', ['name' => $r->name]);
+            $this->upsert('service_category_translations', (int) $r->id, 'en', ['name' => $r->name]);
         }
     }
 
@@ -36,8 +36,8 @@ class ModelTranslationsSeeder extends Seeder
     {
         $rows = DB::table('services')->select('service_id as id', 'name', 'description')->get();
         foreach ($rows as $r) {
-            $this->upsert('service_translations', (int)$r->id, 'pt_BR', ['name' => $r->name, 'description' => $r->description]);
-            $this->upsert('service_translations', (int)$r->id, 'en', ['name' => $r->name, 'description' => $r->description]);
+            $this->upsert('service_translations', (int) $r->id, 'pt_BR', ['name' => $r->name, 'description' => $r->description]);
+            $this->upsert('service_translations', (int) $r->id, 'en', ['name' => $r->name, 'description' => $r->description]);
         }
     }
 
@@ -45,8 +45,8 @@ class ModelTranslationsSeeder extends Seeder
     {
         $rows = DB::table('plans')->select('plan_id as id', 'name', 'description')->get();
         foreach ($rows as $r) {
-            $this->upsert('plan_translations', (int)$r->id, 'pt_BR', ['name' => $r->name, 'description' => $r->description]);
-            $this->upsert('plan_translations', (int)$r->id, 'en', ['name' => $r->name, 'description' => $r->description]);
+            $this->upsert('plan_translations', (int) $r->id, 'pt_BR', ['name' => $r->name, 'description' => $r->description]);
+            $this->upsert('plan_translations', (int) $r->id, 'en', ['name' => $r->name, 'description' => $r->description]);
         }
     }
 
@@ -54,9 +54,8 @@ class ModelTranslationsSeeder extends Seeder
     {
         $rows = DB::table('market_verticals')->select('market_vertical_id as id', 'name')->get();
         foreach ($rows as $r) {
-            $this->upsert('market_vertical_translations', (int)$r->id, 'pt_BR', ['name' => $r->name]);
-            $this->upsert('market_vertical_translations', (int)$r->id, 'en', ['name' => $r->name]);
+            $this->upsert('market_vertical_translations', (int) $r->id, 'pt_BR', ['name' => $r->name]);
+            $this->upsert('market_vertical_translations', (int) $r->id, 'en', ['name' => $r->name]);
         }
     }
 }
-

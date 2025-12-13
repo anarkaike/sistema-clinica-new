@@ -59,12 +59,12 @@ class InitialAccessSeeder extends Seeder
 
         foreach ($assign as $permSlug => $roleSlugs) {
             $permission = DB::table('permissions')->where('slug', $permSlug)->first();
-            if (!$permission) {
+            if (! $permission) {
                 continue;
             }
             foreach ($roleSlugs as $roleSlug) {
                 $role = DB::table('roles')->where('slug', $roleSlug)->first();
-                if (!$role) {
+                if (! $role) {
                     continue;
                 }
                 DB::table('role_permissions')->updateOrInsert(

@@ -2,9 +2,9 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class AuthControllerTest extends TestCase
 {
@@ -24,7 +24,7 @@ class AuthControllerTest extends TestCase
         $this->assertIsString($token);
         $this->assertNotEmpty($token);
 
-        $logout = $this->withHeader('Authorization', 'Bearer ' . $token)->postJson('/api/v1/auth/logout');
+        $logout = $this->withHeader('Authorization', 'Bearer '.$token)->postJson('/api/v1/auth/logout');
         $logout->assertStatus(200);
 
         $user->refresh();

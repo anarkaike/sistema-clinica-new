@@ -2,11 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Traits\TenantOwned;
-
 
 class SaleItem extends Model
 {
@@ -14,16 +13,19 @@ class SaleItem extends Model
     use SoftDeletes;
     use TenantOwned;
 
-
     protected $table = 'sale_items';
+
     protected $primaryKey = 'sale_item_id';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'business_unit_id', 'sale_id', 'service_id', 'quantity', 'unit_price', 'total_price', 'created_by', 'updated_by', 'deleted_by'];
-    protected $casts = ['unit_price' => 'decimal:2', 'total_price' => 'decimal:2', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected $casts = ['unit_price' => 'decimal:2', 'total_price' => 'decimal:2', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function business()
     {
@@ -49,5 +51,4 @@ class SaleItem extends Model
     {
         return $this->hasMany(\App\Models\Appointment::class, 'sale_item_id', 'sale_item_id');
     }
-
 }

@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\PersonalAccessToken;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{PersonalAccessToken};
 
 class PersonalAccessTokenFactory extends Factory
 {

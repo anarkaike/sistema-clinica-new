@@ -1,10 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\ValidationException;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Validation\ValidationException;
+use Inertia\Inertia;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -18,25 +19,26 @@ Route::get('/login', function () {
     if (session()->has('token')) {
         return redirect()->route('dashboard');
     }
+
     return Inertia::render('Auth/LoginPage');
 })->name('login');
 
 Route::post('/login', function () {
     $data = request()->validate([
-        'username' => ['required','email'],
-        'password' => ['required','string']
+        'username' => ['required', 'email'],
+        'password' => ['required', 'string'],
     ]);
 
     $user = User::query()->where('email', $data['username'])->first();
-    if (!$user || !Hash::check($data['password'], (string)($user->password))) {
+    if (! $user || ! Hash::check($data['password'], (string) ($user->password))) {
         throw ValidationException::withMessages(['username' => __('auth.failed')]);
     }
 
-    $token = base64_encode($user->email . '|' . now()->timestamp);
+    $token = base64_encode($user->email.'|'.now()->timestamp);
     $expiresAt = now()->addHours(8)->toIso8601String();
 
     session([
-        'user' => [ 'id' => $user->id, 'name' => $user->name, 'email' => $user->email ],
+        'user' => ['id' => $user->id, 'name' => $user->name, 'email' => $user->email],
         'token' => $token,
         'expires_at' => $expiresAt,
     ]);
@@ -78,19 +80,20 @@ Route::get('/transactions', function () {
 Route::get('/profile', function () {
     return Inertia::render('Profile/Index');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/agenda',           fn() => Inertia::render('Agenda/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/comandas',         fn() => Inertia::render('Comandas/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/pacientes',        [\App\Http\Controllers\PatientsController::class, 'index'])->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/dashboard-v2',     fn() => Inertia::render('DashboardV2'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/metricas',         fn() => Inertia::render('Metricas'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/financeiro',       fn() => Inertia::render('Financeiro'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/relatorios',       fn() => Inertia::render('Relatorios'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/experiencia',      fn() => Inertia::render('Experiencia/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/componentes',      fn() => Inertia::render('components/Componentes'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/theme-builder',    fn() => Inertia::render('ThemeBuilder/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/agenda', fn () => Inertia::render('Agenda/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/comandas', fn () => Inertia::render('Comandas/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/pacientes', [\App\Http\Controllers\PatientsController::class, 'index'])->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/dashboard-v2', fn () => Inertia::render('DashboardV2'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/metricas', fn () => Inertia::render('Metricas'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/financeiro', fn () => Inertia::render('Financeiro'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/relatorios', fn () => Inertia::render('Relatorios'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/experiencia', fn () => Inertia::render('Experiencia/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/componentes', fn () => Inertia::render('components/Componentes'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/theme-builder', fn () => Inertia::render('ThemeBuilder/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::post('/logout', function () {
     session()->flush();
+
     return redirect()->route('login');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class)->name('logout');
 
@@ -99,4 +102,25 @@ Route::post('/register/business', [\App\Http\Controllers\Auth\BusinessRegistrati
 // Debug de resolução de locale para testes
 Route::get('/debug/locale', function () {
     return response()->json(['locale' => app()->getLocale()]);
+});
+
+// Health check web dedicado
+Route::get('/healthz', function () {
+    $dbOk = false;
+    try {
+        DB::connection()->getPdo();
+        // opcional: SELECT 1 para garantir roundtrip
+        DB::select('select 1');
+        $dbOk = true;
+    } catch (\Throwable $e) {
+        $dbOk = false;
+    }
+
+    $ok = $dbOk;
+    $status = $ok ? 200 : 503;
+
+    return response()->json([
+        'ok' => $ok,
+        'checks' => ['database' => $dbOk],
+    ], $status);
 });

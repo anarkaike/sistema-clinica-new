@@ -21,4 +21,3 @@ class SyncUsersRequest extends FormRequest
         ];
     }
 }
-

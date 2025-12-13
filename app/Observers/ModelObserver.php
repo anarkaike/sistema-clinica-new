@@ -3,10 +3,9 @@
 namespace App\Observers;
 
 use App\Events\ModelChanged;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
 use App\Services\TenantContext;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class ModelObserver
 {
@@ -31,13 +30,14 @@ class ModelObserver
     protected function context(): array
     {
         $req = request();
-        $requestId = $req ? (string)($req->header('X-Request-Id') ?: Str::uuid()->toString()) : null;
+        $requestId = $req ? (string) ($req->header('X-Request-Id') ?: Str::uuid()->toString()) : null;
         $tenantId = null;
         if ($req) {
             $tenant = TenantContext::fromRequest($req);
             $tenantId = $tenant->businessId();
         }
         $userId = $req && $req->user() ? $req->user()->id : null;
+
         return [$requestId, $tenantId, $userId];
     }
 }

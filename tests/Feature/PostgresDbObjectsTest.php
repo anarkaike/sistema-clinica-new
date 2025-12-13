@@ -2,9 +2,9 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
 
 class PostgresDbObjectsTest extends TestCase
 {
@@ -150,4 +150,3 @@ class PostgresDbObjectsTest extends TestCase
         $this->assertSame(200.0, (float) $rows[0]->total_spent);
     }
 }
-

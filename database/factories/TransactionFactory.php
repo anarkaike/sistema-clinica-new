@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Transaction;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{Transaction};
 
 class TransactionFactory extends Factory
 {

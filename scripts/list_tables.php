@@ -1,7 +1,8 @@
 <?php
-require __DIR__ . '/../vendor/autoload.php';
 
-$app = require __DIR__ . '/../bootstrap/app.php';
+require __DIR__.'/../vendor/autoload.php';
+
+$app = require __DIR__.'/../bootstrap/app.php';
 $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
 $kernel->bootstrap();
 
@@ -15,6 +16,5 @@ if ($driver !== 'pgsql') {
 
 $rows = DB::select("SELECT tablename FROM pg_catalog.pg_tables WHERE schemaname = 'public' ORDER BY tablename");
 foreach ($rows as $row) {
-    echo $row->tablename . PHP_EOL;
+    echo $row->tablename.PHP_EOL;
 }
-

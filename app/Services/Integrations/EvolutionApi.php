@@ -24,14 +24,14 @@ class EvolutionApi
 
         $client = Http::timeout($timeout)
             ->withHeaders([
-                'X-Business-Id'   => (string) $this->businessId,
-                $idHeader         => $idempotencyKey,
-                'apikey'          => $token,
+                'X-Business-Id' => (string) $this->businessId,
+                $idHeader => $idempotencyKey,
+                'apikey' => $token,
             ]);
         $body = [
             'instance' => $instance,
-            'number'   => $payload['number'] ?? '',
-            'text'     => $payload['text'] ?? '',
+            'number' => $payload['number'] ?? '',
+            'text' => $payload['text'] ?? '',
         ];
         $attempts = max(0, $times);
         $response = null;
@@ -40,8 +40,11 @@ class EvolutionApi
             if ($response->successful()) {
                 break;
             }
-            if ($i < $attempts) { usleep((int) ($sleep * 1000)); }
+            if ($i < $attempts) {
+                usleep((int) ($sleep * 1000));
+            }
         }
+
         return (array) ($response?->json() ?? []);
     }
 
@@ -56,18 +59,18 @@ class EvolutionApi
 
         $client = Http::timeout($timeout)
             ->withHeaders([
-                'X-Business-Id'   => (string) $this->businessId,
-                $idHeader         => $idempotencyKey,
-                'apikey'          => $token,
+                'X-Business-Id' => (string) $this->businessId,
+                $idHeader => $idempotencyKey,
+                'apikey' => $token,
             ]);
         $body = [
-            'instance'  => $instance,
-            'number'    => $payload['number'] ?? '',
+            'instance' => $instance,
+            'number' => $payload['number'] ?? '',
             'mediatype' => $payload['mediatype'] ?? '',
-            'mimetype'  => $payload['mimetype'] ?? '',
-            'caption'   => $payload['caption'] ?? '',
-            'media'     => $payload['media'] ?? '',
-            'fileName'  => $payload['fileName'] ?? '',
+            'mimetype' => $payload['mimetype'] ?? '',
+            'caption' => $payload['caption'] ?? '',
+            'media' => $payload['media'] ?? '',
+            'fileName' => $payload['fileName'] ?? '',
         ];
         $attempts = max(0, $times);
         $response = null;
@@ -76,8 +79,11 @@ class EvolutionApi
             if ($response->successful()) {
                 break;
             }
-            if ($i < $attempts) { usleep((int) ($sleep * 1000)); }
+            if ($i < $attempts) {
+                usleep((int) ($sleep * 1000));
+            }
         }
+
         return (array) ($response?->json() ?? []);
     }
 }

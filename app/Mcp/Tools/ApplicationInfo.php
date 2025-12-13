@@ -34,4 +34,3 @@ class ApplicationInfo extends Tool
         ]);
     }
 }
-

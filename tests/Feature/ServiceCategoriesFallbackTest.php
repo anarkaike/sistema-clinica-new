@@ -87,8 +87,9 @@ class ServiceCategoriesFallbackTest extends TestCase
 
         $payload = $cats->map(function ($c) use ($services) {
             $items = collect($services->get($c->id, []))->map(function ($s) {
-                return ['id' => $s->id, 'name' => $s->name, 'price' => (float)$s->price];
+                return ['id' => $s->id, 'name' => $s->name, 'price' => (float) $s->price];
             });
+
             return ['id' => $c->id, 'name' => $c->name, 'items' => $items];
         })->all();
 

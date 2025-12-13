@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\PatientFeedback;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\{PatientFeedback};
 
 class PatientFeedbackFactory extends Factory
 {
