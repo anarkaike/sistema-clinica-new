@@ -1,37 +1,49 @@
 <template>
-  <div class="min-h-svh bg-neutral-50 text-neutral-900 dark:bg-slate-950 dark:text-neutral-100">
+<div class="min-h-svh bg-neutral-50 text-neutral-900 dark:bg-slate-950 dark:text-neutral-100">
   <div class="flex w-full h-svh">
-      <Sidebar :items="menuItems" v-model:collapsed="collapsed" @animating="sidebarAnimating = $event" @logout="onLogout" />
-      <div v-if="(!collapsed || sidebarAnimating)" class="fixed inset-0 bg-black/40 md:hidden z-40" @click="collapsed = true"></div>
-      <div :class="[contentBase, contentShift]">
-        <HeaderBar
-          :collapsed="collapsed"
-          @toggle-sidebar="collapsed = !collapsed"
-          :user="user"
-          @logout="onLogout"
-          @go-profile="onGoProfile"
-          @go-settings="onGoSettings"
-        />
-        <main class="p-6 space-y-6 overflow-auto bg-neutral-50 dark:bg-slate-950">
-          <slot />
-        </main>
-        <footer class="px-6 py-3 text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
-          <div>© 2025 {{ t('app.title') }}</div>
-          <div class="inline-flex items-center gap-3">
-            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="goComponents" :aria-label="t('menu.components')">
-              <Icon name="Shapes" class="w-4 h-4" />
-            </button>
-            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="openDocs" :aria-label="t('menu.apiDocs')">
-              <Icon name="Book" class="w-4 h-4" />
-            </button>
-            <button class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="goThemeBuilder" :aria-label="t('menu.themeBuilder')">
-              <Icon name="Palette" class="w-4 h-4" />
-            </button>
-          </div>
-        </footer>
-      </div>
+    <Sidebar :items="menuItems" v-model:collapsed="collapsed" @animating="sidebarAnimating = $event" @logout="onLogout" />
+    <div v-if="(!collapsed || sidebarAnimating)" class="fixed inset-0 bg-black/40 md:hidden z-40" @click="collapsed = true"></div>
+    <div :class="[contentBase, contentShift]">
+      <HeaderBar
+        :collapsed="collapsed"
+        @toggle-sidebar="collapsed = !collapsed"
+        :user="user"
+        @logout="onLogout"
+        @go-profile="onGoProfile"
+        @go-settings="onGoSettings"
+        :title-icon="titleIcon"
+        :title="title"
+        :subtitle="subtitle"
+      />
+      <main class="p-6 space-y-6 overflow-auto bg-neutral-50 dark:bg-slate-950">
+        <PageHeader :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
+          <template #actions>
+            <slot name="header-actions" />
+          </template>
+        </PageHeader>
+        <slot />
+        <div class="space-y-4 text-left">
+          <slot name="body-content" />
+        </div>
+      </main>
+      <footer class="px-6 py-3 gap-5 text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
+        <div class="flex-1">
+          <slot name="footer-content" />  
+          <a-tag  v-for="(info, index) in footerInfos"  :key="index"  v-bind="info.props||{}"
+                  class="!py-0 !px-1 !inline-flex !gap-[4px] !border !border-solid !border-slate-200 !border-[2px]">
+            {{info.label}}
+          </a-tag>
+        </div>
+        <div class="inline-flex items-center gap-3 pr-15">
+          <slot name="footer-actions" />
+          <button v-for="(action, index) in _footerActions" :key="index" class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="goAction(action)" :aria-label="action.label">
+            <Icon :name="action.icon" class="w-4 h-4" />
+          </button>
+        </div>
+      </footer>
     </div>
   </div>
+</div>
 </template>
 
 <script setup>
@@ -41,10 +53,34 @@ import HeaderBar from './HeaderBar.vue'
 import Icon from '../ui/Icon.vue'
 import { usePage, router } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
+import PageHeader from '../layout/PageHeader.vue'
 
 const page = usePage()
 const { t } = useI18n()
 const user = computed(() => page.props.auth?.user || { name: t('common.user') })
+
+function goAction(action) {
+  if (action.href) router.visit(action.href)
+}
+
+const props = defineProps({ 
+  titleIcon:    { type: String, default: '' },
+  title:        { type: String, default: '' },
+  subtitle:     { type: String, default: '' },
+  footerInfos:  { type: Array, default: () => []},
+  footerActions: {
+    type: Array,
+    default: () => []
+  }
+})
+const defaultActions = ref([
+  { label: t('menu.components'), value: 'components', icon: 'Shapes', href: '/componentes'},
+  { label: t('menu.apiDocs'), value: 'api-docs', icon: 'Book', href: '/api/v1/docs/ui'},
+  { label: t('menu.themeBuilder'), value: 'theme-builder', icon: 'Palette', href: '/theme-builder'},
+])
+
+const _footerActions = computed(() => props.footerActions.length ? [...defaultActions.value, ...props.footerActions] : defaultActions.value)
+
 
 const STORAGE_KEY = 'ui:sidebarCollapsed'
 const initial = localStorage.getItem(STORAGE_KEY)
