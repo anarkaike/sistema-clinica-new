@@ -3,6 +3,7 @@
     title-icon="LayoutDashboardV2"
     :title="t('dashboard.title')"
     subtitle="Subtitulo da Dashboard V2"
+    :layoutDensity="mobileView"
     :footerInfos="[
       { label: '200 agendamentos', value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
       { label: '150 confirmados', value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
@@ -15,80 +16,85 @@
       <PeriodPickerButton v-model="period" />
       <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" />
       <GlobalButton :label="t('common.generateReport')" icon="FileDown" color="violet" appearance="solid" size="md" />
+      <GlobalButton
+        :label="mobileView!=='compact' ? t('dashboard.mobile.normal') : t('dashboard.mobile.compact')"
+        :icon="mobileView!=='compact' ? 'Rows' : 'Grid2X2'"
+        color="neutral"
+        appearance="soft"
+        size="md"
+        @click="toggleMobileView"
+        :class="mobileView==='compact' ? '!text-slate-400' : '!text-blue-600'"
+      />
     </template>
-    <div class="space-y-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
-        <StatCard :title="t('dashboardV2.perPatient')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.confirmed')" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('dashboard.points')" icon="TrendingUp" variant="violet" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
-      </div>
+    <template #body-content>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardLine
-          :title="t('dashboardV2.lineTitle')"
-          :subtitle="t('dashboardV2.lineSubtitle')"
-          legendAlign="center"
-          :height="220"
-          :options="lineOptions"
-          :series="lineSeries"
-        />
-        <Card :title="t('dashboardV2.nextBirthdays')" :subtitle="t('dashboardV2.nextBirthdaysSubtitle')" headerIcon="UserPlus">
-          <EmptyState :title="t('dashboardV2.emptyTitle')" :description="t('dashboardV2.emptyDesc')" icon="Smile" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboardV2.perPatient')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.confirmed')" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('dashboard.points')" icon="TrendingUp" variant="violet" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
+    
+      <ChartCardLine
+        :class="chart1ColsClass"
+        :title="t('dashboardV2.lineTitle')"
+        :subtitle="t('dashboardV2.lineSubtitle')"
+        legendAlign="center"
+        :height="220"
+        :options="lineOptions"
+        :series="lineSeries"
+      />
+      <Card :class="chart1ColsClass" :title="t('dashboardV2.nextBirthdays')" :subtitle="t('dashboardV2.nextBirthdaysSubtitle')" headerIcon="UserPlus">
+        <EmptyState :title="t('dashboardV2.emptyTitle')" :description="t('dashboardV2.emptyDesc')" icon="Smile" />
+      </Card>
+
+      <Card  :class="chart1ColsClass" :title="t('dashboardV2.financeBalance')" :subtitle="t('dashboardV2.financeBalanceSubtitle')">
+        <Card variant="violet" variantStyle="outline" :title="t('dashboardV2.currentBalance')">
+          <div class="text-2xl font-semibold">R$ 530,00</div>
+          <div class="text-[11px] opacity-90">{{ t('dashboard.upTo') }} R$ 530,00 {{ t('dashboard.forecast') }}</div>
         </Card>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card :title="t('dashboardV2.financeBalance')" :subtitle="t('dashboardV2.financeBalanceSubtitle')">
-          <Card variant="violet" variantStyle="outline" :title="t('dashboardV2.currentBalance')">
-            <div class="text-2xl font-semibold">R$ 530,00</div>
-            <div class="text-[11px] opacity-90">{{ t('dashboard.upTo') }} R$ 530,00 {{ t('dashboard.forecast') }}</div>
+        <div class="grid grid-cols-2 gap-3 text-xs mt-3">
+          <Card variant="green" variantStyle="outline" :title="t('dashboardV2.income')">
+            <div>R$ 530,00</div>
+            <div class="text-[11px]">{{ t('dashboard.upTo') }} R$ 530,00 {{ t('dashboard.forecast') }}</div>
           </Card>
-          <div class="grid grid-cols-2 gap-3 text-xs mt-3">
-            <Card variant="green" variantStyle="outline" :title="t('dashboardV2.income')">
-              <div>R$ 530,00</div>
-              <div class="text-[11px]">{{ t('dashboard.upTo') }} R$ 530,00 {{ t('dashboard.forecast') }}</div>
-            </Card>
-            <Card variant="red" variantStyle="outline" :title="t('dashboardV2.expenses')">
-              <div>-R$ 0,00</div>
-              <div class="text-[11px]">{{ t('dashboard.upTo') }} R$ 0,00 {{ t('dashboard.forecast') }}</div>
-            </Card>
-          </div>
-        </Card>
-        <ChartCardLine
-          :title="t('dashboardV2.cashflowTitle')"
-          :subtitle="t('dashboardV2.cashflowSubtitle')"
-          legendAlign="center"
-          :height="240"
-          :options="cashflowOptions"
-          :series="cashflowSeries"
-        />
-      </div>
+          <Card variant="red" variantStyle="outline" :title="t('dashboardV2.expenses')">
+            <div>-R$ 0,00</div>
+            <div class="text-[11px]">{{ t('dashboard.upTo') }} R$ 0,00 {{ t('dashboard.forecast') }}</div>
+          </Card>
+        </div>
+      </Card>
+      <ChartCardLine
+        :class="chart1ColsClass"
+        :title="t('dashboardV2.cashflowTitle')"
+        :subtitle="t('dashboardV2.cashflowSubtitle')"
+        legendAlign="center"
+        :height="240"
+        :options="cashflowOptions"
+        :series="cashflowSeries"
+      />
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardDonut :title="t('dashboardV2.donutTitle')" :subtitle="t('dashboardV2.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
-        <ChartCardBar :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
-      </div>
+      <ChartCardDonut :class="chart1ColsClass" :title="t('dashboardV2.donutTitle')" :subtitle="t('dashboardV2.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
+      <ChartCardBar :class="chart1ColsClass" :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
+    
 
-      <Card :title="t('dashboardV2.lastAppointments')">
+      <Card :class="chart2ColsClass" :title="t('dashboardV2.lastAppointments')">
         <template #title>
           <div class="flex flex-col">
             <span class="text-sm font-semibold">{{ t('dashboardV2.lastAppointments') }}</span>
             <span class="text-xs text-neutral-500 font-normal">{{ t('dashboardV2.lastAppointmentsSubtitle') }}</span>
           </div>
         </template>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <StatCard :title="t('dashboard.cards.confirmed')" :value="53" format="number" icon="CheckCircle" :iconBg="false" variant="green" appearance="solid" footerBadgeText="R$ 390,00" footerBadgeColor="green" />
-          <StatCard :title="t('dashboard.cards.pending')" :value="26" format="number" icon="Clock" :iconBg="false" variant="amber" appearance="solid" footerBadgeText="R$ 200,00" footerBadgeColor="amber" />
-          <StatCard :title="t('dashboard.cards.cancelled')" :value="25" format="number" icon="Ban" :iconBg="false" variant="rose" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="rose" />
-          <StatCard :title="t('dashboard.cards.rescheduled')" :value="11" format="number" icon="RotateCcw" :iconBg="false" variant="violet" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="violet" />
+        <div class="grid grid-cols-12 gap-3">
+          <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('dashboard.cards.confirmed')" :value="53" format="number" icon="CheckCircle" :iconBg="false" variant="green" appearance="solid" footerBadgeText="R$ 390,00" footerBadgeColor="green" />
+          <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('dashboard.cards.pending')" :value="26" format="number" icon="Clock" :iconBg="false" variant="amber" appearance="solid" footerBadgeText="R$ 200,00" footerBadgeColor="amber" />
+          <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('dashboard.cards.cancelled')" :value="25" format="number" icon="Ban" :iconBg="false" variant="rose" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="rose" />
+          <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('dashboard.cards.rescheduled')" :value="11" format="number" icon="RotateCcw" :iconBg="false" variant="violet" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="violet" />
         </div>
       </Card>
-    </div>
+    </template>
   </AppShell>
 </template>
 
@@ -106,6 +112,7 @@ import EmptyState from '@components/ui/EmptyState.vue'
 import SelectorButton from '@components/ui/buttons/SelectorButton.vue'
 import dayjs from 'dayjs'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useLayoutDensity, gridCols, useDensityClasses } from '@/composables/layoutDensity'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
@@ -161,4 +168,8 @@ try {
 
 const barOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: weekdaysShort } }
 const barSeries = [ { name: t('common.statusLabels.confirmed'), data: [3,5,2,6,3,4,5] }, { name: t('common.statusLabels.noShow'), data: [1,1,0,1,0,1,0] }, { name: t('common.statusLabels.pending'), data: [2,3,1,2,2,1,3] } ]
+
+const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardV2LayoutDensity', 'normal')
+const { stat: statColsClass, chartPrimary: chart1ColsClass, chartSecondary: chart2ColsClass } = useDensityClasses(mobileView)
+const toggleMobileView = toggle
 </script>
