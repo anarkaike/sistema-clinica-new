@@ -32,7 +32,7 @@ describe('useDensityClasses', () => {
     const { stat, chartPrimary, chartSecondary } = useDensityClasses(density)
 
     expect(stat.value).toContain('col-span-12')
-    expect(chartPrimary.value).toContain('lg:col-span-4')
+    expect(chartPrimary.value).toContain('lg:col-span-6')
     expect(chartSecondary.value).toContain('lg:col-span-12')
 
     density.value = 'compact'
