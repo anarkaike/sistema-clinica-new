@@ -1,6 +1,10 @@
 <template>
-  <header class="h-14 min-h-14 md:h-14 md:min-h-14 bg-white border-b border-neutral-200 dark:bg-slate-900 dark:border-slate-800 flex items-center px-4 gap-5 sticky top-0 z-10">
-    <div class="text-sm text-neutral-600 dark:text-white">{{ t('app.title') }}</div>
+  <header class="h-14.5 min-h-[57px] md:h-14.5 md:min-h-14.5 bg-white border-b border-neutral-200 dark:bg-slate-900 dark:border-slate-800 flex items-center px-4 gap-5 sticky top-0 z-10
+     border-t border-slate-200 shadow-[0_0_25px_0_rgba(0,0,0,0.1)]
+  ">
+    <div class="text-sm text-neutral-600 dark:text-white hidden md:block">
+      {{ t('app.title') }}
+    </div>
     <div class="flex-2 flex items-center">
       <slot name="header-left">
         <Icon :name="titleIcon" class="w-5 h-5 mr-5" />
@@ -10,14 +14,14 @@
         </div>
       </slot>
     </div>
-    <div class="flex-1 flex justify-center">
+    <div class="flex-1 flex justify-center hidden md:block">
       <SearchBar v-model:search="search" class="w-full max-w-xl" />
     </div>
     <NotificationBell class="mr-1" />
-    <div class="w-[120px] flex items-center h-full">
+    <div class="w-[120px] flex items-center h-full  hidden md:block">
       <LocaleSwitcher class="text-black" />
     </div>
-    <a-tooltip :title="tooltipTitle">
+    <a-tooltip :title="tooltipTitle" class="right !hidden !md:block ">
       <a-popover v-model:open="openTheme" placement="bottomRight" trigger="click" :get-popup-container="getContainer">
         <template #content>
           <div class="min-w-[180px]">

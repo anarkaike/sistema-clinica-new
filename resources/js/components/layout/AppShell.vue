@@ -26,14 +26,15 @@
           <slot name="body-content" />
         </div>
       </main>
-      <footer class="px-6 py-3 gap-5 text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
-        <div class="flex-1">
-          <slot name="footer-content" />  
-          <a-tag  v-for="(info, index) in footerInfos"  :key="index"  v-bind="info.props||{}"
-                  class="!py-0 !px-1 !inline-flex !gap-[4px] !border !border-solid !border-slate-200 !border-[2px]">
+      <footer class="!h-22 md:!h-12 px-6 py-3 gap-5 text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-between border-t border-slate-200 shadow-[0_0_25px_0_rgba(0,0,0,0.1)]">
+        <div class="hidden md:block">
+          <a-tag 
+            v-for="(info, index) in footerInfos"  :key="index"  v-bind="info.props||{}"
+            class="!py-0 !px-1 !inline-flex !gap-[4px] !border !border-solid !border-slate-200 !border-[2px]">
             {{info.label}}
           </a-tag>
         </div>
+        <div class=flex-1><slot name="footer-content" /></div>  
         <div class="inline-flex items-center gap-3 pr-15">
           <slot name="footer-actions" />
           <button v-for="(action, index) in _footerActions" :key="index" class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="goAction(action)" :aria-label="action.label">

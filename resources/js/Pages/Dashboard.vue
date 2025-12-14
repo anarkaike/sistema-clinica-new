@@ -29,9 +29,12 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <ChartCardLine :title="t('dashboard.lineTitle')" :subtitle="t('dashboard.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
-        <ChartCardDonut :title="t('dashboard.donutTitle')" :subtitle="t('dashboard.donutSubtitle')" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
+        <ChartCardDonut :title="t('dashboard.donutTitle')" :subtitle="t('dashboard.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
       </div>
       <ChartCardBar :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
+    </template>
+    <template #footer-content>
+      Dashboard Rodape
     </template>
   </AppShell>
 </template>
@@ -46,7 +49,7 @@ import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import { usePage } from '@inertiajs/vue3'
 import { useAuthStore } from '../stores/auth'
-import { ref } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const defaultMessages: Record<string, string> = {
@@ -111,6 +114,21 @@ const barOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: w
 const barSeries = [ { name: t('common.statusLabels.confirmed'), data: [0,4,2,5,3,1,5] }, { name: t('common.statusLabels.noShow'), data: [0,1,0,1,0,1,0] } ]
 
 const period = ref({ start: null, end: null, key: 'custom' })
+
+const isMobile = ref(false)
+const checkMobile = () => {
+  isMobile.value = window.innerWidth < 768
+}
+const donutLegendPosition = computed(() => (isMobile.value ? 'bottom' : 'right'))
+
+onMounted(() => {
+  checkMobile()
+  window.addEventListener('resize', checkMobile)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', checkMobile)
+})
 
 
 </script>
