@@ -1,15 +1,46 @@
 <template>
-  <div class="flex flex-col md:flex-row items-center justify-between">
-    <div>
-      <h1 class="text-2xl font-bold">{{ title }}</h1>
-      <div v-if="subtitle" class="text-neutral-500 dark:text-neutral-400 text-sm">{{ subtitle }}</div>
+  <div class="flex flex-row md:flex-row items-start md:items-center justify-between" v-bind="$attrs">
+    <div class="text-left !space-y-0">
+      <h1 class="text-2xl font-bold">
+        {{ title }}
+      </h1>
+      <div v-if="subtitle" class="text-neutral-500 dark:text-neutral-400 text-sm">
+        {{ subtitle }}
+      </div>
     </div>
-    <div class="flex flex-col md:flex-row items-center gap-2 !text-right">
+    <div class="hidden md:flex items-center gap-2 !text-right">
       <slot name="actions" />
+    </div>
+    <div class="md:hidden !min-w-[100px] !text-right flex flex-col md:flex-row items-center !justify-end tex-right">
+      <GlobalButton
+        onlyicon
+        icon="MoreHorizontal"
+        color="neutral"
+        appearance="soft"
+        stickyPopover
+        popover
+        :tooltip="t('common.actions')"
+        class="!rounded-full w-9 h-11 -mr-[55px] !mt-[4px] text-right"
+      >
+        <template #popover>
+          <div class="min-w-[280px] !w-[calc(100vw-40px)] max-w-[350px] p-1 space-y-2 [&>*]:!w-full [&>*]:justify-between [&_.ant-btn]:!w-full [&_.ant-btn]:!justify-between">
+            <slot name="actions" />
+          </div>
+        </template>
+      </GlobalButton>
+      <div v-if="mobileMenuInfo" class="text-[10px] text-neutral-500 dark:text-neutral-400 text-right -mr-[50px]" v-html="mobileMenuInfo === 'compact' ? 'Visão <br />Compacta' : 'Visão <br />Padrão'">
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-defineProps({ title: { type: String, required: true }, subtitle: { type: String, default: '' } })
+import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+defineProps({ 
+  title: { type: String, required: true },
+  subtitle: { type: String, default: '' },
+  mobileMenuInfo: { type: String, default: 'normal' }
+})
 </script>

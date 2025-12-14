@@ -304,7 +304,8 @@ const jaJP: MessageSchema = {
     barSubtitle: '確定・未来院/日',
     points: 'pt',
     upTo: '最大',
-    forecast: '予測'
+    forecast: '予測',
+    mobile: { normal: '標準', compact: 'コンパクト' }
   },
   dashboardV2: {
     viewType: '表示タイプ',
