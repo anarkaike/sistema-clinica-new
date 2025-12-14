@@ -414,7 +414,8 @@ export default {
     barSubtitle: 'Confirmadas y No-Show por día',
     points: 'pt',
     upTo: 'hasta',
-    forecast: 'proyección'
+    forecast: 'proyección',
+    mobile: { normal: 'Normal', compact: 'Compacto' }
   }
   ,
   dashboardV2: {

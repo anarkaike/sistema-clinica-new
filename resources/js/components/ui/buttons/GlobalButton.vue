@@ -131,6 +131,7 @@ const props = defineProps({
   size: { type: String, default: 'md' },
   loading: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
+  stickyPopover: { type: Boolean, default: false },
   popover: { type: Boolean, default: false },
   caret: { type: Boolean, default: false },
   confirm: { type: Boolean, default: false },
@@ -976,7 +977,7 @@ function mergeStyle(base, extra){
 function broadcastOpen(){
   window.dispatchEvent(new CustomEvent('global-popover-open', { detail: uid }))
 }
-function handleGlobalOpen(e){ if (e.detail !== uid) closeAll() }
+function handleGlobalOpen(e){ if (!props.stickyPopover && e.detail !== uid) closeAll() }
 onMounted(() => window.addEventListener('global-popover-open', handleGlobalOpen))
 onBeforeUnmount(() => window.removeEventListener('global-popover-open', handleGlobalOpen))
 watch(open, (v) => { if (v) broadcastOpen() })

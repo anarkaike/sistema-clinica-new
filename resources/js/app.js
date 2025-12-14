@@ -27,7 +27,7 @@ import frFR from 'ant-design-vue/es/locale/fr_FR';
 import itIT from 'ant-design-vue/es/locale/it_IT';
 import deDE from 'ant-design-vue/es/locale/de_DE';
 import 'ant-design-vue/dist/reset.css';
-import { createApp, h } from 'vue';
+import { createApp, h, watch } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { pinia } from './stores';
@@ -68,15 +68,23 @@ createInertiaApp({
                     'de-DE': 'de'
                 };
                 
-                // Atualiza o locale do dayjs baseado no store
-                const dayjsLocale = localeMap[localeStore.current] || 'en';
+                // Atualiza o locale do dayjs baseado no store (reativo)
+                const initialDayjsLocale = localeMap[localeStore.current.value] || 'en';
                 try {
-                    dayjs.locale(dayjsLocale);
-                    console.log(`Day.js locale atualizado para: ${dayjsLocale}`);
+                    dayjs.locale(initialDayjsLocale);
+                    console.log(`Day.js locale atualizado para: ${initialDayjsLocale}`);
                 } catch (err) {
-                    console.warn(`Falha ao definir o locale do Day.js para: ${dayjsLocale}`, err);
-                    dayjs.locale('en'); // Fallback para inglês
+                    console.warn(`Falha ao definir o locale do Day.js para: ${initialDayjsLocale}`, err);
+                    dayjs.locale('en');
                 }
+                watch(() => localeStore.current.value, (newLocale) => {
+                    const dl = localeMap[newLocale] || 'en';
+                    try {
+                        dayjs.locale(dl);
+                    } catch {
+                        dayjs.locale('en');
+                    }
+                });
                 
                 // Se houver um idioma vindo do servidor, sobrescreve
                 try {
@@ -91,19 +99,19 @@ createInertiaApp({
                 
                 const isDev = import.meta.env?.DEV;
                 
-                // Configura o locale do Ant Design Vue
-                const antdLocale =
-                  localeStore.current === 'pt-BR' ? ptBR :
-                  localeStore.current === 'es-ES' ? esES :
-                  localeStore.current === 'ja-JP' ? jaJP :
-                  localeStore.current === 'zh-CN' ? zhCN :
-                  localeStore.current === 'fr-FR' ? frFR :
-                  localeStore.current === 'it-IT' ? itIT :
-                  localeStore.current === 'de-DE' ? deDE : enUS
-                
-                // O locale do dayjs já foi configurado anteriormente
-                
-                return () => h(
+                return () => {
+                    // Configura o locale do Ant Design Vue (reativo)
+                    const current = localeStore.current.value;
+                    const antdLocale =
+                      current === 'pt-BR' ? ptBR :
+                      current === 'es-ES' ? esES :
+                      current === 'ja-JP' ? jaJP :
+                      current === 'zh-CN' ? zhCN :
+                      current === 'fr-FR' ? frFR :
+                      current === 'it-IT' ? itIT :
+                      current === 'de-DE' ? deDE : enUS;
+                    
+                    return h(
                     ConfigProvider, 
                     { 
                         locale: antdLocale, 
@@ -142,6 +150,7 @@ createInertiaApp({
                     }, 
                     () => [h(App, props), isDev ? h(VueQueryDevtools) : null]
                 )
+                }
             }
         }
         const app = createApp(Root);

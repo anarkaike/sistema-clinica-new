@@ -324,7 +324,8 @@ const deDE: MessageSchema = {
     barSubtitle: 'Bestätigt und Nicht erschienen pro Tag',
     points: 'Pkt',
     upTo: 'bis',
-    forecast: 'Prognose'
+    forecast: 'Prognose',
+    mobile: { normal: 'Normal', compact: 'Kompakt' }
   },
   dashboardV2: {
     viewType: 'Ansichtstyp',

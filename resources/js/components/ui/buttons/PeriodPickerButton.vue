@@ -1,7 +1,7 @@
 <template>
   <GlobalButton v-bind="$attrs" :label="label" icon="Calendar" color="neutral" appearance="soft" popover caret :loading="loading">
     <template #popover>
-      <div class="min-w-[300px] max-w-[420px] !w-[calc(100vw-60px)]" ref="pickerWrap">
+      <div class="min-w-[300px] max-w-[350px] !w-[calc(100vw-65px)]" ref="pickerWrap">
         <div>
           <a-range-picker
             class="w-full"
