@@ -35,3 +35,45 @@ export function useDensityClasses(densityRef: { value: Density }) {
   })
   return { stat, chartPrimary, chartSecondary }
 }
+
+function expandPreset(name: string): string[] {
+  if (name === 'card-sm') return ['compact:col-6', 'normal:col-12', 'md:col-6', 'lg:col-3']
+  if (name === 'card-md') return ['compact:col-12', 'normal:col-12', 'md:col-6', 'lg:col-6']
+  if (name === 'card-lg') return ['compact:col-12', 'normal:col-12', 'md:col-12', 'lg:col-12']
+  return []
+}
+
+export function gridCols(densityRef: { value: Density }, spec: string) {
+  return computed(() => {
+    const dens = densityRef.value
+    const parts = spec.split(/\s+/).filter(Boolean)
+    const tokens: string[] = []
+    for (const p of parts) {
+      if (p === 'card-sm' || p === 'card-md' || p === 'card-lg') {
+        tokens.push(...expandPreset(p))
+      } else {
+        tokens.push(p)
+      }
+    }
+    const out = new Set<string>()
+    for (const tk of tokens) {
+      const mDensity = tk.match(/^(compact|normal):col-(\d{1,2})$/)
+      if (mDensity) {
+        if (mDensity[1] === dens) out.add(`col-span-${mDensity[2]}`)
+        continue
+      }
+      const mBp = tk.match(/^(sm|md|lg|xl):col-(\d{1,2})$/)
+      if (mBp) {
+        out.add(`${mBp[1]}:col-span-${mBp[2]}`)
+        continue
+      }
+      const mAny = tk.match(/^col-(\d{1,2})$/)
+      if (mAny) {
+        out.add(`col-span-${mAny[1]}`)
+        continue
+      }
+    }
+    if (out.size === 0) out.add('col-span-12')
+    return Array.from(out).join(' ')
+  })
+}
