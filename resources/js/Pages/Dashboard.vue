@@ -6,32 +6,42 @@
     :footerInfos="[
       { label: '200 agendamentos', value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
       { label: '150 confirmados', value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
-      { label: '45 no-show', value: 'appointment_no_show', props: { class: '!text-amber-500 !bg-amber-50' } },
+      { label: '45 no-show', value: 'appointment_no-show', props: { class: '!text-amber-500 !bg-amber-50' } },
       { label: '5 cancelados', value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
     ]  
     "
+    :useGridLayout="true"
+    :layoutDensity="mobileView"
   >
     <template #header-actions>
       <PeriodPickerButton v-model="period" />
       <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" />
       <GlobalButton :label="t('common.generateReport')" icon="FileDown" color="violet" appearance="solid" size="md" />
+      <GlobalButton
+        class=""
+        :label="mobileView!=='compact' ? t('dashboard.mobile.normal') : t('dashboard.mobile.compact')"
+        :icon="mobileView!=='compact' ? 'Rows' : 'Grid2X2'"
+        color="neutral"
+        appearance="soft"
+        size="md"
+        @click="toggleMobileView"
+        :class="mobileView==='compact' ? '!text-slate-400' : '!text-blue-600'"
+      />
     </template>
     <template #body-content>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.confirmed')" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="'pt'" icon="TrendingUp" variant="violet" variantStyle="soft" />
-        <StatCard :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardLine :title="t('dashboard.lineTitle')" :subtitle="t('dashboard.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
-        <ChartCardDonut :title="t('dashboard.donutTitle')" :subtitle="t('dashboard.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
-      </div>
-      <ChartCardBar :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.confirmed')" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="'pt'" icon="TrendingUp" variant="violet" variantStyle="soft" />
+      <StatCard :class="statColsClass" :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
+      
+      <ChartCardLine :class="chart1ColsClass" :title="t('dashboard.lineTitle')" :subtitle="t('dashboard.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
+      <ChartCardDonut :class="chart1ColsClass" :title="t('dashboard.donutTitle')" :subtitle="t('dashboard.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
+
+      <ChartCardBar :class="chart2ColsClass" :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
     </template>
     <template #footer-content>
       Dashboard Rodape
@@ -49,8 +59,9 @@ import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import { usePage } from '@inertiajs/vue3'
 import { useAuthStore } from '../stores/auth'
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useLayoutDensity, useDensityClasses } from '@/composables/layoutDensity'
 
 const defaultMessages: Record<string, string> = {
   'dashboard.title': 'Dashboard',
@@ -71,6 +82,8 @@ const defaultMessages: Record<string, string> = {
   'dashboard.donutSubtitle': 'Distribuição de serviços',
   'dashboard.barTitle': 'Agendamentos por Dia',
   'dashboard.barSubtitle': 'Confirmados e No-Show',
+  'dashboard.mobile.compact': 'Compacto',
+  'dashboard.mobile.normal': 'Normal',
   'common.procedures.botox': 'Botox',
   'common.procedures.preenchimento': 'Preenchimento',
   'common.procedures.lipo': 'Lipo',
@@ -120,6 +133,13 @@ const checkMobile = () => {
   isMobile.value = window.innerWidth < 768
 }
 const donutLegendPosition = computed(() => (isMobile.value ? 'bottom' : 'right'))
+
+const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
+const toggleMobileView = toggle
+
+
+const { stat: statColsClass, chartPrimary: chart1ColsClass, chartSecondary: chart2ColsClass } = useDensityClasses(mobileView)
+
 
 onMounted(() => {
   checkMobile()

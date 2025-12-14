@@ -1,15 +1,22 @@
 <template>
-  <AppShell>
+  <AppShell
+    title-icon="LayoutDashboardV2"
+    :title="t('dashboard.title')"
+    subtitle="Subtitulo da Dashboard V2"
+    :footerInfos="[
+      { label: '200 agendamentos', value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
+      { label: '150 confirmados', value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
+      { label: '45 no-show', value: 'appointment_no_show', props: { class: '!text-amber-500 !bg-amber-50' } },
+      { label: '5 cancelados', value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
+    ]  
+    "
+  >
+    <template #header-actions>
+      <PeriodPickerButton v-model="period" />
+      <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" />
+      <GlobalButton :label="t('common.generateReport')" icon="FileDown" color="violet" appearance="solid" size="md" />
+    </template>
     <div class="space-y-4">
-      <PageHeader :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
-        <template #actions>
-          <SelectorButton :types="viewTypes" :value="viewType" :label="t('dashboardV2.viewType')" @select="viewType = $event || 'compact'" />
-          <PeriodPickerButton v-model="period" />
-          <GlobalButton :label="t('common.update')" icon="RefreshCw" color="neutral" appearance="soft" />
-          <GlobalButton :label="t('common.generateReport')" icon="FileText" color="violet" appearance="solid" />
-        </template>
-      </PageHeader>
-
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
         <StatCard :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />

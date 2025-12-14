@@ -206,7 +206,8 @@ export default {
     lineTitle: 'Revenue vs Appointments', lineSubtitle: 'Monthly evolution of revenue and number of procedures',
     donutTitle: 'Most Performed Procedures (count)', donutSubtitle: 'Distribution by procedure type',
     barTitle: 'Appointments of the Week', barSubtitle: 'Confirmed vs No-Show per day',
-    points: 'pts', upTo: 'up to', forecast: 'forecast'
+    points: 'pts', upTo: 'up to', forecast: 'forecast',
+    mobile: { normal: 'Normal', compact: 'Compact' }
   },
   dashboardV2: {
     viewType: 'View Type',

@@ -188,7 +188,7 @@ async function onChange(val: LocaleCode) {
   line-height: 1.25rem;
   font-weight: 500;
   gap: 8px;
-  background-color: transparent;
+  background-color: rgba(255, 255, 255, 0.08) !important;
   border-radius: 4px;
   transition: background-color 0.2s;
   height: 32px;
@@ -222,7 +222,7 @@ async function onChange(val: LocaleCode) {
 
 /* Ajuste para o modo escuro */
 .dark .selected-locale {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.5) !important;
 }
 
 /* Estilo para o seletor */
@@ -296,7 +296,7 @@ async function onChange(val: LocaleCode) {
 
 /* Estilo para a seta do dropdown */
 .locale-switcher :deep(.ant-select-arrow) {
-  color: rgba(255, 255, 255, 0.7) !important;
+  color: rgba(255, 255, 255, 0.5) !important;
   right: 0 !important;
   transition: color 0.3s;
 }

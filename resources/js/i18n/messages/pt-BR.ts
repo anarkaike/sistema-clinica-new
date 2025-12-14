@@ -550,6 +550,12 @@ export default {
     points: 'pt',
     upTo: 'até',
     forecast: 'projeção'
+    ,
+    mobile: {
+      normal: 'Normal'
+      ,
+      compact: 'Compacto'
+    }
   },
   dashboardV2: {
     viewType: 'Tipo de visualização',

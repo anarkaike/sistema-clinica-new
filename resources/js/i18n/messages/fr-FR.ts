@@ -317,7 +317,8 @@ const frFR: MessageSchema = {
     barSubtitle: 'Confirmés et Absences par jour',
     points: 'pts',
     upTo: 'jusqu’à',
-    forecast: 'prévision'
+    forecast: 'prévision',
+    mobile: { normal: 'Normal', compact: 'Compact' }
   },
   dashboardV2: {
     viewType: 'Type de vue',

@@ -309,7 +309,8 @@ const zhCN: MessageSchema = {
     barSubtitle: '每日已确认与未到诊',
     points: '分',
     upTo: '最高',
-    forecast: '预测'
+    forecast: '预测',
+    mobile: { normal: '普通', compact: '紧凑' }
   },
   dashboardV2: {
     viewType: '视图类型',

@@ -311,7 +311,8 @@ const itIT: MessageSchema = {
     barSubtitle: 'Confermati e Assenti per giorno',
     points: 'pt',
     upTo: 'fino a',
-    forecast: 'previsione'
+    forecast: 'previsione',
+    mobile: { normal: 'Normale', compact: 'Compatto' }
   },
   dashboardV2: {
     viewType: 'Tipo di visualizzazione',

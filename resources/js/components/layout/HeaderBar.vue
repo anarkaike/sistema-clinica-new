@@ -5,20 +5,28 @@
     <div class="text-sm text-neutral-600 dark:text-white hidden md:block">
       {{ t('app.title') }}
     </div>
-    <div class="flex-2 flex items-center">
-      <slot name="header-left">
-        <Icon :name="titleIcon" class="w-5 h-5 mr-5" />
-        <div class="!space-y-0 w-full">
-          {{ title }}
-          <div class="!text-[12px] text-neutral-500 dark:text-neutral-500">{{ subtitle }}</div>
+    <a-popover v-model:open="openSearch" placement="bottom" trigger="click" :get-popup-container="getContainer">
+      <template #content>
+        <div class="min-w-[280px] !w-[calc(100vw-40px)] max-w-[420px] p-2 space-y-2">
+          <SearchBar v-model:search="search" class="w-full" />
+          <GlobalButton :label="t('common.filter')" icon="Filter" color="neutral" appearance="soft" class="!w-full !justify-between" />
         </div>
-      </slot>
-    </div>
+      </template>
+      <div class="flex-2 flex items-center cursor-pointer">
+        <slot name="header-left">
+          <Icon :name="titleIcon" class="w-5 h-5 mr-5" />
+          <div class="!space-y-0 w-full">
+            {{ title }}
+            <div class="!text-[12px] text-neutral-500 dark:text-neutral-500">{{ subtitle }}</div>
+          </div>
+        </slot>
+      </div>
+    </a-popover>
     <div class="flex-1 flex justify-center hidden md:block">
       <SearchBar v-model:search="search" class="w-full max-w-xl" />
     </div>
     <NotificationBell class="mr-1" />
-    <div class="w-[120px] flex items-center h-full  hidden md:block">
+    <div class="w-[120px] h-full flex items-center justify-end hidden md:block mt-[23px]">
       <LocaleSwitcher class="text-black" />
     </div>
     <a-tooltip :title="tooltipTitle" class="right !hidden !md:block ">
@@ -51,6 +59,7 @@ import SearchBar from '../ui/SearchBar.vue'
 import NotificationBell from '../ui/NotificationBell.vue'
 import AvatarMenu from '../ui/AvatarMenu.vue'
 import Icon from '../ui/Icon.vue'
+import GlobalButton from '../ui/buttons/GlobalButton.vue'
 import { computed, ref, onMounted } from 'vue'
 import { useThemeStore } from '../../stores/theme'
 import { getActivePinia } from 'pinia'
@@ -65,6 +74,7 @@ const search = defineModel('search', {
 let theme = null
 const localIsDark = ref(false)
 const openTheme = ref(false)
+const openSearch = ref(false)
 onMounted(() => { localIsDark.value = typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false })
 if (getActivePinia()) { theme = useThemeStore() }
 const isDark = computed(() => theme ? theme.isDark : localIsDark.value)

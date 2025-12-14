@@ -1,9 +1,10 @@
 <template>
-<div class="min-h-svh bg-neutral-50 text-neutral-900 dark:bg-slate-950 dark:text-neutral-100">
-  <div class="flex w-full h-svh">
-    <Sidebar :items="menuItems" v-model:collapsed="collapsed" @animating="sidebarAnimating = $event" @logout="onLogout" />
-    <div v-if="(!collapsed || sidebarAnimating)" class="fixed inset-0 bg-black/40 md:hidden z-40" @click="collapsed = true"></div>
+<div class="min-h-svh w-full bg-neutral-50 text-neutral-900 dark:bg-slate-950 dark:text-neutral-100">
+  <div class="flex !w-full min-h-svh">
+    <Sidebar :items="menuItems" v-model:collapsed="collapsed" @logout="onLogout" />
+    <div v-if="!collapsed" class="fixed inset-0 bg-black/40 md:hidden z-40" @click="collapsed = true"></div>
     <div :class="[contentBase, contentShift]">
+      
       <HeaderBar
         :collapsed="collapsed"
         @toggle-sidebar="collapsed = !collapsed"
@@ -15,18 +16,20 @@
         :title="title"
         :subtitle="subtitle"
       />
-      <main class="p-6 space-y-6 overflow-auto bg-neutral-50 dark:bg-slate-950">
-        <PageHeader :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
+
+      <main class="flex flex-col flex-1 !w-[100%] min-h-0 py-2 py-1 pr-50 pl-4 md:p-3 md:p-4 space-y-2 overflow-y-auto pb-[56px] bg-neutral-50 dark:bg-slate-950" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;">
+        <PageHeader class="!fixed !left-0 !z-1 w-[calc(100%-65px)] backdrop-blur-[8px] !left-[65px] mr-[50px] md:mr-0 !px-3 !mb-0 !py-1 bg-neutral-50/60 dark:bg-slate-950/60 border-b border-neutral-200 dark:border-slate-800"  :mobileMenuInfo="props.layoutDensity" :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
           <template #actions>
             <slot name="header-actions" />
           </template>
         </PageHeader>
-        <slot />
-        <div class="space-y-4 text-left">
+        <div :class="bodyContentClass" class="grid grid-cols-12 absolute !left-[64px] mt-[80px] md:mt-[44px] pt-3 px-[10px] mt-2 space-y-0 !w-[calc(100vw-65px)] md:!w-[calc(100vw-80px)] gap-2 text-left">
+          <slot />
           <slot name="body-content" />
         </div>
       </main>
-      <footer class="!h-22 md:!h-12 px-6 py-3 gap-5 text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-between border-t border-slate-200 shadow-[0_0_25px_0_rgba(0,0,0,0.1)]">
+
+      <footer class="fixed bottom-0 !left-[64px] right-0 z-20 !h-[44px] md:!h-[47px] md:!h-[49px] px-6 py-3 gap-5 text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-between border-t border-slate-200 shadow-[0_0_25px_0_rgba(0,0,0,0.1)] backdrop-blur-[8px] bg-neutral-50/60 dark:bg-slate-950/60" :style="footerStyle">
         <div class="hidden md:block">
           <a-tag 
             v-for="(info, index) in footerInfos"  :key="index"  v-bind="info.props||{}"
@@ -42,13 +45,14 @@
           </button>
         </div>
       </footer>
+
     </div>
   </div>
 </div>
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import Sidebar from './Sidebar.vue'
 import HeaderBar from './HeaderBar.vue'
 import Icon from '../ui/Icon.vue'
@@ -72,7 +76,10 @@ const props = defineProps({
   footerActions: {
     type: Array,
     default: () => []
-  }
+  },
+  useGridLayout: { type: Boolean, default: false },
+  layoutDensity: { type: String, default: 'normal' }, // 'normal' | 'compact'
+  contentClass: { type: Object, default: null }
 })
 const defaultActions = ref([
   { label: t('menu.components'), value: 'components', icon: 'Shapes', href: '/componentes'},
@@ -84,13 +91,63 @@ const _footerActions = computed(() => props.footerActions.length ? [...defaultAc
 
 
 const STORAGE_KEY = 'ui:sidebarCollapsed'
-const initial = localStorage.getItem(STORAGE_KEY)
-const collapsed = ref(initial ? JSON.parse(initial) : false)
+const initialRaw = localStorage.getItem(STORAGE_KEY)
+const isMobileViewport = typeof window !== 'undefined' ? (window.innerWidth < 768) : false
+const collapsed = ref(initialRaw ? JSON.parse(initialRaw) : (isMobileViewport ? true : false))
 watch(collapsed, v => localStorage.setItem(STORAGE_KEY, JSON.stringify(v)))
 
-const sidebarAnimating = ref(false)
-const contentBase = 'flex-1 flex flex-col min-w-0'
-const contentShift = computed(() => ((!collapsed.value || sidebarAnimating.value) ? 'ml-16 md:ml-0' : 'md:ml-0'))
+let _handleResize = null
+const isDesktop = ref(false)
+onMounted(() => {
+  _handleResize = () => {
+    try {
+      const w = window.innerWidth
+      const mobile = w < 768
+      isDesktop.value = w >= 768
+      if (mobile) collapsed.value = true
+    } catch {}
+  }
+  window.addEventListener('resize', _handleResize)
+  _handleResize()
+})
+
+onUnmounted(() => {
+  try { if (_handleResize) window.removeEventListener('resize', _handleResize) } catch {}
+})
+
+const contentBase = 'flex-1 flex flex-col min-w-0 min-h-0'
+const contentShift = computed(() => {
+  if (!isDesktop.value) return collapsed.value ? 'ml-16' : ''
+  return collapsed.value ? 'md:ml-[65px]' : 'md:ml-[65px]'
+})
+
+const contentClass = ref({
+  normal: { class: 'grid grid-cols-12' },
+  compact: { class: 'grid grid-cols-12' }
+})
+
+const bodyContentClass = computed(() => {
+  if (!props.useGridLayout) return 'space-y-4 text-left'
+  const isCompact = props.layoutDensity === 'compact'
+  const presets = props.contentClass || contentClass.value
+  const preset = presets[isCompact ? 'compact' : 'normal']
+  return preset?.class || (isCompact ? 'grid grid-cols-12' : 'grid grid-cols-12')
+})
+
+const footerStyle = computed(() => {
+  const leftRem = collapsed.value ? 4 : 0
+  if (!isDesktop.value) return { left: collapsed.value ? '0' : '0' }
+  return { left: `${leftRem}rem` }
+})
+
+const pageHeaderStyle = computed(() => {
+  const topPx = 57 
+  if (!isDesktop.value) return { position: 'fixed', top: `${topPx}px`, left: collapsed.value ? '4rem' : '0', right: '0' }
+  const leftRem = collapsed.value ? 4 : 4
+  return { position: 'fixed', top: `${topPx}px`, left: `${leftRem}rem`, right: '0' }
+})
+
+const pageHeaderSpacerStyle = computed(() => ({ height: '70px' }))
 
 function onLogout() {
   router.post('/logout')

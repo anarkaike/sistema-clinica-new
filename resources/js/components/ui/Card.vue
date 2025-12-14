@@ -7,7 +7,7 @@
       data-testid="card-header"
       @click="onHeaderClick"
     >
-      <div>
+      <div class="overflow-hidden">
         <div class="text-sm font-bold flex items-center gap-2">
           <slot name="title">
             {{ title }}
@@ -27,7 +27,7 @@
         />
         <div 
           v-if="headerIcon" :style="headerIconWrapStyle" 
-          class="absolute inset-y-0 right-0 rounded-tr-[10px] flex items-center justify-center"
+          class="absolute inset-y-0 right-0 rounded-tr-[10px] flex items-center backdrop-blur-[5px] justify-center bg-neutral-100/60 dark:bg-neutral-800/40"
         >
           <Icon :name="headerIcon" class="w-4 h-4" :style="headerIconIconStyle" />
         </div>
