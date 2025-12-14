@@ -1,6 +1,8 @@
 <template>
-  <aside :class="[baseClasses, desktopPos, desktopWidth, mobilePos, mobileWidth, mobileTransform]" :style="mobileStyle">
-    <div class="h-14 flex items-center gap-2 px-3 border-b border-neutral-200 dark:border-slate-800">
+  <aside :class="[baseClasses, desktopPos, desktopWidth, mobilePos, mobileWidth, mobileTransform]" :style="mobileStyle"
+  class=" border-t border-slate-200 shadow-[0_0_5px_0_rgba(0,0,0,0.1)]"
+  >
+    <div class="h-14 flex items-center gap-2 px-3 border-b border-neutral-200 dark:border-slate-800 border-t border-slate-200 shadow-[0_0_5px_0_rgba(0,0,0,0.1)]">
       <button class="p-2 rounded hover:bg-neutral-100 dark:hover:bg-slate-800" @click="toggle">
         <Icon name="ChevronLeft" :class="collapsed ? 'rotate-180' : ''" class="w-5 h-5 text-neutral-700 dark:text-white" />
       </button>
@@ -25,7 +27,8 @@
       </nav>
     </div>
 
-    <div class="h-12 border-t border-neutral-200 dark:border-slate-800 flex items-center justify-between px-3">
+    <div class="h-12 border-t border-neutral-200 dark:border-slate-800 flex items-center justify-between px-3
+    border-t border-slate-200 shadow-[0_0_5px_0_rgba(0,0,0,0.1)]">
       <div v-if="!collapsed && !animating" data-footer-label class="text-[12px] text-neutral-600 dark:text-neutral-400">© 2025 {{ t('app.title') }}</div>
       <button class="p-2 rounded hover:bg-neutral-100 dark:hover:bg-slate-800" @click="emit('logout')" :aria-label="t('avatar.logout')">
         <Icon name="LogOut" class="w-5 h-5 text-rose-600" />

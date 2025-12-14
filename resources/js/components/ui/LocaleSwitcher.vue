@@ -30,7 +30,7 @@
             :alt="getLocalizedLanguageName(loc.code)"
             class="country-flag"
           />
-          <span>{{ getLocalizedLanguageName(loc.code) }}</span>
+          <span class="hidden md:block">{{ getLocalizedLanguageName(loc.code) }}</span>
         </div>
       </a-select-option>
       
@@ -42,19 +42,19 @@
     </a-select>
     
     <!-- Exibição personalizada do item selecionado -->
-    <div class="selected-locale" :class="{ 'icon-only': props.iconOnlyClosed }" :style="selectedStyle">
+    <div class="selected-locale min-w-[50px]" :class="{ 'icon-only': props.iconOnlyClosed }" :style="selectedStyle">
       <img 
         :src="'https://flagcdn.com/24x18/' + (localeToCountry[selectedLocale] || 'us') + '.png'" 
         :alt="getLocalizedLanguageName(selectedLocale)"
         class="country-flag small"
       />
-      <span v-if="!props.iconOnlyClosed" class="ml-2">{{ getLocalizedLanguageName(selectedLocale) }}</span>
+      <span v-if="!props.iconOnlyClosed" class="ml-2 hidden md:block">{{ getLocalizedLanguageName(selectedLocale) }}</span>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch, withDefaults } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLocaleStore } from '@/stores/locale'
 import { getFormattedLanguageName, nativeLanguageNames } from '@/i18n/language-names'

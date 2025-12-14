@@ -63,7 +63,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardDonut :title="t('dashboardV2.donutTitle')" :subtitle="t('dashboardV2.donutSubtitle')" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
+        <ChartCardDonut :title="t('dashboardV2.donutTitle')" :subtitle="t('dashboardV2.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
         <ChartCardBar :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
       </div>
 
@@ -98,7 +98,7 @@ import ChartCardBar from '@components/charts/ChartCardBar.vue'
 import EmptyState from '@components/ui/EmptyState.vue'
 import SelectorButton from '@components/ui/buttons/SelectorButton.vue'
 import dayjs from 'dayjs'
-import { ref } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
@@ -109,6 +109,21 @@ const viewTypes = [
 const viewType = ref('compact')
 
 const period = ref({ start: dayjs().subtract(29,'day').startOf('day').toDate(), end: dayjs().endOf('day').toDate(), key: 'ult_30' })
+
+const isMobile = ref(false)
+const checkMobile = () => {
+  isMobile.value = window.innerWidth < 768
+}
+const donutLegendPosition = computed(() => (isMobile.value ? 'bottom' : 'right'))
+
+onMounted(() => {
+  checkMobile()
+  window.addEventListener('resize', checkMobile)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', checkMobile)
+})
 
 let monthsShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
 try {
