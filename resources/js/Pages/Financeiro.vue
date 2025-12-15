@@ -5,6 +5,12 @@
     :subtitle="t('finance.subtitle')"
     :useGridLayout="true"
     :layoutDensity="mobileView"
+    :footerInfos="[
+      { label: '200 agendamentos', value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
+      { label: '150 confirmados', value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
+      { label: '45 no-show', value: 'appointment_no-show', props: { class: '!text-amber-500 !bg-amber-50' } },
+      { label: '5 cancelados', value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
+    ]"
   >
     <template #header-actions>
       <PeriodPickerButton v-model="period" />

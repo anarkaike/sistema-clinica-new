@@ -18,13 +18,13 @@
         :title="title"
         :subtitle="subtitle"
       />
-      <main class="flex flex-col  flex-1 !w-[100%] min-h-0 py-1 md:py-2 pl-0 md:pl-0 space-y-2 overflow-y-auto overflow-x-hidden bg-neutral-50 dark:bg-slate-950" :style="mainStyle" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;">
+      <main class="flex flex-col pr-1.5 flex-1 !w-[100%] min-h-0 py-1 md:py-2 pl-0 md:pl-0 space-y-2 overflow-y-auto overflow-x-hidden bg-neutral-50 dark:bg-slate-950" :style="mainStyle" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;">
         <PageHeader class="!fixed !z-10 backdrop-blur-[8px] !px-0 !px-2 !mb-0 !py-1 bg-neutral-50/60 dark:bg-slate-950/60 border-b border-neutral-200 dark:border-slate-800" :style="pageHeaderStyle" :mobileMenuInfo="props.layoutDensity" :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
           <template #actions>
             <slot name="header-actions" />
           </template>
         </PageHeader>
-        <div :class="bodyContentClass" class="grid !pb-[60px] grid-cols-12 relative w-full mt-[78px] md:mt-[58px] pt-1 md:pt-2 px-0 md:px-0 mt-2 !mb-5 !space-y-0 gap-1 md:gap-2 text-left">
+        <div :class="bodyContentClass" class="grid !pb-[60px] grid-cols-12 relative w-full mt-[78px] md:mt-[58px] pt-1 md:pt-2 px-0 md:px-0 mt-2 !mb-5 !space-y- !md:space-y-2 gap-2 md:gap-2 text-left">
           <slot />
           <slot name="body-content" />
         </div>
@@ -128,7 +128,7 @@ const contentClass = ref({
 })
 
 const bodyContentClass = computed(() => {
-  if (!props.useGridLayout) return 'space-y-4 text-left'
+  if (!props.useGridLayout) return 'space-y-0 text-left'
   const isCompact = props.layoutDensity === 'compact'
   const presets = props.contentClass || contentClass.value
   const preset = presets[isCompact ? 'compact' : 'normal']
@@ -158,7 +158,7 @@ const bodyPositionStyle = computed(() => {
   if (!isDesktop.value) return { left: '0', right: '0' }
   return { left: '0', right: '0' }
 })
-const mainStyle = computed(() => ({ paddingTop: '57px' }))
+const mainStyle = computed(() => ({ paddingTop: isDesktop.value ? '57px' : '62px' }))
 
 function onLogout() {
   router.post('/logout')

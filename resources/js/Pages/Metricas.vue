@@ -5,6 +5,12 @@
     :subtitle="t('metrics.subtitle')"
     :useGridLayout="true"
     :layoutDensity="mobileView"
+    :footerInfos="[
+      { label: '200 agendamentos', value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
+      { label: '150 confirmados', value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
+      { label: '45 no-show', value: 'appointment_no-show', props: { class: '!text-amber-500 !bg-amber-50' } },
+      { label: '5 cancelados', value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
+    ]"
   >
     <template #header-actions>
       <PeriodPickerButton v-model="period" />
@@ -32,7 +38,7 @@
       <StatCard :class="cardMiniClass" :title="t('metrics.cards.avgTimePerConsult')" :value="0" format="number" :delta="0.0" icon="Timer" variant="violet" variantStyle="soft" />
 
       <ChartCardArea
-        :class="cardMaxClass"
+        :class="cardMinClass"
         :title="t('metrics.areaTitle')"
         :subtitle="t('metrics.areaSubtitle')"
         legendAlign="center"
@@ -120,6 +126,7 @@ const horarioSeries = [ {
 } ]
 const cardMiniClass = gridCols(mobileView, 'card-mini')
 const cardMaxClass = gridCols(mobileView, 'card-max')
+const cardMinClass = gridCols(mobileView, 'card-min')
 const cardMaxMaxClass = gridCols(mobileView, 'card-max-max')
 const cardMinMaxClass = gridCols(mobileView, 'card-min-max')
 const cardOneUmTercoClass = gridCols(mobileView, 'card-1/3')// em ingles
