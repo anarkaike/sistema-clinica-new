@@ -25,4 +25,17 @@ describe('gridCols', () => {
     expect(cls.value).toContain('md:col-span-6')
     expect(cls.value).toContain('lg:col-span-4')
   })
+
+  it('expande preset card-mini para 2/linha normal e 6/linha compacto', () => {
+    const { density } = useLayoutDensity('x2', 'normal')
+    const normalCls = gridCols(density, 'card-mini')
+    expect(normalCls.value).toContain('col-span-12')
+    expect(normalCls.value).toContain('md:col-span-6')
+    expect(normalCls.value).toContain('lg:col-span-6')
+    density.value = 'compact'
+    const compactCls = gridCols(density, 'card-mini')
+    expect(compactCls.value).toContain('col-span-6')
+    expect(compactCls.value).toContain('md:col-span-3')
+    expect(compactCls.value).toContain('lg:col-span-3')
+  })
 })

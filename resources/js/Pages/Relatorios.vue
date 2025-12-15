@@ -1,41 +1,52 @@
 <template>
-  <AppShell>
-    <div class="space-y-4">
-      <PageHeader :title="t('reports.title')" :subtitle="t('reports.subtitle')">
-        <template #actions>
-          <PeriodPickerButton v-model="period" />
-          <GlobalButton :label="t('reports.exportPdf')" icon="FileDown" color="violet" appearance="solid" @click="onExportPdf" />
-        </template>
-      </PageHeader>
+  <AppShell
+    title-icon="BarChart3"
+    :title="t('reports.title')"
+    :subtitle="t('reports.subtitle')"
+    :useGridLayout="true"
+    :layoutDensity="mobileView"
+  >
+    <template #header-actions>
+      <PeriodPickerButton v-model="period" />
+      <GlobalButton :label="t('reports.exportPdf')" icon="FileDown" color="violet" appearance="solid" size="md" @click="onExportPdf" />
+      <GlobalButton
+        :label="mobileView!=='compact' ? t('dashboard.mobile.normal') : t('dashboard.mobile.compact')"
+        :icon="mobileView!=='compact' ? 'Rows' : 'Grid2X2'"
+        color="neutral"
+        appearance="soft"
+        size="md"
+        @click="toggleMobileView"
+        :class="mobileView==='compact' ? '!text-slate-400' : '!text-blue-600'"
+      />
+    </template>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard :title="t('reports.cards.totalRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-        <StatCard :title="t('reports.cards.appointments')" :value="81" format="number" :fractionDigits="0" :delta="0.0" icon="CalendarCheck" variant="green" variantStyle="soft" />
-        <StatCard :title="t('reports.cards.newPatients')" :value="49" format="number" :fractionDigits="0" :delta="0.0" icon="UserPlus" variant="violet" variantStyle="soft" />
-        <StatCard :title="t('reports.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="Ticket" variant="amber" variantStyle="soft" />
-      </div>
+    <template #body-content>
+      <StatCard :class="cardMiniClass" :title="t('reports.cards.totalRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('reports.cards.appointments')" :value="81" format="number" :fractionDigits="0" :delta="0.0" icon="CalendarCheck" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('reports.cards.newPatients')" :value="49" format="number" :fractionDigits="0" :delta="0.0" icon="UserPlus" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('reports.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="Ticket" variant="amber" variantStyle="soft" />
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardArea
-          :title="t('reports.areaTitle')"
-          :subtitle="t('reports.areaSubtitle')"
-          legendAlign="start"
-          :height="260"
-          :options="areaOptions"
-          :series="areaSeries"
-        />
-        <ChartCardDonut
-          :title="t('reports.donutTitle')"
-          :subtitle="t('reports.donutSubtitle')"
-          legendPosition="right"
-          legendAlign="center"
-          :height="260"
-          :options="donutOptions"
-          :series="donutSeries"
-        />
-      </div>
+      <ChartCardArea
+        :class="cardGraphicClass"
+        :title="t('reports.areaTitle')"
+        :subtitle="t('reports.areaSubtitle')"
+        legendAlign="start"
+        :height="260"
+        :options="areaOptions"
+        :series="areaSeries"
+      />
+      <ChartCardDonut
+        :class="cardGraphicClass"
+        :title="t('reports.donutTitle')"
+        :subtitle="t('reports.donutSubtitle')"
+        legendPosition="right"
+        legendAlign="center"
+        :height="260"
+        :options="donutOptions"
+        :series="donutSeries"
+      />
 
-      <Card :actions="true" :title="t('reports.topProcedures')" :subtitle="t('reports.topProceduresSubtitle')">
+      <Card :class="cardSidebarClass" :actions="true" :title="t('reports.topProcedures')" :subtitle="t('reports.topProceduresSubtitle')">
         <div class="space-y-2">
           <div v-for="(p, idx) in topProcedimentos" :key="p.nome" class="flex items-center justify-between px-3 py-2 rounded-lg border border-neutral-200">
             <div class="flex items-center gap-3">
@@ -53,6 +64,7 @@
       </Card>
 
       <ChartCardBar
+        :class="cardGraphicClass"
         :title="t('reports.barTitle')"
         :subtitle="t('reports.barSubtitle')"
         legendAlign="start"
@@ -60,13 +72,12 @@
         :options="barOptions"
         :series="barSeries"
       />
-    </div>
+    </template>
   </AppShell>
   </template>
 
 <script setup lang="ts">
 import AppShell from '@components/layout/AppShell.vue'
-import PageHeader from '@components/layout/PageHeader.vue'
 import Card from '@components/ui/Card.vue'
 import StatCard from '@components/ui/StatCard.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
@@ -78,6 +89,7 @@ import Badge from '@components/ui/Badge.vue'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useLayoutDensity, gridCols } from '@/composables/layoutDensity'
 const defaultMessages: Record<string, string> = {
   'reports.title': 'Relatórios',
   'reports.subtitle': 'Análises e exportações',
@@ -132,4 +144,9 @@ const topProcedimentos = [
   { nome: t('reports.procedures.drenagemLinfatica'), qtd: 14 },
   { nome: t('reports.procedures.consultaPreventiva'), qtd: 12 }
 ]
+
+const { density: mobileView, toggle: toggleMobileView } = useLayoutDensity('ui:reportsLayoutDensity', 'normal')
+const cardMiniClass = gridCols(mobileView, 'card-mini')
+const cardGraphicClass = gridCols(mobileView, 'card-graphic')
+const cardSidebarClass = gridCols(mobileView, 'card-sidebar')
 </script>
