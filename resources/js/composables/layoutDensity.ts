@@ -50,18 +50,26 @@ const PRESET_DEFINITIONS: Record<string, PresetDef> = {
   },
   'card-min': {
     compact: { base: 'col-span-6', md: 'col-span-3', lg: 'col-span-4', xl: 'col-span-4' },
-    normal:  { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-6', xl: 'col-span-6' }
+    normal:  { base: 'col-span-12', md: 'col-span-12', lg: 'col-span-12', xl: 'col-span-12' }
   },
   'card-max': {
     compact: { base: 'col-span-6', md: 'col-span-3', lg: 'col-span-4', xl: 'col-span-4' },
     normal:  { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-12', xl: 'col-span-12' }
   },
   'card-max-max': {
-    compact: { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-8', xl: 'col-span-8' },
-    normal:  { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-12', xl: 'col-span-12' }
+    compact: { base: 'col-span-12', md: 'col-span-12', lg: 'col-span-12', xl: 'col-span-12' },
+    normal:  { base: 'col-span-12', md: 'col-span-12', lg: 'col-span-12', xl: 'col-span-12' }
   },
   'card-min-max': {
     compact: { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-8', xl: 'col-span-8' },
+    normal:  { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-12', xl: 'col-span-12' }
+  },
+  'card-2/3': {
+    compact: { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-8', xl: 'col-span-8' },
+    normal:  { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-12', xl: 'col-span-12' }
+  },
+  'card-1/3': {
+    compact: { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-4', xl: 'col-span-4' },
     normal:  { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-12', xl: 'col-span-12' }
   },
   'card-sm': {
@@ -149,4 +157,25 @@ export function gridCols(densityRefOrValue: { value: Density } | Density, spec: 
     if (out.size === 0) out.add('col-span-12')
     return Array.from(out).join(' ')
   })
+}
+
+export function useGridCards(densityRefOrValue: { value: Density } | Density) {
+  function toCamel(s: string) {
+    return s.split('-').map((p, i) => i === 0 ? p : (p.charAt(0).toUpperCase() + p.slice(1))).join('')
+  }
+  const out: Record<string, ReturnType<typeof gridCols>> = {}
+  Object.keys(PRESET_DEFINITIONS)
+    .filter(k => k.startsWith('card-'))
+    .forEach(k => {
+      const prop = toCamel(k.slice(5))
+      out[prop] = gridCols(densityRefOrValue as any, k)
+    })
+  return out
+}
+
+export function useGrid(densityRefOrValue: { value: Density } | Density) {
+  const densRef = typeof densityRefOrValue === 'string' ? ref(densityRefOrValue as Density) : (densityRefOrValue as { value: Density })
+  const cards = useGridCards(densRef)
+  const { stat, chartPrimary, chartSecondary, chartTertiary } = useDensityClasses(densRef)
+  return { cards, stat, chartPrimary, chartSecondary, chartTertiary }
 }

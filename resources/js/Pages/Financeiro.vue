@@ -22,17 +22,17 @@
     </template>
 
     <template #body-content>
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('finance.cards.totalRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('finance.cards.recurringRevenue')" :value="0" format="currency" :fractionDigits="0" :delta="0.0" icon="Repeat" variant="green" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('finance.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('finance.cards.growth')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" icon="TrendingUp" variant="green" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('finance.cards.newRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="Sparkles" variant="blue" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('finance.cards.conversion')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" icon="Gauge" variant="violet" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('finance.cards.pendingValue')" :value="0" format="currency" :fractionDigits="0" :delta="0.0" icon="Wallet" variant="cyan" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('finance.cards.profitMargin')" :value="t('common.unavailable')" format="number" :delta="0.0" icon="Percent" variant="amber" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.totalRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.recurringRevenue')" :value="0" format="currency" :fractionDigits="0" :delta="0.0" icon="Repeat" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.growth')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" icon="TrendingUp" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.newRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="Sparkles" variant="blue" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.conversion')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" icon="Gauge" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.pendingValue')" :value="0" format="currency" :fractionDigits="0" :delta="0.0" icon="Wallet" variant="cyan" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.profitMargin')" :value="t('common.unavailable')" format="number" :delta="0.0" icon="Percent" variant="amber" variantStyle="soft" />
 
       <ChartCardArea
-        :class="gridCols(mobileView, 'card-md')"
+        :class="cardMaxMaxClass"
         :title="t('finance.areaTitle')"
         :subtitle="t('finance.areaSubtitle')"
         legendAlign="start"
@@ -41,7 +41,7 @@
         :series="areaSeries"
       />
       <ChartCardDonut
-        :class="gridCols(mobileView, 'card-md')"
+        :class="cardMaxMaxClass"
         :title="t('finance.donutTitle')"
         :subtitle="t('finance.donutSubtitle')"
         legendPosition="right"
@@ -52,7 +52,7 @@
       />
 
       <ChartCardBar
-        :class="gridCols(mobileView, 'card-md')"
+        :class="cardMaxMaxClass"
         :title="t('finance.barTitle')"
         :subtitle="t('finance.barSubtitle')"
         legendAlign="start"
@@ -61,7 +61,7 @@
         :series="barSeries"
       />
 
-      <Card :class="gridCols(mobileView, 'card-lg')" :actions="true" :title="t('finance.recentTransactions')" :subtitle="t('finance.recentSubtitle')">
+      <Card :class="cardMaxMaxClass" :actions="true" :title="t('finance.recentTransactions')" :subtitle="t('finance.recentSubtitle')">
         <template #actions>
           <GlobalButton :label="t('finance.seeAll')" color="blue" appearance="ghost" />
         </template>
@@ -163,4 +163,9 @@ const barSeries = [
 ]
 
 const { density: mobileView, toggle: toggleMobileView } = useLayoutDensity('ui:financeLayoutDensity', 'normal')
+
+const cardMiniClass = gridCols(mobileView, 'card-mini')
+const cardMaxClass = gridCols(mobileView, 'card-max')
+const cardMaxMaxClass = gridCols(mobileView, 'card-max-max')
+const cardMinClass = gridCols(mobileView, 'card-min')
 </script>

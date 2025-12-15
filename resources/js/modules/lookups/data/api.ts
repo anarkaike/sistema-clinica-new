@@ -8,7 +8,7 @@ export async function listLookups(params: { search?: string; page?: number; per_
   if (search) flat.search = search
   if (page) flat.page = page
   if (per_page) flat.limit = per_page
-  const data = await getJSON('/v1/lookups', { params: flat })
+  const data = await getJSON('/v1/lookups', { params: flat, headers: { 'X-Skip-Auth-Redirect': true } })
   const rows = (data?.data || []).map((e: any) => LookupSchema.parse(e)) as Lookup[]
   return { rows, meta: data?.meta || {} }
 }
@@ -19,7 +19,7 @@ export async function listLookupsNoCache(params: { search?: string; page?: numbe
   if (search) flat.search = search
   if (page) flat.page = page
   if (per_page) flat.limit = per_page
-  const data = await getJSONNoCache('/v1/lookups', { params: flat })
+  const data = await getJSONNoCache('/v1/lookups', { params: flat, headers: { 'X-Skip-Auth-Redirect': true } })
   const rows = (data?.data || []).map((e: any) => LookupSchema.parse(e)) as Lookup[]
   return { rows, meta: data?.meta || {} }
 }
@@ -28,7 +28,7 @@ export async function getLookupsByType(type: string, opts: { onlyActive?: boolea
   const filters: Record<string, any> = { 'filter[type]': type }
   if (opts?.onlyActive !== false) filters['filter[is_active]'] = true
   const sort = opts?.sort || 'display_order'
-  const data = await getJSONNoCache('/v1/lookups', { params: { ...filters, sort } })
+  const data = await getJSONNoCache('/v1/lookups', { params: { ...filters, sort }, headers: { 'X-Skip-Auth-Redirect': true } })
   const rows = (data?.data || []).map((e: any) => LookupSchema.parse(e)) as Lookup[]
   return rows
 }
