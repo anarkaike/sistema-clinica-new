@@ -1,5 +1,5 @@
 <template>
-  <Card :actions="!!(headerIcon || icon)" :variant="variant" :variantStyle="variantStyle" headerClass="pb-2" :headerIcon="headerIcon || icon" :headerIconBg="iconBg">
+  <Card v-bind="$attrs" :actions="!!(headerIcon || icon)" :variant="variant" :variantStyle="variantStyle" headerClass="pb-2" :headerIcon="headerIcon || icon" :headerIconBg="iconBg">
     <template #title>
       {{ title }}
     </template>

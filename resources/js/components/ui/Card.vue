@@ -1,5 +1,5 @@
 <template>
-  <div :class="['rounded-[10px] shadow-[0_1px_1px_rgba(0,0,0,0.06)]', wrapperClass]" :style="wrapperStyle">
+  <div v-bind="$attrs" :class="['rounded-[10px] shadow-[0_1px_1px_rgba(0,0,0,0.06)]', wrapperClass]" :style="wrapperStyle">
     <div 
       v-if="title || subtitle || actions" 
       :class="['px-3 py-1.5 flex items-center justify-between bg-gradient-to-br rounded-t-[10px] overflow-hidden relative', 'border-b', headerClass, headerClickableClass]" 
@@ -37,7 +37,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, computed, watch, onMounted } from 'vue'
 import GlobalButton from './buttons/GlobalButton.vue'
 import Icon from './Icon.vue'
