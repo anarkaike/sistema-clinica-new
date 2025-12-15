@@ -1,151 +1,156 @@
 <template>
-  <AppShell>
-    <div class="space-y-4">
-      <PageHeader :title="t('settings.title')" :subtitle="t('settings.subtitle')">
-        <template #actions>
-          <CreateUpdateButton />
-        </template>
-      </PageHeader>
-
-      <Tabs :items="tabs" v-model:value="tab">
-        <div v-if="tab==='geral'" class="space-y-6">
-          <Card :title="t('settings.brandIdentity')">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="text-xs text-neutral-500">{{ t('settings.corporateName') }}</label>
-                <input class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
-              </div>
-            </div>
-          </Card>
-          <Card :title="t('settings.brandColors')">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <ColorField :label="t('settings.color.brand')" />
-              <ColorField :label="t('settings.color.primary')" />
-              <ColorField :label="t('settings.color.secondary')" />
-              <ColorField :label="t('settings.color.highlight')" />
-              <ColorField :label="t('settings.color.textGeneral')" />
-              <ColorField :label="t('settings.color.textSoft')" />
-            </div>
-          </Card>
-          <Card :title="t('settings.brandImages')">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-              <Card :title="t('settings.brandImages')">
-                <UploadBox :label="t('settings.image.logo')" />
-              </Card>
-              <UploadBox :label="t('settings.image.loginBackground')" />
-            </div>
-          </Card>
+  <AppShell
+    title-icon="LayoutDashboard"
+    :title="t('settings.title')"
+    :subtitle="t('settings.subtitle')"
+    :useGridLayout="true"
+    :layoutDensity="mobileView"
+    :footerInfos="[
+      { label: t('common.footerStats.appointmentTotal', { count: 200 }), value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
+      { label: t('common.footerStats.confirmedTotal', { count: 150 }), value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
+      { label: t('common.footerStats.noShowTotal', { count: 45 }), value: 'appointment_no-show', props: { class: '!text-amber-500 !bg-amber-50' } },
+      { label: t('common.footerStats.canceledTotal', { count: 5 }), value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
+    ]"
+    >
+    <template #header-actions>
+      <div class="relative settings-header-select md:hidden">
+        <div class="absolute inset-y-0 left-3 flex items-center gap-2 pointer-events-none">
+          <Icon :name="currentTab?.icon || 'Settings'" class="w-4 h-4" />
         </div>
+        <a-select v-model:value="tab" :dropdown-match-select-width="false" style="min-width: 160px" :show-arrow="true">
+          <template #suffixIcon>
+            <span class="text-current">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </template>
+          <a-select-option v-for="t in tabs" :key="t.value" :value="t.value">
+            <div class="flex items-center gap-2">
+              <Icon :name="t.icon" class="w-4 h-4" />
+              <span class="text-sm">{{ t.label }}</span>
+            </div>
+          </a-select-option>
+        </a-select>
+      </div>
+      <div class="inline-flex items-center gap-2">
+        <a-select
+          v-if="showBusinessUnitSelector"
+          v-model:value="selectedBusinessUnitId"
+          :options="businessUnitOptions"
+          style="min-width: 220px"
+          :placeholder="t('common.select')"
+        />
+        <CreateUpdateButton @click="onSave" />
+      </div>
+    </template>
+    <template #body-content>
+      <div class="col-span-12 !w-full">
+        <div class="hidden md:block w-full mb-2">
+          <a-tabs v-model:activeKey="tab" size="large">
+            <a-tab-pane v-for="t in tabs" :key="t.value" :tab="t.label" />
+          </a-tabs>
+        </div>
+        <GeneralSettingsTab
+          v-if="tab==='geral'"
+          :business="business"
+          :businessUnit="selectedBusinessUnit"
+          ref="generalTabRef"
+        />
 
         <div v-else-if="tab==='empresa'" class="space-y-6">
-          <Card :title="t('settings.clinicInfo')">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="text-xs text-neutral-500">{{ t('settings.unitName') }}</label>
-                <input class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
-              </div>
-              <div>
-                <label class="text-xs text-neutral-500">{{ t('settings.contactEmail') }}</label>
-                <input class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
-              </div>
-              <div>
-                <label class="text-xs text-neutral-500">{{ t('settings.phone') }}</label>
-                <input class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
-              </div>
-              <div>
-                <label class="text-xs text-neutral-500">{{ t('settings.timezone') }}</label>
-                <select class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm"><option>{{ t('settings.timezones.sao_paulo_utc3') }}</option></select>
-              </div>
-              <div class="md:col-span-2">
-                <label class="text-xs text-neutral-500">{{ t('settings.address') }}</label>
-                <textarea class="mt-1 w-full h-24 rounded-md border border-neutral-300 px-3 text-sm"></textarea>
-              </div>
-            </div>
-          </Card>
-          <Card :title="t('settings.openingHours')">
-            <div class="flex items-center gap-2 mb-2">
-              <button class="h-8 px-3 rounded-md bg-neutral-100 text-sm">{{ t('settings.repeatHours') }}</button>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div v-for="d in days" :key="d" class="rounded-md border border-neutral-200 p-3">
-                <div class="text-sm mb-2 capitalize">{{ t(`settings.days.${d}`) }}</div>
-                <div class="grid grid-cols-2 gap-2">
-                  <TimeField :label="t('settings.open')" />
-                  <TimeField :label="t('settings.close')" />
-                </div>
-                <div class="mt-2 flex items-center gap-2">
-                  <span class="text-sm text-neutral-600">{{ t('settings.closed') }}</span>
-                  <ToggleSwitch v-model="closed[d]" />
-                </div>
-              </div>
-            </div>
-          </Card>
+          <CompanySettingsTab :businessUnit="selectedBusinessUnit" />
         </div>
 
         <div v-else-if="tab==='notificacoes'" class="space-y-6">
-          <Card :title="t('settings.notificationPrefs')">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="text-sm">{{ t('settings.alertEmail') }}</div>
-                  <div class="text-xs text-neutral-500">{{ t('settings.alertEmailDesc') }}</div>
-                </div>
-                <ToggleSwitch v-model="prefs.email" />
-              </div>
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="text-sm">{{ t('settings.alertMessage') }}</div>
-                  <div class="text-xs text-neutral-500">{{ t('settings.alertMessageDesc') }}</div>
-                </div>
-                <ToggleSwitch v-model="prefs.whatsapp" />
-              </div>
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="text-sm">{{ t('settings.alertReminders') }}</div>
-                  <div class="text-xs text-neutral-500">{{ t('settings.alertRemindersDesc') }}</div>
-                </div>
-                <ToggleSwitch v-model="prefs.reminders" />
-              </div>
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="text-sm">{{ t('settings.alertMarketing') }}</div>
-                  <div class="text-xs text-neutral-500">{{ t('settings.alertMarketingDesc') }}</div>
-                </div>
-                <ToggleSwitch v-model="prefs.marketing" />
-              </div>
-            </div>
-          </Card>
+          <NotificationsSettingsTab :businessUnit="selectedBusinessUnit" />
         </div>
-      </Tabs>
-    </div>
+
+        <div v-else-if="tab==='procedimentos'" class="space-y-6">
+          <ProceduresCategorySettingsTab :businessUnit="selectedBusinessUnit" />
+        </div>
+
+        <div v-else-if="tab==='api'" class="space-y-6">
+          <ApiKeysSettingsTab :businessUnit="selectedBusinessUnit" />
+        </div>
+
+        <div v-else-if="tab==='anamnesis'" class="space-y-6">
+          <AnamnesisSettingsTab :businessUnit="selectedBusinessUnit" />
+        </div>
+      </div>
+    </template>
+    <template #footer-content></template>
   </AppShell>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import AppShell from '@components/layout/AppShell.vue'
 import Card from '@components/ui/Card.vue'
-import Tabs from '@components/ui/Tabs.vue'
-import ColorField from '@components/ui/ColorField.vue'
+import FormField from '@components/forms/FormField.vue'
 import UploadBox from '@components/ui/UploadBox.vue'
 import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
 import TimeField from '@components/ui/TimeField.vue'
+
+import Icon from '@components/ui/Icon.vue'
 import { useI18n } from 'vue-i18n'
-import PageHeader from '@/components/layout/PageHeader.vue'
 import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'
+import * as notifyI18n from '@components/ui/notify-i18n'
+import GeneralSettingsTab from './tabs/GeneralSettingsTab.vue'
+import CompanySettingsTab from './tabs/CompanySettingsTab.vue'
+import NotificationsSettingsTab from './tabs/NotificationsSettingsTab.vue'
+import ProceduresCategorySettingsTab from './tabs/ProceduresCategorySettingsTab.vue'
+import ApiKeysSettingsTab from './tabs/ApiKeysSettingsTab.vue'
+import AnamnesisSettingsTab from './tabs/AnamnesisSettingsTab.vue'
+import { useAuthStore } from '@/stores/auth'
+import { pinia } from '@/stores'
+import { autoModules } from '@/modules/auto/entities'
+import { currentBusiness, currentBusinessUnit } from '@/modules/auth/domain/model'
 const { t } = useI18n()
 
 const tabs = [
-  { label: t('settings.tabs.general'), value: 'geral' },
-  { label: t('settings.tabs.company'), value: 'empresa' },
-  { label: t('settings.tabs.notifications'), value: 'notificacoes' },
-  { label: t('settings.tabs.proceduresCategory'), value: 'procedimentos' },
-  { label: t('settings.tabs.apiKeys'), value: 'api' },
-  { label: t('settings.tabs.anamnesis'), value: 'anamnesis' }
+  { label: t('settings.tabs.general'), value: 'geral', icon: 'Settings' },
+  { label: t('settings.tabs.company'), value: 'empresa', icon: 'Building' },
+  { label: t('settings.tabs.notifications'), value: 'notificacoes', icon: 'Bell' },
+  { label: t('settings.tabs.proceduresCategory'), value: 'procedimentos', icon: 'Scissors' },
+  { label: t('settings.tabs.apiKeys'), value: 'api', icon: 'KeyRound' },
+  { label: t('settings.tabs.anamnesis'), value: 'anamnesis', icon: 'ClipboardList' }
 ]
 const tab = ref('geral')
+const currentTab = computed(() => tabs.find(x => x.value === tab.value) || tabs[0])
 const days = ['segunda','terça','quarta','quinta','sexta','sabado','domingo']
-const closed = ref({})
-const prefs = ref({ email: true, whatsapp: true, reminders: true, marketing: false })
+const auth = useAuthStore(pinia)
+const businessId = computed(() => currentBusiness()?.business_id || auth.business?.business_id || 0)
+const initialBusinessUnitId = computed(() => currentBusinessUnit()?.business_unit_id || auth.businessUnit?.business_unit_id || 0)
+const buParams = ref({ page: 1, per_page: 50, search: '' })
+const buQuery = autoModules.business_units.queries.useList(businessId.value, buParams)
+const businessUnits = computed(() => buQuery?.data?.value?.rows || [])
+const selectedBusinessUnitId = ref(initialBusinessUnitId.value)
+const selectedBusinessUnit = computed(() => businessUnits.value.find((u) => Number(u.id ?? u.business_unit_id) === Number(selectedBusinessUnitId.value)) || auth.businessUnit || null)
+const businessQuery = autoModules.businesses.queries.useById(businessId.value, businessId.value)
+const business = computed(() => businessQuery?.data?.value || auth.business || null)
+const showBusinessUnitSelector = computed(() => (businessUnits.value?.length || 0) > 1)
+const businessUnitOptions = computed(() => (businessUnits.value || []).map((u) => ({ label: u.name || `#${u.id ?? u.business_unit_id}`, value: Number(u.id ?? u.business_unit_id) })))
+const generalTabRef = ref()
+
+function onSave(){
+  try {
+    const payload = typeof generalTabRef.value?.getSavePayload === 'function' ? (generalTabRef.value.getSavePayload() || {}) : {}
+    localStorage.setItem('settings:gradients', JSON.stringify(payload))
+    notifyI18n.successT('components.notifications.saved','components.notifications.savedDesc')
+  } catch {
+    notifyI18n.errorT('components.notifications.serverError','components.notifications.tryLater')
+  }
+}
 </script>
+<style scoped>
+.settings-header-select :deep(.ant-select-selector) {
+  padding-left: 28px !important;
+  height: 32px !important;
+}
+.settings-header-select :deep(.ant-select-item-option-content) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+</style>

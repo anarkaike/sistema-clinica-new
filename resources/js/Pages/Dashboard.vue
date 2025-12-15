@@ -11,7 +11,7 @@
       { label: '45 no-show', value: 'appointment_no-show', props: { class: '!text-amber-500 !bg-amber-50' } },
       { label: '5 cancelados', value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
     ]"
-  >
+  > 
     <template #header-actions>
       <PeriodPickerButton v-model="period" />
       <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" />
@@ -56,6 +56,7 @@ import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
 import ChartCardBar from '@components/charts/ChartCardBar.vue'
 import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+
 import { usePage } from '@inertiajs/vue3'
 import { useAuthStore } from '../stores/auth'
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
