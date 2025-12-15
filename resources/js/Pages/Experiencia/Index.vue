@@ -10,8 +10,7 @@
       { label: '150 confirmados', value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
       { label: '45 no-show', value: 'appointment_no_show', props: { class: '!text-amber-500 !bg-amber-50' } },
       { label: '5 cancelados', value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
-    ]  
-    "
+    ]"
   >
     <template #header-actions>
       <GlobalButton :label="t('experience.actions.feedback')" icon="MessageSquare" color="neutral" appearance="outline" size="md" />
