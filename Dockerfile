@@ -24,10 +24,10 @@ ENV PHP_ERRORS_STDERR 1
 ENV RUN_SCRIPTS 1
 ENV REAL_IP_HEADER 1
 ENV SKIP_COMPOSER 1
-RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev php-redis \
+# Imagem base não possui apt-get; usar apk (Alpine) e instalar dependências do pgsql
+RUN apk add --no-cache postgresql-dev \
  && docker-php-ext-install pdo_pgsql \
- && docker-php-ext-install bcmath \
- && rm -rf /var/lib/apt/lists/*
+ && docker-php-ext-install bcmath
 WORKDIR /var/www/html
 COPY . .
 COPY --from=node-build /app/public/build ./public/build
