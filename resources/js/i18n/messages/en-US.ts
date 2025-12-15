@@ -115,6 +115,12 @@ export default {
       harmonizacao: 'Harmonization',
       depilacaoLaser: 'Laser Hair Removal',
       mesoterapia: 'Mesotherapy'
+    },
+    footerStats: {
+      appointmentTotal: '{count} appointments',
+      confirmedTotal: '{count} confirmed',
+      noShowTotal: '{count} no-show',
+      canceledTotal: '{count} cancelled'
     }
   },
   validation: {
@@ -368,7 +374,7 @@ export default {
     tabs: { general: 'General', company: 'Company', notifications: 'Notifications', proceduresCategory: 'Procedure Category', apiKeys: 'API Keys', anamnesis: 'Anamnesis' },
     brandIdentity: 'Business Identity', corporateName: 'Corporate Name', brandColors: 'Brand Colors', brandImages: 'Brand Images',
     image: { logo: 'Logo', loginBackground: 'Login Screen Background' },
-    color: { brand: 'Brand Color', primary: 'Primary Color', secondary: 'Secondary Color', highlight: 'Highlight Color', textGeneral: 'General Text Color', textSoft: 'Soft Text Color' },
+    color: { brand: 'Brand Color', primary: 'Primary Color', secondary: 'Secondary Color', highlight: 'Highlight Color', textGeneral: 'General Text Color', textSoft: 'Soft Text Color', brandGradient: 'Brand Gradient', bgLogin: 'Login Background Gradient' },
     clinicInfo: 'Business Information', unitName: 'Unit Name', contactEmail: 'Contact Email', phone: 'Phone', timezone: 'Timezone', address: 'Full Address',
     timezones: { sao_paulo_utc3: 'São Paulo (UTC-3)' },
     openingHours: 'Opening Hours', repeatHours: 'Repeat hours',

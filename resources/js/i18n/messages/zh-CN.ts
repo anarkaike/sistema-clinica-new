@@ -133,6 +133,12 @@ const zhCN: MessageSchema = {
       drenagemRedutoraTermoterapia: '热疗减脂引流',
       consultaPreventiva: '预防咨询',
       consultaPreventivaPele: '皮肤预防咨询'
+    },
+    footerStats: {
+      appointmentTotal: '{count} 次预约',
+      confirmedTotal: '{count} 次已确认',
+      noShowTotal: '{count} 次未到诊',
+      canceledTotal: '{count} 次已取消'
     }
   },
   report: { label: '报告' },
@@ -358,7 +364,9 @@ const zhCN: MessageSchema = {
       secondary: '辅色',
       highlight: '高亮',
       textGeneral: '文本（通用）',
-      textSoft: '文本（柔和）'
+      textSoft: '文本（柔和）',
+      brandGradient: '品牌渐变',
+      bgLogin: '登录背景（渐变）'
     },
     brandImages: '品牌图片',
     image: {
