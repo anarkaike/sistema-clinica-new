@@ -16,7 +16,7 @@ COPY bootstrap ./bootstrap
 COPY routes ./routes
 COPY database ./database
 COPY resources/lang ./resources/lang
-RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --no-scripts --ignore-platform-req=ext-bcmath
+RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --no-scripts --ignore-platform-req=ext-bcmath --ignore-platform-req=php
 
 FROM richarvey/nginx-php-fpm:3.1.6
 ENV WEBROOT /var/www/html/public
