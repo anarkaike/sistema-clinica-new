@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import IndexPage from '../Index.vue'
-import { i18n } from '../../../i18n'
+import IndexPage from '../Settings.vue'
+import { i18n } from '../../../../i18n'
 
 describe('Settings Index gradient save', () => {
   beforeEach(() => {

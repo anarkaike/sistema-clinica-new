@@ -19,6 +19,7 @@ Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->gr
     Route::post('v1/auth/forgot-password/reset', [\App\Http\Controllers\Api\PasswordResetController::class, 'reset']);
     Route::post('v1/auth/forgot-password/cancel', [\App\Http\Controllers\Api\PasswordResetController::class, 'cancel']);
     Route::post('v1/auth/logout', [\App\Http\Controllers\Api\AuthController::class, 'logout'])->middleware('auth:sanctum');
+    Route::get('v1/auth/session', [\App\Http\Controllers\Api\AuthController::class, 'session'])->middleware('auth:sanctum');
     Route::get('v1/docs', fn () => response()->file(public_path('openapi.json')));
     Route::get('v1/docs/ui', fn () => response()->file(public_path('swagger.html')));
     Route::get('v1/docs/error', fn () => response()->json([
