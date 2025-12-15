@@ -18,19 +18,19 @@
         :title="title"
         :subtitle="subtitle"
       />
-      <main class="flex flex-col  flex-1 !w-[100%] min-h-0 py-2 py-1 pr-50 pl-4 md:p-3 md:p-4 space-y-2 overflow-y-auto bg-neutral-50 dark:bg-slate-950" :style="mainStyle" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;">
-        <PageHeader class="!fixed !left-0 !z-10 w-[calc(100%-70px)] backdrop-blur-[8px] !left-[65px] mr-[50px] md:mr-0 !px-3 !mb-0 !py-1 bg-neutral-50/60 dark:bg-slate-950/60 border-b border-neutral-200 dark:border-slate-800" :style="pageHeaderStyle" :mobileMenuInfo="props.layoutDensity" :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
+      <main class="flex flex-col  flex-1 !w-[100%] min-h-0 py-1 md:py-2 pl-0 md:pl-0 space-y-2 overflow-y-auto overflow-x-hidden bg-neutral-50 dark:bg-slate-950" :style="mainStyle" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;">
+        <PageHeader class="!fixed !z-10 backdrop-blur-[8px] !px-0 !px-2 !mb-0 !py-1 bg-neutral-50/60 dark:bg-slate-950/60 border-b border-neutral-200 dark:border-slate-800" :style="pageHeaderStyle" :mobileMenuInfo="props.layoutDensity" :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
           <template #actions>
             <slot name="header-actions" />
           </template>
         </PageHeader>
-        <div :class="bodyContentClass" class="!w-[calc(100vw-80px)] grid !pb-[60px] grid-cols-12 absolute !left-[64px] mt-[78px] md:mt-[58px] pt-3 px-[10px] mt-2 !mb-5 !space-y-0  gap-2 text-left">
+        <div :class="bodyContentClass" class="grid !pb-[60px] grid-cols-12 relative w-full mt-[78px] md:mt-[58px] pt-1 md:pt-2 px-0 md:px-0 mt-2 !mb-5 !space-y-0 gap-1 md:gap-2 text-left">
           <slot />
           <slot name="body-content" />
         </div>
       </main>
 
-      <footer class="fixed bottom-0 !left-[64px] right-0 z-20 !h-[44px] md:!h-[47px] md:!h-[49px] px-6 py-3 gap-5 text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-between border-t border-slate-200 shadow-[0_0_25px_0_rgba(0,0,0,0.1)] backdrop-blur-[8px] bg-neutral-50/60 dark:bg-slate-950/60" :style="footerStyle">
+      <footer class="fixed bottom-0 right-0 z-20 !h-[44px] md:!h-[47px] md:!h-[49px] px-6 py-3 gap-5 text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-between border-t border-slate-200 shadow-[0_0_25px_0_rgba(0,0,0,0.1)] backdrop-blur-[8px] bg-neutral-50/60 dark:bg-slate-950/60" :style="footerStyle">
         <div class="hidden md:block">
           <a-tag 
             v-for="(info, index) in footerInfos"  :key="index"  v-bind="info.props||{}"
@@ -116,10 +116,10 @@ onUnmounted(() => {
   try { if (_handleResize) window.removeEventListener('resize', _handleResize) } catch {}
 })
 
-const contentBase = 'flex-1 flex flex-col min-w-0 min-h-0'
+const contentBase = 'flex-1 flex flex-col p-1 pr-1 w-[calc(100%-4rem)] min-w-0 min-h-0 relative'
 const contentShift = computed(() => {
-  if (!isDesktop.value) return collapsed.value ? 'ml-16' : ''
-  return collapsed.value ? 'md:ml-[65px]' : 'md:ml-[65px]'
+  if (!isDesktop.value) return 'ml-18' 
+  return collapsed.value ? 'md:ml-1' : 'md:ml-1'
 })
 
 const contentClass = ref({
@@ -136,23 +136,27 @@ const bodyContentClass = computed(() => {
 })
 
 const footerStyle = computed(() => {
-  const leftRem = collapsed.value ? 4 : 0
-  if (!isDesktop.value) return { left: collapsed.value ? '0' : '0' }
+  if (!isDesktop.value) return { left: '4rem' }
+  const leftRem = collapsed.value ? 4 : 16
   return { left: `${leftRem}rem` }
 })
 
 const pageHeaderStyle = computed(() => {
   const topPx = 57 
-  if (!isDesktop.value) return { position: 'fixed', top: `${topPx}px`, left: collapsed.value ? '4rem' : '0', right: '0' }
-  const leftRem = collapsed.value ? 4 : 4
+  if (!isDesktop.value) return { position: 'fixed', top: `${topPx}px`, left: '4rem', right: '0' }
+  const leftRem = collapsed.value ? 4 : 16
   return { position: 'fixed', top: `${topPx}px`, left: `${leftRem}rem`, right: '0' }
 })
 
 const pageHeaderSpacerStyle = computed(() => ({ height: '70px' }))
 const headerBarStyle = computed(() => {
-  if (!isDesktop.value) return { position: 'fixed', top: '0px', left: collapsed.value ? '4rem' : '0', right: '0' }
-  const leftRem = collapsed.value ? 4 : 4
+  if (!isDesktop.value) return { position: 'fixed', top: '0px', left: '4rem', right: '0' }
+  const leftRem = collapsed.value ? 4 : 16
   return { position: 'fixed', top: '0px', left: `${leftRem}rem`, right: '0' }
+})
+const bodyPositionStyle = computed(() => {
+  if (!isDesktop.value) return { left: '0', right: '0' }
+  return { left: '0', right: '0' }
 })
 const mainStyle = computed(() => ({ paddingTop: '57px' }))
 

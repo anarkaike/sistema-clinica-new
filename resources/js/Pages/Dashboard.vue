@@ -132,7 +132,7 @@ const isMobile = ref(false)
 const checkMobile = () => {
   isMobile.value = window.innerWidth < 768
 }
-const donutLegendPosition = computed(() => (isMobile.value ? 'bottom' : 'right'))
+const donutLegendPosition = computed(() => (isMobile.value ? 'bottom' : 'bottom'))
 
 const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
 const toggleMobileView = toggle
