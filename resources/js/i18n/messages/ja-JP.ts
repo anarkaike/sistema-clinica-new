@@ -128,6 +128,12 @@ const jaJP: MessageSchema = {
       drenagemRedutoraTermoterapia: '温熱療法による減量ドレナージ',
       consultaPreventiva: '予防相談',
       consultaPreventivaPele: '皮膚の予防相談'
+    },
+    footerStats: {
+      appointmentTotal: '{count} 件の予約',
+      confirmedTotal: '{count} 件の確認済み',
+      noShowTotal: '{count} 件のノーショー',
+      canceledTotal: '{count} 件のキャンセル'
     }
   },
   report: { label: 'レポート' },
@@ -353,7 +359,9 @@ const jaJP: MessageSchema = {
       secondary: 'セカンダリ',
       highlight: 'ハイライト',
       textGeneral: 'テキスト（一般）',
-      textSoft: 'テキスト（ソフト）'
+      textSoft: 'テキスト（ソフト）',
+      brandGradient: 'ブランドグラデーション',
+      bgLogin: 'ログイン背景（グラデーション）'
     },
     brandImages: 'ブランド画像',
     image: {

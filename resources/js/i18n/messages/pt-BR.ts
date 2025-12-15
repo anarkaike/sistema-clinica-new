@@ -433,7 +433,9 @@ export default {
       secondary: 'Secundária',
       highlight: 'Destaque',
       textGeneral: 'Texto (Geral)',
-      textSoft: 'Texto (Suave)'
+      textSoft: 'Texto (Suave)',
+      brandGradient: 'Gradiente da Marca',
+      bgLogin: 'Fundo do Login (Gradiente)'
     },
     brandImages: 'Imagens da Marca',
     image: {
@@ -819,6 +821,12 @@ export default {
       harmonizacao: 'Harmonização',
       depilacaoLaser: 'Depilação a Laser',
       mesoterapia: 'Mesoterapia'
+    },
+    footerStats: {
+      appointmentTotal: '{count} agendamentos',
+      confirmedTotal: '{count} confirmados',
+      noShowTotal: '{count} no-show',
+      canceledTotal: '{count} cancelados'
     }
   },
   components: {

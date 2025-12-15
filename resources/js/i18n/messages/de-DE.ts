@@ -135,6 +135,12 @@ const deDE: MessageSchema = {
       drenagemRedutoraTermoterapia: 'Reduzierende Drainage mit Thermotherapie',
       consultaPreventiva:       'Präventive Beratung',
       consultaPreventivaPele:   'Präventive Hautberatung'
+    },
+    footerStats: {
+      appointmentTotal: '{count} Termine',
+      confirmedTotal: '{count} bestätigt',
+      noShowTotal: '{count} nicht erschienen',
+      canceledTotal: '{count} storniert'
     }
   },
   report: { label: 'Bericht' },
@@ -373,7 +379,9 @@ const deDE: MessageSchema = {
       secondary: 'Sekundär',
       highlight: 'Hervorhebung',
       textGeneral: 'Text (Allgemein)',
-      textSoft: 'Text (Sanft)'
+      textSoft: 'Text (Sanft)',
+      brandGradient: 'Markenverlauf',
+      bgLogin: 'Login‑Hintergrund (Verlauf)'
     },
     brandImages: 'Markenbilder',
     image: {

@@ -1,6 +1,6 @@
 <template>
   <a-form-item :name="name">
-    <FormLabel :for-id="id" :text="label" :theme="theme" />
+    <FormLabel v-if="type !== 'gradient'" :for-id="id" :text="label" :theme="theme" />
     <div :class="themeClass">
       <FieldInput v-model:value="model" v-bind="inputProps" />
     </div>

@@ -1,5 +1,7 @@
 <template>
-  <component v-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" class="!rounded-xl">
+  <input v-if="type==='color'" type="color" v-model="model" :disabled="disabled" :style="inputStyle" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white" />
+  <GradientPicker v-else-if="type==='gradient'" v-model:gradient="model" v-bind="attrs" />
+  <component v-else-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" class="!rounded-xl">
     <template v-if="type==='textarea' && rows">
       <slot />
     </template>
@@ -19,9 +21,10 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useAttrs } from 'vue'
 import Icon from '@components/ui/Icon.vue'
+import GradientPicker from '@components/ThemeBuilder/components/GradientPicker.vue'
 const attrs = useAttrs()
 const props = defineProps({
   type: { type: String, default: 'text' },
@@ -40,10 +43,26 @@ const props = defineProps({
   searchable: { type: Boolean, default: true },
 })
 const emit = defineEmits(['update:value','change'])
-const model = computed({
-  get(){ return props.value },
-  set(v){ emit('update:value', v); emit('change', v) }
+const local = ref(props.value)
+watch(() => props.value, (v) => { local.value = v })
+const proxy = computed(() => {
+  if (!local.value || typeof local.value !== 'object') return local.value
+  return new Proxy(local.value, {
+    set(target, prop, value) {
+      // @ts-ignore
+      target[prop] = value
+      local.value = Array.isArray(target) ? [...target] : { ...target }
+      emit('update:value', local.value)
+      emit('change', local.value)
+      return true
+    }
+  })
 })
+const model = computed({
+  get(){ return props.type === 'gradient' ? proxy.value : local.value },
+  set(v){ local.value = v; emit('update:value', v); emit('change', v) }
+})
+watch(local, (v) => { emit('update:value', v); emit('change', v) }, { deep: true })
 const compName = computed(() => ({
   text: 'a-input',
   password: 'a-input-password',
@@ -61,6 +80,11 @@ const compName = computed(() => ({
   select: 'a-select',
 }[props.type] || 'a-input'))
 const isSelectWithIcon = computed(() => props.type === 'select' && !!props.iconLeft)
+const inputStyle = computed(() => {
+  const mw = typeof props.minWidth === 'number' ? props.minWidth + 'px' : props.minWidth
+  const style = attrs.style ? attrs.style : { minWidth: mw }
+  return style
+})
 const compProps = computed(() => {
   const mw = typeof props.minWidth === 'number' ? props.minWidth + 'px' : props.minWidth
   const style = attrs.style ? attrs.style : { minWidth: mw }

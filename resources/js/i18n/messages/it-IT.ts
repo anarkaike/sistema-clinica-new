@@ -128,6 +128,12 @@ const itIT: MessageSchema = {
       drenagemRedutoraTermoterapia: 'Drenaggio riduttivo con termoterapia',
       consultaPreventiva: 'Consulto Preventivo',
       consultaPreventivaPele: 'Consulto Preventivo della Pelle'
+    },
+    footerStats: {
+      appointmentTotal: '{count} appuntamenti',
+      confirmedTotal: '{count} confermati',
+      noShowTotal: '{count} no-show',
+      canceledTotal: '{count} cancellati'
     }
   },
   report: { label: 'Report' },
@@ -360,7 +366,9 @@ const itIT: MessageSchema = {
       secondary: 'Secondario',
       highlight: 'Evidenziazione',
       textGeneral: 'Testo (Generale)',
-      textSoft: 'Testo (Soft)'
+      textSoft: 'Testo (Soft)',
+      brandGradient: 'Gradiente del Brand',
+      bgLogin: 'Sfondo Login (Gradiente)'
     },
     brandImages: 'Immagini del Brand',
     image: {

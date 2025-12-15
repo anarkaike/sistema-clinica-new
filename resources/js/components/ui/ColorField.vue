@@ -1,13 +1,16 @@
 <template>
-  <div class="relative w-full">
+  <div class="relative w-full gap-3 flex items-center">
+    <label :style="{color: local}" class="min-w-[calc(100%/2)] text-sm font-medium text-right">{{ label }}</label>
     <input type="color" v-model="local" ref="colorInput" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
-    <a-button :style="{ backgroundColor: local, color: readableText(local) }" class="w-full h-9" @click="openColorPicker">{{ local }}</a-button>
+    <a-button :style="{ backgroundColor: local, color: readableText(local) }" class="w-auto h-9 !px-10" @click="openColorPicker">
+      {{ local }}
+    </a-button>
   </div>
 </template>
 
 <script setup>
 import { ref, watch } from 'vue'
-const props = defineProps({ modelValue: { type: String, default: '' } })
+const props = defineProps({ modelValue: { type: String, default: '' }, label: { type: String, default: '' } })
 const emit = defineEmits(['update:modelValue'])
 
 const colorInput = ref(null)
