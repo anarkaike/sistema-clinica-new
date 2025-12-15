@@ -35,11 +35,59 @@ class AuthController
         $token = $user->createToken('api')->plainTextToken;
         $expiresAt = now()->addHours(8)->getTimestamp();
 
+        $businessIdHeader = (int) ($request->header('X-Business-Id') ?? 0);
+        $membership = $user->memberships()->with(['business', 'businessUnit', 'role'])
+            ->when($businessIdHeader > 0, function ($q) use ($businessIdHeader) {
+                $q->where('business_id', $businessIdHeader);
+            })
+            ->first();
+
+        $biz = $membership?->business;
+        $unit = $membership?->businessUnit;
+        $role = $membership?->role;
+
+        $userData = array_merge(
+            $user->only(['id', 'name', 'email', 'preferred_locale']),
+            [
+                'business_id' => $membership?->business_id,
+                'business_unit_id' => $membership?->business_unit_id,
+                'role' => $role?->slug,
+            ]
+        );
+
+        $businessData = $biz ? [
+            'business_id' => $biz->business_id,
+            'name' => $biz->name,
+            'domain' => $biz->domain,
+            'slug' => $biz->slug,
+            'colors' => $biz->colors,
+            'images' => $biz->images,
+        ] : null;
+
+        $businessUnitData = $unit ? [
+            'business_unit_id' => $unit->business_unit_id,
+            'business_id' => $unit->business_id,
+            'name' => $unit->name,
+            'email' => $unit->email,
+            'timezone' => $unit->timezone,
+        ] : null;
+
+        $membershipData = $membership ? [
+            'membership_id' => $membership->membership_id,
+            'business_id' => $membership->business_id,
+            'business_unit_id' => $membership->business_unit_id,
+            'status' => $membership->status,
+            'role' => $role?->slug,
+        ] : null;
+
         return response()->json([
             'success' => true,
             'message' => __('api.login_success'),
             'token' => $token,
-            'user' => $user->only(['id', 'name', 'email', 'preferred_locale']),
+            'user' => $userData,
+            'business' => $businessData,
+            'business_unit' => $businessUnitData,
+            'membership' => $membershipData,
             'expiresAt' => $expiresAt,
         ], 200);
     }
@@ -60,5 +108,70 @@ class AuthController
         }
 
         return $this->successResponse(null, __('api.logout_success'));
+    }
+
+    /**
+     * Retorna o contexto da sessão do usuário autenticado
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function session(Request $request)
+    {
+        $user = $request->user();
+        if (! $user) {
+            return $this->unauthorizedResponse(__('api.unauthorized'));
+        }
+
+        $businessIdHeader = (int) ($request->header('X-Business-Id') ?? 0);
+        $membership = $user->memberships()->with(['business', 'businessUnit', 'role'])
+            ->when($businessIdHeader > 0, function ($q) use ($businessIdHeader) {
+                $q->where('business_id', $businessIdHeader);
+            })
+            ->first();
+
+        $biz = $membership?->business;
+        $unit = $membership?->businessUnit;
+        $role = $membership?->role;
+
+        $userData = array_merge(
+            $user->only(['id', 'name', 'email', 'preferred_locale']),
+            [
+                'business_id' => $membership?->business_id,
+                'business_unit_id' => $membership?->business_unit_id,
+                'role' => $role?->slug,
+            ]
+        );
+
+        $businessData = $biz ? [
+            'business_id' => $biz->business_id,
+            'name' => $biz->name,
+            'domain' => $biz->domain,
+            'slug' => $biz->slug,
+            'colors' => $biz->colors,
+            'images' => $biz->images,
+        ] : null;
+
+        $businessUnitData = $unit ? [
+            'business_unit_id' => $unit->business_unit_id,
+            'business_id' => $unit->business_id,
+            'name' => $unit->name,
+            'email' => $unit->email,
+            'timezone' => $unit->timezone,
+        ] : null;
+
+        $membershipData = $membership ? [
+            'membership_id' => $membership->membership_id,
+            'business_id' => $membership->business_id,
+            'business_unit_id' => $membership->business_unit_id,
+            'status' => $membership->status,
+            'role' => $role?->slug,
+        ] : null;
+
+        return $this->successResponse([
+            'user' => $userData,
+            'business' => $businessData,
+            'business_unit' => $businessUnitData,
+            'membership' => $membershipData,
+        ], __('api.success'));
     }
 }

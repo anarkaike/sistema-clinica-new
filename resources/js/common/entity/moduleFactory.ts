@@ -10,7 +10,8 @@ export function createEntityModule(entity: string) {
   const keys = createEntityKeys(entity)
   const useCatalog = createCatalogStore<any>(entity, `catalog.${entity}`, keyToString)
   const api = createEntityApi({
-    basePath: `/${entity}`,
+    basePath: `/v1/${entity}`,
+    syncPath: `/v1/${entity}/sync`,
     normalizeListItem: (e: any, business_id: number) => ({ id: e?.id, business_id, ...e }),
     normalizeById: (e: any, business_id: number) => ({ id: e?.id, business_id, ...e })
   })
@@ -44,4 +45,3 @@ export function createEntityModule(entity: string) {
   const selectors = createSelectors<any>(() => useCatalog(), keys, keyToString)
   return { keys, useCatalog, api, queries, selectors }
 }
-

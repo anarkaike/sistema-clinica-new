@@ -4,11 +4,9 @@
     <FormField name="email" id="email" :label="t('entities.user.email.label')" theme="dark" icon-left="Mail"
       v-model:value="form.email" :placeholder="t('entities.user.email.placeholder')" autocomplete="email" @keydown.enter.prevent
     />
-
     <FormField name="password" id="password" :label="t('entities.user.password.label')" theme="dark" type="password" icon-left="Lock"
       v-model:value="form.password" :placeholder="t('entities.user.password.placeholder')" autocomplete="current-password" @keydown.enter.prevent
     />
-    
     <GlobalButton type="button" @click="submit" :label="t('auth.login')" icon="LogIn" class="w-full !border-0 !mt-2" color="blue" appearance="solid" :loading="loading" :disabled="loading" />
 
     <div class="md:flex space-y-5 md:space-y-0 gap-2 mt-5"> 
@@ -27,6 +25,9 @@ import { useAuthStore }   from '@/stores/auth.js'
 import { router }         from '@inertiajs/vue3'
 import FormField          from '@components/forms/FormField.vue'
 import GlobalButton       from '@components/ui/buttons/GlobalButton.vue'
+import { useBusinessesCatalog } from '@/modules/businesses/catalog/businesses.store'
+import { useBusinessUnitsCatalog } from '@/modules/business_units/catalog/business_units.store'
+import { pinia } from '@/stores'
 
 const { t }       = useI18n()
 const emit        = defineEmits(['click-forgot-password', 'click-register'])
@@ -55,6 +56,19 @@ async function submit()   {
     const session   = await login({ username: form.email, password: form.password })
     if ((session as any)?.token) {
       store.setSession(session as any)
+      try {
+        const bizStore = useBusinessesCatalog(pinia)
+        const buStore  = useBusinessUnitsCatalog(pinia)
+        const biz = (session as any)?.business
+        const bu  = (session as any)?.business_unit
+        if (biz && (biz.business_id != null)) {
+          bizStore.upsert({ id: Number(biz.business_id), ...biz })
+        }
+        if (bu && (bu.business_unit_id != null)) {
+          buStore.upsert({ id: Number(bu.business_unit_id), business_id: Number(bu.business_id ?? store.user?.business_id ?? 0), ...bu })
+        }
+        await Promise.all([bizStore.persistNow(), buStore.persistNow()].map(p => p.catch(() => {})))
+      } catch {}
       error.value = ''
       await createWebSession(form.email, form.password)
       router.visit('/dashboard')

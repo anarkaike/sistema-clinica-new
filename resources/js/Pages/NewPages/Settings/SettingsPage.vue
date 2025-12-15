@@ -53,7 +53,8 @@
         </div>
         <GeneralSettingsTab
           v-if="tab==='geral'"
-          :business="business"
+          :business="businessWithId"
+          :businessId="businessId"
           :businessUnit="selectedBusinessUnit"
           ref="generalTabRef"
         />
@@ -104,8 +105,12 @@ import ApiKeysSettingsTab from './tabs/ApiKeysSettingsTab.vue'
 import AnamnesisSettingsTab from './tabs/AnamnesisSettingsTab.vue'
 import { useAuthStore } from '@/stores/auth'
 import { pinia } from '@/stores'
-import { autoModules } from '@/modules/auto/entities'
+import { useQuery } from '@tanstack/vue-query'
+import { getJSON } from '@/services/http'
 import { currentBusiness, currentBusinessUnit } from '@/modules/auth/domain/model'
+import { useBusinessesCatalog } from '@/modules/businesses/catalog/businesses.store'
+import { useBusinessUnitsCatalog } from '@/modules/business_units/catalog/business_units.store'
+import { storeToRefs } from 'pinia'
 const { t } = useI18n()
 
 const tabs = [
@@ -122,22 +127,61 @@ const days = ['segunda','terça','quarta','quinta','sexta','sabado','domingo']
 const auth = useAuthStore(pinia)
 const businessId = computed(() => currentBusiness()?.business_id || auth.business?.business_id || 0)
 const initialBusinessUnitId = computed(() => currentBusinessUnit()?.business_unit_id || auth.businessUnit?.business_unit_id || 0)
+const businessesCatalog = useBusinessesCatalog(pinia)
+const businessUnitsCatalog = useBusinessUnitsCatalog(pinia)
+const { records: bizRecords } = storeToRefs(businessesCatalog)
+const { records: buRecords }  = storeToRefs(businessUnitsCatalog)
 const buParams = ref({ page: 1, per_page: 50, search: '' })
-const buQuery = autoModules.business_units.queries.useList(businessId.value, buParams)
-const businessUnits = computed(() => buQuery?.data?.value?.rows || [])
+const buQuery = useQuery({
+  queryKey: ['business_units', businessId, buParams],
+  queryFn: async () => {
+    const res = await getJSON('/v1/business_units', { params: { business_id: businessId.value, page: buParams.value.page, limit: buParams.value.per_page, search: buParams.value.search } })
+    const rows = (res?.data || res || []).map((u) => ({ id: u?.id ?? u?.business_unit_id, ...u }))
+    const meta = res?.meta || {}
+    return { rows, meta }
+  },
+  enabled: computed(() => !!businessId.value)
+})
+const businessUnits = computed(() => {
+  const fromStore = Array.from((buRecords.value || new Map()).values()).filter((u) => Number(u?.business_id) === Number(businessId.value))
+  const fromApi = buQuery?.data?.value?.rows || []
+  return fromStore.length ? fromStore.map((u) => ({ id: u?.id ?? u?.business_unit_id, ...u })) : fromApi
+})
 const selectedBusinessUnitId = ref(initialBusinessUnitId.value)
 const selectedBusinessUnit = computed(() => businessUnits.value.find((u) => Number(u.id ?? u.business_unit_id) === Number(selectedBusinessUnitId.value)) || auth.businessUnit || null)
-const businessQuery = autoModules.businesses.queries.useById(businessId.value, businessId.value)
-const business = computed(() => businessQuery?.data?.value || auth.business || null)
+const businessQuery = useQuery({
+  queryKey: ['business', businessId],
+  queryFn: async () => {
+    const res = await getJSON(`/v1/businesses/${businessId.value}`)
+    const entity = res?.data ?? res
+    return entity
+  },
+  enabled: computed(() => !!businessId.value)
+})
+const business = computed(() => {
+  const fromStore = bizRecords.value?.get(Number(businessId.value)) || null
+  return fromStore || businessQuery?.data?.value || auth.business || null
+})
+const businessWithId = computed(() => {
+  const b = business.value || null
+  if (!b) return null
+  const id = (b.id ?? b.business_id)
+  return id != null ? { ...b, id } : b
+})
 const showBusinessUnitSelector = computed(() => (businessUnits.value?.length || 0) > 1)
 const businessUnitOptions = computed(() => (businessUnits.value || []).map((u) => ({ label: u.name || `#${u.id ?? u.business_unit_id}`, value: Number(u.id ?? u.business_unit_id) })))
 const generalTabRef = ref()
 
-function onSave(){
+async function onSave(){
   try {
-    const payload = typeof generalTabRef.value?.getSavePayload === 'function' ? (generalTabRef.value.getSavePayload() || {}) : {}
-    localStorage.setItem('settings:gradients', JSON.stringify(payload))
-    notifyI18n.successT('components.notifications.saved','components.notifications.savedDesc')
+    if (typeof generalTabRef.value?.saveAll === 'function') {
+      await generalTabRef.value.saveAll()
+      notifyI18n.successT('components.notifications.saved','components.notifications.savedDesc')
+    } else {
+      const payload = typeof generalTabRef.value?.getSavePayload === 'function' ? (generalTabRef.value.getSavePayload() || {}) : {}
+      localStorage.setItem('settings:gradients', JSON.stringify(payload))
+      notifyI18n.successT('components.notifications.saved','components.notifications.savedDesc')
+    }
   } catch {
     notifyI18n.errorT('components.notifications.serverError','components.notifications.tryLater')
   }

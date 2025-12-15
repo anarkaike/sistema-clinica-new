@@ -33,3 +33,8 @@ export async function refreshToken(rt: string) {
   const res = await postJSON('/v1/auth/refresh-token', { refreshToken: rt })
   return res
 }
+
+export async function getSessionContext() {
+  const res = await getJSON('/v1/auth/session')
+  return (res as any)?.data ?? res
+}
