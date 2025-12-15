@@ -2,8 +2,9 @@
   <AppShell
     title-icon="LayoutDashboardV2"
     :title="t('dashboard.title')"
-    subtitle="Subtitulo da Dashboard V2"
+    :subtitle="t('dashboard.subtitle')"
     :layoutDensity="mobileView"
+    :useGridLayout="true"
     :footerInfos="[
       { label: '200 agendamentos', value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
       { label: '150 confirmados', value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },

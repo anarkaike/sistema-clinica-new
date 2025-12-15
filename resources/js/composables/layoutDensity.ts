@@ -49,7 +49,7 @@ const PRESET_DEFINITIONS: Record<string, PresetDef> = {
     normal:  { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-6', xl: 'col-span-6' }
   },
   'card-min': {
-    compact: { base: 'col-span-6', md: 'col-span-3', lg: 'col-span-4', xl: 'col-span-4' },
+    compact: { base: 'col-span-12', md: 'col-span-3', lg: 'col-span-4', xl: 'col-span-4' },
     normal:  { base: 'col-span-12', md: 'col-span-12', lg: 'col-span-12', xl: 'col-span-12' }
   },
   'card-max': {
