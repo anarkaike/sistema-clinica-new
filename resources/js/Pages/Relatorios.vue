@@ -27,7 +27,7 @@
       <StatCard :class="cardMiniClass" :title="t('reports.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="Ticket" variant="amber" variantStyle="soft" />
 
       <ChartCardArea
-        :class="cardGraphicClass"
+        :class="cardMaxClass"
         :title="t('reports.areaTitle')"
         :subtitle="t('reports.areaSubtitle')"
         legendAlign="start"
@@ -36,17 +36,17 @@
         :series="areaSeries"
       />
       <ChartCardDonut
-        :class="cardGraphicClass"
+        :class="cardMaxClass"
         :title="t('reports.donutTitle')"
         :subtitle="t('reports.donutSubtitle')"
-        legendPosition="right"
+        legendPosition="bottom"
         legendAlign="center"
         :height="260"
         :options="donutOptions"
         :series="donutSeries"
       />
 
-      <Card :class="cardSidebarClass" :actions="true" :title="t('reports.topProcedures')" :subtitle="t('reports.topProceduresSubtitle')">
+      <Card :class="cardMaxClass" :actions="true" :title="t('reports.topProcedures')" :subtitle="t('reports.topProceduresSubtitle')">
         <div class="space-y-2">
           <div v-for="(p, idx) in topProcedimentos" :key="p.nome" class="flex items-center justify-between px-3 py-2 rounded-lg border border-neutral-200">
             <div class="flex items-center gap-3">
@@ -64,7 +64,7 @@
       </Card>
 
       <ChartCardBar
-        :class="cardGraphicClass"
+        :class="cardMaxMaxClass"
         :title="t('reports.barTitle')"
         :subtitle="t('reports.barSubtitle')"
         legendAlign="start"
@@ -146,7 +146,10 @@ const topProcedimentos = [
 ]
 
 const { density: mobileView, toggle: toggleMobileView } = useLayoutDensity('ui:reportsLayoutDensity', 'normal')
+
+
 const cardMiniClass = gridCols(mobileView, 'card-mini')
-const cardGraphicClass = gridCols(mobileView, 'card-graphic')
-const cardSidebarClass = gridCols(mobileView, 'card-sidebar')
+const cardMaxClass = gridCols(mobileView, 'card-max')
+const cardMaxMaxClass = gridCols(mobileView, 'card-max-max')
+const cardMinClass = gridCols(mobileView, 'card-min')
 </script>

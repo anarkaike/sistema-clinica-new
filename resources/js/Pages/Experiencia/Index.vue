@@ -5,6 +5,13 @@
     :subtitle="t('experience.subtitle')"
     :useGridLayout="true"
     :layoutDensity="mobileView"
+    :footerInfos="[
+      { label: '200 agendamentos', value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
+      { label: '150 confirmados', value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
+      { label: '45 no-show', value: 'appointment_no_show', props: { class: '!text-amber-500 !bg-amber-50' } },
+      { label: '5 cancelados', value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
+    ]  
+    "
   >
     <template #header-actions>
       <GlobalButton :label="t('experience.actions.feedback')" icon="MessageSquare" color="neutral" appearance="outline" size="md" />
@@ -30,15 +37,15 @@
       <StatCard :class="cardMiniClass" :title="t('experience.cards.complaints')" :value="0" format="number" :delta="0.0" icon="CircleAlert" variant="violet" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('experience.cards.loyalty')" :value="69.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="Recycling" variant="rose" variantStyle="soft" />
 
-      <ChartCardLine :class="cardGraphicClass" :title="t('experience.lineTitle')" :subtitle="t('experience.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
-      <ChartCardDonut :class="cardGraphicClass" :title="t('experience.donutTitle')" :subtitle="t('experience.donutSubtitle')" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
+      <ChartCardLine :class="cardMinClass" :title="t('experience.lineTitle')" :subtitle="t('experience.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
+      <ChartCardDonut :class="cardMinClass" :title="t('experience.donutTitle')" :subtitle="t('experience.donutSubtitle')" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
 
-      <Card :class="cardLargeClass" :title="t('experience.categorySatisfaction.title')" :subtitle="t('experience.categorySatisfaction.subtitle')">
+      <Card :class="cardMinClass" :title="t('experience.categorySatisfaction.title')" :subtitle="t('experience.categorySatisfaction.subtitle')">
         <div class="text-sm text-neutral-600">{{ t('experience.categorySatisfaction.emptyText') }}</div>
         <div class="text-xs text-neutral-500 mt-2">{{ t('experience.categorySatisfaction.linkNote', { path: 'doc/inputs/REPORTS_METRICS_MAPPING.md' }) }}</div>
       </Card>
 
-      <Card :class="cardLargeClass" actions :title="t('experience.recentFeedbacks.title')" :subtitle="t('experience.recentFeedbacks.subtitle')">
+      <Card :class="cardMaxMaxClass" actions :title="t('experience.recentFeedbacks.title')" :subtitle="t('experience.recentFeedbacks.subtitle')">
         <template #actions>
           <GlobalButton :label="t('experience.seeAll')" color="neutral" appearance="outline" />
         </template>
@@ -90,7 +97,9 @@ import Icon from '@components/ui/Icon.vue'
 import { ref, computed } from 'vue'
 import { useLookupsByType } from '../../modules/lookups/data/queries'
 import { useI18n } from 'vue-i18n'
-import { useLayoutDensity, gridCols } from '@/composables/layoutDensity'
+import { useLayoutDensity, useGrid } from '@/composables/layoutDensity'
+import { useAuthStore } from '../../stores/auth'
+import { pinia } from '../../stores'
 
 let t = (k: string, ...args: any[]) => k
 let monthsShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
@@ -106,7 +115,8 @@ try {
 const lineOptions = { chart: { toolbar: { show: false } }, stroke: { curve: 'smooth' }, xaxis: { categories: monthsShort.slice(6) }, colors: ['#22c55e'] }
 const lineSeries = [ { name: 'NPS', data: [0,0,0,0,1,7] } ]
 
-const patientOrigin = useLookupsByType('patient_origin', { idMode: 'value' })
+const auth = useAuthStore(pinia)
+const patientOrigin = useLookupsByType('patient_origin', { idMode: 'value', enabled: computed(() => auth.isAuthenticated) })
 const defaultLabelKeys = ['instagram','events','whatsapp','facebook','google_ads','indication','partnerships']
 const defaultCounts: Record<string, number> = {
   instagram: 17,
@@ -144,7 +154,9 @@ const pagedFeedbacks = computed(() => {
 })
 
 const { density: mobileView, toggle: toggleMobileView } = useLayoutDensity('ui:experienceLayoutDensity', 'normal')
-const cardMiniClass = gridCols(mobileView, 'card-mini')
-const cardGraphicClass = gridCols(mobileView, 'card-graphic')
-const cardLargeClass = gridCols(mobileView, 'card-lg')
+
+const grid = useGrid(mobileView)
+const cardMiniClass = grid.cards.mini
+const cardMaxMaxClass = grid.cards.maxMax
+const cardMinClass = grid.cards.min
 </script>

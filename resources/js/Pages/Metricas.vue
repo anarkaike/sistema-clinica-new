@@ -22,17 +22,17 @@
     </template>
 
     <template #body-content>
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.totalAppointments')" :value="0" format="number" :delta="0.0" icon="Calendar" variant="default" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.confirmationRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="CheckCircle" variant="green" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.noShowRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" invert icon="XOctagon" variant="amber" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.reschedules')" :value="0" format="number" :delta="0.0" icon="RotateCcw" variant="violet" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.cancellations')" :value="0" format="number" :delta="0.0" icon="CircleX" variant="rose" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="green" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.occupancyRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="TrendingUp" variant="blue" variantStyle="soft" />
-      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.avgTimePerConsult')" :value="0" format="number" :delta="0.0" icon="Timer" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.totalAppointments')" :value="0" format="number" :delta="0.0" icon="Calendar" variant="default" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.confirmationRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="CheckCircle" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.noShowRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.reschedules')" :value="0" format="number" :delta="0.0" icon="RotateCcw" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.cancellations')" :value="0" format="number" :delta="0.0" icon="CircleX" variant="rose" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.occupancyRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="TrendingUp" variant="blue" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.avgTimePerConsult')" :value="0" format="number" :delta="0.0" icon="Timer" variant="violet" variantStyle="soft" />
 
       <ChartCardArea
-        :class="gridCols(mobileView, 'card-md')"
+        :class="cardMaxClass"
         :title="t('metrics.areaTitle')"
         :subtitle="t('metrics.areaSubtitle')"
         legendAlign="center"
@@ -41,7 +41,7 @@
         :series="evolucaoSeries"
       />
       <ChartCardBar
-        :class="gridCols(mobileView, 'card-md')"
+        :class="cardMinMaxClass"
         :title="t('metrics.barTitle')"
         :subtitle="t('metrics.barSubtitle')"
         legendAlign="center"
@@ -50,26 +50,6 @@
         :series="horarioSeries"
       />
 
-      <Card :class="gridCols(mobileView, 'card-lg')">
-        <template #title>
-          <div class="flex flex-col">
-            <span class="text-sm font-semibold">{{ t('metrics.recentAppointments') }}</span>
-          </div>
-        </template>
-        <div class="flex items-center justify-between">
-          <div class="text-sm text-neutral-600 flex items-center gap-2">
-            <span>{{ t('pagination.page') }} {{ page }} {{ t('pagination.of') }} {{ pages }}</span>
-            <span>·</span>
-            <span>{{ t('pagination.itemsPerPage') }}</span>
-            <a-select v-model:value="pageSize" size="small" style="width: 80px">
-              <a-select-option :value="5">5</a-select-option>
-              <a-select-option :value="10">10</a-select-option>
-              <a-select-option :value="20">20</a-select-option>
-            </a-select>
-          </div>
-          <Pagination v-model:page="page" :pages="pages" :pageSize="pageSize" />
-        </div>
-      </Card>
     </template>
   </AppShell>
 </template>
@@ -138,4 +118,10 @@ const horarioSeries = [ {
   color: 'green-500',
   data: [4,48,6,3,2,1,1,0].map((y, i) => ({ x: ['8h','9h','10h','11h','12h','13h','14h','15h'][i], y, fillColor: '#22c55e', strokeColor: '#22c55e' }))
 } ]
+const cardMiniClass = gridCols(mobileView, 'card-mini')
+const cardMaxClass = gridCols(mobileView, 'card-max')
+const cardMaxMaxClass = gridCols(mobileView, 'card-max-max')
+const cardMinMaxClass = gridCols(mobileView, 'card-min-max')
+const cardOneUmTercoClass = gridCols(mobileView, 'card-1/3')// em ingles
+const cardDoisTercoClass = gridCols(mobileView, 'card-2/3')
 </script>
