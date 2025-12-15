@@ -9,7 +9,7 @@ vi.mock('@inertiajs/vue3', () => ({
 }))
 
 describe('AppShell contentShift', () => {
-  it('aplica ml-16 no mobile quando sidebar expandida ou animando', async () => {
+  it('aplica ml-16 no mobile quando sidebar expandida (overlay)', async () => {
     localStorage.setItem('ui:sidebarCollapsed', 'false')
     const wrapper = mount(AppShell, { slots: { default: { template: '<div />' } } })
     await nextTick()
@@ -17,11 +17,11 @@ describe('AppShell contentShift', () => {
     expect(content.classes()).toContain('ml-16')
   })
 
-  it('remove ml-16 quando colapsada e não animando', async () => {
+  it('aplica ml-16 no mobile quando colapsada (ícones)', async () => {
     localStorage.setItem('ui:sidebarCollapsed', 'true')
     const wrapper = mount(AppShell, { slots: { default: { template: '<div />' } } })
     await nextTick()
     const content = wrapper.find('div.flex-1.flex.flex-col.min-w-0')
-    expect(content.classes().includes('ml-16')).toBe(false)
+    expect(content.classes()).toContain('ml-16')
   })
 })

@@ -1,6 +1,6 @@
 <template>
   <aside :class="[baseClasses, desktopPos, desktopWidth, mobilePos, mobileWidth, mobileTransform]" :style="mobileStyle"
-  class="!fixed z-20 !top-0 left-0 !h-full border-t border-slate-200 shadow-[0_0_5px_0_rgba(0,0,0,0.1)]"
+  class="border-t border-slate-200 shadow-[0_0_5px_0_rgba(0,0,0,0.1)]"
   >
     <div class="h-14 flex items-center gap-2 px-3 border-b border-neutral-200 dark:border-slate-800 border-t border-slate-200 shadow-[0_0_5px_0_rgba(0,0,0,0.1)]">
       <button class="p-2 rounded hover:bg-neutral-100 dark:hover:bg-slate-800" @click="toggle">
@@ -79,8 +79,10 @@ function toggle() {
 const baseClasses = 'bg-white dark:bg-slate-900 border-r border-neutral-200 dark:border-slate-800 overflow-hidden flex flex-col ease-in-out transition-[transform,width] duration-300 md:transition-none md:duration-0'
 const desktopPos = 'md:sticky md:top-0 md:h-svh'
 const desktopWidth = computed(() => (props.collapsed ? 'md:w-16' : 'md:w-64'))
-// Sempre overlay no mobile, colapsada não ocupa largura
-const mobilePos = computed(() => (props.collapsed ? 'relative h-svh' : 'fixed inset-y-0 left-0 z-50 h-svh'))
+// Mobile:
+// - colapsada: trilho de ícones visível (fixed) com w-16
+// - expandida: overlay (fixed) com w-64 e backdrop
+const mobilePos = computed(() => (props.collapsed ? 'fixed inset-y-0 left-0 z-40 h-svh' : 'fixed inset-y-0 left-0 z-50 h-svh'))
 const mobileWidth = computed(() => {
   if (!animating.value) return props.collapsed ? 'w-16' : 'w-64'
   if (slidePhase.value === 'from-collapse') return 'w-64'
