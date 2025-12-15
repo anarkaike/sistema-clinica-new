@@ -41,6 +41,11 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
     } else if ((config?.headers as any)?.Authorization) {
       delete (config.headers as any).Authorization
     }
+    const bid = (auth.user?.business_id != null ? Number(auth.user.business_id) : (auth.business?.business_id != null ? Number(auth.business.business_id) : 0))
+    if (bid > 0) {
+      config.headers = (config.headers || ({} as any)) as any
+      ;(config.headers as any)['X-Business-Id'] = String(bid)
+    }
     return config
   })
 

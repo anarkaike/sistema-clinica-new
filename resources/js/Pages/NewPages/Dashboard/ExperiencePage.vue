@@ -94,11 +94,11 @@ import Pagination from '@components/ui/Pagination.vue'
 import Badge from '@components/ui/Badge.vue'
 import Icon from '@components/ui/Icon.vue'
 import { ref, computed } from 'vue'
-import { useLookupsByType } from '../../modules/lookups/data/queries'
+import { useLookupsByType } from '../../../modules/lookups/data/queries'
 import { useI18n } from 'vue-i18n'
 import { useLayoutDensity, useGrid } from '@/composables/layoutDensity'
-import { useAuthStore } from '../../stores/auth'
-import { pinia } from '../../stores'
+import { useAuthStore } from '../../../stores/auth'
+import { pinia } from '../../../stores'
 
 let t = (k: string, ...args: any[]) => k
 let monthsShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
