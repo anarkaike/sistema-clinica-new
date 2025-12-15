@@ -30,33 +30,86 @@ export function useDensityClasses(densityRef: { value: Density }) {
   })
   const chartSecondary = computed(() => {
     return densityRef.value === 'compact'
-      ? 'col-span-12 md:col-span-6 lg:col-span-4'
+      ? 'col-span-12 md:col-span-6 lg:col-span-8'
       : 'col-span-12 md:col-span-12 lg:col-span-12'
   })
-  return { stat, chartPrimary, chartSecondary }
+  const chartTertiary = computed(() => {
+    return densityRef.value === 'compact'
+      ? 'col-span-12 md:col-span-6 lg:col-span-12'
+      : 'col-span-12 md:col-span-12 lg:col-span-12'
+  })
+  return { stat, chartPrimary, chartSecondary, chartTertiary }
 }
 
-function expandPreset(name: string): string[] {
-  if (name === 'card-sm') return ['compact:col-6', 'normal:col-12', 'md:col-6', 'lg:col-3']
-  if (name === 'card-md') return ['compact:col-12', 'normal:col-12', 'md:col-6', 'lg:col-6']
-  if (name === 'card-lg') return ['compact:col-12', 'normal:col-12', 'md:col-12', 'lg:col-12']
-  return []
+type BpMap = { base?: string; sm?: string; md?: string; lg?: string; xl?: string }
+type PresetDef = { compact: BpMap; normal: BpMap }
+const PRESET_DEFINITIONS: Record<string, PresetDef> = {
+  'card-mini': {
+    compact: { base: 'col-span-6', md: 'col-span-3', lg: 'col-span-3', xl: 'col-span-3' },
+    normal:  { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-6', xl: 'col-span-6' }
+  },
+  'card-min': {
+    compact: { base: 'col-span-6', md: 'col-span-3', lg: 'col-span-4', xl: 'col-span-4' },
+    normal:  { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-6', xl: 'col-span-6' }
+  },
+  'card-max': {
+    compact: { base: 'col-span-6', md: 'col-span-3', lg: 'col-span-4', xl: 'col-span-4' },
+    normal:  { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-12', xl: 'col-span-12' }
+  },
+  'card-max-max': {
+    compact: { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-8', xl: 'col-span-8' },
+    normal:  { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-12', xl: 'col-span-12' }
+  },
+  'card-min-max': {
+    compact: { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-8', xl: 'col-span-8' },
+    normal:  { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-12', xl: 'col-span-12' }
+  },
+  'card-sm': {
+    compact: { base: 'col-span-6', md: 'col-span-6', lg: 'col-span-3' },
+    normal: { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-3' }
+  },
+  'card-md': {
+    compact: { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-6' },
+    normal: { base: 'col-span-12', md: 'col-span-6', lg: 'col-span-6' }
+  },
+  'card-lg': {
+    compact: { base: 'col-span-12', md: 'col-span-12', lg: 'col-span-12' },
+    normal: { base: 'col-span-12', md: 'col-span-12', lg: 'col-span-12' }
+  }
 }
 
-export function gridCols(densityRef: { value: Density }, spec: string) {
+function classesFromPreset(name: string, dens: Density): string[] {
+  const def = PRESET_DEFINITIONS[name]
+  if (!def) return []
+  const map = dens === 'compact' ? def.compact : def.normal
+  const out: string[] = []
+  if (map.base) out.push(map.base)
+  if (map.sm) out.push(`sm:${map.sm}`)
+  if (map.md) out.push(`md:${map.md}`)
+  if (map.lg) out.push(`lg:${map.lg}`)
+  if (map.xl) out.push(`xl:${map.xl}`)
+  return out
+}
+
+export function gridCols(densityRefOrValue: { value: Density } | Density, spec: string) {
   return computed(() => {
-    const dens = densityRef.value
+    const dens = typeof densityRefOrValue === 'string' ? densityRefOrValue : densityRefOrValue.value
     const parts = spec.split(/\s+/).filter(Boolean)
     const tokens: string[] = []
     for (const p of parts) {
-      if (p === 'card-sm' || p === 'card-md' || p === 'card-lg') {
-        tokens.push(...expandPreset(p))
+      if (p in PRESET_DEFINITIONS) {
+        tokens.push(...classesFromPreset(p, dens))
       } else {
         tokens.push(p)
       }
     }
     const out = new Set<string>()
     for (const tk of tokens) {
+      const mDensityBp = tk.match(/^(compact|normal):(sm|md|lg|xl):col-(\d{1,2})$/)
+      if (mDensityBp) {
+        if (mDensityBp[1] === dens) out.add(`${mDensityBp[2]}:col-span-${mDensityBp[3]}`)
+        continue
+      }
       const mDensity = tk.match(/^(compact|normal):col-(\d{1,2})$/)
       if (mDensity) {
         if (mDensity[1] === dens) out.add(`col-span-${mDensity[2]}`)
@@ -70,6 +123,26 @@ export function gridCols(densityRef: { value: Density }, spec: string) {
       const mAny = tk.match(/^col-(\d{1,2})$/)
       if (mAny) {
         out.add(`col-span-${mAny[1]}`)
+        continue
+      }
+      const mDensityBpClass = tk.match(/^(compact|normal):(sm|md|lg|xl):col-span-(\d{1,2})$/)
+      if (mDensityBpClass) {
+        if (mDensityBpClass[1] === dens) out.add(`${mDensityBpClass[2]}:col-span-${mDensityBpClass[3]}`)
+        continue
+      }
+      const mDensityClass = tk.match(/^(compact|normal):col-span-(\d{1,2})$/)
+      if (mDensityClass) {
+        if (mDensityClass[1] === dens) out.add(`col-span-${mDensityClass[2]}`)
+        continue
+      }
+      const mBpClass = tk.match(/^(sm|md|lg|xl):col-span-(\d{1,2})$/)
+      if (mBpClass) {
+        out.add(`${mBpClass[1]}:col-span-${mBpClass[2]}`)
+        continue
+      }
+      const mClass = tk.match(/^col-span-(\d{1,2})$/)
+      if (mClass) {
+        out.add(`col-span-${mClass[1]}`)
         continue
       }
     }

@@ -1,45 +1,56 @@
 <template>
-  <AppShell>
-    <div class="space-y-4">
-      <PageHeader :title="t('metrics.title')" :subtitle="t('metrics.subtitle')">
-        <template #actions>
-          <PeriodPickerButton v-model="period" />
-          <GlobalButton :label="t('common.update')" icon="RefreshCcw" color="blue" appearance="solid" @click="refresh" />
-          <GlobalButton :label="t('common.generateReport')" icon="FileText" color="violet" appearance="solid" @click="generateReport" />
-        </template>
-      </PageHeader>
+  <AppShell
+    title-icon="LineChart"
+    :title="t('metrics.title')"
+    :subtitle="t('metrics.subtitle')"
+    :useGridLayout="true"
+    :layoutDensity="mobileView"
+  >
+    <template #header-actions>
+      <PeriodPickerButton v-model="period" />
+      <GlobalButton :label="t('common.update')" icon="RefreshCcw" size="md" />
+      <GlobalButton :label="t('common.generateReport')" icon="FileText" color="violet" appearance="solid" size="md" />
+      <GlobalButton
+        :label="mobileView!=='compact' ? t('dashboard.mobile.normal') : t('dashboard.mobile.compact')"
+        :icon="mobileView!=='compact' ? 'Rows' : 'Grid2X2'"
+        color="neutral"
+        appearance="soft"
+        size="md"
+        @click="toggleMobileView"
+        :class="mobileView==='compact' ? '!text-slate-400' : '!text-blue-600'"
+      />
+    </template>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-        <StatCard :title="t('metrics.cards.totalAppointments')" :value="0" format="number" :delta="0.0" icon="Calendar" variant="default" variantStyle="soft" />
-        <StatCard :title="t('metrics.cards.confirmationRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="CheckCircle" variant="green" variantStyle="soft" />
-        <StatCard :title="t('metrics.cards.noShowRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" invert icon="XOctagon" variant="amber" variantStyle="soft" />
-        <StatCard :title="t('metrics.cards.reschedules')" :value="0" format="number" :delta="0.0" icon="RotateCcw" variant="violet" variantStyle="soft" />
-        <StatCard :title="t('metrics.cards.cancellations')" :value="0" format="number" :delta="0.0" icon="CircleX" variant="rose" variantStyle="soft" />
-        <StatCard :title="t('metrics.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="green" variantStyle="soft" />
-        <StatCard :title="t('metrics.cards.occupancyRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="TrendingUp" variant="blue" variantStyle="soft" />
-        <StatCard :title="t('metrics.cards.avgTimePerConsult')" :value="0" format="number" :delta="0.0" icon="Timer" variant="violet" variantStyle="soft" />
-      </div>
+    <template #body-content>
+      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.totalAppointments')" :value="0" format="number" :delta="0.0" icon="Calendar" variant="default" variantStyle="soft" />
+      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.confirmationRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="CheckCircle" variant="green" variantStyle="soft" />
+      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.noShowRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.reschedules')" :value="0" format="number" :delta="0.0" icon="RotateCcw" variant="violet" variantStyle="soft" />
+      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.cancellations')" :value="0" format="number" :delta="0.0" icon="CircleX" variant="rose" variantStyle="soft" />
+      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="green" variantStyle="soft" />
+      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.occupancyRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="TrendingUp" variant="blue" variantStyle="soft" />
+      <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('metrics.cards.avgTimePerConsult')" :value="0" format="number" :delta="0.0" icon="Timer" variant="violet" variantStyle="soft" />
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardArea
-          :title="t('metrics.areaTitle')"
-          :subtitle="t('metrics.areaSubtitle')"
-          legendAlign="center"
-          :height="220"
-          :options="evolucaoOptions"
-          :series="evolucaoSeries"
-        />
-        <ChartCardBar
-          :title="t('metrics.barTitle')"
-          :subtitle="t('metrics.barSubtitle')"
-          legendAlign="center"
-          :height="240"
-          :options="horarioOptions"
-          :series="horarioSeries"
-        />
-      </div>
+      <ChartCardArea
+        :class="gridCols(mobileView, 'card-md')"
+        :title="t('metrics.areaTitle')"
+        :subtitle="t('metrics.areaSubtitle')"
+        legendAlign="center"
+        :height="220"
+        :options="evolucaoOptions"
+        :series="evolucaoSeries"
+      />
+      <ChartCardBar
+        :class="gridCols(mobileView, 'card-md')"
+        :title="t('metrics.barTitle')"
+        :subtitle="t('metrics.barSubtitle')"
+        legendAlign="center"
+        :height="240"
+        :options="horarioOptions"
+        :series="horarioSeries"
+      />
 
-      <Card>
+      <Card :class="gridCols(mobileView, 'card-lg')">
         <template #title>
           <div class="flex flex-col">
             <span class="text-sm font-semibold">{{ t('metrics.recentAppointments') }}</span>
@@ -59,7 +70,7 @@
           <Pagination v-model:page="page" :pages="pages" :pageSize="pageSize" />
         </div>
       </Card>
-    </div>
+    </template>
   </AppShell>
 </template>
 
@@ -75,6 +86,7 @@ import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
 import Icon from '@components/ui/Icon.vue'
 import { ref } from 'vue'
+import { useLayoutDensity, gridCols } from '@/composables/layoutDensity'
 import dayjs from 'dayjs'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
@@ -82,6 +94,8 @@ const { t } = useI18n()
 const page = ref(1)
 const pages = ref(1)
 const pageSize = ref(5)
+
+const { density: mobileView, toggle: toggleMobileView } = useLayoutDensity('ui:metricsLayoutDensity', 'normal')
 
 const period = ref({ start: dayjs().startOf('week').toDate(), end: dayjs().endOf('week').toDate(), key: 'semana' })
 

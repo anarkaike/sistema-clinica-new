@@ -29,22 +29,22 @@
       />
     </template>
     <template #body-content>
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.confirmed')" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="'pt'" icon="TrendingUp" variant="violet" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.confirmed')" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="'pt'" icon="TrendingUp" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
       
-      <ChartCardLine :class="chart1ColsClass" :title="t('dashboard.lineTitle')" :subtitle="t('dashboard.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
-      <ChartCardDonut :class="chart1ColsClass" :title="t('dashboard.donutTitle')" :subtitle="t('dashboard.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
+      <ChartCardLine :class="cardMinMaxClass" :title="t('dashboard.lineTitle')" :subtitle="t('dashboard.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
+      <ChartCardDonut :class="cardMinMaxClass" :title="t('dashboard.donutTitle')" :subtitle="t('dashboard.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
 
-      <ChartCardBar :class="chart2ColsClass" :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
+      <ChartCardBar :class="cardMaxMaxClass" :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
     </template>
     <template #footer-content>
-      Dashboard Rodape
+      {{ cardMiniClass }}
     </template>
   </AppShell>
 </template>
@@ -61,7 +61,7 @@ import { usePage } from '@inertiajs/vue3'
 import { useAuthStore } from '../stores/auth'
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useLayoutDensity, useDensityClasses } from '@/composables/layoutDensity'
+import { useLayoutDensity, useDensityClasses, gridCols } from '@/composables/layoutDensity'
 
 const defaultMessages: Record<string, string> = {
   'dashboard.title': 'Dashboard',
@@ -138,7 +138,13 @@ const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDens
 const toggleMobileView = toggle
 
 
-const { stat: statColsClass, chartPrimary: chart1ColsClass, chartSecondary: chart2ColsClass } = useDensityClasses(mobileView)
+const { stat: statColsClass, chartPrimary: chart1ColsClass, chartSecondary: chart2ColsClass, chartTertiary: chart3ColsClass } = useDensityClasses(mobileView)
+const cardMiniClass = gridCols(mobileView, 'card-mini')
+const cardMaxClass = gridCols(mobileView, 'card-max')
+const cardMaxMaxClass = gridCols(mobileView, 'card-max-max')
+const cardMinClass = gridCols(mobileView, 'card-min')
+const cardMinMaxClass = gridCols(mobileView, 'card-min-max')
+
 
 
 onMounted(() => {

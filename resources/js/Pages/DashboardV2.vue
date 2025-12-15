@@ -28,17 +28,17 @@
     </template>
     <template #body-content>
 
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboardV2.perPatient')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.confirmed')" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('dashboard.points')" icon="TrendingUp" variant="violet" variantStyle="soft" />
-      <StatCard :class="statColsClass" :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboardV2.perPatient')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" /> 
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.confirmed')" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('dashboard.points')" icon="TrendingUp" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
     
       <ChartCardLine
-        :class="chart1ColsClass"
+        :class="cardMaxMaxClass"
         :title="t('dashboardV2.lineTitle')"
         :subtitle="t('dashboardV2.lineSubtitle')"
         legendAlign="center"
@@ -77,10 +77,10 @@
       />
 
       <ChartCardDonut :class="chart1ColsClass" :title="t('dashboardV2.donutTitle')" :subtitle="t('dashboardV2.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
-      <ChartCardBar :class="chart1ColsClass" :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
+      <ChartCardBar :class="chart3ColsClass" :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
     
 
-      <Card :class="chart2ColsClass" :title="t('dashboardV2.lastAppointments')">
+      <Card class="col-span-12" :title="t('dashboardV2.lastAppointments')">
         <template #title>
           <div class="flex flex-col">
             <span class="text-sm font-semibold">{{ t('dashboardV2.lastAppointments') }}</span>
@@ -88,10 +88,10 @@
           </div>
         </template>
         <div class="grid grid-cols-12 gap-3">
-          <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('dashboard.cards.confirmed')" :value="53" format="number" icon="CheckCircle" :iconBg="false" variant="green" appearance="solid" footerBadgeText="R$ 390,00" footerBadgeColor="green" />
-          <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('dashboard.cards.pending')" :value="26" format="number" icon="Clock" :iconBg="false" variant="amber" appearance="solid" footerBadgeText="R$ 200,00" footerBadgeColor="amber" />
-          <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('dashboard.cards.cancelled')" :value="25" format="number" icon="Ban" :iconBg="false" variant="rose" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="rose" />
-          <StatCard :class="gridCols(mobileView, 'card-sm')" :title="t('dashboard.cards.rescheduled')" :value="11" format="number" icon="RotateCcw" :iconBg="false" variant="violet" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="violet" />
+          <StatCard :class="cardMiniClass" :title="t('dashboard.cards.confirmed')" :value="53" format="number" icon="CheckCircle" :iconBg="false" variant="green" appearance="solid" footerBadgeText="R$ 390,00" footerBadgeColor="green" />
+          <StatCard :class="cardMiniClass":title="t('dashboard.cards.pending')" :value="26" format="number" icon="Clock" :iconBg="false" variant="amber" appearance="solid" footerBadgeText="R$ 200,00" footerBadgeColor="amber" />
+          <StatCard :class="cardMiniClass" :title="t('dashboard.cards.cancelled')" :value="25" format="number" icon="Ban" :iconBg="false" variant="rose" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="rose" />
+          <StatCard :class="cardMiniClass" :title="t('dashboard.cards.rescheduled')" :value="11" format="number" icon="RotateCcw" :iconBg="false" variant="violet" appearance="solid" footerBadgeText="R$ 0,00" footerBadgeColor="violet" />
         </div>
       </Card>
     </template>
@@ -121,7 +121,6 @@ const viewTypes = [
   { label: t('dashboardV2.viewCompact'), value: 'compact' }
 ]
 const viewType = ref('compact')
-
 const period = ref({ start: dayjs().subtract(29,'day').startOf('day').toDate(), end: dayjs().endOf('day').toDate(), key: 'ult_30' })
 
 const isMobile = ref(false)
@@ -170,6 +169,13 @@ const barOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: w
 const barSeries = [ { name: t('common.statusLabels.confirmed'), data: [3,5,2,6,3,4,5] }, { name: t('common.statusLabels.noShow'), data: [1,1,0,1,0,1,0] }, { name: t('common.statusLabels.pending'), data: [2,3,1,2,2,1,3] } ]
 
 const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardV2LayoutDensity', 'normal')
-const { stat: statColsClass, chartPrimary: chart1ColsClass, chartSecondary: chart2ColsClass } = useDensityClasses(mobileView)
+const { stat: statColsClass, chartPrimary: chart1ColsClass, chartSecondary: chart2ColsClass, chartTertiary: chart3ColsClass } = useDensityClasses(mobileView)
 const toggleMobileView = toggle
+const cardSmClass = gridCols(mobileView, 'compact:col-3 normal:col-4 md:col-6 lg:col-3')
+
+
+const cardMiniClass = gridCols(mobileView, 'card-mini')
+const cardMaxClass = gridCols(mobileView, 'card-max')
+const cardMaxMaxClass = gridCols(mobileView, 'card-max-max')
+const cardMinClass = gridCols(mobileView, 'card-min')
 </script>

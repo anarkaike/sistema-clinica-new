@@ -1,35 +1,44 @@
 <template>
-  <AppShell>
-    <div class="space-y-6">
-      <PageHeader :title="t('experience.title')" :subtitle="t('experience.subtitle')">
-        <template #actions>
-          <GlobalButton :label="t('experience.actions.feedback')" icon="MessageSquare" color="neutral" appearance="outline" />
-          <GlobalButton :label="t('experience.actions.npsSurvey')" icon="HeartHandshake" color="violet" appearance="solid" />
-        </template>
-      </PageHeader>
+  <AppShell
+    title-icon="Heart"
+    :title="t('experience.title')"
+    :subtitle="t('experience.subtitle')"
+    :useGridLayout="true"
+    :layoutDensity="mobileView"
+  >
+    <template #header-actions>
+      <GlobalButton :label="t('experience.actions.feedback')" icon="MessageSquare" color="neutral" appearance="outline" size="md" />
+      <GlobalButton :label="t('experience.actions.npsSurvey')" icon="HeartHandshake" color="violet" appearance="solid" size="md" />
+      <GlobalButton
+        :label="mobileView!=='compact' ? t('dashboard.mobile.normal') : t('dashboard.mobile.compact')"
+        :icon="mobileView!=='compact' ? 'Rows' : 'Grid2X2'"
+        color="neutral"
+        appearance="soft"
+        size="md"
+        @click="toggleMobileView"
+        :class="mobileView==='compact' ? '!text-slate-400' : '!text-blue-600'"
+      />
+    </template>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard :title="t('experience.cards.npsScore')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="t('experience.deltaSuffix')" icon="HeartHandshake" variant="green" variantStyle="soft" />
-        <StatCard :title="t('experience.cards.returnRate')" :value="69.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="RotateCcw" variant="sky" variantStyle="soft" />
-        <StatCard :title="t('experience.cards.averageRating')" value="4.9/5" format="number" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="Star" variant="violet" variantStyle="soft" />
-        <StatCard :title="t('experience.cards.recommendations')" :value="100" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="ThumbsUp" variant="amber" variantStyle="soft" />
-        <StatCard :title="t('experience.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
-        <StatCard :title="t('experience.cards.responseTime')" value="—" format="number" :delta="null" icon="MessagesSquare" variant="green" variantStyle="soft" :footerBadgeText="t('experience.metricsUnavailable')" footerBadgeColor="neutral" />
-        <StatCard :title="t('experience.cards.complaints')" :value="0" format="number" :delta="0.0" icon="CircleAlert" variant="violet" variantStyle="soft" />
-        <StatCard :title="t('experience.cards.loyalty')" :value="69.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="Recycling" variant="rose" variantStyle="soft" />
-      </div>
+    <template #body-content>
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.npsScore')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="t('experience.deltaSuffix')" icon="HeartHandshake" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.returnRate')" :value="69.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="RotateCcw" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.averageRating')" value="4.9/5" format="number" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="Star" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.recommendations')" :value="100" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="ThumbsUp" variant="amber" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.responseTime')" value="—" format="number" :delta="null" icon="MessagesSquare" variant="green" variantStyle="soft" :footerBadgeText="t('experience.metricsUnavailable')" footerBadgeColor="neutral" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.complaints')" :value="0" format="number" :delta="0.0" icon="CircleAlert" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.loyalty')" :value="69.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="Recycling" variant="rose" variantStyle="soft" />
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <ChartCardLine :title="t('experience.lineTitle')" :subtitle="t('experience.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
-        <ChartCardDonut :title="t('experience.donutTitle')" :subtitle="t('experience.donutSubtitle')" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
-      </div>
+      <ChartCardLine :class="cardGraphicClass" :title="t('experience.lineTitle')" :subtitle="t('experience.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
+      <ChartCardDonut :class="cardGraphicClass" :title="t('experience.donutTitle')" :subtitle="t('experience.donutSubtitle')" legendPosition="right" :height="220" :options="donutOptions" :series="donutSeries" />
 
-      <Card :title="t('experience.categorySatisfaction.title')" :subtitle="t('experience.categorySatisfaction.subtitle')">
+      <Card :class="cardLargeClass" :title="t('experience.categorySatisfaction.title')" :subtitle="t('experience.categorySatisfaction.subtitle')">
         <div class="text-sm text-neutral-600">{{ t('experience.categorySatisfaction.emptyText') }}</div>
         <div class="text-xs text-neutral-500 mt-2">{{ t('experience.categorySatisfaction.linkNote', { path: 'doc/inputs/REPORTS_METRICS_MAPPING.md' }) }}</div>
       </Card>
 
-      <Card actions :title="t('experience.recentFeedbacks.title')" :subtitle="t('experience.recentFeedbacks.subtitle')">
+      <Card :class="cardLargeClass" actions :title="t('experience.recentFeedbacks.title')" :subtitle="t('experience.recentFeedbacks.subtitle')">
         <template #actions>
           <GlobalButton :label="t('experience.seeAll')" color="neutral" appearance="outline" />
         </template>
@@ -64,13 +73,12 @@
           <Pagination v-model:page="page" :pages="pages" />
         </div>
       </Card>
-    </div>
+    </template>
   </AppShell>
   </template>
 
 <script setup lang="ts">
 import AppShell from '@components/layout/AppShell.vue'
-import PageHeader from '@components/layout/PageHeader.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import StatCard from '@components/ui/StatCard.vue'
 import ChartCardLine from '@components/charts/ChartCardLine.vue'
@@ -82,6 +90,7 @@ import Icon from '@components/ui/Icon.vue'
 import { ref, computed } from 'vue'
 import { useLookupsByType } from '../../modules/lookups/data/queries'
 import { useI18n } from 'vue-i18n'
+import { useLayoutDensity, gridCols } from '@/composables/layoutDensity'
 
 let t = (k: string, ...args: any[]) => k
 let monthsShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
@@ -133,4 +142,9 @@ const pagedFeedbacks = computed(() => {
   const start = (page.value - 1) * perPage.value
   return feedbacks.value.slice(start, start + perPage.value)
 })
+
+const { density: mobileView, toggle: toggleMobileView } = useLayoutDensity('ui:experienceLayoutDensity', 'normal')
+const cardMiniClass = gridCols(mobileView, 'card-mini')
+const cardGraphicClass = gridCols(mobileView, 'card-graphic')
+const cardLargeClass = gridCols(mobileView, 'card-lg')
 </script>
