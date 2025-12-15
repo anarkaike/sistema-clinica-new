@@ -39,7 +39,7 @@
       <StatCard :class="cardMiniClass" :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
       
       <ChartCardLine :class="cardMinMaxClass" :title="t('dashboard.lineTitle')" :subtitle="t('dashboard.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
-      <ChartCardDonut :class="cardMinMaxClass" :title="t('dashboard.donutTitle')" :subtitle="t('dashboard.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
+      <ChartCardDonut :class="cardMinClass" :title="t('dashboard.donutTitle')" :subtitle="t('dashboard.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
 
       <ChartCardBar :class="cardMaxMaxClass" :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
     </template>
@@ -61,7 +61,7 @@ import { usePage } from '@inertiajs/vue3'
 import { useAuthStore } from '../stores/auth'
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useLayoutDensity, useDensityClasses, gridCols } from '@/composables/layoutDensity'
+import { useLayoutDensity, useDensityClasses, gridCols, useGridCards } from '@/composables/layoutDensity'
 
 const defaultMessages: Record<string, string> = {
   'dashboard.title': 'Dashboard',
@@ -137,13 +137,12 @@ const donutLegendPosition = computed(() => (isMobile.value ? 'bottom' : 'right')
 const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
 const toggleMobileView = toggle
 
-
-const { stat: statColsClass, chartPrimary: chart1ColsClass, chartSecondary: chart2ColsClass, chartTertiary: chart3ColsClass } = useDensityClasses(mobileView)
-const cardMiniClass = gridCols(mobileView, 'card-mini')
-const cardMaxClass = gridCols(mobileView, 'card-max')
-const cardMaxMaxClass = gridCols(mobileView, 'card-max-max')
-const cardMinClass = gridCols(mobileView, 'card-min')
-const cardMinMaxClass = gridCols(mobileView, 'card-min-max')
+const cards = useGridCards(mobileView)
+const cardMiniClass = cards.mini
+const cardMaxClass = cards.max
+const cardMaxMaxClass = cards.maxMax
+const cardMinClass = cards.min
+const cardMinMaxClass = cards.minMax
 
 
 
@@ -151,10 +150,7 @@ onMounted(() => {
   checkMobile()
   window.addEventListener('resize', checkMobile)
 })
-
 onUnmounted(() => {
   window.removeEventListener('resize', checkMobile)
 })
-
-
 </script>

@@ -38,7 +38,7 @@
       <StatCard :class="cardMiniClass" :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
     
       <ChartCardLine
-        :class="cardMaxMaxClass"
+        :class="cardMaxClass"
         :title="t('dashboardV2.lineTitle')"
         :subtitle="t('dashboardV2.lineSubtitle')"
         legendAlign="center"
@@ -46,11 +46,11 @@
         :options="lineOptions"
         :series="lineSeries"
       />
-      <Card :class="chart1ColsClass" :title="t('dashboardV2.nextBirthdays')" :subtitle="t('dashboardV2.nextBirthdaysSubtitle')" headerIcon="UserPlus">
+      <Card :class="cardMaxClass" :title="t('dashboardV2.nextBirthdays')" :subtitle="t('dashboardV2.nextBirthdaysSubtitle')" headerIcon="UserPlus">
         <EmptyState :title="t('dashboardV2.emptyTitle')" :description="t('dashboardV2.emptyDesc')" icon="Smile" />
       </Card>
 
-      <Card  :class="chart1ColsClass" :title="t('dashboardV2.financeBalance')" :subtitle="t('dashboardV2.financeBalanceSubtitle')">
+      <Card  :class="cardMinClass" :title="t('dashboardV2.financeBalance')" :subtitle="t('dashboardV2.financeBalanceSubtitle')">
         <Card variant="violet" variantStyle="outline" :title="t('dashboardV2.currentBalance')">
           <div class="text-2xl font-semibold">R$ 530,00</div>
           <div class="text-[11px] opacity-90">{{ t('dashboard.upTo') }} R$ 530,00 {{ t('dashboard.forecast') }}</div>
@@ -67,7 +67,7 @@
         </div>
       </Card>
       <ChartCardLine
-        :class="chart1ColsClass"
+        :class="cardMaxClass"
         :title="t('dashboardV2.cashflowTitle')"
         :subtitle="t('dashboardV2.cashflowSubtitle')"
         legendAlign="center"
@@ -76,10 +76,9 @@
         :series="cashflowSeries"
       />
 
-      <ChartCardDonut :class="chart1ColsClass" :title="t('dashboardV2.donutTitle')" :subtitle="t('dashboardV2.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
-      <ChartCardBar :class="chart3ColsClass" :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
+      <ChartCardDonut :class="cardMaxClass" :title="t('dashboardV2.donutTitle')" :subtitle="t('dashboardV2.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
+      <ChartCardBar :class="cardMaxClass" :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
     
-
       <Card class="col-span-12" :title="t('dashboardV2.lastAppointments')">
         <template #title>
           <div class="flex flex-col">
@@ -100,7 +99,6 @@
 
 <script setup>
 import AppShell from '@components/layout/AppShell.vue'
-import PageHeader from '@components/layout/PageHeader.vue'
 import StatCard from '@components/ui/StatCard.vue'
 import Card from '@components/ui/Card.vue'
 import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
@@ -109,24 +107,15 @@ import ChartCardLine from '@components/charts/ChartCardLine.vue'
 import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
 import ChartCardBar from '@components/charts/ChartCardBar.vue'
 import EmptyState from '@components/ui/EmptyState.vue'
-import SelectorButton from '@components/ui/buttons/SelectorButton.vue'
 import dayjs from 'dayjs'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useLayoutDensity, gridCols, useDensityClasses } from '@/composables/layoutDensity'
+import { useLayoutDensity, useGrid } from '@/composables/layoutDensity'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
-const viewTypes = [
-  { label: t('dashboardV2.viewFull'), value: 'full' },
-  { label: t('dashboardV2.viewCompact'), value: 'compact' }
-]
-const viewType = ref('compact')
 const period = ref({ start: dayjs().subtract(29,'day').startOf('day').toDate(), end: dayjs().endOf('day').toDate(), key: 'ult_30' })
-
 const isMobile = ref(false)
-const checkMobile = () => {
-  isMobile.value = window.innerWidth < 768
-}
+const checkMobile = () => isMobile.value = window.innerWidth < 768
 const donutLegendPosition = computed(() => (isMobile.value ? 'bottom' : 'right'))
 
 onMounted(() => {
@@ -169,13 +158,9 @@ const barOptions = { chart: { toolbar: { show: false } }, xaxis: { categories: w
 const barSeries = [ { name: t('common.statusLabels.confirmed'), data: [3,5,2,6,3,4,5] }, { name: t('common.statusLabels.noShow'), data: [1,1,0,1,0,1,0] }, { name: t('common.statusLabels.pending'), data: [2,3,1,2,2,1,3] } ]
 
 const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardV2LayoutDensity', 'normal')
-const { stat: statColsClass, chartPrimary: chart1ColsClass, chartSecondary: chart2ColsClass, chartTertiary: chart3ColsClass } = useDensityClasses(mobileView)
+const grid = useGrid(mobileView)
 const toggleMobileView = toggle
-const cardSmClass = gridCols(mobileView, 'compact:col-3 normal:col-4 md:col-6 lg:col-3')
-
-
-const cardMiniClass = gridCols(mobileView, 'card-mini')
-const cardMaxClass = gridCols(mobileView, 'card-max')
-const cardMaxMaxClass = gridCols(mobileView, 'card-max-max')
-const cardMinClass = gridCols(mobileView, 'card-min')
+const cardMiniClass = grid.cards.mini
+const cardMaxClass = grid.cards.max
+const cardMinClass = grid.cards.min
 </script>
