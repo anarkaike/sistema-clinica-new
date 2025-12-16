@@ -47,34 +47,47 @@
     <template #body-content>
       <div class="col-span-12 !w-full">
         <div class="w-full mb-2">
-          <div class="flex flex-wrap items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/60 px-3 py-2">
-            <div class="inline-flex items-center gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-5 px-3 pb-2">
+            <div class="inline-flex flex items-center gap-5">
               <Icon name="User" class="w-4 h-4 text-neutral-600" />
-              <span class="text-xs text-neutral-700">{{ t('entities.user.name.label') }}:</span>
-              <span class="text-xs text-neutral-900">{{ auth.user?.name || '-' }}</span>
-              <span class="text-xs text-neutral-400">•</span>
-              <span class="text-xs text-neutral-700">{{ t('entities.user.email.label') }}:</span>
-              <span class="text-xs text-neutral-900">{{ auth.user?.email || '-' }}</span>
+              <span class="flex flex-col md:flex-row gap-x-1">
+                <span class="text-xs text-neutral-400">ID</span>
+                <span class="text-xs text-neutral-900">{{ auth.user?.id || '-' }}</span>
+              </span>
+              <span class="flex flex-col md:flex-row gap-x-1">
+                <span class="text-xs text-neutral-400 font-bold">{{ t('entities.user.name.label') }}:</span>
+                <span class="text-xs text-neutral-900 font-bold">{{ auth.user?.name || '-' }}</span>
+              </span>
+              <span class="flex flex-col md:flex-row gap-x-1">
+                <span class="text-xs text-neutral-500">{{ t('entities.user.email.label') }}:</span>
+                <span class="text-xs text-neutral-900">{{ auth.user?.email || '-' }}</span>
+              </span>
             </div>
-            <div class="inline-flex items-center gap-2">
+            <div class="inline-flex items-center gap-5">
               <Icon name="Building" class="w-4 h-4 text-neutral-600" />
-              <span class="text-xs text-neutral-700">{{ t('entities.business.name.label') }}:</span>
-              <span class="text-xs text-neutral-900">{{ (business?.value?.name || auth.business?.name) || '-' }}</span>
-              <span class="text-xs text-neutral-400">•</span>
-              <span class="text-xs text-neutral-700">ID:</span>
-              <span class="text-xs text-neutral-900">{{ businessId }}</span>
+              <span class="flex flex-col md:flex-row gap-x-1">
+                <span class="text-xs text-neutral-400">ID</span>
+                <span class="text-xs text-neutral-900">{{ businessId }}</span>
+              </span>
+              <span class="flex flex-col md:flex-row gap-x-1">
+                <span class="text-xs text-neutral-500">{{ t('entities.business.name.label') }}:</span>
+                <span class="text-xs text-neutral-900 font-bold">{{ (business?.value?.name || auth.business?.name) || '-' }}</span>
+              </span>
             </div>
-            <div class="inline-flex items-center gap-2">
+            <div class="inline-flex items-center gap-5">
               <Icon name="Store" class="w-4 h-4 text-neutral-600" />
-              <span class="text-xs text-neutral-700">{{ t('business_units.title') }}:</span>
-              <span class="text-xs text-neutral-900">{{ selectedBusinessUnit?.name || '-' }}</span>
-              <span class="text-xs text-neutral-400">•</span>
-              <span class="text-xs text-neutral-700">ID:</span>
-              <span class="text-xs text-neutral-900">{{ selectedBusinessUnitId || (auth.businessUnit?.business_unit_id || '-') }}</span>
+              <span class="flex flex-col md:flex-row gap-x-1">
+                <span class="text-xs text-neutral-400">ID</span>
+                <span class="text-xs text-neutral-900">{{ selectedBusinessUnitId || (auth.businessUnit?.business_unit_id || '-') }}</span>
+              </span>
+              <span class="flex flex-col md:flex-row gap-x-1">
+                <span class="text-xs text-neutral-500">{{ t('business_units.title') }}:</span>
+                <span class="text-xs text-neutral-900 font-bold">{{ selectedBusinessUnit?.name || '-' }}</span>
+              </span>
             </div>
           </div>
         </div>
-        <div class="hidden md:block w-full mb-2">
+        <div class="hidden md:block w-full !pb-0 !mb-0">
           <a-tabs v-model:activeKey="tab" size="large">
             <a-tab-pane v-for="t in tabs" :key="t.value" :tab="t.label" />
           </a-tabs>
@@ -116,12 +129,6 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import AppShell from '@components/layout/AppShell.vue'
-import Card from '@components/ui/Card.vue'
-import FormField from '@components/forms/FormField.vue'
-import UploadBox from '@components/ui/UploadBox.vue'
-import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
-import TimeField from '@components/ui/TimeField.vue'
-
 import Icon from '@components/ui/Icon.vue'
 import { useI18n } from 'vue-i18n'
 import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'

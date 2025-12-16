@@ -19,12 +19,12 @@
         :subtitle="subtitle"
       />
       <main class="flex flex-col pr-1.5 flex-1 !w-[100%] min-h-0 py-1 md:py-2 pl-0 md:pl-0 space-y-2 overflow-y-auto overflow-x-hidden bg-neutral-50 dark:bg-slate-950" :style="mainStyle" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;">
-        <PageHeader class="!fixed !z-10 backdrop-blur-[8px] !px-0 !px-2 !mb-0 !py-1 bg-neutral-50/60 dark:bg-slate-950/60 border-b border-neutral-200 dark:border-slate-800" :style="pageHeaderStyle" :mobileMenuInfo="props.layoutDensity" :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
+        <PageHeader class="!fixed !z-10 backdrop-blur-[8px] !px-5 !px-2 !mb-1 !py-2 bg-neutral-50/60 dark:bg-slate-950/60 border-b border-neutral-200 dark:border-slate-800" :style="pageHeaderStyle" :mobileMenuInfo="props.layoutDensity" :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
           <template #actions>
             <slot name="header-actions" />
           </template>
         </PageHeader>
-        <div :class="bodyContentClass" class="grid !pb-[60px] grid-cols-12 relative w-full mt-[78px] md:mt-[58px] pt-1 md:pt-2 px-0 md:px-0 mt-2 !mb-5 !space-y- !md:space-y-2 gap-2 md:gap-2 text-left">
+        <div :class="bodyContentClass" class="grid !pb-[60px] grid-cols-12 relative w-full mt-[98px] md:mt-[74px] pt-1 md:pt-2 px-0 md:px-0 mt-2 !mb-5 !space-y- !md:space-y-2 gap-2 md:gap-2 text-left">
           <slot />
           <slot name="body-content" />
         </div>

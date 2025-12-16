@@ -70,6 +70,7 @@ export default {
     create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', clear: 'Clear', apply: 'Apply', add: 'Add', close: 'Close',
     loading: 'Loading...', noResults: 'No results found',
     unavailable: 'Unavailable',
+    select: 'Select',
     alpha: 'Alpha', beta: 'Beta', gamma: 'Gamma', delta: 'Delta',
     monthsShort: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     weekdaysShort: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
@@ -154,6 +155,9 @@ export default {
       admin: 'Administrator', operator: 'Operator', reception: 'Reception',
       createdAt: 'Created at', createdPeriod: 'Creation period', accessTime: 'Access time', accessTimeRange: 'Access time range'
     }
+  },
+  business_units: {
+    title: 'Business Unit'
   },
   lookups: {
     status: { active: 'Active', inactive: 'Inactive', draft: 'Draft' },
@@ -512,6 +516,11 @@ export default {
       rateAdvancedTitle: 'Advanced Rate', rateAdvancedSubtitle: 'Tooltips and count', tooltipsCustom: 'Custom tooltips', rateWorst: 'worst', rateBad: 'bad', rateOk: 'ok', rateGood: 'good', rateExcellent: 'excellent', count10: 'Count=10',
       switchAdvancedTitle: 'Advanced Switch', switchAdvancedSubtitle: 'States and loading', loading: 'Loading', disabled: 'Disabled', sizeSmall: 'Size small', withLabels: 'With labels',
       inputTitle: 'Input', inputSubtitle: 'Input, Number, Date/Time and AutoComplete', text: 'Text', textPlaceholder: 'Type', textarea: 'Textarea', describePlaceholder: 'Describe', number: 'Number', date: 'Date', datetime: 'Date/Time', time: 'Time', autocomplete: 'AutoComplete',
+      draggerClickOrDrag: 'Click or drag file to this area',
+      draggerHint: 'Support for single or bulk upload',
+      preview: 'Preview',
+      confirmDeleteTitle: 'Are you sure?',
+      confirmDeleteMessage: 'Do you want to remove this image permanently?',
       autocompleteSubtitle: 'Assisted search', basic: 'Basic', manyOptions: 'With many options', noOptionsFree: 'No options (free)', typeFreely: 'Type freely', placeholderCustom: 'Custom placeholder', searchTechnologies: 'Search technologies',
       toggleTitle: 'Toggle', toggleSubtitle: 'Checkbox and Switch', checkboxBasic: 'Basic checkbox', acceptTerms: 'Accept terms', checkboxDisabled: 'Disabled checkbox', option: 'Option', switchBasic: 'Basic switch', switchWithLabels: 'Switch with labels', on: 'On', off: 'Off', switchSmall: 'Small switch',
       choiceTitle: 'Choice', choiceSubtitle: 'Radio and Checkbox Group', radioHorizontal: 'Horizontal radio', radioVertical: 'Vertical radio', radioButtons: 'Radio with buttons', checkboxGroup: 'Checkbox Group', checkboxGroupVertical: 'Checkbox Group (vertical)', optionA: 'Option A', optionB: 'Option B', optionC: 'Option C',

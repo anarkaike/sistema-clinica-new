@@ -93,6 +93,7 @@ export default {
     loading: 'Cargando...',
     noResults: 'Sin resultados encontrados',
     unavailable: 'No disponible',
+    select: 'Seleccionar',
     alpha: 'Alfa', 
     beta: 'Beta', 
     gamma: 'Gamma', 
@@ -226,6 +227,9 @@ export default {
     created: 'Usuario creado con éxito',
     updated: 'Usuario actualizado con éxito',
     saveFailed: 'Error al guardar'
+  },
+  business_units: {
+    title: 'Unidad de Negocio'
   },
   services: {
     title: 'Servicios',
@@ -398,6 +402,14 @@ export default {
         campaigns: 'Campañas',
         adjustments: 'Ajustes'
       }
+    },
+    form: {
+      selectFile: 'Seleccionar',
+      draggerClickOrDrag: 'Haga clic o arrastre el archivo a esta área',
+      draggerHint: 'Soporte para carga única o múltiple',
+      preview: 'Vista previa',
+      confirmDeleteTitle: '¿Estás seguro?',
+      confirmDeleteMessage: '¿Deseas eliminar esta imagen permanentemente?'
     }
   },
   lookups: {

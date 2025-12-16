@@ -11,7 +11,7 @@
     <div class="hidden md:flex items-center gap-2 !text-right">
       <slot name="actions" />
     </div>
-    <div class="md:hidden !min-w-[100px] !text-right flex flex-col md:flex-row items-center !justify-end tex-right">
+    <div class="md:hidden !min-w-[100px] nowrap !text-right flex flex-col md:flex-row items-center !justify-end tex-right">
       <GlobalButton
         onlyicon
         icon="MoreHorizontal"

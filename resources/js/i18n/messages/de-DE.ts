@@ -127,6 +127,14 @@ const deDE: MessageSchema = {
       deleted: 'Gelöscht',
       deletedDesc: 'Eintrag erfolgreich gelöscht',
       confirmSave: 'Speichern bestätigen?'
+    },
+    form: {
+      selectFile: 'Auswählen',
+      draggerClickOrDrag: 'Klicken oder ziehen Sie die Datei in diesen Bereich',
+      draggerHint: 'Unterstützung für Einzel- oder Massenupload',
+      preview: 'Vorschau',
+      confirmDeleteTitle: 'Sind Sie sicher?',
+      confirmDeleteMessage: 'Möchten Sie dieses Bild dauerhaft entfernen?'
     }
   },
   common: {

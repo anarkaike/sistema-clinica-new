@@ -232,6 +232,14 @@ const frFR: MessageSchema = {
       deleted: 'Supprimé',
       deletedDesc: 'Enregistrement supprimé avec succès',
       confirmSave: 'Confirmer l’enregistrement ?'
+    },
+    form: {
+      selectFile: 'Sélectionner',
+      draggerClickOrDrag: 'Cliquez ou faites glisser le fichier vers cette zone',
+      draggerHint: 'Prise en charge du téléchargement unique ou multiple',
+      preview: 'Aperçu',
+      confirmDeleteTitle: 'Êtes-vous sûr ?',
+      confirmDeleteMessage: 'Voulez-vous supprimer cette image définitivement ?'
     }
   },
   users: {
