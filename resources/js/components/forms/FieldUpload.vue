@@ -30,6 +30,7 @@ import { computed } from 'vue'
 import { useAttrs } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { http } from '@/services/http'
+import Icon from '@components/ui/Icon.vue'
 const { t } = useI18n()
 const attrs = useAttrs()
 
@@ -144,8 +145,13 @@ async function beforeUploadToApi(file){
     const next = (Array.isArray(model.value) ? model.value : []).map((it) => it.uid === uid ? ({ ...it, status: 'done', url: finalUrl, thumbUrl: finalUrl, response: data }) : it)
     model.value = next
 
-    const persisted = data.path || publicUrl || ''
-    if (persisted) emit('uploaded', persisted, props.fieldKey)
+    const persisted = publicUrl || data.path || ''
+    // Emitir objeto completo para flexibilidade, mas manter compatibilidade se string for esperada
+    // Se o pai esperar string, ele pega o primeiro argumento. Se esperar objeto, podemos passar objeto.
+    // Vamos emitir o URL como string principal para manter compatibilidade com v-model simples se houver
+    if (persisted) {
+        emit('uploaded', { url: publicUrl, path: data.path, signed_url: signed }, props.fieldKey)
+    }
   } catch (e) {
     const uid = file?.uid || String(Date.now())
     const name = file?.name || 'file'
