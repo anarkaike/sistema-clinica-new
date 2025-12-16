@@ -2,6 +2,7 @@
   <AppShell
     title-icon="LayoutDashboard"
     :title="t('settings.title')"
+    class="card-container"
     :subtitle="t('settings.subtitle')"
     :useGridLayout="true"
     :layoutDensity="mobileView"
@@ -87,8 +88,8 @@
             </div>
           </div>
         </div>
-        <div class="hidden md:block w-full !pb-0 !mb-0">
-          <a-tabs v-model:activeKey="tab" size="large">
+        <div class="hidden md:block w-full !pb-0 !mb-0 !text-center">
+          <a-tabs  type="card" v-model:activeKey="tab" size="large" class="w-[calc(100%-20px)] text-center !mx-[10px]">
             <a-tab-pane v-for="t in tabs" :key="t.value" :tab="t.label" />
           </a-tabs>
         </div>
@@ -249,5 +250,23 @@ async function onSave(){
   display: flex;
   align-items: center;
   gap: 8px;
+}
+</style>
+
+<style scoped>
+:deep(.ant-tabs-tab-active) {
+  background: rgba(255,255,255,0.1) !important;
+  
+  border-top-width: 1px !important;
+  border-top-color: #CCC !important;
+
+  border-left-width: 2px !important;
+  border-left-color: #CCC !important;
+
+  border-right-width: 2px !important;
+  border-right-color: #CCC !important;
+
+  margin-left: 5px !important;
+  margin-right: 5px !important;
 }
 </style>
