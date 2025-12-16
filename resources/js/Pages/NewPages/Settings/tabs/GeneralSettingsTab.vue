@@ -1,10 +1,17 @@
 <template>
   <div class="space-y-2 !w-full">
     <Card :title="t('settings.brandIdentity')" class="!w-full">
-      <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-1 gap-4">
-        <div>
+      <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="md:col-span-1">
           <label class="text-xs text-neutral-500">{{ t('settings.corporateName') }}</label>
-          <input v-model="corporateName" class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
+          <input v-model="formData.business.name" class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
+          <p v-if="serverErrors['business.name']" class="text-red-400 text-xs mt-1">{{ serverErrors['business.name'][0] }}</p>
+        </div>
+        <div class="md:col-span-2">
+          <p v-if="serverErrors['business.market_vertical_id']" class="text-red-400 text-xs mt-1 mb-1">{{ serverErrors['business.market_vertical_id'][0] }}</p>
+          <FormField name="market_vertical_id" id="market_vertical_id" :label="t('entities.marketVertical.label')" type="select" icon-left="Building"
+            v-model:value="formData.business.market_vertical_id" :placeholder="t('entities.marketVertical.placeholder')" :options="mvOptions" :searchable="false"
+          />
         </div>
       </div>
       <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -16,11 +23,11 @@
     </Card>
     <Card :title="t('settings.brandColors')" class="!w-full">
       <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <FormField class="order-1 md:order-1" v-model:value="brandColor" id="brandColor" :label="t('settings.color.brand')" type="color" @change="(v)=>onColorChange('brand', v)" />
-        <FormField class="order-3 md:order-2" v-model:value="primaryColor" id="primaryColor" :label="t('settings.color.primary')" type="color" @change="(v)=>onColorChange('primary', v)" />
-        <FormField class="order-5 md:order-3 row-span-2 !mt-[15px]" v-model:value="bgLoginGradient" id="bgLoginGradient" :label="t('settings.color.bgLogin')" type="gradient" @change="(v)=>onColorChange('bgLogin', v)" />
-        <FormField class="order-2 md:order-4" v-model:value="highlightColor" id="highlightColor" :label="t('settings.color.highlight')" type="color" @change="(v)=>onColorChange('highlight', v)" />
-        <FormField class="order-4 md:order-5" v-model:value="secondaryColor" id="secondaryColor" :label="t('settings.color.secondary')" type="color" @change="(v)=>onColorChange('secondary', v)" />
+        <FormField class="order-1 md:order-1" v-model:value="formData.business.colors.brand" id="brandColor" :label="t('settings.color.brand')" type="color" />
+        <FormField class="order-3 md:order-2" v-model:value="formData.business.colors.primary" id="primaryColor" :label="t('settings.color.primary')" type="color" />
+        <FormField class="order-5 md:order-3 row-span-2 !mt-[15px]" v-model:value="formData.business.colors.bgLogin" id="bgLoginGradient" :label="t('settings.color.bgLogin')" type="gradient" />
+        <FormField class="order-2 md:order-4" v-model:value="formData.business.colors.highlight" id="highlightColor" :label="t('settings.color.highlight')" type="color" />
+        <FormField class="order-4 md:order-5" v-model:value="formData.business.colors.secondary" id="secondaryColor" :label="t('settings.color.secondary')" type="color" />
       </div>
       <div v-else class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
@@ -36,22 +43,25 @@
       <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="space-y-2 !h-[calc(100%-30px)] ">
           <label class="text-xs text-neutral-500">{{ t('settings.image.logo') }}</label>
-          <div v-if="logoFiles.length > 0" class="relative group w-full h-32 border border-dashed border-gray-300 rounded-lg flex items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors">
-            <img :src="logoFiles[0].url || logoFiles[0].thumbUrl" class="max-h-full max-w-full object-contain p-2" />
+          <div v-show="logoFiles.length > 0" class="relative group w-full h-32 border border-dashed border-gray-300 rounded-lg flex items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors">
+            <img v-if="logoFiles[0]" :src="logoFiles[0].url || logoFiles[0].thumbUrl" class="max-h-full max-w-full object-contain p-2" />
             <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
               <button type="button" @click="handleRemoveLogo" class="bg-white text-red-500 rounded-full p-1 shadow-md hover:bg-red-50 focus:outline-none transition-colors border border-gray-200">
                 <Icon name="X" class="w-4 h-4" />
               </button>
             </div>
+            <div v-if="logoFiles[0]?.status === 'uploading'" class="absolute inset-0 flex items-center justify-center bg-white/50">
+               <Icon name="Loader2" class="w-6 h-6 animate-spin text-primary-500" />
+            </div>
           </div>
           <FieldUpload
-            v-else
+            v-show="logoFiles.length === 0"
             class="w-full"
             v-model:fileList="logoFiles"
             :dragger="true"
             :accept="'image/*'"
             :maxCount="1"
-            :showUploadList="true"
+            :showUploadList="false"
             :auto="true"
             fieldKey="logo"
             @uploaded="handleLogoUploaded"
@@ -65,22 +75,25 @@
         </div>
         <div class="space-y-2 !h-[calc(100%-30px)] ">
           <label class="text-xs text-neutral-500">{{ t('settings.image.loginBackground') }}</label>
-          <div v-if="loginBgFiles.length > 0" class="relative group w-full h-32 border border-dashed border-gray-300 rounded-lg flex items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors">
-            <img :src="loginBgFiles[0].url || loginBgFiles[0].thumbUrl" class="max-h-full max-w-full object-contain p-2" />
+          <div v-show="loginBgFiles.length > 0" class="relative group w-full h-32 border border-dashed border-gray-300 rounded-lg flex items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors">
+            <img v-if="loginBgFiles[0]" :src="loginBgFiles[0].url || loginBgFiles[0].thumbUrl" class="max-h-full max-w-full object-contain p-2" />
             <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
               <button type="button" @click="handleRemoveLoginBg" class="bg-white text-red-500 rounded-full p-1 shadow-md hover:bg-red-50 focus:outline-none transition-colors border border-gray-200">
                 <Icon name="X" class="w-4 h-4" />
               </button>
             </div>
+            <div v-if="loginBgFiles[0]?.status === 'uploading'" class="absolute inset-0 flex items-center justify-center bg-white/50">
+               <Icon name="Loader2" class="w-6 h-6 animate-spin text-primary-500" />
+            </div>
           </div>
           <FieldUpload
-            v-else
+            v-show="loginBgFiles.length === 0"
             class="w-full"
             v-model:fileList="loginBgFiles"
             :dragger="true"
             :accept="'image/*'"
             :maxCount="1"
-            :showUploadList="true"
+            :showUploadList="false"
             :auto="true"
             fieldKey="loginBackground"
             @uploaded="handleLoginBgUploaded"
@@ -106,7 +119,7 @@
 </template>
 
 <script setup>
-import { ref, watch, h, computed, createVNode } from 'vue'
+import { ref, watch, h, computed, createVNode, reactive } from 'vue'
 import { Modal } from 'ant-design-vue'
 import Card from '@components/ui/Card.vue'
 import FormField from '@components/forms/FormField.vue'
@@ -117,6 +130,9 @@ import { useI18n } from 'vue-i18n'
 import { autoModules } from '@/modules/auto/entities'
 import { useAuthStore } from '@/stores/auth'
 import { pinia } from '@/stores'
+import { useQuery } from '@tanstack/vue-query'
+import { getJSON } from '@/services/http'
+
 const { t } = useI18n()
 
 const props = defineProps({
@@ -125,49 +141,60 @@ const props = defineProps({
     loading: { type: Boolean, default: false },
   })
 
-  const auth = useAuthStore(pinia)
+const auth = useAuthStore(pinia)
+const serverErrors = ref({})
 
-  console.log('GeneralSettingsTab:props.business', props.business)
-  console.log('GeneralSettingsTab:props.businessId', props.businessId)
-  console.log('GeneralSettingsTab:auth.user', auth.user)
-  console.log('GeneralSettingsTab:auth.business', auth.business)
+// Estrutura reativa centralizada conforme solicitado
+const formData = ref({
+  business: {
+    name: '',
+    market_vertical_id: null,
+    colors: {
+      brand: '#2377FF',
+      primary: '#2377FF',
+      secondary: '#FFFFFF',
+      highlight: '#2377FF',
+      textGeneral: '#000000',
+      textSoft: '#333333',
+      bgLogin: { gradient: [ { color: '#000000', position: 0 }, { color: '#1f2937', position: 100 } ], gradientAngle: 0 }
+    },
+    images: {
+      logo: '',
+      loginBackground: ''
+    }
+  }
+})
 
-  const corporateName = ref(props.business?.name || '')
-watch(() => props.business, (b) => { corporateName.value = (b?.name || '') }, { immediate: true, deep: true })
+const { data: mvList } = useQuery({
+  queryKey: ['market_verticals'],
+  queryFn: async () => {
+    const res = await getJSON('/v1/market-verticals')
+    return res?.data || []
+  },
+  staleTime: 1000 * 60 * 60
+})
 
-const brandColor = ref('#2377FF')
-const primaryColor = ref('#2377FF')
-const secondaryColor = ref('#FFFFFF')
-const highlightColor = ref('#2377FF')
-const textGeneralColor = ref('#000000')
-const textSoftColor = ref('#333333')
-const bgLoginGradient = ref({ gradient: [ { color: '#000000', position: 0 }, { color: '#1f2937', position: 100 } ], gradientAngle: 0 })
+const mvOptions = computed(() => {
+  return (mvList.value || []).map(m => ({
+    label: m.name,
+    value: m.id ?? m.market_vertical_id
+  }))
+})
+
 const businessId = computed(() => {
-  const id = (
-      props.businessId ||
-      props.business?.business_id ||
-      props.business?.id ||
-      auth.user?.business_id ||
-      auth.business?.business_id ||
-      auth.business?.id ||
-      0
-    )
-  console.log('computed:businessId', Number(id || 0))
-  return Number(id || 0)
+  return Number(
+    props.businessId ||
+    props.business?.business_id ||
+    props.business?.id ||
+    auth.user?.business_id ||
+    auth.business?.business_id ||
+    auth.business?.id ||
+    0
+  )
 })
 
 const logoFiles = ref([])
 const loginBgFiles = ref([])
-watch(() => props.business?.images, (imgs) => {
-  try {
-    const logoPersisted = String(imgs?.logo || '')
-    const bgPersisted = String(imgs?.loginBackground || '')
-    if (logoPersisted) refreshSignedPreview('logo', logoPersisted)
-    else logoFiles.value = []
-    if (bgPersisted) refreshSignedPreview('loginBackground', bgPersisted)
-    else loginBgFiles.value = []
-  } catch {}
-}, { immediate: true, deep: true })
 
 function makeFile(url, name){
   const n = name || 'image'
@@ -177,100 +204,140 @@ function makeFile(url, name){
 
 async function refreshSignedPreview(key, url){
   try {
+    // Se a URL já for pública (http), usamos direto sem assinar,
+    // pois o bucket é publico e assinar pode ser lento ou falhar.
+    if (url && url.startsWith('http')) {
+       if (key === 'logo') logoFiles.value = makeFile(url, 'logo')
+       if (key === 'loginBackground') loginBgFiles.value = makeFile(url, 'loginBackground')
+       return
+    }
+
     const res = await http.post('/v1/uploads/sign', { url })
     const signed = res?.signed_url || res?.data?.signed_url || ''
     const finalUrl = signed || url
     if (key === 'logo') logoFiles.value = makeFile(finalUrl, 'logo')
     if (key === 'loginBackground') loginBgFiles.value = makeFile(finalUrl, 'loginBackground')
-  } catch {}
-}
-
-function currentColors(){
-  const c = props.business?.colors || {}
-  return {
-    brand: c.brand || brandColor.value,
-    primary: c.primary || primaryColor.value,
-    secondary: c.secondary || secondaryColor.value,
-    highlight: c.highlight || highlightColor.value,
-    textGeneral: c.textGeneral || textGeneralColor.value,
-    textSoft: c.textSoft || textSoftColor.value,
-    bgLogin: c.bgLogin || { gradient: [...bgLoginGradient.value.gradient], gradientAngle: bgLoginGradient.value.gradientAngle }
+  } catch (e) {
+    // Fallback: use original url if signing fails
+    console.warn('Sign preview failed, using original url', e)
+    if (key === 'logo') logoFiles.value = makeFile(url, 'logo')
+    if (key === 'loginBackground') loginBgFiles.value = makeFile(url, 'loginBackground')
   }
 }
 
-watch(() => props.business?.colors, (c) => {
-  try {
-    if (!c) return
-    if (c.brand) brandColor.value = c.brand
-    if (c.primary) primaryColor.value = c.primary
-    if (c.secondary) secondaryColor.value = c.secondary
-    if (c.highlight) highlightColor.value = c.highlight
-    if (c.textGeneral) textGeneralColor.value = c.textGeneral
-    if (c.textSoft) textSoftColor.value = c.textSoft
-    if (c.bgLogin?.gradient) bgLoginGradient.value.gradient = [...c.bgLogin.gradient]
-    if (typeof c.bgLogin?.gradientAngle === 'number') bgLoginGradient.value.gradientAngle = c.bgLogin.gradientAngle
-  } catch {}
+function updatePreviews(imgs){
+  const logoPersisted = String(imgs?.logo || '')
+  const bgPersisted = String(imgs?.loginBackground || '')
+  
+  if (logoPersisted) {
+    // Evita resetar se já tiver o arquivo carregado corretamente para evitar flickers
+    if (logoFiles.value.length === 0 || logoFiles.value[0].url !== logoPersisted) {
+        refreshSignedPreview('logo', logoPersisted)
+    }
+  } else {
+    logoFiles.value = []
+  }
+
+  if (bgPersisted) {
+     if (loginBgFiles.value.length === 0 || loginBgFiles.value[0].url !== bgPersisted) {
+        refreshSignedPreview('loginBackground', bgPersisted)
+     }
+  } else {
+    loginBgFiles.value = []
+  }
+}
+
+// Inicialização do formData
+watch(() => props.business, (b) => { 
+  if (!b) return
+  
+  // Mapeamento inicial
+  formData.value.business.name = b.name || ''
+  formData.value.business.market_vertical_id = b.market_vertical_id || null
+  
+  // Cores
+  const c = b.colors || {}
+  formData.value.business.colors.brand = c.brand || '#2377FF'
+  formData.value.business.colors.primary = c.primary || '#2377FF'
+  formData.value.business.colors.secondary = c.secondary || '#FFFFFF'
+  formData.value.business.colors.highlight = c.highlight || '#2377FF'
+  formData.value.business.colors.textGeneral = c.textGeneral || '#000000'
+  formData.value.business.colors.textSoft = c.textSoft || '#333333'
+  
+  if (c.bgLogin) {
+    formData.value.business.colors.bgLogin = {
+      gradient: [...(c.bgLogin.gradient || [])],
+      gradientAngle: c.bgLogin.gradientAngle ?? 0
+    }
+  }
+
+  // Imagens
+  const i = b.images || {}
+  formData.value.business.images.logo = i.logo || ''
+  formData.value.business.images.loginBackground = i.loginBackground || ''
+  
+  // Atualiza previews
+  updatePreviews(i)
 }, { immediate: true, deep: true })
 
-
-
-let colorDebounceTimer = null
-function onColorChange(key, value){
-
-  if (!businessId.value) {
-    console.log('onColorChange:businessId is falsy', businessId.value)
-    return
-  }
-  try {
-    const prev = (props.business?.colors || {})[key]
-    if (prev === value) {
-      console.log('onColorChange:valor igual ao atual, não atualiza', key, value)
-      return
-    }
-  } catch {}
-  console.log('onColorChange:businessId', businessId.value)
-  console.log('onColorChange:data', { key, value })
-  const colors = currentColors()
-  colors[key] = value
-  try { clearTimeout(colorDebounceTimer) } catch {}
-  colorDebounceTimer = setTimeout(() => {
-    autoModules.businesses.api.update(businessId.value, { colors })
-  }, 300)
-}
-
-async function confirmAndSaveImage(key, path){
-  try {
-    if (!businessId.value) return
-    const url = String(path || '')
-    if (url.startsWith('blob:')) return
-    await autoModules.businesses.api.update(businessId.value, { images: { [key]: url } })
-  } catch {}
-}
-
-function getSavePayload(){
-  return {
-    bgLogin: { gradient: [...bgLoginGradient.value.gradient], gradientAngle: bgLoginGradient.value.gradientAngle }
+// Debounce Utility
+function debounce(func, wait) {
+  let timeout
+  return function(...args) {
+    clearTimeout(timeout)
+    timeout = setTimeout(() => func.apply(this, args), wait)
   }
 }
 
-async function saveAll(){
+// Auto Save Watcher
+const debouncedSave = debounce(async () => {
   if (!businessId.value) return
-  const colors = currentColors()
-  const payload = { colors }
+  serverErrors.value = {}
+  
   try {
-    const currentName = props.business?.name || ''
-    if ((corporateName.value || '') !== currentName) {
-      payload.name = corporateName.value
+    const payload = { ...formData.value.business }
+    // Limpeza ou formatação se necessário antes do envio
+    await autoModules.businesses.api.update(businessId.value, payload)
+    console.log('AutoSave: success', payload)
+  } catch (e) {
+    console.error('AutoSave: error', e)
+    if (e.response?.status === 422 && e.response?.data?.errors) {
+      serverErrors.value = e.response.data.errors
     }
-    console.log('settings:saveAll', { payload, businessId: businessId.value })
-  } catch {}
-  await autoModules.businesses.api.update(businessId.value, payload)
+  }
+}, 700)
+
+watch(() => formData.value.business, (newVal, oldVal) => {
+  debouncedSave()
+}, { deep: true })
+
+
+// Handlers de Upload
+function handleLogoUploaded(payload){ 
+  let url = payload
+  if (typeof payload === 'object' && payload !== null) {
+     url = payload.url || payload.path || ''
+  }
+  console.log('handleLogoUploaded', url)
+  if (url) {
+    logoFiles.value = makeFile(url, 'logo')
+  }
+  formData.value.business.images.logo = url
+  // O watcher pegará a mudança e salvará
 }
 
-defineExpose({ getSavePayload, saveAll })
-
-function handleLogoUploaded(path){ confirmAndSaveImage('logo', path) }
-function handleLoginBgUploaded(path){ confirmAndSaveImage('loginBackground', path) }
+function handleLoginBgUploaded(payload){ 
+  let url = payload
+  if (typeof payload === 'object' && payload !== null) {
+     url = payload.url || payload.path || ''
+  }
+  console.log('handleLoginBgUploaded', url)
+  if (url) {
+    loginBgFiles.value = makeFile(url, 'loginBackground')
+  }
+  formData.value.business.images.loginBackground = url
+  // O watcher pegará a mudança e salvará
+}
 
 function handleRemoveLogo() {
   Modal.confirm({
@@ -281,8 +348,8 @@ function handleRemoveLogo() {
     okType: 'danger',
     cancelText: t('common.no') || 'Não',
     onOk() {
+      formData.value.business.images.logo = ''
       logoFiles.value = []
-      confirmAndSaveImage('logo', '')
     }
   })
 }
@@ -296,8 +363,8 @@ function handleRemoveLoginBg() {
     okType: 'danger',
     cancelText: t('common.no') || 'Não',
     onOk() {
+      formData.value.business.images.loginBackground = ''
       loginBgFiles.value = []
-      confirmAndSaveImage('loginBackground', '')
     }
   })
 }

@@ -19,6 +19,6 @@ class UserRequest extends Request
 
     public function updateRules(): array
     {
-        return ['cpf' => [Rule::unique('users', 'cpf')->ignore($this->route('id'))], 'auth_user_id' => ['nullable', 'uuid', Rule::unique('users', 'auth_user_id')->ignore($this->route('id'))], 'email' => [Rule::unique('users', 'email')->ignore($this->route('id'))]];
+        return ['cpf' => [Rule::unique('users', 'cpf')->ignore($this->route('user'))], 'auth_user_id' => ['nullable', 'uuid', Rule::unique('users', 'auth_user_id')->ignore($this->route('user'))], 'email' => [Rule::unique('users', 'email')->ignore($this->route('user'))]];
     }
 }

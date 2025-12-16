@@ -32,11 +32,16 @@ class UploadController extends Controller
             }
             $url = Storage::disk('s3')->url($path);
             if (! is_string($url) || $url === '') {
-                $endpoint = config('filesystems.disks.s3.url') ?: config('filesystems.disks.s3.endpoint');
-                $bucket = config('filesystems.disks.s3.bucket');
-                if (is_string($endpoint) && is_string($bucket) && $endpoint !== '' && $bucket !== '') {
-                    $base = rtrim($endpoint, '/');
-                    $url = $base.'/'.$bucket.'/'.$path;
+                $endpoint = config('filesystems.disks.s3.url');
+                if ($endpoint) {
+                    $url = rtrim($endpoint, '/') . '/' . ltrim($path, '/');
+                } else {
+                    $endpoint = config('filesystems.disks.s3.endpoint');
+                    $bucket = config('filesystems.disks.s3.bucket');
+                    if (is_string($endpoint) && is_string($bucket) && $endpoint !== '' && $bucket !== '') {
+                        $base = rtrim($endpoint, '/');
+                        $url = $base.'/'.$bucket.'/'.$path;
+                    }
                 }
             }
             $signedUrl = null;
