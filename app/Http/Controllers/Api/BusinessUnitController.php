@@ -6,7 +6,9 @@ use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Resources\BusinessUnitResource;
 use App\Http\Requests\BusinessUnitRequest;
 use App\Models\BusinessUnit;
+use App\Services\TenantContext;
 use App\Support\SyncValidator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 
 class BusinessUnitController extends ResourceController
@@ -19,6 +21,7 @@ class BusinessUnitController extends ResourceController
 
     public function __construct()
     {
+        parent::__construct();
         $this->authorizeResource(BusinessUnit::class, 'business_unit');
     }
 
@@ -35,6 +38,33 @@ class BusinessUnitController extends ResourceController
     public function exposedScopes(): array
     {
         return ['forBusiness', 'changedSince', 'excludeIds', 'onlyDeleted'];
+    }
+
+    protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
+    {
+        $model = $this->resolveModel();
+        $query = $model->newQuery();
+        $ctx = TenantContext::fromRequest($request);
+        $businessId = (int) ($ctx->businessId() ?: 0);
+        if ($businessId) {
+            if (method_exists($model, 'scopeForBusiness')) {
+                $query = $query->forBusiness($businessId);
+            } else {
+                $table = $model->getTable();
+                $query->where($table.'.business_id', $businessId);
+            }
+        }
+        $term = $request->get('search');
+        if ($term) {
+            $like = '%'.$term.'%';
+            $query->where(function ($q) use ($like) {
+                $q->where('name', 'like', $like)
+                  ->orWhere('email', 'like', $like)
+                  ->orWhere('phone', 'like', $like)
+                  ->orWhere('address', 'like', $like);
+            });
+        }
+        return $query;
     }
 
     public function sync(\Illuminate\Http\Request $request)

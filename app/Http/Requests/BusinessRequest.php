@@ -19,6 +19,10 @@ class BusinessRequest extends Request
 
     public function updateRules(): array
     {
-        return ['name' => [Rule::unique('businesses', 'name')->ignore($this->route('id'))], 'domain' => [Rule::unique('businesses', 'domain')->ignore($this->route('id'))], 'slug' => [Rule::unique('businesses', 'slug')->ignore($this->route('id'))]];
+        return [
+            'name' => [Rule::unique('businesses', 'name')->ignore($this->route('id'), 'business_id')],
+            'domain' => [Rule::unique('businesses', 'domain')->ignore($this->route('id'), 'business_id')],
+            'slug' => [Rule::unique('businesses', 'slug')->ignore($this->route('id'), 'business_id')],
+        ];
     }
 }
