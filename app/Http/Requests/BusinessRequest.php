@@ -9,7 +9,7 @@ class BusinessRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['market_vertical_id' => 'integer|exists:market_verticals,market_vertical_id', 'name' => 'string|max:255', 'plan_id' => 'integer|exists:plans,plan_id', 'domain' => 'string|max:255', 'slug' => 'string|max:100', 'colors' => '', 'images' => '', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
+        return ['market_vertical_id' => 'integer|exists:market_verticals,market_vertical_id', 'name' => 'string|max:255', 'plan_id' => 'integer|exists:plans,plan_id', 'domain' => 'string|max:255', 'slug' => 'string|max:100', 'colors' => 'nullable|array', 'images' => 'nullable|array', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
     }
 
     public function storeRules(): array
@@ -20,9 +20,9 @@ class BusinessRequest extends Request
     public function updateRules(): array
     {
         return [
-            'name' => [Rule::unique('businesses', 'name')->ignore($this->route('id'), 'business_id')],
-            'domain' => [Rule::unique('businesses', 'domain')->ignore($this->route('id'), 'business_id')],
-            'slug' => [Rule::unique('businesses', 'slug')->ignore($this->route('id'), 'business_id')],
+            'name' => [Rule::unique('businesses', 'name')->ignore($this->route('business'), 'business_id')],
+            'domain' => [Rule::unique('businesses', 'domain')->ignore($this->route('business'), 'business_id')],
+            'slug' => [Rule::unique('businesses', 'slug')->ignore($this->route('business'), 'business_id')],
         ];
     }
 }

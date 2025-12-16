@@ -15,7 +15,7 @@ class BusinessController extends ResourceController
 
     public function update(Request $request, ...$args)
     {
-        $id = $args[0] ?? $request->route('id');
+        $id = $args[0] ?? $request->route('business');
         $model = $this->resolveModel()->newQuery()->findOrFail($id);
         $data = $request->validated();
 
