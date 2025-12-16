@@ -34,7 +34,7 @@
     </Card>
     <Card :title="t('settings.brandImages')" class="!w-full">
       <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="space-y-2">
+        <div class="space-y-2 !h-[calc(100%-30px)] ">
           <label class="text-xs text-neutral-500">{{ t('settings.image.logo') }}</label>
           <div v-if="logoFiles.length > 0" class="relative group w-full h-32 border border-dashed border-gray-300 rounded-lg flex items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors">
             <img :src="logoFiles[0].url || logoFiles[0].thumbUrl" class="max-h-full max-w-full object-contain p-2" />
@@ -46,6 +46,7 @@
           </div>
           <FieldUpload
             v-else
+            class="w-full"
             v-model:fileList="logoFiles"
             :dragger="true"
             :accept="'image/*'"
@@ -55,12 +56,14 @@
             fieldKey="logo"
             @uploaded="handleLogoUploaded"
           >
-            <p class="ant-upload-drag-icon"><Icon name="Inbox" class="mx-auto w-10 h-10 text-gray-400" /></p>
-            <p class="ant-upload-text">{{ t('components.form.draggerClickOrDrag') }}</p>
-            <p class="ant-upload-hint">{{ t('components.form.draggerHint') }}</p>
+            <div class="py-2 px-2">
+              <Icon name="Inbox" class="mx-auto w-8 h-8 text-gray-400 mb-2" />
+              <p class="text-sm font-medium text-gray-600 mb-1 leading-tight">{{ t('components.form.draggerClickOrDrag') }}</p>
+              <p class="text-xs text-gray-400 leading-tight">{{ t('components.form.draggerHint') }}</p>
+            </div>
           </FieldUpload>
         </div>
-        <div class="space-y-2">
+        <div class="space-y-2 !h-[calc(100%-30px)] ">
           <label class="text-xs text-neutral-500">{{ t('settings.image.loginBackground') }}</label>
           <div v-if="loginBgFiles.length > 0" class="relative group w-full h-32 border border-dashed border-gray-300 rounded-lg flex items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors">
             <img :src="loginBgFiles[0].url || loginBgFiles[0].thumbUrl" class="max-h-full max-w-full object-contain p-2" />
@@ -72,6 +75,7 @@
           </div>
           <FieldUpload
             v-else
+            class="w-full"
             v-model:fileList="loginBgFiles"
             :dragger="true"
             :accept="'image/*'"
@@ -238,7 +242,7 @@ async function confirmAndSaveImage(key, path){
   try {
     if (!businessId.value) return
     const url = String(path || '')
-    if (!url || url.startsWith('blob:')) return
+    if (url.startsWith('blob:')) return
     await autoModules.businesses.api.update(businessId.value, { images: { [key]: url } })
   } catch {}
 }

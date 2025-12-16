@@ -84,9 +84,8 @@ const model = computed({
 })
 
 const styleObj = computed(() => {
-  if (attrs.style) return attrs.style
   const mw = typeof props.minWidth === 'number' ? props.minWidth + 'px' : props.minWidth
-  return { minWidth: mw }
+  return { minWidth: mw, width: '100%' }
 })
 
 const baseProps = computed(() => ({
