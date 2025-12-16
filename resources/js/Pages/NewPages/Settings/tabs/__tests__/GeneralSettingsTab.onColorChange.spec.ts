@@ -27,7 +27,7 @@ describe('GeneralSettingsTab onColorChange', () => {
         stubs: {
           Card: { template: '<div><slot /></div>' },
           FormField: { template: '<input />' },
-          UploadBox: { template: '<div />' }
+          FieldUpload: { template: '<div />' }
         }
       }
     })

@@ -34,8 +34,58 @@
     </Card>
     <Card :title="t('settings.brandImages')" class="!w-full">
       <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <UploadBox :label="t('settings.image.logo')" fieldKey="logo" @uploaded="handleLogoUploaded" />
-        <UploadBox :label="t('settings.image.loginBackground')" fieldKey="loginBackground" @uploaded="handleLoginBgUploaded" />
+        <div class="space-y-2">
+          <label class="text-xs text-neutral-500">{{ t('settings.image.logo') }}</label>
+          <div v-if="logoFiles.length > 0" class="relative group w-full h-32 border border-dashed border-gray-300 rounded-lg flex items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors">
+            <img :src="logoFiles[0].url || logoFiles[0].thumbUrl" class="max-h-full max-w-full object-contain p-2" />
+            <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <button type="button" @click="handleRemoveLogo" class="bg-white text-red-500 rounded-full p-1 shadow-md hover:bg-red-50 focus:outline-none transition-colors border border-gray-200">
+                <Icon name="X" class="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+          <FieldUpload
+            v-else
+            v-model:fileList="logoFiles"
+            :dragger="true"
+            :accept="'image/*'"
+            :maxCount="1"
+            :showUploadList="true"
+            :auto="true"
+            fieldKey="logo"
+            @uploaded="handleLogoUploaded"
+          >
+            <p class="ant-upload-drag-icon"><Icon name="Inbox" class="mx-auto w-10 h-10 text-gray-400" /></p>
+            <p class="ant-upload-text">{{ t('components.form.draggerClickOrDrag') }}</p>
+            <p class="ant-upload-hint">{{ t('components.form.draggerHint') }}</p>
+          </FieldUpload>
+        </div>
+        <div class="space-y-2">
+          <label class="text-xs text-neutral-500">{{ t('settings.image.loginBackground') }}</label>
+          <div v-if="loginBgFiles.length > 0" class="relative group w-full h-32 border border-dashed border-gray-300 rounded-lg flex items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors">
+            <img :src="loginBgFiles[0].url || loginBgFiles[0].thumbUrl" class="max-h-full max-w-full object-contain p-2" />
+            <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <button type="button" @click="handleRemoveLoginBg" class="bg-white text-red-500 rounded-full p-1 shadow-md hover:bg-red-50 focus:outline-none transition-colors border border-gray-200">
+                <Icon name="X" class="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+          <FieldUpload
+            v-else
+            v-model:fileList="loginBgFiles"
+            :dragger="true"
+            :accept="'image/*'"
+            :maxCount="1"
+            :showUploadList="true"
+            :auto="true"
+            fieldKey="loginBackground"
+            @uploaded="handleLoginBgUploaded"
+          >
+            <p class="ant-upload-drag-icon"><Icon name="Inbox" class="mx-auto w-10 h-10 text-gray-400" /></p>
+            <p class="ant-upload-text">{{ t('components.form.draggerClickOrDrag') }}</p>
+            <p class="ant-upload-hint">{{ t('components.form.draggerHint') }}</p>
+          </FieldUpload>
+        </div>
       </div>
       <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="space-y-2">
@@ -52,12 +102,14 @@
 </template>
 
 <script setup>
-import { ref, watch, h, computed } from 'vue'
+import { ref, watch, h, computed, createVNode } from 'vue'
+import { Modal } from 'ant-design-vue'
 import Card from '@components/ui/Card.vue'
 import FormField from '@components/forms/FormField.vue'
-import UploadBox from '@components/ui/UploadBox.vue'
+import FieldUpload from '@components/forms/FieldUpload.vue'
+import Icon from '@components/ui/Icon.vue'
+import { http } from '@/services/http'
 import { useI18n } from 'vue-i18n'
-import { openModal } from '@/composables/useAppModal'
 import { autoModules } from '@/modules/auto/entities'
 import { useAuthStore } from '@/stores/auth'
 import { pinia } from '@/stores'
@@ -99,6 +151,35 @@ const businessId = computed(() => {
   console.log('computed:businessId', Number(id || 0))
   return Number(id || 0)
 })
+
+const logoFiles = ref([])
+const loginBgFiles = ref([])
+watch(() => props.business?.images, (imgs) => {
+  try {
+    const logoPersisted = String(imgs?.logo || '')
+    const bgPersisted = String(imgs?.loginBackground || '')
+    if (logoPersisted) refreshSignedPreview('logo', logoPersisted)
+    else logoFiles.value = []
+    if (bgPersisted) refreshSignedPreview('loginBackground', bgPersisted)
+    else loginBgFiles.value = []
+  } catch {}
+}, { immediate: true, deep: true })
+
+function makeFile(url, name){
+  const n = name || 'image'
+  const uid = n + ':' + String(Date.now())
+  return [{ uid, name: n, status: 'done', url, thumbUrl: url }]
+}
+
+async function refreshSignedPreview(key, url){
+  try {
+    const res = await http.post('/v1/uploads/sign', { url })
+    const signed = res?.signed_url || res?.data?.signed_url || ''
+    const finalUrl = signed || url
+    if (key === 'logo') logoFiles.value = makeFile(finalUrl, 'logo')
+    if (key === 'loginBackground') loginBgFiles.value = makeFile(finalUrl, 'loginBackground')
+  } catch {}
+}
 
 function currentColors(){
   const c = props.business?.colors || {}
@@ -154,12 +235,12 @@ function onColorChange(key, value){
 }
 
 async function confirmAndSaveImage(key, path){
-  const res = await openModal({
-    component: { name: 'ConfirmText', setup(){ return () => h('div', { class: 'text-sm' }, t('components.notifications.confirmSave') ) } },
-    modalProps: { title: t('common.confirm'), subtitle: t('settings.brandImages'), icon: 'Image', size: 'sm' }
-  })
-  if (res?.action !== 'ok') return
-  await autoModules.businesses.api.update(businessId.value, { images: { [key]: path } })
+  try {
+    if (!businessId.value) return
+    const url = String(path || '')
+    if (!url || url.startsWith('blob:')) return
+    await autoModules.businesses.api.update(businessId.value, { images: { [key]: url } })
+  } catch {}
 }
 
 function getSavePayload(){
@@ -186,4 +267,34 @@ defineExpose({ getSavePayload, saveAll })
 
 function handleLogoUploaded(path){ confirmAndSaveImage('logo', path) }
 function handleLoginBgUploaded(path){ confirmAndSaveImage('loginBackground', path) }
+
+function handleRemoveLogo() {
+  Modal.confirm({
+    title: t('components.form.confirmDeleteTitle') || 'Tem certeza?',
+    icon: createVNode(Icon, { name: 'AlertCircle', class: 'text-red-500' }),
+    content: t('components.form.confirmDeleteMessage') || 'Deseja realmente remover esta imagem?',
+    okText: t('common.yes') || 'Sim',
+    okType: 'danger',
+    cancelText: t('common.no') || 'Não',
+    onOk() {
+      logoFiles.value = []
+      confirmAndSaveImage('logo', '')
+    }
+  })
+}
+
+function handleRemoveLoginBg() {
+  Modal.confirm({
+    title: t('components.form.confirmDeleteTitle') || 'Tem certeza?',
+    icon: createVNode(Icon, { name: 'AlertCircle', class: 'text-red-500' }),
+    content: t('components.form.confirmDeleteMessage') || 'Deseja realmente remover esta imagem?',
+    okText: t('common.yes') || 'Sim',
+    okType: 'danger',
+    cancelText: t('common.no') || 'Não',
+    onOk() {
+      loginBgFiles.value = []
+      confirmAndSaveImage('loginBackground', '')
+    }
+  })
+}
 </script>
