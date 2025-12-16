@@ -20,7 +20,7 @@
 <script setup lang="ts">
 import { reactive, computed, ref }       from 'vue'
 import { useI18n }        from 'vue-i18n'
-import { login }          from '../data/api'
+import { login, getSessionContext }          from '../data/api'
 import { useAuthStore }   from '@/stores/auth.js'
 import { router }         from '@inertiajs/vue3'
 import FormField          from '@components/forms/FormField.vue'
@@ -57,6 +57,17 @@ async function submit()   {
     if ((session as any)?.token) {
       store.setSession(session as any)
       try {
+        const bid = Number(((session as any)?.business?.business_id) ?? ((session as any)?.user?.business_id) ?? 0) || undefined
+        const ctx = await getSessionContext(bid)
+        const u = (ctx as any)?.user || null
+        const biz = (ctx as any)?.business || null
+        const bu = (ctx as any)?.business_unit || null
+        const mem = (ctx as any)?.membership || null
+        const business = biz && (biz.business_id != null) ? { business_id: Number(biz.business_id), name: biz.name } : undefined
+        const businessUnit = bu && (bu.business_unit_id != null) ? { business_unit_id: Number(bu.business_unit_id), business_id: Number(bu.business_id ?? u?.business_id ?? 0), name: bu.name } : undefined
+        store.setSession({ user: u, business, businessUnit, membership: mem } as any)
+      } catch {}
+      try {
         const bizStore = useBusinessesCatalog(pinia)
         const buStore  = useBusinessUnitsCatalog(pinia)
         const biz = (session as any)?.business
@@ -82,11 +93,18 @@ async function submit()   {
 
 async function createWebSession(email: string, password: string) {
   try {
-    const token = typeof document !== 'undefined' ? (document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement | null)?.content : ''
+    function getCookie(name: string) {
+      const value = `; ${document.cookie}`
+      const parts = value.split(`; ${name}=`)
+      if (parts.length === 2) return parts.pop()!.split(';').shift() || ''
+      return ''
+    }
+    await fetch('/sanctum/csrf-cookie', { method: 'GET', credentials: 'same-origin' })
+    const xsrf = typeof document !== 'undefined' ? decodeURIComponent(getCookie('XSRF-TOKEN')) : ''
     await fetch('/login', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token || '' },
-      redirect: 'manual',
+      headers: { 'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf || '', 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+      credentials: 'same-origin',
       body: JSON.stringify({ username: email, password })
     })
   } catch {}

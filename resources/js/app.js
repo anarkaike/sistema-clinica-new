@@ -42,6 +42,9 @@ import { useServicesCatalog } from './modules/services/catalog/services.store'
 import { useMarketVerticalsCatalog } from './modules/market_verticals/catalog/market_verticals.store'
 import { i18n } from './i18n'
 import { useLocaleStore } from './stores/locale'
+import { getSessionContext } from './modules/auth/data/api'
+
+try { useAuthStore(pinia).loadFromStorage() } catch {}
 
 createInertiaApp({
     resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue', { eager: true })),
@@ -181,6 +184,21 @@ createInertiaApp({
         useAuthStore(pinia).loadFromStorage();
         try {
             const auth = useAuthStore(pinia)
+            if (auth.isAuthenticated && (!auth.business?.name || !auth.membership)) {
+                (async () => {
+                    try {
+                        const bid = Number(auth?.user?.business_id ?? auth?.business?.business_id ?? 0) || undefined
+                        const ctx = await getSessionContext(bid)
+                        const u = (ctx || {}).user || null
+                        const biz = (ctx || {}).business || null
+                        const bu = (ctx || {}).business_unit || null
+                        const mem = (ctx || {}).membership || null
+                        const business = biz && (biz.business_id != null) ? { business_id: Number(biz.business_id), name: biz.name } : undefined
+                        const businessUnit = bu && (bu.business_unit_id != null) ? { business_unit_id: Number(bu.business_unit_id), business_id: Number(bu.business_id ?? u?.business_id ?? 0), name: bu.name } : undefined
+                        auth.setSession({ user: u, business, businessUnit, membership: mem })
+                    } catch {}
+                })()
+            }
             const businessId = auth?.user?.business_id || 'anon'
             const userId = auth?.user?.id || 'guest'
             const fingerprint = `${businessId}:${userId}`

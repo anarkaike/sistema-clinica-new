@@ -33,11 +33,17 @@ export function createEntityApi(options: {
   }
 
   async function create(payload: any) {
-    return await postJSON(basePath, payload)
+    const raw = await postJSON(basePath, payload)
+    const data = (raw && typeof raw === 'object' && 'data' in raw) ? (raw as any).data : raw
+    const bid = (payload?.business_id ?? data?.business_id ?? 0) as number
+    return normalizeById(data, bid)
   }
 
   async function update(id: number, payload: any) {
-    return await putJSON(`${basePath}/${id}`, payload)
+    const raw = await putJSON(`${basePath}/${id}`, payload)
+    const data = (raw && typeof raw === 'object' && 'data' in raw) ? (raw as any).data : raw
+    const bid = (payload?.business_id ?? data?.business_id ?? 0) as number
+    return normalizeById(data, bid)
   }
 
   async function remove(id: number) {

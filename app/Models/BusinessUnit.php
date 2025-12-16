@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SyncScopes;
 use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,6 +13,7 @@ class BusinessUnit extends Model
     use HasFactory;
     use SoftDeletes;
     use TenantOwned;
+    use SyncScopes;
 
     protected $table = 'business_units';
 
