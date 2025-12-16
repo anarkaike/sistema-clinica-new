@@ -39,7 +39,7 @@ const loading     = ref(false)
 const rules       = computed(() => ({
   email: [
     { required: true, message: t('validation.requiredField', { field: t('entities.user.email.label') }), trigger: ['change','blur'] },
-    { type: 'email', message: t('validation.email'), trigger: ['change','blur'] }
+    // { type: 'email', message: t('validation.email'), trigger: ['change','blur'] }
   ],
   password: [
     { required: true, message: t('validation.requiredField', { field: t('entities.user.password.label') }), trigger: ['change','blur'] },
