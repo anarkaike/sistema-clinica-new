@@ -1,26 +1,51 @@
 <template>
   <div class="space-y-2 !w-full">
     <Card :title="t('settings.brandIdentity')" class="!w-full">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-1 gap-4">
         <div>
           <label class="text-xs text-neutral-500">{{ t('settings.corporateName') }}</label>
           <input v-model="corporateName" class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
         </div>
       </div>
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
+          <a-skeleton-input :active="true" style="width: 100%; height: 36px;" />
+        </div>
+      </div>
     </Card>
     <Card :title="t('settings.brandColors')" class="!w-full">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <FormField v-model:value="brandColor" id="brandColor" :label="t('settings.color.brand')" type="color" @change="(v)=>onColorChange('brand', v)" />
-        <FormField v-model:value="primaryColor" id="primaryColor" :label="t('settings.color.primary')" type="color" @change="(v)=>onColorChange('primary', v)" />
-        <FormField class="row-span-2 !mt-[15px]" v-model:value="bgLoginGradient" id="bgLoginGradient" :label="t('settings.color.bgLogin')" type="gradient" @change="(v)=>onColorChange('bgLogin', v)" />
-        <FormField v-model:value="highlightColor" id="highlightColor" :label="t('settings.color.highlight')" type="color" @change="(v)=>onColorChange('highlight', v)" />
-        <FormField v-model:value="secondaryColor" id="secondaryColor" :label="t('settings.color.secondary')" type="color" @change="(v)=>onColorChange('secondary', v)" />
+      <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <FormField class="order-1 md:order-1" v-model:value="brandColor" id="brandColor" :label="t('settings.color.brand')" type="color" @change="(v)=>onColorChange('brand', v)" />
+        <FormField class="order-3 md:order-2" v-model:value="primaryColor" id="primaryColor" :label="t('settings.color.primary')" type="color" @change="(v)=>onColorChange('primary', v)" />
+        <FormField class="order-5 md:order-3 row-span-2 !mt-[15px]" v-model:value="bgLoginGradient" id="bgLoginGradient" :label="t('settings.color.bgLogin')" type="gradient" @change="(v)=>onColorChange('bgLogin', v)" />
+        <FormField class="order-2 md:order-4" v-model:value="highlightColor" id="highlightColor" :label="t('settings.color.highlight')" type="color" @change="(v)=>onColorChange('highlight', v)" />
+        <FormField class="order-4 md:order-5" v-model:value="secondaryColor" id="secondaryColor" :label="t('settings.color.secondary')" type="color" @change="(v)=>onColorChange('secondary', v)" />
+      </div>
+      <div v-else class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
+        <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
+        <div class="md:row-span-2">
+          <a-skeleton :active="true" :title="false" :paragraph="{ rows: 3 }" />
+        </div>
+        <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
+        <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
       </div>
     </Card>
     <Card :title="t('settings.brandImages')" class="!w-full">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <UploadBox :label="t('settings.image.logo')" fieldKey="logo" @uploaded="handleLogoUploaded" />
         <UploadBox :label="t('settings.image.loginBackground')" fieldKey="loginBackground" @uploaded="handleLoginBgUploaded" />
+      </div>
+      <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
+          <a-skeleton-image />
+        </div>
+        <div class="space-y-2">
+          <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
+          <a-skeleton-image />
+        </div>
       </div>
     </Card>
   </div>
@@ -41,6 +66,7 @@ const { t } = useI18n()
 const props = defineProps({
     business: { type: Object, default: () => null },
     businessId: { type: Number, default: 0 },
+    loading: { type: Boolean, default: false },
   })
 
   const auth = useAuthStore(pinia)
@@ -53,12 +79,12 @@ const props = defineProps({
   const corporateName = ref(props.business?.name || '')
 watch(() => props.business, (b) => { corporateName.value = (b?.name || '') }, { immediate: true, deep: true })
 
-const brandColor = ref('#000000')
-const primaryColor = ref('#000000')
-const secondaryColor = ref('#000000')
-const highlightColor = ref('#000000')
+const brandColor = ref('#2377FF')
+const primaryColor = ref('#2377FF')
+const secondaryColor = ref('#FFFFFF')
+const highlightColor = ref('#2377FF')
 const textGeneralColor = ref('#000000')
-const textSoftColor = ref('#000000')
+const textSoftColor = ref('#333333')
 const bgLoginGradient = ref({ gradient: [ { color: '#000000', position: 0 }, { color: '#1f2937', position: 100 } ], gradientAngle: 0 })
 const businessId = computed(() => {
   const id = (
@@ -145,8 +171,15 @@ function getSavePayload(){
 async function saveAll(){
   if (!businessId.value) return
   const colors = currentColors()
-  try { console.log('settings:saveAll', { colors, businessId: businessId.value, name: corporateName.value }) } catch {}
-  await autoModules.businesses.api.update(businessId.value, { name: corporateName.value, colors })
+  const payload = { colors }
+  try {
+    const currentName = props.business?.name || ''
+    if ((corporateName.value || '') !== currentName) {
+      payload.name = corporateName.value
+    }
+    console.log('settings:saveAll', { payload, businessId: businessId.value })
+  } catch {}
+  await autoModules.businesses.api.update(businessId.value, payload)
 }
 
 defineExpose({ getSavePayload, saveAll })

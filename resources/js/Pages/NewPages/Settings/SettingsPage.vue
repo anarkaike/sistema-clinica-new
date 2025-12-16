@@ -41,7 +41,7 @@
           style="min-width: 220px"
           :placeholder="t('common.select')"
         />
-        <CreateUpdateButton @click="onSave" />
+        <CreateUpdateButton :loading="saving" :disabled="saving" @click="onSave" />
       </div>
     </template>
     <template #body-content>
@@ -84,6 +84,7 @@
           :business="businessWithId"
           :businessId="businessId"
           :businessUnit="selectedBusinessUnit"
+          :loading="generalLoading"
           ref="generalTabRef"
         />
 
@@ -113,7 +114,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import AppShell from '@components/layout/AppShell.vue'
 import Card from '@components/ui/Card.vue'
 import FormField from '@components/forms/FormField.vue'
@@ -156,6 +157,9 @@ const businessId = computed(() => currentBusiness()?.business_id || auth.busines
 const initialBusinessUnitId = computed(() => currentBusinessUnit()?.business_unit_id || auth.businessUnit?.business_unit_id || 0)
 const businessesCatalog = autoModules.businesses.useCatalog(pinia)
 const { records: bizRecords } = storeToRefs(businessesCatalog)
+onMounted(async () => {
+  try { await businessesCatalog.hydrate() } catch {}
+})
 const buParams = ref({ page: 1, per_page: 50, search: '' })
 const buQuery = useQuery({
   queryKey: ['business_units', businessId, buParams],
@@ -175,9 +179,17 @@ const businessQuery = useQuery({
   queryFn: async () => {
     const res = await getJSON(`/v1/businesses/${businessId.value}`)
     const entity = res?.data ?? res
+    try {
+      const id = Number(entity?.id ?? entity?.business_id ?? businessId.value)
+      if (id) businessesCatalog.upsert({ id, ...(entity || {}) })
+    } catch {}
     return entity
   },
   enabled: computed(() => !!businessId.value)
+})
+const generalLoading = computed(() => {
+  const loading = !!(businessQuery.isLoading?.value || businessQuery.isFetching?.value)
+  return loading && !businessWithId.value
 })
 const business = computed(() => {
   const fromStore = bizRecords.value?.get(Number(businessId.value)) || null
@@ -192,19 +204,32 @@ const businessWithId = computed(() => {
 const showBusinessUnitSelector = computed(() => (businessUnits.value?.length || 0) > 1)
 const businessUnitOptions = computed(() => (businessUnits.value || []).map((u) => ({ label: u.name || `#${u.id ?? u.business_unit_id}`, value: Number(u.id ?? u.business_unit_id) })))
 const generalTabRef = ref()
+const saving = ref(false)
 
 async function onSave(){
+  if (saving.value) return
+  saving.value = true
   try {
     if (typeof generalTabRef.value?.saveAll === 'function') {
       await generalTabRef.value.saveAll()
-      notifyI18n.successT('components.notifications.saved','components.notifications.savedDesc')
     } else {
       const payload = typeof generalTabRef.value?.getSavePayload === 'function' ? (generalTabRef.value.getSavePayload() || {}) : {}
       localStorage.setItem('settings:gradients', JSON.stringify(payload))
-      notifyI18n.successT('components.notifications.saved','components.notifications.savedDesc')
     }
-  } catch {
-    notifyI18n.errorT('components.notifications.serverError','components.notifications.tryLater')
+    notifyI18n.successT('components.notifications.saved','components.notifications.savedDesc')
+  } catch (err) {
+    try {
+      const msg = (err?.response?.data?.message) || (err?.message) || ''
+      if (msg) {
+        notifyI18n.errorRaw(String(msg))
+      } else {
+        notifyI18n.errorT('components.notifications.serverError','components.notifications.tryLater')
+      }
+    } catch {
+      notifyI18n.errorT('components.notifications.serverError','components.notifications.tryLater')
+    }
+  } finally {
+    saving.value = false
   }
 }
 </script>
