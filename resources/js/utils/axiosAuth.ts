@@ -34,12 +34,16 @@ async function tryRefreshToken(): Promise<string | null> {
 export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn) {
   client.interceptors.request.use((config: InternalAxiosRequestConfig) => {
     const auth = useAuthStore(pinia)
+    try { if (!auth.token) auth.loadFromStorage() } catch {}
     const token = auth.token
+    console.log('axiosAuth:token', token)
     if (token) {
       config.headers = (config.headers || ({} as any)) as any
       ;(config.headers as any).Authorization = `Bearer ${token}`
+      console.log('axiosAuth:Authorization header', (config.headers as any).Authorization)
     } else if ((config?.headers as any)?.Authorization) {
       delete (config.headers as any).Authorization
+      console.log('axiosAuth:Authorization header deleted')
     }
     const bid = (auth.user?.business_id != null ? Number(auth.user.business_id) : (auth.business?.business_id != null ? Number(auth.business.business_id) : 0))
     if (bid > 0) {

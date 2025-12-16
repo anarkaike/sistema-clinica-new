@@ -1,5 +1,5 @@
 <template>
-  <div class="locale-switcher-container" :class="[ props.iconOnlyClosed ? 'icon-only' : '', { 'w-full': fullWidth && !props.iconOnlyClosed, 'w-[140px]': !fullWidth && !props.iconOnlyClosed }]">
+  <div class="locale-switcher-container" :class="[ props.iconOnlyClosed ? 'icon-only' : '', { 'w-full': fullWidth && !props.iconOnlyClosed, 'w-auto': !fullWidth && !props.iconOnlyClosed }]">
     <a-select
       v-model:value="selectedLocale"
       class="locale-select"
@@ -46,7 +46,7 @@
       <img 
         :src="'https://flagcdn.com/24x18/' + (localeToCountry[selectedLocale] || 'us') + '.png'" 
         :alt="getLocalizedLanguageName(selectedLocale)"
-        class="country-flag small"
+        class="country-flag small mx-1"
       />
       <span v-if="!props.iconOnlyClosed" class="ml-2 hidden md:block">{{ getLocalizedLanguageName(selectedLocale) }}</span>
     </div>

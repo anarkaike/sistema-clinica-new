@@ -29,7 +29,7 @@
     <div class="w-[120px] h-full flex items-center justify-end hidden md:block mt-[23px]">
       <LocaleSwitcher class="text-black" />
     </div>
-    <a-tooltip :title="tooltipTitle" class="right !hidden !md:block ">
+    <a-tooltip :title="tooltipTitle" class="right hidden md:block">
       <a-popover v-model:open="openTheme" placement="bottomRight" trigger="click" :get-popup-container="getContainer">
         <template #content>
           <div class="min-w-[180px]">

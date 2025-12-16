@@ -61,6 +61,8 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Orion::resource('businesses', \App\Http\Controllers\Api\BusinessController::class);
     Orion::resource('cache', \App\Http\Controllers\Api\CacheController::class);
     Orion::resource('cache_locks', \App\Http\Controllers\Api\CacheLockController::class);
+
+    Route::get('business_units/sync', [\App\Http\Controllers\Api\BusinessUnitController::class, 'sync']);
     Orion::resource('calendar_integrations', \App\Http\Controllers\Api\CalendarIntegrationController::class);
     Orion::resource('failed_jobs', \App\Http\Controllers\Api\FailedJobController::class);
     Orion::resource('job_batches', \App\Http\Controllers\Api\JobBatchController::class);

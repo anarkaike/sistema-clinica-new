@@ -95,11 +95,6 @@ let t = (k: string) => defaultMessages[k] || k
 try { const ctx = useI18n(); if (ctx && typeof (ctx as any).t === 'function') t = (ctx as any).t } catch {}
 
 const page = usePage()
-const auth = (page?.props?.auth ?? null) as any
-const store = useAuthStore()
-if (auth?.token) {
-  store.setSession(auth)
-}
 
 let monthsShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
 let weekdaysShort = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
