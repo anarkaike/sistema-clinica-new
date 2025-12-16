@@ -2,7 +2,7 @@ export default {
   entities: {
     business: {
       name: {
-        label: 'Nome da Empresa',
+        label: 'Empresa',
         placeholder: 'Clinica Care Ltda.'
       }
     },
@@ -12,7 +12,7 @@ export default {
     },
     user: {
       name: {
-        label: 'Nome Completo',
+        label: 'Nome',
         placeholder: 'Tomares Fernanes'
       },
       email: {
@@ -310,6 +310,14 @@ export default {
         campaigns: 'Campanhas',
         adjustments: 'Ajustes'
       }
+    },
+    form: {
+      selectFile: 'Selecionar',
+      draggerClickOrDrag: 'Clique ou arraste o arquivo para esta área',
+      draggerHint: 'Suporta upload único ou múltiplo',
+      preview: 'Prévia',
+      confirmDeleteTitle: 'Tem certeza?',
+      confirmDeleteMessage: 'Deseja remover esta imagem permanentemente?'
     }
   },
   users: {
@@ -339,6 +347,9 @@ export default {
     created: 'Usuário criado com sucesso',
     updated: 'Usuário atualizado com sucesso',
     saveFailed: 'Falha ao salvar'
+  },
+  business_units: {
+    title: 'Unidade'
   },
   services: {
     title: 'Serviços',

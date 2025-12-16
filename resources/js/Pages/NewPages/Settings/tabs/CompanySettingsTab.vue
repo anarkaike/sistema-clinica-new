@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-6">
+  <div class="space-y-2">
     <Card :title="t('settings.clinicInfo')" class="!w-full">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
