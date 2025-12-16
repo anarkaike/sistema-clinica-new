@@ -34,7 +34,8 @@ export async function refreshToken(rt: string) {
   return res
 }
 
-export async function getSessionContext() {
-  const res = await getJSON('/v1/auth/session')
+export async function getSessionContext(businessId?: number) {
+  const headers = businessId && businessId > 0 ? { 'X-Business-Id': String(businessId) } : undefined
+  const res = await getJSON('/v1/auth/session', { headers })
   return (res as any)?.data ?? res
 }

@@ -46,6 +46,34 @@
     </template>
     <template #body-content>
       <div class="col-span-12 !w-full">
+        <div class="w-full mb-2">
+          <div class="flex flex-wrap items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50/60 px-3 py-2">
+            <div class="inline-flex items-center gap-2">
+              <Icon name="User" class="w-4 h-4 text-neutral-600" />
+              <span class="text-xs text-neutral-700">{{ t('entities.user.name.label') }}:</span>
+              <span class="text-xs text-neutral-900">{{ auth.user?.name || '-' }}</span>
+              <span class="text-xs text-neutral-400">•</span>
+              <span class="text-xs text-neutral-700">{{ t('entities.user.email.label') }}:</span>
+              <span class="text-xs text-neutral-900">{{ auth.user?.email || '-' }}</span>
+            </div>
+            <div class="inline-flex items-center gap-2">
+              <Icon name="Building" class="w-4 h-4 text-neutral-600" />
+              <span class="text-xs text-neutral-700">{{ t('entities.business.name.label') }}:</span>
+              <span class="text-xs text-neutral-900">{{ (business?.value?.name || auth.business?.name) || '-' }}</span>
+              <span class="text-xs text-neutral-400">•</span>
+              <span class="text-xs text-neutral-700">ID:</span>
+              <span class="text-xs text-neutral-900">{{ businessId }}</span>
+            </div>
+            <div class="inline-flex items-center gap-2">
+              <Icon name="Store" class="w-4 h-4 text-neutral-600" />
+              <span class="text-xs text-neutral-700">{{ t('business_units.title') }}:</span>
+              <span class="text-xs text-neutral-900">{{ selectedBusinessUnit?.name || '-' }}</span>
+              <span class="text-xs text-neutral-400">•</span>
+              <span class="text-xs text-neutral-700">ID:</span>
+              <span class="text-xs text-neutral-900">{{ selectedBusinessUnitId || (auth.businessUnit?.business_unit_id || '-') }}</span>
+            </div>
+          </div>
+        </div>
         <div class="hidden md:block w-full mb-2">
           <a-tabs v-model:activeKey="tab" size="large">
             <a-tab-pane v-for="t in tabs" :key="t.value" :tab="t.label" />
@@ -108,8 +136,7 @@ import { pinia } from '@/stores'
 import { useQuery } from '@tanstack/vue-query'
 import { getJSON } from '@/services/http'
 import { currentBusiness, currentBusinessUnit } from '@/modules/auth/domain/model'
-import { useBusinessesCatalog } from '@/modules/businesses/catalog/businesses.store'
-import { useBusinessUnitsCatalog } from '@/modules/business_units/catalog/business_units.store'
+import { autoModules } from '@/modules/auto/entities'
 import { storeToRefs } from 'pinia'
 const { t } = useI18n()
 
@@ -127,10 +154,8 @@ const days = ['segunda','terça','quarta','quinta','sexta','sabado','domingo']
 const auth = useAuthStore(pinia)
 const businessId = computed(() => currentBusiness()?.business_id || auth.business?.business_id || 0)
 const initialBusinessUnitId = computed(() => currentBusinessUnit()?.business_unit_id || auth.businessUnit?.business_unit_id || 0)
-const businessesCatalog = useBusinessesCatalog(pinia)
-const businessUnitsCatalog = useBusinessUnitsCatalog(pinia)
+const businessesCatalog = autoModules.businesses.useCatalog(pinia)
 const { records: bizRecords } = storeToRefs(businessesCatalog)
-const { records: buRecords }  = storeToRefs(businessUnitsCatalog)
 const buParams = ref({ page: 1, per_page: 50, search: '' })
 const buQuery = useQuery({
   queryKey: ['business_units', businessId, buParams],
@@ -142,11 +167,7 @@ const buQuery = useQuery({
   },
   enabled: computed(() => !!businessId.value)
 })
-const businessUnits = computed(() => {
-  const fromStore = Array.from((buRecords.value || new Map()).values()).filter((u) => Number(u?.business_id) === Number(businessId.value))
-  const fromApi = buQuery?.data?.value?.rows || []
-  return fromStore.length ? fromStore.map((u) => ({ id: u?.id ?? u?.business_unit_id, ...u })) : fromApi
-})
+const businessUnits = computed(() => buQuery?.data?.value?.rows || [])
 const selectedBusinessUnitId = ref(initialBusinessUnitId.value)
 const selectedBusinessUnit = computed(() => businessUnits.value.find((u) => Number(u.id ?? u.business_unit_id) === Number(selectedBusinessUnitId.value)) || auth.businessUnit || null)
 const businessQuery = useQuery({

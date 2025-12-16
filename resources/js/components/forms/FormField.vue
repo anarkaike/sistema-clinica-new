@@ -40,6 +40,7 @@ const themeClass = computed(() => (props.theme === 'dark' ? 'formfield-dark' : '
 const inputProps = computed(() => ({
   id: props.id,
   type: props.type,
+  label: props.label,
   placeholder: props.placeholder,
   autocomplete: props.autocomplete,
   disabled: props.disabled,

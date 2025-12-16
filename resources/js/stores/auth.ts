@@ -11,6 +11,14 @@ export interface SessionUser {
   [key: string]: any
 }
 
+export interface Membership {
+  membership_id: number
+  business_id: number
+  business_unit_id: number
+  role?: string | null
+  [key: string]: any
+}
+
 export interface AuthSession {
   token: string | null
   refreshToken?: string | null
@@ -18,6 +26,7 @@ export interface AuthSession {
   business?: Business | null
   businessUnit?: BusinessUnit | null
   expiresAt: number | null
+  membership?: Membership | null
 }
 
 function safeParse<T>(s: string | null): T | null {
@@ -33,6 +42,7 @@ export const useAuthStore = defineStore('auth', {
     business: null as Business | null,
     businessUnit: null as BusinessUnit | null,
     expiresAt: null as number | null,
+    membership: null as Membership | null,
     _expiryTimer: null as any
   }),
   getters: {
@@ -40,16 +50,25 @@ export const useAuthStore = defineStore('auth', {
   },
   actions: {
     setSession(payload: Partial<AuthSession>) {
-      this.token = payload.token ?? null
-      this.refreshToken = payload.refreshToken ?? null
-      this.user = (payload.user as SessionUser) ?? null
-      this.business = (payload.business as Business) ?? (this.user?.business_id != null ? ({ business_id: Number(this.user.business_id) } as Business) : null)
-      this.businessUnit = (payload.businessUnit as BusinessUnit) ?? (this.user?.business_unit_id != null ? ({ business_unit_id: Number(this.user.business_unit_id), business_id: this.user.business_id != null ? Number(this.user.business_id) : undefined } as BusinessUnit) : null)
-      this.expiresAt = (payload.expiresAt as number) ?? null
+      const prevUser = this.user
+      const prevBusiness = this.business
+      const prevBusinessUnit = this.businessUnit
+      const prevExpires = this.expiresAt
+      const prevToken = this.token
+      const prevRefresh = this.refreshToken
+      const prevMembership = this.membership
+
+      this.token = payload.token ?? prevToken ?? null
+      this.refreshToken = payload.refreshToken ?? prevRefresh ?? null
+      this.user = (payload.user as SessionUser) ?? prevUser ?? null
+      this.business = (payload.business as Business) ?? prevBusiness ?? (this.user?.business_id != null ? ({ business_id: Number(this.user.business_id) } as Business) : prevBusiness ?? null)
+      this.businessUnit = (payload.businessUnit as BusinessUnit) ?? prevBusinessUnit ?? (this.user?.business_unit_id != null ? ({ business_unit_id: Number(this.user.business_unit_id), business_id: this.user?.business_id != null ? Number(this.user.business_id) : undefined } as BusinessUnit) : prevBusinessUnit ?? null)
+      this.expiresAt = (payload.expiresAt as number) ?? prevExpires ?? null
+      this.membership = (payload.membership as Membership) ?? prevMembership ?? null
       try {
         localStorage.setItem(
           STORAGE_KEY,
-          JSON.stringify({ token: this.token, refreshToken: this.refreshToken, user: this.user, business: this.business, businessUnit: this.businessUnit, expiresAt: this.expiresAt })
+          JSON.stringify({ token: this.token, refreshToken: this.refreshToken, user: this.user, business: this.business, businessUnit: this.businessUnit, expiresAt: this.expiresAt, membership: this.membership })
         )
       } catch {}
       this._scheduleExpiry()
@@ -63,6 +82,7 @@ export const useAuthStore = defineStore('auth', {
         this.business = (data.business as Business) ?? null
         this.businessUnit = (data.businessUnit as BusinessUnit) ?? null
         this.expiresAt = (data.expiresAt as number) ?? null
+        this.membership = (data.membership as Membership) ?? null
         this._scheduleExpiry()
       }
     },
@@ -73,8 +93,17 @@ export const useAuthStore = defineStore('auth', {
       this.business = null
       this.businessUnit = null
       this.expiresAt = null
+      this.membership = null
       try { localStorage.removeItem(STORAGE_KEY) } catch {}
       if (this._expiryTimer) { clearTimeout(this._expiryTimer); this._expiryTimer = null }
+    },
+    async logout() {
+      try {
+        const token = typeof document !== 'undefined' ? (document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement | null)?.content : ''
+        await fetch('/logout', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token || '', 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({}) })
+      } catch {}
+      this.clearSession()
+      try { if (typeof window !== 'undefined') window.location.href = '/login' } catch {}
     },
     _scheduleExpiry() {
       if (this._expiryTimer) { clearTimeout(this._expiryTimer); this._expiryTimer = null }
