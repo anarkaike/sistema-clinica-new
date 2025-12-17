@@ -128,10 +128,18 @@ async function submit() {
 
 async function createWebSession(email: string, password: string) {
   try {
-    const token = typeof document !== 'undefined' ? (document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement | null)?.content : ''
+    function getCookie(name: string) {
+      const value = `; ${document.cookie}`
+      const parts = value.split(`; ${name}=`)
+      if (parts.length === 2) return parts.pop()!.split(';').shift() || ''
+      return ''
+    }
+    await fetch('/sanctum/csrf-cookie', { method: 'GET', credentials: 'same-origin' })
+    const xsrf = typeof document !== 'undefined' ? decodeURIComponent(getCookie('XSRF-TOKEN')) : ''
     await fetch('/login', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token || '' },
+      headers: { 'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf || '', 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+      credentials: 'same-origin',
       body: JSON.stringify({ username: email, password })
     })
   } catch {}
