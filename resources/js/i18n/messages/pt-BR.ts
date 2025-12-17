@@ -543,6 +543,7 @@ export default {
     title: 'Configurações',
     subtitle: 'Personalize a identidade e preferências da empresa',
     saveChanges: 'Salvar Alterações',
+    domain: 'Domínio da Empresa',
     tabs: {
       general: 'Geral',
       company: 'Empresa',
