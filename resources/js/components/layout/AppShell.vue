@@ -24,7 +24,7 @@
             <slot name="header-actions" />
           </template>
         </PageHeader>
-        <div :class="bodyContentClass" class="grid !pb-[60px] grid-cols-12 relative w-full mt-[98px] md:mt-[74px] pt-1 md:pt-2 px-0 md:px-0 mt-2 !mb-5 !space-y- !md:space-y-2 gap-2 md:gap-2 text-left">
+        <div :class="bodyContentClass" class="grid !pb-[60px] grid-cols-12 relative w-full mt-[98px] md:mt-[74px] pt-1 md:pt-2 px-0 md:px-2 mt-2 !mb-5 !space-y-2 !md:space-y-2 gap-2 md:gap-2 text-left">
           <slot />
           <slot name="body-content" />
         </div>

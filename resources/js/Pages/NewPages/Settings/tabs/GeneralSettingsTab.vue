@@ -7,6 +7,11 @@
           <input v-model="formData.business.name" class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
           <p v-if="serverErrors['business.name']" class="text-red-400 text-xs mt-1">{{ serverErrors['business.name'][0] }}</p>
         </div>
+        <div class="md:col-span-1">
+          <label class="text-xs text-neutral-500">{{ t('settings.domain') }}</label>
+          <input v-model="formData.business.domain" class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
+          <p v-if="serverErrors['business.domain']" class="text-red-400 text-xs mt-1">{{ serverErrors['business.domain'][0] }}</p>
+        </div>
         <div class="md:col-span-2">
           <p v-if="serverErrors['business.market_vertical_id']" class="text-red-400 text-xs mt-1 mb-1">{{ serverErrors['business.market_vertical_id'][0] }}</p>
           <FormField name="market_vertical_id" id="market_vertical_id" :label="t('entities.marketVertical.label')" type="select" icon-left="Building"
@@ -44,8 +49,8 @@
         <div class="space-y-2 !h-[calc(100%-30px)] ">
           <label class="text-xs text-neutral-500">{{ t('settings.image.logo') }}</label>
           <div v-show="logoFiles.length > 0" class="relative group w-full h-32 border border-dashed border-gray-300 rounded-lg flex items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors">
-            <img v-if="logoFiles[0]" :src="logoFiles[0].url || logoFiles[0].thumbUrl" class="max-h-full max-w-full object-contain p-2" />
-            <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <img v-if="logoFiles[0]" :key="logoFiles[0].uid + '-' + logoFiles[0].status" :src="logoFiles[0].blob || logoFiles[0].url || logoFiles[0].thumbUrl" @error="(e) => handleImageError(e, logoFiles[0])" class="max-h-full max-w-full object-contain p-2" :class="{ 'opacity-50': logoFiles[0].status === 'uploading' }" />
+            <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity" v-if="logoFiles[0]?.status !== 'uploading'">
               <button type="button" @click="handleRemoveLogo" class="bg-white text-red-500 rounded-full p-1 shadow-md hover:bg-red-50 focus:outline-none transition-colors border border-gray-200">
                 <Icon name="X" class="w-4 h-4" />
               </button>
@@ -76,8 +81,8 @@
         <div class="space-y-2 !h-[calc(100%-30px)] ">
           <label class="text-xs text-neutral-500">{{ t('settings.image.loginBackground') }}</label>
           <div v-show="loginBgFiles.length > 0" class="relative group w-full h-32 border border-dashed border-gray-300 rounded-lg flex items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors">
-            <img v-if="loginBgFiles[0]" :src="loginBgFiles[0].url || loginBgFiles[0].thumbUrl" class="max-h-full max-w-full object-contain p-2" />
-            <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <img v-if="loginBgFiles[0]" :src="loginBgFiles[0].url || loginBgFiles[0].thumbUrl" @error="(e) => handleImageError(e, loginBgFiles[0])" class="max-h-full max-w-full object-contain p-2" :class="{ 'opacity-50': loginBgFiles[0].status === 'uploading' }" />
+            <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity" v-if="loginBgFiles[0]?.status !== 'uploading'">
               <button type="button" @click="handleRemoveLoginBg" class="bg-white text-red-500 rounded-full p-1 shadow-md hover:bg-red-50 focus:outline-none transition-colors border border-gray-200">
                 <Icon name="X" class="w-4 h-4" />
               </button>
@@ -98,9 +103,11 @@
             fieldKey="loginBackground"
             @uploaded="handleLoginBgUploaded"
           >
-            <p class="ant-upload-drag-icon"><Icon name="Inbox" class="mx-auto w-10 h-10 text-gray-400" /></p>
-            <p class="ant-upload-text">{{ t('components.form.draggerClickOrDrag') }}</p>
-            <p class="ant-upload-hint">{{ t('components.form.draggerHint') }}</p>
+            <div class="py-2 px-2">
+              <Icon name="Inbox" class="mx-auto w-8 h-8 text-gray-400 mb-2" />
+              <p class="text-sm font-medium text-gray-600 mb-1 leading-tight">{{ t('components.form.draggerClickOrDrag') }}</p>
+              <p class="text-xs text-gray-400 leading-tight">{{ t('components.form.draggerHint') }}</p>
+            </div>
           </FieldUpload>
         </div>
       </div>
@@ -229,21 +236,50 @@ function updatePreviews(imgs){
   const logoPersisted = String(imgs?.logo || '')
   const bgPersisted = String(imgs?.loginBackground || '')
   
+  // Logo
+  const currentLogo = logoFiles.value[0]
+  const hasLogoBlob = !!currentLogo?.blob
+  
   if (logoPersisted) {
-    // Evita resetar se já tiver o arquivo carregado corretamente para evitar flickers
-    if (logoFiles.value.length === 0 || logoFiles.value[0].url !== logoPersisted) {
-        refreshSignedPreview('logo', logoPersisted)
+    // Se temos um blob local e a URL difere, assumimos que a prop está obsoleta (stale)
+    // e mantemos a versão local recém-upada.
+    // Só atualizamos se NÃO tiver blob ou se as URLs coincidirem (embora se coincidirem, o if abaixo já trataria)
+    
+    // Condição original: if (logoFiles.value.length === 0 || logoFiles.value[0].url !== logoPersisted)
+    
+    const urlMismatch = !currentLogo || currentLogo.url !== logoPersisted
+    
+    if (urlMismatch) {
+        if (!hasLogoBlob) {
+            refreshSignedPreview('logo', logoPersisted)
+        } else {
+            console.log('Ignoring stale prop update for logo (local blob exists)')
+        }
     }
   } else {
-    logoFiles.value = []
+    // Se prop está vazia, mas temos blob local, não limpamos.
+    if (!hasLogoBlob) {
+        logoFiles.value = []
+    }
   }
 
+  // Login Background
+  const currentBg = loginBgFiles.value[0]
+  const hasBgBlob = !!currentBg?.blob
+
   if (bgPersisted) {
-     if (loginBgFiles.value.length === 0 || loginBgFiles.value[0].url !== bgPersisted) {
-        refreshSignedPreview('loginBackground', bgPersisted)
+     const urlMismatch = !currentBg || currentBg.url !== bgPersisted
+     if (urlMismatch) {
+        if (!hasBgBlob) {
+            refreshSignedPreview('loginBackground', bgPersisted)
+        } else {
+            console.log('Ignoring stale prop update for loginBackground (local blob exists)')
+        }
      }
   } else {
-    loginBgFiles.value = []
+    if (!hasBgBlob) {
+        loginBgFiles.value = []
+    }
   }
 }
 
@@ -278,7 +314,7 @@ watch(() => props.business, (b) => {
   
   // Atualiza previews
   updatePreviews(i)
-}, { immediate: true, deep: true })
+}, { immediate: true })
 
 // Debounce Utility
 function debounce(func, wait) {
@@ -313,30 +349,28 @@ watch(() => formData.value.business, (newVal, oldVal) => {
 
 
 // Handlers de Upload
-function handleLogoUploaded(payload){ 
+function handleLogoUploaded(payload) {
   let url = payload
   if (typeof payload === 'object' && payload !== null) {
-     url = payload.url || payload.path || ''
+    url = payload.url || payload.path || ''
   }
   console.log('handleLogoUploaded', url)
-  if (url) {
-    logoFiles.value = makeFile(url, 'logo')
-  }
+  
   formData.value.business.images.logo = url
-  // O watcher pegará a mudança e salvará
+  // Ensure we save immediately after upload completion
+  debouncedSave()
 }
 
-function handleLoginBgUploaded(payload){ 
+function handleLoginBgUploaded(payload) {
   let url = payload
   if (typeof payload === 'object' && payload !== null) {
-     url = payload.url || payload.path || ''
+    url = payload.url || payload.path || ''
   }
   console.log('handleLoginBgUploaded', url)
-  if (url) {
-    loginBgFiles.value = makeFile(url, 'loginBackground')
-  }
+  
   formData.value.business.images.loginBackground = url
-  // O watcher pegará a mudança e salvará
+  // Ensure we save immediately after upload completion
+  debouncedSave()
 }
 
 function handleRemoveLogo() {
@@ -367,5 +401,13 @@ function handleRemoveLoginBg() {
       loginBgFiles.value = []
     }
   })
+}
+
+function handleImageError(e, file) {
+  console.warn('Image load error', file)
+  if (file && (file.url || file.thumbUrl) && e.target.src !== (file.url || file.thumbUrl)) {
+     // Fallback to url if blob failed
+     e.target.src = file.url || file.thumbUrl
+  }
 }
 </script>
