@@ -1,6 +1,14 @@
 <template>
   <input v-if="type==='color'" type="color" v-model="model" :disabled="disabled" :style="inputStyle" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white" />
-  <GradientPicker v-else-if="type==='gradient'" v-model:gradient="model" v-bind="attrs" />
+  <a-popover v-else-if="type==='gradient'" v-model:open="popoverOpen" trigger="click" placement="bottomLeft" :overlayStyle="{ zIndex: 1000 }">
+    <template #content>
+      <GradientPicker v-model:gradient="model" v-bind="attrs" :asPopover="true" />
+    </template>
+    <div class="cursor-pointer">
+      <!-- Preview do gradiente -->
+      <div class="w-full h-8 rounded border border-gray-300" :style="gradientPreviewStyle"></div>
+    </div>
+  </a-popover>
   <component v-else-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" class="!rounded-xl">
     <template v-if="type==='textarea' && rows">
       <slot />
@@ -44,7 +52,27 @@ const props = defineProps({
 })
 const emit = defineEmits(['update:value','change'])
 const local = ref(props.value)
+const popoverOpen = ref(false)
+
 watch(() => props.value, (v) => { local.value = v })
+
+// Computado para preview do gradiente
+const gradientPreviewStyle = computed(() => {
+  if (!local.value || !local.value.gradient) {
+    return { background: '#f0f0f0' }
+  }
+
+  const gradient = local.value
+  const stops = (gradient.gradient || []).sort((a, b) => a.position - b.position)
+  const parts = stops.map(s => `${s.color || '#000000'} ${s.position}%`)
+  const angle = gradient.gradientAngle || 0
+
+  return {
+    backgroundImage: parts.length ? `linear-gradient(${angle}deg, ${parts.join(', ')})` : 'none',
+    backgroundColor: parts.length ? 'transparent' : '#f0f0f0'
+  }
+})
+
 const proxy = computed(() => {
   if (!local.value || typeof local.value !== 'object') return local.value
   return new Proxy(local.value, {

@@ -347,6 +347,7 @@ const zhCN: MessageSchema = {
     title: '设置',
     subtitle: '自定义诊所的品牌与偏好',
     saveChanges: '保存更改',
+    domain: '企业域名',
     tabs: {
       general: '常规',
       company: '机构',
@@ -355,6 +356,7 @@ const zhCN: MessageSchema = {
       apiKeys: 'API 密钥',
       anamnesis: '问诊'
     },
+    loginScreenPreview: '登录屏幕预览',
     brandIdentity: '品牌标识',
     corporateName: '公司名称',
     brandColors: '品牌配色',
