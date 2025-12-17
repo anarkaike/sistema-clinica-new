@@ -552,6 +552,7 @@ export default {
       apiKeys: 'Chaves de API',
       anamnesis: 'Anamnese'
     },
+    loginScreenPreview: 'Pré-visualização da Tela de Login',
     brandIdentity: 'Identidade da Marca',
     corporateName: 'Razão Social',
     brandColors: 'Cores da Marca',
@@ -563,7 +564,21 @@ export default {
       textGeneral: 'Texto (Geral)',
       textSoft: 'Texto (Suave)',
       brandGradient: 'Gradiente da Marca',
-      bgLogin: 'Fundo do Login (Gradiente)'
+      bgLogin: 'Fundo do Login (Gradiente)',
+      gradientOpacity: 'Opacidade do Gradiente',
+      blendMode: 'Modo de Mesclagem',
+      blendModes: {
+        normal: 'Normal',
+        overlay: 'Sobreposição (Overlay)',
+        multiply: 'Multiplicação (Multiply)',
+        screen: 'Tela (Screen)',
+        'soft-light': 'Luz Suave (Soft Light)',
+        'hard-light': 'Luz Direta (Hard Light)',
+        darken: 'Escurecer',
+        lighten: 'Clarear',
+        'color-dodge': 'Subexposição de Cores',
+        'color-burn': 'Superexposição de Cores'
+      }
     },
     brandImages: 'Imagens da Marca',
     image: {

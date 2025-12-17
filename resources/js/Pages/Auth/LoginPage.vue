@@ -1,10 +1,11 @@
 <template>
-  <div class="min-h-svh bg-gradient-to-b from-black via-[#061a1a] to-[#052324] flex items-center justify-center p-[10px]">
+  <div :class="[preview ? 'h-full w-full' : 'min-h-svh', 'flex items-center justify-center p-[10px]', !branding?.backgroundStyle ? 'bg-gradient-to-b from-black via-[#061a1a] to-[#052324]' : 'bg-cover bg-center bg-no-repeat']" :style="branding?.backgroundStyle || {}">
     <div class="w-full !w-max-[100%] md:w-[400px] ">
       <div class="p-3 pt-5 md:pt-10 pb-7 md:p-8 rounded-2xl bg-neutral-600/30 backdrop-blur shadow-2xl border border-white/10">
         <LocaleSwitcher fullWidth size="large" icon-only-closed class="!absolute !top-4 !right-4" />
-        <div class="flex flex-col items-center space-y-2">
-          <div class="h-12 w-12 rounded-full bg-pink-500 flex items-center justify-center shadow">
+        <div class="flex flex-col items-center space-y-2 mb-6">
+          <img v-if="branding?.logo" :src="branding.logo" class="h-16 w-auto object-contain mb-2" />
+          <div v-else class="h-12 w-12 rounded-full bg-pink-500 flex items-center justify-center shadow">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" class="h-7 w-7">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M7 8h8M7 12h8M7 16h5" />
               </svg>
@@ -30,6 +31,14 @@ import LoginForm                from '@/modules/auth/ui/LoginForm.vue'
 import RegisterForm             from '@/modules/auth/ui/RegisterForm.vue'
 import ForgotPasswordForm       from '@/modules/auth/ui/ForgotPasswordForm.vue'
 import RegisterNewPasswordForm  from '@/modules/auth/ui/RegisterNewPasswordForm.vue'
+
+const props = defineProps<{
+  preview?: boolean
+  branding?: {
+    logo?: string
+    backgroundStyle?: any
+  }
+}>()
 
 const { t }                     = useI18n()
 enum PAGES {
