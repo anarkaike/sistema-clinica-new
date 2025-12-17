@@ -397,6 +397,7 @@ const itIT: MessageSchema = {
     title: 'Impostazioni',
     subtitle: 'Personalizza identità e preferenze della clinica',
     saveChanges: 'Salva modifiche',
+    domain: 'Dominio Aziendale',
     tabs: {
       general: 'Generale',
       company: 'Azienda',
@@ -405,6 +406,7 @@ const itIT: MessageSchema = {
       apiKeys: 'Chiavi API',
       anamnesis: 'Anamnesi'
     },
+    loginScreenPreview: 'Anteprima schermata di accesso',
     brandIdentity: 'Identità del Brand',
     corporateName: 'Ragione Sociale',
     brandColors: 'Colori del Brand',

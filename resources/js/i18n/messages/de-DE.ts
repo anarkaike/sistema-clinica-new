@@ -418,6 +418,7 @@ const deDE: MessageSchema = {
     title: 'Einstellungen',
     subtitle: 'Identität und Präferenzen der Klinik anpassen',
     saveChanges: 'Änderungen speichern',
+    domain: 'Unternehmensdomäne',
     tabs: {
       general: 'Allgemein',
       company: 'Unternehmen',
@@ -426,6 +427,7 @@ const deDE: MessageSchema = {
       apiKeys: 'API‑Schlüssel',
       anamnesis: 'Anamnese'
     },
+    loginScreenPreview: 'Vorschau des Anmeldebildschirms',
     brandIdentity: 'Markenidentität',
     corporateName: 'Firmenname',
     brandColors: 'Markenfarben',

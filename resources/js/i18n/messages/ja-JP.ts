@@ -390,6 +390,7 @@ const jaJP: MessageSchema = {
     title: '設定',
     subtitle: 'クリニックのアイデンティティと設定をカスタマイズ',
     saveChanges: '変更を保存',
+    domain: '企業ドメイン',
     tabs: {
       general: '一般',
       company: '事業情報',
@@ -398,6 +399,7 @@ const jaJP: MessageSchema = {
       apiKeys: 'APIキー',
       anamnesis: '問診'
     },
+    loginScreenPreview: 'ログイン画面のプレビュー',
     brandIdentity: 'ブランドアイデンティティ',
     corporateName: '法人名',
     brandColors: 'ブランドカラー',

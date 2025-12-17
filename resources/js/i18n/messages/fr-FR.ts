@@ -411,15 +411,17 @@ const frFR: MessageSchema = {
     title: 'Paramètres',
     subtitle: 'Personnaliser l’identité et les préférences de l’entreprise',
     saveChanges: 'Enregistrer les modifications',
+    domain: 'Domaine de l\'entreprise',
     tabs: {
       general: 'Général',
       company: 'Entreprise',
       notifications: 'Notifications',
-      proceduresCategory: 'Catégories de Procédures',
+      proceduresCategory: 'Catégories de procédures',
       apiKeys: 'Clés API',
       anamnesis: 'Anamnèse'
     },
-    brandIdentity: 'Identité de Marque',
+    loginScreenPreview: 'Aperçu de l\'écran de connexion',
+    brandIdentity: 'Identité de marque',
     corporateName: 'Raison Sociale',
     brandColors: 'Couleurs de la Marque',
     color: {

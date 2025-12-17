@@ -511,6 +511,7 @@ export default {
     title: 'Configuración',
     subtitle: 'Personaliza la identidad y preferencias de la clínica',
     saveChanges: 'Guardar Cambios',
+    domain: 'Dominio de la Empresa',
     tabs: {
       general: 'General',
       company: 'Empresa',
@@ -519,6 +520,7 @@ export default {
       apiKeys: 'Claves de API',
       anamnesis: 'Anamnesis'
     },
+    loginScreenPreview: 'Vista Previa de la Pantalla de Inicio de Sesión',
     brandIdentity: 'Identidad de Marca',
     corporateName: 'Razón Social',
     brandColors: 'Colores de la Marca',
