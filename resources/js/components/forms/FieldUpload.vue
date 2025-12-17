@@ -128,38 +128,80 @@ async function beforeUploadToApi(file){
     const uid = file?.uid || String(Date.now())
     const name = file?.name || 'file'
     let blobUrl = ''
-    try { blobUrl = URL.createObjectURL(file) } catch {}
-    const current = Array.isArray(model.value) ? [...model.value] : []
-    current.push({ uid, name, status: 'uploading', url: blobUrl, thumbUrl: blobUrl })
-    model.value = current
+    try { 
+      blobUrl = URL.createObjectURL(file) 
+    } catch (e) {
+      console.error('Error creating object URL', e)
+    }
+    
+    // Modifica o arquivo original para garantir que o Ant Design use nossos dados
+    file.url = blobUrl
+    file.thumbUrl = blobUrl
+    file.blob = blobUrl // Garante que a lógica de stale prop funcione
+    file.status = 'uploading'
+    file.percent = 0
 
+    // Não emitimos update:fileList aqui. Deixamos o Ant Design adicionar o arquivo (que já modificamos)
+    // Isso evita o conflito onde o Ant Design sobrescreve nosso item customizado.
+    
+    // Iniciamos o upload de forma assíncrona
+    uploadFile(file, uid, blobUrl)
+    
+    return false
+  } catch (e) {
+    console.error('Before upload error', e)
+    return false
+  }
+}
+
+async function uploadFile(file, uid, blobUrl) {
+  try {
     const fd = new FormData()
     fd.append('file', file)
-    const res = await http.post('/v1/uploads', fd, { headers: { 'Content-Type': 'multipart/form-data' } })
+    
+    // Upload
+    const res = await http.post('/v1/uploads', fd, { 
+      headers: { 'Content-Type': 'multipart/form-data' },
+      onUploadProgress: (progressEvent) => {
+        const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total)
+        
+        // Atualiza o item na lista existente
+        const currentList = Array.isArray(props.fileList) ? [...props.fileList] : []
+        const updatingList = currentList.map(it => 
+          it.uid === uid ? { ...it, percent, status: 'uploading' } : it
+        )
+        emit('update:fileList', updatingList)
+      }
+    })
+
     const data = res?.data || {}
     const signed = data.signed_url || ''
     const publicUrl = data.url || ''
     const finalUrl = signed || publicUrl || blobUrl
 
-    // Atualiza item
-    const next = (Array.isArray(model.value) ? model.value : []).map((it) => it.uid === uid ? ({ ...it, status: 'done', url: finalUrl, thumbUrl: finalUrl, response: data }) : it)
-    model.value = next
-
+    // Atualiza item final
+    const currentList = Array.isArray(props.fileList) ? [...props.fileList] : []
+    const completedList = currentList.map((it) => 
+      it.uid === uid ? ({ ...it, status: 'done', url: finalUrl, thumbUrl: finalUrl, blob: blobUrl, response: data, percent: 100 }) : it
+    )
+    
+    emit('update:fileList', completedList)
+    emit('change', completedList)
+    
     const persisted = publicUrl || data.path || ''
-    // Emitir objeto completo para flexibilidade, mas manter compatibilidade se string for esperada
-    // Se o pai esperar string, ele pega o primeiro argumento. Se esperar objeto, podemos passar objeto.
-    // Vamos emitir o URL como string principal para manter compatibilidade com v-model simples se houver
     if (persisted) {
-        emit('uploaded', { url: publicUrl, path: data.path, signed_url: signed }, props.fieldKey)
+        emit('uploaded', { url: publicUrl, path: data.path, signed_url: signed, blob: blobUrl, uid: uid }, props.fieldKey)
     }
   } catch (e) {
-    const uid = file?.uid || String(Date.now())
+    console.error('Upload failed', e)
     const name = file?.name || 'file'
-    const next = (Array.isArray(model.value) ? model.value : []).map((it) => it.uid === uid ? ({ ...it, status: 'error' }) : it)
-    if (!next.find((it) => it.uid === uid)) next.push({ uid, name, status: 'error' })
-    model.value = next
+    const currentList = Array.isArray(props.fileList) ? [...props.fileList] : []
+    const errorList = currentList.map((it) => 
+      it.uid === uid ? ({ ...it, status: 'error' }) : it
+    )
+    emit('update:fileList', errorList)
+    emit('change', errorList)
   }
-  return false
 }
 
 defineExpose({ beforeUploadToApi })
