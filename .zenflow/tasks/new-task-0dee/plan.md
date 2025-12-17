@@ -1,38 +1,44 @@
-# Fix bug
+# Corrigir bug
 
-## Configuration
-- **Artifacts Path**: {@artifacts_path} → `.zenflow/tasks/{task_id}`
+## Configuração
+- **Caminho dos Artefatos**: {@artifacts_path} → `.zenflow/tasks/{task_id}`
 
 ---
 
-## Workflow Steps
+## Etapas do Fluxo de Trabalho
 
-### [x] Step: Investigation and Planning
+### [x] Etapa: Investigação e Planejamento
 <!-- chat-id: 8bd51293-4c88-43c6-a94f-b51c747917b9 -->
 
-Analyze the bug report and design a solution.
+Analisar o relatório do bug e projetar uma solução.
 
-1. Review the bug description, error messages, and logs
-2. Clarify reproduction steps with the user if unclear
-3. Check existing tests for clues about expected behavior
-4. Locate relevant code sections and identify root cause
-5. Propose a fix based on the investigation
-6. Consider edge cases and potential side effects
+1. Revisar a descrição do bug, mensagens de erro e logs
+2. Esclarecer passos de reprodução com o usuário se não estiver claro
+3. Verificar testes existentes para pistas sobre comportamento esperado
+4. Localizar seções de código relevantes e identificar a causa raiz
+5. Propor uma correção baseada na investigação
+6. Considerar casos extremos e potenciais efeitos colaterais
 
-Save findings to `{@artifacts_path}/investigation.md` with:
-- Bug summary
-- Root cause analysis
-- Affected components
-- Proposed solution
+Salvar as descobertas em `{@artifacts_path}/investigation.md` com:
+- Resumo do bug
+- Análise da causa raiz
+- Componentes afetados
+- Solução proposta
 
-### [x] Step: Implementation
+### [x] Etapa: Implementação
 <!-- chat-id: 0a7370d4-4f27-41d2-9e33-2d85e3a9a81f -->
-Read `{@artifacts_path}/investigation.md`
-Implement the bug fix.
+Ler `{@artifacts_path}/investigation.md`
+Implementar a correção do bug.
 
-1. Add/adjust regression test(s) that fail before the fix and pass after
-2. Implement the fix
-3. Run relevant tests
-4. Update `{@artifacts_path}/investigation.md` with implementation notes and test results
+1. Adicionar/ajustar teste(s) de regressão que falham antes da correção e passam depois
+2. Implementar a correção
+3. Executar testes relevantes
+4. Atualizar `{@artifacts_path}/investigation.md` com notas de implementação e resultados dos testes
 
-If blocked or uncertain, ask the user for direction.
+Se bloqueado ou incerto, perguntar ao usuário por direção.
+
+### [x] Etapa: Traduzir tudo ao portugues
+<!-- chat-id: 54ce3d41-fa02-49e7-8737-f17d6627ee3e -->
+<!-- agent: ZEN_CLI -->
+
+Quero que traduza todo os conteúdos que abordamos e os arquivos .md criados para o portugues, deixando apenas o nome do arquivo em ingles, mas o conteúdo em portugues.
