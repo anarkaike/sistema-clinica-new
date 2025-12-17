@@ -25,7 +25,8 @@ Save findings to `{@artifacts_path}/investigation.md` with:
 - Affected components
 - Proposed solution
 
-### [ ] Step: Implementation
+### [x] Step: Implementation
+<!-- chat-id: 0a7370d4-4f27-41d2-9e33-2d85e3a9a81f -->
 Read `{@artifacts_path}/investigation.md`
 Implement the bug fix.
 
