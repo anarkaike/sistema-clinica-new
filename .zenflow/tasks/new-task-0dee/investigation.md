@@ -90,3 +90,75 @@ This will ensure consistency between login and registration flows and proper CSR
 - Ensure user can access protected routes after registration
 - Check that CSRF token is properly handled
 - Verify backend session matches frontend expectations
+
+---
+
+## Implementation Notes
+
+### Changes Made
+**File**: `resources/js/modules/auth/ui/RegisterForm.vue`
+**Lines**: 129-146 (previously 129-138)
+
+Replaced the incorrect `createWebSession()` function with the correct implementation from `LoginForm.vue`.
+
+**Before** (9 lines):
+```javascript
+async function createWebSession(email: string, password: string) {
+  try {
+    const token = typeof document !== 'undefined' ? (document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement | null)?.content : ''
+    await fetch('/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token || '' },
+      body: JSON.stringify({ username: email, password })
+    })
+  } catch {}
+}
+```
+
+**After** (17 lines):
+```javascript
+async function createWebSession(email: string, password: string) {
+  try {
+    function getCookie(name: string) {
+      const value = `; ${document.cookie}`
+      const parts = value.split(`; ${name}=`)
+      if (parts.length === 2) return parts.pop()!.split(';').shift() || ''
+      return ''
+    }
+    await fetch('/sanctum/csrf-cookie', { method: 'GET', credentials: 'same-origin' })
+    const xsrf = typeof document !== 'undefined' ? decodeURIComponent(getCookie('XSRF-TOKEN')) : ''
+    await fetch('/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf || '', 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ username: email, password })
+    })
+  } catch {}
+}
+```
+
+### What Was Fixed
+1. ✅ Added `getCookie()` helper function to read XSRF token from cookies
+2. ✅ Added fetch call to `/sanctum/csrf-cookie` before login to initialize CSRF cookie
+3. ✅ Changed from `X-CSRF-TOKEN` header (reading from meta tag) to `X-XSRF-TOKEN` header (reading from cookie)
+4. ✅ Added `X-Requested-With: XMLHttpRequest` header
+5. ✅ Added `Accept: application/json` header
+6. ✅ Added `credentials: 'same-origin'` option to both fetch calls
+
+### Impact
+- Registration flow now properly handles CSRF tokens using Laravel Sanctum's cookie-based approach
+- Consistent implementation between `LoginForm.vue` and `RegisterForm.vue`
+- Web session should now be created successfully after business registration
+- Users should be able to access protected routes immediately after registration
+
+### Testing Status
+- ✅ Code change completed successfully
+- ✅ Implementation matches the working `LoginForm.vue` exactly
+- 🔄 Existing backend tests (`BusinessRegistrationTest`, `BusinessRegistrationValidationTest`, etc.) should continue to pass
+- 📝 Manual testing recommended: Complete registration flow in browser to verify CSRF token handling and session creation
+
+### Notes
+- The fix is a frontend-only change to JavaScript/TypeScript code
+- No backend or database changes were required
+- Existing PHPUnit tests for business registration test backend logic and should not be affected
+- The bug was specifically about improper CSRF token handling in the frontend JavaScript code
