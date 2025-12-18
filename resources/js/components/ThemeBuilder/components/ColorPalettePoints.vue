@@ -1,12 +1,12 @@
 <template>
   <div class="grid grid-cols-6">
     <div class="col-span-1">
-      
+
       <ColorPalettePointsModify
         :baseColor="baseColorFromActive()"
         v-model:modifySettings="subconfigs.bgModifies"
         v-model:resultColor="subconfigs.bg"
-        :label="t('theme.gradient.background')"
+        :label="t('theme.gradient.background')"  
       />
       <input type="color" v-model="subconfigs.bg" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
     </div>
@@ -39,9 +39,9 @@
     </div>
 
     <div class="grid-cols-2 col-span-2 row-span-2">
-      <GradientPicker v-model:gradient="subconfigs" />
+      <!-- Gradiente removido -->
     </div>
-    
+
     <div class="col-span-1">
       <ColorPalettePointsModify
         :baseColor="baseColorFromActive()"
@@ -83,7 +83,6 @@
 
 <script setup>
 import { onMounted, watch, ref, nextTick } from 'vue'
-import GradientPicker from './GradientPicker.vue'
 import ColorPalettePointsModify from './ColorPalettePointsModify.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
@@ -95,7 +94,7 @@ import { getGlobalFieldMods } from '../../../utils/themeMods.ts'
 
 defineOptions({ inheritAttrs: false })
 
-const subconfigs = defineModel('subconfigs', { 
+const subconfigs = defineModel('subconfigs', {
   type: Object,
   default: () => ({
     bg: '#CCCCCC',

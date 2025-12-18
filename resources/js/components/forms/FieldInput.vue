@@ -1,14 +1,12 @@
 <template>
   <input v-if="type==='color'" type="color" v-model="model" :disabled="disabled" :style="inputStyle" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white" />
-  <a-popover v-else-if="type==='gradient'" v-model:open="popoverOpen" trigger="click" placement="bottomLeft" :overlayStyle="{ zIndex: 1000 }">
-    <template #content>
-      <GradientPicker v-model:gradient="model" v-bind="attrs" :asPopover="true" />
-    </template>
-    <div class="cursor-pointer">
-      <!-- Preview do gradiente -->
-      <div class="w-full h-8 rounded border border-gray-300" :style="gradientPreviewStyle"></div>
-    </div>
-  </a-popover>
+  <BackgroundPicker
+    v-else-if="type==='background'"
+    v-model:modelValue="model"
+    v-bind="attrs"
+    class="w-full"
+  />
+  <GradientPicker v-else-if="type==='gradient'" v-model:gradient="model" v-bind="attrs" :asPopover="true" />
   <component v-else-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" class="!rounded-xl">
     <template v-if="type==='textarea' && rows">
       <slot />
@@ -32,7 +30,8 @@
 import { ref, computed, watch } from 'vue'
 import { useAttrs } from 'vue'
 import Icon from '@components/ui/Icon.vue'
-import GradientPicker from '@components/ThemeBuilder/components/GradientPicker.vue'
+import GradientPicker from '@components/ThemeBuilder/components/LibGradientPicker.vue'
+import BackgroundPicker from '@components/ThemeBuilder/components/BackgroundPicker.vue'
 const attrs = useAttrs()
 const props = defineProps({
   type: { type: String, default: 'text' },
@@ -53,8 +52,14 @@ const props = defineProps({
 const emit = defineEmits(['update:value','change'])
 const local = ref(props.value)
 const popoverOpen = ref(false)
+const isUpdatingFromProp = ref(false)
 
-watch(() => props.value, (v) => { local.value = v })
+watch(() => props.value, (v) => {
+  isUpdatingFromProp.value = true
+  local.value = v
+  // Reset flag after watcher cycle
+  setTimeout(() => { isUpdatingFromProp.value = false }, 0)
+})
 
 // Computado para preview do gradiente
 const gradientPreviewStyle = computed(() => {
@@ -88,9 +93,16 @@ const proxy = computed(() => {
 })
 const model = computed({
   get(){ return props.type === 'gradient' ? proxy.value : local.value },
-  set(v){ local.value = v; emit('update:value', v); emit('change', v) }
+  set(v){ 
+    local.value = v 
+    // Emit is handled by watcher
+  }
 })
-watch(local, (v) => { emit('update:value', v); emit('change', v) }, { deep: true })
+watch(local, (v) => { 
+  if (isUpdatingFromProp.value) return
+  emit('update:value', v)
+  emit('change', v) 
+}, { deep: true })
 const compName = computed(() => ({
   text: 'a-input',
   password: 'a-input-password',

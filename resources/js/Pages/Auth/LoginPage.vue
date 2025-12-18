@@ -1,5 +1,10 @@
 <template>
-  <div :class="[preview ? 'h-full w-full' : 'min-h-svh', 'flex items-center justify-center p-[10px]', !branding?.backgroundStyle ? 'bg-gradient-to-b from-black via-[#061a1a] to-[#052324]' : 'bg-cover bg-center bg-no-repeat']" :style="branding?.backgroundStyle || {}">
+  <div class="bg-business-bg-login" :class="[preview ? 'h-full w-full' : 'min-h-svh', 'flex items-center justify-center p-[10px]', !hasBackground ? 'bg-gradient-to-b from-black via-[#061a1a] to-[#052324]' : 'bg-cover bg-center bg-no-repeat']">
+    <component :is="'style'">
+      .bg-business-bg-login {
+        {{ cssString }}
+      }
+    </component>
     <div class="w-full !w-max-[100%] md:w-[400px] ">
       <div class="p-3 pt-5 md:pt-10 pb-7 md:p-8 rounded-2xl bg-neutral-600/30 backdrop-blur shadow-2xl border border-white/10">
         <LocaleSwitcher fullWidth size="large" icon-only-closed class="!absolute !top-4 !right-4" />
@@ -13,7 +18,7 @@
           <h1 class="text-white text-xl font-semibold">{{ t('app.welcome') }}</h1>
           <p class="text-white/60 text-sm">{{ t('app.title') }}</p>
         </div>
-        <LoginForm          v-if="activeLoginPage"                @click-forgot-password="toPageForgotPassword" @click-register="toPageRegister" />
+        <LoginForm          v-if="activeLoginPage"                :branding-colors="branding?.colors" @click-forgot-password="toPageForgotPassword" @click-register="toPageRegister" />
         <RegisterForm       v-else-if="activeRegisterPage"        @click-back-to-login="toPageLogin" />
         <ForgotPasswordForm v-else-if="activeForgotPasswordPage"  @click-back-to-login="toPageLogin" />
         <RegisterNewPasswordForm v-else-if="activeForgotNewPasswordPage" />
@@ -31,21 +36,55 @@ import LoginForm                from '@/modules/auth/ui/LoginForm.vue'
 import RegisterForm             from '@/modules/auth/ui/RegisterForm.vue'
 import ForgotPasswordForm       from '@/modules/auth/ui/ForgotPasswordForm.vue'
 import RegisterNewPasswordForm  from '@/modules/auth/ui/RegisterNewPasswordForm.vue'
+import { generateBackgroundCSS } from '@/utils/backgroundStyle'
 
 const props = defineProps<{
   preview?: boolean
   branding?: {
     logo?: string
     backgroundStyle?: any
+    colors?: {
+      brand?: string
+      primary?: string
+      highlight?: string
+      secondary?: string
+      bgLogin?: any
+    }
   }
 }>()
+
+const computedBackgroundStyle = computed(() => {
+    const style = props.branding?.backgroundStyle;
+    if (!style) return {};
+    
+    // Check if it's already a CSS object (has standard CSS properties)
+    // The preview component sends an object with 'backgroundImage' etc.
+    if (style.backgroundImage || style.backgroundColor || style.background) {
+        return style;
+    }
+    
+    // Otherwise, assume it's the raw config object and generate CSS
+    return generateBackgroundCSS(style);
+})
+
+const cssString = computed(() => {
+    const style = computedBackgroundStyle.value;
+    return Object.entries(style)
+        .map(([key, value]) => `${key.replace(/[A-Z]/g, m => '-' + m.toLowerCase())}: ${value};`)
+        .join(' ');
+})
+
+const hasBackground = computed(() => {
+    const style = computedBackgroundStyle.value;
+    return !!(style.backgroundImage || style.backgroundColor || style.background);
+})
 
 const { t }                     = useI18n()
 enum PAGES {
   LOGIN                         = 'login',
   REGISTER                      = 'register',
-  FORGOT_PASSWORD               = 'forgot_password'
-  ,FORGOT_NEW_PASSWORD          = 'forgot-new-password'
+  FORGOT_PASSWORD               = 'forgot_password',
+  FORGOT_NEW_PASSWORD           = 'forgot-new-password'
 }
 
 function readPageFromUrl(): PAGES | null {

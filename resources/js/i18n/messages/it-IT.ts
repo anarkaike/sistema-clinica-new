@@ -160,6 +160,27 @@ const itIT: MessageSchema = {
     tooBig: 'Valore troppo grande',
   },
   components: {
+    catalog: {
+      title: 'Catalogo Componenti',
+      subtitle: 'Panoramica componenti UI',
+      tabs: {
+        buttons: 'Pulsanti',
+        modals: 'Modali',
+        form: 'Moduli',
+        avatar: 'Avatar',
+        tabs: 'Schede',
+        tagsBadges: 'Tag e Badge',
+        notifications: 'Notifiche',
+        collapse: 'Comprimi',
+        stats: 'Statistiche',
+        charts: 'Grafici',
+        icons: 'Icone'
+      }
+    },
+    buttons: {
+      title: 'Pulsanti',
+      subtitle: 'Variazioni pulsanti e stati'
+    },
     notifications: {
       titleHeader: 'Notifiche',
       subtitleHeader: 'Esempi e preset',

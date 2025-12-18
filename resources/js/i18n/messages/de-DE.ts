@@ -82,6 +82,27 @@ const deDE: MessageSchema = {
     creatingSession: 'Sitzung wird erstellt...'
   },
   components: {
+    catalog: {
+      title: 'Komponentenkatalog',
+      subtitle: 'UI-Komponenten Übersicht',
+      tabs: {
+        buttons: 'Buttons',
+        modals: 'Modale',
+        form: 'Formulare',
+        avatar: 'Avatar',
+        tabs: 'Tabs',
+        tagsBadges: 'Tags & Badges',
+        notifications: 'Benachrichtigungen',
+        collapse: 'Einklappen',
+        stats: 'Statistiken',
+        charts: 'Diagramme',
+        icons: 'Icons'
+      }
+    },
+    buttons: {
+      title: 'Buttons',
+      subtitle: 'Button-Variationen und Zustände'
+    },
     notifications: {
       titleHeader: 'Benachrichtigungen',
       subtitleHeader: 'Beispiele und Presets',

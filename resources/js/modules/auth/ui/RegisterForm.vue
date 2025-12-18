@@ -1,6 +1,6 @@
 <template>
   <a-form :model="register" :rules="rules" layout="vertical" class="!space-y-4" @finish="submit">
-    
+
     <FormField :name="['business','name']" id="business_name" :label="t('entities.business.name.label')" theme="dark" icon-left="Building"
       v-model:value="register.business.name" :placeholder="t('entities.business.name.placeholder')" autocomplete="organization"
     />
@@ -17,7 +17,7 @@
     <p v-if="errors['user.email'] || errors['unit.email'] || errors['email']" class="text-red-400 text-xs mt-1">{{ errors['user.email'] || errors['unit.email'] || errors['email'] }}</p>
     <p v-if="serverErrors['unit.email']" class="text-red-400 text-xs mt-1">{{ serverErrors['unit.email'][0] }}</p>
     <p v-if="serverErrors['user.email']" class="text-red-400 text-xs mt-1">{{ serverErrors['user.email'][0] }}</p>
-    
+
     <FormField :name="['user','password']" id="password" :label="t('entities.user.password.label')" theme="dark" type="password" icon-left="Lock"
       v-model:value="register.user.password" :placeholder="t('entities.user.password.placeholder')" autocomplete="new-password"
     />
@@ -120,6 +120,17 @@ async function submit() {
     } else if ((session as any)?.errors) {
       serverErrors.value = (session as any).errors || {}
       serverMessage.value = (session as any).message || ''
+    }
+  } catch (error: any) {
+    console.error('Registration error:', error)
+    // Tratar erro de validação
+    if (error.response?.data?.errors) {
+      serverErrors.value = error.response.data.errors
+      serverMessage.value = error.response.data.message || 'Erro ao registrar business'
+    } else if (error.response?.data?.detail) {
+      serverMessage.value = error.response.data.detail
+    } else {
+      serverMessage.value = 'Erro ao registrar business. Tente novamente.'
     }
   } finally {
     isLoading.value = false

@@ -55,6 +55,8 @@ import Card from '@components/ui/Card.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import AppModal from '@components/ui/AppModal.vue'
 import { openModal } from '@/composables/useAppModal'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const openModalSlot = ref(false)
 const openDrawerSlot = ref(false)

@@ -20,15 +20,31 @@ class UserObserver
             }
         }
         if ($businessId) {
-            $exists = Membership::query()
-                ->where('user_id', $user->id)
-                ->where('business_id', $businessId)
-                ->exists();
-            if (! $exists) {
-                Membership::query()->create([
-                    'user_id' => $user->id,
-                    'business_id' => $businessId,
-                ]);
+            // Verificar se o business realmente existe antes de criar membership
+            $businessExists = \App\Models\Business::where('business_id', $businessId)->exists();
+
+            if ($businessExists) {
+                $exists = Membership::query()
+                    ->where('user_id', $user->id)
+                    ->where('business_id', $businessId)
+                    ->exists();
+                if (! $exists) {
+                    // Obter role admin padrão
+                    $adminRole = \App\Models\Role::where('slug', 'admin')->first();
+                    if (!$adminRole) {
+                        $adminRole = \App\Models\Role::create([
+                            'slug' => 'admin',
+                            'role_name' => 'Administrador',
+                        ]);
+                    }
+
+                    Membership::query()->create([
+                        'user_id' => $user->id,
+                        'business_id' => $businessId,
+                        'role_id' => $adminRole->getKey(),
+                        'status' => 'active',
+                    ]);
+                }
             }
         }
     }

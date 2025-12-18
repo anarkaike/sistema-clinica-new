@@ -465,6 +465,132 @@ export default {
   stat: { vsPrevMonth: 'vs previous month', noChange: 'No change', improved: 'Improved over previous period', worsened: 'Worsened over previous period' },
   pagination: { page: 'Page', of: 'of', itemsPerPage: 'Items per page:', prev: 'Previous', next: 'Next' },
   components: {
+    catalog: {
+      title: 'Component Catalog',
+      subtitle: 'UI Components Overview',
+      tabs: {
+        buttons: 'Buttons',
+        modals: 'Modals',
+        form: 'Forms',
+        avatar: 'Avatar',
+        tabs: 'Tabs',
+        tagsBadges: 'Tags & Badges',
+        notifications: 'Notifications',
+        collapse: 'Collapse',
+        stats: 'Statistics',
+        charts: 'Charts',
+        icons: 'Icons'
+      }
+    },
+    buttons: {
+      title: 'Buttons',
+      subtitle: 'Button variations and states',
+      paletteTitle: 'Color Palette ({appearance})',
+      paletteSubtitle: 'Color variations for {appearance} style',
+      specialized: {
+        title: 'Buttons with special features',
+        subtitle: 'Buttons that allow selection of date, date range, time, time range, single and multiple option selector',
+        singleSelection: 'Single Selection',
+        multipleSelection: 'Multiple Selection',
+        types: {
+          consultation: 'Consultation',
+          procedure: 'Procedure'
+        },
+        categories: {
+          promotions: 'Promotions',
+          news: 'News',
+          aesthetic: 'Aesthetic',
+          surgical: 'Surgical',
+          dermatological: 'Dermatological'
+        }
+      },
+      default: {
+        title: 'Standard button appearance by function',
+        subtitle: 'Standard styles for buttons with specific functionalities',
+        register: 'Register',
+        update: 'Update',
+        primary: 'Primary',
+        secondary: 'Secondary',
+        confirm: 'Confirm',
+        info: 'Info',
+        warning: 'Warning'
+      }
+    },
+    modals: {
+      title: 'Modals',
+      subtitle: 'Encapsulations and Modal/Drawer variations',
+      variants: {
+        card: {
+          title: 'Modal/Drawer Variations',
+          subtitle: 'Demonstration of sizes, header, footer and placements'
+        },
+        buttons: {
+          modalApi: 'Modal API',
+          drawerApi: 'Drawer API'
+        },
+        items: {
+          xsIcon: { label: 'Modal XS (icon)', title: 'Modal XS', subtitle: 'With icon' },
+          sm: { label: 'Modal SM', title: 'Modal SM' },
+          mdSubActions: { label: 'Modal MD (sub+actions)', title: 'MD Complete', subtitle: 'With subtitle' },
+          lgMaskOff: { label: 'Modal LG mask off', title: 'LG' },
+          xlClosableOff: { label: 'Modal XL closable off', title: 'XL' },
+          fullLong: { label: 'Modal FULL', title: 'Full Screen' },
+          mdFooterCustom: { label: 'Modal MD footer custom', title: 'Footer custom' },
+          mdNoFooter: { label: 'Modal MD no footer', title: 'No footer' },
+          drawerRightSm: { label: 'Drawer Right SM', title: 'Drawer Right' },
+          drawerLeftSm: { label: 'Drawer Left SM', title: 'Drawer Left' },
+          drawerTopMd: { label: 'Drawer Top MD', title: 'Drawer Top' },
+          drawerBottomMd: { label: 'Drawer Bottom MD mask off', title: 'Drawer Bottom' },
+          drawerRightLg: { label: 'Drawer Right LG (actions)', title: 'Drawer Actions' },
+          mdSubtitleOnly: { label: 'Modal MD (sub)', title: 'MD Sub', subtitle: 'Subtitle only' },
+          smNoIcon: { label: 'Modal SM (no icon)', title: 'SM No Icon' }
+        },
+        table: {
+          title: 'Variations Summary',
+          subtitle: 'Table of props used in each example',
+          columns: {
+            key: 'Key',
+            type: 'Type',
+            size: 'Size',
+            placement: 'Placement',
+            title: 'Title',
+            subtitle: 'Subtitle',
+            icon: 'Icon',
+            actions: 'Actions',
+            footer: 'Footer',
+            closable: 'Closable',
+            maskClosable: 'Mask Closable'
+          },
+          values: {
+            yes: 'yes',
+            no: 'no',
+            default: 'default'
+          }
+        },
+        customFooter: {
+          text: 'Custom footer',
+          cancel: 'Cancel',
+          save: 'Save',
+          actions: 'Actions'
+        },
+        api: {
+          modal: {
+            label: 'Type something',
+            placeholder: 'Text',
+            title: 'Modal API',
+            subtitle: 'Opened via composable',
+            close: 'Close'
+          },
+          drawer: {
+            label: 'Content',
+            placeholder: 'Text',
+            title: 'Drawer API',
+            subtitle: 'Right',
+            close: 'Close'
+          }
+        }
+      }
+    },
     notifications: {
       titleHeader: 'Notifications',
       subtitleHeader: 'Examples and presets',
@@ -572,7 +698,7 @@ export default {
       dateAdvancedTitle: 'Advanced Dates', dateAdvancedSubtitle: 'Dates with rules and presets', dateDisabledWeekends: 'Date (Weekends disabled)', datetimeDisabledTime: 'Date and Time (Disabled times)', rangeQuickPresets: 'Range with Presets', yearDisabledPast: 'Year (Past disabled)', last30Days: 'Last 30 days',
       timeTitle: 'Time', timeSubtitle: 'Time Input', timeBasic: 'Basic time', withSeconds: 'With seconds', twelveHours: '12 Hours', minuteStep: 'Minute step',
       uploadDraggerTitle: 'Upload Dragger', uploadDraggerSubtitle: 'Drag and drop area', draggerSimple: 'Simple Dragger', draggerMultiple: 'Multiple Dragger', draggerWithAccept: 'Dragger with accept', draggerWithMaxCount: 'Dragger with maxCount', draggerWithPictureList: 'Dragger with picture list',
-      uploadPreviewTitle: 'Upload Preview', uploadPreviewSubtitle: 'Image preview', pictureListWithPreview: 'Picture list with preview', pictureCardWithPreview: 'Picture card with preview', preview: 'Preview',
+      uploadPreviewTitle: 'Upload Preview', uploadPreviewSubtitle: 'Image preview', pictureListWithPreview: 'Picture list with preview', pictureCardWithPreview: 'Picture card with preview', uploadPreview: 'Preview',
       formLayout: {
         title: 'Form Layouts', subtitle: 'Horizontal and inline', horizontal: 'Horizontal', inline: 'Inline', search: 'Search', filter: 'Filter', active: 'Active', inactive: 'Inactive'
       },

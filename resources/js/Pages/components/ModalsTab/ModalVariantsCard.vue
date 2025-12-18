@@ -1,10 +1,10 @@
 <template>
-  <Card title="Variações de Modais/Drawers" subtitle="Demonstração de tamanhos, cabeçalho, footer e placements" headerIcon="Window">
+  <Card :title="t('components.modals.variants.card.title')" :subtitle="t('components.modals.variants.card.subtitle')" headerIcon="Window">
     <div class="flex flex-wrap gap-2 mb-3">
       <GlobalButton v-for="v in variants" :key="v.key"
         :label="v.label" color="blue" appearance="soft" @click="open[v.key] = true" />
-      <GlobalButton label="Modal API" color="green" appearance="solid" icon="Sparkles" @click="openApiModal" />
-      <GlobalButton label="Drawer API" color="violet" appearance="solid" icon="Sparkles" @click="openApiDrawer" />
+      <GlobalButton :label="t('components.modals.variants.buttons.modalApi')" color="green" appearance="solid" icon="Sparkles" @click="openApiModal" />
+      <GlobalButton :label="t('components.modals.variants.buttons.drawerApi')" color="violet" appearance="solid" icon="Sparkles" @click="openApiDrawer" />
     </div>
 
     <div>
@@ -17,14 +17,14 @@
           <p v-for="i in v.lines || 8" :key="i">{{ lorem[i % lorem.length] }}</p>
         </div>
         <template v-if="v.actions" #actions>
-          <a-tag color="blue">Ações</a-tag>
+          <a-tag color="blue">{{ t('components.modals.variants.customFooter.actions') }}</a-tag>
         </template>
         <template v-if="v.footer === 'custom'" #footer>
           <div class="flex justify-between w-full">
-            <div class="text-xs text-neutral-500">Rodapé customizado</div>
+            <div class="text-xs text-neutral-500">{{ t('components.modals.variants.customFooter.text') }}</div>
             <div class="flex gap-2">
-              <a-button @click="open[v.key] = false">Cancelar</a-button>
-              <a-button type="primary" @click="open[v.key] = false">Salvar</a-button>
+              <a-button @click="open[v.key] = false">{{ t('components.modals.variants.customFooter.cancel') }}</a-button>
+              <a-button type="primary" @click="open[v.key] = false">{{ t('components.modals.variants.customFooter.save') }}</a-button>
             </div>
           </div>
         </template>
@@ -35,7 +35,7 @@
     </div>
 
     <div class="mt-4">
-      <Card title="Resumo das Variações" subtitle="Tabela de props usadas em cada exemplo" headerIcon="Table">
+      <Card :title="t('components.modals.variants.table.title')" :subtitle="t('components.modals.variants.table.subtitle')" headerIcon="Table">
         <a-table :columns="columns" :data-source="rows" size="small" :pagination="false" bordered />
       </Card>
     </div>

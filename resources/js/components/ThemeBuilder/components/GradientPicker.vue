@@ -56,92 +56,14 @@
               }"
             />
           </div>
-          <div class="mt-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
-            <div class="mb-3">
-              <span class="text-xs text-neutral-500 font-medium">{{ t('common.opacity') || 'Opacity' }}</span>
-            </div>
-
-            <!-- Preview da cor com transparência -->
-            <div class="mb-3 flex items-center gap-3">
-              <div class="relative">
-                <!-- Fundo quadriculado para mostrar transparência -->
-                <div class="w-12 h-12 rounded border border-gray-300 overflow-hidden"
-                     style="background-image: repeating-conic-gradient(#f0f0f0 0% 25%, white 0% 50%); background-size: 8px 8px; background-position: 0 0, 4px 4px;">
-                  <div class="w-full h-full" :style="{ backgroundColor: colorToRgbaString(selectedGradientColor, selectedColorAlpha/100) }"></div>
-                </div>
-              </div>
-              <div class="flex-1">
-                <div class="text-xs text-gray-600 mb-1">
-                  {{ selectedGradientColor }} - {{ selectedColorAlpha }}%
-                </div>
-                <div class="text-xs text-gray-500">
-                  RGBA: {{ rgbaDisplayString }}
-                </div>
-              </div>
-            </div>
-
-            <!-- Slider de transparência melhorado -->
-            <div class="relative h-4 rounded-md overflow-hidden ring-1 ring-black/5">
-              <!-- 1. Fundo quadriculado -->
-              <div class="absolute inset-0 pointer-events-none"
-                   style="background-image: repeating-conic-gradient(#e5e7eb 0% 25%, #ffffff 0% 50%); background-size: 8px 8px; background-position: 0 0, 4px 4px;">
-              </div>
-              <!-- 2. Gradiente (Transparente -> Cor) -->
-              <div class="absolute inset-0 pointer-events-none"
-                   :style="{ background: `linear-gradient(to right, transparent, ${selectedColorRGB})` }">
-              </div>
-              <!-- 3. Slider -->
-              <a-slider
-                v-model:value="selectedColorAlpha"
-                :min="0"
-                :max="100"
-                class="!m-0 !p-0 h-full relative flex items-center"
-                :tooltipOpen="false"
-                :trackStyle="{ backgroundColor: 'transparent' }"
-                :railStyle="{ backgroundColor: 'transparent' }"
-                :handleStyle="{
-                  backgroundColor: selectedGradientColor,
-                  border: '2px solid white',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
-                  width: '14px',
-                  height: '14px',
-                  marginTop: '0px',
-                  zIndex: 10
-                }"
-              />
-            </div>
-
-            <!-- Controles rápidos -->
-            <div class="mt-2 flex gap-2">
-              <button @click="selectedColorAlpha = 0"
-                      class="px-2 py-1 text-xs bg-white border border-gray-300 rounded hover:bg-gray-50">
-                0%
-              </button>
-              <button @click="selectedColorAlpha = 25"
-                      class="px-2 py-1 text-xs bg-white border border-gray-300 rounded hover:bg-gray-50">
-                25%
-              </button>
-              <button @click="selectedColorAlpha = 50"
-                      class="px-2 py-1 text-xs bg-white border border-gray-300 rounded hover:bg-gray-50">
-                50%
-              </button>
-              <button @click="selectedColorAlpha = 75"
-                      class="px-2 py-1 text-xs bg-white border border-gray-300 rounded hover:bg-gray-50">
-                75%
-              </button>
-              <button @click="selectedColorAlpha = 100"
-                      class="px-2 py-1 text-xs bg-white border border-gray-300 rounded hover:bg-gray-50">
-                100%
-              </button>
-            </div>
-          </div>
         </div>
       </div>
       <div ref="focusTrapEl" tabindex="-1" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;"></div>
     </div>
     <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 -mt-5 w-[calc(100%-15px)]">
-      <div :style="gradientStyle" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" :data-testid="'gp-preview'">
-        <div ref="angleSliderEl" class="w-[calc(100%-9px)]" :style="{ opacity: angleSliderFocused ? 1 : 0.3 }" :data-testid="'gp-angle-slider-wrapper'">
+      <div class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md relative overflow-hidden">
+        <div class="absolute inset-0" :style="gradientStyle" :data-testid="'gp-preview'"></div>
+        <div ref="angleSliderEl" class="w-[calc(100%-9px)] relative z-10" :style="{ opacity: angleSliderFocused ? 1 : 0.3 }" :data-testid="'gp-angle-slider-wrapper'">
           <a-slider class="w-full" :min="0" :max="360" v-model:value="gradientRef.gradientAngle" :tooltipOpen="false" :tooltip="{ open: false }" />
         </div>
       </div>
@@ -173,187 +95,151 @@
   <div v-else>
     <a-popover v-model:open="popoverOpen" trigger="click" placement="bottomLeft">
       <template #content>
-        <div class="gap-2 w-[420px]">
-          <div class="flex">
-            <div class="flex items-center !-pt-1">
-              {{ t('theme.gradient.background') }}
-            </div>
-            <div class=" flex-1 pr-[24px] pl-[10px]">
-              <div class="flex items-center justify-between w-[calc(100%-10px)] relative ml-[10px] mr-[10px]">
+        <div class="w-[340px] p-2 flex flex-col gap-4">
+          <!-- Title -->
+          <div class="text-sm font-medium text-gray-700 border-b pb-2">
+            {{ labelToShow || t('theme.gradient.background') || 'Gradiente' }}
+          </div>
+
+          <!-- Gradient Slider Section -->
+          <div class="relative px-3 pt-6 pb-2">
+             <!-- Stops (Labels) -->
+             <div class="absolute top-0 left-3 right-3 h-6 pointer-events-none">
                 <div
                   v-for="(pos, index) in gradientPositions"
                   :key="index"
-                  class="absolute top-0 text-[12px] -ml-[20px] -mr-[20px] w-[30px] cursor-pointer text-center !px-0 !pt-[1px] gradient-stop rounded-md border !border-transparent !border-[2px]"
-                  :class="{ 'font-bold': selectedGradientIndex === index }"
+                  class="absolute top-0 w-[30px] h-[20px] -ml-[15px] flex items-center justify-center cursor-pointer pointer-events-auto"
+                  :class="{ 'z-10': selectedGradientIndex === index }"
                   :style="{
                     left: `${pos}%`,
-                    color: gradientRef.gradient[index]?.color || '#000',
-                    border: selectedGradientIndex === index ? `2px solid ${gradientRef.gradient[index]?.color || '#000'} !important` : 'none',
-                    borderRadius: selectedGradientIndex === index ? '6px' : '',
-                    padding: selectedGradientIndex === index ? '0 4px' : '',
-                    backgroundColor: labelBgForColor(gradientRef.gradient[index]?.color || '#000000'),
-                    boxShadow: selectedGradientIndex === index ? `0 0 0 2px ${(gradientRef.gradient[index]?.color || '#000').replace('#', '#')}33` : 'none'
                   }"
-                  :data-testid="`gp-stop-${index}`"
-                  :data-stop-idx="index"
                   @click="handleLabelClick($event, index)"
                   @dblclick.stop.prevent="handleLabelDblClick(index)"
                 >
-                  {{ pos }}
-                </div>
-              </div>
-              <div class="mt-[30px]">
-                <a-slider ref="sliderEl" v-model:value="gradientPositions" :range="true" :tooltip="{ open: false }" :marks="marks">
-                  <template #mark="{ point }">
-                    <div :data-testid="`gp-mark-${point}`" class="gp-mark" :style="markStyle(point)" @click="clickMark($event, point)" @dblclick.stop.prevent="dblClickMark(point)">{{ point }}</div>
-                  </template>
-                </a-slider>
-                <div class="relative h-0 mt-1 overflow-visible">
-                  <input
-                    ref="inlineColorEl"
-                    type="color"
-                    v-model="selectedGradientColor"
-                    :data-testid="'gp-inline-color'"
-                    class="fixed"
-                    v-if="colorPickerVisible"
+                  <div
+                    class="text-[10px] px-1 rounded border shadow-sm transition-all"
+                    :class="{ 'font-bold scale-110 ring-2 ring-blue-500': selectedGradientIndex === index }"
                     :style="{
-                      left: inlinePickerPos.left + 'px',
-                      top: inlinePickerPos.top + 'px',
-                      opacity: 0,
-                      width: '2px',
-                      height: '2px',
-                      border: 'none',
-                      outline: 'none',
-                      boxShadow: 'none',
-                      background: 'transparent',
-                      pointerEvents: 'none'
+                      backgroundColor: labelBgForColor(gradientRef.gradient[index]?.color || '#000000'),
+                      color: gradientRef.gradient[index]?.color || '#000',
+                      borderColor: 'rgba(0,0,0,0.1)'
                     }"
-                  />
-                </div>
-                <div class="mt-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
-                  <div class="mb-3">
-                    <span class="text-xs text-neutral-500 font-medium">{{ t('common.opacity') || 'Opacity' }}</span>
-                  </div>
-
-                  <!-- Preview da cor com transparência -->
-                  <div class="mb-3 flex items-center gap-3">
-                    <div class="relative">
-                      <!-- Fundo quadriculado para mostrar transparência -->
-                      <div class="w-12 h-12 rounded border border-gray-300 overflow-hidden"
-                           style="background-image: repeating-conic-gradient(#f0f0f0 0% 25%, white 0% 50%); background-size: 8px 8px; background-position: 0 0, 4px 4px;">
-                        <div class="w-full h-full" :style="{ backgroundColor: colorToRgbaString(selectedGradientColor, selectedColorAlpha/100) }"></div>
-                      </div>
-                    </div>
-                    <div class="flex-1">
-                      <div class="text-xs text-gray-600 mb-1">
-                        {{ selectedGradientColor }} - {{ selectedColorAlpha }}%
-                      </div>
-                      <div class="text-xs text-gray-500">
-                        RGBA: {{ rgbaDisplayString }}
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Slider de transparência melhorado -->
-                  <div class="relative h-4 rounded-md overflow-hidden ring-1 ring-black/5">
-                    <!-- 1. Fundo quadriculado -->
-                    <div class="absolute inset-0 pointer-events-none"
-                         style="background-image: repeating-conic-gradient(#e5e7eb 0% 25%, #ffffff 0% 50%); background-size: 8px 8px; background-position: 0 0, 4px 4px;">
-                    </div>
-                    <!-- 2. Gradiente (Transparente -> Cor) -->
-                    <div class="absolute inset-0 pointer-events-none"
-                         :style="{ background: `linear-gradient(to right, transparent, ${selectedColorRGB})` }">
-                    </div>
-                    <!-- 3. Slider -->
-                    <a-slider
-                      v-model:value="selectedColorAlpha"
-                      :min="0"
-                      :max="100"
-                      class="!m-0 !p-0 h-full relative flex items-center"
-                      :tooltipOpen="false"
-                      :trackStyle="{ backgroundColor: 'transparent' }"
-                      :railStyle="{ backgroundColor: 'transparent' }"
-                      :handleStyle="{
-                        backgroundColor: selectedGradientColor,
-                        border: '2px solid white',
-                        boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
-                        width: '14px',
-                        height: '14px',
-                        marginTop: '0px',
-                        zIndex: 10
-                      }"
-                    />
-                  </div>
-
-                  <!-- Controles rápidos -->
-                  <div class="mt-2 flex gap-2">
-                    <button @click="selectedColorAlpha = 0"
-                            class="px-2 py-1 text-xs bg-white border border-gray-300 rounded hover:bg-gray-50">
-                      0%
-                    </button>
-                    <button @click="selectedColorAlpha = 25"
-                            class="px-2 py-1 text-xs bg-white border border-gray-300 rounded hover:bg-gray-50">
-                      25%
-                    </button>
-                    <button @click="selectedColorAlpha = 50"
-                            class="px-2 py-1 text-xs bg-white border border-gray-300 rounded hover:bg-gray-50">
-                      50%
-                    </button>
-                    <button @click="selectedColorAlpha = 75"
-                            class="px-2 py-1 text-xs bg-white border border-gray-300 rounded hover:bg-gray-50">
-                      75%
-                    </button>
-                    <button @click="selectedColorAlpha = 100"
-                            class="px-2 py-1 text-xs bg-white border border-gray-300 rounded hover:bg-gray-50">
-                      100%
-                    </button>
+                  >
+                    {{ pos }}
                   </div>
                 </div>
-              </div>
-            </div>
-            <div ref="focusTrapEl" tabindex="-1" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;"></div>
-          </div>
-          <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 w-[calc(100%-15px)] -mt-5">
-            <div :style="gradientStyle" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" :data-testid="'gp-preview'">
-              <div ref="angleSliderEl" class="w-[calc(100%-9px)]" :style="{ opacity: angleSliderFocused ? 1 : 0.3 }" :data-testid="'gp-angle-slider-wrapper'">
-                <a-slider class="w-full" :min="0" :max="360" v-model:value="gradientRef.gradientAngle" :tooltipOpen="false" :tooltip="{ open: false }" />
-              </div>
-            </div>
-            <div class="w-[70px] h-full items-center flex text-xs font-bold justify-end gap-2 ml-[5px]">
-              <div
-                ref="angleKnobEl"
-                class="relative w-[18px] h-[18px] rounded-full border border-neutral-300 cursor-pointer mr-1"
-                data-angle-knob
-                :data-testid="'gp-angle-knob'"
-                @pointerdown="startAngleDrag"
+             </div>
+
+             <!-- Slider -->
+             <a-slider
+                ref="sliderEl"
+                v-model:value="gradientPositions"
+                :range="true"
+                :tooltip="{ open: false }"
+                :marks="marks"
+                class="mb-0"
               >
+                <template #mark="{ point }">
+                  <div
+                    :data-testid="`gp-mark-${point}`"
+                    class="gp-mark"
+                    :style="markStyle(point)"
+                    @click="clickMark($event, point)"
+                    @dblclick.stop.prevent="dblClickMark(point)"
+                  >{{ point }}</div>
+                </template>
+              </a-slider>
+          </div>
+
+          <!-- Hidden Color Input for Picker -->
+          <div class="relative h-0 overflow-visible">
+            <input
+              ref="inlineColorEl"
+              type="color"
+              v-model="selectedGradientColor"
+              :data-testid="'gp-inline-color'"
+              class="fixed opacity-0 w-0 h-0 pointer-events-none"
+              v-if="colorPickerVisible"
+              :style="{
+                left: inlinePickerPos.left + 'px',
+                top: inlinePickerPos.top + 'px'
+              }"
+            />
+          </div>
+
+          <!-- Angle Control -->
+          <div class="flex items-center justify-between h-[40px] rounded border border-neutral-200 px-2 bg-white">
+             <div class="flex-1 pr-4">
+                <a-slider class="w-full" :min="0" :max="360" v-model:value="gradientRef.gradientAngle" :tooltipOpen="false" />
+             </div>
+             <div class="flex items-center gap-2 border-l pl-2">
                 <div
-                  class="absolute left-1/2 top-1/2 w-[2px] h-[8px] bg-neutral-600 origin-bottom"
-                  :style="{ transform: `translate(-50%, -100%) rotate(${gradientRef.gradientAngle}deg)` }"
-                ></div>
-                <div
-                  class="absolute left-1/2 top-1/2 w-2 h-2 rounded-full bg-neutral-600 border border-neutral-500 origin-bottom"
-                  :data-testid="'gp-angle-dot'"
-                  :style="{ transform: `translate(-50%, -100%) rotate(${gradientRef.gradientAngle}deg) translateY(-8px)` }"
-                  @pointerdown.stop="startAngleDrag"
-                ></div>
-              </div>
-              <span class="mr-1 w-[30px]">
-                {{ gradientRef.gradientAngle }}°
-              </span>
+                  ref="angleKnobEl"
+                  class="relative w-6 h-6 rounded-full border border-neutral-300 cursor-pointer bg-neutral-50 hover:bg-white transition-colors"
+                  data-angle-knob
+                  @pointerdown="startAngleDrag"
+                >
+                  <div class="absolute inset-0 rounded-full" :style="{ transform: `rotate(${gradientRef.gradientAngle}deg)` }">
+                     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 h-1/2 bg-neutral-400 origin-bottom"></div>
+                     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-neutral-600 rounded-full -translate-y-0.5"></div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono w-[32px] text-right">{{ gradientRef.gradientAngle }}°</span>
+             </div>
+          </div>
+
+          <!-- Selected Point Opacity Control -->
+          <div class="p-3 bg-blue-50 rounded-lg border border-blue-200">
+            <div class="mb-3 flex justify-between items-center">
+              <span class="text-xs text-blue-700 font-medium">Transparência do Ponto</span>
+              <span class="text-xs font-mono text-blue-600">{{ selectedPointAlpha }}%</span>
             </div>
+
+            <div class="relative h-4 rounded-md overflow-hidden ring-1 ring-blue-200">
+              <div class="absolute inset-0" style="background-image: repeating-conic-gradient(#e0f2fe 0% 25%, #ffffff 0% 50%); background-size: 8px 8px;"></div>
+              <div class="absolute inset-0" :style="{ background: `linear-gradient(to right, transparent, ${selectedGradientColor})` }"></div>
+              <a-slider
+                v-model:value="selectedPointAlpha"
+                :min="0"
+                :max="100"
+                class="!m-0 !p-0 h-full relative flex items-center"
+                :tooltipOpen="false"
+              />
+            </div>
+
+            <!-- Preset Buttons -->
+            <div class="flex justify-between gap-1">
+              <button v-for="val in [0, 25, 50, 75, 100]" :key="val"
+                @click="selectedPointAlpha = val"
+                class="flex-1 py-1 text-[10px] bg-white border border-blue-200 rounded hover:bg-blue-50 hover:border-blue-300 transition-colors"
+                :class="{ 'bg-blue-100 border-blue-300 text-blue-700': selectedPointAlpha === val }"
+              >
+                {{ val }}%
+              </button>
+            </div>
+          </div>
+
+          <!-- Gradient Preview -->
+          <div class="mt-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+            <div class="mb-3 flex justify-between items-center">
+              <span class="text-xs text-neutral-500 font-medium">Preview do Gradiente</span>
+              <span class="text-xs font-mono text-gray-400">{{ gradientRef.gradientAngle }}°</span>
+            </div>
+            <div class="w-full h-12 rounded border border-gray-300" :style="gradientStyle"></div>
           </div>
         </div>
       </template>
-      <div>
-        <div v-if="labelToShow" :data-testid="'gp-label'">{{ labelToShow }}</div>
-        <div class="border border-neutral-200 rounded-md p-1 !w-[calc(100%-4px)]">
-          <div :class="attrs.class" class=" !w-full" :style="[previewStyle, attrs.style]" :data-testid="'gp-popover-preview'"></div>
+
+      <!-- Trigger (Preview) -->
+      <div class="cursor-pointer group">
+        <div v-if="labelToShow" class="text-xs mb-1 text-gray-500">{{ labelToShow }}</div>
+        <div class="border border-neutral-300 rounded-lg p-1 w-full bg-white group-hover:border-primary-400 transition-colors">
+          <div :class="attrs.class" class="w-full h-8 rounded" :style="[previewStyle, attrs.style]"></div>
         </div>
       </div>
-    </a-popover>
+    </div>
   </div>
-  </template>
+</template>
 
 <script setup>
 import { ref, computed, watch, onMounted, nextTick, onBeforeUnmount, useAttrs } from 'vue'
@@ -362,6 +248,7 @@ import { useI18n } from 'vue-i18n'
 defineOptions({ inheritAttrs: false })
 const props = defineProps({ asPopover: { type: Boolean, default: false }, previewSize: { type: Number, default: 0 }, previewWidth: { type: Number, default: 140 }, previewHeight: { type: Number, default: 20 }, label: { type: String, default: '' } })
 const gradientRef = defineModel('gradient', { type: Object, default: () => ({ gradient: [], gradientAngle: 0 }) })
+const gradientOpacity = ref(1.0)
 const { t } = useI18n()
 const attrs = useAttrs()
 
@@ -455,7 +342,9 @@ const DEFAULT_STOPS = [
 const selectedGradientColor = computed({
   get() {
     const stops = Array.isArray(gradientRef.value.gradient) ? gradientRef.value.gradient : DEFAULT_STOPS
-    return stops[selectedGradientIndex.value]?.color || (selectedGradientIndex.value === 0 ? '#ffffff' : '#000000')
+    const color = stops[selectedGradientIndex.value]?.color || (selectedGradientIndex.value === 0 ? '#ffffff' : '#000000')
+    const { r, g, b } = parseColorToRgba(color)
+    return rgbaToHex6(r, g, b)
   },
   set(v) {
     const stops = Array.isArray(gradientRef.value.gradient) ? gradientRef.value.gradient : DEFAULT_STOPS
@@ -463,10 +352,30 @@ const selectedGradientColor = computed({
   }
 })
 
+const selectedPointAlpha = computed({
+  get() {
+    const stops = Array.isArray(gradientRef.value.gradient) ? gradientRef.value.gradient : DEFAULT_STOPS
+    const colorStr = stops[selectedGradientIndex.value]?.color || '#ffffff'
+    return Math.round(parseColorToRgba(colorStr).a * 100)
+  },
+  set(val) {
+    const stops = Array.isArray(gradientRef.value.gradient) ? gradientRef.value.gradient : DEFAULT_STOPS
+    if (!stops[selectedGradientIndex.value]) return
+
+    const { r, g, b } = parseColorToRgba(stops[selectedGradientIndex.value].color || '#ffffff')
+    const a = val / 100
+    stops[selectedGradientIndex.value].color = `rgba(${r}, ${g}, ${b}, ${a})`
+  }
+})
+
 const gradientStyle = computed(() => {
   const stops = [...(gradientRef.value.gradient || [])].sort((a, b) => a.position - b.position)
   const parts = stops.map(s => `${s.color || '#000000'} ${s.position}%`)
-  return { backgroundImage: parts.length ? `linear-gradient(${gradientRef.value.gradientAngle || 0}deg, ${parts.join(', ')})` : '' }
+  const gradient = parts.length ? `linear-gradient(${gradientRef.value.gradientAngle || 0}deg, ${parts.join(', ')})` : ''
+  return {
+    backgroundImage: gradient,
+    opacity: gradientOpacity.value
+  }
 })
 
 const sliderEl = ref(null)
@@ -498,49 +407,6 @@ const updateInlinePickerPosition = () => {
 const sliderCSSId = ref('gradient-picker-' + Math.random().toString(36).slice(2))
 let sliderStyleEl = null
 let stopsStyleEl = null
-
-
-const selectedColorRGB = computed({
-  get() {
-    const stops = Array.isArray(gradientRef.value.gradient) ? gradientRef.value.gradient : DEFAULT_STOPS
-    const colorStr = stops[selectedGradientIndex.value]?.color || '#ffffff'
-    const { r, g, b } = parseColorToRgba(colorStr)
-    return rgbaToHex6(r, g, b)
-  },
-  set(hex) {
-    const stops = Array.isArray(gradientRef.value.gradient) ? gradientRef.value.gradient : DEFAULT_STOPS
-    if (!stops[selectedGradientIndex.value]) return
-
-    const { r, g, b } = parseColorToRgba(hex) // hex input is always #RRGGBB
-    const currentStr = stops[selectedGradientIndex.value].color || '#ffffff'
-    const currentA = parseColorToRgba(currentStr).a
-
-    // Update color preserving alpha
-    stops[selectedGradientIndex.value].color = `rgba(${r}, ${g}, ${b}, ${currentA})`
-  }
-})
-
-const selectedColorAlpha = computed({
-  get() {
-    const stops = Array.isArray(gradientRef.value.gradient) ? gradientRef.value.gradient : DEFAULT_STOPS
-    const colorStr = stops[selectedGradientIndex.value]?.color || '#ffffff'
-    return Math.round(parseColorToRgba(colorStr).a * 100)
-  },
-  set(val) {
-    const stops = Array.isArray(gradientRef.value.gradient) ? gradientRef.value.gradient : DEFAULT_STOPS
-    if (!stops[selectedGradientIndex.value]) return
-
-    const { r, g, b } = parseColorToRgba(stops[selectedGradientIndex.value].color || '#ffffff')
-    const a = val / 100
-    stops[selectedGradientIndex.value].color = `rgba(${r}, ${g}, ${b}, ${a})`
-  }
-})
-
-const rgbaDisplayString = computed(() => {
-  const { r, g, b } = parseColorToRgba(selectedGradientColor.value)
-  const a = selectedColorAlpha.value / 100
-  return `rgba(${r}, ${g}, ${b}, ${a.toFixed(2)})`
-})
 
 const applyHandleColors = () => {
   const root = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
