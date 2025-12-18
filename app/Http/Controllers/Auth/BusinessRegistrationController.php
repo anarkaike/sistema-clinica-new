@@ -41,6 +41,19 @@ class BusinessRegistrationController extends Controller
             'expires_at' => $expiresAt,
         ]);
 
-        return redirect()->route('dashboard');
+        // Retornar resposta JSON para a API
+        return response()->json([
+            'success' => true,
+            'message' => 'Business registered successfully',
+            'user' => [
+                'id' => $result['user']->getKey(),
+                'name' => $result['user']->name,
+                'email' => $result['user']->email,
+                'business_id' => $result['business']->getKey(),
+                'business_unit_id' => $result['unit']->getKey(),
+            ],
+            'token' => $token,
+            'expires_at' => $expiresAt,
+        ]);
     }
 }

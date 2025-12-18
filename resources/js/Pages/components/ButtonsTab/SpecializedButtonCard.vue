@@ -1,7 +1,7 @@
 <template>
   <Card 
-    title="Botões com funcionalidades especiais" 
-    subtitle="Botões que permitem seleções de data, período de datas, horário, intervalido de horário, seletor de opções única e múltiplas"
+    :title="t('components.buttons.specialized.title')" 
+    :subtitle="t('components.buttons.specialized.subtitle')"
     collapsible
   >
     <div class="flex flex-wrap items-center gap-3">
@@ -9,8 +9,8 @@
       <PeriodPickerButton v-model="period2" />
       <TimePickerButton v-model:value="time" />
       <TimeRangePickerButton v-model:start="timeStart" v-model:end="timeEnd" @apply="applyTimeRange" />
-      <SelectorButton label="Seleção Única" :types="types" :value="selectedType" @select="val => selectedType = val" />
-      <SelectorButton label="Seleção Múltipla" :types="categories" :value="selectedCategories" multiple @select="val => selectedCategories = val" />
+      <SelectorButton :label="t('components.buttons.specialized.singleSelection')" :types="types" :value="selectedType" @select="val => selectedType = val" />
+      <SelectorButton :label="t('components.buttons.specialized.multipleSelection')" :types="categories" :value="selectedCategories" multiple @select="val => selectedCategories = val" />
     </div>
   </Card>
 </template>
@@ -22,7 +22,9 @@ import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
 import TimePickerButton from '@components/ui/buttons/TimePickerButton.vue'
 import TimeRangePickerButton from '@components/ui/buttons/TimeRangePickerButton.vue'
 import SelectorButton from '@components/ui/buttons/SelectorButton.vue'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 
 const period2 = ref({ start: null, end: null, key: 'custom' })
 const time = ref('')
@@ -30,14 +32,17 @@ const date = ref('')
 const timeStart = ref('')
 const timeEnd = ref('')
 const selectedType = ref(null)
-const types = [ { label: 'Consulta', value: 'consulta' }, { label: 'Procedimento', value: 'procedimento' } ]
-const categories = [
-  { label: 'Promoções', value: 'promo' },
-  { label: 'Novidades', value: 'news' },
-  { label: 'Estéticos', value: 'esthetic' },
-  { label: 'Cirúrgicos', value: 'surgery' },
-  { label: 'Dermatológicos', value: 'derm' },
-]
+const types = computed(() => [ 
+  { label: t('components.buttons.specialized.types.consultation'), value: 'consulta' }, 
+  { label: t('components.buttons.specialized.types.procedure'), value: 'procedimento' } 
+])
+const categories = computed(() => [
+  { label: t('components.buttons.specialized.categories.promotions'), value: 'promo' },
+  { label: t('components.buttons.specialized.categories.news'), value: 'news' },
+  { label: t('components.buttons.specialized.categories.aesthetic'), value: 'esthetic' },
+  { label: t('components.buttons.specialized.categories.surgical'), value: 'surgery' },
+  { label: t('components.buttons.specialized.categories.dermatological'), value: 'derm' },
+])
 const selectedCategories = ref([])
 function applyTimeRange(){}
 </script>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Requests\BusinessRequest;
 use App\Models\Business;
 use App\Http\Resources\BusinessResource;
+use Illuminate\Support\Arr;
 use Orion\Http\Requests\Request;
 
 class BusinessController extends ResourceController
@@ -43,8 +44,17 @@ class BusinessController extends ResourceController
     protected function mergeAssoc(array $base, array $incoming): array
     {
         foreach ($incoming as $k => $v) {
-            // Substitui se existir, cria se não existir
-            $base[$k] = $v;
+            if (is_array($v) && isset($base[$k]) && is_array($base[$k])) {
+                // Se for array associativo, faz merge recursivo.
+                // Se for sequencial (lista), substitui o valor antigo pelo novo.
+                if (Arr::isAssoc($v)) {
+                    $base[$k] = $this->mergeAssoc($base[$k], $v);
+                } else {
+                    $base[$k] = $v;
+                }
+            } else {
+                $base[$k] = $v;
+            }
         }
 
         return $base;

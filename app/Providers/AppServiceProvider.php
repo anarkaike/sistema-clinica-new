@@ -51,7 +51,7 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\Job::observe(ModelObserver::class);
         \App\Models\Lookup::observe(ModelObserver::class);
         \App\Models\MarketVertical::observe(ModelObserver::class);
-        \App\Models\Membership::observe(ModelObserver::class);
+        // \App\Models\Membership::observe(ModelObserver::class); // Temporariamente comentado para debug
         \App\Models\Migration::observe(ModelObserver::class);
         \App\Models\Module::observe(ModelObserver::class);
         \App\Models\NotificationSetting::observe(ModelObserver::class);

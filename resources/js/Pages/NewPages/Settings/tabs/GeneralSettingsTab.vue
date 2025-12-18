@@ -2,7 +2,7 @@
   <div class="flex flex-col md:flex-row gap-6 w-full">
     <!-- Coluna da Esquerda: Configurações -->
     <div class="w-full md:w-1/2 space-y-4">
-      <Card :title="t('settings.brandIdentity')" class="!w-full">
+      <Card :title="t('settings.brandIdentity')" class="!w-full ">
         <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="md:col-span-1">
             <label class="text-xs text-neutral-500">{{ t('settings.corporateName') }}</label>
@@ -15,10 +15,10 @@
             <p v-if="serverErrors['business.domain']" class="text-red-400 text-xs mt-1">{{ serverErrors['business.domain'][0] }}</p>
           </div>
           <div class="md:col-span-2">
-            <p v-if="serverErrors['business.market_vertical_id']" class="text-red-400 text-xs mt-1 mb-1">{{ serverErrors['business.market_vertical_id'][0] }}</p>
             <FormField name="market_vertical_id" id="market_vertical_id" :label="t('entities.marketVertical.label')" type="select" icon-left="Building"
-              v-model:value="formData.business.market_vertical_id" :placeholder="t('entities.marketVertical.placeholder')" :options="mvOptions" :searchable="false"
+              v-model:value="formData.business.market_vertical_id" :placeholder="t('entities.marketVertical.placeholder')" :options="mvOptions" :searchable="true"
             />
+            <p v-if="serverErrors['business.market_vertical_id']" class="text-red-400 text-xs mt-1">{{ serverErrors['business.market_vertical_id'][0] }}</p>
           </div>
         </div>
         <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -28,54 +28,19 @@
           </div>
         </div>
       </Card>
-      
+
       <Card :title="t('settings.brandColors')" class="!w-full">
-        <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <FormField class="order-1 md:order-1" v-model:value="formData.business.colors.brand" id="brandColor" :label="t('settings.color.brand')" type="color" />
           <FormField class="order-3 md:order-2" v-model:value="formData.business.colors.primary" id="primaryColor" :label="t('settings.color.primary')" type="color" />
           <FormField class="order-2 md:order-4" v-model:value="formData.business.colors.highlight" id="highlightColor" :label="t('settings.color.highlight')" type="color" />
           <FormField class="order-4 md:order-5" v-model:value="formData.business.colors.secondary" id="secondaryColor" :label="t('settings.color.secondary')" type="color" />
-
-<FormField class="order-5 md:order-3 row-span-2 !mt-[15px]" v-model:value="formData.business.colors.bgLogin" id="bgLoginGradient" :label="t('settings.color.bgLogin')" type="gradient" />
-          <div class="order-6 md:order-6 col-span-1 md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4 mt-2 p-3 bg-neutral-50 rounded border border-neutral-100">
-             <div>
-                <label class="text-xs text-neutral-500 block mb-1">{{ t('settings.color.gradientOpacity') }}</label>
-                <div class="flex items-center gap-3">
-                    <input type="range" min="0" max="100" v-model="formData.business.colors.bgLogin.opacity" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-600" />
-                    <span class="text-xs w-8 text-right font-medium text-neutral-600">{{ formData.business.colors.bgLogin.opacity }}%</span>
-                </div>
-             </div>
-             <div>
-                <label class="text-xs text-neutral-500 block mb-1">{{ t('settings.color.blendMode') }}</label>
-                <select v-model="formData.business.colors.bgLogin.blendMode" class="w-full h-9 rounded-md border border-neutral-300 px-3 text-sm bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none">
-                   <option value="normal">{{ t('settings.color.blendModes.normal') }}</option>
-                   <option value="overlay">{{ t('settings.color.blendModes.overlay') }}</option>
-                   <option value="multiply">{{ t('settings.color.blendModes.multiply') }}</option>
-                   <option value="screen">{{ t('settings.color.blendModes.screen') }}</option>
-                   <option value="soft-light">{{ t('settings.color.blendModes.soft-light') }}</option>
-                   <option value="hard-light">{{ t('settings.color.blendModes.hard-light') }}</option>
-                   <option value="darken">{{ t('settings.color.blendModes.darken') }}</option>
-                   <option value="lighten">{{ t('settings.color.blendModes.lighten') }}</option>
-                   <option value="color-dodge">{{ t('settings.color.blendModes.color-dodge') }}</option>
-                   <option value="color-burn">{{ t('settings.color.blendModes.color-burn') }}</option>
-                </select>
-             </div>
-          </div>
-        </div>
-        <div v-else class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
-          <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
-          <div class="md:row-span-2">
-            <a-skeleton :active="true" :title="false" :paragraph="{ rows: 3 }" />
-          </div>
-          <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
-          <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
         </div>
       </Card>
-      
+
       <Card :title="t('settings.brandImages')" class="!w-full">
-        <div v-if="!loading" class="flex gap-4">
-          <div class="space-y-2 !h-[calc(100%-30px)] w-1/2">
+        <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2 flex-auto">
             <label class="text-xs text-neutral-500">{{ t('settings.image.logo') }}</label>
             <div v-show="logoFiles.length > 0" class="relative group w-full p-2 h-32 border border-dashed border-gray-300 rounded-lg flex items-center justify-center px-4 bg-gray-50 hover:bg-gray-100 transition-colors">
               <img v-if="logoFiles[0]" :key="logoFiles[0].uid + '-' + logoFiles[0].status" :src="logoFiles[0].blob || logoFiles[0].url || logoFiles[0].thumbUrl" @error="(e) => handleImageError(e, logoFiles[0])" class="h-auto w-auto max-h-full max-w-full object-contain" :class="{ 'opacity-50': logoFiles[0].status === 'uploading' }" />
@@ -107,38 +72,15 @@
               </div>
             </FieldUpload>
           </div>
-          <div class="space-y-2 !h-[calc(100%-30px)] w-1/2">
-            <label class="text-xs text-neutral-500">{{ t('settings.image.loginBackground') }}</label>
-            <div v-show="loginBgFiles.length > 0" class="relative group w-full h-32 border border-dashed border-gray-300 rounded-lg bg-gray-50 hover:bg-gray-100 transition-all bg-cover bg-center bg-no-repeat"
-                 :style="{ backgroundImage: loginBgFiles[0] ? `url(${loginBgFiles[0].blob || loginBgFiles[0].url || loginBgFiles[0].thumbUrl})` : 'none' }"
-                 :class="{ 'opacity-50': loginBgFiles[0]?.status === 'uploading' }">
-              <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity" v-if="loginBgFiles[0]?.status !== 'uploading'">
-                <button type="button" @click="handleRemoveLoginBg" class="bg-white text-red-500 rounded-full p-1 shadow-md hover:bg-red-50 focus:outline-none transition-colors border border-gray-200">
-                  <Icon name="X" class="w-4 h-4" />
-                </button>
+          <div class="space-y-4" :class="formData.business.colors.bgLoginClasses">
+              <div class="order-3 space-y-2">
+                <label class="text-xs text-neutral-500">Fundo do Login</label>
+                <BackgroundPicker 
+                    v-model:modelValue="formData.business.colors.bgLogin"
+                    v-model:fileList="loginBgFiles"
+                    v-model:modalClasses="formData.business.colors.bgLoginClasses"
+                />
               </div>
-              <div v-if="loginBgFiles[0]?.status === 'uploading'" class="absolute inset-0 flex items-center justify-center bg-white/50">
-                 <Icon name="Loader2" class="w-6 h-6 animate-spin text-primary-500" />
-              </div>
-            </div>
-            <FieldUpload
-              v-show="loginBgFiles.length === 0"
-              class="w-full"
-              v-model:fileList="loginBgFiles"
-              :dragger="true"
-              :accept="'image/*'"
-              :maxCount="1"
-              :showUploadList="false"
-              :auto="true"
-              fieldKey="loginBackground"
-              @uploaded="handleLoginBgUploaded"
-            >
-              <div class="py-2 px-2">
-                <Icon name="Inbox" class="mx-auto w-8 h-8 text-gray-400 mb-2" />
-                <p class="text-sm font-medium text-gray-600 mb-1 leading-tight">{{ t('components.form.draggerClickOrDrag') }}</p>
-                <p class="text-xs text-gray-400 leading-tight">{{ t('components.form.draggerHint') }}</p>
-              </div>
-            </FieldUpload>
           </div>
         </div>
         <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -158,11 +100,13 @@
     <div class="w-full md:w-1/2">
       <Card :title="t('settings.loginScreenPreview') || 'Pré-visualização da Tela de Login'" class="!w-full h-full">
         <div class="w-full h-[calc(100vh-500px)] min-h-[600px] rounded-lg overflow-hidden relative border border-neutral-200 shadow-sm sticky top-4">
-          <LoginPage 
-              :preview="true" 
+          
+          <LoginPage
+              :preview="true"
               :branding="{
                   logo: logoFiles[0] ? (logoFiles[0].blob || logoFiles[0].url || logoFiles[0].thumbUrl) : '',
-                  backgroundStyle: loginPreviewStyle
+                  backgroundStyle: loginPreviewStyle,
+                  colors: formData.business.colors
               }"
           />
         </div>
@@ -178,6 +122,7 @@ import LoginPage from '@/Pages/Auth/LoginPage.vue'
 import Card from '@components/ui/Card.vue'
 import FormField from '@components/forms/FormField.vue'
 import FieldUpload from '@components/forms/FieldUpload.vue'
+import BackgroundPicker from '@components/ThemeBuilder/components/BackgroundPicker.vue'
 import Icon from '@components/ui/Icon.vue'
 import { http } from '@/services/http'
 import { useI18n } from 'vue-i18n'
@@ -202,6 +147,7 @@ const serverErrors = ref({})
 const formData = ref({
   business: {
     name: '',
+    domain: '',
     market_vertical_id: null,
     colors: {
       brand: '#2377FF',
@@ -210,11 +156,15 @@ const formData = ref({
       highlight: '#2377FF',
       textGeneral: '#000000',
       textSoft: '#333333',
-      bgLogin: { 
-        gradient: [ { color: '#000000', position: 0 }, { color: '#1f2937', position: 100 } ], 
-        gradientAngle: 0,
-        opacity: 90,
-        blendMode: 'overlay'
+      bgLogin: {
+        type: 'gradient',
+        gradientType: 'linear',
+        angle: 90,
+        stops: [
+          { color: '#4f46e5', stop: 0 },
+          { color: '#7c3aed', stop: 100 }
+        ],
+        opacity: 100
       }
     },
     images: {
@@ -252,63 +202,18 @@ const businessId = computed(() => {
   )
 })
 
-function hexToRgba(hex, alpha) {
-  let c = hex.substring(1).split('');
-  if(c.length === 3) c = [c[0], c[0], c[1], c[1], c[2], c[2]];
-  c = '0x' + c.join('');
-  return 'rgba(' + [(c >> 16) & 255, (c >> 8) & 255, c & 255].join(',') + ',' + alpha + ')';
-}
+import { generateBackgroundCSS, hexToRgba } from '@/utils/backgroundStyle';
 
 const logoFiles = ref([])
 const loginBgFiles = ref([])
 
 const loginPreviewStyle = computed(() => {
-  let styles = {
-     backgroundSize: 'cover',
-     backgroundPosition: 'center',
-     backgroundRepeat: 'no-repeat'
-  }
+  const bgColor = formData.value.business?.colors?.bgLogin || {}
   
-  let gradient = ''
-  let image = ''
-  
-  // Gradient logic
-  const bg = formData.value.business.colors.bgLogin
-  if (bg && bg.gradient && bg.gradient.length > 0) {
-    const opacity = (bg.opacity !== undefined ? bg.opacity : 90) / 100
-    const stops = bg.gradient.map(g => {
-        // Ensure color is hex before converting, fallback if not
-        const color = g.color.startsWith('#') ? hexToRgba(g.color, opacity) : g.color
-        return `${color} ${g.position}%`
-    }).join(', ')
-    const angle = bg.gradientAngle !== undefined ? bg.gradientAngle : 0
-    gradient = `linear-gradient(${angle}deg, ${stops})`
-  }
+  // Debug Log
+  console.log('[GeneralSettingsTab] loginPreviewStyle re-computing', JSON.parse(JSON.stringify(bgColor)));
 
-  // Blend mode
-  if (bg && bg.blendMode) {
-     styles.backgroundBlendMode = bg.blendMode
-  }
-  
-  // Image logic
-  const bgImage = loginBgFiles.value[0]
-  if (bgImage) {
-     const url = bgImage.blob || bgImage.url || bgImage.thumbUrl
-     image = `url(${url})`
-  }
-  
-  // Combine: Gradient first (top), Image second (bottom)
-  if (gradient && image) {
-      styles.backgroundImage = `${gradient}, ${image}`
-  } else if (image) {
-      styles.backgroundImage = image
-  } else if (gradient) {
-      styles.backgroundImage = gradient
-  } else {
-      styles.background = '#1f2937'
-  }
-  
-  return styles
+  return generateBackgroundCSS(bgColor, loginBgFiles.value);
 })
 
 function makeFile(url, name){
@@ -343,20 +248,20 @@ async function refreshSignedPreview(key, url){
 function updatePreviews(imgs){
   const logoPersisted = String(imgs?.logo || '')
   const bgPersisted = String(imgs?.loginBackground || '')
-  
+
   // Logo
   const currentLogo = logoFiles.value[0]
   const hasLogoBlob = !!currentLogo?.blob
-  
+
   if (logoPersisted) {
     // Se temos um blob local e a URL difere, assumimos que a prop está obsoleta (stale)
     // e mantemos a versão local recém-upada.
     // Só atualizamos se NÃO tiver blob ou se as URLs coincidirem (embora se coincidirem, o if abaixo já trataria)
-    
+
     // Condição original: if (logoFiles.value.length === 0 || logoFiles.value[0].url !== logoPersisted)
-    
+
     const urlMismatch = !currentLogo || currentLogo.url !== logoPersisted
-    
+
     if (urlMismatch) {
         if (!hasLogoBlob) {
             refreshSignedPreview('logo', logoPersisted)
@@ -392,13 +297,14 @@ function updatePreviews(imgs){
 }
 
 // Inicialização do formData
-watch(() => props.business, (b) => { 
+watch(() => props.business, (b) => {
   if (!b) return
-  
+
   // Mapeamento inicial
   formData.value.business.name = b.name || ''
+  formData.value.business.domain = b.domain || ''
   formData.value.business.market_vertical_id = b.market_vertical_id || null
-  
+
   // Cores
   const c = b.colors || {}
   formData.value.business.colors.brand = c.brand || '#2377FF'
@@ -407,13 +313,49 @@ watch(() => props.business, (b) => {
   formData.value.business.colors.highlight = c.highlight || '#2377FF'
   formData.value.business.colors.textGeneral = c.textGeneral || '#000000'
   formData.value.business.colors.textSoft = c.textSoft || '#333333'
-  
+
+  // Inicializa bgLogin com o formato correto para o BackgroundPicker
   if (c.bgLogin) {
+    if (typeof c.bgLogin === 'string' || (c.bgLogin.color && !c.bgLogin.type)) {
+      // Formato antigo (string ou objeto com color) - converter para o novo formato
+      formData.value.business.colors.bgLogin = {
+        type: 'solid',
+        color: typeof c.bgLogin === 'string' ? c.bgLogin : c.bgLogin.color,
+        opacity: c.bgLogin.opacity ?? 100,
+        blendMode: c.bgLogin.blendMode || 'normal'
+      }
+    } else if (c.bgLogin.type === 'gradient') {
+      // Já está no formato novo de gradiente
+      formData.value.business.colors.bgLogin = { ...c.bgLogin }
+    } else if (c.bgLogin.type === 'composite') {
+      // Formato composite (multi-layer)
+      formData.value.business.colors.bgLogin = { ...c.bgLogin }
+    } else {
+      // Valor padrão se não for reconhecido
+      formData.value.business.colors.bgLogin = {
+        type: 'gradient',
+        gradientType: 'linear',
+        angle: 90,
+        stops: [
+          { color: '#4f46e5', stop: 0 },
+          { color: '#7c3aed', stop: 100 }
+        ],
+        opacity: 100,
+        blendMode: 'normal'
+      }
+    }
+  } else {
+    // Se não existir, inicializa com valores padrão
     formData.value.business.colors.bgLogin = {
-      gradient: [...(c.bgLogin.gradient || [])],
-      gradientAngle: c.bgLogin.gradientAngle ?? 0,
-      opacity: c.bgLogin.opacity ?? 90,
-      blendMode: c.bgLogin.blendMode || 'overlay'
+      type: 'gradient',
+      gradientType: 'linear',
+      angle: 90,
+      stops: [
+        { color: '#4f46e5', stop: 0 },
+        { color: '#7c3aed', stop: 100 }
+      ],
+      opacity: 100,
+      blendMode: 'normal'
     }
   }
 
@@ -421,7 +363,7 @@ watch(() => props.business, (b) => {
   const i = b.images || {}
   formData.value.business.images.logo = i.logo || ''
   formData.value.business.images.loginBackground = i.loginBackground || ''
-  
+
   // Atualiza previews
   updatePreviews(i)
 }, { immediate: true })
@@ -439,7 +381,7 @@ function debounce(func, wait) {
 const debouncedSave = debounce(async () => {
   if (!businessId.value) return
   serverErrors.value = {}
-  
+
   try {
     const payload = { ...formData.value.business }
     // Limpeza ou formatação se necessário antes do envio
@@ -465,7 +407,7 @@ function handleLogoUploaded(payload) {
     url = payload.url || payload.path || ''
   }
   console.log('handleLogoUploaded', url)
-  
+
   formData.value.business.images.logo = url
   // Ensure we save immediately after upload completion
   debouncedSave()
@@ -477,7 +419,7 @@ function handleLoginBgUploaded(payload) {
     url = payload.url || payload.path || ''
   }
   console.log('handleLoginBgUploaded', url)
-  
+
   formData.value.business.images.loginBackground = url
   // Ensure we save immediately after upload completion
   debouncedSave()

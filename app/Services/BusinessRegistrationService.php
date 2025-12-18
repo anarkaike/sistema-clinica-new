@@ -15,6 +15,8 @@ class BusinessRegistrationService
 {
     public function register(array $payload): array
     {
+        \Log::info('BusinessRegistrationService::register called with payload:', $payload);
+
         return DB::transaction(function () use ($payload) {
             $adminRole = Role::where('slug', 'admin')->first();
             if (! $adminRole) {
@@ -63,19 +65,37 @@ class BusinessRegistrationService
                 'tax_rate' => $payload['unit']['tax_rate'] ?? null,
             ]);
 
+            // Debug: Verificar se a unit foi criada
+            \Log::info('BusinessUnit created with ID: ' . $unit->getKey());
+
             $user = User::create([
                 'name' => $payload['user']['name'],
                 'email' => $payload['user']['email'],
                 'password' => Hash::make($payload['user']['password']),
             ]);
 
-            $membership = Membership::create([
+            // Debug: Verificar dados antes de criar membership
+            $membershipData = [
                 'user_id' => $user->getKey(),
                 'business_id' => $business->getKey(),
                 'business_unit_id' => $unit->getKey(),
                 'role_id' => $adminRole->getKey(),
                 'status' => 'active',
-            ]);
+            ];
+
+            // Log dos dados para debug
+            \Log::info('Creating membership with data:', $membershipData);
+            \Log::info('Admin role ID: ' . $adminRole->getKey());
+            \Log::info('User ID: ' . $user->getKey());
+            \Log::info('Business ID: ' . $business->getKey());
+            \Log::info('Unit ID: ' . $unit->getKey());
+
+            $membership = Membership::forceCreate($membershipData);
+
+            // Debug: Verificar se o membership foi criado corretamente
+            if (!$membership->role_id) {
+                throw new \Exception('Membership role_id is null after creation');
+            }
 
             return [
                 'user' => $user,

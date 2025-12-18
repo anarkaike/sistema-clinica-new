@@ -187,6 +187,27 @@ const frFR: MessageSchema = {
     searchPlaceholder: 'Rechercher des patients par nom, e‑mail, téléphone...'
   },
   components: {
+    catalog: {
+      title: 'Catalogue de Composants',
+      subtitle: 'Aperçu des composants UI',
+      tabs: {
+        buttons: 'Boutons',
+        modals: 'Modales',
+        form: 'Formulaires',
+        avatar: 'Avatar',
+        tabs: 'Onglets',
+        tagsBadges: 'Tags & Badges',
+        notifications: 'Notifications',
+        collapse: 'Replier',
+        stats: 'Statistiques',
+        charts: 'Graphiques',
+        icons: 'Icônes'
+      }
+    },
+    buttons: {
+      title: 'Boutons',
+      subtitle: 'Variations de boutons et états'
+    },
     notifications: {
       titleHeader: 'Notifications',
       subtitleHeader: 'Exemples et presets',
