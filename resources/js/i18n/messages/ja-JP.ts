@@ -153,6 +153,27 @@ const jaJP: MessageSchema = {
     tooBig: '値が大きすぎます',
   },
   components: {
+    catalog: {
+      title: 'コンポーネントカタログ',
+      subtitle: 'UIコンポーネントの概要',
+      tabs: {
+        buttons: 'ボタン',
+        modals: 'モーダル',
+        form: 'フォーム',
+        avatar: 'アバター',
+        tabs: 'タブ',
+        tagsBadges: 'タグ＆バッジ',
+        notifications: '通知',
+        collapse: '折りたたみ',
+        stats: '統計',
+        charts: 'チャート',
+        icons: 'アイコン'
+      }
+    },
+    buttons: {
+      title: 'ボタン',
+      subtitle: 'ボタンのバリエーションと状態'
+    },
     notifications: {
       titleHeader: '通知',
       subtitleHeader: '例とプリセット',

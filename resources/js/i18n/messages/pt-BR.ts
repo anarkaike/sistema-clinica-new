@@ -197,6 +197,132 @@ export default {
     searchPlaceholder: 'Buscar pacientes por nome, email, telefone...'
   },
   components: {
+    catalog: {
+      title: 'Catálogo de Componentes',
+      subtitle: 'Visão geral dos componentes de UI',
+      tabs: {
+        buttons: 'Botões',
+        modals: 'Modais',
+        form: 'Formulários',
+        avatar: 'Avatar',
+        tabs: 'Abas',
+        tagsBadges: 'Tags e Badges',
+        notifications: 'Notificações',
+        collapse: 'Colapso',
+        stats: 'Estatísticas',
+        charts: 'Gráficos',
+        icons: 'Ícones'
+      }
+    },
+    buttons: {
+      title: 'Botões',
+      subtitle: 'Variações de botões e estados',
+      paletteTitle: 'Paleta de Cores ({appearance})',
+      paletteSubtitle: 'Variações de cores para o estilo {appearance}',
+      specialized: {
+        title: 'Botões com funcionalidades especiais',
+        subtitle: 'Botões que permitem seleções de data, período de datas, horário, intervalido de horário, seletor de opções única e múltiplas',
+        singleSelection: 'Seleção Única',
+        multipleSelection: 'Seleção Múltipla',
+        types: {
+          consultation: 'Consulta',
+          procedure: 'Procedimento'
+        },
+        categories: {
+          promotions: 'Promoções',
+          news: 'Novidades',
+          aesthetic: 'Estéticos',
+          surgical: 'Cirúrgicos',
+          dermatological: 'Dermatológicos'
+        }
+      },
+      default: {
+        title: 'Aparência de botões padronizados por função',
+        subtitle: 'Estilos padrões para botões com funcionalidades específicas',
+        register: 'Cadastrar',
+        update: 'Atualizar',
+        primary: 'Primário',
+        secondary: 'Secundário',
+        confirm: 'Confirmar',
+        info: 'Informação',
+        warning: 'Aviso'
+      }
+    },
+    modals: {
+      title: 'Modais',
+      subtitle: 'Encapsulamentos e variações de Modal/Drawer',
+      variants: {
+        card: {
+          title: 'Variações de Modais/Drawers',
+          subtitle: 'Demonstração de tamanhos, cabeçalho, footer e placements'
+        },
+        buttons: {
+          modalApi: 'Modal API',
+          drawerApi: 'Drawer API'
+        },
+        items: {
+          xsIcon: { label: 'Modal XS (ícone)', title: 'Modal XS', subtitle: 'Com ícone' },
+          sm: { label: 'Modal SM', title: 'Modal SM' },
+          mdSubActions: { label: 'Modal MD (sub+actions)', title: 'MD Completo', subtitle: 'Com subtítulo' },
+          lgMaskOff: { label: 'Modal LG mask off', title: 'LG' },
+          xlClosableOff: { label: 'Modal XL closable off', title: 'XL' },
+          fullLong: { label: 'Modal FULL', title: 'Tela Cheia' },
+          mdFooterCustom: { label: 'Modal MD footer custom', title: 'Rodapé custom' },
+          mdNoFooter: { label: 'Modal MD sem footer', title: 'Sem rodapé' },
+          drawerRightSm: { label: 'Drawer Right SM', title: 'Drawer Direita' },
+          drawerLeftSm: { label: 'Drawer Left SM', title: 'Drawer Esquerda' },
+          drawerTopMd: { label: 'Drawer Top MD', title: 'Drawer Topo' },
+          drawerBottomMd: { label: 'Drawer Bottom MD mask off', title: 'Drawer Fundo' },
+          drawerRightLg: { label: 'Drawer Right LG (actions)', title: 'Drawer Ações' },
+          mdSubtitleOnly: { label: 'Modal MD (sub)', title: 'MD Sub', subtitle: 'Apenas subtítulo' },
+          smNoIcon: { label: 'Modal SM (sem ícone)', title: 'SM Sem Ícone' }
+        },
+        table: {
+          title: 'Resumo das Variações',
+          subtitle: 'Tabela de props usadas em cada exemplo',
+          columns: {
+            key: 'Chave',
+            type: 'Tipo',
+            size: 'Tamanho',
+            placement: 'Posição',
+            title: 'Título',
+            subtitle: 'Subtítulo',
+            icon: 'Ícone',
+            actions: 'Ações',
+            footer: 'Rodapé',
+            closable: 'Fechável',
+            maskClosable: 'Máscara Fechável'
+          },
+          values: {
+            yes: 'sim',
+            no: 'não',
+            default: 'padrão'
+          }
+        },
+        customFooter: {
+          text: 'Rodapé customizado',
+          cancel: 'Cancelar',
+          save: 'Salvar',
+          actions: 'Ações'
+        },
+        api: {
+          modal: {
+            label: 'Digite algo',
+            placeholder: 'Texto',
+            title: 'Modal API',
+            subtitle: 'Aberto via composable',
+            close: 'Fechar'
+          },
+          drawer: {
+            label: 'Conteúdo',
+            placeholder: 'Texto',
+            title: 'Drawer API',
+            subtitle: 'Direita',
+            close: 'Fechar'
+          }
+        }
+      }
+    },
     notifications: {
       titleHeader: 'Notificações',
       subtitleHeader: 'Exemplos e presets de mensagens',

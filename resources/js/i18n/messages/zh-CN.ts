@@ -291,6 +291,29 @@ const zhCN: MessageSchema = {
       others: '其他'
     }
   },
+  components: {
+    catalog: {
+      title: '组件目录',
+      subtitle: 'UI组件概览',
+      tabs: {
+        buttons: '按钮',
+        modals: '模态框',
+        form: '表单',
+        avatar: '头像',
+        tabs: '标签页',
+        tagsBadges: '标签和徽章',
+        notifications: '通知',
+        collapse: '折叠面板',
+        stats: '统计',
+        charts: '图表',
+        icons: '图标'
+      }
+    },
+    buttons: {
+      title: '按钮',
+      subtitle: '按钮变体和状态'
+    }
+  },
   dashboard: {
     title: '仪表盘',
     subtitle: '指标与性能概览',

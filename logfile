@@ -1034,3 +1034,71 @@
 2025-12-17 15:52:58.681 -03 [84998] STATEMENT:  insert into "memberships" ("user_id", "business_id", "updated_at", "created_at") values ($1, $2, $3, $4) returning "membership_id"
 2025-12-17 15:52:58.682 -03 [84998] ERROR:  current transaction is aborted, commands ignored until end of transaction block
 2025-12-17 15:52:58.682 -03 [84998] STATEMENT:  DEALLOCATE pdo_stmt_00000014
+2025-12-17 16:29:30.515 -03 [21169] ERROR:  null value in column "role_id" of relation "memberships" violates not-null constraint
+2025-12-17 16:29:30.515 -03 [21169] DETAIL:  Failing row contains (35, 35, 4, null, null, null, 2025-12-17 19:29:30, 2025-12-17 19:29:30, null, null).
+2025-12-17 16:29:30.515 -03 [21169] STATEMENT:  insert into "memberships" ("user_id", "business_id", "updated_at", "created_at") values ($1, $2, $3, $4) returning "membership_id"
+2025-12-17 16:29:30.516 -03 [21169] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2025-12-17 16:29:30.516 -03 [21169] STATEMENT:  DEALLOCATE pdo_stmt_00000014
+2025-12-17 16:30:37.296 -03 [21608] ERROR:  insert or update on table "memberships" violates foreign key constraint "memberships_business_unit_id_foreign"
+2025-12-17 16:30:37.296 -03 [21608] DETAIL:  Key (business_unit_id)=(1) is not present in table "business_units".
+2025-12-17 16:30:37.296 -03 [21608] STATEMENT:  insert into "memberships" ("user_id", "business_id", "business_unit_id", "role_id", "status", "updated_at", "created_at") values ($1, $2, $3, $4, $5, $6, $7) returning "membership_id"
+2025-12-17 16:30:44.107 -03 [21687] ERROR:  relation "plan_module_translations" does not exist at character 15
+2025-12-17 16:30:44.107 -03 [21687] STATEMENT:  select * from "plan_module_translations" limit 1
+2025-12-17 16:30:51.719 -03 [21803] ERROR:  relation "plan_module_translations" does not exist at character 15
+2025-12-17 16:30:51.719 -03 [21803] STATEMENT:  select * from "plan_module_translations" limit 1
+2025-12-17 16:31:07.402 -03 [21910] ERROR:  relation "plan_module_translations" does not exist at character 15
+2025-12-17 16:31:07.402 -03 [21910] STATEMENT:  select * from "plan_module_translations" limit 1
+2025-12-17 16:31:07.402 -03 [21909] ERROR:  relation "plan_module_translations" does not exist at character 15
+2025-12-17 16:31:07.402 -03 [21909] STATEMENT:  select * from "plan_module_translations" limit 1
+2025-12-17 16:51:38.472 -03 [37711] ERROR:  null value in column "role_id" of relation "memberships" violates not-null constraint
+2025-12-17 16:51:38.472 -03 [37711] DETAIL:  Failing row contains (37, 36, 4, null, null, null, 2025-12-17 19:51:38, 2025-12-17 19:51:38, null, null).
+2025-12-17 16:51:38.472 -03 [37711] STATEMENT:  insert into "memberships" ("user_id", "business_id", "updated_at", "created_at") values ($1, $2, $3, $4) returning "membership_id"
+2025-12-17 16:51:38.473 -03 [37711] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2025-12-17 16:51:38.473 -03 [37711] STATEMENT:  DEALLOCATE pdo_stmt_00000013
+2025-12-17 17:06:42.071 -03 [47214] ERROR:  null value in column "role_id" of relation "memberships" violates not-null constraint
+2025-12-17 17:06:42.071 -03 [47214] DETAIL:  Failing row contains (38, 37, 4, null, null, null, 2025-12-17 20:06:42, 2025-12-17 20:06:42, null, null).
+2025-12-17 17:06:42.071 -03 [47214] STATEMENT:  insert into "memberships" ("user_id", "business_id", "updated_at", "created_at") values ($1, $2, $3, $4) returning "membership_id"
+2025-12-17 17:06:42.073 -03 [47214] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2025-12-17 17:06:42.073 -03 [47214] STATEMENT:  DEALLOCATE pdo_stmt_00000013
+2025-12-17 17:07:30.251 -03 [47538] ERROR:  relation "plan_module_translations" does not exist at character 15
+2025-12-17 17:07:30.251 -03 [47538] STATEMENT:  select * from "plan_module_translations" limit 1
+2025-12-17 17:07:30.251 -03 [47537] ERROR:  relation "plan_module_translations" does not exist at character 15
+2025-12-17 17:07:30.251 -03 [47537] STATEMENT:  select * from "plan_module_translations" limit 1
+2025-12-17 17:07:35.216 -03 [48013] ERROR:  insert or update on table "memberships" violates foreign key constraint "memberships_business_unit_id_foreign"
+2025-12-17 17:07:35.216 -03 [48013] DETAIL:  Key (business_unit_id)=(1) is not present in table "business_units".
+2025-12-17 17:07:35.216 -03 [48013] STATEMENT:  INSERT INTO memberships (user_id, business_id, business_unit_id, role_id, status, created_at, updated_at) VALUES (1, 1, 1, 2, 'active', NOW(), NOW())
+2025-12-17 17:22:21.950 -03 [57771] ERROR:  null value in column "role_id" of relation "memberships" violates not-null constraint
+2025-12-17 17:22:21.950 -03 [57771] DETAIL:  Failing row contains (40, 38, 4, null, null, null, 2025-12-17 20:22:21, 2025-12-17 20:22:21, null, null).
+2025-12-17 17:22:21.950 -03 [57771] STATEMENT:  insert into "memberships" ("user_id", "business_id", "updated_at", "created_at") values ($1, $2, $3, $4) returning "membership_id"
+2025-12-17 17:22:21.951 -03 [57771] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2025-12-17 17:22:21.951 -03 [57771] STATEMENT:  DEALLOCATE pdo_stmt_00000013
+2025-12-17 17:25:06.950 -03 [58783] ERROR:  null value in column "role_id" of relation "memberships" violates not-null constraint
+2025-12-17 17:25:06.950 -03 [58783] DETAIL:  Failing row contains (41, 39, 4, null, null, null, 2025-12-17 20:25:06, 2025-12-17 20:25:06, null, null).
+2025-12-17 17:25:06.950 -03 [58783] STATEMENT:  insert into "memberships" ("user_id", "business_id", "updated_at", "created_at") values ($1, $2, $3, $4) returning "membership_id"
+2025-12-17 17:25:06.953 -03 [58783] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2025-12-17 17:25:06.953 -03 [58783] STATEMENT:  DEALLOCATE pdo_stmt_00000013
+2025-12-17 17:25:51.784 -03 [58974] ERROR:  null value in column "role_id" of relation "memberships" violates not-null constraint
+2025-12-17 17:25:51.784 -03 [58974] DETAIL:  Failing row contains (42, 40, 4, null, null, null, 2025-12-17 20:25:51, 2025-12-17 20:25:51, null, null).
+2025-12-17 17:25:51.784 -03 [58974] STATEMENT:  insert into "memberships" ("user_id", "business_id", "updated_at", "created_at") values ($1, $2, $3, $4) returning "membership_id"
+2025-12-17 17:25:51.785 -03 [58974] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2025-12-17 17:25:51.785 -03 [58974] STATEMENT:  DEALLOCATE pdo_stmt_00000013
+2025-12-17 17:29:23.051 -03 [60115] ERROR:  null value in column "role_id" of relation "memberships" violates not-null constraint
+2025-12-17 17:29:23.051 -03 [60115] DETAIL:  Failing row contains (43, 41, 4, null, null, null, 2025-12-17 20:29:23, 2025-12-17 20:29:23, null, null).
+2025-12-17 17:29:23.051 -03 [60115] STATEMENT:  insert into "memberships" ("user_id", "business_id", "updated_at", "created_at") values ($1, $2, $3, $4) returning "membership_id"
+2025-12-17 17:29:23.052 -03 [60115] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2025-12-17 17:29:23.052 -03 [60115] STATEMENT:  DEALLOCATE pdo_stmt_00000013
+2025-12-17 17:31:16.045 -03 [60794] ERROR:  insert or update on table "memberships" violates foreign key constraint "memberships_business_id_foreign"
+2025-12-17 17:31:16.045 -03 [60794] DETAIL:  Key (business_id)=(4) is not present in table "businesses".
+2025-12-17 17:31:16.045 -03 [60794] STATEMENT:  insert into "memberships" ("user_id", "business_id", "role_id", "status", "updated_at", "created_at") values ($1, $2, $3, $4, $5, $6) returning "membership_id"
+2025-12-17 17:31:16.046 -03 [60794] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2025-12-17 17:31:16.046 -03 [60794] STATEMENT:  DEALLOCATE pdo_stmt_00000014
+2025-12-18 05:20:10.774 -03 [8396] ERROR:  relation "plan_module_translations" does not exist at character 15
+2025-12-18 05:20:10.774 -03 [8396] STATEMENT:  select * from "plan_module_translations" limit 1
+2025-12-18 05:20:19.151 -03 [8510] ERROR:  relation "plan_module_translations" does not exist at character 15
+2025-12-18 05:20:19.151 -03 [8510] STATEMENT:  select * from "plan_module_translations" limit 1
+2025-12-18 05:24:08.009 -03 [10365] ERROR:  relation "plan_module_translations" does not exist at character 15
+2025-12-18 05:24:08.009 -03 [10365] STATEMENT:  select * from "plan_module_translations" limit 1
+2025-12-18 05:24:21.888 -03 [10574] ERROR:  relation "plan_module_translations" does not exist at character 15
+2025-12-18 05:24:21.888 -03 [10574] STATEMENT:  select * from "plan_module_translations" limit 1
+2025-12-18 05:33:19.738 -03 [13415] ERROR:  relation "plan_module_translations" does not exist at character 15
+2025-12-18 05:33:19.738 -03 [13415] STATEMENT:  select * from "plan_module_translations" limit 1

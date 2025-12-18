@@ -25,6 +25,7 @@ export default defineConfig({
     },
     optimizeDeps: {
         include: [
+            'vue-gpickr',
             'dayjs',
             'dayjs/plugin/updateLocale',
             'dayjs/plugin/localeData',

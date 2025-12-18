@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -11,7 +10,6 @@ class Membership extends Model
 {
     use HasFactory;
     use SoftDeletes;
-    use TenantOwned;
 
     protected $table = 'memberships';
 

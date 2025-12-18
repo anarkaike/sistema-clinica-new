@@ -289,6 +289,57 @@ export default {
     }
   },
   components: {
+    catalog: {
+      title: 'Catálogo de Componentes',
+      subtitle: 'Visión general de componentes UI',
+      tabs: {
+        buttons: 'Botones',
+        modals: 'Modales',
+        form: 'Formularios',
+        avatar: 'Avatar',
+        tabs: 'Pestañas',
+        tagsBadges: 'Etiquetas e Insignias',
+        notifications: 'Notificaciones',
+        collapse: 'Colapso',
+        stats: 'Estadísticas',
+        charts: 'Gráficos',
+        icons: 'Íconos'
+      }
+    },
+    buttons: {
+      title: 'Botones',
+      subtitle: 'Variaciones de botones y estados',
+      paletteTitle: 'Paleta de Colores ({appearance})',
+      paletteSubtitle: 'Variaciones de colores para el estilo {appearance}',
+      specialized: {
+        title: 'Botones con funcionalidades especiales',
+        subtitle: 'Botones que permiten selecciones de fecha, rango de fechas, hora, rango de horas, selección única y múltiple',
+        singleSelection: 'Selección Única',
+        multipleSelection: 'Selección Múltiple',
+        types: {
+          consultation: 'Consulta',
+          procedure: 'Procedimiento'
+        },
+        categories: {
+          promotions: 'Promociones',
+          news: 'Novedades',
+          aesthetic: 'Estéticos',
+          surgical: 'Quirúrgicos',
+          dermatological: 'Dermatológicos'
+        }
+      },
+      default: {
+        title: 'Apariencia de botones estandarizados',
+        subtitle: 'Estilos estándar para botones con funcionalidades específicas',
+        register: 'Registrar',
+        update: 'Actualizar',
+        primary: 'Primario',
+        secondary: 'Secundario',
+        confirm: 'Confirmar',
+        info: 'Información',
+        warning: 'Aviso'
+      }
+    },
     notifications: {
       titleHeader: 'Notificaciones',
       subtitleHeader: 'Ejemplos y presets',
