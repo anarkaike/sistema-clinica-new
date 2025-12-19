@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { Service } from '../data/services.types'
+import { Service } from '../domain/model'
 
 export function useServiceFormModal() {
   const isModalOpen = ref(false)

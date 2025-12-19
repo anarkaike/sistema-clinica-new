@@ -42,7 +42,7 @@ export function useFilterCounts(options: FilterOptions) {
     }
 
     const all = Array.isArray(records.value) ? records.value : Array.from(records.value.values());
-    const scoped = scopeFunction ? scopeFunction(all, businessId.value) : all;
+    const scoped = scopeFunction ? scopeFunction(all, String(businessId.value)) : all;
     const filtered = search.value ? scoped.filter(u => matchFunction(u, search.value)) : scoped;
 
     const result: Record<string, Record<string, number>> = {};
