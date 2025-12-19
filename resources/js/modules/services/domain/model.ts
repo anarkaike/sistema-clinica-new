@@ -2,6 +2,7 @@ export interface Service {
   id: number
   business_id: number
   name: string
+  image?: string | File | null
   description?: string | null
   duration_minutes: number
   price: number

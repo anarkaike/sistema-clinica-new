@@ -14,7 +14,7 @@
     @ok="onOk"
   >
     <template #title>
-      <div :class="headerClass" class="flex items-center justify-between w-full gap-3 -mb-[10px]">
+      <div :class="headerClass" class="flex items-center justify-between w-full gap-3 -mb-[10px] bg-[#f9fafb]">
         <div class="flex items-start gap-2">
           <Icon v-if="icon" :name="icon" class="w-5 h-5 mt-[2px] ml-2" />
           <div class="leading-tight -mt-2 mb-1 ml-1">
@@ -34,7 +34,7 @@
       </div>
     </template>
 
-    <div :class="bodyClass" :style="bodyStyle">
+    <div :class="bodyClass" :style="bodyStyle" class="pr-2">
       <slot />
     </div>
 
@@ -60,7 +60,7 @@ const props = defineProps({
   open: { type: Boolean, default: false },
   variant: { type: String, default: 'modal' }, // 'modal' | 'drawer'
   placement: { type: String, default: 'right' }, // for drawer: 'left' | 'right' | 'top' | 'bottom'
-  size: { type: String, default: 'md' }, // 'full'|'xl'|'lg'|'md'|'sm'|'xs'
+  size: { type: String, default: 'lg' }, // 'full'|'xl'|'lg'|'md'|'sm'|'xs'
   title: { type: String, default: '' },
   subtitle: { type: String, default: '' },
   icon: { type: String, default: '' },
@@ -72,16 +72,20 @@ const emit = defineEmits(['update:open','ok','cancel'])
 const localOpen = ref(props.open)
 watch(() => props.open, v => { localOpen.value = v })
 watch(localOpen, v => emit('update:open', v))
-
+const { t } = useI18n()
 const isDrawer = computed(() => props.variant === 'drawer')
 
 const rootClassName = computed(() => (props.size === 'full' ? 'app-overlay-full' : ''))
 
 const widthMap = { xs: 360, sm: 480, md: 720, lg: 900, xl: 1200 }
 const modalWidth = computed(() => {
-  if (props.size === 'full') return isDrawer.value ? '100vw' : '100vw'
-  const w = widthMap[props.size]
-  return w || widthMap.md
+  if (isDrawer.value) {
+    if (props.size === 'full') return '100vw'
+    return undefined // Let drawer adjust to content width
+  }
+  // For modals, use auto width with max-width from widthMap
+  const maxWidth = widthMap[props.size] || widthMap.md
+  return `min(100% - 32px, ${maxWidth}px)` // 32px for padding/margins
 })
 
 const drawerHeight = computed(() => {
@@ -94,22 +98,22 @@ const drawerHeight = computed(() => {
   return undefined
 })
 
-const headerClass = computed(() => isDrawer.value ? '' : 'border-b border-neutral-200 pt-3 !w-[calc(100%+20px)] -mt-[20px] -mx-[10px]')
+const headerClass = computed(() => isDrawer.value ? '' : 'border-b border-neutral-200 pt-3 px-3 !w-[calc(100%+48px)] -mt-[20px] -mx-[24px] rounded-t-[12px]')
 
-const bodyClass = computed(() => isDrawer.value ? '' : 'px-0 py-2 -mx-[10px]')
+const bodyClass = computed(() => isDrawer.value ? '' : 'px-0 py-2 pt-3 -mx-[10px] mt-2.5 -mr-4')
 const bodyStyle = computed(() => {
   if (isDrawer.value) return { maxHeight: 'calc(100vh - 180px)', overflowY: 'auto' }
   if (props.size === 'full') return { height: 'calc(100vh - 180px)', overflowY: 'auto' }
   return { maxHeight: 'calc(100vh - 260px)', overflowY: 'auto' }
 })
 
-const footerClass = computed(() => isDrawer.value ? '' : ' border-t border-neutral-200 pt-3 -mb-[5px] !w-[calc(100%+20px)] -mx-[10px]')
+const footerClass = computed(() => isDrawer.value ? '' : ' border-t border-neutral-200 pt-3 -mt-3 -mb-[5px] !w-[calc(100%+20px)] -mx-[10px]')
 
 function onCancel(){ emit('cancel'); localOpen.value = false }
 function onOk(){ emit('ok') }
 </script>
 
-<style scoped>
+<style>
 :deep(.ant-modal-header) { border-bottom: 1px solid var(--overlay-header-border, #e5e7eb); }
 :deep(.ant-modal-footer) { border-top: 1px solid var(--overlay-footer-border, #e5e7eb); }
 :deep(.ant-drawer-header) { border-bottom: 1px solid var(--overlay-header-border, #e5e7eb); }
@@ -126,4 +130,3 @@ function onOk(){ emit('ok') }
   overflow-y: auto;
 }
 </style>
-const { t } = useI18n()

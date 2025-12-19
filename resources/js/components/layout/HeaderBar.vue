@@ -2,9 +2,6 @@
   <header class="h-14.5 min-h-[57px] md:min-h-[56.5px] md:h-[56.5px] md:min-h-14.5 bg-white border-b border-neutral-200 dark:bg-slate-900 dark:border-slate-800 flex items-center justify-between px-4 gap-5 sticky top-0 z-10
      border-t border-slate-200 shadow-[0_0_25px_0_rgba(0,0,0,0.1)]
   ">
-    <div class="text-sm text-neutral-600 dark:text-white hidden md:block">
-      {{ authStore.business?.name || t('app.title') }}
-    </div>
     <a-popover v-model:open="openSearch" placement="bottom" trigger="click" :get-popup-container="getContainer">
       <template #content>
         <div class="min-w-[280px] !w-[calc(100vw-40px)] max-w-[420px] p-2 space-y-2">
@@ -12,16 +9,19 @@
           <GlobalButton :label="t('common.filter')" icon="Filter" color="neutral" appearance="soft" class="!w-full !justify-between" />
         </div>
       </template>
-      <div class="flex-2 flex items-center cursor-pointer hidden md:flex">
+      <div class="flex-1 flex items-center cursor-pointer hidden md:flex">
         <slot name="header-left">
-          <Icon :name="titleIcon" class="w-5 h-5 mr-5" />
-          <div class="!space-y-0 w-full">
+          <Icon :name="titleIcon" class="w-10 h-10 mr-3 text-slate-300" />
+          <div class="!space-y-0 w-full text-slate-500">
             {{ title }}
             <div class="!text-[12px] text-neutral-500 dark:text-neutral-500">{{ subtitle }}</div>
           </div>
         </slot>
       </div>
     </a-popover>
+    <div class="flex-1 text-sm text-neutral-600 dark:text-white hidden md:block">
+      {{ authStore.business?.name || t('app.title') }}
+    </div>
     <div class="flex-1 flex justify-center hidden md:block">
       <SearchBar v-model:search="search" class="w-full max-w-xl" />
     </div>
