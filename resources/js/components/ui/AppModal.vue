@@ -22,7 +22,7 @@
             <div v-if="subtitle" class="text-xs text-neutral-500">{{ subtitle }}</div>
           </div>
         </div>
-        <div class="flex items-center">
+        <div class="flex items-center pr-10">
           <slot name="actions" />
         </div>
       </div>
@@ -42,8 +42,8 @@
       <div :class="footerClass" class="flex items-center justify-between w-full">
         <slot name="footer">
           <div class="flex justify-end gap-2 w-full">
-            <a-button @click="onCancel">{{ t('common.cancel') }}</a-button>
-            <a-button type="primary" @click="onOk">{{ t('common.save') }}</a-button>
+            <SecondaryButton @click="onCancel">{{ t('common.cancel') }}</SecondaryButton>
+            <PrimaryButton type="primary" @click="onOk">{{ t('common.save') }}</PrimaryButton>
           </div>
         </slot>
       </div>
@@ -55,6 +55,8 @@
 import { computed, watch, ref } from 'vue'
 import Icon from '../ui/Icon.vue'
 import { useI18n } from 'vue-i18n'
+import PrimaryButton from '../ui/buttons/PrimaryButton.vue'
+import SecondaryButton from '../ui/buttons/SecondaryButton.vue'
 
 const props = defineProps({
   open: { type: Boolean, default: false },

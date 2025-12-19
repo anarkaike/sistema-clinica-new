@@ -75,7 +75,7 @@ import Icon from '@components/ui/Icon.vue'
 import { useLayoutDensity } from '@/composables/layoutDensity'
 import { useAuthStore } from '../../../stores/auth'
 import { pinia } from '../../../stores'
-import { useFilterCounts } from '@/Composables/useFilterCounts'
+import { useFilterCounts } from '@/composables/useFilterCounts'
 
 import FiltersButton from '@components/ui/buttons/FiltersButton'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'

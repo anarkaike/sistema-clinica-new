@@ -4,7 +4,7 @@
       <FormField id="image" label="Imagem" type="image" v-model="localForm.image" imageVariant="circle" class="col-span-full" />
       <div class="flex-1 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] space-y-0 gap-3">
         <FormField class="col-span-2" id="name" label="Nome do Procedimento" type="text" v-model:value="localForm.name" />
-        <FormField id="duration" label="Duração (em minutos)" type="text" v-model:value="localForm.duration_minutes" />
+        <FormField id="duration" label="Duração (em minutos)" type="number" v-model:value="localForm.duration_minutes" />
         <FormField id="status" label="Status" type="select" v-model:value="displayStatus" />
         <FormField id="price" label="Preço" type="text" v-model:value="localForm.price" />
         <FormField id="price_promotional" label="Preço Promocional" type="text" v-model:value="localForm.price_promotional" />

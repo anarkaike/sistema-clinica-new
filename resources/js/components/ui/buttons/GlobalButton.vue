@@ -1,5 +1,11 @@
 <template>
-  <div class="inline-block" :class="attrs.class" :style="attrs.style" @keydown.esc="closeAll" ref="rootRef">
+  <div 
+    class="inline-block" 
+    :class="[attrs.class, props.onlyicon?'global-button-only-icon':'']" 
+    :style="attrs.style" 
+    @keydown.esc="closeAll" 
+    ref="rootRef"
+  >
     <a-popover v-if="hasPopover || confirm" v-model:open="open" placement="bottomRight" trigger="click">
       <template #content>
         <div v-if="hasPopover">
@@ -985,3 +991,12 @@ watch(open, (v) => { if (v) broadcastOpen() })
 const caretClass = computed(() => ['w-[15px] h-[15px] ml-2 -mt-[7px] translate-y-[1px] transition-transform duration-200 ease-out', open.value ? 'rotate-180' : 'rotate-0'].join(' '))
 const computedConfirmText = computed(() => props.confirmText || t('common.confirmQuestion'))
 </script>
+
+
+<style>
+.ctn-print-dropdown-button.global-button-only-icon :where(.css-dev-only-do-not-override-1p3hq3p).ant-btn >.anticon+span, 
+.ctn-print-dropdown-button.global-button-only-icon :where(.css-dev-only-do-not-override-1p3hq3p).ant-btn >span+.anticon {
+  margin-left: -6px;
+  margin-right: 0px;
+}
+</style>

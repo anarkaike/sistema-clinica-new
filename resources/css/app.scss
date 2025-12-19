@@ -144,3 +144,18 @@ html { -webkit-text-size-adjust: 100%; }
     line-height: 1.25 !important;
   }
 }
+
+.ant-modal-close {
+  margin-top: -3px;
+}
+
+
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-btn >.anticon:first-child {
+  transform: translateY(1px);
+}
+
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-btn >.anticon:last-child+span, 
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-btn >span+.anticon:last-child {
+  margin-left: 2px;
+  margin-right: -5px;
+}

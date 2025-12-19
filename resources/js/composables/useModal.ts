@@ -2,6 +2,11 @@ import { ref, shallowRef, readonly, markRaw } from 'vue'
 import type { Component } from 'vue'
 import { useEditingEntity, type EditableEntity } from './useEditingEntity'
 
+interface ModalButton {
+  component: Component,
+  props?: Record<string, any>
+}
+
 const { setEditingEntity, clearEditingEntity } = useEditingEntity()
 
 const isModalOpen = ref(false)
@@ -13,6 +18,8 @@ const modalVariant = ref<'modal' | 'drawer'>('modal')
 const modalIcon = ref('')
 const modalSize = ref<'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'>('md')
 const modalPlacement = ref<'top' | 'right' | 'bottom' | 'left'>('right')
+const modalButtons = ref<ModalButton[]>([])
+const modalHeaderActions = ref<ModalButton[]>([])
 
 export function useModal() {
   const openModal = <T extends Component>(options: {
@@ -23,8 +30,10 @@ export function useModal() {
     variant?: 'modal' | 'drawer',
     icon?: string,
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full',
-    placement?: 'top' | 'right' | 'bottom' | 'left'
+    placement?: 'top' | 'right' | 'bottom' | 'left',
     entity?: EditableEntity | null,
+    buttons?: ModalButton[],
+    headerActions?: ModalButton[]
   }) => {
     modalComponent.value = markRaw(options.component)
     modalProps.value = options.props || {}
@@ -34,6 +43,8 @@ export function useModal() {
     modalIcon.value = options.icon || ''
     modalSize.value = options.size || 'md'
     modalPlacement.value = options.placement || 'right'
+    modalButtons.value = options.buttons || []
+    modalHeaderActions.value = options.headerActions || []
     setEditingEntity(options.entity || null)
     isModalOpen.value = true
   }
@@ -48,6 +59,8 @@ export function useModal() {
       modalProps.value = {}
       modalTitle.value = ''
       modalSubtitle.value = ''
+      modalButtons.value = []
+      modalHeaderActions.value = []
     }, 300) // Atraso para permitir a animação de fechamento
   }
 
@@ -61,6 +74,8 @@ export function useModal() {
     modalIcon: readonly(modalIcon),
     modalSize: readonly(modalSize),
     modalPlacement: readonly(modalPlacement),
+    modalButtons: readonly(modalButtons),
+    modalHeaderActions: readonly(modalHeaderActions),
     openModal,
     closeModal,
   }
