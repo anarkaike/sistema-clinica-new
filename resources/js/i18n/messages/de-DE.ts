@@ -81,32 +81,7 @@ const deDE: MessageSchema = {
     forgotPassword:  'Passwort vergessen',
     creatingSession: 'Sitzung wird erstellt...'
   },
-  common: {
-    searchPlaceholder: 'Suche nach Terminen und Zeiten...',
-    user: 'Benutzer',
-    cancel: 'Abbrechen',
-    save: 'Speichern',
-    sync: 'Synchronisieren',
-    update: 'Aktualisieren',
-    generateReport: 'Bericht generieren',
-    lastSync: 'Letzte Synchronisation',
-    today: 'Heute',
-    create: 'Erstellen',
-    edit: 'Bearbeiten',
-    delete: 'Löschen',
-    submit: 'Absenden',
-    all: 'Alle',
-    confirm: 'Bestätigen',
-    confirmQuestion: 'Sind Sie sicher?',
-    clear: 'Löschen',
-    apply: 'Anwenden',
-    add: 'Hinzufügen',
-    close: 'Schließen',
-    loading: 'Wird geladen...',
-    noResults: 'Keine Ergebnisse gefunden',
-    unavailable: 'Nicht verfügbar',
-    select: 'Auswählen'
-  },
+
   components: {
     catalog: {
       title: 'Komponentenkatalog',

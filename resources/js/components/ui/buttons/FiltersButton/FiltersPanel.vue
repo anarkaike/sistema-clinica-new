@@ -1,14 +1,33 @@
 <template>
   <div class="w-[760px]">
-    <div class="flex items-center justify-between px-3 py-2 border-b border-neutral-200">
-      <div class="text-sm font-semibold">{{ currentCategory?.title || currentCategory?.label || t('filters.title') }}</div>
-      <button class="text-sm text-blue-600 hover:text-blue-700" @click="clearAll">{{ t('filters.clearAll') }}</button>
+    <div class="flex items-center justify-between px-1 py-1 border-b border-neutral-200">
+      <div class="text-sm font-semibold">
+        {{ currentCategory?.title || currentCategory?.label || t('filters.title') }}
+      </div>
+      <div class="flex gap-4 items-center">
+        <FieldInput
+          :value="searchInput"
+            @update:value="updateSearch"
+          iconLeft="Search"
+          :placeholder="(searchPlaceholder && searchPlaceholder.length) ? searchPlaceholder : t('common.searchPlaceholder')"
+          class="flex-1 !-mt-[12px]"
+        />
+        <SecondaryButton
+          :label="t('filters.clearAll')"
+          icon="X"
+          appearance="ghost"
+          class="!-mt-1.5"
+          @click="clearAll"
+        />
+      </div>
     </div>
     <div class="grid grid-cols-[220px_1px_1fr] h-[360px]">
-      <div class="p-3">
+      <div class="p-0 pt-2 pr-2">
         <div class="space-y-1">
-          <button v-for="cat in computedCategories" :key="cat.key" @click="active=cat.key"
-                  :class="['w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm', active===cat.key ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100']">
+          <button 
+            v-for="cat in computedCategories" :key="cat.key" @click="active=cat.key"
+            :class="['w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm', active===cat.key ? 'bg-blue-600 !text-white' : 'hover:bg-neutral-100']"
+          >
             <div class="flex items-center gap-2">
               <Icon :name="cat.icon || 'Filter'" class="w-4 h-4" />
               <span>{{ cat.label }}</span>
@@ -132,18 +151,21 @@
   </template>
 
 <script setup lang="ts">
+import { useDebounceFn } from '@/common/utils/debounce'
 import Icon from '../../Icon.vue'
 import dayjs from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
+import FieldInput from '@/components/forms/FieldInput.vue'
 dayjs.extend(customParseFormat)
 import { computed, ref, watch } from 'vue'
+import SecondaryButton from '@/components/ui/buttons/SecondaryButton.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 type Option = { value: string; label?: string; icon?: string; count?: number }
 type Category = { key: string; label?: string; title?: string; icon?: string; type: 'options'|'date'|'time'|'period'|'hours'|'time_range'; selection?: 'single'|'multiple'; searchable?: boolean; searchPlaceholder?: string; options?: Option[] }
-const props = defineProps<{ categories: Category[]; modelValue: Record<string, any> }>()
-const emit = defineEmits(['update:modelValue','clear'])
+const props = defineProps<{ categories: Category[]; modelValue: Record<string, any>; searchInput: string; searchPlaceholder?: string }>()
+const emit = defineEmits(['update:modelValue','clear','update:searchInput'])
 
 const baseCats = computed<Category[]>(() => (props.categories || []).filter(Boolean))
 const computedCategories = computed(() => {
@@ -151,6 +173,8 @@ const computedCategories = computed(() => {
   const resumo = { key:'resumo', label: t('filters.summary'), icon:'Filter', type:'summary', title: t('filters.summary') } as any
   return hasResumo ? baseCats.value : [resumo, ...baseCats.value]
 })
+
+const updateSearch = useDebounceFn((val: string) => { emit('update:searchInput', val) }, 800)
 
 const active = ref('resumo')
 const q = ref('')

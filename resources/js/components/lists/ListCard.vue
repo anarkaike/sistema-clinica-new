@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-2.5">
-    <ListCardItem
+    <ListCardItem 
       v-for="(item, idx) in items"
       :key="getKey(item, idx)"
       :expanded="!!localExpanded[getKey(item, idx)]"
@@ -9,7 +9,7 @@
       <template #default>
         <slot name="item" :item="item" :index="idx" />
       </template> 
-      <template #actions>
+      <template #actions >
         <slot name="item-actions" :item="item" :index="idx" />
       </template>
       <template #expanded>

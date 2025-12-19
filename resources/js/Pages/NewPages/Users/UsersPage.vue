@@ -16,10 +16,8 @@
     v-model:filters="filters"
   >
     <template #header-actions>
-      <CreateUpdateButton :label="t('users.newUser')" icon="Plus" @click="onCreateUser" />
-    </template>
-    <template #toolbar>
       <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
+      <CreateUpdateButton :label="t('users.newUser')" icon="Plus" @click="onCreateUser" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <Card class="card-lg">
@@ -57,16 +55,37 @@ const pageSize = ref(5)
 import { router } from '@inertiajs/vue3'
 const onCreateUser = () => { router.visit('/users/create') }
 const filters = ref({})
+
 const userStatusOptions = useUserStatusOptions('value')
+
+
 const userFilterCategories = computed(() => ([
-  { key:'status', label: t('users.filters.status'), icon:'BadgeCheck', type:'options', selection:'single', options: userStatusOptions.data?.value || [] },
-  { key:'perfil', field:'role', label: t('users.filters.profile'), icon:'Users', type:'options', selection:'multiple', searchable:true, searchPlaceholder: t('users.filters.searchProfiles'), options:[
-    { value:'admin', label: t('users.filters.admin') },
-    { value:'operador', label: t('users.filters.operator') },
-    { value:'recepcao', label: t('users.filters.reception') }
-  ] },
-  { key:'criado_em', label: t('users.filters.createdAt'), icon:'Calendar', type:'period', title: t('users.filters.createdPeriod') },
-  { key:'hora_acesso', label: t('users.filters.accessTime'), icon:'Clock', type:'time_range', title: t('users.filters.accessTimeRange') }
+  // FILTRO DE STATUS
+  { 
+    key:'status', icon:'BadgeCheck', label: t('users.filters.status'), type:'options', selection:'single', 
+    options: userStatusOptions.data?.value || [] 
+  },
+
+  // FILTRO DE PERFIL DE USUÁRIO
+  { 
+    key:'perfil', icon:'Users', field:'role', label: t('users.filters.profile'), type:'options', 
+    searchable:true, searchPlaceholder: t('users.filters.searchProfiles'), selection:'multiple', 
+    options:[
+      { value:'admin', label: t('users.filters.admin') },
+      { value:'operador', label: t('users.filters.operator') },
+      { value:'recepcao', label: t('users.filters.reception') }
+    ] 
+  },
+
+  // FILTRO DE DATA DE CRIAÇÃO
+  { 
+    key:'criado_em', icon:'Calendar', label: t('users.filters.createdAt'), type:'period', title: t('users.filters.createdPeriod') 
+  },
+
+  // FILTRO DE HORA DE ACESSO
+  { 
+    key:'hora_acesso', icon:'Clock', label: t('users.filters.accessTime'), type:'time_range', title: t('users.filters.accessTimeRange') 
+  }
 ]))
 
 const syncing = ref(false)

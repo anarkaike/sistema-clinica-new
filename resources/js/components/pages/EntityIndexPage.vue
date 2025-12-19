@@ -17,21 +17,9 @@
     >
     <template #header-actions>
       <GlobalButton :disabled="syncing" @click="onSyncNow" :label="(syncLabel && syncLabel.length) ? syncLabel : t('common.sync')" icon="RefreshCcw" />
+      <slot name="header-actions" />
     </template>
     <template #body-content>
-
-      <Card class="col-span-12">
-        <div class="flex items-center gap-2">
-          <FieldInput
-            v-model:value="searchInput"
-            iconLeft="Search"
-            :placeholder="(searchPlaceholder && searchPlaceholder.length) ? searchPlaceholder : t('common.searchPlaceholder')"
-            class="flex-1"
-          />
-          <slot name="toolbar" />
-        </div>
-      </Card>
-
       <Card class="col-span-12">
         <div class="mt-1">
           <slot :search="search" :searchLive="searchInput" :page="page" :per_page="pageSize" :filters="filters" />
