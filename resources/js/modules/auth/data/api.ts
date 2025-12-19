@@ -10,6 +10,11 @@ export async function registerBusiness(payload: any) {
   return (res as any)?.data ?? res
 }
 
+export async function registerUser(payload: any) {
+  const res = await postJSON('/v1/auth/register-user', payload)
+  return (res as any)?.data ?? res
+}
+
 export async function requestPasswordReset(p: { email: string }): Promise<boolean> {
   const res = await postJSON('/v1/auth/forgot-password', { email: p.email })
   return !!((res as any)?.success)

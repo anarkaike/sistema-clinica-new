@@ -38,6 +38,7 @@ const props       = defineProps<{
     highlight?: string
     secondary?: string
   }
+  slug?: string
 }>()
 
 const formRef     = ref()
@@ -119,7 +120,7 @@ async function submit()   {
         await Promise.all([bizStore.persistNow(), buStore.persistNow()].map(p => p.catch(() => {})))
       } catch {}
       error.value = ''
-      await createWebSession(form.email, form.password)
+      await createWebSession(form.email, form.password, props.slug)
       router.visit('/dashboard')
     } else {
       error.value = t('auth.loginFailed') as string
@@ -129,7 +130,7 @@ async function submit()   {
   }
 }
 
-async function createWebSession(email: string, password: string) {
+async function createWebSession(email: string, password: string, slug?: string) {
   try {
     function getCookie(name: string) {
       const value = `; ${document.cookie}`
@@ -143,7 +144,7 @@ async function createWebSession(email: string, password: string) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf || '', 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
       credentials: 'same-origin',
-      body: JSON.stringify({ username: email, password })
+      body: JSON.stringify({ username: email, password, slug })
     })
   } catch {}
 }

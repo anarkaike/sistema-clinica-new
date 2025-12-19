@@ -11,14 +11,14 @@ class MarketVerticalSeeder extends Seeder
     {
         $verticals = [
             ['name' => 'Estética e Beleza', 'key' => 'estetica'],
-            ['name' => 'Clinica Médica', 'key' => 'clinica_medica'],
-            ['name' => 'Odontologia', 'key' => 'odontologia'],
+            ['name' => 'Clinica Médica',    'key' => 'clinica_medica'],
+            ['name' => 'Odontologia',       'key' => 'odontologia'],
         ];
 
         foreach ($verticals as $v) {
             DB::table('market_verticals')->updateOrInsert(
-                ['key' => $v['key']],
-                ['name' => $v['name'], 'is_active' => true, 'created_at' => now(), 'updated_at' => now()]
+                ['key' =>   $v['key']],
+                ['name' =>  $v['name'], 'is_active' => true, 'created_at' => now(), 'updated_at' => now()]
             );
         }
     }

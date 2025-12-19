@@ -9,13 +9,14 @@
             ? activeClasses
             : 'hover:bg-slate-100 text-slate-700 dark:hover:bg-blue-900 dark:text-neutral-200'
         ]"
+        :style="isActive(item?.href) ? activeStyle : {}"
         :aria-label="item.label"
         role="menuitem"
         tabindex="0"
       >
         <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
         <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
-        <span v-if="isActive(item?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/40 via-blue-500/10 to-transparent pointer-events-none rounded-[20px]"></span>
+        <span v-if="isActive(item?.href)" aria-hidden :class="indicatorClass" :style="indicatorStyle"></span>
       </Link>
     </a-tooltip>
     <Link
@@ -27,13 +28,14 @@
           ? activeClasses
           : 'hover:bg-slate-100 text-slate-700 dark:hover:bg-blue-900 dark:text-neutral-200'
       ]"
+      :style="isActive(item?.href) ? activeStyle : {}"
       :aria-label="item.label"
       role="menuitem"
       tabindex="0"
     >
       <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
       <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
-      <span v-if="isActive(item?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/40 via-blue-500/10 to-transparent pointer-events-none rounded-[20px]"></span>
+      <span v-if="isActive(item?.href)" aria-hidden :class="indicatorClass" :style="indicatorStyle"></span>
     </Link>
     <div v-else data-group="menu-group" :class="['relative rounded-lg overflow-hidden', (showGradients || showCollapsedGradients) ? 'bg-white dark:bg-gradient-to-br dark:from-sky-950 dark:to-slate-900' : '', showBorder ? 'border-l-2 border-slate-200 dark:border-slate-800' : '']" role="menu" aria-label="Submenu">
       <span v-if="showGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-slate-400/35 via-slate-200/8 to-transparent pointer-events-none rounded-[20px] dark:hidden"></span>
@@ -88,6 +90,7 @@
               ? activeClasses
               : 'hover:bg-slate-100 text-slate-700 dark:hover:bg-blue-900 dark:text-neutral-200'
           ]"
+          :style="isActive(child?.href) ? activeStyle : {}"
           role="menuitem"
           tabindex="0"
         >
@@ -95,7 +98,7 @@
             <Icon v-if="child.icon" :name="child.icon" class="w-4 h-4 shrink-0" />
             <span>{{ child.label }}</span>
           </span>
-          <span v-if="isActive(child?.href)" aria-hidden class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/30 via-blue-500/10 to-transparent pointer-events-none"></span>
+          <span v-if="isActive(child?.href)" aria-hidden :class="indicatorClass" :style="indicatorStyle"></span>
         </Link>
       </div>
 
@@ -110,8 +113,9 @@
               :title="child.label"
               :class="[
                 'inline-flex items-center justify-center w-8 h-8 rounded-md',
-                isActive(child?.href) ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 text-slate-500 dark:hover:bg-blue-900 dark:text-neutral-300'
+                isActive(child?.href) ? activeClasses : 'hover:bg-slate-100 text-slate-500 dark:hover:bg-blue-900 dark:text-neutral-300'
               ]"
+              :style="isActive(child?.href) ? activeStyle : {}"
               :aria-label="child.label"
               role="menuitem"
               tabindex="0"
@@ -129,8 +133,9 @@
             :title="child.label"
             :class="[
               'inline-flex items-center justify-center w-8 h-8 rounded-md',
-              isActive(child?.href) ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 text-slate-500 dark:hover:bg-blue-900 dark:text-neutral-300'
+              isActive(child?.href) ? activeClasses : 'hover:bg-slate-100 text-slate-500 dark:hover:bg-blue-900 dark:text-neutral-300'
             ]"
+            :style="isActive(child?.href) ? activeStyle : {}"
             :aria-label="child.label"
             role="menuitem"
             tabindex="0"
@@ -146,8 +151,10 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { Link } from '@inertiajs/vue3'
+import { Link, usePage } from '@inertiajs/vue3'
 import Icon from '../ui/Icon.vue'
+import { getContrastColor, isValidHex } from '@/utils/colors'
+
 const props = defineProps({ item: Object, collapsed: Boolean, animating: Boolean })
 const STORE_KEY = `ui:submenu:${props.item?.key}`
 const open = ref(false)
@@ -191,7 +198,43 @@ const showGradients = computed(() => (open.value || hasActiveChild.value) && !pr
 const showCollapsedGradients = computed(() => (open.value || hasActiveChild.value) && props.collapsed)
 const showBorder = computed(() => open.value)
 
-const activeClasses = 'bg-gradient-to-r from-blue-600 to-blue-500 text-white relative dark:text-white'
+const page = usePage()
+const brandColor = computed(() => {
+    const color = page.props.branding?.colors?.brand
+    return (color && isValidHex(color)) ? color : null
+})
+
+const activeStyle = computed(() => {
+    if (brandColor.value) {
+        return {
+            backgroundColor: brandColor.value,
+            color: getContrastColor(brandColor.value) === 'white' ? 'white' : 'black'
+        }
+    }
+    return {}
+})
+
+const activeClasses = computed(() => {
+    if (brandColor.value) {
+        return 'relative' // Base class, color applied via style
+    }
+    return 'bg-gradient-to-r from-blue-600 to-blue-500 text-white relative dark:text-white'
+})
+
+const indicatorStyle = computed(() => {
+    if (brandColor.value) {
+        return {
+            background: `linear-gradient(to bottom, ${brandColor.value}66, ${brandColor.value}1A, transparent)`
+        }
+    }
+    return {}
+})
+
+const indicatorClass = computed(() => {
+    if (brandColor.value) return 'absolute right-0 top-0 h-full w-1 pointer-events-none rounded-[20px]'
+    return 'absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-blue-500/40 via-blue-500/10 to-transparent pointer-events-none rounded-[20px]'
+})
+
 const isCollapsing = computed(() => props.animating && props.collapsed)
 const isExpanding = computed(() => props.animating && !props.collapsed)
 

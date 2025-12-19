@@ -3,24 +3,56 @@
     <Card :title="t('settings.clinicInfo')" class="!w-full">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="text-xs text-neutral-500">{{ t('settings.unitName') }}</label>
-          <input v-model="unitName" class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
+          <FormField
+            id="unitName"
+            :label="t('settings.unitName')"
+            type="text"
+            icon-left="Building2"
+            v-model:value="unitName"
+          />
         </div>
         <div>
-          <label class="text-xs text-neutral-500">{{ t('settings.contactEmail') }}</label>
-          <input v-model="unitEmail" class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
+          <FormField
+            id="unitEmail"
+            :label="t('settings.contactEmail')"
+            type="text"
+            icon-left="Mail"
+            v-model:value="unitEmail"
+          />
         </div>
         <div>
-          <label class="text-xs text-neutral-500">{{ t('settings.phone') }}</label>
-          <input v-model="unitPhone" class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
+          <FormField
+            id="unitPhone"
+            :label="t('settings.phone')"
+            type="text"
+            icon-left="Phone"
+            v-model:value="unitPhone"
+            maxlength="19"
+            :only-numbers="true"
+          />
         </div>
         <div>
-          <label class="text-xs text-neutral-500">{{ t('settings.timezone') }}</label>
-          <select v-model="unitTimezone" class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm"><option>{{ t('settings.timezones.sao_paulo_utc3') }}</option></select>
+          <FormField
+            id="unitTimezone"
+            :label="t('settings.timezone')"
+            type="select"
+            icon-left="Clock"
+            v-model:value="unitTimezone"
+            :options="[{ label: t('settings.timezones.sao_paulo_utc3'), value: 'America/Sao_Paulo' }]"
+          />
         </div>
         <div class="md:col-span-2">
-          <label class="text-xs text-neutral-500">{{ t('settings.address') }}</label>
-          <textarea v-model="unitAddress" class="mt-1 w-full h-24 rounded-md border border-neutral-300 px-3 text-sm"></textarea>
+          <FormField
+            id="unitAddress"
+            :label="t('settings.address')"
+            type="textarea"
+            icon-left="MapPin"
+            v-model:value="unitAddress"
+            :rows="3"
+          />
+        </div>
+        <div class="md:col-span-2 text-right">
+            <CreateUpdateButton :loading="props.saving" :disabled="props.saving" @click="emit('save')" />
         </div>
       </div>
     </Card>
@@ -123,20 +155,74 @@ import Card from '@components/ui/Card.vue'
 import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
 import TimeField from '@components/ui/TimeField.vue'
 import TimeRangePickerButton from '@components/ui/buttons/TimeRangePickerButton.vue'
+import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import FormField from '@components/forms/FormField.vue'
 import { useI18n } from 'vue-i18n'
+import { putJSON } from '@/services/http'
 const { t } = useI18n()
+import { autoModules } from '@/modules/auto/entities'
 
 const props = defineProps({
-  businessUnit: { type: Object, default: () => null }
+  businessUnit: { type: Object, default: () => null },
+  loading: { type: Boolean, default: false },
+  saving: { type: Boolean, default: false },
 })
+
+const emit = defineEmits(['save'])
 
 const unitName = ref(props.businessUnit?.name || '')
 const unitEmail = ref(props.businessUnit?.email || '')
-const unitPhone = ref('')
+const unitPhone = ref(props.businessUnit?.phone || '')
 const unitTimezone = ref(props.businessUnit?.timezone || '')
-const unitAddress = ref('')
+const unitAddress = ref(props.businessUnit?.address || '')
+const unitCurrency = ref(props.businessUnit?.currency || 'BRL')
 const days = ['segunda','terça','quarta','quinta','sexta','sabado','domingo']
+
+// Phone Mask
+function maskPhone(value) {
+  if (!value) return ''
+  let numbers = value.replace(/\D/g, '')
+  
+  // Adiciona 55 se for número local (10 ou 11 dígitos) e não começar com 55
+  if ((numbers.length === 10 || numbers.length === 11) && !numbers.startsWith('55')) {
+    numbers = '55' + numbers
+  }
+  
+  // Limita a 13 dígitos (55 + 2 DDD + 9 dígitos)
+  if (numbers.length > 13) numbers = numbers.slice(0, 13)
+
+  let formatted = ''
+  
+  if (numbers.length > 0) {
+    formatted += '+' + numbers.substring(0, 2)
+  }
+  
+  if (numbers.length > 2) {
+    formatted += ' (' + numbers.substring(2, 4)
+  }
+  
+  if (numbers.length > 4) {
+    formatted += ') '
+    
+    if (numbers.length < 12) {
+        formatted += numbers.substring(4)
+    } else if (numbers.length === 12) { // Fixo: +55 (34) 3232-2020
+        formatted += numbers.substring(4, 8) + '-' + numbers.substring(8, 12)
+    } else { // Celular: +55 (34) 97687-1674
+        formatted += numbers.substring(4, 9) + '-' + numbers.substring(9, 13)
+    }
+  }
+  
+  return formatted
+}
+
+watch(unitPhone, (newVal) => {
+  const masked = maskPhone(newVal)
+  if (masked !== newVal) {
+    unitPhone.value = masked
+  }
+})
 const closed = ref({})
 const opened = ref({})
 const workSchedules = ref({})
@@ -146,16 +232,64 @@ const timePickerRefs = ref({})
 const editingMode = ref({}) // Novo estado para controlar modo de edição por período
 const deleteConfirm = ref({}) // Estado para controlar popover de confirmação de exclusão
 
+// Map frontend days to backend day_of_week
+const dayMap = {
+  'domingo': 0,
+  'segunda': 1,
+  'terça': 2,
+  'quarta': 3,
+  'quinta': 4,
+  'sexta': 5,
+  'sabado': 6
+}
+
+// Inverse map for loading
+const dayMapInverse = {
+  0: 'domingo',
+  1: 'segunda',
+  2: 'terça',
+  3: 'quarta',
+  4: 'quinta',
+  5: 'sexta',
+  6: 'sabado'
+}
+
+
 watch(() => props.businessUnit, (bu) => {
   unitName.value = bu?.name || ''
   unitEmail.value = bu?.email || ''
+  unitPhone.value = bu?.phone || ''
   unitTimezone.value = bu?.timezone || ''
+  unitAddress.value = bu?.address || ''
+  unitCurrency.value = bu?.currency || 'BRL'
+
+  // Clear existing
+  days.forEach(day => {
+    opened.value[day] = false
+    workSchedules.value[day] = []
+  })
+
+  if (bu?.hours && Array.isArray(bu.hours)) {
+    bu.hours.forEach(h => {
+        const dayName = dayMapInverse[h.day_of_week]
+        if (dayName) {
+            if (!h.is_closed && h.opening_time && h.closing_time) {
+                opened.value[dayName] = true
+                const start = h.opening_time.substring(0, 5)
+                const end = h.closing_time.substring(0, 5)
+                workSchedules.value[dayName].push({ start, end })
+            }
+        }
+    })
+  }
 }, { immediate: true, deep: true })
 
 // Inicializar dados reativos
 days.forEach(day => {
-  opened.value[day] = false
-  workSchedules.value[day] = []
+  if (!workSchedules.value[day]) {
+    opened.value[day] = false
+    workSchedules.value[day] = []
+  }
   editingSchedule.value[day] = { start: '', end: '' }
   editingIndex.value[day] = null
   editingMode.value[day] = {} // Objeto para controlar modo de edição por período
@@ -262,4 +396,52 @@ const removeSchedule = (day, index) => {
     workSchedules.value[day].splice(index, 1)
   }
 }
+
+
+
+const saveAll = async () => {
+    const hours = []
+    days.forEach(day => {
+        const dayIdx = dayMap[day]
+        if (opened.value[day] && workSchedules.value[day].length > 0) {
+            workSchedules.value[day].forEach(sch => {
+                hours.push({
+                    day_of_week: dayIdx,
+                    opening_time: sch.start,
+                    closing_time: sch.end,
+                    is_closed: false
+                })
+            })
+        } else {
+             hours.push({
+                day_of_week: dayIdx,
+                opening_time: null,
+                closing_time: null,
+                is_closed: true
+             })
+        }
+    })
+
+    const payload = {
+        name: unitName.value,
+        email: unitEmail.value,
+        timezone: unitTimezone.value,
+        phone: unitPhone.value,
+        address: unitAddress.value,
+        currency: unitCurrency.value,
+        hours: hours
+    }
+    
+    try {
+        if (props.businessUnit?.id || props.businessUnit?.business_unit_id) {
+            const id = props.businessUnit.id || props.businessUnit.business_unit_id
+            await autoModules.business_units.api.update(id, payload)
+        }
+    } catch (e) {
+        console.error('Failed to save business unit settings', e)
+        throw e
+    }
+}
+
+defineExpose({ saveAll })
 </script>
