@@ -12,8 +12,27 @@ Route::get('/', fn () => redirect('/login'));
 // Rota para alterar o idioma
 Route::post('/locale', [\App\Http\Controllers\LocaleController::class, 'setLocale'])->name('locale.set');
 
-Route::get('/login', function () {
+$loginPageHandler = function ($slugOrDomain = null) {
     if (session()->has('token')) {
+        // Se o usuário já está logado e acessou uma URL de tenant, verificamos se devemos trocar o contexto
+        if ($slugOrDomain) {
+            $business = \App\Models\Business::where('slug', $slugOrDomain)
+                ->orWhere('domain', $slugOrDomain)
+                ->first();
+
+            if ($business) {
+                $userEmail = session('user.email');
+                $user = \App\Models\User::where('email', $userEmail)->first();
+                
+                // Verifica se o usuário pertence a este business
+                if ($user && $user->memberships()->where('business_id', $business->business_id)->exists()) {
+                    // Atualiza o business_id na sessão do usuário
+                    $sessionUser = session('user');
+                    $sessionUser['business_id'] = $business->business_id;
+                    session(['user' => $sessionUser]);
+                }
+            }
+        }
         return redirect()->route('dashboard');
     }
 
@@ -22,19 +41,32 @@ Route::get('/login', function () {
     $business = null;
     $host = request()->getHost();
 
-    // 0. Tentar por Query Param (para testes/dev)
-    if (request()->has('slug')) {
-        $business = \App\Models\Business::where('slug', request('slug'))->first();
-    } elseif (request()->has('domain')) {
-        $business = \App\Models\Business::where('domain', request('domain'))->first();
+    // 0. Prioridade: Parâmetro da Rota (Slug ou Domínio)
+    if ($slugOrDomain) {
+        $business = \App\Models\Business::where('slug', $slugOrDomain)
+            ->orWhere('domain', $slugOrDomain)
+            ->first();
     }
 
-    // 1. Tentar identificar o business pelo domínio
+    // 1. Tentar por Header ou Query Param
+    if (!$business) {
+        if (request()->header('X-Tenant-Slug')) {
+            $business = \App\Models\Business::where('slug', request()->header('X-Tenant-Slug'))->first();
+        } elseif (request()->header('X-Tenant-Domain')) {
+            $business = \App\Models\Business::where('domain', request()->header('X-Tenant-Domain'))->first();
+        } elseif (request()->has('slug')) {
+            $business = \App\Models\Business::where('slug', request('slug'))->first();
+        } elseif (request()->has('domain')) {
+            $business = \App\Models\Business::where('domain', request('domain'))->first();
+        }
+    }
+
+    // 2. Tentar identificar o business pelo domínio (Host)
     if (!$business) {
         $business = \App\Models\Business::where('domain', $host)->first();
     }
 
-    // 2. Se não encontrou, tentar pelo slug (subdomínio)
+    // 3. Se não encontrou, tentar pelo slug (subdomínio)
     // Ex: empresa.sistema.com -> slug = empresa
     if (!$business) {
         $parts = explode('.', $host);
@@ -47,24 +79,23 @@ Route::get('/login', function () {
         }
     }
 
-    // 3. Se houver sessão ativa e ainda não temos business (ou para confirmar consistência), usa o da sessão?
-    // Nota: Se o usuário acessa tenant1.com mas está logado no tenant2, o ideal é o domínio mandar (login do tenant1).
-    // Mas se não achou business pelo domínio (acesso direto ou localhost), usa o da sessão.
+    // 4. Se houver sessão ativa e ainda não temos business
     if (!$business && session()->has('user') && session('user.business_id')) {
         $business = \App\Models\Business::find(session('user.business_id'));
     }
 
-    // 4. Fallback final: último business atualizado (mais provável de ser o que está sendo editado)
-    if (!$business) {
-        $business = \App\Models\Business::orderBy('updated_at', 'desc')->first();
-    }
-
-    if ($business && $business->colors) {
+    // 5. REMOVIDO: Não devemos carregar business aleatório/último se não houver identificação clara.
+    // O sistema deve exibir a tela de login genérica.
+    
+    if ($business) {
+        // Mesmo sem cores customizadas, enviamos a identidade do business para persistência
         $branding = [
+            'name' => $business->name,
+            'slug' => $business->slug,
             'logo' => $business->images['logo'] ?? null,
-            'colors' => $business->colors,
+            'colors' => $business->colors ?? [], // Envia array vazio se null
         ];
-        \Log::info('Login: Branding carregado', ['business_id' => $business->business_id, 'domain' => $host]);
+        \Log::info('Login: Branding carregado', ['business_id' => $business->business_id, 'domain' => $host, 'param' => $slugOrDomain]);
     } else {
         \Log::info('Login: Nenhum business encontrado ou sem cores', ['host' => $host]);
     }
@@ -77,12 +108,16 @@ Route::get('/login', function () {
     return Inertia::render('Auth/LoginPage', [
         'branding' => $branding
     ]);
-})->name('login');
+};
+
+Route::get('/login', $loginPageHandler)->name('login');
+Route::get('/{slugOrDomain}/login', $loginPageHandler)->name('login.tenant');
 
 Route::post('/login', function () {
     $data = request()->validate([
         'username' => ['required', 'email'],
         'password' => ['required', 'string'],
+        'slug'     => ['nullable', 'string'],
     ]);
 
     $user = User::query()->where('email', $data['username'])->first();
@@ -93,11 +128,24 @@ Route::post('/login', function () {
     $token = base64_encode($user->email.'|'.now()->timestamp);
     $expiresAt = now()->addHours(8)->toIso8601String();
 
-    session([
+    $sessionData = [
         'user' => ['id' => $user->id, 'name' => $user->name, 'email' => $user->email],
         'token' => $token,
         'expires_at' => $expiresAt,
-    ]);
+    ];
+
+    // Se o slug foi enviado, resolvemos o business e setamos na sessão
+    if (!empty($data['slug'])) {
+        $business = \App\Models\Business::where('slug', $data['slug'])
+            ->orWhere('domain', $data['slug'])
+            ->first();
+        
+        if ($business && $user->memberships()->where('business_id', $business->business_id)->exists()) {
+            $sessionData['user']['business_id'] = $business->business_id;
+        }
+    }
+
+    session($sessionData);
 
     return redirect()->route('dashboard');
 });

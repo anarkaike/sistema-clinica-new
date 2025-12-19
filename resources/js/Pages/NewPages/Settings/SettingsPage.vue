@@ -85,6 +85,11 @@
                 <span class="text-xs text-neutral-500">{{ t('business_units.title') }}:</span>
                 <span class="text-xs text-neutral-900 font-bold">{{ selectedBusinessUnit?.name || '-' }}</span>
               </span>
+              <span class="flex flex-col md:flex-row gap-x-1">
+                <DollarOutlined class="w-4 h-4 !text-neutral-500 -mt-[0.5px]" />
+                <span class="text-xs text-neutral-500">Plano Ativo:</span>
+                <span class="text-xs text-neutral-900 font-bold">Período de Teste</span>
+              </span>
             </div>
           </div>
         </div>
@@ -99,15 +104,22 @@
           :businessId="businessId"
           :businessUnit="selectedBusinessUnit"
           :loading="generalLoading"
+          :saving="saving"
+          @save="onSave"
           ref="generalTabRef"
         />
 
         <div v-else-if="tab==='empresa'" class="space-y-6">
-          <CompanySettingsTab :businessUnit="selectedBusinessUnit" />
+          <CompanySettingsTab
+            :businessUnit="selectedBusinessUnit"
+            :saving="saving"
+            @save="onSave"
+            ref="companyTabRef"
+          />
         </div>
 
         <div v-else-if="tab==='notificacoes'" class="space-y-6">
-          <NotificationsSettingsTab :businessUnit="selectedBusinessUnit" />
+          <NotificationsSettingsTab :businessUnit="selectedBusinessUnit" ref="notificationsTabRef" />
         </div>
 
         <div v-else-if="tab==='procedimentos'" class="space-y-6">
@@ -128,7 +140,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import AppShell from '@components/layout/AppShell.vue'
 import Icon from '@components/ui/Icon.vue'
 import { useI18n } from 'vue-i18n'
@@ -147,6 +159,8 @@ import { getJSON } from '@/services/http'
 import { currentBusiness, currentBusinessUnit } from '@/modules/auth/domain/model'
 import { autoModules } from '@/modules/auto/entities'
 import { storeToRefs } from 'pinia'
+import { DollarOutlined } from '@ant-design/icons-vue'
+
 const { t } = useI18n()
 
 const tabs = [
@@ -158,6 +172,31 @@ const tabs = [
   { label: t('settings.tabs.anamnesis'), value: 'anamnesis', icon: 'ClipboardList' }
 ]
 const tab = ref('geral')
+const validTabs = tabs.map(x => x.value)
+function updateUrlTab(next) {
+  try {
+    const url = new URL(window.location.href)
+    url.searchParams.set('tab', String(next))
+    window.history.replaceState({}, '', url.toString())
+  } catch {}
+}
+onMounted(() => {
+  try {
+    const params = new URLSearchParams(window.location.search)
+    const fromUrl = params.get('tab')
+    if (fromUrl && validTabs.includes(fromUrl)) {
+      tab.value = fromUrl
+    } else {
+      updateUrlTab(tab.value)
+    }
+  } catch {
+    updateUrlTab(tab.value)
+  }
+})
+watch(tab, (key) => {
+  if (!validTabs.includes(String(key))) return
+  updateUrlTab(String(key))
+})
 const currentTab = computed(() => tabs.find(x => x.value === tab.value) || tabs[0])
 const days = ['segunda','terça','quarta','quinta','sexta','sabado','domingo']
 const auth = useAuthStore(pinia)
@@ -172,7 +211,7 @@ const buParams = ref({ page: 1, per_page: 50, search: '' })
 const buQuery = useQuery({
   queryKey: ['business_units', businessId, buParams],
   queryFn: async () => {
-    const res = await getJSON('/v1/business_units', { params: { business_id: businessId.value, page: buParams.value.page, limit: buParams.value.per_page, search: buParams.value.search } })
+    const res = await getJSON('/v1/business-units', { params: { business_id: businessId.value, page: buParams.value.page, limit: buParams.value.per_page, search: buParams.value.search, include: 'businessUnitHours' } })
     const rows = (res?.data || res || []).map((u) => ({ id: u?.id ?? u?.business_unit_id, ...u }))
     const meta = res?.meta || {}
     return { rows, meta }
@@ -212,17 +251,29 @@ const businessWithId = computed(() => {
 const showBusinessUnitSelector = computed(() => (businessUnits.value?.length || 0) > 1)
 const businessUnitOptions = computed(() => (businessUnits.value || []).map((u) => ({ label: u.name || `#${u.id ?? u.business_unit_id}`, value: Number(u.id ?? u.business_unit_id) })))
 const generalTabRef = ref()
+const companyTabRef = ref()
+const notificationsTabRef = ref()
 const saving = ref(false)
 
 async function onSave(){
   if (saving.value) return
   saving.value = true
   try {
-    if (typeof generalTabRef.value?.saveAll === 'function') {
-      await generalTabRef.value.saveAll()
-    } else {
-      const payload = typeof generalTabRef.value?.getSavePayload === 'function' ? (generalTabRef.value.getSavePayload() || {}) : {}
-      localStorage.setItem('settings:gradients', JSON.stringify(payload))
+    if (tab.value === 'geral') {
+      if (typeof generalTabRef.value?.saveAll === 'function') {
+        await generalTabRef.value.saveAll()
+      } else {
+        const payload = typeof generalTabRef.value?.getSavePayload === 'function' ? (generalTabRef.value.getSavePayload() || {}) : {}
+        localStorage.setItem('settings:gradients', JSON.stringify(payload))
+      }
+    } else if (tab.value === 'empresa') {
+      if (typeof companyTabRef.value?.saveAll === 'function') {
+        await companyTabRef.value.saveAll()
+      }
+    } else if (tab.value === 'notificacoes') {
+      if (typeof notificationsTabRef.value?.saveAll === 'function') {
+        await notificationsTabRef.value.saveAll()
+      }
     }
     notifyI18n.successT('components.notifications.saved','components.notifications.savedDesc')
   } catch (err) {

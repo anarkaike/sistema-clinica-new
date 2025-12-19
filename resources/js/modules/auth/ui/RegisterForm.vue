@@ -30,7 +30,7 @@
 
     <div class="flex flex-col sm:flex-row mt-7 gap-2">
       <GlobalButton :label="t('auth.backToLogin')" icon="LogIn" class="order-2 sm:order-1 w-full !border-0 !text-white/80 !bg-transparent !pl-1 !md:text-left hover:!text-white" @click="emit('click-back-to-login')" />
-      <GlobalButton type="submit" :label="t('auth.registerBusiness')" icon="UserPlus" class="order-1 sm:order-2 w-full !border-0" color="blue" appearance="solid" :loading="isLoading" />
+      <GlobalButton type="submit" :label="t('auth.registerBusiness')" icon="UserPlus" class="order-1 sm:order-2 w-full !border-0" :color="registerButtonColor" :button-style="registerButtonStyle" appearance="solid" :loading="isLoading" />
     </div>
 
   </a-form>
@@ -49,6 +49,14 @@ import { slugify } from '@/utils/slugify'
 
 const { t }     = useI18n()
 const emit      = defineEmits(['click-back-to-login'])
+const props       = defineProps<{
+  brandingColors?: {
+    brand?: string
+    primary?: string
+    highlight?: string
+    secondary?: string
+  }
+}>()
 
 const register  = reactive({
   business:     { name: '', domain: '', slug: '', market_vertical_id: null as any },
@@ -96,6 +104,26 @@ const rules     = computed(() => ({
     ],
   },
 }))
+
+const registerButtonColor = computed(() => {
+  const color = props.brandingColors?.brand || props.brandingColors?.primary || 'blue'
+  if (typeof color === 'string' && color.startsWith('#')) {
+    return color
+  }
+  return color
+})
+
+const registerButtonStyle = computed(() => {
+  const color = props.brandingColors?.brand || props.brandingColors?.primary || 'blue'
+  if (typeof color === 'string' && color.startsWith('#')) {
+    return {
+      backgroundColor: color,
+      borderColor: color,
+      color: 'white'
+    }
+  }
+  return null
+})
 
 async function submit() {
   const store   = useAuthStore()

@@ -13,6 +13,7 @@ class CalendarIntegrationController extends ResourceController
 
     public function __construct()
     {
+        parent::__construct();
         $this->authorizeResource(CalendarIntegration::class, 'calendar_integration');
     }
 }

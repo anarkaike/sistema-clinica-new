@@ -40,6 +40,8 @@ class AuthController
             ->when($businessIdHeader > 0, function ($q) use ($businessIdHeader) {
                 $q->where('business_id', $businessIdHeader);
             })
+            ->orderBy('created_at', 'desc')
+            ->orderBy('membership_id', 'desc')
             ->first();
 
         $biz = $membership?->business;
@@ -127,6 +129,8 @@ class AuthController
             ->when($businessIdHeader > 0, function ($q) use ($businessIdHeader) {
                 $q->where('business_id', $businessIdHeader);
             })
+            ->orderBy('created_at', 'desc')
+            ->orderBy('membership_id', 'desc')
             ->first();
 
         $biz = $membership?->business;

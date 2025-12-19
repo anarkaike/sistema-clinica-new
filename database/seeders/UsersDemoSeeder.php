@@ -11,7 +11,7 @@ class UsersDemoSeeder extends Seeder
 {
     public function run(): void
     {
-        $users = User::factory()->count(30)->create();
+        $users = User::factory()->count(10)->create();
         $bizIds = Business::query()->pluck('business_id')->all();
         if (empty($bizIds)) {
             $bizIds = [1, 2];

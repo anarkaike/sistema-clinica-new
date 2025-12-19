@@ -13,6 +13,7 @@ class AppointmentIntegrationController extends ResourceController
 
     public function __construct()
     {
+        parent::__construct();
         $this->authorizeResource(AppointmentIntegration::class, 'appointment_integration');
     }
 }

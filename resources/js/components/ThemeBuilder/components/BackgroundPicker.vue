@@ -1,5 +1,5 @@
 <template>
-  <a-popover trigger="click" placement="bottomLeft" overlayClassName="bg-picker-popover">
+  <a-popover trigger="click" placement="bottomLeft" overlayClassName="bg-picker-popover" v-model:visible="isOpen">
     <template #content>
       <div class="bg-picker flex gap-4 w-[700px] h-[450px]">
         <!-- Sidebar (Layers List) -->
@@ -23,6 +23,9 @@
                             </button>
                         </div>
                     </template>
+                    <button @click="pasteLayer" class="p-1.5 hover:bg-primary-50 rounded text-primary-600 transition-colors ml-1" title="Colar Camada (Nova)">
+                        <Icon name="Clipboard" class="w-4 h-4" />
+                    </button>
                     <button class="p-1.5 hover:bg-primary-50 rounded text-primary-600 transition-colors" title="Adicionar Camada">
                         <Icon name="Plus" class="w-4 h-4" />
                     </button>
@@ -71,6 +74,11 @@
                             : 'bg-white border-gray-100 text-gray-600 hover:border-gray-300 hover:bg-gray-50',
                         !layer.visible ? 'opacity-50' : '']"
                 >
+                    <!-- Drag Handle -->
+                    <div class="cursor-grab active:cursor-grabbing text-gray-400 hover:text-gray-600 px-0.5 flex items-center justify-center" title="Arrastar para ordenar">
+                        <Icon name="GripVertical" class="w-3 h-3" />
+                    </div>
+
                     <!-- Layer Icon/Preview -->
                     <div class="w-8 h-8 rounded border border-gray-200 shadow-sm shrink-0 bg-cover bg-center overflow-hidden relative bg-checkerboard" 
                          :style="getLayerPreviewStyle(layer)">
@@ -79,63 +87,147 @@
                          </div>
                     </div>
 
-                    <!-- Layer Name -->
-                    <div class="flex-1 min-w-0 flex flex-col">
-                        <span class="font-medium truncate capitalize flex items-center gap-1">
+                    <!-- Layer Name & Info -->
+                    <div class="flex-1 min-w-0 flex flex-col justify-center relative h-9">
+                        <span class="font-medium truncate capitalize flex items-center gap-1 text-xs leading-4">
                             {{ getLayerName(layer) }}
                             <span v-if="!layer.visible" class="text-gray-400 ml-1">
                                 <Icon name="EyeOff" class="w-3 h-3" />
                             </span>
                         </span>
-                        <span class="text-[10px] opacity-75 truncate flex items-center gap-1">
+                        
+                        <!-- Details (Hidden on Hover) -->
+                        <span class="text-[10px] opacity-75 truncate flex items-center gap-1 leading-4 transition-opacity duration-200 group-hover:opacity-0">
                             {{ layer.opacity }}% 
                             <span class="w-0.5 h-0.5 rounded-full bg-current"></span> 
                             {{ getBlendModeLabel(layer.blendMode) }}
                         </span>
-                    </div>
 
-                    <!-- Actions (Hover) -->
-                    <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity absolute right-1 bg-white/90 shadow-sm rounded border border-gray-100 p-0.5" v-if="activeLayerId !== layer.id || true">
-                         <!-- Move Up -->
-                         <button 
-                            @click.stop="moveLayer(index, -1)" 
-                            :disabled="index === 0"
-                            class="p-1 rounded hover:bg-gray-100 text-gray-500 disabled:opacity-30 disabled:hover:bg-transparent"
-                            title="Mover para cima"
-                        >
-                            <Icon name="ArrowUp" class="w-3 h-3" />
-                        </button>
-                        <!-- Move Down -->
-                        <button 
-                            @click.stop="moveLayer(index, 1)" 
-                            :disabled="index === layers.length - 1"
-                            class="p-1 rounded hover:bg-gray-100 text-gray-500 disabled:opacity-30 disabled:hover:bg-transparent"
-                            title="Mover para baixo"
-                        >
-                            <Icon name="ArrowDown" class="w-3 h-3" />
-                        </button>
-                        <!-- Visibility -->
-                        <button 
-                            @click.stop="toggleVisibility(layer)" 
-                            class="p-1 rounded hover:bg-gray-100 text-gray-500"
-                            :title="layer.visible ? 'Ocultar' : 'Mostrar'"
-                        >
-                            <Icon :name="layer.visible ? 'Eye' : 'EyeOff'" class="w-3 h-3" />
-                        </button>
-                         <!-- Remove -->
-                        <a-popconfirm
-                            title="Remover Camada"
-                            description="Tem certeza?"
-                            ok-text="Sim"
-                            cancel-text="Não"
-                            :ok-button-props="{ danger: true }"
-                            @confirm="removeLayer(index)"
-                            @click.stop
-                        >
-                            <button class="p-1 rounded hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors">
-                                <Icon name="Trash2" class="w-3 h-3" />
-                            </button>
-                        </a-popconfirm>
+                        <!-- Actions (Visible on Hover - Replaces Details) -->
+                        <div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute bottom-0 left-0 right-0 bg-white">
+                             <!-- Duplicate -->
+                             <a-tooltip placement="top">
+                                <template #title>
+                                    <div class="text-xs text-center">
+                                        <b>Duplicar Camada</b><br>
+                                        Cria uma cópia exata desta<br>camada e a insere logo acima.
+                                    </div>
+                                </template>
+                                <button 
+                                    @click.stop="duplicateLayer(index)" 
+                                    class="text-gray-400 hover:text-primary-600 transition-colors"
+                                >
+                                    <Icon name="Copy" class="w-3 h-3" />
+                                </button>
+                             </a-tooltip>
+
+                             <!-- Copy Style -->
+                             <a-tooltip placement="top">
+                                <template #title>
+                                    <div class="text-xs text-center">
+                                        <b>Copiar Estilo</b><br>
+                                        Copia as configurações desta camada<br>para a área de transferência.
+                                    </div>
+                                </template>
+                                <button 
+                                    @click.stop="copyLayer(layer)" 
+                                    class="text-gray-400 hover:text-primary-600 transition-colors"
+                                >
+                                    <Icon name="ClipboardCopy" class="w-3 h-3" />
+                                </button>
+                             </a-tooltip>
+
+                             <!-- Paste Style -->
+                             <a-tooltip placement="top">
+                                <template #title>
+                                    <div class="text-xs text-center">
+                                        <b>Colar Estilo</b><br>
+                                        Aplica o estilo copiado sobre esta<br>camada, substituindo configurações.
+                                    </div>
+                                </template>
+                                <button 
+                                    @click.stop="pasteLayerStyle(layer)" 
+                                    class="text-gray-400 hover:text-primary-600 transition-colors"
+                                >
+                                    <Icon name="Clipboard" class="w-3 h-3" />
+                                </button>
+                             </a-tooltip>
+                             
+                             <div class="w-px h-3 bg-gray-200"></div>
+
+                             <!-- Move Up -->
+                             <a-tooltip placement="top">
+                                <template #title>
+                                    <div class="text-xs text-center">
+                                        <b>Mover para Cima</b><br>
+                                        Move esta camada para uma posição<br>superior, alterando a renderização.
+                                    </div>
+                                </template>
+                                <button 
+                                    @click.stop="moveLayer(index, -1)" 
+                                    :disabled="index === 0"
+                                    class="text-gray-400 hover:text-primary-600 disabled:opacity-30 disabled:hover:text-gray-400 transition-colors"
+                                >
+                                    <Icon name="ArrowUp" class="w-3 h-3" />
+                                </button>
+                             </a-tooltip>
+
+                            <!-- Move Down -->
+                            <a-tooltip placement="top">
+                                <template #title>
+                                    <div class="text-xs text-center">
+                                        <b>Mover para Baixo</b><br>
+                                        Move esta camada para uma posição<br>inferior, alterando a renderização.
+                                    </div>
+                                </template>
+                                <button 
+                                    @click.stop="moveLayer(index, 1)" 
+                                    :disabled="index === layers.length - 1"
+                                    class="text-gray-400 hover:text-primary-600 disabled:opacity-30 disabled:hover:text-gray-400 transition-colors"
+                                >
+                                    <Icon name="ArrowDown" class="w-3 h-3" />
+                                </button>
+                            </a-tooltip>
+
+                            <!-- Visibility -->
+                            <a-tooltip placement="top">
+                                <template #title>
+                                    <div class="text-xs text-center">
+                                        <b>Visibilidade</b><br>
+                                        Alterna a exibição desta camada<br>no resultado final.
+                                    </div>
+                                </template>
+                                <button 
+                                    @click.stop="toggleVisibility(layer)" 
+                                    class="text-gray-400 hover:text-primary-600 transition-colors"
+                                >
+                                    <Icon :name="layer.visible ? 'Eye' : 'EyeOff'" class="w-3 h-3" />
+                                </button>
+                            </a-tooltip>
+
+                             <!-- Remove -->
+                            <a-popconfirm
+                                title="Remover Camada"
+                                description="Tem certeza?"
+                                ok-text="Sim"
+                                cancel-text="Não"
+                                :ok-button-props="{ danger: true }"
+                                @confirm="removeLayer(index)"
+                                @click.stop
+                            >
+                                <a-tooltip placement="top">
+                                    <template #title>
+                                        <div class="text-xs text-center">
+                                            <b>Excluir Camada</b><br>
+                                            Remove permanentemente esta<br>camada da composição.
+                                        </div>
+                                    </template>
+                                    <button class="text-gray-400 hover:text-red-500 transition-colors ml-auto mr-1">
+                                        <Icon name="Trash2" class="w-3 h-3" />
+                                    </button>
+                                </a-tooltip>
+                            </a-popconfirm>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -456,15 +548,39 @@
         <span class="text-xs text-gray-500 flex-1 truncate group-hover:text-gray-700">{{ layers.length }} camada(s) aplicada(s)</span>
         <Icon name="ChevronDown" class="w-4 h-4 text-gray-400 group-hover:text-primary-500" />
     </div>
+    <a-modal
+        v-model:visible="deleteConfirmVisible"
+        title="Excluir Camada?"
+        ok-text="Sim, excluir"
+        cancel-text="Cancelar"
+        :ok-button-props="{ danger: true }"
+        @ok="confirmDeleteLayer"
+        :z-index="2000"
+    >
+        <p>Você tem certeza que deseja excluir esta camada?</p>
+        <p class="text-xs text-gray-500 mt-2">Esta ação não pode ser desfeita.</p>
+    </a-modal>
+    <a-modal
+        v-model:visible="pasteConfirmVisible"
+        title="Substituir Estilo da Camada?"
+        ok-text="Sim, substituir"
+        cancel-text="Cancelar"
+        @ok="confirmPasteStyle"
+        :z-index="2000"
+    >
+        <p>Você está prestes a substituir o estilo da camada selecionada pelo estilo copiado.</p>
+        <p class="text-xs text-gray-500 mt-2">Esta ação não pode ser desfeita.</p>
+    </a-modal>
   </a-popover>
 </template>
 
 <script>
-import { ref, computed, watch, onMounted, nextTick } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import VueGpickr from 'vue-gpickr';
 import Icon from '@/components/ui/Icon.vue';
 import FieldUpload from '@/components/forms/FieldUpload.vue';
 import { generateBackgroundCSS, getLayerCSS } from '@/utils/backgroundStyle';
+import { Modal } from 'ant-design-vue';
 
 // Shim for LinearGradient
 class LinearGradient {
@@ -519,6 +635,11 @@ export default {
     const isSyncing = ref(false);
     const lastEmittedJSON = ref('');
     const draggedIndex = ref(null);
+    const isOpen = ref(false);
+    const pasteConfirmVisible = ref(false);
+    const pendingPasteData = ref(null);
+    const deleteConfirmVisible = ref(false);
+    const pendingDeleteLayer = ref(null);
 
     const activeLayer = computed(() => {
         return layers.value.find(l => l.id === activeLayerId.value);
@@ -788,6 +909,208 @@ export default {
         emitUpdate();
     }
 
+    // Layer Actions: Duplicate, Copy, Paste
+    const duplicateLayer = (index) => {
+        const layer = layers.value[index];
+        const newLayer = JSON.parse(JSON.stringify(layer));
+        newLayer.id = Date.now() + Math.random().toString(36).substr(2, 9);
+        
+        // Rehydrate Gradient Object if needed
+        if (newLayer.type === 'gradient') {
+            const angle = newLayer.data.angle || 90;
+            const stops = newLayer.data.stops || [];
+            const gpickrStops = stops.map(s => [s.color, s.stop / 100]);
+            
+            const gObj = new LinearGradient({
+                angle: angle,
+                stops: gpickrStops.length > 0 ? gpickrStops : [['#ffffff', 0], ['#000000', 1]]
+            });
+            gObj.type = newLayer.data.gradientType || 'linear';
+            newLayer.gpickrObj = gObj;
+        }
+
+        // Insert at the same position (duplicate)
+        layers.value.splice(index, 0, newLayer);
+        activeLayerId.value = newLayer.id;
+        emitUpdate();
+    };
+
+    const copyLayer = async (layer) => {
+        try {
+            const dataToCopy = {
+                type: 'app-layer-style',
+                layer: { ...layer, id: undefined, gpickrObj: undefined } // Remove ID and internal obj
+            };
+            await navigator.clipboard.writeText(JSON.stringify(dataToCopy));
+            // Optional: Toast or feedback
+        } catch (e) {
+            console.error('Erro ao copiar camada:', e);
+        }
+    };
+
+    const pasteLayer = async () => {
+        try {
+            const text = await navigator.clipboard.readText();
+            if (!text) return;
+            
+            let data;
+            try {
+                data = JSON.parse(text);
+            } catch { return; }
+
+            if (data && data.type === 'app-layer-style' && data.layer) {
+                const newLayer = { ...data.layer };
+                newLayer.id = Date.now() + Math.random().toString(36).substr(2, 9);
+                
+                // Rehydrate Gradient
+                if (newLayer.type === 'gradient') {
+                     const angle = newLayer.data.angle || 90;
+                     const stops = newLayer.data.stops || [];
+                     const gpickrStops = stops.map(s => [s.color, s.stop / 100]);
+                     
+                     const gObj = new LinearGradient({
+                         angle: angle,
+                         stops: gpickrStops.length > 0 ? gpickrStops : [['#ffffff', 0], ['#000000', 1]]
+                     });
+                     gObj.type = newLayer.data.gradientType || 'linear';
+                     newLayer.gpickrObj = gObj;
+                }
+
+                layers.value.unshift(newLayer);
+                activeLayerId.value = newLayer.id;
+                emitUpdate();
+            }
+        } catch (e) {
+            console.error('Erro ao colar camada:', e);
+        }
+    };
+
+    const pasteLayerStyle = async (targetLayer) => {
+        try {
+            const text = await navigator.clipboard.readText();
+            if (!text) return;
+
+            let data;
+            try {
+                data = JSON.parse(text);
+            } catch { return; }
+
+            if (data && data.type === 'app-layer-style' && data.layer) {
+                // Open confirmation modal
+                pendingPasteData.value = { targetLayer, data: data.layer };
+                pasteConfirmVisible.value = true;
+            }
+        } catch (e) {
+             console.error('Erro ao colar estilo:', e);
+        }
+    };
+
+    const confirmPasteStyle = () => {
+        if (!pendingPasteData.value) return;
+        
+        const { targetLayer, data } = pendingPasteData.value;
+        
+        targetLayer.type = data.type;
+        targetLayer.data = JSON.parse(JSON.stringify(data.data));
+        targetLayer.opacity = data.opacity;
+        targetLayer.blendMode = data.blendMode;
+        
+        // Rehydrate Gradient
+        if (targetLayer.type === 'gradient') {
+                const angle = targetLayer.data.angle || 90;
+                const stops = targetLayer.data.stops || [];
+                const gpickrStops = stops.map(s => [s.color, s.stop / 100]);
+                
+                const gObj = new LinearGradient({
+                    angle: angle,
+                    stops: gpickrStops.length > 0 ? gpickrStops : [['#ffffff', 0], ['#000000', 1]]
+                });
+                gObj.type = targetLayer.data.gradientType || 'linear';
+                targetLayer.gpickrObj = gObj;
+        } else {
+            delete targetLayer.gpickrObj;
+        }
+
+        emitUpdate();
+        pasteConfirmVisible.value = false;
+        pendingPasteData.value = null;
+    };
+
+    const confirmDeleteLayer = () => {
+        if (!pendingDeleteLayer.value) return;
+        
+        const index = layers.value.findIndex(l => l.id === pendingDeleteLayer.value.id);
+        if (index !== -1) {
+            removeLayer(index);
+        }
+        
+        deleteConfirmVisible.value = false;
+        pendingDeleteLayer.value = null;
+    };
+
+    // Keyboard Shortcuts
+    const handleKeydown = (e) => {
+        if (!isOpen.value) return;
+
+        // Check for active input/textarea to avoid interfering with text editing
+        const tagName = document.activeElement.tagName.toLowerCase();
+        if (tagName === 'input' || tagName === 'textarea' || document.activeElement.isContentEditable) {
+            // Allow default behavior for inputs
+            return; 
+        }
+
+        const isCtrl = e.ctrlKey || e.metaKey;
+        const key = e.key.toLowerCase();
+
+        if (key === 'delete' || key === 'backspace') {
+             e.preventDefault();
+             if (activeLayer.value && activeLayer.value.id !== 'result') {
+                 pendingDeleteLayer.value = activeLayer.value;
+                 deleteConfirmVisible.value = true;
+             }
+             return;
+        }
+        
+        if (!isCtrl) return;
+
+        switch (key) {
+            case 'c':
+                e.preventDefault();
+                if (activeLayer.value) {
+                    copyLayer(activeLayer.value);
+                }
+                break;
+            case 'v':
+                e.preventDefault();
+                // If a layer is selected, ask to replace style
+                if (activeLayer.value && activeLayer.value.id !== 'result') {
+                    pasteLayerStyle(activeLayer.value);
+                } else {
+                    // Otherwise just paste as new layer
+                    pasteLayer();
+                }
+                break;
+            case 'd':
+                e.preventDefault();
+                if (activeLayer.value && activeLayer.value.id !== 'result') {
+                    // Find index of active layer
+                    const index = layers.value.findIndex(l => l.id === activeLayer.value.id);
+                    if (index !== -1) {
+                        duplicateLayer(index);
+                    }
+                }
+                break;
+        }
+    };
+
+    onMounted(() => {
+        window.addEventListener('keydown', handleKeydown);
+    });
+
+    onUnmounted(() => {
+        window.removeEventListener('keydown', handleKeydown);
+    });
+    
     // Image Handling
     const handleLayerImageUploaded = (layer, file) => {
         const url = file.url || file.blob || file.thumbUrl;
@@ -948,7 +1271,16 @@ export default {
         getLayerPreviewStyle,
         getBlendModeLabel,
         onDragStart,
-        onDrop
+        onDrop,
+        duplicateLayer,
+        copyLayer,
+        pasteLayer,
+        pasteLayerStyle,
+        confirmPasteStyle,
+        pasteConfirmVisible,
+        confirmDeleteLayer,
+        deleteConfirmVisible,
+        isOpen
     };
   }
 }

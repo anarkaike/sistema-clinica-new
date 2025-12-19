@@ -4,12 +4,24 @@ namespace App\Policies\Concerns;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
+use App\Services\TenantContext;
 
 trait EnforcesTenantOwnership
 {
     protected function userBusinessId(User $user): ?int
     {
-        return $user->memberships()->orderBy('created_at', 'desc')->value('business_id');
+        try {
+            $ctx = TenantContext::fromRequest(request());
+            $id = $ctx->businessId();
+            if ($id) {
+                return (int) $id;
+            }
+        } catch (\Throwable $e) {
+        }
+        return $user->memberships()
+            ->orderBy('created_at', 'desc')
+            ->orderBy('membership_id', 'desc')
+            ->value('business_id');
     }
 
     protected function modelTenantId(Model $model): ?int
@@ -28,6 +40,7 @@ trait EnforcesTenantOwnership
     {
         $userBiz = $this->userBusinessId($user);
         $modelBiz = $this->modelTenantId($model);
+
         if ($modelBiz === null) {
             return true;
         }

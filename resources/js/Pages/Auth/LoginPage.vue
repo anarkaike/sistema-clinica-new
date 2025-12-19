@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-business-bg-login" :class="[preview ? 'h-full w-full' : 'min-h-svh', 'flex items-center justify-center p-[10px]', !hasBackground ? 'bg-gradient-to-b from-black via-[#061a1a] to-[#052324]' : 'bg-cover bg-center bg-no-repeat']">
+  <div class="bg-business-bg-login" :class="[preview ? 'h-full w-full' : 'min-h-svh', 'flex items-center justify-center p-[10px]', !hasBackground ? 'bg-gradient-to-br from-[#0a0a0a] to-[#0f172a]' : 'bg-cover bg-center bg-no-repeat']">
     <component :is="'style'">
       .bg-business-bg-login {
         {{ cssString }}
@@ -16,14 +16,15 @@
               </svg>
           </div>
           <h1 class="text-white text-xl font-semibold">{{ t('app.welcome') }}</h1>
-          <p class="text-white/60 text-sm">{{ t('app.title') }}</p>
+          <p class="text-white/60 text-sm">{{ branding?.name || t('app.title') }}</p>
         </div>
-        <LoginForm          v-if="activeLoginPage"                :branding-colors="branding?.colors" @click-forgot-password="toPageForgotPassword" @click-register="toPageRegister" />
-        <RegisterForm       v-else-if="activeRegisterPage"        @click-back-to-login="toPageLogin" />
-        <ForgotPasswordForm v-else-if="activeForgotPasswordPage"  @click-back-to-login="toPageLogin" />
+        <LoginForm          v-if="activeLoginPage"                :branding-colors="branding?.colors" :slug="branding?.slug" @click-forgot-password="toPageForgotPassword" @click-register="toPageRegister" />
+        <UserForm           v-else-if="activeRegisterPage && branding?.slug" :branding="branding" :branding-colors="branding?.colors" @click-back-to-login="toPageLogin" />
+        <RegisterForm       v-else-if="activeRegisterPage"        :branding-colors="branding?.colors" @click-back-to-login="toPageLogin" />
+        <ForgotPasswordForm v-else-if="activeForgotPasswordPage"  :branding-colors="branding?.colors" @click-back-to-login="toPageLogin" />
         <RegisterNewPasswordForm v-else-if="activeForgotNewPasswordPage" />
       </div>
-      <div class="mt-6 text-center text-white/60 text-xs">{{ t('app.footer') }}</div>
+      <div class="mt-6 text-center text-white/60 text-xs">{{ branding?.name || t('app.footer') }}</div>
     </div>
   </div>
 </template>
@@ -34,6 +35,7 @@ import { useI18n }              from 'vue-i18n'
 import LocaleSwitcher           from '@/components/ui/LocaleSwitcher.vue'
 import LoginForm                from '@/modules/auth/ui/LoginForm.vue'
 import RegisterForm             from '@/modules/auth/ui/RegisterForm.vue'
+import UserForm                 from '@/modules/auth/ui/UserForm.vue'
 import ForgotPasswordForm       from '@/modules/auth/ui/ForgotPasswordForm.vue'
 import RegisterNewPasswordForm  from '@/modules/auth/ui/RegisterNewPasswordForm.vue'
 import { generateBackgroundCSS } from '@/utils/backgroundStyle'
@@ -41,6 +43,8 @@ import { generateBackgroundCSS } from '@/utils/backgroundStyle'
 const props = defineProps<{
   preview?: boolean
   branding?: {
+    name?: string
+    slug?: string
     logo?: string
     backgroundStyle?: any
     colors?: {
@@ -98,6 +102,24 @@ function readPageFromUrl(): PAGES | null {
   } catch {}
   return null
 }
+
+onMounted(() => {
+    // Persistência e Recuperação do Contexto do Business
+    if (props.branding?.slug) {
+        // Se a URL/Branding trouxe um slug explicitamente, atualizamos o localStorage imediatamente
+        // para garantir que o contexto do usuário esteja sincronizado com o acesso atual.
+        const currentStored = localStorage.getItem('last_business_slug');
+        if (currentStored !== props.branding.slug) {
+             localStorage.setItem('last_business_slug', props.branding.slug);
+        }
+    } else if (!props.preview && window.location.pathname === '/login') {
+        // Se não identificou business e estamos na rota genérica, tentar recuperar do localStorage
+        const lastSlug = localStorage.getItem('last_business_slug');
+        if (lastSlug) {
+            window.location.href = `/${lastSlug}/login${window.location.search}`;
+        }
+    }
+})
 
 function writePageToUrl(page: PAGES) {
   try {
