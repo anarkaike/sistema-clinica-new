@@ -56,15 +56,15 @@
 - Escopos e validações preservam o isolamento por negócio nas consultas e operações.
 
 **Entidades Principais**
-- Core: `Business`, `MarketVertical`, `Module`, `Lookup`, `SystemNotification`.
-- Unidades: `BusinessUnit`, `BusinessUnitHour`.
-- Usuários e Acesso: `User`, `Role`, `Permission`, `Membership`, `NotificationSetting`, `PersonalAccessToken`.
-- Procedimentos/Serviços: `ServiceCategory`, `Service`, `ProfessionalService`, `ServicePackage`, `ServicePackageItem`.
-- Agendamentos: `Appointment`, `ScheduleOverride`, `Session`, `UserWorkSchedule`.
-- Financeiro: `Sale`, `SaleItem`, `Transaction`.
-- Pacientes: `UserPatient`, `PatientFeedback`, `AnamnesisQuestion`, `AnamnesisQuestionScope`, `AnamnesisAnswer`.
-- Integrações: `AppointmentIntegration`, `CalendarIntegration`, `ApiKey`.
-- Utilidades/Sistema: `Cache`, `CacheLock`, `Job`, `JobBatch`, `FailedJob`, `PasswordResetToken`, `Migration`.
+- Core: ✅ `Business`, ✅ `MarketVertical`, ✅ `Module`, ✅ `Lookup`, ✅ `SystemNotification`.
+- Unidades: ✅ `BusinessUnit`, ✅ `BusinessUnitHour`.
+- Usuários e Acesso: ✅ `User`, ✅ `Role`, ✅ `Permission`, ✅ `Membership`, ✅ `NotificationSetting`, ✅ `PersonalAccessToken`.
+- Procedimentos/Serviços: ✅ `ServiceCategory`, ✅ `Service`, ✅ `ProfessionalService`, ✅ `ServicePackage`, ✅ `ServicePackageItem`.
+- Agendamentos: ✅ `Appointment`, ✅ `ScheduleOverride`, ✅ `Session`, ✅ `UserWorkSchedule`.
+- Financeiro: ✅ `Sale`, ✅ `SaleItem`, ✅ `Transaction`.
+- Pacientes: ✅ `UserPatient`, ✅ `PatientFeedback`, ✅ `AnamnesisQuestion`, ✅ `AnamnesisQuestionScope`, ✅ `AnamnesisAnswer`.
+- Integrações: ✅ `AppointmentIntegration`, ✅ `CalendarIntegration`, ✅ `ApiKey`.
+- Utilidades/Sistema: ✅ `Cache`, ✅ `CacheLock`, ✅ `Job`, ✅ `JobBatch`, ✅ `FailedJob`, ✅ `PasswordResetToken`, ✅ `Migration`.
 
 **API e Autenticação**
 - Autenticação: `laravel/sanctum` com `PersonalAccessToken` e sessão; endpoints protegidos por `Policies`.
@@ -72,10 +72,19 @@
 - Web SPA: Inertia + Vue 3, páginas em `resources/js/Pages` e componentes reutilizáveis em `resources/js/components`.
 
 **Frontend**
-- UI: `ant-design-vue` + `tailwindcss`, ícones `lucide-vue-next`, gráficos `apexcharts`.
-- Estado: `pinia` e `@tanstack/vue-query` com persistência (`idb-keyval`).
-- Calendário: `@fullcalendar/vue3` e interações de agenda.
-- Módulos: estrutura modular (ex.: `resources/js/modules/users`) com `domain`, `data`, `ui`.
+- UI:
+  - `ant-design-vue`
+  - `tailwindcss`
+  - ícones `lucide-vue-next`
+  - gráficos `apexcharts`
+- Estado:
+  - `pinia`
+  - `@tanstack/vue-query` com persistência (`idb-keyval`)
+- Calendário:
+  - `@fullcalendar/vue3`
+  - interações de agenda
+- Módulos:
+  - estrutura modular (ex.: `resources/js/modules/users`) com `domain`, `data`, `ui`
 
 **Testes**
 - Back-end: PHPUnit em `tests/Unit` e `tests/Feature` (ex.: relações, soft deletes, binds de repositório, cadastro de clínica).
