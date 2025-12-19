@@ -1,12 +1,6 @@
 <template>
-<<<<<<< Updated upstream
-  <a-form :model="register" :rules="rules" layout="vertical" class="!space-y-4" @finish="submit">
 
-=======
-  <form @submit.prevent="submit">
-    <a-form :model="register" :rules="rules" layout="vertical" class="!space-y-4" @finish="submit">
-    
->>>>>>> Stashed changes
+  <a-form :model="register" :rules="rules" layout="vertical" class="!space-y-4" @finish="submit">
     <FormField :name="['business','name']" id="business_name" :label="t('entities.business.name.label')" theme="dark" icon-left="Building"
       v-model:value="register.business.name" :placeholder="t('entities.business.name.placeholder')" autocomplete="organization"
     />
@@ -40,7 +34,6 @@
     </div>
 
     </a-form>
-  </form>
 </template>
 
 <script setup lang="ts">
