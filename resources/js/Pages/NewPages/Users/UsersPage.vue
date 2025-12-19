@@ -6,7 +6,7 @@
     :title-page="t('users.titlePage')"
     :subtitle-page="t('users.subtitlePage')"
     class="card-container"
-    :useGridLayout="true"
+    :useGridLayout="true" 
     :layoutDensity="mobileView"
     :footerInfos="[
       { label: t('common.footerStats.appointmentTotal', { count: 200 }), value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
