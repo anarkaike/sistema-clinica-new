@@ -37,6 +37,22 @@ const printButtons = computed(() => [
       console.log('Botão Enviar via WhatsApp clicado!')
       // Lógica de envio via WhatsApp aqui
     }
+  },
+  {
+    label: 'Copiar Link',
+    icon: 'Copy',
+    onClick: () => {
+      console.log('Botão Copiar Link clicado!')
+      // Lógica de copiar link aqui
+    }
+  },
+  {
+    label: 'Copiar Dados',
+    icon: 'Copy',
+    onClick: () => {
+      console.log('Botão Copiar Dados clicado!')
+      // Lógica de copiar dados aqui
+    }
   }
 ])
 </script>
