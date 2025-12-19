@@ -252,6 +252,7 @@ const deDE: MessageSchema = {
     settingsGeneral: 'Allgemeine Einstellungen',
     settingsPackages: 'Pakete',
     settingsProcedures: 'Verfahren',
+    servicePackages: 'Dienstleistungspakete',
     settingsServices: 'Dienstleistungen',
     settingsUsers: 'Benutzer',
     settingsApi: 'API-Referenz',

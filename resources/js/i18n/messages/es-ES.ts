@@ -181,6 +181,7 @@ export default {
     settingsGeneral: 'General',
     settingsPackages: 'Paquetes', 
     settingsProcedures: 'Procedimientos', 
+    servicePackages: 'Paquetes de servicios', 
     settingsServices: 'Servicios',
     settingsUsers: 'Usuarios', 
     settingsApi: 'Referencia de API', 

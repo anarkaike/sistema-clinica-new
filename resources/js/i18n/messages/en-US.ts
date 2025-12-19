@@ -131,9 +131,13 @@ export default {
   },
   menu: {
     dashboard: 'Dashboard', general: 'General', dashboardV2: 'Dashboard V2', metrics: 'Operational Metrics',
-    finance: 'Finance', reports: 'Reports', patientExperience: 'Patient Experience', agenda: 'Schedule',
+    finance: 'Finance', reports: 'Reports', patientExperience: 'Patient Experience', agenda: {
+      title: 'Schedule',
+      recentAppointmentsCount: '{count} recent appointments'
+    },
     orders: 'Orders', patients: 'Patients', settings: 'Settings', settingsGeneral: 'General',
-    settingsPackages: 'Packages', settingsProcedures: 'Procedures', settingsServices: 'Services',
+    settingsPackages: 'Packages', settingsProcedures: 'Procedures',
+    servicePackages: 'Service Packages', settingsServices: 'Services',
     settingsUsers: 'Users', settingsApi: 'API Reference', components: 'Components', apiDocs: 'API Docs', 
     themeBuilder: 'Theme Builder',
     sales: 'Sales',

@@ -174,6 +174,7 @@ export default {
     settingsGeneral: 'Geral',
     settingsPackages: 'Pacotes',
     settingsProcedures: 'Procedimentos',
+    servicePackages: 'Pacotes de Procedimentos',
     settingsServices: 'Serviços',
     settingsUsers: 'Usuários',
     settingsApi: 'API Reference',
@@ -503,8 +504,9 @@ export default {
     calendar: 'Calendário', dayOccupancy: 'Ocupação do Dia', status: 'Status', viewDay: 'Visualização do Dia', viewWeek: 'Visualização da Semana', viewList: 'Lista de Agendamentos',
     summary: 'Resumo', professional: 'Profissional', searchProfessionals: 'Buscar profissionais...', category: 'Categoria', procedure: 'Procedimento',
     searchProcedures: 'Buscar procedimentos...', period: 'Período', thisWeek: 'Esta Semana', thisMonth: 'Este Mês', todayPill: 'Hoje'
-    , statusPending: 'Pendente', statusConfirmed: 'Confirmado', statusRescheduled: 'Reagendado', statusDone: 'Concluído', statusCanceled: 'Cancelado', statusNoShow: 'No-Show'
-  },
+    , statusPending: 'Pendente', statusConfirmed: 'Confirmado', statusRescheduled: 'Reagendado', statusDone: 'Concluído', statusCanceled: 'Cancelado', statusNoShow: 'No-Show',
+          recentAppointmentsCount: '{count} agendamentos recentes'
+        },
   theme: {
     buttons: {
       standardAppearance: 'Aparência padrão por função',
