@@ -56,8 +56,7 @@
               }"
             />
           </div>
-        </div>
-      </div>
+    </div>
       <div ref="focusTrapEl" tabindex="-1" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;"></div>
     </div>
     <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 -mt-5 w-[calc(100%-15px)]">
@@ -90,6 +89,7 @@
           {{ gradientRef.gradientAngle }}°
         </span>
       </div>
+    </div>
     </div>
   </div>
   <div v-else>
@@ -237,7 +237,7 @@
           <div :class="attrs.class" class="w-full h-8 rounded" :style="[previewStyle, attrs.style]"></div>
         </div>
       </div>
-    </div>
+    </a-popover>
   </div>
 </template>
 
