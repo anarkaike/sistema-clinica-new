@@ -20,11 +20,11 @@
       <CreateUpdateButton :label="t('users.newUser')" icon="Plus" @click="onCreateUser" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
-      <Card class="card-lg">
-        <ListUsers 
-          :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" 
+      <div class="card-lg">
+        <ListUsers
+          :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters"
         />
-      </Card>
+      </div>
     </template>
   </EntityIndexPage>
 </template>
@@ -33,12 +33,11 @@
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
+import Card from '@components/ui/Card.vue'
 import ListUsers from '../../../modules/users/ui/ListUsers.vue'
 
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useDebounceFn } from '../../../common/utils/debounce'
-import dayjs from 'dayjs'
 import { useAuthStore } from '../../../stores/auth'
 import { pinia } from '../../../stores'
 import { useUsersCatalog } from '../../../modules/users/catalog/users.store'
@@ -63,30 +62,30 @@ const userStatusOptions = useUserStatusOptions('value')
 
 const userFilterCategories = computed(() => ([
   // FILTRO DE STATUS
-  { 
-    key:'status', icon:'BadgeCheck', label: t('users.filters.status'), type:'options', selection:'single', 
-    options: userStatusOptions.data?.value || [] 
+  {
+    key:'status', icon:'BadgeCheck', label: t('users.filters.status'), type:'options', selection:'single',
+    options: userStatusOptions.data?.value || []
   },
 
   // FILTRO DE PERFIL DE USUÁRIO
-  { 
-    key:'perfil', icon:'Users', field:'role', label: t('users.filters.profile'), type:'options', 
-    searchable:true, searchPlaceholder: t('users.filters.searchProfiles'), selection:'multiple', 
+  {
+    key:'perfil', icon:'Users', field:'role', label: t('users.filters.profile'), type:'options',
+    searchable:true, searchPlaceholder: t('users.filters.searchProfiles'), selection:'multiple',
     options:[
       { value:'admin', label: t('users.filters.admin') },
       { value:'operador', label: t('users.filters.operator') },
       { value:'recepcao', label: t('users.filters.reception') }
-    ] 
+    ]
   },
 
   // FILTRO DE DATA DE CRIAÇÃO
-  { 
-    key:'criado_em', icon:'Calendar', label: t('users.filters.createdAt'), type:'period', title: t('users.filters.createdPeriod') 
+  {
+    key:'criado_em', icon:'Calendar', label: t('users.filters.createdAt'), type:'period', title: t('users.filters.createdPeriod')
   },
 
   // FILTRO DE HORA DE ACESSO
-  { 
-    key:'hora_acesso', icon:'Clock', label: t('users.filters.accessTime'), type:'time_range', title: t('users.filters.accessTimeRange') 
+  {
+    key:'hora_acesso', icon:'Clock', label: t('users.filters.accessTime'), type:'time_range', title: t('users.filters.accessTimeRange')
   }
 ]))
 
@@ -141,7 +140,7 @@ const filterCounts = computed(() => {
 <style scoped>
 :deep(.ant-tabs-tab-active) {
   background: rgba(255,255,255,0.1) !important;
-  
+
   border-top-width: 1px !important;
   border-top-color: #CCC !important;
 

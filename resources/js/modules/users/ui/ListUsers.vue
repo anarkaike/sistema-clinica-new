@@ -1,29 +1,26 @@
 <template>
-  <div>
-    <ListCard :items="items" key-field="id" v-model:expandedMap="expanded" @edit-click="editClick" @delete-click="deleteClick" @view-click="viewClick" @dashboard-click="dashboardClick">
-      <template #item="{ item: u }">
-        <ListEntityItem :initials="u.initials || (u.name?.slice(0,2)?.toUpperCase())" :title="u.name" :subtitle="formatSubtitle(u)" />
-      </template>
-      <template #item-expanded="{ item: u }">
-        <!-- Vamos criar um componente chamado UserExpandedCard.vue e implementar aqui. Será os dados detalhados do usuário que iremos carregar em áreas expandidas
-        Iremos receber ID do usuário, e esse UserExpandedCard.vue deverá buscar nas informações da base local os dados para preencher as informações internas. 
-        -->
-      </template>
-    </ListCard>
-  </div>
+  <ListCard :items="items" key-field="id" v-model:expandedMap="expanded" @edit-click="editClick" @delete-click="deleteClick" @view-click="viewClick" @dashboard-click="dashboardClick">
+    <template #item="{ item: u }">
+      <ListEntityItem :initials="u.initials || (u.name?.slice(0,2)?.toUpperCase())" :title="u.name" :subtitle="formatSubtitle(u)" />
+    </template>
+    <template #item-expanded="{ item: u }">
+      <!-- Vamos criar um componente chamado UserExpandedCard.vue e implementar aqui. Será os dados detalhados do usuário que iremos carregar em áreas expandidas
+      Iremos receber ID do usuário, e esse UserExpandedCard.vue deverá buscar nas informações da base local os dados para preencher as informações internas.
+      -->
+    </template>
+  </ListCard>
 </template>
 
 <script setup>
-import ListCard from '@components/lists/ListCard.vue'
-import ListEntityItem from '@components/lists/ListEntityItem.vue'
-import { ref, computed } from 'vue'
-import { useListUsers } from '../data/queries'
-import { useUsersCatalog } from '../catalog/users.store'
-import { storeToRefs } from 'pinia'
-import { pinia } from '../../../stores'
-import { usersKeys } from '../data/keys'
-import { watch, onMounted } from 'vue'
-import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
+import ListCard                         from '@components/lists/ListCard.vue'
+import ListEntityItem                   from '@components/lists/ListEntityItem.vue'
+import { ref, computed }                from 'vue'
+import { useListUsers }                 from '../data/queries'
+import { useUsersCatalog }              from '../catalog/users.store'
+import { storeToRefs }                  from 'pinia'
+import { pinia }                        from '../../../stores'
+import { watch }                        from 'vue'
+import { useFilteredPagedList }         from '../../../common/lists/useFilteredPagedList'
 import { userMatches, scopeByBusiness } from '../utils/filter'
 
 const props = defineProps({

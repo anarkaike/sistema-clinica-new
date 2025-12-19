@@ -22,9 +22,28 @@ const fcLocale = computed(() => localeStore.locale === 'pt-BR' ? 'pt-br' : 'en')
 const options = computed(() => ({
   plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin, listPlugin],
   initialView: props.view==='day' ? 'timeGridDay' : props.view==='list' ? 'listWeek' : 'timeGridWeek',
-  headerToolbar: { left: 'prev,next today', center: 'title', right: 'timeGridWeek,timeGridDay' },
+  headerToolbar: { left: 'prev,next today', center: 'title', right: 'timeGridDay,timeGridTwoDay,timeGridFourDay,timeGridWeek,dayGridMonth,listWeek' },
   height: 'auto',
   slotDuration: '00:30:00',
+  buttonText: {
+    today:    'Hoje',
+    month:    'Mês',
+    week:     'Semana',
+    day:      'Dia',
+    list:     'Lista'
+  },
+  views: {
+    timeGridFourDay: {
+      type: 'timeGrid',
+      duration: { days: 4 },
+      buttonText: '4 dias'
+    },
+    timeGridTwoDay: {
+      type: 'timeGrid',
+      duration: { days: 2 },
+      buttonText: '2 dias'
+    }
+  },
   allDaySlot: false,
   locale: fcLocale.value,
   events: props.events,

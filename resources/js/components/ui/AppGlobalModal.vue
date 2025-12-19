@@ -3,9 +3,10 @@
     :title="modalTitle"
     :subtitle="modalSubtitle"
     v-model:open="isModalOpen"
-    variant="modal"
-    icon="UserPlus"
-    size="lg"
+    :variant="modalVariant"
+    :icon="modalIcon"
+    :size="modalSize"
+    :placement="modalPlacement"
     @close="closeModal"
   >
     <component :is="modalComponent" v-bind="modalProps" @close="closeModal" ref="componentInstance" />
@@ -32,6 +33,10 @@ const {
   modalProps,
   modalTitle,
   modalSubtitle,
+  modalVariant,
+  modalIcon,
+  modalSize,
+  modalPlacement,
   closeModal,
 } = useModal()
 

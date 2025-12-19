@@ -10,6 +10,13 @@ export default {
       label: 'Mercado',
       placeholder: 'Selecione o mercado'
     },
+    service: {
+      name: "Procedimento",
+      title: "Procedimentos",
+      subtitle: "Procedimentos",
+      titlePage: "Procedimentos",
+      subtitlePage: "Procedimentos"
+    },
     user: {
       name: {
         label: 'Nome',
@@ -158,7 +165,7 @@ export default {
     tooSmall: 'Valor muito pequeno',
     tooBig: 'Valor muito grande'
   },
-  
+
   menu: {
     dashboard: 'Dashboard',
     general: 'Geral',
@@ -194,7 +201,7 @@ export default {
   patients: {
     title: 'Pacientes',
     subtitle: 'Gerencie o cadastro e histórico dos seus pacientes',
-    createTitle: '+ Novo Paciente',
+    createTitle: 'Novo Paciente',
     tabs: { list: 'Lista de Pacientes', recentProcedures: 'Procedimentos Recentes' },
     metrics: { totalPatients: 'Total de Pacientes', activePatients: 'Pacientes Ativos', totalSpend: 'Gasto Total', averageSpend: 'Gasto Médio' },
     searchPlaceholder: 'Buscar pacientes por nome, email, telefone...'
@@ -454,7 +461,7 @@ export default {
     subtitle: 'Gerencie contas e papéis',
     titlePage: 'Gestão de Usuários',
     subtitlePage: 'Gerencie contas e papéis de usuários',
-    newUser: 'Novo Usuário',
+    newUser: 'Usuário',
     searchPlaceholder: 'Buscar usuários por nome, e‑mail, telefone...',
     filters: {
       status: 'Status',
@@ -485,7 +492,7 @@ export default {
   services: {
     title: 'Serviços',
     subtitle: 'Gerencie serviços e procedimentos',
-    newService: '+ Novo Serviço',
+    newService: 'Novo',
     searchPlaceholder: 'Buscar serviços...',
     createTitle: 'Criar Serviço',
     createSubtitle: 'Criar um novo serviço',

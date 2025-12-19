@@ -1,12 +1,8 @@
 <template>
   <AppShell
-    title-icon="LayoutDashboard"
-    :title="t('users.title')"
-    :subtitle="t('users.subtitle')"
-    :title-page="t('users.titlePage')"
-    :subtitle-page="t('users.subtitlePage')"
     class="card-container"
-    :useGridLayout="true" 
+    v-bind="$attrs"
+    :useGridLayout="true"
     :layoutDensity="mobileView"
     :footerInfos="[
       { label: t('common.footerStats.appointmentTotal', { count: 200 }), value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
@@ -15,7 +11,7 @@
       { label: t('common.footerStats.canceledTotal', { count: 5 }), value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
     ]"
     >
-    
+
     <template #header-actions>
       <slot name="header-actions" />
     </template>
@@ -34,7 +30,9 @@
             </div>
           </template>
         </PaginationBar>
+
       </Card>
+
     </template>
     <template #footer-content>
 
@@ -53,14 +51,10 @@ import { useLayoutDensity } from '@/composables/layoutDensity'
 import { LoadingOutlined } from '@ant-design/icons-vue'
 import { RefreshCcw } from 'lucide-vue-next'
 
-
-
 const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
 
 const { t } = useI18n()
 const props = defineProps({
-  title: { type: String, required: true },
-  subtitle: { type: String, default: '' },
   pages: { type: Number, required: true },
   lastSyncLabel: { type: String, default: '' },
   lastSyncText: { type: String, default: '' },
