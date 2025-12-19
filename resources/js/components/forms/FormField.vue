@@ -1,12 +1,12 @@
 <template>
   <a-form-item :name="name" v-bind="$attrs">
-    <FormLabel v-if="type !== 'gradient'" :for-id="id" :text="label" :theme="theme" />
+    <FormLabel v-if="type !== 'gradient'" :for-id="id" :text="label" :theme="theme" :class="{'text-center': type === 'image'}" />
     <div :class="themeClass">
       <template v-if="type === 'image'">
         <ImageUploadField v-model:value="model" :id="id" :variant="imageVariant" />
       </template>
       <template v-else>
-        <FieldInput v-model:value="model" v-bind="inputProps" :theme="theme" />
+        <FieldInput v-model:value="model" v-bind="inputProps" :theme="theme" class="!w-full" />
       </template>
     </div>
   </a-form-item>
