@@ -1,6 +1,6 @@
 <template>
-  <a-form-item :name="name" v-bind="$attrs">
-    <FormLabel v-if="type !== 'gradient'" :for-id="id" :text="label" :theme="theme" :class="{'text-center': type === 'image'}" />
+  <a-form-item :name="name" v-bind="$attrs" :class="{'text-center': type === 'image'}">
+    <FormLabel v-if="type !== 'gradient'" :for-id="id" :text="label" :theme="theme" />
     <div :class="themeClass">
       <template v-if="type === 'image'">
         <ImageUploadField v-model:value="model" :id="id" :variant="imageVariant" />

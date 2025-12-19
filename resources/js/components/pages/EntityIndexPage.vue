@@ -101,11 +101,10 @@ const openFormModal = () => {
         }
       },
       {
-        component: GlobalButton,
+        component: CreateUpdateButton,
         props: {
           label: t('common.save'),
-          icon: 'Save',
-          variant: 'primary',
+          appearance: 'solid',
           type: 'submit',
           onClick: () => {
             // A lógica de salvar será tratada pelo handleSave no AppGlobalModal.vue
