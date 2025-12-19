@@ -5,10 +5,12 @@ vi.mock('@inertiajs/vue3', () => ({ router: { visit: vi.fn() }, usePage: () => (
 vi.mock('../../modules/services/data/queries', () => ({ useCreateService: () => ({ mutateAsync: vi.fn().mockResolvedValue({}) }) }))
 import Create from '../Create.vue'
 
+vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (k: any) => (typeof k === 'string' ? k : '') }) }))
+
 describe('Services Create', () => {
   it('renderiza formulário e permite preencher campos', async () => {
     const wrapper = mount(Create, { global: { plugins: [createPinia()], stubs: { AppShell: { template: '<div><slot /></div>' } } } })
-    await wrapper.find('input[placeholder="Consulta"]').setValue('Consulta')
+    await wrapper.find('input[placeholder="services.placeholders.name"]').setValue('Consulta')
     expect(wrapper.find('form').exists()).toBe(true)
   })
 })
