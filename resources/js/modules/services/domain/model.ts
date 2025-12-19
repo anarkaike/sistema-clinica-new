@@ -1,3 +1,5 @@
+import { UserProfessional } from '../../user_professionals/domain/model'
+
 export interface Service {
   id: number
   business_id: number
@@ -16,4 +18,5 @@ export interface Service {
   pre_service_recommendations?: string | null
   pos_service_recommendations?: string | null
   updated_at?: string | null
+  professionals?: UserProfessional[]
 }

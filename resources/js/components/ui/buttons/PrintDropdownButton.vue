@@ -24,7 +24,7 @@ const props = defineProps({
 const printButtons = computed(() => [
   {
     label: 'Pré-Visualizar',
-    icon: 'Printer',
+    icon: 'Eye',
     onClick: () => {
       console.log('Botão Imprimir A4 clicado!')
       // Lógica de impressão A4 aqui
@@ -44,6 +44,14 @@ const printButtons = computed(() => [
     onClick: () => {
       console.log('Botão Imprimir Ticket clicado!')
       // Lógica de impressão de Ticket aqui
+    }
+  },
+  {
+    label: 'Baixar Imagem',
+    icon: 'Download',
+    onClick: () => {
+      console.log('Botão Baixar Imagem clicado!')
+      // Lógica de baixar imagem aqui
     }
   }
 ])

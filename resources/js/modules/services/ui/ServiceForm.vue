@@ -14,12 +14,14 @@ import ServiceMainForm from './forms/ServiceMainForm.vue'
 import ServiceMainLine from './forms/ServiceMainLine.vue'
 import ServiceRecommendationsLine from './forms/ServiceRecommendationsLine.vue'
 import ServiceRecommendationsForm from './forms/ServiceRecommendationsForm.vue'
+import ServiceProfessionalsLine from './forms/ServiceProfessionalsLine.vue'
+import ServiceProfessionalsForm from './forms/ServiceProfessionalsForm.vue'
 import Collapse from '@/components/ui/Collapse.vue'
 
 const { t }           = useI18n()
 const { editingEntity, clearEditingEntity } = useEditingEntity()
 const emit            = defineEmits(['close'])
-const activeFormTab: Ref<string[]> = ref(['1'])
+const activeFormTab: Ref<string[]> = ref(['main'])
 const activeClass     = (tab: string) => (activeFormTab.value||[]).includes(tab) ? '!font-bold' : ''
 
 const panels = {
@@ -30,6 +32,10 @@ const panels = {
   recommendations: {
     header: ServiceRecommendationsLine,
     content: ServiceRecommendationsForm,
+  },
+  professionals: {
+    header: ServiceProfessionalsLine,
+    content: ServiceProfessionalsForm,
   },
 }
 
