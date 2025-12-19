@@ -5,10 +5,10 @@
     :useGridLayout="true"
     :layoutDensity="mobileView"
     :footerInfos="[
-      { label: t('common.footerStats.appointmentTotal', { count: 200 }), value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
-      { label: t('common.footerStats.confirmedTotal', { count: 150 }), value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
-      { label: t('common.footerStats.noShowTotal', { count: 45 }), value: 'appointment_no-show', props: { class: '!text-amber-500 !bg-amber-50' } },
-      { label: t('common.footerStats.canceledTotal', { count: 5 }), value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
+      { label: '100 totais', value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
+      { label: '20 frequentes', value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
+      { label: '5 inativos', value: 'appointment_no-show', props: { class: '!text-amber-500 !bg-amber-50' } },
+      { label: '2 excluídos', value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
     ]"
     >
 
@@ -53,11 +53,14 @@ import { LoadingOutlined } from '@ant-design/icons-vue'
 import { RefreshCcw } from 'lucide-vue-next'
 import { useModal } from '@/composables/useModal'
 import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'
+import GlobalButton from '@/components/ui/buttons/GlobalButton.vue'
+import PrintDropdownButton from '@/components/ui/buttons/PrintDropdownButton.vue'
+import SendDropdownButton from '@/components/ui/buttons/SendDropdownButton.vue'
 
 const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
 
 const { t } = useI18n()
-const { openModal } = useModal()
+const { openModal, closeModal } = useModal()
 
 const openFormModal = () => {
   if (!props.formComponent) return
@@ -69,6 +72,48 @@ const openFormModal = () => {
     placement: props.formModalPlacement,
     icon: props.formModalIcon,
     size: props.formModalSize,
+    headerActions: [
+      {
+        component: PrintDropdownButton,
+        props: {
+          appearance: 'ghost',
+        }
+      },
+      {
+        component: SendDropdownButton,
+        props: {
+          appearance: 'ghost',
+        }
+      }
+    ],
+
+    // Implementar a possibilidade de customizar os botões extras no modal ao lado esquerdo dos botões padrões
+    buttons: [
+      {
+        component: GlobalButton,
+        props: {
+          label: t('common.cancel'),
+          icon: 'X',
+          variant: 'secondary',
+          onClick: () => {
+            closeModal()
+          }
+        }
+      },
+      {
+        component: GlobalButton,
+        props: {
+          label: t('common.save'),
+          icon: 'Save',
+          variant: 'primary',
+          type: 'submit',
+          onClick: () => {
+            // A lógica de salvar será tratada pelo handleSave no AppGlobalModal.vue
+            // que chama o submit do componente do formulário.
+          }
+        }
+      }
+    ]
   })
 }
 const props = defineProps({

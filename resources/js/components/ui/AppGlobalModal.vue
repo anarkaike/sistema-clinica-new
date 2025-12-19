@@ -11,10 +11,28 @@
   >
     <component :is="modalComponent" v-bind="modalProps" @close="closeModal" ref="componentInstance" />
 
+    <template #actions>
+      <div class="flex gap-2">
+        <component
+          v-for="(button, index) in modalHeaderActions"
+          :key="index"
+          :is="button.component"
+          v-bind="button.props"
+          appearance="ghost"
+          class="-mt-[6px] mb-[6px] !px-[5px]"
+          onlyicon
+        />
+      </div>
+    </template> 
     <template #footer>
       <div class="flex justify-end gap-2 w-full">
-        <a-button @click="closeModal">{{ t('common.cancel') }}</a-button>
-        <a-button type="primary" @click="handleSave">{{ t('common.save') }}</a-button>
+        <component
+          v-for="(button, index) in modalButtons"
+          :key="index"
+          :is="button.component"
+          v-bind="button.props"
+          appearance="outline"
+        />
       </div>
     </template>
   </AppModal>
@@ -38,6 +56,8 @@ const {
   modalSize,
   modalPlacement,
   closeModal,
+  modalButtons,
+  modalHeaderActions,
 } = useModal()
 
 const componentInstance = ref<any>(null)
