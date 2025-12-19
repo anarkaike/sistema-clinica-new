@@ -6,10 +6,12 @@ vi.mock('../../modules/users/data/queries', () => ({ useCreateUser: () => ({ mut
 import Create from '../Create.vue'
 import { router } from '@inertiajs/vue3'
 
+vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (k: any) => (typeof k === 'string' ? k : '') }) }))
+
 describe('Users Create Submit', () => {
   it('exibe sucesso após salvar', async () => {
     const wrapper = mount(Create, { global: { plugins: [createPinia()], stubs: { AppShell: { template: '<div><slot /></div>' } } } })
-    await wrapper.find('input[placeholder="Ana"]').setValue('Ana')
+    await wrapper.find('input[placeholder="users.placeholders.name"]').setValue('Ana')
     await wrapper.find('input[type="email"]').setValue('ana@ex.com')
     await wrapper.find('form').trigger('submit.prevent')
     await new Promise(r => setTimeout(r, 0))
