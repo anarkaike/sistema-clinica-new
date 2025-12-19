@@ -19,7 +19,7 @@
         :subtitle="subtitle"
       />
       <main class="flex flex-col pr-1.5 flex-1 !w-[100%] min-h-0 py-1 md:py-2 pl-0 md:pl-0 space-y-2 overflow-y-auto overflow-x-hidden bg-neutral-50 dark:bg-slate-950" :style="mainStyle" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;">
-        <PageHeader class="!fixed !z-10 backdrop-blur-[8px] !px-5 !px-2 !mb-1 !py-2 bg-neutral-50/60 dark:bg-slate-950/60 border-b border-neutral-200 dark:border-slate-800" :style="pageHeaderStyle" :mobileMenuInfo="props.layoutDensity" :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
+        <PageHeader class="!fixed !z-10 backdrop-blur-[8px] !px-5 !px-2 !mb-1 !py-2 bg-neutral-50/60 dark:bg-slate-950/60 border-b border-neutral-200 dark:border-slate-800" :style="pageHeaderStyle" :mobileMenuInfo="props.layoutDensity" :title="titlePage || title" :subtitle="subtitlePage || subtitle">
           <template #actions>
             <slot name="header-actions" />
           </template>
@@ -73,6 +73,8 @@ const props = defineProps({
   titleIcon:    { type: String, default: '' },
   title:        { type: String, default: '' },
   subtitle:     { type: String, default: '' },
+  titlePage:        { type: String, default: '' },
+  subtitlePage:     { type: String, default: '' },
   footerInfos:  { type: Array, default: () => []},
   footerActions: {
     type: Array,
