@@ -9,5 +9,11 @@ export interface Service {
   price_promotional?: number | null
   is_active: boolean
   is_package_only?: boolean
+  category_id?: number | null
+  min_sessions?: number | null
+  max_sessions?: number | null
+  session_frequency_notes?: string | null
+  pre_service_recommendations?: string | null
+  pos_service_recommendations?: string | null
   updated_at?: string | null
 }
