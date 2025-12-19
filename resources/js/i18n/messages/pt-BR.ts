@@ -142,6 +142,8 @@ export default {
   },
   report: { label: 'Relatório' },
   validation: {
+    required: 'Campo obrigatório',
+    required_fields: 'Preencha os campos obrigatórios',
     invalid: 'Valor inválido',
     requiredField: '{field} é obrigatório',
     invalidType: 'Tipo inválido',
@@ -449,7 +451,9 @@ export default {
   users: {
     title: 'Usuários',
     subtitle: 'Gerencie contas e papéis',
-    newUser: '+ Novo Usuário',
+    titlePage: 'Gestão de Usuários',
+    subtitlePage: 'Gerencie contas e papéis de usuários',
+    newUser: 'Novo Usuário',
     searchPlaceholder: 'Buscar usuários por nome, e‑mail, telefone...',
     filters: {
       status: 'Status',
@@ -677,6 +681,10 @@ export default {
       proceduresCategory: 'Categorias de Procedimentos',
       apiKeys: 'Chaves de API',
       anamnesis: 'Anamnese'
+    },
+    proceduresCategory: {
+      create_title: 'Nova Categoria',
+      edit_title: 'Editar Categoria'
     },
     loginScreenPreview: 'Pré-visualização da Tela de Login',
     brandIdentity: 'Identidade da Marca',
@@ -981,6 +989,16 @@ export default {
     searchPlaceholder: 'Pesquisar agendamentos e horários...',
     loading: 'Carregando...',
     noResults: 'Nenhum resultado encontrado',
+    active: 'Ativo',
+    inactive: 'Inativo',
+    total_records: 'Total: {count} registros',
+    loading_data: 'Carregando dados...',
+    no_records: 'Nenhum registro encontrado',
+    click_create_to_start: 'Clique em criar para começar',
+    created_successfully: 'Criado com sucesso',
+    updated_successfully: 'Atualizado com sucesso',
+    deleted_successfully: 'Excluído com sucesso',
+    error_occurred: 'Ocorreu um erro',
     noDataAvailable: 'Nenhum dado disponível',
     noTransactions: 'Nenhuma transação encontrada',
     noData: 'Sem dados',
