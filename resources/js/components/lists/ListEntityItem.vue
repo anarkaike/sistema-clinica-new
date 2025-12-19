@@ -3,10 +3,19 @@
     <div class="h-10 w-10 rounded-full bg-neutral-200 flex items-center justify-center border border-neutral-300">
       {{ initials }}
     </div>
-    <div class="flex-1">
-      <div class="font-bold">{{ title }}</div>
-      <div v-if="subtitle" class="text-sm text-neutral-600 mt-1">{{ subtitle }}</div>
-      <div class="mt-2"><slot name="actions" /></div>
+    <div class="flex-1 flex">
+      <div class="flex-1">
+        <div class="font-bold">
+          {{ title }}
+        </div>
+        <div v-if="subtitle" class="text-sm text-neutral-600">
+          {{ subtitle }}
+        </div>
+      </div>
+      <slot name="content" />
+      <div>
+        <slot name="actions" />
+      </div>
     </div>
   </div>
 </template>

@@ -21,7 +21,8 @@ const props = defineProps({
   counts: { type: Object, default: () => ({}) },
   loading: { type: Boolean, default: false },
   searchInput: { type: String, default: '' },
-  searchPlaceholder: { type: String, default: '' }
+  searchPlaceholder: { type: String, default: '' },
+  tooltipPlacement: { type: String, default: 'bottom' }
 })
 const emit = defineEmits(['update:modelValue','clear','update:searchInput'])
 function onUpdate(v){ emit('update:modelValue', v) }

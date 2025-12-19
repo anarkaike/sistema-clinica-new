@@ -731,7 +731,6 @@ export default {
       example: 'Example', content: 'Content', paletteCombos: 'Combinations over color palette',
       paletteTitle: 'Appearance {appearance}', paletteSubtitle: 'More intense appearance with visual highlight', monthSales: 'Monthly sales'
     },
-    buttons: { title: 'Buttons', subtitle: 'Variations and types of reusable system buttons', paletteTitle: "Buttons with palette '{appearance}'", paletteSubtitle: "'{appearance}' styles for buttons with specific functions" },
     charts: {
       headerTitle: 'Charts',
       headerSubtitle: 'Reusable chart types and variations',
@@ -796,10 +795,7 @@ export default {
         adjustments: 'Adjustments'
       }
     },
-    catalog: {
-      title: 'Global Components Catalog', subtitle: 'Sample of reusable visual elements of the system',
-      tabs: { buttons: 'Buttons', modals: 'Modals', form: 'Form', avatar: 'Avatar', tabs: 'Tabs', tagsBadges: 'Tags & Badges', notifications: 'Notifications', collapse: 'Collapse', stats: 'Statistics', charts: 'Charts', icons: 'Icons' }
-    },
+
     
     icons: {
       title: 'Icons', subtitle: 'Variations and types of reusable system icons', search: 'Search icon...', copied: 'Copied: {name}'

@@ -21,7 +21,9 @@
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <Card class="card-lg">
-        <ListUsers :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" />
+        <ListUsers 
+          :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" 
+        />
       </Card>
     </template>
   </EntityIndexPage>

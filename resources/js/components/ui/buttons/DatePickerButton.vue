@@ -20,7 +20,7 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
-const props = defineProps({ value: { type: String, default: '' }, modelValue: { type: String, default: '' }, loading: { type: Boolean, default: false } })
+const props = defineProps({ value: { type: String, default: '' }, modelValue: { type: String, default: '' }, loading: { type: Boolean, default: false }, tooltipPlacement: { type: String, default: 'bottom' } })
 const emit = defineEmits(['update:value','update:modelValue','clear'])
 const currentValue = computed(() => props.modelValue || props.value)
 const innerValue = ref('')
