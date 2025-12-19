@@ -14,6 +14,10 @@
     v-model:page="page"
     v-model:pageSize="pageSize"
     v-model:filters="filters"
+    :formComponent="UserForm"
+    :formModalTitle="t('users.newUser')"
+    :formModalSubtitle="t('components.modals.quickRegister')"
+    :createButtonLabel="t('users.newUser')"
   >
     <template #header-actions>
       <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
@@ -48,6 +52,7 @@ import { userMatches, scopeByBusiness } from '../../../modules/users/utils/filte
 import { usersKeys } from '../../../modules/users/data/keys'
 import { resyncStale } from '../../../modules/users/data/queries'
 import { useUserStatusOptions } from '../../../modules/users/data/lookups'
+import UserForm from '@/modules/auth/ui/UserForm.vue'
 
 const { t } = useI18n()
 const search = ref('')

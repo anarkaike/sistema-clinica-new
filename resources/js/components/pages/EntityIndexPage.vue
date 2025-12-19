@@ -14,6 +14,7 @@
 
     <template #header-actions>
       <slot name="header-actions" />
+      <CreateUpdateButton v-if="props.formComponent" :label="props.createButtonLabel" icon="Plus" @click="openFormModal()" />
     </template>
     <template #body-content>
       <Card class="col-span-12">
@@ -44,16 +45,32 @@
 import AppShell from '@components/layout/AppShell.vue'
 import Card from '@components/ui/Card.vue'
 import PaginationBar from '@components/ui/PaginationBar.vue'
-import { ref, watch, type PropType } from 'vue'
+import { ref, watch, type PropType, type Component } from 'vue'
 import { useDebounceFn } from '../../common/utils/debounce'
 import { useI18n } from 'vue-i18n'
 import { useLayoutDensity } from '@/composables/layoutDensity'
 import { LoadingOutlined } from '@ant-design/icons-vue'
 import { RefreshCcw } from 'lucide-vue-next'
+import { useModal } from '@/composables/useModal'
+import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'
 
 const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
 
 const { t } = useI18n()
+const { openModal } = useModal()
+
+const openFormModal = () => {
+  if (!props.formComponent) return
+  openModal({
+    component: props.formComponent,
+    title: props.formModalTitle,
+    subtitle: props.formModalSubtitle,
+    variant: props.formModalVariant,
+    placement: props.formModalPlacement,
+    icon: props.formModalIcon,
+    size: props.formModalSize,
+  })
+}
 const props = defineProps({
   pages: { type: Number, required: true },
   lastSyncLabel: { type: String, default: '' },
@@ -66,6 +83,14 @@ const props = defineProps({
   page: { type: Number, default: 1 },
   pageSize: { type: Number, default: 10 },
   filters: { type: Object as () => Record<string, any>, default: () => ({}) },
+  formComponent: { type: Object as PropType<Component>, required: false },
+  formModalTitle: { type: String, default: '' },
+  formModalSubtitle: { type: String, default: '' },
+  formModalVariant: { type: String as PropType<'modal' | 'drawer'>, default: 'modal' },
+  formModalPlacement: { type: String as PropType<'top' | 'right' | 'bottom' | 'left'>, default: 'right' },
+  formModalIcon: { type: String, default: '' },
+  formModalSize: { type: String as PropType<'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'>, default: 'lg' },
+  createButtonLabel: { type: String, default: '' },
 })
 
 const emit = defineEmits(['update:search', 'update:page', 'update:pageSize', 'update:filters'])
