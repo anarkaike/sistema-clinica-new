@@ -15,8 +15,8 @@
       { label: t('common.footerStats.canceledTotal', { count: 5 }), value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
     ]"
     >
+    
     <template #header-actions>
-      <GlobalButton :disabled="syncing" @click="onSyncNow" :label="(syncLabel && syncLabel.length) ? syncLabel : t('common.sync')" icon="RefreshCcw" />
       <slot name="header-actions" />
     </template>
     <template #body-content>
@@ -27,7 +27,11 @@
 
         <PaginationBar class="mt-3 px-2" v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
           <template #extra>
-            <span class="text-xs text-neutral-500">{{ (lastSyncText && lastSyncText.length) ? lastSyncText : t('common.lastSync') }}: {{ lastSyncLabel }}</span>
+            <div class="flex gap-2 items-center">
+              <LoadingOutlined v-if="syncing" class="w-5 h-5" />
+              <RefreshCcw v-else @click="onSyncNow" class="w-5 h-5" v-tooltip="(syncLabel && syncLabel.length) ? syncLabel : t('common.sync')" />
+              <span class="text-xs text-neutral-500">{{ (lastSyncText && lastSyncText.length) ? lastSyncText : t('common.lastSync') }}: {{ lastSyncLabel }}</span>
+            </div>
           </template>
         </PaginationBar>
       </Card>
@@ -40,14 +44,16 @@
 
 <script setup lang="ts">
 import AppShell from '@components/layout/AppShell.vue'
-import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import Card from '@components/ui/Card.vue'
 import PaginationBar from '@components/ui/PaginationBar.vue'
-import FieldInput from '@components/forms/FieldInput.vue'
 import { ref, watch, type PropType } from 'vue'
 import { useDebounceFn } from '../../common/utils/debounce'
 import { useI18n } from 'vue-i18n'
 import { useLayoutDensity } from '@/composables/layoutDensity'
+import { LoadingOutlined } from '@ant-design/icons-vue'
+import { RefreshCcw } from 'lucide-vue-next'
+
+
 
 const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
 

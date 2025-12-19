@@ -10,13 +10,12 @@
             @update:value="updateSearch"
           iconLeft="Search"
           :placeholder="(searchPlaceholder && searchPlaceholder.length) ? searchPlaceholder : t('common.searchPlaceholder')"
-          class="flex-1 !-mt-[12px]"
+          class="flex-1"
         />
         <SecondaryButton
           :label="t('filters.clearAll')"
           icon="X"
           appearance="ghost"
-          class="!-mt-1.5"
           @click="clearAll"
         />
       </div>

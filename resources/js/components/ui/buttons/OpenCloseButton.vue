@@ -5,7 +5,7 @@
 <script setup>
 import GlobalButton from './GlobalButton.vue'
 import { computed } from 'vue'
-const props = defineProps({ state: { type: String, default: 'closed' }, onlyicon: { type: Boolean, default: false }, loading: { type: Boolean, default: false } })
+const props = defineProps({ state: { type: String, default: 'closed' }, onlyicon: { type: Boolean, default: false }, loading: { type: Boolean, default: false }, tooltipPlacement: { type: String, default: 'bottom' } })
 const emit = defineEmits(['update:state'])
 const currentLabel = computed(() => props.state === 'open' ? 'Fechar' : 'Abrir')
 const currentIcon = computed(() => props.state === 'open' ? 'EyeOff' : 'Eye')

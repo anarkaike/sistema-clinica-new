@@ -11,17 +11,17 @@
   >
     <div class="space-y-2">
       <div 
-        class="flex items-start justify-between gap-3 cursor-pointer"
+        class="flex items-center justify-between gap-3 cursor-pointer flex-col md:flex-row"
         role="button" tabindex="0" :aria-expanded="expandedState" :aria-controls="expandedId"
         @click="toggle" @keydown.enter.prevent="toggle" @keydown.space.prevent="toggle"
       >
-        <div class="flex-1">
+        <div class="flex-1 flex items-center">
           <slot />
         </div>
-        <div :class="['flex items-center justify-end flex-wrap gap-x-1 gap-y-0 basis-1/4 max-w-[25%]', actionsClass]" @click="stop">
+        <div :class="['flex items-center justify-center md:justify-end w-full flex-1 flex-wrap gap-x-1 gap-y-0 basis-1/4 md:max-w-[25%]', actionsClass]" @click="stop">
           <slot name="actions" />
-          <a-tooltip :title="expandedState ? 'Recolher detalhes' : 'Expandir detalhes'" placement="top" :mouseEnterDelay="0.2">
-            <ViewButton appearance="ghost" @click="toggle" :label="expandedState ? 'Recolher' : 'Expandir'" />
+          <a-tooltip :title="expandedState ? 'Recolher' : 'Expandir'" placement="top" :mouseEnterDelay="0.2">
+            <ViewButton onlyicon appearance="ghost" color="blue" @click="toggle" :icon="expandedState ? 'Eye' : 'EyeClosed'" />
           </a-tooltip>
         </div>
       </div>

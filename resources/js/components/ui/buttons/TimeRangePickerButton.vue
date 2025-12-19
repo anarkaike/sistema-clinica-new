@@ -21,7 +21,7 @@ import dayjs from 'dayjs'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
-const props = defineProps({ start: { type: String, default: '' }, end: { type: String, default: '' }, loading: { type: Boolean, default: false } })
+const props = defineProps({ start: { type: String, default: '' }, end: { type: String, default: '' }, loading: { type: Boolean, default: false }, tooltipPlacement: { type: String, default: 'bottom' } })
 const emit = defineEmits(['update:start','update:end','clear','apply'])
 
 const pendingStart = ref(props.start || '')

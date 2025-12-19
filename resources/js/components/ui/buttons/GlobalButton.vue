@@ -15,7 +15,7 @@
           </div>
         </div>
       </template>
-      <a-tooltip v-if="tooltip" :title="tooltip" placement="bottom" :mouseEnterDelay="0.3">
+      <a-tooltip v-if="tooltip" :title="tooltip" :placement="props.tooltipPlacement" :mouseEnterDelay="0.3">
       <a-button
         v-bind="buttonAttrs"
         :disabled="disabled || loading"
@@ -64,7 +64,7 @@
         <span v-if="hasCaret" class="anticon"><Icon name="ChevronDown" :class="caretClass" /></span>
       </a-button>
     </a-popover>
-    <a-tooltip v-else-if="tooltip" :title="tooltip" placement="bottom" :mouseEnterDelay="0.3">
+    <a-tooltip v-else-if="tooltip" :title="tooltip" :placement="props.tooltipPlacement" :mouseEnterDelay="0.3">
       <a-button
         v-bind="buttonAttrs"
         :disabled="disabled || loading"
@@ -140,6 +140,7 @@ const props = defineProps({
   onlyicon: { type: Boolean, default: false },
   rotated: { type: Boolean, default: false },
   tooltip: { type: String, default: null },
+  tooltipPlacement: { type: String, default: 'top' },
   darkFactors: { type: Object, default: null },
 })
 const emit = defineEmits(['click','confirm'])
