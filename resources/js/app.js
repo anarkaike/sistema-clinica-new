@@ -51,14 +51,14 @@ createInertiaApp({
     setup({ el, App, props, plugin }) {
         const theme = useThemeStore(pinia);
         theme.init();
-        
+
         const localeStore = useLocaleStore(pinia);
         localeStore.init();
-        
+
         const Root = {
             setup() {
                 const dayjs = window.dayjs;
-                
+
                 // Mapeamento de idiomas
                 const localeMap = {
                     'pt-BR': 'pt-br',
@@ -70,7 +70,7 @@ createInertiaApp({
                     'it-IT': 'it',
                     'de-DE': 'de'
                 };
-                
+
                 // Atualiza o locale do dayjs baseado no store (reativo)
                 const initialDayjsLocale = localeMap[localeStore.current.value] || 'en';
                 try {
@@ -88,7 +88,7 @@ createInertiaApp({
                         dayjs.locale('en');
                     }
                 });
-                
+
                 // Se houver um idioma vindo do servidor, sobrescreve
                 try {
                     const serverLocale = props?.initialPage?.props?.locale
@@ -99,9 +99,9 @@ createInertiaApp({
                 } catch (error) {
                     console.error('Error setting server locale:', error)
                 }
-                
+
                 const isDev = import.meta.env?.DEV;
-                
+
                 return () => {
                     // Configura o locale do Ant Design Vue (reativo)
                     const current = localeStore.current.value;
@@ -113,11 +113,11 @@ createInertiaApp({
                       current === 'fr-FR' ? frFR :
                       current === 'it-IT' ? itIT :
                       current === 'de-DE' ? deDE : enUS;
-                    
+
                     return h(
-                    ConfigProvider, 
-                    { 
-                        locale: antdLocale, 
+                    ConfigProvider,
+                    {
+                        locale: antdLocale,
                         theme: theme.antdTheme,
                         componentSize: 'middle',
                         autoInsertSpaceInButton: true,
@@ -150,8 +150,8 @@ createInertiaApp({
                                 },
                             },
                         },
-                    }, 
-                    () => [h(App, props), isDev ? h(VueQueryDevtools) : null]
+                    },
+                    () => [h(App, props), isDev ? null : null] // h(VueQueryDevtools)
                 )
                 }
             }

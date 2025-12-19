@@ -1,10 +1,10 @@
 <template>
   <div class="flex flex-row md:flex-row items-start md:items-center justify-between" v-bind="$attrs">
     <div class="text-left !space-y-0">
-      <h1 class="text-2xl font-bold">
+      <h1 class="text-lg/5 md:text-2xl font-bold">
         {{ title }}
       </h1>
-      <div v-if="subtitle" class="text-neutral-500 dark:text-neutral-400 text-sm">
+      <div v-if="subtitle" class="text-neutral-500 dark:text-neutral-400 text-xs md:text-sm">
         {{ subtitle }}
       </div>
     </div>
@@ -20,7 +20,7 @@
         stickyPopover
         popover
         :tooltip="t('common.actions')"
-        class="!rounded-full w-9 h-11 -mr-[55px] !mt-[4px] text-right"
+        class="!rounded-full w-9 h-11 -mr-[65px] !mt-[1px] text-right"
       >
         <template #popover>
           <div class="min-w-[280px] !w-[calc(100vw-40px)] max-w-[350px] p-1 space-y-2 [&>*]:!w-full [&>*]:justify-between [&_.ant-btn]:!w-full [&_.ant-btn]:!justify-between">
@@ -38,7 +38,7 @@
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
-defineProps({ 
+defineProps({
   title: { type: String, required: true },
   subtitle: { type: String, default: '' },
   mobileMenuInfo: { type: String, default: 'normal' }

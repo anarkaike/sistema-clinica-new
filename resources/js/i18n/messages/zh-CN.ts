@@ -281,6 +281,12 @@ const zhCN: MessageSchema = {
     }
   },
   lookups: {
+    status: { active: '启用', inactive: '禁用', draft: '草稿' },
+    user_status: { active: '启用', inactive: '禁用' },
+    role_status: { active: '启用', inactive: '禁用' },
+    service_status: { active: '启用', inactive: '禁用' },
+    service_category_status: { active: '启用', inactive: '禁用' },
+    appointment_status: { pending: '待处理', confirmed: '已确认', rescheduled: '已改期', completed: '已完成', canceled: '已取消', no_show: '未到诊' },
     patient_origin: {
       indication: '推荐',
       google_ads: 'Google 广告',

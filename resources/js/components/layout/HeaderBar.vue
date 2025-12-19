@@ -1,5 +1,5 @@
 <template>
-  <header class="h-14.5 min-h-[57px] md:h-14.5 md:min-h-14.5 bg-white border-b border-neutral-200 dark:bg-slate-900 dark:border-slate-800 flex items-center px-4 gap-5 sticky top-0 z-10
+  <header class="h-14.5 min-h-[57px] md:min-h-[56.5px] md:h-[56.5px] md:min-h-14.5 bg-white border-b border-neutral-200 dark:bg-slate-900 dark:border-slate-800 flex items-center justify-between px-4 gap-5 sticky top-0 z-10
      border-t border-slate-200 shadow-[0_0_25px_0_rgba(0,0,0,0.1)]
   ">
     <div class="text-sm text-neutral-600 dark:text-white hidden md:block">
@@ -12,7 +12,7 @@
           <GlobalButton :label="t('common.filter')" icon="Filter" color="neutral" appearance="soft" class="!w-full !justify-between" />
         </div>
       </template>
-      <div class="flex-2 flex items-center cursor-pointer">
+      <div class="flex-2 flex items-center cursor-pointer hidden md:flex">
         <slot name="header-left">
           <Icon :name="titleIcon" class="w-5 h-5 mr-5" />
           <div class="!space-y-0 w-full">

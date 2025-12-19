@@ -14,19 +14,20 @@
     @ok="onOk"
   >
     <template #title>
-      <div class="flex items-center justify-between w-full">
+      <div :class="headerClass" class="flex items-center justify-between w-full gap-3 -mb-[10px]">
         <div class="flex items-start gap-2">
-          <Icon v-if="icon" :name="icon" class="w-5 h-5 mt-[2px]" />
-          <div class="leading-tight">
+          <Icon v-if="icon" :name="icon" class="w-5 h-5 mt-[2px] ml-2" />
+          <div class="leading-tight -mt-2 mb-1 ml-1">
             <div class="font-semibold text-base">{{ title }}</div>
             <div v-if="subtitle" class="text-xs text-neutral-500">{{ subtitle }}</div>
           </div>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center">
           <slot name="actions" />
         </div>
       </div>
     </template>
+
     <template v-if="isDrawer" #extra>
       <div class="flex items-center gap-2">
         <slot name="actions" />
@@ -38,7 +39,7 @@
     </div>
 
     <template #footer>
-      <div class="flex items-center justify-between w-full">
+      <div :class="footerClass" class="flex items-center justify-between w-full">
         <slot name="footer">
           <div class="flex justify-end gap-2 w-full">
             <a-button @click="onCancel">{{ t('common.cancel') }}</a-button>
@@ -93,12 +94,16 @@ const drawerHeight = computed(() => {
   return undefined
 })
 
-const bodyClass = computed(() => isDrawer.value ? 'px-3 py-2' : 'px-3 py-2')
+const headerClass = computed(() => isDrawer.value ? '' : 'border-b border-neutral-200 pt-3 !w-[calc(100%+20px)] -mt-[20px] -mx-[10px]')
+
+const bodyClass = computed(() => isDrawer.value ? '' : 'px-0 py-2 -mx-[10px]')
 const bodyStyle = computed(() => {
   if (isDrawer.value) return { maxHeight: 'calc(100vh - 180px)', overflowY: 'auto' }
   if (props.size === 'full') return { height: 'calc(100vh - 180px)', overflowY: 'auto' }
   return { maxHeight: 'calc(100vh - 260px)', overflowY: 'auto' }
 })
+
+const footerClass = computed(() => isDrawer.value ? '' : ' border-t border-neutral-200 pt-3 -mb-[5px] !w-[calc(100%+20px)] -mx-[10px]')
 
 function onCancel(){ emit('cancel'); localOpen.value = false }
 function onOk(){ emit('ok') }
