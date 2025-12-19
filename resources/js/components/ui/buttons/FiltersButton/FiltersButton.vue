@@ -1,7 +1,7 @@
 <template>
   <GlobalButton v-bind="$attrs" :label="resolvedLabel" icon="Filter" color="neutral" appearance="soft" popover caret :loading="loading">
     <template #popover>
-      <FiltersPanel :categories="enrichedCategories" :modelValue="modelValue" @update:modelValue="onUpdate" @clear="onClear" />
+      <FiltersPanel :categories="enrichedCategories" :modelValue="modelValue" :searchInput="searchInput" :searchPlaceholder="searchPlaceholder" @update:modelValue="onUpdate" @clear="onClear" @update:searchInput="onUpdateSearch" />
     </template>
   </GlobalButton>
 </template>
@@ -19,11 +19,14 @@ const props = defineProps({
   persistInUrl: { type: Boolean, default: false },
   paramPrefix: { type: String, default: 'filter' },
   counts: { type: Object, default: () => ({}) },
-  loading: { type: Boolean, default: false }
+  loading: { type: Boolean, default: false },
+  searchInput: { type: String, default: '' },
+  searchPlaceholder: { type: String, default: '' }
 })
-const emit = defineEmits(['update:modelValue','clear'])
+const emit = defineEmits(['update:modelValue','clear','update:searchInput'])
 function onUpdate(v){ emit('update:modelValue', v) }
 function onClear(){ emit('clear') }
+function onUpdateSearch(v){ emit('update:searchInput', v) }
 
 const resolvedLabel = computed(() => props.label || t('filters.title'))
 
