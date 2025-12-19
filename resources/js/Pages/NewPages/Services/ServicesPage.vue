@@ -15,18 +15,19 @@
     v-model:page="page"
     v-model:pageSize="pageSize"
     v-model:filters="filters"
+    :formComponent="ServiceForm"
+    :formModalTitle="t('services.newService')"
+    :formModalSubtitle="t('components.modals.quickRegister')"
+    :createButtonLabel="t('services.newService')"
   >
     <template #header-actions>
       <FiltersButton :categories="serviceFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
-      <CreateUpdateButton :label="t('services.newService')" icon="Plus" @click="openServiceModal()" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
-      <Card class="card-lg">
-        <ListServices
-          :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters"
-          @edit-service="openServiceModal"
-        />
-      </Card>
+      <ListServices
+        class="card-lg"
+        :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters"
+      />
     </template>
   </EntityIndexPage>
 </template>
@@ -37,9 +38,6 @@ import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
 import ListServices from '../../../modules/services/ui/ListServices.vue'
 import ServiceForm from '../../../modules/services/ui/ServiceForm.vue'
-import { useModal } from '@/composables/useModal'
-import { Service } from '@/modules/services/domain/model'
-
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '../../../stores/auth'
@@ -55,21 +53,11 @@ import { useServiceStatusOptions } from '../../../modules/services/data/lookups'
 import { useFilterCounts } from '@/composables/useFilterCounts'
 
 const { t } = useI18n()
-const { openModal } = useModal()
 
 const search = ref('')
 const page = ref(1)
 const pageSize = ref(5)
 const filters = ref({})
-
-const openServiceModal = (service: Service | null = null) => {
-  openModal({
-    component: ServiceForm,
-    props: { service },
-    title: service ? t('services.editService') : t('services.newService'),
-    subtitle: t('components.modals.quickRegister'),
-  })
-}
 
 const serviceStatusOptions = useServiceStatusOptions('value')
 

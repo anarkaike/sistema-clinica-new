@@ -2,7 +2,12 @@
   <a-form-item :name="name" v-bind="$attrs">
     <FormLabel v-if="type !== 'gradient'" :for-id="id" :text="label" :theme="theme" />
     <div :class="themeClass">
-      <FieldInput v-model:value="model" v-bind="inputProps" :theme="theme" />
+      <template v-if="type === 'image'">
+        <ImageUploadField v-model:value="model" :id="id" :variant="imageVariant" />
+      </template>
+      <template v-else>
+        <FieldInput v-model:value="model" v-bind="inputProps" :theme="theme" />
+      </template>
     </div>
   </a-form-item>
 </template>
@@ -11,6 +16,8 @@
 import { computed } from 'vue'
 import FieldInput from '@components/forms/FieldInput.vue'
 import FormLabel from './FormLabel.vue'
+import ImageUploadField from './ImageUploadField.vue'
+
 const props = defineProps({
   name: { type: [String, Array], default: undefined },
   id: { type: String, required: true },
@@ -29,6 +36,8 @@ const props = defineProps({
   minWidth: { type: [String, Number], default: undefined },
   maxlength: { type: [String, Number], default: undefined },
   onlyNumbers: { type: Boolean, default: false },
+  imageVariant: { type: String, default: 'inline', validator: (value: string) => ['inline', 'square'].includes(value) },
+  rows: { type: Number, default: 3 },
 })
 const emit = defineEmits(['update:value','change'])
 const model = computed({
@@ -55,6 +64,7 @@ const inputProps = computed(() => ({
   minWidth: props.minWidth,
   maxlength: props.maxlength,
   onlyNumbers: props.onlyNumbers,
+  rows: props.rows,
 }))
 </script>
 

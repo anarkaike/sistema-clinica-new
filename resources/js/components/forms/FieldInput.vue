@@ -44,7 +44,7 @@ const props = defineProps({
   step: { type: Number, default: 1 },
   showTime: { type: Boolean, default: false },
   options: { type: Array, default: () => [] },
-  minWidth: { type: [String, Number], default: '240px' },
+  minWidth: { type: [String, Number], default: undefined },
   iconLeft: { type: String, default: '' },
   iconRight: { type: String, default: '' },
   searchable: { type: Boolean, default: true },
@@ -116,14 +116,10 @@ const model = computed({
   get(){ return props.type === 'gradient' ? proxy.value : local.value },
   set(v){ 
     local.value = v 
-    // Emit is handled by watcher
+    emit('update:value', v)
+    emit('change', v)
   }
 })
-watch(local, (v) => { 
-  if (isUpdatingFromProp.value) return
-  emit('update:value', v)
-  emit('change', v) 
-}, { deep: true })
 const compName = computed(() => ({
   text: 'a-input',
   password: 'a-input-password',

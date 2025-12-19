@@ -1,5 +1,8 @@
 import { ref, shallowRef, readonly, markRaw } from 'vue'
 import type { Component } from 'vue'
+import { useEditingEntity, type EditableEntity } from './useEditingEntity'
+
+const { setEditingEntity, clearEditingEntity } = useEditingEntity()
 
 const isModalOpen = ref(false)
 const modalComponent = shallowRef<Component | null>(null)
@@ -20,7 +23,8 @@ export function useModal() {
     variant?: 'modal' | 'drawer',
     icon?: string,
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full',
-    placement?: 'top' | 'right' | 'bottom' | 'left',
+    placement?: 'top' | 'right' | 'bottom' | 'left'
+    entity?: EditableEntity | null,
   }) => {
     modalComponent.value = markRaw(options.component)
     modalProps.value = options.props || {}
@@ -30,11 +34,13 @@ export function useModal() {
     modalIcon.value = options.icon || ''
     modalSize.value = options.size || 'md'
     modalPlacement.value = options.placement || 'right'
+    setEditingEntity(options.entity || null)
     isModalOpen.value = true
   }
 
   const closeModal = () => {
     isModalOpen.value = false
+    clearEditingEntity()
     // É uma boa prática resetar o estado após o modal ser fechado
     // para evitar que dados antigos apareçam rapidamente na próxima vez que for aberto.
     setTimeout(() => {
