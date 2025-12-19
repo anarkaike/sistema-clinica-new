@@ -17,7 +17,7 @@
     v-model:filters="filters"
     :formComponent="ServiceForm"
     :formModalTitle="t('services.newService')"
-    :formModalSubtitle="t('components.modals.quickRegister')"
+    :formModalSubtitle="'Criando um novo procedimento'"
     :createButtonLabel="t('services.newService')"
   >
     <template #header-actions>
