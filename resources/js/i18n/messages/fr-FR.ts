@@ -167,6 +167,7 @@ const frFR: MessageSchema = {
     settingsGeneral: 'Paramètres généraux',
     settingsPackages: 'Forfaits',
     settingsProcedures: 'Procédures',
+    servicePackages: 'Forfaits de services',
     settingsServices: 'Services',
     settingsUsers: 'Utilisateurs',
     settingsApi: 'Référence API',

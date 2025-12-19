@@ -243,6 +243,7 @@ const itIT: MessageSchema = {
     settingsGeneral: 'Impostazioni generali',
     settingsPackages: 'Pacchetti',
     settingsProcedures: 'Procedure',
+    servicePackages: 'Pacchetti di servizi',
     settingsServices: 'Servizi',
     settingsUsers: 'Utenti',
     settingsApi: 'Riferimento API',

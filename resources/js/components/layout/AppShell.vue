@@ -203,10 +203,8 @@ const menuItems = computed(() => [
   {
     key: 'config', label: t('menu.settings'), icon: 'Settings', children: [
       { key: 'config-geral', label: t('menu.settingsGeneral'), href: '/settings', icon: 'Settings' },
-      { key: 'config-proced', label: t('menu.settingsProcedures'), href: '/settings/procedimentos', icon: 'Scissors' },
-      { key: 'config-servicos', label: t('menu.settingsServices'), href: '/services', icon: 'Stethoscope' },
-      { key: 'config-vendas', label: t('menu.sales'), href: '/sales', icon: 'HandCoins' },
-      { key: 'config-transacoes', label: t('menu.transactions'), href: '/transactions', icon: 'CreditCard' },
+      { key: 'config-services', label: t('menu.settingsProcedures'), href: '/settings/procedimentos', icon: 'Scissors' },
+      { key: 'config-service-packages', label: t('menu.servicePackages'), href: '/sevice-packages', icon: 'CreditCard' },
       { key: 'config-usuarios', label: t('menu.settingsUsers'), href: '/users', icon: 'Users' },
     ]
   }

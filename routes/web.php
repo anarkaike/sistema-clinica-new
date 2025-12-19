@@ -165,8 +165,10 @@ Route::get('/settings',     fn () => Inertia::render('NewPages/Settings/Settings
 Route::get('/settings/procedimentos', [\App\Http\Controllers\ServiceCategoriesController::class, 'index'])->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::get('/users',        fn () => Inertia::render('NewPages/Users/UsersPage'))                        ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/services',     fn () => Inertia::render('NewPages/Services/ServicesPage'))                     ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/service-packages',     fn () => Inertia::render('NewPages/Services/ServicePackagesPage'))                     ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
-Route::get('/services',     fn () => Inertia::render('Services/Index'))                     ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+
 
 Route::get('/sales',        fn () => Inertia::render('Sales/Index'))                        ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/sales/create', fn () => Inertia::render('Sales/Create'))                       ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
@@ -175,7 +177,7 @@ Route::get('/sales/{id}/edit', fn ($id) => Inertia::render('Sales/Edit', ['id' =
 Route::get('/transactions', fn () => Inertia::render('Transactions/Index'))                 ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::get('/profile',       fn () => Inertia::render('Profile/Index'))                     ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/agenda',        fn () => Inertia::render('Agenda/Index'))                      ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/agenda',        fn () => Inertia::render('NewPages/Schedule/SchedulePage'))                      ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/comandas',      fn () => Inertia::render('Comandas/Index'))                    ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/pacientes',     [\App\Http\Controllers\PatientsController::class, 'index'])    ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/componentes',   fn () => Inertia::render('components/Componentes'))            ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
