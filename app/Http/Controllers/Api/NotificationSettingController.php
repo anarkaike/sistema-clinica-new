@@ -7,13 +7,15 @@ use App\Models\NotificationSetting;
 
 class NotificationSettingController extends ResourceController
 {
+    
     protected $model = NotificationSetting::class;
 
     protected $request = NotificationSettingRequest::class;
 
     public function __construct()
     {
-        $this->authorizeResource(NotificationSetting::class, 'notification_setting');
+        parent::__construct();
+        // $this->authorizeResource(NotificationSetting::class, 'notification_setting');
     }
 
     public function searchableBy(): array

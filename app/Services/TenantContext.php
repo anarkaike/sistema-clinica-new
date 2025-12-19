@@ -27,7 +27,11 @@ class TenantContext
 
         $user = $request->user();
         if ($user) {
-            $membership = $user->memberships()->orderBy('created_at', 'desc')->first();
+            $membership = $user->memberships()
+                ->orderBy('created_at', 'desc')
+                ->orderBy('membership_id', 'desc')
+                ->first();
+                
             if ($membership && (int) $membership->business_id) {
                 return new self((int) $membership->business_id);
             }

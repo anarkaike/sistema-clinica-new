@@ -7,22 +7,22 @@
     class="w-full"
   />
   <GradientPicker v-else-if="type==='gradient'" v-model:gradient="model" v-bind="attrs" :asPopover="true" />
-  <component v-else-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" class="!rounded-xl">
+  <component v-else-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" :class="inputClass" @keypress="handleKeypress">
     <template v-if="type==='textarea' && rows">
       <slot />
     </template>
     <template #prefix>
-      <Icon v-if="iconLeft" :name="iconLeft" class="w-4 h-4 mr-2 text-white/70" />
+      <Icon v-if="iconLeft" :name="iconLeft" class="w-4 h-4 mr-2" :class="iconClass" />
       <slot name="prefix" />
     </template>
     <template #suffix>
       <slot name="suffix" />
-      <Icon v-if="iconRight" :name="iconRight" class="w-4 h-4 ml-2 text-white/70" />
+      <Icon v-if="iconRight" :name="iconRight" class="w-4 h-4 ml-2" :class="iconClass" />
     </template>
   </component>
   <div v-else class="relative">
-    <Icon v-if="iconLeft" :name="iconLeft" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-white/70 pointer-events-none z-10" />
-    <component :is="compName" v-model:value="model" v-bind="compProps" class="!rounded-xl has-prefix-icon" />
+    <Icon v-if="iconLeft" :name="iconLeft" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10" :class="iconClass" />
+    <component :is="compName" v-model:value="model" v-bind="compProps" :class="[inputClass, 'has-prefix-icon']" @keypress="handleKeypress" />
   </div>
 </template>
 
@@ -48,11 +48,32 @@ const props = defineProps({
   iconLeft: { type: String, default: '' },
   iconRight: { type: String, default: '' },
   searchable: { type: Boolean, default: true },
+  theme: { type: String, default: 'light' },
+  onlyNumbers: { type: Boolean, default: false },
 })
 const emit = defineEmits(['update:value','change'])
 const local = ref(props.value)
 const popoverOpen = ref(false)
 const isUpdatingFromProp = ref(false)
+
+const handleKeypress = (e) => {
+  if (props.onlyNumbers) {
+    const charCode = (e.which) ? e.which : e.keyCode
+    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+      e.preventDefault()
+    }
+  }
+}
+
+const inputClass = computed(() => {
+   const base = '!rounded-xl'
+   const light = props.theme !== 'dark' ? 'field-input-light !bg-white' : ''
+   return [base, light].filter(Boolean).join(' ')
+ })
+
+ const iconClass = computed(() => {
+   return props.theme === 'dark' ? 'text-white/70' : 'text-neutral-500'
+ })
 
 watch(() => props.value, (v) => {
   isUpdatingFromProp.value = true
@@ -148,4 +169,31 @@ const compProps = computed(() => {
 <style scoped>
 :deep(.has-prefix-icon .ant-select-selector) { padding-left: 40px !important; }
 :deep(.ant-select-selection-search-input) { padding-left: 30px !important; }
+</style>
+
+<style>
+/* Estilos globais para tema claro (sem scoped para garantir aplicação nos componentes AntD) */
+.field-input-light.ant-input-affix-wrapper,
+.field-input-light.ant-input,
+.field-input-light .ant-select-selector {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border-color: #e5e7eb !important;
+}
+
+/* Quando o input está dentro de um wrapper com a classe light, ele deve ser transparente */
+.field-input-light.ant-input-affix-wrapper > input.ant-input {
+  background-color: transparent !important;
+  color: #1f2937 !important;
+}
+
+.field-input-light input::placeholder,
+.field-input-light .ant-select-selection-placeholder {
+  color: #9ca3af !important;
+}
+
+.field-input-light .ant-select-arrow {
+  color: #6b7280 !important;
+}
 </style>

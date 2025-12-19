@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
 use Inertia\Middleware;
+use Closure;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -15,6 +16,21 @@ class HandleInertiaRequests extends Middleware
      * @var string
      */
     protected $rootView = 'app';
+
+    public function handle(Request $request, Closure $next)
+    {
+        $response = parent::handle($request, $next);
+
+        if ($response instanceof \Illuminate\Http\Response || $response instanceof \Illuminate\Http\JsonResponse) {
+            $response->headers->add([
+                'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
+                'Pragma' => 'no-cache',
+                'Expires' => 'Sat, 01 Jan 2000 00:00:00 GMT',
+            ]);
+        }
+
+        return $response;
+    }
 
     /**
      * Determines the current asset version.
@@ -35,14 +51,47 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $branding = null;
+        try {
+            $tenant = \App\Services\TenantContext::fromRequest($request);
+            $businessId = $tenant->businessId();
+            
+            if ($businessId) {
+                $business = \App\Models\Business::find($businessId);
+                if ($business) {
+                    $branding = [
+                        'name' => $business->name,
+                        'slug' => $business->slug,
+                        'logo' => $business->images['logo'] ?? null,
+                        'colors' => $business->colors ?? [],
+                    ];
+                }
+            }
+        } catch (\Throwable $e) {
+            // Silently fail to avoid breaking the app if tenant resolution fails
+        }
+
+        $user = $request->session()->get('user');
+        
+        // Inject current business context into user object if available
+        if ($user && $branding && isset($businessId) && $businessId) {
+            // Ensure user is array
+            if (is_object($user)) {
+                $user->business_id = $businessId;
+            } elseif (is_array($user)) {
+                $user['business_id'] = $businessId;
+            }
+        }
+
         return [
             ...parent::share($request),
             'locale' => $request->session()->get('locale') ?? 'en-US',
             'auth' => [
-                'user' => $request->session()->get('user'),
+                'user' => $user,
                 'token' => $request->session()->get('token'),
                 'expiresAt' => $request->session()->get('expires_at'),
             ],
+            'branding' => $branding,
         ];
     }
 }

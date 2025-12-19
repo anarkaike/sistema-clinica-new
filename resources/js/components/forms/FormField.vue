@@ -2,7 +2,7 @@
   <a-form-item :name="name" v-bind="$attrs">
     <FormLabel v-if="type !== 'gradient'" :for-id="id" :text="label" :theme="theme" />
     <div :class="themeClass">
-      <FieldInput v-model:value="model" v-bind="inputProps" />
+      <FieldInput v-model:value="model" v-bind="inputProps" :theme="theme" />
     </div>
   </a-form-item>
 </template>
@@ -25,7 +25,10 @@ const props = defineProps({
   iconLeft: { type: String, default: '' },
   iconRight: { type: String, default: '' },
   options: { type: Array, default: () => [] },
-  searchable: { type: Boolean, default: true }
+  searchable: { type: Boolean, default: true },
+  minWidth: { type: [String, Number], default: undefined },
+  maxlength: { type: [String, Number], default: undefined },
+  onlyNumbers: { type: Boolean, default: false },
 })
 const emit = defineEmits(['update:value','change'])
 const model = computed({
@@ -48,7 +51,10 @@ const inputProps = computed(() => ({
   'icon-left': props.iconLeft,
   'icon-right': props.iconRight,
   options: props.options,
-  searchable: (props as any).searchable === false ? false : true
+  searchable: (props as any).searchable === false ? false : true,
+  minWidth: props.minWidth,
+  maxlength: props.maxlength,
+  onlyNumbers: props.onlyNumbers,
 }))
 </script>
 

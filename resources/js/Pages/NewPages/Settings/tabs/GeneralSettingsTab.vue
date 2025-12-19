@@ -3,25 +3,46 @@
     <!-- Coluna da Esquerda: Configurações -->
     <div class="w-full md:w-1/2 space-y-4">
       <Card :title="t('settings.brandIdentity')" class="!w-full ">
-        <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="md:col-span-1">
-            <label class="text-xs text-neutral-500">{{ t('settings.corporateName') }}</label>
-            <input v-model="formData.business.name" class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
-            <p v-if="serverErrors['business.name']" class="text-red-400 text-xs mt-1">{{ serverErrors['business.name'][0] }}</p>
-          </div>
-          <div class="md:col-span-1">
-            <label class="text-xs text-neutral-500">{{ t('settings.domain') }}</label>
-            <input v-model="formData.business.domain" class="mt-1 w-full h-9 rounded-md border border-neutral-300 px-3 text-sm" />
-            <p v-if="serverErrors['business.domain']" class="text-red-400 text-xs mt-1">{{ serverErrors['business.domain'][0] }}</p>
-          </div>
-          <div class="md:col-span-2">
-            <FormField name="market_vertical_id" id="market_vertical_id" :label="t('entities.marketVertical.label')" type="select" icon-left="Building"
-              v-model:value="formData.business.market_vertical_id" :placeholder="t('entities.marketVertical.placeholder')" :options="mvOptions" :searchable="true"
+            <FormField 
+              name="business.name" 
+              id="business_name" 
+              :label="t('settings.corporateName')" 
+              type="text" 
+              theme="light"
+              icon-left="Building"
+              v-model:value="formData.business.name" 
+              :help="serverErrors['business.name']?.[0]"
+              :validateStatus="serverErrors['business.name'] ? 'error' : ''"
+              :min-width="0"
             />
-            <p v-if="serverErrors['business.market_vertical_id']" class="text-red-400 text-xs mt-1">{{ serverErrors['business.market_vertical_id'][0] }}</p>
+          </div>
+          <div class="md:col-span-1">
+            <FormField 
+              name="business.domain" 
+              id="business_domain" 
+              :label="t('settings.domain')" 
+              type="text" 
+              theme="light"
+              icon-left="Globe"
+              v-model:value="formData.business.domain" 
+              :help="serverErrors['business.domain']?.[0]"
+              :validateStatus="serverErrors['business.domain'] ? 'error' : ''"
+              :min-width="0"
+            />
+          </div>
+          <div class="md:col-span-1">
+            <FormField name="market_vertical_id" id="market_vertical_id" :label="t('entities.marketVertical.label')" type="select" icon-left="Store"
+              theme="light"
+              v-model:value="formData.business.market_vertical_id" :placeholder="t('entities.marketVertical.placeholder')" :options="mvOptions" :searchable="true"
+              :help="serverErrors['business.market_vertical_id']?.[0]"
+              :validateStatus="serverErrors['business.market_vertical_id'] ? 'error' : ''"
+              :min-width="0"
+            />
           </div>
         </div>
-        <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div v-else class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="space-y-2">
             <a-skeleton :active="true" :title="false" :paragraph="{ rows: 1 }" />
             <a-skeleton-input :active="true" style="width: 100%; height: 36px;" />
@@ -94,20 +115,23 @@
           </div>
         </div>
       </Card>
+      <Card class="text-right">
+        <CreateUpdateButton :loading="saving" :disabled="saving" @click="onSave" />
+      </Card>
     </div>
 
     <!-- Coluna da Direita: Preview -->
     <div class="w-full md:w-1/2">
       <Card :title="t('settings.loginScreenPreview') || 'Pré-visualização da Tela de Login'" class="!w-full h-full">
-        <div class="w-full h-[calc(100vh-500px)] min-h-[600px] rounded-lg overflow-hidden relative border border-neutral-200 shadow-sm sticky top-4">
-          
+        <div class="w-full !min-h-[600px] !max-h-[800px] rounded-lg overflow-hidden relative border border-neutral-200 shadow-sm sticky top-4">
           <LoginPage
-              :preview="true"
-              :branding="{
-                  logo: logoFiles[0] ? (logoFiles[0].blob || logoFiles[0].url || logoFiles[0].thumbUrl) : '',
-                  backgroundStyle: loginPreviewStyle,
-                  colors: formData.business.colors
-              }"
+            class="py-10 !min-h-[600px]"
+            :preview="true"
+            :branding="{
+                logo: logoFiles[0] ? (logoFiles[0].blob || logoFiles[0].url || logoFiles[0].thumbUrl) : '',
+                backgroundStyle: loginPreviewStyle,
+                colors: formData.business.colors
+            }"
           />
         </div>
       </Card>
@@ -118,8 +142,10 @@
 <script setup>
 import { ref, watch, h, computed, createVNode, reactive } from 'vue'
 import { Modal } from 'ant-design-vue'
+import { router, usePage } from '@inertiajs/vue3'
 import LoginPage from '@/Pages/Auth/LoginPage.vue'
 import Card from '@components/ui/Card.vue'
+import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'
 import FormField from '@components/forms/FormField.vue'
 import FieldUpload from '@components/forms/FieldUpload.vue'
 import BackgroundPicker from '@components/ThemeBuilder/components/BackgroundPicker.vue'
@@ -133,13 +159,16 @@ import { useQuery } from '@tanstack/vue-query'
 import { getJSON } from '@/services/http'
 
 const { t } = useI18n()
+const page = usePage()
 
 const props = defineProps({
     business: { type: Object, default: () => null },
     businessId: { type: Number, default: 0 },
     loading: { type: Boolean, default: false },
+    saving: { type: Boolean, default: false },
   })
 
+const emit = defineEmits(['save'])
 const auth = useAuthStore(pinia)
 const serverErrors = ref({})
 
@@ -378,15 +407,20 @@ function debounce(func, wait) {
 }
 
 // Auto Save Watcher
-const debouncedSave = debounce(async () => {
+async function saveAll() {
   if (!businessId.value) return
   serverErrors.value = {}
 
+  const payload = { ...formData.value.business }
+  // Limpeza ou formatação se necessário antes do envio
+  await autoModules.businesses.api.update(businessId.value, payload)
+  console.log('Save: success', payload)
+  router.reload({ only: ['branding'], preserveScroll: true, preserveState: true })
+}
+
+const debouncedSave = debounce(async () => {
   try {
-    const payload = { ...formData.value.business }
-    // Limpeza ou formatação se necessário antes do envio
-    await autoModules.businesses.api.update(businessId.value, payload)
-    console.log('AutoSave: success', payload)
+    await saveAll()
   } catch (e) {
     console.error('AutoSave: error', e)
     if (e.response?.status === 422 && e.response?.data?.errors) {
@@ -396,9 +430,18 @@ const debouncedSave = debounce(async () => {
 }, 700)
 
 watch(() => formData.value.business, (newVal, oldVal) => {
+  if (page.props.branding) {
+    if (newVal.colors) page.props.branding.colors = { ...newVal.colors }
+    if (newVal.name) page.props.branding.name = newVal.name
+  }
   debouncedSave()
 }, { deep: true })
 
+function onSave() {
+  emit('save')
+}
+
+defineExpose({ saveAll })
 
 // Handlers de Upload
 function handleLogoUploaded(payload) {

@@ -10,6 +10,7 @@ use App\Services\TenantContext;
 use App\Support\SyncValidator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
+use Orion\Http\Requests\Request;
 
 class BusinessUnitController extends ResourceController
 {
@@ -22,7 +23,7 @@ class BusinessUnitController extends ResourceController
     public function __construct()
     {
         parent::__construct();
-        $this->authorizeResource(BusinessUnit::class, 'business_unit');
+        // $this->authorizeResource(BusinessUnit::class, 'business_unit');
     }
 
     public function searchableBy(): array
@@ -83,5 +84,34 @@ class BusinessUnitController extends ResourceController
             ['business_units.business_unit_id as id', 'business_units.deleted_at'],
             BusinessUnitResource::class
         );
+    }
+
+    public function update(Request $request, ...$args)
+    {
+        $key = $args[0] ?? $request->route('business_unit');
+        /** @var BusinessUnit $unit */
+        $unit = $this->resolveModel()->findOrFail($key);
+        $this->authorize('update', $unit);
+        
+        $data = $request->validated();
+        
+        $unit->fill(\Illuminate\Support\Arr::except($data, ['hours']));
+        $unit->save();
+
+        if ($request->has('hours')) {
+            $hours = $request->input('hours');
+            foreach ($hours as $hour) {
+                $unit->businessUnitHours()->updateOrCreate(
+                    ['day_of_week' => $hour['day_of_week']],
+                    [
+                        'opening_time' => $hour['opening_time'] ?? null,
+                        'closing_time' => $hour['closing_time'] ?? null,
+                        'is_closed' => $hour['is_closed'] ?? false,
+                    ]
+                );
+            }
+        }
+
+        return new BusinessUnitResource($unit->load('businessUnitHours'));
     }
 }

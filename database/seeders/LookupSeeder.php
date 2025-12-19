@@ -11,75 +11,110 @@ class LookupSeeder extends Seeder
     {
         DB::statement(<<<'SQL'
 INSERT INTO lookups (type, value, label, display_order, is_active, color_hex, created_at) VALUES
-  ('status', 'active', 'Ativo', 1, true, NULL, NOW()),
-  ('status', 'inactive', 'Inativo', 2, true, NULL, NOW()),
-  ('status', 'draft', 'Rascunho', 3, true, NULL, NOW()),
-  ('user_status', 'active', 'Ativo', 1, true, NULL, NOW()),
-  ('user_status', 'inactive', 'Inativo', 2, true, NULL, NOW()),
-  ('role_status', 'active', 'Ativo', 1, true, NULL, NOW()),
-  ('role_status', 'inactive', 'Inativo', 2, true, NULL, NOW()),
-  ('service_status', 'active', 'Ativo', 1, true, NULL, NOW()),
-  ('service_status', 'inactive', 'Inativo', 2, true, NULL, NOW()),
-  ('service_category_status', 'active', 'Ativo', 1, true, NULL, NOW()),
-  ('service_category_status', 'inactive', 'Inativo', 2, true, NULL, NOW()),
-  ('appointment_status', 'pending', 'Pendente', 1, true, '#D97706', NOW()),
-  ('appointment_status', 'confirmed', 'Confirmado', 2, true, '#059669', NOW()),
-  ('appointment_status', 'rescheduled', 'Reagendado', 3, true, '#2563EB', NOW()),
-  ('appointment_status', 'completed', 'Concluído', 4, true, '#16A34A', NOW()),
-  ('appointment_status', 'canceled', 'Cancelado', 5, true, '#DC2626', NOW()),
-  ('appointment_status', 'no_show', 'No-show', 6, true, '#6B7280', NOW()),
-  ('transaction_status', 'pending', 'Pendente', 1, true, NULL, NOW()),
-  ('transaction_status', 'paid', 'Pago', 2, true, NULL, NOW()),
-  ('transaction_status', 'failed', 'Falhou', 3, true, NULL, NOW()),
-  ('transaction_status', 'refunded', 'Estornado', 4, true, NULL, NOW()),
-  ('plan_status', 'active', 'Ativo', 1, true, NULL, NOW()),
-  ('plan_status', 'inactive', 'Inativo', 2, true, NULL, NOW()),
-  ('module_status', 'active', 'Ativo', 1, true, NULL, NOW()),
-  ('module_status', 'inactive', 'Inativo', 2, true, NULL, NOW()),
-  ('notification_status', 'unread', 'Não lida', 1, true, NULL, NOW()),
-  ('notification_status', 'read', 'Lida', 2, true, NULL, NOW()),
-  ('notification_category', 'appointments', 'Agenda', 1, true, NULL, NOW()),
-  ('notification_category', 'financial', 'Financeiro', 2, true, NULL, NOW()),
-  ('notification_category', 'system', 'Sistema', 3, true, NULL, NOW()),
-  ('notification_category', 'compliance', 'Compliance', 4, true, NULL, NOW()),
-  ('notification_subcategory', 'generic', 'Genérica', 1, true, NULL, NOW()),
-  ('notification_subcategory', 'booking-created', 'Agendamento criado', 2, true, NULL, NOW()),
-  ('notification_subcategory', 'booking-updated', 'Agendamento atualizado', 3, true, NULL, NOW()),
-  ('notification_subcategory', 'booking-cancelled', 'Agendamento cancelado', 4, true, NULL, NOW()),
-  ('notification_subcategory', 'payment-received', 'Pagamento recebido', 5, true, NULL, NOW()),
-  ('notification_subcategory', 'invoice-overdue', 'Fatura em atraso', 6, true, NULL, NOW()),
-  ('notification_subcategory', 'system-alert', 'Alerta do sistema', 7, true, NULL, NOW()),
-  ('notification_subcategory', 'security-warning', 'Aviso de segurança', 8, true, NULL, NOW()),
-  ('patient_origin', 'indication', 'Indicação', 1, true, NULL, NOW()),
-  ('patient_origin', 'google_ads', 'Google Ads', 2, true, NULL, NOW()),
-  ('patient_origin', 'google_search', 'Google/Busca', 3, true, NULL, NOW()),
-  ('patient_origin', 'social_media', 'Redes Sociais', 4, true, NULL, NOW()),
-  ('patient_origin', 'instagram', 'Instagram', 5, true, NULL, NOW()),
-  ('patient_origin', 'facebook', 'Facebook', 6, true, NULL, NOW()),
-  ('patient_origin', 'whatsapp', 'WhatsApp', 7, true, NULL, NOW()),
-  ('patient_origin', 'events', 'Eventos', 8, true, NULL, NOW()),
-  ('patient_origin', 'partnerships', 'Parcerias', 9, true, NULL, NOW()),
-  ('patient_origin', 'website', 'Website', 10, true, NULL, NOW()),
-  ('patient_origin', 'others', 'Outros', 99, true, NULL, NOW()),
-  ('schedule_status', 'available', 'Disponível', 1, true, NULL, NOW()),
-  ('schedule_status', 'unavailable', 'Indisponível', 2, true, NULL, NOW()),
-  ('package_status', 'active', 'Ativo', 1, true, NULL, NOW()),
-  ('package_status', 'inactive', 'Inativo', 2, true, NULL, NOW()),
-  ('item_status', 'active', 'Ativo', 1, true, NULL, NOW()),
-  ('item_status', 'inactive', 'Inativo', 2, true, NULL, NOW())
+
+  -- STATUS - Ativo/Inativo/Rascunho
+  ('status', 'active',    'Ativo',    1, true, NULL, NOW()),
+  ('status', 'inactive',  'Inativo',  2, true, NULL, NOW()),
+  ('status', 'draft',     'Rascunho', 3, true, NULL, NOW()),
+
+  -- STATUS de Usuários - Ativo/Inativo/Bloqueado/Suspenso
+  ('user_status', 'active',     'Ativo',      1, true, NULL, NOW()),
+  ('user_status', 'inactive',   'Inativo',    2, true, NULL, NOW()),
+  ('user_status', 'blocked',    'Bloqueado',  3, true, NULL, NOW()),
+  ('user_status', 'suspended',  'Suspenso',   3, true, NULL, NOW()),
+
+  -- STATUS de Perfis de Usuários - Ativo/Inativo
+  ('role_status', 'active',     'Ativo',      1, true, NULL, NOW()),
+  ('role_status', 'inactive',   'Inativo',    2, true, NULL, NOW()),
+
+  -- STATUS de Serviços - Ativo/Inativo
+  ('service_status', 'active',     'Ativo',      1, true, NULL, NOW()),
+  ('service_status', 'inactive',   'Inativo',    2, true, NULL, NOW()),
+
+  -- STATUS de Categorias de Serviços - Ativo/Inativo
+  ('service_category_status', 'active',     'Ativo',      1, true, NULL, NOW()),
+  ('service_category_status', 'inactive',   'Inativo',    2, true, NULL, NOW()),
+
+  -- STATUS de Agendamentos - Pendente/Confirmado/Reagendado/Concluído/Cancelado/No-show
+  ('appointment_status', 'pending',     'Pendente',    1, true, '#D97706', NOW()),
+  ('appointment_status', 'confirmed',   'Confirmado',  2, true, '#059669', NOW()),
+  ('appointment_status', 'rescheduled', 'Reagendado',  3, true, '#2563EB', NOW()),
+  ('appointment_status', 'completed',   'Concluído',   4, true, '#16A34A', NOW()),
+  ('appointment_status', 'canceled',    'Cancelado',   5, true, '#DC2626', NOW()),
+  ('appointment_status', 'no_show',     'No-show',     6, true, '#6B7280', NOW()),
+  ('transaction_status', 'pending',     'Pendente',    1, true, NULL, NOW()),
+  ('transaction_status', 'paid',        'Pago',        2, true, NULL, NOW()),
+  ('transaction_status', 'failed',      'Falhou',      3, true, NULL, NOW()),
+  ('transaction_status', 'refunded',    'Estornado',   4, true, NULL, NOW()),
+
+  -- STATUS de Planos - Ativo/Inativo
+  ('plan_status', 'active',     'Ativo',      1, true, NULL, NOW()),
+  ('plan_status', 'inactive',   'Inativo',    2, true, NULL, NOW()),
+
+  -- STATUS de Módulos - Ativo/Inativo
+  ('module_status', 'active',     'Ativo',      1, true, NULL, NOW()),
+  ('module_status', 'inactive',   'Inativo',    2, true, NULL, NOW()),
+
+  -- STATUS de Notificações - Não lida/Lida
+  ('notification_status', 'unread',     'Não lida', 1, true, NULL, NOW()),
+  ('notification_status', 'read',       'Lida',     2, true, NULL, NOW()),
+
+  -- CATEGORIAS de Notificações - Agenda/Financeiro/Sistema/Compliance
+  ('notification_category', 'appointments', 'Agenda',     1, true, NULL, NOW()),
+  ('notification_category', 'financial',    'Financeiro', 2, true, NULL, NOW()),
+  ('notification_category', 'system',       'Sistema',    3, true, NULL, NOW()),
+  ('notification_category', 'compliance',   'Compliance', 4, true, NULL, NOW()),
+
+  -- SUBCATEGORIAS de Notificações - Genérica/Agendamento criado/Atualizado/Cancelado/Pagamento recebido/Fatura em atraso/Alerta do sistema/Aviso de segurança
+  ('notification_subcategory', 'generic',           'Genérica',               1, true, NULL, NOW()),
+  ('notification_subcategory', 'booking-created',   'Agendamento criado',     2, true, NULL, NOW()),
+  ('notification_subcategory', 'booking-updated',   'Agendamento atualizado', 3, true, NULL, NOW()),
+  ('notification_subcategory', 'booking-cancelled', 'Agendamento cancelado',  4, true, NULL, NOW()),
+  ('notification_subcategory', 'payment-received',  'Pagamento recebido',     5, true, NULL, NOW()),
+  ('notification_subcategory', 'invoice-overdue',   'Fatura em atraso',       6, true, NULL, NOW()),
+  ('notification_subcategory', 'system-alert',      'Alerta do sistema',      7, true, NULL, NOW()),
+  ('notification_subcategory', 'security-warning',  'Aviso de segurança',     8, true, NULL, NOW()),
+
+  -- ORIGENS de Pacientes - Indicação/Google Ads/Google/Busca/Redes Sociais/Instagram/Facebook/WhatsApp/Eventos/Parcerias/Website/Outros
+  ('patient_origin', 'indication',    'Indicação',      1, true, NULL,  NOW()),
+  ('patient_origin', 'google_ads',    'Google Ads',     2, true, NULL,  NOW()),
+  ('patient_origin', 'google_search', 'Google/Busca',   3, true, NULL,  NOW()),
+  ('patient_origin', 'social_media',  'Redes Sociais',  4, true, NULL,  NOW()),
+  ('patient_origin', 'instagram',     'Instagram',      5, true, NULL,  NOW()),
+  ('patient_origin', 'facebook',      'Facebook',       6, true, NULL,  NOW()),
+  ('patient_origin', 'whatsapp',      'WhatsApp',       7, true, NULL,  NOW()),
+  ('patient_origin', 'events',        'Eventos',        8, true, NULL,  NOW()),
+  ('patient_origin', 'partnerships',  'Parcerias',      9, true, NULL,  NOW()),
+  ('patient_origin', 'whatsapp',      'WhatsApp',       7, true, NULL,  NOW()),
+  ('patient_origin', 'events',        'Eventos',        8, true, NULL,  NOW()),
+  ('patient_origin', 'partnerships',  'Parcerias',      9, true, NULL,  NOW()),
+  ('patient_origin', 'website',       'Website',        10, true, NULL, NOW()),
+  ('patient_origin', 'others',        'Outros',         99, true, NULL, NOW()),
+
+  -- STATUS de Horários - Disponível/Indisponível
+  ('schedule_status', 'available',    'Disponível',   1, true, NULL,  NOW()),
+  ('schedule_status', 'unavailable',  'Indisponível', 2, true, NULL,  NOW()),
+
+  -- STATUS de Pacotes - Ativo/Inativo
+  ('package_status', 'active',     'Ativo',      1, true, NULL, NOW()),
+  ('package_status', 'inactive',   'Inativo',    2, true, NULL, NOW()),
+
+  -- STATUS de Itens - Ativo/Inativo
+  ('item_status', 'active',     'Ativo',      1, true, NULL, NOW()),
+  ('item_status', 'inactive',   'Inativo',    2, true, NULL, NOW())
 ON CONFLICT (type, value) DO NOTHING;
 SQL);
 
         DB::statement(<<<'SQL'
 INSERT INTO lookups (type, value, label, display_order, is_active, color_hex, metadata, updated_at)
 VALUES
-  ('sale_status', 'open', 'Aberta', 1, true, '#3B82F6', '{"domain":"sales"}'::jsonb, NOW()),
-  ('sale_status', 'quotation', 'Orçamento', 2, true, '#8B5CF6', '{"domain":"sales"}'::jsonb, NOW()),
-  ('sale_status', 'pre_evaluation', 'Pré-avaliação', 3, true, '#6366F1', '{"domain":"sales"}'::jsonb, NOW()),
-  ('sale_status', 'pending', 'Pendente', 4, true, '#F97316', '{"domain":"sales"}'::jsonb, NOW()),
-  ('sale_status', 'partially_paid', 'Parcialmente Pago', 5, true, '#FACC15', '{"domain":"sales"}'::jsonb, NOW()),
-  ('sale_status', 'paid', 'Pago', 6, true, '#10B981', '{"domain":"sales"}'::jsonb, NOW()),
-  ('sale_status', 'cancelled', 'Cancelada', 7, true, '#EF4444', '{"domain":"sales"}'::jsonb, NOW())
+  ('sale_status', 'open',           'Aberta',             1, true, '#3B82F6', '{"domain":"sales"}'::jsonb, NOW()),
+  ('sale_status', 'quotation',      'Orçamento',          2, true, '#8B5CF6', '{"domain":"sales"}'::jsonb, NOW()),
+  ('sale_status', 'pre_evaluation', 'Pré-avaliação',      3, true, '#6366F1', '{"domain":"sales"}'::jsonb, NOW()),
+  ('sale_status', 'pending',        'Pendente',           4, true, '#F97316', '{"domain":"sales"}'::jsonb, NOW()),
+  ('sale_status', 'partially_paid', 'Parcialmente Pago',  5, true, '#FACC15', '{"domain":"sales"}'::jsonb, NOW()),
+  ('sale_status', 'paid',           'Pago',               6, true, '#10B981', '{"domain":"sales"}'::jsonb, NOW()),
+  ('sale_status', 'cancelled',      'Cancelada',          7, true, '#EF4444', '{"domain":"sales"}'::jsonb, NOW())
 ON CONFLICT (type, value) DO UPDATE
 SET
   label = EXCLUDED.label,
@@ -94,10 +129,10 @@ SQL);
 WITH upsert_category AS (
   INSERT INTO lookups (type, value, label, display_order, is_active, metadata, created_at, updated_at)
   VALUES
-    ('notification_category', 'appointments', 'Agenda', 1, true, '{"description":"Eventos de agenda"}'::json, NOW(), NOW()),
-    ('notification_category', 'financial', 'Financeiro', 2, true, '{"description":"Eventos financeiros"}'::json, NOW(), NOW()),
-    ('notification_category', 'system', 'Sistema', 3, true, '{"description":"Alertas do sistema"}'::json, NOW(), NOW()),
-    ('notification_category', 'compliance', 'Compliance', 4, true, '{"description":"Avisos de segurança/compliance"}'::json, NOW(), NOW())
+    ('notification_category', 'appointments', 'Agenda',     1, true, '{"description":"Eventos de agenda"}'::json,               NOW(), NOW()),
+    ('notification_category', 'financial',    'Financeiro', 2, true, '{"description":"Eventos financeiros"}'::json,             NOW(), NOW()),
+    ('notification_category', 'system',       'Sistema',    3, true, '{"description":"Alertas do sistema"}'::json,              NOW(), NOW()), 
+    ('notification_category', 'compliance',   'Compliance', 4, true, '{"description":"Avisos de segurança/compliance"}'::json,  NOW(), NOW())
   ON CONFLICT (type, value) DO UPDATE
     SET label = EXCLUDED.label,
         is_active = EXCLUDED.is_active,
@@ -112,14 +147,14 @@ SQL);
 WITH upsert_subcategory AS (
   INSERT INTO lookups (type, value, label, display_order, is_active, metadata, created_at, updated_at)
   VALUES
-    ('notification_subcategory', 'generic', 'Genérica', 1, true, '{"category":"system"}'::json, NOW(), NOW()),
-    ('notification_subcategory', 'booking-created', 'Agendamento criado', 2, true, '{"category":"appointments"}'::json, NOW(), NOW()),
-    ('notification_subcategory', 'booking-updated', 'Agendamento atualizado', 3, true, '{"category":"appointments"}'::json, NOW(), NOW()),
-    ('notification_subcategory', 'booking-cancelled', 'Agendamento cancelado', 4, true, '{"category":"appointments"}'::json, NOW(), NOW()),
-    ('notification_subcategory', 'payment-received', 'Pagamento recebido', 5, true, '{"category":"financial"}'::json, NOW(), NOW()),
-    ('notification_subcategory', 'invoice-overdue', 'Fatura em atraso', 6, true, '{"category":"financial"}'::json, NOW(), NOW()),
-    ('notification_subcategory', 'system-alert', 'Alerta do sistema', 7, true, '{"category":"system"}'::json, NOW(), NOW()),
-    ('notification_subcategory', 'security-warning', 'Aviso de segurança', 8, true, '{"category":"compliance"}'::json, NOW(), NOW())
+    ('notification_subcategory', 'generic',           'Genérica',               1, true, '{"category":"system"}'::json,       NOW(), NOW()),
+    ('notification_subcategory', 'booking-created',   'Agendamento criado',     2, true, '{"category":"appointments"}'::json, NOW(), NOW()),
+    ('notification_subcategory', 'booking-updated',   'Agendamento atualizado', 3, true, '{"category":"appointments"}'::json, NOW(), NOW()),
+    ('notification_subcategory', 'booking-cancelled', 'Agendamento cancelado',  4, true, '{"category":"appointments"}'::json, NOW(), NOW()),
+    ('notification_subcategory', 'payment-received',  'Pagamento recebido',     5, true, '{"category":"financial"}'::json,    NOW(), NOW()),
+    ('notification_subcategory', 'invoice-overdue',   'Fatura em atraso',       6, true, '{"category":"financial"}'::json,    NOW(), NOW()),
+    ('notification_subcategory', 'system-alert',      'Alerta do sistema',      7, true, '{"category":"system"}'::json,       NOW(), NOW()),
+    ('notification_subcategory', 'security-warning',  'Aviso de segurança',     8, true, '{"category":"compliance"}'::json,   NOW(), NOW())
   ON CONFLICT (type, value) DO UPDATE
     SET label = EXCLUDED.label,
         is_active = EXCLUDED.is_active,

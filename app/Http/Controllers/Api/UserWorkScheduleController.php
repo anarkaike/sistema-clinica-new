@@ -13,6 +13,7 @@ class UserWorkScheduleController extends ResourceController
 
     public function __construct()
     {
+        parent::__construct();
         $this->authorizeResource(UserWorkSchedule::class, 'user_work_schedule');
     }
 }

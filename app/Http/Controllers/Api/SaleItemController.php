@@ -13,6 +13,7 @@ class SaleItemController extends ResourceController
 
     public function __construct()
     {
+        parent::__construct();
         $this->authorizeResource(SaleItem::class, 'sale_item');
     }
 

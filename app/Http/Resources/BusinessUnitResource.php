@@ -18,6 +18,7 @@ class BusinessUnitResource extends BaseResource
             'closing_time' => $this->closing_time,
             'currency' => $this->currency,
             'tax_rate' => $this->tax_rate,
+            'hours' => BusinessUnitHourResource::collection($this->whenLoaded('businessUnitHours')),
             'created_at' => $this->iso($this->created_at),
             'updated_at' => $this->iso($this->updated_at),
             'deleted_at' => $this->iso($this->deleted_at),
