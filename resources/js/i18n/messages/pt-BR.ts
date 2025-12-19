@@ -449,7 +449,7 @@ export default {
   users: {
     title: 'Usuários',
     subtitle: 'Gerencie contas e papéis',
-    newUser: '+ Novo Usuário',
+    newUser: 'Novo Usuário',
     searchPlaceholder: 'Buscar usuários por nome, e‑mail, telefone...',
     filters: {
       status: 'Status',

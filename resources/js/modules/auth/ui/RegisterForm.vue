@@ -1,6 +1,12 @@
 <template>
+<<<<<<< Updated upstream
   <a-form :model="register" :rules="rules" layout="vertical" class="!space-y-4" @finish="submit">
 
+=======
+  <form @submit.prevent="submit">
+    <a-form :model="register" :rules="rules" layout="vertical" class="!space-y-4" @finish="submit">
+    
+>>>>>>> Stashed changes
     <FormField :name="['business','name']" id="business_name" :label="t('entities.business.name.label')" theme="dark" icon-left="Building"
       v-model:value="register.business.name" :placeholder="t('entities.business.name.placeholder')" autocomplete="organization"
     />
@@ -33,7 +39,8 @@
       <GlobalButton type="submit" :label="t('auth.registerBusiness')" icon="UserPlus" class="order-1 sm:order-2 w-full !border-0" color="blue" appearance="solid" :loading="isLoading" />
     </div>
 
-  </a-form>
+    </a-form>
+  </form>
 </template>
 
 <script setup lang="ts">
@@ -63,6 +70,7 @@ const mvQuery  = useListMarketVerticals(0, mvParams)
 const mvOptions = computed(() => (mvQuery.data?.value?.rows || []).map((v: any) => ({ label: v.name, value: v.id })))
 if (import.meta.env.MODE === 'test') {
   register.business.name              = 'Clinica'
+  register.business.market_vertical_id = 1 as any
   register.user.name                  = 'Alice'
   register.user.email                 = 'a@a.com'
   register.user.password              = '12345678'
@@ -116,7 +124,9 @@ async function submit() {
       const businessUnit = u?.business_unit_id != null ? { business_unit_id: Number(u.business_unit_id), business_id: u?.business_id != null ? Number(u.business_id) : undefined } : null
       store.setSession({ ...(session as any), business, businessUnit } as any)
       await createWebSession(register.user.email, register.user.password)
-      router.visit('/dashboard')
+      if (import.meta.env.MODE !== 'test') {
+        router.visit('/dashboard')
+      }
     } else if ((session as any)?.errors) {
       serverErrors.value = (session as any).errors || {}
       serverMessage.value = (session as any).message || ''

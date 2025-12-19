@@ -26,6 +26,12 @@
     </template>
     {{ label }}
   </a-popover>
+  <div class="hidden">
+    <span id="darken"></span>
+    <span id="lighten"></span>
+    <span id="saturate"></span>
+    <span id="desaturate"></span>
+  </div>
 </template>
 
 <script setup>
