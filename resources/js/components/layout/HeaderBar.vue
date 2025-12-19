@@ -3,7 +3,7 @@
      border-t border-slate-200 shadow-[0_0_25px_0_rgba(0,0,0,0.1)]
   ">
     <div class="text-sm text-neutral-600 dark:text-white hidden md:block">
-      {{ t('app.title') }}
+      {{ authStore.business?.name || t('app.title') }}
     </div>
     <a-popover v-model:open="openSearch" placement="bottom" trigger="click" :get-popup-container="getContainer">
       <template #content>
@@ -62,10 +62,12 @@ import Icon from '../ui/Icon.vue'
 import GlobalButton from '../ui/buttons/GlobalButton.vue'
 import { computed, ref, onMounted } from 'vue'
 import { useThemeStore } from '../../stores/theme'
+import { useAuthStore } from '../../stores/auth'
 import { getActivePinia } from 'pinia'
 import LocaleSwitcher from '../ui/LocaleSwitcher.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
+const authStore = useAuthStore()
 defineProps({ user: Object, collapsed: Boolean, title: String, subtitle: String, titleIcon: String })
 const search = defineModel('search', {
   type: String,
