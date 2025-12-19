@@ -1,6 +1,6 @@
 <template>
   <div>
-    <ListCard :items="items" key-field="id" v-model:expandedMap="expanded">
+    <ListCard :items="items" key-field="id" v-model:expandedMap="expanded" @edit-click="editClick" @delete-click="deleteClick" @view-click="viewClick" @dashboard-click="dashboardClick">
       <template #item="{ item: u }">
         <ListEntityItem :initials="u.initials || (u.name?.slice(0,2)?.toUpperCase())" :title="u.name" :subtitle="formatSubtitle(u)" />
       </template>
@@ -35,6 +35,11 @@ const props = defineProps({
   filters: { type: Object, default: () => ({}) }
 })
 
+const emit = defineEmits([])
+const editClick = (u) => emit('edit-click', u)
+const deleteClick = (u) => emit('delete-click', u)
+const viewClick = (u) => emit('view-click', u)
+const dashboardClick = (u) => emit('dashboard-click', u)
 const expanded = ref({})
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()

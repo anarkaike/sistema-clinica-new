@@ -124,7 +124,8 @@ watch(currentLocale, async (newLocale) => {
 
 const props = defineProps({
   modelValue: { type: Object, default: () => ({ start: null, end: null, key: 'custom' }) },
-  loading: { type: Boolean, default: false }
+  loading: { type: Boolean, default: false },
+  tooltipPlacement: { type: String, default: 'bottom' },
 })
 const emit = defineEmits(['update:modelValue'])
 

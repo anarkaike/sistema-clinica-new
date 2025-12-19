@@ -9,7 +9,11 @@
       <template #default>
         <slot name="item" :item="item" :index="idx" />
       </template> 
-      <template #actions >
+      <template #actions>
+        <EditButton v-if="hasEditClick" tooltip="Editar" appearance="ghost" onlyicon @click="editClick(item)" />
+        <DeleteConfirmButton v-if="hasDeleteClick" tooltip="Excluir" appearance="ghost" onlyicon  @click="deleteClick(item)" />
+        <ViewButton v-if="hasViewClick" tooltip="Visualizar" appearance="ghost" onlyicon @click="viewClick(item)" />
+        <FocalContextButton v-if="hasDashboardClick" tooltip="Analisar" onlyicon @click="dashboardClick(item)" />
         <slot name="item-actions" :item="item" :index="idx" />
       </template>
       <template #expanded>
@@ -20,8 +24,12 @@
   </template>
 
 <script setup>
-import { reactive, watch } from 'vue'
+import { reactive, watch, computed, useAttrs } from 'vue'
 import ListCardItem from '@components/lists/ListCardItem.vue'
+import EditButton from '@components/ui/buttons/EditButton.vue'
+import DeleteConfirmButton from '@components/ui/buttons/DeleteConfirmButton.vue'
+import ViewButton from '@components/ui/buttons/ViewButton.vue'
+import FocalContextButton from '../ui/buttons/FocalContextButton.vue'
 
 const props = defineProps({
   items: { type: Array, default: () => [] },
@@ -32,6 +40,19 @@ const props = defineProps({
   persistAuto: { type: Boolean, default: false },
 })
 const emit = defineEmits(['update:expandedMap'])
+
+const attrs = useAttrs()
+
+const hasEditClick = computed(() => !!attrs['onEditClick'])
+const hasDeleteClick = computed(() => !!attrs['onDeleteClick'])
+const hasViewClick = computed(() => !!attrs['onViewClick'])
+const hasDashboardClick = computed(() => !!attrs['onDashboardClick'])
+
+const editClick = (item) => attrs['onEditClick']?.(item)
+const deleteClick = (item) => attrs['onDeleteClick']?.(item)
+const viewClick = (item) => attrs['onViewClick']?.(item)
+const dashboardClick = (item) => attrs['onDashboardClick']?.(item)
+
 
 function getPath(){ try { return new URL(window.location.href).pathname || '' } catch { return '' } }
 function normalizeKey(s){ return String(s || '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9-_]/g, '') }

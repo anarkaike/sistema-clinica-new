@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton v-bind="$attrs" :label="label" icon="Eye" color="blue" :appearance="appearance" :loading="loading" :onlyicon="onlyicon" @click="$emit('click')" />
+  <GlobalButton v-bind="$attrs" :label="label" icon="Fullscreen" :color="color" :appearance="appearance" :loading="loading" :onlyicon="onlyicon" @click="$emit('click')" />
 </template>
 
 <script setup>
@@ -8,7 +8,8 @@ defineProps({
   label: { type: String, default: 'Visualizar' }, 
   loading: { type: Boolean, default: false }, 
   onlyicon: { type: Boolean, default: false }, 
-  appearance: { type: String, default: 'solid' } 
+  appearance: { type: String, default: 'solid' } ,
+  color: { type: String, default: 'slate' }
 })
 defineEmits(['click'])
 </script>
