@@ -1,7 +1,7 @@
 <template>
   <AppShell
     class="card-container"
-    v-bind="$attrs"
+    v-bind="$attrs" 
     :useGridLayout="true"
     :layoutDensity="mobileView"
     :footerInfos="[
