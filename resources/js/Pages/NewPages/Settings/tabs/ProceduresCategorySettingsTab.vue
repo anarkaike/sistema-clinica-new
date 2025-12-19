@@ -106,9 +106,9 @@ const categories = computed(() => listQuery?.data?.value?.rows || [])
 const isLoading = computed(() => listQuery.isLoading.value)
 
 // Mutations
-const createMutation = autoModules.service_categories.mutations.useCreate()
-const updateMutation = autoModules.service_categories.mutations.useUpdate()
-const deleteMutation = autoModules.service_categories.mutations.useDelete()
+const createMutation = autoModules.service_categories.queries.useCreate()
+const updateMutation = autoModules.service_categories.queries.useUpdate()
+const deleteMutation = autoModules.service_categories.queries.useDelete()
 
 // Modal & Form State
 const modalOpen = ref(false)

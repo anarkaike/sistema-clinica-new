@@ -1,43 +1,110 @@
 <template>
-  <AppShell
-    title-icon="LayoutDashboard"
+  <EntityIndexPage
     :title="t('users.title')"
     :subtitle="t('users.subtitle')"
-    :title-page="t('users.titlePage')"
-    :subtitle-page="t('users.subtitlePage')"
-    class="card-container"
-    :useGridLayout="true"
-    :layoutDensity="mobileView"
-    :footerInfos="[
-      { label: t('common.footerStats.appointmentTotal', { count: 200 }), value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
-      { label: t('common.footerStats.confirmedTotal', { count: 150 }), value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
-      { label: t('common.footerStats.noShowTotal', { count: 45 }), value: 'appointment_no-show', props: { class: '!text-amber-500 !bg-amber-50' } },
-      { label: t('common.footerStats.canceledTotal', { count: 5 }), value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
-    ]"
-    >
+    :titlePage="t('users.titlePage')"
+    :subtitlePage="t('users.subtitlePage')"
+    :pages="pages"
+    :lastSyncLabel="lastSyncLabel"
+    :lastSyncText="t('common.lastSync')"
+    :syncing="syncing"
+    :onSyncNow="onSyncNow"
+    :searchPlaceholder="t('users.searchPlaceholder')"
+    v-model:search="search"
+    v-model:page="page"
+    v-model:pageSize="pageSize"
+    v-model:filters="filters"
+  >
     <template #header-actions>
       <CreateUpdateButton :label="t('users.newUser')" icon="Plus" @click="onCreateUser" />
     </template>
-    <template #body-content>
-      
+    <template #toolbar>
+      <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
     </template>
-    <template #footer-content>
-
+    <template #default="{ search, searchLive, page, per_page, filters }">
+      <Card class="card-lg">
+        <ListUsers :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" />
+      </Card>
     </template>
-  </AppShell>
+  </EntityIndexPage>
 </template>
 
 <script setup lang="ts">
-import AppShell from '@components/layout/AppShell.vue'
+import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
+import FiltersButton from '@components/ui/buttons/FiltersButton'
+import ListUsers from '../../../modules/users/ui/ListUsers.vue'
+
+import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { router } from '@inertiajs/vue3'
-import { useLayoutDensity } from '@/composables/layoutDensity'
+import { useDebounceFn } from '../../../common/utils/debounce'
+import dayjs from 'dayjs'
+import { useAuthStore } from '../../../stores/auth'
+import { pinia } from '../../../stores'
+import { useUsersCatalog } from '../../../modules/users/catalog/users.store'
+import { storeToRefs } from 'pinia'
+import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
+import { useEntityIndex } from '../../../common/lists/useEntityIndex'
+import { userMatches, scopeByBusiness } from '../../../modules/users/utils/filter'
+import { usersKeys } from '../../../modules/users/data/keys'
+import { resyncStale } from '../../../modules/users/data/queries'
+import { useUserStatusOptions } from '../../../modules/users/data/lookups'
 
 const { t } = useI18n()
-const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
+const search = ref('')
+const page = ref(1)
+const pageSize = ref(5)
+import { router } from '@inertiajs/vue3'
 const onCreateUser = () => { router.visit('/users/create') }
+const filters = ref({})
+const userStatusOptions = useUserStatusOptions('value')
+const userFilterCategories = computed(() => ([
+  { key:'status', label: t('users.filters.status'), icon:'BadgeCheck', type:'options', selection:'single', options: userStatusOptions.data?.value || [] },
+  { key:'perfil', field:'role', label: t('users.filters.profile'), icon:'Users', type:'options', selection:'multiple', searchable:true, searchPlaceholder: t('users.filters.searchProfiles'), options:[
+    { value:'admin', label: t('users.filters.admin') },
+    { value:'operador', label: t('users.filters.operator') },
+    { value:'recepcao', label: t('users.filters.reception') }
+  ] },
+  { key:'criado_em', label: t('users.filters.createdAt'), icon:'Calendar', type:'period', title: t('users.filters.createdPeriod') },
+  { key:'hora_acesso', label: t('users.filters.accessTime'), icon:'Clock', type:'time_range', title: t('users.filters.accessTimeRange') }
+]))
+
+const syncing = ref(false)
+
+const auth = useAuthStore(pinia)
+const businessId = computed(() => Number(auth?.user?.business_id || 0))
+const store = useUsersCatalog(pinia)
+const { records } = storeToRefs(store)
+const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches as any, scopeFn: ((arr, bid) => scopeByBusiness(arr, bid)) as any })
+const onSyncNowVoid = () => { try { onSyncNow() } catch {} }
+const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, usersKeys, resyncStale, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
+
+const filterCounts = computed(() => {
+  const sumKey = usersKeys.summary(businessId.value, { search: search.value, filters: filters.value })
+  const summary = store.getSummary(sumKey)
+  const fromSummary = summary?.counts
+  if (fromSummary && typeof fromSummary === 'object') return fromSummary
+  const all = Array.from(records.value.values())
+  const scoped = scopeByBusiness(all, businessId.value)
+  const filtered = search.value ? scoped.filter(u => userMatches(u, search.value)) : scoped
+  const result = {}
+  ;(Array.isArray(userFilterCategories.value) ? userFilterCategories.value : []).forEach(cat => {
+    if (cat.type !== 'options') return
+    const field = cat.field || cat.key
+    result[cat.key] = {}
+    const opts = Array.isArray(cat.options) ? cat.options : []
+    opts.forEach(o => { result[cat.key][o.value] = 0 })
+    filtered.forEach((u: any) => {
+      const val = String(u?.[field] || '').toLowerCase()
+      const match = opts.find(o => String(o.value).toLowerCase() === val)
+      if (match) result[cat.key][match.value] = (result[cat.key][match.value] || 0) + 1
+    })
+  })
+  return result
+})
+
 </script>
+
 <style scoped>
 .settings-header-select :deep(.ant-select-selector) {
   padding-left: 28px !important;

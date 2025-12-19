@@ -1,44 +1,67 @@
 <template>
-  <AppShell>
-    <div class="space-y-4">
-      <PageHeader :title="title" :subtitle="subtitle">
-        <template #actions>
-          <slot name="header-actions" />
-          <GlobalButton :disabled="syncing" @click="onSyncNow" :label="(syncLabel && syncLabel.length) ? syncLabel : t('common.sync')" icon="RefreshCcw" />
-        </template>
-      </PageHeader>
+  <AppShell
+    title-icon="LayoutDashboard"
+    :title="t('users.title')"
+    :subtitle="t('users.subtitle')"
+    :title-page="t('users.titlePage')"
+    :subtitle-page="t('users.subtitlePage')"
+    class="card-container"
+    :useGridLayout="true" 
+    :layoutDensity="mobileView"
+    :footerInfos="[
+      { label: t('common.footerStats.appointmentTotal', { count: 200 }), value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
+      { label: t('common.footerStats.confirmedTotal', { count: 150 }), value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
+      { label: t('common.footerStats.noShowTotal', { count: 45 }), value: 'appointment_no-show', props: { class: '!text-amber-500 !bg-amber-50' } },
+      { label: t('common.footerStats.canceledTotal', { count: 5 }), value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
+    ]"
+    >
+    <template #header-actions>
+      <GlobalButton :disabled="syncing" @click="onSyncNow" :label="(syncLabel && syncLabel.length) ? syncLabel : t('common.sync')" icon="RefreshCcw" />
+    </template>
+    <template #body-content>
 
-      <Card>
+      <Card class="col-span-12">
         <div class="flex items-center gap-2">
-          <div class="flex-1 h-11 rounded-xl bg-white border border-neutral-200 shadow-sm px-4 text-sm flex items-center gap-2">
-            <Search class="w-4 h-4 text-neutral-500" />
-            <input v-model="searchInput" class="flex-1 bg-transparent outline-none placeholder:text-neutral-500" :placeholder="(searchPlaceholder && searchPlaceholder.length) ? searchPlaceholder : t('common.searchPlaceholder')" />
-          </div>
+          <FieldInput
+            v-model:value="searchInput"
+            iconLeft="Search"
+            :placeholder="(searchPlaceholder && searchPlaceholder.length) ? searchPlaceholder : t('common.searchPlaceholder')"
+            class="flex-1"
+          />
           <slot name="toolbar" />
         </div>
+      </Card>
 
-        <slot :search="search" :searchLive="searchInput" :page="page" :per_page="pageSize" :filters="filters" />
+      <Card class="col-span-12">
+        <div class="mt-1">
+          <slot :search="search" :searchLive="searchInput" :page="page" :per_page="pageSize" :filters="filters" />
+        </div>
 
-        <PaginationBar v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
+        <PaginationBar class="mt-3 px-2" v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
           <template #extra>
             <span class="text-xs text-neutral-500">{{ (lastSyncText && lastSyncText.length) ? lastSyncText : t('common.lastSync') }}: {{ lastSyncLabel }}</span>
           </template>
         </PaginationBar>
       </Card>
-    </div>
+    </template>
+    <template #footer-content>
+
+    </template>
   </AppShell>
 </template>
 
 <script setup lang="ts">
 import AppShell from '@components/layout/AppShell.vue'
-import PageHeader from '@components/layout/PageHeader.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import Card from '@components/ui/Card.vue'
 import PaginationBar from '@components/ui/PaginationBar.vue'
-import { Search } from 'lucide-vue-next'
+import FieldInput from '@components/forms/FieldInput.vue'
 import { ref, watch, type PropType } from 'vue'
 import { useDebounceFn } from '../../common/utils/debounce'
 import { useI18n } from 'vue-i18n'
+import { useLayoutDensity } from '@/composables/layoutDensity'
+
+const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
 
 const { t } = useI18n()
 const props = defineProps({

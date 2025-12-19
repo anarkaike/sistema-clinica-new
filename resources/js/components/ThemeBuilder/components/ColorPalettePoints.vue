@@ -39,9 +39,6 @@
     </div>
 
     <div class="grid-cols-2 col-span-2 row-span-2">
-<<<<<<< Updated upstream
-      <!-- Gradiente removido -->
-=======
       <GradientPicker v-model:gradient="subconfigs" />
       <div class="mt-4">
         <div class="flex items-center justify-between w-[calc(100%-10px)] relative ml-[10px] mr-[10px]">
@@ -97,7 +94,6 @@
           <a-button size="small" danger data-testid="gradient-delete-button" @click="deleteSelectedPoint">🗑</a-button>
         </div>
       </div>
->>>>>>> Stashed changes
     </div>
 
     <div class="col-span-1">
@@ -140,12 +136,8 @@
 </template>
 
 <script setup>
-<<<<<<< Updated upstream
-import { onMounted, watch, ref, nextTick } from 'vue'
-=======
 import { onMounted, watch, ref, nextTick, computed, reactive, watchEffect } from 'vue'
 import GradientPicker from './GradientPicker.vue'
->>>>>>> Stashed changes
 import ColorPalettePointsModify from './ColorPalettePointsModify.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
