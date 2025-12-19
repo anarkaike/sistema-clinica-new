@@ -44,5 +44,6 @@
     "Unauthorized": "Não autorizado",
     "Verify Email Address": "Verifique o endereço de e-mail",
     "Whoops!": "Ops!",
-    "You are receiving this email because we received a password reset request for your account.": "Você está recebendo este e-mail porque foi solicitada a redefinição da senha da sua conta."
+    "You are receiving this email because we received a password reset request for your account.": "Você está recebendo este e-mail porque foi solicitada a redefinição da senha da sua conta.",
+    "agenda.recentAppointmentsCount": "Contagem de agendamentos recentes"
 }

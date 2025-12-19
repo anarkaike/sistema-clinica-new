@@ -236,6 +236,7 @@ const jaJP: MessageSchema = {
     settingsGeneral: '一般設定',
     settingsPackages: 'パッケージ',
     settingsProcedures: '処置',
+    servicePackages: 'サービスパッケージ',
     settingsServices: 'サービス',
     settingsUsers: 'ユーザー',
     settingsApi: 'APIリファレンス',

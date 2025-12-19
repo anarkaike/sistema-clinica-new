@@ -165,13 +165,17 @@ const zhCN: MessageSchema = {
     finance: '财务',
     reports: '报告',
     patientExperience: '患者体验',
-    agenda: '日程',
+    agenda: {
+      title: '日程',
+      recentAppointmentsCount: '{count} 最近预约'
+    },
     orders: '订单',
     patients: '患者',
     settings: '设置',
     settingsGeneral: '常规设置',
     settingsPackages: '套餐',
     settingsProcedures: '程序',
+    servicePackages: '服务包',
     settingsServices: '服务',
     settingsUsers: '用户',
     settingsApi: 'API参考',
