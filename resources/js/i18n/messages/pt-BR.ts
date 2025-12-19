@@ -198,6 +198,63 @@ export default {
     metrics: { totalPatients: 'Total de Pacientes', activePatients: 'Pacientes Ativos', totalSpend: 'Gasto Total', averageSpend: 'Gasto Médio' },
     searchPlaceholder: 'Buscar pacientes por nome, email, telefone...'
   },
+  common: {
+    searchPlaceholder: 'Buscar agendamentos e horários...',
+    user: 'Usuário',
+    cancel: 'Cancelar',
+    save: 'Salvar',
+    sync: 'Sincronizar',
+    update: 'Atualizar',
+    generateReport: 'Gerar Relatório',
+    lastSync: 'Última sincronização',
+    today: 'Hoje',
+    create: 'Criar',
+    edit: 'Editar',
+    delete: 'Excluir',
+    submit: 'Enviar',
+    all: 'Todos',
+    confirm: 'Confirmar',
+    confirmQuestion: 'Tem certeza dessa ação?',
+    clear: 'Limpar',
+    apply: 'Aplicar',
+    add: 'Adicionar',
+    close: 'Fechar',
+    loading: 'Carregando...',
+    noResults: 'Nenhum resultado encontrado',
+    unavailable: 'Indisponível',
+    select: 'Selecionar',
+    alpha: 'Alfa',
+    beta: 'Beta',
+    gamma: 'Gama',
+    delta: 'Delta',
+    monthsShort: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
+    weekdaysShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],
+    weekdaysFull: {
+      monday: 'Segunda-feira',
+      tuesday: 'Terça-feira',
+      wednesday: 'Quarta-feira',
+      thursday: 'Quinta-feira',
+      friday: 'Sexta-feira',
+      saturday: 'Sábado',
+      sunday: 'Domingo'
+    },
+    statusLabels: {
+      confirmed: 'Confirmado',
+      noShow: 'Não compareceu',
+      pending: 'Pendente',
+      cancelled: 'Cancelado',
+      rescheduled: 'Reagendado'
+    },
+    finance: {
+      income: 'Receitas',
+      expenses: 'Despesas',
+      balance: 'Saldo'
+    },
+    procedures: {
+      botox: 'Botox',
+      preenchimento: 'Preenchimento'
+    }
+  },
   components: {
     catalog: {
       title: 'Catálogo de Componentes',
