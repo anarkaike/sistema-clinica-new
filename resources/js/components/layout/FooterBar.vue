@@ -30,24 +30,27 @@
 <script setup lang="ts">
 import Icon from '@components/ui/Icon.vue'
 import { router } from '@inertiajs/vue3'
+import { PropType } from 'vue'
 
 export interface InfoFooter {
   label: string
-  icon: string
+  icon?: string
   props?: object
 }
 
 export interface ActionFooter {
   label: string
   icon: string
+  href?: string
 }
 
 defineProps({
-  infos:    { type: Array, default: () => [] as InfoFooter[]    },
-  actions:  { type: Array, default: () => [] as ActionFooter[]  },
+  infos:    { type: Array as PropType<InfoFooter[]>, default: () => [] },
+  actions:  { type: Array as PropType<ActionFooter[]>, default: () => [] },
 })
 
-function goAction(action) {
+function goAction(action: ActionFooter) {
+  console.log('goAction', action)
   if (action.href) router.visit(action.href)
 }
 </script>
