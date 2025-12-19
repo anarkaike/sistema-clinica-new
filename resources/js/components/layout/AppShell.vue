@@ -4,7 +4,6 @@
     <Sidebar :items="menuItems" v-model:collapsed="collapsed" @logout="onLogout" />
     <div v-if="!collapsed" class="fixed inset-0 bg-black/40 md:hidden z-40" @click="collapsed = true"></div>
     <div :class="[contentBase, contentShift]">
-      
       <HeaderBar
         class="fixed top-0 right-0 z-40"
         :style="headerBarStyle"
@@ -18,8 +17,15 @@
         :title="title"
         :subtitle="subtitle"
       />
-      <main class="flex flex-col pr-1.5 flex-1 !w-[100%] min-h-0 py-1 md:py-2 pl-0 md:pl-0 space-y-2 overflow-y-auto overflow-x-hidden bg-neutral-50 dark:bg-slate-950" :style="mainStyle" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;">
-        <PageHeader class="!fixed !z-10 backdrop-blur-[8px] !px-5 !px-2 !mb-1 !py-2 bg-neutral-50/60 dark:bg-slate-950/60 border-b border-neutral-200 dark:border-slate-800" :style="pageHeaderStyle" :mobileMenuInfo="props.layoutDensity" :title="titlePage || title" :subtitle="subtitlePage || subtitle">
+
+      <main
+        class="flex flex-col pr-1.5 flex-1 !w-[100%] min-h-0 py-1 md:py-2 pl-0 md:pl-0 space-y-2 overflow-y-auto overflow-x-hidden bg-neutral-50 dark:bg-slate-950"
+        :style="mainStyle" style="touch-action: pan-y; -webkit-overflow-scrolling: touch;"
+      >
+        <PageHeader
+          class="!fixed !z-10 backdrop-blur-[8px] !px-5 !px-2 !mb-1 !py-2 bg-neutral-50/60 dark:bg-slate-950/60 border-b border-neutral-200 dark:border-slate-800"
+          :style="pageHeaderStyle" :mobileMenuInfo="props.layoutDensity" :title="titlePage || title" :subtitle="subtitlePage || subtitle"
+        >
           <template #actions>
             <slot name="header-actions" />
           </template>
@@ -30,23 +36,11 @@
         </div>
       </main>
 
-      <footer class="fixed bottom-0 right-0 z-20 !h-[44px] md:!h-[47px] md:!h-[49px] px-6 py-3 gap-5 text-xs text-neutral-500 dark:text-neutral-400 flex items-center justify-between border-t border-slate-200 shadow-[0_0_25px_0_rgba(0,0,0,0.1)] backdrop-blur-[8px] bg-neutral-50/60 dark:bg-slate-950/60" :style="footerStyle">
-        <div class="hidden md:block">
-          <a-tag 
-            v-for="(info, index) in footerInfos"  :key="index"  v-bind="info.props||{}"
-            class="!py-0 !px-1 !inline-flex !gap-[4px] !border !border-solid !border-slate-200 !border-[2px]">
-            {{info.label}}
-          </a-tag>
-        </div>
-        <div class=flex-1><slot name="footer-content" /></div>  
-        <div class="inline-flex items-center gap-3 pr-15">
-          <slot name="footer-actions" />
-          <button v-for="(action, index) in _footerActions" :key="index" class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200" @click="goAction(action)" :aria-label="action.label">
-            <Icon :name="action.icon" class="w-4 h-4" />
-          </button>
-        </div>
-      </footer>
-
+      <FooterBar :style="footerStyle" :actions="_footerActions" :infos="footerInfos">
+        <template #footer-content><slot name="footer-content" /></template>
+        <template #footer-actions><slot name="footer-actions" /></template>
+      </FooterBar>
+      <AppGlobalModal />
     </div>
   </div>
 </div>
@@ -60,6 +54,8 @@ import Icon from '../ui/Icon.vue'
 import { usePage, router } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '../layout/PageHeader.vue'
+import FooterBar from '@components/layout/FooterBar.vue'
+import AppGlobalModal from '@/components/ui/AppGlobalModal.vue'
 
 const page = usePage()
 const { t } = useI18n()
@@ -69,7 +65,7 @@ function goAction(action) {
   if (action.href) router.visit(action.href)
 }
 
-const props = defineProps({ 
+const props = defineProps({
   titleIcon:    { type: String, default: '' },
   title:        { type: String, default: '' },
   subtitle:     { type: String, default: '' },
@@ -120,7 +116,7 @@ onUnmounted(() => {
 
 const contentBase = 'flex-1 flex flex-col p-1 pr-1 w-[calc(100%-4rem)] min-w-0 min-h-0 relative'
 const contentShift = computed(() => {
-  if (!isDesktop.value) return 'ml-18' 
+  if (!isDesktop.value) return 'ml-18'
   return collapsed.value ? 'md:ml-1' : 'md:ml-1'
 })
 
@@ -144,7 +140,7 @@ const footerStyle = computed(() => {
 })
 
 const pageHeaderStyle = computed(() => {
-  const topPx = 57 
+  const topPx = 57
   if (!isDesktop.value) return { position: 'fixed', top: `${topPx}px`, left: '4rem', right: '0' }
   const leftRem = collapsed.value ? 4 : 16
   return { position: 'fixed', top: `${topPx}px`, left: `${leftRem}rem`, right: '0' }
@@ -203,9 +199,9 @@ const menuItems = computed(() => [
   {
     key: 'config', label: t('menu.settings'), icon: 'Settings', children: [
       { key: 'config-geral', label: t('menu.settingsGeneral'), href: '/settings', icon: 'Settings' },
-      { key: 'config-services', label: t('menu.settingsProcedures'), href: '/settings/procedimentos', icon: 'Scissors' },
-      { key: 'config-service-packages', label: t('menu.servicePackages'), href: '/sevice-packages', icon: 'CreditCard' },
-      { key: 'config-usuarios', label: t('menu.settingsUsers'), href: '/users', icon: 'Users' },
+      { key: 'services', label: t('menu.settingsProcedures'), href: '/services', icon: 'Scissors' },
+      { key: 'service-packages', label: t('menu.servicePackages'), href: '/sevice-packages', icon: 'CreditCard' },
+      { key: 'users', label: t('menu.settingsUsers'), href: '/users', icon: 'Users' },
     ]
   }
 ])

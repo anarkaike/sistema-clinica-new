@@ -49,10 +49,8 @@
                     <button :class="view==='week' ? activeTab : ghostTab" @click="view='week'">{{ t('agenda.viewWeek') }}</button>
                     <button :class="view==='list' ? activeTab : ghostTab" @click="view='list'">{{ t('agenda.viewList') }}</button> -->
                 </div>
-                <Card>
-                    <ClinicCalendar v-if="view==='week'" :events="filteredEvents" :view="view" :date="selectedDate" :totalsByDay="totalsByDay" />
-                    <div v-else></div>
-                </Card>
+                <ClinicCalendar v-if="view==='week'" :events="filteredEvents" :view="view" :date="selectedDate" :totalsByDay="totalsByDay" />
+                <div v-else></div>
             </div>
         </div>
 

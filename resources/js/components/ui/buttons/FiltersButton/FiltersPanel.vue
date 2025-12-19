@@ -1,6 +1,6 @@
 <template>
-  <div class="w-[760px]">
-    <div class="flex items-center justify-between px-1 py-1 border-b border-neutral-200">
+  <div class="max-w-[760px] w-full min-w-[460px]">
+    <div class="flex items-center justify-between px-1 py-1 border-b border-neutral-200 gap-5">
       <div class="text-sm font-semibold">
         {{ currentCategory?.title || currentCategory?.label || t('filters.title') }}
       </div>
@@ -10,20 +10,21 @@
             @update:value="updateSearch"
           iconLeft="Search"
           :placeholder="(searchPlaceholder && searchPlaceholder.length) ? searchPlaceholder : t('common.searchPlaceholder')"
-          class="flex-1"
+          class="flex-1 -mt-1 mb-1"
         />
         <SecondaryButton
           :label="t('filters.clearAll')"
           icon="X"
           appearance="ghost"
           @click="clearAll"
+          class="-mt-1 mb-1 -mr-1"
         />
       </div>
     </div>
-    <div class="grid grid-cols-[220px_1px_1fr] h-[360px]">
+    <div class="grid grid-cols-[160px_1px_1fr] h-[360px]">
       <div class="p-0 pt-2 pr-2">
         <div class="space-y-1">
-          <button 
+          <button
             v-for="cat in computedCategories" :key="cat.key" @click="active=cat.key"
             :class="['w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm', active===cat.key ? 'bg-blue-600 !text-white' : 'hover:bg-neutral-100']"
           >
