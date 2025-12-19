@@ -3,6 +3,9 @@
 namespace Database\Factories;
 
 use App\Models\ServiceCategory;
+use App\Models\MarketVertical;
+use App\Models\Business;
+use App\Models\BusinessUnit;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ServiceCategoryFactory extends Factory
@@ -12,9 +15,9 @@ class ServiceCategoryFactory extends Factory
     public function definition(): array
     {
         return [
-            'market_vertical_id' => fake()->randomNumber(),
-            'business_id' => fake()->randomNumber(),
-            'business_unit_id' => fake()->randomNumber(),
+            'market_vertical_id' => MarketVertical::factory(),
+            'business_id' => Business::factory(),
+            'business_unit_id' => BusinessUnit::factory(),
             'name' => fake()->name(),
             'is_active' => fake()->boolean(),
             'created_by' => fake()->randomNumber(),

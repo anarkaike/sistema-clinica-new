@@ -88,6 +88,15 @@
                   </button>
                   <div class="relative">
                     <button
+                      @click="replicateSchedule(d, schedule)"
+                      class="text-purple-600 hover:text-purple-800"
+                      :title="t('settings.replicateSchedule') || 'Replicar para todos os dias'"
+                    >
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path>
+                      </svg>
+                    </button>
+                    <button
                       @click="confirmDelete(d, index)"
                       class="text-red-600 hover:text-red-800"
                       title="Excluir"
@@ -159,6 +168,7 @@ import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import FormField from '@components/forms/FormField.vue'
 import { useI18n } from 'vue-i18n'
+import * as notifyI18n from '@components/ui/notify-i18n'
 import { putJSON } from '@/services/http'
 const { t } = useI18n()
 import { autoModules } from '@/modules/auto/entities'
@@ -394,6 +404,35 @@ const clearEditingSchedule = (day) => {
 const removeSchedule = (day, index) => {
   if (workSchedules.value[day]) {
     workSchedules.value[day].splice(index, 1)
+  }
+}
+
+const replicateSchedule = (sourceDay, schedule) => {
+  let count = 0
+  days.forEach(targetDay => {
+    if (targetDay === sourceDay) return
+
+    // Ensure day is open
+    opened.value[targetDay] = true
+    
+    // Initialize array if needed
+    if (!workSchedules.value[targetDay]) {
+      workSchedules.value[targetDay] = []
+    }
+
+    // Check for duplicate
+    const exists = workSchedules.value[targetDay].some(s => 
+      s.start === schedule.start && s.end === schedule.end
+    )
+
+    if (!exists) {
+      workSchedules.value[targetDay].push({ ...schedule })
+      count++
+    }
+  })
+  
+  if (count > 0) {
+      notifyI18n.successRaw('Horário replicado para todos os dias')
   }
 }
 

@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\User;
+use App\Models\Business;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -30,6 +31,7 @@ class UserFactory extends Factory
             'updated_by' => null,
             'auth_user_id' => null,
             'deleted_by' => null,
+            'business_id' => Business::factory(),
         ];
     }
 }

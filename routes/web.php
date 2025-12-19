@@ -164,7 +164,7 @@ Route::get('/experiencia',  fn () => Inertia::render('NewPages/Dashboard/Experie
 Route::get('/settings',     fn () => Inertia::render('NewPages/Settings/SettingsPage'))                     ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/settings/procedimentos', [\App\Http\Controllers\ServiceCategoriesController::class, 'index'])->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
-Route::get('/users',        fn () => Inertia::render('Users/Index'))                        ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/users',        fn () => Inertia::render('NewPages/Users/UsersPage'))                        ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::get('/services',     fn () => Inertia::render('Services/Index'))                     ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 

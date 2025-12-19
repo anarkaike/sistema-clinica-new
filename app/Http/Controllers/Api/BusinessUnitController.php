@@ -99,16 +99,20 @@ class BusinessUnitController extends ResourceController
         $unit->save();
 
         if ($request->has('hours')) {
+            // Remove existing hours to allow full sync (handling multiple intervals and removals)
+            $unit->businessUnitHours()->delete();
+
             $hours = $request->input('hours');
             foreach ($hours as $hour) {
-                $unit->businessUnitHours()->updateOrCreate(
-                    ['day_of_week' => $hour['day_of_week']],
-                    [
+                // Only create if closed or has valid times
+                if (($hour['is_closed'] ?? false) || (!empty($hour['opening_time']) && !empty($hour['closing_time']))) {
+                    $unit->businessUnitHours()->create([
+                        'day_of_week' => $hour['day_of_week'],
                         'opening_time' => $hour['opening_time'] ?? null,
                         'closing_time' => $hour['closing_time'] ?? null,
                         'is_closed' => $hour['is_closed'] ?? false,
-                    ]
-                );
+                    ]);
+                }
             }
         }
 
