@@ -2,7 +2,7 @@
   <div>
     <div class="flex flex-col md:flex-row gap-3">
       <FormField id="image" label="Imagem" type="image" v-model="localForm.image" imageVariant="circle" class="col-span-full flex justify-center" />
-      <div class="flex-1 md:grid md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] !space-y-5 !md:space-y-0 gap-3">
+      <div class="flex-1 md:grid md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
         <FormField class="col-span-2" id="name" label="Nome do Procedimento" type="text" v-model:value="localForm.name" />
         <FormField id="duration" label="Duração (em minutos)" type="number" v-model:value="localForm.duration_minutes" />
         <FormField 
@@ -12,8 +12,8 @@
           v-model:value="displayStatus" 
           :options="statusOptions"
         />
-        <FormField id="price" label="Preço" type="text" v-model:value="localForm.price" />
-        <FormField id="price_promotional" label="Preço Promocional" type="text" v-model:value="localForm.price_promotional" />
+        <FormField id="price" label="Preço" type="money" v-model:value="localForm.price" />
+        <FormField id="price_promotional" label="Preço Promocional" type="money" v-model:value="localForm.price_promotional" />
         <FormField 
           id="category" 
           label="Categoria" 

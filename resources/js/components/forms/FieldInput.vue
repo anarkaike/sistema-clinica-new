@@ -7,6 +7,17 @@
     class="w-full"
   />
   <GradientPicker v-else-if="type==='gradient'" v-model:gradient="model" v-bind="attrs" :asPopover="true" />
+  <FieldInputMoney
+    v-else-if="type==='money'"
+    v-model:value="model"
+    :placeholder="placeholder"
+    :disabled="disabled"
+    :min="min"
+    :max="max"
+    :theme="theme"
+    :input-class="inputClass"
+    :min-width="minWidth"
+  />
   <component v-else-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" :class="inputClass" @keypress="handleKeypress">
     <template v-if="type==='textarea' && rows">
       <slot />
@@ -32,6 +43,7 @@ import { useAttrs } from 'vue'
 import Icon from '@components/ui/Icon.vue'
 import GradientPicker from '@components/ThemeBuilder/components/LibGradientPicker.vue'
 import BackgroundPicker from '@components/ThemeBuilder/components/BackgroundPicker.vue'
+import FieldInputMoney from './FieldInputMoney.vue'
 const attrs = useAttrs()
 const props = defineProps({
   type: { type: String, default: 'text' },
