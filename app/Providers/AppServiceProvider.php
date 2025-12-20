@@ -18,7 +18,43 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Registrar Repositories
+        $this->app->bind(
+            \App\Repositories\Contracts\BusinessRepositoryInterface::class,
+            \App\Repositories\BusinessRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\UserRepositoryInterface::class,
+            \App\Repositories\UserRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\MembershipRepositoryInterface::class,
+            \App\Repositories\MembershipRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\ServiceRepositoryInterface::class,
+            \App\Repositories\ServiceRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\RoleRepositoryInterface::class,
+            \App\Repositories\RoleRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\PasswordResetTokenRepositoryInterface::class,
+            \App\Repositories\PasswordResetTokenRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\UserPatientRepositoryInterface::class,
+            \App\Repositories\UserPatientRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\RoleRepositoryInterface::class,
+            \App\Repositories\RoleRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\PasswordResetTokenRepositoryInterface::class,
+            \App\Repositories\PasswordResetTokenRepository::class
+        );
     }
 
     /**
@@ -34,50 +70,53 @@ class AppServiceProvider extends ServiceProvider
         if (config('app.env') === 'production') {
             URL::forceScheme('https');
         }
-        \App\Models\AnamnesisAnswer::observe(ModelObserver::class);
-        \App\Models\AnamnesisQuestionScope::observe(ModelObserver::class);
-        \App\Models\AnamnesisQuestion::observe(ModelObserver::class);
-        \App\Models\ApiKey::observe(ModelObserver::class);
-        \App\Models\AppointmentIntegration::observe(ModelObserver::class);
-        \App\Models\Appointment::observe(ModelObserver::class);
-        \App\Models\BusinessUnitHour::observe(ModelObserver::class);
-        \App\Models\BusinessUnit::observe(ModelObserver::class);
-        \App\Models\Business::observe(ModelObserver::class);
+        // Observers específicos (podem ter lógica customizada)
+        \App\Models\AnamnesisAnswer::observe(\App\Observers\AnamnesisAnswerObserver::class);
+        \App\Models\AnamnesisQuestionScope::observe(\App\Observers\AnamnesisQuestionScopeObserver::class);
+        \App\Models\AnamnesisQuestion::observe(\App\Observers\AnamnesisQuestionObserver::class);
+        \App\Models\ApiKey::observe(\App\Observers\ApiKeyObserver::class);
+        \App\Models\AppointmentIntegration::observe(\App\Observers\AppointmentIntegrationObserver::class);
+        \App\Models\Appointment::observe(\App\Observers\AppointmentObserver::class);
+        \App\Models\BusinessUnitHour::observe(\App\Observers\BusinessUnitHourObserver::class);
+        \App\Models\BusinessUnit::observe(\App\Observers\BusinessUnitObserver::class);
+        \App\Models\Business::observe(\App\Observers\BusinessObserver::class);
+        \App\Models\CalendarIntegration::observe(\App\Observers\CalendarIntegrationObserver::class);
+        \App\Models\Lookup::observe(\App\Observers\LookupObserver::class);
+        \App\Models\MarketVertical::observe(\App\Observers\MarketVerticalObserver::class);
+        \App\Models\Membership::observe(\App\Observers\MembershipObserver::class);
+        \App\Models\Module::observe(\App\Observers\ModuleObserver::class);
+        \App\Models\NotificationSetting::observe(\App\Observers\NotificationSettingObserver::class);
+        \App\Models\PatientFeedback::observe(\App\Observers\PatientFeedbackObserver::class);
+        \App\Models\Permission::observe(\App\Observers\PermissionObserver::class);
+        \App\Models\PlanModule::observe(\App\Observers\PlanModuleObserver::class);
+        \App\Models\Plan::observe(\App\Observers\PlanObserver::class);
+        \App\Models\ProfessionalService::observe(\App\Observers\ProfessionalServiceObserver::class);
+        \App\Models\RolePermission::observe(\App\Observers\RolePermissionObserver::class);
+        \App\Models\Role::observe(\App\Observers\RoleObserver::class);
+        \App\Models\SaleItem::observe(\App\Observers\SaleItemObserver::class);
+        \App\Models\Sale::observe(\App\Observers\SaleObserver::class);
+        \App\Models\ScheduleOverride::observe(\App\Observers\ScheduleOverrideObserver::class);
+        \App\Models\ServiceCategory::observe(\App\Observers\ServiceCategoryObserver::class);
+        \App\Models\ServicePackageItem::observe(\App\Observers\ServicePackageItemObserver::class);
+        \App\Models\ServicePackage::observe(\App\Observers\ServicePackageObserver::class);
+        \App\Models\Service::observe(\App\Observers\ServiceObserver::class);
+        \App\Models\SystemNotification::observe(\App\Observers\SystemNotificationObserver::class);
+        \App\Models\Transaction::observe(\App\Observers\TransactionObserver::class);
+        \App\Models\UserPatient::observe(\App\Observers\UserPatientObserver::class);
+        \App\Models\UserProfessional::observe(\App\Observers\UserProfessionalObserver::class);
+        \App\Models\UserWorkSchedule::observe(\App\Observers\UserWorkScheduleObserver::class);
+        \App\Models\User::observe(\App\Observers\UserObserver::class);
+
+        // ModelObserver genérico para modelos sem Observer específico (dispara eventos ModelChanged)
         \App\Models\Cache::observe(ModelObserver::class);
         \App\Models\CacheLock::observe(ModelObserver::class);
-        \App\Models\CalendarIntegration::observe(ModelObserver::class);
         \App\Models\FailedJob::observe(ModelObserver::class);
         \App\Models\JobBatch::observe(ModelObserver::class);
         \App\Models\Job::observe(ModelObserver::class);
-        \App\Models\Lookup::observe(ModelObserver::class);
-        \App\Models\MarketVertical::observe(ModelObserver::class);
-        \App\Models\Membership::observe(ModelObserver::class);
         \App\Models\Migration::observe(ModelObserver::class);
-        \App\Models\Module::observe(ModelObserver::class);
-        \App\Models\NotificationSetting::observe(ModelObserver::class);
         \App\Models\PasswordResetToken::observe(ModelObserver::class);
-        \App\Models\PatientFeedback::observe(ModelObserver::class);
-        \App\Models\Permission::observe(ModelObserver::class);
-        \App\Models\PlanModule::observe(ModelObserver::class);
-        \App\Models\Plan::observe(ModelObserver::class);
-        \App\Models\ProfessionalService::observe(ModelObserver::class);
-        \App\Models\RolePermission::observe(ModelObserver::class);
-        \App\Models\Role::observe(ModelObserver::class);
-        \App\Models\SaleItem::observe(ModelObserver::class);
-        \App\Models\Sale::observe(ModelObserver::class);
-        \App\Models\ScheduleOverride::observe(ModelObserver::class);
-        \App\Models\ServiceCategory::observe(ModelObserver::class);
-        \App\Models\ServicePackageItem::observe(ModelObserver::class);
-        \App\Models\ServicePackage::observe(ModelObserver::class);
-        \App\Models\Service::observe(ModelObserver::class);
         \App\Models\Session::observe(ModelObserver::class);
-        \App\Models\SystemNotification::observe(ModelObserver::class);
-        \App\Models\Transaction::observe(ModelObserver::class);
-        \App\Models\UserPatient::observe(ModelObserver::class);
-        \App\Models\UserProfessional::observe(ModelObserver::class);
-        \App\Models\UserWorkSchedule::observe(ModelObserver::class);
-        \App\Models\User::observe(ModelObserver::class);
-        \App\Models\User::observe(\App\Observers\UserObserver::class);
+        \App\Models\PersonalAccessToken::observe(ModelObserver::class);
 
         if (config('app.env') !== 'production') {
             try {

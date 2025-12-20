@@ -20,6 +20,7 @@ Bem-vindo à documentação completa do sistema de gestão de clínica. Esta doc
 - **[Multi-Tenancy](padroes-backend/multi-tenancy.md)** - Estratégia de isolamento por tenant
 - **[Sync Endpoints](padroes-backend/sync-endpoints.md)** - Sincronização incremental (delta sync)
 - **[Error Handling](padroes-backend/error-handling.md)** - Tratamento de erros (RFC 7807)
+- **[Repositories](padroes-backend/repositories.md)** - Camada de acesso a dados
 - **[Services](padroes-backend/services.md)** - Camada de lógica de negócio
 - **[Observers](padroes-backend/observers.md)** - Eventos de Model
 
@@ -96,6 +97,7 @@ docs/
 │   ├── multi-tenancy.md
 │   ├── sync-endpoints.md
 │   ├── error-handling.md
+│   ├── repositories.md
 │   ├── services.md
 │   └── observers.md
 │
@@ -178,6 +180,9 @@ docs/
 - [Authorization](padroes-backend/authorization.md) - Policies
 - [Sync Endpoints](padroes-backend/sync-endpoints.md) - Sincronização incremental
 - [Error Handling](padroes-backend/error-handling.md) - Tratamento de erros
+- [Repositories](padroes-backend/repositories.md) - Camada de acesso a dados
+- [Services](padroes-backend/services.md) - Camada de lógica de negócio
+- [Observers](padroes-backend/observers.md) - Eventos de Model
 
 **Testes:**
 - [Testes Backend](padroes-testes/backend.md) - PHPUnit

@@ -50,7 +50,9 @@ class UserObserver
 }
 ```
 
-## Exemplo: UserObserver
+## Exemplos no Projeto
+
+### UserObserver
 
 **Arquivo:** `app/Observers/UserObserver.php`
 
@@ -198,11 +200,103 @@ public function created(User $user): void
 }
 ```
 
+### SaleItemObserver
+
+**Arquivo:** `app/Observers/SaleItemObserver.php`
+
+**Propósito:** Recalcula totais da venda quando SaleItem é criado/atualizado/deletado.
+
+```php
+public function created(SaleItem $saleItem): void
+{
+    $this->recalculateSaleTotals($saleItem->sale_id);
+}
+
+protected function recalculateSaleTotals(int $saleId): void
+{
+    $sale = Sale::find($saleId);
+    if (!$sale) {
+        return;
+    }
+
+    $totalAmount = SaleItem::where('sale_id', $saleId)
+        ->sum('total_price');
+
+    $discountAmount = $sale->discount_amount ?? 0;
+    $finalAmount = $totalAmount - $discountAmount;
+
+    $sale->update([
+        'total_amount' => $totalAmount,
+        'final_amount' => max(0, $finalAmount),
+    ]);
+}
+```
+
+### MembershipObserver
+
+**Arquivo:** `app/Observers/MembershipObserver.php`
+
+**Propósito:** Invalida cache de permissões quando Membership é criado/atualizado/deletado.
+
+```php
+public function created(Membership $membership): void
+{
+    $this->invalidateUserPermissionsCache($membership->user_id);
+}
+```
+
+### Observers Vazios
+
+Alguns Observers são criados vazios/comentados para facilitar implementação futura:
+
+```php
+class ServiceObserver
+{
+    public function created(Service $service): void
+    {
+        // Lógica adicional após criação se necessário
+    }
+    
+    public function updated(Service $service): void
+    {
+        // Lógica adicional após atualização se necessário
+    }
+    
+    public function deleted(Service $service): void
+    {
+        // Lógica adicional após exclusão se necessário
+    }
+}
+```
+
+## Registro de Observers
+
+### AppServiceProvider
+
+Todos os Observers são registrados no `AppServiceProvider::boot()`:
+
+```php
+public function boot(): void
+{
+    // Observers específicos (podem ter lógica customizada)
+    \App\Models\Business::observe(\App\Observers\BusinessObserver::class);
+    \App\Models\Membership::observe(\App\Observers\MembershipObserver::class);
+    \App\Models\SaleItem::observe(\App\Observers\SaleItemObserver::class);
+    // ... outros observers
+    
+    // ModelObserver genérico para modelos sem Observer específico
+    \App\Models\Cache::observe(ModelObserver::class);
+    \App\Models\Session::observe(ModelObserver::class);
+}
+```
+
 ## Referências
 
 - **Exemplos**: 
-  - `app/Observers/UserObserver.php`
-  - `app/Observers/ServiceObserver.php`
+  - `app/Observers/UserObserver.php` - Cria Membership automaticamente
+  - `app/Observers/SaleItemObserver.php` - Recalcula totais de venda
+  - `app/Observers/MembershipObserver.php` - Invalida cache de permissões
+  - `app/Observers/ModelObserver.php` - Observer genérico que dispara eventos ModelChanged
 
 ---
 
