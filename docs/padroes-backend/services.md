@@ -1,0 +1,132 @@
+# Services - Camada de Lógica de Negócio
+
+> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+
+## Visão Geral
+
+**Services** são classes que encapsulam lógica de negócio complexa, evitando que Controllers fiquem com muita responsabilidade.
+
+## Quando Criar um Service
+
+### ✅ Criar Service Quando:
+
+1. **Lógica complexa** que envolve múltiplos Models
+2. **Operações transacionais** que precisam rollback
+3. **Integrações externas** (APIs, webhooks)
+4. **Processamento assíncrono** ou em background
+5. **Validações de negócio** complexas
+
+### ❌ Não Criar Service Quando:
+
+1. **CRUD simples** (já coberto por Controller)
+2. **Lógica trivial** (pode ficar no Controller)
+3. **Apenas queries** (use Repository ou Model)
+
+## Estrutura Básica
+
+```php
+<?php
+
+namespace App\Services;
+
+class BusinessRegistrationService
+{
+    public function register(array $data): Business
+    {
+        return DB::transaction(function () use ($data) {
+            // Lógica complexa de registro
+            $business = Business::create($data);
+            
+            // Criar usuário admin
+            $user = User::create([...]);
+            
+            // Criar membership
+            Membership::create([...]);
+            
+            return $business;
+        });
+    }
+}
+```
+
+## Exemplos no Projeto
+
+### BusinessRegistrationService
+
+**Arquivo:** `app/Services/BusinessRegistrationService.php`
+
+**Propósito:** Orquestra registro completo de business com rollback em caso de erro.
+
+**Uso:**
+```php
+$service = new BusinessRegistrationService();
+$business = $service->register($data);
+```
+
+### TenantContext
+
+**Arquivo:** `app/Services/TenantContext.php`
+
+**Propósito:** Encapsula lógica de extração de `business_id` de diferentes fontes.
+
+**Uso:**
+```php
+$ctx = TenantContext::fromRequest($request);
+$businessId = $ctx->businessId();
+```
+
+### EvolutionService
+
+**Arquivo:** `app/Services/Integrations/EvolutionService.php`
+
+**Propósito:** Encapsula integração com Evolution API (retry, idempotência).
+
+**Uso:**
+```php
+$service = new EvolutionService();
+$result = $service->sendMessage($data);
+```
+
+## Boas Práticas
+
+### 1. Usar Transações para Operações Complexas
+
+✅ **Bom:**
+```php
+public function register(array $data): Business
+{
+    return DB::transaction(function () use ($data) {
+        // Múltiplas operações com rollback automático
+    });
+}
+```
+
+### 2. Retornar Models ou DTOs
+
+✅ **Bom:**
+```php
+public function register(array $data): Business
+{
+    return $business;
+}
+```
+
+### 3. Lançar Exceções para Erros de Negócio
+
+✅ **Bom:**
+```php
+if ($business->exists) {
+    throw new BusinessAlreadyExistsException();
+}
+```
+
+## Referências
+
+- **Exemplos**: 
+  - `app/Services/BusinessRegistrationService.php`
+  - `app/Services/TenantContext.php`
+  - `app/Services/Integrations/EvolutionService.php`
+
+---
+
+**Última atualização**: 2025-01-XX
