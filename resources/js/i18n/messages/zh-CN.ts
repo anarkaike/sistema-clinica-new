@@ -207,6 +207,8 @@ const zhCN: MessageSchema = {
   users: {
     title: '用户',
     subtitle: '管理账户与角色',
+    titlePage: '用户管理',
+    subtitlePage: '管理用户账户和角色',
     newUser: '+ 新用户',
     searchPlaceholder: '按姓名、邮箱、电话搜索用户...',
     filters: {
@@ -225,6 +227,8 @@ const zhCN: MessageSchema = {
     createSubtitle: '创建新用户',
     editTitle: '编辑用户',
     editSubtitle: '更新用户数据',
+    editUser: '编辑用户',
+    editingUser: '正在编辑用户',
     fields: { name: '姓名', email: '邮箱', phone: '电话', role: '角色' },
     placeholders: { name: '张伟', role: 'admin' },
     selectUser: '选择用户',
@@ -347,6 +351,9 @@ const zhCN: MessageSchema = {
     buttons: {
       title: '按钮',
       subtitle: '按钮变体和状态'
+    },
+    modals: {
+      quickRegister: '快速注册'
     }
   },
   dashboard: {

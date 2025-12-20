@@ -262,6 +262,7 @@ export default {
     modals: {
       title: 'Modais',
       subtitle: 'Encapsulamentos e variações de Modal/Drawer',
+      quickRegister: 'Cadastro Rápido',
       variants: {
         card: {
           title: 'Variações de Modais/Drawers',
