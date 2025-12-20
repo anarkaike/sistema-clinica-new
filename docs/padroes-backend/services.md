@@ -110,6 +110,35 @@ $service = new SaleService($saleRepository);
 $sale = $service->recalculateTotals($saleId);
 ```
 
+### BusinessUnitService
+
+**Arquivo:** `app/Services/BusinessUnitService.php`
+
+**Propósito:** Encapsula lógica de atualização de BusinessUnit e sincronização de horários de funcionamento.
+
+**Uso:**
+```php
+$service = new BusinessUnitService($businessUnitRepository);
+$unit = $service->updateWithHours($unit, $data, $hours);
+```
+
+**Implementação:**
+```php
+public function updateWithHours(BusinessUnit $unit, array $data, ?array $hours = null): BusinessUnit
+{
+    // Atualiza dados básicos
+    $unitData = Arr::except($data, ['hours']);
+    $this->repository->update($unit->business_unit_id, $unitData);
+    
+    // Sincroniza horários se fornecidos
+    if ($hours !== null) {
+        $this->syncBusinessUnitHours($unit, $hours);
+    }
+    
+    return $unit->fresh(['businessUnitHours']);
+}
+```
+
 ### BusinessRegistrationService
 
 **Arquivo:** `app/Services/BusinessRegistrationService.php`

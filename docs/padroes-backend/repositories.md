@@ -299,6 +299,8 @@ Os seguintes Controllers foram refatorados para usar Repositories:
 - `PatientController` - Usa `UserPatientRepository`
 - `PasswordResetController` - Usa múltiplos Repositories
 - `AuthController` - Usa `UserRepository`
+- `BusinessUnitController` - Usa `BusinessUnitRepository` e `BusinessUnitService`
+- `TransactionController` - Usa `TransactionRepository`
 
 ## Referências
 
