@@ -44,7 +44,7 @@ import { i18n } from './i18n'
 import { useLocaleStore } from './stores/locale'
 import { getSessionContext } from './modules/auth/data/api'
 
-try { useAuthStore(pinia).loadFromStorage() } catch {}
+try { useAuthStore(pinia).loadFromStorage() } catch { }
 
 createInertiaApp({
     resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue', { eager: true })),
@@ -106,53 +106,53 @@ createInertiaApp({
                     // Configura o locale do Ant Design Vue (reativo)
                     const current = localeStore.current.value;
                     const antdLocale =
-                      current === 'pt-BR' ? ptBR :
-                      current === 'es-ES' ? esES :
-                      current === 'ja-JP' ? jaJP :
-                      current === 'zh-CN' ? zhCN :
-                      current === 'fr-FR' ? frFR :
-                      current === 'it-IT' ? itIT :
-                      current === 'de-DE' ? deDE : enUS;
+                        current === 'pt-BR' ? ptBR :
+                            current === 'es-ES' ? esES :
+                                current === 'ja-JP' ? jaJP :
+                                    current === 'zh-CN' ? zhCN :
+                                        current === 'fr-FR' ? frFR :
+                                            current === 'it-IT' ? itIT :
+                                                current === 'de-DE' ? deDE : enUS;
 
                     return h(
-                    ConfigProvider,
-                    {
-                        locale: antdLocale,
-                        theme: theme.antdTheme,
-                        componentSize: 'middle',
-                        autoInsertSpaceInButton: true,
-                        prefixCls: 'ant',
-                        iconPrefixCls: 'anticon',
-                        getPopupContainer: () => document.body,
-                        input: {
-                            autoComplete: 'off',
-                        },
-                        form: {
-                            validateMessages: {
-                                required: 'Este campo é obrigatório',
-                                types: {
-                                    email: 'Por favor, insira um e-mail válido',
-                                    number: 'Por favor, insira um número válido',
-                                },
-                                number: {
-                                    min: 'O valor não pode ser menor que ${min}',
-                                    max: 'O valor não pode ser maior que ${max}',
-                                    range: 'O valor deve estar entre ${min} e ${max}',
-                                },
-                                string: {
-                                    len: 'Deve ter exatamente ${len} caracteres',
-                                    min: 'Deve ter pelo menos ${min} caracteres',
-                                    max: 'Não pode ter mais que ${max} caracteres',
-                                    range: 'Deve ter entre ${min} e ${max} caracteres',
-                                },
-                                pattern: {
-                                    mismatch: 'Formato inválido',
+                        ConfigProvider,
+                        {
+                            locale: antdLocale,
+                            theme: theme.antdTheme,
+                            componentSize: 'middle',
+                            autoInsertSpaceInButton: true,
+                            prefixCls: 'ant',
+                            iconPrefixCls: 'anticon',
+                            getPopupContainer: () => document.body,
+                            input: {
+                                autoComplete: 'off',
+                            },
+                            form: {
+                                validateMessages: {
+                                    required: 'Este campo é obrigatório',
+                                    types: {
+                                        email: 'Por favor, insira um e-mail válido',
+                                        number: 'Por favor, insira um número válido',
+                                    },
+                                    number: {
+                                        min: 'O valor não pode ser menor que ${min}',
+                                        max: 'O valor não pode ser maior que ${max}',
+                                        range: 'O valor deve estar entre ${min} e ${max}',
+                                    },
+                                    string: {
+                                        len: 'Deve ter exatamente ${len} caracteres',
+                                        min: 'Deve ter pelo menos ${min} caracteres',
+                                        max: 'Não pode ter mais que ${max} caracteres',
+                                        range: 'Deve ter entre ${min} e ${max} caracteres',
+                                    },
+                                    pattern: {
+                                        mismatch: 'Formato inválido',
+                                    },
                                 },
                             },
                         },
-                    },
-                    () => [h(App, props), isDev ? null : null] // h(VueQueryDevtools)
-                )
+                        () => [h(App, props), isDev ? null : null] // h(VueQueryDevtools)
+                    )
                 }
             }
         }
@@ -166,7 +166,7 @@ createInertiaApp({
                     if (msg.includes('Slot "default" invoked outside of the render function')) return
                     if (msg.includes('Slot "arrowContent" invoked outside of the render function')) return
                 }
-            } catch {}
+            } catch { }
             // eslint-disable-next-line no-console
             console.warn(msg, trace)
         }
@@ -200,7 +200,7 @@ createInertiaApp({
                         const business = biz && (biz.business_id != null) ? { business_id: Number(biz.business_id), name: biz.name } : undefined
                         const businessUnit = bu && (bu.business_unit_id != null) ? { business_unit_id: Number(bu.business_unit_id), business_id: Number(bu.business_id ?? u?.business_id ?? 0), name: bu.name } : undefined
                         auth.setSession({ user: u, business, businessUnit, membership: mem })
-                    } catch {}
+                    } catch { }
                 }
 
                 // Obtém business_id válido para isolamento
@@ -220,7 +220,7 @@ createInertiaApp({
                     try {
                         const { initBroadcastChannel } = await import('./common/storage/broadcastChannel')
                         initBroadcastChannel(businessId)
-                    } catch {}
+                    } catch { }
                 }
 
                 // Hidrata catalogs com business_id para isolamento
@@ -235,12 +235,27 @@ createInertiaApp({
                     marketCatalog.setBusinessId(businessId)
                 }
 
-                // Aguarda hydration antes de montar app
-                await Promise.all([
+                // Aguarda hydration antes de montar app com timeout de segurança
+                const hydrationStart = typeof performance !== 'undefined' ? performance.now() : Date.now()
+                const hydrationPromise = Promise.all([
                     usersCatalog.hydrate(businessId),
                     servicesCatalog.hydrate(businessId),
                     marketCatalog.hydrate(businessId)
                 ])
+
+                const timeoutPromise = new Promise((resolve) => {
+                    setTimeout(() => {
+                        console.warn('[App] Catalog hydration timeout, mounting anyway')
+                        resolve(null)
+                    }, 3000)
+                })
+
+                await Promise.race([hydrationPromise, timeoutPromise])
+
+                const hydrationTime = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - hydrationStart
+                if (hydrationTime > 1000) {
+                    console.warn(`[Performance] Catalog hydration took ${hydrationTime.toFixed(2)}ms`)
+                }
             } catch (error) {
                 console.error('Error initializing app:', error)
             } finally {

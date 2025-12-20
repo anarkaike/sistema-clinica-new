@@ -26,18 +26,51 @@ export function createEntityQueries<T>(deps: {
       queryKey: computed(() => (keys.indexes ? keys.indexes(businessId, unref(params)) : keys.list(businessId, unref(params)))),
       queryFn: async () => {
         const p = unref(params)
+        const idxKey = (keys.indexes ? keys.indexes(businessId, p) : keys.list(businessId, p))
+        const cachedIndex = store.getIndex(idxKey)
+        const maxCacheAge = 5 * 60 * 1000 // 5 minutos
+        
+        // Tentar usar dados do catalog primeiro se recentes
+        if (cachedIndex?.lastSyncAt) {
+          const cacheAge = Date.now() - (typeof cachedIndex.lastSyncAt === 'number' ? cachedIndex.lastSyncAt : new Date(cachedIndex.lastSyncAt).getTime())
+          if (cacheAge < maxCacheAge && cachedIndex.ids.length > 0) {
+            // Dados do cache são recentes, retornar imediatamente
+            const cachedRows = cachedIndex.ids
+              .map(id => store.records.get(id))
+              .filter(Boolean)
+            
+            // Buscar atualizações em background sem bloquear
+            api.list({ business_id: businessId, ...p }).then(res => {
+              if (res) {
+                const { items, meta } = res
+                items.forEach((e: any) => store.upsert(e))
+                const ids = items.map((e: any) => e.id)
+                store.setIndex(idxKey, ids, meta)
+                store.setSummary(keys.summary(businessId, p), meta)
+                store.persistNow().catch(() => {})
+              }
+            }).catch(() => {})
+            
+            return { 
+              ids: cachedIndex.ids, 
+              meta: cachedIndex.meta, 
+              rows: cachedRows,
+              fromCache: true
+            }
+          }
+        }
+        
+        // Buscar dados frescos do servidor
         const res = await api.list({ business_id: businessId, ...p })
         if (res) {
           const { items, meta } = res
           items.forEach((e: any) => store.upsert(e))
           const ids = items.map((e: any) => e.id)
-          const idxKey = (keys.indexes ? keys.indexes(businessId, p) : keys.list(businessId, p))
           store.setIndex(idxKey, ids, meta)
           store.setSummary(keys.summary(businessId, p), meta)
           try { await store.persistNow() } catch {}
           return { ids, meta, rows: items }
         } else {
-          const idxKey = (keys.indexes ? keys.indexes(businessId, p) : keys.list(businessId, p))
           const idx = store.getIndex(idxKey)
           const ids = idx?.ids || []
           const meta = idx?.meta || {}
@@ -61,6 +94,36 @@ export function createEntityQueries<T>(deps: {
         const term = String(p.search || '').trim().toLowerCase()
         const per = Number(p.per_page || 10)
         const pg = Number(p.page || 1)
+        const idxKey = (keys.indexes ? keys.indexes(businessId, p) : keys.list(businessId, p))
+        const cachedIndex = store.getIndex(idxKey)
+        
+        // Usar índice cached se disponível
+        if (cachedIndex && cachedIndex.ids.length > 0) {
+          const filtered = term 
+            ? cachedIndex.ids
+                .map(id => store.records.get(id))
+                .filter(e => e && placeholderFilter(e, term))
+            : cachedIndex.ids.map(id => store.records.get(id)).filter(Boolean)
+          
+          const total = term ? filtered.length : (cachedIndex.meta?.total || filtered.length)
+          const start = Math.max(0, (pg - 1) * per)
+          const end = start + per
+          const pageRows = filtered.slice(start, end)
+          const ids = pageRows.map(e => e.id)
+          
+          return { 
+            ids, 
+            meta: { 
+              total, 
+              per_page: per, 
+              current_page: pg,
+              fromCache: true
+            }, 
+            rows: pageRows 
+          }
+        }
+        
+        // Fallback para busca em todos os records
         const candidates: any[] = []
         for (const e of store.records.values()) {
           if (!businessId) candidates.push(e)
@@ -178,12 +241,49 @@ export function createEntityQueries<T>(deps: {
       queryFn: async () => {
         return await debounceSyncDelta(syncKey, async () => {
           const { changed, deleted, serverTime } = await api.syncDelta({ business_id: businessId, updated_since: opts.updated_since, exclude_ids: opts.exclude_ids })
+          
+          // Detecção de conflitos: verifica se dados locais foram modificados após última sync
+          const conflicts: Array<{ id: number; local: any; server: any }> = []
+          const lastSyncAt = opts.updated_since ? new Date(opts.updated_since).getTime() : 0
+          
+          changed.forEach((serverEntity: any) => {
+            const localEntity = store.records.get(serverEntity.id)
+            
+            if (localEntity && localEntity.updated_at && serverEntity.updated_at) {
+              const localTime = new Date(localEntity.updated_at).getTime()
+              const serverTime = new Date(serverEntity.updated_at).getTime()
+              
+              // Se local foi modificado depois da última sync E server também foi modificado
+              if (localTime > lastSyncAt && serverTime > lastSyncAt && localTime !== serverTime) {
+                conflicts.push({
+                  id: serverEntity.id,
+                  local: localEntity,
+                  server: serverEntity
+                })
+              }
+            }
+          })
+          
+          // Aplicar mudanças normalmente (server wins por padrão)
           changed.forEach((e: any) => store.upsert(e))
           deleted.forEach((d: { id: number }) => store.remove(d.id))
+          
+          // Emitir evento de conflitos para UI resolver se necessário
+          if (conflicts.length > 0 && typeof window !== 'undefined') {
+            window.dispatchEvent(new CustomEvent('sync:conflicts', {
+              detail: { conflicts, businessId }
+            }))
+          }
+          
           const key = (keys.indexes ? keys.indexes(businessId, opts.params || {}) : keys.list(businessId, opts.params || {}))
           const idx = store.getIndex(key)
           if (idx) store.setIndex(key, idx.ids, { ...idx.meta, lastSyncAt: serverTime })
-          return { changedIds: changed.map((c: any) => c.id), deletedIds: deleted.map((d: { id: any }) => d.id) }
+          
+          return { 
+            changedIds: changed.map((c: any) => c.id), 
+            deletedIds: deleted.map((d: { id: any }) => d.id),
+            conflicts
+          }
         })
       },
       staleTime: 0
