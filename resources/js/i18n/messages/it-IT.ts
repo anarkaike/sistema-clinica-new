@@ -261,7 +261,8 @@ const itIT: MessageSchema = {
     createTitle: '+ Nuovo Paziente',
     tabs: { list: 'Elenco Pazienti', recentProcedures: 'Procedure Recenti' },
     metrics: { totalPatients: 'Pazienti Totali', activePatients: 'Pazienti Attivi', totalSpend: 'Spesa Totale', averageSpend: 'Spesa Media' },
-    searchPlaceholder: 'Cerca pazienti per nome, e‑mail, telefono...'
+    searchPlaceholder: 'Cerca pazienti per nome, e‑mail, telefono...',
+    filters: { origin: 'Origine' }
   },
   users: {
     title: 'Utenti',
@@ -617,6 +618,24 @@ const itIT: MessageSchema = {
       cancelled: 'Annullati',
       rescheduled: 'Riprogrammati'
     }
+  },
+  roles: {
+    title: 'Ruoli',
+    subtitle: 'Gestisci i ruoli di accesso',
+    searchPlaceholder: 'Cerca ruoli...',
+    newRole: 'Nuovo Ruolo',
+    createTitle: 'Crea Ruolo',
+    createSubtitle: 'Crea un nuovo ruolo di accesso',
+    editTitle: 'Modifica Ruolo',
+    editSubtitle: 'Aggiorna ruolo di accesso',
+    roleName: 'Nome del Ruolo',
+    slug: 'Slug',
+    description: 'Descrizione',
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Permessi amministrativi' },
+    created: 'Ruolo creato con successo',
+    updated: 'Ruolo aggiornato con successo',
+    saveFailed: 'Salvataggio fallito',
+    invalidData: 'Dati non validi'
   },
   pagination: { page: 'Pagina', of: 'di', itemsPerPage: 'Elementi per pagina:', prev: 'Precedente', next: 'Successivo' },
 };

@@ -193,7 +193,8 @@ const zhCN: MessageSchema = {
     createTitle: '+ 新患者',
     tabs: { list: '患者列表', recentProcedures: '近期项目' },
     metrics: { totalPatients: '患者总数', activePatients: '活跃患者', totalSpend: '总支出', averageSpend: '平均支出' },
-    searchPlaceholder: '按姓名、邮箱、电话搜索患者...'
+    searchPlaceholder: '按姓名、邮箱、电话搜索患者...',
+    filters: { origin: '来源' }
   },
   users: {
     title: '用户',
@@ -578,6 +579,24 @@ const zhCN: MessageSchema = {
       cancelled: '已取消',
       rescheduled: '改期'
     }
+  },
+  roles: {
+    title: '角色',
+    subtitle: '管理访问角色',
+    searchPlaceholder: '搜索角色...',
+    newRole: '新角色',
+    createTitle: '创建角色',
+    createSubtitle: '创建新的访问角色',
+    editTitle: '编辑角色',
+    editSubtitle: '更新访问角色',
+    roleName: '角色名称',
+    slug: 'Slug',
+    description: '描述',
+    placeholders: { roleName: '管理员', slug: 'admin', description: '管理权限' },
+    created: '角色创建成功',
+    updated: '角色更新成功',
+    saveFailed: '保存失败',
+    invalidData: '无效数据'
   },
   pagination: { page: '页', of: '的', itemsPerPage: '每页条目数:', prev: '上一页', next: '下一页' },
 };

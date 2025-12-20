@@ -254,7 +254,8 @@ const jaJP: MessageSchema = {
     createTitle: '+ 新規患者',
     tabs: { list: '患者一覧', recentProcedures: '最近の施術' },
     metrics: { totalPatients: '患者総数', activePatients: 'アクティブ患者', totalSpend: '合計支出', averageSpend: '平均支出' },
-    searchPlaceholder: '氏名・メール・電話で患者を検索...'
+    searchPlaceholder: '氏名・メール・電話で患者を検索...',
+    filters: { origin: '起源' }
   },
   users: {
     title: 'ユーザー',
@@ -617,6 +618,24 @@ const jaJP: MessageSchema = {
       cancelled: 'キャンセル',
       rescheduled: '再予約'
     }
+  },
+  roles: {
+    title: '役割',
+    subtitle: 'アクセス役割を管理',
+    searchPlaceholder: '役割を検索...',
+    newRole: '新しい役割',
+    createTitle: '役割を作成',
+    createSubtitle: '新しいアクセス役割を作成',
+    editTitle: '役割を編集',
+    editSubtitle: 'アクセス役割を更新',
+    roleName: '役割名',
+    slug: 'スラッグ',
+    description: '説明',
+    placeholders: { roleName: '管理者', slug: 'admin', description: '管理権限' },
+    created: '役割が正常に作成されました',
+    updated: '役割が正常に更新されました',
+    saveFailed: '保存に失敗しました',
+    invalidData: '無効なデータ'
   },
   pagination: { page: 'ページ', of: 'の', itemsPerPage: '1ページあたりの件数:', prev: '前へ', next: '次へ' },
 };
