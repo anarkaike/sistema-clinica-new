@@ -12,35 +12,6 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
   async function readPersist() { return await readEntity(entityKey, currentBusinessId) }
   async function writePersist(payload: any) { return await writeEntity(entityKey, payload, currentBusinessId) }
 
-  // Configura listener para sincronização entre abas
-  function setupBroadcastSync() {
-    if (unsubscribeBroadcast) {
-      unsubscribeBroadcast()
-    }
-
-    unsubscribeBroadcast = onCatalogUpdate((data) => {
-      if (data.entityKey === entityKey && data.type === 'CATALOG_UPSERT' && data.entity) {
-        // Atualiza registro recebido de outra aba
-        const store = useCatalogStore()
-        if (store) {
-          store.records.set(data.entity.id, data.entity)
-          if (!store.order.includes(data.entity.id)) {
-            store.order.push(data.entity.id)
-          }
-        }
-      } else if (data.entityKey === entityKey && data.type === 'CATALOG_REMOVE' && data.entityId) {
-        // Remove registro recebido de outra aba
-        const store = useCatalogStore()
-        if (store) {
-          store.records.delete(data.entityId)
-          store.order = store.order.filter(id => id !== data.entityId)
-        }
-      }
-    })
-  }
-
-  let useCatalogStore: () => any = () => null
-
   const store = defineStore(storeName, {
     state: () => ({
       records: new Map<number, T>(),
@@ -74,7 +45,7 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
           this.indexes = {}
           this.summaries = {}
           this.hydrated = false
-          setupBroadcastSync(this)
+          setupBroadcastSync()
         }
       },
       async hydrate(bid?: number | null) {
@@ -94,7 +65,7 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
             const ord: number[] = Array.isArray(payload.order) ? payload.order : []
             if (list.length) {
               this.records = new Map<number, T>()
-              ;(list as any[]).forEach((e: any) => { this.records.set(e.id, e as T) })
+                ; (list as any[]).forEach((e: any) => { this.records.set(e.id, e as T) })
             }
             if (ord.length) {
               this.order = ord
@@ -116,7 +87,7 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
 
           // Configura sincronização entre abas após hydration
           setupBroadcastSync()
-        } catch {}
+        } catch { }
         this.hydrated = true
         this.hydrating = false
       },
@@ -129,7 +100,7 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
           const idxArr = idxEntries.map(([key, v]) => ({ key, ids: cloneJSON(v.ids), meta: cloneJSON(v.meta), lastSyncAt: v.lastSyncAt }))
           const sumEntries = Object.entries(this.summaries as Record<string, { meta: any; lastSyncAt?: number }>)
           const sumArr = sumEntries.map(([key, v]) => ({ key, meta: cloneJSON(v.meta), lastSyncAt: v.lastSyncAt }))
-          try { await writePersist({ records: recordsArr, order: orderArr, indexes: idxArr, summaries: sumArr }) } catch {}
+          try { await writePersist({ records: recordsArr, order: orderArr, indexes: idxArr, summaries: sumArr }) } catch { }
         }, 750)
       },
       async persistNow() {
@@ -173,6 +144,32 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
     }
   })
 
-  storeInstance = store
+  // Configura listener para sincronização entre abas
+  function setupBroadcastSync() {
+    if (unsubscribeBroadcast) {
+      unsubscribeBroadcast()
+    }
+
+    unsubscribeBroadcast = onCatalogUpdate((data) => {
+      if (data.entityKey === entityKey && data.type === 'CATALOG_UPSERT' && data.entity) {
+        // Atualiza registro recebido de outra aba
+        const storeInstance = store()
+        if (storeInstance) {
+          storeInstance.records.set(data.entity.id, data.entity)
+          if (!storeInstance.order.includes(data.entity.id)) {
+            storeInstance.order.push(data.entity.id)
+          }
+        }
+      } else if (data.entityKey === entityKey && data.type === 'CATALOG_REMOVE' && data.entityId) {
+        // Remove registro recebido de outra aba
+        const storeInstance = store()
+        if (storeInstance) {
+          storeInstance.records.delete(data.entityId)
+          storeInstance.order = storeInstance.order.filter(id => id !== data.entityId)
+        }
+      }
+    })
+  }
+
   return store
 }

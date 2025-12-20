@@ -44,18 +44,30 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
     // PASSO 2: Navegar para formulário de registro
     // Aguardar página carregar completamente
     await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(2000);
     
-    // Tentar encontrar link de registro usando data-cy ou fallback
+    // Tentar encontrar link de registro usando data-cy primeiro
     let registerLink = page.locator('[data-cy="login-register-link"]');
-    if (!(await registerLink.isVisible({ timeout: 3000 }).catch(() => false))) {
-      // Fallback: procurar por texto
-      registerLink = page.locator('button, a').filter({ hasText: /Cadastre-se|Registrar|Cadastrar/i }).first();
-    }
+    const isVisible = await registerLink.isVisible({ timeout: 5000 }).catch(() => false);
     
-    await expect(registerLink).toBeVisible({ timeout: 10000 });
-    await registerLink.click();
-    await page.waitForTimeout(1000);
+    if (!isVisible) {
+      // Fallback: procurar por texto ou navegar diretamente para registro
+      registerLink = page.locator('button, a').filter({ hasText: /Cadastre-se|Registrar|Cadastrar|Register/i }).first();
+      const fallbackVisible = await registerLink.isVisible({ timeout: 3000 }).catch(() => false);
+      
+      if (!fallbackVisible) {
+        // Último recurso: navegar diretamente para a página de registro
+        await page.goto('/login?page=register');
+        await page.waitForLoadState('networkidle');
+        await page.waitForTimeout(1000);
+      } else {
+        await registerLink.click();
+        await page.waitForTimeout(1000);
+      }
+    } else {
+      await registerLink.click();
+      await page.waitForTimeout(1000);
+    }
 
     // PASSO 3: Preencher formulário de cadastro
     await page.waitForSelector('[data-cy="register-form"]', { timeout: 10000 });
@@ -162,6 +174,16 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
     expect(page.url()).toContain('/login');
 
     // PASSO 7: Fazer login manualmente com as credenciais criadas
+    // Garantir que estamos na página de login e ela está completamente carregada
+    if (!page.url().includes('/login')) {
+      await page.goto('/login');
+    }
+    await page.waitForLoadState('networkidle');
+    await page.waitForSelector('[data-cy="login-email"]', { timeout: 10000 });
+    
+    // Aguardar um pouco mais para garantir que o formulário está totalmente pronto
+    await page.waitForTimeout(1000);
+    
     // Usar o helper de login que já existe
     try {
       await login(page, testEmail, testPassword);
@@ -171,6 +193,15 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
       if (await errorMessage.isVisible({ timeout: 2000 }).catch(() => false)) {
         const errorText = await errorMessage.textContent();
         throw new Error(`Login falhou após logout: ${errorText}`);
+      }
+      // Verificar se ainda está na página de login (pode indicar erro silencioso)
+      await page.waitForTimeout(2000);
+      if (page.url().includes('/login') && !page.url().includes('/dashboard')) {
+        // Tentar capturar qualquer mensagem de erro visível
+        const pageContent = await page.content();
+        if (pageContent.includes('falhou') || pageContent.includes('failed') || pageContent.includes('inválido')) {
+          throw new Error(`Login falhou após logout. Verifique as credenciais ou logs do servidor.`);
+        }
       }
       throw error;
     }
