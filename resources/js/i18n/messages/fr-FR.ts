@@ -185,7 +185,8 @@ const frFR: MessageSchema = {
     createTitle: '+ Nouveau Patient',
     tabs: { list: 'Liste des Patients', recentProcedures: 'Procédures Récentes' },
     metrics: { totalPatients: 'Total de Patients', activePatients: 'Patients Actifs', totalSpend: 'Dépense Totale', averageSpend: 'Dépense Moyenne' },
-    searchPlaceholder: 'Rechercher des patients par nom, e‑mail, téléphone...'
+    searchPlaceholder: 'Rechercher des patients par nom, e‑mail, téléphone...',
+    filters: { origin: 'Origine' }
   },
   components: {
     catalog: {
@@ -327,6 +328,24 @@ const frFR: MessageSchema = {
     thisMonth: 'Ce mois‑ci'
   },
   sales: { title: 'Ventes', subtitle: 'Gérer les ventes', searchPlaceholder: 'Rechercher des ventes...' },
+  roles: {
+    title: 'Rôles',
+    subtitle: 'Gérer les rôles d\'accès',
+    searchPlaceholder: 'Rechercher des rôles...',
+    newRole: 'Nouveau Rôle',
+    createTitle: 'Créer un Rôle',
+    createSubtitle: 'Créer un nouveau rôle d\'accès',
+    editTitle: 'Modifier le Rôle',
+    editSubtitle: 'Mettre à jour le rôle d\'accès',
+    roleName: 'Nom du Rôle',
+    slug: 'Slug',
+    description: 'Description',
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Permissions administratives' },
+    created: 'Rôle créé avec succès',
+    updated: 'Rôle mis à jour avec succès',
+    saveFailed: 'Échec de l\'enregistrement',
+    invalidData: 'Données invalides'
+  },
   transactions: { title: 'Transactions', subtitle: 'Gérer les transactions', searchPlaceholder: 'Rechercher des transactions...' },
   experience: {
     title: 'Expérience du Patient',

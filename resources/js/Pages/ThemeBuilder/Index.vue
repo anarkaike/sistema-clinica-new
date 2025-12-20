@@ -1,10 +1,10 @@
 <template>
     <AppShell>
         <a-tabs v-model:activeKey="jsonTabKey" class="h-[calc(100vh-150px)]">
-            <a-tab-pane key="full" tab="Tema completo" class="h-full">
+            <a-tab-pane key="full" :tab="t('themeBuilder.tabs.full')" class="h-full">
                 <ThemeBuilder />
             </a-tab-pane>
-            <a-tab-pane key="filtered" tab="Por paleta e aparência" class="h-[calc(100vh-600px)]">
+            <a-tab-pane key="filtered" :tab="t('themeBuilder.tabs.filtered')" class="h-[calc(100vh-600px)]">
 
                 <div class="space-y-6">
                     <div class="rounded-[10px] px-4 py-3 bg-white">
@@ -269,13 +269,13 @@
                             <div class="rounded-[10px] h-[calc(100vh-500px)] border px-4 py-3 bg-white">
                                 <div class="text-sm font-bold mb-2">JSON do Tema</div>
                                 <a-tabs v-model:activeKey="jsonTabKey" class="h-[calc(100vh-600px)]">
-                                    <a-tab-pane key="full" tab="Tema completo">
+                                    <a-tab-pane key="full" :tab="t('themeBuilder.tabs.full')">
                                         <pre
                                             class="!text-[10px] overflow-auto h-[calc(100vh-640px)] p-3 bg-neutral-50 dark:bg-slate-800 rounded">{{
                                                 jsonStr
                                             }}</pre>
                                     </a-tab-pane>
-                                    <a-tab-pane key="filtered" tab="Por paleta e aparência"
+                                    <a-tab-pane key="filtered" :tab="t('themeBuilder.tabs.filtered')"
                                                 class="h-[calc(100vh-600px)]">
                                         <textarea v-model="jsonEditable"
                                                   class="text-[10px] font-mono w-full h-[calc(100vh-640px)] p-3 border rounded bg-neutral-50 dark:bg-slate-800"></textarea>
@@ -299,7 +299,9 @@ import CardNew                                                                  
 import Icon                                                                                                   from '../../components/ui/Icon.vue'
 import { loadThemePreset, resolveTokenTheme, composeLinearGradient, pickVariant, type Appearance, type Mode, type ResolveOptions } from '../../utils/paletteEngine'
 import AppShell                                                                                               from '@components/layout/AppShell.vue'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const appearance = ref<Appearance>('soft')
 const variant = ref<string>('neutral')
 const variants = [

@@ -204,7 +204,8 @@ export default {
     createTitle: 'Novo Paciente',
     tabs: { list: 'Lista de Pacientes', recentProcedures: 'Procedimentos Recentes' },
     metrics: { totalPatients: 'Total de Pacientes', activePatients: 'Pacientes Ativos', totalSpend: 'Gasto Total', averageSpend: 'Gasto Médio' },
-    searchPlaceholder: 'Buscar pacientes por nome, email, telefone...'
+    searchPlaceholder: 'Buscar pacientes por nome, email, telefone...',
+    filters: { origin: 'Origem' }
   },
   components: {
     catalog: {
@@ -800,8 +801,12 @@ export default {
       discount: 'Desconto',
       final: 'Valor Final',
       status: 'Status',
-      notes: 'Observações'
+      notes: 'Observações',
+      date: 'Data',
+      amount: 'Valor',
+      paymentMethod: 'Método de Pagamento'
     },
+    registerPayment: 'Registrar pagamento',
     created: 'Venda criada com sucesso',
     updated: 'Venda atualizada com sucesso',
     saveFailed: 'Falha ao salvar',
@@ -877,6 +882,24 @@ export default {
     decrease: 'diminuição',
     improved: 'melhorou',
     worsened: 'piorou'
+  },
+  roles: {
+    title: 'Perfis',
+    subtitle: 'Gerencie perfis de acesso',
+    searchPlaceholder: 'Buscar perfis...',
+    newRole: 'Novo Perfil',
+    createTitle: 'Criar Perfil',
+    createSubtitle: 'Criar um novo perfil de acesso',
+    editTitle: 'Editar Perfil',
+    editSubtitle: 'Atualizar perfil de acesso',
+    roleName: 'Nome do Perfil',
+    slug: 'Slug',
+    description: 'Descrição',
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Permissões administrativas' },
+    created: 'Perfil criado com sucesso',
+    updated: 'Perfil atualizado com sucesso',
+    saveFailed: 'Falha ao salvar',
+    invalidData: 'Dados inválidos'
   },
   transactions: {
     title: 'Transações',

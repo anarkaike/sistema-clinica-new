@@ -199,7 +199,8 @@ export default {
     createTitle: '+ Nuevo Paciente',
     tabs: { list: 'Lista de Pacientes', recentProcedures: 'Procedimientos Recientes' },
     metrics: { totalPatients: 'Total de Pacientes', activePatients: 'Pacientes Activos', totalSpend: 'Gasto Total', averageSpend: 'Gasto Medio' },
-    searchPlaceholder: 'Buscar pacientes por nombre, correo, teléfono...'
+    searchPlaceholder: 'Buscar pacientes por nombre, correo, teléfono...',
+    filters: { origin: 'Origen' }
   },
   users: {
     title: 'Usuarios',
@@ -498,8 +499,50 @@ export default {
   sales: { 
     title: 'Ventas', 
     subtitle: 'Gestionar ventas', 
-    searchPlaceholder: 'Buscar ventas...' 
-  }, 
+    searchPlaceholder: 'Buscar ventas...',
+    createTitle: 'Nueva Venta',
+    createSubtitle: 'Crear nueva venta',
+    editTitle: 'Editar Venta',
+    editSubtitle: 'Actualizar datos de la venta',
+    fields: {
+      total: 'Valor Total',
+      discount: 'Descuento',
+      final: 'Valor Final',
+      status: 'Estado',
+      notes: 'Observaciones',
+      date: 'Fecha',
+      amount: 'Valor',
+      paymentMethod: 'Método de Pago'
+    },
+    registerPayment: 'Registrar pago',
+    created: 'Venta creada con éxito',
+    updated: 'Venta actualizada con éxito',
+    saveFailed: 'Error al guardar',
+    summaryTitle: 'Resumen',
+    itemsTotal: 'Total de Items',
+    discount: 'Descuento',
+    finalTotal: 'Total Final',
+    paymentsTotal: 'Total de Pagos',
+    balance: 'Saldo'
+  },
+  roles: {
+    title: 'Roles',
+    subtitle: 'Gestionar roles de acceso',
+    searchPlaceholder: 'Buscar roles...',
+    newRole: 'Nuevo Rol',
+    createTitle: 'Crear Rol',
+    createSubtitle: 'Crear un nuevo rol de acceso',
+    editTitle: 'Editar Rol',
+    editSubtitle: 'Actualizar rol de acceso',
+    roleName: 'Nombre del Rol',
+    slug: 'Slug',
+    description: 'Descripción',
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Permisos administrativos' },
+    created: 'Rol creado con éxito',
+    updated: 'Rol actualizado con éxito',
+    saveFailed: 'Error al guardar',
+    invalidData: 'Datos inválidos'
+  },
   transactions: { 
     title: 'Transacciones', 
     subtitle: 'Gestionar transacciones', 
