@@ -29,11 +29,11 @@
     <template #default="{ search, searchLive, page, per_page, filters }">
       <div class="card-lg">
         <ListUsers
-          :businessId="businessId" 
-          :search="search" 
-          :searchLive="searchLive" 
-          :page="page" 
-          :per_page="per_page" 
+          :businessId="businessId"
+          :search="search"
+          :searchLive="searchLive"
+          :page="page"
+          :per_page="per_page"
           :filters="filters"
           @edit-click="handleEditUser"
           @delete-click="handleDeleteUser"

@@ -18,6 +18,9 @@ class ServiceCategoryRequest extends Request
 
     public function updateRules(): array
     {
-        return [];
+        return [
+            'name' => 'sometimes|string|max:255',
+            'is_active' => 'sometimes|boolean',
+        ];
     }
 }

@@ -120,14 +120,14 @@ class ServiceCategoriesCrudTest extends TestCase
             'name' => 'Outra Categoria',
         ]);
 
-        // Try to view
+        // Try to view - should return 404 to not leak existence
         $response = $this->actingAs($this->user)
             ->withHeader('X-Business-Id', (string) $this->business->business_id)
             ->getJson("/api/v1/service-categories/{$otherCategory->service_categorie_id}");
         
-        $response->assertStatus(403); // Policy blocks access to other tenant's resources
+        $response->assertStatus(404); // Scope filters return 404, not 403
 
-        // Try to update
+        // Try to update - should return 403 as we authorize before filtering
         $response = $this->actingAs($this->user)
             ->withHeader('X-Business-Id', (string) $this->business->business_id)
             ->putJson("/api/v1/service-categories/{$otherCategory->service_categorie_id}", ['name' => 'Hacked']);
