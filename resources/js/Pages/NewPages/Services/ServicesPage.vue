@@ -23,6 +23,11 @@
     :formModalEditTitle="t('services.editService')"
     :formModalEditSubtitle="t('services.editingService')"
     :createButtonLabel="t('services.newService')"
+    :title-links="[{
+      label: t('services.categories'),
+      icon: 'Category',
+      to: '/services/categories'
+    }]"
   >
     <template #header-actions>
       <FiltersButton :categories="serviceFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
