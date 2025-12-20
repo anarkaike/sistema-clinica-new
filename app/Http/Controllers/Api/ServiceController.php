@@ -7,6 +7,7 @@ use App\Http\Requests\ServiceRequest;
 use App\Http\Requests\SyncServicesRequest;
 use App\Models\Service;
 use App\Repositories\Contracts\ServiceRepositoryInterface;
+use App\Services\TenantContext;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 
