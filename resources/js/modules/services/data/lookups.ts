@@ -15,9 +15,33 @@ export async function getServiceStatusOptions(idMode: 'id' | 'value' = 'id') {
  * Hook reativo para buscar opções de status de serviço
  * Filtrado por entidade 'services' e campo 'status'
  * Retorna um objeto com data, isLoading, etc. do vue-query
+ * Remove duplicatas baseado no value quando idMode é 'value'
  */
 export function useServiceStatusOptions(idMode: 'id' | 'value' = 'id') {
-  return useEntityFieldOptions('services', 'status', { idMode })
+  const query = useEntityFieldOptions('services', 'status', { idMode })
+  
+  // Remove duplicatas quando idMode é 'value' para evitar opções repetidas
+  const deduplicatedData = computed(() => {
+    const queryData = query.data as any
+    const options = queryData?.value || queryData || []
+    if (!Array.isArray(options)) {
+      return []
+    }
+    
+    if (idMode === 'value') {
+      // Remove duplicatas baseado no value
+      return options.filter(
+        (opt: any, index: number, self: any[]) =>
+          index === self.findIndex((o: any) => o.value === opt.value)
+      )
+    }
+    return options
+  })
+  
+  return {
+    ...query,
+    data: deduplicatedData
+  }
 }
 
 /**
