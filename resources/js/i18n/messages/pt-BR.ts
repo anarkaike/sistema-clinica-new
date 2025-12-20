@@ -37,15 +37,15 @@ export default {
     }
   },
   auth: {
-    login:           'Entrar',
-    registerBusiness:'Registrar',
-    backToLogin:     'Voltar ao login',
-    register:        'Cadastre-se',
-    forgotPassword:  'Esqueci minha senha',
-    resetPassword:   'Redefinir senha',
+    login: 'Entrar',
+    registerBusiness: 'Registrar',
+    backToLogin: 'Voltar ao login',
+    register: 'Cadastre-se',
+    forgotPassword: 'Esqueci minha senha',
+    resetPassword: 'Redefinir senha',
     registerSuccess: 'Registrado com sucesso!',
-    sendResetLink:   'Enviar link de reset de senha',
-    loginFailed:     'Falha no login. Verifique suas credenciais.',
+    sendResetLink: 'Enviar link de reset de senha',
+    loginFailed: 'Falha no login. Verifique suas credenciais.',
     creatingSession: 'Criando sessão...'
   },
   app: { title: 'ClinicaCare', welcome: 'Bem-vindo!', footer: 'ClinicaCare © 2023' },
@@ -551,8 +551,8 @@ export default {
     summary: 'Resumo', professional: 'Profissional', searchProfessionals: 'Buscar profissionais...', category: 'Categoria', procedure: 'Procedimento',
     searchProcedures: 'Buscar procedimentos...', period: 'Período', thisWeek: 'Esta Semana', thisMonth: 'Este Mês', todayPill: 'Hoje'
     , statusPending: 'Pendente', statusConfirmed: 'Confirmado', statusRescheduled: 'Reagendado', statusDone: 'Concluído', statusCanceled: 'Cancelado', statusNoShow: 'No-Show',
-          recentAppointmentsCount: '{count} agendamentos recentes'
-        },
+    recentAppointmentsCount: '{count} agendamentos recentes'
+  },
   theme: {
     buttons: {
       standardAppearance: 'Aparência padrão por função',
@@ -1151,8 +1151,8 @@ export default {
     thisYear: 'Este ano',
     lastYear: 'Ano passado',
     customRange: 'Período personalizado',
-    monthsShort: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
-    weekdaysShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],
+    monthsShort: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+    weekdaysShort: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
     weekdaysFull: {
       monday: 'Segunda-feira',
       tuesday: 'Terça-feira',
@@ -1167,7 +1167,7 @@ export default {
       noShow: 'No-Show',
       pending: 'Pendentes',
       cancelled: 'Cancelados',
-    rescheduled: 'Reagendados'
+      rescheduled: 'Reagendados'
     },
     finance: {
       income: 'Entradas',
@@ -1184,7 +1184,7 @@ export default {
       limpezaPele: 'Limpeza de Pele',
       modeladora360: 'Modeladora 360',
       drenagemRedutoraTermoterapia: 'Drenagem Redutora com Termoterapia',
-    consultaPreventiva: 'Consulta Preventiva',
+      consultaPreventiva: 'Consulta Preventiva',
       consultaPreventivaPele: 'Consulta Preventiva de Pele',
       laser: 'Laser',
       microagulhamento: 'Microagulhamento',

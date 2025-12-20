@@ -55,8 +55,8 @@ export default {
     login: 'Login', register: 'Register', username: 'Username', password: 'Password',
     registerBusiness: 'Register My Business', backToLogin: 'Back to Login',
     unitEmail: 'Unit Email', yourName: 'Your Name', yourEmail: 'Your Email', passwordConfirm: 'Confirm Password',
-    sendResetLink:   'Reset password',
-    forgotPassword:  'Forgot password',
+    sendResetLink: 'Reset password',
+    forgotPassword: 'Forgot password',
     creatingSession: 'Creating session...'
   },
   filters: { title: 'Filters', clearAll: 'Clear filters', clear: 'Clear', searchPlaceholder: 'Search...', noneActive: 'No active filters', selectCategoryHint: 'Select a category on the side to start', summary: 'Summary', period: 'Period', dermatology: 'Dermatology', aesthetic: 'Aesthetic', select: 'Select' },
@@ -73,8 +73,8 @@ export default {
     unavailable: 'Unavailable',
     select: 'Select',
     alpha: 'Alpha', beta: 'Beta', gamma: 'Gamma', delta: 'Delta',
-    monthsShort: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-    weekdaysShort: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    weekdaysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     weekdaysFull: {
       monday: 'Monday',
       tuesday: 'Tuesday',
@@ -139,7 +139,7 @@ export default {
     orders: 'Orders', patients: 'Patients', settings: 'Settings', settingsGeneral: 'General',
     settingsPackages: 'Packages', settingsProcedures: 'Procedures',
     servicePackages: 'Service Packages', settingsServices: 'Services',
-    settingsUsers: 'Users', settingsApi: 'API Reference', components: 'Components', apiDocs: 'API Docs', 
+    settingsUsers: 'Users', settingsApi: 'API Reference', components: 'Components', apiDocs: 'API Docs',
     themeBuilder: 'Theme Builder',
     sales: 'Sales',
     transactions: 'Transactions',
@@ -357,13 +357,13 @@ export default {
     editSubtitle: 'Update service data',
     status: 'Status',
     searchPlaceholder: 'Search services by name, code or description...',
-    fields: { 
-      name: 'Name', 
-      description: 'Description', 
-      duration: 'Duration (min)', 
-      price: 'Price', 
-      pricePromotional: 'Promotional Price', 
-      active: 'Active', 
+    fields: {
+      name: 'Name',
+      description: 'Description',
+      duration: 'Duration (min)',
+      price: 'Price',
+      pricePromotional: 'Promotional Price',
+      active: 'Active',
       packageOnly: 'Package only',
       status: 'Status',
       category: 'Category',
@@ -434,7 +434,8 @@ export default {
     loginScreenPreview: 'Login Screen Preview',
     brandIdentity: 'Business Identity', corporateName: 'Corporate Name', brandColors: 'Brand Colors', brandImages: 'Brand Images',
     image: { logo: 'Logo', loginBackground: 'Login Screen Background' },
-    color: { brand: 'Brand Color', primary: 'Primary Color', secondary: 'Secondary Color', highlight: 'Highlight Color', textGeneral: 'General Text Color', textSoft: 'Soft Text Color', brandGradient: 'Brand Gradient',
+    color: {
+      brand: 'Brand Color', primary: 'Primary Color', secondary: 'Secondary Color', highlight: 'Highlight Color', textGeneral: 'General Text Color', textSoft: 'Soft Text Color', brandGradient: 'Brand Gradient',
       bgLogin: 'Login Background Gradient',
       gradientOpacity: 'Gradient Opacity',
       blendMode: 'Blend Mode',
@@ -853,7 +854,7 @@ export default {
       }
     },
 
-    
+
     icons: {
       title: 'Icons', subtitle: 'Variations and types of reusable system icons', search: 'Search icon...', copied: 'Copied: {name}'
     }
