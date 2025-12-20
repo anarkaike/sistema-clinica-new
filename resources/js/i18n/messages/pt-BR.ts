@@ -571,7 +571,7 @@ export default {
       accessTimeRange: 'Faixa de acesso'
     },
     emptyState: {
-      title: t('I18n.Messages.PtBR.heading.nenhum_procedimento_cadastrado'),
+      title: 'Nenhum procedimento cadastrado',
       description: 'Comece a organizar seus serviços cadastrando o primeiro procedimento. Gerencie valores, durações, sessões e muito mais em um só lugar.',
       actionButton: 'Cadastrar primeiro procedimento'
     }
@@ -1299,6 +1299,30 @@ export default {
               sem_recomendacoes_pos_sessao: 'Sem Recomendações Pós Sessão'
             }
           }
+        }
+      }
+    }
+  },
+  I18n: {
+    Messages: {
+      PtBR: {
+        heading: {
+          catalogo_de_componentes: 'Catálogo de Componentes',
+          botoes_com_funcionalidades_especiais: 'Botões com funcionalidades especiais',
+          aparencia_de_botoes_padronizados: 'Aparência de botões padronizados por função',
+          variacoes_de_modais_drawers: 'Variações de Modais/Drawers',
+          sm_sem_icone: 'SM Sem Ícone',
+          resumo_das_variacoes: 'Resumo das Variações',
+          construtor_de_tema: 'Construtor de Tema',
+          experiencia_do_paciente: 'Experiência do Paciente',
+          satisfacao_por_categoria: 'Satisfação por Categoria',
+          painel_de_controle: 'Painel de Controle',
+          detalhes_da_transacao: 'Detalhes da Transação',
+          nenhum_procedimento_cadastrado: 'Nenhum procedimento cadastrado'
+        },
+        text: {
+          descricao_do_tema: 'Descrição do tema',
+          permissoes_administrativas: 'Permissões administrativas completas'
         }
       }
     }
