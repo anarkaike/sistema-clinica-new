@@ -3,12 +3,11 @@
 namespace App\Repositories\Contracts;
 
 use App\Models\User;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Builder;
 
 interface UserRepositoryInterface
 {
-    public function all(): LengthAwarePaginator;
+    public function all();
 
     public function find($id): ?User;
 
@@ -18,17 +17,7 @@ interface UserRepositoryInterface
 
     public function delete($id): bool;
 
-    public function forBusiness(int $businessId): self;
+    public function findByEmail(string $email): ?User;
 
-    public function search(?string $term): self;
-
-    public function paginate(?int $perPage = null): LengthAwarePaginator;
-
-    public function get(): Collection;
-
-    public function changedSince(?\Illuminate\Support\Carbon $since): self;
-
-    public function excludeIds(array $ids): self;
-
-    public function onlyDeleted(): self;
+    public function query(): Builder;
 }

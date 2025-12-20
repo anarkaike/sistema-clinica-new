@@ -7,7 +7,6 @@ use App\Http\Requests\ServiceRequest;
 use App\Http\Requests\SyncServicesRequest;
 use App\Models\Service;
 use App\Repositories\Contracts\ServiceRepositoryInterface;
-use App\Services\TenantContext;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 
@@ -15,15 +14,15 @@ class ServiceController extends ResourceController
 {
     use SyncableController;
 
-    protected $model = Service::class;
-
-    protected $request = ServiceRequest::class;
-
     public function __construct(
-        protected ServiceRepositoryInterface $serviceRepository
+        protected ServiceRepositoryInterface $repository
     ) {
         parent::__construct();
     }
+
+    protected $model = Service::class;
+
+    protected $request = ServiceRequest::class;
 
     public function searchableBy(): array
     {
@@ -35,11 +34,7 @@ class ServiceController extends ResourceController
         $query = parent::buildFetchQueryBase($request, $requestedRelations);
         $term = $request->get('search');
 
-        if ($term) {
-            $query->search($term);
-        }
-
-        return $query;
+        return $query->search($term);
     }
 
     public function filterableBy(): array

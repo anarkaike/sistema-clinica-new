@@ -95,6 +95,123 @@ public function index(Request $request) {
   - Usar `entityApiFactory` para criar APIs REST compartilhadas com normalizadores por entidade (ex.: `service_id → id`, zod em `users`).
   - Para entidades globais (ex.: `roles`), manter `basePath` no factory e `syncPath` em `v1/<entidade>/sync` sem `business_id` obrigatório na consulta.
   - Para `patients`, normalizar `user_patient_id → id` e incluir campos de `user` no schema.
+
+#### entityApiFactory - Criação de APIs Padronizadas
+
+**Arquivo:** `resources/js/common/api/entityApiFactory.ts`
+
+**Propósito:** Factory que cria funções CRUD padronizadas com normalização automática.
+
+**Uso:**
+```typescript
+import { createEntityApi } from '@/common/api/entityApiFactory'
+
+export const servicesApi = createEntityApi({
+  basePath: '/api/v1/services',
+  syncPath: '/api/v1/services/sync', // opcional
+  normalizeListItem: (entity, business_id) => ({
+    id: entity.service_id,
+    business_id,
+    name: entity.name,
+    // ... outros campos normalizados
+  }),
+  normalizeById: (entity, business_id) => ({
+    id: entity.service_id,
+    business_id,
+    name: entity.name,
+    // ... campos completos normalizados
+  }),
+})
+```
+
+**Funções Geradas:**
+- `list(params)` - Lista com cache ETag
+- `listNoCache(params)` - Lista sem cache (bypass ETag)
+- `getById(business_id, id)` - Busca por ID
+- `create(payload)` - Cria registro
+- `update(id, payload)` - Atualiza registro
+- `remove(id)` - Remove registro
+- `syncDelta(params)` - Sincronização incremental
+
+#### Normalização de Dados
+
+**Por que normalizar:**
+- Backend usa `service_id`, frontend usa `id`
+- Unificar formato entre diferentes entidades
+- Garantir consistência de tipos
+
+**Exemplo de Normalização:**
+```typescript
+normalizeListItem: (entity, business_id) => ({
+  // Normalizar primary key
+  id: entity.service_id,
+  
+  // Garantir business_id
+  business_id: business_id || entity.business_id,
+  
+  // Campos diretos
+  name: entity.name,
+  description: entity.description,
+  
+  // Normalizar timestamps
+  created_at: entity.created_at,
+  updated_at: entity.updated_at,
+}),
+
+normalizeById: (entity, business_id) => ({
+  // Mesma normalização de listItem
+  id: entity.service_id,
+  business_id: business_id || entity.business_id,
+  
+  // Campos completos (incluindo relacionamentos)
+  name: entity.name,
+  description: entity.description,
+  service_category: entity.service_category ? {
+    id: entity.service_category.service_categorie_id,
+    name: entity.service_category.name,
+  } : null,
+}),
+```
+
+#### listNoCache - Bypass de Cache ETag
+
+**Quando usar `listNoCache`:**
+- Forçar atualização imediata após mutations
+- Quando dados podem ter mudado fora do sistema
+- Para garantir dados frescos em operações críticas
+
+**Exemplo:**
+```typescript
+// Após criar/atualizar, forçar refresh sem cache
+await servicesApi.create(payload)
+const freshData = await servicesApi.listNoCache({ business_id: 1 })
+```
+
+**Diferença:**
+- `list()` - Usa ETag/If-None-Match, retorna 304 se não mudou
+- `listNoCache()` - Sempre faz request completo, ignora ETag
+
+#### Tratamento de ETag/304
+
+**Como funciona:**
+1. Primeira requisição retorna dados + header `ETag`
+2. Próximas requisições enviam `If-None-Match: <etag>`
+3. Se não mudou, servidor retorna `304 Not Modified` (sem corpo)
+4. Cliente usa dados do cache
+
+**Implementação no HTTP Client:**
+```typescript
+// resources/js/services/http.ts
+// Cache automático de ETag
+// Retorna dados do cache em caso de 304
+```
+
+**Uso em Queries:**
+```typescript
+// TanStack Query gerencia cache automaticamente
+// ETag é usado para invalidar cache quando necessário
+const { data } = useServicesList(businessId, { page: 1 })
+```
 - `resources/js/modules/<entidade>/queries.ts`
   - Hooks com TanStack Query: `useList`, `useById`, `useCreate`, `useUpdate`, `useRemove`, `useSyncDelta`.
   - Usar `entityQueriesFactory` para gerar hooks com atualização de catálogo, índice e `placeholderData` com filtro customizável.
@@ -285,9 +402,181 @@ const categories = computed(() => ([
 - Seeder: `database/seeders/LookupSeeder.php`
 - Guia detalhado de Lookups: `docs/lookups.md`
 
-## Validações e Requests
-- Update parcial: usar `sometimes` nas regras de `update` para permitir PATCH somente dos campos alterados.
-- Store/Update: sempre validar `business_id` e campos relacionados com `exists` para consistência de tenant.
+## Validações e Requests (Orion)
+
+### Estrutura de Request
+
+Todos os Requests herdam de `Orion\Http\Requests\Request` e implementam três métodos:
+
+```php
+<?php
+
+namespace App\Http\Requests;
+
+use Orion\Http\Requests\Request;
+
+class ServiceRequest extends Request
+{
+    public function commonRules(): array
+    {
+        // Regras aplicadas em CREATE e UPDATE
+        return [
+            'business_id' => 'required|integer|exists:businesses,business_id',
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ];
+    }
+
+    public function storeRules(): array
+    {
+        // Regras APENAS para CREATE (POST)
+        return [
+            'name' => 'required|string|max:255|unique:services,name',
+        ];
+    }
+
+    public function updateRules(): array
+    {
+        // Regras APENAS para UPDATE (PUT/PATCH)
+        // Use 'sometimes' para permitir PATCH parcial
+        return [
+            'business_id' => 'sometimes|integer|exists:businesses,business_id',
+            'name' => 'sometimes|string|max:255',
+            'description' => 'sometimes|nullable|string',
+        ];
+    }
+}
+```
+
+### Quando Usar Cada Método
+
+#### `commonRules()`
+- Regras aplicadas em **ambos** CREATE e UPDATE
+- Use para campos que sempre têm as mesmas regras
+- Exemplo: `business_id` sempre obrigatório e válido
+
+#### `storeRules()`
+- Regras **apenas** para CREATE (POST)
+- Use para validações específicas de criação
+- Exemplo: `name` deve ser único ao criar, mas pode ser atualizado
+
+#### `updateRules()`
+- Regras **apenas** para UPDATE (PUT/PATCH)
+- **Sempre use `sometimes`** para permitir PATCH parcial
+- Exemplo: Campos opcionais que podem ser atualizados individualmente
+
+### Validação de Relacionamentos (FK)
+
+**Validar existência de relacionamento:**
+```php
+public function commonRules(): array
+{
+    return [
+        'business_id' => 'required|integer|exists:businesses,business_id',
+        'service_categorie_id' => 'integer|exists:service_categories,service_categorie_id',
+        'user_id' => 'integer|exists:users,id',
+    ];
+}
+```
+
+**Validar unicidade com ignore (UPDATE):**
+```php
+public function updateRules(): array
+{
+    return [
+        'name' => [
+            'sometimes',
+            'string',
+            'max:255',
+            Rule::unique('services', 'name')
+                ->ignore($this->route('service'), 'service_id')
+        ],
+    ];
+}
+```
+
+### Validação Multi-Tenant
+
+**Sempre validar `business_id`:**
+```php
+public function commonRules(): array
+{
+    return [
+        'business_id' => 'required|integer|exists:businesses,business_id',
+        // ... outros campos
+    ];
+}
+```
+
+**Validar relacionamentos dentro do mesmo tenant:**
+```php
+public function commonRules(): array
+{
+    return [
+        'business_id' => 'required|integer|exists:businesses,business_id',
+        'service_categorie_id' => [
+            'integer',
+            'exists:service_categories,service_categorie_id',
+            // Validação customizada para garantir mesmo tenant
+        ],
+    ];
+}
+```
+
+### PATCH Parcial vs PUT Completo
+
+**Orion suporta ambos:**
+- **PUT**: Requer todos os campos (exceto os com `sometimes`)
+- **PATCH**: Permite atualização parcial (campos com `sometimes`)
+
+**Exemplo:**
+```php
+public function updateRules(): array
+{
+    return [
+        // Campos com 'sometimes' podem ser omitidos no PATCH
+        'name' => 'sometimes|string|max:255',
+        'description' => 'sometimes|nullable|string',
+        'is_active' => 'sometimes|boolean',
+    ];
+}
+```
+
+### Boas Práticas
+
+1. **Sempre validar `business_id` em `commonRules()`:**
+```php
+'business_id' => 'required|integer|exists:businesses,business_id'
+```
+
+2. **Usar `sometimes` em `updateRules()` para PATCH:**
+```php
+'name' => 'sometimes|string|max:255'
+```
+
+3. **Validações de unicidade em `storeRules()` e `updateRules()`:**
+```php
+// storeRules
+'name' => 'required|string|max:255|unique:services,name'
+
+// updateRules
+'name' => [
+    'sometimes',
+    'string',
+    'max:255',
+    Rule::unique('services', 'name')->ignore($id, 'service_id')
+]
+```
+
+4. **Validar relacionamentos com `exists`:**
+```php
+'service_categorie_id' => 'integer|exists:service_categories,service_categorie_id'
+```
+
+5. **Campos opcionais devem ter `nullable`:**
+```php
+'description' => 'nullable|string'
+```
 
 ## Integrações HTTP (Evolution)
 - Configurações: `evolution.base_url`, `evolution.default_token`, `evolution.idempotency.header`, `evolution.retry.times`, `evolution.timeout`.

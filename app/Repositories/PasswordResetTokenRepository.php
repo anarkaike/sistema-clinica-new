@@ -31,4 +31,19 @@ class PasswordResetTokenRepository implements PasswordResetTokenRepositoryInterf
     {
         return PasswordResetToken::query()->whereKey($id)->delete() > 0;
     }
+
+    public function findByEmail(string $email): ?PasswordResetToken
+    {
+        return PasswordResetToken::query()->whereKey($email)->first();
+    }
+
+    public function updateOrCreate(array $attributes, array $values): PasswordResetToken
+    {
+        return PasswordResetToken::query()->updateOrCreate($attributes, $values);
+    }
+
+    public function deleteByEmail(string $email): bool
+    {
+        return PasswordResetToken::query()->whereKey($email)->delete() > 0;
+    }
 }
