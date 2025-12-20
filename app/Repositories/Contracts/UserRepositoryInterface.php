@@ -3,6 +3,7 @@
 namespace App\Repositories\Contracts;
 
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 
 interface UserRepositoryInterface
 {
@@ -17,4 +18,6 @@ interface UserRepositoryInterface
     public function delete($id): bool;
 
     public function findByEmail(string $email): ?User;
+
+    public function query(): Builder;
 }

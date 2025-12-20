@@ -85,6 +85,31 @@ public function updateWithMerge(Business $business, array $data): Business
 }
 ```
 
+### ServiceCategoryService
+
+**Arquivo:** `app/Services/ServiceCategoryService.php`
+
+**Propósito:** Encapsula lógica de criação/atualização de ServiceCategory com traduções.
+
+**Uso:**
+```php
+$service = new ServiceCategoryService($repository);
+$category = $service->createWithTranslation($data);
+$category = $service->updateWithTranslation($category, $data);
+```
+
+### SaleService
+
+**Arquivo:** `app/Services/SaleService.php`
+
+**Propósito:** Encapsula lógica de recálculo de totais de venda baseado nos SaleItems.
+
+**Uso:**
+```php
+$service = new SaleService($saleRepository);
+$sale = $service->recalculateTotals($saleId);
+```
+
 ### BusinessRegistrationService
 
 **Arquivo:** `app/Services/BusinessRegistrationService.php`

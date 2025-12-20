@@ -39,4 +39,9 @@ class MembershipRepository implements MembershipRepositoryInterface
             ->orderByDesc('created_at')
             ->first();
     }
+
+    public function query(): Builder
+    {
+        return Membership::query();
+    }
 }

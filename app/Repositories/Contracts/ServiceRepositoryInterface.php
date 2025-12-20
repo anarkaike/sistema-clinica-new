@@ -3,6 +3,7 @@
 namespace App\Repositories\Contracts;
 
 use App\Models\Service;
+use Illuminate\Database\Eloquent\Builder;
 
 interface ServiceRepositoryInterface
 {
@@ -15,4 +16,6 @@ interface ServiceRepositoryInterface
     public function update($id, array $data): bool;
 
     public function delete($id): bool;
+
+    public function query(): Builder;
 }
