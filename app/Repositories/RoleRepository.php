@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\Role;
 use App\Repositories\Contracts\RoleRepositoryInterface;
+use Illuminate\Database\Eloquent\Builder;
 
 class RoleRepository implements RoleRepositoryInterface
 {

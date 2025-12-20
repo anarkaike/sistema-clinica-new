@@ -49,6 +49,9 @@ import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import AppModal from '@components/ui/AppModal.vue'
 import { openModal, openDrawer } from '@/composables/useAppModal'
 import { Input, Button } from 'ant-design-vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const open = ref({})
 const lorem = [
@@ -63,20 +66,20 @@ const lorem = [
 ]
 
 const variants = [
-  { key: 'm-xs-icon', label: 'Modal XS (ícone)', variant: 'modal', size: 'xs', title: 'Modal XS', subtitle: 'Com ícone', icon: 'Info' },
-  { key: 'm-sm', label: 'Modal SM', variant: 'modal', size: 'sm', title: 'Modal SM', lines: 6 },
-  { key: 'm-md-sub-actions', label: 'Modal MD (sub+actions)', variant: 'modal', size: 'md', title: 'MD Completo', subtitle: 'Com subtítulo', actions: true },
+  { key: 'm-xs-icon', label: 'Modal XS (ícone)', variant: 'modal', size: 'xs', title: t('Commons.heading.modal_xs'), subtitle: 'Com ícone', icon: 'Info' },
+  { key: 'm-sm', label: 'Modal SM', variant: 'modal', size: 'sm', title: t('Commons.heading.modal_sm'), lines: 6 },
+  { key: 'm-md-sub-actions', label: 'Modal MD (sub+actions)', variant: 'modal', size: 'md', title: t('Commons.heading.md_completo'), subtitle: 'Com subtítulo', actions: true },
   { key: 'm-lg-mask-off', label: 'Modal LG mask off', variant: 'modal', size: 'lg', title: 'LG', maskClosable: false },
   { key: 'm-xl-closable-off', label: 'Modal XL closable off', variant: 'modal', size: 'xl', title: 'XL', closable: false },
-  { key: 'm-full-long', label: 'Modal FULL', variant: 'modal', size: 'full', title: 'Tela Cheia', lines: 20 },
-  { key: 'm-md-footer-custom', label: 'Modal MD footer custom', variant: 'modal', size: 'md', title: 'Rodapé custom', footer: 'custom' },
-  { key: 'm-md-no-footer', label: 'Modal MD sem footer', variant: 'modal', size: 'md', title: 'Sem rodapé', footer: 'none' },
-  { key: 'd-right-sm-icon', label: 'Drawer Right SM', variant: 'drawer', placement: 'right', size: 'sm', title: 'Drawer Direita', icon: 'LayoutPanelRight' },
-  { key: 'd-left-sm', label: 'Drawer Left SM', variant: 'drawer', placement: 'left', size: 'sm', title: 'Drawer Esquerda' },
-  { key: 'd-top-md', label: 'Drawer Top MD', variant: 'drawer', placement: 'top', size: 'md', title: 'Drawer Topo' },
-  { key: 'd-bottom-md-mask-off', label: 'Drawer Bottom MD mask off', variant: 'drawer', placement: 'bottom', size: 'md', title: 'Drawer Fundo', maskClosable: false },
-  { key: 'd-right-lg-actions', label: 'Drawer Right LG (actions)', variant: 'drawer', placement: 'right', size: 'lg', title: 'Drawer Ações', actions: true },
-  { key: 'm-md-subtitle-only', label: 'Modal MD (sub)', variant: 'modal', size: 'md', title: 'MD Sub', subtitle: 'Apenas subtítulo' },
+  { key: 'm-full-long', label: 'Modal FULL', variant: 'modal', size: 'full', title: t('Commons.heading.tela_cheia'), lines: 20 },
+  { key: 'm-md-footer-custom', label: 'Modal MD footer custom', variant: 'modal', size: 'md', title: t('Commons.heading.rodape_custom'), footer: 'custom' },
+  { key: 'm-md-no-footer', label: 'Modal MD sem footer', variant: 'modal', size: 'md', title: t('Commons.heading.sem_rodape'), footer: 'none' },
+  { key: 'd-right-sm-icon', label: 'Drawer Right SM', variant: 'drawer', placement: 'right', size: 'sm', title: t('Commons.heading.drawer_direita'), icon: 'LayoutPanelRight' },
+  { key: 'd-left-sm', label: 'Drawer Left SM', variant: 'drawer', placement: 'left', size: 'sm', title: t('Commons.heading.drawer_esquerda') },
+  { key: 'd-top-md', label: 'Drawer Top MD', variant: 'drawer', placement: 'top', size: 'md', title: t('Commons.heading.drawer_topo') },
+  { key: 'd-bottom-md-mask-off', label: 'Drawer Bottom MD mask off', variant: 'drawer', placement: 'bottom', size: 'md', title: t('Commons.heading.drawer_fundo'), maskClosable: false },
+  { key: 'd-right-lg-actions', label: 'Drawer Right LG (actions)', variant: 'drawer', placement: 'right', size: 'lg', title: t('Commons.heading.drawer_acoes'), actions: true },
+  { key: 'm-md-subtitle-only', label: 'Modal MD (sub)', variant: 'modal', size: 'md', title: t('Commons.heading.md_sub'), subtitle: 'Apenas subtítulo' },
   { key: 'm-sm-no-icon', label: 'Modal SM (sem ícone)', variant: 'modal', size: 'sm', title: 'SM Sem Ícone' },
 ]
 
@@ -123,7 +126,7 @@ async function openApiModal(){
   }
   await openModal({
     component: InlineForm,
-    modalProps: { title: 'Modal API', subtitle: 'Aberto via composable', icon: 'Sparkles', size: 'md' },
+    modalProps: { title: t('Commons.heading.modal_api'), subtitle: 'Aberto via composable', icon: 'Sparkles', size: 'md' },
     slots: {
       footer: ({ close }) => h('div', { class: 'flex justify-end gap-2 w-full' }, [
         h(Button, { onClick: close }, { default: () => 'Fechar' })
@@ -146,7 +149,7 @@ async function openApiDrawer(){
   }
   await openDrawer({
     component: InlineForm,
-    modalProps: { title: 'Drawer API', subtitle: 'Direita', icon: 'Sparkles', size: 'md', placement: 'right' },
+    modalProps: { title: t('Commons.heading.drawer_api'), subtitle: 'Direita', icon: 'Sparkles', size: 'md', placement: 'right' },
     slots: {
       footer: ({ close }) => h('div', { class: 'flex justify-end gap-2 w-full' }, [
         h(Button, { onClick: close }, { default: () => 'Fechar' })

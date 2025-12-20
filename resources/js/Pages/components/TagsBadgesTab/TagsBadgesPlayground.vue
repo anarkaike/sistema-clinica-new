@@ -14,7 +14,7 @@
       </div>
       <div class="space-y-4">
         <div class="text-sm">{{ t('components.tags.previewTag') }}</div>
-        <a-tag :color="tagColor" :closable="tagClosable">{{ tagText || 'Tag' }}</a-tag>
+        <a-tag :color="tagColor" :closable="tagClosable">{{ tagText || $t('Commons.text.tag') }}</a-tag>
         <div class="text-sm">{{ t('components.tags.previewBadge') }}</div>
         <a-badge v-if="!badgeStatus" :count="badgeDot ? undefined : badgeCount" :dot="badgeDot" :overflow-count="overflowCount">
           <a-button>{{ t('components.tags.badgeTarget') }}</a-button>

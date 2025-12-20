@@ -98,7 +98,7 @@
         <div class="w-[340px] p-2 flex flex-col gap-4">
           <!-- Title -->
           <div class="text-sm font-medium text-gray-700 border-b pb-2">
-            {{ labelToShow || t('theme.gradient.background') || 'Gradiente' }}
+            {{ labelToShow || t('theme.gradient.background') || $t('Commons.button.gradiente') }}
           </div>
 
           <!-- Gradient Slider Section -->
@@ -191,7 +191,7 @@
           <!-- Selected Point Opacity Control -->
           <div class="p-3 bg-blue-50 rounded-lg border border-blue-200">
             <div class="mb-3 flex justify-between items-center">
-              <span class="text-xs text-blue-700 font-medium">Transparência do Ponto</span>
+              <span class="text-xs text-blue-700 font-medium">{{$t('ThemeBuilder.Components.GradientPicker.text.transparencia_do_ponto')}}</span>
               <span class="text-xs font-mono text-blue-600">{{ selectedPointAlpha }}%</span>
             </div>
 
@@ -222,7 +222,7 @@
           <!-- Gradient Preview -->
           <div class="mt-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
             <div class="mb-3 flex justify-between items-center">
-              <span class="text-xs text-neutral-500 font-medium">Preview do Gradiente</span>
+              <span class="text-xs text-neutral-500 font-medium">{{$t('ThemeBuilder.Components.GradientPicker.text.preview_do_gradiente')}}</span>
               <span class="text-xs font-mono text-gray-400">{{ gradientRef.gradientAngle }}°</span>
             </div>
             <div class="w-full h-12 rounded border border-gray-300" :style="gradientStyle"></div>

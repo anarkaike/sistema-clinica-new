@@ -1,0 +1,40 @@
+{
+  "Stores": {
+    "Tests": {
+      "Auth": {
+        "spec": {
+          "text": {
+            "loads_from_storage": "loads from storage",
+            "sets_and_clears_session": "sets and clears session"
+          }
+        }
+      },
+      "BootstrapAxios": {
+        "spec": {
+          "text": {
+            "adds_authorization_header_when": "adds Authorization header when token exists",
+            "axios_auth_interceptor": "axios auth interceptor",
+            "clears_session_and_redirects": "clears session and redirects on 401"
+          }
+        }
+      },
+      "Index": {
+        "spec": {
+          "text": {
+            "exporta_uma_instancia_de": "exporta uma instância de Pinia funcional"
+          }
+        }
+      },
+      "Theme": {
+        "spec": {
+          "text": {
+            "init_with_stored_dark": "init with stored dark applies dark class",
+            "setappearance_light_updates_dom": "setAppearance light updates dom and storage",
+            "system_follows_matchmedia": "system follows matchMedia",
+            "toggle_switches_between_dark": "toggle switches between dark and light"
+          }
+        }
+      }
+    }
+  }
+}

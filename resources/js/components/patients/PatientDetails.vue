@@ -5,11 +5,11 @@
     </div>
     <div class="p-4">
       <div v-if="tab==='dados'" class="grid grid-cols-2 gap-4 text-sm">
-        <div>Nome Completo <span class="text-neutral-800">{{ item.name }}</span></div>
+        <div>{{$t('Commons.text.nome_completo')}} <span class="text-neutral-800">{{ item.name }}</span></div>
         <div>CPF <span class="text-neutral-800">{{ item.cpf }}</span></div>
-        <div>Telefone <span class="text-neutral-800">{{ item.phone }}</span></div>
+        <div>{{$t('Commons.text.telefone')}} <span class="text-neutral-800">{{ item.phone }}</span></div>
         <div>Email <span class="text-neutral-800">{{ item.email }}</span></div>
-        <div>Status <span class="text-neutral-800">{{ item.status }}</span></div>
+        <div>{{$t('Commons.label.status')}} <span class="text-neutral-800">{{ item.status }}</span></div>
       </div>
       <div v-else-if="tab==='proced'" class="text-sm">{{ item.procedimentos?.length || 0 }} procedimentos</div>
       <div v-else-if="tab==='comandas'" class="text-sm">{{ item.comandas?.length || 0 }} comandas</div>

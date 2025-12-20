@@ -7,7 +7,7 @@
 
     <a-tabs v-model:activeKey="activeSubKey">
       <a-tab-pane key="default" tab="Padrão">
-        <div class="-mt-2 mb-2">Configuração padrão do componente</div>
+        <div class="-mt-2 mb-2">{{$t('ThemeBuilder.Components.Components2.ComponentExamples.text.configuracao_padrao_do_componente')}}</div>
         <ColorPalettePoints v-model:screenForm="screenForm" v-model:configs="configs" v-model:subconfigs="subDefault" />
       </a-tab-pane>
       <a-tab-pane key="header" tab="Cabeçalho">

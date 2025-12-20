@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Requests\RoleRequest;
 use App\Models\Role;
 use App\Repositories\Contracts\RoleRepositoryInterface;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 
 class RoleController extends ResourceController
@@ -22,6 +23,31 @@ class RoleController extends ResourceController
     protected function businessFilterEnabled(): bool
     {
         return false;
+    }
+
+    protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
+    {
+        $query = parent::buildFetchQueryBase($request, $requestedRelations);
+
+        // Verifica se o usuário logado tem o role admin-saas
+        $user = $request->user();
+        $isAdminSaas = false;
+
+        if ($user) {
+            // Verifica se o usuário tem algum membership com role slug = 'admin-saas'
+            $isAdminSaas = $user->memberships()
+                ->whereHas('role', function ($q) {
+                    $q->where('slug', 'admin-saas');
+                })
+                ->exists();
+        }
+
+        // Se o usuário não for admin-saas, filtra roles admin-saas
+        if (! $isAdminSaas) {
+            $query->where('is_admin_saas', false);
+        }
+
+        return $query;
     }
 
     public function sync(\Illuminate\Http\Request $request)

@@ -21,6 +21,9 @@ import ThemeBuilderJson from '@components/ThemeBuilder/ThemeBuilderJson.vue'
 import ThemeBuilderMainForm from '@components/ThemeBuilder/components/ThemeBuilderMainForm.vue'
 import ThemeBuilderTests from '@components/ThemeBuilder/components/ThemeBuilderTests.vue'
 import { ref, watch, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const screenForm = ref({
   activeJson: 'partial',
@@ -31,13 +34,13 @@ const configs = ref({
   light: {
     theme: {
       name: 'Claro',
-      description: 'Tema claro'
+      description: t('Commons.text.tema_claro')
     }
   },
   dark: {
     theme: {
       name: 'Escuro',
-      description: 'Tema escuro'
+      description: t('Commons.text.tema_escuro')
     }
   },
 })
@@ -126,13 +129,13 @@ const handleReset = () => {
     light: {
       theme: {
         name: 'Claro',
-        description: 'Tema claro'
+        description: t('Commons.text.tema_claro')
       }
     },
     dark: {
       theme: {
         name: 'Escuro',
-        description: 'Tema escuro'
+        description: t('Commons.text.tema_escuro')
       }
     }
   }

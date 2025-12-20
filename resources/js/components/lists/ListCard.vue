@@ -1,5 +1,15 @@
 <template>
   <div class="space-y-2.5">
+    <EmptyState
+      v-if="items.length === 0 && emptyState"
+      :title="emptyState.title"
+      :description="emptyState.description"
+      :icon="emptyState.icon || 'Smile'"
+    >
+      <template #actions>
+        <slot name="empty-actions" />
+      </template>
+    </EmptyState>
     <ListCardItem
       v-for="(item, idx) in items"
       :key="getKey(item, idx)"
@@ -28,12 +38,19 @@ import { reactive, watch, computed, useAttrs } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import ListCardItem         from '@components/lists/ListCardItem.vue'
+import EmptyState           from '@components/ui/EmptyState.vue'
 import EditButton           from '@components/ui/buttons/EditButton.vue'
 import DeleteConfirmButton  from '@components/ui/buttons/DeleteConfirmButton.vue'
 import ViewButton           from '@components/ui/buttons/ViewButton.vue'
 import FocalContextButton   from '../ui/buttons/FocalContextButton.vue'
 
 const { t } = useI18n()
+
+interface EmptyStateConfig {
+  title: string;
+  description?: string;
+  icon?: string;
+}
 
 interface ListCardProps<T> {
   items: T[];
@@ -42,6 +59,7 @@ interface ListCardProps<T> {
   singleExpand?: boolean;
   persistId?: string;
   persistAuto?: boolean;
+  emptyState?: EmptyStateConfig | null;
 }
 
 const props = defineProps<ListCardProps<T>>()

@@ -14,8 +14,8 @@
     <div class="flex flex-col gap-2 items-end">
       <div class="text-sm font-medium">R$ {{ item.spent }}</div>
       <div class="flex items-center gap-2">
-        <button class="text-sm">Editar</button>
-        <button class="text-sm">Ver</button>
+        <button class="text-sm">{{$t('Commons.button.editar')}}</button>
+        <button class="text-sm">{{$t('Commons.button.ver')}}</button>
       </div>
     </div>
   </div>

@@ -284,6 +284,17 @@ function onPeriodChange(dates){
 function clearPeriod(){ state.value = { ...state.value, [currentCategory.value?.key]: [] }; emit('update:modelValue', state.value) }
 
 const visiblePresets = computed(() => {
+  // Se a categoria tem períodos pré-definidos, usa eles
+  if (currentCategory.value?.predefinedPeriods && currentCategory.value.predefinedPeriods.length > 0) {
+    return currentCategory.value.predefinedPeriods.map((p) => ({
+      key: p.key,
+      label: p.label,
+      hint: p.hint,
+      range: [dayjs(p.startDate), dayjs(p.endDate)]
+    }))
+  }
+
+  // Fallback para períodos hardcoded (compatibilidade)
   const isSunday = dayjs().day() === 0
   const presets = [
     { key:'hoje', label:t('period.today'), hint:t('period.oneDay'), range:[dayjs().startOf('day'), dayjs().endOf('day')] },
@@ -306,7 +317,12 @@ function applyPeriodPreset(p){
 function presetClasses(p){
   const k = currentCategory.value?.key
   const v = state.value[k]
-  const match = Array.isArray(v) && v[0]===p.range[0].format('YYYY-MM-DD') && v[1]===p.range[1].format('YYYY-MM-DD')
+  if (!Array.isArray(v) || v.length !== 2) return 'hover:bg-neutral-100'
+  
+  const startMatch = v[0] === p.range[0].format('YYYY-MM-DD')
+  const endMatch = v[1] === p.range[1].format('YYYY-MM-DD')
+  const match = startMatch && endMatch
+  
   return match ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100'
 }
 

@@ -15,6 +15,7 @@ class RoleFactory extends Factory
             'role_name' => fake()->word(),
             'slug' => fake()->unique()->slug(),
             'description' => fake()->sentence(3),
+            'is_admin_saas' => false,
         ];
     }
 }

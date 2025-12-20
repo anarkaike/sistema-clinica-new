@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 export default {
   entities: {
     business: {
@@ -57,19 +58,32 @@ export default {
   period: {
     today: 'Hoje',
     yesterday: 'Ontem',
-    beforeYesterday: 'Anteontem',
+    beforeYesterday: 'Antes de Ontem',
+    dayBeforeYesterday: 'Antes de Ontem',
     oneDay: '1 dia',
     last3Days: 'Últimos 3 dias',
     threeDays: '3 dias',
+    last5Days: 'Últimos 5 dias',
+    fiveDays: '5 dias',
     last7Days: 'Últimos 7 dias',
     sevenDays: '7 dias',
-    thisWeek: 'Esta semana',
+    thisWeek: 'Esta Semana',
+    lastWeek: 'Semana Passada',
+    twoWeeksAgo: 'Semana Retrasada',
     monSun: 'Seg à Dom',
     last15Days: 'Últimos 15 dias',
     fifteenDays: '15 dias',
-    thisMonth: 'Este mês',
+    last30Days: 'Últimos 30 dias',
+    thirtyDays: '30 dias',
+    last60Days: 'Últimos 60 dias',
+    sixtyDays: '60 dias',
+    last90Days: 'Últimos 90 dias',
+    ninetyDays: '90 dias',
+    thisMonth: 'Este Mês',
+    lastMonth: 'Mês Passado',
+    twoMonthsAgo: 'Mês Retrasado',
     firstLast: '1º ao último dia',
-    thisYear: 'Este ano',
+    thisYear: 'Este Ano',
     janDec: 'Jan a Dez',
     select: 'Selecionar período',
     startDate: 'Data inicial',
@@ -209,7 +223,7 @@ export default {
   },
   components: {
     catalog: {
-      title: 'Catálogo de Componentes',
+      title: t('I18n.Messages.PtBR.heading.catalogo_de_componentes'),
       subtitle: 'Visão geral dos componentes de UI',
       tabs: {
         buttons: 'Botões',
@@ -231,7 +245,7 @@ export default {
       paletteTitle: 'Paleta de Cores ({appearance})',
       paletteSubtitle: 'Variações de cores para o estilo {appearance}',
       specialized: {
-        title: 'Botões com funcionalidades especiais',
+        title: t('I18n.Messages.PtBR.heading.botoes_com_funcionalidades_especiais'),
         subtitle: 'Botões que permitem seleções de data, período de datas, horário, intervalido de horário, seletor de opções única e múltiplas',
         singleSelection: 'Seleção Única',
         multipleSelection: 'Seleção Múltipla',
@@ -248,7 +262,7 @@ export default {
         }
       },
       default: {
-        title: 'Aparência de botões padronizados por função',
+        title: t('I18n.Messages.PtBR.heading.aparencia_de_botoes_padronizados'),
         subtitle: 'Estilos padrões para botões com funcionalidades específicas',
         register: 'Cadastrar',
         update: 'Atualizar',
@@ -265,7 +279,7 @@ export default {
       quickRegister: 'Cadastro Rápido',
       variants: {
         card: {
-          title: 'Variações de Modais/Drawers',
+          title: t('I18n.Messages.PtBR.heading.variacoes_de_modais_drawers'),
           subtitle: 'Demonstração de tamanhos, cabeçalho, footer e placements'
         },
         buttons: {
@@ -287,10 +301,10 @@ export default {
           drawerBottomMd: { label: 'Drawer Bottom MD mask off', title: 'Drawer Fundo' },
           drawerRightLg: { label: 'Drawer Right LG (actions)', title: 'Drawer Ações' },
           mdSubtitleOnly: { label: 'Modal MD (sub)', title: 'MD Sub', subtitle: 'Apenas subtítulo' },
-          smNoIcon: { label: 'Modal SM (sem ícone)', title: 'SM Sem Ícone' }
+          smNoIcon: { label: 'Modal SM (sem ícone)', title: t('I18n.Messages.PtBR.heading.sm_sem_icone') }
         },
         table: {
-          title: 'Resumo das Variações',
+          title: t('I18n.Messages.PtBR.heading.resumo_das_variacoes'),
           subtitle: 'Tabela de props usadas em cada exemplo',
           columns: {
             key: 'Chave',
@@ -555,6 +569,11 @@ export default {
       createdPeriod: 'Período de criação',
       accessTime: 'Hora de acesso',
       accessTimeRange: 'Faixa de acesso'
+    },
+    emptyState: {
+      title: t('I18n.Messages.PtBR.heading.nenhum_procedimento_cadastrado'),
+      description: 'Comece a organizar seus serviços cadastrando o primeiro procedimento. Gerencie valores, durações, sessões e muito mais em um só lugar.',
+      actionButton: 'Cadastrar primeiro procedimento'
     }
   },
   agenda: {
@@ -602,7 +621,7 @@ export default {
   },
   themeBuilder: {
     tabs: { full: 'Tema completo', filtered: 'Por paleta e aparência' },
-    title: 'Construtor de Tema',
+    title: t('I18n.Messages.PtBR.heading.construtor_de_tema'),
     themeLabel: 'Tema',
     paletteLabel: 'Paleta de Cores:',
     appearanceLabel: 'Aparência',
@@ -629,7 +648,7 @@ export default {
       cardOtherContent: 'Outro conteúdo do Card'
     },
     main: {
-      name: 'Nome do Tema:', description: 'Descrição do Tema', status: 'Status do Tema:',
+      name: 'Nome do Tema:', description: t('I18n.Messages.PtBR.text.descricao_do_tema'), status: 'Status do Tema:',
       active: 'Ativo', inactive: 'Inativo',
       primary: 'Cor Primária:', secondary: 'Cor Secundária:', bright: 'Cor de Destaque:', background: 'Cor de Fundo:',
       reset: 'Redefinir'
@@ -663,7 +682,7 @@ export default {
     paymentMethods: { credit_card: 'Cartão de Crédito', pix: 'Pix' }
   },
   experience: {
-    title: 'Experiência do Paciente',
+    title: t('I18n.Messages.PtBR.heading.experiencia_do_paciente'),
     subtitle: 'Métricas de satisfação e relacionamento com pacientes',
     actions: { feedback: 'Feedback', npsSurvey: 'Pesquisa NPS' },
     cards: {
@@ -683,7 +702,7 @@ export default {
     donutTitle: 'Origem dos Pacientes',
     donutSubtitle: 'Como os pacientes nos encontram',
     categorySatisfaction: {
-      title: 'Satisfação por Categoria',
+      title: t('I18n.Messages.PtBR.heading.satisfacao_por_categoria'),
       subtitle: 'Distribuição de satisfação por categoria',
       emptyText: 'Estrutura disponível aguardando categorização de feedbacks',
       linkNote: 'As categorias de satisfação ainda não possuem dados estruturados. Ver estudos em: {path}.'
@@ -881,7 +900,7 @@ export default {
     balance: 'Saldo'
   },
   dashboard: {
-    title: 'Painel de Controle',
+    title: t('I18n.Messages.PtBR.heading.painel_de_controle'),
     subtitle: 'Visão geral das métricas e desempenho',
     cards: {
       monthlyRevenue: 'Receita Mensal',
@@ -958,7 +977,7 @@ export default {
     roleName: 'Nome do Perfil',
     slug: 'Slug',
     description: 'Descrição',
-    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Permissões administrativas' },
+    placeholders: { roleName: 'Admin', slug: 'admin', description: t('I18n.Messages.PtBR.text.permissoes_administrativas') },
     created: 'Perfil criado com sucesso',
     updated: 'Perfil atualizado com sucesso',
     saveFailed: 'Falha ao salvar',
@@ -989,7 +1008,7 @@ export default {
       clearFilters: 'Limpar Filtros'
     },
     details: {
-      title: 'Detalhes da Transação',
+      title: t('I18n.Messages.PtBR.heading.detalhes_da_transacao'),
       transactionId: 'ID da Transação',
       date: 'Data',
       status: 'Status',
@@ -1099,9 +1118,9 @@ export default {
     noData: 'Sem dados',
     unavailable: 'Indisponível',
     user: 'Usuário',
+    cancel: 'Cancelar',
     save: 'Salvar',
     sync: 'Sincronizar',
-    cancel: 'Cancelar',
     edit: 'Editar',
     delete: 'Excluir',
     confirmDelete: 'Tem certeza que deseja excluir este item?',
@@ -1216,6 +1235,72 @@ export default {
       confirmedTotal: '{count} confirmados',
       noShowTotal: '{count} no-show',
       canceledTotal: '{count} cancelados'
+    }
+  },
+  Commons: {
+    button: {
+      aplicar: 'Aplicar',
+      editar: 'Editar',
+      ver: 'Ver',
+      salvar: 'Salvar',
+      restaurar_padroes: 'Restaurar Padrões',
+      gradiente: 'Gradiente',
+      cor_solida: 'Cor Sólida',
+      copiar_json: 'Copiar JSON',
+      exportar_css: 'Exportar CSS',
+      fechar: 'Fechar',
+      horizontal: 'Horizontal',
+      vertical: 'Vertical',
+      enviar: 'Enviar',
+      enviar_multiplos: 'Enviar múltiplos',
+      inbox: 'Inbox',
+      zero: 'Zero',
+      overflow_10: 'Overflow 10',
+      overflow_99: 'Overflow 99',
+      notificacoes: 'Notificações',
+      offset: 'Offset',
+      custom_color: 'Cor personalizada',
+      adicionar_item: 'Adicionar item',
+      perfil_square: 'Perfil square',
+      inicial_circular: 'Inicial circular',
+      imagem_grande: 'Imagem grande',
+      emoji_pequeno: 'Emoji pequeno'
+    },
+    text: {
+      recomendacoes_pre_sessao: 'Recomendações Pré-Sessão',
+      recomendacoes_pos_sessao: 'Recomendações Pós-Sessão',
+      profissionais: 'Profissionais',
+      sem_detalhes: 'Sem detalhes',
+      tema_claro: 'Tema claro',
+      tema_escuro: 'Tema escuro',
+      resultado: 'Resultado',
+      resultado_1: 'Resultado 1',
+      resultado_2: 'Resultado 2'
+    },
+    heading: {
+      resultado_final: 'Resultado Final'
+    }
+  },
+  Ui: {
+    SearchBar: {
+      heading: {
+        resultado_da_busca: 'Resultado da busca'
+      }
+    }
+  },
+  Modules: {
+    Services: {
+      Ui: {
+        Forms: {
+          ServiceRecommendationsLine: {
+            text: {
+              sem_recomendacoes_pre_pos: 'Sem Recomendações Pré/Pos Sessão',
+              sem_recomendacoes_pre_sessao: 'Sem Recomendações Pré Sessão',
+              sem_recomendacoes_pos_sessao: 'Sem Recomendações Pós Sessão'
+            }
+          }
+        }
+      }
     }
   }
 }

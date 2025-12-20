@@ -23,9 +23,14 @@ class Role extends Model
 
     public $timestamps = true;
 
-    protected $fillable = ['role_name', 'slug', 'description'];
+    protected $fillable = ['role_name', 'slug', 'description', 'is_admin_saas'];
 
-    protected $casts = ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'deleted_at' => 'datetime',
+        'is_admin_saas' => 'boolean',
+    ];
 
     public function rolePermissions()
     {
