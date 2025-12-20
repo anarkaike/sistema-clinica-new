@@ -1030,7 +1030,7 @@ PHP;
             return "        \\App\\Models\\{$model}::observe(ModelObserver::class);";
         })->implode("\n");
 
-        $existing = preg_replace('/public function boot\(\): void\n\{[\s\S]*?\n\}/', "public function boot(): void\n{\n        if (env('APP_ENV') === 'production') {\n            \\Illuminate\\Support\\Facades\\URL::forceScheme('https');\n        }\n{$lines}\n}", $existing);
+        $existing = preg_replace('/public function boot\(\): void\n\{[\s\S]*?\n\}/', "public function boot(): void\n{\n        if (config('app.env') === 'production') {\n            \\Illuminate\\Support\\Facades\\URL::forceScheme('https');\n        }\n{$lines}\n}", $existing);
         File::put($providerPath, $existing);
     }
 }
