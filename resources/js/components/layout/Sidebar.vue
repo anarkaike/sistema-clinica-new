@@ -30,7 +30,7 @@
     <div class="h-12 border-t border-neutral-200 dark:border-slate-800 flex items-center justify-between px-3
     border-t border-slate-200 shadow-[0_0_5px_0_rgba(0,0,0,0.1)]">
       <div v-if="!collapsed && !animating" data-footer-label class="text-[12px] text-neutral-600 dark:text-neutral-400">© 2025 {{ t('app.title') }}</div>
-      <button class="p-2 rounded hover:bg-neutral-100 dark:hover:bg-slate-800" @click="emit('logout')" :aria-label="t('avatar.logout')">
+      <button data-cy="sidebar-logout" class="p-2 rounded hover:bg-neutral-100 dark:hover:bg-slate-800" @click="emit('logout')" :aria-label="t('avatar.logout')">
         <Icon name="LogOut" class="w-5 h-5 text-rose-600" />
       </button>
     </div>
