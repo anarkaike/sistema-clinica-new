@@ -1,20 +1,20 @@
 <template>
   <EntityIndexPage
-    :title="'Perfis'"
-    :subtitle="'Gerencie perfis de acesso'"
+    :title="t('roles.title')"
+    :subtitle="t('roles.subtitle')"
     :pages="pages"
     :lastSyncLabel="lastSyncLabel"
-    :lastSyncText="'Última sincronização'"
+    :lastSyncText="t('common.lastSync')"
     :syncing="syncing"
     :onSyncNow="onSyncNow"
-    :searchPlaceholder="'Buscar perfis...'"
+    :searchPlaceholder="t('roles.searchPlaceholder')"
     v-model:search="search"
     v-model:page="page"
     v-model:pageSize="pageSize"
     v-model:filters="filters"
   >
     <template #header-actions>
-      <CreateUpdateButton :label="'Novo Perfil'" icon="Plus" @click="onCreateRole" />
+      <CreateUpdateButton :label="t('roles.newRole')" icon="Plus" @click="onCreateRole" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <ListRoles :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" />
@@ -38,7 +38,9 @@ import { roleMatches, scopeGlobal } from '../../modules/roles/utils/filter'
 import { rolesKeys } from '../../modules/roles/data/keys'
 import { resyncStaleRoles } from '../../modules/roles/data/queries'
 import { router } from '@inertiajs/vue3'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const search = ref('')
 const page = ref(1)
 const pageSize = ref(10)

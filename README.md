@@ -129,6 +129,15 @@
 - `composer test`: executa testes de back-end.
 - `npm test`: executa testes de front-end.
 
+**Documentação**
+- Documentação completa disponível em `/docs` - consulte `docs/README.md` para o índice principal.
+- Guias principais:
+  - `docs/guia-adicao-entidade.md` - Guia completo para adicionar novas entidades
+  - `docs/i18n.md` - Guia de internacionalização
+  - `docs/lookups.md` - Sistema de lookups
+  - `docs/guia-ui-agentes.md` - Diretrizes de UI para agentes de IA
+- Documentação histórica do sistema legado em `docs/historico/`.
+
 **Licença**
 - Projeto sob licença MIT.
 

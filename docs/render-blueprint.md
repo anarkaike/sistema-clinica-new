@@ -1,5 +1,7 @@
 # Deploy com Render (Blueprint)
 
+> 📚 **Índice da Documentação**: Veja [docs/README.md](README.md) para navegar por toda a documentação do sistema.
+
 ## Visão Geral
 - `render.yaml` define três recursos:
   - Web Service: `sistema-clinica-new`
