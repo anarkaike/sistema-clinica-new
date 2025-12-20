@@ -15,23 +15,51 @@ class TenantContext
 
     public static function fromRequest(Request $request): self
     {
+        $user = $request->user();
+
+        // 1. Tenta obter business_id do input da request
         $id = (int) $request->get('business_id');
         if ($id) {
+            // Valida se usuário tem acesso ao tenant (se autenticado)
+            if ($user && !$user->memberships()->where('business_id', $id)->exists()) {
+                // Usuário não tem acesso a este tenant, retorna null
+                return new self(null);
+            }
             return new self($id);
         }
 
+        // 2. Tenta obter do header X-Business-Id
         $header = (int) $request->header('X-Business-Id');
         if ($header) {
+            // Valida se usuário tem acesso ao tenant (se autenticado)
+            if ($user && !$user->memberships()->where('business_id', $header)->exists()) {
+                // Usuário não tem acesso a este tenant, retorna null
+                return new self(null);
+            }
             return new self($header);
         }
 
-        $user = $request->user();
+        // 3. Tenta obter da sessão
+        if ($request->hasSession()) {
+            $sessionBusinessId = (int) $request->session()->get('business_id');
+            if ($sessionBusinessId) {
+                // Valida se usuário tem acesso ao tenant (se autenticado)
+                if ($user && !$user->memberships()->where('business_id', $sessionBusinessId)->exists()) {
+                    // Usuário não tem acesso a este tenant, limpa sessão e retorna null
+                    $request->session()->forget('business_id');
+                    return new self(null);
+                }
+                return new self($sessionBusinessId);
+            }
+        }
+
+        // 4. Se usuário autenticado, usa primeira membership válida
         if ($user) {
             $membership = $user->memberships()
                 ->orderBy('created_at', 'desc')
                 ->orderBy('membership_id', 'desc')
                 ->first();
-                
+
             if ($membership && (int) $membership->business_id) {
                 return new self((int) $membership->business_id);
             }

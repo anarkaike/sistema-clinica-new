@@ -1,21 +1,55 @@
 import { defineStore } from 'pinia'
 import { readEntity, writeEntity } from '../storage/catalogPersist'
+import { onCatalogUpdate, broadcastCatalogUpdate } from '../storage/broadcastChannel'
 
 function cloneJSON(obj: any) { try { return JSON.parse(JSON.stringify(obj)) } catch { return obj } }
 
 export function createCatalogStore<T>(entityKey: string, storeName: string, keyToString: (key: readonly unknown[]) => string, extraGetters?: Record<string, any>) {
   let persistTimer: any = null
-  async function readPersist() { return await readEntity(entityKey) }
-  async function writePersist(payload: any) { return await writeEntity(entityKey, payload) }
+  let currentBusinessId: number | null | undefined = undefined
+  let unsubscribeBroadcast: (() => void) | null = null
 
-  return defineStore(storeName, {
+  async function readPersist() { return await readEntity(entityKey, currentBusinessId) }
+  async function writePersist(payload: any) { return await writeEntity(entityKey, payload, currentBusinessId) }
+
+  // Configura listener para sincronização entre abas
+  function setupBroadcastSync() {
+    if (unsubscribeBroadcast) {
+      unsubscribeBroadcast()
+    }
+
+    unsubscribeBroadcast = onCatalogUpdate((data) => {
+      if (data.entityKey === entityKey && data.type === 'CATALOG_UPSERT' && data.entity) {
+        // Atualiza registro recebido de outra aba
+        const store = useCatalogStore()
+        if (store) {
+          store.records.set(data.entity.id, data.entity)
+          if (!store.order.includes(data.entity.id)) {
+            store.order.push(data.entity.id)
+          }
+        }
+      } else if (data.entityKey === entityKey && data.type === 'CATALOG_REMOVE' && data.entityId) {
+        // Remove registro recebido de outra aba
+        const store = useCatalogStore()
+        if (store) {
+          store.records.delete(data.entityId)
+          store.order = store.order.filter(id => id !== data.entityId)
+        }
+      }
+    })
+  }
+
+  let useCatalogStore: () => any = () => null
+
+  const store = defineStore(storeName, {
     state: () => ({
       records: new Map<number, T>(),
       order: [] as number[],
       indexes: {} as Record<string, { ids: number[]; meta: any; lastSyncAt?: number }>,
       summaries: {} as Record<string, { meta: any; lastSyncAt?: number }>,
       hydrated: false,
-      hydrating: false
+      hydrating: false,
+      businessId: null as number | null | undefined
     }),
     getters: {
       byId(state) {
@@ -27,9 +61,30 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
       ...(extraGetters || {})
     },
     actions: {
-      async hydrate() {
+      /**
+       * Define o business_id atual para isolamento de dados
+       */
+      setBusinessId(bid: number | null | undefined) {
+        if (this.businessId !== bid) {
+          this.businessId = bid
+          currentBusinessId = bid
+          // Limpa dados quando muda de tenant
+          this.records.clear()
+          this.order = []
+          this.indexes = {}
+          this.summaries = {}
+          this.hydrated = false
+          setupBroadcastSync(this)
+        }
+      },
+      async hydrate(bid?: number | null) {
+        if (bid !== undefined && bid !== null) {
+          this.setBusinessId(bid)
+        }
+
         if (this.hydrated || this.hydrating) return
         this.hydrating = true
+
         try {
           const payload: any = await readPersist()
           if (payload) {
@@ -58,6 +113,9 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
           if (!payload) {
             await writePersist({ records: [], order: [], indexes: [], summaries: [] })
           }
+
+          // Configura sincronização entre abas após hydration
+          setupBroadcastSync()
         } catch {}
         this.hydrated = true
         this.hydrating = false
@@ -114,4 +172,7 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
       getSummary(key: readonly unknown[]) { return this.summaries[keyToString(key)] }
     }
   })
+
+  storeInstance = store
+  return store
 }

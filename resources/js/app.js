@@ -182,10 +182,14 @@ createInertiaApp({
             }
         }
         useAuthStore(pinia).loadFromStorage();
-        try {
-            const auth = useAuthStore(pinia)
-            if (auth.isAuthenticated && (!auth.business?.name || !auth.membership)) {
-                (async () => {
+
+        // Aguarda tenant context antes de hydration
+        async function initializeApp() {
+            try {
+                const auth = useAuthStore(pinia)
+
+                // Se autenticado mas sem business/membership completo, busca contexto
+                if (auth.isAuthenticated && (!auth.business?.name || !auth.membership)) {
                     try {
                         const bid = Number(auth?.user?.business_id ?? auth?.business?.business_id ?? 0) || undefined
                         const ctx = await getSessionContext(bid)
@@ -197,20 +201,53 @@ createInertiaApp({
                         const businessUnit = bu && (bu.business_unit_id != null) ? { business_unit_id: Number(bu.business_unit_id), business_id: Number(bu.business_id ?? u?.business_id ?? 0), name: bu.name } : undefined
                         auth.setSession({ user: u, business, businessUnit, membership: mem })
                     } catch {}
-                })()
+                }
+
+                // Obtém business_id válido para isolamento
+                const businessId = auth?.business?.business_id ?? auth?.user?.business_id ?? null
+                const userId = auth?.user?.id || 'guest'
+                const fingerprint = `${businessId || 'anon'}:${userId}`
+
+                // Configura Vue Query com fingerprint isolado
+                setupVueQuery(app, fingerprint)
+
+                // Inicializa broadcast channel para sincronização entre abas
+                if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
+                    const { initBroadcastChannel } = await import('./common/storage/broadcastChannel')
+                    initBroadcastChannel(businessId)
+                } else {
+                    // Import estático se BroadcastChannel não estiver disponível
+                    try {
+                        const { initBroadcastChannel } = await import('./common/storage/broadcastChannel')
+                        initBroadcastChannel(businessId)
+                    } catch {}
+                }
+
+                // Hidrata catalogs com business_id para isolamento
+                const usersCatalog = useUsersCatalog(pinia)
+                const servicesCatalog = useServicesCatalog(pinia)
+                const marketCatalog = useMarketVerticalsCatalog(pinia)
+
+                // Define business_id nos catalogs antes de hydration
+                if (businessId) {
+                    usersCatalog.setBusinessId(businessId)
+                    servicesCatalog.setBusinessId(businessId)
+                    marketCatalog.setBusinessId(businessId)
+                }
+
+                // Aguarda hydration antes de montar app
+                await Promise.all([
+                    usersCatalog.hydrate(businessId),
+                    servicesCatalog.hydrate(businessId),
+                    marketCatalog.hydrate(businessId)
+                ])
+            } catch (error) {
+                console.error('Error initializing app:', error)
+            } finally {
+                app.mount(el)
             }
-            const businessId = auth?.user?.business_id || 'anon'
-            const userId = auth?.user?.id || 'guest'
-            const fingerprint = `${businessId}:${userId}`
-            setupVueQuery(app, fingerprint)
-        } catch {}
-        try {
-            const usersCatalog = useUsersCatalog(pinia)
-            const servicesCatalog = useServicesCatalog(pinia)
-            const marketCatalog = useMarketVerticalsCatalog(pinia)
-            Promise.all([usersCatalog.hydrate(), servicesCatalog.hydrate(), marketCatalog.hydrate()]).finally(() => app.mount(el))
-        } catch {
-            app.mount(el)
         }
+
+        initializeApp()
     },
 });
