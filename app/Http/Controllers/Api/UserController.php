@@ -14,15 +14,15 @@ class UserController extends ResourceController
 {
     use SyncableController;
 
-    protected $model = User::class;
-
-    protected $request = UserRequest::class;
-
     public function __construct(
-        protected UserRepositoryInterface $userRepository
+        protected UserRepositoryInterface $repository
     ) {
         parent::__construct();
     }
+
+    protected $model = User::class;
+
+    protected $request = UserRequest::class;
 
     public function searchableBy(): array
     {
@@ -34,11 +34,7 @@ class UserController extends ResourceController
         $query = parent::buildFetchQueryBase($request, $requestedRelations);
         $term = $request->get('search');
 
-        if ($term) {
-            $query->search($term);
-        }
-
-        return $query;
+        return $query->search($term);
     }
 
     public function sync(SyncUsersRequest $request)

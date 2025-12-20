@@ -1,0 +1,42 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - combobox [ref=e10] [cursor=pointer]
+      - generic:
+        - img "Português"
+    - generic [ref=e11]:
+      - img [ref=e13]
+      - heading "Bem-vindo!" [level=1] [ref=e15]
+      - paragraph [ref=e16]: ClinicaCare
+    - generic [ref=e17]:
+      - generic [ref=e22]:
+        - text: E-mail
+        - generic [ref=e24]:
+          - img [ref=e26]
+          - textbox "E-mail" [ref=e29]:
+            - /placeholder: E-mail Profissional
+            - text: test@example.com
+      - generic [ref=e34]:
+        - text: Senha
+        - generic [ref=e36]:
+          - img [ref=e38]
+          - textbox "Senha" [ref=e41]:
+            - /placeholder: ••••••
+            - text: password123
+          - img "eye-invisible" [ref=e43] [cursor=pointer]:
+            - img [ref=e44]
+      - button "Entrar" [ref=e48] [cursor=pointer]:
+        - img [ref=e50]
+        - generic [ref=e53]: Entrar
+      - generic [ref=e54]:
+        - button "Esqueci minha senha" [ref=e56] [cursor=pointer]:
+          - img [ref=e58]
+          - generic [ref=e61]: Esqueci minha senha
+        - button "Cadastre-se" [ref=e63] [cursor=pointer]:
+          - img [ref=e65]
+          - generic [ref=e68]: Cadastre-se
+  - generic [ref=e69]: ClinicaCare © 2023
+```

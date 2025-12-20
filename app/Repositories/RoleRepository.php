@@ -31,4 +31,9 @@ class RoleRepository implements RoleRepositoryInterface
     {
         return Role::query()->whereKey($id)->delete() > 0;
     }
+
+    public function query(): Builder
+    {
+        return Role::query();
+    }
 }

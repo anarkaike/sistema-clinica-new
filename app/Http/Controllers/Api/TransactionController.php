@@ -4,18 +4,20 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\TransactionRequest;
 use App\Models\Transaction;
+use App\Repositories\Contracts\TransactionRepositoryInterface;
 
 class TransactionController extends ResourceController
 {
-    protected $model = Transaction::class;
-
-    protected $request = TransactionRequest::class;
-
-    public function __construct()
-    {
+    public function __construct(
+        protected TransactionRepositoryInterface $repository
+    ) {
         parent::__construct();
         $this->authorizeResource(Transaction::class, 'transaction');
     }
+
+    protected $model = Transaction::class;
+
+    protected $request = TransactionRequest::class;
 
     public function searchableBy(): array
     {

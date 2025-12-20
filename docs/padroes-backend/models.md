@@ -391,6 +391,159 @@ public function scopeSearch($query, ?string $term)
 use App\Models\Concerns\SyncScopes;
 ```
 
+## Soft Deletes
+
+### Estratégia de Uso
+
+O sistema usa **Soft Deletes** extensivamente para permitir recuperação de dados e manter histórico.
+
+#### Quando Usar Soft Deletes
+
+✅ **Usar Soft Deletes quando:**
+- Dados podem precisar ser recuperados
+- Histórico é importante (auditoria)
+- Relacionamentos devem ser preservados
+- Dados são referenciados por outras entidades
+
+❌ **Não usar Soft Deletes quando:**
+- Dados temporários (cache, sessões)
+- Dados de sistema (migrations, jobs)
+- Performance crítica e dados não são recuperáveis
+
+#### Implementação
+
+```php
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Service extends Model
+{
+    use SoftDeletes;
+    
+    protected $casts = [
+        'deleted_at' => 'datetime',
+    ];
+}
+```
+
+#### Impacto em Relacionamentos
+
+**Com Soft Deletes:**
+```php
+// Inclui registros deletados
+$service->saleItems()->withTrashed()->get();
+
+// Apenas deletados
+$service->saleItems()->onlyTrashed()->get();
+
+// Exclui deletados (padrão)
+$service->saleItems()->get();
+```
+
+**Relacionamentos Automáticos:**
+- `hasMany`, `belongsTo`, etc. automaticamente excluem soft deleted por padrão
+- Use `withTrashed()` para incluir deletados
+- Use `onlyTrashed()` para apenas deletados
+
+#### Performance e Índices
+
+**Índices Recomendados:**
+```php
+// Migration
+$table->index(['business_id', 'deleted_at']);
+$table->index(['business_id', 'updated_at', 'deleted_at']);
+```
+
+**Queries Otimizadas:**
+```php
+// Buscar apenas ativos (deleted_at IS NULL)
+Service::whereNull('deleted_at')->get();
+
+// Buscar deletados
+Service::onlyTrashed()->get();
+
+// Buscar todos (incluindo deletados)
+Service::withTrashed()->get();
+```
+
+#### Sync de Exclusões (Tombstones)
+
+Para sincronização incremental, use `onlyDeleted()` scope:
+
+```php
+// Buscar registros deletados desde uma data
+Service::onlyDeleted()
+    ->where('deleted_at', '>=', $since)
+    ->get();
+```
+
+**Formato de Resposta:**
+```json
+{
+  "changed": [...],
+  "deleted": [
+    {
+      "id": 123,
+      "deleted_at": "2024-01-15T10:30:00Z"
+    }
+  ],
+  "serverTime": "2024-01-15T10:35:00Z"
+}
+```
+
+#### Quando Usar Soft Delete vs Hard Delete
+
+**Soft Delete (Recomendado):**
+- Entidades de negócio (Services, Appointments, Sales)
+- Dados que podem ser recuperados
+- Dados com relacionamentos importantes
+
+**Hard Delete:**
+- Dados temporários (Cache, Sessions)
+- Dados de sistema (Migrations, Jobs)
+- Quando performance é crítica
+
+#### Restaurar Registros
+
+```php
+// Restaurar um registro
+$service->restore();
+
+// Restaurar relacionamentos
+$service->restore();
+$service->saleItems()->restore();
+
+// Forçar exclusão permanente
+$service->forceDelete();
+```
+
+#### Boas Práticas
+
+1. **Sempre incluir `deleted_at` no cast:**
+```php
+protected $casts = [
+    'deleted_at' => 'datetime',
+];
+```
+
+2. **Usar índices compostos:**
+```php
+$table->index(['business_id', 'deleted_at']);
+```
+
+3. **Verificar soft deleted em relacionamentos:**
+```php
+// Se relacionamento pode ter registros deletados
+$service->saleItems()->withTrashed()->get();
+```
+
+4. **Limpar registros antigos periodicamente:**
+```php
+// Manter apenas últimos 90 dias de soft deletes
+Service::onlyTrashed()
+    ->where('deleted_at', '<', now()->subDays(90))
+    ->forceDelete();
+```
+
 ## Referências
 
 - **TenantOwned**: `app/Models/Traits/TenantOwned.php`
@@ -398,6 +551,7 @@ use App\Models\Concerns\SyncScopes;
 - **Exemplos**: 
   - `app/Models/Service.php`
   - `app/Models/User.php`
+- **Documentação Laravel**: [Soft Deletes](https://laravel.com/docs/12.x/eloquent#soft-deleting)
 
 ---
 
