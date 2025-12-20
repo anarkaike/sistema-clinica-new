@@ -1,0 +1,239 @@
+<?php
+
+namespace Tests\Feature\Api;
+
+use App\Models\Business;
+use App\Models\BusinessUnit;
+use App\Models\MarketVertical;
+use App\Models\Membership;
+use App\Models\Plan;
+use App\Models\Role;
+use App\Models\Sale;
+use App\Models\SaleItem;
+use App\Models\Service;
+use App\Models\User;
+use App\Models\UserPatient;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class SaleItemControllerTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function bootTenant(): array
+    {
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        $user = User::factory()->create();
+        $role = Role::factory()->create();
+        Membership::factory()->create(['user_id' => $user->id, 'business_id' => $business->business_id, 'role_id' => $role->role_id, 'business_unit_id' => $businessUnit->business_unit_id]);
+        $token = $user->createToken('test')->plainTextToken;
+
+        return compact('mv', 'plan', 'business', 'businessUnit', 'user', 'role', 'token');
+    }
+
+    public function test_index_filters_by_business_id(): void
+    {
+        $ctx = $this->bootTenant();
+        $userPatient = UserPatient::factory()->create();
+        $service = Service::factory()->create(['business_id' => $ctx['business']->business_id]);
+        $sale = Sale::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
+
+        $item1 = SaleItem::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $service->service_id,
+        ]);
+
+        $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
+        $item2 = SaleItem::factory()->create(['business_id' => $business2->business_id]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/sale-items?business_id='.$ctx['business']->business_id);
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(1, count($data));
+        $this->assertSame($ctx['business']->business_id, $data[0]['business_id']);
+    }
+
+    public function test_store_creates_sale_item(): void
+    {
+        $ctx = $this->bootTenant();
+        $userPatient = UserPatient::factory()->create();
+        $service = Service::factory()->create(['business_id' => $ctx['business']->business_id]);
+        $sale = Sale::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $service->service_id,
+            'quantity' => 2,
+            'unit_price' => 50.00,
+            'total_price' => 100.00,
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/sale-items', $payload);
+
+        $res->assertStatus(201);
+        $this->assertDatabaseHas('sale_items', [
+            'business_id' => $ctx['business']->business_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $service->service_id,
+            'quantity' => 2,
+            'total_price' => 100.00,
+        ]);
+    }
+
+    public function test_update_modifies_sale_item(): void
+    {
+        $ctx = $this->bootTenant();
+        $userPatient = UserPatient::factory()->create();
+        $service = Service::factory()->create(['business_id' => $ctx['business']->business_id]);
+        $sale = Sale::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
+        $item = SaleItem::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $service->service_id,
+            'quantity' => 1,
+        ]);
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $service->service_id,
+            'quantity' => 3,
+            'unit_price' => 60.00,
+            'total_price' => 180.00,
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->putJson('/api/v1/sale-items/'.$item->sale_item_id, $payload);
+
+        $res->assertStatus(200);
+        $this->assertDatabaseHas('sale_items', [
+            'sale_item_id' => $item->sale_item_id,
+            'quantity' => 3,
+            'total_price' => 180.00,
+        ]);
+    }
+
+    public function test_delete_removes_sale_item(): void
+    {
+        $ctx = $this->bootTenant();
+        $userPatient = UserPatient::factory()->create();
+        $service = Service::factory()->create(['business_id' => $ctx['business']->business_id]);
+        $sale = Sale::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
+        $item = SaleItem::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $service->service_id,
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->deleteJson('/api/v1/sale-items/'.$item->sale_item_id);
+
+        $res->assertStatus(200);
+        $this->assertSoftDeleted('sale_items', [
+            'sale_item_id' => $item->sale_item_id,
+        ]);
+    }
+
+    public function test_show_returns_sale_item(): void
+    {
+        $ctx = $this->bootTenant();
+        $userPatient = UserPatient::factory()->create();
+        $service = Service::factory()->create(['business_id' => $ctx['business']->business_id]);
+        $sale = Sale::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
+        $item = SaleItem::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $service->service_id,
+            'quantity' => 2,
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/sale-items/'.$item->sale_item_id);
+
+        $res->assertStatus(200);
+        $res->assertJsonPath('data.sale_item_id', $item->sale_item_id);
+        $res->assertJsonPath('data.quantity', 2);
+    }
+
+    public function test_index_filters_by_sale_id(): void
+    {
+        $ctx = $this->bootTenant();
+        $userPatient = UserPatient::factory()->create();
+        $service = Service::factory()->create(['business_id' => $ctx['business']->business_id]);
+        $sale1 = Sale::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
+        $sale2 = Sale::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
+
+        $item1 = SaleItem::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'sale_id' => $sale1->sale_id,
+            'service_id' => $service->service_id,
+        ]);
+        $item2 = SaleItem::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'sale_id' => $sale2->sale_id,
+            'service_id' => $service->service_id,
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/sale-items?filter[sale_id]='.$sale1->sale_id);
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(1, count($data));
+        $this->assertSame($sale1->sale_id, $data[0]['sale_id']);
+    }
+}
