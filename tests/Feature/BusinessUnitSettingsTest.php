@@ -34,7 +34,7 @@ class BusinessUnitSettingsTest extends TestCase
             'status' => 'active'
         ]);
 
-        $this->actingAs($user);
+        $token = $user->createToken('test')->plainTextToken;
 
         // Define hours payload
         $payload = [
@@ -59,7 +59,9 @@ class BusinessUnitSettingsTest extends TestCase
         ];
 
         // Call API
-        $response = $this->putJson("/api/v1/business_units/{$unit->business_unit_id}", $payload);
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
+            ->withHeader('X-Business-Id', (string) $business->business_id)
+            ->putJson("/api/v1/business_units/{$unit->business_unit_id}", $payload);
 
         $response->assertStatus(200);
         

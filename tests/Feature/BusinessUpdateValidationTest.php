@@ -21,9 +21,10 @@ class BusinessUpdateValidationTest extends TestCase
             'name' => 'Original Name',
         ]);
         $user = User::factory()->create();
-        // $user->businesses()->attach($business); // Removed as method doesn't exist
+        $token = $user->createToken('test')->plainTextToken;
 
-        $response = $this->actingAs($user)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
+            ->withHeader('X-Business-Id', (string) $business->business_id)
             ->putJson("/api/v1/businesses/{$business->business_id}", [
                 'name' => 'Original Name',
                 'market_vertical_id' => $marketVertical->market_vertical_id,
@@ -40,8 +41,10 @@ class BusinessUpdateValidationTest extends TestCase
             'domain' => 'original-domain.com',
         ]);
         $user = User::factory()->create();
+        $token = $user->createToken('test')->plainTextToken;
 
-        $response = $this->actingAs($user)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
+            ->withHeader('X-Business-Id', (string) $business->business_id)
             ->putJson("/api/v1/businesses/{$business->business_id}", [
                 'name' => 'New Name',
                 'market_vertical_id' => $marketVertical->market_vertical_id,
