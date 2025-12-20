@@ -14,9 +14,8 @@ class ApiScaffoldTest extends TestCase
     {
         $user = User::factory()->create();
         $token = $user->createToken('test')->plainTextToken;
-        $response = $this->get('/api/v1/businesses', [
-            'Authorization' => 'Bearer '.$token,
-        ]);
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
+            ->getJson('/api/v1/businesses');
         $response->assertStatus(200);
     }
 }
