@@ -2,11 +2,13 @@
 
 namespace Tests\Feature\Api;
 
+use App\Events\ModelChanged;
 use App\Models\Business;
 use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
 use Tests\TestCase;
 
 class MembershipControllerTest extends TestCase
@@ -58,5 +60,51 @@ class MembershipControllerTest extends TestCase
         $second = $this->withHeader('Authorization', 'Bearer '.$token)->postJson('/api/v1/memberships', $payload);
         $second->assertStatus(422);
         $second->assertJsonStructure(['message', 'errors' => ['user_id']]);
+    }
+
+    public function test_membership_observer_dispatches_model_changed_event()
+    {
+        Event::fake();
+
+        $mv = \App\Models\MarketVertical::factory()->create();
+        $plan = \App\Models\Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $role = Role::factory()->create();
+        $user = User::factory()->create();
+
+        // Test created event
+        $membership = Membership::factory()->create([
+            'user_id' => $user->id,
+            'business_id' => $business->business_id,
+            'role_id' => $role->role_id,
+            'business_unit_id' => null,
+        ]);
+
+        Event::assertDispatched(ModelChanged::class, function ($event) use ($membership) {
+            return $event->modelClass === Membership::class
+                && $event->action === 'created'
+                && $event->model->membership_id === $membership->membership_id;
+        });
+
+        // Test updated event
+        Event::fake();
+        $membership->update(['status' => 'inactive']);
+
+        Event::assertDispatched(ModelChanged::class, function ($event) use ($membership) {
+            return $event->modelClass === Membership::class
+                && $event->action === 'updated'
+                && $event->model->membership_id === $membership->membership_id;
+        });
+
+        // Test deleted event
+        Event::fake();
+        $membershipId = $membership->membership_id;
+        $membership->delete();
+
+        Event::assertDispatched(ModelChanged::class, function ($event) use ($membershipId) {
+            return $event->modelClass === Membership::class
+                && $event->action === 'deleted'
+                && $event->model->membership_id === $membershipId;
+        });
     }
 }
