@@ -543,7 +543,19 @@ export default {
     selectService: 'Selecionar serviço',
     created: 'Serviço criado com sucesso',
     updated: 'Serviço atualizado com sucesso',
-    saveFailed: 'Falha ao salvar'
+    saveFailed: 'Falha ao salvar',
+    filters: {
+      status: 'Status',
+      profile: 'Perfil',
+      searchProfiles: 'Buscar perfis',
+      admin: 'Admin',
+      operator: 'Operador',
+      reception: 'Recepção',
+      createdAt: 'Criado em',
+      createdPeriod: 'Período de criação',
+      accessTime: 'Hora de acesso',
+      accessTimeRange: 'Faixa de acesso'
+    }
   },
   agenda: {
     title: 'Agenda', subtitle: 'Gerencie seus compromissos e disponibilidades', newAppointment: '+ Novo Agendamento',
@@ -603,9 +615,12 @@ export default {
       dark: 'Escuro',
       highContrast: 'Alto Contraste',
       christmas: 'Natal',
-      newYear: 'Ano Novo'
+      newYear: 'Ano Novo',
+      solid: 'Sólido',
+      outline: 'Contorno',
+      soft: 'Suave',
+      ghost: 'Fantasma'
     },
-    appearances: { solid: 'Sólido', outline: 'Contorno', soft: 'Suave', ghost: 'Fantasma' },
     componentExamples: {
       subtitle: 'Testes de visualização de componentes do tema',
       cardTitle: 'Título do Card',

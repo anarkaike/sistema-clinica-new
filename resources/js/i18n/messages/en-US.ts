@@ -392,7 +392,19 @@ export default {
     placeholders: { name: 'Consultation' },
     categoryPlaceholder: 'Category',
     selectService: 'Select a service',
-    created: 'Service created successfully', updated: 'Service updated successfully', saveFailed: 'Failed to save'
+    created: 'Service created successfully', updated: 'Service updated successfully', saveFailed: 'Failed to save',
+    filters: {
+      status: 'Status',
+      profile: 'Profile',
+      searchProfiles: 'Search profiles',
+      admin: 'Admin',
+      operator: 'Operator',
+      reception: 'Reception',
+      createdAt: 'Created at',
+      createdPeriod: 'Creation period',
+      accessTime: 'Access time',
+      accessTimeRange: 'Access time range'
+    }
   },
   sales: {
     title: 'Sales',
