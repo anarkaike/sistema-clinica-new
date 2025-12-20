@@ -2,30 +2,30 @@
   "cookies": [
     {
       "name": "XSRF-TOKEN",
-      "value": "eyJpdiI6InhmZ3kzcHVTZDR6M1dHNEpjU0JKRUE9PSIsInZhbHVlIjoiMmhHdlNrNms0UzdUYmpVdXdoZFUxWWFoSC9HTlZzRFdac1RwNkZXLzU2K281YkpmV0F0K1gxU0dVaWc0ZGZZbVFPRWs2SUt5cXhDNnVVQytjTC8xbDExYW9OdldpWWZjQWdwdnBZajg0WlY0ZnoxbVphU2NSclIrOTNMcHUxMDUiLCJtYWMiOiJmMmJjYTdkYzkwN2Y4ZTAyMTA0YzAwZTJjZmI1YmQ2YmFmNDk4ODRlODk1MWMyYWE3MGExOGNiNDNlMWJhNTQ5IiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6InRNRjZqbVo1U0cwRXVyRVNOYzFUQmc9PSIsInZhbHVlIjoiVk9tRVljNEd3WHp1THd4RlFSeFlJMlJ1STZqdFdRRUxobmpuVE5vZUdxL0llaEFteTBMWk1SVkNLUXVsU09RLzZsa1B5NlZvbU1iWGYvMmhRT0VrZUcvQjVMRzBQVkdCNWF0RXZnU1BsRHRORjBUWWltUVlmYU5BeldUWC96ZXkiLCJtYWMiOiJhNTYxY2QwZDMxZmM2ZGFkYjUyYWYxOTM0NGU1NGQ2MGExNGYwOWEyOTZkYmRhZmEzMTBiMzM4ZmI5MTk2ODUxIiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1766221175.567391,
+      "expires": 1766222425.337105,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "laravel-session",
-      "value": "eyJpdiI6Iml3WDh1REJVVDUvNGxhVldFUFNQU0E9PSIsInZhbHVlIjoiZk5ZcGs2U3Vsa3dYeHV1MXBFVFlWek5KOWtySWJVR040UTVXUlJPakhqaHlUcFpHMmFML29OWkF1ejBuaUxaKzhwaHNVR3ZLZ2FrbFNER2w2dm1EMVVIeHpiUjZZVDl3WlJvdWZyeGZrc1JyOTYvdGsvTWNRTFhPY2RnUVphc0IiLCJtYWMiOiJlNGJkYjE2M2Q3ZGM5NjJjMWQ2YTIyZDZlYmM0YWM0YTk4ZjAzZGU3N2UzNTcxMjY1M2EyMTAwMzA1ZjFjYzJiIiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6Ii91SSttTGoyV2EycHFKd01hZnVreGc9PSIsInZhbHVlIjoiRzBnV1NYK29kK2oxZ3NtOTNqN1hzTnZLSU0vRyt2NVpTeStOUG1ieXk0WGh5aWRmcTROVzZncmd6MFZueVZCdUh4MDVpWmNRSUFWd3FySVNwaGhrQjl4Y3FkZndZMmIvYVNWbS9mZUZsNC83cnFvcGl1RWJibEVKeWpJbEJDNFgiLCJtYWMiOiIyMzNhN2IyZGI0MDQyZDgxNjM4NGFiZDUyNjk3OWZhMGFkZmZjZTAwNzE4ZDBiODBmZjZkMGJlZmUxN2JmNGFmIiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1766221175.569311,
+      "expires": 1766222425.337162,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
     },
     {
-      "name": "slU4OBWn6EHnZPX6RaBRB2YFI5EfJfBVDshZ1ouc",
-      "value": "eyJpdiI6Ik5MUHI4RG5nRlZxMFkvNllJbGJQUmc9PSIsInZhbHVlIjoiM2QxWkVyTStzN1BvbnNrSXkvUkxCVUt6SEdJZFlieGtJYnVJSjdaYlNxNTl6dis1dFNRSWtvMmpWTzR2WlJDdVdEVEhVU3FXeW1OcC9TMFRQbEZOSkE1NDdkeDBicm54Umd2c3BEeFJKUktsRHZuelowdmRQY05DaHR5OUJXblpEcXBjRGcyU3E1anVCN0ZVNDd3bXRaeW0xR2FndWQ2aGNGQStrZ0o0Y04vY2tEU0R0NFlDN28wM2tTNDFueWtsSmFSZUQvSGxzL1pGaVkzcE14RUJhTStJNUhrMU5DN1ord05kNnE4QU0zU0hPM1Q0ZTZTeHZZbjJKelN0bUJCZ3pCZElTWXM0Vjc3UGpGTDRvUFRFS1AwbWZzRDBCR3RRMStlVUZEZnI5ekIzMzhpZFFtN09kQ1R1b1dwL2ZCaHZOVVZaUmY2M3JyUEYvK1cvV3ZoRWk5THdvTWx2MHNCbG9wRGpSY3VyMTFUSHNLU0dvektTZUFodFdTL3ptTXZ4ZXFXbGZ6S2JmdDUrRStPVDlKeklkQ3lRUWw2Z1N2YkZlSHgyR3ZoZVFNdWRxT3dKTk1IQ1VYQjhTMkYxSlhnMSIsIm1hYyI6ImM0OWJjMDE2YjllOTg1MTcwYTAxYTE1MWU1YmQ3M2UxYzE3MzVjZTI5Y2I1NmJhMzQyZjk4OTA1NDcwY2I4ODUiLCJ0YWciOiIifQ%3D%3D",
+      "name": "5QYHaPDlpfYC3Yjv3v1QEtQNiRLnvn4LWK3WPaoa",
+      "value": "eyJpdiI6ImhMM0svdzlkWWJQdU44Ym5sS3ZTd1E9PSIsInZhbHVlIjoicUJ5alJmbFY1TmlsZ3FTZTJOR0JJakszNWU1VXprVDEvekFYMGRTOStFVXlob1dHWUtSZXBwUDBRdmhzRVkyL2txZEhUM3krdWpGUVpnK1pvSHFVV2VTSmp6TlJtNjIxQ3Zkd081eXNubGNMNlpkVkZDMjQxM21wY0xJMitEaVhZQk9CQTh3UUtWaDJldW5uRHdEeG5sb2hNSngvR0o1NG90Z2tyb1NQNllyZG5IL3l4MG9CeENkNENrbm8vOUJPQjFBaGo1b0lhRDUrUEhCTFNURlA3ZnkxUUJWUmVMK0drMXMvMUZWUy82MU0yaC9MdTdLMkc3WkRZUm5tekFYL2lPbW9CYW90Q21yYjAvVHJ4bVREcXJhVmhQZzh1T0xZVGZGTFA5aDNCV2E3OGdEeEJIMWJ2QWh5WFNUZmNsYkwxdlRnQ3FRaGVDczYzcDAwNXpOZW9SRGxZQWxCWSt0TFE1cy9nK0dmQzJDc0VkMHJFM1lXK0JaSWFjZkREMnRyQWh0QXRBRmR3YUlpVXZtZlJraUU5NXg3VUE5eUVJRE9UdFZWMFFlWjRzd25UeXgyVklUS1BSVE9OeWdzYURYSkI0K0o1SUhWWlZRUlMrUHVXby9aR2pBNXhBSG1GTUJKYkE1aFdtMXZCMDFNcXVJc0VHZjF4bU9NdGkzWUxWenFqV1VIMWFtNHVjZ1pMM2xaZERtNUZmT3hsa2FiKzFyWUQ4NzBRTTVCN3RCVFo4dzFQa3VOYW4raktaSzE2b2kvS0FXNW1pVC93elhQaCtsdlo3alZ4S2l3b2k3S09PTzhyYVQ2NHBjS3E2VnBrZFJuSXkrNnlwSC80dGRNZ0d6MUg3VWNCaVIyRVVRaUZpd1VPeFljOVBMME5QdXZoV3ZhOXJLaFlFVTZzZjk1QXpscUhkN1U5cm9uVGQzdFB1ZXZzcDNGVXZmWjJneDZ4NlVWNHZydmlSK3dQdXRPdjV2ZTlmZWZtWkszOHI5ZjNWbzA5NThJNmxKZEVLMzBlZVZZSlJteGR0MlZobndJY3VUbzNsMG01NmswbDhJeW4zeWI5dGMxSnZHRkxlcz0iLCJtYWMiOiJiNmRmMTE3ZDM1MmE1Y2FlZjZmNDA3OTlkZmNhZTQxMGRhZmYxMGUyNDEwNGIzNTg4ZDdkMmY3MGJkNTNiY2E0IiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1766221175.569407,
+      "expires": 1766222425.337188,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
@@ -37,31 +37,35 @@
       "localStorage": [
         {
           "name": "auth:session",
-          "value": "{\"token\":\"40|ynJTg0DXkDCCP1uAKc76B65LFeczApxKhZTrr6QW1cd796a3\",\"refreshToken\":null,\"user\":{\"id\":82,\"name\":\"Usuário Teste E2E\",\"email\":\"test@example.com\",\"preferred_locale\":null,\"business_id\":null,\"business_unit_id\":null,\"role\":null},\"business\":null,\"businessUnit\":null,\"expiresAt\":1766242789,\"membership\":null}"
+          "value": "{\"token\":\"50|h0MNF9MCUeVhg7KXcvySz0AsyCjRhtPKqlSHk4h838ff5812\",\"refreshToken\":null,\"user\":{\"id\":87,\"name\":\"Usuário Teste E2E\",\"email\":\"test@example.com\",\"preferred_locale\":null,\"business_id\":null,\"business_unit_id\":null,\"role\":null},\"business\":null,\"businessUnit\":null,\"expiresAt\":1766244020,\"membership\":null}"
+        },
+        {
+          "name": "users",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "services",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "market_verticals",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "ui:submenu:dashboard",
+          "value": "true"
+        },
+        {
+          "name": "business_units",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "businesses",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
         },
         {
           "name": "userLocale",
           "value": "pt-BR"
-        },
-        {
-          "name": "users",
-          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[],\"version\":2,\"lastUpdated\":1766213977079}"
-        },
-        {
-          "name": "services",
-          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[],\"version\":2,\"lastUpdated\":1766213977080}"
-        },
-        {
-          "name": "market_verticals",
-          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[],\"version\":2,\"lastUpdated\":1766213977080}"
-        },
-        {
-          "name": "business_units",
-          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[],\"version\":2,\"lastUpdated\":1766213993557}"
-        },
-        {
-          "name": "businesses",
-          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[],\"version\":2,\"lastUpdated\":1766213993556}"
         }
       ]
     }

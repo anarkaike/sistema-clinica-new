@@ -35,6 +35,44 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
   client.interceptors.request.use((config: InternalAxiosRequestConfig) => {
     const auth = useAuthStore(pinia)
     try { if (!auth.token) auth.loadFromStorage() } catch {}
+    
+    // Validação de tenant membership antes de fazer requests
+    if (auth.isAuthenticated && auth.user) {
+      const businessId = auth.business?.business_id || auth.user.business_id
+      
+      // Se usuário autenticado mas sem membership válida, redirecionar
+      if (businessId && !auth.membership) {
+        const url = (config.url || '').toString()
+        const isAuthEndpoint = /\/auth\//.test(url) || /\/login/.test(url) || /\/register/.test(url)
+        const isSelectTenant = url.includes('/select-tenant')
+        
+        if (!isAuthEndpoint && !isSelectTenant && navigate) {
+          console.warn('[Tenant] No valid membership, redirecting to tenant selection')
+          navigate('/select-tenant')
+          return Promise.reject(new Error('No valid tenant membership'))
+        }
+      }
+      
+      // Valida se o business_id da request corresponde ao membership
+      const requestedBusinessId = config.headers?.['X-Business-Id'] as string | undefined
+      if (requestedBusinessId && auth.membership) {
+        const membershipBusinessId = String(auth.membership.business_id)
+        if (requestedBusinessId !== membershipBusinessId) {
+          console.warn('[Tenant] Mismatch between request tenant and membership', {
+            requested: requestedBusinessId,
+            membership: membershipBusinessId
+          })
+        }
+      }
+      
+      // Adicionar X-Business-Slug se disponível no localStorage
+      const lastBusinessSlug = typeof window !== 'undefined' ? localStorage.getItem('last_business_slug') : null
+      if (lastBusinessSlug && !config.headers?.['X-Business-Slug']) {
+        config.headers = (config.headers || ({} as any)) as any
+        ;(config.headers as any)['X-Business-Slug'] = lastBusinessSlug
+      }
+    }
+    
     const token = auth.token
     console.log('axiosAuth:token', token)
     if (token) {
