@@ -4,19 +4,15 @@ namespace App\Services;
 
 use App\Models\ServiceCategory;
 use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
-use Illuminate\Support\Facades\App;
-use App\Models\Service;
-use App\Models\ServiceCategory;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 
 class ServiceCategoryService
 {
-
     public function __construct(
         protected ServiceCategoryRepositoryInterface $repository
-    ) {
-    }
+    ) {}
 
     /**
      * Cria ServiceCategory com tradução
@@ -65,6 +61,7 @@ class ServiceCategoryService
         }
 
         return $model->fresh();
+    }
 
     /**
      * Retorna categorias com seus serviços, incluindo traduções e contagens

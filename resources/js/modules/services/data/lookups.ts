@@ -1,23 +1,23 @@
-import { useLookupsByType } from '../../lookups/data/queries'
-import { getLookupsByType } from '../../lookups/data/api'
-import { toOptions } from '../../lookups/mappers'
+import { useEntityFieldOptions } from '../../lookups/data/entityQueries'
+import { getEntityFieldOptions } from '../../lookups/entity'
 import { computed, watch, type ComputedRef } from 'vue'
 import { autoModules } from '../../auto/entities'
 
 /**
  * Busca opções de status de serviço de forma assíncrona
+ * Filtrado por entidade 'services' e campo 'status'
  */
 export async function getServiceStatusOptions(idMode: 'id' | 'value' = 'id') {
-  const rows = await getLookupsByType('service_status', { onlyActive: true, sort: 'display_order' })
-  return toOptions(rows, idMode)
+  return await getEntityFieldOptions('services', 'status', idMode)
 }
 
 /**
  * Hook reativo para buscar opções de status de serviço
+ * Filtrado por entidade 'services' e campo 'status'
  * Retorna um objeto com data, isLoading, etc. do vue-query
  */
 export function useServiceStatusOptions(idMode: 'id' | 'value' = 'id') {
-  return useLookupsByType('service_status', { onlyActive: true, sort: 'display_order', idMode })
+  return useEntityFieldOptions('services', 'status', { idMode })
 }
 
 /**
