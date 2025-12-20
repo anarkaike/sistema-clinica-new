@@ -27,7 +27,10 @@ class BusinessImagesTest extends TestCase
         $token = $user->createToken('test')->plainTextToken;
 
         // Update loginBackground
-        $response = $this->withHeaders(['Authorization' => 'Bearer ' . $token])
+        $response = $this->withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+            'X-Business-Id' => (string) $business->business_id,
+        ])
             ->patchJson("/api/v1/businesses/{$business->business_id}", [
                 'images' => ['loginBackground' => 'http://example.com/bg1.png']
             ]);
@@ -40,7 +43,10 @@ class BusinessImagesTest extends TestCase
         $this->assertEquals('http://example.com/bg1.png', $business->images['loginBackground']);
         
         // Update logo again
-        $response = $this->withHeaders(['Authorization' => 'Bearer ' . $token])
+        $response = $this->withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+            'X-Business-Id' => (string) $business->business_id,
+        ])
             ->patchJson("/api/v1/businesses/{$business->business_id}", [
                 'images' => ['logo' => 'http://example.com/logo2.png']
             ]);
