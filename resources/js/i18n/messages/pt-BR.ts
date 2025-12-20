@@ -463,7 +463,7 @@ export default {
     subtitle: 'Gerencie contas e papéis',
     titlePage: 'Gestão de Usuários',
     subtitlePage: 'Gerencie contas e papéis de usuários',
-    newUser: 'Usuário',
+    newUser: 'Novo Usuário',
     searchPlaceholder: 'Buscar usuários por nome, e‑mail, telefone...',
     filters: {
       status: 'Status',

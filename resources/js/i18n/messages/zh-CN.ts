@@ -209,7 +209,7 @@ const zhCN: MessageSchema = {
     subtitle: '管理账户与角色',
     titlePage: '用户管理',
     subtitlePage: '管理用户账户和角色',
-    newUser: '+ 新用户',
+    newUser: '新用户',
     searchPlaceholder: '按姓名、邮箱、电话搜索用户...',
     filters: {
       status: '状态',

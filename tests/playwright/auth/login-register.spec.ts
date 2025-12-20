@@ -3,6 +3,23 @@ import { login } from '../utils/auth';
 import { createTestUser, deleteTestUserByEmail } from '../utils/laravel-helpers';
 
 /**
+ * Helper para garantir que o teste começa sem autenticação
+ */
+async function ensureLoggedOut(page: any) {
+  await page.context().clearCookies();
+  await page.goto('/login');
+  await page.waitForLoadState('networkidle');
+  
+  // Verificar se não foi redirecionado para dashboard (usuário autenticado)
+  if (page.url().includes('/dashboard')) {
+    // Fazer logout primeiro
+    await page.goto('/logout');
+    await page.waitForURL(/\/login/, { timeout: 5000 });
+    await page.waitForLoadState('networkidle');
+  }
+}
+
+/**
  * Testes E2E para Login e Registro
  *
  * Estes testes simulam a navegação real do usuário na tela de login,
@@ -39,8 +56,7 @@ test.describe('Tela de Login e Registro', () => {
   });
 
   test('deve exibir a página de login corretamente', async ({ page }) => {
-    await page.goto('/login');
-    await page.waitForLoadState('networkidle');
+    await ensureLoggedOut(page);
 
     // Verificar elementos principais da página de login usando data-cy
     await expect(page.locator('[data-cy="login-email"] input')).toBeVisible({ timeout: 10000 });
@@ -56,8 +72,7 @@ test.describe('Tela de Login e Registro', () => {
   });
 
   test('deve validar campos obrigatórios no formulário de login', async ({ page }) => {
-    await page.goto('/login');
-    await page.waitForLoadState('networkidle');
+    await ensureLoggedOut(page);
 
     // Aguardar formulário aparecer
     await page.waitForSelector('[data-cy="login-email"]', { timeout: 10000 });
@@ -150,8 +165,7 @@ test.describe('Tela de Login e Registro', () => {
   });
 
   test('deve exibir erro ao tentar login com credenciais inválidas', async ({ page }) => {
-    await page.goto('/login');
-    await page.waitForLoadState('networkidle');
+    await ensureLoggedOut(page);
 
     // Aguardar formulário aparecer
     await page.waitForSelector('[data-cy="login-email"]', { timeout: 10000 });
@@ -185,8 +199,7 @@ test.describe('Tela de Login e Registro', () => {
   });
 
   test('deve navegar para o formulário de registro', async ({ page }) => {
-    await page.goto('/login');
-    await page.waitForLoadState('networkidle');
+    await ensureLoggedOut(page);
 
     // Aguardar formulário de login aparecer
     await page.waitForSelector('[data-cy="login-register-link"]', { timeout: 10000 });
@@ -209,8 +222,7 @@ test.describe('Tela de Login e Registro', () => {
   });
 
   test('deve validar campos obrigatórios no formulário de registro', async ({ page }) => {
-    await page.goto('/login');
-    await page.waitForLoadState('networkidle');
+    await ensureLoggedOut(page);
 
     // Navegar para registro usando data-cy
     const registerLink = page.locator('[data-cy="login-register-link"]');
@@ -377,8 +389,7 @@ test.describe('Tela de Login e Registro', () => {
   });
 
   test('deve validar formato de email no registro', async ({ page }) => {
-    await page.goto('/login');
-    await page.waitForLoadState('networkidle');
+    await ensureLoggedOut(page);
 
     // Navegar para registro usando data-cy
     const registerLink = page.locator('[data-cy="login-register-link"]');
@@ -426,8 +437,7 @@ test.describe('Tela de Login e Registro', () => {
   });
 
   test('deve validar confirmação de senha no registro', async ({ page }) => {
-    await page.goto('/login');
-    await page.waitForLoadState('networkidle');
+    await ensureLoggedOut(page);
 
     // Navegar para registro usando data-cy
     const registerLink = page.locator('[data-cy="login-register-link"]');
