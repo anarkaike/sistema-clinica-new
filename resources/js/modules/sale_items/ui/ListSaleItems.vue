@@ -4,7 +4,7 @@
       <template #item="{ item: it }">
         <div class="flex items-center gap-3">
           <ListEntityItem :title="formatTitle(it)" :subtitle="formatSubtitle(it)" :initials="String(it.quantity || 1)" />
-          <GlobalButton label="Remover" confirm appearance="danger" onlyicon icon="Trash" @confirm="onRemove(it.id)" />
+          <GlobalButton :label="t('common.remove')" confirm appearance="danger" onlyicon icon="Trash" @confirm="onRemove(it.id)" />
         </div>
       </template>
     </ListCard>
@@ -15,8 +15,14 @@
 import ListCard from '@components/lists/ListCard.vue'
 import ListEntityItem from '@components/lists/ListEntityItem.vue'
 import { ref, computed, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useListSaleItems, useRemoveSaleItem } from '../data/queries'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+
+const { t } = useI18n()
+
+function formatTitle(it){ return `${t('sales.fields.quantity')}: ${it.quantity} • ${t('common.currency')} ${Number(it.unit_price).toFixed?.(2) ?? it.unit_price}` }
+function formatSubtitle(it){ return `${t('sales.fields.total')}: ${t('common.currency')} ${Number(it.total_price).toFixed?.(2) ?? it.total_price}` }
 import { useSaleItemsCatalog } from '../catalog/sale_items.store'
 import { storeToRefs } from 'pinia'
 import { pinia } from '../../../stores'
@@ -31,8 +37,6 @@ const props = defineProps({
 })
 
 const expanded = ref({})
-function formatTitle(it){ return `Qtd: ${it.quantity} • R$ ${Number(it.unit_price).toFixed?.(2) ?? it.unit_price}` }
-function formatSubtitle(it){ return `Total: R$ ${Number(it.total_price).toFixed?.(2) ?? it.total_price}` }
 
 const params = computed(() => ({ search: '', page: props.page, per_page: props.per_page, filters: { sale_id: props.saleId } }))
 const query = useListSaleItems(props.businessId, params)

@@ -31,4 +31,9 @@ class UserPatientRepository implements UserPatientRepositoryInterface
     {
         return UserPatient::query()->whereKey($id)->delete() > 0;
     }
+
+    public function query(): \Illuminate\Database\Eloquent\Builder
+    {
+        return UserPatient::query();
+    }
 }

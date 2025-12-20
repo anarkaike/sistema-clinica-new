@@ -11,35 +11,35 @@
     <template #fields>
       <div v-if="loaded">
         <div>
-          <label class="block text-sm text-neutral-600">{{ t('services.name') || 'Nome' }}</label>
+          <label class="block text-sm text-neutral-600">{{ t('services.fields.name') }}</label>
           <input v-model="form.name" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" />
         </div>
         <div>
-          <label class="block text-sm text-neutral-600">{{ t('services.description') || 'Descrição' }}</label>
+          <label class="block text-sm text-neutral-600">{{ t('services.fields.description') }}</label>
           <textarea v-model="form.description" class="mt-1 w-full h-24 rounded border border-neutral-300 px-3"></textarea>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-sm text-neutral-600">{{ t('services.duration') || 'Duração (min)' }}</label>
+            <label class="block text-sm text-neutral-600">{{ t('services.fields.duration') }}</label>
             <input v-model.number="form.duration_minutes" type="number" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" />
           </div>
           <div>
-            <label class="block text-sm text-neutral-600">{{ t('services.price') || 'Preço' }}</label>
+            <label class="block text-sm text-neutral-600">{{ t('services.fields.price') }}</label>
             <input v-model.number="form.price" type="number" step="0.01" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-sm text-neutral-600">{{ t('services.pricePromotional') || 'Preço Promocional' }}</label>
+            <label class="block text-sm text-neutral-600">{{ t('services.fields.pricePromotional') }}</label>
             <input v-model.number="form.price_promotional" type="number" step="0.01" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" />
           </div>
           <div>
-            <label class="block text-sm text-neutral-600">{{ t('services.active') || 'Ativo' }}</label>
+            <label class="block text-sm text-neutral-600">{{ t('services.fields.active') }}</label>
             <input type="checkbox" v-model="form.is_active" />
           </div>
         </div>
         <div>
-          <label class="block text-sm text-neutral-600">{{ t('services.packageOnly') || 'Somente pacote' }}</label>
+          <label class="block text-sm text-neutral-600">{{ t('services.fields.packageOnly') }}</label>
           <input type="checkbox" v-model="form.is_package_only" />
         </div>
       </div>

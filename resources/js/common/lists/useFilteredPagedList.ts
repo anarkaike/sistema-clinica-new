@@ -1,17 +1,17 @@
 import { computed } from 'vue'
 
-export function useFilteredPagedList(
+export function useFilteredPagedList<T>(
   byIdRef: any,
   {
   businessIdRef,
   searchRef,
   pageRef,
   perPageRef,
-  matchFn = ((_: any) => true) as (item: any, term: string) => boolean,
-  scopeFn = ((items: any[], businessId: number) => {
+  matchFn = ((_: T) => true) as (item: T, term: string) => boolean,
+  scopeFn = ((items: T[], businessId: number) => {
     if (!businessId) return items
-    return items.filter(u => u?.business_id == null || u?.business_id === businessId)
-  }) as (items: any[], businessId: number) => any[]
+    return items.filter(u => (u as any)?.business_id == null || (u as any)?.business_id === businessId)
+  }) as (items: T[], businessId: number) => T[]
 }) {
   const items = computed(() => {
     const businessId = businessIdRef?.value || 0
