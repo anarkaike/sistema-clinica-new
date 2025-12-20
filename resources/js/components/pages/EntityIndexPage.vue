@@ -1,7 +1,7 @@
 <template>
   <AppShell
     class="card-container"
-    v-bind="$attrs" 
+    v-bind="$attrs"
     :useGridLayout="true"
     :layoutDensity="mobileView"
     :footerInfos="[
@@ -93,19 +93,19 @@ const emit = defineEmits(['update:search', 'update:page', 'update:pageSize', 'up
 
 const openFormModal = (entity: any = null) => {
   if (!props.formComponent) return
-  
+
   // Atualiza editingEntity via v-model
   emit('update:editingEntity', entity)
-  
+
   // Determina título e subtítulo baseado no modo (criação ou edição)
   const isEditMode = !!entity
-  const title = isEditMode 
+  const title = isEditMode
     ? (props.formModalEditTitle || props.formModalTitle)
     : props.formModalTitle
   const subtitle = isEditMode
     ? (props.formModalEditSubtitle || props.formModalSubtitle)
     : props.formModalSubtitle
-  
+
   openModal({
     component: props.formComponent,
     entity: entity,
@@ -120,6 +120,11 @@ const openFormModal = (entity: any = null) => {
         component: ModalHeaderActionsDropdown,
       }
     ],
+
+    // left: 80px;
+    // top: 103px;
+    // transform-origin: 374px -4px;
+    // z-index: 999;
 
     // Implementar a possibilidade de customizar os botões extras no modal ao lado esquerdo dos botões padrões
     buttons: [

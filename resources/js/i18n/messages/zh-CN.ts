@@ -77,8 +77,8 @@ const zhCN: MessageSchema = {
     yourName: '您的姓名',
     seuEmail: '您的邮箱',
     passwordConfirm: '确认密码',
-    sendResetLink:   '重設密碼',
-    forgotPassword:  '我忘了密碼。'
+    sendResetLink: '重設密碼',
+    forgotPassword: '我忘了密碼。'
   },
   common: {
     searchPlaceholder: '搜索预约和时间...',
@@ -115,8 +115,8 @@ const zhCN: MessageSchema = {
     beta: '贝塔',
     gamma: '伽马',
     delta: '德尔塔',
-    monthsShort: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
-    weekdaysShort: ['周日','周一','周二','周三','周四','周五','周六'],
+    monthsShort: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+    weekdaysShort: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
     statusLabels: {
       confirmed: '已确认',
       noShow: '未到诊',
