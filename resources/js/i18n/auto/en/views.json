@@ -1,0 +1,11 @@
+{
+  "App": {
+    "text": {
+      "este_campo_e_obrigatorio": "Este campo é obrigatório",
+      "por_favor_insira_um": "Por favor, insira um e-mail válido",
+      "por_favor_insira_um_2": "Por favor, insira um número válido",
+      "slot_arrowcontent_invoked_outside": "Slot \"arrowContent\" invoked outside of the render function",
+      "slot_default_invoked_outside": "Slot \"default\" invoked outside of the render function"
+    }
+  }
+}

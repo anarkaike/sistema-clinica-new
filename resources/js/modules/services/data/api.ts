@@ -3,7 +3,7 @@ import { getEntityFieldOptions } from '../../lookups/entity'
 import { transformServiceFilters } from '../utils/filter'
 
 const api = createEntityApi({
-  basePath: '/services',
+  basePath: '/v1/services',
   syncPath: '/v1/services/sync',
   normalizeListItem: (e: any, business_id: number) => ({ id: e?.id ?? e?.service_id, business_id, ...e }),
   normalizeById: (e: any, business_id: number) => ({ business_id, id: e?.id ?? e?.service_id, ...e })

@@ -16,10 +16,10 @@
                                 <Icon name="Image" class="w-3 h-3 text-blue-500" /> Imagem
                             </button>
                             <button @click="addLayer('solid')" class="text-left px-3 py-2 hover:bg-gray-50 text-xs text-gray-700 flex items-center gap-2 transition-colors">
-                                <Icon name="Droplet" class="w-3 h-3 text-pink-500" /> Cor Sólida
+                                <Icon name="Droplet" class="w-3 h-3 text-pink-500" /> {{$t('Commons.button.cor_solida')}}
                             </button>
                             <button @click="addLayer('gradient')" class="text-left px-3 py-2 hover:bg-gray-50 text-xs text-gray-700 flex items-center gap-2 transition-colors">
-                                <Icon name="Layout" class="w-3 h-3 text-purple-500" /> Gradiente
+                                <Icon name="Layout" class="w-3 h-3 text-purple-500" /> {{$t('Commons.button.gradiente')}}
                             </button>
                         </div>
                     </template>
@@ -46,7 +46,7 @@
                     </div>
                     <div class="flex-1 min-w-0 flex flex-col">
                         <span class="font-bold truncate capitalize flex items-center gap-1">
-                            Resultado
+                            {{$t('Commons.text.resultado')}}
                         </span>
                         <span class="text-[10px] opacity-75 truncate flex items-center gap-1">
                             {{ layers.filter(l => l.visible).length }} camada(s) visível(is)
@@ -58,7 +58,7 @@
 
                 <div v-if="layers.length === 0" class="flex flex-col items-center justify-center h-32 text-gray-400 text-xs px-4 text-center border-2 border-dashed border-gray-100 rounded-lg mx-2">
                     <Icon name="Layers" class="w-6 h-6 mb-2 opacity-50" />
-                    <span>Nenhuma camada</span>
+                    <span>{{$t('Commons.text.nenhuma_camada')}}</span>
                 </div>
 
                 <div v-for="(layer, index) in layers" :key="layer.id"
@@ -109,8 +109,8 @@
                              <a-tooltip placement="top">
                                 <template #title>
                                     <div class="text-xs text-center">
-                                        <b>Duplicar Camada</b><br>
-                                        Cria uma cópia exata desta<br>camada e a insere logo acima.
+                                        <b>{{$t('Commons.text.duplicar_camada')}}</b><br>
+                                        {{$t('ThemeBuilder.Components.BackgroundPicker.text.cria_uma_copia_exata')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.camada_e_a_insere')}}
                                     </div>
                                 </template>
                                 <button 
@@ -125,8 +125,8 @@
                              <a-tooltip placement="top">
                                 <template #title>
                                     <div class="text-xs text-center">
-                                        <b>Copiar Estilo</b><br>
-                                        Copia as configurações desta camada<br>para a área de transferência.
+                                        <b>{{$t('Commons.text.copiar_estilo')}}</b><br>
+                                        {{$t('ThemeBuilder.Components.BackgroundPicker.text.copia_as_configuracoes_desta')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.para_a_area_de')}}
                                     </div>
                                 </template>
                                 <button 
@@ -141,8 +141,8 @@
                              <a-tooltip placement="top">
                                 <template #title>
                                     <div class="text-xs text-center">
-                                        <b>Colar Estilo</b><br>
-                                        Aplica o estilo copiado sobre esta<br>camada, substituindo configurações.
+                                        <b>{{$t('Commons.text.colar_estilo')}}</b><br>
+                                        {{$t('ThemeBuilder.Components.BackgroundPicker.text.aplica_o_estilo_copiado')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.camada_substituindo_configuracoes')}}
                                     </div>
                                 </template>
                                 <button 
@@ -159,8 +159,8 @@
                              <a-tooltip placement="top">
                                 <template #title>
                                     <div class="text-xs text-center">
-                                        <b>Mover para Cima</b><br>
-                                        Move esta camada para uma posição<br>superior, alterando a renderização.
+                                        <b>{{$t('ThemeBuilder.Components.BackgroundPicker.text.mover_para_cima')}}</b><br>
+                                        {{$t('ThemeBuilder.Components.BackgroundPicker.text.move_esta_camada_para')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.superior_alterando_a_renderizacao')}}
                                     </div>
                                 </template>
                                 <button 
@@ -176,8 +176,8 @@
                             <a-tooltip placement="top">
                                 <template #title>
                                     <div class="text-xs text-center">
-                                        <b>Mover para Baixo</b><br>
-                                        Move esta camada para uma posição<br>inferior, alterando a renderização.
+                                        <b>{{$t('ThemeBuilder.Components.BackgroundPicker.text.mover_para_baixo')}}</b><br>
+                                        {{$t('ThemeBuilder.Components.BackgroundPicker.text.move_esta_camada_para')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.inferior_alterando_a_renderizacao')}}
                                     </div>
                                 </template>
                                 <button 
@@ -193,8 +193,8 @@
                             <a-tooltip placement="top">
                                 <template #title>
                                     <div class="text-xs text-center">
-                                        <b>Visibilidade</b><br>
-                                        Alterna a exibição desta camada<br>no resultado final.
+                                        <b>{{$t('Commons.text.visibilidade')}}</b><br>
+                                        {{$t('ThemeBuilder.Components.BackgroundPicker.text.alterna_a_exibicao_desta')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.no_resultado_final')}}
                                     </div>
                                 </template>
                                 <button 
@@ -218,8 +218,8 @@
                                 <a-tooltip placement="top">
                                     <template #title>
                                         <div class="text-xs text-center">
-                                            <b>Excluir Camada</b><br>
-                                            Remove permanentemente esta<br>camada da composição.
+                                            <b>{{$t('Commons.text.excluir_camada')}}</b><br>
+                                            {{$t('ThemeBuilder.Components.BackgroundPicker.text.remove_permanentemente_esta')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.camada_da_composicao')}}
                                         </div>
                                     </template>
                                     <button class="text-gray-400 hover:text-red-500 transition-colors ml-auto mr-1">
@@ -243,7 +243,7 @@
                         <div class="!p-0 rounded-lg bg-primary-50 text-primary-600">
                             <Icon name="Eye" class="w-4 h-4" />
                         </div>
-                        Resultado Final
+                        {{$t('Commons.heading.resultado_final')}}
                     </h3>
                 </div>
                 
@@ -253,9 +253,9 @@
                     </div>
                     
                     <div class="flex flex-col gap-2">
-                         <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider">Resumo das Camadas</h4>
+                         <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider">{{$t('ThemeBuilder.Components.BackgroundPicker.heading.resumo_das_camadas')}}</h4>
                          <div class="text-sm text-gray-600 bg-gray-50 rounded-lg p-3 border border-gray-100">
-                             <p v-if="layers.length === 0" class="text-gray-400 italic">Nenhuma camada adicionada.</p>
+                             <p v-if="layers.length === 0" class="text-gray-400 italic">{{$t('ThemeBuilder.Components.BackgroundPicker.text.nenhuma_camada_adicionada')}}</p>
                              <ul v-else class="flex flex-col gap-2">
                                  <li v-for="(layer, index) in layers" :key="layer.id" class="flex items-center gap-2 text-xs">
                                      <span class="font-mono text-gray-400 w-4">{{ index + 1 }}.</span>
@@ -305,7 +305,7 @@
                             </div>
                         </div>
                         <div class="flex flex-col gap-1.5">
-                            <label class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">Mesclagem</label>
+                            <label class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">{{$t('Commons.label.mesclagem')}}</label>
                             <select 
                                 v-model="activeLayer.blendMode" 
                                 @change="emitUpdate"
@@ -324,7 +324,7 @@
                     <div v-if="activeLayer.type === 'image'" class="flex flex-col gap-4">
                          <!-- File Upload -->
                          <div class="flex flex-col gap-2">
-                            <label class="text-xs font-medium text-gray-700">Arquivo de Imagem</label>
+                            <label class="text-xs font-medium text-gray-700">{{$t('ThemeBuilder.Components.BackgroundPicker.label.arquivo_de_imagem')}}</label>
                             
                             <div v-if="activeLayer.data.url" class="relative group w-full h-40 border border-gray-200 rounded-lg bg-gray-50 bg-cover bg-center shadow-sm overflow-hidden"
                                 :style="{ backgroundImage: `url(${activeLayer.data.url})` }">
@@ -362,7 +362,7 @@
                                     <div class="w-10 h-10 rounded-full bg-primary-50 flex items-center justify-center mx-auto mb-2 text-primary-500">
                                         <Icon name="ImagePlus" class="w-5 h-5" />
                                     </div>
-                                    <p class="text-sm font-medium text-gray-600">Clique para enviar</p>
+                                    <p class="text-sm font-medium text-gray-600">{{$t('ThemeBuilder.Components.BackgroundPicker.text.clique_para_enviar')}}</p>
                                     <p class="text-xs text-gray-400 mt-1">JPG, PNG ou WEBP</p>
                                 </div>
                             </FieldUpload>
@@ -371,7 +371,7 @@
                          <!-- Image Layout Settings -->
                          <div class="flex flex-col gap-4 pt-2 border-t border-gray-100 mt-2">
                              <div class="flex items-center justify-between">
-                                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider">Layout</h4>
+                                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider">{{$t('Commons.heading.layout')}}</h4>
                              </div>
 
                              <!-- Size Mode -->
@@ -421,7 +421,7 @@
                                             @change="e => { activeLayer.data.repeat = e.target.checked ? 'repeat' : 'no-repeat'; emitUpdate(); }"
                                             class="rounded text-primary-600 focus:ring-primary-500 border-gray-300 w-3 h-3"
                                         >
-                                        Repetir
+                                        {{$t('Commons.placeholder.repetir')}}
                                     </label>
                                 </div>
                                 
@@ -460,7 +460,7 @@
                          <!-- Image Filters -->
                          <div class="flex flex-col gap-4 pt-2">
                              <div class="flex items-center justify-between">
-                                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider">Efeitos</h4>
+                                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider">{{$t('Commons.heading.efeitos')}}</h4>
                              </div>
                             
                              <div class="grid grid-cols-1 gap-4">
@@ -486,7 +486,7 @@
                                         <span class="text-xs font-mono text-gray-500">{{ activeLayer.data.brightness || 100 }}%</span>
                                     </div>
                                     <div class="flex items-center gap-2">
-                                        <span class="text-[10px] text-gray-400">Escuro</span>
+                                        <span class="text-[10px] text-gray-400">{{$t('Commons.text.escuro')}}</span>
                                         <input 
                                             type="range" 
                                             v-model.number="activeLayer.data.brightness" 
@@ -496,7 +496,7 @@
                                             @input="emitUpdate"
                                             class="flex-1 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-500"
                                         />
-                                        <span class="text-[10px] text-gray-400">Claro</span>
+                                        <span class="text-[10px] text-gray-400">{{$t('Commons.text.claro')}}</span>
                                     </div>
                                 </div>
                              </div>
@@ -506,13 +506,13 @@
                     <!-- SOLID Settings -->
                     <div v-else-if="activeLayer.type === 'solid'" class="flex flex-col gap-4">
                         <div class="flex flex-col gap-2">
-                             <label class="text-xs font-medium text-gray-700">Seletor de Cor</label>
+                             <label class="text-xs font-medium text-gray-700">{{$t('ThemeBuilder.Components.BackgroundPicker.label.seletor_de_cor')}}</label>
                              <div class="flex items-center gap-3">
                                  <div class="w-12 h-12 rounded-lg border border-gray-200 shadow-sm relative overflow-hidden ring-2 ring-transparent hover:ring-primary-100 transition-all">
                                      <input type="color" v-model="activeLayer.data.color" @input="emitUpdate" class="absolute -top-2 -left-2 w-20 h-20 cursor-pointer p-0 border-0" />
                                  </div>
                                  <div class="flex-1">
-                                    <label class="text-[10px] text-gray-400 uppercase font-bold tracking-wider mb-1 block">Hex Code</label>
+                                    <label class="text-[10px] text-gray-400 uppercase font-bold tracking-wider mb-1 block">{{$t('Commons.label.hex_code')}}</label>
                                     <input type="text" v-model="activeLayer.data.color" @change="emitUpdate" class="w-full border border-gray-300 rounded px-3 py-2 text-sm uppercase font-mono focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none" />
                                  </div>
                              </div>
@@ -521,7 +521,7 @@
 
                     <!-- GRADIENT Settings -->
                     <div v-else-if="activeLayer.type === 'gradient'" class="flex flex-col gap-0 !mt-0 !px-0 !mx-0">
-                      <label class="text-xs font-medium text-gray-500">Editor de Gradiente</label>
+                      <label class="text-xs font-medium text-gray-500">{{$t('ThemeBuilder.Components.BackgroundPicker.label.editor_de_gradiente')}}</label>
                       <vue-gpickr 
                       class="!shadow-none !-mx-[10px] !px-0 !w-full"
                           :model-value="activeLayer.gpickrObj" 
@@ -535,8 +535,8 @@
                 <div class="w-16 h-16 rounded-full bg-gray-50 flex items-center justify-center">
                     <Icon name="Layers" class="w-8 h-8 opacity-30" />
                 </div>
-                <p class="text-sm">Selecione uma camada para editar</p>
-                <p class="text-xs opacity-60 max-w-[200px] text-center">Use o menu lateral para adicionar novas camadas de imagem, cor ou gradiente.</p>
+                <p class="text-sm">{{$t('ThemeBuilder.Components.BackgroundPicker.text.selecione_uma_camada_para')}}</p>
+                <p class="text-xs opacity-60 max-w-[200px] text-center">{{$t('ThemeBuilder.Components.BackgroundPicker.text.use_o_menu_lateral')}}</p>
             </div>
         </div>
       </div>
@@ -557,8 +557,8 @@
         @ok="confirmDeleteLayer"
         :z-index="2000"
     >
-        <p>Você tem certeza que deseja excluir esta camada?</p>
-        <p class="text-xs text-gray-500 mt-2">Esta ação não pode ser desfeita.</p>
+        <p>{{$t('ThemeBuilder.Components.BackgroundPicker.text.voce_tem_certeza_que')}}</p>
+        <p class="text-xs text-gray-500 mt-2">{{$t('ThemeBuilder.Components.BackgroundPicker.text.esta_acao_nao_pode')}}</p>
     </a-modal>
     <a-modal
         v-model:visible="pasteConfirmVisible"
@@ -568,8 +568,8 @@
         @ok="confirmPasteStyle"
         :z-index="2000"
     >
-        <p>Você está prestes a substituir o estilo da camada selecionada pelo estilo copiado.</p>
-        <p class="text-xs text-gray-500 mt-2">Esta ação não pode ser desfeita.</p>
+        <p>{{$t('ThemeBuilder.Components.BackgroundPicker.text.voce_esta_prestes_a')}}</p>
+        <p class="text-xs text-gray-500 mt-2">{{$t('ThemeBuilder.Components.BackgroundPicker.text.esta_acao_nao_pode')}}</p>
     </a-modal>
   </a-popover>
 </template>

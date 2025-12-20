@@ -12,7 +12,7 @@
       <div class="space-y-2">
         <div class="text-sm">{{ t('components.form.uploadPictureCard') }}</div>
         <FieldUpload v-model:fileList="f3" listType="picture-card" :action="'/upload'">
-          <div>Upload</div>
+          <div>{{$t('Commons.text.upload')}}</div>
         </FieldUpload>
       </div>
       <div class="space-y-2">

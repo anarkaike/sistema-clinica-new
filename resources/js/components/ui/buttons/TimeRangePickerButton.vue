@@ -8,7 +8,7 @@
         </div>
         <div class="flex justify-end gap-2">
           <a-button size="middle" class="py-2 rounded-xl" @click="onClear">Limpar</a-button>
-          <a-button type="primary" size="middle" class="py-2 rounded-xl" @click="onApply">Aplicar</a-button>
+          <a-button type="primary" size="middle" class="py-2 rounded-xl" @click="onApply">{{$t('Commons.button.aplicar')}}</a-button>
         </div>
       </div>
     </template>

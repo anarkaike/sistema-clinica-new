@@ -87,8 +87,8 @@
               </span>
               <span class="flex flex-col md:flex-row gap-x-1">
                 <DollarOutlined class="w-4 h-4 !text-neutral-500 -mt-[0.5px]" />
-                <span class="text-xs text-neutral-500">Plano Ativo:</span>
-                <span class="text-xs text-neutral-900 font-bold">Período de Teste</span>
+                <span class="text-xs text-neutral-500">{{$t('Commons.text.plano_ativo')}}</span>
+                <span class="text-xs text-neutral-900 font-bold">{{$t('NewPages.Settings.SettingsPage.text.periodo_de_teste')}}</span>
               </span>
             </div>
           </div>

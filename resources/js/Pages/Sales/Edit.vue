@@ -39,24 +39,24 @@
     </template>
     <template #footer>
       <div class="mt-6 space-y-3">
-        <div class="text-sm font-semibold">Itens da venda</div>
+        <div class="text-sm font-semibold">{{$t('Sales.Edit.text.itens_da_venda')}}</div>
         <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block text-sm text-neutral-600">Serviço</label>
             <ServiceSelect v-model="newItem.service_id" :businessId="businessId" />
           </div>
           <div>
-            <label class="block text-sm text-neutral-600">Quantidade</label>
+            <label class="block text-sm text-neutral-600">{{$t('Commons.label.quantidade')}}</label>
             <input v-model.number="newItem.quantity" type="number" min="1" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" />
           </div>
           <div>
-            <label class="block text-sm text-neutral-600">Preço unitário</label>
+            <label class="block text-sm text-neutral-600">{{$t('Commons.label.preco_unitario')}}</label>
             <input v-model.number="newItem.unit_price" type="number" step="0.01" min="0" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" />
           </div>
         </div>
         <div class="flex items-center gap-3">
           <button class="px-3 py-2 rounded bg-neutral-800 text-white text-sm" @click.prevent="onAddItem">
-            Adicionar item
+            {{$t('Commons.button.adicionar_item')}}
           </button>
           <span class="text-sm text-neutral-600">
             Total do item: R$ {{ (newItem.quantity * newItem.unit_price).toFixed?.(2) ?? (newItem.quantity * newItem.unit_price) }}
@@ -71,7 +71,7 @@
         <div class="text-sm font-semibold">Pagamentos</div>
         <div class="grid grid-cols-4 gap-3">
           <div>
-            <label class="block text-sm text-neutral-600">Valor</label>
+            <label class="block text-sm text-neutral-600">{{$t('Commons.label.valor')}}</label>
             <input v-model.number="newTx.amount" type="number" step="0.01" min="0" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" />
           </div>
           <div>
@@ -79,7 +79,7 @@
             <input v-model="newTx.payment_method" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" placeholder="pix/cartão/dinheiro" />
           </div>
           <div>
-            <label class="block text-sm text-neutral-600">Status</label>
+            <label class="block text-sm text-neutral-600">{{$t('Commons.label.status')}}</label>
             <input v-model="newTx.status" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" placeholder="paid/pending" />
           </div>
           <div>

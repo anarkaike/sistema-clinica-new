@@ -1,4 +1,5 @@
 import { MessageSchema } from '../index';
+import { t } from '@/i18n';
 
 const deDE: MessageSchema = {
   entities: {
@@ -35,16 +36,29 @@ const deDE: MessageSchema = {
     today:        'Heute',
     yesterday:    'Gestern',
     beforeYesterday: 'Vorgestern',
+    dayBeforeYesterday: 'Vorgestern',
     oneDay:       '1 Tag',
     last3Days:    'Letzten 3 Tage',
     threeDays:    '3 Tage',
+    last5Days:    'Letzten 5 Tage',
+    fiveDays:     '5 Tage',
     last7Days:    'Letzten 7 Tage',
     sevenDays:    '7 Tage',
     thisWeek:     'Diese Woche',
+    lastWeek:     'Letzte Woche',
+    twoWeeksAgo:  'Vorletzte Woche',
     monSun:       'Mo bis So',
     last15Days:   'Letzten 15 Tage',
     fifteenDays:  '15 Tage',
+    last30Days:   'Letzten 30 Tage',
+    thirtyDays:   '30 Tage',
+    last60Days:   'Letzten 60 Tage',
+    sixtyDays:    '60 Tage',
+    last90Days:   'Letzten 90 Tage',
+    ninetyDays:   '90 Tage',
     thisMonth:    'Diesen Monat',
+    lastMonth:    'Letzten Monat',
+    twoMonthsAgo: 'Vorletzten Monat',
     firstLast:    '1. bis letzter Tag',
     thisYear:     'Dieses Jahr',
     janDec:       'Jan bis Dez',
@@ -183,7 +197,6 @@ const deDE: MessageSchema = {
     apply:          'Anwenden',
     add:            'Hinzufügen',
     close:          'Schließen',
-    show: 'Anzeigen',
     view: 'Ansehen',
     analyze: 'Analysieren',
     remove: 'Entfernen',
@@ -352,6 +365,11 @@ const deDE: MessageSchema = {
       createdPeriod: 'Erstellungszeitraum',
       accessTime: 'Zugriffszeit',
       accessTimeRange: 'Zugriffszeitbereich'
+    },
+    emptyState: {
+      title: t('I18n.Messages.DeDE.heading.keine_verfahren_registriert'),
+      description: 'Beginnen Sie mit der Organisation Ihrer Dienste, indem Sie das erste Verfahren registrieren. Verwalten Sie Preise, Dauer, Sitzungen und vieles mehr an einem Ort.',
+      actionButton: 'Erstes Verfahren registrieren'
     }
   },
   agenda: {
@@ -400,7 +418,7 @@ const deDE: MessageSchema = {
     roleName: 'Rollenname',
     slug: 'Slug',
     description: 'Beschreibung',
-    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Administrative Berechtigungen' },
+    placeholders: { roleName: 'Admin', slug: 'admin', description: t('I18n.Messages.DeDE.text.administrative_berechtigungen') },
     created: 'Rolle erfolgreich erstellt',
     updated: 'Rolle erfolgreich aktualisiert',
     saveFailed: 'Speichern fehlgeschlagen',
@@ -428,7 +446,7 @@ const deDE: MessageSchema = {
     donutTitle: 'Herkunft der Patienten',
     donutSubtitle: 'Wie Patienten uns finden',
     categorySatisfaction: {
-      title: 'Zufriedenheit nach Kategorie',
+      title: t('I18n.Messages.DeDE.heading.zufriedenheit_nach_kategorie'),
       subtitle: 'Verteilung der Zufriedenheit nach Kategorie',
       emptyText: 'Struktur vorhanden, wartet auf Kategorisierung der Feedbacks',
       linkNote: 'Zufriedenheitskategorien haben noch keine strukturierten Daten. Siehe Studien: {path}.'
@@ -719,6 +737,72 @@ const deDE: MessageSchema = {
     }
   },
   pagination: { page: 'Seite', of: 'von', itemsPerPage: 'Elemente pro Seite:', prev: 'Zurück', next: 'Weiter' },
+  Commons: {
+    button: {
+      aplicar: 'Anwenden',
+      editar: 'Bearbeiten',
+      ver: 'Ansehen',
+      salvar: 'Speichern',
+      restaurar_padroes: 'Standardeinstellungen wiederherstellen',
+      gradiente: 'Verlauf',
+      cor_solida: 'Einheitliche Farbe',
+      copiar_json: 'JSON kopieren',
+      exportar_css: 'CSS exportieren',
+      fechar: 'Schließen',
+      horizontal: 'Horizontal',
+      vertical: 'Vertikal',
+      enviar: 'Senden',
+      enviar_multiplos: 'Mehrere senden',
+      inbox: 'Posteingang',
+      zero: 'Null',
+      overflow_10: 'Überlauf 10',
+      overflow_99: 'Überlauf 99',
+      notificacoes: 'Benachrichtigungen',
+      offset: 'Versatz',
+      custom_color: 'Benutzerdefinierte Farbe',
+      adicionar_item: 'Element hinzufügen',
+      perfil_square: 'Quadratisches Profil',
+      inicial_circular: 'Kreisförmiger Initial',
+      imagem_grande: 'Großes Bild',
+      emoji_pequeno: 'Kleines Emoji'
+    },
+    text: {
+      recomendacoes_pre_sessao: 'Empfehlungen Vor der Sitzung',
+      recomendacoes_pos_sessao: 'Empfehlungen Nach der Sitzung',
+      profissionais: 'Fachkräfte',
+      sem_detalhes: 'Keine Details',
+      tema_claro: 'Helles Thema',
+      tema_escuro: 'Dunkles Thema',
+      resultado: 'Ergebnis',
+      resultado_1: 'Ergebnis 1',
+      resultado_2: 'Ergebnis 2'
+    },
+    heading: {
+      resultado_final: 'Endergebnis'
+    }
+  },
+  Ui: {
+    SearchBar: {
+      heading: {
+        resultado_da_busca: 'Suchergebnisse'
+      }
+    }
+  },
+  Modules: {
+    Services: {
+      Ui: {
+        Forms: {
+          ServiceRecommendationsLine: {
+            text: {
+              sem_recomendacoes_pre_pos: 'Keine Empfehlungen Vor/Nach Sitzung',
+              sem_recomendacoes_pre_sessao: 'Keine Empfehlungen Vor Sitzung',
+              sem_recomendacoes_pos_sessao: 'Keine Empfehlungen Nach Sitzung'
+            }
+          }
+        }
+      }
+    }
+  }
 };
 
 export default deDE;

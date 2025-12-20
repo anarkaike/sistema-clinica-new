@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 export default {
   entities: {
     business: {
@@ -32,19 +33,32 @@ export default {
   period: {
     today: 'Hoy',
     yesterday: 'Ayer',
-    beforeYesterday: 'Anteayer',
+    beforeYesterday: 'Antes de Ayer',
+    dayBeforeYesterday: 'Antes de Ayer',
     oneDay: '1 día',
     last3Days: 'Últimos 3 días',
     threeDays: '3 días',
+    last5Days: 'Últimos 5 días',
+    fiveDays: '5 días',
     last7Days: 'Últimos 7 días',
     sevenDays: '7 días',
-    thisWeek: 'Esta semana',
+    thisWeek: 'Esta Semana',
+    lastWeek: 'Semana Pasada',
+    twoWeeksAgo: 'Semana Anterior',
     monSun: 'Lun a Dom',
     last15Days: 'Últimos 15 días',
     fifteenDays: '15 días',
-    thisMonth: 'Este mes',
+    last30Days: 'Últimos 30 días',
+    thirtyDays: '30 días',
+    last60Days: 'Últimos 60 días',
+    sixtyDays: '60 días',
+    last90Days: 'Últimos 90 días',
+    ninetyDays: '90 días',
+    thisMonth: 'Este Mes',
+    lastMonth: 'Mes Pasado',
+    twoMonthsAgo: 'Mes Anterior',
     firstLast: '1º al último día',
-    thisYear: 'Este año',
+    thisYear: 'Este Año',
     janDec: 'Ene a Dic',
     select: 'Seleccionar período',
     startDate: 'Fecha inicial',
@@ -55,45 +69,44 @@ export default {
   avatar: { profile: 'Perfil', settings: 'Configuración', logout: 'Salir' },
   appearance: { light: 'Claro', dark: 'Oscuro' },
   auth: {
-    login: 'Iniciar sesión', 
-    register: 'Registrarse', 
-    username: 'Usuario', 
+    login: 'Iniciar sesión',
+    register: 'Registrarse',
+    username: 'Usuario',
     password: 'Contraseña',
-    registerBusiness: 'Registrar Mi Empresa', 
+    registerBusiness: 'Registrar Mi Empresa',
     backToLogin: 'Volver al Inicio',
-    unitEmail: 'Correo de la Unidad', 
-    yourName: 'Tu Nombre', 
-    yourEmail: 'Tu Correo Electrónico', 
+    unitEmail: 'Correo de la Unidad',
+    yourName: 'Tu Nombre',
+    yourEmail: 'Tu Correo Electrónico',
     passwordConfirm: 'Confirmar Contraseña',
-    sendResetLink:   'Restablecer contraseña',
-    forgotPassword:  '¿Olvidaste tu contraseña?',
+    sendResetLink: 'Restablecer contraseña',
+    forgotPassword: '¿Olvidaste tu contraseña?',
     creatingSession: 'Creando sesión...'
   },
   common: {
     searchPlaceholder: 'Buscar citas y horarios...',
-    user: 'Usuario', 
-    cancel: 'Cancelar', 
-    save: 'Guardar', 
-    sync: 'Sincronizar', 
+    user: 'Usuario',
+    cancel: 'Cancelar',
+    save: 'Guardar',
+    sync: 'Sincronizar',
     update: 'Actualizar',
-    generateReport: 'Generar Informe', 
-    lastSync: 'Última sincronización', 
-    today: 'Hoy', 
+    generateReport: 'Generar Informe',
+    lastSync: 'Última sincronización',
+    today: 'Hoy',
     create: 'Crear',
-    edit: 'Editar', 
-    delete: 'Eliminar', 
-    submit: 'Enviar', 
-    all: 'Todos', 
-    confirm: 'Confirmar', 
-    confirmQuestion: '¿Estás seguro de esta acción?', 
+    edit: 'Editar',
+    delete: 'Eliminar',
+    submit: 'Enviar',
+    all: 'Todos',
+    confirm: 'Confirmar',
+    confirmQuestion: '¿Estás seguro de esta acción?',
     confirmDelete: '¿Estás seguro de que deseas eliminar este elemento?',
     confirmDeletePermanent: '¿Realmente deseas eliminar? Esta acción no se puede deshacer.',
     show: 'Mostrar',
-    clear: 'Limpiar', 
-    apply: 'Aplicar', 
-    add: 'Añadir', 
+    clear: 'Limpiar',
+    apply: 'Aplicar',
+    add: 'Añadir',
     close: 'Cerrar',
-    show: 'Mostrar',
     view: 'Visualizar',
     analyze: 'Analizar',
     remove: 'Remover',
@@ -102,12 +115,12 @@ export default {
     noResults: 'Sin resultados encontrados',
     unavailable: 'No disponible',
     select: 'Seleccionar',
-    alpha: 'Alfa', 
-    beta: 'Beta', 
-    gamma: 'Gamma', 
+    alpha: 'Alfa',
+    beta: 'Beta',
+    gamma: 'Gamma',
     delta: 'Delta',
-    monthsShort: ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],
-    weekdaysShort: ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],
+    monthsShort: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+    weekdaysShort: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
     weekdaysFull: {
       monday: 'Lunes',
       tuesday: 'Martes',
@@ -160,41 +173,41 @@ export default {
   },
   report: { label: 'Informe' },
   validation: {
-    invalid: 'Valor no válido', 
+    invalid: 'Valor no válido',
     requiredField: '{field} es obligatorio',
-    invalidType: 'Tipo no válido', 
-    invalidString: 'Texto no válido', 
+    invalidType: 'Tipo no válido',
+    invalidString: 'Texto no válido',
     invalidNumber: 'Número no válido',
-    email: 'Correo electrónico no válido', 
-    url: 'URL no válida', 
-    minChars: 'Mínimo de {count} caracteres', 
+    email: 'Correo electrónico no válido',
+    url: 'URL no válida',
+    minChars: 'Mínimo de {count} caracteres',
     maxChars: 'Máximo de {count} caracteres',
-    minItems: 'Seleccione al menos {count} elementos', 
-    maxItems: 'Seleccione como máximo {count} elementos', 
-    tooSmall: 'Valor por debajo del mínimo', 
+    minItems: 'Seleccione al menos {count} elementos',
+    maxItems: 'Seleccione como máximo {count} elementos',
+    tooSmall: 'Valor por debajo del mínimo',
     tooBig: 'Valor por encima del máximo'
   },
   menu: {
-    dashboard: 'Panel', 
-    general: 'General', 
-    dashboardV2: 'Panel V2', 
+    dashboard: 'Panel',
+    general: 'General',
+    dashboardV2: 'Panel V2',
     metrics: 'Métricas Operativas',
-    finance: 'Finanzas', 
-    reports: 'Informes', 
-    patientExperience: 'Experiencia del Paciente', 
+    finance: 'Finanzas',
+    reports: 'Informes',
+    patientExperience: 'Experiencia del Paciente',
     agenda: 'Agenda',
-    orders: 'Órdenes', 
-    patients: 'Pacientes', 
-    settings: 'Configuración', 
+    orders: 'Órdenes',
+    patients: 'Pacientes',
+    settings: 'Configuración',
     settingsGeneral: 'General',
-    settingsPackages: 'Paquetes', 
-    settingsProcedures: 'Procedimientos', 
-    servicePackages: 'Paquetes de servicios', 
+    settingsPackages: 'Paquetes',
+    settingsProcedures: 'Procedimientos',
+    servicePackages: 'Paquetes de servicios',
     settingsServices: 'Servicios',
-    settingsUsers: 'Usuarios', 
-    settingsApi: 'Referencia de API', 
-    components: 'Componentes', 
-    apiDocs: 'Documentación de API', 
+    settingsUsers: 'Usuarios',
+    settingsApi: 'Referencia de API',
+    components: 'Componentes',
+    apiDocs: 'Documentación de API',
     themeBuilder: 'Generador de Temas',
     sales: 'Ventas',
     transactions: 'Transacciones',
@@ -239,7 +252,7 @@ export default {
     saveFailed: 'Error al guardar'
   },
   business_units: {
-    title: 'Unidad de Negocio'
+    title: t('I18n.Messages.EsES.heading.unidad_de_negocio')
   },
   services: {
     title: 'Servicios',
@@ -283,7 +296,12 @@ export default {
       createdAt: 'Creado en',
       createdPeriod: 'Período de creación',
       accessTime: 'Hora de acceso',
-      accessTimeRange: 'Rango de acceso'
+      accessTimeRange: 'Rango de tiempo de acceso'
+    },
+    emptyState: {
+      title: t('I18n.Messages.EsES.heading.ningun_procedimiento_registrado'),
+      description: 'Comience a organizar sus servicios registrando el primer procedimiento. Gestione precios, duraciones, sesiones y mucho más en un solo lugar.',
+      actionButton: 'Registrar primer procedimiento'
     }
   },
   agenda: {
@@ -293,7 +311,7 @@ export default {
     searchProcedures: 'Buscar procedimientos...', period: 'Período', thisWeek: 'Esta semana', thisMonth: 'Este mes', todayPill: 'hoy'
   },
   experience: {
-    title: 'Experiencia del Paciente',
+    title: t('I18n.Messages.EsES.heading.experiencia_del_paciente'),
     subtitle: 'Métricas de satisfacción y relación con pacientes',
     actions: { feedback: 'Comentarios', npsSurvey: 'Encuesta NPS' },
     cards: {
@@ -313,7 +331,7 @@ export default {
     donutTitle: 'Origen de los Pacientes',
     donutSubtitle: 'Cómo nos encuentran los pacientes',
     categorySatisfaction: {
-      title: 'Satisfacción por Categoría',
+      title: t('I18n.Messages.EsES.heading.satisfaccion_por_categoria'),
       subtitle: 'Distribución de satisfacción por categoría',
       emptyText: 'Estructura disponible a la espera de categorización de comentarios',
       linkNote: 'Las categorías de satisfacción aún no tienen datos estructurados. Ver estudios en: {path}.'
@@ -328,7 +346,7 @@ export default {
   },
   components: {
     catalog: {
-      title: 'Catálogo de Componentes',
+      title: t('I18n.Messages.EsES.heading.catalogo_de_componentes'),
       subtitle: 'Visión general de componentes UI',
       tabs: {
         buttons: 'Botones',
@@ -350,7 +368,7 @@ export default {
       paletteTitle: 'Paleta de Colores ({appearance})',
       paletteSubtitle: 'Variaciones de colores para el estilo {appearance}',
       specialized: {
-        title: 'Botones con funcionalidades especiales',
+        title: t('I18n.Messages.EsES.heading.botones_con_funcionalidades_especiales_2'),
         subtitle: 'Botones que permiten selecciones de fecha, rango de fechas, hora, rango de horas, selección única y múltiple',
         singleSelection: 'Selección Única',
         multipleSelection: 'Selección Múltiple',
@@ -367,7 +385,7 @@ export default {
         }
       },
       default: {
-        title: 'Apariencia de botones estandarizados',
+        title: t('I18n.Messages.EsES.heading.apariencia_de_botones_estandarizados_2'),
         subtitle: 'Estilos estándar para botones con funcionalidades específicas',
         register: 'Registrar',
         update: 'Actualizar',
@@ -517,7 +535,7 @@ export default {
     }
   },
   // Adicione as outras seções conforme necessário, seguindo a estrutura dos arquivos pt-BR.ts e en-US.ts
-  
+
   // Exemplo de outras seções (descomente e preencha conforme necessário):
   /*
   patients: {
@@ -530,11 +548,11 @@ export default {
     // ... outros campos
   },
   */
-  
+
   // Seções específicas que você mencionou anteriormente
-  sales: { 
-    title: 'Ventas', 
-    subtitle: 'Gestionar ventas', 
+  sales: {
+    title: 'Ventas',
+    subtitle: 'Gestionar ventas',
     searchPlaceholder: 'Buscar ventas...',
     createTitle: 'Nueva Venta',
     createSubtitle: 'Crear nueva venta',
@@ -580,14 +598,14 @@ export default {
     saveFailed: 'Error al guardar',
     invalidData: 'Datos inválidos'
   },
-  transactions: { 
-    title: 'Transacciones', 
-    subtitle: 'Gestionar transacciones', 
-    searchPlaceholder: 'Buscar transacciones...' 
+  transactions: {
+    title: 'Transacciones',
+    subtitle: 'Gestionar transacciones',
+    searchPlaceholder: 'Buscar transacciones...'
   }
   ,
   dashboard: {
-    title: 'Panel de Control',
+    title: t('I18n.Messages.EsES.heading.panel_de_control'),
     subtitle: 'Vista general de métricas y rendimiento',
     cards: {
       monthlyRevenue: 'Ingresos Mensuales',
@@ -718,7 +736,7 @@ export default {
   },
   themeBuilder: {
     tabs: { full: 'Tema completo', filtered: 'Por paleta y apariencia' },
-    title: 'Generador de Tema',
+    title: t('I18n.Messages.EsES.heading.generador_de_tema'),
     themeLabel: 'Tema',
     paletteLabel: 'Paleta de Colores:',
     appearanceLabel: 'Apariencia',
@@ -735,7 +753,7 @@ export default {
       cardOtherContent: 'Otro contenido de la Tarjeta'
     },
     main: {
-      name: 'Nombre del Tema:', description: 'Descripción del Tema', status: 'Estado del Tema:',
+      name: 'Nombre del Tema:', description: t('I18n.Messages.EsES.text.descripcion_del_tema'), status: 'Estado del Tema:',
       active: 'Activo', inactive: 'Inactivo',
       primary: 'Color Primario:', secondary: 'Color Secundario:', bright: 'Color de Destacado:', background: 'Color de Fondo:',
       reset: 'Reiniciar'
@@ -826,5 +844,71 @@ export default {
     topBadge: 'Top',
     performedCount: '{count} procedimientos realizados'
   },
-  pagination: { page: 'Página', of: 'de', itemsPerPage: 'Elementos por página:', prev: 'Anterior', next: 'Siguiente' }
+  pagination: { page: 'Página', of: 'de', itemsPerPage: 'Elementos por página:', prev: 'Anterior', next: 'Siguiente' },
+  Commons: {
+    button: {
+      aplicar: 'Aplicar',
+      editar: 'Editar',
+      ver: 'Ver',
+      salvar: 'Guardar',
+      restaurar_padroes: 'Restaurar Valores Predeterminados',
+      gradiente: 'Gradiente',
+      cor_solida: 'Color Sólido',
+      copiar_json: 'Copiar JSON',
+      exportar_css: 'Exportar CSS',
+      fechar: 'Cerrar',
+      horizontal: 'Horizontal',
+      vertical: 'Vertical',
+      enviar: 'Enviar',
+      enviar_multiplos: 'Enviar múltiples',
+      inbox: 'Bandeja de entrada',
+      zero: 'Cero',
+      overflow_10: 'Desbordamiento 10',
+      overflow_99: 'Desbordamiento 99',
+      notificacoes: 'Notificaciones',
+      offset: 'Desplazamiento',
+      custom_color: 'Color personalizado',
+      adicionar_item: 'Agregar elemento',
+      perfil_square: 'Perfil cuadrado',
+      inicial_circular: 'Inicial circular',
+      imagem_grande: 'Imagen grande',
+      emoji_pequeno: 'Emoji pequeño'
+    },
+    text: {
+      recomendacoes_pre_sessao: 'Recomendaciones Pre-Sesión',
+      recomendacoes_pos_sessao: 'Recomendaciones Post-Sesión',
+      profissionais: 'Profesionales',
+      sem_detalhes: 'Sin detalles',
+      tema_claro: 'Tema claro',
+      tema_escuro: 'Tema oscuro',
+      resultado: 'Resultado',
+      resultado_1: 'Resultado 1',
+      resultado_2: 'Resultado 2'
+    },
+    heading: {
+      resultado_final: 'Resultado Final'
+    }
+  },
+  Ui: {
+    SearchBar: {
+      heading: {
+        resultado_da_busca: 'Resultados de búsqueda'
+      }
+    }
+  },
+  Modules: {
+    Services: {
+      Ui: {
+        Forms: {
+          ServiceRecommendationsLine: {
+            text: {
+              sem_recomendacoes_pre_pos: 'Sin Recomendaciones Pre/Post Sesión',
+              sem_recomendacoes_pre_sessao: 'Sin Recomendaciones Pre Sesión',
+              sem_recomendacoes_pos_sessao: 'Sin Recomendaciones Post Sesión'
+            }
+          }
+        }
+      }
+    }
+  }
 }

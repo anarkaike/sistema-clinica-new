@@ -10,16 +10,16 @@
     />
     <div v-if="search" class="space-y-2 ctn-busca absolute top-full shadow-md rounded-b-md border !border-slate-200 left-0 w-full bg-white border-top bg-slate-200/90 border-slate-800 p-4">
       <h2 class="!text-bold text-[20px] text-slate-800 dark:text-slate-100">
-        Resultado da Busca:
+        {{$t('Ui.SearchBar.heading.resultado_da_busca')}}
         <div class="!text-[15px] text-light text-slate-500">
           {{ search }}
         </div>
       </h2>
       <div class="bg-slate-100 dark:bg-slate-800 p-2 rounded-md">
-        Resultado 1
+        {{$t('Commons.text.resultado_1')}}
       </div>
       <div class="bg-slate-100 dark:bg-slate-800 p-2 rounded-md">
-        Resultado 2
+        {{$t('Commons.text.resultado_2')}}
       </div>
     </div>
   </div>

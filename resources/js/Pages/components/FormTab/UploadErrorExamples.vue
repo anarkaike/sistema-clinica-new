@@ -2,15 +2,15 @@
   <Card title="Upload Error" subtitle="Simulação de erro no envio" headerIcon="AlertTriangle">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="space-y-2">
-        <div class="text-sm">Erro simples</div>
+        <div class="text-sm">{{$t('Commons.text.erro_simples')}}</div>
         <a-upload v-model:fileList="files" :customRequest="customError">
-          <a-button>Enviar</a-button>
+          <a-button>{{$t('Commons.button.enviar')}}</a-button>
         </a-upload>
       </div>
       <div class="space-y-2">
-        <div class="text-sm">Erro múltiplo</div>
+        <div class="text-sm">{{$t('Commons.text.erro_multiplo')}}</div>
         <a-upload v-model:fileList="files2" multiple :customRequest="customError">
-          <a-button>Enviar múltiplos</a-button>
+          <a-button>{{$t('Commons.button.enviar_multiplos')}}</a-button>
         </a-upload>
       </div>
     </div>

@@ -2,7 +2,7 @@ import { createEntityApi } from '../../../common/api/entityApiFactory'
 import { RoleSchema } from '../domain/validation'
 
 const api = createEntityApi({
-  basePath: '/roles',
+  basePath: '/v1/roles',
   syncPath: '/v1/roles/sync',
   normalizeListItem: (e: any) => RoleSchema.parse({ id: e?.id ?? e?.role_id, ...e }),
   normalizeById: (e: any) => RoleSchema.parse({ id: e?.id ?? e?.role_id, ...e })

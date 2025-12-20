@@ -1,4 +1,5 @@
 import { MessageSchema } from '../index';
+import { t } from '@/i18n';
 
 const frFR: MessageSchema = {
   entities: {
@@ -35,25 +36,38 @@ const frFR: MessageSchema = {
     today: 'Aujourd\'hui',
     yesterday: 'Hier',
     beforeYesterday: 'Avant-hier',
+    dayBeforeYesterday: 'Avant-hier',
     oneDay: '1 jour',
     last3Days: '3 derniers jours',
     threeDays: '3 jours',
+    last5Days: '5 derniers jours',
+    fiveDays: '5 jours',
     last7Days: '7 derniers jours',
     sevenDays: '7 jours',
-    thisWeek: 'Cette semaine',
+    thisWeek: 'Cette Semaine',
+    lastWeek: 'Semaine Dernière',
+    twoWeeksAgo: 'Il y a Deux Semaines',
     monSun: 'Lun à Dim',
     last15Days: '15 derniers jours',
     fifteenDays: '15 jours',
-    thisMonth: 'Ce mois-ci',
+    last30Days: '30 derniers jours',
+    thirtyDays: '30 jours',
+    last60Days: '60 derniers jours',
+    sixtyDays: '60 jours',
+    last90Days: '90 derniers jours',
+    ninetyDays: '90 jours',
+    thisMonth: 'Ce Mois-ci',
+    lastMonth: 'Mois Dernier',
+    twoMonthsAgo: 'Il y a Deux Mois',
     firstLast: '1er au dernier jour',
-    thisYear: 'Cette année',
+    thisYear: 'Cette Année',
     janDec: 'Jan à Déc',
     select: 'Sélectionner la période',
     startDate: 'Date de début',
     endDate: 'Date de fin'
   },
   app: {
-    title: 'Nom de l\'application',
+    title: t('I18n.Messages.FrFR.heading.nom_de_l_application'),
     welcome: 'Bienvenue',
   },
   filters: { title: 'Filtres', clearAll: 'Effacer les filtres', clear: 'Effacer', searchPlaceholder: 'Rechercher...', noneActive: 'Aucun filtre actif', selectCategoryHint: 'Sélectionnez une catégorie à droite pour commencer', summary: 'Résumé', period: 'Période', dermatology: 'Dermatologie', aesthetic: 'Esthétique', select: 'Sélectionner' },
@@ -98,7 +112,6 @@ const frFR: MessageSchema = {
     apply: 'Appliquer',
     add: 'Ajouter',
     close: 'Fermer',
-    show: 'Afficher',
     view: 'Voir',
     analyze: 'Analyser',
     remove: 'Retirer',
@@ -198,7 +211,7 @@ const frFR: MessageSchema = {
   },
   components: {
     catalog: {
-      title: 'Catalogue de Composants',
+      title: t('I18n.Messages.FrFR.heading.catalogue_de_composants'),
       subtitle: 'Aperçu des composants UI',
       tabs: {
         buttons: 'Boutons',
@@ -344,6 +357,11 @@ const frFR: MessageSchema = {
       createdPeriod: 'Période de création',
       accessTime: 'Heure d\'accès',
       accessTimeRange: 'Plage d\'accès'
+    },
+    emptyState: {
+      title: t('I18n.Messages.FrFR.heading.aucune_procedure_enregistree'),
+      description: 'Commencez à organiser vos services en enregistrant la première procédure. Gérez les prix, durées, sessions et bien plus en un seul endroit.',
+      actionButton: 'Enregistrer la première procédure'
     }
   },
   agenda: {
@@ -392,7 +410,7 @@ const frFR: MessageSchema = {
     roleName: 'Nom du Rôle',
     slug: 'Slug',
     description: 'Description',
-    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Permissions administratives' },
+    placeholders: { roleName: 'Admin', slug: 'admin', description: t('I18n.Messages.FrFR.text.permissions_administratives') },
     created: 'Rôle créé avec succès',
     updated: 'Rôle mis à jour avec succès',
     saveFailed: 'Échec de l\'enregistrement',
@@ -400,7 +418,7 @@ const frFR: MessageSchema = {
   },
   transactions: { title: 'Transactions', subtitle: 'Gérer les transactions', searchPlaceholder: 'Rechercher des transactions...' },
   experience: {
-    title: 'Expérience du Patient',
+    title: t('I18n.Messages.FrFR.heading.experience_du_patient'),
     subtitle: 'Mesures de satisfaction et relation avec les patients',
     actions: { feedback: 'Retour', npsSurvey: 'Enquête NPS' },
     cards: {
@@ -420,7 +438,7 @@ const frFR: MessageSchema = {
     donutTitle: 'Origine des Patients',
     donutSubtitle: 'Comment les patients nous trouvent',
     categorySatisfaction: {
-      title: 'Satisfaction par Catégorie',
+      title: t('I18n.Messages.FrFR.heading.satisfaction_par_categorie'),
       subtitle: 'Répartition de la satisfaction par catégorie',
       emptyText: 'Structure disponible en attente de catégorisation des retours',
       linkNote: 'Les catégories de satisfaction n’ont pas encore de données structurées. Voir études : {path}.'
@@ -449,7 +467,7 @@ const frFR: MessageSchema = {
     }
   },
   dashboard: {
-    title: 'Tableau de bord',
+    title: t('I18n.Messages.FrFR.heading.tableau_de_bord'),
     subtitle: 'Vue d’ensemble des métriques et performances',
     cards: {
       monthlyRevenue: 'Revenu Mensuel',
@@ -581,7 +599,7 @@ const frFR: MessageSchema = {
       full: 'Thème complet',
       filtered: 'Filtré par palette et apparence',
     },
-    title: 'Générateur de thème',
+    title: t('I18n.Messages.FrFR.heading.generateur_de_theme'),
     themeLabel: 'Thème',
     paletteLabel: 'Palette de couleurs :',
     appearanceLabel: 'Apparence',
@@ -613,7 +631,7 @@ const frFR: MessageSchema = {
     },
     main: {
       name: 'Nom du thème :',
-      description: 'Description du thème',
+      description: t('I18n.Messages.FrFR.text.description_du_theme'),
       status: 'Statut du thème :',
       active: 'Actif',
       inactive: 'Inactif',
@@ -691,7 +709,7 @@ const frFR: MessageSchema = {
     performedCount: '{count} procédures réalisées'
   },
   metrics: {
-    title: 'Métriques opérationnelles',
+    title: t('I18n.Messages.FrFR.heading.metriques_operationnelles'),
     subtitle: 'Suivez la performance opérationnelle de votre entreprise',
     cards: {
       totalAppointments: 'Total des rendez-vous',
@@ -718,6 +736,72 @@ const frFR: MessageSchema = {
     }
   },
   pagination: { page: 'Page', of: 'de', itemsPerPage: 'Éléments par page:', prev: 'Précédent', next: 'Suivant' },
+  Commons: {
+    button: {
+      aplicar: 'Appliquer',
+      editar: 'Modifier',
+      ver: 'Voir',
+      salvar: 'Enregistrer',
+      restaurar_padroes: 'Restaurer les valeurs par défaut',
+      gradiente: 'Dégradé',
+      cor_solida: 'Couleur unie',
+      copiar_json: 'Copier JSON',
+      exportar_css: 'Exporter CSS',
+      fechar: 'Fermer',
+      horizontal: 'Horizontal',
+      vertical: 'Vertical',
+      enviar: 'Envoyer',
+      enviar_multiplos: 'Envoyer plusieurs',
+      inbox: 'Boîte de réception',
+      zero: 'Zéro',
+      overflow_10: 'Dépassement 10',
+      overflow_99: 'Dépassement 99',
+      notificacoes: 'Notifications',
+      offset: 'Décalage',
+      custom_color: 'Couleur personnalisée',
+      adicionar_item: 'Ajouter un élément',
+      perfil_square: 'Profil carré',
+      inicial_circular: 'Initiale circulaire',
+      imagem_grande: 'Grande image',
+      emoji_pequeno: 'Petit emoji'
+    },
+    text: {
+      recomendacoes_pre_sessao: 'Recommandations Pré-Session',
+      recomendacoes_pos_sessao: 'Recommandations Post-Session',
+      profissionais: 'Professionnels',
+      sem_detalhes: 'Aucun détail',
+      tema_claro: 'Thème clair',
+      tema_escuro: 'Thème sombre',
+      resultado: 'Résultat',
+      resultado_1: 'Résultat 1',
+      resultado_2: 'Résultat 2'
+    },
+    heading: {
+      resultado_final: 'Résultat Final'
+    }
+  },
+  Ui: {
+    SearchBar: {
+      heading: {
+        resultado_da_busca: 'Résultats de recherche'
+      }
+    }
+  },
+  Modules: {
+    Services: {
+      Ui: {
+        Forms: {
+          ServiceRecommendationsLine: {
+            text: {
+              sem_recomendacoes_pre_pos: 'Aucune Recommandation Pré/Post Session',
+              sem_recomendacoes_pre_sessao: 'Aucune Recommandation Pré-Session',
+              sem_recomendacoes_pos_sessao: 'Aucune Recommandation Post-Session'
+            }
+          }
+        }
+      }
+    }
+  }
 };
 
 export default frFR;

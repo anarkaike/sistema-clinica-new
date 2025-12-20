@@ -61,26 +61,26 @@
                                 <label class="text-xs font-semibold">Aparência</label>
                                 <select v-model="appearance"
                                         class="mt-1 w-full border rounded px-2 py-1 text-sm bg-white">
-                                    <option value="soft">Soft</option>
+                                    <option value="soft">{{$t('Commons.text.soft')}}</option>
                                     <option value="solid">Solid</option>
                                     <option value="outline">Outline</option>
                                     <option value="ghost">Ghost</option>
                                 </select>
                             </div>
                             <div class="w-[50px]">
-                                <label class="text-xs font-semibold">Fundo 1</label>
+                                <label class="text-xs font-semibold">{{$t('Commons.label.fundo_1')}}</label>
                                 <br/>
                                 <input type="color" v-model="backgrounds.bg1" id="bg1" name="bg1"
                                        class="mt-1 w-full border rounded h-9 px-1 py-1 bg-white"/>
                             </div>
                             <div>
-                                <label class="text-xs font-semibold">Fundo 2</label>
+                                <label class="text-xs font-semibold">{{$t('Commons.label.fundo_2')}}</label>
                                 <br/>
                                 <input type="color" v-model="backgrounds.bg2" id="bg2" name="bg2"
                                        class="mt-1 w-full border rounded h-9 px-1 py-1 bg-white"/>
                             </div>
                             <div class="w-[50px]">
-                                <label class="text-xs font-semibold">Fundo 3</label>
+                                <label class="text-xs font-semibold">{{$t('Commons.label.fundo_3')}}</label>
                                 <br/>
                                 <input type="color" v-model="backgrounds.bg3" id="bg3" name="bg3"
                                        class="mt-1 w-full border rounded h-9 px-1 py-1 bg-white"/>
@@ -94,18 +94,18 @@
                             <div class="text-sm font-bold mb-2">{{ t('themeBuilder.globalAppearance') }}</div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <div class="text-xs font-semibold mb-1">Soft</div>
+                                    <div class="text-xs font-semibold mb-1">{{$t('Commons.text.soft')}}</div>
                                     <div class="grid grid-cols-2 gap-2">
-                                        <label class="text-xs">Darken<input type="number" step="0.01"
+                                        <label class="text-xs">{{$t('Commons.label.darken')}}<input type="number" step="0.01"
                                                                             v-model.number="appearanceGeneral.soft.darken"
                                                                             class="mt-1 w-full border rounded px-2 py-1 text-xs"/></label>
-                                        <label class="text-xs">Desaturate<input type="number" step="0.01"
+                                        <label class="text-xs">{{$t('Commons.label.desaturate')}}<input type="number" step="0.01"
                                                                                 v-model.number="appearanceGeneral.soft.desaturate"
                                                                                 class="mt-1 w-full border rounded px-2 py-1 text-xs"/></label>
-                                        <label class="text-xs">Saturate<input type="number" step="0.01"
+                                        <label class="text-xs">{{$t('Commons.label.saturate')}}<input type="number" step="0.01"
                                                                               v-model.number="appearanceGeneral.soft.saturate"
                                                                               class="mt-1 w-full border rounded px-2 py-1 text-xs"/></label>
-                                        <label class="text-xs">Lighten<input type="number" step="0.01"
+                                        <label class="text-xs">{{$t('Commons.label.lighten')}}<input type="number" step="0.01"
                                                                              v-model.number="appearanceGeneral.soft.lighten"
                                                                              class="mt-1 w-full border rounded px-2 py-1 text-xs"/></label>
                                     </div>
@@ -113,16 +113,16 @@
                                 <div>
                                     <div class="text-xs font-semibold mb-1">Solid</div>
                                     <div class="grid grid-cols-2 gap-2">
-                                        <label class="text-xs">Darken<input type="number" step="0.01"
+                                        <label class="text-xs">{{$t('Commons.label.darken')}}<input type="number" step="0.01"
                                                                             v-model.number="appearanceGeneral.solid.darken"
                                                                             class="mt-1 w-full border rounded px-2 py-1 text-xs"/></label>
-                                        <label class="text-xs">Desaturate<input type="number" step="0.01"
+                                        <label class="text-xs">{{$t('Commons.label.desaturate')}}<input type="number" step="0.01"
                                                                                 v-model.number="appearanceGeneral.solid.desaturate"
                                                                                 class="mt-1 w-full border rounded px-2 py-1 text-xs"/></label>
-                                        <label class="text-xs">Saturate<input type="number" step="0.01"
+                                        <label class="text-xs">{{$t('Commons.label.saturate')}}<input type="number" step="0.01"
                                                                               v-model.number="appearanceGeneral.solid.saturate"
                                                                               class="mt-1 w-full border rounded px-2 py-1 text-xs"/></label>
-                                        <label class="text-xs">Lighten<input type="number" step="0.01"
+                                        <label class="text-xs">{{$t('Commons.label.lighten')}}<input type="number" step="0.01"
                                                                              v-model.number="appearanceGeneral.solid.lighten"
                                                                              class="mt-1 w-full border rounded px-2 py-1 text-xs"/></label>
                                     </div>
@@ -135,7 +135,7 @@
                         <div class="md:col-span-2 space-y-6">
                             <div v-if="paletteSelected !== 'Todas'" class="rounded-[10px] border px-4 py-3 bg-white">
                                 <div class="text-sm font-bold mb-2 flex items-center">
-                                    Ajustes Finos da Paleta
+                                    {{$t('ThemeBuilder.Index.text.ajustes_finos_da_paleta')}}
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
 
@@ -185,11 +185,11 @@
 
                             <div class="rounded-[10px] border">
                                 <div class="flex items-center justify-between px-4 py-2">
-                                    <div class="text-sm font-bold">Área de Teste de Componentes</div>
+                                    <div class="text-sm font-bold">{{$t('ThemeBuilder.Index.text.area_de_teste_de')}}</div>
                                 </div>
                                 <div class="p-4" :style="`background-color: ${backgrounds.bg1}`">
 
-                                    <div class="text-sm font-bold mb-2">Prévia – Botões</div>
+                                    <div class="text-sm font-bold mb-2">{{$t('ThemeBuilder.Index.text.previa_botoes')}}</div>
                                     <div class="gap-3">
                                         <GlobalButtonNew v-for="v in displayedVariants" :key="'btn-' + v" :label="v"
                                                          :variant="v" :appearance="appearance" icon="Check"
@@ -203,7 +203,7 @@
                                                          :overrideAngle="paletteSelected !== 'Todas' ? editor.angle : undefined"/>
                                     </div>
 
-                                    <div class="text-sm font-bold mb-2 mt-5">Prévia – Cards</div>
+                                    <div class="text-sm font-bold mb-2 mt-5">{{$t('ThemeBuilder.Index.text.previa_cards')}}</div>
                                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                                         <CardNew v-for="v in displayedVariants" :key="'card-' + v" :title="'Card ' + v"
                                                  :subtitle="'Exemplo ' + appearance" :variant="v"
@@ -218,13 +218,13 @@
                                                  :overrideHeaderStart="paletteSelected !== 'Todas' ? editor.startHex : ''"
                                                  :overrideHeaderEnd="paletteSelected !== 'Todas' ? editor.endHex : ''"
                                                  :overrideHeaderAngle="paletteSelected !== 'Todas' ? editor.headerAngle : undefined">
-                                            <div class="text-xs">Conteúdo demonstrativo</div>
+                                            <div class="text-xs">{{$t('Commons.text.conteudo_demonstrativo')}}</div>
                                         </CardNew>
                                     </div>
 
                                     <div class="rounded-[10px] border px-4 py-3 mt-5"
                                          :style="`background-color: ${backgrounds.bg2}`">
-                                        <div class="text-sm font-bold mb-2">Prévia – Botões</div>
+                                        <div class="text-sm font-bold mb-2">{{$t('ThemeBuilder.Index.text.previa_botoes')}}</div>
                                         <div class="gap-3">
                                             <GlobalButtonNew v-for="v in displayedVariants" :key="'btn-' + v" :label="v"
                                                              :variant="v" :appearance="appearance" icon="Check"
@@ -241,7 +241,7 @@
 
                                     <div class="rounded-[10px] border px-4 py-3 mt-4"
                                          :style="`background-color: ${backgrounds.bg2}`">
-                                        <div class="text-sm font-bold mb-2">Prévia – Cards</div>
+                                        <div class="text-sm font-bold mb-2">{{$t('ThemeBuilder.Index.text.previa_cards')}}</div>
                                         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                                             <CardNew v-for="v in displayedVariants" :key="'card-' + v"
                                                      :title="'Card ' + v" :subtitle="'Exemplo ' + appearance"
@@ -257,7 +257,7 @@
                                                      :overrideHeaderStart="paletteSelected !== 'Todas' ? editor.startHex : ''"
                                                      :overrideHeaderEnd="paletteSelected !== 'Todas' ? editor.endHex : ''"
                                                      :overrideHeaderAngle="paletteSelected !== 'Todas' ? editor.headerAngle : undefined">
-                                                <div class="text-xs">Conteúdo demonstrativo</div>
+                                                <div class="text-xs">{{$t('Commons.text.conteudo_demonstrativo')}}</div>
                                             </CardNew>
                                         </div>
                                     </div>
@@ -267,7 +267,7 @@
 
                         <div class="md:col-span-1 h-[calc(100vh-500px)]">
                             <div class="rounded-[10px] h-[calc(100vh-500px)] border px-4 py-3 bg-white">
-                                <div class="text-sm font-bold mb-2">JSON do Tema</div>
+                                <div class="text-sm font-bold mb-2">{{$t('ThemeBuilder.Index.text.json_do_tema')}}</div>
                                 <a-tabs v-model:activeKey="jsonTabKey" class="h-[calc(100vh-600px)]">
                                     <a-tab-pane key="full" :tab="t('themeBuilder.tabs.full')">
                                         <pre

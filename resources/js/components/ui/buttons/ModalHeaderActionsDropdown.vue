@@ -3,10 +3,6 @@
     <div class="hidden md:block space-x-2">
       <PrintDropdownButton appearance="ghost" />
       <SendDropdownButton appearance="ghost" />
-      [
-      <GlobalButton icon="Send" label="teste" variant="secondary" color="neutral" appearance="soft" />
-      <MenuFoldOutlined class="text-lg" />
-      ]
     </div>
     <span class="block md:hidden">
       <a-popover trigger="click" placement="bottomRight">
