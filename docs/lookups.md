@@ -1,5 +1,11 @@
 # Lookups — Guia de Arquitetura e Padrões
 
+> 📚 **Índice da Documentação**: Veja [docs/README.md](README.md) para navegar por toda a documentação do sistema.
+
+> 🔗 **Documentação Relacionada**: 
+> - [Guia de Adição de Entidades](guia-adicao-entidade.md) - Seção sobre campos com lookups (FK)
+> - [Guia de i18n](i18n.md) - Lookups globais (UI) usam i18n para tradução
+
 ## Visão Geral
 Lookups são o catálogo central de valores tipados usados em listas controladas (status, categorias, origens, etc.). Eles são globais ao sistema (não multi-tenant) e servem como fonte única de verdade para rótulos, ordenação, atividade e, opcionalmente, cor e metadados.
 
