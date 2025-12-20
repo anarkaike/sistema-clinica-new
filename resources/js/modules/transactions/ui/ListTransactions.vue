@@ -4,7 +4,7 @@
       <template #item="{ item: t }">
         <div class="flex items-center gap-3">
           <ListEntityItem :title="formatTitle(t)" :subtitle="formatSubtitle(t)" :initials="(String(t.payment_method || 'P').slice(0,2).toUpperCase())" />
-          <GlobalButton label="Remover" confirm appearance="danger" onlyicon icon="Trash" @confirm="onRemove(t.id)" />
+          <GlobalButton :label="t('common.remove')" confirm appearance="danger" onlyicon icon="Trash" @confirm="onRemove(t.id)" />
         </div>
       </template>
     </ListCard>
@@ -15,8 +15,11 @@
 import ListCard from '@components/lists/ListCard.vue'
 import ListEntityItem from '@components/lists/ListEntityItem.vue'
 import { ref, computed, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useListTransactions, useRemoveTransaction } from '../data/queries'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+
+const { t } = useI18n()
 import { useTransactionsCatalog } from '../catalog/transactions.store'
 import { storeToRefs } from 'pinia'
 import { pinia } from '../../../stores'
@@ -31,7 +34,7 @@ const props = defineProps({
 })
 
 const expanded = ref({})
-function formatTitle(t){ return `R$ ${Number(t.amount).toFixed?.(2) ?? t.amount} • ${String(t.payment_method || '')}` }
+function formatTitle(t){ return `${t('common.currency')} ${Number(t.amount).toFixed?.(2) ?? t.amount} • ${String(t.payment_method || '')}` }
 function formatSubtitle(t){ return `${String(t.status || '')} • ${String(t.transaction_date || '')}` }
 
 const params = computed(() => ({ search: '', page: props.page, per_page: props.per_page, filters: { sale_id: props.saleId } }))

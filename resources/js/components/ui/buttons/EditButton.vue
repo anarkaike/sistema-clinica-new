@@ -4,6 +4,9 @@
 
 <script setup>
 import GlobalButton from './GlobalButton.vue'
-defineProps({ label: { type: String, default: 'Salvar' }, loading: { type: Boolean, default: false }  , appearance: { type: String, default: 'solid' } })
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+defineProps({ label: { type: String, default: () => t('common.save') }, loading: { type: Boolean, default: false }  , appearance: { type: String, default: 'solid' } })
 defineEmits(['click'])
 </script>
