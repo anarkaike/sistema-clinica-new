@@ -31,4 +31,9 @@ class UserRepository implements UserRepositoryInterface
     {
         return User::query()->whereKey($id)->delete() > 0;
     }
+
+    public function findByEmail(string $email): ?User
+    {
+        return User::query()->where('email', $email)->first();
+    }
 }
