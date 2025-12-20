@@ -1,5 +1,9 @@
 # Especificação de Migração de Banco de Dados (Legado → Laravel)
 
+> 📚 **Índice da Documentação**: Veja [docs/README.md](README.md) para navegar por toda a documentação do sistema.
+
+> 📜 **Documentação Histórica**: Este documento descreve a migração do sistema legado. Para documentação histórica completa, veja [docs/historico/](historico/).
+
 ## Objetivo
 - Replicar 100% da estrutura do banco do sistema legado no novo projeto Laravel, preservando multi-tenant por `business` e acrescentando melhorias de consistência.
 - Documentar tabelas novas e adaptações nas tabelas já existentes no Laravel.

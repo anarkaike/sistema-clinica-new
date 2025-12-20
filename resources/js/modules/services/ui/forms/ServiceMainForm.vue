@@ -25,7 +25,10 @@
 <script lang="ts" setup>
 import FormField from '@components/forms/FormField.vue'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { Service } from '../../domain/model'
+
+const { t } = useI18n()
 
 const props = defineProps<{
   modelValue: Service

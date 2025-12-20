@@ -1,29 +1,29 @@
 <template>
     <AppShell>
         <a-tabs v-model:activeKey="jsonTabKey" class="h-[calc(100vh-150px)]">
-            <a-tab-pane key="full" tab="Tema completo" class="h-full">
+            <a-tab-pane key="full" :tab="t('themeBuilder.tabs.full')" class="h-full">
                 <ThemeBuilder />
             </a-tab-pane>
-            <a-tab-pane key="filtered" tab="Por paleta e aparência" class="h-[calc(100vh-600px)]">
+            <a-tab-pane key="filtered" :tab="t('themeBuilder.tabs.filtered')" class="h-[calc(100vh-600px)]">
 
                 <div class="space-y-6">
                     <div class="rounded-[10px] px-4 py-3 bg-white">
-                        <div class="text-sm font-bold mb-2">Construtor de Temas</div>
+                        <div class="text-sm font-bold mb-2">{{ t('themeBuilder.title') }}</div>
                         <div class="flex gap-3 items-end">
                             <div>
-                                <label class="text-xs font-semibold">Tema</label>
+                                <label class="text-xs font-semibold">{{ t('themeBuilder.themeLabel') }}</label>
                                 <select v-model="testThemeDisplay"
                                         class="mt-1 w-full border rounded px-2 py-1 text-sm bg-white">
-                                    <option value="Claro">Claro</option>
-                                    <option value="Escuro">Escuro</option>
-                                    <option value="Alto Contraste">Alto Contraste</option>
-                                    <option value="Natal">Natal</option>
-                                    <option value="Ano Novo">Ano Novo</option>
+                                    <option value="Claro">{{ t('themeBuilder.appearances.light') }}</option>
+                                    <option value="Escuro">{{ t('themeBuilder.appearances.dark') }}</option>
+                                    <option value="Alto Contraste">{{ t('themeBuilder.appearances.highContrast') }}</option>
+                                    <option value="Natal">{{ t('themeBuilder.appearances.christmas') }}</option>
+                                    <option value="Ano Novo">{{ t('themeBuilder.appearances.newYear') }}</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="text-xs font-semibold mr-2">
-                                    Paleta de Cores:
+                                    {{ t('themeBuilder.paletteLabel') }}
                                 </label>
                                 <br/>
                                 <a-popover v-model:open="palettePopoverOpen" placement="bottom" trigger="click">
@@ -34,7 +34,7 @@
                                                      class="rounded px-2 py-2 cursor-pointer flex items-center gap-2"
                                                      @click="selectPalette('Todas')">
                                                     <Icon name="Palette" class="w-4 h-4"/>
-                                                    <span class="text-xs font-semibold">Todas</span>
+                                                    <span class="text-xs font-semibold">{{ t('themeBuilder.allPalettes') }}</span>
                                                 </div>
                                                 <div v-for="v in variants" :key="'tile-'+v"
                                                      :style="variantOptionStyle(v)"
@@ -87,11 +87,11 @@
                             </div>
                         </div>
                         <div class="mt-3 flex items-center gap-2">
-                            <GlobalButtonNew :label="'Copiar JSON'" icon="Clipboard" @click="copyJson"/>
-                            <span class="text-xs" v-if="copied">Copiado!</span>
+                            <GlobalButtonNew :label="t('themeBuilder.copyJson')" icon="Clipboard" @click="copyJson"/>
+                            <span class="text-xs" v-if="copied">{{ t('themeBuilder.copied') }}</span>
                         </div>
                         <div class="mt-3 rounded-[10px] border px-4 py-3">
-                            <div class="text-sm font-bold mb-2">Aparência Global</div>
+                            <div class="text-sm font-bold mb-2">{{ t('themeBuilder.globalAppearance') }}</div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <div class="text-xs font-semibold mb-1">Soft</div>
@@ -177,7 +177,7 @@
                                                class="mt-1 w-full border rounded px-2 py-1 text-sm bg-white"/>
                                     </div>
                                     <div class="flex items-end">
-                                        <GlobalButtonNew :label="'Aplicar Ajustes'" icon="Wrench" :variant="variant"
+                                        <GlobalButtonNew :label="t('themeBuilder.applyAdjustments')" icon="Wrench" :variant="variant"
                                                          :appearance="appearance" @click="applyOverrides"/>
                                     </div>
                                 </div>
@@ -269,13 +269,13 @@
                             <div class="rounded-[10px] h-[calc(100vh-500px)] border px-4 py-3 bg-white">
                                 <div class="text-sm font-bold mb-2">JSON do Tema</div>
                                 <a-tabs v-model:activeKey="jsonTabKey" class="h-[calc(100vh-600px)]">
-                                    <a-tab-pane key="full" tab="Tema completo">
+                                    <a-tab-pane key="full" :tab="t('themeBuilder.tabs.full')">
                                         <pre
                                             class="!text-[10px] overflow-auto h-[calc(100vh-640px)] p-3 bg-neutral-50 dark:bg-slate-800 rounded">{{
                                                 jsonStr
                                             }}</pre>
                                     </a-tab-pane>
-                                    <a-tab-pane key="filtered" tab="Por paleta e aparência"
+                                    <a-tab-pane key="filtered" :tab="t('themeBuilder.tabs.filtered')"
                                                 class="h-[calc(100vh-600px)]">
                                         <textarea v-model="jsonEditable"
                                                   class="text-[10px] font-mono w-full h-[calc(100vh-640px)] p-3 border rounded bg-neutral-50 dark:bg-slate-800"></textarea>
@@ -299,7 +299,9 @@ import CardNew                                                                  
 import Icon                                                                                                   from '../../components/ui/Icon.vue'
 import { loadThemePreset, resolveTokenTheme, composeLinearGradient, pickVariant, type Appearance, type Mode, type ResolveOptions } from '../../utils/paletteEngine'
 import AppShell                                                                                               from '@components/layout/AppShell.vue'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const appearance = ref<Appearance>('soft')
 const variant = ref<string>('neutral')
 const variants = [
