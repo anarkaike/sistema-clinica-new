@@ -71,7 +71,8 @@ class ServiceCategoryController extends ResourceController
     public function update(Request $request, ...$args)
     {
         $id = $args[0] ?? $request->route('service_category') ?? $request->route('service-category');
-        $model = $this->resolveModel()->newQuery()->findOrFail($id);
+        // Carregar sem escopo para permitir autorização antes do filtro
+        $model = $this->resolveModel()->newQuery()->withoutGlobalScopes()->findOrFail($id);
         
         $this->authorize('update', $model);
         
