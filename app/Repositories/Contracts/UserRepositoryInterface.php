@@ -15,4 +15,6 @@ interface UserRepositoryInterface
     public function update($id, array $data): bool;
 
     public function delete($id): bool;
+
+    public function findByEmail(string $email): ?User;
 }

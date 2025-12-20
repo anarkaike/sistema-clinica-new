@@ -51,6 +51,40 @@ class BusinessRegistrationService
 
 ## Exemplos no Projeto
 
+### BusinessService
+
+**Arquivo:** `app/Services/BusinessService.php`
+
+**Propósito:** Encapsula lógica de merge de arrays associativos (colors, images) ao atualizar Business.
+
+**Uso:**
+```php
+$service = new BusinessService($businessRepository);
+$business = $service->updateWithMerge($business, $data);
+```
+
+**Implementação:**
+```php
+public function updateWithMerge(Business $business, array $data): Business
+{
+    if (isset($data['colors'])) {
+        $existing = is_array($business->colors) ? $business->colors : [];
+        $incoming = (array) ($data['colors'] ?? []);
+        $data['colors'] = $this->mergeAssociativeArrays($existing, $incoming);
+    }
+
+    if (isset($data['images'])) {
+        $existing = is_array($business->images) ? $business->images : [];
+        $incoming = (array) ($data['images'] ?? []);
+        $data['images'] = $this->mergeAssociativeArrays($existing, $incoming);
+    }
+
+    $this->repository->update($business->business_id, $data);
+
+    return $business->fresh();
+}
+```
+
 ### BusinessRegistrationService
 
 **Arquivo:** `app/Services/BusinessRegistrationService.php`

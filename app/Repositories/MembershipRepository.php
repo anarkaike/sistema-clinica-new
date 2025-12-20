@@ -31,4 +31,12 @@ class MembershipRepository implements MembershipRepositoryInterface
     {
         return Membership::query()->whereKey($id)->delete() > 0;
     }
+
+    public function findByUserId(int $userId): ?Membership
+    {
+        return Membership::query()
+            ->where('user_id', $userId)
+            ->orderByDesc('created_at')
+            ->first();
+    }
 }
