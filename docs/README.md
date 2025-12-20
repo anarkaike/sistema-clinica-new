@@ -11,6 +11,45 @@ Bem-vindo à documentação completa do sistema de gestão de clínica. Esta doc
 - **[Guia de Lookups](lookups.md)** - Arquitetura e padrões para o sistema de lookups (catálogo central de valores tipados)
 - **[Guia de UI para Agentes](guia-ui-agentes.md)** - Diretrizes de estilização e componentização para agentes de IA
 
+### Padrões Backend
+
+- **[Controllers](padroes-backend/controllers.md)** - ResourceController e padrão Orion
+- **[Models](padroes-backend/models.md)** - Traits e Concerns (TenantOwned, SyncScopes)
+- **[Resources](padroes-backend/resources.md)** - API Resources e serialização
+- **[Authorization](padroes-backend/authorization.md)** - Policies e autorização multi-tenant
+- **[Multi-Tenancy](padroes-backend/multi-tenancy.md)** - Estratégia de isolamento por tenant
+- **[Sync Endpoints](padroes-backend/sync-endpoints.md)** - Sincronização incremental (delta sync)
+- **[Error Handling](padroes-backend/error-handling.md)** - Tratamento de erros (RFC 7807)
+- **[Services](padroes-backend/services.md)** - Camada de lógica de negócio
+- **[Observers](padroes-backend/observers.md)** - Eventos de Model
+
+### Padrões Frontend
+
+- **[Catalog Pattern](padroes-frontend/catalog-pattern.md)** - Arquitetura de estado normalizado
+- **[TanStack Query](padroes-frontend/tanstack-query.md)** - Padrões e estratégias de queries
+- **[Estrutura de Módulos](padroes-frontend/estrutura-modulos.md)** - Organização de módulos por entidade
+- **[Componentes Reutilizáveis](padroes-frontend/componentes-reutilizaveis.md)** - EntityIndexPage, EntityFormPage, etc.
+- **[HTTP Client](padroes-frontend/http-client.md)** - Cliente HTTP com ETag e cache
+
+### Padrões de Testes
+
+- **[Testes Backend](padroes-testes/backend.md)** - PHPUnit e padrões de testes
+- **[Testes Frontend](padroes-testes/frontend.md)** - Vitest, Vue Test Utils e MSW
+
+### Padrões de Banco de Dados
+
+- **[Migrations](padroes-database/migrations.md)** - Estrutura e padrões de migrations
+- **[Factories e Seeders](padroes-database/factories-seeders.md)** - Dados de teste e seeders
+
+### Convenções
+
+- **[Nomenclatura](convencoes/nomenclatura.md)** - Convenções de nomenclatura (backend e frontend)
+
+### Bibliotecas
+
+- **[Bibliotecas Backend](bibliotecas/backend.md)** - Laravel, Orion, Sanctum, etc.
+- **[Bibliotecas Frontend](bibliotecas/frontend.md)** - Vue, TanStack Query, Ant Design, etc.
+
 ### Entidades
 
 Documentação específica sobre entidades implementadas:
@@ -45,13 +84,50 @@ docs/
 ├── i18n.md                      # Guia de internacionalização
 ├── lookups.md                   # Guia de lookups
 ├── guia-ui-agentes.md           # Guia de UI para agentes
-├── database-migration.md         # Migração de banco de dados
+├── database-migration.md        # Migração de banco de dados
 ├── render-blueprint.md          # Deploy com Render
+├── RELATORIO-PADROES-E-LACUNAS.md # Relatório de análise de padrões
+│
+├── padroes-backend/             # Padrões de backend
+│   ├── controllers.md
+│   ├── models.md
+│   ├── resources.md
+│   ├── authorization.md
+│   ├── multi-tenancy.md
+│   ├── sync-endpoints.md
+│   ├── error-handling.md
+│   ├── services.md
+│   └── observers.md
+│
+├── padroes-frontend/            # Padrões de frontend
+│   ├── catalog-pattern.md
+│   ├── tanstack-query.md
+│   ├── estrutura-modulos.md
+│   ├── componentes-reutilizaveis.md
+│   └── http-client.md
+│
+├── padroes-testes/              # Padrões de testes
+│   ├── backend.md
+│   └── frontend.md
+│
+├── padroes-database/            # Padrões de banco de dados
+│   ├── migrations.md
+│   └── factories-seeders.md
+│
+├── convencoes/                  # Convenções
+│   └── nomenclatura.md
+│
+├── bibliotecas/                 # Bibliotecas
+│   ├── backend.md
+│   └── frontend.md
+│
 ├── entidades/                   # Documentação por entidade
 │   ├── entidade-users.md
 │   └── entidade-services.md
+│
 ├── tasks/                       # Tarefas e análises
 │   └── camadas-entidades.md
+│
 └── historico/                   # Documentação histórica (sistema legado)
     ├── DATABASE_ERD.md
     ├── MULTI_TENANT_SECURITY.md
@@ -64,7 +140,11 @@ docs/
 ### Por Tópico
 
 **Multi-Tenancy:**
+- [Padrões Multi-Tenancy](padroes-backend/multi-tenancy.md) - Estratégia completa
 - [Guia de Adição de Entidades - Convenções de Escopo](guia-adicao-entidade.md#convenções-de-escopo)
+- [Controllers - Filtro Automático](padroes-backend/controllers.md#resourcecontroller---filtro-automático)
+- [Models - TenantOwned](padroes-backend/models.md#1-tenantowned)
+- [Authorization - Policies](padroes-backend/authorization.md)
 - [Migração de Banco - Multi-Tenant](database-migration.md#multi-tenant-mapeamento-e-regras)
 - [Histórico: Segurança Multi-Tenant](historico/MULTI_TENANT_SECURITY.md)
 
@@ -79,9 +159,29 @@ docs/
 
 **Entidades:**
 - [Guia de Adição de Entidades](guia-adicao-entidade.md)
+- [Estrutura de Módulos Frontend](padroes-frontend/estrutura-modulos.md)
 - [Entidade: Users](entidades/entidade-users.md)
 - [Entidade: Services](entidades/entidade-services.md)
 - [Análise de Camadas](tasks/camadas-entidades.md)
+
+**Arquitetura Frontend:**
+- [Catalog Pattern](padroes-frontend/catalog-pattern.md) - Estado normalizado
+- [TanStack Query](padroes-frontend/tanstack-query.md) - Queries e cache
+- [Estrutura de Módulos](padroes-frontend/estrutura-modulos.md) - Organização
+- [Componentes Reutilizáveis](padroes-frontend/componentes-reutilizaveis.md) - EntityIndexPage, etc.
+- [HTTP Client](padroes-frontend/http-client.md) - Cliente HTTP
+
+**Arquitetura Backend:**
+- [Controllers](padroes-backend/controllers.md) - ResourceController e Orion
+- [Models](padroes-backend/models.md) - Traits e Concerns
+- [Resources](padroes-backend/resources.md) - Serialização API
+- [Authorization](padroes-backend/authorization.md) - Policies
+- [Sync Endpoints](padroes-backend/sync-endpoints.md) - Sincronização incremental
+- [Error Handling](padroes-backend/error-handling.md) - Tratamento de erros
+
+**Testes:**
+- [Testes Backend](padroes-testes/backend.md) - PHPUnit
+- [Testes Frontend](padroes-testes/frontend.md) - Vitest e MSW
 
 ## 📝 Convenções de Documentação
 
@@ -109,4 +209,12 @@ Para informações sobre:
 ---
 
 **Última atualização**: 2025-01-XX  
-**Versão da documentação**: 1.0
+**Versão da documentação**: 2.0
+
+---
+
+## 📊 Relatório de Padrões
+
+Para análise completa dos padrões implementados e lacunas na documentação, consulte:
+
+- **[Relatório de Padrões e Lacunas](RELATORIO-PADROES-E-LACUNAS.md)** - Análise detalhada de todos os padrões e oportunidades de melhoria
