@@ -6,6 +6,14 @@ use Orion\Facades\Orion;
 // Health check endpoint without tenant middleware
 Route::get('ping', fn () => response()->json(['ok' => true, 'timestamp' => now()->toISOString()]));
 
+// Rotas de teste E2E (apenas em ambiente local/testing)
+// Estas rotas não requerem autenticação e são apenas para testes
+if (app()->environment(['local', 'testing'])) {
+    Route::post('test/users/create', [\App\Http\Controllers\Test\TestUserController::class, 'createUser']);
+    Route::post('test/users/delete-by-email', [\App\Http\Controllers\Test\TestUserController::class, 'deleteUserByEmail']);
+    Route::delete('test/users/{id}', [\App\Http\Controllers\Test\TestUserController::class, 'deleteUserById']);
+}
+
 Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->group(function () {
     // Alias públicos de sync (sem autenticação) para testes e bootstrap
     Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
@@ -23,7 +31,7 @@ Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->gr
     Route::post('v1/auth/logout', [\App\Http\Controllers\Api\AuthController::class, 'logout'])->middleware('auth:sanctum');
     Route::get('v1/auth/session', [\App\Http\Controllers\Api\AuthController::class, 'session'])->middleware('auth:sanctum');
     Route::get('v1/docs', fn () => response()->file(public_path('openapi.json')));
-    
+
     Route::get('v1/docs/ui', fn () => response()->file(public_path('swagger.html')));
 
     Route::get('v1/docs/error', fn () => response()->json([
