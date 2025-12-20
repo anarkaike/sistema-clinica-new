@@ -182,11 +182,22 @@ export default {
     item_status: { active: 'Active', inactive: 'Inactive' }
   },
   roles: {
-    createTitle: 'New Role', createSubtitle: 'Create a new access role',
-    editTitle: 'Edit Role', editSubtitle: 'Update access role',
-    roleName: 'Role name', slug: 'Slug', description: 'Description',
+    title: 'Roles',
+    subtitle: 'Manage access roles',
+    searchPlaceholder: 'Search roles...',
+    newRole: 'New Role',
+    createTitle: 'Create Role',
+    createSubtitle: 'Create a new access role',
+    editTitle: 'Edit Role',
+    editSubtitle: 'Update access role',
+    roleName: 'Role name',
+    slug: 'Slug',
+    description: 'Description',
     placeholders: { roleName: 'Admin', slug: 'admin', description: 'Administrative permissions' },
-    created: 'Role created successfully', updated: 'Role updated successfully', saveFailed: 'Failed to save'
+    created: 'Role created successfully',
+    updated: 'Role updated successfully',
+    saveFailed: 'Failed to save',
+    invalidData: 'Invalid data'
   },
   patients: {
     title: 'Patients', subtitle: 'Manage patient registry and history',
@@ -197,7 +208,8 @@ export default {
     created: 'Patient created successfully', updated: 'Patient updated successfully', saveFailed: 'Failed to save',
     tabs: { list: 'Patients List', recentProcedures: 'Recent Procedures' },
     metrics: { totalPatients: 'Total Patients', activePatients: 'Active Patients', totalSpend: 'Total Spend', averageSpend: 'Average Spend' },
-    searchPlaceholder: 'Search patients by name, email, phone...'
+    searchPlaceholder: 'Search patients by name, email, phone...',
+    filters: { origin: 'Origin' }
   },
   profile: { title: 'Profile', userData: 'User Data', name: 'Name', email: 'Email' },
   dashboard: {
@@ -353,7 +365,8 @@ export default {
     createSubtitle: 'Create a new sale',
     editTitle: 'Edit Sale',
     editSubtitle: 'Update sale data',
-    fields: { total: 'Total Amount', discount: 'Discount', final: 'Final Amount', status: 'Status', notes: 'Notes' },
+    fields: { total: 'Total Amount', discount: 'Discount', final: 'Final Amount', status: 'Status', notes: 'Notes', date: 'Date', amount: 'Amount', paymentMethod: 'Payment Method' },
+    registerPayment: 'Register payment',
     created: 'Sale created successfully',
     updated: 'Sale updated successfully',
     saveFailed: 'Failed to save',

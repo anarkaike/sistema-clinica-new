@@ -270,7 +270,8 @@ const deDE: MessageSchema = {
     createTitle: '+ Neuer Patient',
     tabs: { list: 'Patientenliste', recentProcedures: 'Aktuelle Verfahren' },
     metrics: { totalPatients: 'Gesamtzahl der Patienten', activePatients: 'Aktive Patienten', totalSpend: 'Gesamtausgaben', averageSpend: 'Durchschnittliche Ausgaben' },
-    searchPlaceholder: 'Patienten nach Name, E‑Mail, Telefon suchen...'
+    searchPlaceholder: 'Patienten nach Name, E‑Mail, Telefon suchen...',
+    filters: { origin: 'Herkunft' }
   },
   users: {
     title: 'Benutzer',
@@ -335,6 +336,24 @@ const deDE: MessageSchema = {
     thisMonth: 'Diesen Monat'
   },
   sales: { title: 'Verkäufe', subtitle: 'Verkäufe verwalten', searchPlaceholder: 'Verkäufe suchen...' },
+  roles: {
+    title: 'Rollen',
+    subtitle: 'Zugriffsrollen verwalten',
+    searchPlaceholder: 'Rollen suchen...',
+    newRole: 'Neue Rolle',
+    createTitle: 'Rolle erstellen',
+    createSubtitle: 'Eine neue Zugriffsrolle erstellen',
+    editTitle: 'Rolle bearbeiten',
+    editSubtitle: 'Zugriffsrolle aktualisieren',
+    roleName: 'Rollenname',
+    slug: 'Slug',
+    description: 'Beschreibung',
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Administrative Berechtigungen' },
+    created: 'Rolle erfolgreich erstellt',
+    updated: 'Rolle erfolgreich aktualisiert',
+    saveFailed: 'Speichern fehlgeschlagen',
+    invalidData: 'Ungültige Daten'
+  },
   transactions: { title: 'Transaktionen', subtitle: 'Transaktionen verwalten', searchPlaceholder: 'Transaktionen suchen...' },
   experience: {
     title: 'Patientenerlebnis',
