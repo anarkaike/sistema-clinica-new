@@ -1,4 +1,4 @@
-import { computed, watchEffect, Ref } from 'vue'
+import { computed, watchEffect, Ref, ref, onUnmounted } from 'vue'
 import { computePages } from './pagination'
 import { formatLastSync } from './lastSync'
 
@@ -30,10 +30,36 @@ export function useEntityIndex(
 
   const syncing = computed(() => false)
 
+  // Controle para evitar execuções simultâneas
+  const isResyncing = ref(false)
+  const resyncTimer = ref<ReturnType<typeof setTimeout> | null>(null)
+
   watchEffect(async () => {
     const b = businessIdRef.value
     if (!b) return
-    await resyncFn(b, { search: paramsRefs.searchRef.value, page: paramsRefs.pageRef.value, per_page: paramsRefs.pageSizeRef.value, filters: paramsRefs.filtersRef.value })
+    if (isResyncing.value) return
+    
+    // Debounce para evitar múltiplas execuções rápidas
+    if (resyncTimer.value) {
+      clearTimeout(resyncTimer.value)
+    }
+    
+    resyncTimer.value = setTimeout(async () => {
+      if (isResyncing.value) return
+      isResyncing.value = true
+      try {
+        await resyncFn(b, { search: paramsRefs.searchRef.value, page: paramsRefs.pageRef.value, per_page: paramsRefs.pageSizeRef.value, filters: paramsRefs.filtersRef.value })
+      } finally {
+        isResyncing.value = false
+      }
+    }, 300) // Debounce de 300ms
+  })
+
+  // Limpa timer ao desmontar
+  onUnmounted(() => {
+    if (resyncTimer.value) {
+      clearTimeout(resyncTimer.value)
+    }
   })
 
   async function onSyncNow(){
