@@ -7,6 +7,9 @@ use App\Http\Requests\ServiceCategoryRequest;
 use App\Http\Requests\SyncServiceCategoriesRequest;
 use App\Models\ServiceCategory;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
+use Orion\Http\Requests\Request;
 
 class ServiceCategoryController extends ResourceController
 {
@@ -19,7 +22,6 @@ class ServiceCategoryController extends ResourceController
     public function __construct()
     {
         parent::__construct();
-        $this->authorizeResource(ServiceCategory::class, 'service_category');
     }
 
     public function exposedScopes(): array
@@ -35,6 +37,66 @@ class ServiceCategoryController extends ResourceController
     public function filterableBy(): array
     {
         return ['service_categorie_id', 'business_id', 'business_unit_id', 'market_vertical_id', 'is_active', 'created_at', 'updated_at'];
+    }
+
+    public function store(Request $request)
+    {
+        $this->authorize('create', ServiceCategory::class);
+        
+        $data = $request->validated();
+        $locale = App::getLocale();
+        $name = $data['name'] ?? null;
+        unset($data['name']);
+
+        $model = $this->resolveModel();
+        $model->fill($data);
+        $model->save();
+
+        // Salvar name na tabela principal e nas traduções
+        if ($name !== null) {
+            DB::table('service_categories')
+                ->where('service_categorie_id', $model->service_categorie_id)
+                ->update(['name' => $name]);
+            $model->refresh();
+            $model->setTranslation('name', $name, $locale);
+            $model->save();
+        }
+
+        return response()->json([
+            'data' => \App\Http\Resources\ServiceCategoryResource::make($model),
+            'message' => __('api.created'),
+        ], 201);
+    }
+
+    public function update(Request $request, ...$args)
+    {
+        $id = $args[0] ?? $request->route('service_category') ?? $request->route('service-category');
+        $model = $this->resolveModel()->newQuery()->findOrFail($id);
+        
+        $this->authorize('update', $model);
+        
+        $data = $request->validated();
+        $locale = App::getLocale();
+        $name = $data['name'] ?? null;
+        unset($data['name']);
+
+        $model->fill($data);
+        $model->save();
+
+        // Salvar name na tabela principal e nas traduções
+        if ($name !== null) {
+            DB::table('service_categories')
+                ->where('service_categorie_id', $model->service_categorie_id)
+                ->update(['name' => $name]);
+            $model->refresh();
+            $model->setTranslation('name', $name, $locale);
+            $model->save();
+        }
+
+        return $this->successResponse(
+            \App\Http\Resources\ServiceCategoryResource::make($model),
+            __('api.updated')
+        );
     }
 
     public function sync(SyncServiceCategoriesRequest $request)
