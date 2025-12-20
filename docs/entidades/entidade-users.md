@@ -1,5 +1,11 @@
 # Entidade: Users
 
+> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+
+> 🔗 **Documentação Relacionada**: 
+> - [Guia de Adição de Entidades](../guia-adicao-entidade.md) - Guia completo para adicionar novas entidades
+> - [Entidade: Services](entidade-services.md) - Outro exemplo de implementação
+
 ## Utilidade
 - Representa usuários do sistema (operadores/administradores) e metadados associados.
 - Multi-tenant via memberships (usuário vinculado a um `business_id`).

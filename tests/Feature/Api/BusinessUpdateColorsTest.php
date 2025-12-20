@@ -46,8 +46,9 @@ class BusinessUpdateColorsTest extends TestCase
             ]
         ];
 
-        // 3. Send PUT request
-        $response = $this->putJson("/api/v1/businesses/{$business->business_id}", $payload);
+        // 3. Send PUT request with X-Business-Id header for tenant context
+        $response = $this->withHeader('X-Business-Id', (string) $business->business_id)
+            ->putJson("/api/v1/businesses/{$business->business_id}", $payload);
 
         // 4. Assert response
         $response->assertStatus(200);
@@ -86,7 +87,8 @@ class BusinessUpdateColorsTest extends TestCase
             ]
         ];
 
-        $response = $this->putJson("/api/v1/businesses/{$business->business_id}", $payload);
+        $response = $this->withHeader('X-Business-Id', (string) $business->business_id)
+            ->putJson("/api/v1/businesses/{$business->business_id}", $payload);
 
         $response->assertStatus(200);
         $business->refresh();

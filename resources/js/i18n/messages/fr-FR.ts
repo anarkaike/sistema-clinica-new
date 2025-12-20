@@ -91,10 +91,18 @@ const frFR: MessageSchema = {
     all: 'Tous',
     confirm: 'Confirmer',
     confirmQuestion: 'Êtes-vous sûr de vouloir effectuer cette action ?',
+    confirmDelete: 'Êtes-vous sûr de vouloir supprimer cet élément ?',
+    confirmDeletePermanent: 'Voulez-vous vraiment supprimer ? Cette action ne peut pas être annulée.',
+    show: 'Afficher',
     clear: 'Effacer',
     apply: 'Appliquer',
     add: 'Ajouter',
     close: 'Fermer',
+    show: 'Afficher',
+    view: 'Voir',
+    analyze: 'Analyser',
+    remove: 'Retirer',
+    currency: '€',
     loading: 'Chargement...',
     noResults: 'Aucun résultat trouvé',
     unavailable: 'Indisponible',
@@ -185,7 +193,8 @@ const frFR: MessageSchema = {
     createTitle: '+ Nouveau Patient',
     tabs: { list: 'Liste des Patients', recentProcedures: 'Procédures Récentes' },
     metrics: { totalPatients: 'Total de Patients', activePatients: 'Patients Actifs', totalSpend: 'Dépense Totale', averageSpend: 'Dépense Moyenne' },
-    searchPlaceholder: 'Rechercher des patients par nom, e‑mail, téléphone...'
+    searchPlaceholder: 'Rechercher des patients par nom, e‑mail, téléphone...',
+    filters: { origin: 'Origine' }
   },
   components: {
     catalog: {
@@ -302,8 +311,24 @@ const frFR: MessageSchema = {
     editTitle: 'Éditer Service',
     editSubtitle: 'Mettre à jour le service',
     status: 'Statut',
-    fields: { name: 'Nom', description: 'Description', duration: 'Durée', price: 'Prix', pricePromotional: 'Prix promotionnel', active: 'Actif', packageOnly: 'Uniquement en pack' },
+    fields: { name: 'Nom', description: 'Description', duration: 'Durée', price: 'Prix', pricePromotional: 'Prix promotionnel', active: 'Actif', packageOnly: 'Uniquement en pack', status: 'Statut', category: 'Catégorie', image: 'Image', minSessions: 'Sessions minimum', maxSessions: 'Sessions prévues', preSessionRecommendations: 'Recommandations pré-session', postSessionRecommendations: 'Recommandations post-session', professionals: 'Quels professionnels fournissent ce service ?' },
+    registeredNewProcedure: 'Nouvelle procédure enregistrée "<b>{name}</b>"',
+    newProcedure: 'Nouvelle procédure',
+    tooltips: {
+      procedureValue: 'Valeur de la procédure',
+      procedureDuration: 'Durée de la procédure',
+      recommendedSessions: 'Quantités de sessions recommandées/prévues pour le traitement',
+      additionalForPackages: 'Procédure supplémentaire pour les forfaits de traitement'
+    },
+    sessions: {
+      upTo: 'Jusqu\'à environ {count} sessions',
+      atLeast: 'Au moins {count} sessions',
+      range: '{min} à {max} sessions',
+      multiple: '{count} sessions',
+      single: '{count} session'
+    },
     placeholders: { name: 'Drainage lymphatique' },
+    categoryPlaceholder: 'Catégorie',
     selectService: 'Sélectionner un service',
     created: 'Service créé avec succès',
     updated: 'Service mis à jour avec succès',
@@ -326,7 +351,41 @@ const frFR: MessageSchema = {
     thisWeek: 'Cette semaine',
     thisMonth: 'Ce mois‑ci'
   },
-  sales: { title: 'Ventes', subtitle: 'Gérer les ventes', searchPlaceholder: 'Rechercher des ventes...' },
+  sales: { 
+    title: 'Ventes', 
+    subtitle: 'Gérer les ventes', 
+    searchPlaceholder: 'Rechercher des ventes...',
+    fields: {
+      total: 'Montant Total',
+      discount: 'Remise',
+      final: 'Montant Final',
+      status: 'Statut',
+      notes: 'Notes',
+      date: 'Date',
+      amount: 'Montant',
+      paymentMethod: 'Méthode de Paiement',
+      quantity: 'Quantité'
+    },
+    registerPayment: 'Enregistrer le paiement'
+  },
+  roles: {
+    title: 'Rôles',
+    subtitle: 'Gérer les rôles d\'accès',
+    searchPlaceholder: 'Rechercher des rôles...',
+    newRole: 'Nouveau Rôle',
+    createTitle: 'Créer un Rôle',
+    createSubtitle: 'Créer un nouveau rôle d\'accès',
+    editTitle: 'Modifier le Rôle',
+    editSubtitle: 'Mettre à jour le rôle d\'accès',
+    roleName: 'Nom du Rôle',
+    slug: 'Slug',
+    description: 'Description',
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Permissions administratives' },
+    created: 'Rôle créé avec succès',
+    updated: 'Rôle mis à jour avec succès',
+    saveFailed: 'Échec de l\'enregistrement',
+    invalidData: 'Données invalides'
+  },
   transactions: { title: 'Transactions', subtitle: 'Gérer les transactions', searchPlaceholder: 'Rechercher des transactions...' },
   experience: {
     title: 'Expérience du Patient',
@@ -520,11 +579,18 @@ const frFR: MessageSchema = {
     copyJson: 'Copier le JSON',
     copied: 'Copié !',
     globalAppearance: 'Apparence globale',
+    allPalettes: 'Toutes',
+    applyAdjustments: 'Appliquer les ajustements',
     appearances: {
       solid: 'Plein',
       outline: 'Contour',
       soft: 'Doux',
       ghost: 'Fantôme',
+      light: 'Clair',
+      dark: 'Sombre',
+      highContrast: 'Contraste élevé',
+      christmas: 'Noël',
+      newYear: 'Nouvel An',
     },
     componentExamples: {
       subtitle: 'Tests de prévisualisation des composants du thème',

@@ -16,9 +16,10 @@ $loginPageHandler = function ($slugOrDomain = null) {
     if (session()->has('token')) {
         // Se o usuário já está logado e acessou uma URL de tenant, verificamos se devemos trocar o contexto
         if ($slugOrDomain) {
-            $business = \App\Models\Business::where('slug', $slugOrDomain)
-                ->orWhere('domain', $slugOrDomain)
-                ->first();
+            $business = \App\Models\Business::where(function ($q) use ($slugOrDomain) {
+                $q->where('slug', $slugOrDomain)
+                  ->orWhere('domain', $slugOrDomain);
+            })->first();
 
             if ($business) {
                 $userEmail = session('user.email');
@@ -43,9 +44,10 @@ $loginPageHandler = function ($slugOrDomain = null) {
 
     // 0. Prioridade: Parâmetro da Rota (Slug ou Domínio)
     if ($slugOrDomain) {
-        $business = \App\Models\Business::where('slug', $slugOrDomain)
-            ->orWhere('domain', $slugOrDomain)
-            ->first();
+        $business = \App\Models\Business::where(function ($q) use ($slugOrDomain) {
+            $q->where('slug', $slugOrDomain)
+              ->orWhere('domain', $slugOrDomain);
+        })->first();
     }
 
     // 1. Tentar por Header ou Query Param
@@ -136,9 +138,10 @@ Route::post('/login', function () {
 
     // Se o slug foi enviado, resolvemos o business e setamos na sessão
     if (!empty($data['slug'])) {
-        $business = \App\Models\Business::where('slug', $data['slug'])
-            ->orWhere('domain', $data['slug'])
-            ->first();
+        $business = \App\Models\Business::where(function ($q) use ($data) {
+            $q->where('slug', $data['slug'])
+              ->orWhere('domain', $data['slug']);
+        })->first();
         
         if ($business && $user->memberships()->where('business_id', $business->business_id)->exists()) {
             $sessionData['user']['business_id'] = $business->business_id;
