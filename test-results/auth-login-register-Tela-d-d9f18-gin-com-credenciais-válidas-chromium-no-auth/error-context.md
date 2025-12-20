@@ -1,42 +1,17 @@
 # Page snapshot
 
 ```yaml
-- generic [ref=e4]:
-  - generic [ref=e5]:
-    - generic [ref=e6]:
-      - combobox [ref=e10] [cursor=pointer]
-      - generic:
-        - img "Português"
-    - generic [ref=e11]:
-      - img [ref=e13]
-      - heading "Bem-vindo!" [level=1] [ref=e15]
-      - paragraph [ref=e16]: ClinicaCare
-    - generic [ref=e17]:
-      - generic [ref=e22]:
-        - text: E-mail
-        - generic [ref=e24]:
-          - img [ref=e26]
-          - textbox "E-mail" [ref=e29]:
-            - /placeholder: E-mail Profissional
-            - text: test@example.com
-      - generic [ref=e34]:
-        - text: Senha
-        - generic [ref=e36]:
-          - img [ref=e38]
-          - textbox "Senha" [ref=e41]:
-            - /placeholder: ••••••
-            - text: password123
-          - img "eye-invisible" [ref=e43] [cursor=pointer]:
-            - img [ref=e44]
-      - button "Entrar" [ref=e48] [cursor=pointer]:
-        - img [ref=e50]
-        - generic [ref=e53]: Entrar
-      - generic [ref=e54]:
-        - button "Esqueci minha senha" [ref=e56] [cursor=pointer]:
-          - img [ref=e58]
-          - generic [ref=e61]: Esqueci minha senha
-        - button "Cadastre-se" [ref=e63] [cursor=pointer]:
-          - img [ref=e65]
-          - generic [ref=e68]: Cadastre-se
-  - generic [ref=e69]: ClinicaCare © 2023
+- generic [ref=e3]:
+  - generic [ref=e4]: "[plugin:vite:vue] At least one <template> or <script> is required in a single file component. /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/resources/js/components/lists/ListCard.vue"
+  - generic [ref=e5]: /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/resources/js/components/lists/ListCard.vue
+  - generic [ref=e6]: at Object.parse$1 [as parse] (/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:1871:7) at createDescriptor (file:///Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/node_modules/@vitejs/plugin-vue/dist/index.mjs:79:42) at handleHotUpdate (file:///Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/node_modules/@vitejs/plugin-vue/dist/index.mjs:1476:25) at async handleHMRUpdate (file:///Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/node_modules/vite/dist/node/chunks/config.js:26668:28) at async onHMRUpdate (file:///Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/node_modules/vite/dist/node/chunks/config.js:26202:35) at async FSWatcher.<anonymous> (file:///Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/node_modules/vite/dist/node/chunks/config.js:26227:3)
+  - generic [ref=e7]:
+    - text: Click outside, press Esc key, or fix the code to dismiss.
+    - text: You can also disable this overlay by setting
+    - code [ref=e8]: server.hmr.overlay
+    - text: to
+    - code [ref=e9]: "false"
+    - text: in
+    - code [ref=e10]: vite.config.js
+    - text: .
 ```
