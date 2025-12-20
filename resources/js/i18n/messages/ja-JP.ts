@@ -91,10 +91,18 @@ const jaJP: MessageSchema = {
     all: 'すべて',
     confirm: '確認',
     confirmQuestion: 'この操作を実行してもよろしいですか？',
+    confirmDelete: 'この項目を削除してもよろしいですか？',
+    confirmDeletePermanent: '本当に削除しますか？この操作は元に戻せません。',
+    show: '表示',
     clear: 'クリア',
     apply: '適用',
     add: '追加',
     close: '閉じる',
+    show: '表示',
+    view: '表示',
+    analyze: '分析',
+    remove: '削除',
+    currency: '¥',
     loading: '読み込み中...',
     noResults: '結果が見つかりません',
     unavailable: '利用不可',
@@ -254,7 +262,8 @@ const jaJP: MessageSchema = {
     createTitle: '+ 新規患者',
     tabs: { list: '患者一覧', recentProcedures: '最近の施術' },
     metrics: { totalPatients: '患者総数', activePatients: 'アクティブ患者', totalSpend: '合計支出', averageSpend: '平均支出' },
-    searchPlaceholder: '氏名・メール・電話で患者を検索...'
+    searchPlaceholder: '氏名・メール・電話で患者を検索...',
+    filters: { origin: '起源' }
   },
   users: {
     title: 'ユーザー',
@@ -294,8 +303,24 @@ const jaJP: MessageSchema = {
     editTitle: 'サービス編集',
     editSubtitle: 'サービスを更新',
     status: 'ステータス',
-    fields: { name: '名称', description: '説明', duration: '所要時間', price: '価格', pricePromotional: 'プロモーション価格', active: '有効', packageOnly: 'パッケージのみ' },
+    fields: { name: '名称', description: '説明', duration: '所要時間', price: '価格', pricePromotional: 'プロモーション価格', active: '有効', packageOnly: 'パッケージのみ', status: 'ステータス', category: 'カテゴリー', image: '画像', minSessions: '最小セッション数', maxSessions: '予想セッション数', preSessionRecommendations: 'セッション前の推奨事項', postSessionRecommendations: 'セッション後の推奨事項', professionals: 'このサービスを提供する専門家は？' },
+    registeredNewProcedure: '新しい手順を登録 "<b>{name}</b>"',
+    newProcedure: '新しい手順',
+    tooltips: {
+      procedureValue: '手順の価値',
+      procedureDuration: '手順の所要時間',
+      recommendedSessions: '治療の推奨/予想セッション数',
+      additionalForPackages: '治療パッケージ用の追加手順'
+    },
+    sessions: {
+      upTo: '約{count}セッションまで',
+      atLeast: '少なくとも{count}セッション',
+      range: '{min}から{max}セッション',
+      multiple: '{count}セッション',
+      single: '{count}セッション'
+    },
     placeholders: { name: 'リンパドレナージ' },
+    categoryPlaceholder: 'カテゴリー',
     selectService: 'サービスを選択',
     created: 'サービスを作成しました',
     updated: 'サービスを更新しました',
@@ -499,11 +524,18 @@ const jaJP: MessageSchema = {
     copyJson: 'JSONをコピー',
     copied: 'コピーしました！',
     globalAppearance: 'グローバル外観',
+    allPalettes: 'すべて',
+    applyAdjustments: '調整を適用',
     appearances: {
       solid: 'ソリッド',
       outline: 'アウトライン',
       soft: 'ソフト',
       ghost: 'ゴースト',
+      light: 'ライト',
+      dark: 'ダーク',
+      highContrast: 'ハイコントラスト',
+      christmas: 'クリスマス',
+      newYear: '新年',
     },
     componentExamples: {
       subtitle: 'テーマコンポーネントのプレビューテスト',
@@ -617,6 +649,24 @@ const jaJP: MessageSchema = {
       cancelled: 'キャンセル',
       rescheduled: '再予約'
     }
+  },
+  roles: {
+    title: '役割',
+    subtitle: 'アクセス役割を管理',
+    searchPlaceholder: '役割を検索...',
+    newRole: '新しい役割',
+    createTitle: '役割を作成',
+    createSubtitle: '新しいアクセス役割を作成',
+    editTitle: '役割を編集',
+    editSubtitle: 'アクセス役割を更新',
+    roleName: '役割名',
+    slug: 'スラッグ',
+    description: '説明',
+    placeholders: { roleName: '管理者', slug: 'admin', description: '管理権限' },
+    created: '役割が正常に作成されました',
+    updated: '役割が正常に更新されました',
+    saveFailed: '保存に失敗しました',
+    invalidData: '無効なデータ'
   },
   pagination: { page: 'ページ', of: 'の', itemsPerPage: '1ページあたりの件数:', prev: '前へ', next: '次へ' },
 };

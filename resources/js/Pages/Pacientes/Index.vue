@@ -62,8 +62,9 @@ const page = usePage()
 const patients = page.props.patients || []
 
 const patientOrigin = useLookupsByType('patient_origin', { idMode: 'value' })
+const { t } = useI18n()
 const patientFilterCategories = computed(() => ([
-  { key:'origem', label:'Origem', icon:'Tag', type:'options', selection:'single', options: patientOrigin.data?.value || [] }
+  { key:'origem', label: t('patients.filters.origin'), icon:'Tag', type:'options', selection:'single', options: patientOrigin.data?.value || [] }
 ]))
 const filtered = computed(() => {
   let arr = (patients || []).filter(p => (p.name||'').toLowerCase().includes(q.value.toLowerCase()) || (p.email||'').toLowerCase().includes(q.value.toLowerCase()))
