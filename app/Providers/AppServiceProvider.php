@@ -75,6 +75,14 @@ class AppServiceProvider extends ServiceProvider
             \App\Repositories\Contracts\MembershipRepositoryInterface::class,
             \App\Repositories\MembershipRepository::class
         );
+        $this->app->bind(
+            \App\Repositories\Contracts\BusinessUnitRepositoryInterface::class,
+            \App\Repositories\BusinessUnitRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\TransactionRepositoryInterface::class,
+            \App\Repositories\TransactionRepository::class
+        );
     }
 
     /**
