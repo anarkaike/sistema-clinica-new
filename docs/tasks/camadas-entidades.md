@@ -1,5 +1,12 @@
 # Análise das Camadas das Entidades
 
+> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+
+> 🔗 **Documentação Relacionada**: 
+> - [Guia de Adição de Entidades](../guia-adicao-entidade.md) - Guia completo para implementar todas as camadas
+> - [Entidade: Users](../entidades/entidade-users.md) - Exemplo de implementação
+> - [Entidade: Services](../entidades/entidade-services.md) - Exemplo de implementação
+
 Este documento detalha a análise das camadas de backend e frontend para as entidades 'User' e 'Service', identificando os arquivos existentes e os que estão faltando, com base na estrutura do projeto e no guia de adição de entidades.
 
 # Lista de Entidades

@@ -1,5 +1,7 @@
 # Sistema de Seeders - Zenith System Insight
 
+> ⚠️ **DOCUMENTAÇÃO HISTÓRICA**: Este documento refere-se ao sistema legado e é mantido apenas para referência histórica. Para documentação atual do sistema Laravel, veja [docs/README.md](../README.md).
+
 Este documento descreve como usar o sistema de seeders nativo do Supabase CLI para popular a base de dados com dados iniciais.
 
 ## Arquitetura
