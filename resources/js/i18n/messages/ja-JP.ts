@@ -324,7 +324,19 @@ const jaJP: MessageSchema = {
     selectService: 'サービスを選択',
     created: 'サービスを作成しました',
     updated: 'サービスを更新しました',
-    saveFailed: '保存に失敗しました'
+    saveFailed: '保存に失敗しました',
+    filters: {
+      status: 'ステータス',
+      profile: 'プロフィール',
+      searchProfiles: 'プロフィールを検索',
+      admin: '管理者',
+      operator: 'オペレーター',
+      reception: '受付',
+      createdAt: '作成日',
+      createdPeriod: '作成期間',
+      accessTime: 'アクセス時間',
+      accessTimeRange: 'アクセス時間範囲'
+    }
   },
   agenda: {
     title: 'スケジュール', subtitle: '予約と空き状況を管理', newAppointment: '+ 新規予約',

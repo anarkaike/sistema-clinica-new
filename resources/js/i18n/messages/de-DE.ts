@@ -340,7 +340,19 @@ const deDE: MessageSchema = {
     selectService: 'Dienst auswählen',
     created: 'Dienst erfolgreich erstellt',
     updated: 'Dienst erfolgreich aktualisiert',
-    saveFailed: 'Speichern fehlgeschlagen'
+    saveFailed: 'Speichern fehlgeschlagen',
+    filters: {
+      status: 'Status',
+      profile: 'Profil',
+      searchProfiles: 'Profile suchen',
+      admin: 'Admin',
+      operator: 'Betreiber',
+      reception: 'Empfang',
+      createdAt: 'Erstellt am',
+      createdPeriod: 'Erstellungszeitraum',
+      accessTime: 'Zugriffszeit',
+      accessTimeRange: 'Zugriffszeitbereich'
+    }
   },
   agenda: {
     title: 'Terminkalender',

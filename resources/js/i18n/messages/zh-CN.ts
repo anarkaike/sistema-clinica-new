@@ -267,7 +267,19 @@ const zhCN: MessageSchema = {
     selectService: '选择服务',
     created: '服务创建成功',
     updated: '服务更新成功',
-    saveFailed: '保存失败'
+    saveFailed: '保存失败',
+    filters: {
+      status: '状态',
+      profile: '配置文件',
+      searchProfiles: '搜索配置文件',
+      admin: '管理员',
+      operator: '操作员',
+      reception: '接待',
+      createdAt: '创建时间',
+      createdPeriod: '创建期间',
+      accessTime: '访问时间',
+      accessTimeRange: '访问时间范围'
+    }
   },
   agenda: {
     title: '日程', subtitle: '管理预约与可用时段', newAppointment: '+ 新预约',

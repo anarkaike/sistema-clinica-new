@@ -70,8 +70,8 @@ const frFR: MessageSchema = {
     yourName: 'Votre nom',
     seuEmail: 'Votre email',
     passwordConfirm: 'Confirmer le mot de passe',
-    sendResetLink:   'Réinitialiser le mot de passe',
-    forgotPassword:  'Mot de passe oublié',
+    sendResetLink: 'Réinitialiser le mot de passe',
+    forgotPassword: 'Mot de passe oublié',
     creatingSession: 'Création de session...'
   },
   common: {
@@ -110,8 +110,8 @@ const frFR: MessageSchema = {
     beta: 'Bêta',
     gamma: 'Gamma',
     delta: 'Delta',
-    monthsShort: ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
-    weekdaysShort: ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],
+    monthsShort: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+    weekdaysShort: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
     statusLabels: {
       confirmed: 'Confirmés',
       noShow: 'Absences',
@@ -332,7 +332,19 @@ const frFR: MessageSchema = {
     selectService: 'Sélectionner un service',
     created: 'Service créé avec succès',
     updated: 'Service mis à jour avec succès',
-    saveFailed: 'Échec de l’enregistrement'
+    saveFailed: 'Échec de l\'enregistrement',
+    filters: {
+      status: 'Statut',
+      profile: 'Profil',
+      searchProfiles: 'Rechercher des profils',
+      admin: 'Admin',
+      operator: 'Opérateur',
+      reception: 'Réception',
+      createdAt: 'Créé le',
+      createdPeriod: 'Période de création',
+      accessTime: 'Heure d\'accès',
+      accessTimeRange: 'Plage d\'accès'
+    }
   },
   agenda: {
     title: 'Agenda',
@@ -351,9 +363,9 @@ const frFR: MessageSchema = {
     thisWeek: 'Cette semaine',
     thisMonth: 'Ce mois‑ci'
   },
-  sales: { 
-    title: 'Ventes', 
-    subtitle: 'Gérer les ventes', 
+  sales: {
+    title: 'Ventes',
+    subtitle: 'Gérer les ventes',
     searchPlaceholder: 'Rechercher des ventes...',
     fields: {
       total: 'Montant Total',
