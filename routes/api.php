@@ -49,6 +49,7 @@ Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->gr
     ]));
     Route::post('v1/integrations/evolution/messages/text', [\App\Http\Controllers\Api\Integrations\EvolutionMessageController::class, 'sendText']);
     Route::post('v1/integrations/evolution/messages/media', [\App\Http\Controllers\Api\Integrations\EvolutionMessageController::class, 'sendMedia']);
+    Route::post('v1/integrations/evolution/messages/audio', [\App\Http\Controllers\Api\Integrations\EvolutionMessageController::class, 'sendAudio']);
 
     Route::post('v1/uploads', [\App\Http\Controllers\Api\UploadController::class, 'store'])->middleware('auth:sanctum');
     Route::post('v1/uploads/sign', [\App\Http\Controllers\Api\UploadController::class, 'sign'])->middleware('auth:sanctum');
