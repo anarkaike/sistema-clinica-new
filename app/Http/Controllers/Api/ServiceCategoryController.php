@@ -26,6 +26,7 @@ class ServiceCategoryController extends ResourceController
 
     protected $request = ServiceCategoryRequest::class;
 
+
     public function exposedScopes(): array
     {
         return ['forBusiness', 'changedSince', 'excludeIds', 'onlyDeleted'];
@@ -46,7 +47,21 @@ class ServiceCategoryController extends ResourceController
         $this->authorize('create', ServiceCategory::class);
         
         $data = $request->validated();
-        $model = $this->service->createWithTranslation($data);
+
+        $locale = App::getLocale();
+        $name = $data['name'] ?? null;
+        unset($data['name']);
+
+        $model = $this->serviceCategoryRepository->create($data);
+
+        // Salvar name na tabela principal e nas traduções
+        if ($name !== null) {
+            $this->serviceCategoryRepository->update($model->service_categorie_id, ['name' => $name]);
+            $model->refresh();
+            $model->setTranslation('name', $name, $locale);
+            $model->save();
+        }
+
 
         return response()->json([
             'data' => \App\Http\Resources\ServiceCategoryResource::make($model),
@@ -67,7 +82,20 @@ class ServiceCategoryController extends ResourceController
         $this->authorize('update', $model);
         
         $data = $request->validated();
-        $model = $this->service->updateWithTranslation($model, $data);
+        $locale = App::getLocale();
+        $name = $data['name'] ?? null;
+        unset($data['name']);
+
+        $this->serviceCategoryRepository->update($model->service_categorie_id, $data);
+        $model->refresh();
+
+        // Salvar name na tabela principal e nas traduções
+        if ($name !== null) {
+            $this->serviceCategoryRepository->update($model->service_categorie_id, ['name' => $name]);
+            $model->refresh();
+            $model->setTranslation('name', $name, $locale);
+            $model->save();
+        }
 
         return $this->successResponse(
             \App\Http\Resources\ServiceCategoryResource::make($model),
