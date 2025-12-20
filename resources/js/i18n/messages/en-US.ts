@@ -67,7 +67,8 @@ export default {
     searchPlaceholder: 'Search appointments and times...',
     user: 'User', cancel: 'Cancel', save: 'Save', sync: 'Sync', update: 'Update',
     generateReport: 'Generate Report', lastSync: 'Last sync', today: 'Today',
-    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', clear: 'Clear', apply: 'Apply', add: 'Add', close: 'Close',
+    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', confirmDelete: 'Are you sure you want to delete this item?', confirmDeletePermanent: 'Do you really want to delete? This action cannot be undone.', clear: 'Clear', apply: 'Apply', add: 'Add', close: 'Close', show: 'Show', view: 'View', analyze: 'Analyze', remove: 'Remove',
+    currency: '$',
     loading: 'Loading...', noResults: 'No results found',
     unavailable: 'Unavailable',
     select: 'Select',
@@ -182,11 +183,22 @@ export default {
     item_status: { active: 'Active', inactive: 'Inactive' }
   },
   roles: {
-    createTitle: 'New Role', createSubtitle: 'Create a new access role',
-    editTitle: 'Edit Role', editSubtitle: 'Update access role',
-    roleName: 'Role name', slug: 'Slug', description: 'Description',
+    title: 'Roles',
+    subtitle: 'Manage access roles',
+    searchPlaceholder: 'Search roles...',
+    newRole: 'New Role',
+    createTitle: 'Create Role',
+    createSubtitle: 'Create a new access role',
+    editTitle: 'Edit Role',
+    editSubtitle: 'Update access role',
+    roleName: 'Role name',
+    slug: 'Slug',
+    description: 'Description',
     placeholders: { roleName: 'Admin', slug: 'admin', description: 'Administrative permissions' },
-    created: 'Role created successfully', updated: 'Role updated successfully', saveFailed: 'Failed to save'
+    created: 'Role created successfully',
+    updated: 'Role updated successfully',
+    saveFailed: 'Failed to save',
+    invalidData: 'Invalid data'
   },
   patients: {
     title: 'Patients', subtitle: 'Manage patient registry and history',
@@ -197,7 +209,8 @@ export default {
     created: 'Patient created successfully', updated: 'Patient updated successfully', saveFailed: 'Failed to save',
     tabs: { list: 'Patients List', recentProcedures: 'Recent Procedures' },
     metrics: { totalPatients: 'Total Patients', activePatients: 'Active Patients', totalSpend: 'Total Spend', averageSpend: 'Average Spend' },
-    searchPlaceholder: 'Search patients by name, email, phone...'
+    searchPlaceholder: 'Search patients by name, email, phone...',
+    filters: { origin: 'Origin' }
   },
   profile: { title: 'Profile', userData: 'User Data', name: 'Name', email: 'Email' },
   dashboard: {
@@ -340,8 +353,40 @@ export default {
     editSubtitle: 'Update service data',
     status: 'Status',
     searchPlaceholder: 'Search services by name, code or description...',
-    name: 'Name', description: 'Description', duration: 'Duration (min)', price: 'Price', pricePromotional: 'Promotional Price', active: 'Active', packageOnly: 'Package only',
+    fields: { 
+      name: 'Name', 
+      description: 'Description', 
+      duration: 'Duration (min)', 
+      price: 'Price', 
+      pricePromotional: 'Promotional Price', 
+      active: 'Active', 
+      packageOnly: 'Package only',
+      status: 'Status',
+      category: 'Category',
+      image: 'Image',
+      minSessions: 'Minimum Sessions',
+      maxSessions: 'Expected Sessions',
+      preSessionRecommendations: 'Pre-Session Recommendations',
+      postSessionRecommendations: 'Post-Session Recommendations',
+      professionals: 'Which professionals provide this service?'
+    },
+    registeredNewProcedure: 'Registered New Procedure "<b>{name}</b>"',
+    newProcedure: 'New Procedure',
+    tooltips: {
+      procedureValue: 'Procedure value',
+      procedureDuration: 'Procedure Duration',
+      recommendedSessions: 'Recommended/Expected Session Quantities for Treatment',
+      additionalForPackages: 'Additional procedure for treatment packages'
+    },
+    sessions: {
+      upTo: 'Up to about {count} sessions',
+      atLeast: 'At least {count} sessions',
+      range: '{min} to {max} sessions',
+      multiple: '{count} sessions',
+      single: '{count} session'
+    },
     placeholders: { name: 'Consultation' },
+    categoryPlaceholder: 'Category',
     selectService: 'Select a service',
     created: 'Service created successfully', updated: 'Service updated successfully', saveFailed: 'Failed to save'
   },
@@ -353,7 +398,8 @@ export default {
     createSubtitle: 'Create a new sale',
     editTitle: 'Edit Sale',
     editSubtitle: 'Update sale data',
-    fields: { total: 'Total Amount', discount: 'Discount', final: 'Final Amount', status: 'Status', notes: 'Notes' },
+    fields: { total: 'Total Amount', discount: 'Discount', final: 'Final Amount', status: 'Status', notes: 'Notes', date: 'Date', amount: 'Amount', paymentMethod: 'Payment Method', quantity: 'Quantity' },
+    registerPayment: 'Register payment',
     created: 'Sale created successfully',
     updated: 'Sale updated successfully',
     saveFailed: 'Failed to save',
@@ -432,7 +478,9 @@ export default {
     tabs: { full: 'Full theme', filtered: 'By palette and appearance' }, title: 'Theme Builder', themeLabel: 'Theme',
     paletteLabel: 'Color Palette:', appearanceLabel: 'Appearance', bg1: 'Background 1', bg2: 'Background 2', bg3: 'Background 3',
     copyJson: 'Copy JSON', copied: 'Copied!', globalAppearance: 'Global Appearance',
-    appearances: { solid: 'Solid', outline: 'Outline', soft: 'Soft', ghost: 'Ghost' },
+    allPalettes: 'All',
+    applyAdjustments: 'Apply Adjustments',
+    appearances: { solid: 'Solid', outline: 'Outline', soft: 'Soft', ghost: 'Ghost', light: 'Light', dark: 'Dark', highContrast: 'High Contrast', christmas: 'Christmas', newYear: 'New Year' },
     componentExamples: {
       subtitle: 'Theme components visualization tests',
       cardTitle: 'Card Title',
