@@ -40,39 +40,35 @@ test.describe('Tela de Login e Registro', () => {
 
   test('deve exibir a página de login corretamente', async ({ page }) => {
     await page.goto('/login');
+    await page.waitForLoadState('networkidle');
 
-    // Verificar elementos principais da página de login
-    await expect(page.locator('input[id="email"]')).toBeVisible();
-    await expect(page.locator('input[id="password"]')).toBeVisible();
+    // Verificar elementos principais da página de login usando data-cy
+    await expect(page.locator('[data-cy="login-email"] input')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('[data-cy="login-password"] input')).toBeVisible();
 
-    // Verificar botões de ação
-    const loginButton = page.locator('button').filter({ hasText: /Entrar|Login/i }).first();
+    // Verificar botão de submit
+    const loginButton = page.locator('[data-cy="login-submit"]');
     await expect(loginButton).toBeVisible();
 
-    // Verificar links de navegação
-    // O texto pode ser "Cadastre-se", "Registrar", "Cadastrar", etc.
-    const registerLink = page.locator('button, a').filter({ hasText: /Cadastre-se|Registrar|Cadastrar/i }).first();
-    if (await registerLink.isVisible().catch(() => false)) {
-      await expect(registerLink).toBeVisible();
-    } else {
-      // Tentar encontrar por texto alternativo ou apenas verificar se existe algum link de ação
-      const actionLinks = page.locator('button, a').filter({ hasText: /esqueci|forgot|voltar|back/i });
-      // Se não encontrar link de registro, pelo menos verificar que há links de ação
-      const hasActionLinks = await actionLinks.count() > 0;
-      expect(hasActionLinks).toBeTruthy();
-    }
+    // Verificar link de registro
+    const registerLink = page.locator('[data-cy="login-register-link"]');
+    await expect(registerLink).toBeVisible();
   });
 
   test('deve validar campos obrigatórios no formulário de login', async ({ page }) => {
     await page.goto('/login');
+    await page.waitForLoadState('networkidle');
+
+    // Aguardar formulário aparecer
+    await page.waitForSelector('[data-cy="login-email"]', { timeout: 10000 });
 
     // Tentar submeter sem preencher campos
-    const loginButton = page.locator('button').filter({ hasText: /Entrar|Login/i }).first();
+    const loginButton = page.locator('[data-cy="login-submit"]');
     await loginButton.click();
 
     // Verificar mensagens de validação (dependendo da implementação)
     // O Ant Design Vue geralmente mostra mensagens de validação
-    await page.waitForTimeout(500); // Aguardar validação
+    await page.waitForTimeout(1000); // Aguardar validação
 
     // Verificar se ainda está na página de login (não redirecionou)
     expect(page.url()).toContain('/login');
@@ -86,23 +82,23 @@ test.describe('Tela de Login e Registro', () => {
     }
 
     await page.goto('/login');
+    await page.waitForLoadState('networkidle');
 
     // Aguardar formulário aparecer
-    await page.waitForSelector('input[id="email"]', { timeout: 10000 });
+    await page.waitForSelector('[data-cy="login-email"]', { timeout: 10000 });
 
-    // Preencher formulário
-    await page.fill('input[id="email"]', testEmail);
-    await page.fill('input[id="password"]', testPassword);
-    await page.waitForTimeout(500);
+    // Preencher formulário usando data-cy
+    const emailField = page.locator('[data-cy="login-email"] input');
+    await emailField.fill(testEmail);
+    await page.waitForTimeout(300);
+
+    const passwordField = page.locator('[data-cy="login-password"] input');
+    await passwordField.fill(testPassword);
+    await page.waitForTimeout(300);
 
     // Submeter formulário
-    const loginButton = page.locator('button').filter({ hasText: /Entrar/i }).first();
-
-    if (!(await loginButton.isVisible().catch(() => false))) {
-      test.skip();
-      return;
-    }
-
+    const loginButton = page.locator('[data-cy="login-submit"]');
+    await expect(loginButton).toBeVisible();
     await loginButton.click();
 
     // Aguardar redirecionamento para dashboard ou verificar erro
@@ -155,13 +151,22 @@ test.describe('Tela de Login e Registro', () => {
 
   test('deve exibir erro ao tentar login com credenciais inválidas', async ({ page }) => {
     await page.goto('/login');
+    await page.waitForLoadState('networkidle');
 
-    // Preencher com credenciais inválidas
-    await page.fill('input[id="email"]', 'invalid@example.com');
-    await page.fill('input[id="password"]', 'wrongpassword');
+    // Aguardar formulário aparecer
+    await page.waitForSelector('[data-cy="login-email"]', { timeout: 10000 });
+
+    // Preencher com credenciais inválidas usando data-cy
+    const emailField = page.locator('[data-cy="login-email"] input');
+    await emailField.fill('invalid@example.com');
+    await page.waitForTimeout(300);
+
+    const passwordField = page.locator('[data-cy="login-password"] input');
+    await passwordField.fill('wrongpassword');
+    await page.waitForTimeout(300);
 
     // Submeter formulário
-    const loginButton = page.locator('button').filter({ hasText: /Entrar|Login/i }).first();
+    const loginButton = page.locator('[data-cy="login-submit"]');
     await loginButton.click();
 
     // Aguardar mensagem de erro
@@ -181,70 +186,52 @@ test.describe('Tela de Login e Registro', () => {
 
   test('deve navegar para o formulário de registro', async ({ page }) => {
     await page.goto('/login');
+    await page.waitForLoadState('networkidle');
 
-    // Clicar no botão/link de registro
-    // O texto pode ser "Cadastre-se", "Registrar", "Cadastrar", etc.
-    const registerLink = page.locator('button, a').filter({ hasText: /Cadastre-se|Registrar|Cadastrar/i }).first();
+    // Aguardar formulário de login aparecer
+    await page.waitForSelector('[data-cy="login-register-link"]', { timeout: 10000 });
 
-    // Verificar se o link existe antes de clicar
-    if (!(await registerLink.isVisible().catch(() => false))) {
-      // Tentar encontrar por texto alternativo
-      const altLink = page.locator('button, a').filter({ hasText: /register|sign up/i }).first();
-      if (await altLink.isVisible().catch(() => false)) {
-        await altLink.click();
-      } else {
-        test.skip();
-        return;
-      }
-    } else {
-      await registerLink.click();
-    }
+    // Clicar no link de registro usando data-cy
+    const registerLink = page.locator('[data-cy="login-register-link"]');
+    await expect(registerLink).toBeVisible();
+    await registerLink.click();
 
     // Aguardar navegação ou exibição do formulário de registro
     await page.waitForTimeout(1000);
 
-    // Verificar se o formulário de registro está visível
-    // O formulário pode estar na mesma página ou em outra
-    const businessNameField = page.locator('input[id="business_name"], input[name*="business"][name*="name"]').first();
+    // Verificar se o formulário de registro está visível usando data-cy
+    const registerForm = page.locator('[data-cy="register-form"]');
+    await expect(registerForm).toBeVisible({ timeout: 5000 });
 
-    // Se o campo existir, verificar visibilidade
-    if (await businessNameField.isVisible().catch(() => false)) {
-      await expect(businessNameField).toBeVisible();
-    }
+    // Verificar campo de nome do business
+    const businessNameField = page.locator('[data-cy="register-business-name"] input');
+    await expect(businessNameField).toBeVisible();
   });
 
   test('deve validar campos obrigatórios no formulário de registro', async ({ page }) => {
     await page.goto('/login');
+    await page.waitForLoadState('networkidle');
 
-    // Navegar para registro
-    const registerLink = page.locator('button, a').filter({ hasText: /Cadastre-se|Registrar|Cadastrar/i }).first();
-
-    if (!(await registerLink.isVisible().catch(() => false))) {
-      test.skip();
-      return;
-    }
-
+    // Navegar para registro usando data-cy
+    const registerLink = page.locator('[data-cy="login-register-link"]');
+    await expect(registerLink).toBeVisible({ timeout: 10000 });
     await registerLink.click();
     await page.waitForTimeout(1000);
 
     // Aguardar formulário de registro aparecer
-    await page.waitForSelector('input[id="business_name"]', { timeout: 5000 }).catch(() => {});
+    await page.waitForSelector('[data-cy="register-form"]', { timeout: 10000 });
 
-    // Tentar submeter sem preencher campos
-    const submitButton = page.locator('button[type="submit"]').filter({ hasText: /Registrar/i }).first();
+    // Tentar submeter sem preencher campos usando data-cy
+    const submitButton = page.locator('[data-cy="register-submit"]');
+    await expect(submitButton).toBeVisible();
+    await submitButton.click();
+    await page.waitForTimeout(1000);
 
-    if (await submitButton.isVisible().catch(() => false)) {
-      await submitButton.click();
-      await page.waitForTimeout(1000);
-
-      // Verificar que ainda está na página (não redirecionou) ou há mensagens de erro
-      const isStillOnLogin = page.url().includes('/login');
-      const hasErrors = await page.locator('text=/obrigatório|required|inválido|invalid/i').first().isVisible().catch(() => false);
-
-      expect(isStillOnLogin || hasErrors).toBeTruthy();
-    } else {
-      test.skip();
-    }
+    // Verificar que ainda está na página (não redirecionou) ou há mensagens de erro
+    const isStillOnLogin = page.url().includes('/login');
+    const hasErrors = await page.locator('text=/obrigatório|required|inválido|invalid/i').first().isVisible().catch(() => false);
+    
+    expect(isStillOnLogin || hasErrors).toBeTruthy();
   });
 
   test('deve registrar um novo business com sucesso', async ({ page, request }) => {
@@ -269,21 +256,21 @@ test.describe('Tela de Login e Registro', () => {
 
       await registerLink.click();
 
-      // Aguardar formulário de registro aparecer
-      await page.waitForSelector('input[id="business_name"]', { timeout: 10000 });
+      // Aguardar formulário de registro aparecer usando data-cy
+      await page.waitForSelector('[data-cy="register-form"]', { timeout: 10000 });
 
-      // Preencher formulário de registro
+      // Preencher formulário de registro usando data-cy
       // Nome do business
-      const businessNameField = page.locator('input[id="business_name"]');
+      const businessNameField = page.locator('[data-cy="register-business-name"] input');
       await businessNameField.fill(testBusinessName);
       await page.waitForTimeout(300);
 
       // Market Vertical (select do Ant Design Vue)
-      const marketVerticalField = page.locator('#market_vertical_id, .ant-select-selector').first();
+      const marketVerticalField = page.locator('[data-cy="register-market-vertical"]');
       if (await marketVerticalField.isVisible().catch(() => false)) {
         await marketVerticalField.click();
         await page.waitForTimeout(500);
-
+        
         // Aguardar dropdown aparecer e selecionar primeira opção
         const firstOption = page.locator('.ant-select-item-option').first();
         await firstOption.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
@@ -294,33 +281,28 @@ test.describe('Tela de Login e Registro', () => {
       }
 
       // Nome do usuário
-      const userNameField = page.locator('input[id="user_name"]');
+      const userNameField = page.locator('[data-cy="register-user-name"] input');
       await userNameField.fill(testUserName);
       await page.waitForTimeout(300);
 
       // Email
-      const emailField = page.locator('input[id="user_email"]');
+      const emailField = page.locator('[data-cy="register-user-email"] input');
       await emailField.fill(testEmail);
       await page.waitForTimeout(300);
 
       // Senha
-      const passwordField = page.locator('input[id="password"][type="password"]').first();
+      const passwordField = page.locator('[data-cy="register-password"] input');
       await passwordField.fill(testPassword);
       await page.waitForTimeout(300);
 
       // Confirmação de senha
-      const passwordConfirmationField = page.locator('input[id="password_confirmation"]');
+      const passwordConfirmationField = page.locator('[data-cy="register-password-confirmation"] input');
       await passwordConfirmationField.fill(testPassword);
       await page.waitForTimeout(300);
 
-      // Submeter formulário
-      const submitButton = page.locator('button[type="submit"]').filter({ hasText: /Registrar/i }).first();
-
-      if (!(await submitButton.isVisible().catch(() => false))) {
-        test.skip();
-        return;
-      }
-
+      // Submeter formulário usando data-cy
+      const submitButton = page.locator('[data-cy="register-submit"]');
+      await expect(submitButton).toBeVisible();
       await submitButton.click();
 
       // Aguardar redirecionamento para dashboard ou verificar erro
@@ -396,117 +378,105 @@ test.describe('Tela de Login e Registro', () => {
 
   test('deve validar formato de email no registro', async ({ page }) => {
     await page.goto('/login');
+    await page.waitForLoadState('networkidle');
 
-    // Navegar para registro
-    const registerLink = page.locator('button, a').filter({ hasText: /Cadastre-se|Registrar|Cadastrar/i }).first();
-
-    if (!(await registerLink.isVisible().catch(() => false))) {
-      test.skip();
-      return;
-    }
-
+    // Navegar para registro usando data-cy
+    const registerLink = page.locator('[data-cy="login-register-link"]');
+    await expect(registerLink).toBeVisible({ timeout: 10000 });
     await registerLink.click();
+    await page.waitForTimeout(1000);
+    
+    // Aguardar formulário aparecer usando data-cy
+    await page.waitForSelector('[data-cy="register-form"]', { timeout: 10000 });
 
-    // Aguardar formulário aparecer
-    await page.waitForSelector('input[id="user_email"]', { timeout: 5000 }).catch(() => {});
+    // Preencher email inválido usando data-cy
+    const emailField = page.locator('[data-cy="register-user-email"] input');
+    await expect(emailField).toBeVisible();
+    await emailField.fill('email-invalido');
+    await emailField.blur();
 
-    // Preencher email inválido
-    const emailField = page.locator('input[id="user_email"]');
-
-    if (await emailField.isVisible().catch(() => false)) {
-      await emailField.fill('email-invalido');
-      await emailField.blur();
-
-      await page.waitForTimeout(1000);
-
-      // Verificar mensagem de validação de email (pode aparecer em diferentes formatos)
-      const errorSelectors = [
-        'text=/email|inválido|invalid|formato/i',
-        '.ant-form-item-explain-error',
-        '[role="alert"]',
-      ];
-
-      let foundError = false;
-      for (const selector of errorSelectors) {
-        const errorMessage = page.locator(selector).first();
-        if (await errorMessage.isVisible().catch(() => false)) {
-          await expect(errorMessage).toBeVisible();
-          foundError = true;
-          break;
-        }
+    await page.waitForTimeout(1000);
+    
+    // Verificar mensagem de validação de email (pode aparecer em diferentes formatos)
+    const errorSelectors = [
+      'text=/email|inválido|invalid|formato/i',
+      '.ant-form-item-explain-error',
+      '[role="alert"]',
+    ];
+    
+    let foundError = false;
+    for (const selector of errorSelectors) {
+      const errorMessage = page.locator(selector).first();
+      if (await errorMessage.isVisible().catch(() => false)) {
+        await expect(errorMessage).toBeVisible();
+        foundError = true;
+        break;
       }
-
-      // Se não encontrou erro visível, verificar se o campo está marcado como inválido
-      if (!foundError) {
-        const hasErrorClass = await emailField.evaluate((el) => {
-          return el.classList.contains('ant-input-status-error') ||
-                 el.closest('.ant-form-item-has-error') !== null;
-        }).catch(() => false);
-
-        expect(hasErrorClass).toBeTruthy();
-      }
-    } else {
-      test.skip();
+    }
+    
+    // Se não encontrou erro visível, verificar se o campo está marcado como inválido
+    if (!foundError) {
+      const hasErrorClass = await emailField.evaluate((el) => {
+        return el.classList.contains('ant-input-status-error') || 
+               el.closest('.ant-form-item-has-error') !== null;
+      }).catch(() => false);
+      
+      expect(hasErrorClass).toBeTruthy();
     }
   });
 
   test('deve validar confirmação de senha no registro', async ({ page }) => {
     await page.goto('/login');
+    await page.waitForLoadState('networkidle');
 
-    // Navegar para registro
-    const registerLink = page.locator('button, a').filter({ hasText: /Cadastre-se|Registrar|Cadastrar/i }).first();
-
-    if (!(await registerLink.isVisible().catch(() => false))) {
-      test.skip();
-      return;
-    }
-
+    // Navegar para registro usando data-cy
+    const registerLink = page.locator('[data-cy="login-register-link"]');
+    await expect(registerLink).toBeVisible({ timeout: 10000 });
     await registerLink.click();
+    await page.waitForTimeout(1000);
+    
+    // Aguardar formulário aparecer usando data-cy
+    await page.waitForSelector('[data-cy="register-form"]', { timeout: 10000 });
 
-    // Aguardar formulário aparecer
-    await page.waitForSelector('input[id="password"]', { timeout: 5000 }).catch(() => {});
+    // Preencher senhas diferentes usando data-cy
+    const passwordField = page.locator('[data-cy="register-password"] input');
+    const passwordConfirmationField = page.locator('[data-cy="register-password-confirmation"] input');
+    
+    await expect(passwordField).toBeVisible();
+    await expect(passwordConfirmationField).toBeVisible();
+    
+    await passwordField.fill('password123');
+    await page.waitForTimeout(300);
+    await passwordConfirmationField.fill('password456');
+    await passwordConfirmationField.blur();
 
-    // Preencher senhas diferentes
-    const passwordField = page.locator('input[id="password"][type="password"]').first();
-    const passwordConfirmationField = page.locator('input[id="password_confirmation"]');
-
-    if (await passwordField.isVisible().catch(() => false) &&
-        await passwordConfirmationField.isVisible().catch(() => false)) {
-      await passwordField.fill('password123');
-      await page.waitForTimeout(300);
-      await passwordConfirmationField.fill('password456');
-      await passwordConfirmationField.blur();
-
-      await page.waitForTimeout(1000);
-
-      // Verificar mensagem de validação (pode aparecer em diferentes formatos)
-      const errorSelectors = [
-        'text=/senha|password|confirmação|confirmation|não.*coincid|não.*match/i',
-        '.ant-form-item-explain-error',
-        '[role="alert"]',
-      ];
-
-      let foundError = false;
-      for (const selector of errorSelectors) {
-        const errorMessage = page.locator(selector).first();
-        if (await errorMessage.isVisible().catch(() => false)) {
-          await expect(errorMessage).toBeVisible();
-          foundError = true;
-          break;
-        }
+    await page.waitForTimeout(1000);
+    
+    // Verificar mensagem de validação (pode aparecer em diferentes formatos)
+    const errorSelectors = [
+      'text=/senha|password|confirmação|confirmation|não.*coincid|não.*match/i',
+      '.ant-form-item-explain-error',
+      '[role="alert"]',
+    ];
+    
+    let foundError = false;
+    for (const selector of errorSelectors) {
+      const errorMessage = page.locator(selector).first();
+      if (await errorMessage.isVisible().catch(() => false)) {
+        await expect(errorMessage).toBeVisible();
+        foundError = true;
+        break;
       }
-
-      // Se não encontrou erro visível, verificar se o campo está marcado como inválido
-      if (!foundError) {
-        const hasErrorClass = await passwordConfirmationField.evaluate((el) => {
-          return el.classList.contains('ant-input-status-error') ||
-                 el.closest('.ant-form-item-has-error') !== null;
-        }).catch(() => false);
-
-        expect(hasErrorClass).toBeTruthy();
-      }
-    } else {
-      test.skip();
+    }
+    
+    // Se não encontrou erro visível, verificar se o campo está marcado como inválido
+    if (!foundError) {
+      const hasErrorClass = await passwordConfirmationField.evaluate((el) => {
+        return el.classList.contains('ant-input-status-error') || 
+               el.closest('.ant-form-item-has-error') !== null;
+      }).catch(() => false);
+      
+      expect(hasErrorClass).toBeTruthy();
     }
   });
 });

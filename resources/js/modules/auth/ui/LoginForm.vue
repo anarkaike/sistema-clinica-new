@@ -1,17 +1,17 @@
 <template>
   <a-form ref="formRef" :model="form" :rules="rules" layout="vertical" @submit.prevent @keydown.enter.prevent="submit" class="!space-y-4">
 
-    <FormField name="email" id="email" :label="t('entities.user.email.label')" theme="dark" icon-left="Mail"
+    <FormField name="email" id="email" data-cy="login-email" :label="t('entities.user.email.label')" theme="dark" icon-left="Mail"
       v-model:value="form.email" :placeholder="t('entities.user.email.placeholder')" autocomplete="email" @keydown.enter.prevent
     />
-    <FormField name="password" id="password" :label="t('entities.user.password.label')" theme="dark" type="password" icon-left="Lock"
+    <FormField name="password" id="password" data-cy="login-password" :label="t('entities.user.password.label')" theme="dark" type="password" icon-left="Lock"
       v-model:value="form.password" :placeholder="t('entities.user.password.placeholder')" autocomplete="current-password" @keydown.enter.prevent
     />
-    <GlobalButton type="button" @click="submit" :label="t('auth.login')" icon="LogIn" class="w-full !border-0 !mt-2" :color="loginButtonColor" :button-style="loginButtonStyle" appearance="solid" :loading="loading" :disabled="loading" />
+    <GlobalButton type="button" data-cy="login-submit" @click="submit" :label="t('auth.login')" icon="LogIn" class="w-full !border-0 !mt-2" :color="loginButtonColor" :button-style="loginButtonStyle" appearance="solid" :loading="loading" :disabled="loading" />
 
     <div class="md:flex space-y-5 md:space-y-0 gap-2 mt-5">
-      <GlobalButton @click.stop="emit('click-forgot-password')" :label="t('auth.forgotPassword')" icon="KeyRound" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 hover:!text-white" />
-      <GlobalButton @click.stop="emit('click-register')" :label="t('auth.register')" icon="UserPlus" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 hover:!text-white" />
+      <GlobalButton data-cy="login-forgot-password" @click.stop="emit('click-forgot-password')" :label="t('auth.forgotPassword')" icon="KeyRound" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 hover:!text-white" />
+      <GlobalButton data-cy="login-register-link" @click.stop="emit('click-register')" :label="t('auth.register')" icon="UserPlus" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 hover:!text-white" />
     </div>
     <p v-if="error" class="text-red-400 text-xs mt-2">{{ error }}</p>
   </a-form>
