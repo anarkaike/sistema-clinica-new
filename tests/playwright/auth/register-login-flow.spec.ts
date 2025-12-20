@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import { deleteTestUserByEmail } from '../utils/laravel-helpers';
-import { login } from '../utils/auth';
 
 /**
  * Teste E2E completo do fluxo de cadastro, login e logout
@@ -13,8 +12,6 @@ import { login } from '../utils/auth';
  */
 
 test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
-  test.setTimeout(120000); // 2 minutos para este teste completo
-
   let testEmail: string;
   let testPassword: string;
   let testBusinessName: string;
@@ -39,78 +36,37 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
   });
 
   test('deve completar fluxo completo: cadastro -> login automático -> logout -> login manual', async ({ page }) => {
-    // PASSO 1: Limpar qualquer sessão existente e navegar para página de login
-    // Fazer logout primeiro caso esteja autenticado
-    try {
-      await page.goto('/logout');
-      await page.waitForURL(/\/login/, { timeout: 5000 }).catch(() => { });
-    } catch {
-      // Se não conseguir fazer logout, continuar
-    }
-
-    // Limpar cookies e storage
-    await page.context().clearCookies();
+    // PASSO 1: Navegar para página de login
     await page.goto('/login');
     await page.waitForLoadState('networkidle');
 
     // PASSO 2: Navegar para formulário de registro
     // Aguardar página carregar completamente
     await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(1000);
 
-    // Tentar encontrar link de registro usando data-cy primeiro
+    // Tentar encontrar link de registro usando data-cy ou fallback
     let registerLink = page.locator('[data-cy="login-register-link"]');
-    const isVisible = await registerLink.isVisible({ timeout: 5000 }).catch(() => false);
-
-    if (!isVisible) {
-      // Fallback: procurar por texto ou navegar diretamente para registro
-      registerLink = page.locator('button, a').filter({ hasText: /Cadastre-se|Registrar|Cadastrar|Register/i }).first();
-      const fallbackVisible = await registerLink.isVisible({ timeout: 3000 }).catch(() => false);
-
-      if (!fallbackVisible) {
-        // Último recurso: navegar diretamente para a página de registro
-        await page.goto('/login?page=register');
-        await page.waitForLoadState('networkidle');
-        await page.waitForTimeout(2000);
-      } else {
-        await registerLink.click();
-        await page.waitForTimeout(2000);
-      }
-    } else {
-      await registerLink.click();
-      await page.waitForTimeout(2000);
+    if (!(await registerLink.isVisible({ timeout: 3000 }).catch(() => false))) {
+      // Fallback: procurar por texto
+      registerLink = page.locator('button, a').filter({ hasText: /Cadastre-se|Registrar|Cadastrar/i }).first();
     }
+
+    await expect(registerLink).toBeVisible({ timeout: 10000 });
+    await registerLink.click();
+    await page.waitForTimeout(1000);
 
     // PASSO 3: Preencher formulário de cadastro
-    // Aguardar formulário aparecer com múltiplas estratégias
-    await page.waitForLoadState('networkidle');
-
-    // Tentar aguardar o formulário de registro
-    const registerFormVisible = await page.locator('[data-cy="register-form"]').waitFor({ state: 'visible', timeout: 15000 }).catch(() => false);
-
-    if (!registerFormVisible) {
-      // Se não encontrou, verificar se ainda está na página de login
-      const currentUrl = page.url();
-      if (!currentUrl.includes('register') && !currentUrl.includes('page=register')) {
-        // Tentar navegar diretamente novamente
-        await page.goto('/login?page=register');
-        await page.waitForLoadState('networkidle');
-        await page.waitForTimeout(2000);
-      }
-
-      // Aguardar novamente
-      await page.waitForSelector('[data-cy="register-form"]', { timeout: 15000 });
-    }
+    await page.waitForSelector('[data-cy="register-form"]', { timeout: 10000 });
 
     // Nome do business
     const businessNameField = page.locator('[data-cy="register-business-name"] input');
     await businessNameField.fill(testBusinessName);
     await page.waitForTimeout(300);
 
-    // Market Vertical - usar seletor mais específico para o select clicável
-    const marketVerticalSelector = page.locator('[data-cy="register-market-vertical"] .ant-select-selector, #market_vertical_id .ant-select-selector').first();
-    await expect(marketVerticalSelector).toBeVisible({ timeout: 10000 });
-    await marketVerticalSelector.click();
+    // Market Vertical
+    const marketVerticalField = page.locator('[data-cy="register-market-vertical"]');
+    await marketVerticalField.click();
     await page.waitForTimeout(500);
 
     // Selecionar primeira opção disponível
@@ -192,105 +148,56 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
       if (await sidebarLogoutButton.isVisible({ timeout: 2000 }).catch(() => false)) {
         await sidebarLogoutButton.click();
       } else {
-        // Último recurso: fazer POST para /logout
-        await page.request.post('/logout');
+        // Último recurso: acessar rota diretamente
+        await page.goto('/logout');
       }
     }
 
-    // Aguardar redirecionamento para login e página carregar completamente
+    // Aguardar redirecionamento para login
     await page.waitForURL(/\/login/, { timeout: 10000 });
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(1000); // Aguardar um pouco mais para garantir que tudo está pronto
     expect(page.url()).toContain('/login');
 
     // PASSO 7: Fazer login manualmente com as credenciais criadas
-    // Garantir que estamos na página de login e ela está completamente carregada
-    if (!page.url().includes('/login')) {
-      await page.goto('/login');
-    }
-    await page.waitForLoadState('networkidle');
     await page.waitForSelector('[data-cy="login-email"]', { timeout: 10000 });
 
-    // Aguardar um pouco mais para garantir que o formulário está totalmente pronto
-    await page.waitForTimeout(1000);
+    // Preencher formulário de login
+    const loginEmailField = page.locator('[data-cy="login-email"] input');
+    await loginEmailField.fill(testEmail);
+    await page.waitForTimeout(300);
 
-    // Usar o helper de login que já existe
-    try {
-      await login(page, testEmail, testPassword);
-    } catch (error: any) {
-      // Se o helper falhar, verificar se há mensagem de erro na página
-      try {
-        const errorMessage = page.locator('text=/falhou|inválido|incorreto|failed|invalid|erro|error/i').first();
-        if (await errorMessage.isVisible({ timeout: 2000 }).catch(() => false)) {
-          const errorText = await errorMessage.textContent();
-          throw new Error(`Login falhou após logout: ${errorText}`);
-        }
+    const loginPasswordField = page.locator('[data-cy="login-password"] input');
+    await loginPasswordField.fill(testPassword);
+    await page.waitForTimeout(300);
 
-        // Verificar se ainda está na página de login (pode indicar erro silencioso)
-        await page.waitForTimeout(1000);
-        const currentUrl = page.url();
-        if (currentUrl.includes('/login') && !currentUrl.includes('/dashboard')) {
-          // Tentar capturar qualquer mensagem de erro visível
-          const pageContent = await page.content().catch(() => '');
-          if (pageContent.includes('falhou') || pageContent.includes('failed') || pageContent.includes('inválido')) {
-            throw new Error(`Login falhou após logout. Verifique as credenciais ou logs do servidor.`);
-          }
-        }
-      } catch (checkError) {
-        // Se a página foi fechada, relançar o erro original
-        if (checkError.message.includes('Target page') || checkError.message.includes('closed')) {
-          throw error;
-        }
-        throw checkError;
-      }
-      throw error;
-    }
+    // Submeter formulário de login
+    const loginSubmitButton = page.locator('[data-cy="login-submit"]');
+    await expect(loginSubmitButton).toBeVisible();
+    await loginSubmitButton.click();
 
     // PASSO 8: Aguardar redirecionamento para dashboard novamente
     await page.waitForTimeout(2000);
 
-    // Aguardar navegação do Inertia.js
-    try {
-      // Tentar aguardar elementos do dashboard primeiro
-      foundDashboard = false;
-      for (const indicator of dashboardIndicators) {
-        try {
-          await indicator.waitFor({ state: 'visible', timeout: 15000 });
-          foundDashboard = true;
-          break;
-        } catch {
-          continue;
-        }
+    // Verificar se está no dashboard novamente
+    foundDashboard = false;
+    for (const indicator of dashboardIndicators) {
+      try {
+        await indicator.waitFor({ state: 'visible', timeout: 10000 });
+        foundDashboard = true;
+        break;
+      } catch {
+        continue;
       }
+    }
 
-      // Se não encontrou indicadores, verificar URL como fallback
-      if (!foundDashboard) {
-        const urlChanged = await page.waitForURL(/\/dashboard/, { timeout: 15000 }).catch(() => false);
-        if (!urlChanged && !page.url().includes('/dashboard')) {
-          // Verificar se há mensagem de erro
-          const errorMessage = page.locator('text=/falhou|inválido|incorreto|failed|invalid|erro|error/i').first();
-          if (await errorMessage.isVisible({ timeout: 2000 }).catch(() => false)) {
-            const errorText = await errorMessage.textContent();
-            throw new Error(`Login falhou após logout: ${errorText}`);
-          }
-          throw new Error(`Login não redirecionou para dashboard. URL atual: ${page.url()}`);
-        }
-      }
-    } catch (error: any) {
-      // Se falhou, verificar se ainda está na página de login (pode indicar erro)
-      if (page.url().includes('/login')) {
-        const errorMessage = page.locator('text=/falhou|inválido|incorreto|failed|invalid|erro|error/i').first();
-        if (await errorMessage.isVisible({ timeout: 2000 }).catch(() => false)) {
-          const errorText = await errorMessage.textContent();
-          throw new Error(`Login falhou após logout: ${errorText}`);
-        }
-      }
-      throw error;
+    // Se não encontrou indicadores, verificar URL
+    if (!foundDashboard) {
+      const urlChanged = await page.waitForURL(/\/dashboard/, { timeout: 10000 }).catch(() => false);
+      expect(urlChanged || page.url().includes('/dashboard')).toBeTruthy();
     }
 
     // Verificar que o login foi bem-sucedido verificando elementos do dashboard
     const dashboardTitle = page.locator('text=/Dashboard|Visão geral/i').first();
-    await expect(dashboardTitle).toBeVisible({ timeout: 10000 });
+    await expect(dashboardTitle).toBeVisible({ timeout: 5000 });
   });
 });
 

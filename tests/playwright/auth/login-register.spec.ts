@@ -230,7 +230,7 @@ test.describe('Tela de Login e Registro', () => {
     // Verificar que ainda está na página (não redirecionou) ou há mensagens de erro
     const isStillOnLogin = page.url().includes('/login');
     const hasErrors = await page.locator('text=/obrigatório|required|inválido|invalid/i').first().isVisible().catch(() => false);
-
+    
     expect(isStillOnLogin || hasErrors).toBeTruthy();
   });
 
@@ -270,7 +270,7 @@ test.describe('Tela de Login e Registro', () => {
       if (await marketVerticalField.isVisible().catch(() => false)) {
         await marketVerticalField.click();
         await page.waitForTimeout(500);
-
+        
         // Aguardar dropdown aparecer e selecionar primeira opção
         const firstOption = page.locator('.ant-select-item-option').first();
         await firstOption.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
@@ -385,7 +385,7 @@ test.describe('Tela de Login e Registro', () => {
     await expect(registerLink).toBeVisible({ timeout: 10000 });
     await registerLink.click();
     await page.waitForTimeout(1000);
-
+    
     // Aguardar formulário aparecer usando data-cy
     await page.waitForSelector('[data-cy="register-form"]', { timeout: 10000 });
 
@@ -396,14 +396,14 @@ test.describe('Tela de Login e Registro', () => {
     await emailField.blur();
 
     await page.waitForTimeout(1000);
-
+    
     // Verificar mensagem de validação de email (pode aparecer em diferentes formatos)
     const errorSelectors = [
       'text=/email|inválido|invalid|formato/i',
       '.ant-form-item-explain-error',
       '[role="alert"]',
     ];
-
+    
     let foundError = false;
     for (const selector of errorSelectors) {
       const errorMessage = page.locator(selector).first();
@@ -413,14 +413,14 @@ test.describe('Tela de Login e Registro', () => {
         break;
       }
     }
-
+    
     // Se não encontrou erro visível, verificar se o campo está marcado como inválido
     if (!foundError) {
       const hasErrorClass = await emailField.evaluate((el) => {
-        return el.classList.contains('ant-input-status-error') ||
+        return el.classList.contains('ant-input-status-error') || 
                el.closest('.ant-form-item-has-error') !== null;
       }).catch(() => false);
-
+      
       expect(hasErrorClass).toBeTruthy();
     }
   });
@@ -434,31 +434,31 @@ test.describe('Tela de Login e Registro', () => {
     await expect(registerLink).toBeVisible({ timeout: 10000 });
     await registerLink.click();
     await page.waitForTimeout(1000);
-
+    
     // Aguardar formulário aparecer usando data-cy
     await page.waitForSelector('[data-cy="register-form"]', { timeout: 10000 });
 
     // Preencher senhas diferentes usando data-cy
     const passwordField = page.locator('[data-cy="register-password"] input');
     const passwordConfirmationField = page.locator('[data-cy="register-password-confirmation"] input');
-
+    
     await expect(passwordField).toBeVisible();
     await expect(passwordConfirmationField).toBeVisible();
-
+    
     await passwordField.fill('password123');
     await page.waitForTimeout(300);
     await passwordConfirmationField.fill('password456');
     await passwordConfirmationField.blur();
 
     await page.waitForTimeout(1000);
-
+    
     // Verificar mensagem de validação (pode aparecer em diferentes formatos)
     const errorSelectors = [
       'text=/senha|password|confirmação|confirmation|não.*coincid|não.*match/i',
       '.ant-form-item-explain-error',
       '[role="alert"]',
     ];
-
+    
     let foundError = false;
     for (const selector of errorSelectors) {
       const errorMessage = page.locator(selector).first();
@@ -468,14 +468,14 @@ test.describe('Tela de Login e Registro', () => {
         break;
       }
     }
-
+    
     // Se não encontrou erro visível, verificar se o campo está marcado como inválido
     if (!foundError) {
       const hasErrorClass = await passwordConfirmationField.evaluate((el) => {
-        return el.classList.contains('ant-input-status-error') ||
+        return el.classList.contains('ant-input-status-error') || 
                el.closest('.ant-form-item-has-error') !== null;
       }).catch(() => false);
-
+      
       expect(hasErrorClass).toBeTruthy();
     }
   });
