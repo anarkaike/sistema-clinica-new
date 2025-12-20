@@ -6,7 +6,17 @@
         <ImageUploadField v-model:value="model" :id="id" :variant="imageVariant" />
       </template>
       <template v-else>
-        <FieldInput v-model:value="model" v-bind="inputProps" :theme="theme" class="!w-full" />
+        <FieldInput 
+          v-model:value="model" 
+          :type="type"
+          :id="id"
+          :placeholder="placeholder"
+          :disabled="disabled"
+          :theme="theme"
+          :min="minWidth ? undefined : undefined"
+          :rows="rows"
+          class="w-full!" 
+        />
       </template>
     </div>
   </a-form-item>
@@ -26,7 +36,7 @@ const props = defineProps({
   label: { type: String, default: '' },
   theme: { type: String, default: 'light' },
   type: { type: String, default: 'text' },
-  value: { type: [String, Number, Object], default: null },
+  value: { type: [String, Number, Object, Boolean], default: null },
   placeholder: { type: String, default: '' },
   autocomplete: { type: String, default: '' },
   disabled: { type: Boolean, default: false },
@@ -42,6 +52,7 @@ const props = defineProps({
   rows: { type: Number, default: 3 },
 })
 const emit = defineEmits(['update:value','change'])
+
 const model = computed({
   get(){ return (props as any).value },
   set(v){ emit('update:value', v); emit('change', v) }
@@ -51,24 +62,27 @@ const inputClass = computed(() => {
   return [props.inputClass, dark].filter(Boolean).join(' ')
 })
 const themeClass = computed(() => (props.theme === 'dark' ? 'formfield-dark' : ''))
-const inputProps = computed(() => ({
-  id: props.id,
-  type: props.type,
-  label: props.label,
-  placeholder: props.placeholder,
-  autocomplete: props.autocomplete,
-  disabled: props.disabled,
-  class: inputClass.value,
-  'icon-left': props.iconLeft,
-  'icon-right': props.iconRight,
-  options: props.options,
-  searchable: (props as any).searchable === false ? false : true,
-  minWidth: props.minWidth,
-  maxlength: props.maxlength,
-  onlyNumbers: props.onlyNumbers,
-  rows: props.rows,
-  ...attrs, // Incluir todos os atributos passados (incluindo data-cy)
-}))
+const inputProps = computed(() => {
+  const propsToPass = {
+    id: props.id,
+    type: props.type,
+    label: props.label,
+    placeholder: props.placeholder,
+    autocomplete: props.autocomplete,
+    disabled: props.disabled,
+    class: inputClass.value,
+    'icon-left': props.iconLeft,
+    'icon-right': props.iconRight,
+    options: props.options,
+    searchable: (props as any).searchable === false ? false : true,
+    minWidth: props.minWidth,
+    maxlength: props.maxlength,
+    onlyNumbers: props.onlyNumbers,
+    rows: props.rows,
+    ...attrs, // Incluir todos os atributos passados (incluindo data-cy)
+  }
+  return propsToPass
+})
 </script>
 
 <style scoped>

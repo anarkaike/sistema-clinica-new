@@ -35,6 +35,7 @@ import { useAuthStore } from './stores/auth';
 import { useThemeStore } from './stores/theme';
 import VueApexCharts from 'vue3-apexcharts'
 import '../css/apex-overrides.css'
+import '@vueup/vue-quill/dist/vue-quill.snow.css'
 import { setupVueQuery } from './app/bootstrap/queryClient'
 import { VueQueryDevtools } from '@tanstack/vue-query-devtools'
 import { useUsersCatalog } from './modules/users/catalog/users.store'

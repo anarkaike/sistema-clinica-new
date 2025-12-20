@@ -295,6 +295,19 @@ export function createEntityQueries<T>(deps: {
     const key = (keys.indexes ? keys.indexes(businessId, params) : keys.list(businessId, params))
     const idx = store.getIndex(key)
     const lastSyncAt = idx?.meta?.lastSyncAt
+    
+    // Verifica se precisa resincronizar baseado no maxAgeMs
+    if (lastSyncAt) {
+      const lastSyncTime = typeof lastSyncAt === 'string' ? new Date(lastSyncAt).getTime() : lastSyncAt
+      const now = Date.now()
+      const age = now - lastSyncTime
+      
+      if (age < maxAgeMs) {
+        // Ainda está dentro do tempo válido, não precisa resincronizar
+        return
+      }
+    }
+    
     const since = typeof lastSyncAt === 'string' ? lastSyncAt : undefined
     const ids = idx?.ids || []
     try {

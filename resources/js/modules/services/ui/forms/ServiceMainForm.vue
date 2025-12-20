@@ -21,15 +21,15 @@
           v-model:value="localForm.category_id" 
           :options="categoryOptions"
         />
-        <FormField id="is_package_only" label="Só em pacote" type="select" v-model:value="displayIsPackageOnly" />
+        <FormField id="is_package_only" label="Só em pacote" type="switch" v-model:value="localForm.is_package_only" />
       </div>
     </div>
     <div class="md:flex mt-3 gap-3">
-      <div class="gap-5 !space-y-2.5">
+      <div class="gap-5 space-y-2.5!">
         <FormField id="min_sessions" label="Mínimo de Sessões" type="text" v-model:value="localForm.min_sessions" />
         <FormField id="max_sessions" label="Previsão de Sessões" type="text" v-model:value="localForm.max_sessions" />
       </div>
-      <FormField id="description" label="Descrição" class="row-span-2 flex-auto" type="textarea" v-model:value="localForm.description" :rows="4" />
+      <FormField id="description" label="Descrição" class="row-span-2 flex-auto" type="richtext" v-model:value="localForm.description" />
     </div>
   </div>
 </template>
@@ -62,23 +62,23 @@ const businessId = computed(() => Number(auth?.user?.business_id || 0))
 
 // Busca opções de status dinamicamente
 const statusQuery = useServiceStatusOptions('value')
-const statusOptions = computed(() => statusQuery.data?.value || [])
+const statusOptions = computed(() => {
+  // deduplicatedData já é um computed que retorna array, então acessamos .value
+  const data = statusQuery.data?.value
+  return Array.isArray(data) ? data : []
+})
 
 // Busca opções de categoria dinamicamente
 const categoryQuery = useServiceCategoryOptions(businessId)
-const categoryOptions = computed(() => categoryQuery.options?.value || [])
+const categoryOptions = computed(() => {
+  const opts = categoryQuery.options?.value
+  return Array.isArray(opts) ? opts : []
+})
 
 const displayStatus = computed({
   get: () => (localForm.value.is_active ? 'active' : 'inactive'),
   set: (value) => {
     localForm.value.is_active = value === 'active'
-  },
-})
-
-const displayIsPackageOnly = computed({
-  get: () => (localForm.value.is_package_only ? 'true' : 'false'),
-  set: (value) => {
-    localForm.value.is_package_only = value === 'true'
   },
 })
 </script>

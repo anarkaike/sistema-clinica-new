@@ -1,6 +1,6 @@
 import { useEntityFieldOptions } from '../../lookups/data/entityQueries'
 import { getEntityFieldOptions } from '../../lookups/entity'
-import { computed, watch, type ComputedRef } from 'vue'
+import { computed, type ComputedRef } from 'vue'
 import { autoModules } from '../../auto/entities'
 
 /**
@@ -22,8 +22,8 @@ export function useServiceStatusOptions(idMode: 'id' | 'value' = 'id') {
   
   // Remove duplicatas quando idMode é 'value' para evitar opções repetidas
   const deduplicatedData = computed(() => {
-    const queryData = query.data as any
-    const options = queryData?.value || queryData || []
+    // query.data já é um Ref, então query.data.value é o valor retornado pela queryFn
+    const options = query.data?.value || []
     if (!Array.isArray(options)) {
       return []
     }
@@ -50,27 +50,30 @@ export function useServiceStatusOptions(idMode: 'id' | 'value' = 'id') {
  */
 export function useServiceCategoryOptions(businessId: ComputedRef<number> | number) {
   const businessIdValue = computed(() => typeof businessId === 'number' ? businessId : businessId.value)
-  const params = computed(() => ({ page: 1, per_page: 100, filters: { is_active: true } }))
+  const paramsValue = computed(() => ({ page: 1, per_page: 100, filters: { is_active: true } }))
 
-  // useList precisa de um número, mas precisamos reagir a mudanças do businessId
-  // O vue-query já trata isso através do queryKey que inclui businessId
-  // Mas precisamos garantir que quando businessId muda, a query seja refeita
-  const query = autoModules.service_categories.queries.useList(businessIdValue.value, params.value)
-
-  // Watch para refetch quando businessId mudar
-  watch(businessIdValue, () => {
-    if (query.refetch) {
-      query.refetch()
-    }
-  }, { immediate: false })
+  // useList precisa receber valores diretos (números/objetos), não refs
+  // Como estamos usando computed, precisamos acessar .value para obter o valor atual
+  // O vue-query reage porque o queryKey computed dentro do useList inclui o businessId
+  // Mas como passamos um número direto, precisamos garantir que a query seja recriada
+  // quando o businessId mudar. Isso é feito através do queryKey que muda quando businessId muda.
+  const query = autoModules.service_categories.queries.useList(
+    businessIdValue.value,
+    paramsValue.value
+  )
 
   const options = computed(() => {
-    const categories = query.data?.value?.rows || []
-    return categories.map((cat: any) => ({
-      id: cat.service_categorie_id || cat.id,
-      value: cat.service_categorie_id || cat.id,
-      label: cat.name || ''
-    }))
+    const data = query.data?.value
+    const categories = data?.rows || []
+    
+    return categories.map((cat: any) => {
+      const id = cat.service_categorie_id || cat.id
+      return {
+        id,
+        value: id,
+        label: cat.name || ''
+      }
+    })
   })
 
   return {

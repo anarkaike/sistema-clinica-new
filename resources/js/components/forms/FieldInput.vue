@@ -18,6 +18,20 @@
     :input-class="inputClass"
     :min-width="minWidth"
   />
+  <FieldTextEditor
+    v-else-if="type==='richtext'"
+    v-model:value="model"
+    :placeholder="placeholder"
+    :disabled="disabled"
+    :theme="theme"
+  />
+  <FieldToggle
+    v-else-if="type==='switch' || type==='checkbox'"
+    v-model:value="model"
+    :type="type"
+    :disabled="disabled"
+    class="w-auto!"
+  />
   <component v-else-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" :class="inputClass" @keypress="handleKeypress">
     <template v-if="type==='textarea' && rows">
       <slot />
@@ -44,10 +58,13 @@ import Icon from '@components/ui/Icon.vue'
 import GradientPicker from '@components/ThemeBuilder/components/LibGradientPicker.vue'
 import BackgroundPicker from '@components/ThemeBuilder/components/BackgroundPicker.vue'
 import FieldInputMoney from './FieldInputMoney.vue'
+import FieldTextEditor from './FieldTextEditor.vue'
+import FieldToggle from './FieldToggle.vue'
 const attrs = useAttrs()
+
 const props = defineProps({
   type: { type: String, default: 'text' },
-  value: { type: [String, Number, Object], default: null },
+  value: { type: [String, Number, Object, Boolean], default: null },
   placeholder: { type: String, default: '' },
   disabled: { type: Boolean, default: false },
   rows: { type: Number, default: 3 },
@@ -62,6 +79,7 @@ const props = defineProps({
   searchable: { type: Boolean, default: true },
   theme: { type: String, default: 'light' },
   onlyNumbers: { type: Boolean, default: false },
+  id: { type: String, default: undefined },
 })
 const emit = defineEmits(['update:value','change'])
 const local = ref(props.value)
@@ -132,23 +150,27 @@ const model = computed({
     emit('change', v)
   }
 })
-const compName = computed(() => ({
-  text: 'a-input',
-  password: 'a-input-password',
-  textarea: 'a-textarea',
-  number: 'a-input-number',
-  date: 'a-date-picker',
-  time: 'a-time-picker',
-  datetime: 'a-date-picker',
-  daterange: 'a-range-picker',
-  'date-week': 'a-date-picker',
-  'date-month': 'a-date-picker',
-  'date-quarter': 'a-date-picker',
-  'date-year': 'a-date-picker',
-  autocomplete: 'a-auto-complete',
-  select: 'a-select',
-}[props.type] || 'a-input'))
-const isSelectWithIcon = computed(() => props.type === 'select' && !!props.iconLeft)
+const compName = computed(() => {
+  return ({
+    text: 'a-input',
+    password: 'a-input-password',
+    textarea: 'a-textarea',
+    number: 'a-input-number',
+    date: 'a-date-picker',
+    time: 'a-time-picker',
+    datetime: 'a-date-picker',
+    daterange: 'a-range-picker',
+    'date-week': 'a-date-picker',
+    'date-month': 'a-date-picker',
+    'date-quarter': 'a-date-picker',
+    'date-year': 'a-date-picker',
+    autocomplete: 'a-auto-complete',
+    select: 'a-select',
+  }[props.type] || 'a-input')
+})
+const isSelectWithIcon = computed(() => {
+  return props.type === 'select' && !!props.iconLeft;
+})
 const inputStyle = computed(() => {
   const mw = typeof props.minWidth === 'number' ? props.minWidth + 'px' : props.minWidth
   const style = attrs.style ? attrs.style : { minWidth: mw }
