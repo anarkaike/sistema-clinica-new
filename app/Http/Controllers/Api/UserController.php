@@ -6,6 +6,7 @@ use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\SyncUsersRequest;
 use App\Http\Requests\UserRequest;
 use App\Models\User;
+use App\Repositories\Contracts\UserRepositoryInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 
@@ -17,6 +18,12 @@ class UserController extends ResourceController
 
     protected $request = UserRequest::class;
 
+    public function __construct(
+        protected UserRepositoryInterface $userRepository
+    ) {
+        parent::__construct();
+    }
+
     public function searchableBy(): array
     {
         return ['name', 'email', 'phone', 'full_name'];
@@ -27,7 +34,11 @@ class UserController extends ResourceController
         $query = parent::buildFetchQueryBase($request, $requestedRelations);
         $term = $request->get('search');
 
-        return $query->search($term);
+        if ($term) {
+            $query->search($term);
+        }
+
+        return $query;
     }
 
     public function sync(SyncUsersRequest $request)
