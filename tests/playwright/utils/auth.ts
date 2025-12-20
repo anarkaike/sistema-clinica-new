@@ -63,8 +63,37 @@ export async function login(
   await loginButton.click();
 
   // Aguardar redirecionamento para o dashboard ou verificar se houve erro
+  // Como o Inertia.js faz navegação SPA, precisamos aguardar elementos específicos do dashboard
   try {
-    await page.waitForURL(/\/dashboard/, { timeout: 15000 });
+    // Aguardar URL mudar OU elementos do dashboard aparecerem
+    await Promise.race([
+      page.waitForURL(/\/dashboard/, { timeout: 15000 }),
+      page.waitForSelector('text=/Dashboard|Visão geral/i', { timeout: 15000 }).catch(() => 
+        page.waitForSelector('[data-testid="dashboard"]', { timeout: 15000 }).catch(() =>
+          page.waitForSelector('h1, h2', { timeout: 15000 })
+        )
+      )
+    ]);
+    
+    // Verificar se realmente está no dashboard verificando elementos específicos
+    const dashboardIndicators = [
+      page.locator('text=/Dashboard|Visão geral/i').first(),
+      page.locator('[data-testid="dashboard"]').first(),
+      page.locator('text=/Agendamentos|appointments/i').first(),
+    ];
+    
+    let foundDashboard = false;
+    for (const indicator of dashboardIndicators) {
+      if (await indicator.isVisible({ timeout: 3000 }).catch(() => false)) {
+        foundDashboard = true;
+        break;
+      }
+    }
+    
+    // Se não encontrou indicadores do dashboard, verificar URL
+    if (!foundDashboard && !page.url().includes('/dashboard')) {
+      throw new Error(`Login não redirecionou para dashboard. URL atual: ${page.url()}`);
+    }
   } catch (error) {
     // Se não redirecionou, verificar se há mensagem de erro
     const errorMessage = page.locator('text=/falhou|inválido|incorreto|failed|invalid/i').first();
