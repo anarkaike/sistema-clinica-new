@@ -241,6 +241,9 @@ const { data } = useServicesList(businessId, { page: 1 })
    - `components/ui/Alert.vue`: feedback visual padronizado (sucesso/erro).
 
 ### Exemplo: Index.vue usando EntityIndexPage
+
+> 📚 **Documentação Completa:** Veja [Telas de Listagem de Entidade](guia-adicao-entidade/telas-listagem.md) para documentação detalhada sobre EntityIndexPage, padrões, fluxos e implementação completa.
+
 ```vue
 <template>
   <EntityIndexPage
@@ -269,6 +272,9 @@ const { data } = useServicesList(businessId, { page: 1 })
   </EntityIndexPage>
 </template>
 ```
+
+**📖 Para implementação completa e detalhada, consulte:**
+- [Telas de Listagem de Entidade](guia-adicao-entidade/telas-listagem.md) - Documentação completa sobre EntityIndexPage
 
 ### Estruturas (exemplos simplificados)
 - `api.ts`:
