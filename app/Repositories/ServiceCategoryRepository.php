@@ -31,4 +31,9 @@ class ServiceCategoryRepository implements ServiceCategoryRepositoryInterface
     {
         return ServiceCategory::query()->whereKey($id)->delete() > 0;
     }
+
+    public function query(): Builder
+    {
+        return ServiceCategory::query();
+    }
 }

@@ -3,6 +3,7 @@
 namespace App\Repositories\Contracts;
 
 use App\Models\ServiceCategory;
+use Illuminate\Database\Eloquent\Builder;
 
 interface ServiceCategoryRepositoryInterface
 {
@@ -15,4 +16,6 @@ interface ServiceCategoryRepositoryInterface
     public function update($id, array $data): bool;
 
     public function delete($id): bool;
+
+    public function query(): Builder;
 }
