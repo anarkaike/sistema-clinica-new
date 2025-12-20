@@ -18,13 +18,13 @@ $loginPageHandler = function ($slugOrDomain = null) {
         if ($slugOrDomain) {
             $business = \App\Models\Business::where(function ($q) use ($slugOrDomain) {
                 $q->where('slug', $slugOrDomain)
-                  ->orWhere('domain', $slugOrDomain);
+                    ->orWhere('domain', $slugOrDomain);
             })->first();
 
             if ($business) {
                 $userEmail = session('user.email');
                 $user = \App\Models\User::where('email', $userEmail)->first();
-                
+
                 // Verifica se o usuário pertence a este business
                 if ($user && $user->memberships()->where('business_id', $business->business_id)->exists()) {
                     // Atualiza o business_id na sessão do usuário
@@ -34,6 +34,7 @@ $loginPageHandler = function ($slugOrDomain = null) {
                 }
             }
         }
+
         return redirect()->route('dashboard');
     }
 
@@ -46,12 +47,12 @@ $loginPageHandler = function ($slugOrDomain = null) {
     if ($slugOrDomain) {
         $business = \App\Models\Business::where(function ($q) use ($slugOrDomain) {
             $q->where('slug', $slugOrDomain)
-              ->orWhere('domain', $slugOrDomain);
+                ->orWhere('domain', $slugOrDomain);
         })->first();
     }
 
     // 1. Tentar por Header ou Query Param
-    if (!$business) {
+    if (! $business) {
         if (request()->header('X-Tenant-Slug')) {
             $business = \App\Models\Business::where('slug', request()->header('X-Tenant-Slug'))->first();
         } elseif (request()->header('X-Tenant-Domain')) {
@@ -64,31 +65,31 @@ $loginPageHandler = function ($slugOrDomain = null) {
     }
 
     // 2. Tentar identificar o business pelo domínio (Host)
-    if (!$business) {
+    if (! $business) {
         $business = \App\Models\Business::where('domain', $host)->first();
     }
 
     // 3. Se não encontrou, tentar pelo slug (subdomínio)
     // Ex: empresa.sistema.com -> slug = empresa
-    if (!$business) {
+    if (! $business) {
         $parts = explode('.', $host);
         // Verifica se tem subdomínio (ignorando www)
         if (count($parts) > 1) {
             $subdomain = $parts[0];
             if ($subdomain !== 'www') {
-                 $business = \App\Models\Business::where('slug', $subdomain)->first();
+                $business = \App\Models\Business::where('slug', $subdomain)->first();
             }
         }
     }
 
     // 4. Se houver sessão ativa e ainda não temos business
-    if (!$business && session()->has('user') && session('user.business_id')) {
+    if (! $business && session()->has('user') && session('user.business_id')) {
         $business = \App\Models\Business::find(session('user.business_id'));
     }
 
     // 5. REMOVIDO: Não devemos carregar business aleatório/último se não houver identificação clara.
     // O sistema deve exibir a tela de login genérica.
-    
+
     if ($business) {
         // Mesmo sem cores customizadas, enviamos a identidade do business para persistência
         $branding = [
@@ -108,7 +109,7 @@ $loginPageHandler = function ($slugOrDomain = null) {
     }
 
     return Inertia::render('Auth/LoginPage', [
-        'branding' => $branding
+        'branding' => $branding,
     ]);
 };
 
@@ -119,7 +120,7 @@ Route::post('/login', function () {
     $data = request()->validate([
         'username' => ['required', 'email'],
         'password' => ['required', 'string'],
-        'slug'     => ['nullable', 'string'],
+        'slug' => ['nullable', 'string'],
     ]);
 
     $user = User::query()->where('email', $data['username'])->first();
@@ -137,12 +138,12 @@ Route::post('/login', function () {
     ];
 
     // Se o slug foi enviado, resolvemos o business e setamos na sessão
-    if (!empty($data['slug'])) {
+    if (! empty($data['slug'])) {
         $business = \App\Models\Business::where(function ($q) use ($data) {
             $q->where('slug', $data['slug'])
-              ->orWhere('domain', $data['slug']);
+                ->orWhere('domain', $data['slug']);
         })->first();
-        
+
         if ($business && $user->memberships()->where('business_id', $business->business_id)->exists()) {
             $sessionData['user']['business_id'] = $business->business_id;
         }
@@ -153,38 +154,32 @@ Route::post('/login', function () {
     return redirect()->route('dashboard');
 });
 
+Route::get('/dashboard', fn () => Inertia::render('NewPages/Dashboard/DashboardPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class)->name('dashboard');
+Route::get('/dashboard-v2', fn () => Inertia::render('NewPages/Dashboard/DashboardV2Page'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/metricas', fn () => Inertia::render('NewPages/Dashboard/MetricsPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/financeiro', fn () => Inertia::render('NewPages/Dashboard/FinancialPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/relatorios', fn () => Inertia::render('NewPages/Dashboard/ReportsPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/experiencia', fn () => Inertia::render('NewPages/Dashboard/ExperiencePage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
-
-Route::get('/dashboard',    fn () => Inertia::render('NewPages/Dashboard/DashboardPage'))   ->middleware(\App\Http\Middleware\EnsureAuthenticated::class)->name('dashboard');
-Route::get('/dashboard-v2', fn () => Inertia::render('NewPages/Dashboard/DashboardV2Page')) ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/metricas',     fn () => Inertia::render('NewPages/Dashboard/MetricsPage'))     ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/financeiro',   fn () => Inertia::render('NewPages/Dashboard/FinancialPage'))   ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/relatorios',   fn () => Inertia::render('NewPages/Dashboard/ReportsPage'))     ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/experiencia',  fn () => Inertia::render('NewPages/Dashboard/ExperiencePage'))  ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-
-
-
-Route::get('/settings',     fn () => Inertia::render('NewPages/Settings/SettingsPage'))                     ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/settings', fn () => Inertia::render('NewPages/Settings/SettingsPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/settings/procedimentos', [\App\Http\Controllers\ServiceCategoriesController::class, 'index'])->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
-Route::get('/users',        fn () => Inertia::render('NewPages/Users/UsersPage'))                        ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/services',     fn () => Inertia::render('NewPages/Services/ServicesPage'))                     ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/service-packages',     fn () => Inertia::render('NewPages/Services/ServicePackagesPage'))                     ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/users', fn () => Inertia::render('NewPages/Users/UsersPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/services', fn () => Inertia::render('NewPages/Services/ServicesPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/service-packages', fn () => Inertia::render('NewPages/Services/ServicePackagesPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
+Route::get('/sales', fn () => Inertia::render('Sales/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/sales/create', fn () => Inertia::render('Sales/Create'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/sales/{id}/edit', fn ($id) => Inertia::render('Sales/Edit', ['id' => $id]))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
+Route::get('/transactions', fn () => Inertia::render('Transactions/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
-Route::get('/sales',        fn () => Inertia::render('Sales/Index'))                        ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/sales/create', fn () => Inertia::render('Sales/Create'))                       ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/sales/{id}/edit', fn ($id) => Inertia::render('Sales/Edit', ['id' => $id]))    ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-
-Route::get('/transactions', fn () => Inertia::render('Transactions/Index'))                 ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-
-Route::get('/profile',       fn () => Inertia::render('Profile/Index'))                     ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/agenda',        fn () => Inertia::render('NewPages/Schedule/SchedulePage'))                      ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/comandas',      fn () => Inertia::render('Comandas/Index'))                    ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/pacientes',     [\App\Http\Controllers\PatientsController::class, 'index'])    ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/componentes',   fn () => Inertia::render('components/Componentes'))            ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/theme-builder', fn () => Inertia::render('ThemeBuilder/Index'))                ->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/profile', fn () => Inertia::render('Profile/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/agenda', fn () => Inertia::render('NewPages/Schedule/SchedulePage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/comandas', fn () => Inertia::render('Comandas/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/pacientes', [\App\Http\Controllers\PatientsController::class, 'index'])->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/componentes', fn () => Inertia::render('components/Componentes'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/theme-builder', fn () => Inertia::render('ThemeBuilder/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::post('/logout', function () {
     session()->flush();
