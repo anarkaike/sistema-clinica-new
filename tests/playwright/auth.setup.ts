@@ -1,6 +1,8 @@
 import { test as setup } from '@playwright/test';
 import { login } from './utils/auth';
 import { refreshDatabase, seedDatabase } from './utils/laravel-helpers';
+import fs from 'fs';
+import path from 'path';
 
 /**
  * Setup de autenticação para testes E2E
@@ -38,8 +40,6 @@ setup('autenticar usuário de teste', async ({ page }) => {
     console.warn('   Dica: Crie um usuário de teste ou configure E2E_TEST_EMAIL e E2E_TEST_PASSWORD');
     
     // Criar arquivo vazio para não quebrar dependências
-    const fs = require('fs');
-    const path = require('path');
     const authDir = path.join(process.cwd(), 'tests/playwright/.auth');
     if (!fs.existsSync(authDir)) {
       fs.mkdirSync(authDir, { recursive: true });
