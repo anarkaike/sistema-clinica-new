@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Models\Membership;
-use App\Models\PasswordResetToken;
-use App\Models\User;
 use App\Notifications\PasswordResetNotification;
+use App\Repositories\Contracts\MembershipRepositoryInterface;
+use App\Repositories\Contracts\PasswordResetTokenRepositoryInterface;
+use App\Repositories\Contracts\UserRepositoryInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -14,12 +14,19 @@ use Illuminate\Support\Str;
 
 class PasswordResetController
 {
+    public function __construct(
+        protected UserRepositoryInterface $userRepository,
+        protected PasswordResetTokenRepositoryInterface $tokenRepository,
+        protected MembershipRepositoryInterface $membershipRepository
+    ) {
+    }
+
     public function request(Request $request): JsonResponse
     {
         $data = $request->validate(['email' => ['required', 'email']]);
         $email = $data['email'];
 
-        $user = User::query()->where('email', $email)->first();
+        $user = $this->userRepository->findByEmail($email);
         if (! $user) {
             return response()->json(['success' => false, 'message' => __('passwords.user')], 404);
         }
@@ -27,19 +34,19 @@ class PasswordResetController
         $expireMinutes = (int) config('auth.passwords.users.expire', 60);
         $throttleSeconds = (int) config('auth.passwords.users.throttle', 60);
 
-        $existing = PasswordResetToken::query()->whereKey($email)->first();
+        $existing = $this->tokenRepository->findByEmail($email);
         if ($existing && $existing->created_at && Carbon::now()->diffInSeconds($existing->created_at) < $throttleSeconds) {
             return response()->json(['success' => true, 'message' => __('passwords.sent')]);
         }
 
         $rawToken = Str::random(64);
         $hashed = hash('sha256', $rawToken);
-        PasswordResetToken::query()->updateOrCreate(
+        $this->tokenRepository->updateOrCreate(
             ['email' => $email],
             ['token' => $hashed, 'created_at' => Carbon::now()]
         );
 
-        $membership = Membership::query()->where('user_id', $user->id)->orderByDesc('created_at')->first();
+        $membership = $this->membershipRepository->findByUserId($user->id);
         $businessName = $membership?->business?->name ?? config('app.name');
 
         $resetUrl = url('/login').'?page=forgot-new-password&email='.urlencode($email).'&token='.urlencode($rawToken);
@@ -53,7 +60,7 @@ class PasswordResetController
     {
         $data = $request->validate(['email' => ['required', 'email'], 'token' => ['required', 'string']]);
         $hashed = hash('sha256', $data['token']);
-        $rec = PasswordResetToken::query()->whereKey($data['email'])->first();
+        $rec = $this->tokenRepository->findByEmail($data['email']);
         if (! $rec || ! hash_equals((string) $rec->token, $hashed)) {
             return response()->json(['success' => false, 'message' => __('passwords.token')], 422);
         }
@@ -61,8 +68,8 @@ class PasswordResetController
         if ($rec->created_at && Carbon::now()->diffInMinutes($rec->created_at) >= $expireMinutes) {
             return response()->json(['success' => false, 'message' => __('passwords.token')], 422);
         }
-        $user = User::query()->where('email', $data['email'])->first();
-        $membership = $user ? Membership::query()->where('user_id', $user->id)->orderByDesc('created_at')->first() : null;
+        $user = $this->userRepository->findByEmail($data['email']);
+        $membership = $user ? $this->membershipRepository->findByUserId($user->id) : null;
 
         return response()->json([
             'success' => true,
@@ -83,7 +90,7 @@ class PasswordResetController
         ]);
 
         $hashed = hash('sha256', $data['token']);
-        $rec = PasswordResetToken::query()->whereKey($data['email'])->first();
+        $rec = $this->tokenRepository->findByEmail($data['email']);
         if (! $rec || ! hash_equals((string) $rec->token, $hashed)) {
             return response()->json(['success' => false, 'message' => __('passwords.token')], 422);
         }
@@ -92,14 +99,17 @@ class PasswordResetController
             return response()->json(['success' => false, 'message' => __('passwords.token')], 422);
         }
 
-        $user = User::query()->where('email', $data['email'])->firstOrFail();
-        $user->password = Hash::make($data['password']);
-        $user->save();
-        PasswordResetToken::query()->whereKey($data['email'])->delete();
+        $user = $this->userRepository->findByEmail($data['email']);
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => __('passwords.user')], 404);
+        }
+
+        $this->userRepository->update($user->id, ['password' => Hash::make($data['password'])]);
+        $this->tokenRepository->deleteByEmail($data['email']);
 
         $token = $user->createToken('api')->plainTextToken;
         $expiresAt = now()->addHours(8)->getTimestamp();
-        $membership = Membership::query()->where('user_id', $user->id)->orderByDesc('created_at')->first();
+        $membership = $this->membershipRepository->findByUserId($user->id);
         $business = $membership ? ['business_id' => (int) $membership->business_id] : null;
         $businessUnit = $membership && $membership->business_unit_id ? ['business_unit_id' => (int) $membership->business_unit_id, 'business_id' => (int) $membership->business_id] : null;
 
@@ -118,9 +128,9 @@ class PasswordResetController
     {
         $data = $request->validate(['email' => ['required', 'email'], 'token' => ['required', 'string']]);
         $hashed = hash('sha256', $data['token']);
-        $rec = PasswordResetToken::query()->whereKey($data['email'])->first();
+        $rec = $this->tokenRepository->findByEmail($data['email']);
         if ($rec && hash_equals((string) $rec->token, $hashed)) {
-            PasswordResetToken::query()->whereKey($data['email'])->delete();
+            $this->tokenRepository->deleteByEmail($data['email']);
         }
 
         return response()->json(['success' => true]);

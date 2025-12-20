@@ -14,6 +14,12 @@ class UserController extends ResourceController
 {
     use SyncableController;
 
+    public function __construct(
+        protected UserRepositoryInterface $repository
+    ) {
+        parent::__construct();
+    }
+
     protected $model = User::class;
 
     protected $request = UserRequest::class;

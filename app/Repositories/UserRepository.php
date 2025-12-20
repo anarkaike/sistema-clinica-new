@@ -116,4 +116,14 @@ class UserRepository implements UserRepositoryInterface
 
         return $this;
     }
+
+    public function findByEmail(string $email): ?User
+    {
+        return User::query()->where('email', $email)->first();
+    }
+
+    public function query(): Builder
+    {
+        return User::query();
+    }
 }

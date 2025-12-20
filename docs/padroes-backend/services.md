@@ -51,6 +51,94 @@ class BusinessRegistrationService
 
 ## Exemplos no Projeto
 
+### BusinessService
+
+**Arquivo:** `app/Services/BusinessService.php`
+
+**Propósito:** Encapsula lógica de merge de arrays associativos (colors, images) ao atualizar Business.
+
+**Uso:**
+```php
+$service = new BusinessService($businessRepository);
+$business = $service->updateWithMerge($business, $data);
+```
+
+**Implementação:**
+```php
+public function updateWithMerge(Business $business, array $data): Business
+{
+    if (isset($data['colors'])) {
+        $existing = is_array($business->colors) ? $business->colors : [];
+        $incoming = (array) ($data['colors'] ?? []);
+        $data['colors'] = $this->mergeAssociativeArrays($existing, $incoming);
+    }
+
+    if (isset($data['images'])) {
+        $existing = is_array($business->images) ? $business->images : [];
+        $incoming = (array) ($data['images'] ?? []);
+        $data['images'] = $this->mergeAssociativeArrays($existing, $incoming);
+    }
+
+    $this->repository->update($business->business_id, $data);
+
+    return $business->fresh();
+}
+```
+
+### ServiceCategoryService
+
+**Arquivo:** `app/Services/ServiceCategoryService.php`
+
+**Propósito:** Encapsula lógica de criação/atualização de ServiceCategory com traduções.
+
+**Uso:**
+```php
+$service = new ServiceCategoryService($repository);
+$category = $service->createWithTranslation($data);
+$category = $service->updateWithTranslation($category, $data);
+```
+
+### SaleService
+
+**Arquivo:** `app/Services/SaleService.php`
+
+**Propósito:** Encapsula lógica de recálculo de totais de venda baseado nos SaleItems.
+
+**Uso:**
+```php
+$service = new SaleService($saleRepository);
+$sale = $service->recalculateTotals($saleId);
+```
+
+### BusinessUnitService
+
+**Arquivo:** `app/Services/BusinessUnitService.php`
+
+**Propósito:** Encapsula lógica de atualização de BusinessUnit e sincronização de horários de funcionamento.
+
+**Uso:**
+```php
+$service = new BusinessUnitService($businessUnitRepository);
+$unit = $service->updateWithHours($unit, $data, $hours);
+```
+
+**Implementação:**
+```php
+public function updateWithHours(BusinessUnit $unit, array $data, ?array $hours = null): BusinessUnit
+{
+    // Atualiza dados básicos
+    $unitData = Arr::except($data, ['hours']);
+    $this->repository->update($unit->business_unit_id, $unitData);
+    
+    // Sincroniza horários se fornecidos
+    if ($hours !== null) {
+        $this->syncBusinessUnitHours($unit, $hours);
+    }
+    
+    return $unit->fresh(['businessUnitHours']);
+}
+```
+
 ### BusinessRegistrationService
 
 **Arquivo:** `app/Services/BusinessRegistrationService.php`

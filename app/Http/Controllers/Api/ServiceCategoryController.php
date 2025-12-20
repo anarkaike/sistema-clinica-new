@@ -7,24 +7,25 @@ use App\Http\Requests\ServiceCategoryRequest;
 use App\Http\Requests\SyncServiceCategoriesRequest;
 use App\Models\ServiceCategory;
 use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
+use App\Services\ServiceCategoryService;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\DB;
 use Orion\Http\Requests\Request;
 
 class ServiceCategoryController extends ResourceController
 {
     use SyncableController;
 
+    public function __construct(
+        protected ServiceCategoryRepositoryInterface $repository,
+        protected ServiceCategoryService $service
+    ) {
+        parent::__construct();
+    }
+
     protected $model = ServiceCategory::class;
 
     protected $request = ServiceCategoryRequest::class;
 
-    public function __construct(
-        protected ServiceCategoryRepositoryInterface $serviceCategoryRepository
-    ) {
-        parent::__construct();
-    }
 
     public function exposedScopes(): array
     {
@@ -46,6 +47,7 @@ class ServiceCategoryController extends ResourceController
         $this->authorize('create', ServiceCategory::class);
         
         $data = $request->validated();
+
         $locale = App::getLocale();
         $name = $data['name'] ?? null;
         unset($data['name']);
@@ -60,6 +62,7 @@ class ServiceCategoryController extends ResourceController
             $model->save();
         }
 
+
         return response()->json([
             'data' => \App\Http\Resources\ServiceCategoryResource::make($model),
             'message' => __('api.created'),
@@ -70,7 +73,11 @@ class ServiceCategoryController extends ResourceController
     {
         $id = $args[0] ?? $request->route('service_category') ?? $request->route('service-category');
         // Carregar sem escopo para permitir autorização antes do filtro
-        $model = $this->resolveModel()->newQuery()->withoutGlobalScopes()->findOrFail($id);
+        $model = $this->repository->find($id);
+        
+        if (!$model) {
+            abort(404);
+        }
         
         $this->authorize('update', $model);
         

@@ -15,15 +15,15 @@ class ServiceController extends ResourceController
 {
     use SyncableController;
 
-    protected $model = Service::class;
-
-    protected $request = ServiceRequest::class;
-
     public function __construct(
-        protected ServiceRepositoryInterface $serviceRepository
+        protected ServiceRepositoryInterface $repository
     ) {
         parent::__construct();
     }
+
+    protected $model = Service::class;
+
+    protected $request = ServiceRequest::class;
 
     public function searchableBy(): array
     {

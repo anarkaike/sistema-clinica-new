@@ -31,4 +31,9 @@ class TransactionRepository implements TransactionRepositoryInterface
     {
         return Transaction::query()->whereKey($id)->delete() > 0;
     }
+
+    public function query(): Builder
+    {
+        return Transaction::query();
+    }
 }
