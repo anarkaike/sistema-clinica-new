@@ -1,9 +1,10 @@
 <template>
   <EntityIndexPage
+    ref="entityIndexPageRef"
     :title="t('users.title')"
     :subtitle="t('users.subtitle')"
-    :titlePage="t('users.titlePage')"
-    :subtitlePage="t('users.subtitlePage')"
+    :title-page="t('users.titlePage')"
+    :subtitle-page="t('users.subtitlePage')"
     :pages="pages"
     :lastSyncLabel="lastSyncLabel"
     :lastSyncText="t('common.lastSync')"
@@ -14,19 +15,28 @@
     v-model:page="page"
     v-model:pageSize="pageSize"
     v-model:filters="filters"
+    v-model:editingEntity="editingEntity"
     :formComponent="UserForm"
     :formModalTitle="t('users.newUser')"
     :formModalSubtitle="t('components.modals.quickRegister')"
+    :formModalEditTitle="t('users.editUser')"
+    :formModalEditSubtitle="t('users.editingUser')"
     :createButtonLabel="t('users.newUser')"
   >
     <template #header-actions>
       <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
-      <CreateUpdateButton :label="t('users.newUser')" icon="Plus" @click="onCreateUser" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <div class="card-lg">
         <ListUsers
-          :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters"
+          :businessId="businessId"
+          :search="search"
+          :searchLive="searchLive"
+          :page="page"
+          :per_page="per_page"
+          :filters="filters"
+          @edit-click="handleEditUser"
+          @delete-click="handleDeleteUser"
         />
       </div>
     </template>
@@ -49,18 +59,20 @@ import { storeToRefs } from 'pinia'
 import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
 import { useEntityIndex } from '../../../common/lists/useEntityIndex'
 import { userMatches, scopeByBusiness } from '../../../modules/users/utils/filter'
-import { usersKeys } from '../../../modules/users/data/keys'
+import { usersKeys, keyToString } from '../../../modules/users/data/keys'
 import { resyncStale } from '../../../modules/users/data/queries'
 import { useUserStatusOptions } from '../../../modules/users/data/lookups'
 import UserForm from '@/modules/auth/ui/UserForm.vue'
+import { useFilterCounts } from '@/composables/useFilterCounts'
+import type { User } from '../../../modules/users/domain/model'
 
 const { t } = useI18n()
 const search = ref('')
 const page = ref(1)
 const pageSize = ref(5)
-import { router } from '@inertiajs/vue3'
-const onCreateUser = () => { router.visit('/users/create') }
 const filters = ref({})
+const editingEntity = ref<User | null>(null)
+const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null)
 
 const userStatusOptions = useUserStatusOptions('value')
 
@@ -101,32 +113,29 @@ const businessId = computed(() => Number(auth?.user?.business_id || 0))
 const store = useUsersCatalog(pinia)
 const { records } = storeToRefs(store)
 const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches as any, scopeFn: ((arr, bid) => scopeByBusiness(arr, bid)) as any })
-const onSyncNowVoid = () => { try { onSyncNow() } catch {} }
 const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, usersKeys, resyncStale, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
 
-const filterCounts = computed(() => {
-  const sumKey = usersKeys.summary(businessId.value, { search: search.value, filters: filters.value })
-  const summary = store.getSummary(sumKey)
-  const fromSummary = summary?.counts
-  if (fromSummary && typeof fromSummary === 'object') return fromSummary
-  const all = Array.from(records.value.values())
-  const scoped = scopeByBusiness(all, businessId.value)
-  const filtered = search.value ? scoped.filter(u => userMatches(u, search.value)) : scoped
-  const result = {}
-  ;(Array.isArray(userFilterCategories.value) ? userFilterCategories.value : []).forEach(cat => {
-    if (cat.type !== 'options') return
-    const field = cat.field || cat.key
-    result[cat.key] = {}
-    const opts = Array.isArray(cat.options) ? cat.options : []
-    opts.forEach(o => { result[cat.key][o.value] = 0 })
-    filtered.forEach((u: any) => {
-      const val = String(u?.[field] || '').toLowerCase()
-      const match = opts.find(o => String(o.value).toLowerCase() === val)
-      if (match) result[cat.key][match.value] = (result[cat.key][match.value] || 0) + 1
-    })
-  })
-  return result
+const { filterCounts } = useFilterCounts({
+  search,
+  filters,
+  records,
+  businessId,
+  filterCategories: userFilterCategories,
+  matchFunction: userMatches,
+  summaryKeyGenerator: (businessId, params) => keyToString(usersKeys.summary(businessId, params)),
+  store,
+  scopeFunction: scopeByBusiness
 })
+
+const handleEditUser = (user: User) => {
+  editingEntity.value = user
+  entityIndexPageRef.value?.openEditModal(user)
+}
+
+const handleDeleteUser = (user: User) => {
+  // TODO: Implementar lógica de exclusão
+  console.log('Delete user:', user)
+}
 
 </script>
 

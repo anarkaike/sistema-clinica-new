@@ -31,4 +31,9 @@ class BusinessUnitRepository implements BusinessUnitRepositoryInterface
     {
         return BusinessUnit::query()->whereKey($id)->delete() > 0;
     }
+
+    public function query(): Builder
+    {
+        return BusinessUnit::query();
+    }
 }

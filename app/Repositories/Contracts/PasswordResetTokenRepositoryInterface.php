@@ -15,4 +15,10 @@ interface PasswordResetTokenRepositoryInterface
     public function update($id, array $data): bool;
 
     public function delete($id): bool;
+
+    public function findByEmail(string $email): ?PasswordResetToken;
+
+    public function updateOrCreate(array $attributes, array $values): PasswordResetToken;
+
+    public function deleteByEmail(string $email): bool;
 }

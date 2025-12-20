@@ -83,12 +83,12 @@
             <input v-model="newTx.status" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" placeholder="paid/pending" />
           </div>
           <div>
-            <label class="block text-sm text-neutral-600">Data</label>
+            <label class="block text-sm text-neutral-600">{{ t('sales.fields.date') }}</label>
             <input v-model="newTx.transaction_date" type="date" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" />
           </div>
         </div>
         <div class="flex items-center gap-3">
-          <button class="px-3 py-2 rounded bg-neutral-800 text-white text-sm" @click.prevent="onAddTransaction">Registrar pagamento</button>
+          <button class="px-3 py-2 rounded bg-neutral-800 text-white text-sm" @click.prevent="onAddTransaction">{{ t('sales.registerPayment') }}</button>
           <span class="text-sm text-neutral-600">R$ {{ Number(newTx.amount || 0).toFixed?.(2) ?? newTx.amount }}</span>
         </div>
         <div class="mt-3">

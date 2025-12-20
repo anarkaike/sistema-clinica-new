@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\App;
 use Tests\TestCase;
 
 class LocaleMiddlewareTest extends TestCase
 {
+    use RefreshDatabase;
     public function test_sets_locale_from_accept_language_pt_br()
     {
         $response = $this->get('/login', ['Accept-Language' => 'pt-BR,pt;q=0.9']);

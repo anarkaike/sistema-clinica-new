@@ -3,6 +3,7 @@
 namespace App\Repositories\Contracts;
 
 use App\Models\Role;
+use Illuminate\Database\Eloquent\Builder;
 
 interface RoleRepositoryInterface
 {
@@ -15,4 +16,6 @@ interface RoleRepositoryInterface
     public function update($id, array $data): bool;
 
     public function delete($id): bool;
+
+    public function query(): Builder;
 }

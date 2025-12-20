@@ -14,7 +14,13 @@ trait EnforcesTenantOwnership
             $ctx = TenantContext::fromRequest(request());
             $id = $ctx->businessId();
             if ($id) {
-                return (int) $id;
+                // Verificar se o usuário tem membership no business do header
+                $hasMembership = $user->memberships()
+                    ->where('business_id', $id)
+                    ->exists();
+                if ($hasMembership) {
+                    return (int) $id;
+                }
             }
         } catch (\Throwable $e) {
         }

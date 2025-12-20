@@ -56,34 +56,68 @@ import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'
 import GlobalButton from '@/components/ui/buttons/GlobalButton.vue'
 import PrintDropdownButton from '@/components/ui/buttons/PrintDropdownButton.vue'
 import SendDropdownButton from '@/components/ui/buttons/SendDropdownButton.vue'
+import ModalHeaderActionsDropdown from '@/components/ui/buttons/ModalHeaderActionsDropdown.vue'
 
 const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
 
 const { t } = useI18n()
 const { openModal, closeModal } = useModal()
 
-const openFormModal = () => {
+const props = defineProps({
+  pages: { type: Number, required: true },
+  lastSyncLabel: { type: String, default: '' },
+  lastSyncText: { type: String, default: '' },
+  syncing: { type: Boolean, default: false },
+  onSyncNow: { type: Function as PropType<() => void>, required: true },
+  searchPlaceholder: { type: String, default: '' },
+  syncLabel: { type: String, default: '' },
+  search: { type: String, default: '' },
+  page: { type: Number, default: 1 },
+  pageSize: { type: Number, default: 10 },
+  filters: { type: Object as () => Record<string, any>, default: () => ({}) },
+  formComponent: { type: Object as PropType<Component>, required: false },
+  formModalTitle: { type: String, default: '' },
+  formModalSubtitle: { type: String, default: '' },
+  formModalEditTitle: { type: String, default: '' },
+  formModalEditSubtitle: { type: String, default: '' },
+  formModalVariant: { type: String as PropType<'modal' | 'drawer'>, default: 'modal' },
+  formModalPlacement: { type: String as PropType<'top' | 'right' | 'bottom' | 'left'>, default: 'right' },
+  formModalIcon: { type: String, default: '' },
+  formModalSize: { type: String as PropType<'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'>, default: 'lg' },
+  createButtonLabel: { type: String, default: '' },
+  editingEntity: { type: Object as PropType<any>, default: null },
+  formData: { type: Object as PropType<any>, default: null },
+})
+
+const emit = defineEmits(['update:search', 'update:page', 'update:pageSize', 'update:filters', 'update:editingEntity', 'update:formData', 'edit-entity'])
+
+const openFormModal = (entity: any = null) => {
   if (!props.formComponent) return
+  
+  // Atualiza editingEntity via v-model
+  emit('update:editingEntity', entity)
+  
+  // Determina título e subtítulo baseado no modo (criação ou edição)
+  const isEditMode = !!entity
+  const title = isEditMode 
+    ? (props.formModalEditTitle || props.formModalTitle)
+    : props.formModalTitle
+  const subtitle = isEditMode
+    ? (props.formModalEditSubtitle || props.formModalSubtitle)
+    : props.formModalSubtitle
+  
   openModal({
     component: props.formComponent,
-    title: props.formModalTitle,
-    subtitle: props.formModalSubtitle,
+    entity: entity,
+    title: title,
+    subtitle: subtitle,
     variant: props.formModalVariant,
     placement: props.formModalPlacement,
     icon: props.formModalIcon,
     size: props.formModalSize,
     headerActions: [
       {
-        component: PrintDropdownButton,
-        props: {
-          appearance: 'ghost',
-        }
-      },
-      {
-        component: SendDropdownButton,
-        props: {
-          appearance: 'ghost',
-        }
+        component: ModalHeaderActionsDropdown,
       }
     ],
 
@@ -97,6 +131,7 @@ const openFormModal = () => {
           variant: 'secondary',
           onClick: () => {
             closeModal()
+            emit('update:editingEntity', null)
           }
         }
       },
@@ -115,29 +150,16 @@ const openFormModal = () => {
     ]
   })
 }
-const props = defineProps({
-  pages: { type: Number, required: true },
-  lastSyncLabel: { type: String, default: '' },
-  lastSyncText: { type: String, default: '' },
-  syncing: { type: Boolean, default: false },
-  onSyncNow: { type: Function as PropType<() => void>, required: true },
-  searchPlaceholder: { type: String, default: '' },
-  syncLabel: { type: String, default: '' },
-  search: { type: String, default: '' },
-  page: { type: Number, default: 1 },
-  pageSize: { type: Number, default: 10 },
-  filters: { type: Object as () => Record<string, any>, default: () => ({}) },
-  formComponent: { type: Object as PropType<Component>, required: false },
-  formModalTitle: { type: String, default: '' },
-  formModalSubtitle: { type: String, default: '' },
-  formModalVariant: { type: String as PropType<'modal' | 'drawer'>, default: 'modal' },
-  formModalPlacement: { type: String as PropType<'top' | 'right' | 'bottom' | 'left'>, default: 'right' },
-  formModalIcon: { type: String, default: '' },
-  formModalSize: { type: String as PropType<'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'>, default: 'lg' },
-  createButtonLabel: { type: String, default: '' },
-})
 
-const emit = defineEmits(['update:search', 'update:page', 'update:pageSize', 'update:filters'])
+const openEditModal = (entity: any) => {
+  openFormModal(entity)
+}
+
+// Expõe método para uso externo via ref
+defineExpose({
+  openFormModal,
+  openEditModal
+})
 
 const searchInput = ref(props.search)
 const updateSearch = useDebounceFn((val: string) => { emit('update:search', val); emit('update:page', 1) }, 800)
@@ -148,7 +170,14 @@ watch(() => props.filters, () => { updateSearch.cancel() }, { deep: true })
 const page = ref(props.page)
 const pageSize = ref(props.pageSize)
 const filters = ref(props.filters)
+const editingEntity = ref(props.editingEntity)
+const formData = ref(props.formData)
+
 watch(page, (val) => emit('update:page', val))
 watch(pageSize, (val) => emit('update:pageSize', val))
 watch(filters, (val) => emit('update:filters', val), { deep: true })
+watch(() => props.editingEntity, (val) => { editingEntity.value = val })
+watch(editingEntity, (val) => emit('update:editingEntity', val))
+watch(() => props.formData, (val) => { formData.value = val })
+watch(formData, (val) => emit('update:formData', val), { deep: true })
 </script>
