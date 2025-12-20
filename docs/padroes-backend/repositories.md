@@ -284,6 +284,22 @@ public function update($id, array $data): bool
 - **Implementação**: `{Model}Repository` (ex: `UserRepository`)
 - **Diretório**: `app/Repositories/` e `app/Repositories/Contracts/`
 
+## Controllers Refatorados
+
+Os seguintes Controllers foram refatorados para usar Repositories:
+
+- `BusinessController` - Usa `BusinessRepository` e `BusinessService`
+- `ServiceCategoryController` - Usa `ServiceCategoryRepository` e `ServiceCategoryService`
+- `SaleController` - Usa `SaleRepository`
+- `AppointmentController` - Usa `AppointmentRepository`
+- `ServiceController` - Usa `ServiceRepository`
+- `UserController` - Usa `UserRepository`
+- `MembershipController` - Usa `MembershipRepository`
+- `RoleController` - Usa `RoleRepository`
+- `PatientController` - Usa `UserPatientRepository`
+- `PasswordResetController` - Usa múltiplos Repositories
+- `AuthController` - Usa `UserRepository`
+
 ## Referências
 
 - **Exemplos**: 
@@ -291,6 +307,7 @@ public function update($id, array $data): bool
   - `app/Repositories/BusinessRepository.php`
   - `app/Repositories/PasswordResetTokenRepository.php`
   - `app/Http/Controllers/Api/PasswordResetController.php` - Uso de múltiplos Repositories
+  - `app/Http/Controllers/Api/BusinessController.php` - Uso de Repository e Service
 
 ---
 

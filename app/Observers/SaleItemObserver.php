@@ -2,11 +2,16 @@
 
 namespace App\Observers;
 
-use App\Models\Sale;
 use App\Models\SaleItem;
+use App\Services\SaleService;
 
 class SaleItemObserver
 {
+    public function __construct(
+        protected SaleService $saleService
+    ) {
+    }
+
     /**
      * Handle the SaleItem "created" event.
      */
@@ -32,24 +37,14 @@ class SaleItemObserver
     }
 
     /**
-     * Recalcula totais da venda
+     * Recalcula totais da venda usando Service
      */
     protected function recalculateSaleTotals(int $saleId): void
     {
-        $sale = Sale::find($saleId);
-        if (!$sale) {
-            return;
+        try {
+            $this->saleService->recalculateTotals($saleId);
+        } catch (\InvalidArgumentException $e) {
+            // Sale não encontrado, ignorar
         }
-
-        $totalAmount = SaleItem::where('sale_id', $saleId)
-            ->sum('total_price');
-
-        $discountAmount = $sale->discount_amount ?? 0;
-        $finalAmount = $totalAmount - $discountAmount;
-
-        $sale->update([
-            'total_amount' => $totalAmount,
-            'final_amount' => max(0, $finalAmount),
-        ]);
     }
 }

@@ -55,6 +55,26 @@ class AppServiceProvider extends ServiceProvider
             \App\Repositories\Contracts\PasswordResetTokenRepositoryInterface::class,
             \App\Repositories\PasswordResetTokenRepository::class
         );
+        $this->app->bind(
+            \App\Repositories\Contracts\ServiceRepositoryInterface::class,
+            \App\Repositories\ServiceRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\SaleRepositoryInterface::class,
+            \App\Repositories\SaleRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\AppointmentRepositoryInterface::class,
+            \App\Repositories\AppointmentRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\ServiceCategoryRepositoryInterface::class,
+            \App\Repositories\ServiceCategoryRepository::class
+        );
+        $this->app->bind(
+            \App\Repositories\Contracts\MembershipRepositoryInterface::class,
+            \App\Repositories\MembershipRepository::class
+        );
     }
 
     /**
