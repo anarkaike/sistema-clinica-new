@@ -558,6 +558,15 @@ export default {
     appearanceLabel: 'Aparência',
     bg1: 'Fundo 1', bg2: 'Fundo 2', bg3: 'Fundo 3',
     copyJson: 'Copiar JSON', copied: 'Copiado!', globalAppearance: 'Aparência Global',
+    allPalettes: 'Todas',
+    applyAdjustments: 'Aplicar Ajustes',
+    appearances: {
+      light: 'Claro',
+      dark: 'Escuro',
+      highContrast: 'Alto Contraste',
+      christmas: 'Natal',
+      newYear: 'Ano Novo'
+    },
     appearances: { solid: 'Sólido', outline: 'Contorno', soft: 'Suave', ghost: 'Fantasma' },
     componentExamples: {
       subtitle: 'Testes de visualização de componentes do tema',
