@@ -10,7 +10,7 @@
   >
     <template #fields>
       <div>
-        <label class="block text-sm text-neutral-600">{{ t('services.name') || 'Nome' }}</label>
+        <label class="block text-sm text-neutral-600">{{ t('services.fields.name') }}</label>
         <input v-model="form.name" class="mt-1 w-full h-10 rounded border border-neutral-300 px-3" :placeholder="t('services.placeholders.name')" />
       </div>
       <div>

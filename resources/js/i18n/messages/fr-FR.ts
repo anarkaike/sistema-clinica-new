@@ -539,11 +539,18 @@ const frFR: MessageSchema = {
     copyJson: 'Copier le JSON',
     copied: 'Copié !',
     globalAppearance: 'Apparence globale',
+    allPalettes: 'Toutes',
+    applyAdjustments: 'Appliquer les ajustements',
     appearances: {
       solid: 'Plein',
       outline: 'Contour',
       soft: 'Doux',
       ghost: 'Fantôme',
+      light: 'Clair',
+      dark: 'Sombre',
+      highContrast: 'Contraste élevé',
+      christmas: 'Noël',
+      newYear: 'Nouvel An',
     },
     componentExamples: {
       subtitle: 'Tests de prévisualisation des composants du thème',

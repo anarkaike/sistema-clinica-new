@@ -500,11 +500,18 @@ const jaJP: MessageSchema = {
     copyJson: 'JSONをコピー',
     copied: 'コピーしました！',
     globalAppearance: 'グローバル外観',
+    allPalettes: 'すべて',
+    applyAdjustments: '調整を適用',
     appearances: {
       solid: 'ソリッド',
       outline: 'アウトライン',
       soft: 'ソフト',
       ghost: 'ゴースト',
+      light: 'ライト',
+      dark: 'ダーク',
+      highContrast: 'ハイコントラスト',
+      christmas: 'クリスマス',
+      newYear: '新年',
     },
     componentExamples: {
       subtitle: 'テーマコンポーネントのプレビューテスト',

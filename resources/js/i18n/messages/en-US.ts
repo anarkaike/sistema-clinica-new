@@ -352,7 +352,7 @@ export default {
     editSubtitle: 'Update service data',
     status: 'Status',
     searchPlaceholder: 'Search services by name, code or description...',
-    name: 'Name', description: 'Description', duration: 'Duration (min)', price: 'Price', pricePromotional: 'Promotional Price', active: 'Active', packageOnly: 'Package only',
+    fields: { name: 'Name', description: 'Description', duration: 'Duration (min)', price: 'Price', pricePromotional: 'Promotional Price', active: 'Active', packageOnly: 'Package only' },
     placeholders: { name: 'Consultation' },
     selectService: 'Select a service',
     created: 'Service created successfully', updated: 'Service updated successfully', saveFailed: 'Failed to save'
@@ -445,7 +445,9 @@ export default {
     tabs: { full: 'Full theme', filtered: 'By palette and appearance' }, title: 'Theme Builder', themeLabel: 'Theme',
     paletteLabel: 'Color Palette:', appearanceLabel: 'Appearance', bg1: 'Background 1', bg2: 'Background 2', bg3: 'Background 3',
     copyJson: 'Copy JSON', copied: 'Copied!', globalAppearance: 'Global Appearance',
-    appearances: { solid: 'Solid', outline: 'Outline', soft: 'Soft', ghost: 'Ghost' },
+    allPalettes: 'All',
+    applyAdjustments: 'Apply Adjustments',
+    appearances: { solid: 'Solid', outline: 'Outline', soft: 'Soft', ghost: 'Ghost', light: 'Light', dark: 'Dark', highContrast: 'High Contrast', christmas: 'Christmas', newYear: 'New Year' },
     componentExamples: {
       subtitle: 'Theme components visualization tests',
       cardTitle: 'Card Title',

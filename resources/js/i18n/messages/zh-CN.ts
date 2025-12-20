@@ -461,11 +461,18 @@ const zhCN: MessageSchema = {
     copyJson: '复制JSON',
     copied: '已复制！',
     globalAppearance: '全局外观',
+    allPalettes: '全部',
+    applyAdjustments: '应用调整',
     appearances: {
       solid: '实心',
       outline: '轮廓',
       soft: '柔和',
       ghost: '幽灵',
+      light: '浅色',
+      dark: '深色',
+      highContrast: '高对比度',
+      christmas: '圣诞节',
+      newYear: '新年',
     },
     componentExamples: {
       subtitle: '主题组件预览测试',
