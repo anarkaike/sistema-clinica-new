@@ -1,5 +1,7 @@
 # Análise de Tabelas Multi-Tenant
 
+> ⚠️ **DOCUMENTAÇÃO HISTÓRICA**: Este documento refere-se ao sistema legado e é mantido apenas para referência histórica. Para documentação atual do sistema Laravel, veja [docs/README.md](../README.md) e [docs/database-migration.md](../database-migration.md).
+
 ## Tabelas com business_id E business_unit_id
 
 1. **notification_settings** - ✅ business_id (notNull) + business_unit_id (nullable)

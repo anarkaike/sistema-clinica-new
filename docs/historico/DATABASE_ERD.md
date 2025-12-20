@@ -1,5 +1,7 @@
 # Diagrama de Relacionamento de Entidades (ERD)
 
+> ⚠️ **DOCUMENTAÇÃO HISTÓRICA**: Este documento refere-se ao sistema legado e é mantido apenas para referência histórica. Para documentação atual do sistema Laravel, veja [docs/README.md](../README.md).
+
 **Sistema:** Zenith Clinic Insight  
 **Versão:** v15.0  
 **Data:** 2025-10-02

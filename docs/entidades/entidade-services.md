@@ -1,5 +1,11 @@
 # Entidade: Services
 
+> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+
+> 🔗 **Documentação Relacionada**: 
+> - [Guia de Adição de Entidades](../guia-adicao-entidade.md) - Guia completo para adicionar novas entidades
+> - [Entidade: Users](entidade-users.md) - Outro exemplo de implementação
+
 ## Utilidade
 - Representa serviços/procedimentos oferecidos pela clínica.
 - Multi-tenant por coluna `business_id` no próprio registro.
