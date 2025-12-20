@@ -1,4 +1,45 @@
 {
-  "cookies": [],
-  "origins": []
+  "cookies": [
+    {
+      "name": "XSRF-TOKEN",
+      "value": "eyJpdiI6IjBiaE9rcVV4ekx5T1NrUXVTR2k3OXc9PSIsInZhbHVlIjoiVGgvU2J6UlJTT0lhbFZoMlpzUzB0Q1N0SmF5SFRYWnNzZ3NYRWIwVHRGQVJTT0hBampzNlRiaHpQZEgzSXVCclMyTisrTjV3SWI1VU1NbENYOFJ6SnM1dFVFQTdXMjFmVGZoRm9tOEk3ZHN2djdVZ09CZ0hvMnB5L2lMZUlyckMiLCJtYWMiOiI4ZTRmMTM0YTdjNDZkNzk5MjBkMzZkYmQ2ZjJjMjhiMGUyZmRmOTRlMmM1ZmNhY2IzYzVmODU1ZjE5MDZhMGRjIiwidGFnIjoiIn0%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1766213297.323364,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "laravel-session",
+      "value": "eyJpdiI6IkRDRDlPaHVIc2dxK3RSVWFiWHVKNVE9PSIsInZhbHVlIjoiSkdmNXBpRVU4UmIwc1pkOExUTzBweTFHUmxOb1E1MUtZM3lVWVdncWtsdDZyT0dLY2ZkRllDTk9xeE9tdHJHK0xzVVN4a0k5OUg4cXB4Rjg2VVhZa1RsUG03L0NHUEptSGphRmlvN0RZdGZYbkpDUEZITk1hK1JEcUVDcVZHTFciLCJtYWMiOiI3YTc4MGYxYzQwY2EyOGQ3NGIyMzdjZWMxNDliMTAyMWVkOTI5NWVlMmJhMDU2YTQ1NTc5MmFkYzkxYjQzMzNlIiwidGFnIjoiIn0%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1766213297.323456,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "ob2IoioTD6RqjnqvMg0CamwlOwgc9HAZTMtLJFte",
+      "value": "eyJpdiI6IlVTMWxOZWRmOXZBMU0rNTFCYmIxMEE9PSIsInZhbHVlIjoiL0h1T0FaQXkyZ1dwdUNiWXlYMFBocGt6RnR6UHAyRmw4anZKUWpxL2Q3d3ZQLzlUV0JuY2ZOaG9ueTlLVkZpZWJQTWM5cC91LzBOY3hBOGxHd2RwRUpjYWFJd1BudU9iRWhxQkNqUFBUcXdicUxRdlE0Ym15dGZ0eU5ydnVmZ0trQkRacmpGZ2p4dERCWFFQRElQVy9DSHl6NDdVUk4wVlR3cmFFdTZRWXBINCtuR2tZZHZ4dlUwcCtlVmZBbmtZOHVuYlE3dytUdjVVQVd5YXR1MWpWZHRnUS9OMXczOEJPeFRiZ2lGSEdibVB5RUZVVnFKTHVFeGk3Rm1wZ0FjaDdPTnVCMytsejZpMGhSOTdubmVLaWFGQkVRcGFnMzhZUVY3eTFJT0RMcWZsRU52aWZJcDJvYTRiUXdLRDRiemVVZmV2YkJlcEx3bm9neXlQalh2NlZVc2ljK1E2a00xRlRWQkdKSS9rMVozUmpUcHdkL0dJcTlWU2dNdWtKYnU4RktMbWJPUkQ4cERaWGl5VDRtdU5DNkFSVDNuNkpPYkppMmhyYmlNdFdZQko4bG1jZ0YzM0NiMW5nTUhuQy9pQiIsIm1hYyI6IjQxMjA5MjYyNGE2NjU4NmJiZDQ0ZDhmYmZkN2UxZmExOGFlZmJiMTdjMzllZjdmMTFlYzcxY2U0NTEzMGZiMDAiLCJ0YWciOiIifQ%3D%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1766213297.323475,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "http://localhost:8000",
+      "localStorage": [
+        {
+          "name": "userLocale",
+          "value": "pt-BR"
+        }
+      ]
+    }
+  ]
 }

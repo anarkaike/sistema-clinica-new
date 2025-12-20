@@ -146,18 +146,45 @@ export function createEntityQueries<T>(deps: {
     })
   }
 
+  // Debounce para sincronização delta (evita múltiplas chamadas rápidas)
+  const syncDeltaDebounceTimers = new Map<string, any>()
+
+  function debounceSyncDelta(key: string, fn: () => Promise<any>, delay = 1000): Promise<any> {
+    return new Promise((resolve, reject) => {
+      if (syncDeltaDebounceTimers.has(key)) {
+        clearTimeout(syncDeltaDebounceTimers.get(key))
+      }
+
+      const timer = setTimeout(async () => {
+        syncDeltaDebounceTimers.delete(key)
+        try {
+          const result = await fn()
+          resolve(result)
+        } catch (error) {
+          reject(error)
+        }
+      }, delay)
+
+      syncDeltaDebounceTimers.set(key, timer)
+    })
+  }
+
   function useSyncDelta(businessId: number, opts: { updated_since?: string; exclude_ids?: number[]; params?: any }) {
     const store = useCatalog()
+    const syncKey = `sync-${businessId}-${JSON.stringify(opts)}`
+
     return useQuery({
       queryKey: ['business', businessId, 'sync', opts],
       queryFn: async () => {
-        const { changed, deleted, serverTime } = await api.syncDelta({ business_id: businessId, updated_since: opts.updated_since, exclude_ids: opts.exclude_ids })
-        changed.forEach((e: any) => store.upsert(e))
-        deleted.forEach((d: { id: number }) => store.remove(d.id))
-        const key = (keys.indexes ? keys.indexes(businessId, opts.params || {}) : keys.list(businessId, opts.params || {}))
-        const idx = store.getIndex(key)
-        if (idx) store.setIndex(key, idx.ids, { ...idx.meta, lastSyncAt: serverTime })
-        return { changedIds: changed.map((c: any) => c.id), deletedIds: deleted.map((d: { id: any }) => d.id) }
+        return await debounceSyncDelta(syncKey, async () => {
+          const { changed, deleted, serverTime } = await api.syncDelta({ business_id: businessId, updated_since: opts.updated_since, exclude_ids: opts.exclude_ids })
+          changed.forEach((e: any) => store.upsert(e))
+          deleted.forEach((d: { id: number }) => store.remove(d.id))
+          const key = (keys.indexes ? keys.indexes(businessId, opts.params || {}) : keys.list(businessId, opts.params || {}))
+          const idx = store.getIndex(key)
+          if (idx) store.setIndex(key, idx.ids, { ...idx.meta, lastSyncAt: serverTime })
+          return { changedIds: changed.map((c: any) => c.id), deletedIds: deleted.map((d: { id: any }) => d.id) }
+        })
       },
       staleTime: 0
     })
