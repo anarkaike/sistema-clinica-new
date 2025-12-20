@@ -64,10 +64,9 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
     await businessNameField.fill(testBusinessName);
     await page.waitForTimeout(300);
 
-    // Market Vertical - usar seletor mais específico para o select clicável
-    const marketVerticalSelector = page.locator('[data-cy="register-market-vertical"] .ant-select-selector, #market_vertical_id .ant-select-selector').first();
-    await expect(marketVerticalSelector).toBeVisible({ timeout: 10000 });
-    await marketVerticalSelector.click();
+    // Market Vertical
+    const marketVerticalField = page.locator('[data-cy="register-market-vertical"]');
+    await marketVerticalField.click();
     await page.waitForTimeout(500);
     
     // Selecionar primeira opção disponível
@@ -178,48 +177,27 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
     // PASSO 8: Aguardar redirecionamento para dashboard novamente
     await page.waitForTimeout(2000);
     
-    // Aguardar navegação do Inertia.js
-    try {
-      // Tentar aguardar elementos do dashboard primeiro
-      foundDashboard = false;
-      for (const indicator of dashboardIndicators) {
-        try {
-          await indicator.waitFor({ state: 'visible', timeout: 15000 });
-          foundDashboard = true;
-          break;
-        } catch {
-          continue;
-        }
+    // Verificar se está no dashboard novamente
+    foundDashboard = false;
+    for (const indicator of dashboardIndicators) {
+      try {
+        await indicator.waitFor({ state: 'visible', timeout: 10000 });
+        foundDashboard = true;
+        break;
+      } catch {
+        continue;
       }
-      
-      // Se não encontrou indicadores, verificar URL como fallback
-      if (!foundDashboard) {
-        const urlChanged = await page.waitForURL(/\/dashboard/, { timeout: 15000 }).catch(() => false);
-        if (!urlChanged && !page.url().includes('/dashboard')) {
-          // Verificar se há mensagem de erro
-          const errorMessage = page.locator('text=/falhou|inválido|incorreto|failed|invalid|erro|error/i').first();
-          if (await errorMessage.isVisible({ timeout: 2000 }).catch(() => false)) {
-            const errorText = await errorMessage.textContent();
-            throw new Error(`Login falhou após logout: ${errorText}`);
-          }
-          throw new Error(`Login não redirecionou para dashboard. URL atual: ${page.url()}`);
-        }
-      }
-    } catch (error: any) {
-      // Se falhou, verificar se ainda está na página de login (pode indicar erro)
-      if (page.url().includes('/login')) {
-        const errorMessage = page.locator('text=/falhou|inválido|incorreto|failed|invalid|erro|error/i').first();
-        if (await errorMessage.isVisible({ timeout: 2000 }).catch(() => false)) {
-          const errorText = await errorMessage.textContent();
-          throw new Error(`Login falhou após logout: ${errorText}`);
-        }
-      }
-      throw error;
+    }
+    
+    // Se não encontrou indicadores, verificar URL
+    if (!foundDashboard) {
+      const urlChanged = await page.waitForURL(/\/dashboard/, { timeout: 10000 }).catch(() => false);
+      expect(urlChanged || page.url().includes('/dashboard')).toBeTruthy();
     }
 
     // Verificar que o login foi bem-sucedido verificando elementos do dashboard
     const dashboardTitle = page.locator('text=/Dashboard|Visão geral/i').first();
-    await expect(dashboardTitle).toBeVisible({ timeout: 10000 });
+    await expect(dashboardTitle).toBeVisible({ timeout: 5000 });
   });
 });
 
