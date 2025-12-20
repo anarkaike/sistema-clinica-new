@@ -1,5 +1,6 @@
 import { createEntityApi } from '../../../common/api/entityApiFactory'
 import { getEntityFieldOptions } from '../../lookups/entity'
+import { transformServiceFilters } from '../utils/filter'
 
 const api = createEntityApi({
   basePath: '/services',
@@ -9,12 +10,14 @@ const api = createEntityApi({
 })
 
 export async function listServices(params: { business_id: number; search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
-  const { items, meta } = await api.list(params)
+  const transformedFilters = params.filters ? transformServiceFilters(params.filters) : undefined
+  const { items, meta } = await api.list({ ...params, filters: transformedFilters })
   return { services: items, meta }
 }
 
 export async function listServicesNoCache(params: { business_id: number; search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
-  const { items, meta } = await api.listNoCache(params)
+  const transformedFilters = params.filters ? transformServiceFilters(params.filters) : undefined
+  const { items, meta } = await api.listNoCache({ ...params, filters: transformedFilters })
   return { services: items, meta }
 }
 

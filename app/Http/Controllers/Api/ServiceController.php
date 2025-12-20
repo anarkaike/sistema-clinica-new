@@ -7,7 +7,6 @@ use App\Http\Requests\ServiceRequest;
 use App\Http\Requests\SyncServicesRequest;
 use App\Models\Service;
 use App\Repositories\Contracts\ServiceRepositoryInterface;
-use App\Services\TenantContext;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 
@@ -40,7 +39,7 @@ class ServiceController extends ResourceController
 
     public function filterableBy(): array
     {
-        return ['service_id', 'name', 'description', 'created_at', 'updated_at', 'business_id'];
+        return ['service_id', 'name', 'description', 'created_at', 'updated_at', 'business_id', 'is_active'];
     }
 
     public function exposedScopes(): array

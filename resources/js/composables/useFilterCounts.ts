@@ -5,6 +5,7 @@ interface FilterCategory {
   field?: string;
   key: string;
   options?: Array<{ value: any; label: string }>;
+  valueMapper?: (item: any) => any; // Função opcional para mapear o valor do campo para o valor do lookup
 }
 
 interface FilterOptions {
@@ -53,7 +54,9 @@ export function useFilterCounts(options: FilterOptions) {
       const opts = Array.isArray(cat.options) ? cat.options : [];
       opts.forEach(o => { result[cat.key][o.value] = 0; });
       filtered.forEach((u: any) => {
-        const val = String(u?.[field] || '').toLowerCase();
+        // Usa valueMapper se disponível, caso contrário usa o valor direto do campo
+        const rawValue = cat.valueMapper ? cat.valueMapper(u) : u?.[field];
+        const val = String(rawValue || '').toLowerCase();
         const match = opts.find(o => String(o.value).toLowerCase() === val);
         if (match) result[cat.key][match.value] = (result[cat.key][match.value] || 0) + 1;
       });
