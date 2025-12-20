@@ -16,50 +16,24 @@ export async function login(
   // Navegar para a página de login
   const loginUrl = slug ? `/${slug}/login` : '/login';
   await page.goto(loginUrl);
+  await page.waitForLoadState('networkidle');
 
-  // Aguardar o formulário de login aparecer
-  await page.waitForSelector('input[id="email"]', { timeout: 10000 });
+  // Aguardar o formulário de login aparecer usando data-cy
+  await page.waitForSelector('[data-cy="login-email"]', { timeout: 10000 });
 
-  // Preencher email
-  await page.fill('input[id="email"]', email);
+  // Preencher email usando data-cy
+  const emailField = page.locator('[data-cy="login-email"] input');
+  await emailField.fill(email);
+  await page.waitForTimeout(300);
 
-  // Preencher senha
-  await page.fill('input[id="password"]', password);
+  // Preencher senha usando data-cy
+  const passwordField = page.locator('[data-cy="login-password"] input');
+  await passwordField.fill(password);
+  await page.waitForTimeout(300);
 
-  // Aguardar um pouco para garantir que o formulário está pronto
-  await page.waitForTimeout(500);
-
-  // Tentar vários seletores para o botão de login
-  // O botão pode estar em diferentes estruturas (GlobalButton, ant-button, etc.)
-  const loginButtonSelectors = [
-    'button:has-text("Entrar")',
-    'button:has-text("Login")',
-    'button[type="button"]:has-text("Entrar")',
-    'button[type="submit"]:has-text("Entrar")',
-    '.ant-btn:has-text("Entrar")',
-    'button:has([class*="button"]):has-text("Entrar")',
-  ];
-
-  let loginButton = null;
-  for (const selector of loginButtonSelectors) {
-    const button = page.locator(selector).first();
-    if (await button.isVisible().catch(() => false)) {
-      loginButton = button;
-      break;
-    }
-  }
-
-  if (!loginButton) {
-    // Fallback: procurar qualquer botão que contenha "Entrar"
-    loginButton = page.locator('button').filter({ hasText: /Entrar/i }).first();
-  }
-
-  // Verificar se o botão existe antes de clicar
-  if (!(await loginButton.isVisible().catch(() => false))) {
-    throw new Error('Botão de login não encontrado na página');
-  }
-
-  // Clicar no botão de login
+  // Clicar no botão de login usando data-cy
+  const loginButton = page.locator('[data-cy="login-submit"]');
+  await expect(loginButton).toBeVisible();
   await loginButton.click();
 
   // Aguardar redirecionamento para o dashboard ou verificar se houve erro

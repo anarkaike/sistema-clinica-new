@@ -13,10 +13,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useAttrs } from 'vue'
 import FieldInput from '@components/forms/FieldInput.vue'
 import FormLabel from './FormLabel.vue'
 import ImageUploadField from './ImageUploadField.vue'
+
+const attrs = useAttrs()
 
 const props = defineProps({
   name: { type: [String, Array], default: undefined },
@@ -65,6 +67,7 @@ const inputProps = computed(() => ({
   maxlength: props.maxlength,
   onlyNumbers: props.onlyNumbers,
   rows: props.rows,
+  ...attrs, // Incluir todos os atributos passados (incluindo data-cy)
 }))
 </script>
 

@@ -1,6 +1,6 @@
 <template>
   <Menu as="div" class="relative">
-    <MenuButton class="h-9 w-9 rounded-full bg-neutral-200 text-neutral-700 dark:bg-slate-800 dark:text-slate-950 flex items-center justify-center">
+    <MenuButton data-cy="user-menu-button" class="h-9 w-9 rounded-full bg-neutral-200 text-neutral-700 dark:bg-slate-800 dark:text-slate-950 flex items-center justify-center">
       <span class="text-sm font-medium">{{ initials }}</span>
     </MenuButton>
     <MenuItems class="!absolute right-0 mt-2 w-64 rounded-md bg-white shadow border border-neutral-200 overflow-hidden !z-999999-red-500">
@@ -40,7 +40,7 @@
           <button @click="$emit('go-settings')" :class="['w-full text-left px-3 py-2 text-sm', active ? 'bg-neutral-100' : '']">{{ t('avatar.settings') }}</button>
         </MenuItem>
         <MenuItem v-slot="{ active }">
-          <button @click="$emit('logout')" :class="['w-full text-left px-3 py-2 text-sm text-red-600', active ? 'bg-neutral-100' : '']">{{ t('avatar.logout') }}</button>
+          <button data-cy="user-menu-logout" @click="$emit('logout')" :class="['w-full text-left px-3 py-2 text-sm text-red-600', active ? 'bg-neutral-100' : '']">{{ t('avatar.logout') }}</button>
         </MenuItem>
       </div>
     </MenuItems>
