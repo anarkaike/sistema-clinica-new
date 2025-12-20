@@ -1,13 +1,13 @@
 <template>
  <div class="text-xs/4 flex justify-between items-center pr-2" v-bind="$attrs">
-    <div :key="localForm.name" class="relative -top-[2px]">
+    <div :key="localForm.name" class="relative top-[3px] md:top-0">
       <template v-if="localForm.name">
         Cadastrado Novo Procedimento "<b>{{ localForm.name }}</b>"
       </template>
       <template v-else>
         Novo Procedimento
       </template>
-      <span class="text-[10px] relative -top-[1px]" :class="`${localForm.is_active ? '!text-green-500' : '!text-red-500'}`">
+      <span class="text-[10px] relative -top-[0.5px]" :class="`${localForm.is_active ? '!text-green-500' : '!text-red-500'}`">
         <span class=" relative top-[0.3px] ml-1 relative">
           <CheckCircleOutlined v-if="localForm.is_active" class="!text-green-500 w-[10px] h-[10px]" />
           <PauseCircleOutlined v-else class="!text-red-500 w-[10px] h-[10px]" />
@@ -16,12 +16,12 @@
       </span>
     </div>
 
-    <a-tag class="!text-[10px]">
-        <SketchOutlined class=" relative scale-150 !-ml-[2px] -my-[5px] mr-1 !text-slate-500" />
+    <a-tag class="!text-[10px] !hidden md:!block">
+        <SketchOutlined class="relative scale-150 !-ml-[2px] -my-[5px] mr-1 !text-slate-500" />
         Massagens e Depilação 
     </a-tag>
 
-    <div class="flex gap-3">
+    <div class="flex gap-3 !hidden md:!block">
       <div class="-mb-1 -mt-[5px] -mr-[10px]">
 
         <a-tooltip title="Valor do procedimento">

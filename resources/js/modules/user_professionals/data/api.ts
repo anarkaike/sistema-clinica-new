@@ -10,18 +10,18 @@ const api = createEntityApi({
   normalizeById: (up: any) => UserProfessionalSchema.parse(up) as UserProfessional
 })
 
-export async function listUserProfessionals(params: { search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
-  const { items, meta } = await api.list(params)
+export async function listUserProfessionals(business_id: number, params: { search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
+  const { items, meta } = await api.list({ business_id, ...params })
   return { userProfessionals: items as UserProfessional[], meta }
 }
 
-export async function listUserProfessionalsNoCache(params: { search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
-  const { items, meta } = await api.listNoCache(params)
+export async function listUserProfessionalsNoCache(business_id: number, params: { search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
+  const { items, meta } = await api.listNoCache({ business_id, ...params })
   return { userProfessionals: items as UserProfessional[], meta }
 }
 
-export async function getUserProfessionalById(id: number) {
-  const userProfessional = await api.getById(id)
+export async function getUserProfessionalById(business_id: number, id: number) {
+  const userProfessional = await api.getById(business_id, id)
   return userProfessional as UserProfessional
 }
 
@@ -42,8 +42,8 @@ export async function removeUserProfessional(id: number) {
   return { id }
 }
 
-export async function syncDelta(params: { updated_since?: string; exclude_ids?: number[] }) {
-  const { changed, deleted, serverTime } = await api.syncDelta(params)
+export async function syncDelta(business_id: number, params: { updated_since?: string; exclude_ids?: number[] }) {
+  const { changed, deleted, serverTime } = await api.syncDelta({ business_id, ...params })
   const normalized = (changed || []).map((up: any) => UserProfessionalSchema.parse(up)) as UserProfessional[]
   const tombstones = (deleted || []).map((d: any) => ({ id: Number(d.id), deleted_at: d.deleted_at }))
   return { changed: normalized, deleted: tombstones, serverTime }

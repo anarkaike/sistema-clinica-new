@@ -1,8 +1,8 @@
 <template>
   <div>
     <div class="flex flex-col md:flex-row gap-3">
-      <FormField id="image" label="Imagem" type="image" v-model="localForm.image" imageVariant="circle" class="col-span-full" />
-      <div class="flex-1 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] space-y-0 gap-3">
+      <FormField id="image" label="Imagem" type="image" v-model="localForm.image" imageVariant="circle" class="col-span-full flex justify-center" />
+      <div class="flex-1 md:grid md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] !space-y-5 !md:space-y-0 gap-3">
         <FormField class="col-span-2" id="name" label="Nome do Procedimento" type="text" v-model:value="localForm.name" />
         <FormField id="duration" label="Duração (em minutos)" type="number" v-model:value="localForm.duration_minutes" />
         <FormField id="status" label="Status" type="select" v-model:value="displayStatus" />
@@ -12,10 +12,12 @@
         <FormField id="is_package_only" label="Só em pacote" type="select" v-model:value="displayIsPackageOnly" />
       </div>
     </div>
-    <div class="flex-1 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] space-y-0 gap-3 mt-3">
-      <FormField id="min_sessions" label="Mínimo de Sessões" type="text" v-model:value="localForm.min_sessions" />
-      <FormField id="description" label="Descrição" class="row-span-2" type="textarea" v-model:value="localForm.description" :rows="4" />
-      <FormField id="max_sessions" label="Previsão de Sessões" type="text" v-model:value="localForm.max_sessions" />
+    <div class="md:flex mt-3 gap-3">
+      <div class="gap-5 !space-y-2.5">
+        <FormField id="min_sessions" label="Mínimo de Sessões" type="text" v-model:value="localForm.min_sessions" />
+        <FormField id="max_sessions" label="Previsão de Sessões" type="text" v-model:value="localForm.max_sessions" />
+      </div>
+      <FormField id="description" label="Descrição" class="row-span-2 flex-auto" type="textarea" v-model:value="localForm.description" :rows="4" />
     </div>
   </div>
 </template>

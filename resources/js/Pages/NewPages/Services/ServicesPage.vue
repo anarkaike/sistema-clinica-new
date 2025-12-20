@@ -1,5 +1,6 @@
 <template>
   <EntityIndexPage
+    ref="entityIndexPageRef"
     title-icon="Menu"
     :title="t('entities.service.title')"
     :subtitle="t('entities.service.subtitle')"
@@ -15,9 +16,12 @@
     v-model:page="page"
     v-model:pageSize="pageSize"
     v-model:filters="filters"
+    v-model:editingEntity="editingEntity"
     :formComponent="ServiceForm"
     :formModalTitle="t('services.newService')"
-    :formModalSubtitle="'Criando um novo procedimento'"
+    :formModalSubtitle="t('services.creatingNewService')"
+    :formModalEditTitle="t('services.editService')"
+    :formModalEditSubtitle="t('services.editingService')"
     :createButtonLabel="t('services.newService')"
   >
     <template #header-actions>
@@ -26,7 +30,14 @@
     <template #default="{ search, searchLive, page, per_page, filters }">
       <ListServices
         class="card-lg"
-        :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters"
+        :businessId="businessId"
+        :search="search"
+        :searchLive="searchLive"
+        :page="page"
+        :per_page="per_page"
+        :filters="filters"
+        @edit-click="handleEditService"
+        @delete-click="handleDeleteService"
       />
     </template>
   </EntityIndexPage>
@@ -51,6 +62,7 @@ import { servicesKeys, keyToString } from '../../../modules/services/data/keys'
 import { resyncStaleServices } from '../../../modules/services/data/queries'
 import { useServiceStatusOptions } from '../../../modules/services/data/lookups'
 import { useFilterCounts } from '@/composables/useFilterCounts'
+import type { Service } from '../../../modules/services/domain/model'
 
 const { t } = useI18n()
 
@@ -58,6 +70,8 @@ const search = ref('')
 const page = ref(1)
 const pageSize = ref(5)
 const filters = ref({})
+const editingEntity = ref<Service | null>(null)
+const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null)
 
 const serviceStatusOptions = useServiceStatusOptions('value')
 
@@ -110,6 +124,16 @@ const { filterCounts } = useFilterCounts({
   store,
   scopeFunction: scopeByBusiness
 })
+
+const handleEditService = (service: Service) => {
+  editingEntity.value = service
+  entityIndexPageRef.value?.openEditModal(service)
+}
+
+const handleDeleteService = (service: Service) => {
+  // TODO: Implementar lógica de exclusão
+  console.log('Delete service:', service)
+}
 
 </script>
 

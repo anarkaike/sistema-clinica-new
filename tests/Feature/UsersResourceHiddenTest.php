@@ -29,7 +29,9 @@ class UsersResourceHiddenTest extends TestCase
         $target = User::factory()->create(['password' => bcrypt('secret')]);
         Membership::factory()->create(['user_id' => $target->id, 'business_id' => $biz->business_id, 'role_id' => $role->role_id]);
 
-        $res = $this->withHeader('Authorization', 'Bearer '.$token)->getJson('/api/v1/users/'.$target->id.'?X-Business-Id='.$biz->business_id);
+        $res = $this->withHeader('Authorization', 'Bearer '.$token)
+            ->withHeader('X-Business-Id', (string) $biz->business_id)
+            ->getJson('/api/v1/users/'.$target->id);
         $res->assertStatus(200);
         $data = $res->json('data');
         $this->assertIsArray($data);
