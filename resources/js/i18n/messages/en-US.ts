@@ -148,9 +148,13 @@ export default {
   avatar: { profile: 'Profile', settings: 'Settings', logout: 'Logout' },
   users: {
     title: 'Users', subtitle: 'Manage registry and history of your users', newUser: 'New User',
+    titlePage: 'User Management',
+    subtitlePage: 'Manage user accounts and roles',
     searchPlaceholder: 'Search users by name, email or phone...',
     createTitle: 'New User', createSubtitle: 'Create a new user',
     editTitle: 'Edit User', editSubtitle: 'Update user data',
+    editUser: 'Edit User',
+    editingUser: 'Editing a user',
     name: 'Name', email: 'Email', phone: 'Phone', role: 'Role',
     placeholders: { name: 'Ana', role: 'operator' },
     selectUser: 'Select a user',
@@ -571,6 +575,7 @@ export default {
     modals: {
       title: 'Modals',
       subtitle: 'Encapsulations and Modal/Drawer variations',
+      quickRegister: 'Quick Register',
       variants: {
         card: {
           title: 'Modal/Drawer Variations',

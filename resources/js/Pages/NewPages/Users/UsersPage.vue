@@ -45,11 +45,6 @@
 
 <script setup lang="ts">
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
-import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
-import FiltersButton from '@components/ui/buttons/FiltersButton'
-import Card from '@components/ui/Card.vue'
-import ListUsers from '../../../modules/users/ui/ListUsers.vue'
-
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '../../../stores/auth'
