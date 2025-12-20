@@ -40,6 +40,12 @@ This application is a Laravel application and its main Laravel ecosystems packag
 
 ## Documentation Files
 - You must only create documentation files if explicitly requested by the user.
+- When working on features, refer to existing documentation in `/docs` for guidance:
+  - `docs/README.md` - Main documentation index
+  - `docs/guia-adicao-entidade.md` - Guide for adding new entities
+  - `docs/i18n.md` - Internationalization guide
+  - `docs/lookups.md` - Lookups system guide
+  - `docs/guia-ui-agentes.md` - UI guidelines for AI agents
 
 
 === boost rules ===

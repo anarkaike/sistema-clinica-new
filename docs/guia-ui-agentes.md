@@ -1,5 +1,10 @@
 # Guia de Estilização e Componentização para Agentes de IA
 
+> 📚 **Índice da Documentação**: Veja [docs/README.md](README.md) para navegar por toda a documentação do sistema.
+
+> 🔗 **Documentação Relacionada**: 
+> - [Guia de Adição de Entidades](guia-adicao-entidade.md) - Para criar componentes de UI para novas entidades
+
 ## Princípios
 - Use `Tailwind` para layout e espaçamentos (flex, grid, gap, m/p, w/h, responsivo).
 - Use uma única biblioteca de componentes por tela/fluxo. Evite misturar “motores”.
