@@ -1,5 +1,13 @@
 # Guia Completo para Adicionar Nova Entidade/Tabela
 
+> 📚 **Índice da Documentação**: Veja [docs/README.md](README.md) para navegar por toda a documentação do sistema.
+
+> 🔗 **Documentação Relacionada**: 
+> - [Guia de Lookups](lookups.md) - Para campos com lookups (FK)
+> - [Guia de i18n](i18n.md) - Para internacionalização
+> - [Entidade: Users](entidades/entidade-users.md) - Exemplo de implementação completa
+> - [Entidade: Services](entidades/entidade-services.md) - Exemplo de implementação completa
+
 ## Visão Geral
 - Objetivo: incluir uma nova entidade/tabela com escopo multi-tenant (`business_id`) e catálogo global reativo persistido.
 - Abrangência: backend (Laravel) e frontend (Vue + Inertia + TanStack Query + Catálogo normalizado).
