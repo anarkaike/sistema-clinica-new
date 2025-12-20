@@ -11,23 +11,28 @@ import {
 import { useUserProfessionalsCatalog } from '../catalog/user_professionals.store' // Será criado em breve
 import type { UserProfessional } from '../domain/model'
 import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
+import { useAuthStore } from '../../../stores/auth'
+import { pinia } from '../../../stores'
+
+const auth = useAuthStore(pinia)
+const businessId = Number(auth.user?.business_id || 0)
 
 const q = createEntityQueries<UserProfessional>({
   keys: userProfessionalsKeys,
   api: {
     list: async (p: any) => {
-      const { userProfessionals, meta } = await listUserProfessionals(p)
+      const { userProfessionals, meta } = await listUserProfessionals(businessId, p)
       return { items: userProfessionals, meta }
     },
     listNoCache: async (p: any) => {
-      const { userProfessionals, meta } = await listUserProfessionalsNoCache(p)
+      const { userProfessionals, meta } = await listUserProfessionalsNoCache(businessId, p)
       return { items: userProfessionals, meta }
     },
     getById: getUserProfessionalById,
     create: createUserProfessional,
     update: updateUserProfessional,
     remove: removeUserProfessional,
-    syncDelta
+    syncDelta: async (p: any) => syncDelta(businessId, p)
   },
   useCatalog: useUserProfessionalsCatalog,
   placeholderFilter: (up: any, term: string) => {

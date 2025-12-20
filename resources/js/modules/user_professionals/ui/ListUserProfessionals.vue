@@ -1,18 +1,15 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { computed, ref, watch } from 'vue'
 import { useUserProfessionalsCatalog } from '../catalog/user_professionals.store'
-import { userProfessionalsKeys } from '../data/keys'
 import { useListUserProfessionals } from '../data/queries'
-import { useFilteredPagedList } from '../../../common/filtered_paged_list/filteredPagedList'
-import ListCard from '../../../common/components/list_card/ListCard.vue'
-import ListEntityItem from '../../../common/components/list_card/ListEntityItem.vue'
+import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
+import ListCard from '../../../components/lists/ListCard.vue'
+import ListEntityItem from '../../../components/lists/ListEntityItem.vue'
 import type { UserProfessional } from '../domain/model'
-import { useAuthStore } from '../../auth/auth.store'
+
 import { userProfessionalMatches, scopeByBusiness } from '../utils/filter'
 import { storeToRefs } from 'pinia'
 import { pinia } from '../../../stores'
-import { watch } from 'vue'
 
 const props = defineProps({
   businessId: { type: Number, required: true },
@@ -23,15 +20,10 @@ const props = defineProps({
   filters: { type: Object, default: () => ({}) }
 })
 
-const emit = defineEmits(['edit-click', 'delete-click', 'view-click', 'dashboard-click'])
+const emit = defineEmits(['edit-click', 'delete-click'])
 const editClick = (u: UserProfessional) => emit('edit-click', u)
 const deleteClick = (u: UserProfessional) => emit('delete-click', u)
-const viewClick = (u: UserProfessional) => emit('view-click', u)
-const dashboardClick = (u: UserProfessional) => emit('dashboard-click', u)
 
-const { t } = useI18n()
-const auth = useAuthStore()
-const catalog = useUserProfessionalsCatalog()
 const expanded = ref<Record<string, boolean>>({})
 
 const formatSubtitle = (userProfessional: UserProfessional) => {
@@ -39,14 +31,14 @@ const formatSubtitle = (userProfessional: UserProfessional) => {
   if (userProfessional.bio) {
     parts.push(userProfessional.bio.substring(0, 50) + '...') // Display first 50 chars of bio
   }
-  return parts.join(' • ')
+  return parts.join(' • ') 
 }
 
 const params = computed(() => ({ search: props.search, page: props.page, per_page: props.per_page, filters: props.filters }))
 const query = useListUserProfessionals(props.businessId, params)
 const store = useUserProfessionalsCatalog(pinia)
 const { records } = storeToRefs(store)
-const { items } = useFilteredPagedList(records, {
+const { items } = useFilteredPagedList<UserProfessional>(records, {
   businessIdRef: computed(() => props.businessId),
   searchRef: computed(() => props.searchLive),
   pageRef: computed(() => props.page),
@@ -55,7 +47,8 @@ const { items } = useFilteredPagedList(records, {
   scopeFn: (arr, bid) => scopeByBusiness(arr, bid)
 })
 
-watch([() => props.businessId, params], () => { try { query.refetch?.() } catch {} }, { immediate: true })</script>
+watch([() => props.businessId, params], () => { try { query.refetch?.() } catch {} }, { immediate: true })
+</script>
 
 <template>
   <ListCard :items="items" key-field="user_professional_id" v-model:expandedMap="expanded" @edit-click="editClick" @delete-click="deleteClick">

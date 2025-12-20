@@ -1,5 +1,5 @@
 <template>
-  <div class="flex gap-5" v-bind="$attrs">
+  <div class="md:flex !space-y-5 md:!space-y-0 gap-5" v-bind="$attrs">
     <FormField 
       class="flex-1" id="pre_service_recommendations" label="Recomendações Pré-Sessão" 
       type="textarea" v-model:value="localForm.pre_service_recommendations" :rows="4" 
