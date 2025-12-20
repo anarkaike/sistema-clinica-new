@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\ServiceCategory;
 use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
+use Illuminate\Database\Eloquent\Builder;
 
 class ServiceCategoryRepository implements ServiceCategoryRepositoryInterface
 {

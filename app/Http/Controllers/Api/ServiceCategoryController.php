@@ -9,6 +9,7 @@ use App\Models\ServiceCategory;
 use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
 use App\Services\ServiceCategoryService;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\App;
 use Orion\Http\Requests\Request;
 
 class ServiceCategoryController extends ResourceController
@@ -25,7 +26,6 @@ class ServiceCategoryController extends ResourceController
     protected $model = ServiceCategory::class;
 
     protected $request = ServiceCategoryRequest::class;
-
 
     public function exposedScopes(): array
     {
@@ -52,16 +52,15 @@ class ServiceCategoryController extends ResourceController
         $name = $data['name'] ?? null;
         unset($data['name']);
 
-        $model = $this->serviceCategoryRepository->create($data);
+        $model = $this->repository->create($data);
 
         // Salvar name na tabela principal e nas traduções
         if ($name !== null) {
-            $this->serviceCategoryRepository->update($model->service_categorie_id, ['name' => $name]);
+            $this->repository->update($model->service_categorie_id, ['name' => $name]);
             $model->refresh();
             $model->setTranslation('name', $name, $locale);
             $model->save();
         }
-
 
         return response()->json([
             'data' => \App\Http\Resources\ServiceCategoryResource::make($model),
@@ -75,7 +74,7 @@ class ServiceCategoryController extends ResourceController
         // Carregar sem escopo para permitir autorização antes do filtro
         $model = $this->repository->find($id);
 
-        if (!$model) {
+        if (! $model) {
             abort(404);
         }
 
@@ -86,12 +85,12 @@ class ServiceCategoryController extends ResourceController
         $name = $data['name'] ?? null;
         unset($data['name']);
 
-        $this->serviceCategoryRepository->update($model->service_categorie_id, $data);
+        $this->repository->update($model->service_categorie_id, $data);
         $model->refresh();
 
         // Salvar name na tabela principal e nas traduções
         if ($name !== null) {
-            $this->serviceCategoryRepository->update($model->service_categorie_id, ['name' => $name]);
+            $this->repository->update($model->service_categorie_id, ['name' => $name]);
             $model->refresh();
             $model->setTranslation('name', $name, $locale);
             $model->save();
