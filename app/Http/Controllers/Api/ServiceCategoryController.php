@@ -6,6 +6,7 @@ use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\ServiceCategoryRequest;
 use App\Http\Requests\SyncServiceCategoriesRequest;
 use App\Models\ServiceCategory;
+use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -19,8 +20,9 @@ class ServiceCategoryController extends ResourceController
 
     protected $request = ServiceCategoryRequest::class;
 
-    public function __construct()
-    {
+    public function __construct(
+        protected ServiceCategoryRepositoryInterface $serviceCategoryRepository
+    ) {
         parent::__construct();
     }
 
@@ -48,15 +50,11 @@ class ServiceCategoryController extends ResourceController
         $name = $data['name'] ?? null;
         unset($data['name']);
 
-        $model = $this->resolveModel();
-        $model->fill($data);
-        $model->save();
+        $model = $this->serviceCategoryRepository->create($data);
 
         // Salvar name na tabela principal e nas traduções
         if ($name !== null) {
-            DB::table('service_categories')
-                ->where('service_categorie_id', $model->service_categorie_id)
-                ->update(['name' => $name]);
+            $this->serviceCategoryRepository->update($model->service_categorie_id, ['name' => $name]);
             $model->refresh();
             $model->setTranslation('name', $name, $locale);
             $model->save();
@@ -81,14 +79,12 @@ class ServiceCategoryController extends ResourceController
         $name = $data['name'] ?? null;
         unset($data['name']);
 
-        $model->fill($data);
-        $model->save();
+        $this->serviceCategoryRepository->update($model->service_categorie_id, $data);
+        $model->refresh();
 
         // Salvar name na tabela principal e nas traduções
         if ($name !== null) {
-            DB::table('service_categories')
-                ->where('service_categorie_id', $model->service_categorie_id)
-                ->update(['name' => $name]);
+            $this->serviceCategoryRepository->update($model->service_categorie_id, ['name' => $name]);
             $model->refresh();
             $model->setTranslation('name', $name, $locale);
             $model->save();
