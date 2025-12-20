@@ -32,8 +32,8 @@
           <AntTabsWrap v-model:activeKey="scrollKey" :position="scrollMode" :style="{ height: '220px' }" :panes="makeManyPanes(30)" />
           <div class="mt-2 flex gap-2">
             <a-radio-group v-model:value="scrollMode">
-              <a-radio-button value="top">Horizontal</a-radio-button>
-              <a-radio-button value="left">Vertical</a-radio-button>
+              <a-radio-button value="top">{{$t('Commons.button.horizontal')}}</a-radio-button>
+              <a-radio-button value="left">{{$t('Commons.button.vertical')}}</a-radio-button>
             </a-radio-group>
           </div>
         </div>

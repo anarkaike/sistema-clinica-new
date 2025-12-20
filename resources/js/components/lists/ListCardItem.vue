@@ -31,7 +31,7 @@
           <template v-else>
             <slot name="expanded">
               <slot name="empty">
-                <div class="text-xs text-neutral-500 dark:text-neutral-400">Sem detalhes</div>
+                <div class="text-xs text-neutral-500 dark:text-neutral-400">{{$t('Commons.text.sem_detalhes')}}</div>
               </slot>
             </slot>
           </template>

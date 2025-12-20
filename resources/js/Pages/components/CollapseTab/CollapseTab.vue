@@ -51,6 +51,7 @@ import AntCollapseWrap from '@components/ui/AntCollapseWrap.vue'
 import CollapsePlayground from './CollapsePlayground.vue'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+
 const { t } = useI18n()
 const text = 'A dog is a type of domesticated animal. Known for its loyalty and faithfulness, it can be found as a welcome guest in many households across the world.'
 const panels = [
@@ -78,7 +79,7 @@ const ExpandIcon = {
   props: ['isActive'],
   template: '<span :style="{ display:\'inline-block\', transform: isActive ? \"rotate(90deg)\" : \"rotate(0)\" }">▶</span>'
 }
-const customStyle = 'background: #f7f7f7; border-radius: 4px; margin-bottom: 8px; border: 1px solid #ddd;'
+const customStyle = t('Components.CollapseTab.CollapseTab.text.background_f7f7f7_border_radius')
 const doubleNestedPanels = [
   { key: '1', header: 'Pai 1', content: '' },
   { key: '2', header: 'Pai 2', content: '' },

@@ -35,16 +35,29 @@ const zhCN: MessageSchema = {
     today: '今天',
     yesterday: '昨天',
     beforeYesterday: '前天',
+    dayBeforeYesterday: '前天',
     oneDay: '1天',
     last3Days: '最近3天',
     threeDays: '3天',
+    last5Days: '最近5天',
+    fiveDays: '5天',
     last7Days: '最近7天',
     sevenDays: '7天',
     thisWeek: '本周',
+    lastWeek: '上周',
+    twoWeeksAgo: '两周前',
     monSun: '周一至周日',
     last15Days: '最近15天',
     fifteenDays: '15天',
+    last30Days: '最近30天',
+    thirtyDays: '30天',
+    last60Days: '最近60天',
+    sixtyDays: '60天',
+    last90Days: '最近90天',
+    ninetyDays: '90天',
     thisMonth: '本月',
+    lastMonth: '上月',
+    twoMonthsAgo: '两个月前',
     firstLast: '1日至月底',
     thisYear: '今年',
     janDec: '1月至12月',
@@ -104,7 +117,6 @@ const zhCN: MessageSchema = {
     apply: '应用',
     add: '添加',
     close: '关闭',
-    show: '显示',
     view: '查看',
     analyze: '分析',
     remove: '移除',
@@ -279,6 +291,11 @@ const zhCN: MessageSchema = {
       createdPeriod: '创建期间',
       accessTime: '访问时间',
       accessTimeRange: '访问时间范围'
+    },
+    emptyState: {
+      title: '未注册任何程序',
+      description: '通过注册第一个程序开始组织您的服务。在一个地方管理价格、持续时间、会话等。',
+      actionButton: '注册第一个程序'
     }
   },
   agenda: {
@@ -649,6 +666,72 @@ const zhCN: MessageSchema = {
     invalidData: '无效数据'
   },
   pagination: { page: '页', of: '的', itemsPerPage: '每页条目数:', prev: '上一页', next: '下一页' },
+  Commons: {
+    button: {
+      aplicar: '应用',
+      editar: '编辑',
+      ver: '查看',
+      salvar: '保存',
+      restaurar_padroes: '恢复默认值',
+      gradiente: '渐变',
+      cor_solida: '纯色',
+      copiar_json: '复制 JSON',
+      exportar_css: '导出 CSS',
+      fechar: '关闭',
+      horizontal: '水平',
+      vertical: '垂直',
+      enviar: '发送',
+      enviar_multiplos: '发送多个',
+      inbox: '收件箱',
+      zero: '零',
+      overflow_10: '溢出 10',
+      overflow_99: '溢出 99',
+      notificacoes: '通知',
+      offset: '偏移',
+      custom_color: '自定义颜色',
+      adicionar_item: '添加项目',
+      perfil_square: '方形个人资料',
+      inicial_circular: '圆形首字母',
+      imagem_grande: '大图片',
+      emoji_pequeno: '小表情符号'
+    },
+    text: {
+      recomendacoes_pre_sessao: '会话前建议',
+      recomendacoes_pos_sessao: '会话后建议',
+      profissionais: '专业人员',
+      sem_detalhes: '无详细信息',
+      tema_claro: '浅色主题',
+      tema_escuro: '深色主题',
+      resultado: '结果',
+      resultado_1: '结果 1',
+      resultado_2: '结果 2'
+    },
+    heading: {
+      resultado_final: '最终结果'
+    }
+  },
+  Ui: {
+    SearchBar: {
+      heading: {
+        resultado_da_busca: '搜索结果'
+      }
+    }
+  },
+  Modules: {
+    Services: {
+      Ui: {
+        Forms: {
+          ServiceRecommendationsLine: {
+            text: {
+              sem_recomendacoes_pre_pos: '无会话前后建议',
+              sem_recomendacoes_pre_sessao: '无会话前建议',
+              sem_recomendacoes_pos_sessao: '无会话后建议'
+            }
+          }
+        }
+      }
+    }
+  }
 };
 
 export default zhCN;

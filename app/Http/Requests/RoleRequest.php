@@ -9,7 +9,12 @@ class RoleRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['role_name' => 'required|string|max:255', 'slug' => 'required|string|max:255', 'description' => 'string'];
+        return [
+            'role_name' => 'required|string|max:255',
+            'slug' => 'required|string|max:255',
+            'description' => 'string',
+            'is_admin_saas' => 'boolean',
+        ];
     }
 
     public function storeRules(): array

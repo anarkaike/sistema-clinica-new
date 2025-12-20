@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 export default {
   entities: {
     business: {
@@ -33,18 +34,31 @@ export default {
     today: 'Today',
     yesterday: 'Yesterday',
     beforeYesterday: 'Before Yesterday',
+    dayBeforeYesterday: 'Before Yesterday',
     oneDay: '1 day',
     last3Days: 'Last 3 days',
     threeDays: '3 days',
+    last5Days: 'Last 5 days',
+    fiveDays: '5 days',
     last7Days: 'Last 7 days',
     sevenDays: '7 days',
-    thisWeek: 'This week',
+    thisWeek: 'This Week',
+    lastWeek: 'Last Week',
+    twoWeeksAgo: 'Two Weeks Ago',
     monSun: 'Mon to Sun',
     last15Days: 'Last 15 days',
     fifteenDays: '15 days',
-    thisMonth: 'This month',
+    last30Days: 'Last 30 days',
+    thirtyDays: '30 days',
+    last60Days: 'Last 60 days',
+    sixtyDays: '60 days',
+    last90Days: 'Last 90 days',
+    ninetyDays: '90 days',
+    thisMonth: 'This Month',
+    lastMonth: 'Last Month',
+    twoMonthsAgo: 'Two Months Ago',
     firstLast: '1st to last day',
-    thisYear: 'This year',
+    thisYear: 'This Year',
     janDec: 'Jan to Dec',
     select: 'Select period',
     startDate: 'Start date',
@@ -198,7 +212,7 @@ export default {
     roleName: 'Role name',
     slug: 'Slug',
     description: 'Description',
-    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Administrative permissions' },
+    placeholders: { roleName: 'Admin', slug: 'admin', description: t('I18n.Messages.EnUS.text.administrative_permissions') },
     created: 'Role created successfully',
     updated: 'Role updated successfully',
     saveFailed: 'Failed to save',
@@ -230,7 +244,7 @@ export default {
       presetDashboard: 'Dashboard', presetCardVertical: 'Card Vertical', presetMany: 'Many tabs', presetCentered: 'Centered line'
     },
     tags: {
-      title: 'Tags & Badges Playground', subtitle: 'Customize', tagText: 'Tag text', closable: 'closable', dot: 'dot',
+      title: t('I18n.Messages.EnUS.heading.tags_badges_playground'), subtitle: 'Customize', tagText: 'Tag text', closable: 'closable', dot: 'dot',
       count: 'count', overflowCount: 'overflowCount', previewTag: 'Preview Tag', previewBadge: 'Preview Badge', badgeTarget: 'Badge target', status: 'Status',
       presetSuccess: 'Success', presetWarningDot: 'Warning dot', presetCounter: 'Counter 120/99'
     },
@@ -299,7 +313,7 @@ export default {
     donutTitle: 'Patients Origin',
     donutSubtitle: 'How patients find us',
     categorySatisfaction: {
-      title: 'Satisfaction by Category',
+      title: t('I18n.Messages.EnUS.heading.satisfaction_by_category'),
       subtitle: 'Satisfaction distribution by category',
       emptyText: 'Structure available, awaiting feedback categorization',
       linkNote: 'Satisfaction categories do not have structured data yet. See studies at: {path}.'
@@ -404,6 +418,11 @@ export default {
       createdPeriod: 'Creation period',
       accessTime: 'Access time',
       accessTimeRange: 'Access time range'
+    },
+    emptyState: {
+      title: t('I18n.Messages.EnUS.heading.no_procedures_registered'),
+      description: t('I18n.Messages.EnUS.text.start_organizing_your_services'),
+      actionButton: 'Register first procedure'
     }
   },
   sales: {
@@ -557,7 +576,7 @@ export default {
       paletteTitle: 'Color Palette ({appearance})',
       paletteSubtitle: 'Color variations for {appearance} style',
       specialized: {
-        title: 'Buttons with special features',
+        title: t('I18n.Messages.EnUS.heading.buttons_with_special_features_2'),
         subtitle: 'Buttons that allow selection of date, date range, time, time range, single and multiple option selector',
         singleSelection: 'Single Selection',
         multipleSelection: 'Multiple Selection',
@@ -574,7 +593,7 @@ export default {
         }
       },
       default: {
-        title: 'Standard button appearance by function',
+        title: t('I18n.Messages.EnUS.heading.standard_button_appearance_by_2'),
         subtitle: 'Standard styles for buttons with specific functionalities',
         register: 'Register',
         update: 'Update',
@@ -591,7 +610,7 @@ export default {
       quickRegister: 'Quick Register',
       variants: {
         card: {
-          title: 'Modal/Drawer Variations',
+          title: t('I18n.Messages.EnUS.heading.modal_drawer_variations'),
           subtitle: 'Demonstration of sizes, header, footer and placements'
         },
         buttons: {
@@ -613,7 +632,7 @@ export default {
           drawerBottomMd: { label: 'Drawer Bottom MD mask off', title: 'Drawer Bottom' },
           drawerRightLg: { label: 'Drawer Right LG (actions)', title: 'Drawer Actions' },
           mdSubtitleOnly: { label: 'Modal MD (sub)', title: 'MD Sub', subtitle: 'Subtitle only' },
-          smNoIcon: { label: 'Modal SM (no icon)', title: 'SM No Icon' }
+          smNoIcon: { label: 'Modal SM (no icon)', title: t('I18n.Messages.EnUS.heading.sm_no_icon') }
         },
         table: {
           title: 'Variations Summary',
@@ -747,10 +766,10 @@ export default {
         title: 'Responsive Select', subtitle: 'Width controlled by container', container: 'Responsive container', fullWidth: 'Full width'
       },
       selectVirtual: {
-        title: 'Select width/virtual', subtitle: 'dropdownMatchSelectWidth and virtual', noMatchWidth: 'dropdownMatchSelectWidth=false', noVirtual: 'virtual=false', item: 'Item'
+        title: t('I18n.Messages.EnUS.heading.select_width_virtual_2'), subtitle: 'dropdownMatchSelectWidth and virtual', noMatchWidth: 'dropdownMatchSelectWidth=false', noVirtual: 'virtual=false', item: 'Item'
       },
       selectTag: {
-        title: 'Select Tag Render', subtitle: 'Tag customization', multipleRender: 'Multiple render', removable: 'Removable tags'
+        title: t('I18n.Messages.EnUS.heading.select_tag_render'), subtitle: 'Tag customization', multipleRender: 'Multiple render', removable: 'Removable tags'
       },
       selectLabelInValue: {
         title: 'Select labelInValue', subtitle: 'Values with coupled label', single: 'Single with labelInValue', multiple: 'Multiple with labelInValue', searchLabel: 'Search by label', searchValue: 'Search by value', allowClear: 'With allowClear'
@@ -795,7 +814,7 @@ export default {
       title: 'Collapse Playground', subtitle: 'Configure and preview', accordion: 'accordion', bordered: 'bordered',
       panelsPlaceholder: 'panels', expandIcon: 'expandIcon custom', active: 'Active', openAll: 'Open all', closeAll: 'Close all', open23: 'Open 2 and 3', panel: 'Panel', content: 'Content'
     },
-    cardsTab: { title: 'Cards & Statistics', subtitle: 'Variations and types of reusable statistics cards' },
+    cardsTab: { title: t('I18n.Messages.EnUS.heading.cards_statistics'), subtitle: 'Variations and types of reusable statistics cards' },
     cards: {
       headerGridSubtitle: 'All appearance combinations between body and header',
       example: 'Example', content: 'Content', paletteCombos: 'Combinations over color palette',
@@ -876,6 +895,72 @@ export default {
     dark: 'Dark',
     colors: {
       red: 'Red', orange: 'Orange', amber: 'Amber', yellow: 'Yellow', lime: 'Lime', green: 'Green', emerald: 'Emerald', teal: 'Teal', cyan: 'Cyan', sky: 'Sky', blue: 'Blue', indigo: 'Indigo', violet: 'Violet', purple: 'Purple', fuchsia: 'Fuchsia', pink: 'Pink', rose: 'Rose', slate: 'Slate', gray: 'Gray', zinc: 'Zinc', neutral: 'Neutral', stone: 'Stone'
+    }
+  },
+  Commons: {
+    button: {
+      aplicar: 'Apply',
+      editar: 'Edit',
+      ver: 'View',
+      salvar: 'Save',
+      restaurar_padroes: 'Restore Defaults',
+      gradiente: 'Gradient',
+      cor_solida: 'Solid Color',
+      copiar_json: 'Copy JSON',
+      exportar_css: 'Export CSS',
+      fechar: 'Close',
+      horizontal: 'Horizontal',
+      vertical: 'Vertical',
+      enviar: 'Send',
+      enviar_multiplos: 'Send multiple',
+      inbox: 'Inbox',
+      zero: 'Zero',
+      overflow_10: 'Overflow 10',
+      overflow_99: 'Overflow 99',
+      notificacoes: 'Notifications',
+      offset: 'Offset',
+      custom_color: 'Custom color',
+      adicionar_item: 'Add item',
+      perfil_square: 'Square profile',
+      inicial_circular: 'Circular initial',
+      imagem_grande: 'Large image',
+      emoji_pequeno: 'Small emoji'
+    },
+    text: {
+      recomendacoes_pre_sessao: 'Pre-Session Recommendations',
+      recomendacoes_pos_sessao: 'Post-Session Recommendations',
+      profissionais: 'Professionals',
+      sem_detalhes: 'No details',
+      tema_claro: 'Light theme',
+      tema_escuro: 'Dark theme',
+      resultado: 'Result',
+      resultado_1: 'Result 1',
+      resultado_2: 'Result 2'
+    },
+    heading: {
+      resultado_final: 'Final Result'
+    }
+  },
+  Ui: {
+    SearchBar: {
+      heading: {
+        resultado_da_busca: 'Search results'
+      }
+    }
+  },
+  Modules: {
+    Services: {
+      Ui: {
+        Forms: {
+          ServiceRecommendationsLine: {
+            text: {
+              sem_recomendacoes_pre_pos: 'No Pre/Post Session Recommendations',
+              sem_recomendacoes_pre_sessao: 'No Pre-Session Recommendations',
+              sem_recomendacoes_pos_sessao: 'No Post-Session Recommendations'
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -35,16 +35,29 @@ const jaJP: MessageSchema = {
     today: '今日',
     yesterday: '昨日',
     beforeYesterday: '一昨日',
+    dayBeforeYesterday: '一昨日',
     oneDay: '1日',
     last3Days: '過去3日間',
     threeDays: '3日間',
+    last5Days: '過去5日間',
+    fiveDays: '5日間',
     last7Days: '過去7日間',
     sevenDays: '7日間',
     thisWeek: '今週',
+    lastWeek: '先週',
+    twoWeeksAgo: '2週間前',
     monSun: '月〜日',
     last15Days: '過去15日間',
     fifteenDays: '15日間',
+    last30Days: '過去30日間',
+    thirtyDays: '30日間',
+    last60Days: '過去60日間',
+    sixtyDays: '60日間',
+    last90Days: '過去90日間',
+    ninetyDays: '90日間',
     thisMonth: '今月',
+    lastMonth: '先月',
+    twoMonthsAgo: '2ヶ月前',
     firstLast: '1日から末日まで',
     thisYear: '今年',
     janDec: '1月〜12月',
@@ -70,8 +83,8 @@ const jaJP: MessageSchema = {
     yourName: 'お名前',
     seuEmail: 'メールアドレス',
     passwordConfirm: 'パスワード確認',
-    sendResetLink:   'パスワードをリセットする',
-    forgotPassword:  'パスワードを忘れた場合はこちら',
+    sendResetLink: 'パスワードをリセットする',
+    forgotPassword: 'パスワードを忘れた場合はこちら',
     creatingSession: 'セッションを作成しています...'
   },
   common: {
@@ -98,7 +111,6 @@ const jaJP: MessageSchema = {
     apply: '適用',
     add: '追加',
     close: '閉じる',
-    show: '表示',
     view: '表示',
     analyze: '分析',
     remove: '削除',
@@ -110,8 +122,8 @@ const jaJP: MessageSchema = {
     beta: 'ベータ',
     gamma: 'ガンマ',
     delta: 'デルタ',
-    monthsShort: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
-    weekdaysShort: ['日','月','火','水','木','金','土'],
+    monthsShort: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+    weekdaysShort: ['日', '月', '火', '水', '木', '金', '土'],
     statusLabels: {
       confirmed: '確定',
       noShow: '未来院',
@@ -336,6 +348,11 @@ const jaJP: MessageSchema = {
       createdPeriod: '作成期間',
       accessTime: 'アクセス時間',
       accessTimeRange: 'アクセス時間範囲'
+    },
+    emptyState: {
+      title: '登録された手順がありません',
+      description: '最初の手順を登録して、サービスの整理を始めましょう。価格、所要時間、セッションなどを一箇所で管理できます。',
+      actionButton: '最初の手順を登録'
     }
   },
   agenda: {
@@ -477,19 +494,19 @@ const jaJP: MessageSchema = {
       logo: 'ロゴ',
       loginBackground: 'ログイン画面の背景'
     },
-  clinicInfo: 'クリニック情報',
-  unitName: '拠点名',
-  contactEmail: '連絡用メール',
-  phone: '電話番号',
-  timezone: 'タイムゾーン',
-  time: {
-    selectTime: '時間を選択',
-    rangeLabel: '時間範囲'
-  },
-  date: {
-    selectLabel: '日付を選択'
-  },
-  timezones: { sao_paulo_utc3: 'サンパウロ (UTC-3)' },
+    clinicInfo: 'クリニック情報',
+    unitName: '拠点名',
+    contactEmail: '連絡用メール',
+    phone: '電話番号',
+    timezone: 'タイムゾーン',
+    time: {
+      selectTime: '時間を選択',
+      rangeLabel: '時間範囲'
+    },
+    date: {
+      selectLabel: '日付を選択'
+    },
+    timezones: { sao_paulo_utc3: 'サンパウロ (UTC-3)' },
     address: '住所',
     openingHours: '営業時間',
     repeatHours: '営業時間の繰り返し',
@@ -681,6 +698,72 @@ const jaJP: MessageSchema = {
     invalidData: '無効なデータ'
   },
   pagination: { page: 'ページ', of: 'の', itemsPerPage: '1ページあたりの件数:', prev: '前へ', next: '次へ' },
+  Commons: {
+    button: {
+      aplicar: '適用',
+      editar: '編集',
+      ver: '表示',
+      salvar: '保存',
+      restaurar_padroes: 'デフォルトに戻す',
+      gradiente: 'グラデーション',
+      cor_solida: '単色',
+      copiar_json: 'JSONをコピー',
+      exportar_css: 'CSSをエクスポート',
+      fechar: '閉じる',
+      horizontal: '水平',
+      vertical: '垂直',
+      enviar: '送信',
+      enviar_multiplos: '複数送信',
+      inbox: '受信トレイ',
+      zero: 'ゼロ',
+      overflow_10: 'オーバーフロー 10',
+      overflow_99: 'オーバーフロー 99',
+      notificacoes: '通知',
+      offset: 'オフセット',
+      custom_color: 'カスタムカラー',
+      adicionar_item: '項目を追加',
+      perfil_square: '正方形プロフィール',
+      inicial_circular: '円形イニシャル',
+      imagem_grande: '大きな画像',
+      emoji_pequeno: '小さな絵文字'
+    },
+    text: {
+      recomendacoes_pre_sessao: 'セッション前の推奨事項',
+      recomendacoes_pos_sessao: 'セッション後の推奨事項',
+      profissionais: '専門家',
+      sem_detalhes: '詳細なし',
+      tema_claro: 'ライトテーマ',
+      tema_escuro: 'ダークテーマ',
+      resultado: '結果',
+      resultado_1: '結果 1',
+      resultado_2: '結果 2'
+    },
+    heading: {
+      resultado_final: '最終結果'
+    }
+  },
+  Ui: {
+    SearchBar: {
+      heading: {
+        resultado_da_busca: '検索結果'
+      }
+    }
+  },
+  Modules: {
+    Services: {
+      Ui: {
+        Forms: {
+          ServiceRecommendationsLine: {
+            text: {
+              sem_recomendacoes_pre_pos: 'セッション前後の推奨事項なし',
+              sem_recomendacoes_pre_sessao: 'セッション前の推奨事項なし',
+              sem_recomendacoes_pos_sessao: 'セッション後の推奨事項なし'
+            }
+          }
+        }
+      }
+    }
+  }
 };
 
 export default jaJP;

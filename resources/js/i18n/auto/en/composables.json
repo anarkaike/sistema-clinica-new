@@ -1,0 +1,38 @@
+{
+  "Composables": {
+    "Tests": {
+      "GridCards": {
+        "spec": {
+          "text": {
+            "exposes_card_presets_as": "exposes card presets as reactive properties"
+          }
+        }
+      },
+      "GridCols": {
+        "spec": {
+          "text": {
+            "aceita_breakpoints_explicitos": "aceita breakpoints explícitos",
+            "aplica_colunas_por_densidade": "aplica colunas por densidade",
+            "expande_preset_card_mini": "expande preset card-mini para 2/linha normal e 6/linha compacto",
+            "expande_presets_de_cards": "expande presets de cards"
+          }
+        }
+      },
+      "GridUnified": {
+        "spec": {
+          "text": {
+            "retorna_cards_e_charts": "retorna cards e charts reativos em um único objeto"
+          }
+        }
+      },
+      "LayoutDensity": {
+        "spec": {
+          "text": {
+            "inicia_com_valor_padrao": "inicia com valor padrão e alterna corretamente",
+            "retorna_classes_conforme_densidade": "retorna classes conforme densidade"
+          }
+        }
+      }
+    }
+  }
+}

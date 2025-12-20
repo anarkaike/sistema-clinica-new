@@ -2,8 +2,8 @@
   <div>
     <SessionHeader title="JSON de Configuração">
       <template #actions>
-        <a-button size="small" @click="copyJson">Copiar JSON</a-button>
-        <a-button size="small" @click="exportCss">Exportar CSS</a-button>
+        <a-button size="small" @click="copyJson">{{$t('Commons.button.copiar_json')}}</a-button>
+        <a-button size="small" @click="exportCss">{{$t('Commons.button.exportar_css')}}</a-button>
       </template>
     </SessionHeader>
     <a-tabs v-model:activeKey="screenForm.activeJson" class="w-full">

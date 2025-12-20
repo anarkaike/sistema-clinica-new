@@ -11,7 +11,6 @@
       { label: '2 excluídos', value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
     ]"
     >
-
     <template #header-actions>
       <slot name="header-actions" />
       <CreateUpdateButton v-if="props.formComponent" :label="props.createButtonLabel" icon="Plus" @click="openFormModal()" />
@@ -54,8 +53,6 @@ import { RefreshCcw } from 'lucide-vue-next'
 import { useModal } from '@/composables/useModal'
 import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'
 import GlobalButton from '@/components/ui/buttons/GlobalButton.vue'
-import PrintDropdownButton from '@/components/ui/buttons/PrintDropdownButton.vue'
-import SendDropdownButton from '@/components/ui/buttons/SendDropdownButton.vue'
 import ModalHeaderActionsDropdown from '@/components/ui/buttons/ModalHeaderActionsDropdown.vue'
 
 const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')

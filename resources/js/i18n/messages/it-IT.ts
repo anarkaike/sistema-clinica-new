@@ -1,4 +1,5 @@
 import { MessageSchema } from '../index';
+import { t } from '@/i18n';
 
 const itIT: MessageSchema = {
   entities: {
@@ -35,18 +36,31 @@ const itIT: MessageSchema = {
     today: 'Oggi',
     yesterday: 'Ieri',
     beforeYesterday: 'L\'altro ieri',
+    dayBeforeYesterday: 'L\'altro ieri',
     oneDay: '1 giorno',
     last3Days: 'Ultimi 3 giorni',
     threeDays: '3 giorni',
+    last5Days: 'Ultimi 5 giorni',
+    fiveDays: '5 giorni',
     last7Days: 'Ultimi 7 giorni',
     sevenDays: '7 giorni',
-    thisWeek: 'Questa settimana',
+    thisWeek: 'Questa Settimana',
+    lastWeek: 'Settimana Scorsa',
+    twoWeeksAgo: 'Due Settimane Fa',
     monSun: 'Lun a Dom',
     last15Days: 'Ultimi 15 giorni',
     fifteenDays: '15 giorni',
-    thisMonth: 'Questo mese',
+    last30Days: 'Ultimi 30 giorni',
+    thirtyDays: '30 giorni',
+    last60Days: 'Ultimi 60 giorni',
+    sixtyDays: '60 giorni',
+    last90Days: 'Ultimi 90 giorni',
+    ninetyDays: '90 giorni',
+    thisMonth: 'Questo Mese',
+    lastMonth: 'Mese Scorso',
+    twoMonthsAgo: 'Due Mesi Fa',
     firstLast: '1° all\'ultimo giorno',
-    thisYear: 'Quest\'anno',
+    thisYear: 'Quest\'Anno',
     janDec: 'Gen a Dic',
     select: 'Seleziona periodo',
     startDate: 'Data iniziale',
@@ -70,8 +84,8 @@ const itIT: MessageSchema = {
     yourName: 'Il tuo nome',
     seuEmail: 'La tua email',
     passwordConfirm: 'Conferma password',
-    sendResetLink:   'Reimposta password',
-    forgotPassword:  'Hai dimenticato la password',
+    sendResetLink: 'Reimposta password',
+    forgotPassword: 'Hai dimenticato la password',
     creatingSession: 'Creazione della sessione...'
   },
   common: {
@@ -98,7 +112,6 @@ const itIT: MessageSchema = {
     apply: 'Applica',
     add: 'Aggiungi',
     close: 'Chiudi',
-    show: 'Mostra',
     view: 'Visualizza',
     analyze: 'Analizza',
     remove: 'Rimuovi',
@@ -110,8 +123,8 @@ const itIT: MessageSchema = {
     beta: 'Beta',
     gamma: 'Gamma',
     delta: 'Delta',
-    monthsShort: ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],
-    weekdaysShort: ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'],
+    monthsShort: ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'],
+    weekdaysShort: ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'],
     statusLabels: {
       confirmed: 'Confermati',
       noShow: 'Assenti',
@@ -343,6 +356,11 @@ const itIT: MessageSchema = {
       createdPeriod: 'Periodo di creazione',
       accessTime: 'Ora di accesso',
       accessTimeRange: 'Intervallo di accesso'
+    },
+    emptyState: {
+      title: t('I18n.Messages.ItIT.heading.nessuna_procedura_registrata'),
+      description: 'Inizia a organizzare i tuoi servizi registrando la prima procedura. Gestisci prezzi, durate, sessioni e molto altro in un unico posto.',
+      actionButton: 'Registra prima procedura'
     }
   },
   agenda: {
@@ -352,7 +370,7 @@ const itIT: MessageSchema = {
     searchProcedures: 'Cerca procedure...', period: 'Periodo', thisWeek: 'Questa settimana', thisMonth: 'Questo mese', todayPill: 'oggi'
   },
   experience: {
-    title: 'Esperienza del Paziente',
+    title: t('I18n.Messages.ItIT.heading.esperienza_del_paziente'),
     subtitle: 'Metriche di soddisfazione e relazione con i pazienti',
     actions: { feedback: 'Feedback', npsSurvey: 'Sondaggio NPS' },
     cards: {
@@ -372,7 +390,7 @@ const itIT: MessageSchema = {
     donutTitle: 'Origine dei Pazienti',
     donutSubtitle: 'Come i pazienti ci trovano',
     categorySatisfaction: {
-      title: 'Soddisfazione per Categoria',
+      title: t('I18n.Messages.ItIT.heading.soddisfazione_per_categoria'),
       subtitle: 'Distribuzione della soddisfazione per categoria',
       emptyText: 'Struttura disponibile in attesa di categorizzazione dei feedback',
       linkNote: 'Le categorie di soddisfazione non hanno ancora dati strutturati. Vedi studi: {path}.'
@@ -526,7 +544,7 @@ const itIT: MessageSchema = {
       full: 'Tema completo',
       filtered: 'Filtrato per tavolozza e aspetto',
     },
-    title: 'Generatore di temi',
+    title: t('I18n.Messages.ItIT.heading.generatore_di_temi_2'),
     themeLabel: 'Tema',
     paletteLabel: 'Tavolozza colori:',
     appearanceLabel: 'Aspetto',
@@ -558,7 +576,7 @@ const itIT: MessageSchema = {
     },
     main: {
       name: 'Nome del tema:',
-      description: 'Descrizione del tema',
+      description: t('I18n.Messages.ItIT.text.descrizione_del_tema'),
       status: 'Stato del tema:',
       active: 'Attivo',
       inactive: 'Inattivo',
@@ -681,6 +699,72 @@ const itIT: MessageSchema = {
     invalidData: 'Dati non validi'
   },
   pagination: { page: 'Pagina', of: 'di', itemsPerPage: 'Elementi per pagina:', prev: 'Precedente', next: 'Successivo' },
+  Commons: {
+    button: {
+      aplicar: 'Applica',
+      editar: 'Modifica',
+      ver: 'Visualizza',
+      salvar: 'Salva',
+      restaurar_padroes: 'Ripristina impostazioni predefinite',
+      gradiente: 'Sfumatura',
+      cor_solida: 'Colore solido',
+      copiar_json: 'Copia JSON',
+      exportar_css: 'Esporta CSS',
+      fechar: 'Chiudi',
+      horizontal: 'Orizzontale',
+      vertical: 'Verticale',
+      enviar: 'Invia',
+      enviar_multiplos: 'Invia multipli',
+      inbox: 'Posta in arrivo',
+      zero: 'Zero',
+      overflow_10: 'Overflow 10',
+      overflow_99: 'Overflow 99',
+      notificacoes: 'Notifiche',
+      offset: 'Offset',
+      custom_color: 'Colore personalizzato',
+      adicionar_item: 'Aggiungi elemento',
+      perfil_square: 'Profilo quadrato',
+      inicial_circular: 'Iniziale circolare',
+      imagem_grande: 'Immagine grande',
+      emoji_pequeno: 'Emoji piccolo'
+    },
+    text: {
+      recomendacoes_pre_sessao: 'Raccomandazioni Pre-Sessione',
+      recomendacoes_pos_sessao: 'Raccomandazioni Post-Sessione',
+      profissionais: 'Professionisti',
+      sem_detalhes: 'Nessun dettaglio',
+      tema_claro: 'Tema chiaro',
+      tema_escuro: 'Tema scuro',
+      resultado: 'Risultato',
+      resultado_1: 'Risultato 1',
+      resultado_2: 'Risultato 2'
+    },
+    heading: {
+      resultado_final: 'Risultato Finale'
+    }
+  },
+  Ui: {
+    SearchBar: {
+      heading: {
+        resultado_da_busca: 'Risultati della ricerca'
+      }
+    }
+  },
+  Modules: {
+    Services: {
+      Ui: {
+        Forms: {
+          ServiceRecommendationsLine: {
+            text: {
+              sem_recomendacoes_pre_pos: 'Nessuna Raccomandazione Pre/Post Sessione',
+              sem_recomendacoes_pre_sessao: 'Nessuna Raccomandazione Pre-Sessione',
+              sem_recomendacoes_pos_sessao: 'Nessuna Raccomandazione Post-Sessione'
+            }
+          }
+        }
+      }
+    }
+  }
 };
 
 export default itIT;

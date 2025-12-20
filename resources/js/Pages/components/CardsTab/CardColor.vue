@@ -1,8 +1,8 @@
 <template>
   <Card :title="`Card ${variant} ${appearance}`" :subtitle="t('components.cards.monthSales')" :appearance="appearance" :variant="variant" actions headerIcon="CircleDollarSign">
-    <div>Conteúdo do card</div>
-    <div>Conteúdo do card</div>
-    <div>Conteúdo do card</div>
+    <div>{{$t('Components.CardsTab.CardColor.text.conteudo_do_card')}}</div>
+    <div>{{$t('Components.CardsTab.CardColor.text.conteudo_do_card')}}</div>
+    <div>{{$t('Components.CardsTab.CardColor.text.conteudo_do_card')}}</div>
   </Card>
 </template>
 

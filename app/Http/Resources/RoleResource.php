@@ -11,6 +11,7 @@ class RoleResource extends BaseResource
             'role_name' => $this->role_name,
             'slug' => $this->slug,
             'description' => $this->description,
+            'is_admin_saas' => $this->is_admin_saas ?? false,
             'created_at' => $this->iso($this->created_at),
             'updated_at' => $this->iso($this->updated_at),
         ];

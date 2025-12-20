@@ -1,9 +1,9 @@
 <template>
   <div class="space-y-4">
-    <div class="text-sm font-bold">Modificadores Globais</div>
+    <div class="text-sm font-bold">{{$t('Commons.text.modificadores_globais')}}</div>
     <div class="text-xs">Defina operações padrão por aparência e escopo (default/header/footer).</div>
     <div class="rounded border p-3 bg-white">
-      <div class="text-xs font-semibold mb-2">Base por Paleta</div>
+      <div class="text-xs font-semibold mb-2">{{$t('ThemeBuilder.Components.GlobalModifies.text.base_por_paleta')}}</div>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
         <label v-for="v in variantKeys" :key="'base-'+v" class="text-xs">
           {{ v }}
@@ -33,9 +33,9 @@
       </div>
     </div>
     <div class="flex items-center gap-2">
-      <a-button type="primary" @click="save">Salvar</a-button>
-      <a-button @click="reset">Restaurar Padrões</a-button>
-      <span class="text-xs" v-if="saved">Salvo</span>
+      <a-button type="primary" @click="save">{{$t('Commons.button.salvar')}}</a-button>
+      <a-button @click="reset">{{$t('Commons.button.restaurar_padroes')}}</a-button>
+      <span class="text-xs" v-if="saved">{{$t('Commons.text.salvo')}}</span>
     </div>
   </div>
 </template>

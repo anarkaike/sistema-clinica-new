@@ -95,7 +95,7 @@
           </div>
           <div class="space-y-4" :class="formData.business.colors.bgLoginClasses">
               <div class="order-3 space-y-2">
-                <label class="text-xs text-neutral-500">Fundo do Login</label>
+                <label class="text-xs text-neutral-500">{{$t('NewPages.Settings.Tabs.GeneralSettingsTab.label.fundo_do_login')}}</label>
                 <BackgroundPicker 
                     v-model:modelValue="formData.business.colors.bgLogin"
                     v-model:fileList="loginBgFiles"

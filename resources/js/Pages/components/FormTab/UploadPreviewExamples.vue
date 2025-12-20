@@ -10,14 +10,14 @@
       <div class="space-y-2">
         <div class="text-sm">{{ t('components.form.pictureCardWithPreview') }}</div>
         <a-upload v-model:fileList="files2" list-type="picture-card" :onPreview="handlePreview">
-          <div>Upload</div>
+          <div>{{$t('Commons.text.upload')}}</div>
         </a-upload>
       </div>
     </div>
     <AppModal v-model:open="previewOpen" :title="t('components.form.preview')" size="sm">
       <img :src="previewImage" alt="preview" class="max-w-full" />
       <template #footer>
-        <div class="flex justify-end w-full"><a-button @click="previewOpen=false">{{ t('common.close') || 'Fechar' }}</a-button></div>
+        <div class="flex justify-end w-full"><a-button @click="previewOpen=false">{{ t('common.close') || $t('Commons.button.fechar') }}</a-button></div>
       </template>
     </AppModal>
   </Card>

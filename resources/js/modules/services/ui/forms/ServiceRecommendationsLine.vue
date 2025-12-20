@@ -4,20 +4,20 @@
     <div class="flex-auto flex justify-end -mb-[5px] -mt-[5px] -mr-[10px]">
       <a-tag tooltip="aaa" class="!text-green-600 !text-[10px] font-normal" v-if="localForm.pre_service_recommendations!==''">
         <CheckOutlined class="mr-1" />
-        Recomendações Pré-Sessão
+        {{$t('Commons.text.recomendacoes_pre_sessao')}}
       </a-tag>
       <a-tag class="!text-[10px] !text-green -600 font-normal" v-if="localForm.pos_service_recommendations!==''">
         <CheckOutlined class="mr-1" />
-        Recomendações Pós-Sessão
+        {{$t('Commons.text.recomendacoes_pos_sessao')}}
       </a-tag>
       <a-tag 
         class="!text-[10px] !text-orange-800 font-normal !hidden md:!block" 
         v-if="localForm.pre_service_recommendations==='' || localForm.pos_service_recommendations===''"
       >
         <ExclamationCircleOutlined class="!text-orange-500 -top-[0.5px] relative mr-1" />
-        <template v-if="localForm.pre_service_recommendations.trim()==='' && localForm.pos_service_recommendations.trim()===''">Sem Recomendações Pré/Pos Sessão</template>
-        <template v-else-if="localForm.pre_service_recommendations.trim()===''">Sem Recomendações Pré Sessão</template>
-        <template v-else>Sem Recomendações Pós Sessão</template>
+        <template v-if="localForm.pre_service_recommendations.trim()==='' && localForm.pos_service_recommendations.trim()===''">{{$t('Modules.Services.Ui.Forms.ServiceRecommendationsLine.text.sem_recomendacoes_pre_pos')}}</template>
+        <template v-else-if="localForm.pre_service_recommendations.trim()===''">{{$t('Modules.Services.Ui.Forms.ServiceRecommendationsLine.text.sem_recomendacoes_pre_sessao')}}</template>
+        <template v-else>{{$t('Modules.Services.Ui.Forms.ServiceRecommendationsLine.text.sem_recomendacoes_pos_sessao')}}</template>
       </a-tag>
     </div>
   </div>

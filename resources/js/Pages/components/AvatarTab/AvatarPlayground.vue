@@ -11,7 +11,7 @@
         <a-input-number v-model:value="gap" :min="0" :max="8" placeholder="gap" />
       </div>
       <div class="space-y-2">
-        <div class="text-sm">Preview</div>
+        <div class="text-sm">{{$t('Commons.text.preview')}}</div>
         <AntAvatar :size="size" :shape="shape" :style="{ backgroundColor: bg }" :gap="gap">
           <template v-if="mode==='letter'">{{ letter }}</template>
           <template v-else-if="mode==='image'">
@@ -24,10 +24,10 @@
       </div>
     </div>
     <div class="mt-4 flex flex-wrap gap-2">
-      <a-button @click="presetPerfil">Perfil square</a-button>
-      <a-button @click="presetInicial">Inicial circular</a-button>
-      <a-button @click="presetImagem">Imagem grande</a-button>
-      <a-button @click="presetEmoji">Emoji pequeno</a-button>
+      <a-button @click="presetPerfil">{{$t('Commons.button.perfil_square')}}</a-button>
+      <a-button @click="presetInicial">{{$t('Commons.button.inicial_circular')}}</a-button>
+      <a-button @click="presetImagem">{{$t('Commons.button.imagem_grande')}}</a-button>
+      <a-button @click="presetEmoji">{{$t('Commons.button.emoji_pequeno')}}</a-button>
     </div>
   </Card>
 </template>
