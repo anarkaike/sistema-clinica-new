@@ -14,10 +14,13 @@ class ServiceCategoryFactory extends Factory
 
     public function definition(): array
     {
+        $business = Business::factory()->create();
+        $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        
         return [
             'market_vertical_id' => MarketVertical::factory(),
-            'business_id' => Business::factory(),
-            'business_unit_id' => BusinessUnit::factory(),
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
             'name' => fake()->name(),
             'is_active' => fake()->boolean(),
             'created_by' => fake()->randomNumber(),

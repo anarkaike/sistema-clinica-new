@@ -3,6 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\Business;
+use App\Models\BusinessUnit;
+use App\Models\Membership;
+use App\Models\Role;
 use App\Models\ServiceCategory;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -14,6 +17,7 @@ class ServiceCategoriesCrudTest extends TestCase
 
     protected $user;
     protected $business;
+    protected $role;
 
     protected function setUp(): void
     {
@@ -21,8 +25,15 @@ class ServiceCategoriesCrudTest extends TestCase
         
         // Setup Tenant and User
         $this->business = Business::factory()->create();
-        $this->user = User::factory()->create([
+        $this->user = User::factory()->create();
+        $this->role = Role::factory()->create();
+        $unit = BusinessUnit::factory()->create(['business_id' => $this->business->business_id]);
+        
+        Membership::factory()->create([
+            'user_id' => $this->user->id,
             'business_id' => $this->business->business_id,
+            'business_unit_id' => $unit->business_unit_id,
+            'role_id' => $this->role->role_id,
         ]);
     }
 
@@ -43,11 +54,11 @@ class ServiceCategoriesCrudTest extends TestCase
     {
         $data = [
             'name' => 'Nova Categoria',
-            'description' => 'Descrição da categoria',
             'is_active' => true,
         ];
 
         $response = $this->actingAs($this->user)
+            ->withHeader('X-Business-Id', (string) $this->business->business_id)
             ->postJson('/api/v1/service-categories', $data);
 
         $response->assertStatus(201)
@@ -71,6 +82,7 @@ class ServiceCategoriesCrudTest extends TestCase
         ];
 
         $response = $this->actingAs($this->user)
+            ->withHeader('X-Business-Id', (string) $this->business->business_id)
             ->putJson("/api/v1/service-categories/{$category->service_categorie_id}", $data);
 
         $response->assertStatus(200)
@@ -110,14 +122,16 @@ class ServiceCategoriesCrudTest extends TestCase
 
         // Try to view
         $response = $this->actingAs($this->user)
+            ->withHeader('X-Business-Id', (string) $this->business->business_id)
             ->getJson("/api/v1/service-categories/{$otherCategory->service_categorie_id}");
         
-        $response->assertStatus(404); // or 403, Orion usually returns 404 for scoped queries
+        $response->assertStatus(403); // Policy blocks access to other tenant's resources
 
         // Try to update
         $response = $this->actingAs($this->user)
+            ->withHeader('X-Business-Id', (string) $this->business->business_id)
             ->putJson("/api/v1/service-categories/{$otherCategory->service_categorie_id}", ['name' => 'Hacked']);
         
-        $response->assertStatus(404);
+        $response->assertStatus(403);
     }
 }

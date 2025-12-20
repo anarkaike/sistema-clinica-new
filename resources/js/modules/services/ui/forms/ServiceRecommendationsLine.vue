@@ -11,7 +11,7 @@
         Recomendações Pós-Sessão
       </a-tag>
       <a-tag 
-        class="!text-[10px] !text-orange-800 font-normal" 
+        class="!text-[10px] !text-orange-800 font-normal !hidden md:!block" 
         v-if="localForm.pre_service_recommendations==='' || localForm.pos_service_recommendations===''"
       >
         <ExclamationCircleOutlined class="!text-orange-500 -top-[0.5px] relative mr-1" />

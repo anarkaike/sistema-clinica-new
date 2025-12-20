@@ -59,7 +59,7 @@ class BusinessUnitSettingsTest extends TestCase
         ];
 
         // Call API
-        $response = $this->putJson("/api/v1/business_units/{$unit->business_unit_id}", $payload);
+        $response = $this->putJson("/api/v1/business-units/{$unit->business_unit_id}", $payload);
 
         $response->assertStatus(200);
         

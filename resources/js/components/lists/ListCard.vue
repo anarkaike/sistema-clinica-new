@@ -23,35 +23,42 @@
   </div>
   </template>
 
-<script setup>
+<script setup lang="ts" generic="T extends { id?: string | number }">
 import { reactive, watch, computed, useAttrs } from 'vue'
-import ListCardItem from '@components/lists/ListCardItem.vue'
-import EditButton from '@components/ui/buttons/EditButton.vue'
-import DeleteConfirmButton from '@components/ui/buttons/DeleteConfirmButton.vue'
-import ViewButton from '@components/ui/buttons/ViewButton.vue'
-import FocalContextButton from '../ui/buttons/FocalContextButton.vue'
+import ListCardItem         from '@components/lists/ListCardItem.vue'
+import EditButton           from '@components/ui/buttons/EditButton.vue'
+import DeleteConfirmButton  from '@components/ui/buttons/DeleteConfirmButton.vue'
+import ViewButton           from '@components/ui/buttons/ViewButton.vue'
+import FocalContextButton   from '../ui/buttons/FocalContextButton.vue'
 
-const props = defineProps({
-  items: { type: Array, default: () => [] },
-  keyField: { type: String, default: 'id' },
-  expandedMap: { type: Object, default: () => ({}) },
-  singleExpand: { type: Boolean, default: false },
-  persistId: { type: String, default: '' },
-  persistAuto: { type: Boolean, default: false },
-})
-const emit = defineEmits(['update:expandedMap'])
+interface ListCardProps<T> {
+  items: T[];
+  keyField?: string;
+  expandedMap?: Record<string, boolean>;
+  singleExpand?: boolean;
+  persistId?: string;
+  persistAuto?: boolean;
+}
+
+const props = defineProps<ListCardProps<T>>()
+
+interface ListCardEmits {
+  (event: 'update:expandedMap', value: Record<string, boolean>): void;
+}
+
+const emit = defineEmits<ListCardEmits>()
 
 const attrs = useAttrs()
 
-const hasEditClick = computed(() => !!attrs['onEditClick'])
-const hasDeleteClick = computed(() => !!attrs['onDeleteClick'])
-const hasViewClick = computed(() => !!attrs['onViewClick'])
+const hasEditClick = computed(()      => !!attrs['onEditClick'])
+const hasDeleteClick = computed(()    => !!attrs['onDeleteClick'])
+const hasViewClick = computed(()      => !!attrs['onViewClick'])
 const hasDashboardClick = computed(() => !!attrs['onDashboardClick'])
 
-const editClick = (item) => attrs['onEditClick']?.(item)
-const deleteClick = (item) => attrs['onDeleteClick']?.(item)
-const viewClick = (item) => attrs['onViewClick']?.(item)
-const dashboardClick = (item) => attrs['onDashboardClick']?.(item)
+const editClick = (item: T)           => (attrs['onEditClick']      as Function)?.(item)
+const deleteClick = (item: T)         => (attrs['onDeleteClick']    as Function)?.(item)
+const viewClick = (item: T)           => (attrs['onViewClick']      as Function)?.(item)
+const dashboardClick = (item: T)      => (attrs['onDashboardClick'] as Function)?.(item)
 
 
 function getPath(){ try { return new URL(window.location.href).pathname || '' } catch { return '' } }
@@ -74,8 +81,8 @@ watch(() => props.expandedMap, v => { Object.keys(localExpanded).forEach(k => de
 
 function persist(){ try { if (STORE_KEY) localStorage.setItem(STORE_KEY, JSON.stringify(localExpanded)) } catch {} }
 
-function getKey(item, idx){ return props.keyField ? item?.[props.keyField] ?? idx : idx }
-function onChildToggle(key, val){
+function getKey(item: T, idx: number){ return props.keyField ? (item as any)?.[props.keyField] ?? idx : idx }
+function onChildToggle(key: string | number, val: boolean){
   if (props.singleExpand && val) {
     Object.keys(localExpanded).forEach(k => { if (String(k) !== String(key)) localExpanded[k] = false })
   }

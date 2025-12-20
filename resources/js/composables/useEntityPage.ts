@@ -1,0 +1,93 @@
+import { ref, computed, type Ref, type ComputedRef } from 'vue'
+import { useAuthStore } from '../stores/auth'
+import { pinia } from '../stores'
+import { storeToRefs } from 'pinia'
+import { useFilteredPagedList } from '../common/lists/useFilteredPagedList'
+import { useEntityIndex } from '../common/lists/useEntityIndex'
+import { useFilterCounts } from './useFilterCounts'
+
+interface UseEntityPageOptions<T> {
+  store: any
+  keys: {
+    summary: (businessId: number, params: { search: string; filters: Record<string, any> }) => readonly unknown[]
+    list: (businessId: number, params: any) => readonly unknown[]
+  }
+  resyncFn: (businessId: number, params: any) => Promise<any>
+  matchFn: (item: T, searchTerm: string) => boolean
+  scopeFn: (items: T[], businessId: number) => T[]
+  filterCategories: ComputedRef<any[]>
+  keyToString: (key: readonly unknown[]) => string
+}
+
+export function useEntityPage<T extends { id?: string | number }>(options: UseEntityPageOptions<T>) {
+  const {
+    store,
+    keys,
+    resyncFn,
+    matchFn,
+    scopeFn,
+    filterCategories,
+    keyToString
+  } = options
+
+  const auth = useAuthStore(pinia)
+  const businessId = computed(() => Number(auth?.user?.business_id || 0))
+  
+  const { records } = storeToRefs(store)
+  
+  const search = ref('')
+  const page = ref(1)
+  const pageSize = ref(5)
+  const filters = ref<Record<string, any>>({})
+  const editingEntity = ref<T | null>(null)
+
+  const { meta } = useFilteredPagedList(records, {
+    businessIdRef: businessId,
+    searchRef: search,
+    pageRef: page,
+    perPageRef: pageSize,
+    matchFn: matchFn as any,
+    scopeFn: scopeFn as any
+  })
+
+  const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(
+    businessId,
+    store,
+    keys,
+    resyncFn,
+    {
+      searchRef: search,
+      pageRef: page,
+      pageSizeRef: pageSize,
+      filtersRef: filters
+    }
+  )
+
+  const { filterCounts } = useFilterCounts({
+    search,
+    filters,
+    records,
+    businessId,
+    filterCategories,
+    matchFunction: matchFn,
+    summaryKeyGenerator: (businessId, params) => keyToString(keys.summary(businessId, params)),
+    store,
+    scopeFunction: scopeFn
+  })
+
+  return {
+    businessId,
+    search,
+    page,
+    pageSize,
+    filters,
+    editingEntity,
+    records,
+    meta,
+    pages,
+    lastSyncLabel,
+    onSyncNow,
+    filterCounts
+  }
+}
+
