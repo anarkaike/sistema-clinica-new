@@ -1,6 +1,0 @@
-# Arquivos de estado de autenticação
-*.json
-
-# Manter o diretório mas ignorar conteúdo
-!.gitignore
-

@@ -1,0 +1,76 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - combobox [ref=e10] [cursor=pointer]
+      - generic:
+        - img "Português"
+    - generic [ref=e11]:
+      - img [ref=e13]
+      - heading "Bem-vindo!" [level=1] [ref=e15]
+      - paragraph [ref=e16]: ClinicaCare
+    - generic [ref=e17]:
+      - generic [ref=e22]:
+        - text: Empresa
+        - generic [ref=e24]:
+          - img [ref=e26]
+          - textbox "Empresa" [ref=e29]:
+            - /placeholder: Clinica Care Ltda.
+            - text: Clínica Teste E2E 1766202712224
+      - generic [ref=e32]:
+        - generic [ref=e34]:
+          - text: Mercado
+          - generic [ref=e36]:
+            - img
+            - generic [ref=e37] [cursor=pointer]:
+              - generic [ref=e38]:
+                - combobox [ref=e40]
+                - generic: Selecione o mercado
+              - generic:
+                - img:
+                  - img
+        - alert [ref=e42]:
+          - generic [ref=e43]: Mercado é obrigatório
+      - generic [ref=e48]:
+        - text: Nome
+        - generic [ref=e50]:
+          - img [ref=e52]
+          - textbox "Nome" [ref=e55]:
+            - /placeholder: Tomares Fernanes
+            - text: Usuário Teste E2E
+      - generic [ref=e60]:
+        - text: E-mail
+        - generic [ref=e62]:
+          - img [ref=e64]
+          - textbox "E-mail" [ref=e67]:
+            - /placeholder: E-mail Profissional
+            - text: test-e2e-1766202712224@example.com
+      - generic [ref=e72]:
+        - text: Senha
+        - generic [ref=e74]:
+          - img [ref=e76]
+          - textbox "Senha" [ref=e79]:
+            - /placeholder: ••••••
+            - text: password123456
+          - img "eye-invisible" [ref=e81] [cursor=pointer]:
+            - img [ref=e82]
+      - generic [ref=e89]:
+        - text: Repetir Senha
+        - generic [ref=e91]:
+          - img [ref=e93]
+          - textbox "Repetir Senha" [ref=e96]:
+            - /placeholder: ••••••
+            - text: password123456
+          - img "eye-invisible" [ref=e98] [cursor=pointer]:
+            - img [ref=e99]
+      - generic [ref=e102]:
+        - button "Voltar ao login" [ref=e104] [cursor=pointer]:
+          - img [ref=e106]
+          - generic [ref=e109]: Voltar ao login
+        - button "Registrar" [active] [ref=e111] [cursor=pointer]:
+          - img [ref=e113]
+          - generic [ref=e116]: Registrar
+  - generic [ref=e117]: ClinicaCare © 2023
+```

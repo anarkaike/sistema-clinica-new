@@ -473,12 +473,81 @@ public function test_evolution_api_retry()
 2. **Bibliotecas**: Dependências externas
 3. **Código trivial**: Getters/setters simples
 
-### Cobertura Esperada
+### Metas de Cobertura
 
-- **Controllers**: 80%+ de cobertura
-- **Models**: Scopes e métodos customizados
-- **Services**: Lógica de negócio complexa
-- **Policies**: Todas as regras de autorização
+#### Por Camada
+
+| Camada | Meta Mínima | Meta Ideal | Justificativa |
+|--------|-------------|-----------|---------------|
+| **Controllers** | 80%+ | 90%+ | Happy paths, erros, autorização |
+| **Models** | 70%+ | 80%+ | Scopes, métodos customizados, relacionamentos |
+| **Services** | 90%+ | 95%+ | Lógica de negócio crítica |
+| **Policies** | 100% | 100% | Segurança e autorização |
+| **Repositories** | 80%+ | 90%+ | Métodos de acesso a dados |
+| **Observers** | 70%+ | 80%+ | Side effects e lógica automática |
+
+#### O que Conta para Cobertura
+
+**✅ Conta para Cobertura:**
+- Linhas executadas durante testes
+- Branches (if/else, switch)
+- Métodos públicos e protegidos
+- Edge cases e erros
+
+**⚠️ Não Conta (mas deve testar):**
+- Métodos privados (testar via públicos)
+- Getters/Setters simples
+- Métodos de framework (Eloquent, etc.)
+
+#### Cobertura por Tipo de Teste
+
+**Feature Tests:**
+- Foco em fluxos completos
+- Testam integração entre camadas
+- Meta: 80%+ de cobertura de Controllers
+
+**Unit Tests:**
+- Foco em lógica isolada
+- Testam Services, Models, Helpers
+- Meta: 90%+ de cobertura de Services
+
+#### Ferramentas de Cobertura
+
+**PHPUnit Coverage:**
+```bash
+# Gerar relatório de cobertura
+php artisan test --coverage
+
+# Com limite mínimo
+php artisan test --coverage --min=80
+
+# HTML report
+php artisan test --coverage-html coverage/
+```
+
+**Configuração:**
+```xml
+<!-- phpunit.xml -->
+<coverage>
+    <report>
+        <html outputDirectory="coverage"/>
+        <text outputFile="php://stdout"/>
+    </report>
+</coverage>
+```
+
+#### Monitoramento de Cobertura
+
+**Checklist de Revisão:**
+- [ ] Cobertura mantida ou aumentada após mudanças
+- [ ] Novos Services têm testes antes de merge
+- [ ] Novos Controllers têm testes de CRUD e autorização
+- [ ] Policies têm 100% de cobertura
+
+**CI/CD:**
+- Falhar build se cobertura diminuir
+- Alertar se cobertura abaixo da meta
+- Gerar relatório de cobertura em cada PR
 
 ## Boas Práticas
 
