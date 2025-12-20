@@ -15,7 +15,7 @@
     >
     <template #header-actions>
       <FiltersButton :categories="filterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
-      <CreateUpdateButton label="Novo Agendamento" />
+      <CreateUpdateButton :label="t('agenda.newAppointment')" />
     </template>
     <template #body-content>
         <div class="!col-span-12 gap-4 grid grid-cols-1 lg:grid-cols-4">

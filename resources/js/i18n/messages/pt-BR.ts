@@ -204,7 +204,8 @@ export default {
     createTitle: 'Novo Paciente',
     tabs: { list: 'Lista de Pacientes', recentProcedures: 'Procedimentos Recentes' },
     metrics: { totalPatients: 'Total de Pacientes', activePatients: 'Pacientes Ativos', totalSpend: 'Gasto Total', averageSpend: 'Gasto Médio' },
-    searchPlaceholder: 'Buscar pacientes por nome, email, telefone...'
+    searchPlaceholder: 'Buscar pacientes por nome, email, telefone...',
+    filters: { origin: 'Origem' }
   },
   components: {
     catalog: {
@@ -499,8 +500,40 @@ export default {
     editTitle: 'Editar Serviço',
     editSubtitle: 'Atualizar serviço',
     status: 'Status',
-    fields: { name: 'Nome', description: 'Descrição', duration: 'Duração', price: 'Preço', pricePromotional: 'Preço promocional', active: 'Ativo', packageOnly: 'Somente em pacote' },
+    fields: { 
+      name: 'Nome', 
+      description: 'Descrição', 
+      duration: 'Duração (em minutos)', 
+      price: 'Preço', 
+      pricePromotional: 'Preço Promocional', 
+      active: 'Ativo', 
+      packageOnly: 'Só em pacote',
+      status: 'Status',
+      category: 'Categoria',
+      image: 'Imagem',
+      minSessions: 'Mínimo de Sessões',
+      maxSessions: 'Previsão de Sessões',
+      preSessionRecommendations: 'Recomendações Pré-Sessão',
+      postSessionRecommendations: 'Recomendações Pós-Sessão',
+      professionals: 'Quais profissionais atendem este serviço?'
+    },
+    registeredNewProcedure: 'Cadastrado Novo Procedimento "<b>{name}</b>"',
+    newProcedure: 'Novo Procedimento',
+    tooltips: {
+      procedureValue: 'Valor do procedimento',
+      procedureDuration: 'Duração do Procedimento',
+      recommendedSessions: 'Quantidades de Sessões Recomendadas/Previstas para o Tratamento',
+      additionalForPackages: 'Procedimento adicional para pacotes de tratamento'
+    },
+    sessions: {
+      upTo: 'Até umas {count} sessões',
+      atLeast: 'Pelo menos {count} sessões',
+      range: '{min} à {max} sessões',
+      multiple: '{count} sessões',
+      single: '{count} sessão'
+    },
     placeholders: { name: 'Drenagem linfática' },
+    categoryPlaceholder: 'Categoria',
     selectService: 'Selecionar serviço',
     created: 'Serviço criado com sucesso',
     updated: 'Serviço atualizado com sucesso',
@@ -557,6 +590,15 @@ export default {
     appearanceLabel: 'Aparência',
     bg1: 'Fundo 1', bg2: 'Fundo 2', bg3: 'Fundo 3',
     copyJson: 'Copiar JSON', copied: 'Copiado!', globalAppearance: 'Aparência Global',
+    allPalettes: 'Todas',
+    applyAdjustments: 'Aplicar Ajustes',
+    appearances: {
+      light: 'Claro',
+      dark: 'Escuro',
+      highContrast: 'Alto Contraste',
+      christmas: 'Natal',
+      newYear: 'Ano Novo'
+    },
     appearances: { solid: 'Sólido', outline: 'Contorno', soft: 'Suave', ghost: 'Fantasma' },
     componentExamples: {
       subtitle: 'Testes de visualização de componentes do tema',
@@ -800,8 +842,13 @@ export default {
       discount: 'Desconto',
       final: 'Valor Final',
       status: 'Status',
-      notes: 'Observações'
+      notes: 'Observações',
+      date: 'Data',
+      amount: 'Valor',
+      paymentMethod: 'Método de Pagamento',
+      quantity: 'Quantidade'
     },
+    registerPayment: 'Registrar pagamento',
     created: 'Venda criada com sucesso',
     updated: 'Venda atualizada com sucesso',
     saveFailed: 'Falha ao salvar',
@@ -877,6 +924,24 @@ export default {
     decrease: 'diminuição',
     improved: 'melhorou',
     worsened: 'piorou'
+  },
+  roles: {
+    title: 'Perfis',
+    subtitle: 'Gerencie perfis de acesso',
+    searchPlaceholder: 'Buscar perfis...',
+    newRole: 'Novo Perfil',
+    createTitle: 'Criar Perfil',
+    createSubtitle: 'Criar um novo perfil de acesso',
+    editTitle: 'Editar Perfil',
+    editSubtitle: 'Atualizar perfil de acesso',
+    roleName: 'Nome do Perfil',
+    slug: 'Slug',
+    description: 'Descrição',
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Permissões administrativas' },
+    created: 'Perfil criado com sucesso',
+    updated: 'Perfil atualizado com sucesso',
+    saveFailed: 'Falha ao salvar',
+    invalidData: 'Dados inválidos'
   },
   transactions: {
     title: 'Transações',
@@ -1019,6 +1084,7 @@ export default {
     edit: 'Editar',
     delete: 'Excluir',
     confirmDelete: 'Tem certeza que deseja excluir este item?',
+    confirmDeletePermanent: 'Deseja realmente excluir? Esta ação não pode ser desfeita.',
     yes: 'Sim',
     no: 'Não',
     success: 'Sucesso',
@@ -1050,6 +1116,8 @@ export default {
     create: 'Criar',
     update: 'Atualizar',
     view: 'Visualizar',
+    analyze: 'Analisar',
+    remove: 'Remover',
     details: 'Detalhes',
     refresh: 'Atualizar',
     download: 'Baixar',
@@ -1069,6 +1137,7 @@ export default {
     today: 'Hoje',
     yesterday: 'Ontem',
     tomorrow: 'Amanhã',
+    currency: 'R$',
     thisWeek: 'Esta semana',
     lastWeek: 'Semana passada',
     thisMonth: 'Este mês',
