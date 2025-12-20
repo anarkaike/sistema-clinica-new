@@ -3,6 +3,7 @@
 namespace App\Repositories\Contracts;
 
 use App\Models\Transaction;
+use Illuminate\Database\Eloquent\Builder;
 
 interface TransactionRepositoryInterface
 {
@@ -15,4 +16,6 @@ interface TransactionRepositoryInterface
     public function update($id, array $data): bool;
 
     public function delete($id): bool;
+
+    public function query(): Builder;
 }

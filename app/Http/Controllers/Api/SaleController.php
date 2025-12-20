@@ -4,18 +4,20 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\SaleRequest;
 use App\Models\Sale;
+use App\Repositories\Contracts\SaleRepositoryInterface;
 
 class SaleController extends ResourceController
 {
-    protected $model = Sale::class;
-
-    protected $request = SaleRequest::class;
-
-    public function __construct()
-    {
+    public function __construct(
+        protected SaleRepositoryInterface $repository
+    ) {
         parent::__construct();
         $this->authorizeResource(Sale::class, 'sale');
     }
+
+    protected $model = Sale::class;
+
+    protected $request = SaleRequest::class;
 
     public function searchableBy(): array
     {

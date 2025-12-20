@@ -31,4 +31,9 @@ class AppointmentRepository implements AppointmentRepositoryInterface
     {
         return Appointment::query()->whereKey($id)->delete() > 0;
     }
+
+    public function query(): Builder
+    {
+        return Appointment::query();
+    }
 }

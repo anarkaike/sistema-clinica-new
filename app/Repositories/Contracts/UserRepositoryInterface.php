@@ -3,6 +3,7 @@
 namespace App\Repositories\Contracts;
 
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -18,6 +19,10 @@ interface UserRepositoryInterface
 
     public function delete($id): bool;
 
+    public function findByEmail(string $email): ?User;
+
+    public function query(): Builder;
+
     public function forBusiness(int $businessId): self;
 
     public function search(?string $term): self;
@@ -31,4 +36,5 @@ interface UserRepositoryInterface
     public function excludeIds(array $ids): self;
 
     public function onlyDeleted(): self;
+
 }

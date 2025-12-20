@@ -31,4 +31,9 @@ class SaleRepository implements SaleRepositoryInterface
     {
         return Sale::query()->whereKey($id)->delete() > 0;
     }
+
+    public function query(): Builder
+    {
+        return Sale::query();
+    }
 }
