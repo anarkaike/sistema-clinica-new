@@ -1,5 +1,7 @@
 # Sistema de Segurança Multi-Tenant - Filtros Automáticos
 
+> ⚠️ **DOCUMENTAÇÃO HISTÓRICA**: Este documento refere-se ao sistema legado e é mantido apenas para referência histórica. Para documentação atual do sistema Laravel, veja [docs/README.md](../README.md) e [docs/guia-adicao-entidade.md](../guia-adicao-entidade.md).
+
 ## 📋 Visão Geral
 
 Sistema de isolamento automático de dados por `business_id` e `business_unit_id` implementado na `entityStore.ts`. Garante que cada business só acesse seus próprios dados **sem necessidade de filtros manuais** em cada implementação.
