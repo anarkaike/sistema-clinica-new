@@ -116,4 +116,9 @@ class ServiceRepository implements ServiceRepositoryInterface
 
         return $this;
     }
+
+    public function query(): Builder
+    {
+        return Service::query();
+    }
 }

@@ -3,6 +3,7 @@
 namespace App\Repositories\Contracts;
 
 use App\Models\Membership;
+use Illuminate\Database\Eloquent\Builder;
 
 interface MembershipRepositoryInterface
 {
@@ -15,4 +16,8 @@ interface MembershipRepositoryInterface
     public function update($id, array $data): bool;
 
     public function delete($id): bool;
+
+    public function findByUserId(int $userId): ?Membership;
+
+    public function query(): Builder;
 }

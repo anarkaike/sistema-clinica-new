@@ -3,6 +3,7 @@
 namespace App\Repositories\Contracts;
 
 use App\Models\Service;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -17,6 +18,8 @@ interface ServiceRepositoryInterface
     public function update($id, array $data): bool;
 
     public function delete($id): bool;
+
+    public function query(): Builder;
 
     public function forBusiness(int $businessId): self;
 
