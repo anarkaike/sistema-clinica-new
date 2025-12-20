@@ -65,34 +65,36 @@ export async function login(
   // Aguardar redirecionamento para o dashboard ou verificar se houve erro
   // Como o Inertia.js faz navegação SPA, precisamos aguardar elementos específicos do dashboard
   try {
-    // Aguardar URL mudar OU elementos do dashboard aparecerem
-    await Promise.race([
-      page.waitForURL(/\/dashboard/, { timeout: 15000 }),
-      page.waitForSelector('text=/Dashboard|Visão geral/i', { timeout: 15000 }).catch(() => 
-        page.waitForSelector('[data-testid="dashboard"]', { timeout: 15000 }).catch(() =>
-          page.waitForSelector('h1, h2', { timeout: 15000 })
-        )
-      )
-    ]);
+    // Aguardar um pouco para a navegação SPA acontecer
+    await page.waitForTimeout(2000);
     
-    // Verificar se realmente está no dashboard verificando elementos específicos
-    const dashboardIndicators = [
-      page.locator('text=/Dashboard|Visão geral/i').first(),
-      page.locator('[data-testid="dashboard"]').first(),
-      page.locator('text=/Agendamentos|appointments/i').first(),
-    ];
+    // Tentar aguardar URL mudar primeiro
+    const urlChanged = await page.waitForURL(/\/dashboard/, { timeout: 5000 }).catch(() => false);
     
-    let foundDashboard = false;
-    for (const indicator of dashboardIndicators) {
-      if (await indicator.isVisible({ timeout: 3000 }).catch(() => false)) {
-        foundDashboard = true;
-        break;
+    // Se URL não mudou, tentar encontrar elementos do dashboard
+    if (!urlChanged) {
+      const dashboardSelectors = [
+        'text=/Dashboard|Visão geral/i',
+        '[data-testid="dashboard"]',
+        'text=/Agendamentos|appointments/i',
+        'h1, h2',
+      ];
+      
+      let foundDashboard = false;
+      for (const selector of dashboardSelectors) {
+        try {
+          await page.waitForSelector(selector, { timeout: 3000 });
+          foundDashboard = true;
+          break;
+        } catch {
+          continue;
+        }
       }
-    }
-    
-    // Se não encontrou indicadores do dashboard, verificar URL
-    if (!foundDashboard && !page.url().includes('/dashboard')) {
-      throw new Error(`Login não redirecionou para dashboard. URL atual: ${page.url()}`);
+      
+      // Se não encontrou indicadores do dashboard, verificar URL novamente
+      if (!foundDashboard && !page.url().includes('/dashboard')) {
+        throw new Error(`Login não redirecionou para dashboard. URL atual: ${page.url()}`);
+      }
     }
   } catch (error) {
     // Se não redirecionou, verificar se há mensagem de erro
