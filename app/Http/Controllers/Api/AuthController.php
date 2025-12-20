@@ -3,13 +3,18 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Traits\ApiResponseTrait;
-use App\Models\User;
+use App\Repositories\Contracts\UserRepositoryInterface;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController
 {
     use ApiResponseTrait;
+
+    public function __construct(
+        protected UserRepositoryInterface $userRepository
+    ) {
+    }
 
     /**
      * Gera um token de acesso para o usuário
@@ -26,7 +31,7 @@ class AuthController
             'password' => __('api.attributes.password'),
         ]);
 
-        $user = User::where('email', $request->input('email'))->first();
+        $user = $this->userRepository->findByEmail($request->input('email'));
 
         if (! $user || ! Hash::check($request->input('password'), $user->password)) {
             return $this->unauthorizedResponse(__('api.invalid_credentials'));

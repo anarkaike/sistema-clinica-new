@@ -1,9 +1,14 @@
 <template>
-  <GlobalButton v-bind="$attrs" :label="label" icon="Save" color="green" appearance="solid" :loading="loading" @click="$emit('click')" />
+  <GlobalButton v-bind="$attrs" :label="labelText" icon="Save" color="green" appearance="solid" :loading="props.loading" @click="$emit('click')" />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import GlobalButton from './GlobalButton.vue'
-defineProps({ label: { type: String, default: 'Salvar' }, loading: { type: Boolean, default: false } })
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+const props = withDefaults(defineProps<{ label?: string; loading?: boolean }>(), { loading: false })
+const labelText = computed(() => props.label ?? t('common.save'))
 defineEmits(['click'])
 </script>

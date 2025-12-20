@@ -97,10 +97,18 @@ const zhCN: MessageSchema = {
     all: '全部',
     confirm: '确认',
     confirmQuestion: '确定要执行此操作吗？',
+    confirmDelete: '确定要删除此项吗？',
+    confirmDeletePermanent: '您确定要删除吗？此操作无法撤销。',
+    show: '显示',
     clear: '清除',
     apply: '应用',
     add: '添加',
     close: '关闭',
+    show: '显示',
+    view: '查看',
+    analyze: '分析',
+    remove: '移除',
+    currency: '¥',
     loading: '加载中...',
     unavailable: '不可用',
     alpha: '阿尔法',
@@ -193,7 +201,8 @@ const zhCN: MessageSchema = {
     createTitle: '+ 新患者',
     tabs: { list: '患者列表', recentProcedures: '近期项目' },
     metrics: { totalPatients: '患者总数', activePatients: '活跃患者', totalSpend: '总支出', averageSpend: '平均支出' },
-    searchPlaceholder: '按姓名、邮箱、电话搜索患者...'
+    searchPlaceholder: '按姓名、邮箱、电话搜索患者...',
+    filters: { origin: '来源' }
   },
   users: {
     title: '用户',
@@ -233,8 +242,24 @@ const zhCN: MessageSchema = {
     editTitle: '编辑服务',
     editSubtitle: '更新服务',
     status: '状态',
-    fields: { name: '名称', description: '描述', duration: '时长', price: '价格', pricePromotional: '促销价', active: '启用', packageOnly: '仅套餐内' },
+    fields: { name: '名称', description: '描述', duration: '时长', price: '价格', pricePromotional: '促销价', active: '启用', packageOnly: '仅套餐内', status: '状态', category: '类别', image: '图片', minSessions: '最少会话数', maxSessions: '预计会话数', preSessionRecommendations: '会话前建议', postSessionRecommendations: '会话后建议', professionals: '哪些专业人员提供此服务？' },
+    registeredNewProcedure: '已注册新程序 "<b>{name}</b>"',
+    newProcedure: '新程序',
+    tooltips: {
+      procedureValue: '程序价值',
+      procedureDuration: '程序时长',
+      recommendedSessions: '治疗推荐/预计会话数量',
+      additionalForPackages: '治疗套餐的附加程序'
+    },
+    sessions: {
+      upTo: '最多约{count}次会话',
+      atLeast: '至少{count}次会话',
+      range: '{min}到{max}次会话',
+      multiple: '{count}次会话',
+      single: '{count}次会话'
+    },
     placeholders: { name: '淋巴引流' },
+    categoryPlaceholder: '类别',
     selectService: '选择服务',
     created: '服务创建成功',
     updated: '服务更新成功',
@@ -460,11 +485,18 @@ const zhCN: MessageSchema = {
     copyJson: '复制JSON',
     copied: '已复制！',
     globalAppearance: '全局外观',
+    allPalettes: '全部',
+    applyAdjustments: '应用调整',
     appearances: {
       solid: '实心',
       outline: '轮廓',
       soft: '柔和',
       ghost: '幽灵',
+      light: '浅色',
+      dark: '深色',
+      highContrast: '高对比度',
+      christmas: '圣诞节',
+      newYear: '新年',
     },
     componentExamples: {
       subtitle: '主题组件预览测试',
@@ -578,6 +610,24 @@ const zhCN: MessageSchema = {
       cancelled: '已取消',
       rescheduled: '改期'
     }
+  },
+  roles: {
+    title: '角色',
+    subtitle: '管理访问角色',
+    searchPlaceholder: '搜索角色...',
+    newRole: '新角色',
+    createTitle: '创建角色',
+    createSubtitle: '创建新的访问角色',
+    editTitle: '编辑角色',
+    editSubtitle: '更新访问角色',
+    roleName: '角色名称',
+    slug: 'Slug',
+    description: '描述',
+    placeholders: { roleName: '管理员', slug: 'admin', description: '管理权限' },
+    created: '角色创建成功',
+    updated: '角色更新成功',
+    saveFailed: '保存失败',
+    invalidData: '无效数据'
   },
   pagination: { page: '页', of: '的', itemsPerPage: '每页条目数:', prev: '上一页', next: '下一页' },
 };

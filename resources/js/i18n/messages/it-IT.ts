@@ -91,10 +91,18 @@ const itIT: MessageSchema = {
     all: 'Tutti',
     confirm: 'Conferma',
     confirmQuestion: 'Sei sicuro di voler eseguire questa azione?',
+    confirmDelete: 'Sei sicuro di voler eliminare questo elemento?',
+    confirmDeletePermanent: 'Vuoi davvero eliminare? Questa azione non può essere annullata.',
+    show: 'Mostra',
     clear: 'Cancella',
     apply: 'Applica',
     add: 'Aggiungi',
     close: 'Chiudi',
+    show: 'Mostra',
+    view: 'Visualizza',
+    analyze: 'Analizza',
+    remove: 'Rimuovi',
+    currency: '€',
     loading: 'Caricamento...',
     noResults: 'Nessun risultato trovato',
     unavailable: 'Non disponibile',
@@ -261,7 +269,8 @@ const itIT: MessageSchema = {
     createTitle: '+ Nuovo Paziente',
     tabs: { list: 'Elenco Pazienti', recentProcedures: 'Procedure Recenti' },
     metrics: { totalPatients: 'Pazienti Totali', activePatients: 'Pazienti Attivi', totalSpend: 'Spesa Totale', averageSpend: 'Spesa Media' },
-    searchPlaceholder: 'Cerca pazienti per nome, e‑mail, telefono...'
+    searchPlaceholder: 'Cerca pazienti per nome, e‑mail, telefono...',
+    filters: { origin: 'Origine' }
   },
   users: {
     title: 'Utenti',
@@ -301,8 +310,24 @@ const itIT: MessageSchema = {
     editTitle: 'Modifica Servizio',
     editSubtitle: 'Aggiorna servizio',
     status: 'Stato',
-    fields: { name: 'Nome', description: 'Descrizione', duration: 'Durata', price: 'Prezzo', pricePromotional: 'Prezzo promozionale', active: 'Attivo', packageOnly: 'Solo in pacchetto' },
+    fields: { name: 'Nome', description: 'Descrizione', duration: 'Durata', price: 'Prezzo', pricePromotional: 'Prezzo promozionale', active: 'Attivo', packageOnly: 'Solo in pacchetto', status: 'Stato', category: 'Categoria', image: 'Immagine', minSessions: 'Sessioni minime', maxSessions: 'Sessioni previste', preSessionRecommendations: 'Raccomandazioni pre-sessione', postSessionRecommendations: 'Raccomandazioni post-sessione', professionals: 'Quali professionisti forniscono questo servizio?' },
+    registeredNewProcedure: 'Nuova procedura registrata "<b>{name}</b>"',
+    newProcedure: 'Nuova procedura',
+    tooltips: {
+      procedureValue: 'Valore della procedura',
+      procedureDuration: 'Durata della procedura',
+      recommendedSessions: 'Quantità di sessioni raccomandate/previste per il trattamento',
+      additionalForPackages: 'Procedura aggiuntiva per pacchetti di trattamento'
+    },
+    sessions: {
+      upTo: 'Fino a circa {count} sessioni',
+      atLeast: 'Almeno {count} sessioni',
+      range: '{min} a {max} sessioni',
+      multiple: '{count} sessioni',
+      single: '{count} sessione'
+    },
     placeholders: { name: 'Drenaggio linfatico' },
+    categoryPlaceholder: 'Categoria',
     selectService: 'Seleziona servizio',
     created: 'Servizio creato con successo',
     updated: 'Servizio aggiornato con successo',
@@ -499,11 +524,18 @@ const itIT: MessageSchema = {
     copyJson: 'Copia JSON',
     copied: 'Copiato!',
     globalAppearance: 'Aspetto globale',
+    allPalettes: 'Tutte',
+    applyAdjustments: 'Applica regolazioni',
     appearances: {
       solid: 'Solido',
       outline: 'Contorno',
       soft: 'Morbido',
       ghost: 'Fantasma',
+      light: 'Chiaro',
+      dark: 'Scuro',
+      highContrast: 'Alto contrasto',
+      christmas: 'Natale',
+      newYear: 'Anno Nuovo',
     },
     componentExamples: {
       subtitle: 'Test di anteprima dei componenti del tema',
@@ -617,6 +649,24 @@ const itIT: MessageSchema = {
       cancelled: 'Annullati',
       rescheduled: 'Riprogrammati'
     }
+  },
+  roles: {
+    title: 'Ruoli',
+    subtitle: 'Gestisci i ruoli di accesso',
+    searchPlaceholder: 'Cerca ruoli...',
+    newRole: 'Nuovo Ruolo',
+    createTitle: 'Crea Ruolo',
+    createSubtitle: 'Crea un nuovo ruolo di accesso',
+    editTitle: 'Modifica Ruolo',
+    editSubtitle: 'Aggiorna ruolo di accesso',
+    roleName: 'Nome del Ruolo',
+    slug: 'Slug',
+    description: 'Descrizione',
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Permessi amministrativi' },
+    created: 'Ruolo creato con successo',
+    updated: 'Ruolo aggiornato con successo',
+    saveFailed: 'Salvataggio fallito',
+    invalidData: 'Dati non validi'
   },
   pagination: { page: 'Pagina', of: 'di', itemsPerPage: 'Elementi per pagina:', prev: 'Precedente', next: 'Successivo' },
 };

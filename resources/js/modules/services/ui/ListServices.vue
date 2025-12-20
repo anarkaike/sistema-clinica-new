@@ -1,6 +1,12 @@
 <template>
   <div>
-    <ListCard :items="items" key-field="id" v-model:expandedMap="expanded">
+    <ListCard
+      :items="items"
+      key-field="id"
+      v-model:expandedMap="expanded"
+      @edit-click="(s) => $emit('edit-click', s)"
+      @delete-click="(s) => $emit('delete-click', s)"
+    >
       <template #item="{ item: s }">
         <ListEntityItem :initials="(s.name?.slice(0,2)?.toUpperCase())" :title="s.name" :subtitle="formatSubtitle(s)" />
       </template>
@@ -27,6 +33,8 @@ const props = defineProps({
   per_page: { type: Number, default: 10 },
   filters: { type: Object, default: () => ({}) }
 })
+
+const emit = defineEmits(['edit-click', 'delete-click'])
 
 const expanded = ref({})
 const formatSubtitle = (s) => {

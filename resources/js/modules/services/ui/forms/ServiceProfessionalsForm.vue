@@ -1,7 +1,7 @@
 <template>
   <div class="flex gap-5" v-bind="$attrs">
     <FormField
-      label="Quais profissionais atendem este serviço?" 
+      :label="t('services.fields.professionals')" 
       id="professionals" type="select" mode="tags" class="w-full" 
       v-model:value="localForm.professionals" :options="professionalsOptions" 
       
@@ -12,7 +12,10 @@
 <script lang="ts" setup>
 import FormField from '@components/forms/FormField.vue'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { Service } from '../../domain/model'
+
+const { t } = useI18n()
 
 const props = defineProps<{
   modelValue: Service

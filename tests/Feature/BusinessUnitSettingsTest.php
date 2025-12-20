@@ -59,6 +59,7 @@ class BusinessUnitSettingsTest extends TestCase
         ];
 
         // Call API
+
         $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->withHeader('X-Business-Id', (string) $business->business_id)
             ->putJson("/api/v1/business_units/{$unit->business_unit_id}", $payload);
