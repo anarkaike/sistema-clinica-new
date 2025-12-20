@@ -64,9 +64,10 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
     await businessNameField.fill(testBusinessName);
     await page.waitForTimeout(300);
 
-    // Market Vertical
-    const marketVerticalField = page.locator('[data-cy="register-market-vertical"]');
-    await marketVerticalField.click();
+    // Market Vertical - usar seletor mais específico para o select clicável
+    const marketVerticalSelector = page.locator('[data-cy="register-market-vertical"] .ant-select-selector, #market_vertical_id .ant-select-selector').first();
+    await expect(marketVerticalSelector).toBeVisible({ timeout: 10000 });
+    await marketVerticalSelector.click();
     await page.waitForTimeout(500);
 
     // Selecionar primeira opção disponível
