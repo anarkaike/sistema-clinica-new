@@ -2,16 +2,11 @@
 
 namespace App\Services;
 
-use App\Repositories\Contracts\UserPatientRepositoryInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class PatientService
 {
-    public function __construct(
-        protected UserPatientRepositoryInterface $patientRepository
-    ) {
-    }
 
     /**
      * Retorna lista de pacientes com informações agregadas
