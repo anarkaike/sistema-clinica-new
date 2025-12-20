@@ -1,104 +1,72 @@
 import { createStore, get, set } from 'idb-keyval'
 
-const CATALOG_VERSION = 2
+const idbNew = createStore('sistema-clinica', 'catalog')
+const idbLegacy = createStore('catalog-users', 'data')
 
-/**
- * Obtém o nome do store IndexedDB baseado no business_id
- * Isola dados por tenant para evitar vazamento entre tenants
- */
-function getStoreName(businessId: number | null | undefined): string {
-  if (businessId && businessId > 0) {
-    return `catalog-business-${businessId}`
+// Sistema de eventos para monitoramento de falhas de storage
+const storageEvents = {
+  idbFailed: (error: Error, entityKey: string) => {
+    if (import.meta.env.DEV) {
+      console.warn('[Storage] IndexedDB failed, falling back to localStorage', { entityKey, error: error.message })
+    }
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('storage:idb-failed', {
+        detail: { entityKey, error: error.message }
+      }))
+    }
+  },
+  localStorageFailed: (error: Error, entityKey: string) => {
+    console.error('[Storage] All storage mechanisms failed', { entityKey, error: error.message })
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('storage:all-failed', {
+        detail: { entityKey, error: error.message }
+      }))
+      // Em produção, enviar para serviço de monitoramento (Sentry, etc)
+      if (import.meta.env.PROD) {
+        // sendToMonitoring({ type: 'storage-failure', entityKey, error: error.message })
+      }
+    }
   }
-  return 'catalog-global'
 }
 
-/**
- * Cria ou obtém um store IndexedDB para uma entidade específica
- * Isolado por tenant (business_id)
- */
-function getEntityStore(entityKey: string, businessId?: number | null): ReturnType<typeof createStore> {
-  const storeName = getStoreName(businessId)
-  return createStore('sistema-clinica', storeName)
-}
-
-/**
- * Lê uma entidade do IndexedDB, isolada por tenant
- * Suporta migração de stores legados e fallback para localStorage
- */
-export async function readEntity(entityKey: string, businessId?: number | null) {
-  const idbNew = getEntityStore(entityKey, businessId)
-  const idbLegacy = createStore('catalog-users', 'data')
-
+export async function readEntity(entityKey: string) {
   try {
     const v = await get(entityKey, idbNew)
-    if (v) {
-      // Verifica versionamento do schema
-      if (v.version !== CATALOG_VERSION) {
-        console.warn(`Catalog version mismatch for ${entityKey}. Expected ${CATALOG_VERSION}, got ${v.version || 'unknown'}`)
-        // Retorna null para forçar recriação com schema atual
-        return null
+    if (v) return v
+    const legacy = await get(entityKey, idbLegacy)
+    if (legacy) {
+      try {
+        await set(entityKey, legacy, idbNew)
+      } catch (migrateError) {
+        storageEvents.idbFailed(migrateError as Error, entityKey)
       }
-      return v
+      return legacy
     }
-
-    // Tenta migrar de store legado (apenas para businessId null/undefined)
-    if (!businessId) {
-      const legacy = await get(entityKey, idbLegacy)
-      if (legacy) {
-        try {
-          const migrated = {
-            ...legacy,
-            version: CATALOG_VERSION
-          }
-          await set(entityKey, migrated, idbNew)
-          return migrated
-        } catch {}
-      }
-    }
-  } catch {}
-
-  // Fallback para localStorage (apenas se não houver businessId)
-  if (!businessId) {
-    try {
-      const s = localStorage.getItem(entityKey)
-      if (s) {
-        const parsed = JSON.parse(s)
-        return {
-          ...parsed,
-          version: CATALOG_VERSION
-        }
-      }
-    } catch {}
+  } catch (idbError) {
+    storageEvents.idbFailed(idbError as Error, entityKey)
   }
-
-  return null
+  
+  try {
+    const s = localStorage.getItem(entityKey)
+    return s ? JSON.parse(s) : null
+  } catch (lsError) {
+    storageEvents.localStorageFailed(lsError as Error, entityKey)
+    return null
+  }
 }
 
-/**
- * Escreve uma entidade no IndexedDB, isolada por tenant
- * Inclui versionamento do schema
- */
-export async function writeEntity(entityKey: string, payload: any, businessId?: number | null) {
-  const idbNew = getEntityStore(entityKey, businessId)
-
+export async function writeEntity(entityKey: string, payload: any) {
   try {
-    const versionedPayload = {
-      ...payload,
-      version: CATALOG_VERSION,
-      lastUpdated: Date.now()
-    }
-    await set(entityKey, versionedPayload, idbNew)
-  } catch {
-    // Fallback para localStorage apenas se não houver businessId
-    if (!businessId) {
-      try {
-        localStorage.setItem(entityKey, JSON.stringify({
-          ...payload,
-          version: CATALOG_VERSION,
-          lastUpdated: Date.now()
-        }))
-      } catch {}
-    }
+    await set(entityKey, payload, idbNew)
+    return
+  } catch (idbError) {
+    storageEvents.idbFailed(idbError as Error, entityKey)
+  }
+  
+  try {
+    localStorage.setItem(entityKey, JSON.stringify(payload))
+  } catch (lsError) {
+    storageEvents.localStorageFailed(lsError as Error, entityKey)
+    throw new Error(`All storage mechanisms failed for ${entityKey}: ${(lsError as Error).message}`)
   }
 }

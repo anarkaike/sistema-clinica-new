@@ -17,14 +17,29 @@ class TenantContext
     {
         $user = $request->user();
 
+        // 0. Tenta obter do header X-Business-Slug (enviado pelo frontend)
+        $slugHeader = $request->header('X-Business-Slug');
+        if ($slugHeader) {
+            $business = \App\Models\Business::where('slug', $slugHeader)->first();
+            if ($business) {
+                $id = $business->business_id;
+                // Valida se usuário tem acesso ao tenant (se autenticado)
+                if ($user && ! $user->memberships()->where('business_id', $id)->exists()) {
+                    return new self(null);
+                }
+
+                return new self($id);
+            }
+        }
+
         // 1. Tenta obter business_id do input da request
         $id = (int) $request->get('business_id');
         if ($id) {
             // Valida se usuário tem acesso ao tenant (se autenticado)
-            if ($user && !$user->memberships()->where('business_id', $id)->exists()) {
-                // Usuário não tem acesso a este tenant, retorna null
+            if ($user && ! $user->memberships()->where('business_id', $id)->exists()) {
                 return new self(null);
             }
+
             return new self($id);
         }
 
@@ -32,10 +47,10 @@ class TenantContext
         $header = (int) $request->header('X-Business-Id');
         if ($header) {
             // Valida se usuário tem acesso ao tenant (se autenticado)
-            if ($user && !$user->memberships()->where('business_id', $header)->exists()) {
-                // Usuário não tem acesso a este tenant, retorna null
+            if ($user && ! $user->memberships()->where('business_id', $header)->exists()) {
                 return new self(null);
             }
+
             return new self($header);
         }
 
@@ -44,11 +59,13 @@ class TenantContext
             $sessionBusinessId = (int) $request->session()->get('business_id');
             if ($sessionBusinessId) {
                 // Valida se usuário tem acesso ao tenant (se autenticado)
-                if ($user && !$user->memberships()->where('business_id', $sessionBusinessId)->exists()) {
+                if ($user && ! $user->memberships()->where('business_id', $sessionBusinessId)->exists()) {
                     // Usuário não tem acesso a este tenant, limpa sessão e retorna null
                     $request->session()->forget('business_id');
+
                     return new self(null);
                 }
+
                 return new self($sessionBusinessId);
             }
         }

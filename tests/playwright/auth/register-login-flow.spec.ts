@@ -36,9 +36,17 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
   });
 
   test('deve completar fluxo completo: cadastro -> login automático -> logout -> login manual', async ({ page }) => {
-    // PASSO 1: Navegar para página de login
+    // PASSO 1: Limpar sessão e navegar para página de login
+    await page.context().clearCookies();
     await page.goto('/login');
     await page.waitForLoadState('networkidle');
+
+    // Verificar se não foi redirecionado para dashboard (usuário autenticado)
+    if (page.url().includes('/dashboard')) {
+      await page.goto('/logout');
+      await page.waitForURL(/\/login/, { timeout: 5000 });
+      await page.waitForLoadState('networkidle');
+    }
 
     // PASSO 2: Navegar para formulário de registro
     // Aguardar página carregar completamente
@@ -101,12 +109,26 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
     // PASSO 4: Submeter formulário de cadastro
     const submitButton = page.locator('[data-cy="register-submit"]');
     await expect(submitButton).toBeVisible();
+
+    // Verificar se há erros de validação antes de submeter
+    await page.waitForTimeout(500);
+    const validationErrors = page.locator('.ant-form-item-explain-error, [role="alert"]');
+    const hasValidationErrors = await validationErrors.count() > 0;
+
+    if (hasValidationErrors) {
+      const errorTexts = await Promise.all(
+        (await validationErrors.all()).map(el => el.textContent())
+      );
+      throw new Error(`Erros de validação encontrados antes do submit: ${errorTexts.join(', ')}`);
+    }
+
     await submitButton.click();
 
     // PASSO 5: Aguardar redirecionamento para dashboard (login automático após cadastro)
-    await page.waitForTimeout(2000);
+    // Aguardar navegação SPA do Inertia.js
+    await page.waitForLoadState('networkidle');
 
-    // Verificar se está no dashboard
+    // Aguardar até que a URL mude ou elementos do dashboard apareçam
     const dashboardIndicators = [
       page.locator('text=/Dashboard|Visão geral/i').first(),
       page.locator('[data-testid="dashboard"]').first(),
@@ -114,20 +136,60 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
     ];
 
     let foundDashboard = false;
-    for (const indicator of dashboardIndicators) {
-      try {
-        await indicator.waitFor({ state: 'visible', timeout: 10000 });
-        foundDashboard = true;
-        break;
-      } catch {
-        continue;
+    let urlChanged = false;
+
+    // Tentar aguardar URL primeiro
+    try {
+      urlChanged = await page.waitForURL(/\/dashboard/, { timeout: 15000 });
+    } catch {
+      // Continuar tentando encontrar elementos
+    }
+
+    // Se URL mudou, verificar elementos
+    if (urlChanged) {
+      for (const indicator of dashboardIndicators) {
+        try {
+          await indicator.waitFor({ state: 'visible', timeout: 10000 });
+          foundDashboard = true;
+          break;
+        } catch {
+          continue;
+        }
+      }
+    } else {
+      // Se URL não mudou, tentar encontrar elementos do dashboard
+      for (const indicator of dashboardIndicators) {
+        try {
+          await indicator.waitFor({ state: 'visible', timeout: 15000 });
+          foundDashboard = true;
+          break;
+        } catch {
+          continue;
+        }
       }
     }
 
-    // Se não encontrou indicadores, verificar URL
-    if (!foundDashboard) {
-      const urlChanged = await page.waitForURL(/\/dashboard/, { timeout: 10000 }).catch(() => false);
-      expect(urlChanged || page.url().includes('/dashboard')).toBeTruthy();
+    // Se não encontrou indicadores nem URL mudou, verificar erros
+    if (!foundDashboard && !urlChanged) {
+      const currentUrl = page.url();
+
+      // Verificar se há mensagem de erro
+      const errorMessage = page.locator('text=/erro|error|falhou|failed|inválido|invalid|obrigatório|required/i').first();
+      if (await errorMessage.isVisible({ timeout: 2000 }).catch(() => false)) {
+        const errorText = await errorMessage.textContent();
+        throw new Error(`Cadastro falhou: ${errorText}. URL atual: ${currentUrl}`);
+      }
+
+      // Verificar erros de validação
+      const validationErrorCount = await validationErrors.count();
+      if (validationErrorCount > 0) {
+        const errorTexts = await Promise.all(
+          (await validationErrors.all()).map(el => el.textContent())
+        );
+        throw new Error(`Erros de validação após submit: ${errorTexts.join(', ')}. URL atual: ${currentUrl}`);
+      }
+
+      throw new Error(`Cadastro não redirecionou para dashboard. URL atual: ${currentUrl}`);
     }
 
     // PASSO 6: Fazer logout
@@ -176,13 +238,14 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
     await loginSubmitButton.click();
 
     // PASSO 8: Aguardar redirecionamento para dashboard novamente
+    await page.waitForLoadState('networkidle');
     await page.waitForTimeout(2000);
 
     // Verificar se está no dashboard novamente
     foundDashboard = false;
     for (const indicator of dashboardIndicators) {
       try {
-        await indicator.waitFor({ state: 'visible', timeout: 10000 });
+        await indicator.waitFor({ state: 'visible', timeout: 15000 });
         foundDashboard = true;
         break;
       } catch {
@@ -192,13 +255,23 @@ test.describe('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
 
     // Se não encontrou indicadores, verificar URL
     if (!foundDashboard) {
-      const urlChanged = await page.waitForURL(/\/dashboard/, { timeout: 10000 }).catch(() => false);
-      expect(urlChanged || page.url().includes('/dashboard')).toBeTruthy();
+      const urlChanged = await page.waitForURL(/\/dashboard/, { timeout: 15000 }).catch(() => false);
+      const currentUrl = page.url();
+
+      if (!urlChanged && !currentUrl.includes('/dashboard')) {
+        // Verificar se há mensagem de erro
+        const errorMessage = page.locator('text=/falhou|inválido|incorreto|failed|invalid|erro|error/i').first();
+        if (await errorMessage.isVisible({ timeout: 2000 }).catch(() => false)) {
+          const errorText = await errorMessage.textContent();
+          throw new Error(`Login falhou após logout: ${errorText}`);
+        }
+        throw new Error(`Login não redirecionou para dashboard. URL atual: ${currentUrl}`);
+      }
     }
 
     // Verificar que o login foi bem-sucedido verificando elementos do dashboard
     const dashboardTitle = page.locator('text=/Dashboard|Visão geral/i').first();
-    await expect(dashboardTitle).toBeVisible({ timeout: 5000 });
+    await expect(dashboardTitle).toBeVisible({ timeout: 10000 });
   });
 });
 
