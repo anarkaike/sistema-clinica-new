@@ -500,11 +500,18 @@ const itIT: MessageSchema = {
     copyJson: 'Copia JSON',
     copied: 'Copiato!',
     globalAppearance: 'Aspetto globale',
+    allPalettes: 'Tutte',
+    applyAdjustments: 'Applica regolazioni',
     appearances: {
       solid: 'Solido',
       outline: 'Contorno',
       soft: 'Morbido',
       ghost: 'Fantasma',
+      light: 'Chiaro',
+      dark: 'Scuro',
+      highContrast: 'Alto contrasto',
+      christmas: 'Natale',
+      newYear: 'Anno Nuovo',
     },
     componentExamples: {
       subtitle: 'Test di anteprima dei componenti del tema',

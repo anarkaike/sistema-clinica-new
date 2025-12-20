@@ -687,7 +687,9 @@ export default {
     appearanceLabel: 'Apariencia',
     bg1: 'Fondo 1', bg2: 'Fondo 2', bg3: 'Fondo 3',
     copyJson: 'Copiar JSON', copied: '¡Copiado!', globalAppearance: 'Apariencia Global',
-    appearances: { solid: 'Sólido', outline: 'Contorno', soft: 'Suave', ghost: 'Fantasma' },
+    allPalettes: 'Todas',
+    applyAdjustments: 'Aplicar Ajustes',
+    appearances: { solid: 'Sólido', outline: 'Contorno', soft: 'Suave', ghost: 'Fantasma', light: 'Claro', dark: 'Oscuro', highContrast: 'Alto Contraste', christmas: 'Navidad', newYear: 'Año Nuevo' },
     componentExamples: {
       subtitle: 'Pruebas de visualización de componentes del tema',
       cardTitle: 'Título de la Tarjeta',

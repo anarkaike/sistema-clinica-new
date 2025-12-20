@@ -540,11 +540,18 @@ const deDE: MessageSchema = {
     copyJson: 'JSON kopieren',
     copied: 'Kopiert!',
     globalAppearance: 'Globales Aussehen',
+    allPalettes: 'Alle',
+    applyAdjustments: 'Anpassungen anwenden',
     appearances: {
       solid: 'Einfarbig',
       outline: 'Umriss',
       soft: 'Weich',
       ghost: 'Geisterhaft',
+      light: 'Hell',
+      dark: 'Dunkel',
+      highContrast: 'Hoher Kontrast',
+      christmas: 'Weihnachten',
+      newYear: 'Neujahr',
     },
     componentExamples: {
       subtitle: 'Komponentenvorschau-Design-Tests',
