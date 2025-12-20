@@ -75,3 +75,4 @@ export function closeBroadcastChannel(): void {
   }
   listeners.clear()
 }
+
