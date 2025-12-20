@@ -272,7 +272,19 @@ export default {
     selectService: 'Seleccionar servicio',
     created: 'Servicio creado con éxito',
     updated: 'Servicio actualizado con éxito',
-    saveFailed: 'Error al guardar'
+    saveFailed: 'Error al guardar',
+    filters: {
+      status: 'Estado',
+      profile: 'Perfil',
+      searchProfiles: 'Buscar perfiles',
+      admin: 'Admin',
+      operator: 'Operador',
+      reception: 'Recepción',
+      createdAt: 'Creado en',
+      createdPeriod: 'Período de creación',
+      accessTime: 'Hora de acceso',
+      accessTimeRange: 'Rango de acceso'
+    }
   },
   agenda: {
     title: 'Agenda', subtitle: 'Gestionar citas y disponibilidades', newAppointment: '+ Nueva Cita',

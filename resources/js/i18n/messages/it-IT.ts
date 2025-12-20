@@ -331,7 +331,19 @@ const itIT: MessageSchema = {
     selectService: 'Seleziona servizio',
     created: 'Servizio creato con successo',
     updated: 'Servizio aggiornato con successo',
-    saveFailed: 'Salvataggio non riuscito'
+    saveFailed: 'Salvataggio non riuscito',
+    filters: {
+      status: 'Stato',
+      profile: 'Profilo',
+      searchProfiles: 'Cerca profili',
+      admin: 'Admin',
+      operator: 'Operatore',
+      reception: 'Reception',
+      createdAt: 'Creato il',
+      createdPeriod: 'Periodo di creazione',
+      accessTime: 'Ora di accesso',
+      accessTimeRange: 'Intervallo di accesso'
+    }
   },
   agenda: {
     title: 'Agenda', subtitle: 'Gestire appuntamenti e disponibilità', newAppointment: '+ Nuovo Appuntamento',
