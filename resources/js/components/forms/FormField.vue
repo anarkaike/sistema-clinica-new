@@ -1,7 +1,7 @@
 <template>
   <a-form-item :name="name" v-bind="$attrs" :class="{'text-center': type === 'image'}">
-    <FormLabel v-if="type !== 'gradient'" :for-id="id" :text="label" :theme="theme" />
-    <div :class="themeClass">
+    <FormLabel v-if="type !== 'gradient' && type !== 'switch' && type !== 'checkbox'" :for-id="id" :text="label" :theme="theme" />
+    <div :class="[themeClass, (type === 'switch' || type === 'checkbox') ? 'switch-field-wrapper' : '']">
       <template v-if="type === 'image'">
         <ImageUploadField v-model:value="model" :id="id" :variant="imageVariant" />
       </template>
@@ -15,7 +15,10 @@
           :theme="theme"
           :min="minWidth ? undefined : undefined"
           :rows="rows"
-          class="w-full!" 
+          :options="options"
+          :label="label"
+          :labelPosition="effectiveLabelPosition"
+          :class="inputWidthClass" 
         />
       </template>
     </div>
@@ -50,8 +53,14 @@ const props = defineProps({
   onlyNumbers: { type: Boolean, default: false },
   imageVariant: { type: String, default: 'inline', validator: (value: string) => ['inline', 'square'].includes(value) },
   rows: { type: Number, default: 3 },
+  labelPosition: { type: String, default: null, validator: (value: string | null) => !value || ['top', 'bottom', 'left', 'right'].includes(value) },
 })
 const emit = defineEmits(['update:value','change'])
+
+// Garantir que labelPosition funcione tanto com camelCase quanto kebab-case
+const effectiveLabelPosition = computed(() => {
+  return props.labelPosition || (attrs as any)['label-position'] || null
+})
 
 const model = computed({
   get(){ return (props as any).value },
@@ -62,6 +71,13 @@ const inputClass = computed(() => {
   return [props.inputClass, dark].filter(Boolean).join(' ')
 })
 const themeClass = computed(() => (props.theme === 'dark' ? 'formfield-dark' : ''))
+const inputWidthClass = computed(() => {
+  // Não aplicar w-full para switch e checkbox
+  if (props.type === 'switch' || props.type === 'checkbox') {
+    return ''
+  }
+  return 'w-full!'
+})
 const inputProps = computed(() => {
   const propsToPass = {
     id: props.id,
@@ -86,6 +102,13 @@ const inputProps = computed(() => {
 </script>
 
 <style scoped>
+/* Garantir que o wrapper do switch não force layout vertical */
+.switch-field-wrapper {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+}
+
 :deep(.ant-select .ant-select-selector) {
   border-radius: 0.75rem !important;
 }

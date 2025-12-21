@@ -21,11 +21,15 @@
           v-model:value="localForm.category_id" 
           :options="categoryOptions"
         />
-        <FormField id="is_package_only" label="Só em pacote" type="switch" v-model:value="localForm.is_package_only" />
+        <FormField 
+        class="!mt-[21px]"
+          id="is_package_only" label="Só em pacote" type="switch" 
+          v-model:value="localForm.is_package_only" label-position="right" 
+        />
       </div>
     </div>
     <div class="md:flex mt-3 gap-3">
-      <div class="gap-5 space-y-2.5!">
+      <div class="min-w-[200px] gap-5 space-y-2.5!">
         <FormField id="min_sessions" label="Mínimo de Sessões" type="text" v-model:value="localForm.min_sessions" />
         <FormField id="max_sessions" label="Previsão de Sessões" type="text" v-model:value="localForm.max_sessions" />
       </div>
@@ -65,14 +69,16 @@ const statusQuery = useServiceStatusOptions('value')
 const statusOptions = computed(() => {
   // deduplicatedData já é um computed que retorna array, então acessamos .value
   const data = statusQuery.data?.value
-  return Array.isArray(data) ? data : []
+  const result = Array.isArray(data) ? data : []
+  return result
 })
 
 // Busca opções de categoria dinamicamente
 const categoryQuery = useServiceCategoryOptions(businessId)
 const categoryOptions = computed(() => {
   const opts = categoryQuery.options?.value
-  return Array.isArray(opts) ? opts : []
+  const result = Array.isArray(opts) ? opts : []
+  return result
 })
 
 const displayStatus = computed({
