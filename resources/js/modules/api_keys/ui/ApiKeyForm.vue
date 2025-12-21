@@ -40,7 +40,7 @@ const businessId = computed(() => Number(auth?.business?.business_id || 0))
 
 const rules = computed(() => ({
   name: [
-    { required: true, message: t('validation.requiredField', { field: t('api_keys.form.name') }), trigger: ['change', 'blur'] }
+    { required: true, message: 'Este campo é obrigatório', trigger: ['change', 'blur'] }
   ]
 }))
 

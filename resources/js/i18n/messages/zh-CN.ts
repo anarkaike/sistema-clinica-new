@@ -108,6 +108,7 @@ const zhCN: MessageSchema = {
     searchPlaceholder: '搜索预约和时间...',
     user: '用户',
     cancel: '取消',
+    confirm: '确认',
     save: '保存',
     sync: '同步',
     update: '更新',

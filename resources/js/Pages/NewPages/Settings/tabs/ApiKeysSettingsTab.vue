@@ -74,29 +74,6 @@
       </template>
     </AppModal>
 
-    <!-- Modal de confirmação de exclusão -->
-    <AppModal
-      v-model:open="deleteModalOpen"
-      :title="t('common.confirmDelete')"
-      size="md"
-    >
-      <div class="space-y-4">
-        <p class="text-neutral-700 dark:text-neutral-300">
-          {{ t('common.confirmDeletePermanent') }}
-        </p>
-        <div v-if="deletingApiKey" class="p-3 bg-neutral-50 dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-800">
-          <p class="font-semibold text-neutral-800 dark:text-neutral-200">{{ deletingApiKey.name }}</p>
-          <p class="text-sm text-neutral-600 dark:text-neutral-400">****{{ deletingApiKey.last_four }}</p>
-        </div>
-      </div>
-
-      <template #footer>
-        <div class="flex justify-end gap-2 w-full">
-          <SecondaryButton :label="t('common.cancel')" icon="X" :disabled="deleting" @click="deleteModalOpen = false" />
-          <GlobalButton :label="t('common.confirm')" icon="Trash2" color="red" appearance="solid" :loading="deleting" @click="confirmDelete" />
-        </div>
-      </template>
-    </AppModal>
   </div>
 </template>
 
@@ -140,8 +117,6 @@ const filters = ref<Record<string, any>>({})
 const syncing = ref(false)
 const modalOpen = ref(false)
 const secretModalOpen = ref(false)
-const deleteModalOpen = ref(false)
-const deletingApiKey = ref<ApiKey | null>(null)
 const createdSecret = ref<string>('')
 const editingId = ref<number | null>(null)
 const formRef = ref<InstanceType<typeof ApiKeyForm> | null>(null)
@@ -178,7 +153,6 @@ const updateMutation = useUpdateApiKey()
 const removeMutation = useRemoveApiKey()
 
 const saving = computed(() => createMutation.isPending.value || updateMutation.isPending.value)
-const deleting = computed(() => removeMutation.isPending.value)
 
 const openCreateModal = () => {
   editingId.value = null
@@ -245,20 +219,13 @@ const handleSave = async () => {
   }
 }
 
-const handleDeleteApiKey = (apiKey: ApiKey) => {
-  deletingApiKey.value = apiKey
-  deleteModalOpen.value = true
-}
-
-const confirmDelete = async () => {
-  if (!deletingApiKey.value || deleting.value) {
+const handleDeleteApiKey = async (apiKey: ApiKey) => {
+  if (removeMutation.isPending.value) {
     return
   }
 
   try {
-    await removeMutation.mutateAsync(deletingApiKey.value.id)
-    deleteModalOpen.value = false
-    deletingApiKey.value = null
+    await removeMutation.mutateAsync(apiKey.id)
     await onSyncNow()
   } catch (error) {
     // As notificações de erro já são tratadas no onError do mutation

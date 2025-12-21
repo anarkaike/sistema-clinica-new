@@ -101,6 +101,7 @@ export default {
     searchPlaceholder: 'Buscar citas y horarios...',
     user: 'Usuario',
     cancel: 'Cancelar',
+    confirm: 'Confirmar',
     save: 'Guardar',
     sync: 'Sincronizar',
     update: 'Actualizar',

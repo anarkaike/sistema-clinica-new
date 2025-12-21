@@ -95,6 +95,7 @@ export default {
     searchPlaceholder: 'Search appointments and times...',
     user: 'User',
     cancel: 'Cancel',
+    confirm: 'Confirm',
     save: 'Save',
     sync: 'Sync',
     update: 'Update',
