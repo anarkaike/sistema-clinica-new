@@ -94,6 +94,13 @@ const zhCN: MessageSchema = {
     forgotPassword: '我忘了密碼。'
   },
   common: {
+    name: '名称',
+    active: '启用',
+    inactive: '停用',
+    total_records: '总计：{count} 条',
+    loading_data: '正在加载数据...',
+    no_records: '暂无记录',
+    click_create_to_start: '点击创建开始',
     searchPlaceholder: '搜索预约和时间...',
     user: '用户',
     cancel: '取消',
@@ -163,6 +170,8 @@ const zhCN: MessageSchema = {
   },
   report: { label: '报告' },
   validation: {
+    required: '必填项',
+    required_fields: '请填写必填字段',
     invalid: '无效的值',
     requiredField: '{field}是必填项',
     invalidType: '无效的类型',
@@ -449,6 +458,13 @@ const zhCN: MessageSchema = {
       proceduresCategory: '项目分类',
       apiKeys: 'API 密钥',
       anamnesis: '问诊'
+    },
+    proceduresCategory: {
+      create_button: '+ 新建',
+      create_title: '新建类别',
+      create_subtitle: '创建新的项目分类',
+      edit_title: '编辑类别',
+      edit_subtitle: '更新类别信息'
     },
     loginScreenPreview: '登录屏幕预览',
     brandIdentity: '品牌标识',
