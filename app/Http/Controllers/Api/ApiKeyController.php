@@ -7,6 +7,7 @@ use App\Http\Requests\ApiKeyRequest;
 use App\Models\ApiKey;
 use App\Support\SyncValidator;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Crypt;
 
 class ApiKeyController extends ResourceController
 {
@@ -60,12 +61,14 @@ class ApiKeyController extends ResourceController
             $model->scopes = $this->getDefaultAdminScopes();
         }
 
-        // Gera secret_hash e last_four se não existirem
+        // Gera secret e last_four se não existirem
         if (empty($model->secret_hash)) {
             $secret = \Illuminate\Support\Str::random(40);
-            // Armazena a chave plain text temporariamente para retornar na resposta
-            $model->setAttribute('plain_secret', $secret);
-            $model->secret_hash = bcrypt($secret);
+            // Armazena a chave criptografada (reversível) para poder exibir na UI
+            $model->secret_hash = Crypt::encryptString($secret);
+            // Armazena a chave plain text temporariamente (não será salvo no banco)
+            // Usamos offsetSet para adicionar ao array de atributos sem marcar como dirty
+            $model->offsetSet('plain_secret', $secret);
             $model->last_four = strtoupper(substr($secret, -4));
         }
     }
