@@ -3,7 +3,9 @@
 namespace Database\Factories;
 
 use App\Models\ApiKey;
+use App\Models\Business;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 class ApiKeyFactory extends Factory
 {
@@ -11,17 +13,34 @@ class ApiKeyFactory extends Factory
 
     public function definition(): array
     {
+        $secret = Str::random(40);
+        $lastFour = substr($secret, -4);
+
         return [
-            'business_id' => fake()->randomNumber(),
-            'name' => fake()->name(),
-            'secret_hash' => fake()->word(),
-            'last_four' => fake()->word(),
-            'scopes' => [],
-            'last_used_at' => now(),
-            'expires_at' => now(),
-            'revoked_at' => now(),
-            'created_by' => fake()->randomNumber(),
-            'updated_by' => fake()->randomNumber(),
+            'business_id' => Business::factory(),
+            'name' => fake()->words(3, true),
+            'secret_hash' => bcrypt($secret),
+            'last_four' => strtoupper($lastFour),
+            'scopes' => ['appointments:read', 'appointments:write'],
+            'last_used_at' => fake()->optional()->dateTimeBetween('-30 days', 'now'),
+            'expires_at' => fake()->optional(0.3)->dateTimeBetween('now', '+1 year'),
+            'revoked_at' => null,
+            'created_by' => null,
+            'updated_by' => null,
         ];
+    }
+
+    public function revoked(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'revoked_at' => fake()->dateTimeBetween('-7 days', 'now'),
+        ]);
+    }
+
+    public function expired(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'expires_at' => fake()->dateTimeBetween('-30 days', '-1 day'),
+        ]);
     }
 }

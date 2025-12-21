@@ -3,12 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Concerns\SyncableController;
-use App\Http\Resources\BusinessUnitResource;
 use App\Http\Requests\BusinessUnitRequest;
+use App\Http\Resources\BusinessUnitResource;
 use App\Models\BusinessUnit;
 use App\Repositories\Contracts\BusinessUnitRepositoryInterface;
 use App\Services\BusinessUnitService;
-use App\Services\TenantContext;
 use App\Support\SyncValidator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -45,21 +44,32 @@ class BusinessUnitController extends ResourceController
         return ['forBusiness', 'changedSince', 'excludeIds', 'onlyDeleted'];
     }
 
+    public function includes(): array
+    {
+        return ['businessUnitHours'];
+    }
+
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
     {
         // Chama o método pai para processar relacionamentos e filtros do Orion
         $query = parent::buildFetchQueryBase($request, $requestedRelations);
-        
+
+        // Aplica eager loading dos relacionamentos solicitados
+        if (! empty($requestedRelations)) {
+            $query->with($requestedRelations);
+        }
+
         $term = $request->get('search');
         if ($term) {
             $like = '%'.$term.'%';
             $query->where(function ($q) use ($like) {
                 $q->where('name', 'like', $like)
-                  ->orWhere('email', 'like', $like)
-                  ->orWhere('phone', 'like', $like)
-                  ->orWhere('address', 'like', $like);
+                    ->orWhere('email', 'like', $like)
+                    ->orWhere('phone', 'like', $like)
+                    ->orWhere('address', 'like', $like);
             });
         }
+
         return $query;
     }
 
@@ -85,16 +95,16 @@ class BusinessUnitController extends ResourceController
     {
         $key = $args[0] ?? $request->route('business_unit');
         $unit = $this->repository->find($key);
-        
-        if (!$unit) {
+
+        if (! $unit) {
             abort(404);
         }
-        
+
         $this->authorize('update', $unit);
-        
+
         $data = $request->validated();
         $hours = $request->has('hours') ? $request->input('hours') : null;
-        
+
         $unit = $this->service->updateWithHours($unit, $data, $hours);
 
         return new BusinessUnitResource($unit);

@@ -759,6 +759,45 @@ export default {
     topBadge: 'Top',
     performedCount: '{count} procedimentos realizados'
   },
+  api_keys: {
+    secretCreated: 'Chave de API Criada',
+    secretCreatedDescription: 'Copie sua chave agora. Você não poderá vê-la novamente.',
+    secretWarning: '⚠️ Importante: Esta chave só será exibida uma vez. Certifique-se de copiá-la e armazená-la em um local seguro.',
+    copySecret: 'Copiar chave',
+    secretCopied: 'Chave copiada',
+    secretCopiedDescription: 'A chave foi copiada para a área de transferência',
+    title: 'Chaves de API',
+    subtitle: 'Gerencie suas chaves de API',
+    newApiKey: 'Nova Chave de API',
+    editApiKey: 'Editar Chave de API',
+    creatingNewApiKey: 'Criando uma nova chave de API',
+    editingApiKey: 'Editando uma chave de API',
+    searchPlaceholder: 'Buscar chaves de API...',
+    scopes: 'escopos',
+    revoked: 'Revogada',
+    emptyState: {
+      title: 'Nenhuma chave de API encontrada',
+      description: 'Crie sua primeira chave de API para começar a integrar seu sistema',
+      actionButton: 'Nova Chave de API'
+    },
+    form: {
+      name: 'Nome da Chave',
+      namePlaceholder: 'Ex: Integração Principal',
+      scopes: 'Escopos de Acesso',
+      expiresAt: 'Data de Expiração',
+      expiresAtHelp: 'Deixe em branco para não expirar'
+    },
+    scopes: {
+      appointments: {
+        read: 'Ler Consultas',
+        write: 'Escrever Consultas'
+      },
+      patients: {
+        read: 'Ler Pacientes',
+        write: 'Escrever Pacientes'
+      }
+    }
+  },
   settings: {
     title: 'Configurações',
     subtitle: 'Personalize a identidade e preferências da empresa',

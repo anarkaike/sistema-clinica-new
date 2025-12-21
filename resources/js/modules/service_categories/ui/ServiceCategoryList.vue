@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-6">
-    <Card :title="t('settings.tabs.proceduresCategory')" class="!w-full">
+    <Card :title="t('settings.tabs.proceduresCategory')" class="w-full!">
       <div class="flex items-center justify-between mb-3">
         <div class="text-sm text-neutral-600">
           <span v-if="isLoading">{{ t('common.loading') }}</span>
@@ -26,7 +26,64 @@
         @delete-click="handleDelete"
       >
         <template #item="{ item: c }">
-          <ListEntityItem :initials="initials(c)" :title="c.name" :subtitle="formatSubtitle(c)" />
+          <div class="flex items-center gap-3">
+            <!-- Avatar com foto ou iniciais -->
+            <div class="relative h-10 w-10 shrink-0">
+              <div
+                v-if="c.image"
+                class="h-10 w-10 rounded-full overflow-hidden border border-neutral-300 cursor-pointer bg-neutral-200"
+                @click="openImageModal(c.image)"
+              >
+                <img
+                  :src="getImageUrl(c.image)"
+                  :alt="c.name"
+                  class="w-full h-full object-cover"
+                  @load="onImageLoad($event, c)"
+                  @error="onImageError"
+                />
+                <div
+                  v-if="c.icon"
+                  class="absolute inset-0 flex items-center justify-center"
+                  :style="{ color: getIconColor(c) }"
+                >
+                  <Icon :name="c.icon" class="w-5 h-5" />
+                </div>
+              </div>
+              <div
+                v-else
+                class="h-10 w-10 rounded-full bg-neutral-200 flex items-center justify-center border border-neutral-300"
+              >
+                <Icon v-if="c.icon" :name="c.icon" class="w-6 h-6 text-neutral-600" />
+                <span v-else class="text-sm font-medium text-neutral-600">{{ initials(c) }}</span>
+              </div>
+            </div>
+
+            <!-- Ícone e cor antes do nome -->
+            <div class="flex items-center gap-2 flex-1">
+              <Icon v-if="c.icon" :name="c.icon" class="w-4 h-4 text-neutral-500 shrink-0" />
+              <div
+                v-if="c.color"
+                class="w-3 h-3 rounded-full shrink-0 border border-neutral-300"
+                :style="{ backgroundColor: c.color }"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="font-bold truncate">
+                  {{ c.name }}
+                </div>
+                <div class="text-sm text-neutral-600">
+                  {{ formatSubtitle(c) }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+        <template #item-expanded="{ item: c }">
+          <div v-if="c.description" class="text-sm text-neutral-600 whitespace-pre-wrap">
+            {{ c.description }}
+          </div>
+          <div v-else class="text-xs text-neutral-500">
+            {{ t('Commons.text.sem_detalhes') }}
+          </div>
         </template>
         <template #empty-actions>
           <GlobalButton
@@ -58,8 +115,28 @@
 
       <template #footer>
         <div class="flex justify-end gap-2 w-full">
-          <SecondaryButton :label="t('common.cancel')" :disabled="saving" @click="modalOpen = false" />
-          <PrimaryButton :label="t('common.save')" :loading="saving" @click="handleSave" />
+          <SecondaryButton :label="t('common.cancel')" icon="X" :disabled="saving" @click="modalOpen = false" />
+          <PrimaryButton :label="t('common.save')" icon="Check" :loading="saving" @click="handleSave" />
+        </div>
+      </template>
+    </AppModal>
+
+    <!-- Modal para ampliar imagem -->
+    <AppModal
+      v-model:open="imageModalOpen"
+      :title="t('common.image')"
+      size="lg"
+    >
+      <div class="flex justify-center">
+        <img
+          :src="imageModalUrl"
+          alt="Preview"
+          class="max-w-full max-h-[70vh] object-contain rounded-lg"
+        />
+      </div>
+      <template #footer>
+        <div class="flex justify-end w-full">
+          <SecondaryButton :label="t('common.close')" @click="imageModalOpen = false" />
         </div>
       </template>
     </AppModal>
@@ -79,6 +156,7 @@ import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import PrimaryButton from '@components/ui/buttons/PrimaryButton.vue'
 import SecondaryButton from '@components/ui/buttons/SecondaryButton.vue'
 import PaginationBar from '@components/ui/PaginationBar.vue'
+import Icon from '@components/ui/Icon.vue'
 
 import { useAuthStore } from '@/stores/auth'
 import { pinia } from '@/stores'
@@ -117,6 +195,10 @@ const { records } = storeToRefs(store)
 
 const expanded = ref({})
 const formKey = ref(0)
+const imageModalOpen = ref(false)
+const imageModalUrl = ref('')
+const imageBrightness = ref({})
+
 const { items, meta } = useFilteredPagedList(records, {
   businessIdRef: businessId,
   searchRef: search,
@@ -143,6 +225,80 @@ function formatSubtitle(c) {
   const id = c?.id != null ? `#${c.id}` : null
   const status = c?.is_active ? t('common.active') : t('common.inactive')
   return [id, status].filter(Boolean).join(' • ')
+}
+
+function getImageUrl(imagePath) {
+  if (!imagePath) return ''
+  if (typeof imagePath === 'string' && (imagePath.startsWith('http://') || imagePath.startsWith('https://'))) {
+    return imagePath
+  }
+  // Se for um path do S3, pode precisar de URL assinada
+  // Por enquanto, retornar como está - pode precisar ajustar conforme configuração do S3
+  return imagePath
+}
+
+function openImageModal(imageUrl) {
+  imageModalUrl.value = getImageUrl(imageUrl)
+  imageModalOpen.value = true
+}
+
+function onImageLoad(event, category) {
+  const img = event.target
+  if (!img || !img.complete) return
+
+  const canvas = document.createElement('canvas')
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+
+  // Limitar tamanho do canvas para performance
+  const maxSize = 100
+  let width = img.naturalWidth || img.width
+  let height = img.naturalHeight || img.height
+
+  if (width > maxSize || height > maxSize) {
+    const ratio = Math.min(maxSize / width, maxSize / height)
+    width = Math.floor(width * ratio)
+    height = Math.floor(height * ratio)
+  }
+
+  canvas.width = width
+  canvas.height = height
+  ctx.drawImage(img, 0, 0, width, height)
+
+  try {
+    const imageData = ctx.getImageData(0, 0, width, height)
+    const data = imageData.data
+    let brightness = 0
+    let count = 0
+
+    // Amostrar pixels para performance (a cada 4 pixels = RGBA)
+    for (let i = 0; i < data.length; i += 16) {
+      const r = data[i]
+      const g = data[i + 1]
+      const b = data[i + 2]
+      // Calcular luminância relativa (0-1)
+      brightness += (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+      count++
+    }
+
+    const avgBrightness = count > 0 ? brightness / count : 0.5
+    imageBrightness.value[category.id] = avgBrightness
+  } catch (e) {
+    // Fallback: assumir imagem média
+    imageBrightness.value[category.id] = 0.5
+  }
+}
+
+function onImageError() {
+  // Ignorar erros de carregamento
+}
+
+function getIconColor(category) {
+  if (!category.image) {
+    return '#000000' // Preto quando não há imagem (fundo cinza)
+  }
+  const brightness = imageBrightness.value[category.id] ?? 0.5
+  return brightness > 0.6 ? '#000000' : '#ffffff' // Preto se claro, branco se escuro
 }
 
 // Mutations

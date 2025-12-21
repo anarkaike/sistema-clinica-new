@@ -19,7 +19,6 @@ class ApiKeyController extends ResourceController
     public function __construct()
     {
         parent::__construct();
-        $this->authorizeResource(ApiKey::class, 'api_key');
     }
 
     public function exposedScopes(): array
@@ -46,5 +45,85 @@ class ApiKeyController extends ResourceController
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
 
         return $this->performSync(ApiKey::class, $businessId, $since, $excludeIds, ['api_keys.api_key_id as id', 'api_keys.deleted_at'], \App\Http\Resources\ApiKeyResource::class);
+    }
+
+    /**
+     * Hook executado antes de criar uma API key.
+     * Define escopos padrão baseados no role admin se não forem fornecidos.
+     */
+    protected function beforeStore(\Orion\Http\Requests\Request $request, $model): void
+    {
+        parent::beforeStore($request, $model);
+
+        // Se não houver scopes fornecidos, define escopos padrão do admin
+        if (empty($model->scopes) || (is_array($model->scopes) && count($model->scopes) === 0)) {
+            $model->scopes = $this->getDefaultAdminScopes();
+        }
+
+        // Gera secret_hash e last_four se não existirem
+        if (empty($model->secret_hash)) {
+            $secret = \Illuminate\Support\Str::random(40);
+            // Armazena a chave plain text temporariamente para retornar na resposta
+            $model->setAttribute('plain_secret', $secret);
+            $model->secret_hash = bcrypt($secret);
+            $model->last_four = strtoupper(substr($secret, -4));
+        }
+    }
+
+    /**
+     * Retorna os escopos padrão para o role admin.
+     * Por enquanto, retorna um array com todas as permissões básicas.
+     */
+    protected function getDefaultAdminScopes(): array
+    {
+        // Escopos padrão para role admin - acesso completo
+        return [
+            'appointments:read',
+            'appointments:write',
+            'patients:read',
+            'patients:write',
+            'services:read',
+            'services:write',
+            'users:read',
+            'users:write',
+            'business:read',
+            'business:write',
+            'settings:read',
+            'settings:write',
+        ];
+    }
+
+    public function update(\Orion\Http\Requests\Request $request, ...$args)
+    {
+        $id = $args[0] ?? $request->route('api_key') ?? $request->route('api-key');
+        $apiKey = ApiKey::query()->find($id);
+
+        if (! $apiKey) {
+            abort(404);
+        }
+
+        $this->authorize('update', $apiKey);
+
+        $data = $request->validated();
+        $apiKey->fill($data);
+        $apiKey->save();
+
+        return new \App\Http\Resources\ApiKeyResource($apiKey);
+    }
+
+    public function destroy(\Orion\Http\Requests\Request $request, ...$args)
+    {
+        $id = $args[0] ?? $request->route('api_key') ?? $request->route('api-key');
+        $apiKey = ApiKey::query()->find($id);
+
+        if (! $apiKey) {
+            abort(404);
+        }
+
+        $this->authorize('delete', $apiKey);
+
+        $apiKey->delete();
+
+        return response()->json(['id' => $id], 200);
     }
 }
