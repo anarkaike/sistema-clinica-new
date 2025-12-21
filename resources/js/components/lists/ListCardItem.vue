@@ -3,7 +3,10 @@
     :appearance="cardAppearance"
     :headerAppearance="cardHeaderAppearance"
     :variant="cardVariant"
-    :class="['transition-transform duration-200 ease-out']"
+    :class="[
+      'transition-all duration-300 ease-in-out',
+      deleting ? 'deleting-item' : ''
+    ]"
     :style="[
       expandedState ? expandedStyle : null,
       expandedState ? { transform: `scale(${expandedScale})`, boxShadow: `0 0 ${expandedShadowBlur}px rgba(0,0,0,${expandedShadowAlpha})` } : null

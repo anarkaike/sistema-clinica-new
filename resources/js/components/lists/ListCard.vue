@@ -14,6 +14,7 @@
       v-for="(item, idx) in items"
       :key="getKey(item, idx)"
       :expanded="!!localExpanded[getKey(item, idx)]"
+      :deleting="props.deletingIds?.has(getKey(item, idx) as number) ?? false"
       @update:expanded="val => onChildToggle(getKey(item, idx), val)"
     >
       <template #default>
@@ -60,6 +61,7 @@ interface ListCardProps<T> {
   persistId?: string;
   persistAuto?: boolean;
   emptyState?: EmptyStateConfig | null;
+  deletingIds?: Set<number>;
 }
 
 const props = defineProps<ListCardProps<T>>()

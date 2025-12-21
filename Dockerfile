@@ -5,6 +5,7 @@ RUN [ -f package-lock.json ] && npm ci || npm install
 COPY resources ./resources
 COPY vite.config.js ./vite.config.js
 COPY public ./public
+COPY scripts ./scripts
 RUN npm run build
 
 FROM composer:2 AS php-build

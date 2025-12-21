@@ -13,6 +13,7 @@
         :page="page"
         :per_page="pageSize"
         :filters="filters"
+        :deletingIds="deletingIds"
         :onCreate="openCreateModal"
         @edit-click="handleEditApiKey"
         @delete-click="handleDeleteApiKey"
@@ -219,15 +220,32 @@ const handleSave = async () => {
   }
 }
 
+const deletingIds = ref<Set<number>>(new Set())
+
 const handleDeleteApiKey = async (apiKey: ApiKey) => {
   if (removeMutation.isPending.value) {
     return
   }
 
   try {
+    // Marca o item como deletando para iniciar a animação
+    deletingIds.value.add(apiKey.id)
+    
+    // Aguarda a animação de transição para vermelho (300ms)
+    await new Promise(resolve => setTimeout(resolve, 300))
+    
+    // Volta ao normal (300ms)
+    await new Promise(resolve => setTimeout(resolve, 300))
+    
+    // Executa a exclusão
     await removeMutation.mutateAsync(apiKey.id)
+    
+    // Remove do Set e atualiza a lista
+    deletingIds.value.delete(apiKey.id)
     await onSyncNow()
   } catch (error) {
+    // Em caso de erro, remove do Set para parar a animação
+    deletingIds.value.delete(apiKey.id)
     // As notificações de erro já são tratadas no onError do mutation
     console.error('Error deleting API key:', error)
   }
