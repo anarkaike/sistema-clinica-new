@@ -102,6 +102,7 @@ const jaJP: MessageSchema = {
     searchPlaceholder: '予定と時間を検索...',
     user: 'ユーザー',
     cancel: 'キャンセル',
+    confirm: '確認',
     save: '保存',
     sync: '同期',
     update: '更新',

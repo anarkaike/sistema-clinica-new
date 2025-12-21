@@ -101,6 +101,7 @@ const frFR: MessageSchema = {
     searchPlaceholder: 'Rechercher des rendez-vous et des horaires...',
     user: 'Utilisateur',
     cancel: 'Annuler',
+    confirm: 'Confirmer',
     save: 'Enregistrer',
     sync: 'Synchroniser',
     update: 'Mettre à jour',

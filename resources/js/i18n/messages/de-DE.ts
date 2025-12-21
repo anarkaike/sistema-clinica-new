@@ -186,6 +186,7 @@ const deDE: MessageSchema = {
     searchPlaceholder: 'Termine und Zeiten suchen...',
     user:           'Benutzer',
     cancel:         'Abbrechen',
+    confirm:        'Bestätigen',
     save:           'Speichern',
     sync:           'Synchronisieren',
     update:         'Aktualisieren',

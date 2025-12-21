@@ -1166,6 +1166,7 @@ export default {
     unavailable: 'Indisponível',
     user: 'Usuário',
     cancel: 'Cancelar',
+    confirm: 'Confirmar',
     save: 'Salvar',
     sync: 'Sincronizar',
     edit: 'Editar',
