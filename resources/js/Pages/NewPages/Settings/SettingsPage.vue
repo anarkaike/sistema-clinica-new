@@ -160,8 +160,10 @@ import { currentBusiness, currentBusinessUnit } from '@/modules/auth/domain/mode
 import { autoModules } from '@/modules/auto/entities'
 import { storeToRefs } from 'pinia'
 import { DollarOutlined } from '@ant-design/icons-vue'
+import { useLayoutDensity } from '@/composables/layoutDensity'
 
 const { t } = useI18n()
+const { density: mobileView } = useLayoutDensity('ui:settingsLayoutDensity', 'normal')
 
 const tabs = [
   { label: t('settings.tabs.general'), value: 'geral', icon: 'Settings' },
@@ -307,7 +309,7 @@ async function onSave(){
 <style scoped>
 :deep(.ant-tabs-tab-active) {
   background: rgba(255,255,255,0.1) !important;
-  
+
   border-top-width: 1px !important;
   border-top-color: #CCC !important;
 

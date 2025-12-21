@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\BusinessUnit;
 use App\Repositories\Contracts\BusinessUnitRepositoryInterface;
+use Illuminate\Database\Eloquent\Builder;
 
 class BusinessUnitRepository implements BusinessUnitRepositoryInterface
 {

@@ -18,6 +18,7 @@ Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->gr
     // Alias públicos de sync (sem autenticação) para testes e bootstrap
     Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
+    Route::get('api-keys/sync', [\App\Http\Controllers\Api\ApiKeyController::class, 'sync']);
 
     Route::post('v1/auth/token', [\App\Http\Controllers\Api\AuthController::class, 'token']);
     Route::post('v1/auth/register-business', [\App\Http\Controllers\Auth\BusinessRegistrationController::class, 'store'])
@@ -66,6 +67,7 @@ Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->gr
 Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
+    Route::get('api-keys/sync', [\App\Http\Controllers\Api\ApiKeyController::class, 'sync']);
     Orion::resource('anamnesis-answers', \App\Http\Controllers\Api\AnamnesisAnswerController::class);
     Orion::resource('anamnesis-question-scopes', \App\Http\Controllers\Api\AnamnesisQuestionScopeController::class);
     Orion::resource('anamnesis-questions', \App\Http\Controllers\Api\AnamnesisQuestionController::class);
