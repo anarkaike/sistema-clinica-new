@@ -1,6 +1,4 @@
 import { MessageSchema } from '../index';
-import { t } from '@/i18n';
-
 const deDE: MessageSchema = {
   entities: {
     business: {
@@ -174,6 +172,13 @@ const deDE: MessageSchema = {
     }
   },
   common: {
+    name: 'Name',
+    active: 'Aktiv',
+    inactive: 'Inaktiv',
+    total_records: 'Gesamt: {count} Einträge',
+    loading_data: 'Daten werden geladen...',
+    no_records: 'Keine Einträge gefunden',
+    click_create_to_start: 'Klicken Sie auf Erstellen, um zu beginnen',
     searchPlaceholder: 'Termine und Zeiten suchen...',
     user:           'Benutzer',
     cancel:         'Abbrechen',
@@ -244,6 +249,8 @@ const deDE: MessageSchema = {
   },
   report: { label: 'Bericht' },
   validation: {
+    required: 'Pflichtfeld',
+    required_fields: 'Bitte füllen Sie die Pflichtfelder aus',
     invalid: 'Ungültiger Wert',
     requiredField: '{field} ist erforderlich',
     invalidType: 'Ungültiger Typ',
@@ -367,7 +374,7 @@ const deDE: MessageSchema = {
       accessTimeRange: 'Zugriffszeitbereich'
     },
     emptyState: {
-      title: t('I18n.Messages.DeDE.heading.keine_verfahren_registriert'),
+      title: 'Keine Verfahren registriert',
       description: 'Beginnen Sie mit der Organisation Ihrer Dienste, indem Sie das erste Verfahren registrieren. Verwalten Sie Preise, Dauer, Sitzungen und vieles mehr an einem Ort.',
       actionButton: 'Erstes Verfahren registrieren'
     }
@@ -418,7 +425,7 @@ const deDE: MessageSchema = {
     roleName: 'Rollenname',
     slug: 'Slug',
     description: 'Beschreibung',
-    placeholders: { roleName: 'Admin', slug: 'admin', description: t('I18n.Messages.DeDE.text.administrative_berechtigungen') },
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Vollständige administrative Berechtigungen' },
     created: 'Rolle erfolgreich erstellt',
     updated: 'Rolle erfolgreich aktualisiert',
     saveFailed: 'Speichern fehlgeschlagen',
@@ -446,7 +453,7 @@ const deDE: MessageSchema = {
     donutTitle: 'Herkunft der Patienten',
     donutSubtitle: 'Wie Patienten uns finden',
     categorySatisfaction: {
-      title: t('I18n.Messages.DeDE.heading.zufriedenheit_nach_kategorie'),
+      title: 'Zufriedenheit nach Kategorie',
       subtitle: 'Verteilung der Zufriedenheit nach Kategorie',
       emptyText: 'Struktur vorhanden, wartet auf Kategorisierung der Feedbacks',
       linkNote: 'Zufriedenheitskategorien haben noch keine strukturierten Daten. Siehe Studien: {path}.'
@@ -538,6 +545,13 @@ const deDE: MessageSchema = {
       proceduresCategory: 'Verfahrenskategorien',
       apiKeys: 'API‑Schlüssel',
       anamnesis: 'Anamnese'
+    },
+    proceduresCategory: {
+      create_button: '+ Neu erstellen',
+      create_title: 'Neue Kategorie',
+      create_subtitle: 'Erstellen Sie eine neue Verfahrenskategorie',
+      edit_title: 'Kategorie bearbeiten',
+      edit_subtitle: 'Aktualisieren Sie die Kategorieinformationen'
     },
     loginScreenPreview: 'Vorschau des Anmeldebildschirms',
     brandIdentity: 'Markenidentität',

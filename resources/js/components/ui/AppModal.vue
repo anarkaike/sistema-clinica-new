@@ -42,8 +42,8 @@
       <div :class="footerClass" class="flex items-center justify-between w-full">
         <slot name="footer">
           <div class="flex justify-end gap-2 w-full">
-            <SecondaryButton @click="onCancel">{{ t('common.cancel') }}</SecondaryButton>
-            <PrimaryButton type="primary" @click="onOk">{{ t('common.save') }}</PrimaryButton>
+            <SecondaryButton :label="$t('common.cancel')" @click="onCancel" />
+            <PrimaryButton :label="$t('common.save')" type="primary" @click="onOk" />
           </div>
         </slot>
       </div>
@@ -54,7 +54,6 @@
 <script setup>
 import { computed, watch, ref } from 'vue'
 import Icon from '../ui/Icon.vue'
-import { useI18n } from 'vue-i18n'
 import PrimaryButton from '../ui/buttons/PrimaryButton.vue'
 import SecondaryButton from '../ui/buttons/SecondaryButton.vue'
 
@@ -74,7 +73,6 @@ const emit = defineEmits(['update:open','ok','cancel'])
 const localOpen = ref(props.open)
 watch(() => props.open, v => { localOpen.value = v })
 watch(localOpen, v => emit('update:open', v))
-const { t } = useI18n()
 const isDrawer = computed(() => props.variant === 'drawer')
 
 const rootClassName = computed(() => (props.size === 'full' ? 'app-overlay-full' : ''))

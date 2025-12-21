@@ -88,6 +88,13 @@ const jaJP: MessageSchema = {
     creatingSession: 'セッションを作成しています...'
   },
   common: {
+    name: '名前',
+    active: '有効',
+    inactive: '無効',
+    total_records: '合計: {count} 件',
+    loading_data: 'データを読み込み中...',
+    no_records: 'データがありません',
+    click_create_to_start: '作成をクリックして開始',
     searchPlaceholder: '予定と時間を検索...',
     user: 'ユーザー',
     cancel: 'キャンセル',
@@ -158,6 +165,8 @@ const jaJP: MessageSchema = {
   },
   report: { label: 'レポート' },
   validation: {
+    required: '必須項目です',
+    required_fields: '必須項目を入力してください',
     invalid: '無効な値',
     requiredField: '{field} は必須です',
     invalidType: '無効な型',
@@ -474,6 +483,13 @@ const jaJP: MessageSchema = {
       proceduresCategory: '施術カテゴリ',
       apiKeys: 'APIキー',
       anamnesis: '問診'
+    },
+    proceduresCategory: {
+      create_button: '+ 新規作成',
+      create_title: '新しいカテゴリー',
+      create_subtitle: '施術カテゴリを新規作成します',
+      edit_title: 'カテゴリーを編集',
+      edit_subtitle: 'カテゴリー情報を更新します'
     },
     loginScreenPreview: 'ログイン画面のプレビュー',
     brandIdentity: 'ブランドアイデンティティ',

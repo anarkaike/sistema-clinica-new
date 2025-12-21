@@ -1,4 +1,3 @@
-import { t } from '@/i18n';
 export default {
   entities: {
     business: {
@@ -84,6 +83,17 @@ export default {
     creatingSession: 'Creando sesión...'
   },
   common: {
+    name: 'Nombre',
+    active: 'Activo',
+    inactive: 'Inactivo',
+    total_records: 'Total: {count} registros',
+    loading_data: 'Cargando datos...',
+    no_records: 'No se encontraron registros',
+    click_create_to_start: 'Haz clic en crear para comenzar',
+    created_successfully: 'Creado con éxito',
+    updated_successfully: 'Actualizado con éxito',
+    deleted_successfully: 'Eliminado con éxito',
+    error_occurred: 'Ocurrió un error',
     searchPlaceholder: 'Buscar citas y horarios...',
     user: 'Usuario',
     cancel: 'Cancelar',
@@ -173,6 +183,8 @@ export default {
   },
   report: { label: 'Informe' },
   validation: {
+    required: 'Campo obligatorio',
+    required_fields: 'Rellena los campos obligatorios',
     invalid: 'Valor no válido',
     requiredField: '{field} es obligatorio',
     invalidType: 'Tipo no válido',
@@ -252,7 +264,7 @@ export default {
     saveFailed: 'Error al guardar'
   },
   business_units: {
-    title: t('I18n.Messages.EsES.heading.unidad_de_negocio')
+    title: 'Unidad de negocio'
   },
   services: {
     title: 'Servicios',
@@ -299,7 +311,7 @@ export default {
       accessTimeRange: 'Rango de tiempo de acceso'
     },
     emptyState: {
-      title: t('I18n.Messages.EsES.heading.ningun_procedimiento_registrado'),
+      title: 'Ningún procedimiento registrado',
       description: 'Comience a organizar sus servicios registrando el primer procedimiento. Gestione precios, duraciones, sesiones y mucho más en un solo lugar.',
       actionButton: 'Registrar primer procedimiento'
     }
@@ -311,7 +323,7 @@ export default {
     searchProcedures: 'Buscar procedimientos...', period: 'Período', thisWeek: 'Esta semana', thisMonth: 'Este mes', todayPill: 'hoy'
   },
   experience: {
-    title: t('I18n.Messages.EsES.heading.experiencia_del_paciente'),
+    title: 'Experiencia del paciente',
     subtitle: 'Métricas de satisfacción y relación con pacientes',
     actions: { feedback: 'Comentarios', npsSurvey: 'Encuesta NPS' },
     cards: {
@@ -331,7 +343,7 @@ export default {
     donutTitle: 'Origen de los Pacientes',
     donutSubtitle: 'Cómo nos encuentran los pacientes',
     categorySatisfaction: {
-      title: t('I18n.Messages.EsES.heading.satisfaccion_por_categoria'),
+      title: 'Satisfacción por categoría',
       subtitle: 'Distribución de satisfacción por categoría',
       emptyText: 'Estructura disponible a la espera de categorización de comentarios',
       linkNote: 'Las categorías de satisfacción aún no tienen datos estructurados. Ver estudios en: {path}.'
@@ -346,7 +358,7 @@ export default {
   },
   components: {
     catalog: {
-      title: t('I18n.Messages.EsES.heading.catalogo_de_componentes'),
+      title: 'Catálogo de componentes',
       subtitle: 'Visión general de componentes UI',
       tabs: {
         buttons: 'Botones',
@@ -368,7 +380,7 @@ export default {
       paletteTitle: 'Paleta de Colores ({appearance})',
       paletteSubtitle: 'Variaciones de colores para el estilo {appearance}',
       specialized: {
-        title: t('I18n.Messages.EsES.heading.botones_con_funcionalidades_especiales_2'),
+        title: 'Botones con funcionalidades especiales',
         subtitle: 'Botones que permiten selecciones de fecha, rango de fechas, hora, rango de horas, selección única y múltiple',
         singleSelection: 'Selección Única',
         multipleSelection: 'Selección Múltiple',
@@ -385,7 +397,7 @@ export default {
         }
       },
       default: {
-        title: t('I18n.Messages.EsES.heading.apariencia_de_botones_estandarizados_2'),
+        title: 'Apariencia de botones estandarizados',
         subtitle: 'Estilos estándar para botones con funcionalidades específicas',
         register: 'Registrar',
         update: 'Actualizar',
@@ -605,7 +617,7 @@ export default {
   }
   ,
   dashboard: {
-    title: t('I18n.Messages.EsES.heading.panel_de_control'),
+    title: 'Panel de control',
     subtitle: 'Vista general de métricas y rendimiento',
     cards: {
       monthlyRevenue: 'Ingresos Mensuales',
@@ -669,6 +681,13 @@ export default {
       proceduresCategory: 'Categorías de Procedimientos',
       apiKeys: 'Claves de API',
       anamnesis: 'Anamnesis'
+    },
+    proceduresCategory: {
+      create_button: '+ Crear nuevo',
+      create_title: 'Nueva Categoría',
+      create_subtitle: 'Crea una nueva categoría de procedimientos',
+      edit_title: 'Editar Categoría',
+      edit_subtitle: 'Actualiza la información de la categoría'
     },
     loginScreenPreview: 'Vista Previa de la Pantalla de Inicio de Sesión',
     brandIdentity: 'Identidad de Marca',
@@ -736,7 +755,7 @@ export default {
   },
   themeBuilder: {
     tabs: { full: 'Tema completo', filtered: 'Por paleta y apariencia' },
-    title: t('I18n.Messages.EsES.heading.generador_de_tema'),
+    title: 'Generador de tema',
     themeLabel: 'Tema',
     paletteLabel: 'Paleta de Colores:',
     appearanceLabel: 'Apariencia',
@@ -753,7 +772,7 @@ export default {
       cardOtherContent: 'Otro contenido de la Tarjeta'
     },
     main: {
-      name: 'Nombre del Tema:', description: t('I18n.Messages.EsES.text.descripcion_del_tema'), status: 'Estado del Tema:',
+      name: 'Nombre del Tema:', description: 'Descripción del tema', status: 'Estado del Tema:',
       active: 'Activo', inactive: 'Inactivo',
       primary: 'Color Primario:', secondary: 'Color Secundario:', bright: 'Color de Destacado:', background: 'Color de Fondo:',
       reset: 'Reiniciar'

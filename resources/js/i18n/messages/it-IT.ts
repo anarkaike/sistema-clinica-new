@@ -1,6 +1,4 @@
 import { MessageSchema } from '../index';
-import { t } from '@/i18n';
-
 const itIT: MessageSchema = {
   entities: {
     business: {
@@ -89,6 +87,13 @@ const itIT: MessageSchema = {
     creatingSession: 'Creazione della sessione...'
   },
   common: {
+    name: 'Nome',
+    active: 'Attivo',
+    inactive: 'Inattivo',
+    total_records: 'Totale: {count} record',
+    loading_data: 'Caricamento dati...',
+    no_records: 'Nessun record trovato',
+    click_create_to_start: 'Fai clic su crea per iniziare',
     searchPlaceholder: 'Cerca appuntamenti e orari...',
     user: 'Utente',
     cancel: 'Annulla',
@@ -166,6 +171,8 @@ const itIT: MessageSchema = {
     selectLabel: 'Seleziona data'
   },
   validation: {
+    required: 'Campo obbligatorio',
+    required_fields: 'Compila i campi obbligatori',
     invalid: 'Valore non valido',
     requiredField: '{field} è obbligatorio',
     invalidType: 'Tipo non valido',
@@ -358,7 +365,7 @@ const itIT: MessageSchema = {
       accessTimeRange: 'Intervallo di accesso'
     },
     emptyState: {
-      title: t('I18n.Messages.ItIT.heading.nessuna_procedura_registrata'),
+      title: 'Nessuna procedura registrata',
       description: 'Inizia a organizzare i tuoi servizi registrando la prima procedura. Gestisci prezzi, durate, sessioni e molto altro in un unico posto.',
       actionButton: 'Registra prima procedura'
     }
@@ -370,7 +377,7 @@ const itIT: MessageSchema = {
     searchProcedures: 'Cerca procedure...', period: 'Periodo', thisWeek: 'Questa settimana', thisMonth: 'Questo mese', todayPill: 'oggi'
   },
   experience: {
-    title: t('I18n.Messages.ItIT.heading.esperienza_del_paziente'),
+    title: 'Esperienza del paziente',
     subtitle: 'Metriche di soddisfazione e relazione con i pazienti',
     actions: { feedback: 'Feedback', npsSurvey: 'Sondaggio NPS' },
     cards: {
@@ -390,7 +397,7 @@ const itIT: MessageSchema = {
     donutTitle: 'Origine dei Pazienti',
     donutSubtitle: 'Come i pazienti ci trovano',
     categorySatisfaction: {
-      title: t('I18n.Messages.ItIT.heading.soddisfazione_per_categoria'),
+      title: 'Soddisfazione per categoria',
       subtitle: 'Distribuzione della soddisfazione per categoria',
       emptyText: 'Struttura disponibile in attesa di categorizzazione dei feedback',
       linkNote: 'Le categorie di soddisfazione non hanno ancora dati strutturati. Vedi studi: {path}.'
@@ -483,6 +490,13 @@ const itIT: MessageSchema = {
       apiKeys: 'Chiavi API',
       anamnesis: 'Anamnesi'
     },
+    proceduresCategory: {
+      create_button: '+ Crea nuovo',
+      create_title: 'Nuova categoria',
+      create_subtitle: 'Crea una nuova categoria di procedure',
+      edit_title: 'Modifica categoria',
+      edit_subtitle: 'Aggiorna le informazioni della categoria'
+    },
     loginScreenPreview: 'Anteprima schermata di accesso',
     brandIdentity: 'Identità del Brand',
     corporateName: 'Ragione Sociale',
@@ -544,7 +558,7 @@ const itIT: MessageSchema = {
       full: 'Tema completo',
       filtered: 'Filtrato per tavolozza e aspetto',
     },
-    title: t('I18n.Messages.ItIT.heading.generatore_di_temi_2'),
+    title: 'Generatore di temi',
     themeLabel: 'Tema',
     paletteLabel: 'Tavolozza colori:',
     appearanceLabel: 'Aspetto',
@@ -576,7 +590,7 @@ const itIT: MessageSchema = {
     },
     main: {
       name: 'Nome del tema:',
-      description: t('I18n.Messages.ItIT.text.descrizione_del_tema'),
+      description: 'Descrizione del tema',
       status: 'Stato del tema:',
       active: 'Attivo',
       inactive: 'Inattivo',
