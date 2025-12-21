@@ -1,5 +1,5 @@
 <template>
-  <a-form layout="vertical" class="space-y-4">
+  <a-form :model="form" :rules="rules" layout="vertical" class="space-y-4">
     <div class="flex flex-col md:flex-row gap-4">
       <FormField
         id="api_key_name"
@@ -9,7 +9,6 @@
         type="text"
         :placeholder="t('api_keys.form.namePlaceholder')"
         class="flex-1"
-        required
       />
 
       <FormField
@@ -38,6 +37,12 @@ const { t } = useI18n()
 const { editingEntity, clearEditingEntity } = useEditingEntity()
 const auth = useAuthStore(pinia)
 const businessId = computed(() => Number(auth?.business?.business_id || 0))
+
+const rules = computed(() => ({
+  name: [
+    { required: true, message: t('validation.requiredField', { field: t('api_keys.form.name') }), trigger: ['change', 'blur'] }
+  ]
+}))
 
 const form = reactive<{
   id: number

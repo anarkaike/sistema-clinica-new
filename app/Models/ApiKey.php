@@ -7,6 +7,7 @@ use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Crypt;
 
 class ApiKey extends Model
 {
@@ -32,5 +33,22 @@ class ApiKey extends Model
     public function business()
     {
         return $this->belongsTo(\App\Models\Business::class, 'business_id', 'business_id');
+    }
+
+    /**
+     * Descriptografa e retorna a chave da API
+     */
+    public function getDecryptedSecretAttribute(): ?string
+    {
+        if (empty($this->secret_hash)) {
+            return null;
+        }
+
+        try {
+            return Crypt::decryptString($this->secret_hash);
+        } catch (\Exception $e) {
+            // Se não conseguir descriptografar (ex: chave antiga com bcrypt), retorna null
+            return null;
+        }
     }
 }
