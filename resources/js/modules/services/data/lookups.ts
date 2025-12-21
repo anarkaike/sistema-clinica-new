@@ -1,7 +1,7 @@
 import { useEntityFieldOptions } from '../../lookups/data/entityQueries'
 import { getEntityFieldOptions } from '../../lookups/entity'
 import { computed, type ComputedRef } from 'vue'
-import { autoModules } from '../../auto/entities'
+import { useListServiceCategories } from '../../service_categories/data/queries'
 
 /**
  * Busca opções de status de serviço de forma assíncrona
@@ -59,7 +59,7 @@ export function useServiceCategoryOptions(businessId: ComputedRef<number> | numb
   // O vue-query reage porque o queryKey computed dentro do useList inclui o businessId
   // Mas como passamos um número direto, precisamos garantir que a query seja recriada
   // quando o businessId mudar. Isso é feito através do queryKey que muda quando businessId muda.
-  const query = autoModules.service_categories.queries.useList(
+  const query = useListServiceCategories(
     businessIdValue.value,
     paramsValue.value
   )

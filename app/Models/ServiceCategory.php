@@ -25,7 +25,7 @@ class ServiceCategory extends Model
 
     public $timestamps = true;
 
-    protected $fillable = ['market_vertical_id', 'business_id', 'business_unit_id', 'name', 'is_active', 'created_by', 'updated_by', 'deleted_by'];
+    protected $fillable = ['market_vertical_id', 'business_id', 'business_unit_id', 'name', 'image', 'color', 'icon', 'is_active', 'created_by', 'updated_by', 'deleted_by'];
 
     protected $casts = ['is_active' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 

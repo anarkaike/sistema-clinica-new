@@ -1,9 +1,15 @@
 <template>
-  <a-form-item :name="name" v-bind="$attrs" :class="{'text-center': type === 'image'}">
+  <a-form-item :name="name" v-bind="$attrs" :class="{'text-center': type === 'image' || type === 'icon'}">
     <FormLabel v-if="type !== 'gradient' && type !== 'switch' && type !== 'checkbox'" :for-id="id" :text="label" :theme="theme" />
     <div :class="[themeClass, (type === 'switch' || type === 'checkbox') ? 'switch-field-wrapper' : '']">
       <template v-if="type === 'image'">
         <ImageUploadField v-model:value="model" :id="id" :variant="imageVariant" />
+      </template>
+      <template v-else-if="type === 'icon'">
+        <IconPickerInput v-model="model" />
+      </template>
+      <template v-else-if="type === 'color'">
+        <ColorPickerInput v-model="model" />
       </template>
       <template v-else>
         <FieldInput 
@@ -30,6 +36,8 @@ import { computed, useAttrs } from 'vue'
 import FieldInput from '@components/forms/FieldInput.vue'
 import FormLabel from './FormLabel.vue'
 import ImageUploadField from './ImageUploadField.vue'
+import IconPickerInput from './IconPickerInput.vue'
+import ColorPickerInput from './ColorPickerInput.vue'
 
 const attrs = useAttrs()
 

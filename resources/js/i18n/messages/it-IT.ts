@@ -88,6 +88,10 @@ const itIT: MessageSchema = {
   },
   common: {
     name: 'Nome',
+    image: 'Immagine',
+    color: 'Colore',
+    icon: 'Icona',
+    description: 'Descrizione',
     active: 'Attivo',
     inactive: 'Inattivo',
     total_records: 'Totale: {count} record',
@@ -751,7 +755,8 @@ const itIT: MessageSchema = {
       tema_escuro: 'Tema scuro',
       resultado: 'Risultato',
       resultado_1: 'Risultato 1',
-      resultado_2: 'Risultato 2'
+      resultado_2: 'Risultato 2',
+      plano_ativo: 'Piano Attivo:'
     },
     heading: {
       resultado_final: 'Risultato Finale'
@@ -775,6 +780,15 @@ const itIT: MessageSchema = {
               sem_recomendacoes_pos_sessao: 'Nessuna Raccomandazione Post-Sessione'
             }
           }
+        }
+      }
+    }
+  },
+  NewPages: {
+    Settings: {
+      SettingsPage: {
+        text: {
+          periodo_de_teste: 'Periodo di Prova'
         }
       }
     }

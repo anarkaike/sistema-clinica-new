@@ -89,6 +89,10 @@ const jaJP: MessageSchema = {
   },
   common: {
     name: '名前',
+    image: '画像',
+    color: '色',
+    icon: 'アイコン',
+    description: '説明',
     active: '有効',
     inactive: '無効',
     total_records: '合計: {count} 件',
@@ -752,7 +756,8 @@ const jaJP: MessageSchema = {
       tema_escuro: 'ダークテーマ',
       resultado: '結果',
       resultado_1: '結果 1',
-      resultado_2: '結果 2'
+      resultado_2: '結果 2',
+      plano_ativo: 'アクティブプラン:'
     },
     heading: {
       resultado_final: '最終結果'
@@ -776,6 +781,15 @@ const jaJP: MessageSchema = {
               sem_recomendacoes_pos_sessao: 'セッション後の推奨事項なし'
             }
           }
+        }
+      }
+    }
+  },
+  NewPages: {
+    Settings: {
+      SettingsPage: {
+        text: {
+          periodo_de_teste: '試用期間'
         }
       }
     }

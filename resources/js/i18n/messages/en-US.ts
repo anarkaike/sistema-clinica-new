@@ -78,6 +78,10 @@ export default {
   date: { selectLabel: 'Select date' },
   common: {
     name: 'Name',
+    image: 'Image',
+    color: 'Color',
+    icon: 'Icon',
+    description: 'Description',
     active: 'Active',
     inactive: 'Inactive',
     total_records: 'Total: {count} records',
@@ -958,7 +962,8 @@ export default {
       tema_escuro: 'Dark theme',
       resultado: 'Result',
       resultado_1: 'Result 1',
-      resultado_2: 'Result 2'
+      resultado_2: 'Result 2',
+      plano_ativo: 'Active Plan:'
     },
     heading: {
       resultado_final: 'Final Result'
@@ -982,6 +987,15 @@ export default {
               sem_recomendacoes_pos_sessao: 'No Post-Session Recommendations'
             }
           }
+        }
+      }
+    }
+  },
+  NewPages: {
+    Settings: {
+      SettingsPage: {
+        text: {
+          periodo_de_teste: 'Trial Period'
         }
       }
     }
