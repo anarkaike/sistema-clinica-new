@@ -10,13 +10,14 @@
         <slot name="empty-actions" />
       </template>
     </EmptyState>
-    <ListCardItem
-      v-for="(item, idx) in items"
-      :key="getKey(item, idx)"
-      :expanded="!!localExpanded[getKey(item, idx)]"
-      :deleting="props.deletingIds?.has(getKey(item, idx) as number) ?? false"
-      @update:expanded="val => onChildToggle(getKey(item, idx), val)"
-    >
+    <TransitionGroup name="list-item" tag="div" class="space-y-2.5">
+      <ListCardItem
+        v-for="(item, idx) in items"
+        :key="getKey(item, idx)"
+        :expanded="!!localExpanded[getKey(item, idx)]"
+        :deleting="props.deletingIds?.has(getKey(item, idx) as number) ?? false"
+        @update:expanded="val => onChildToggle(getKey(item, idx), val)"
+      >
       <template #default>
         <slot name="item" :item="item" :index="idx" />
       </template>
@@ -30,7 +31,8 @@
       <template #expanded>
         <slot name="item-expanded" :item="item" :index="idx" />
       </template>
-    </ListCardItem>
+      </ListCardItem>
+    </TransitionGroup>
   </div>
 </template>
 
@@ -114,4 +116,24 @@ function onChildToggle(key: string | number, val: boolean){
   persist()
 }
 </script>
+
+<style scoped>
+.list-item-enter-active {
+  transition: all 0.3s ease-out;
+}
+.list-item-leave-active {
+  transition: all 0.4s ease-in;
+}
+.list-item-enter-from {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+.list-item-leave-to {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.95);
+}
+.list-item-move {
+  transition: transform 0.3s ease;
+}
+</style>
 

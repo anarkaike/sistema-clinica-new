@@ -55,6 +55,7 @@ const props = defineProps({
   expandedClass: { type: String, default: '' },
   disabled: { type: Boolean, default: false },
   loading: { type: Boolean, default: false },
+  deleting: { type: Boolean, default: false },
   cardAppearance: { type: String, default: '' },
   cardHeaderAppearance: { type: String, default: '' },
   cardVariant: { type: String, default: 'default' },
@@ -81,4 +82,14 @@ const expandedStyle = computed(() => {
 .lc-expand-enter-active, .lc-expand-leave-active { transition: all 200ms ease-out; }
 .lc-expand-enter-from, .lc-expand-leave-to { opacity: 0; transform: translateY(-2px); }
 .lc-expand-enter-to, .lc-expand-leave-from { opacity: 1; transform: translateY(0); }
+
+.deleting-item {
+  background-color: rgb(254 242 242) !important;
+  border-color: rgb(239 68 68) !important;
+}
+
+.dark .deleting-item {
+  background-color: rgb(127 29 29 / 0.3) !important;
+  border-color: rgb(220 38 38) !important;
+}
 </style>
