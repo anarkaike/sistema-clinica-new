@@ -67,8 +67,8 @@ class ApiKeyController extends ResourceController
             // Armazena a chave criptografada (reversível) para poder exibir na UI
             $model->secret_hash = Crypt::encryptString($secret);
             // Armazena a chave plain text temporariamente (não será salvo no banco)
-            // Usamos offsetSet para adicionar ao array de atributos sem marcar como dirty
-            $model->offsetSet('plain_secret', $secret);
+            // O observer removerá antes de salvar
+            $model->setAttribute('plain_secret', $secret);
             $model->last_four = strtoupper(substr($secret, -4));
         }
     }

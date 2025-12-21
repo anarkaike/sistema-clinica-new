@@ -101,6 +101,7 @@ const itIT: MessageSchema = {
     searchPlaceholder: 'Cerca appuntamenti e orari...',
     user: 'Utente',
     cancel: 'Annulla',
+    confirm: 'Conferma',
     save: 'Salva',
     sync: 'Sincronizza',
     update: 'Aggiorna',
