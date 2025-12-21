@@ -1,4 +1,3 @@
-import { t } from '@/i18n';
 export default {
   entities: {
     business: {
@@ -223,7 +222,7 @@ export default {
   },
   components: {
     catalog: {
-      title: t('I18n.Messages.PtBR.heading.catalogo_de_componentes'),
+      title: 'Catálogo de Componentes',
       subtitle: 'Visão geral dos componentes de UI',
       tabs: {
         buttons: 'Botões',
@@ -245,7 +244,7 @@ export default {
       paletteTitle: 'Paleta de Cores ({appearance})',
       paletteSubtitle: 'Variações de cores para o estilo {appearance}',
       specialized: {
-        title: t('I18n.Messages.PtBR.heading.botoes_com_funcionalidades_especiais'),
+        title: 'Botões com funcionalidades especiais',
         subtitle: 'Botões que permitem seleções de data, período de datas, horário, intervalido de horário, seletor de opções única e múltiplas',
         singleSelection: 'Seleção Única',
         multipleSelection: 'Seleção Múltipla',
@@ -262,7 +261,7 @@ export default {
         }
       },
       default: {
-        title: t('I18n.Messages.PtBR.heading.aparencia_de_botoes_padronizados'),
+        title: 'Aparência de botões padronizados por função',
         subtitle: 'Estilos padrões para botões com funcionalidades específicas',
         register: 'Cadastrar',
         update: 'Atualizar',
@@ -279,7 +278,7 @@ export default {
       quickRegister: 'Cadastro Rápido',
       variants: {
         card: {
-          title: t('I18n.Messages.PtBR.heading.variacoes_de_modais_drawers'),
+          title: 'Variações de Modais/Drawers',
           subtitle: 'Demonstração de tamanhos, cabeçalho, footer e placements'
         },
         buttons: {
@@ -301,10 +300,10 @@ export default {
           drawerBottomMd: { label: 'Drawer Bottom MD mask off', title: 'Drawer Fundo' },
           drawerRightLg: { label: 'Drawer Right LG (actions)', title: 'Drawer Ações' },
           mdSubtitleOnly: { label: 'Modal MD (sub)', title: 'MD Sub', subtitle: 'Apenas subtítulo' },
-          smNoIcon: { label: 'Modal SM (sem ícone)', title: t('I18n.Messages.PtBR.heading.sm_sem_icone') }
+          smNoIcon: { label: 'Modal SM (sem ícone)', title: 'SM Sem Ícone' }
         },
         table: {
-          title: t('I18n.Messages.PtBR.heading.resumo_das_variacoes'),
+          title: 'Resumo das Variações',
           subtitle: 'Tabela de props usadas em cada exemplo',
           columns: {
             key: 'Chave',
@@ -621,7 +620,7 @@ export default {
   },
   themeBuilder: {
     tabs: { full: 'Tema completo', filtered: 'Por paleta e aparência' },
-    title: t('I18n.Messages.PtBR.heading.construtor_de_tema'),
+    title: 'Construtor de Tema',
     themeLabel: 'Tema',
     paletteLabel: 'Paleta de Cores:',
     appearanceLabel: 'Aparência',
@@ -648,7 +647,7 @@ export default {
       cardOtherContent: 'Outro conteúdo do Card'
     },
     main: {
-      name: 'Nome do Tema:', description: t('I18n.Messages.PtBR.text.descricao_do_tema'), status: 'Status do Tema:',
+      name: 'Nome do Tema:', description: 'Descrição do tema', status: 'Status do Tema:',
       active: 'Ativo', inactive: 'Inativo',
       primary: 'Cor Primária:', secondary: 'Cor Secundária:', bright: 'Cor de Destaque:', background: 'Cor de Fundo:',
       reset: 'Redefinir'
@@ -682,7 +681,7 @@ export default {
     paymentMethods: { credit_card: 'Cartão de Crédito', pix: 'Pix' }
   },
   experience: {
-    title: t('I18n.Messages.PtBR.heading.experiencia_do_paciente'),
+    title: 'Experiência do Paciente',
     subtitle: 'Métricas de satisfação e relacionamento com pacientes',
     actions: { feedback: 'Feedback', npsSurvey: 'Pesquisa NPS' },
     cards: {
@@ -702,7 +701,7 @@ export default {
     donutTitle: 'Origem dos Pacientes',
     donutSubtitle: 'Como os pacientes nos encontram',
     categorySatisfaction: {
-      title: t('I18n.Messages.PtBR.heading.satisfacao_por_categoria'),
+      title: 'Satisfação por Categoria',
       subtitle: 'Distribuição de satisfação por categoria',
       emptyText: 'Estrutura disponível aguardando categorização de feedbacks',
       linkNote: 'As categorias de satisfação ainda não possuem dados estruturados. Ver estudos em: {path}.'
@@ -774,8 +773,11 @@ export default {
       anamnesis: 'Anamnese'
     },
     proceduresCategory: {
+      create_button: '+ Cadastrar novo',
       create_title: 'Nova Categoria',
-      edit_title: 'Editar Categoria'
+      create_subtitle: 'Cadastre uma nova categoria de procedimentos',
+      edit_title: 'Editar Categoria',
+      edit_subtitle: 'Atualize as informações da categoria'
     },
     loginScreenPreview: 'Pré-visualização da Tela de Login',
     brandIdentity: 'Identidade da Marca',
@@ -900,7 +902,7 @@ export default {
     balance: 'Saldo'
   },
   dashboard: {
-    title: t('I18n.Messages.PtBR.heading.painel_de_controle'),
+    title: 'Painel de Controle',
     subtitle: 'Visão geral das métricas e desempenho',
     cards: {
       monthlyRevenue: 'Receita Mensal',
@@ -977,7 +979,7 @@ export default {
     roleName: 'Nome do Perfil',
     slug: 'Slug',
     description: 'Descrição',
-    placeholders: { roleName: 'Admin', slug: 'admin', description: t('I18n.Messages.PtBR.text.permissoes_administrativas') },
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Permissões administrativas completas' },
     created: 'Perfil criado com sucesso',
     updated: 'Perfil atualizado com sucesso',
     saveFailed: 'Falha ao salvar',
@@ -1008,7 +1010,7 @@ export default {
       clearFilters: 'Limpar Filtros'
     },
     details: {
-      title: t('I18n.Messages.PtBR.heading.detalhes_da_transacao'),
+      title: 'Detalhes da Transação',
       transactionId: 'ID da Transação',
       date: 'Data',
       status: 'Status',
@@ -1099,6 +1101,7 @@ export default {
 
   // Textos comuns da aplicação
   common: {
+    name: 'Nome',
     search: 'Pesquisar...',
     searchPlaceholder: 'Pesquisar agendamentos e horários...',
     loading: 'Carregando...',

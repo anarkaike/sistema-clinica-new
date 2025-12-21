@@ -1,4 +1,3 @@
-import { t } from '@/i18n';
 export default {
   entities: {
     business: {
@@ -78,8 +77,23 @@ export default {
   time: { selectTime: 'Select time', rangeLabel: 'Time Range' },
   date: { selectLabel: 'Select date' },
   common: {
+    name: 'Name',
+    active: 'Active',
+    inactive: 'Inactive',
+    total_records: 'Total: {count} records',
+    loading_data: 'Loading data...',
+    no_records: 'No records found',
+    click_create_to_start: 'Click create to start',
+    created_successfully: 'Created successfully',
+    updated_successfully: 'Updated successfully',
+    deleted_successfully: 'Deleted successfully',
+    error_occurred: 'An error occurred',
     searchPlaceholder: 'Search appointments and times...',
-    user: 'User', cancel: 'Cancel', save: 'Save', sync: 'Sync', update: 'Update',
+    user: 'User',
+    cancel: 'Cancel',
+    save: 'Save',
+    sync: 'Sync',
+    update: 'Update',
     generateReport: 'Generate Report', lastSync: 'Last sync', today: 'Today',
     create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', confirmDelete: 'Are you sure you want to delete this item?', confirmDeletePermanent: 'Do you really want to delete? This action cannot be undone.', clear: 'Clear', apply: 'Apply', add: 'Add', close: 'Close', show: 'Show', view: 'View', analyze: 'Analyze', remove: 'Remove',
     currency: '$',
@@ -140,6 +154,8 @@ export default {
     }
   },
   validation: {
+    required: 'Required field',
+    required_fields: 'Fill in the required fields',
     invalid: 'Invalid value', requiredField: '{field} is required', invalidType: 'Invalid type', invalidString: 'Invalid text', invalidNumber: 'Invalid number',
     email: 'Invalid email', url: 'Invalid URL', minChars: 'Minimum of {count} characters', maxChars: 'Maximum of {count} characters',
     minItems: 'Select at least {count} items', maxItems: 'Select at most {count} items', tooSmall: 'Value below minimum', tooBig: 'Value above maximum'
@@ -212,7 +228,7 @@ export default {
     roleName: 'Role name',
     slug: 'Slug',
     description: 'Description',
-    placeholders: { roleName: 'Admin', slug: 'admin', description: t('I18n.Messages.EnUS.text.administrative_permissions') },
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Full administrative permissions' },
     created: 'Role created successfully',
     updated: 'Role updated successfully',
     saveFailed: 'Failed to save',
@@ -244,7 +260,7 @@ export default {
       presetDashboard: 'Dashboard', presetCardVertical: 'Card Vertical', presetMany: 'Many tabs', presetCentered: 'Centered line'
     },
     tags: {
-      title: t('I18n.Messages.EnUS.heading.tags_badges_playground'), subtitle: 'Customize', tagText: 'Tag text', closable: 'closable', dot: 'dot',
+      title: 'Tags & Badges Playground', subtitle: 'Customize', tagText: 'Tag text', closable: 'closable', dot: 'dot',
       count: 'count', overflowCount: 'overflowCount', previewTag: 'Preview Tag', previewBadge: 'Preview Badge', badgeTarget: 'Badge target', status: 'Status',
       presetSuccess: 'Success', presetWarningDot: 'Warning dot', presetCounter: 'Counter 120/99'
     },
@@ -313,7 +329,7 @@ export default {
     donutTitle: 'Patients Origin',
     donutSubtitle: 'How patients find us',
     categorySatisfaction: {
-      title: t('I18n.Messages.EnUS.heading.satisfaction_by_category'),
+      title: 'Satisfaction by Category',
       subtitle: 'Satisfaction distribution by category',
       emptyText: 'Structure available, awaiting feedback categorization',
       linkNote: 'Satisfaction categories do not have structured data yet. See studies at: {path}.'
@@ -420,8 +436,8 @@ export default {
       accessTimeRange: 'Access time range'
     },
     emptyState: {
-      title: t('I18n.Messages.EnUS.heading.no_procedures_registered'),
-      description: t('I18n.Messages.EnUS.text.start_organizing_your_services'),
+      title: 'No procedures registered',
+      description: 'Start organizing your services',
       actionButton: 'Register first procedure'
     }
   },
@@ -462,6 +478,13 @@ export default {
     title: 'Settings', subtitle: 'Manage your business settings', saveChanges: 'Save Changes',
     domain: 'Company Domain',
     tabs: { general: 'General', company: 'Company', notifications: 'Notifications', proceduresCategory: 'Procedure Category', apiKeys: 'API Keys', anamnesis: 'Anamnesis' },
+    proceduresCategory: {
+      create_button: '+ Create new',
+      create_title: 'New Category',
+      create_subtitle: 'Create a new procedure category',
+      edit_title: 'Edit Category',
+      edit_subtitle: 'Update category information'
+    },
     loginScreenPreview: 'Login Screen Preview',
     brandIdentity: 'Business Identity', corporateName: 'Corporate Name', brandColors: 'Brand Colors', brandImages: 'Brand Images',
     image: { logo: 'Logo', loginBackground: 'Login Screen Background' },
@@ -576,7 +599,7 @@ export default {
       paletteTitle: 'Color Palette ({appearance})',
       paletteSubtitle: 'Color variations for {appearance} style',
       specialized: {
-        title: t('I18n.Messages.EnUS.heading.buttons_with_special_features_2'),
+        title: 'Buttons with special features',
         subtitle: 'Buttons that allow selection of date, date range, time, time range, single and multiple option selector',
         singleSelection: 'Single Selection',
         multipleSelection: 'Multiple Selection',
@@ -593,7 +616,7 @@ export default {
         }
       },
       default: {
-        title: t('I18n.Messages.EnUS.heading.standard_button_appearance_by_2'),
+        title: 'Standard button appearance by function',
         subtitle: 'Standard styles for buttons with specific functionalities',
         register: 'Register',
         update: 'Update',
@@ -610,7 +633,7 @@ export default {
       quickRegister: 'Quick Register',
       variants: {
         card: {
-          title: t('I18n.Messages.EnUS.heading.modal_drawer_variations'),
+          title: 'Modal/Drawer variations',
           subtitle: 'Demonstration of sizes, header, footer and placements'
         },
         buttons: {
@@ -632,7 +655,7 @@ export default {
           drawerBottomMd: { label: 'Drawer Bottom MD mask off', title: 'Drawer Bottom' },
           drawerRightLg: { label: 'Drawer Right LG (actions)', title: 'Drawer Actions' },
           mdSubtitleOnly: { label: 'Modal MD (sub)', title: 'MD Sub', subtitle: 'Subtitle only' },
-          smNoIcon: { label: 'Modal SM (no icon)', title: t('I18n.Messages.EnUS.heading.sm_no_icon') }
+          smNoIcon: { label: 'Modal SM (no icon)', title: 'SM No Icon' }
         },
         table: {
           title: 'Variations Summary',
@@ -766,10 +789,10 @@ export default {
         title: 'Responsive Select', subtitle: 'Width controlled by container', container: 'Responsive container', fullWidth: 'Full width'
       },
       selectVirtual: {
-        title: t('I18n.Messages.EnUS.heading.select_width_virtual_2'), subtitle: 'dropdownMatchSelectWidth and virtual', noMatchWidth: 'dropdownMatchSelectWidth=false', noVirtual: 'virtual=false', item: 'Item'
+        title: 'Select width & virtual', subtitle: 'dropdownMatchSelectWidth and virtual', noMatchWidth: 'dropdownMatchSelectWidth=false', noVirtual: 'virtual=false', item: 'Item'
       },
       selectTag: {
-        title: t('I18n.Messages.EnUS.heading.select_tag_render'), subtitle: 'Tag customization', multipleRender: 'Multiple render', removable: 'Removable tags'
+        title: 'Select tag render', subtitle: 'Tag customization', multipleRender: 'Multiple render', removable: 'Removable tags'
       },
       selectLabelInValue: {
         title: 'Select labelInValue', subtitle: 'Values with coupled label', single: 'Single with labelInValue', multiple: 'Multiple with labelInValue', searchLabel: 'Search by label', searchValue: 'Search by value', allowClear: 'With allowClear'
@@ -814,7 +837,7 @@ export default {
       title: 'Collapse Playground', subtitle: 'Configure and preview', accordion: 'accordion', bordered: 'bordered',
       panelsPlaceholder: 'panels', expandIcon: 'expandIcon custom', active: 'Active', openAll: 'Open all', closeAll: 'Close all', open23: 'Open 2 and 3', panel: 'Panel', content: 'Content'
     },
-    cardsTab: { title: t('I18n.Messages.EnUS.heading.cards_statistics'), subtitle: 'Variations and types of reusable statistics cards' },
+    cardsTab: { title: 'Cards & Statistics', subtitle: 'Variations and types of reusable statistics cards' },
     cards: {
       headerGridSubtitle: 'All appearance combinations between body and header',
       example: 'Example', content: 'Content', paletteCombos: 'Combinations over color palette',

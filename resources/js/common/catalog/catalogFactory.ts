@@ -131,7 +131,8 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
       },
       setIndex(key: readonly unknown[], ids: number[], meta: any) {
         const s = keyToString(key)
-        this.indexes[s] = { ids, meta, lastSyncAt: Date.now() }
+        const uniqueIds = Array.from(new Set((ids || []).filter((x) => typeof x === 'number' && !Number.isNaN(x))))
+        this.indexes[s] = { ids: uniqueIds, meta, lastSyncAt: Date.now() }
         this.schedulePersist()
       },
       getIndex(key: readonly unknown[]) { return this.indexes[keyToString(key)] },

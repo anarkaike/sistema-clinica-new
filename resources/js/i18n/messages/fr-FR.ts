@@ -1,6 +1,4 @@
 import { MessageSchema } from '../index';
-import { t } from '@/i18n';
-
 const frFR: MessageSchema = {
   entities: {
     business: {
@@ -67,7 +65,7 @@ const frFR: MessageSchema = {
     endDate: 'Date de fin'
   },
   app: {
-    title: t('I18n.Messages.FrFR.heading.nom_de_l_application'),
+    title: "Nom de l'application",
     welcome: 'Bienvenue',
   },
   filters: { title: 'Filtres', clearAll: 'Effacer les filtres', clear: 'Effacer', searchPlaceholder: 'Rechercher...', noneActive: 'Aucun filtre actif', selectCategoryHint: 'Sélectionnez une catégorie à droite pour commencer', summary: 'Résumé', period: 'Période', dermatology: 'Dermatologie', aesthetic: 'Esthétique', select: 'Sélectionner' },
@@ -89,6 +87,13 @@ const frFR: MessageSchema = {
     creatingSession: 'Création de session...'
   },
   common: {
+    name: 'Nom',
+    active: 'Actif',
+    inactive: 'Inactif',
+    total_records: 'Total : {count} enregistrements',
+    loading_data: 'Chargement des données...',
+    no_records: 'Aucun enregistrement trouvé',
+    click_create_to_start: 'Cliquez sur créer pour commencer',
     searchPlaceholder: 'Rechercher des rendez-vous et des horaires...',
     user: 'Utilisateur',
     cancel: 'Annuler',
@@ -159,6 +164,8 @@ const frFR: MessageSchema = {
   },
   report: { label: 'Rapport' },
   validation: {
+    required: 'Champ obligatoire',
+    required_fields: 'Veuillez remplir les champs obligatoires',
     invalid: 'Valeur invalide',
     requiredField: '{field} est obligatoire',
     invalidType: 'Type invalide',
@@ -211,7 +218,7 @@ const frFR: MessageSchema = {
   },
   components: {
     catalog: {
-      title: t('I18n.Messages.FrFR.heading.catalogue_de_composants'),
+      title: 'Catalogue de composants',
       subtitle: 'Aperçu des composants UI',
       tabs: {
         buttons: 'Boutons',
@@ -359,7 +366,7 @@ const frFR: MessageSchema = {
       accessTimeRange: 'Plage d\'accès'
     },
     emptyState: {
-      title: t('I18n.Messages.FrFR.heading.aucune_procedure_enregistree'),
+      title: 'Aucune procédure enregistrée',
       description: 'Commencez à organiser vos services en enregistrant la première procédure. Gérez les prix, durées, sessions et bien plus en un seul endroit.',
       actionButton: 'Enregistrer la première procédure'
     }
@@ -410,7 +417,7 @@ const frFR: MessageSchema = {
     roleName: 'Nom du Rôle',
     slug: 'Slug',
     description: 'Description',
-    placeholders: { roleName: 'Admin', slug: 'admin', description: t('I18n.Messages.FrFR.text.permissions_administratives') },
+    placeholders: { roleName: 'Admin', slug: 'admin', description: 'Autorisations administratives complètes' },
     created: 'Rôle créé avec succès',
     updated: 'Rôle mis à jour avec succès',
     saveFailed: 'Échec de l\'enregistrement',
@@ -418,7 +425,7 @@ const frFR: MessageSchema = {
   },
   transactions: { title: 'Transactions', subtitle: 'Gérer les transactions', searchPlaceholder: 'Rechercher des transactions...' },
   experience: {
-    title: t('I18n.Messages.FrFR.heading.experience_du_patient'),
+    title: 'Expérience du patient',
     subtitle: 'Mesures de satisfaction et relation avec les patients',
     actions: { feedback: 'Retour', npsSurvey: 'Enquête NPS' },
     cards: {
@@ -438,7 +445,7 @@ const frFR: MessageSchema = {
     donutTitle: 'Origine des Patients',
     donutSubtitle: 'Comment les patients nous trouvent',
     categorySatisfaction: {
-      title: t('I18n.Messages.FrFR.heading.satisfaction_par_categorie'),
+      title: 'Satisfaction par catégorie',
       subtitle: 'Répartition de la satisfaction par catégorie',
       emptyText: 'Structure disponible en attente de catégorisation des retours',
       linkNote: 'Les catégories de satisfaction n’ont pas encore de données structurées. Voir études : {path}.'
@@ -467,7 +474,7 @@ const frFR: MessageSchema = {
     }
   },
   dashboard: {
-    title: t('I18n.Messages.FrFR.heading.tableau_de_bord'),
+    title: 'Tableau de bord',
     subtitle: 'Vue d’ensemble des métriques et performances',
     cards: {
       monthlyRevenue: 'Revenu Mensuel',
@@ -530,6 +537,13 @@ const frFR: MessageSchema = {
       proceduresCategory: 'Catégories de procédures',
       apiKeys: 'Clés API',
       anamnesis: 'Anamnèse'
+    },
+    proceduresCategory: {
+      create_button: '+ Créer nouveau',
+      create_title: 'Nouvelle catégorie',
+      create_subtitle: 'Créer une nouvelle catégorie de procédures',
+      edit_title: 'Modifier la catégorie',
+      edit_subtitle: 'Mettre à jour les informations de la catégorie'
     },
     loginScreenPreview: 'Aperçu de l\'écran de connexion',
     brandIdentity: 'Identité de marque',
@@ -599,7 +613,7 @@ const frFR: MessageSchema = {
       full: 'Thème complet',
       filtered: 'Filtré par palette et apparence',
     },
-    title: t('I18n.Messages.FrFR.heading.generateur_de_theme'),
+    title: 'Générateur de thème',
     themeLabel: 'Thème',
     paletteLabel: 'Palette de couleurs :',
     appearanceLabel: 'Apparence',
@@ -631,7 +645,7 @@ const frFR: MessageSchema = {
     },
     main: {
       name: 'Nom du thème :',
-      description: t('I18n.Messages.FrFR.text.description_du_theme'),
+      description: 'Description du thème',
       status: 'Statut du thème :',
       active: 'Actif',
       inactive: 'Inactif',
@@ -709,7 +723,7 @@ const frFR: MessageSchema = {
     performedCount: '{count} procédures réalisées'
   },
   metrics: {
-    title: t('I18n.Messages.FrFR.heading.metriques_operationnelles'),
+    title: 'Métriques opérationnelles',
     subtitle: 'Suivez la performance opérationnelle de votre entreprise',
     cards: {
       totalAppointments: 'Total des rendez-vous',
