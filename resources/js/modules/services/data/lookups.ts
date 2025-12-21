@@ -23,17 +23,19 @@ export function useServiceStatusOptions(idMode: 'id' | 'value' = 'id') {
   // Remove duplicatas quando idMode é 'value' para evitar opções repetidas
   const deduplicatedData = computed(() => {
     // query.data já é um Ref, então query.data.value é o valor retornado pela queryFn
-    const options = query.data?.value || []
+    const rawData = query.data?.value
+    const options = rawData || []
     if (!Array.isArray(options)) {
       return []
     }
     
     if (idMode === 'value') {
       // Remove duplicatas baseado no value
-      return options.filter(
+      const filtered = options.filter(
         (opt: any, index: number, self: any[]) =>
           index === self.findIndex((o: any) => o.value === opt.value)
       )
+      return filtered
     }
     return options
   })
@@ -66,7 +68,7 @@ export function useServiceCategoryOptions(businessId: ComputedRef<number> | numb
     const data = query.data?.value
     const categories = data?.rows || []
     
-    return categories.map((cat: any) => {
+    const mapped = categories.map((cat: any) => {
       const id = cat.service_categorie_id || cat.id
       return {
         id,
@@ -74,6 +76,7 @@ export function useServiceCategoryOptions(businessId: ComputedRef<number> | numb
         label: cat.name || ''
       }
     })
+    return mapped
   })
 
   return {

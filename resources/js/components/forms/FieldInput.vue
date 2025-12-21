@@ -29,8 +29,12 @@
     v-else-if="type==='switch' || type==='checkbox'"
     v-model:value="model"
     :type="type"
+    :id="id"
     :disabled="disabled"
-    class="w-auto!"
+    :label="label"
+    :labelPosition="labelPosition"
+    :theme="theme"
+    class="inline-block"
   />
   <component v-else-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" :class="inputClass" @keypress="handleKeypress">
     <template v-if="type==='textarea' && rows">
@@ -80,6 +84,8 @@ const props = defineProps({
   theme: { type: String, default: 'light' },
   onlyNumbers: { type: Boolean, default: false },
   id: { type: String, default: undefined },
+  label: { type: String, default: '' },
+  labelPosition: { type: String, default: null },
 })
 const emit = defineEmits(['update:value','change'])
 const local = ref(props.value)
