@@ -84,6 +84,10 @@ export default {
   },
   common: {
     name: 'Nombre',
+    image: 'Imagen',
+    color: 'Color',
+    icon: 'Icono',
+    description: 'Descripción',
     active: 'Activo',
     inactive: 'Inactivo',
     total_records: 'Total: {count} registros',
@@ -902,7 +906,8 @@ export default {
       tema_escuro: 'Tema oscuro',
       resultado: 'Resultado',
       resultado_1: 'Resultado 1',
-      resultado_2: 'Resultado 2'
+      resultado_2: 'Resultado 2',
+      plano_ativo: 'Plan Activo:'
     },
     heading: {
       resultado_final: 'Resultado Final'
@@ -926,6 +931,15 @@ export default {
               sem_recomendacoes_pos_sessao: 'Sin Recomendaciones Post Sesión'
             }
           }
+        }
+      }
+    }
+  },
+  NewPages: {
+    Settings: {
+      SettingsPage: {
+        text: {
+          periodo_de_teste: 'Período de Prueba'
         }
       }
     }

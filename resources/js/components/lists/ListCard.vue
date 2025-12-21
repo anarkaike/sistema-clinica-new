@@ -21,7 +21,7 @@
       </template>
       <template #actions>
         <EditButton v-if="hasEditClick" :tooltip="t('common.edit')" appearance="ghost" onlyicon @click="editClick(item)" />
-        <DeleteConfirmButton v-if="hasDeleteClick" :tooltip="t('common.delete')" appearance="ghost" onlyicon  @click="deleteClick(item)" />
+        <DeleteConfirmButton v-if="hasDeleteClick" :tooltip="t('common.delete')" appearance="ghost" onlyicon  @confirm="deleteClick(item)" />
         <ViewButton v-if="hasViewClick" :tooltip="t('common.view')" appearance="ghost" onlyicon @click="viewClick(item)" />
         <FocalContextButton v-if="hasDashboardClick" :tooltip="t('common.analyze')" onlyicon @click="dashboardClick(item)" />
         <slot name="item-actions" :item="item" :index="idx" />

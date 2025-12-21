@@ -773,7 +773,7 @@ export default {
       anamnesis: 'Anamnese'
     },
     proceduresCategory: {
-      create_button: '+ Cadastrar novo',
+      create_button: 'Cadastrar novo',
       create_title: 'Nova Categoria',
       create_subtitle: 'Cadastre uma nova categoria de procedimentos',
       edit_title: 'Editar Categoria',
@@ -1102,6 +1102,10 @@ export default {
   // Textos comuns da aplicação
   common: {
     name: 'Nome',
+    image: 'Imagem',
+    color: 'Cor',
+    icon: 'Ícone',
+    description: 'Descrição',
     search: 'Pesquisar...',
     searchPlaceholder: 'Pesquisar agendamentos e horários...',
     loading: 'Carregando...',
@@ -1278,7 +1282,8 @@ export default {
       tema_escuro: 'Tema escuro',
       resultado: 'Resultado',
       resultado_1: 'Resultado 1',
-      resultado_2: 'Resultado 2'
+      resultado_2: 'Resultado 2',
+      plano_ativo: 'Plano Ativo:'
     },
     heading: {
       resultado_final: 'Resultado Final'
@@ -1326,6 +1331,15 @@ export default {
         text: {
           descricao_do_tema: 'Descrição do tema',
           permissoes_administrativas: 'Permissões administrativas completas'
+        }
+      }
+    }
+  },
+  NewPages: {
+    Settings: {
+      SettingsPage: {
+        text: {
+          periodo_de_teste: 'Período de Teste'
         }
       }
     }

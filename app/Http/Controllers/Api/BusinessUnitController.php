@@ -47,18 +47,9 @@ class BusinessUnitController extends ResourceController
 
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
     {
-        $model = $this->resolveModel();
-        $query = $model->newQuery();
-        $ctx = TenantContext::fromRequest($request);
-        $businessId = (int) ($ctx->businessId() ?: 0);
-        if ($businessId) {
-            if (method_exists($model, 'scopeForBusiness')) {
-                $query = $query->forBusiness($businessId);
-            } else {
-                $table = $model->getTable();
-                $query->where($table.'.business_id', $businessId);
-            }
-        }
+        // Chama o método pai para processar relacionamentos e filtros do Orion
+        $query = parent::buildFetchQueryBase($request, $requestedRelations);
+        
         $term = $request->get('search');
         if ($term) {
             $like = '%'.$term.'%';

@@ -8,7 +8,19 @@ class ServiceCategoryRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['market_vertical_id' => 'integer|exists:market_verticals,market_vertical_id', 'business_id' => 'integer|exists:businesses,business_id', 'business_unit_id' => 'integer|exists:business_units,business_unit_id', 'name' => 'required|string|max:255', 'is_active' => 'required|boolean', 'created_by' => 'integer', 'updated_by' => 'integer', 'deleted_by' => 'integer'];
+        return [
+            'market_vertical_id' => 'integer|exists:market_verticals,market_vertical_id',
+            'business_id' => 'integer|exists:businesses,business_id',
+            'business_unit_id' => 'integer|exists:business_units,business_unit_id',
+            'name' => 'required|string|max:255',
+            'image' => 'nullable|string|max:500',
+            'color' => 'nullable|string|regex:/^#[0-9A-Fa-f]{6}$/',
+            'icon' => 'nullable|string|max:100',
+            'is_active' => 'required|boolean',
+            'created_by' => 'integer',
+            'updated_by' => 'integer',
+            'deleted_by' => 'integer'
+        ];
     }
 
     public function storeRules(): array
@@ -20,6 +32,9 @@ class ServiceCategoryRequest extends Request
     {
         return [
             'name' => 'sometimes|string|max:255',
+            'image' => 'sometimes|nullable|string|max:500',
+            'color' => 'sometimes|nullable|string|regex:/^#[0-9A-Fa-f]{6}$/',
+            'icon' => 'sometimes|nullable|string|max:100',
             'is_active' => 'sometimes|boolean',
         ];
     }

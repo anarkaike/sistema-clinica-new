@@ -173,6 +173,10 @@ const deDE: MessageSchema = {
   },
   common: {
     name: 'Name',
+    image: 'Bild',
+    color: 'Farbe',
+    icon: 'Symbol',
+    description: 'Beschreibung',
     active: 'Aktiv',
     inactive: 'Inaktiv',
     total_records: 'Gesamt: {count} Einträge',
@@ -789,7 +793,8 @@ const deDE: MessageSchema = {
       tema_escuro: 'Dunkles Thema',
       resultado: 'Ergebnis',
       resultado_1: 'Ergebnis 1',
-      resultado_2: 'Ergebnis 2'
+      resultado_2: 'Ergebnis 2',
+      plano_ativo: 'Aktiver Plan:'
     },
     heading: {
       resultado_final: 'Endergebnis'
@@ -813,6 +818,15 @@ const deDE: MessageSchema = {
               sem_recomendacoes_pos_sessao: 'Keine Empfehlungen Nach Sitzung'
             }
           }
+        }
+      }
+    }
+  },
+  NewPages: {
+    Settings: {
+      SettingsPage: {
+        text: {
+          periodo_de_teste: 'Testzeitraum'
         }
       }
     }
