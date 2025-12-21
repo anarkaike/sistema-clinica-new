@@ -9,11 +9,12 @@ class ApiKeyObserver
     /**
      * Handle the ApiKey "saving" event.
      * Remove plain_secret completamente dos atributos antes de salvar no banco.
-     * O atributo será removido, mas o Resource ainda poderá acessá-lo via getAttributes().
+     * O Resource poderá sempre descriptografar secret_hash para obter a chave.
      */
     public function saving(ApiKey $apiKey): void
     {
-        // Remove plain_secret completamente dos atributos para evitar que seja incluído no INSERT
+        // Remove plain_secret completamente para evitar que seja incluído no INSERT
+        // O Resource sempre pode descriptografar secret_hash para exibir a chave
         if ($apiKey->offsetExists('plain_secret')) {
             $apiKey->offsetUnset('plain_secret');
         }

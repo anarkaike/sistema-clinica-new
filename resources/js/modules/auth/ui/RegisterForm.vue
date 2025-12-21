@@ -39,7 +39,7 @@
 <script setup lang="ts">
 import { reactive, computed, ref }         from 'vue'
 import { useI18n }          from 'vue-i18n'
-import { registerBusiness } from '../data/api'
+import { registerBusiness, getSessionContext } from '../data/api'
 import { usePage, router }  from '@inertiajs/vue3'
 import { useAuthStore }     from '@/stores/auth.js'
 import FormField           from '@components/forms/FormField.vue'
@@ -140,10 +140,18 @@ async function submit() {
     serverMessage.value = ''
     const session = await registerBusiness(payload)
     if ((session as any)?.token) {
-      const u = (session as any)?.user || null
-      const business = u?.business_id != null ? { business_id: Number(u.business_id) } : null
-      const businessUnit = u?.business_unit_id != null ? { business_unit_id: Number(u.business_unit_id), business_id: u?.business_id != null ? Number(u.business_id) : undefined } : null
-      store.setSession({ ...(session as any), business, businessUnit } as any)
+      store.setSession(session as any)
+      try {
+        const bid = Number(((session as any)?.business?.business_id) ?? ((session as any)?.user?.business_id) ?? 0) || undefined
+        const ctx = await getSessionContext(bid)
+        const u = (ctx as any)?.user || null
+        const biz = (ctx as any)?.business || null
+        const bu = (ctx as any)?.business_unit || null
+        const mem = (ctx as any)?.membership || null
+        const business = biz && (biz.business_id != null) ? { business_id: Number(biz.business_id), name: biz.name } : undefined
+        const businessUnit = bu && (bu.business_unit_id != null) ? { business_unit_id: Number(bu.business_unit_id), business_id: Number(bu.business_id ?? u?.business_id ?? 0), name: bu.name } : undefined
+        store.setSession({ user: u, business, businessUnit, membership: mem } as any)
+      } catch {}
       await createWebSession(register.user.email, register.user.password)
       if (import.meta.env.MODE !== 'test') {
         router.visit('/dashboard')
