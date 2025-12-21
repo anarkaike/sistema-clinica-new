@@ -774,7 +774,6 @@ export default {
     creatingNewApiKey: 'Criando uma nova chave de API',
     editingApiKey: 'Editando uma chave de API',
     searchPlaceholder: 'Buscar chaves de API...',
-    scopes: 'escopos',
     revoked: 'Revogada',
     emptyState: {
       title: 'Nenhuma chave de API encontrada',

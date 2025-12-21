@@ -5,6 +5,7 @@
       key-field="id"
       v-model:expandedMap="expanded"
       :emptyState="emptyStateConfig"
+      :deletingIds="props.deletingIds"
       @edit-click="(k) => $emit('edit-click', k)"
       @delete-click="(k) => $emit('delete-click', k)"
     >
@@ -105,6 +106,7 @@ const props = defineProps<{
   page: number
   per_page: number
   filters: Record<string, any>
+  deletingIds?: Set<number>
   onCreate?: () => void
 }>()
 
