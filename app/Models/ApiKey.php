@@ -28,6 +28,8 @@ class ApiKey extends Model
 
     protected $fillable = ['business_id', 'name', 'secret_hash', 'last_four', 'scopes', 'last_used_at', 'expires_at', 'revoked_at', 'created_by', 'updated_by'];
 
+    protected $guarded = ['plain_secret'];
+
     protected $casts = ['scopes' => 'array', 'last_used_at' => 'datetime', 'expires_at' => 'datetime', 'revoked_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function business()

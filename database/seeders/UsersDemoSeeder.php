@@ -4,24 +4,136 @@ namespace Database\Seeders;
 
 use App\Models\Business;
 use App\Models\Membership;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class UsersDemoSeeder extends Seeder
 {
+    /**
+     * Senha padrão para todos os usuários demo
+     */
+    private const DEMO_PASSWORD = 'demo123';
+
     public function run(): void
     {
-        $users = User::factory()->count(10)->create();
-        $bizIds = Business::query()->pluck('business_id')->all();
-        if (empty($bizIds)) {
-            $bizIds = [1, 2];
+        // Obter primeiro business disponível ou criar um
+        $business = Business::query()->first();
+        if (! $business) {
+            $business = Business::factory()->create();
         }
-        foreach ($users as $u) {
-            $bid = $bizIds[array_rand($bizIds)];
-            Membership::factory()->create([
-                'user_id' => $u->id,
-                'business_id' => $bid,
-            ]);
+
+        // Obter todas as roles disponíveis
+        $roles = Role::query()->get();
+
+        if ($roles->isEmpty()) {
+            $this->command->warn('Nenhuma role encontrada. Execute InitialAccessSeeder primeiro.');
+            return;
         }
+
+        $createdUsers = [];
+
+        foreach ($roles as $role) {
+            $email = "demo.{$role->slug}@demo.teste";
+            
+            // Verificar se usuário já existe
+            $user = User::query()->where('email', $email)->first();
+            
+            if (! $user) {
+                $user = User::create([
+                    'name' => "Demo {$role->role_name}",
+                    'email' => $email,
+                    'password' => Hash::make(self::DEMO_PASSWORD),
+                    'email_verified_at' => now(),
+                    'is_active' => true,
+                    'full_name' => "Usuário Demo {$role->role_name}",
+                ]);
+
+                // Criar membership para o usuário
+                Membership::updateOrCreate(
+                    [
+                        'user_id' => $user->id,
+                        'business_id' => $business->business_id,
+                    ],
+                    [
+                        'role_id' => $role->role_id,
+                        'status' => 'active',
+                    ]
+                );
+
+                $createdUsers[] = [
+                    'email' => $email,
+                    'password' => self::DEMO_PASSWORD,
+                    'role' => $role->role_name,
+                    'slug' => $role->slug,
+                ];
+            } else {
+                // Atualizar membership se usuário já existe
+                Membership::updateOrCreate(
+                    [
+                        'user_id' => $user->id,
+                        'business_id' => $business->business_id,
+                    ],
+                    [
+                        'role_id' => $role->role_id,
+                        'status' => 'active',
+                    ]
+                );
+
+                $createdUsers[] = [
+                    'email' => $email,
+                    'password' => self::DEMO_PASSWORD,
+                    'role' => $role->role_name,
+                    'slug' => $role->slug,
+                ];
+            }
+        }
+
+        // Exibir credenciais criadas
+        $this->displayDemoCredentials($createdUsers);
+    }
+
+    /**
+     * Exibe as credenciais dos usuários demo criados
+     */
+    private function displayDemoCredentials(array $users): void
+    {
+        if (empty($users)) {
+            return;
+        }
+
+        $this->command->newLine();
+        $this->command->info('═══════════════════════════════════════════════════════════');
+        $this->command->info('  USUÁRIOS DEMO CRIADOS');
+        $this->command->info('═══════════════════════════════════════════════════════════');
+        $this->command->newLine();
+
+        // Calcular largura das colunas
+        $maxEmailLength = max(array_map(fn ($u) => strlen($u['email']), $users));
+        $maxRoleLength = max(array_map(fn ($u) => strlen($u['role']), $users));
+        $emailWidth = max($maxEmailLength + 2, 35);
+        $roleWidth = max($maxRoleLength + 2, 20);
+
+        $this->command->line(sprintf(
+            '  %-' . $emailWidth . 's  %-' . $roleWidth . 's  %s',
+            'EMAIL',
+            'ROLE',
+            'SENHA'
+        ));
+        $this->command->line(str_repeat('-', $emailWidth + $roleWidth + 15));
+
+        foreach ($users as $user) {
+            $this->command->line(sprintf(
+                '  %-' . $emailWidth . 's  %-' . $roleWidth . 's  %s',
+                $user['email'],
+                $user['role'],
+                $user['password']
+            ));
+        }
+
+        $this->command->newLine();
+        $this->command->info('═══════════════════════════════════════════════════════════');
+        $this->command->newLine();
     }
 }
