@@ -42,7 +42,7 @@
           style="min-width: 220px"
           :placeholder="t('common.select')"
         />
-        <CreateUpdateButton :loading="saving" :disabled="saving" @click="onSave" />
+        <CreateUpdateButton v-if="showSaveButton" :loading="saving" :disabled="saving" @click="onSave" />
       </div>
     </template>
     <template #body-content>
@@ -252,6 +252,7 @@ const businessWithId = computed(() => {
 })
 const showBusinessUnitSelector = computed(() => (businessUnits.value?.length || 0) > 1)
 const businessUnitOptions = computed(() => (businessUnits.value || []).map((u) => ({ label: u.name || `#${u.id ?? u.business_unit_id}`, value: Number(u.id ?? u.business_unit_id) })))
+const showSaveButton = computed(() => tab.value !== 'procedimentos' && tab.value !== 'api')
 const generalTabRef = ref()
 const companyTabRef = ref()
 const notificationsTabRef = ref()

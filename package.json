@@ -14,7 +14,9 @@
     "i18n:rewrite-blade": "node ./scripts/rewrite-i18n-blade.js",
     "i18n:cleanup-unused": "node ./scripts/cleanup-i18n-unused.js",
     "i18n:restore-invalid": "node ./scripts/restore-i18n-invalid.js",
-    "postbuild": "npm run i18n:sync"
+    "postbuild": "npm run i18n:sync",
+    "db:fresh": "php artisan migrate:fresh --seed",
+    "db:fresh-env": "bash scripts/fresh-env.sh"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",

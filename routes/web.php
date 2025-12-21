@@ -189,6 +189,17 @@ Route::post('/logout', function () {
 
 Route::post('/register/business', [\App\Http\Controllers\Auth\BusinessRegistrationController::class, 'store'])->name('register.business');
 
+// Rota para seleção de tenant (redireciona para login se não autenticado)
+Route::get('/select-tenant', function () {
+    if (session()->has('token')) {
+        // Se autenticado, tenta redirecionar para dashboard
+        return redirect()->route('dashboard');
+    }
+
+    // Se não autenticado, redireciona para login
+    return redirect()->route('login');
+})->name('select-tenant');
+
 // Debug de resolução de locale para testes
 Route::get('/debug/locale', fn () => response()->json(['locale' => app()->getLocale()]));
 
