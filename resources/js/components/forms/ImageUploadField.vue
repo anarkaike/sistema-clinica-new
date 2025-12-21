@@ -60,6 +60,16 @@ watch(() => props.value, (newValue) => {
 </script>
 
 <style scoped>
+.image-upload-field {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
 .image-upload-field .upload-area {
   display: flex;
   justify-content: center;

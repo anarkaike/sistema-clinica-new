@@ -88,6 +88,10 @@ const frFR: MessageSchema = {
   },
   common: {
     name: 'Nom',
+    image: 'Image',
+    color: 'Couleur',
+    icon: 'Icône',
+    description: 'Description',
     active: 'Actif',
     inactive: 'Inactif',
     total_records: 'Total : {count} enregistrements',
@@ -788,7 +792,8 @@ const frFR: MessageSchema = {
       tema_escuro: 'Thème sombre',
       resultado: 'Résultat',
       resultado_1: 'Résultat 1',
-      resultado_2: 'Résultat 2'
+      resultado_2: 'Résultat 2',
+      plano_ativo: 'Plan Actif:'
     },
     heading: {
       resultado_final: 'Résultat Final'
@@ -812,6 +817,15 @@ const frFR: MessageSchema = {
               sem_recomendacoes_pos_sessao: 'Aucune Recommandation Post-Session'
             }
           }
+        }
+      }
+    }
+  },
+  NewPages: {
+    Settings: {
+      SettingsPage: {
+        text: {
+          periodo_de_teste: 'Période d\'Essai'
         }
       }
     }

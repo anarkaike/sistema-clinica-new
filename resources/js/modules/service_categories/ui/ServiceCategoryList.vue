@@ -38,6 +38,14 @@
           />
         </template>
       </ListCard>
+
+      <PaginationBar
+        v-if="meta.total > 0"
+        class="mt-3 px-2"
+        v-model:page="page"
+        v-model:pageSize="perPage"
+        :pages="pages"
+      />
     </Card>
 
     <AppModal
@@ -46,7 +54,7 @@
       :subtitle="editingId ? t('settings.proceduresCategory.edit_subtitle') : t('settings.proceduresCategory.create_subtitle')"
       @ok="handleSave"
     >
-      <ServiceCategoryForm :form="form" :errors="errors" />
+      <ServiceCategoryForm :key="formKey" :form="form" :errors="errors" />
 
       <template #footer>
         <div class="flex justify-end gap-2 w-full">
@@ -59,7 +67,7 @@
 </template>
 
 <script setup>
-import { computed, ref, reactive, watch } from 'vue'
+import { computed, ref, reactive, watch, nextTick } from 'vue'
 import Card from '@components/ui/Card.vue'
 import AppModal from '@components/ui/AppModal.vue'
 import { useI18n } from 'vue-i18n'
@@ -70,12 +78,17 @@ import ListEntityItem from '@components/lists/ListEntityItem.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import PrimaryButton from '@components/ui/buttons/PrimaryButton.vue'
 import SecondaryButton from '@components/ui/buttons/SecondaryButton.vue'
+import PaginationBar from '@components/ui/PaginationBar.vue'
 
-import { autoModules } from '@/modules/auto/entities'
 import { useAuthStore } from '@/stores/auth'
 import { pinia } from '@/stores'
 import { storeToRefs } from 'pinia'
 import { useFilteredPagedList } from '@/common/lists/useFilteredPagedList'
+import { computePages } from '@/common/lists/pagination'
+import { useListServiceCategories, useCreateServiceCategory, useUpdateServiceCategory, useRemoveServiceCategory } from '../data/queries'
+import { useServiceCategoriesCatalog } from '../catalog/service_categories.store'
+import { serviceCategoryMatches, scopeByBusinessUnit } from '../utils/filter'
+import { http } from '@/services/http'
 
 const { t } = useI18n()
 
@@ -85,47 +98,35 @@ const auth = useAuthStore(pinia)
 const businessId = computed(() => Number(auth.business?.business_id || auth.user?.business_id || 0))
 const businessUnitId = computed(() => Number(props.businessUnit?.id ?? props.businessUnit?.business_unit_id ?? 0))
 
-const listParams = computed(() => ({
-  page: 1,
-  per_page: 50,
-  filters: businessUnitId.value ? { business_unit_id: businessUnitId.value } : {}
-}))
-
-// Queries
-const listQuery = autoModules.service_categories.queries.useList(businessId.value, listParams)
-const isLoading = computed(() => !!listQuery.isLoading?.value)
-
-const store = autoModules.service_categories.useCatalog(pinia)
-const { records } = storeToRefs(store)
-
-const expanded = ref({})
-
-function categoryMatches(c, term) {
-  const t = String(term || '').trim().toLowerCase()
-  const name = String(c?.name || '').trim().toLowerCase()
-  return name.includes(t)
-}
-
-function scopeByBusinessUnit(arr, bid) {
-  const buId = businessUnitId.value
-  return (arr || []).filter((c) => {
-    if (bid && (c?.business_id != null) && Number(c.business_id) !== Number(bid)) return false
-    if (buId && (c?.business_unit_id != null) && Number(c.business_unit_id) !== Number(buId)) return false
-    return true
-  })
-}
-
 const search = ref('')
 const page = ref(1)
 const perPage = ref(50)
+
+// Queries
+const listParams = computed(() => ({
+  page: page.value,
+  per_page: perPage.value,
+  filters: businessUnitId.value ? { business_unit_id: businessUnitId.value } : {}
+}))
+
+const listQuery = useListServiceCategories(businessId.value, listParams)
+const isLoading = computed(() => !!listQuery.isLoading?.value)
+
+const store = useServiceCategoriesCatalog(pinia)
+const { records } = storeToRefs(store)
+
+const expanded = ref({})
+const formKey = ref(0)
 const { items, meta } = useFilteredPagedList(records, {
   businessIdRef: businessId,
   searchRef: search,
   pageRef: page,
   perPageRef: perPage,
-  matchFn: categoryMatches,
-  scopeFn: scopeByBusinessUnit,
+  matchFn: serviceCategoryMatches,
+  scopeFn: (arr, bid) => scopeByBusinessUnit(arr, bid, businessUnitId.value),
 })
+
+const pages = computed(() => computePages(meta.value.total, perPage.value))
 
 const emptyStateConfig = computed(() => ({
   title: t('common.no_records'),
@@ -145,9 +146,9 @@ function formatSubtitle(c) {
 }
 
 // Mutations
-const createMutation = autoModules.service_categories.queries.useCreate()
-const updateMutation = autoModules.service_categories.queries.useUpdate()
-const removeMutation = autoModules.service_categories.queries.useRemove()
+const createMutation = useCreateServiceCategory()
+const updateMutation = useUpdateServiceCategory()
+const removeMutation = useRemoveServiceCategory()
 
 // Modal & Form State
 const modalOpen = ref(false)
@@ -155,32 +156,58 @@ const editingId = ref(null)
 const saving = ref(false)
 const form = reactive({
   name: '',
+  image: '',
+  color: '',
+  icon: '',
+  description: '',
   is_active: true
 })
 const errors = reactive({ name: '' })
 
 function resetForm() {
-  form.name = ''
-  form.is_active = true
   editingId.value = null
   errors.name = ''
+  // Resetar todos os campos explicitamente para garantir que campos reativos como richtext sejam limpos
+  form.name = ''
+  form.image = ''
+  form.color = ''
+  form.icon = ''
+  form.description = ''
+  form.is_active = true
+  // Forçar recriação do formulário para garantir reset completo do Quill Editor
+  formKey.value++
 }
 
 function openCreate() {
   resetForm()
-  modalOpen.value = true
+  // Usar nextTick para garantir que o reset aconteça antes de abrir o modal
+  nextTick(() => {
+    modalOpen.value = true
+  })
 }
 
 function openEdit(category) {
-  form.name = category?.name || ''
-  form.is_active = !!category?.is_active
   editingId.value = category?.id ?? null
   errors.name = ''
+  // Atualizar todos os campos de forma reativa
+  Object.assign(form, {
+    name: category?.name || '',
+    image: category?.image || '',
+    color: category?.color || '',
+    icon: category?.icon || '',
+    description: category?.description || '',
+    is_active: !!category?.is_active
+  })
   modalOpen.value = true
 }
 
 watch(modalOpen, (open) => {
-  if (!open) resetForm()
+  if (!open) {
+    // Resetar quando o modal fechar
+    nextTick(() => {
+      resetForm()
+    })
+  }
 })
 
 watch(
@@ -202,14 +229,45 @@ async function handleSave() {
 
   try {
     saving.value = true
+
+    // Processar upload de imagem se for um File
+    let imageUrl = form.image
+    if (form.image instanceof File) {
+      const formData = new FormData()
+      formData.append('file', form.image)
+      const uploadResponse = await http.post('/v1/uploads', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      })
+      imageUrl = uploadResponse.data?.url || uploadResponse.data?.path || null
+    } else if (form.image) {
+      imageUrl = String(form.image).trim() || null
+    } else {
+      imageUrl = null
+    }
+
+    const description = form.description ? String(form.description).trim() : null
+    const color = form.color ? String(form.color).trim() : null
+    const icon = form.icon ? String(form.icon).trim() : null
+
     if (editingId.value) {
       await updateMutation.mutateAsync({
         id: Number(editingId.value),
-        payload: { name, is_active: !!form.is_active }
+        payload: {
+          name,
+          image: imageUrl,
+          color,
+          icon,
+          description,
+          is_active: !!form.is_active
+        }
       })
     } else {
       const payload = {
         name,
+        image: imageUrl,
+        color,
+        icon,
+        description,
         is_active: !!form.is_active,
         business_id: businessId.value,
         ...(businessUnitId.value ? { business_unit_id: businessUnitId.value } : {})
@@ -218,6 +276,8 @@ async function handleSave() {
     }
 
     modalOpen.value = false
+    // Resetar o formulário imediatamente após fechar o modal
+    resetForm()
     await listQuery.refetch()
   } catch (error) {
     // As notificações padrão já são tratadas no onError do mutation
@@ -228,13 +288,19 @@ async function handleSave() {
 }
 
 async function handleDelete(category) {
+  const id = Number(category?.id ?? category)
+  if (!id) {
+    return
+  }
+
   try {
-    const id = Number(category?.id ?? category)
-    if (!id) return
     await removeMutation.mutateAsync(id)
+    // A mutation já atualiza o catálogo automaticamente
+    // Refetch para garantir dados atualizados
     await listQuery.refetch()
   } catch (error) {
-    console.error(error)
+    // As notificações de erro já são tratadas no onError do mutation
+    console.error('Erro ao excluir categoria:', error)
   }
 }
 </script>

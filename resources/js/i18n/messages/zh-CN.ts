@@ -95,6 +95,10 @@ const zhCN: MessageSchema = {
   },
   common: {
     name: '名称',
+    image: '图像',
+    color: '颜色',
+    icon: '图标',
+    description: '描述',
     active: '启用',
     inactive: '停用',
     total_records: '总计：{count} 条',
@@ -720,7 +724,8 @@ const zhCN: MessageSchema = {
       tema_escuro: '深色主题',
       resultado: '结果',
       resultado_1: '结果 1',
-      resultado_2: '结果 2'
+      resultado_2: '结果 2',
+      plano_ativo: '活跃计划:'
     },
     heading: {
       resultado_final: '最终结果'
@@ -744,6 +749,15 @@ const zhCN: MessageSchema = {
               sem_recomendacoes_pos_sessao: '无会话后建议'
             }
           }
+        }
+      }
+    }
+  },
+  NewPages: {
+    Settings: {
+      SettingsPage: {
+        text: {
+          periodo_de_teste: '试用期'
         }
       }
     }

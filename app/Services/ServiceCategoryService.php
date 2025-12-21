@@ -23,6 +23,11 @@ class ServiceCategoryService
         $name = $data['name'] ?? null;
         unset($data['name']);
 
+        // Processar upload de imagem se fornecido
+        if (isset($data['image']) && $data['image'] instanceof \Illuminate\Http\UploadedFile) {
+            $data['image'] = $this->handleImageUpload($data['image'], $data['business_id'] ?? 0);
+        }
+
         $model = $this->repository->create($data);
 
         // Salvar name na tabela principal e nas traduções
@@ -47,6 +52,19 @@ class ServiceCategoryService
         $name = $data['name'] ?? null;
         unset($data['name']);
 
+        // Processar upload de imagem se fornecido
+        if (isset($data['image']) && $data['image'] instanceof \Illuminate\Http\UploadedFile) {
+            // Deletar imagem antiga se existir
+            if ($model->image) {
+                try {
+                    \Illuminate\Support\Facades\Storage::disk('s3')->delete($model->image);
+                } catch (\Throwable $e) {
+                    // Ignorar erros ao deletar imagem antiga
+                }
+            }
+            $data['image'] = $this->handleImageUpload($data['image'], $model->business_id ?? 0);
+        }
+
         $this->repository->update($model->service_categorie_id, $data);
         $model->refresh();
 
@@ -61,6 +79,28 @@ class ServiceCategoryService
         }
 
         return $model->fresh();
+    }
+
+    /**
+     * Processa upload de imagem e retorna o caminho
+     */
+    protected function handleImageUpload(\Illuminate\Http\UploadedFile $file, int $businessId): string
+    {
+        $dir = 'service-categories/'.$businessId.'/'.date('Y/m/d');
+        $name = time().'_'.\Illuminate\Support\Str::random(8).'.'.$file->getClientOriginalExtension();
+        $path = $file->storeAs($dir, $name, 's3');
+        
+        if (!is_string($path) || $path === '') {
+            throw new \RuntimeException('Upload path is empty');
+        }
+
+        try {
+            \Illuminate\Support\Facades\Storage::disk('s3')->setVisibility($path, 'public');
+        } catch (\Throwable $e) {
+            // Ignorar erros de visibilidade
+        }
+
+        return $path;
     }
 
     /**

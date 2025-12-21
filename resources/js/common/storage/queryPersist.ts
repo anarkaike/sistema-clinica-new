@@ -16,7 +16,20 @@ export function createQueryPersister(fingerprint: string) {
     ? `query-cache-business-${businessId}`
     : 'query-cache-global'
 
-  const store = createStore('sistema-clinica', storeName)
+  let store: ReturnType<typeof createStore>
+  
+  try {
+    store = createStore('sistema-clinica', storeName)
+  } catch (error) {
+    // Se falhar ao criar o store, retorna um persister que não faz nada
+    console.warn('Failed to create IndexedDB store for query persistence:', error)
+    return {
+      persistClient: async () => {},
+      restoreClient: async () => undefined,
+      removeClient: async () => {}
+    }
+  }
+
   const QUERY_CACHE_KEY = `query-cache-${fingerprint}`
 
   return {
@@ -30,7 +43,19 @@ export function createQueryPersister(fingerprint: string) {
           queries: client.queries || []
         }, store)
       } catch (error) {
-        console.warn('Failed to persist query client:', error)
+        // Se o erro for sobre object store não encontrada, tenta recriar o store
+        if (error instanceof Error && error.name === 'NotFoundError') {
+          try {
+            // Limpa o cache antigo e tenta novamente
+            await del(QUERY_CACHE_KEY, store).catch(() => {})
+            // Tenta criar novamente (pode falhar se o banco estiver em versão antiga)
+            store = createStore('sistema-clinica', storeName)
+          } catch (retryError) {
+            console.warn('Failed to persist query client after retry:', retryError)
+          }
+        } else {
+          console.warn('Failed to persist query client:', error)
+        }
       }
     },
     restoreClient: async (): Promise<any> => {
@@ -41,13 +66,13 @@ export function createQueryPersister(fingerprint: string) {
         // Verifica se o cache não está muito antigo (24 horas)
         const maxAge = 24 * 60 * 60 * 1000
         if (Date.now() - cached.timestamp > maxAge) {
-          await del(QUERY_CACHE_KEY, store)
+          await del(QUERY_CACHE_KEY, store).catch(() => {})
           return undefined
         }
 
         // Verifica se o fingerprint ainda corresponde
         if (cached.buster !== fingerprint) {
-          await del(QUERY_CACHE_KEY, store)
+          await del(QUERY_CACHE_KEY, store).catch(() => {})
           return undefined
         }
 
@@ -58,6 +83,10 @@ export function createQueryPersister(fingerprint: string) {
           queries: cached.queries || []
         }
       } catch (error) {
+        // Se o erro for sobre object store não encontrada, retorna undefined silenciosamente
+        if (error instanceof Error && error.name === 'NotFoundError') {
+          return undefined
+        }
         console.warn('Failed to restore query client:', error)
         return undefined
       }
@@ -66,7 +95,10 @@ export function createQueryPersister(fingerprint: string) {
       try {
         await del(QUERY_CACHE_KEY, store)
       } catch (error) {
-        console.warn('Failed to remove query client:', error)
+        // Ignora erros ao remover (pode não existir)
+        if (import.meta.env.DEV) {
+          console.warn('Failed to remove query client:', error)
+        }
       }
     }
   }
