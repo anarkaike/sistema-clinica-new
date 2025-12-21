@@ -1,7 +1,7 @@
 <template>
   <a-form layout="vertical" class="space-y-4">
-    <div class="flex gap-4">
-      <div class="md:w-[40%]">
+    <div class="flex flex-col md:flex-row gap-4">
+      <div class="md:w-[40%] ">
         <FormField
           id="service_category_name"
           v-model:value="form.name"
@@ -11,34 +11,32 @@
           :validateStatus="errors?.name ? 'error' : ''"
         />
 
-        <div class="space-y-2">
-          <div class="flex gap-2 items-end">
+        <div class="space-y-2 flex gap-2 items-end">
+          <FormField
+            id="service_category_image"
+            v-model:value="form.image"
+            type="image"
+            imageVariant="square"
+            class="flex-1"
+            :label="t('common.image')"
+          />
+
+          <div>
             <FormField
-              id="service_category_image"
-              v-model:value="form.image"
-              type="image"
-              imageVariant="square"
-              class="flex-1"
-              :label="t('common.image')"
+              id="service_category_color"
+              v-model:value="form.color"
+              type="color"
+              :label="t('common.color')"
+              class="w-auto mb-3"
             />
 
-            <div>
-              <FormField
-                id="service_category_color"
-                v-model:value="form.color"
-                type="color"
-                :label="t('common.color')"
-                class="w-auto mb-3"
-              />
-
-              <FormField
-                id="service_category_icon"
-                v-model:value="form.icon"
-                type="icon"
-                :label="t('common.icon')"
-                class="w-auto"
-              />
-            </div>
+            <FormField
+              id="service_category_icon"
+              v-model:value="form.icon"
+              type="icon"
+              :label="t('common.icon')"
+              class="w-auto"
+            />
           </div>
         </div>
 
