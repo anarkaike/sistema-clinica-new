@@ -13,8 +13,9 @@ class UsersDemoSeeder extends Seeder
 {
     /**
      * Senha padrão para todos os usuários demo
+     * Mínimo 8 caracteres conforme validação do frontend
      */
-    private const DEMO_PASSWORD = 'demo123';
+    private const DEMO_PASSWORD = 'Demo@123';
 
     public function run(): void
     {
@@ -29,6 +30,7 @@ class UsersDemoSeeder extends Seeder
 
         if ($roles->isEmpty()) {
             $this->command->warn('Nenhuma role encontrada. Execute InitialAccessSeeder primeiro.');
+
             return;
         }
 
@@ -36,10 +38,10 @@ class UsersDemoSeeder extends Seeder
 
         foreach ($roles as $role) {
             $email = "demo.{$role->slug}@demo.teste";
-            
+
             // Verificar se usuário já existe
             $user = User::query()->where('email', $email)->first();
-            
+
             if (! $user) {
                 $user = User::create([
                     'name' => "Demo {$role->role_name}",
@@ -116,7 +118,7 @@ class UsersDemoSeeder extends Seeder
         $roleWidth = max($maxRoleLength + 2, 20);
 
         $this->command->line(sprintf(
-            '  %-' . $emailWidth . 's  %-' . $roleWidth . 's  %s',
+            '  %-'.$emailWidth.'s  %-'.$roleWidth.'s  %s',
             'EMAIL',
             'ROLE',
             'SENHA'
@@ -125,7 +127,7 @@ class UsersDemoSeeder extends Seeder
 
         foreach ($users as $user) {
             $this->command->line(sprintf(
-                '  %-' . $emailWidth . 's  %-' . $roleWidth . 's  %s',
+                '  %-'.$emailWidth.'s  %-'.$roleWidth.'s  %s',
                 $user['email'],
                 $user['role'],
                 $user['password']
