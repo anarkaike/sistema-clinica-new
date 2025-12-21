@@ -766,6 +766,7 @@ export default {
     copySecret: 'Copiar chave',
     secretCopied: 'Chave copiada',
     secretCopiedDescription: 'A chave foi copiada para a área de transferência',
+    fullApiKey: 'Chave de API Completa',
     title: 'Chaves de API',
     subtitle: 'Gerencie suas chaves de API',
     newApiKey: 'Nova Chave de API',

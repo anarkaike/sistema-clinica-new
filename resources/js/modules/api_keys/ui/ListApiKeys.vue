@@ -17,14 +17,26 @@
       </template>
       <template #item-expanded="{ item: k }">
         <div class="space-y-3 pt-2">
+          <!-- Chave de API Completa - Primeiro item, sempre visível quando disponível -->
+          <div v-if="k.secret && typeof k.secret === 'string' && k.secret.length > 0" class="mb-3">
+            <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">{{ t('api_keys.fullApiKey') }}</div>
+            <div class="flex items-center gap-2 p-3 bg-neutral-50 dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-800">
+              <code class="text-sm font-mono break-all flex-1 text-neutral-800 dark:text-neutral-200">{{ k.secret }}</code>
+              <GlobalButton
+                icon="Copy"
+                onlyicon
+                appearance="ghost"
+                color="blue"
+                :tooltip="t('api_keys.copySecret')"
+                @click="copySecret(k.secret)"
+              />
+            </div>
+          </div>
+          
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
               <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">{{ t('api_keys.form.name') }}</div>
               <div class="text-sm text-neutral-800 dark:text-neutral-200">{{ k.name }}</div>
-            </div>
-            <div v-if="k.last_four">
-              <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Últimos 4 dígitos</div>
-              <div class="text-sm font-mono text-neutral-800 dark:text-neutral-200">****{{ k.last_four }}</div>
             </div>
             <div v-if="k.created_at">
               <div class="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Criado em</div>
@@ -81,6 +93,8 @@ import { pinia } from '../../../stores'
 import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
 import { apiKeyMatches, scopeByBusiness } from '../utils/filter'
 import type { ApiKey } from '../domain/model'
+import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import { successT } from '@components/ui/notify-i18n'
 
 const { t } = useI18n()
 
@@ -139,6 +153,19 @@ const formatDate = (dateString: string | null | undefined) => {
     }).format(date)
   } catch {
     return dateString
+  }
+}
+
+const copySecret = async (secret: string) => {
+  if (!secret) {
+    return
+  }
+  
+  try {
+    await navigator.clipboard.writeText(secret)
+    successT('api_keys.secretCopied', 'api_keys.secretCopiedDescription')
+  } catch (error) {
+    console.error('Erro ao copiar chave:', error)
   }
 }
 

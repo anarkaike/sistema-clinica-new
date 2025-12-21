@@ -19,10 +19,20 @@ class ApiKeyResource extends BaseResource
             'updated_at' => $this->iso($this->updated_at),
         ];
 
-        // Inclui a chave plain text apenas se estiver disponível (apenas na criação)
+        // Inclui a chave plain text se estiver disponível (apenas na criação)
         $plainSecret = $this->resource->getAttributes()['plain_secret'] ?? null;
-        if ($plainSecret) {
+        if ($plainSecret && is_string($plainSecret) && strlen($plainSecret) > 0) {
             $data['secret'] = $plainSecret;
+        } else {
+            // Sempre tenta descriptografar a chave armazenada para exibir na UI
+            try {
+                $decrypted = $this->resource->decrypted_secret;
+                if ($decrypted && is_string($decrypted) && strlen($decrypted) > 0) {
+                    $data['secret'] = $decrypted;
+                }
+            } catch (\Exception $e) {
+                // Se não conseguir descriptografar (ex: chave antiga com bcrypt), não inclui a chave
+            }
         }
 
         return $data;
