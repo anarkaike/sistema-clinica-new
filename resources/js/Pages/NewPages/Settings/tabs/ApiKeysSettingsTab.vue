@@ -228,19 +228,19 @@ const handleDeleteApiKey = async (apiKey: ApiKey) => {
   }
 
   try {
-    // Marca o item como deletando para iniciar a animação
+    // Marca o item como deletando para iniciar a animação vermelha
     deletingIds.value.add(apiKey.id)
     
-    // Aguarda a animação de transição para vermelho (300ms)
-    await new Promise(resolve => setTimeout(resolve, 300))
+    // Aguarda a animação de transição para vermelho (400ms)
+    await new Promise(resolve => setTimeout(resolve, 400))
     
-    // Volta ao normal (300ms)
-    await new Promise(resolve => setTimeout(resolve, 300))
-    
-    // Executa a exclusão
+    // Executa a exclusão no backend
     await removeMutation.mutateAsync(apiKey.id)
     
-    // Remove do Set e atualiza a lista
+    // Aguarda um pouco mais para o fade out (300ms)
+    await new Promise(resolve => setTimeout(resolve, 300))
+    
+    // Remove do Set e atualiza a lista (o item desaparecerá com a transição)
     deletingIds.value.delete(apiKey.id)
     await onSyncNow()
   } catch (error) {
