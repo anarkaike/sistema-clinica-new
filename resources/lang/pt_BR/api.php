@@ -55,4 +55,24 @@ return [
         'name' => 'nome',
         'description' => 'descrição',
     ],
+
+    // Changelog
+    'changelog' => [
+        'file_not_found' => 'Arquivo de changelog não encontrado',
+        'invalid_json' => 'Arquivo de changelog inválido',
+        'error_loading' => 'Erro ao carregar changelog',
+        'error_marking_viewed' => 'Erro ao marcar versão como vista',
+        'error_incrementing_count' => 'Erro ao incrementar contador de aberturas',
+        'error_updating_status' => 'Erro ao atualizar status da versão',
+        'error_loading_version_data' => 'Erro ao carregar dados da versão',
+        'marked_as_viewed' => 'Versão marcada como vista',
+        'marked_multiple_as_viewed' => 'Versões marcadas como vistas',
+        'version' => 'versão',
+        'versions' => 'versões',
+        'error_marking_viewed' => 'Erro ao marcar versão como vista',
+        'marked_as_viewed' => 'Versão marcada como vista',
+        'marked_multiple_as_viewed' => 'Versões marcadas como vistas',
+        'version' => 'versão',
+        'versions' => 'versões',
+    ],
 ];

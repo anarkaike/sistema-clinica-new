@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-business-bg-login" :class="[preview ? 'h-full w-full' : 'min-h-svh', 'flex items-center justify-center p-[10px]', !hasBackground ? 'bg-gradient-to-br from-[#0a0a0a] to-[#0f172a]' : 'bg-cover bg-center bg-no-repeat']">
+  <div class="bg-business-bg-login" :class="[preview ? 'h-full w-full' : 'min-h-svh', 'flex items-center justify-center p-[10px]', !hasBackground ? 'bg-gradient-to-b from-[#000000] to-[#0B3131]' : 'bg-cover bg-center bg-no-repeat']">
     <component :is="'style'">
       .bg-business-bg-login {
         {{ cssString }}
@@ -16,7 +16,7 @@
               </svg>
           </div>
           <h1 class="text-white text-xl font-semibold">{{ t('app.welcome') }}</h1>
-          <p class="text-white/60 text-sm">{{ branding?.name || t('app.title') }}</p>
+          <p class="text-white/60 text-sm">{{ branding?.name || 'Alpha Clinic' }}</p>
         </div>
         <LoginForm          v-if="activeLoginPage"                :branding-colors="branding?.colors" :slug="branding?.slug" @click-forgot-password="toPageForgotPassword" @click-register="toPageRegister" />
         <UserForm           v-else-if="activeRegisterPage && branding?.slug" :branding="branding" :branding-colors="branding?.colors" @click-back-to-login="toPageLogin" />
@@ -24,7 +24,7 @@
         <ForgotPasswordForm v-else-if="activeForgotPasswordPage"  :branding-colors="branding?.colors" @click-back-to-login="toPageLogin" />
         <RegisterNewPasswordForm v-else-if="activeForgotNewPasswordPage" />
       </div>
-      <div class="mt-6 text-center text-white/60 text-xs">{{ branding?.name || t('app.footer') }}</div>
+      <div class="mt-6 text-center text-white/60 text-xs">{{ branding?.name || 'Alpha Clinic' }}</div>
     </div>
   </div>
 </template>
@@ -104,21 +104,9 @@ function readPageFromUrl(): PAGES | null {
 }
 
 onMounted(() => {
-    // Persistência e Recuperação do Contexto do Business
-    if (props.branding?.slug) {
-        // Se a URL/Branding trouxe um slug explicitamente, atualizamos o localStorage imediatamente
-        // para garantir que o contexto do usuário esteja sincronizado com o acesso atual.
-        const currentStored = localStorage.getItem('last_business_slug');
-        if (currentStored !== props.branding.slug) {
-             localStorage.setItem('last_business_slug', props.branding.slug);
-        }
-    } else if (!props.preview && window.location.pathname === '/login') {
-        // Se não identificou business e estamos na rota genérica, tentar recuperar do localStorage
-        const lastSlug = localStorage.getItem('last_business_slug');
-        if (lastSlug) {
-            window.location.href = `/${lastSlug}/login${window.location.search}`;
-        }
-    }
+    // A URL é a fonte de verdade para o business
+    // Se há slug na URL, ele já foi processado pelo backend e está em props.branding
+    // Não fazemos redirecionamento automático - mantemos login neutro quando não há slug
 })
 
 function writePageToUrl(page: PAGES) {

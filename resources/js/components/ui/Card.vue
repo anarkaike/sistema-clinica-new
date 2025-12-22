@@ -7,17 +7,22 @@
       data-testid="card-header"
       @click="onHeaderClick"
     >
-      <div class="overflow-hidden">
-        <div class="text-sm font-bold flex items-center gap-2">
-          <slot name="title">
-            {{ title }}
+      <div class=" flex flex-row gap-3 overflow-hidden">
+        <div v-if="$slots['header-icon-left']" class="flex flex-col justify-center items-center">
+          <slot name="header-icon-left" />
+        </div>
+        <div class="flex flex-col justify-center">
+          <div class="text-sm font-bold gap-2">
+            <slot name="title">
+              {{ title }}
+            </slot>
+          </div>
+          <slot name="subtitle">
+            <div v-if="subtitle" :class="[ 'text-xs', effectiveAppearance === 'solid' ? 'text-white' : 'text-neutral-500 dark:text-neutral-400' ]">
+              {{ subtitle }}
+            </div>
           </slot>
         </div>
-        <slot name="subtitle">
-          <div v-if="subtitle" :class="[ 'text-xs', effectiveAppearance === 'solid' ? 'text-white' : 'text-neutral-500 dark:text-neutral-400' ]">
-            {{ subtitle }}
-          </div>
-        </slot>
       </div>
       <div class="flex items-stretch gap-2">
         <slot name="actions" />

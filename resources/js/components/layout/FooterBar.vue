@@ -18,10 +18,16 @@
       <slot name="footer-actions" />
       <button
         v-for="(action, index) in actions" :key="index"
-        class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
+        class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 relative"
         @click="goAction(action)" :aria-label="action.label"
       >
         <Icon :name="action.icon" class="w-4 h-4" />
+        <span
+          v-if="action.action === 'changelog' && changelogUnviewedCount > 0"
+          class="absolute -top-1 -right-1 flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-red-500 rounded-full"
+        >
+          {{ changelogUnviewedCount > 9 ? '9+' : changelogUnviewedCount }}
+        </span>
       </button>
     </div>
   </footer>
@@ -31,6 +37,7 @@
 import Icon from '@components/ui/Icon.vue'
 import { router } from '@inertiajs/vue3'
 import { PropType } from 'vue'
+import { useChangelog } from '@/composables/useChangelog'
 
 export interface InfoFooter {
   label: string
@@ -42,6 +49,7 @@ export interface ActionFooter {
   label: string
   icon: string
   href?: string
+  action?: string
 }
 
 defineProps({
@@ -49,8 +57,14 @@ defineProps({
   actions:  { type: Array as PropType<ActionFooter[]>, default: () => [] },
 })
 
+const { changelogUnviewedCount, openChangelogModal } = useChangelog()
+
 function goAction(action: ActionFooter) {
   console.log('goAction', action)
-  if (action.href) router.visit(action.href)
+  if (action.action === 'changelog') {
+    openChangelogModal()
+  } else if (action.href) {
+    router.visit(action.href)
+  }
 }
 </script>
