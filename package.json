@@ -19,6 +19,7 @@
     "db:fresh-env": "bash scripts/fresh-env.sh"
   },
   "devDependencies": {
+    "@playwright/test": "^1.57.0",
     "@tailwindcss/vite": "^4.0.0",
     "@types/node": "^22.7.5",
     "@vitest/coverage-v8": "^4.0.15",
