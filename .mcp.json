@@ -1,11 +1,115 @@
 {
-    "mcpServers": {
-        "laravel-boost": {
-            "command": "php",
-            "args": [
-                "artisan",
-                "boost:mcp"
-            ]
-        }
+  "mcpServers": {
+    "memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ]
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "env": {}
+    },
+    "puppeteer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-puppeteer"
+      ],
+      "env": {}
+    },
+    "mcp-playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "env": {},
+      "disabled": false
+    },
+    "PostgreSQL-Supabase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://postgres:v44zU9bKaW.pkzB@db.rdwrqczjdanrcwxwrflr.supabase.co:5432/postgres"
+      ]
+    },
+    "PostgreSQL": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://neondb_owner:npg_Aig03cJStOzm@ep-twilight-sun-acbptg2k-pooler.sa-east-1.aws.neon.tech/neondb?sslmode=require"
+      ],
+      "env": {},
+      "fromGalleryId": "modelcontextprotocol.servers_postgres"
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "~/Documents/PROJETOS"
+      ],
+      "env": {},
+      "disabled": false
+    },
+    "supabase-mcp-server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--access-token",
+        "sbp_0547ac2dfc3cfeb0bcb753d550cb2953c4b3dad4"
+      ],
+      "env": {}
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": [
+        "shadcn@latest",
+        "mcp"
+      ]
+    },
+    "render-colectivia-app": {
+      "url": "https://mcp.render.com/mcp",
+      "headers": {
+        "Authorization": "rnd_EH53X46adHUcjHsPYwGXPXuxAACv"
+      }
+    },
+    "laravel-boost": {
+      "command": "/Applications/MAMP/bin/php/php8.2.0/bin/php",
+      "args": [
+        "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/artisan",
+        "boost:mcp"
+      ]
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
+      "env": {
+        "DEFAULT_MINIMUM_TOKENS": "10000"
+      },
+      "fromGalleryId": "upstash.context7"
+    },
+    "Chrome DevTools MCP": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "env": {},
+      "fromGalleryId": "byted-mcp.chrome-devtools-mcp"
     }
+  }
+}
 }

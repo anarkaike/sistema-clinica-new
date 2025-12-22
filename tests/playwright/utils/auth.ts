@@ -109,3 +109,39 @@ export async function logout(page: Page): Promise<void> {
   // Aguardar redirecionamento para login
   await page.waitForURL(/\/login/, { timeout: 5000 });
 }
+
+/**
+ * Garante que o usuário está deslogado
+ * 
+ * Esta função limpa a sessão e navega para a página de login.
+ * Útil para testes que precisam começar sem autenticação.
+ */
+export async function ensureLoggedOut(page: Page): Promise<void> {
+  try {
+    // Limpar cookies e storage
+    await page.context().clearCookies();
+    await page.evaluate(() => {
+      localStorage.clear();
+      sessionStorage.clear();
+    });
+
+    // Navegar para logout ou login
+    try {
+      await page.goto('/logout');
+      await page.waitForURL(/\/login/, { timeout: 5000 });
+    } catch {
+      // Se não houver rota /logout, ir direto para login
+      await page.goto('/login');
+    }
+
+    await page.waitForLoadState('networkidle');
+  } catch (error) {
+    // Em caso de erro, pelo menos garantir que está na página de login
+    try {
+      await page.goto('/login');
+      await page.waitForLoadState('networkidle');
+    } catch {
+      // Ignorar erros finais
+    }
+  }
+}

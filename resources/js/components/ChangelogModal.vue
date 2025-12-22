@@ -4,8 +4,8 @@
       <LoadingOutlined class="w-6 h-6 text-neutral-400" />
     </div>
 
-    <div v-else-if="error" class="py-4">
-      <div class="text-red-500 text-sm">{{ error }}</div>
+    <div v-else-if="error" class="py-4" data-testid="changelog-error">
+      <div class="text-red-500 text-sm" data-cy="changelog-error-message">{{ error }}</div>
     </div>
 
     <div v-else class="space-y-6">
@@ -33,18 +33,33 @@
               <span class="text-xs text-neutral-600 dark:text-neutral-400">Visto</span>
               <ToggleSwitch
                 :key="`viewed-${version.version}-${versionStatus[version.version]?.is_viewed ?? false}`"
-                :modelValue="versionStatus[version.version]?.is_viewed ?? false"
-                :loading="versionStatus[version.version]?.saving?.is_viewed ?? false"
-                @update:modelValue="(val) => updateVersionStatus(version.version, 'is_viewed', val)"
+                :modelValue="getVersionStatusIsViewed(version.version).value"
+                :loading="getVersionStatusSaving(version.version).value.is_viewed ?? false"
+                @update:modelValue="(val) => {
+                  updateVersionStatus(version.version, 'is_viewed', val)
+                }"
               />
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs text-neutral-600 dark:text-neutral-400">Testado</span>
               <ToggleSwitch
                 :key="`tested-${version.version}-${versionStatus[version.version]?.is_tested ?? false}`"
-                :modelValue="versionStatus[version.version]?.is_tested ?? false"
-                :loading="versionStatus[version.version]?.saving?.is_tested ?? false"
-                @update:modelValue="(val) => updateVersionStatus(version.version, 'is_tested', val)"
+                :modelValue="getVersionStatusIsTested(version.version).value"
+                :loading="getVersionStatusSaving(version.version).value.is_tested ?? false"
+                @update:modelValue="(val) => {
+                  updateVersionStatus(version.version, 'is_tested', val)
+                }"
+              />
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-neutral-600 dark:text-neutral-400">Lido</span>
+              <ToggleSwitch
+                :key="`readed-${version.version}-${versionStatus[version.version]?.is_readed ?? false}`"
+                :modelValue="getVersionStatusIsReaded(version.version).value"
+                :loading="getVersionStatusSaving(version.version).value.is_readed ?? false"
+                @update:modelValue="(val) => {
+                  updateVersionStatus(version.version, 'is_readed', val)
+                }"
               />
             </div>
           </div>
@@ -98,42 +113,42 @@
                       :id="`feedback-satisfaction-${version.version}`"
                       label="Satisfação"
                       type="rating-10"
-                      :value="versionStatus[version.version]?.feedback?.satisfaction || 0"
+                      :value="getVersionStatus(version.version).value.feedback?.satisfaction || 0"
                       @update:value="(val) => updateFeedback(version.version, 'satisfaction', val)"
                     />
                     <FormField
                       :id="`feedback-functionality-${version.version}`"
                       label="Funcionalidade"
                       type="rating-10"
-                      :value="versionStatus[version.version]?.feedback?.functionality || 0"
+                      :value="getVersionStatus(version.version).value.feedback?.functionality || 0"
                       @update:value="(val) => updateFeedback(version.version, 'functionality', val)"
                     />
                     <FormField
                       :id="`feedback-design-${version.version}`"
                       label="Design"
                       type="rating-10"
-                      :value="versionStatus[version.version]?.feedback?.design || 0"
+                      :value="getVersionStatus(version.version).value.feedback?.design || 0"
                       @update:value="(val) => updateFeedback(version.version, 'design', val)"
                     />
                     <FormField
                       :id="`feedback-userexperience-${version.version}`"
                       label="Experiência do Usuário"
                       type="rating-10"
-                      :value="versionStatus[version.version]?.feedback?.userexperience || 0"
+                      :value="getVersionStatus(version.version).value.feedback?.userexperience || 0"
                       @update:value="(val) => updateFeedback(version.version, 'userexperience', val)"
                     />
                     <FormField
                       :id="`feedback-performance-${version.version}`"
                       label="Performance"
                       type="rating-10"
-                      :value="versionStatus[version.version]?.feedback?.performance || 0"
+                      :value="getVersionStatus(version.version).value.feedback?.performance || 0"
                       @update:value="(val) => updateFeedback(version.version, 'performance', val)"
                     />
                     <FormField
                       :id="`feedback-utility-${version.version}`"
                       label="Utilidade"
                       type="rating-10"
-                      :value="versionStatus[version.version]?.feedback?.utility || 0"
+                      :value="getVersionStatus(version.version).value.feedback?.utility || 0"
                       @update:value="(val) => updateFeedback(version.version, 'utility', val)"
                     />
                   </div>
@@ -142,7 +157,7 @@
                       :id="`feedback-comment-${version.version}`"
                       label="Comentário"
                       type="textarea"
-                      :value="versionStatus[version.version]?.feedback?.comment || ''"
+                      :value="getVersionStatus(version.version).value.feedback?.comment || ''"
                       placeholder="Deixe seu comentário sobre esta versão..."
                       :rows="3"
                       @update:value="(val) => updateFeedback(version.version, 'comment', val)"
@@ -152,7 +167,7 @@
                       :id="`feedback-bugreport-${version.version}`"
                       label="Relatório de Bug"
                       type="textarea"
-                      :value="versionStatus[version.version]?.feedback?.bugreport || ''"
+                      :value="getVersionStatus(version.version).value.feedback?.bugreport || ''"
                       placeholder="Descreva algum bug encontrado..."
                       :rows="3"
                       @update:value="(val) => updateFeedback(version.version, 'bugreport', val)"
@@ -284,7 +299,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch, computed } from 'vue'
+import { ref, onMounted, watch, computed, type ComputedRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { LoadingOutlined } from '@ant-design/icons-vue'
 import { getJSON, postJSON } from '@/services/http'
@@ -295,6 +310,8 @@ import Icon from '@components/ui/Icon.vue'
 import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
 import FormField from '@components/forms/FormField.vue'
 import FieldInput from '@components/forms/FieldInput.vue'
+import { useAuthStore } from '@/stores/auth'
+import { pinia } from '@/stores'
 
 interface ChangelogImage {
   name: string
@@ -351,6 +368,8 @@ const cardRefs = ref<Map<string, any>>(new Map())
 const versionStatus = ref<Record<string, {
   is_viewed: boolean
   is_tested: boolean
+  is_readed: boolean
+  is_opened: string | null
   open_count: number
   feedback: {
     satisfaction?: number
@@ -365,6 +384,7 @@ const versionStatus = ref<Record<string, {
   saving?: {
     is_viewed?: boolean
     is_tested?: boolean
+    is_readed?: boolean
     feedback?: boolean
   }
 }>>({})
@@ -376,11 +396,14 @@ const getVersionStatusRef = (version: string) => {
     versionStatus.value[version] = {
       is_viewed: false,
       is_tested: false,
+      is_readed: false,
+      is_opened: null,
       open_count: 0,
       feedback: null,
       saving: {
         is_viewed: false,
         is_tested: false,
+        is_readed: false,
         feedback: false,
       },
     }
@@ -388,42 +411,180 @@ const getVersionStatusRef = (version: string) => {
   return versionStatus.value[version]
 }
 
+// Cache de computed properties para cada versão (evita criar novos computed a cada render)
+const versionComputedCache = new Map<string, {
+  is_viewed: ComputedRef<boolean>
+  is_tested: ComputedRef<boolean>
+  is_readed: ComputedRef<boolean>
+  saving: ComputedRef<{
+    is_viewed: boolean
+    is_tested: boolean
+    is_readed: boolean
+    feedback: boolean
+  }>
+}>()
+
+// Função helper para obter valores reativos de uma versão específica
+// Usa cache para evitar criar novos computed a cada render
+const getVersionStatusIsViewed = (version: string) => {
+  if (!versionComputedCache.has(version)) {
+    versionComputedCache.set(version, {
+      is_viewed: computed(() => versionStatus.value[version]?.is_viewed ?? false),
+      is_tested: computed(() => versionStatus.value[version]?.is_tested ?? false),
+      is_readed: computed(() => versionStatus.value[version]?.is_readed ?? false),
+      saving: computed((): {
+        is_viewed: boolean
+        is_tested: boolean
+        is_readed: boolean
+        feedback: boolean
+      } => {
+        const saving = versionStatus.value[version]?.saving
+        return {
+          is_viewed: saving?.is_viewed ?? false,
+          is_tested: saving?.is_tested ?? false,
+          is_readed: saving?.is_readed ?? false,
+          feedback: saving?.feedback ?? false,
+        }
+      }) as ComputedRef<{
+        is_viewed: boolean
+        is_tested: boolean
+        is_readed: boolean
+        feedback: boolean
+      }>,
+    })
+  }
+  return versionComputedCache.get(version)!.is_viewed
+}
+
+const getVersionStatusIsTested = (version: string) => {
+  if (!versionComputedCache.has(version)) {
+    getVersionStatusIsViewed(version) // Inicializa o cache se necessário
+  }
+  return versionComputedCache.get(version)!.is_tested
+}
+
+const getVersionStatusIsReaded = (version: string) => {
+  if (!versionComputedCache.has(version)) {
+    getVersionStatusIsViewed(version) // Inicializa o cache se necessário
+  }
+  return versionComputedCache.get(version)!.is_readed
+}
+
+const getVersionStatusSaving = (version: string) => {
+  if (!versionComputedCache.has(version)) {
+    getVersionStatusIsViewed(version) // Inicializa o cache se necessário
+  }
+  return versionComputedCache.get(version)!.saving
+}
+
+// Helper para obter o objeto completo (usado em outros lugares)
+const getVersionStatus = (version: string) => {
+  return computed(() => {
+    const status = versionStatus.value[version]
+    if (!status) {
+      return {
+        is_viewed: false,
+        is_tested: false,
+        is_readed: false,
+        is_opened: null,
+        open_count: 0,
+        feedback: null,
+        saving: {
+          is_viewed: false,
+          is_tested: false,
+          is_readed: false,
+          feedback: false,
+        },
+      }
+    }
+    return {
+      is_viewed: status.is_viewed ?? false,
+      is_tested: status.is_tested ?? false,
+      is_readed: status.is_readed ?? false,
+      is_opened: status.is_opened ?? null,
+      open_count: status.open_count ?? 0,
+      feedback: status.feedback ? { ...status.feedback } : null,
+      saving: {
+        is_viewed: status.saving?.is_viewed ?? false,
+        is_tested: status.saving?.is_tested ?? false,
+        is_readed: status.saving?.is_readed ?? false,
+        feedback: status.saving?.feedback ?? false,
+      },
+    }
+  })
+}
+
 // Função para atualizar o status de uma versão específica
-// IMPORTANTE: Esta função sempre cria um NOVO objeto para evitar referências compartilhadas
+// ESTRATÉGIA: Atualiza APENAS a versão específica, sem tocar nas outras
+// Isso evita re-renderização desnecessária de outros componentes
 const updateVersionStatusValue = (version: string, updates: {
   is_viewed?: boolean
   is_tested?: boolean
+  is_readed?: boolean
+  is_opened?: string | null
   open_count?: number
   feedback?: typeof versionStatus.value[string]['feedback']
   saving?: {
     is_viewed?: boolean
     is_tested?: boolean
+    is_readed?: boolean
     feedback?: boolean
   }
 }) => {
+  // #region agent log
+  const beforeState = Object.keys(versionStatus.value).reduce((acc, v) => {
+    acc[v] = {
+      is_viewed: versionStatus.value[v]?.is_viewed ?? false,
+      is_tested: versionStatus.value[v]?.is_tested ?? false,
+      is_readed: versionStatus.value[v]?.is_readed ?? false,
+      saving: { ...versionStatus.value[v]?.saving },
+    }
+    return acc
+  }, {} as Record<string, any>)
+  fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:517',message:'updateVersionStatusValue ENTRY',data:{version,updates,beforeState},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H1'})}).catch(()=>{});
+  // #endregion
+
   // Obtém o estado atual (ou cria um novo se não existir)
-  const current = getVersionStatusRef(version)
-  
-  // CRIA um NOVO objeto completamente isolado para esta versão específica
-  // Isso garante que cada versão tenha sua própria referência de objeto
+  const currentRef = getVersionStatusRef(version)
+
+  // CRIA um NOVO objeto APENAS para esta versão específica
+  // IMPORTANTE: Não toca nas outras versões para evitar re-renderização
   const newStatus: typeof versionStatus.value[string] = {
-    is_viewed: updates.is_viewed !== undefined ? updates.is_viewed : current.is_viewed,
-    is_tested: updates.is_tested !== undefined ? updates.is_tested : current.is_tested,
-    open_count: updates.open_count !== undefined ? updates.open_count : current.open_count,
-    feedback: updates.feedback !== undefined 
+    is_viewed: updates.is_viewed !== undefined ? updates.is_viewed : currentRef.is_viewed,
+    is_tested: updates.is_tested !== undefined ? updates.is_tested : currentRef.is_tested,
+    is_readed: updates.is_readed !== undefined ? updates.is_readed : currentRef.is_readed,
+    is_opened: updates.is_opened !== undefined ? updates.is_opened : currentRef.is_opened,
+    open_count: updates.open_count !== undefined ? updates.open_count : currentRef.open_count,
+    feedback: updates.feedback !== undefined
       ? (updates.feedback ? { ...updates.feedback } : null)
-      : (current.feedback ? { ...current.feedback } : null),
+      : (currentRef.feedback ? { ...currentRef.feedback } : null),
     saving: {
-      // CRIA um NOVO objeto saving para garantir isolamento completo
-      is_viewed: updates.saving?.is_viewed !== undefined ? updates.saving.is_viewed : current.saving.is_viewed,
-      is_tested: updates.saving?.is_tested !== undefined ? updates.saving.is_tested : current.saving.is_tested,
-      feedback: updates.saving?.feedback !== undefined ? updates.saving.feedback : (current.saving?.feedback ?? false),
+      is_viewed: updates.saving?.is_viewed !== undefined ? updates.saving.is_viewed : (currentRef.saving?.is_viewed ?? false),
+      is_tested: updates.saving?.is_tested !== undefined ? updates.saving.is_tested : (currentRef.saving?.is_tested ?? false),
+      is_readed: updates.saving?.is_readed !== undefined ? updates.saving.is_readed : (currentRef.saving?.is_readed ?? false),
+      feedback: updates.saving?.feedback !== undefined ? updates.saving.feedback : (currentRef.saving?.feedback ?? false),
     },
   }
-  
-  // IMPORTANTE: Atualiza apenas a versão específica sem criar um novo objeto para o Record inteiro
-  // Isso evita re-renderização de todos os componentes e garante isolamento
+
+  // ATUALIZA APENAS a versão específica - Vue detectará automaticamente a mudança
+  // Esta é a chave: não substituímos o objeto inteiro, apenas atualizamos uma propriedade
   versionStatus.value[version] = newStatus
+
+  // #region agent log
+  const afterState = Object.keys(versionStatus.value).reduce((acc, v) => {
+    acc[v] = {
+      is_viewed: versionStatus.value[v]?.is_viewed ?? false,
+      is_tested: versionStatus.value[v]?.is_tested ?? false,
+      is_readed: versionStatus.value[v]?.is_readed ?? false,
+      saving: { ...versionStatus.value[v]?.saving },
+    }
+    return acc
+  }, {} as Record<string, any>)
+  const changedVersions = Object.keys(beforeState).filter(v =>
+    JSON.stringify(beforeState[v]) !== JSON.stringify(afterState[v])
+  )
+  fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:550',message:'updateVersionStatusValue EXIT',data:{version,afterState,changedVersions,expectedChanged:[version],unexpectedChanges:changedVersions.filter(v=>v!==version)},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H1'})}).catch(()=>{});
+  // #endregion
 }
 
 // Funções para gerenciar URL
@@ -497,11 +658,54 @@ const syncCardStateFromLocalStorage = () => {
   }
 }
 
+// Flag para evitar múltiplas chamadas simultâneas
+let isFetching = false
+
+/**
+ * Garante que a store de auth está inicializada antes de fazer requisições
+ */
+async function ensureAuthStoreReady(): Promise<void> {
+  const auth = useAuthStore(pinia)
+
+  // Se não tem token, tentar carregar do storage
+  if (!auth.token) {
+    try {
+      auth.loadFromStorage()
+    } catch (err) {
+      console.warn('Erro ao carregar auth do storage:', err)
+    }
+  }
+
+  // Aguardar um pouco para garantir que a store foi inicializada
+  // Isso é necessário porque a store pode estar sendo inicializada em paralelo
+  if (!auth.token) {
+    await new Promise(resolve => setTimeout(resolve, 100))
+    // Tentar novamente após o delay
+    if (!auth.token) {
+      try {
+        auth.loadFromStorage()
+      } catch (err) {
+        console.warn('Erro ao carregar auth do storage (segunda tentativa):', err)
+      }
+    }
+  }
+}
+
 const fetchChangelog = async () => {
+  // Evitar múltiplas chamadas simultâneas
+  if (isFetching) {
+    console.warn('fetchChangelog já está em execução, ignorando chamada duplicada')
+    return
+  }
+
+  isFetching = true
   loading.value = true
   error.value = null
 
   try {
+    // Garantir que a store de auth está pronta antes de fazer a requisição
+    await ensureAuthStoreReady()
+
     const response = await getJSON('/v1/changelog')
 
     // A API retorna { success: true, data: { ... } }
@@ -522,11 +726,13 @@ const fetchChangelog = async () => {
         unviewedVersions.value = []
       }
 
-      // Carrega dados de status para cada versão
+      // Incrementa contador de aberturas e carrega dados de status para cada versão
+      // A ordem é importante: primeiro incrementa (que marca is_viewed automaticamente), depois carrega os dados
       await Promise.all(unviewedVersions.value.map(async (version) => {
-        await loadVersionData(version.version)
-        // Incrementa contador de aberturas
+        // Incrementa contador de aberturas (isso marca is_viewed = true automaticamente na primeira vez)
         await incrementOpenCount(version.version)
+        // Depois carrega os dados atualizados
+        await loadVersionData(version.version)
       }))
     } else {
       unviewedVersions.value = []
@@ -535,9 +741,17 @@ const fetchChangelog = async () => {
     console.log('Unviewed versions:', unviewedVersions.value)
   } catch (err: any) {
     console.error('Erro ao buscar changelog:', err)
-    error.value = err.response?.data?.message || 'Erro ao carregar changelog'
+
+    // Tratar erro 401 especificamente
+    if (err?.response?.status === 401) {
+      error.value = 'Você precisa estar autenticado para ver o changelog. Por favor, faça login novamente.'
+      console.error('Erro 401: Token de autenticação inválido ou expirado')
+    } else {
+      error.value = err.response?.data?.message || 'Erro ao carregar changelog'
+    }
   } finally {
     loading.value = false
+    isFetching = false
   }
 }
 
@@ -551,11 +765,14 @@ const loadVersionData = async (version: string) => {
       updateVersionStatusValue(version, {
         is_viewed: data.is_viewed || false,
         is_tested: data.is_tested || false,
+        is_readed: data.is_readed || false,
+        is_opened: data.is_opened || null,
         open_count: data.open_count || 0,
         feedback: data.feedback || null,
         saving: {
           is_viewed: false,
           is_tested: false,
+          is_readed: false,
           feedback: false,
         },
       })
@@ -566,11 +783,14 @@ const loadVersionData = async (version: string) => {
     updateVersionStatusValue(version, {
       is_viewed: false,
       is_tested: false,
+      is_readed: false,
+      is_opened: null,
       open_count: 0,
       feedback: null,
       saving: {
         is_viewed: false,
         is_tested: false,
+        is_readed: false,
         feedback: false,
       },
     })
@@ -582,6 +802,25 @@ const incrementOpenCount = async (version: string) => {
     console.log('Incrementando open_count para versão:', version)
     const response = await postJSON('/v1/changelog/increment-open-count', { version })
     console.log('Resposta do increment-open-count:', response)
+
+    // Atualiza o estado local com os dados retornados diretamente
+    const data = response?.data || response
+    if (data) {
+      updateVersionStatusValue(version, {
+        is_viewed: data.is_viewed ?? false,
+        is_tested: data.is_tested ?? false,
+        is_readed: data.is_readed ?? false,
+        is_opened: data.is_opened || null,
+        open_count: data.open_count || 0,
+        feedback: data.feedback || null,
+        saving: {
+          is_viewed: false,
+          is_tested: false,
+          is_readed: false,
+          feedback: false,
+        },
+      })
+    }
   } catch (err: any) {
     console.error(`Erro ao incrementar contador para versão ${version}:`, err)
     console.error('Detalhes do erro:', {
@@ -593,28 +832,40 @@ const incrementOpenCount = async (version: string) => {
   }
 }
 
-const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tested', value: boolean) => {
+const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tested' | 'is_readed', value: boolean) => {
+  // #region agent log
+  fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:782',message:'updateVersionStatus ENTRY',data:{version,field,value,allVersions:Object.keys(versionStatus.value),allStates:Object.keys(versionStatus.value).reduce((acc,k)=>{acc[k]={is_viewed:versionStatus.value[k]?.is_viewed,is_tested:versionStatus.value[k]?.is_tested,is_readed:versionStatus.value[k]?.is_readed,saving:versionStatus.value[k]?.saving};return acc},{})},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H2'})}).catch(()=>{});
+  // #endregion
   console.log(`[updateVersionStatus] === INÍCIO === Versão: ${version}, Campo: ${field}, Valor: ${value}`)
-  
+
   // Garante que o objeto existe para esta versão específica
   const currentBefore = getVersionStatusRef(version)
+  // #region agent log
+  fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:789',message:'BEFORE updateVersionStatusValue',data:{version,currentBefore:JSON.parse(JSON.stringify(currentBefore)),allVersions:Object.keys(versionStatus.value)},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H3'})}).catch(()=>{});
+  // #endregion
   console.log(`[updateVersionStatus] Estado ANTES para versão ${version}:`, {
     is_viewed: currentBefore.is_viewed,
     is_tested: currentBefore.is_tested,
     saving: { ...currentBefore.saving },
   })
 
+  // Atualização otimista: atualiza o valor do campo imediatamente para melhor UX
   // CRIA um novo objeto completamente isolado APENAS para esta versão específica
-  // Apenas o campo específico recebe loading=true
+  // Apenas o campo específico recebe loading=true e o valor é atualizado
   updateVersionStatusValue(version, {
+    [field]: value, // Atualiza o valor imediatamente (otimista)
     saving: {
       is_viewed: field === 'is_viewed' ? true : currentBefore.saving.is_viewed,
       is_tested: field === 'is_tested' ? true : currentBefore.saving.is_tested,
+      is_readed: field === 'is_readed' ? true : currentBefore.saving.is_readed,
       feedback: currentBefore.saving.feedback ?? false,
     },
   })
 
   const currentAfter = getVersionStatusRef(version)
+  // #region agent log
+  fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:812',message:'AFTER updateVersionStatusValue (loading)',data:{version,currentAfter:JSON.parse(JSON.stringify(currentAfter)),allVersions:Object.keys(versionStatus.value),allStates:Object.keys(versionStatus.value).reduce((acc,k)=>{acc[k]={is_viewed:versionStatus.value[k]?.is_viewed,is_tested:versionStatus.value[k]?.is_tested,is_readed:versionStatus.value[k]?.is_readed,saving:versionStatus.value[k]?.saving};return acc},{})},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H3'})}).catch(()=>{});
+  // #endregion
   console.log(`[updateVersionStatus] Estado DEPOIS de definir loading para versão ${version}:`, {
     is_viewed: currentAfter.is_viewed,
     is_tested: currentAfter.is_tested,
@@ -639,26 +890,41 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       // CRIA um novo objeto completamente isolado APENAS para esta versão específica
       const current = getVersionStatusRef(version)
       console.log(`[updateVersionStatus] Atualizando com dados da API para versão ${version}:`, apiData)
-      
+
+      // #region agent log
+      const beforeApiUpdate = Object.keys(versionStatus.value).reduce((acc,k)=>{acc[k]={is_viewed:versionStatus.value[k]?.is_viewed,is_tested:versionStatus.value[k]?.is_tested,is_readed:versionStatus.value[k]?.is_readed,saving:versionStatus.value[k]?.saving};return acc},{});
+      fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:842',message:'BEFORE updateVersionStatusValue (API response)',data:{version,field,value,apiData,beforeApiUpdate},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H3'})}).catch(()=>{});
+      // #endregion
+      // Atualiza com os dados da API, garantindo que o campo específico tenha o valor correto
+      // IMPORTANTE: Usa o valor enviado para o campo específico, e os dados da API para os outros campos
       updateVersionStatusValue(version, {
-        is_viewed: typeof apiData.is_viewed !== 'undefined' ? apiData.is_viewed : current.is_viewed,
-        is_tested: typeof apiData.is_tested !== 'undefined' ? apiData.is_tested : current.is_tested,
-        [field]: value, // Garante que o campo específico está atualizado
+        // Para o campo que foi atualizado, sempre usa o valor que foi enviado
+        is_viewed: field === 'is_viewed' ? value : (apiData.is_viewed !== undefined ? apiData.is_viewed : current.is_viewed),
+        is_tested: field === 'is_tested' ? value : (apiData.is_tested !== undefined ? apiData.is_tested : current.is_tested),
+        is_readed: field === 'is_readed' ? value : (apiData.is_readed !== undefined ? apiData.is_readed : current.is_readed),
+        is_opened: apiData.is_opened !== undefined ? apiData.is_opened : current.is_opened,
+        open_count: apiData.open_count !== undefined ? apiData.open_count : current.open_count,
+        feedback: apiData.feedback !== undefined ? apiData.feedback : current.feedback,
         saving: {
           is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
           is_tested: field === 'is_tested' ? false : current.saving.is_tested,
+          is_readed: field === 'is_readed' ? false : current.saving.is_readed,
           feedback: current.saving.feedback ?? false,
         },
       })
 
       const finalStatus = getVersionStatusRef(version)
+      // #region agent log
+      const afterApiUpdate = Object.keys(versionStatus.value).reduce((acc,k)=>{acc[k]={is_viewed:versionStatus.value[k]?.is_viewed,is_tested:versionStatus.value[k]?.is_tested,is_readed:versionStatus.value[k]?.is_readed,saving:versionStatus.value[k]?.saving};return acc},{});
+      fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:863',message:'AFTER updateVersionStatusValue (API response)',data:{version,field,value,afterApiUpdate,changedVersions:Object.keys(beforeApiUpdate).filter(k=>JSON.stringify(beforeApiUpdate[k])!==JSON.stringify(afterApiUpdate[k]))},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H3'})}).catch(()=>{});
+      // #endregion
       console.log(`[updateVersionStatus] Status ${field} atualizado com sucesso para versão ${version}:`, value)
       console.log(`[updateVersionStatus] Estado FINAL para versão ${version}:`, {
         is_viewed: finalStatus.is_viewed,
         is_tested: finalStatus.is_tested,
         saving: { ...finalStatus.saving },
       })
-      
+
       // Verifica se outras versões foram afetadas (debug)
       Object.keys(versionStatus.value).forEach(v => {
         if (v !== version) {
@@ -679,6 +945,7 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
         saving: {
           is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
           is_tested: field === 'is_tested' ? false : current.saving.is_tested,
+          is_readed: field === 'is_readed' ? false : current.saving.is_readed,
           feedback: current.saving.feedback ?? false,
         },
       })
@@ -698,6 +965,7 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       saving: {
         is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
         is_tested: field === 'is_tested' ? false : current.saving.is_tested,
+        is_readed: field === 'is_readed' ? false : current.saving.is_readed,
         feedback: current.saving.feedback ?? false,
       },
     })
@@ -709,6 +977,7 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       saving: {
         is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
         is_tested: field === 'is_tested' ? false : current.saving.is_tested,
+        is_readed: field === 'is_readed' ? false : current.saving.is_readed,
         feedback: current.saving.feedback ?? false,
       },
     })
@@ -721,11 +990,14 @@ const updateFeedback = async (version: string, field: string, value: any) => {
     versionStatus.value[version] = {
       is_viewed: false,
       is_tested: false,
+      is_readed: false,
+      is_opened: null,
       open_count: 0,
       feedback: {},
       saving: {
         is_viewed: false,
         is_tested: false,
+        is_readed: false,
         feedback: false,
       },
     }
@@ -955,39 +1227,79 @@ onMounted(() => {
     // Observa mudanças no localStorage para sincronizar com URL
     syncCardStateFromLocalStorage()
 
-    // Observa mudanças no localStorage periodicamente
+    // Observa mudanças no localStorage periodicamente (reduzido para evitar loops)
+    // Usar um intervalo maior e adicionar proteção contra loops
+    let lastSyncTime = Date.now()
     const interval = setInterval(() => {
-      syncCardStateFromLocalStorage()
-    }, 500)
+      // Só sincronizar se passou tempo suficiente desde a última sincronização
+      const now = Date.now()
+      if (now - lastSyncTime >= 1000 && !isUpdatingExpanded) {
+        lastSyncTime = now
+        syncCardStateFromLocalStorage()
+      }
+    }, 2000) // Aumentar intervalo para 2 segundos
 
     // Limpa o intervalo quando o componente for desmontado
     return () => clearInterval(interval)
   })
 })
 
+// Flag para evitar loops infinitos no watch
+let isUpdatingExpanded = false
+
 // Observa mudanças nas versões e atualiza estado expandido
-watch(unviewedVersions, (newVersions) => {
-  // Garante que versões da URL que não existem mais sejam removidas
-  const validVersions = new Set(newVersions.map(v => v.version))
-  const filtered = new Set(Array.from(expandedVersions.value).filter(v => validVersions.has(v)))
-
-  // Se não há versões expandidas e há versões disponíveis, expande a primeira
-  if (filtered.size === 0 && newVersions.length > 0) {
-    filtered.add(newVersions[0].version)
+watch(unviewedVersions, (newVersions, oldVersions) => {
+  // Evitar loops infinitos: só atualizar se realmente mudou
+  if (isUpdatingExpanded) {
+    return
   }
 
-  expandedVersions.value = filtered
-  if (filtered.size > 0) {
-    updateUrlParams(Array.from(filtered))
-    // Sincroniza com localStorage
-    filtered.forEach((version: string) => {
-      try {
-        const key = `ui:card:collapsed:changelog-${version}`
-        localStorage.setItem(key, 'false')
-      } catch {}
-    })
+  // Comparar apenas os números de versão para evitar reatividade desnecessária
+  const newVersionStrings = new Set(newVersions.map(v => v.version))
+  const oldVersionStrings = oldVersions ? new Set(oldVersions.map(v => v.version)) : new Set()
+
+  // Se as versões não mudaram, não fazer nada
+  if (newVersionStrings.size === oldVersionStrings.size &&
+      Array.from(newVersionStrings).every(v => oldVersionStrings.has(v))) {
+    return
   }
-}, { deep: true })
+
+  isUpdatingExpanded = true
+
+  try {
+    // Garante que versões da URL que não existem mais sejam removidas
+    const validVersions = newVersionStrings
+    const filtered = new Set(Array.from(expandedVersions.value).filter(v => validVersions.has(v)))
+
+    // Se não há versões expandidas e há versões disponíveis, expande a primeira
+    if (filtered.size === 0 && newVersions.length > 0) {
+      filtered.add(newVersions[0].version)
+    }
+
+    // Só atualizar se realmente mudou
+    const filteredArray = Array.from(filtered)
+    const currentArray = Array.from(expandedVersions.value)
+    if (filteredArray.length !== currentArray.length ||
+        !filteredArray.every(v => currentArray.includes(v))) {
+      expandedVersions.value = filtered
+      if (filtered.size > 0) {
+        updateUrlParams(filteredArray)
+        // Sincroniza com localStorage
+        filtered.forEach((version: string) => {
+          try {
+            const key = `ui:card:collapsed:changelog-${version}`
+            localStorage.setItem(key, 'false')
+          } catch {}
+        })
+      }
+    }
+  } finally {
+    // Usar nextTick para garantir que a atualização foi processada
+    setTimeout(() => {
+      isUpdatingExpanded = false
+    }, 0)
+  }
+}, { deep: false }) // Mudar para false para evitar watch profundo desnecessário
 
 defineExpose({
   markVersionsAsViewed,

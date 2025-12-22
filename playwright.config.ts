@@ -50,6 +50,10 @@ export default defineConfig({
 
     // Vídeo apenas em falhas
     video: 'retain-on-failure',
+
+    // Usar Chrome instalado (não a versão do Playwright)
+    // Isso permite reutilizar sessões do navegador normal
+    channel: process.env.PLAYWRIGHT_USE_CHROME === 'true' ? 'chrome' : undefined,
   },
 
   // Configurar projetos para diferentes navegadores
@@ -67,6 +71,11 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         // Reutiliza estado de autenticação do setup se existir
         storageState: 'tests/playwright/.auth/user.json',
+        // Usar Chrome instalado (permite usar extensões e configurações do Chrome normal)
+        // Para reutilizar sessão do navegador normal, use launchPersistentContext em fixtures
+        channel: process.env.PLAYWRIGHT_USE_CHROME === 'true' ? 'chrome' : undefined,
+        // Modo headed pode ser controlado via variável de ambiente
+        headless: process.env.PLAYWRIGHT_HEADLESS !== 'false',
       },
       dependencies: ['setup'],
     },
@@ -81,10 +90,10 @@ export default defineConfig({
   ],
 
   // Servidor web para desenvolvimento (opcional)
-  // webServer: {
-  //   command: 'php artisan serve',
-  //   url: 'http://localhost:8000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
+  webServer: {
+    command: 'php artisan serve --host=127.0.0.1 --port=8000 --no-interaction',
+    url: 'http://127.0.0.1:8000',
+    reuseExistingServer: !process.env.CI,
+    timeout: 120 * 1000,
+  },
 });
-
