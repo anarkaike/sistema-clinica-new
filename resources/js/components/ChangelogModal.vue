@@ -371,28 +371,52 @@ const versionStatus = ref<Record<string, {
 
 // Funções helper para garantir isolamento completo do estado por versão
 const getVersionStatus = (version: string) => {
-  return versionStatus.value[version] || {
-    is_viewed: false,
-    is_tested: false,
-    open_count: 0,
-    feedback: null,
-    saving: {
+  // Sempre retorna um novo objeto para evitar referências compartilhadas
+  const status = versionStatus.value[version]
+  if (!status) {
+    return {
       is_viewed: false,
       is_tested: false,
+      open_count: 0,
+      feedback: null,
+      saving: {
+        is_viewed: false,
+        is_tested: false,
+      },
+    }
+  }
+  // Retorna uma cópia profunda para garantir isolamento
+  return {
+    is_viewed: status.is_viewed ?? false,
+    is_tested: status.is_tested ?? false,
+    open_count: status.open_count ?? 0,
+    feedback: status.feedback ? { ...status.feedback } : null,
+    saving: {
+      is_viewed: status.saving?.is_viewed ?? false,
+      is_tested: status.saving?.is_tested ?? false,
+      feedback: status.saving?.feedback ?? false,
     },
   }
 }
 
 const setVersionStatus = (version: string, updates: Partial<typeof versionStatus.value[string]>) => {
   const current = getVersionStatus(version)
-  versionStatus.value[version] = {
-    ...current,
-    ...updates,
+  
+  // CRIA um novo objeto completamente isolado
+  const newStatus: typeof versionStatus.value[string] = {
+    is_viewed: updates.is_viewed !== undefined ? updates.is_viewed : current.is_viewed,
+    is_tested: updates.is_tested !== undefined ? updates.is_tested : current.is_tested,
+    open_count: updates.open_count !== undefined ? updates.open_count : current.open_count,
+    feedback: updates.feedback !== undefined ? (updates.feedback ? { ...updates.feedback } : null) : (current.feedback ? { ...current.feedback } : null),
     saving: {
-      ...current.saving,
-      ...(updates.saving || {}),
+      is_viewed: updates.saving?.is_viewed !== undefined ? updates.saving.is_viewed : current.saving.is_viewed,
+      is_tested: updates.saving?.is_tested !== undefined ? updates.saving.is_tested : current.saving.is_tested,
+      feedback: updates.saving?.feedback !== undefined ? updates.saving.feedback : current.saving.feedback,
     },
   }
+  
+  // Atribui o novo objeto ao ref para garantir reatividade isolada
+  versionStatus.value[version] = newStatus
 }
 
 // Funções para gerenciar URL
@@ -562,15 +586,20 @@ const incrementOpenCount = async (version: string) => {
 
 const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tested', value: boolean) => {
   console.log(`[updateVersionStatus] Iniciando atualização para versão ${version}, campo ${field}, valor ${value}`)
+  console.log(`[updateVersionStatus] Estado ANTES da atualização:`, JSON.parse(JSON.stringify(getVersionStatus(version))))
 
-  // Usa a função helper para garantir isolamento completo
-  setVersionStatus(version, {
+  // CRIA um novo objeto completamente isolado para esta versão específica
+  const current = getVersionStatus(version)
+  versionStatus.value[version] = {
+    ...current,
     saving: {
-      [field]: true,
+      is_viewed: field === 'is_viewed' ? true : current.saving.is_viewed,
+      is_tested: field === 'is_tested' ? true : current.saving.is_tested,
+      feedback: current.saving.feedback ?? false,
     },
-  })
+  }
 
-  console.log(`[updateVersionStatus] Estado atualizado para versão ${version}:`, JSON.parse(JSON.stringify(getVersionStatus(version))))
+  console.log(`[updateVersionStatus] Estado DEPOIS de definir loading:`, JSON.parse(JSON.stringify(getVersionStatus(version))))
 
   try {
     console.log(`Atualizando ${field} para versão ${version}:`, value)
@@ -587,26 +616,37 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
     console.log('Dados extraídos da API:', apiData)
 
     if (apiData) {
-      // Usa a função helper para garantir isolamento completo
-      setVersionStatus(version, {
-        is_viewed: typeof apiData.is_viewed !== 'undefined' ? apiData.is_viewed : getVersionStatus(version).is_viewed,
-        is_tested: typeof apiData.is_tested !== 'undefined' ? apiData.is_tested : getVersionStatus(version).is_tested,
-        [field]: value, // Garante que o campo específico está atualizado
+      // CRIA um novo objeto completamente isolado para esta versão específica
+      const current = getVersionStatus(version)
+      versionStatus.value[version] = {
+        is_viewed: typeof apiData.is_viewed !== 'undefined' ? apiData.is_viewed : current.is_viewed,
+        is_tested: typeof apiData.is_tested !== 'undefined' ? apiData.is_tested : current.is_tested,
+        open_count: current.open_count,
+        feedback: current.feedback ? { ...current.feedback } : null,
         saving: {
-          [field]: false, // Remove o loading
+          is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
+          is_tested: field === 'is_tested' ? false : current.saving.is_tested,
+          feedback: current.saving.feedback ?? false,
         },
-      })
+      }
+      // Garante que o campo específico está atualizado
+      versionStatus.value[version][field] = value
 
       console.log(`Status ${field} atualizado com sucesso para versão ${version}:`, value)
+      console.log(`[updateVersionStatus] Estado FINAL:`, JSON.parse(JSON.stringify(getVersionStatus(version))))
     } else {
       console.warn('Resposta vazia ou inválida, mas atualizando localmente')
-      // Usa a função helper para garantir isolamento completo
-      setVersionStatus(version, {
+      // CRIA um novo objeto completamente isolado
+      const current = getVersionStatus(version)
+      versionStatus.value[version] = {
+        ...current,
         [field]: value,
         saving: {
-          [field]: false,
+          is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
+          is_tested: field === 'is_tested' ? false : current.saving.is_tested,
+          feedback: current.saving.feedback ?? false,
         },
-      })
+      }
     }
   } catch (err: any) {
     console.error(`Erro ao atualizar ${field} para versão ${version}:`, err)
@@ -616,21 +656,29 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       status: err?.response?.status,
       headers: err?.response?.headers,
     })
-    // Reverte o valor em caso de erro - usa a função helper
-    setVersionStatus(version, {
+    // Reverte o valor em caso de erro - CRIA um novo objeto completamente isolado
+    const current = getVersionStatus(version)
+    versionStatus.value[version] = {
+      ...current,
       [field]: !value,
       saving: {
-        [field]: false,
+        is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
+        is_tested: field === 'is_tested' ? false : current.saving.is_tested,
+        feedback: current.saving.feedback ?? false,
       },
-    })
+    }
   } finally {
     // Remove o loading apenas para o campo específico da versão específica
-    // Usa a função helper para garantir isolamento completo
-    setVersionStatus(version, {
+    // CRIA um novo objeto completamente isolado
+    const current = getVersionStatus(version)
+    versionStatus.value[version] = {
+      ...current,
       saving: {
-        [field]: false,
+        is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
+        is_tested: field === 'is_tested' ? false : current.saving.is_tested,
+        feedback: current.saving.feedback ?? false,
       },
-    })
+    }
   }
 }
 
