@@ -175,6 +175,25 @@ $service = new EvolutionService();
 $result = $service->sendMessage($data);
 ```
 
+### AiService
+
+**Arquivo:** `app/Services/Ai/AiService.php`
+
+**Propósito:** Sistema de sugestões de IA para correção de erros. Gerencia múltiplos provedores (Gemini, OpenAI) com fallback automático.
+
+**Uso:**
+```php
+use App\Facades\AiService;
+
+if (AiService::isEnabled()) {
+    $suggestion = AiService::suggest($error, $context);
+}
+```
+
+**Integração Automática:** O serviço está integrado automaticamente ao `ExceptionHandler` para gerar sugestões de IA em todos os logs de erro quando `APP_DEBUG=true`.
+
+Para mais detalhes, consulte a [documentação completa de AI Services](ai-services.md).
+
 ## Boas Práticas
 
 ### 1. Usar Transações para Operações Complexas
@@ -214,7 +233,10 @@ if ($business->exists) {
   - `app/Services/BusinessRegistrationService.php`
   - `app/Services/TenantContext.php`
   - `app/Services/Integrations/EvolutionService.php`
+  - `app/Services/Ai/AiService.php` - Sistema de sugestões de IA
+- **Documentação Completa**: 
+  - [AI Services](ai-services.md) - Documentação detalhada do sistema de IA
 
 ---
 
-**Última atualização**: 2025-01-XX
+**Última atualização**: 2025-01-15

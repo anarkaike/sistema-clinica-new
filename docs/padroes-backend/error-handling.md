@@ -210,6 +210,43 @@ Log::withContext([
 
 **Uso:** Filtrar logs por tenant, usuário ou request.
 
+### Sugestões de IA para Erros
+
+O sistema integra automaticamente sugestões de IA nos logs de erro quando `APP_DEBUG=true` e `AI_ENABLED=true`.
+
+**Configuração:**
+
+```env
+AI_ENABLED=true
+AI_GEMINI_API_KEY=your_key_here
+# ou
+AI_OPENAI_API_KEY=your_key_here
+```
+
+**Comportamento:**
+
+Todas as exceções reportadas recebem automaticamente uma sugestão de IA gerada pelo sistema. A sugestão é adicionada ao log com a chave `ai_suggestion`.
+
+**Exemplo de log:**
+
+```
+[2025-01-15 10:30:45] local.ERROR: [AI Suggestion] {
+    "exception": "Illuminate\\Database\\QueryException",
+    "message": "SQLSTATE[42P01]: Undefined table: users",
+    "ai_suggestion": "O erro indica que a tabela 'users' não existe. Execute 'php artisan migrate'.",
+    "file": "/path/to/file.php",
+    "line": 42
+}
+```
+
+**Provedores Suportados:**
+
+- Google Gemini (padrão)
+- OpenAI (fallback)
+- Sistema de fallback automático entre provedores
+
+Para mais detalhes, consulte a [documentação completa de AI Services](ai-services.md).
+
 ## Tratamento de Erros Específicos
 
 ### Validação
@@ -322,9 +359,10 @@ Erros de validação retornam formato Laravel padrão:
 
 ## Referências
 
-- **Handler**: `bootstrap/app.php`
+- **Handler**: `app/Exceptions/Handler.php`
+- **AI Services**: [Documentação de AI Services](ai-services.md) - Sistema de sugestões de IA
 - **RFC 7807**: https://tools.ietf.org/html/rfc7807
 
 ---
 
-**Última atualização**: 2025-01-XX
+**Última atualização**: 2025-01-15

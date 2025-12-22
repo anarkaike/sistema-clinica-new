@@ -21,6 +21,8 @@ class ChangelogResource extends BaseResource
             'modules' => $data['modules'] ?? [],
             'screens' => $data['screens'] ?? [],
             'involved' => $data['involved'] ?? [],
+            'is_duplicate' => $data['is_duplicate'] ?? false,
+            'duplicate_index' => $data['duplicate_index'] ?? 0,
         ];
     }
 }

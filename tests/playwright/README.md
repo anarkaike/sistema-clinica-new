@@ -148,8 +148,9 @@ Variáveis de ambiente disponíveis:
 ## 📖 Exemplos
 
 Veja exemplos completos em:
-- `services/service-create-modal.refactored.spec.ts` - Exemplo refatorado usando novos padrões
-- `services/service-create-modal.spec.ts` - Versão original
+- **[Exemplos Práticos](../../docs/padroes-testes/playwright-examples.md)** - 7 exemplos práticos completos
+- `services/service-create-modal.spec.ts` - Exemplo usando novos padrões
+- `auth/login-register.spec.ts` - Exemplo de testes de autenticação
 
 ## 🐛 Troubleshooting
 

@@ -31,12 +31,23 @@ export function useChangelog() {
       // A API retorna { success: true, data: { ... } }
       const data = response?.data || response
 
-      if (data && data.has_unviewed) {
+      // Validação rigorosa: só considera como não visto se realmente houver versões não vistas
+      const hasUnviewedVersions = data?.has_unviewed === true && 
+                                  data?.unviewed_count > 0 && 
+                                  Array.isArray(data?.unviewed_versions) && 
+                                  data.unviewed_versions.length > 0
+
+      if (hasUnviewedVersions) {
         hasUnviewed.value = true
         unviewedCount.value = data.unviewed_count || 0
+        console.log('[Changelog] Versões não vistas detectadas:', {
+          count: unviewedCount.value,
+          versions: data.unviewed_versions.map((v: any) => v.version)
+        })
       } else {
         hasUnviewed.value = false
         unviewedCount.value = 0
+        console.log('[Changelog] Nenhuma versão não vista. Modal não será aberto automaticamente.')
       }
     } catch (err) {
       console.error('Erro ao verificar changelog:', err)
@@ -82,11 +93,25 @@ export function useChangelog() {
     // Verifica se o modal deve ser aberto pela URL
     const shouldOpenFromUrl = checkUrlForChangelog()
 
-    if (shouldOpenFromUrl || (hasUnviewed.value && unviewedCount.value > 0)) {
+    // Só abre automaticamente se houver versões não vistas
+    // Se a URL tiver ?changelog=open mas não houver versões não vistas, não abre
+    const hasUnviewedVersions = hasUnviewed.value && unviewedCount.value > 0
+
+    if (hasUnviewedVersions) {
       // Pequeno delay para não abrir imediatamente ao carregar a página
       setTimeout(() => {
         openChangelogModal()
-      }, shouldOpenFromUrl ? 100 : 1000)
+      }, 1000)
+    } else if (shouldOpenFromUrl) {
+      // Se a URL pedir para abrir mas não houver versões não vistas,
+      // remove o parâmetro da URL para evitar abrir novamente
+      try {
+        const url = new URL(window.location.href)
+        url.searchParams.delete('changelog')
+        window.history.replaceState({}, '', url.toString())
+      } catch (err) {
+        console.error('Erro ao limpar parâmetro changelog da URL:', err)
+      }
     }
   }
 

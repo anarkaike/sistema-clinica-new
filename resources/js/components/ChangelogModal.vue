@@ -9,6 +9,42 @@
     </div>
 
     <div v-else class="space-y-6">
+      <!-- Alerta de Versões Duplicadas -->
+      <div
+        v-if="hasDuplicates && duplicateWarning"
+        class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mb-6"
+        data-cy="changelog-duplicate-warning"
+      >
+        <div class="flex items-start gap-3">
+          <div class="flex-shrink-0">
+            <svg class="w-5 h-5 text-yellow-600 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-sm font-semibold text-yellow-800 dark:text-yellow-200 mb-2">
+              {{ duplicateWarning.message }}
+            </h3>
+            <div class="text-sm text-yellow-700 dark:text-yellow-300 space-y-2">
+              <p>
+                <strong>Versões afetadas:</strong> {{ duplicateVersions.join(', ') }}
+              </p>
+              <div>
+                <strong>Por que isso aconteceu?</strong>
+                <p class="mt-1 whitespace-pre-line">{{ duplicateWarning.why_happened }}</p>
+              </div>
+              <div>
+                <strong>Como corrigir?</strong>
+                <p class="mt-1 whitespace-pre-line">{{ duplicateWarning.how_to_fix }}</p>
+              </div>
+              <p class="mt-2">
+                <strong>Recomendação:</strong> {{ duplicateWarning.recommendation }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div v-if="unviewedVersions.length === 0" class="text-center py-8 text-neutral-500 dark:text-neutral-400">
         <p>Não há versões para exibir.</p>
         <p class="text-xs mt-2">Debug: unviewedVersions.length = {{ unviewedVersions.length }}</p>
@@ -29,16 +65,23 @@
         </template>
         <template #actions>
           <div class="flex items-center gap-4">
+            <!-- Indicador de Status "Visto" -->
             <div class="flex items-center gap-2">
-              <span class="text-xs text-neutral-600 dark:text-neutral-400">Visto</span>
-              <ToggleSwitch
-                :key="`viewed-${version.version}-${versionStatus[version.version]?.is_viewed ?? false}`"
-                :modelValue="getVersionStatusIsViewed(version.version).value"
-                :loading="getVersionStatusSaving(version.version).value.is_viewed ?? false"
-                @update:modelValue="(val) => {
-                  updateVersionStatus(version.version, 'is_viewed', val)
-                }"
-              />
+              <div v-if="getVersionStatusIsViewed(version.version).value" class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-green-600 dark:text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <div class="flex flex-col">
+                  <span class="text-xs font-medium text-green-600 dark:text-green-400">Visto</span>
+                  <span v-if="getHumanizedViewedDate(version.version)" class="text-[10px] text-green-500 dark:text-green-500 opacity-75 leading-tight">
+                    {{ getHumanizedViewedDate(version.version) }}
+                  </span>
+                </div>
+              </div>
+              <div v-else class="flex items-center gap-1.5">
+                <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                <span class="text-xs font-medium text-blue-600 dark:text-blue-400">Novo</span>
+              </div>
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs text-neutral-600 dark:text-neutral-400">Testado</span>
@@ -303,6 +346,7 @@ import { ref, onMounted, watch, computed, nextTick, type ComputedRef } from 'vue
 import { useI18n } from 'vue-i18n'
 import { LoadingOutlined } from '@ant-design/icons-vue'
 import { getJSON, postJSON } from '@/services/http'
+import { humanizeDate } from '@/utils/humanizeDate'
 import AppModal from '@components/ui/AppModal.vue'
 import SecondaryButton from '@components/ui/buttons/SecondaryButton.vue'
 import Card from '@components/ui/Card.vue'
@@ -358,6 +402,15 @@ const { t } = useI18n()
 const loading = ref(false)
 const error = ref<string | null>(null)
 const unviewedVersions = ref<ChangelogVersion[]>([])
+const hasDuplicates = ref(false)
+const duplicateVersions = ref<string[]>([])
+const duplicateWarning = ref<{
+  message: string
+  affected_versions: string[]
+  recommendation: string
+  why_happened: string
+  how_to_fix: string
+} | null>(null)
 const imageModalOpen = ref(false)
 const selectedImage = ref<string | null>(null)
 const selectedImageAlt = ref<string>('')
@@ -416,6 +469,7 @@ const versionComputedCache = new Map<string, {
   is_viewed: ComputedRef<boolean>
   is_tested: ComputedRef<boolean>
   is_readed: ComputedRef<boolean>
+  is_opened: ComputedRef<string | null>
   saving: ComputedRef<{
     is_viewed: boolean
     is_tested: boolean
@@ -432,6 +486,7 @@ const getVersionStatusIsViewed = (version: string) => {
       is_viewed: computed(() => versionStatus.value[version]?.is_viewed ?? false),
       is_tested: computed(() => versionStatus.value[version]?.is_tested ?? false),
       is_readed: computed(() => versionStatus.value[version]?.is_readed ?? false),
+      is_opened: computed(() => versionStatus.value[version]?.is_opened ?? null),
       saving: computed((): {
         is_viewed: boolean
         is_tested: boolean
@@ -475,6 +530,24 @@ const getVersionStatusSaving = (version: string) => {
     getVersionStatusIsViewed(version) // Inicializa o cache se necessário
   }
   return versionComputedCache.get(version)!.saving
+}
+
+const getVersionStatusIsOpened = (version: string) => {
+  if (!versionComputedCache.has(version)) {
+    getVersionStatusIsViewed(version) // Inicializa o cache se necessário
+  }
+  return versionComputedCache.get(version)!.is_opened
+}
+
+/**
+ * Humaniza a data de visualização de uma versão
+ */
+const getHumanizedViewedDate = (version: string): string => {
+  const isOpened = getVersionStatusIsOpened(version).value
+  if (!isOpened) {
+    return ''
+  }
+  return humanizeDate(isOpened) || ''
 }
 
 // Helper para obter o objeto completo (usado em outros lugares)
@@ -531,19 +604,6 @@ const updateVersionStatusValue = async (version: string, updates: {
     feedback?: boolean
   }
 }) => {
-  // #region agent log
-  const beforeState = Object.keys(versionStatus.value).reduce((acc, v) => {
-    acc[v] = {
-      is_viewed: versionStatus.value[v]?.is_viewed ?? false,
-      is_tested: versionStatus.value[v]?.is_tested ?? false,
-      is_readed: versionStatus.value[v]?.is_readed ?? false,
-      saving: { ...versionStatus.value[v]?.saving },
-    }
-    return acc
-  }, {} as Record<string, any>)
-  fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:517',message:'updateVersionStatusValue ENTRY',data:{version,updates,beforeState},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H1'})}).catch(()=>{});
-  // #endregion
-
   // Obtém o estado atual (ou cria um novo se não existir)
   const currentRef = getVersionStatusRef(version)
 
@@ -607,33 +667,6 @@ const updateVersionStatusValue = async (version: string, updates: {
 
   // Aguarda o próximo tick do Vue para garantir que a reatividade foi processada
   await nextTick()
-
-  // #region agent log
-  const afterState = Object.keys(versionStatus.value).reduce((acc, v) => {
-    acc[v] = {
-      is_viewed: versionStatus.value[v]?.is_viewed ?? false,
-      is_tested: versionStatus.value[v]?.is_tested ?? false,
-      is_readed: versionStatus.value[v]?.is_readed ?? false,
-      saving: { ...versionStatus.value[v]?.saving },
-    }
-    return acc
-  }, {} as Record<string, any>)
-  const changedVersions = Object.keys(beforeState).filter(v =>
-    JSON.stringify(beforeState[v]) !== JSON.stringify(afterState[v])
-  )
-  const unexpectedChanges = changedVersions.filter(v => v !== version)
-
-  // VALIDAÇÃO CRÍTICA: Verifica se apenas a versão esperada mudou
-  if (unexpectedChanges.length > 0) {
-    console.error(`[updateVersionStatusValue] ⚠️ ATENÇÃO: Versões inesperadas foram alteradas:`, unexpectedChanges)
-    console.error(`[updateVersionStatusValue] Estado antes:`, beforeState)
-    console.error(`[updateVersionStatusValue] Estado depois:`, afterState)
-  } else {
-    console.log(`[updateVersionStatusValue] ✅ Apenas a versão ${version} foi alterada corretamente`)
-  }
-
-  fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:550',message:'updateVersionStatusValue EXIT',data:{version,afterState,changedVersions,expectedChanged:[version],unexpectedChanges},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H1'})}).catch(()=>{});
-  // #endregion
 }
 
 // Funções para gerenciar URL
@@ -765,24 +798,38 @@ const fetchChangelog = async () => {
     console.log('Changelog data:', data)
 
     if (data) {
-      // Se não há versões não vistas, mostra todas as versões
+      // Armazena informações sobre duplicatas
+      hasDuplicates.value = data.has_duplicates ?? false
+      duplicateVersions.value = data.duplicate_versions ?? []
+      duplicateWarning.value = data.duplicate_warning ?? null
+
+      // Se não há versões não vistas, mostra todas as versões (para quando o usuário abre manualmente)
       if (data.has_unviewed && data.unviewed_versions && data.unviewed_versions.length > 0) {
         unviewedVersions.value = data.unviewed_versions
+
+        // Marca todas as versões não vistas como vistas automaticamente ao abrir o modal
+        // Incrementa contador de aberturas e carrega dados de status para cada versão
+        // A ordem é importante: primeiro incrementa (que marca is_viewed automaticamente na primeira vez), depois carrega os dados
+        await Promise.all(unviewedVersions.value.map(async (version) => {
+          // Incrementa contador de aberturas (isso marca is_viewed = true automaticamente na primeira vez)
+          await incrementOpenCount(version.version)
+          // Depois carrega os dados atualizados
+          await loadVersionData(version.version)
+          // Garante que is_viewed está marcado como true após carregar os dados
+          const currentStatus = getVersionStatusRef(version.version)
+          if (!currentStatus.is_viewed) {
+            await updateVersionStatusValue(version.version, {
+              is_viewed: true,
+            })
+          }
+        }))
       } else if (data.versions && data.versions.length > 0) {
-        // Mostra todas as versões se não há versões não vistas
+        // Mostra todas as versões se não há versões não vistas (abertura manual)
+        // Neste caso, não marca automaticamente como visto, pois o usuário já viu tudo
         unviewedVersions.value = data.versions
       } else {
         unviewedVersions.value = []
       }
-
-      // Incrementa contador de aberturas e carrega dados de status para cada versão
-      // A ordem é importante: primeiro incrementa (que marca is_viewed automaticamente), depois carrega os dados
-      await Promise.all(unviewedVersions.value.map(async (version) => {
-        // Incrementa contador de aberturas (isso marca is_viewed = true automaticamente na primeira vez)
-        await incrementOpenCount(version.version)
-        // Depois carrega os dados atualizados
-        await loadVersionData(version.version)
-      }))
     } else {
       unviewedVersions.value = []
     }
@@ -882,16 +929,10 @@ const incrementOpenCount = async (version: string) => {
 }
 
 const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tested' | 'is_readed', value: boolean) => {
-  // #region agent log
-  fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:782',message:'updateVersionStatus ENTRY',data:{version,field,value,allVersions:Object.keys(versionStatus.value),allStates:Object.keys(versionStatus.value).reduce((acc,k)=>{acc[k]={is_viewed:versionStatus.value[k]?.is_viewed,is_tested:versionStatus.value[k]?.is_tested,is_readed:versionStatus.value[k]?.is_readed,saving:versionStatus.value[k]?.saving};return acc},{})},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H2'})}).catch(()=>{});
-  // #endregion
   console.log(`[updateVersionStatus] === INÍCIO === Versão: ${version}, Campo: ${field}, Valor: ${value}`)
 
   // Garante que o objeto existe para esta versão específica
   const currentBefore = getVersionStatusRef(version)
-  // #region agent log
-  fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:789',message:'BEFORE updateVersionStatusValue',data:{version,currentBefore:JSON.parse(JSON.stringify(currentBefore)),allVersions:Object.keys(versionStatus.value)},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H3'})}).catch(()=>{});
-  // #endregion
   console.log(`[updateVersionStatus] Estado ANTES para versão ${version}:`, {
     is_viewed: currentBefore.is_viewed,
     is_tested: currentBefore.is_tested,
@@ -912,9 +953,6 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
   })
 
   const currentAfter = getVersionStatusRef(version)
-  // #region agent log
-  fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:812',message:'AFTER updateVersionStatusValue (loading)',data:{version,currentAfter:JSON.parse(JSON.stringify(currentAfter)),allVersions:Object.keys(versionStatus.value),allStates:Object.keys(versionStatus.value).reduce((acc,k)=>{acc[k]={is_viewed:versionStatus.value[k]?.is_viewed,is_tested:versionStatus.value[k]?.is_tested,is_readed:versionStatus.value[k]?.is_readed,saving:versionStatus.value[k]?.saving};return acc},{})},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H3'})}).catch(()=>{});
-  // #endregion
   console.log(`[updateVersionStatus] Estado DEPOIS de definir loading para versão ${version}:`, {
     is_viewed: currentAfter.is_viewed,
     is_tested: currentAfter.is_tested,

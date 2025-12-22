@@ -47,21 +47,87 @@ class ChangelogController
                 return $this->errorResponse(__('changelog.invalid_json'), 500);
             }
 
+            // Detecta versões duplicadas
+            $versions = $changelogData['versions'] ?? [];
+            $versionCounts = [];
+            $duplicateVersions = [];
+
+            foreach ($versions as $index => $version) {
+                $versionString = $version['version'] ?? '';
+                if (! isset($versionCounts[$versionString])) {
+                    $versionCounts[$versionString] = [];
+                }
+                $versionCounts[$versionString][] = $index;
+            }
+
+            // Identifica versões que aparecem mais de uma vez
+            foreach ($versionCounts as $versionString => $indices) {
+                if (count($indices) > 1) {
+                    $duplicateVersions[] = $versionString;
+                }
+            }
+
+            // Marca versões duplicadas e adiciona índice de duplicata
+            $processedVersions = [];
+            $duplicateIndexes = [];
+
+            foreach ($versions as $index => $version) {
+                $versionString = $version['version'] ?? '';
+                $isDuplicate = in_array($versionString, $duplicateVersions, true);
+
+                if ($isDuplicate) {
+                    if (! isset($duplicateIndexes[$versionString])) {
+                        $duplicateIndexes[$versionString] = 0;
+                    }
+                    $version['is_duplicate'] = true;
+                    $version['duplicate_index'] = $duplicateIndexes[$versionString]++;
+                } else {
+                    $version['is_duplicate'] = false;
+                    $version['duplicate_index'] = 0;
+                }
+
+                $processedVersions[] = $version;
+            }
+
+            // Log warning se houver duplicatas
+            if (! empty($duplicateVersions)) {
+                Log::warning('Versões duplicadas detectadas no changelog.json', [
+                    'duplicate_versions' => $duplicateVersions,
+                    'user_id' => $user->id,
+                    'business_id' => $businessId,
+                ]);
+            }
+
             $viewedVersions = $this->changelogViewRepository->getViewedVersions($user->id, $businessId);
             $unviewedVersions = [];
 
-            foreach ($changelogData['versions'] ?? [] as $version) {
+            foreach ($processedVersions as $version) {
                 if (! in_array($version['version'], $viewedVersions, true)) {
                     $unviewedVersions[] = $version;
                 }
             }
 
+            // Prepara mensagem de alerta se houver duplicatas
+            $duplicateWarning = null;
+            if (! empty($duplicateVersions)) {
+                $duplicateWarning = [
+                    'message' => __('changelog.duplicate_versions_detected'),
+                    'affected_versions' => $duplicateVersions,
+                    'recommendation' => __('changelog.duplicate_recommendation'),
+                    'why_happened' => __('changelog.duplicate_why_happened'),
+                    'how_to_fix' => __('changelog.duplicate_how_to_fix'),
+                ];
+            }
+
             return $this->successResponse([
                 'current_version' => $changelogData['current_version'] ?? '1.0.0',
-                'versions' => array_map(fn ($v) => (new ChangelogResource($v))->toArray($request), $changelogData['versions'] ?? []),
+                'versions' => array_map(fn ($v) => (new ChangelogResource($v))->toArray($request), $processedVersions),
                 'unviewed_versions' => array_map(fn ($v) => (new ChangelogResource($v))->toArray($request), $unviewedVersions),
                 'has_unviewed' => count($unviewedVersions) > 0,
                 'unviewed_count' => count($unviewedVersions),
+                'has_duplicates' => ! empty($duplicateVersions),
+                'duplicate_versions' => $duplicateVersions,
+                'duplicate_warning' => $duplicateWarning,
             ]);
         } catch (\Exception $e) {
             Log::error('Erro ao buscar changelog', [

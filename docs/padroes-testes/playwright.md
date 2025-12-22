@@ -211,7 +211,7 @@ test.afterEach(async ({ request }) => {
 ### Estrutura Básica
 
 ```typescript
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
 import { ensureAuthenticated } from '../utils/auth-session';
 import { ServicesPage } from '../page-objects/ServicesPage';
 import { createTestCleanup } from '../utils/test-cleanup';
@@ -230,6 +230,111 @@ test.describe('Serviços', () => {
   });
 
   test.afterEach(async ({ request }) => {
+    await cleanup.cleanup(request);
+  });
+});
+```
+
+### Exemplo Completo: Teste de Login
+
+```typescript
+import { test } from '@playwright/test';
+import { LoginPage } from '../page-objects/LoginPage';
+import { expectURL } from '../utils/custom-assertions';
+import { waitForInertiaNavigation } from '../utils';
+
+test.describe('Login', () => {
+  test('deve fazer login com credenciais válidas', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.goto();
+    
+    await loginPage.login('user@example.com', 'password123');
+    
+    await expectURL(page, /\/dashboard/);
+  });
+
+  test('deve exibir erro com credenciais inválidas', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.goto();
+    
+    await loginPage.fillForm('invalid@example.com', 'wrong');
+    await loginPage.submit();
+    
+    const hasError = await loginPage.hasErrorMessage();
+    expect(hasError).toBe(true);
+  });
+});
+```
+
+### Exemplo: Teste com Factory e Cleanup
+
+```typescript
+import { test } from '@playwright/test';
+import { ensureAuthenticated } from '../utils/auth-session';
+import { ServicesPage } from '../page-objects/ServicesPage';
+import { TestDataFactory } from '../factories';
+import { createTestCleanup } from '../utils/test-cleanup';
+
+test.describe('Serviços com Cleanup', () => {
+  const cleanup = createTestCleanup();
+
+  test('deve criar e limpar serviço', async ({ page, request }) => {
+    await ensureAuthenticated(page, { role: 'admin' });
+    
+    const servicesPage = new ServicesPage(page);
+    await servicesPage.goto();
+    
+    // Usar Factory para gerar dados únicos
+    const serviceData = TestDataFactory.generateServiceData({
+      name: 'Massagem Relaxante',
+      price: 15000, // R$ 150,00
+    });
+    
+    const serviceName = await servicesPage.createService(serviceData);
+    await servicesPage.expectServiceInList(serviceName);
+    
+    // Cleanup será feito automaticamente no afterEach
+  });
+
+  test.afterEach(async ({ request }) => {
+    await cleanup.cleanup(request);
+  });
+});
+```
+
+### Exemplo: Teste Multi-Tenant
+
+```typescript
+import { test } from '@playwright/test';
+import { ensureAuthenticated } from '../utils/auth-session';
+import { navigateTo, waitForURL } from '../utils';
+import { expectURL } from '../utils/custom-assertions';
+import { TestDataFactory } from '../factories';
+import { createTestCleanup } from '../utils/test-cleanup';
+
+test.describe('Multi-Tenant', () => {
+  const cleanup = createTestCleanup();
+
+  test('deve validar isolamento entre tenants', async ({ page, request }) => {
+    // Criar dados usando Factory
+    const userData = TestDataFactory.generateUserData();
+    const businessData = TestDataFactory.generateBusinessData();
+    
+    // ... criar usuário e business ...
+    cleanup.register('users', userId);
+    cleanup.register('businesses', businessId);
+    
+    await ensureAuthenticated(page, {
+      credentials: { email: userData.email, password: userData.password },
+    });
+    
+    await waitForURL(page, /\/dashboard/);
+    await navigateTo(page, `/${businessData.slug}/dashboard`);
+    
+    // ... validações ...
+  });
+
+  test.afterAll(async ({ request }) => {
     await cleanup.cleanup(request);
   });
 });

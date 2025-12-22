@@ -1,6 +1,7 @@
 import { Page, Locator } from '@playwright/test';
 import { navigateTo } from '../utils/navigation';
 import { waitForModal } from '../utils/wait-helpers';
+import { smallDelay } from '../utils/animation-helpers';
 
 /**
  * Page Object para a página de Dashboard
@@ -59,13 +60,13 @@ export class DashboardPage {
       const closeButton = otherModal.locator('.ant-modal-close').first();
       if (await closeButton.isVisible({ timeout: 500 }).catch(() => false)) {
         await closeButton.click();
-        await this.page.waitForTimeout(500);
+        await smallDelay(this.page, 500);
       }
     }
 
     // Clicar no botão de changelog
     await this.changelogButton.click({ force: true });
-    await this.page.waitForTimeout(1500);
+    await smallDelay(this.page, 1500); // Aguardar modal abrir
 
     // Aguardar modal aparecer
     return waitForModal(this.page, '.changelog-modal', timeout);
