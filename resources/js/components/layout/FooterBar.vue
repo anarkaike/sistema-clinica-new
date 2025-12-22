@@ -16,18 +16,32 @@
     </div>
     <div class="inline-flex items-center gap-3 pr-15">
       <slot name="footer-actions" />
+      <!-- Ícone do Changelog sempre visível -->
       <button
-        v-for="(action, index) in actions" :key="index"
-        class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 relative"
-        @click="goAction(action)" :aria-label="action.label"
+        type="button"
+        class="inline-flex items-center justify-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 relative cursor-pointer w-4 h-4"
+        @click="handleChangelogClick"
+        aria-label="Changelog"
+        title="Changelog"
       >
-        <Icon :name="action.icon" class="w-4 h-4" />
+        <Icon name="Sparkles" class="w-4 h-4" />
         <span
-          v-if="action.action === 'changelog' && changelogUnviewedCount > 0"
-          class="absolute -top-1 -right-1 flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-red-500 rounded-full"
+          v-if="changelogUnviewedCount > 0"
+          class="absolute -top-1 -right-1 flex items-center justify-center min-w-[16px] h-4 px-0.5 text-xs font-bold text-white bg-red-500 rounded-full"
         >
           {{ changelogUnviewedCount > 9 ? '9+' : changelogUnviewedCount }}
         </span>
+      </button>
+      <!-- Outras ações -->
+      <button
+        v-for="(action, index) in actions"
+        :key="index"
+        type="button"
+        class="inline-flex items-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 relative cursor-pointer"
+        @click="goAction(action)"
+        :aria-label="action.label"
+      >
+        <Icon :name="action.icon" class="w-4 h-4" />
       </button>
     </div>
   </footer>
@@ -59,6 +73,10 @@ defineProps({
 
 const { changelogUnviewedCount, openChangelogModal } = useChangelog()
 
+// Debug: verifica se o composable está funcionando
+console.log('FooterBar - changelogUnviewedCount:', changelogUnviewedCount.value)
+console.log('FooterBar - openChangelogModal:', typeof openChangelogModal)
+
 function goAction(action: ActionFooter) {
   console.log('goAction', action)
   if (action.action === 'changelog') {
@@ -66,5 +84,10 @@ function goAction(action: ActionFooter) {
   } else if (action.href) {
     router.visit(action.href)
   }
+}
+
+function handleChangelogClick() {
+  console.log('Changelog button clicked')
+  openChangelogModal()
 }
 </script>
