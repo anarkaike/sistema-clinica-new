@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { login } from '../utils/auth';
+import { ensureAuthenticated } from '../utils/auth-session';
 import { createTestUser, deleteTestUserByEmail } from '../utils/laravel-helpers';
 import { createTestBusiness, createMembership, deleteTestBusiness, TestBusiness } from '../utils/tenant-helpers';
 
@@ -45,8 +45,10 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
   });
 
   test('deve validar que usuário só acessa tenants com membership', async ({ page }) => {
-    // Login como usuário
-    await login(page, testUserEmail, testPassword);
+    // Garantir autenticação com credenciais específicas do teste
+    await ensureAuthenticated(page, {
+      credentials: { email: testUserEmail, password: testPassword },
+    });
 
     // Aguardar redirecionamento para dashboard
     await page.waitForURL(/\/dashboard/, { timeout: 10000 });
@@ -67,7 +69,9 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
   });
 
   test('deve persistir último tenant acessado no localStorage', async ({ page }) => {
-    await login(page, testUserEmail, testPassword);
+    await ensureAuthenticated(page, {
+      credentials: { email: testUserEmail, password: testPassword },
+    });
     await page.waitForURL(/\/dashboard/, { timeout: 10000 });
 
     // Navegar para business A usando slug
@@ -82,7 +86,9 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
     await page.goto('/logout');
     await page.waitForURL(/\/login/, { timeout: 5000 });
 
-    await login(page, testUserEmail, testPassword);
+    await ensureAuthenticated(page, {
+      credentials: { email: testUserEmail, password: testPassword },
+    });
 
     // Verificar que o sistema tentou usar o último slug (pode redirecionar ou manter contexto)
     await page.waitForTimeout(2000);
@@ -93,7 +99,9 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
   });
 
   test('deve validar header X-Business-Id em requests API', async ({ page, request: apiRequest }) => {
-    await login(page, testUserEmail, testPassword);
+    await ensureAuthenticated(page, {
+      credentials: { email: testUserEmail, password: testPassword },
+    });
     await page.waitForURL(/\/dashboard/, { timeout: 10000 });
 
     // Obter token da sessão
@@ -131,7 +139,9 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
     });
 
     try {
-      await login(page, testUserEmail, testPassword);
+      await ensureAuthenticated(page, {
+      credentials: { email: testUserEmail, password: testPassword },
+    });
       await page.waitForURL(/\/dashboard/, { timeout: 10000 });
 
       // Tentar fazer request para business C

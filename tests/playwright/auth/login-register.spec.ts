@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { login } from '../utils/auth';
+import { ensureLoggedOut } from '../utils/auth';
 import { createTestUser, deleteTestUserByEmail } from '../utils/laravel-helpers';
 
 /**

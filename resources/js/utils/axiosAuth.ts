@@ -34,7 +34,31 @@ async function tryRefreshToken(): Promise<string | null> {
 export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn) {
   client.interceptors.request.use((config: InternalAxiosRequestConfig) => {
     const auth = useAuthStore(pinia)
-    try { if (!auth.token) auth.loadFromStorage() } catch {}
+    
+    // Tentar carregar do storage se não tiver token
+    // IMPORTANTE: Sempre tentar carregar, pois a store pode não estar inicializada ainda
+    if (!auth.token) {
+      try {
+        auth.loadFromStorage()
+        // Se ainda não tem token após carregar, verificar localStorage diretamente
+        if (!auth.token && typeof localStorage !== 'undefined') {
+          const stored = localStorage.getItem('auth:session')
+          if (stored) {
+            try {
+              const data = JSON.parse(stored)
+              if (data?.token) {
+                // Forçar atualização da store com o token do localStorage
+                auth.setSession({ token: data.token })
+              }
+            } catch (err) {
+              console.warn('Erro ao parsear auth do localStorage:', err)
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('Erro ao carregar auth do storage:', err)
+      }
+    }
     
     // Validação de tenant membership antes de fazer requests
     if (auth.isAuthenticated && auth.user) {
@@ -67,14 +91,21 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
     }
     
     const token = auth.token
-    console.log('axiosAuth:token', token)
+    // Remover console.log em produção - apenas debug
+    if (process.env.NODE_ENV === 'development') {
+      console.log('axiosAuth:token', token ? 'present' : 'null', 'isAuthenticated:', auth.isAuthenticated)
+    }
+    
     if (token) {
       config.headers = (config.headers || ({} as any)) as any
       ;(config.headers as any).Authorization = `Bearer ${token}`
-      console.log('axiosAuth:Authorization header', (config.headers as any).Authorization)
     } else if ((config?.headers as any)?.Authorization) {
       delete (config.headers as any).Authorization
-      console.log('axiosAuth:Authorization header deleted')
+      // Se não tem token mas está tentando acessar endpoint protegido, pode ser problema de auth
+      const url = (config.url || '').toString()
+      if (!url.includes('/login') && !url.includes('/register') && !url.includes('/auth/')) {
+        console.warn('axiosAuth: Tentando acessar endpoint protegido sem token:', url)
+      }
     }
     const bid = (auth.user?.business_id != null ? Number(auth.user.business_id) : (auth.business?.business_id != null ? Number(auth.business.business_id) : 0))
     if (bid > 0) {

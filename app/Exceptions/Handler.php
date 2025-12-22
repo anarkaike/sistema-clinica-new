@@ -9,6 +9,7 @@ use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
@@ -45,8 +46,45 @@ class Handler extends ExceptionHandler
     public function register()
     {
         $this->reportable(function (Throwable $e) {
-            //
+            // Gera sugestões de IA para exceções quando APP_DEBUG=true
+            if (config('app.debug') && config('ai.enabled', true)) {
+                $this->addAiSuggestionToLog($e);
+            }
         });
+    }
+
+    /**
+     * Adiciona sugestão de IA ao log da exceção
+     */
+    protected function addAiSuggestionToLog(Throwable $exception): void
+    {
+        try {
+            $error = $exception->getMessage();
+            $context = [
+                'exception' => $exception,
+                'trace' => $exception->getTraceAsString(),
+                'file' => $exception->getFile(),
+                'line' => $exception->getLine(),
+            ];
+
+            $suggestion = ai_suggest($error, $context);
+
+            if ($suggestion) {
+                Log::channel('single')->error('[AI Suggestion]', [
+                    'exception' => get_class($exception),
+                    'message' => $error,
+                    'ai_suggestion' => $suggestion,
+                    'file' => $exception->getFile(),
+                    'line' => $exception->getLine(),
+                ]);
+            }
+        } catch (\Throwable $e) {
+            // Silenciosamente ignora erros ao gerar sugestões de IA
+            // para não interferir no fluxo normal de logging
+            Log::debug('[AI] Erro ao gerar sugestão de IA', [
+                'error' => $e->getMessage(),
+            ]);
+        }
     }
 
     /**

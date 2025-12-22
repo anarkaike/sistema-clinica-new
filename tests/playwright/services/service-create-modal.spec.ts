@@ -1,14 +1,21 @@
 import { test, expect } from '@playwright/test';
+import { ensureAuthenticated } from '../utils/auth-session';
 
 /**
  * E2E: Cadastro de serviço via modal em /services
  *
  * Premissas:
- * - Usuário autenticado via storageState do projeto "chromium" (auth.setup.ts)
- * - Existe business/membership válido no contexto do usuário
+ * - Usuário autenticado via ensureAuthenticated usando role demo (admin por padrão)
+ * - Existe business/membership válido no contexto do usuário demo
+ * - Usuário demo já deve existir (criado por UsersDemoSeeder)
  */
 test.describe('Serviços - cadastro via modal', () => {
   test('deve cadastrar um serviço pelo modal em /services', async ({ page }) => {
+    // Garantir autenticação usando role demo (admin por padrão)
+    await ensureAuthenticated(page, {
+      role: 'admin', // Admin tem permissões para criar serviços
+    });
+
     const timestamp = Date.now();
     const serviceName = `Serviço E2E ${timestamp}`;
 

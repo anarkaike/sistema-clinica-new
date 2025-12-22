@@ -1,7 +1,6 @@
 import { test as setup } from '@playwright/test';
 import { login } from './utils/auth';
-import { createTestUser, deleteTestUserByEmail } from './utils/laravel-helpers';
-import { createMembership, createTestBusiness } from './utils/tenant-helpers';
+import { getDefaultDemoCredentials, getDemoCredentials, getDefaultDemoRole } from './utils/demo-credentials';
 import fs from 'fs';
 import path from 'path';
 
@@ -11,40 +10,33 @@ import path from 'path';
  * Este arquivo é executado antes dos testes principais e cria
  * uma sessão de autenticação persistida que será reutilizada
  * em todos os testes subsequentes.
+ * 
+ * Por padrão, usa as credenciais demo das seeders baseadas em role.
+ * O usuário demo já deve existir (criado por UsersDemoSeeder).
  */
 
-setup('autenticar usuário de teste', async ({ page, request }) => {
-  // Credenciais do usuário de teste
-  // IMPORTANTE: Este usuário será criado automaticamente se não existir
-  const testEmail = process.env.E2E_TEST_EMAIL || 'test@example.com';
-  const testPassword = process.env.E2E_TEST_PASSWORD || 'password123';
+setup('autenticar usuário de teste', async ({ page }) => {
+  // Usar credenciais demo por padrão (criadas pelas seeders)
+  // Se E2E_TEST_EMAIL e E2E_TEST_PASSWORD estiverem definidos, usar essas
+  let testEmail: string;
+  let testPassword: string;
+
+  if (process.env.E2E_TEST_EMAIL && process.env.E2E_TEST_PASSWORD) {
+    // Usar credenciais customizadas se definidas
+    testEmail = process.env.E2E_TEST_EMAIL;
+    testPassword = process.env.E2E_TEST_PASSWORD;
+  } else {
+    // Usar credenciais demo padrão (role admin)
+    const demoCreds = getDefaultDemoCredentials();
+    testEmail = demoCreds.email;
+    testPassword = demoCreds.password;
+    console.log(`📋 Usando credenciais demo: ${testEmail} (role: ${demoCreds.role})`);
+  }
 
   try {
-    // Criar usuário de teste se não existir
-    let userId: number | null = null;
-    try {
-      userId = await createTestUser(testEmail, testPassword, 'Usuário Teste E2E', request);
-    } catch (error) {
-      // Se falhar ao criar, pode ser que o usuário já exista
-      console.warn('Usuário de teste pode já existir:', error);
-    }
-
-    // Garantir um business e membership para que rotas multi-tenant (ex: /services) funcionem
-    try {
-      if (!userId) {
-        // Mesmo que createTestUser tenha retornado erro, ela pode ter criado/retornado o ID em respostas anteriores.
-        // Se não temos ID, seguimos sem garantir membership (testes dependentes podem falhar e sinalizar o problema).
-      } else {
-        const timestamp = Date.now();
-        const business = await createTestBusiness(request, {
-          name: `Business E2E ${timestamp}`,
-          slug: `business-e2e-${timestamp}`,
-        });
-        await createMembership(request, userId, business.business_id);
-      }
-    } catch (error) {
-      console.warn('Não foi possível preparar business/membership para o usuário de teste:', error);
-    }
+    // IMPORTANTE: Usuários demo já devem existir (criados por UsersDemoSeeder)
+    // Não precisamos criar usuário, apenas fazer login
+    // Se estiver usando credenciais customizadas, o usuário deve existir ou ser criado manualmente
 
     // Realizar login
     await login(page, testEmail, testPassword);
@@ -58,7 +50,8 @@ setup('autenticar usuário de teste', async ({ page, request }) => {
     // Apenas logar o erro
     console.warn('⚠️  Setup de autenticação falhou. Testes que não precisam de auth ainda funcionarão.');
     console.warn('   Erro:', error instanceof Error ? error.message : error);
-    console.warn('   Dica: Crie um usuário de teste ou configure E2E_TEST_EMAIL e E2E_TEST_PASSWORD');
+    console.warn('   Dica: Execute as seeders (php artisan db:seed) para criar usuários demo');
+    console.warn('   Ou configure E2E_TEST_EMAIL e E2E_TEST_PASSWORD para credenciais customizadas');
     
     // Criar arquivo vazio para não quebrar dependências
     const authDir = path.join(process.cwd(), 'tests/playwright/.auth');
