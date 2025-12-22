@@ -45,8 +45,8 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
+        // Captura TODAS as exceções reportadas para gerar sugestões de IA
         $this->reportable(function (Throwable $e) {
-            // Gera sugestões de IA para exceções quando APP_DEBUG=true
             if (config('app.debug') && config('ai.enabled', true)) {
                 $this->addAiSuggestionToLog($e);
             }
@@ -54,11 +54,38 @@ class Handler extends ExceptionHandler
     }
 
     /**
+     * Report or log an exception.
+     * Sobrescrevemos para garantir que TODAS as exceções usem IA
+     *
+     * @return void
+     *
+     * @throws \Throwable
+     */
+    public function report(Throwable $e)
+    {
+        // Chama o método report() original primeiro
+        parent::report($e);
+
+        // Depois adiciona sugestão de IA para TODAS as exceções reportadas
+        if (config('app.debug') && config('ai.enabled', true)) {
+            $this->addAiSuggestionToLog($e);
+        }
+    }
+
+    /**
      * Adiciona sugestão de IA ao log da exceção
+     *
+     * Este método é chamado para TODAS as exceções quando APP_DEBUG=true
      */
     protected function addAiSuggestionToLog(Throwable $exception): void
     {
         try {
+            // Verifica se a exceção não está na lista de não reportadas
+            // (mas mesmo assim geramos sugestão se estiver em debug)
+            if ($this->shouldntReport($exception) && ! config('app.debug')) {
+                return;
+            }
+
             $error = $exception->getMessage();
             $context = [
                 'exception' => $exception,
@@ -67,6 +94,7 @@ class Handler extends ExceptionHandler
                 'line' => $exception->getLine(),
             ];
 
+            // Usa ai_suggest() para obter sugestão de IA
             $suggestion = ai_suggest($error, $context);
 
             if ($suggestion) {
@@ -76,6 +104,7 @@ class Handler extends ExceptionHandler
                     'ai_suggestion' => $suggestion,
                     'file' => $exception->getFile(),
                     'line' => $exception->getLine(),
+                    'trace' => substr($exception->getTraceAsString(), 0, 500), // Primeiros 500 chars do trace
                 ]);
             }
         } catch (\Throwable $e) {
@@ -83,6 +112,7 @@ class Handler extends ExceptionHandler
             // para não interferir no fluxo normal de logging
             Log::debug('[AI] Erro ao gerar sugestão de IA', [
                 'error' => $e->getMessage(),
+                'original_exception' => get_class($exception),
             ]);
         }
     }

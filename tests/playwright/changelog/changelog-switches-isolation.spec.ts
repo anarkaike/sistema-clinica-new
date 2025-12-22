@@ -10,7 +10,7 @@ const TEST_ROLE: DemoRole = (process.env.E2E_TEST_USER_ROLE as DemoRole) || getD
 
 /**
  * Obtém o diretório de dados do usuário do Chrome
- * 
+ *
  * IMPORTANTE: Usa um perfil temporário isolado para evitar conflitos quando o Chrome está aberto.
  * Se você quiser usar o perfil real do Chrome, feche o Chrome antes de executar os testes.
  */
@@ -19,11 +19,11 @@ function getChromeUserDataDir(): string {
   if (process.env.CHROME_USER_DATA_DIR) {
     return process.env.CHROME_USER_DATA_DIR;
   }
-  
-  // Usar um perfil temporário isolado para testes
-  // Isso evita conflitos quando o Chrome está aberto
-  // O perfil será criado automaticamente pelo Playwright
-  return path.join(os.tmpdir(), 'playwright-chrome-profile');
+
+  // Usar um perfil temporário único por execução para evitar conflitos
+  // Isso evita problemas de SingletonLock quando múltiplos testes executam simultaneamente
+  const uniqueId = Date.now() + '-' + Math.random().toString(36).substring(7);
+  return path.join(os.tmpdir(), `playwright-chrome-profile-${uniqueId}`);
 }
 
 interface SwitchState {
@@ -159,32 +159,59 @@ async function findVersionCards(page: Page): Promise<{ cards: Locator; count: nu
 }
 
 async function findSwitchInCard(card: Locator, switchType: SwitchType): Promise<Locator> {
+  // Os switches estão dentro do slot #actions do Card, que está dentro do card-header
+  // Estrutura: card-header > slot actions > div.flex.items-center.gap-4 > div > span + ToggleSwitch(button)
+
+  // Primeiro, tenta encontrar o span com o texto do switch
   const label = card.locator(`text=${switchType}`).first();
   await label.waitFor({ state: 'attached', timeout: 3000 }).catch(() => undefined);
 
+  // Verifica se o label existe e está visível
+  const labelVisible = await label.isVisible({ timeout: 1000 }).catch(() => false);
+  if (!labelVisible) {
+    throw new Error(`Label "${switchType}" não encontrado ou não visível no card.`);
+  }
+
+  // Tenta encontrar o botão próximo ao label (ToggleSwitch)
+  // O botão está no mesmo nível do span, dentro de um div.flex.items-center.gap-2
   const candidates: Locator[] = [
-    label.locator('..').locator('button'),
-    label.locator('..').locator('..').locator('button'),
-    card.locator(`role=switch[name="${switchType}"]`),
-    card.locator('button').filter({ hasText: switchType }),
-    card.locator(`text=${switchType}`).locator('xpath=ancestor::*[contains(@class, "flex")][1]//button'),
+    // Busca o botão no mesmo container do label (div.flex.items-center.gap-2)
+    label.locator('xpath=following-sibling::button[1]'),
+    label.locator('xpath=following-sibling::*[1]//button'),
+    // Busca no pai direto do label (div.flex.items-center.gap-2)
+    label.locator('xpath=parent::*//button[contains(@class, "rounded-full")]'),
+    label.locator('xpath=ancestor::*[contains(@class, "flex")][1]//button[contains(@class, "rounded-full")]'),
+    // Busca dentro do card, próximo ao label
+    card.locator(`text=${switchType}`).locator('xpath=following::button[contains(@class, "h-6") or contains(@class, "w-11")][1]'),
+    // Fallback: qualquer botão próximo ao label
+    card.locator(`text=${switchType}`).locator('xpath=following::button[1]'),
   ];
 
   for (const candidate of candidates) {
     const first = candidate.first();
-    const visible = await first.isVisible({ timeout: 500 }).catch(() => false);
-    if (visible) {
-      return first;
+    const count = await first.count().catch(() => 0);
+    if (count > 0) {
+      const visible = await first.isVisible({ timeout: 1000 }).catch(() => false);
+      if (visible) {
+        // Verifica se é realmente um ToggleSwitch (tem classes características)
+        const hasToggleClasses = await first.evaluate((el: HTMLElement) => {
+          return el.classList.contains('rounded-full') &&
+            (el.classList.contains('h-6') || el.classList.contains('w-11') ||
+              el.offsetWidth === 44 || el.offsetHeight === 24);
+        }).catch(() => false);
+
+        if (hasToggleClasses) {
+          return first;
+        }
+      }
     }
   }
 
-  const fallback = card.locator('button').filter({
-    has: card.locator(`text=${switchType}`),
-  }).first();
-
-  const fallbackVisible = await fallback.isVisible({ timeout: 500 }).catch(() => false);
-  if (fallbackVisible) {
-    return fallback;
+  // Fallback final: busca qualquer botão dentro do card que tenha as classes do ToggleSwitch
+  const toggleSwitch = card.locator('button.h-6.w-11.rounded-full').first();
+  const toggleVisible = await toggleSwitch.isVisible({ timeout: 500 }).catch(() => false);
+  if (toggleVisible) {
+    return toggleSwitch;
   }
 
   throw new Error(`Não foi possível localizar switch "${switchType}" no card.`);
@@ -246,10 +273,30 @@ async function collectSwitchStates(page: Page, switchType: SwitchType): Promise<
   const { cards, count } = await findVersionCards(page);
   const states: SwitchState[] = [];
 
+  console.log(`🔍 Procurando switches "${switchType}" em ${count} cards...`);
+
   for (let i = 0; i < count; i++) {
     const card = cards.nth(i);
+
+    // Verifica se o card está visível antes de processar
+    const cardVisible = await card.isVisible({ timeout: 1000 }).catch(() => false);
+    if (!cardVisible) {
+      console.log(`  ⚠️ Card ${i + 1} não está visível, pulando...`);
+      continue;
+    }
+
+    // Verifica se o card tem o texto do switch (indica que tem o switch)
+    const hasSwitchLabel = await card.locator(`text=${switchType}`).first().isVisible({ timeout: 500 }).catch(() => false);
+    if (!hasSwitchLabel) {
+      console.log(`  ⚠️ Card ${i + 1} não tem label "${switchType}", pulando...`);
+      continue;
+    }
+
     const { version } = await getVersionInfo(card, i);
-    const switchElement = await findSwitchInCard(card, switchType).catch(() => null);
+    const switchElement = await findSwitchInCard(card, switchType).catch((error) => {
+      console.log(`  ❌ Erro ao encontrar switch "${switchType}" no card ${i + 1} (versão: ${version}):`, error.message);
+      return null;
+    });
 
     if (!switchElement) {
       continue;
@@ -257,14 +304,16 @@ async function collectSwitchStates(page: Page, switchType: SwitchType): Promise<
 
     const visible = await switchElement.isVisible({ timeout: 2000 }).catch(() => false);
     if (!visible) {
+      console.log(`  ⚠️ Switch "${switchType}" encontrado mas não está visível no card ${i + 1} (versão: ${version})`);
       continue;
     }
 
     const isActive = await isSwitchActive(switchElement);
     states.push({ version, isActive, switchElement });
+    console.log(`  ✅ Switch "${switchType}" encontrado para versão ${version} (ativo: ${isActive})`);
   }
 
-  console.log(`📊 Switches visíveis (${switchType}): ${states.length}`);
+  console.log(`📊 Switches visíveis (${switchType}): ${states.length} de ${count} cards`);
 
   return { states, totalCards: count };
 }
@@ -286,7 +335,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
 
     console.log(`🌐 Usando perfil do Chrome: ${userDataDir}`);
     console.log(`📝 Perfil temporário isolado - não conflita com Chrome aberto`);
-    
+
     // IMPORTANTE: Usar perfil temporário para evitar conflitos com Chrome aberto
     // Adicionar flags para permitir múltiplas instâncias e evitar locks
     context = await chromium.launchPersistentContext(userDataDir, {
@@ -339,7 +388,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
     return page;
   }
 
-  test('deve detectar e reportar erro quando o changelog não carrega', async ({}, testInfo) => {
+  test('deve detectar e reportar erro quando o changelog não carrega', async ({ }, testInfo) => {
     const page = await getPage();
 
     try {
@@ -402,11 +451,34 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           const target = states[0];
           const stateBefore = target.isActive;
 
-          await target.switchElement.click();
-          await page.waitForTimeout(2000);
+          console.log(`  🖱️ Clicando no switch "${switchType}" da versão ${target.version} (estado antes: ${stateBefore})`);
 
-          const stateAfter = await isSwitchActive(target.switchElement);
-          expect(stateAfter).toBe(!stateBefore);
+          // Rola até o elemento para garantir que está visível
+          await target.switchElement.scrollIntoViewIfNeeded();
+          await page.waitForTimeout(300);
+
+          // Clica no switch
+          await target.switchElement.click({ force: true });
+
+          // Espera pela animação e atualização do estado (ToggleSwitch tem transition)
+          await page.waitForTimeout(500);
+
+          // Espera explicitamente pelo estado mudar
+          const expectedState = !stateBefore;
+          let stateAfter = await isSwitchActive(target.switchElement);
+
+          // Tenta esperar até 3 segundos pelo estado mudar
+          let attempts = 0;
+          const maxAttempts = 6;
+          while (stateAfter !== expectedState && attempts < maxAttempts) {
+            await page.waitForTimeout(500);
+            stateAfter = await isSwitchActive(target.switchElement);
+            attempts++;
+          }
+
+          console.log(`  📊 Estado após clique: ${stateAfter} (esperado: ${expectedState}, tentativas: ${attempts})`);
+
+          expect(stateAfter).toBe(expectedState);
 
           for (const other of states.slice(1)) {
             const otherStateAfter = await isSwitchActive(other.switchElement);
@@ -443,11 +515,24 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           const target = states[targetIndex];
           const stateBefore = target.isActive;
 
-          await target.switchElement.click();
-          await page.waitForTimeout(2000);
+          console.log(`  🖱️ Clicando no switch "${switchType}" da versão ${target.version} (estado antes: ${stateBefore})`);
 
-          const stateAfter = await isSwitchActive(target.switchElement);
-          expect(stateAfter).toBe(!stateBefore);
+          await target.switchElement.scrollIntoViewIfNeeded();
+          await page.waitForTimeout(300);
+          await target.switchElement.click({ force: true });
+          await page.waitForTimeout(500);
+
+          const expectedState = !stateBefore;
+          let stateAfter = await isSwitchActive(target.switchElement);
+          let attempts = 0;
+          const maxAttempts = 6;
+          while (stateAfter !== expectedState && attempts < maxAttempts) {
+            await page.waitForTimeout(500);
+            stateAfter = await isSwitchActive(target.switchElement);
+            attempts++;
+          }
+
+          expect(stateAfter).toBe(expectedState);
 
           for (let i = 0; i < states.length; i++) {
             if (i === targetIndex) {
@@ -487,11 +572,16 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           const target = states[0];
           const initialState = target.isActive;
 
+          await target.switchElement.scrollIntoViewIfNeeded();
+          await page.waitForTimeout(300);
+
           for (let i = 0; i < 3; i++) {
-            await target.switchElement.click();
-            await page.waitForTimeout(1500);
+            await target.switchElement.click({ force: true });
+            await page.waitForTimeout(800);
           }
 
+          // Espera final para garantir que o estado está atualizado
+          await page.waitForTimeout(500);
           const finalState = await isSwitchActive(target.switchElement);
           expect(finalState).toBe(!initialState);
 
@@ -530,11 +620,22 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           const target = states[middleIndex];
           const stateBefore = target.isActive;
 
-          await target.switchElement.click();
-          await page.waitForTimeout(2000);
+          await target.switchElement.scrollIntoViewIfNeeded();
+          await page.waitForTimeout(300);
+          await target.switchElement.click({ force: true });
+          await page.waitForTimeout(500);
 
-          const stateAfter = await isSwitchActive(target.switchElement);
-          expect(stateAfter).toBe(!stateBefore);
+          const expectedState = !stateBefore;
+          let stateAfter = await isSwitchActive(target.switchElement);
+          let attempts = 0;
+          const maxAttempts = 6;
+          while (stateAfter !== expectedState && attempts < maxAttempts) {
+            await page.waitForTimeout(500);
+            stateAfter = await isSwitchActive(target.switchElement);
+            attempts++;
+          }
+
+          expect(stateAfter).toBe(expectedState);
 
           const firstState = await isSwitchActive(states[0].switchElement);
           const lastState = await isSwitchActive(states[states.length - 1].switchElement);
@@ -572,9 +673,14 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           const targetStatesBefore = targets.map((index) => states[index].isActive);
 
           for (const index of targets) {
-            await states[index].switchElement.click();
-            await page.waitForTimeout(1000);
+            await states[index].switchElement.scrollIntoViewIfNeeded();
+            await page.waitForTimeout(200);
+            await states[index].switchElement.click({ force: true });
+            await page.waitForTimeout(600);
           }
+
+          // Espera final para garantir que todos os estados estão atualizados
+          await page.waitForTimeout(500);
 
           for (let i = 0; i < targets.length; i++) {
             const targetIndex = targets[i];

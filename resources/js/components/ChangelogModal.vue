@@ -566,9 +566,12 @@ const updateVersionStatusValue = (version: string, updates: {
     },
   }
 
-  // ATUALIZA APENAS a versão específica - Vue detectará automaticamente a mudança
-  // Esta é a chave: não substituímos o objeto inteiro, apenas atualizamos uma propriedade
-  versionStatus.value[version] = newStatus
+  // CRÍTICO: Cria uma NOVA referência para o objeto versionStatus.value inteiro
+  // Isso garante que o Vue detecte a mudança de forma granular e não re-renderize outras versões
+  // Estratégia: cria um novo objeto Record copiando todas as versões, mas substituindo apenas a versão atualizada
+  const updatedVersionStatus: typeof versionStatus.value = { ...versionStatus.value }
+  updatedVersionStatus[version] = newStatus
+  versionStatus.value = updatedVersionStatus
 
   // #region agent log
   const afterState = Object.keys(versionStatus.value).reduce((acc, v) => {
