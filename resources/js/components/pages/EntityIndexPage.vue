@@ -13,7 +13,7 @@
     >
     <template #header-actions>
       <slot name="header-actions" />
-      <CreateUpdateButton v-if="props.formComponent" :label="props.createButtonLabel" icon="Plus" @click="openFormModal()" />
+      <CreateUpdateButton v-if="props.formComponent" data-cy="entity-index-create" :label="props.createButtonLabel" icon="Plus" @click="openFormModal()" />
     </template>
     <template #body-content>
       <Card class="col-span-12">
@@ -128,6 +128,7 @@ const openFormModal = (entity: any = null) => {
       {
         component: GlobalButton,
         props: {
+          'data-cy': 'modal-cancel',
           label: t('common.cancel'),
           icon: 'X',
           variant: 'secondary',
@@ -140,6 +141,7 @@ const openFormModal = (entity: any = null) => {
       {
         component: CreateUpdateButton,
         props: {
+          'data-cy': 'modal-save',
           label: t('common.save'),
           appearance: 'solid',
           type: 'submit',
