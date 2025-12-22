@@ -277,7 +277,7 @@ async function collectSwitchStates(page: Page, switchType: SwitchType): Promise<
 
   for (let i = 0; i < count; i++) {
     const card = cards.nth(i);
-
+    
     // Verifica se o card está visível antes de processar
     const cardVisible = await card.isVisible({ timeout: 1000 }).catch(() => false);
     if (!cardVisible) {
@@ -316,6 +316,36 @@ async function collectSwitchStates(page: Page, switchType: SwitchType): Promise<
   console.log(`📊 Switches visíveis (${switchType}): ${states.length} de ${count} cards`);
 
   return { states, totalCards: count };
+}
+
+/**
+ * Captura o estado de TODOS os switches de TODAS as versões antes e depois de uma ação
+ * Isso ajuda a identificar se outros switches estão sendo afetados
+ */
+async function captureAllSwitchesState(page: Page, switchType: SwitchType): Promise<Record<string, boolean>> {
+  const { cards, count } = await findVersionCards(page);
+  const allStates: Record<string, boolean> = {};
+
+  for (let i = 0; i < count; i++) {
+    const card = cards.nth(i);
+    const cardVisible = await card.isVisible({ timeout: 500 }).catch(() => false);
+    if (!cardVisible) continue;
+
+    const hasSwitchLabel = await card.locator(`text=${switchType}`).first().isVisible({ timeout: 500 }).catch(() => false);
+    if (!hasSwitchLabel) continue;
+
+    const { version } = await getVersionInfo(card, i);
+    const switchElement = await findSwitchInCard(card, switchType).catch(() => null);
+    if (!switchElement) continue;
+
+    const visible = await switchElement.isVisible({ timeout: 1000 }).catch(() => false);
+    if (!visible) continue;
+
+    const isActive = await isSwitchActive(switchElement);
+    allStates[version] = isActive;
+  }
+
+  return allStates;
 }
 
 test.describe('Changelog Modal - Isolamento de Switches', () => {
@@ -451,22 +481,26 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           const target = states[0];
           const stateBefore = target.isActive;
 
-          console.log(`  🖱️ Clicando no switch "${switchType}" da versão ${target.version} (estado antes: ${stateBefore})`);
+          // CAPTURA o estado de TODOS os switches ANTES do clique
+          const allStatesBefore = await captureAllSwitchesState(page, switchType);
+          console.log(`  📸 Estado ANTES de todos os switches:`, allStatesBefore);
 
+          console.log(`  🖱️ Clicando no switch "${switchType}" da versão ${target.version} (estado antes: ${stateBefore})`);
+          
           // Rola até o elemento para garantir que está visível
           await target.switchElement.scrollIntoViewIfNeeded();
           await page.waitForTimeout(300);
-
+          
           // Clica no switch
           await target.switchElement.click({ force: true });
-
+          
           // Espera pela animação e atualização do estado (ToggleSwitch tem transition)
-          await page.waitForTimeout(500);
-
+          await page.waitForTimeout(1000);
+          
           // Espera explicitamente pelo estado mudar
           const expectedState = !stateBefore;
           let stateAfter = await isSwitchActive(target.switchElement);
-
+          
           // Tenta esperar até 3 segundos pelo estado mudar
           let attempts = 0;
           const maxAttempts = 6;
@@ -475,14 +509,31 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
             stateAfter = await isSwitchActive(target.switchElement);
             attempts++;
           }
-
+          
           console.log(`  📊 Estado após clique: ${stateAfter} (esperado: ${expectedState}, tentativas: ${attempts})`);
-
+          
           expect(stateAfter).toBe(expectedState);
 
-          for (const other of states.slice(1)) {
-            const otherStateAfter = await isSwitchActive(other.switchElement);
-            expect(otherStateAfter).toBe(other.isActive);
+          // CAPTURA o estado de TODOS os switches DEPOIS do clique
+          const allStatesAfter = await captureAllSwitchesState(page, switchType);
+          console.log(`  📸 Estado DEPOIS de todos os switches:`, allStatesAfter);
+
+          // VERIFICA que apenas o switch clicado mudou
+          for (const [version, stateAfter] of Object.entries(allStatesAfter)) {
+            const stateBefore = allStatesBefore[version];
+            if (version === target.version) {
+              // O switch clicado deve ter mudado
+              expect(stateAfter).toBe(!stateBefore);
+              console.log(`  ✅ Switch clicado (${version}) mudou corretamente: ${stateBefore} → ${stateAfter}`);
+            } else {
+              // Outros switches NÃO devem ter mudado
+              expect(stateAfter).toBe(stateBefore);
+              if (stateAfter !== stateBefore) {
+                console.error(`  ❌ ERRO: Switch de outra versão (${version}) mudou indevidamente: ${stateBefore} → ${stateAfter}`);
+              } else {
+                console.log(`  ✅ Switch de outra versão (${version}) permaneceu inalterado: ${stateBefore}`);
+              }
+            }
           }
         } finally {
           await page.close();
