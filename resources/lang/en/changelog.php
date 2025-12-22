@@ -18,5 +18,8 @@ return [
     'is_viewed' => 'Viewed',
     'is_tested' => 'Tested',
     'feedback' => 'Feedback',
+    'duplicate_versions_detected' => 'Duplicate versions detected in changelog',
+    'duplicate_why_happened' => 'Multiple entries were added with the same version number. This can cause confusion about which version the user actually saw.',
+    'duplicate_how_to_fix' => '1. Open the file /docs/changelog.json\n2. Locate the duplicate versions listed above\n3. Rename one of them to a unique version (e.g., 1.4.0 → 1.4.1)\n4. Or remove the duplicate entry if it is an error\n\n⚠️ Attention: This is a configuration issue that should be fixed.',
+    'duplicate_recommendation' => 'Fix the changelog.json file by removing or renaming duplicate versions.',
 ];
-

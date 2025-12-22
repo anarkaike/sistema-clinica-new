@@ -160,6 +160,8 @@ Sempre que houver uma mudança significativa que os usuários devem saber:
 
 Sim! O sistema mostra todas as versões que o usuário ainda não viu, ordenadas por data.
 
+⚠️ **Importante:** Cada versão deve ter um número único. Não use o mesmo número de versão duas vezes.
+
 ### O que acontece se eu esquecer de atualizar o current_version?
 
 Os usuários não serão notificados automaticamente. Certifique-se de atualizar antes do deploy.
@@ -187,6 +189,50 @@ Não é recomendado. O sistema usa as versões para rastrear o que cada usuário
 - Verifique se `current_version` está atualizado
 - Confirme que o `type` está como `"production"`
 - Verifique se a data está no formato correto
+
+### Versões Duplicadas Detectadas
+
+Se você ver um alerta sobre versões duplicadas no sistema:
+
+**O que significa?**
+- Múltiplas entradas no `changelog.json` têm o mesmo número de versão
+- Isso pode causar confusão sobre qual versão o usuário realmente viu
+
+**Por que acontece?**
+- Erro ao adicionar nova versão (copiou e esqueceu de alterar o número)
+- Merge de branches com versões conflitantes
+- Edição manual do JSON sem atenção
+
+**Como corrigir?**
+
+1. **Abra o arquivo** `/docs/changelog.json`
+2. **Localize as versões duplicadas** listadas no alerta
+3. **Renomeie uma delas** para uma versão única:
+   - Exemplo: Se há duas `"1.4.0"`, renomeie uma para `"1.4.1"`
+   - Ou use um número de versão completamente diferente
+4. **Ou remova a entrada duplicada** se for um erro
+
+**Exemplo de correção:**
+
+```json
+// ❌ ANTES (duplicado)
+{
+  "versions": [
+    { "version": "1.4.0", "name": "Feature A", ... },
+    { "version": "1.4.0", "name": "Feature B", ... }  // Duplicado!
+  ]
+}
+
+// ✅ DEPOIS (corrigido)
+{
+  "versions": [
+    { "version": "1.4.0", "name": "Feature A", ... },
+    { "version": "1.4.1", "name": "Feature B", ... }  // Versão única
+  ]
+}
+```
+
+**Nota:** O sistema continuará funcionando mesmo com duplicatas, mas é recomendado corrigir para evitar confusão.
 
 ## 📞 Suporte
 

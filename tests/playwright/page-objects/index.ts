@@ -13,4 +13,5 @@ export { LoginPage } from './LoginPage';
 export { ServicesPage, type ServiceFormData } from './ServicesPage';
 export { DashboardPage } from './DashboardPage';
 export { ChangelogModalPage, type SwitchType } from './ChangelogModalPage';
+export { RegisterPage, type RegisterFormData } from './RegisterPage';
 

@@ -1,6 +1,7 @@
 import { Page, Locator } from '@playwright/test';
 import { waitForModal, waitForAnySelector } from '../utils/wait-helpers';
 import { expectModalVisible } from '../utils/custom-assertions';
+import { smallDelay, waitForElementTransition } from '../utils/animation-helpers';
 
 /**
  * Tipos de switches no changelog
@@ -71,7 +72,7 @@ export class ChangelogModalPage {
     );
 
     await trigger.click({ force: true });
-    await this.page.waitForTimeout(1500);
+    await smallDelay(this.page, 1500); // Aguardar modal abrir
 
     // Aguardar modal aparecer
     await waitForModal(this.page, '.changelog-modal', timeout);
@@ -83,7 +84,7 @@ export class ChangelogModalPage {
    */
   async close(): Promise<void> {
     await this.closeButton.click();
-    await this.page.waitForTimeout(500);
+    await smallDelay(this.page, 500); // Aguardar modal fechar
   }
 
   /**
@@ -245,7 +246,7 @@ export class ChangelogModalPage {
   async toggleSwitch(card: Locator, switchType: SwitchType): Promise<void> {
     const switchElement = await this.findSwitchInCard(card, switchType);
     await switchElement.click();
-    await this.page.waitForTimeout(500); // Aguardar animação
+    await waitForElementTransition(switchElement, 500); // Aguardar animação
   }
 
   /**
