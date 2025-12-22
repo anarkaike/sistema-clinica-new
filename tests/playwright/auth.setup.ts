@@ -1,6 +1,7 @@
 import { test as setup } from '@playwright/test';
 import { login } from './utils/auth';
 import { createTestUser, deleteTestUserByEmail } from './utils/laravel-helpers';
+import { createMembership, createTestBusiness } from './utils/tenant-helpers';
 import fs from 'fs';
 import path from 'path';
 
@@ -20,11 +21,29 @@ setup('autenticar usuário de teste', async ({ page, request }) => {
 
   try {
     // Criar usuário de teste se não existir
+    let userId: number | null = null;
     try {
-      await createTestUser(testEmail, testPassword, 'Usuário Teste E2E', request);
+      userId = await createTestUser(testEmail, testPassword, 'Usuário Teste E2E', request);
     } catch (error) {
       // Se falhar ao criar, pode ser que o usuário já exista
       console.warn('Usuário de teste pode já existir:', error);
+    }
+
+    // Garantir um business e membership para que rotas multi-tenant (ex: /services) funcionem
+    try {
+      if (!userId) {
+        // Mesmo que createTestUser tenha retornado erro, ela pode ter criado/retornado o ID em respostas anteriores.
+        // Se não temos ID, seguimos sem garantir membership (testes dependentes podem falhar e sinalizar o problema).
+      } else {
+        const timestamp = Date.now();
+        const business = await createTestBusiness(request, {
+          name: `Business E2E ${timestamp}`,
+          slug: `business-e2e-${timestamp}`,
+        });
+        await createMembership(request, userId, business.business_id);
+      }
+    } catch (error) {
+      console.warn('Não foi possível preparar business/membership para o usuário de teste:', error);
     }
 
     // Realizar login
