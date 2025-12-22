@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import os from 'os';
 
 /**
  * Configuração do Playwright para testes E2E
@@ -7,16 +8,17 @@ import { defineConfig, devices } from '@playwright/test';
  * - Reutilização de sessão de autenticação
  * - Manipulação de dados reais do banco de dados
  * - Testes em múltiplos navegadores
+ * - Configurações otimizadas por ambiente
  */
 export default defineConfig({
   testDir: './tests/playwright',
 
-  // Timeout para cada teste
-  timeout: 30 * 1000,
+  // Timeout configurável por ambiente (maior em CI para estabilidade)
+  timeout: process.env.CI ? 60_000 : 30_000,
 
   // Timeout para expect (assertions)
   expect: {
-    timeout: 5000,
+    timeout: 10_000, // Aumentado para dar mais tempo para elementos aparecerem
   },
 
   // Executar testes em paralelo
@@ -25,11 +27,12 @@ export default defineConfig({
   // Falhar o build no CI se você deixar test.only no código
   forbidOnly: !!process.env.CI,
 
-  // Retry em CI
+  // Retry inteligente: apenas em CI e apenas para falhas flaky
   retries: process.env.CI ? 2 : 0,
 
-  // Workers em CI, 1 localmente
-  workers: process.env.CI ? 1 : 1,
+  // Workers baseados em CPU (paralelização inteligente)
+  // Em CI usa 1 para estabilidade, localmente usa metade dos CPUs
+  workers: process.env.CI ? 1 : Math.max(1, Math.floor(os.cpus().length / 2)),
 
   // Reporter
   reporter: [
@@ -42,6 +45,10 @@ export default defineConfig({
     // URL base da aplicação
     baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:8000',
 
+    // Timeouts para ações e navegação
+    actionTimeout: 10_000, // Timeout para ações (click, fill, etc)
+    navigationTimeout: 30_000, // Timeout para navegação
+
     // Rastrear trace em caso de falha
     trace: 'on-first-retry',
 
@@ -53,7 +60,7 @@ export default defineConfig({
 
     // Usar Chrome instalado (não a versão do Playwright)
     // Isso permite reutilizar sessões do navegador normal
-    channel: process.env.PLAYWRIGHT_USE_CHROME === 'true' ? 'chrome' : undefined,
+    channel: process.env.PLAYWRIGHT_USE_CHROME !== 'false' ? 'chrome' : undefined,
   },
 
   // Configurar projetos para diferentes navegadores

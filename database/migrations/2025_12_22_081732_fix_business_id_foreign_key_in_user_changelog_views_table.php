@@ -2,8 +2,8 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
@@ -12,21 +12,32 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Remove a foreign key constraint existente se ela existir
-        Schema::table('user_changelog_views', function (Blueprint $table) {
-            $table->dropForeign(['business_id']);
-        });
+        $driver = DB::getDriverName();
 
-        // Recria a foreign key apenas para valores não-nulos
-        // No PostgreSQL, foreign keys com valores NULL são permitidas por padrão,
-        // mas vamos garantir que a constraint seja aplicada corretamente
-        DB::statement('
-            ALTER TABLE user_changelog_views
-            ADD CONSTRAINT user_changelog_views_business_id_foreign
-            FOREIGN KEY (business_id)
-            REFERENCES businesses(business_id)
-            ON DELETE CASCADE
-        ');
+        // Remove a foreign key constraint existente se ela existir
+        try {
+            Schema::table('user_changelog_views', function (Blueprint $table) {
+                $table->dropForeign(['business_id']);
+            });
+        } catch (\Throwable $e) {
+            // Ignora se a foreign key não existir ou se o driver não suportar
+        }
+
+        // Recria a foreign key usando Schema Builder (compatível com SQLite, MySQL e PostgreSQL)
+        // SQLite tem limitações: não suporta ADD CONSTRAINT em ALTER TABLE
+        // O Schema Builder do Laravel já lida com essas diferenças automaticamente
+        if ($driver !== 'sqlite') {
+            // Para MySQL e PostgreSQL, podemos recriar a foreign key normalmente
+            Schema::table('user_changelog_views', function (Blueprint $table) {
+                $table->foreign('business_id')
+                    ->references('business_id')
+                    ->on('businesses')
+                    ->onDelete('cascade');
+            });
+        }
+        // Para SQLite, a foreign key já foi criada na migration original
+        // e não podemos recriá-la facilmente sem recriar a tabela inteira
+        // SQLite permite foreign keys, mas não suporta ADD CONSTRAINT em ALTER TABLE
     }
 
     /**
@@ -34,12 +45,24 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('user_changelog_views', function (Blueprint $table) {
-            $table->dropForeign(['business_id']);
-        });
+        $driver = DB::getDriverName();
 
-        Schema::table('user_changelog_views', function (Blueprint $table) {
-            $table->foreign('business_id')->references('business_id')->on('businesses')->onDelete('cascade');
-        });
+        try {
+            Schema::table('user_changelog_views', function (Blueprint $table) {
+                $table->dropForeign(['business_id']);
+            });
+        } catch (\Throwable $e) {
+            // Ignora se a foreign key não existir ou se o driver não suportar
+        }
+
+        // Restaura a foreign key original apenas para MySQL e PostgreSQL
+        if ($driver !== 'sqlite') {
+            Schema::table('user_changelog_views', function (Blueprint $table) {
+                $table->foreign('business_id')
+                    ->references('business_id')
+                    ->on('businesses')
+                    ->onDelete('cascade');
+            });
+        }
     }
 };
