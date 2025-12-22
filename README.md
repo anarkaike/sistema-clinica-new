@@ -16,7 +16,6 @@
   <img alt="Sanctum" src="https://img.shields.io/badge/Sanctum-4-0EA5E9"/>
   <img alt="PHPUnit" src="https://img.shields.io/badge/PHPUnit-11-6C757D?logo=php"/>
   <img alt="Vitest" src="https://img.shields.io/badge/Vitest-4-6E9F18?logo=vitest&logoColor=white"/>
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue"/>
 </p>
 
 <p>
@@ -547,11 +546,5 @@ Contribuições são bem-vindas! Por favor, siga estas diretrizes:
 - Consulte o [guia de adição de entidades](docs/guia-adicao-entidade.md)
 - Verifique os [padrões de backend](docs/padroes-backend/) e [frontend](docs/padroes-frontend/)
 - Execute os testes: `composer test` e `npm test`
-
----
-
-## 📄 Licença
-
-Projeto sob licença MIT.
 
 ---
