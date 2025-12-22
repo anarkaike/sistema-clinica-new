@@ -31,6 +31,13 @@ export {
   waitForNetworkRequest,
 } from './wait-helpers';
 
+// Animation helpers
+export {
+  waitForAnimationsToComplete,
+  waitForElementTransition,
+  smallDelay,
+} from './animation-helpers';
+
 // Custom assertions
 export {
   expectModalVisible,

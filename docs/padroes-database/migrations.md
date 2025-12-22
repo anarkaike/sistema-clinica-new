@@ -95,9 +95,11 @@ if (!Schema::hasColumn('services', 'new_column')) {
 
 ## Compatibilidade Multi-Driver
 
+O sistema suporta SQLite (testes), MySQL e PostgreSQL (produção). Use o Schema Builder do Laravel sempre que possível para garantir compatibilidade automática.
+
 ### PostgreSQL Only
 
-Para objetos específicos do PostgreSQL:
+Para objetos específicos do PostgreSQL (views, functions, triggers):
 
 ```php
 if (DB::getDriverName() === 'pgsql') {
@@ -106,19 +108,156 @@ if (DB::getDriverName() === 'pgsql') {
 }
 ```
 
-**Uso:** Views, functions, triggers específicos do PostgreSQL.
+**Uso:** Apenas para recursos específicos do PostgreSQL que não são suportados pelo Schema Builder.
 
 ### SQLite Compatibilidade
 
-Evitar recursos não suportados:
+⚠️ **Importante:** SQLite tem limitações significativas com `ALTER TABLE`:
+
+- ❌ Não suporta `ADD CONSTRAINT` diretamente
+- ❌ Não suporta `DROP CONSTRAINT` diretamente
+- ✅ Suporta `CREATE TABLE` com constraints
+- ✅ Suporta `DROP TABLE`
+
+**Evitar SQL direto em migrations:**
 
 ```php
-// ❌ Ruim: Foreign keys podem falhar em SQLite
-$table->foreign('business_id')->references('business_id')->on('businesses');
+// ❌ Ruim: SQL direto não funciona no SQLite
+DB::statement('
+    ALTER TABLE user_changelog_views
+    ADD CONSTRAINT constraint_name
+    FOREIGN KEY (business_id)
+    REFERENCES businesses(business_id)
+');
 
-// ✅ Bom: Criar FK apenas quando necessário
-if (DB::getDriverName() !== 'sqlite') {
-    $table->foreign('business_id')->references('business_id')->on('businesses');
+// ❌ Ruim: DB::statement com ADD CONSTRAINT falha no SQLite
+Schema::table('table', function (Blueprint $table) {
+    $table->dropForeign(['column']);
+});
+DB::statement('ALTER TABLE table ADD CONSTRAINT ...');
+```
+
+**Usar Schema Builder com detecção de driver:**
+
+```php
+// ✅ Bom: Schema Builder com detecção de driver
+$driver = DB::getDriverName();
+
+if ($driver !== 'sqlite') {
+    Schema::table('user_changelog_views', function (Blueprint $table) {
+        $table->foreign('business_id')
+            ->references('business_id')
+            ->on('businesses')
+            ->onDelete('cascade');
+    });
+}
+// SQLite: FK já existe na migration original (CREATE TABLE)
+```
+
+### Modificando Constraints Existentes
+
+Quando for necessário modificar constraints (foreign keys, unique, etc.):
+
+**Padrão Recomendado:**
+
+```php
+public function up(): void
+{
+    $driver = DB::getDriverName();
+
+    // Remove constraint existente
+    try {
+        Schema::table('table_name', function (Blueprint $table) {
+            $table->dropForeign(['column']);
+            // ou
+            $table->dropUnique(['column']);
+        });
+    } catch (\Throwable $e) {
+        // Ignora se não existir (para idempotência)
+    }
+
+    // Recria apenas para bancos que suportam ALTER TABLE com constraints
+    if ($driver !== 'sqlite') {
+        Schema::table('table_name', function (Blueprint $table) {
+            $table->foreign('column')
+                ->references('id')
+                ->on('other_table')
+                ->onDelete('cascade');
+        });
+    }
+    // SQLite: constraints devem estar na migration original (CREATE TABLE)
+}
+```
+
+**Por que SQLite é tratado diferente:**
+
+1. SQLite não suporta `ALTER TABLE ADD CONSTRAINT`
+2. Constraints devem ser criadas na migration original (`CREATE TABLE`)
+3. Para testes, é aceitável ter constraints apenas em produção (MySQL/PostgreSQL)
+
+### Detecção de Driver
+
+Sempre use `DB::getDriverName()` para detectar o driver:
+
+```php
+$driver = DB::getDriverName();
+
+// Valores possíveis:
+// - 'sqlite'
+// - 'mysql'
+// - 'pgsql'
+```
+
+### Boas Práticas Multi-Driver
+
+#### 1. Prefira Schema Builder sobre SQL Direto
+
+✅ **Bom:**
+```php
+Schema::table('table', function (Blueprint $table) {
+    $table->foreign('column')->references('id')->on('other');
+});
+```
+
+❌ **Ruim (quando não necessário):**
+```php
+DB::statement('ALTER TABLE table ADD CONSTRAINT ...');
+```
+
+#### 2. Trate SQLite Especialmente para Constraints
+
+✅ **Bom:**
+```php
+$driver = DB::getDriverName();
+
+if ($driver !== 'sqlite') {
+    Schema::table('table', function (Blueprint $table) {
+        $table->foreign('column')->references('id')->on('other');
+    });
+}
+```
+
+#### 3. Use Try-Catch para Idempotência
+
+✅ **Bom:**
+```php
+try {
+    Schema::table('table', function (Blueprint $table) {
+        $table->dropForeign(['column']);
+    });
+} catch (\Throwable $e) {
+    // Ignora se não existir
+}
+```
+
+#### 4. Documente Comportamentos Específicos
+
+✅ **Bom:**
+```php
+// SQLite: constraint já existe na migration original
+// MySQL/PostgreSQL: recria constraint modificada
+if ($driver !== 'sqlite') {
+    // ...
 }
 ```
 
@@ -230,7 +369,9 @@ if (DB::getDriverName() === 'pgsql') {
 - **Exemplos**: 
   - `database/migrations/2025_11_23_000130_create_procedures_tables.php`
   - `database/migrations/2025_11_23_000100_create_multi_tenant_core_tables.php`
+  - `database/migrations/2025_12_22_081732_fix_business_id_foreign_key_in_user_changelog_views_table.php` - Exemplo de compatibilidade multi-driver
+  - `database/migrations/2025_12_22_085910_fix_unique_constraint_in_user_changelog_views_table.php` - Exemplo de modificação de constraint
 
 ---
 
-**Última atualização**: 2025-01-XX
+**Última atualização**: 2025-01-15

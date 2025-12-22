@@ -3,6 +3,7 @@ import { navigateTo } from '../utils/navigation';
 import { waitForModal, waitForModalToClose } from '../utils/wait-helpers';
 import { expectModalVisible, expectModalHidden } from '../utils/custom-assertions';
 import { generateServiceData } from '../factories/test-data-factory';
+import { smallDelay } from '../utils/animation-helpers';
 
 /**
  * Interface para dados do formulário de serviço
@@ -115,7 +116,7 @@ export class ServicesPage {
    */
   async fillName(name: string): Promise<void> {
     await this.nameField.fill(name);
-    await this.page.waitForTimeout(300);
+    await smallDelay(this.page, 300); // Aguardar validação
   }
 
   /**
@@ -123,7 +124,7 @@ export class ServicesPage {
    */
   async fillDuration(duration: number): Promise<void> {
     await this.durationField.fill(String(duration));
-    await this.page.waitForTimeout(300);
+    await smallDelay(this.page, 300); // Aguardar validação
   }
 
   /**
@@ -133,7 +134,7 @@ export class ServicesPage {
    */
   async fillPrice(price: number): Promise<void> {
     await this.priceField.fill(String(price));
-    await this.page.waitForTimeout(300);
+    await smallDelay(this.page, 300); // Aguardar validação
   }
 
   /**
@@ -141,7 +142,7 @@ export class ServicesPage {
    */
   async fillMinSessions(min: number): Promise<void> {
     await this.minSessionsField.fill(String(min));
-    await this.page.waitForTimeout(300);
+    await smallDelay(this.page, 300); // Aguardar validação
   }
 
   /**
@@ -149,7 +150,7 @@ export class ServicesPage {
    */
   async fillMaxSessions(max: number): Promise<void> {
     await this.maxSessionsField.fill(String(max));
-    await this.page.waitForTimeout(300);
+    await smallDelay(this.page, 300); // Aguardar validação
   }
 
   /**

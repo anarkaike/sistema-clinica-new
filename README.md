@@ -53,6 +53,7 @@ Sistema de gestão de clínica com backend Laravel 12 (PHP 8.2), frontend Vue 3 
 - **Internacionalização**: Suporte completo a múltiplos idiomas (pt-BR, en-US, es-ES)
 - **Sincronização Delta**: Sincronização incremental para performance
 - **Cache Inteligente**: Sistema de cache com persistência IndexedDB
+- **Sugestões de IA**: Sistema de sugestões de correção de erros usando IA (Gemini/OpenAI) integrado aos logs
 
 ---
 
@@ -160,6 +161,10 @@ Após executar os seeders, você pode acessar o sistema. As credenciais são exi
 - `laravel/pint` - Formatação de código
 - `laravel/pail` - Logs em tempo real
 - `phpunit` 11.x - Testes backend
+
+### Inteligência Artificial
+- Sistema de sugestões de IA para correção de erros (integração automática com logs)
+- Suporte a múltiplos provedores (Gemini, OpenAI) com fallback automático
 
 ### Frontend
 - `vue` 3
@@ -319,6 +324,7 @@ Para mais detalhes, consulte a [documentação de testes](docs/padroes-testes/).
 ## 💾 Banco de Dados
 
 - **Engine**: `pgsql` por padrão (`.env.example` com `DB_CONNECTION=pgsql`)
+- **Suporte Multi-Driver**: Migrations compatíveis com SQLite (testes), MySQL e PostgreSQL (produção)
 - **Migrations**: Diretório `database/migrations` cobre módulos de negócio, unidades, usuários, procedimentos, financeiro, agenda, pacientes, integrações e utilitários
 - **Factories/Seeders**: `database/factories` para todas as entidades; `seeders/InitialAccessSeeder.php` para acesso inicial
 - **Convenção**: Relações multi-tenant via `business_id`
@@ -443,7 +449,8 @@ Este projeto possui documentação extensa e completa. **Comece por aqui:**
 - [Authorization](docs/padroes-backend/authorization.md) - Policies
 - [Multi-Tenancy](docs/padroes-backend/multi-tenancy.md) - Isolamento por tenant
 - [Sync Endpoints](docs/padroes-backend/sync-endpoints.md) - Sincronização incremental
-- [Error Handling](docs/padroes-backend/error-handling.md) - Tratamento de erros
+- [Error Handling](docs/padroes-backend/error-handling.md) - Tratamento de erros com sugestões de IA
+- [AI Services](docs/padroes-backend/ai-services.md) - Sistema de sugestões de IA para erros
 - [Repositories](docs/padroes-backend/repositories.md) - Camada de acesso a dados
 - [Services](docs/padroes-backend/services.md) - Lógica de negócio
 - [Observers](docs/padroes-backend/observers.md) - Eventos de Model
@@ -460,7 +467,7 @@ Este projeto possui documentação extensa e completa. **Comece por aqui:**
 - [Testes Frontend](docs/padroes-testes/frontend.md) - Vitest
 
 **Database:**
-- [Migrations](docs/padroes-database/migrations.md) - Estrutura e padrões
+- [Migrations](docs/padroes-database/migrations.md) - Estrutura e padrões (compatibilidade SQLite/MySQL/PostgreSQL)
 - [Factories e Seeders](docs/padroes-database/factories-seeders.md) - Dados de teste
 
 ### 📊 Análises e Relatórios
@@ -501,6 +508,9 @@ DB_CONNECTION=pgsql
 QUEUE_CONNECTION=database
 CACHE_DRIVER=redis
 SESSION_DRIVER=redis
+
+# IA (apenas desenvolvimento - não habilitar em produção)
+AI_ENABLED=false
 ```
 
 ### Comandos de Produção
@@ -518,6 +528,30 @@ php artisan optimize
 # Compilar assets
 npm run build
 ```
+
+---
+
+## 🤖 Inteligência Artificial
+
+O sistema possui integração completa com serviços de IA para fornecer sugestões inteligentes de correção de erros.
+
+### Características
+
+- **Integração Automática**: Todas as exceções recebem sugestões de IA automaticamente nos logs (quando `APP_DEBUG=true`)
+- **Múltiplos Provedores**: Suporte a Google Gemini e OpenAI com fallback automático
+- **Extensível**: Arquitetura permite adicionar novos provedores facilmente
+- **Seguro**: Funciona apenas em desenvolvimento (`APP_DEBUG=true`)
+
+### Configuração Rápida
+
+```env
+AI_ENABLED=true
+AI_GEMINI_API_KEY=your_key_here
+# ou
+AI_OPENAI_API_KEY=your_key_here
+```
+
+Para mais detalhes, consulte a [documentação completa de AI Services](docs/padroes-backend/ai-services.md).
 
 ---
 

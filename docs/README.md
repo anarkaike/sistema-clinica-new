@@ -20,6 +20,7 @@ Bem-vindo à documentação completa do sistema de gestão de clínica. Esta doc
 - **[Multi-Tenancy](padroes-backend/multi-tenancy.md)** - Estratégia de isolamento por tenant
 - **[Sync Endpoints](padroes-backend/sync-endpoints.md)** - Sincronização incremental (delta sync)
 - **[Error Handling](padroes-backend/error-handling.md)** - Tratamento de erros (RFC 7807)
+- **[AI Services](padroes-backend/ai-services.md)** - Sistema de sugestões de IA para erros
 - **[Repositories](padroes-backend/repositories.md)** - Camada de acesso a dados
 - **[Services](padroes-backend/services.md)** - Camada de lógica de negócio
 - **[Observers](padroes-backend/observers.md)** - Eventos de Model
@@ -97,6 +98,7 @@ docs/
 │   ├── multi-tenancy.md
 │   ├── sync-endpoints.md
 │   ├── error-handling.md
+│   ├── ai-services.md
 │   ├── repositories.md
 │   ├── services.md
 │   └── observers.md
@@ -179,7 +181,8 @@ docs/
 - [Resources](padroes-backend/resources.md) - Serialização API
 - [Authorization](padroes-backend/authorization.md) - Policies
 - [Sync Endpoints](padroes-backend/sync-endpoints.md) - Sincronização incremental
-- [Error Handling](padroes-backend/error-handling.md) - Tratamento de erros
+- [Error Handling](padroes-backend/error-handling.md) - Tratamento de erros com sugestões de IA
+- [AI Services](padroes-backend/ai-services.md) - Sistema de sugestões de IA para erros
 - [Repositories](padroes-backend/repositories.md) - Camada de acesso a dados
 - [Services](padroes-backend/services.md) - Camada de lógica de negócio
 - [Observers](padroes-backend/observers.md) - Eventos de Model
@@ -187,6 +190,14 @@ docs/
 **Testes:**
 - [Testes Backend](padroes-testes/backend.md) - PHPUnit
 - [Testes Frontend](padroes-testes/frontend.md) - Vitest e MSW
+
+**IA e Debugging:**
+- [AI Services](padroes-backend/ai-services.md) - Sistema de sugestões de IA para erros
+- [Error Handling](padroes-backend/error-handling.md) - Tratamento de erros com integração de IA
+
+**Banco de Dados:**
+- [Migrations](padroes-database/migrations.md) - Compatibilidade SQLite/MySQL/PostgreSQL
+- [Factories e Seeders](padroes-database/factories-seeders.md) - Dados de teste
 
 ## 📝 Convenções de Documentação
 
@@ -213,8 +224,8 @@ Para informações sobre:
 
 ---
 
-**Última atualização**: 2025-01-XX  
-**Versão da documentação**: 2.0
+**Última atualização**: 2025-01-15  
+**Versão da documentação**: 2.1
 
 ---
 

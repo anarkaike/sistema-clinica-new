@@ -40,5 +40,40 @@ test.describe('Serviços - cadastro via modal', () => {
     await servicesPage.expectServiceInList(serviceName);
     await servicesPage.expectModalClosed();
   });
+
+  test('deve validar campos obrigatórios no formulário', async ({ page }) => {
+    await ensureAuthenticated(page, { role: 'admin' });
+
+    const servicesPage = new ServicesPage(page);
+    await servicesPage.goto();
+
+    // Abrir modal
+    await servicesPage.openCreateModal();
+
+    // Tentar salvar sem preencher campos
+    await servicesPage.submit();
+
+    // Verificar que modal ainda está aberto (validação impediu fechamento)
+    await servicesPage.expectModalOpen();
+  });
+
+  test('deve cancelar criação de serviço', async ({ page }) => {
+    await ensureAuthenticated(page, { role: 'admin' });
+
+    const servicesPage = new ServicesPage(page);
+    await servicesPage.goto();
+
+    // Abrir modal
+    await servicesPage.openCreateModal();
+
+    // Preencher alguns campos
+    await servicesPage.fillName('Serviço Teste');
+
+    // Cancelar
+    await servicesPage.cancel();
+
+    // Verificar que modal foi fechado
+    await servicesPage.expectModalClosed();
+  });
 });
 

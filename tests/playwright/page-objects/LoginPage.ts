@@ -1,7 +1,7 @@
 import { Page, Locator } from '@playwright/test';
-import { navigateTo } from '../utils/navigation';
-import { waitForInertiaNavigation } from '../utils/navigation';
+import { navigateTo, waitForInertiaNavigation } from '../utils/navigation';
 import { expectVisibleAndEnabled } from '../utils/custom-assertions';
+import { smallDelay } from '../utils/animation-helpers';
 
 /**
  * Page Object para a página de Login
@@ -70,7 +70,7 @@ export class LoginPage {
    */
   async fillEmail(email: string): Promise<void> {
     await this.emailField.fill(email);
-    await this.page.waitForTimeout(300); // Aguardar validação
+    await smallDelay(this.page, 300); // Aguardar validação
   }
 
   /**
@@ -80,7 +80,7 @@ export class LoginPage {
    */
   async fillPassword(password: string): Promise<void> {
     await this.passwordField.fill(password);
-    await this.page.waitForTimeout(300); // Aguardar validação
+    await smallDelay(this.page, 300); // Aguardar validação
   }
 
   /**

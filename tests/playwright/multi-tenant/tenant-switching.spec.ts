@@ -1,7 +1,10 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
 import { ensureAuthenticated } from '../utils/auth-session';
-import { createTestUser, deleteTestUserByEmail } from '../utils/laravel-helpers';
-import { createTestBusiness, createMembership, deleteTestBusiness, TestBusiness } from '../utils/tenant-helpers';
+import { createTestUser } from '../utils/laravel-helpers';
+import { createTestBusiness, createMembership, TestBusiness } from '../utils/tenant-helpers';
+import { navigateTo, waitForURL, waitForInertiaNavigation } from '../utils';
+import { createTestCleanup } from '../utils/test-cleanup';
+import { TestDataFactory } from '../factories';
 
 test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
   let testUserEmail: string;
@@ -9,39 +12,37 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
   let businessA: TestBusiness;
   let businessB: TestBusiness;
   let userId: number;
+  const cleanup = createTestCleanup();
 
   test.beforeAll(async ({ request }) => {
-    // Criar usuário de teste
-    testUserEmail = `tenant-test-${Date.now()}@example.com`;
+    // Criar usuário de teste usando Factory
+    testUserEmail = TestDataFactory.generateEmail('tenant-test');
     testPassword = 'password123';
     userId = await createTestUser(testUserEmail, testPassword, 'Usuário Teste Tenant', request);
+    cleanup.register('users', userId);
 
-    // Criar dois businesses
+    // Criar dois businesses usando Factory
+    const businessAData = TestDataFactory.generateBusinessData({ name: 'Business A' });
     businessA = await createTestBusiness(request, {
-      name: 'Business A',
-      slug: `business-a-${Date.now()}`,
+      name: businessAData.name,
+      slug: businessAData.slug,
     });
+    cleanup.register('businesses', businessA.business_id);
 
+    const businessBData = TestDataFactory.generateBusinessData({ name: 'Business B' });
     businessB = await createTestBusiness(request, {
-      name: 'Business B',
-      slug: `business-b-${Date.now()}`,
+      name: businessBData.name,
+      slug: businessBData.slug,
     });
+    cleanup.register('businesses', businessB.business_id);
 
     // Criar membership apenas para business A
     await createMembership(request, userId, businessA.business_id);
   });
 
   test.afterAll(async ({ request }) => {
-    // Cleanup
-    if (userId) {
-      await deleteTestUserByEmail(testUserEmail, request);
-    }
-    if (businessA?.business_id) {
-      await deleteTestBusiness(request, businessA.business_id);
-    }
-    if (businessB?.business_id) {
-      await deleteTestBusiness(request, businessB.business_id);
-    }
+    // Limpar recursos usando TestCleanup
+    await cleanup.cleanup(request);
   });
 
   test('deve validar que usuário só acessa tenants com membership', async ({ page }) => {
@@ -51,19 +52,17 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
     });
 
     // Aguardar redirecionamento para dashboard
-    await page.waitForURL(/\/dashboard/, { timeout: 10000 });
+    await waitForURL(page, /\/dashboard/, 10000);
 
     // Tentar acessar business B diretamente (sem membership)
-    await page.goto(`/${businessB.slug}/dashboard`);
+    await navigateTo(page, `/${businessB.slug}/dashboard`);
 
     // Deve redirecionar para login ou mostrar erro
     // O sistema deve detectar que o usuário não tem membership neste business
-    await page.waitForTimeout(2000);
-
     const currentUrl = page.url();
     const isRedirected = currentUrl.includes('/login') || 
                         currentUrl.includes('/select-tenant') ||
-                        currentUrl.includes('/dashboard') === false;
+                        !currentUrl.includes('/dashboard');
 
     expect(isRedirected).toBeTruthy();
   });
@@ -72,26 +71,25 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
     await ensureAuthenticated(page, {
       credentials: { email: testUserEmail, password: testPassword },
     });
-    await page.waitForURL(/\/dashboard/, { timeout: 10000 });
+    await waitForURL(page, /\/dashboard/, 10000);
 
     // Navegar para business A usando slug
-    await page.goto(`/${businessA.slug}/dashboard`);
-    await page.waitForTimeout(1000);
+    await navigateTo(page, `/${businessA.slug}/dashboard`);
 
     // Verificar que slug foi salvo no localStorage
     const lastSlug = await page.evaluate(() => localStorage.getItem('last_business_slug'));
     expect(lastSlug).toBe(businessA.slug);
 
     // Logout e login novamente
-    await page.goto('/logout');
-    await page.waitForURL(/\/login/, { timeout: 5000 });
+    await navigateTo(page, '/logout');
+    await waitForURL(page, /\/login/, 5000);
 
     await ensureAuthenticated(page, {
       credentials: { email: testUserEmail, password: testPassword },
     });
 
     // Verificar que o sistema tentou usar o último slug (pode redirecionar ou manter contexto)
-    await page.waitForTimeout(2000);
+    await waitForInertiaNavigation(page);
     const finalUrl = page.url();
     
     // O sistema pode redirecionar para o último tenant ou manter no dashboard genérico
@@ -102,7 +100,7 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
     await ensureAuthenticated(page, {
       credentials: { email: testUserEmail, password: testPassword },
     });
-    await page.waitForURL(/\/dashboard/, { timeout: 10000 });
+    await waitForURL(page, /\/dashboard/, 10000);
 
     // Obter token da sessão
     const cookies = await page.context().cookies();
@@ -131,18 +129,21 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
     }
   });
 
-  test('deve bloquear acesso a dados de outro tenant', async ({ page }) => {
-    // Criar business C sem membership para este usuário
-    const businessC = await createTestBusiness(await page.request, {
-      name: 'Business C',
-      slug: `business-c-${Date.now()}`,
+  test('deve bloquear acesso a dados de outro tenant', async ({ page, request }) => {
+    // Criar business C sem membership para este usuário usando Factory
+    const businessCData = TestDataFactory.generateBusinessData({ name: 'Business C' });
+    const businessC = await createTestBusiness(request, {
+      name: businessCData.name,
+      slug: businessCData.slug,
     });
+    const testCleanup = createTestCleanup();
+    testCleanup.register('businesses', businessC.business_id);
 
     try {
       await ensureAuthenticated(page, {
-      credentials: { email: testUserEmail, password: testPassword },
-    });
-      await page.waitForURL(/\/dashboard/, { timeout: 10000 });
+        credentials: { email: testUserEmail, password: testPassword },
+      });
+      await waitForURL(page, /\/dashboard/, 10000);
 
       // Tentar fazer request para business C
       const cookies = await page.context().cookies();
@@ -168,7 +169,7 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
         }
       }
     } finally {
-      await deleteTestBusiness(await page.request, businessC.business_id);
+      await testCleanup.cleanup(request);
     }
   });
 });
