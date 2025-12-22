@@ -32,18 +32,18 @@
             <div class="flex items-center gap-2">
               <span class="text-xs text-neutral-600 dark:text-neutral-400">Visto</span>
               <ToggleSwitch
-                :key="`viewed-${version.version}`"
-                :modelValue="getVersionStatus(version.version).is_viewed"
-                :loading="getVersionStatus(version.version).saving?.is_viewed || false"
+                :key="`viewed-${version.version}-${versionStatus[version.version]?.is_viewed ?? false}`"
+                :modelValue="versionStatus[version.version]?.is_viewed ?? false"
+                :loading="versionStatus[version.version]?.saving?.is_viewed ?? false"
                 @update:modelValue="(val) => updateVersionStatus(version.version, 'is_viewed', val)"
               />
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs text-neutral-600 dark:text-neutral-400">Testado</span>
               <ToggleSwitch
-                :key="`tested-${version.version}`"
-                :modelValue="getVersionStatus(version.version).is_tested"
-                :loading="getVersionStatus(version.version).saving?.is_tested || false"
+                :key="`tested-${version.version}-${versionStatus[version.version]?.is_tested ?? false}`"
+                :modelValue="versionStatus[version.version]?.is_tested ?? false"
+                :loading="versionStatus[version.version]?.saving?.is_tested ?? false"
                 @update:modelValue="(val) => updateVersionStatus(version.version, 'is_tested', val)"
               />
             </div>
@@ -98,42 +98,42 @@
                       :id="`feedback-satisfaction-${version.version}`"
                       label="Satisfação"
                       type="rating-10"
-                      :value="getVersionStatus(version.version).feedback?.satisfaction || 0"
+                      :value="versionStatus[version.version]?.feedback?.satisfaction || 0"
                       @update:value="(val) => updateFeedback(version.version, 'satisfaction', val)"
                     />
                     <FormField
                       :id="`feedback-functionality-${version.version}`"
                       label="Funcionalidade"
                       type="rating-10"
-                      :value="getVersionStatus(version.version).feedback?.functionality || 0"
+                      :value="versionStatus[version.version]?.feedback?.functionality || 0"
                       @update:value="(val) => updateFeedback(version.version, 'functionality', val)"
                     />
                     <FormField
                       :id="`feedback-design-${version.version}`"
                       label="Design"
                       type="rating-10"
-                      :value="getVersionStatus(version.version).feedback?.design || 0"
+                      :value="versionStatus[version.version]?.feedback?.design || 0"
                       @update:value="(val) => updateFeedback(version.version, 'design', val)"
                     />
                     <FormField
                       :id="`feedback-userexperience-${version.version}`"
                       label="Experiência do Usuário"
                       type="rating-10"
-                      :value="getVersionStatus(version.version).feedback?.userexperience || 0"
+                      :value="versionStatus[version.version]?.feedback?.userexperience || 0"
                       @update:value="(val) => updateFeedback(version.version, 'userexperience', val)"
                     />
                     <FormField
                       :id="`feedback-performance-${version.version}`"
                       label="Performance"
                       type="rating-10"
-                      :value="getVersionStatus(version.version).feedback?.performance || 0"
+                      :value="versionStatus[version.version]?.feedback?.performance || 0"
                       @update:value="(val) => updateFeedback(version.version, 'performance', val)"
                     />
                     <FormField
                       :id="`feedback-utility-${version.version}`"
                       label="Utilidade"
                       type="rating-10"
-                      :value="getVersionStatus(version.version).feedback?.utility || 0"
+                      :value="versionStatus[version.version]?.feedback?.utility || 0"
                       @update:value="(val) => updateFeedback(version.version, 'utility', val)"
                     />
                   </div>
@@ -142,7 +142,7 @@
                       :id="`feedback-comment-${version.version}`"
                       label="Comentário"
                       type="textarea"
-                      :value="getVersionStatus(version.version).feedback?.comment || ''"
+                      :value="versionStatus[version.version]?.feedback?.comment || ''"
                       placeholder="Deixe seu comentário sobre esta versão..."
                       :rows="3"
                       @update:value="(val) => updateFeedback(version.version, 'comment', val)"
@@ -152,7 +152,7 @@
                       :id="`feedback-bugreport-${version.version}`"
                       label="Relatório de Bug"
                       type="textarea"
-                      :value="getVersionStatus(version.version).feedback?.bugreport || ''"
+                      :value="versionStatus[version.version]?.feedback?.bugreport || ''"
                       placeholder="Descreva algum bug encontrado..."
                       :rows="3"
                       @update:value="(val) => updateFeedback(version.version, 'bugreport', val)"
@@ -369,12 +369,11 @@ const versionStatus = ref<Record<string, {
   }
 }>>({})
 
-// Funções helper para garantir isolamento completo do estado por versão
-const getVersionStatus = (version: string) => {
-  // Sempre retorna um novo objeto para evitar referências compartilhadas
-  const status = versionStatus.value[version]
-  if (!status) {
-    return {
+// Função para obter o status de uma versão (retorna referência direta do ref)
+const getVersionStatusRef = (version: string) => {
+  if (!versionStatus.value[version]) {
+    // Inicializa com um objeto completamente novo e isolado
+    versionStatus.value[version] = {
       is_viewed: false,
       is_tested: false,
       open_count: 0,
@@ -382,40 +381,48 @@ const getVersionStatus = (version: string) => {
       saving: {
         is_viewed: false,
         is_tested: false,
+        feedback: false,
       },
     }
   }
-  // Retorna uma cópia profunda para garantir isolamento
-  return {
-    is_viewed: status.is_viewed ?? false,
-    is_tested: status.is_tested ?? false,
-    open_count: status.open_count ?? 0,
-    feedback: status.feedback ? { ...status.feedback } : null,
-    saving: {
-      is_viewed: status.saving?.is_viewed ?? false,
-      is_tested: status.saving?.is_tested ?? false,
-      feedback: status.saving?.feedback ?? false,
-    },
-  }
+  return versionStatus.value[version]
 }
 
-const setVersionStatus = (version: string, updates: Partial<typeof versionStatus.value[string]>) => {
-  const current = getVersionStatus(version)
+// Função para atualizar o status de uma versão específica
+// IMPORTANTE: Esta função sempre cria um NOVO objeto para evitar referências compartilhadas
+const updateVersionStatusValue = (version: string, updates: {
+  is_viewed?: boolean
+  is_tested?: boolean
+  open_count?: number
+  feedback?: typeof versionStatus.value[string]['feedback']
+  saving?: {
+    is_viewed?: boolean
+    is_tested?: boolean
+    feedback?: boolean
+  }
+}) => {
+  // Obtém o estado atual (ou cria um novo se não existir)
+  const current = getVersionStatusRef(version)
   
-  // CRIA um novo objeto completamente isolado
+  // CRIA um NOVO objeto completamente isolado para esta versão específica
+  // Isso garante que cada versão tenha sua própria referência de objeto
   const newStatus: typeof versionStatus.value[string] = {
     is_viewed: updates.is_viewed !== undefined ? updates.is_viewed : current.is_viewed,
     is_tested: updates.is_tested !== undefined ? updates.is_tested : current.is_tested,
     open_count: updates.open_count !== undefined ? updates.open_count : current.open_count,
-    feedback: updates.feedback !== undefined ? (updates.feedback ? { ...updates.feedback } : null) : (current.feedback ? { ...current.feedback } : null),
+    feedback: updates.feedback !== undefined 
+      ? (updates.feedback ? { ...updates.feedback } : null)
+      : (current.feedback ? { ...current.feedback } : null),
     saving: {
+      // CRIA um NOVO objeto saving para garantir isolamento completo
       is_viewed: updates.saving?.is_viewed !== undefined ? updates.saving.is_viewed : current.saving.is_viewed,
       is_tested: updates.saving?.is_tested !== undefined ? updates.saving.is_tested : current.saving.is_tested,
-      feedback: updates.saving?.feedback !== undefined ? updates.saving.feedback : current.saving.feedback,
+      feedback: updates.saving?.feedback !== undefined ? updates.saving.feedback : (current.saving?.feedback ?? false),
     },
   }
   
-  // Atribui o novo objeto ao ref para garantir reatividade isolada
+  // IMPORTANTE: Atualiza apenas a versão específica sem criar um novo objeto para o Record inteiro
+  // Isso evita re-renderização de todos os componentes e garante isolamento
   versionStatus.value[version] = newStatus
 }
 
@@ -540,8 +547,8 @@ const loadVersionData = async (version: string) => {
     const data = response?.data || response
 
     if (data) {
-      // Usa a função helper para garantir isolamento completo
-      setVersionStatus(version, {
+      // CRIA um novo objeto completamente isolado para esta versão específica
+      updateVersionStatusValue(version, {
         is_viewed: data.is_viewed || false,
         is_tested: data.is_tested || false,
         open_count: data.open_count || 0,
@@ -549,13 +556,14 @@ const loadVersionData = async (version: string) => {
         saving: {
           is_viewed: false,
           is_tested: false,
+          feedback: false,
         },
       })
     }
   } catch (err) {
     console.error(`Erro ao carregar dados da versão ${version}:`, err)
-    // Usa a função helper para garantir isolamento completo
-    setVersionStatus(version, {
+    // CRIA um novo objeto completamente isolado para esta versão específica
+    updateVersionStatusValue(version, {
       is_viewed: false,
       is_tested: false,
       open_count: 0,
@@ -563,6 +571,7 @@ const loadVersionData = async (version: string) => {
       saving: {
         is_viewed: false,
         is_tested: false,
+        feedback: false,
       },
     })
   }
@@ -585,21 +594,32 @@ const incrementOpenCount = async (version: string) => {
 }
 
 const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tested', value: boolean) => {
-  console.log(`[updateVersionStatus] Iniciando atualização para versão ${version}, campo ${field}, valor ${value}`)
-  console.log(`[updateVersionStatus] Estado ANTES da atualização:`, JSON.parse(JSON.stringify(getVersionStatus(version))))
+  console.log(`[updateVersionStatus] === INÍCIO === Versão: ${version}, Campo: ${field}, Valor: ${value}`)
+  
+  // Garante que o objeto existe para esta versão específica
+  const currentBefore = getVersionStatusRef(version)
+  console.log(`[updateVersionStatus] Estado ANTES para versão ${version}:`, {
+    is_viewed: currentBefore.is_viewed,
+    is_tested: currentBefore.is_tested,
+    saving: { ...currentBefore.saving },
+  })
 
-  // CRIA um novo objeto completamente isolado para esta versão específica
-  const current = getVersionStatus(version)
-  versionStatus.value[version] = {
-    ...current,
+  // CRIA um novo objeto completamente isolado APENAS para esta versão específica
+  // Apenas o campo específico recebe loading=true
+  updateVersionStatusValue(version, {
     saving: {
-      is_viewed: field === 'is_viewed' ? true : current.saving.is_viewed,
-      is_tested: field === 'is_tested' ? true : current.saving.is_tested,
-      feedback: current.saving.feedback ?? false,
+      is_viewed: field === 'is_viewed' ? true : currentBefore.saving.is_viewed,
+      is_tested: field === 'is_tested' ? true : currentBefore.saving.is_tested,
+      feedback: currentBefore.saving.feedback ?? false,
     },
-  }
+  })
 
-  console.log(`[updateVersionStatus] Estado DEPOIS de definir loading:`, JSON.parse(JSON.stringify(getVersionStatus(version))))
+  const currentAfter = getVersionStatusRef(version)
+  console.log(`[updateVersionStatus] Estado DEPOIS de definir loading para versão ${version}:`, {
+    is_viewed: currentAfter.is_viewed,
+    is_tested: currentAfter.is_tested,
+    saving: { ...currentAfter.saving },
+  })
 
   try {
     console.log(`Atualizando ${field} para versão ${version}:`, value)
@@ -616,37 +636,52 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
     console.log('Dados extraídos da API:', apiData)
 
     if (apiData) {
-      // CRIA um novo objeto completamente isolado para esta versão específica
-      const current = getVersionStatus(version)
-      versionStatus.value[version] = {
+      // CRIA um novo objeto completamente isolado APENAS para esta versão específica
+      const current = getVersionStatusRef(version)
+      console.log(`[updateVersionStatus] Atualizando com dados da API para versão ${version}:`, apiData)
+      
+      updateVersionStatusValue(version, {
         is_viewed: typeof apiData.is_viewed !== 'undefined' ? apiData.is_viewed : current.is_viewed,
         is_tested: typeof apiData.is_tested !== 'undefined' ? apiData.is_tested : current.is_tested,
-        open_count: current.open_count,
-        feedback: current.feedback ? { ...current.feedback } : null,
+        [field]: value, // Garante que o campo específico está atualizado
         saving: {
           is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
           is_tested: field === 'is_tested' ? false : current.saving.is_tested,
           feedback: current.saving.feedback ?? false,
         },
-      }
-      // Garante que o campo específico está atualizado
-      versionStatus.value[version][field] = value
+      })
 
-      console.log(`Status ${field} atualizado com sucesso para versão ${version}:`, value)
-      console.log(`[updateVersionStatus] Estado FINAL:`, JSON.parse(JSON.stringify(getVersionStatus(version))))
+      const finalStatus = getVersionStatusRef(version)
+      console.log(`[updateVersionStatus] Status ${field} atualizado com sucesso para versão ${version}:`, value)
+      console.log(`[updateVersionStatus] Estado FINAL para versão ${version}:`, {
+        is_viewed: finalStatus.is_viewed,
+        is_tested: finalStatus.is_tested,
+        saving: { ...finalStatus.saving },
+      })
+      
+      // Verifica se outras versões foram afetadas (debug)
+      Object.keys(versionStatus.value).forEach(v => {
+        if (v !== version) {
+          const otherStatus = versionStatus.value[v]
+          console.log(`[updateVersionStatus] Estado de outra versão ${v}:`, {
+            is_viewed: otherStatus.is_viewed,
+            is_tested: otherStatus.is_tested,
+            saving: { ...otherStatus.saving },
+          })
+        }
+      })
     } else {
       console.warn('Resposta vazia ou inválida, mas atualizando localmente')
-      // CRIA um novo objeto completamente isolado
-      const current = getVersionStatus(version)
-      versionStatus.value[version] = {
-        ...current,
+      // CRIA um novo objeto completamente isolado APENAS para esta versão específica
+      const current = getVersionStatusRef(version)
+      updateVersionStatusValue(version, {
         [field]: value,
         saving: {
           is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
           is_tested: field === 'is_tested' ? false : current.saving.is_tested,
           feedback: current.saving.feedback ?? false,
         },
-      }
+      })
     }
   } catch (err: any) {
     console.error(`Erro ao atualizar ${field} para versão ${version}:`, err)
@@ -657,28 +692,26 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       headers: err?.response?.headers,
     })
     // Reverte o valor em caso de erro - CRIA um novo objeto completamente isolado
-    const current = getVersionStatus(version)
-    versionStatus.value[version] = {
-      ...current,
+    const current = getVersionStatusRef(version)
+    updateVersionStatusValue(version, {
       [field]: !value,
       saving: {
         is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
         is_tested: field === 'is_tested' ? false : current.saving.is_tested,
         feedback: current.saving.feedback ?? false,
       },
-    }
+    })
   } finally {
     // Remove o loading apenas para o campo específico da versão específica
-    // CRIA um novo objeto completamente isolado
-    const current = getVersionStatus(version)
-    versionStatus.value[version] = {
-      ...current,
+    // CRIA um novo objeto completamente isolado APENAS para esta versão específica
+    const current = getVersionStatusRef(version)
+    updateVersionStatusValue(version, {
       saving: {
         is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
         is_tested: field === 'is_tested' ? false : current.saving.is_tested,
         feedback: current.saving.feedback ?? false,
       },
-    }
+    })
   }
 }
 
@@ -698,18 +731,18 @@ const updateFeedback = async (version: string, field: string, value: any) => {
     }
   }
 
-  // Usa a função helper para garantir isolamento completo
-  const currentStatus = getVersionStatus(version)
+  // CRIA um novo objeto completamente isolado para esta versão específica
+  const currentStatus = getVersionStatusRef(version)
 
   if (!currentStatus.feedback) {
-    setVersionStatus(version, {
+    updateVersionStatusValue(version, {
       feedback: {},
     })
   }
 
   // Atualiza localmente primeiro usando a função helper
-  const currentFeedback = getVersionStatus(version).feedback || {}
-  setVersionStatus(version, {
+  const currentFeedback = getVersionStatusRef(version).feedback || {}
+  updateVersionStatusValue(version, {
     feedback: {
       ...currentFeedback,
       [field]: value,
@@ -723,8 +756,8 @@ const updateFeedback = async (version: string, field: string, value: any) => {
   clearTimeout((versionStatus.value[version] as any).feedbackTimeout)
   ;(versionStatus.value[version] as any).feedbackTimeout = setTimeout(async () => {
     try {
-      const currentStatus = getVersionStatus(version)
-      const feedback = { ...currentStatus.feedback }
+      const currentStatus = getVersionStatusRef(version)
+      const feedback = currentStatus.feedback ? { ...currentStatus.feedback } : {}
       const response = await postJSON('/v1/changelog/update-status', {
         version,
         feedback,
@@ -732,16 +765,17 @@ const updateFeedback = async (version: string, field: string, value: any) => {
 
       const data = response?.data || response
       if (data && data.feedback) {
-        // Usa a função helper para garantir isolamento completo
-        setVersionStatus(version, {
+        // CRIA um novo objeto completamente isolado para esta versão específica
+        updateVersionStatusValue(version, {
           feedback: data.feedback,
         })
       }
     } catch (err) {
       console.error(`Erro ao atualizar feedback para versão ${version}:`, err)
     } finally {
-      // Usa a função helper para garantir isolamento completo
-      setVersionStatus(version, {
+      // CRIA um novo objeto completamente isolado para esta versão específica
+      const current = getVersionStatusRef(version)
+      updateVersionStatusValue(version, {
         saving: {
           feedback: false,
         },
