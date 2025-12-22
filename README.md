@@ -1,7 +1,7 @@
 
 <div align="center">
 
-<h1>Sistema de Clínica</h1>
+<h1>Alpha Clinic</h1>
 <h2>Sistema para gerenciar agendamentos</h2>
 <p><strong>Laravel 12 + Vue 3 (Inertia) + PostgreSQL</strong><br/>Arquitetura limpa, multi-tenant por <code>business</code>, APIs padronizadas e testes completos.</p>
 
