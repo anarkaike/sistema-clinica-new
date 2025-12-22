@@ -55,6 +55,13 @@ Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->gr
     Route::post('v1/uploads', [\App\Http\Controllers\Api\UploadController::class, 'store'])->middleware('auth:sanctum');
     Route::post('v1/uploads/sign', [\App\Http\Controllers\Api\UploadController::class, 'sign'])->middleware('auth:sanctum');
 
+    Route::get('v1/changelog', [\App\Http\Controllers\Api\ChangelogController::class, 'index'])->middleware('auth:sanctum');
+    Route::post('v1/changelog/mark-viewed', [\App\Http\Controllers\Api\ChangelogController::class, 'markAsViewed'])->middleware('auth:sanctum');
+    Route::post('v1/changelog/mark-multiple-viewed', [\App\Http\Controllers\Api\ChangelogController::class, 'markMultipleAsViewed'])->middleware('auth:sanctum');
+    Route::post('v1/changelog/increment-open-count', [\App\Http\Controllers\Api\ChangelogController::class, 'incrementOpenCount'])->middleware('auth:sanctum');
+    Route::post('v1/changelog/update-status', [\App\Http\Controllers\Api\ChangelogController::class, 'updateVersionStatus'])->middleware('auth:sanctum');
+    Route::get('v1/changelog/{version}/data', [\App\Http\Controllers\Api\ChangelogController::class, 'getVersionData'])->middleware('auth:sanctum');
+
     // Recursos públicos necessários para registro (apenas listagem e consulta)
     Route::prefix('v1')->group(function () {
         Orion::resource('market-verticals', \App\Http\Controllers\Api\MarketVerticalController::class)->only(['index', 'show']);

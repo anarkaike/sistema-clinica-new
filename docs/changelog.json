@@ -1,0 +1,248 @@
+{
+  "current_version": "1.0.0",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "type": "production",
+      "name": "Sistema de Changelog",
+      "description": "<p>Bem-vindo ao sistema de changelog! Agora você será notificado sobre todas as novidades e melhorias do sistema.</p><p>Este é um exemplo de como o changelog funciona. Você pode usar <strong>HTML</strong> para formatar o conteúdo.</p>",
+      "image": "/changelog-images/print-tela-dashboard.png",
+      "images": [
+        {
+          "name": "Dashboard",
+          "description": "Dashboard do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        },
+        {
+          "name": "Dashboard",
+          "description": "Gerenciamento de usuários",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        },
+        {
+          "name": "Dashboard",
+          "description": "Dashboard do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        }
+      ],
+      "date": "2025-12-21T23:00:00Z",
+      "modules": [
+        {
+          "name": "Changelog",
+          "files": [
+            {
+              "name": "Changelog.json",
+              "description": "Arquivo de changelog do sistema",
+              "path": "/docs/changelog.json"
+            }
+          ]
+        }
+      ],
+      "screens": [
+        {
+          "name": "Dashboard",
+          "description": "Dashboard do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        },
+        {
+          "name": "Users",
+          "description": "Gerenciamento de usuários",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        },
+        {
+          "name": "Dashboard",
+          "description": "Dashboard do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        }
+      ],
+      "involved": [
+        {
+          "name": "Junio de Almeida",
+          "role": "Developer",
+          "email": "junio@gmail.com"
+        },
+        {
+          "name": "João da Silva",
+          "role": "Designer",
+          "email": "joao@gmail.com"
+        },
+        {
+          "name": "Maria Oliveira",
+          "role": "Product Owner",
+          "email": "maria@gmail.com"
+        },
+        {
+          "name": "Eloisa Vieira",
+          "role": "Gerente de Projetos",
+          "email": "eloisa@gmail.com"
+        },
+        {
+          "name": "Mesori Carvalho",
+          "role": "Cliente",
+          "email": "mesori@gmail.com"
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "type": "production",
+      "name": "Sistema de Changelog",
+      "description": "<p>Bem-vindo ao sistema de changelog! Agora você será notificado sobre todas as novidades e melhorias do sistema.</p><p>Este é um exemplo de como o changelog funciona. Você pode usar <strong>HTML</strong> para formatar o conteúdo.</p>",
+      "image": "/changelog-images/print-tela-dashboard.png",
+      "images": [
+        {
+          "name": "Dashboard",
+          "description": "Dashboard do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        },
+        {
+          "name": "Dashboard",
+          "description": "Gerenciamento de usuários",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        },
+        {
+          "name": "Dashboard",
+          "description": "Dashboard do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        }
+      ],
+      "date": "2025-12-21T23:00:00Z",
+      "modules": [
+        {
+          "name": "Changelog",
+          "files": [
+            {
+              "name": "Changelog.json",
+              "description": "Arquivo de changelog do sistema",
+              "path": "/docs/changelog.json"
+            }
+          ]
+        }
+      ],
+      "screens": [
+        {
+          "name": "Dashboard",
+          "description": "Dashboard do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        },
+        {
+          "name": "Users",
+          "description": "Gerenciamento de usuários",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        },
+        {
+          "name": "Dashboard",
+          "description": "Dashboard do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        }
+      ],
+      "involved": [
+        {
+          "name": "Junio de Almeida",
+          "role": "Developer",
+          "email": "junio@gmail.com"
+        },
+        {
+          "name": "João da Silva",
+          "role": "Designer",
+          "email": "joao@gmail.com"
+        },
+        {
+          "name": "Maria Oliveira",
+          "role": "Product Owner",
+          "email": "maria@gmail.com"
+        },
+        {
+          "name": "Eloisa Vieira",
+          "role": "Gerente de Projetos",
+          "email": "eloisa@gmail.com"
+        },
+        {
+          "name": "Mesori Carvalho",
+          "role": "Cliente",
+          "email": "mesori@gmail.com"
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "type": "production",
+      "name": "Sistema de Changelog",
+      "description": "<p>Bem-vindo ao sistema de changelog! Agora você será notificado sobre todas as novidades e melhorias do sistema.</p><p>Este é um exemplo de como o changelog funciona. Você pode usar <strong>HTML</strong> para formatar o conteúdo.</p>",
+      "image": "/changelog-images/print-tela-dashboard.png",
+      "images": [
+        {
+          "name": "Dashboard",
+          "description": "Dashboard do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        },
+        {
+          "name": "Dashboard",
+          "description": "Gerenciamento de usuários",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        },
+        {
+          "name": "Dashboard",
+          "description": "Dashboard do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        }
+      ],
+      "date": "2025-12-21T23:00:00Z",
+      "modules": [
+        {
+          "name": "Changelog",
+          "files": [
+            {
+              "name": "Changelog.json",
+              "description": "Arquivo de changelog do sistema",
+              "path": "/docs/changelog.json"
+            }
+          ]
+        }
+      ],
+      "screens": [
+        {
+          "name": "Dashboard",
+          "description": "Dashboard do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        },
+        {
+          "name": "Users",
+          "description": "Gerenciamento de usuários",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        },
+        {
+          "name": "Dashboard",
+          "description": "Dashboard do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        }
+      ],
+      "involved": [
+        {
+          "name": "Junio de Almeida",
+          "role": "Developer",
+          "email": "junio@gmail.com"
+        },
+        {
+          "name": "João da Silva",
+          "role": "Designer",
+          "email": "joao@gmail.com"
+        },
+        {
+          "name": "Maria Oliveira",
+          "role": "Product Owner",
+          "email": "maria@gmail.com"
+        },
+        {
+          "name": "Eloisa Vieira",
+          "role": "Gerente de Projetos",
+          "email": "eloisa@gmail.com"
+        },
+        {
+          "name": "Mesori Carvalho",
+          "role": "Cliente",
+          "email": "mesori@gmail.com"
+        }
+      ]
+    }
+  ]
+}

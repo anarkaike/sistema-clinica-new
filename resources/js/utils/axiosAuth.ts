@@ -64,13 +64,6 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
           })
         }
       }
-      
-      // Adicionar X-Business-Slug se disponível no localStorage
-      const lastBusinessSlug = typeof window !== 'undefined' ? localStorage.getItem('last_business_slug') : null
-      if (lastBusinessSlug && !config.headers?.['X-Business-Slug']) {
-        config.headers = (config.headers || ({} as any)) as any
-        ;(config.headers as any)['X-Business-Slug'] = lastBusinessSlug
-      }
     }
     
     const token = auth.token
