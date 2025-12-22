@@ -32,16 +32,18 @@
             <div class="flex items-center gap-2">
               <span class="text-xs text-neutral-600 dark:text-neutral-400">Visto</span>
               <ToggleSwitch
-                :modelValue="versionStatus[version.version]?.is_viewed || false"
-                :loading="versionStatus[version.version]?.saving?.is_viewed || false"
+                :key="`viewed-${version.version}`"
+                :modelValue="getVersionStatus(version.version).is_viewed"
+                :loading="getVersionStatus(version.version).saving?.is_viewed || false"
                 @update:modelValue="(val) => updateVersionStatus(version.version, 'is_viewed', val)"
               />
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs text-neutral-600 dark:text-neutral-400">Testado</span>
               <ToggleSwitch
-                :modelValue="versionStatus[version.version]?.is_tested || false"
-                :loading="versionStatus[version.version]?.saving?.is_tested || false"
+                :key="`tested-${version.version}`"
+                :modelValue="getVersionStatus(version.version).is_tested"
+                :loading="getVersionStatus(version.version).saving?.is_tested || false"
                 @update:modelValue="(val) => updateVersionStatus(version.version, 'is_tested', val)"
               />
             </div>
@@ -96,42 +98,42 @@
                       :id="`feedback-satisfaction-${version.version}`"
                       label="Satisfação"
                       type="rating-10"
-                      :value="versionStatus[version.version]?.feedback?.satisfaction || 0"
+                      :value="getVersionStatus(version.version).feedback?.satisfaction || 0"
                       @update:value="(val) => updateFeedback(version.version, 'satisfaction', val)"
                     />
                     <FormField
                       :id="`feedback-functionality-${version.version}`"
                       label="Funcionalidade"
                       type="rating-10"
-                      :value="versionStatus[version.version]?.feedback?.functionality || 0"
+                      :value="getVersionStatus(version.version).feedback?.functionality || 0"
                       @update:value="(val) => updateFeedback(version.version, 'functionality', val)"
                     />
                     <FormField
                       :id="`feedback-design-${version.version}`"
                       label="Design"
                       type="rating-10"
-                      :value="versionStatus[version.version]?.feedback?.design || 0"
+                      :value="getVersionStatus(version.version).feedback?.design || 0"
                       @update:value="(val) => updateFeedback(version.version, 'design', val)"
                     />
                     <FormField
                       :id="`feedback-userexperience-${version.version}`"
                       label="Experiência do Usuário"
                       type="rating-10"
-                      :value="versionStatus[version.version]?.feedback?.userexperience || 0"
+                      :value="getVersionStatus(version.version).feedback?.userexperience || 0"
                       @update:value="(val) => updateFeedback(version.version, 'userexperience', val)"
                     />
                     <FormField
                       :id="`feedback-performance-${version.version}`"
                       label="Performance"
                       type="rating-10"
-                      :value="versionStatus[version.version]?.feedback?.performance || 0"
+                      :value="getVersionStatus(version.version).feedback?.performance || 0"
                       @update:value="(val) => updateFeedback(version.version, 'performance', val)"
                     />
                     <FormField
                       :id="`feedback-utility-${version.version}`"
                       label="Utilidade"
                       type="rating-10"
-                      :value="versionStatus[version.version]?.feedback?.utility || 0"
+                      :value="getVersionStatus(version.version).feedback?.utility || 0"
                       @update:value="(val) => updateFeedback(version.version, 'utility', val)"
                     />
                   </div>
@@ -140,7 +142,7 @@
                       :id="`feedback-comment-${version.version}`"
                       label="Comentário"
                       type="textarea"
-                      :value="versionStatus[version.version]?.feedback?.comment || ''"
+                      :value="getVersionStatus(version.version).feedback?.comment || ''"
                       placeholder="Deixe seu comentário sobre esta versão..."
                       :rows="3"
                       @update:value="(val) => updateFeedback(version.version, 'comment', val)"
@@ -150,7 +152,7 @@
                       :id="`feedback-bugreport-${version.version}`"
                       label="Relatório de Bug"
                       type="textarea"
-                      :value="versionStatus[version.version]?.feedback?.bugreport || ''"
+                      :value="getVersionStatus(version.version).feedback?.bugreport || ''"
                       placeholder="Descreva algum bug encontrado..."
                       :rows="3"
                       @update:value="(val) => updateFeedback(version.version, 'bugreport', val)"
@@ -367,6 +369,32 @@ const versionStatus = ref<Record<string, {
   }
 }>>({})
 
+// Funções helper para garantir isolamento completo do estado por versão
+const getVersionStatus = (version: string) => {
+  return versionStatus.value[version] || {
+    is_viewed: false,
+    is_tested: false,
+    open_count: 0,
+    feedback: null,
+    saving: {
+      is_viewed: false,
+      is_tested: false,
+    },
+  }
+}
+
+const setVersionStatus = (version: string, updates: Partial<typeof versionStatus.value[string]>) => {
+  const current = getVersionStatus(version)
+  versionStatus.value[version] = {
+    ...current,
+    ...updates,
+    saving: {
+      ...current.saving,
+      ...(updates.saving || {}),
+    },
+  }
+}
+
 // Funções para gerenciar URL
 const updateUrlParams = (expanded: string[]) => {
   try {
@@ -488,8 +516,8 @@ const loadVersionData = async (version: string) => {
     const data = response?.data || response
 
     if (data) {
-      // Cria um objeto novo com saving separado para cada versão
-      versionStatus.value[version] = {
+      // Usa a função helper para garantir isolamento completo
+      setVersionStatus(version, {
         is_viewed: data.is_viewed || false,
         is_tested: data.is_tested || false,
         open_count: data.open_count || 0,
@@ -498,12 +526,12 @@ const loadVersionData = async (version: string) => {
           is_viewed: false,
           is_tested: false,
         },
-      }
+      })
     }
   } catch (err) {
     console.error(`Erro ao carregar dados da versão ${version}:`, err)
-    // Inicializa com valores padrão e saving separado para cada versão
-    versionStatus.value[version] = {
+    // Usa a função helper para garantir isolamento completo
+    setVersionStatus(version, {
       is_viewed: false,
       is_tested: false,
       open_count: 0,
@@ -512,7 +540,7 @@ const loadVersionData = async (version: string) => {
         is_viewed: false,
         is_tested: false,
       },
-    }
+    })
   }
 }
 
@@ -533,25 +561,16 @@ const incrementOpenCount = async (version: string) => {
 }
 
 const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tested', value: boolean) => {
-  // Garante que o objeto existe e tem sua própria referência de saving
-  if (!versionStatus.value[version]) {
-    versionStatus.value[version] = {
-      is_viewed: false,
-      is_tested: false,
-      open_count: 0,
-      feedback: null,
-      saving: {
-        is_viewed: false,
-        is_tested: false,
-      },
-    }
-  }
+  console.log(`[updateVersionStatus] Iniciando atualização para versão ${version}, campo ${field}, valor ${value}`)
 
-  // CRIA um novo objeto saving para garantir isolamento completo (não compartilhado)
-  versionStatus.value[version].saving = {
-    ...versionStatus.value[version].saving,
-    [field]: true,
-  }
+  // Usa a função helper para garantir isolamento completo
+  setVersionStatus(version, {
+    saving: {
+      [field]: true,
+    },
+  })
+
+  console.log(`[updateVersionStatus] Estado atualizado para versão ${version}:`, JSON.parse(JSON.stringify(getVersionStatus(version))))
 
   try {
     console.log(`Atualizando ${field} para versão ${version}:`, value)
@@ -568,36 +587,26 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
     console.log('Dados extraídos da API:', apiData)
 
     if (apiData) {
-      // Atualiza APENAS a versão específica com os valores retornados pela API
-      if (!versionStatus.value[version]) {
-        versionStatus.value[version] = {
-          is_viewed: false,
-          is_tested: false,
-          open_count: 0,
-          feedback: null,
-          saving: {
-            is_viewed: false,
-            is_tested: false,
-          },
-        }
-      }
-
-      // Atualiza apenas os campos retornados pela API para esta versão específica
-      if (typeof apiData.is_viewed !== 'undefined') {
-        versionStatus.value[version].is_viewed = apiData.is_viewed
-      }
-      if (typeof apiData.is_tested !== 'undefined') {
-        versionStatus.value[version].is_tested = apiData.is_tested
-      }
-
-      // Garante que o campo específico está atualizado
-      versionStatus.value[version][field] = value
+      // Usa a função helper para garantir isolamento completo
+      setVersionStatus(version, {
+        is_viewed: typeof apiData.is_viewed !== 'undefined' ? apiData.is_viewed : getVersionStatus(version).is_viewed,
+        is_tested: typeof apiData.is_tested !== 'undefined' ? apiData.is_tested : getVersionStatus(version).is_tested,
+        [field]: value, // Garante que o campo específico está atualizado
+        saving: {
+          [field]: false, // Remove o loading
+        },
+      })
 
       console.log(`Status ${field} atualizado com sucesso para versão ${version}:`, value)
     } else {
       console.warn('Resposta vazia ou inválida, mas atualizando localmente')
-      // Mesmo assim atualiza localmente se a requisição foi bem-sucedida
-      versionStatus.value[version][field] = value
+      // Usa a função helper para garantir isolamento completo
+      setVersionStatus(version, {
+        [field]: value,
+        saving: {
+          [field]: false,
+        },
+      })
     }
   } catch (err: any) {
     console.error(`Erro ao atualizar ${field} para versão ${version}:`, err)
@@ -607,22 +616,21 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       status: err?.response?.status,
       headers: err?.response?.headers,
     })
-    // Reverte o valor em caso de erro
-    if (versionStatus.value[version]) {
-      versionStatus.value[version][field] = !value
-    }
+    // Reverte o valor em caso de erro - usa a função helper
+    setVersionStatus(version, {
+      [field]: !value,
+      saving: {
+        [field]: false,
+      },
+    })
   } finally {
     // Remove o loading apenas para o campo específico da versão específica
-    // CRIA um novo objeto saving para garantir isolamento completo
-    if (versionStatus.value[version]) {
-      versionStatus.value[version].saving = {
-        ...(versionStatus.value[version].saving || {
-          is_viewed: false,
-          is_tested: false,
-        }),
+    // Usa a função helper para garantir isolamento completo
+    setVersionStatus(version, {
+      saving: {
         [field]: false,
-      }
-    }
+      },
+    })
   }
 }
 
@@ -642,29 +650,33 @@ const updateFeedback = async (version: string, field: string, value: any) => {
     }
   }
 
-  if (!versionStatus.value[version].feedback) {
-    versionStatus.value[version].feedback = {}
+  // Usa a função helper para garantir isolamento completo
+  const currentStatus = getVersionStatus(version)
+
+  if (!currentStatus.feedback) {
+    setVersionStatus(version, {
+      feedback: {},
+    })
   }
 
-  // CRIA um novo objeto saving para garantir isolamento completo (não compartilhado)
-  // Isso garante que cada versão tenha sua própria referência de saving
-  versionStatus.value[version].saving = {
-    ...(versionStatus.value[version].saving || {
-      is_viewed: false,
-      is_tested: false,
-      feedback: false,
-    }),
-    feedback: true,
-  }
-
-  // Atualiza localmente primeiro
-  versionStatus.value[version].feedback[field] = value
+  // Atualiza localmente primeiro usando a função helper
+  const currentFeedback = getVersionStatus(version).feedback || {}
+  setVersionStatus(version, {
+    feedback: {
+      ...currentFeedback,
+      [field]: value,
+    },
+    saving: {
+      feedback: true,
+    },
+  })
 
   // Debounce para não fazer muitas requisições
   clearTimeout((versionStatus.value[version] as any).feedbackTimeout)
   ;(versionStatus.value[version] as any).feedbackTimeout = setTimeout(async () => {
     try {
-      const feedback = { ...versionStatus.value[version].feedback }
+      const currentStatus = getVersionStatus(version)
+      const feedback = { ...currentStatus.feedback }
       const response = await postJSON('/v1/changelog/update-status', {
         version,
         feedback,
@@ -672,22 +684,20 @@ const updateFeedback = async (version: string, field: string, value: any) => {
 
       const data = response?.data || response
       if (data && data.feedback) {
-        versionStatus.value[version].feedback = data.feedback
+        // Usa a função helper para garantir isolamento completo
+        setVersionStatus(version, {
+          feedback: data.feedback,
+        })
       }
     } catch (err) {
       console.error(`Erro ao atualizar feedback para versão ${version}:`, err)
     } finally {
-      // CRIA um novo objeto saving para garantir isolamento completo
-      if (versionStatus.value[version]) {
-        versionStatus.value[version].saving = {
-          ...(versionStatus.value[version].saving || {
-            is_viewed: false,
-            is_tested: false,
-            feedback: false,
-          }),
+      // Usa a função helper para garantir isolamento completo
+      setVersionStatus(version, {
+        saving: {
           feedback: false,
-        }
-      }
+        },
+      })
     }
   }, 500)
 }
