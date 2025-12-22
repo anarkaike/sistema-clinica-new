@@ -1,0 +1,278 @@
+# Padrões de Testes E2E com Playwright
+
+> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+
+> 🔗 **Documentação Relacionada**: 
+> - [Abstração de Autenticação](../../tests/playwright/README-AUTH.md) - Sistema de autenticação
+> - [Seletores data-cy](../test-selectors-data-cy.md) - Convenções de seletores
+
+## Visão Geral
+
+Este documento descreve os padrões, helpers e Page Objects criados para facilitar a escrita e manutenção de testes E2E com Playwright. O objetivo é **reduzir código duplicado**, **melhorar a legibilidade** e **aumentar a confiabilidade** dos testes.
+
+## Estrutura de Diretórios
+
+```
+tests/playwright/
+├── page-objects/          # Page Objects (LoginPage, ServicesPage, etc)
+├── factories/             # Factories de dados de teste
+├── utils/                 # Helpers reutilizáveis
+│   ├── navigation.ts     # Helpers de navegação
+│   ├── wait-helpers.ts   # Esperas inteligentes
+│   ├── custom-assertions.ts # Assertions customizadas
+│   ├── auth-session.ts   # Autenticação
+│   └── test-cleanup.ts   # Limpeza de dados
+├── fixtures/             # Fixtures customizadas
+└── specs/                # Testes (arquivos .spec.ts)
+```
+
+## Helpers de Navegação
+
+### `navigateTo()`
+
+Navega para uma URL e aguarda carregamento completo, incluindo Inertia.js.
+
+```typescript
+import { navigateTo } from '../utils/navigation';
+
+// Navegação simples
+await navigateTo(page, '/services');
+
+// Com opções customizadas
+await navigateTo(page, '/dashboard', {
+  waitFor: 'networkidle',
+  timeout: 30_000,
+  waitForInertia: true
+});
+```
+
+### `waitForInertiaNavigation()`
+
+Aguarda navegação SPA do Inertia.js completar.
+
+```typescript
+import { waitForInertiaNavigation } from '../utils/navigation';
+
+await page.click('[data-cy="submit"]');
+await waitForInertiaNavigation(page);
+```
+
+## Helpers de Espera Inteligente
+
+### `waitForModal()`
+
+Aguarda um modal aparecer.
+
+```typescript
+import { waitForModal } from '../utils/wait-helpers';
+
+const modal = await waitForModal(page);
+await modal.locator('[data-cy="save"]').click();
+```
+
+### `waitForAnySelector()`
+
+Tenta múltiplos seletores até encontrar um visível.
+
+```typescript
+import { waitForAnySelector } from '../utils/wait-helpers';
+
+const element = await waitForAnySelector(page, [
+  '[data-cy="submit"]',
+  '[data-testid="submit"]',
+  'button:has-text("Salvar")'
+]);
+```
+
+### `waitForCondition()`
+
+Aguarda uma condição customizada ser verdadeira.
+
+```typescript
+import { waitForCondition } from '../utils/wait-helpers';
+
+await waitForCondition(
+  page,
+  () => page.locator('.loading').count() === 0,
+  10_000
+);
+```
+
+## Assertions Customizadas
+
+### `expectModalVisible()`
+
+Verifica se um modal está visível.
+
+```typescript
+import { expectModalVisible } from '../utils/custom-assertions';
+
+await expectModalVisible(page);
+```
+
+### `expectSuccessMessage()`
+
+Verifica se uma mensagem de sucesso está visível.
+
+```typescript
+import { expectSuccessMessage } from '../utils/custom-assertions';
+
+await expectSuccessMessage(page);
+await expectSuccessMessage(page, 'Serviço criado com sucesso');
+```
+
+### `expectURL()`
+
+Verifica se a URL atual corresponde a um padrão.
+
+```typescript
+import { expectURL } from '../utils/custom-assertions';
+
+await expectURL(page, /\/dashboard/);
+```
+
+## Page Objects
+
+### LoginPage
+
+```typescript
+import { LoginPage } from '../page-objects/LoginPage';
+
+const loginPage = new LoginPage(page);
+await loginPage.goto();
+await loginPage.login('user@example.com', 'password123');
+```
+
+### ServicesPage
+
+```typescript
+import { ServicesPage } from '../page-objects/ServicesPage';
+
+const servicesPage = new ServicesPage(page);
+await servicesPage.goto();
+await servicesPage.createService({
+  name: 'Massagem',
+  duration: 60,
+  price: 15000, // R$ 150,00 em centavos
+  minSessions: 1,
+  maxSessions: 1
+});
+```
+
+### DashboardPage
+
+```typescript
+import { DashboardPage } from '../page-objects/DashboardPage';
+
+const dashboard = new DashboardPage(page);
+await dashboard.goto();
+const modal = await dashboard.openChangelog();
+```
+
+## Factory de Dados
+
+### `TestDataFactory`
+
+Gera dados únicos para testes.
+
+```typescript
+import { TestDataFactory } from '../factories/test-data-factory';
+
+const serviceName = TestDataFactory.generateServiceName();
+const email = TestDataFactory.generateEmail('user');
+const business = TestDataFactory.generateBusinessData();
+```
+
+## Limpeza de Dados
+
+### `TestCleanup`
+
+Gerencia limpeza automática de recursos.
+
+```typescript
+import { createTestCleanup } from '../utils/test-cleanup';
+
+const cleanup = createTestCleanup();
+
+test('meu teste', async ({ page, request }) => {
+  const userId = await createTestUser(...);
+  cleanup.register('users', userId);
+  
+  // ... teste ...
+});
+
+test.afterEach(async ({ request }) => {
+  await cleanup.cleanup(request);
+});
+```
+
+## Padrões de Teste
+
+### Estrutura Básica
+
+```typescript
+import { test, expect } from '@playwright/test';
+import { ensureAuthenticated } from '../utils/auth-session';
+import { ServicesPage } from '../page-objects/ServicesPage';
+import { createTestCleanup } from '../utils/test-cleanup';
+
+test.describe('Serviços', () => {
+  const cleanup = createTestCleanup();
+
+  test('deve criar serviço', async ({ page, request }) => {
+    await ensureAuthenticated(page, { role: 'admin' });
+    
+    const servicesPage = new ServicesPage(page);
+    await servicesPage.goto();
+    
+    const serviceName = await servicesPage.createService();
+    await servicesPage.expectServiceInList(serviceName);
+  });
+
+  test.afterEach(async ({ request }) => {
+    await cleanup.cleanup(request);
+  });
+});
+```
+
+## Boas Práticas
+
+### ✅ Fazer
+
+- Usar Page Objects para páginas principais
+- Usar helpers de espera inteligente em vez de `waitForTimeout`
+- Usar `TestCleanup` para limpar recursos criados
+- Usar `TestDataFactory` para gerar dados únicos
+- Usar assertions customizadas para melhor legibilidade
+
+### ❌ Evitar
+
+- `waitForTimeout` fixos (usar esperas baseadas em condições)
+- Código duplicado (extrair para helpers ou Page Objects)
+- Seletores frágeis (usar `data-cy` sempre que possível)
+- Hardcoded waits (usar timeouts configuráveis)
+
+## Troubleshooting
+
+### Testes flaky (intermitentes)
+
+1. Substituir `waitForTimeout` por esperas baseadas em condições
+2. Aumentar timeouts se necessário
+3. Verificar se elementos estão realmente visíveis antes de interagir
+
+### Elementos não encontrados
+
+1. Verificar se está usando seletores `data-cy`
+2. Usar `waitForAnySelector` para múltiplas estratégias
+3. Verificar se a página carregou completamente com `waitForInertiaNavigation`
+
+## Referências
+
+- [Documentação Playwright](https://playwright.dev)
+- [Page Object Model](https://playwright.dev/docs/pom)
+- [Best Practices](https://playwright.dev/docs/best-practices)
+
+---
+
+**Última atualização**: 2025-01-XX
+
