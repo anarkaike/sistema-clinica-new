@@ -1,6 +1,12 @@
 <template>
-  <a-form-item :name="name" v-bind="$attrs" :class="{'text-center': type === 'image' || type === 'icon'}">
-    <FormLabel v-if="type !== 'gradient' && type !== 'switch' && type !== 'checkbox'" :for-id="id" :text="label" :theme="theme" />
+  <a-form-item :name="name" v-bind="$attrs" :class="{'text-center': type === 'image' || type === 'icon', 'rating-10-form-item': type === 'rating-10'}">
+    <FormLabel 
+      v-if="type !== 'gradient' && type !== 'switch' && type !== 'checkbox'" 
+      :for-id="id" 
+      :text="label" 
+      :theme="theme"
+      :class="type === 'rating-10' ? 'rating-10-label' : ''"
+    />
     <div :class="[themeClass, (type === 'switch' || type === 'checkbox') ? 'switch-field-wrapper' : '']">
       <template v-if="type === 'image'">
         <ImageUploadField v-model:value="model" :id="id" :variant="imageVariant" />
@@ -10,6 +16,17 @@
       </template>
       <template v-else-if="type === 'color'">
         <ColorPickerInput v-model="model" />
+      </template>
+      <template v-else-if="type === 'rating-10'">
+        <div class="rating-10-field">
+          <FieldScale
+            type="rate"
+            :value="(model as number)"
+            :count="10"
+            class="rating-10-stars"
+            @update:value="(val) => { emit('update:value', val); emit('change', val) }"
+          />
+        </div>
       </template>
       <template v-else>
         <FieldInput 
@@ -38,6 +55,7 @@ import FormLabel from './FormLabel.vue'
 import ImageUploadField from './ImageUploadField.vue'
 import IconPickerInput from './IconPickerInput.vue'
 import ColorPickerInput from './ColorPickerInput.vue'
+import FieldScale from './FieldScale.vue'
 
 const attrs = useAttrs()
 
@@ -186,5 +204,37 @@ const inputProps = computed(() => {
 .formfield-dark :deep(.ant-select-arrow:hover),
 .formfield-dark :deep(.ant-select-arrow:focus) {
   background-color: transparent !important;
+}
+
+/* Estilos compactos para rating-10 */
+.rating-10-field {
+  margin-top: -0.25rem;
+}
+
+.rating-10-field :deep(.ant-rate) {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.rating-10-field :deep(.ant-rate-star) {
+  margin-right: 2px;
+  font-size: 14px;
+}
+
+.rating-10-field :deep(.ant-rate-star-first),
+.rating-10-field :deep(.ant-rate-star-second) {
+  font-size: 14px;
+}
+
+.rating-10-label {
+  margin-bottom: 0.25rem !important;
+}
+
+.rating-10-form-item :deep(.ant-form-item) {
+  margin-bottom: 0 !important;
+}
+
+.rating-10-form-item :deep(.ant-form-item-control) {
+  line-height: 1.2;
 }
 </style>

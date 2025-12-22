@@ -48,6 +48,10 @@ class AppServiceProvider extends ServiceProvider
             \App\Repositories\UserPatientRepository::class
         );
         $this->app->bind(
+            \App\Repositories\Contracts\UserChangelogViewRepositoryInterface::class,
+            \App\Repositories\UserChangelogViewRepository::class
+        );
+        $this->app->bind(
             \App\Repositories\Contracts\RoleRepositoryInterface::class,
             \App\Repositories\RoleRepository::class
         );

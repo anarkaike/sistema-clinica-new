@@ -1,0 +1,939 @@
+<template>
+  <div class="changelog-modal">
+    <div v-if="loading" class="flex items-center justify-center py-8">
+      <LoadingOutlined class="w-6 h-6 text-neutral-400" />
+    </div>
+
+    <div v-else-if="error" class="py-4">
+      <div class="text-red-500 text-sm">{{ error }}</div>
+    </div>
+
+    <div v-else class="space-y-6">
+      <div v-if="unviewedVersions.length === 0" class="text-center py-8 text-neutral-500 dark:text-neutral-400">
+        <p>Não há versões para exibir.</p>
+        <p class="text-xs mt-2">Debug: unviewedVersions.length = {{ unviewedVersions.length }}</p>
+      </div>
+
+      <Card
+        v-for="(version, index) in unviewedVersions"
+        :key="version.version || index"
+        :title="version.name"
+        collapsible
+        :collapsedDefault="!isVersionExpanded(version.version, index)"
+        :persistId="`changelog-${version.version}`"
+        :persistAuto="false"
+      >
+        <template #header-icon-left>
+          <div class="text-xs w-full text-center text-neutral-500 dark:text-neutral-400">Versão</div>
+          <a-tag class="text-sm font-bold w-full m-0!">1.0.0</a-tag>
+        </template>
+        <template #actions>
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-neutral-600 dark:text-neutral-400">Visto</span>
+              <ToggleSwitch
+                :modelValue="versionStatus[version.version]?.is_viewed || false"
+                :loading="versionStatus[version.version]?.saving?.is_viewed || false"
+                @update:modelValue="(val) => updateVersionStatus(version.version, 'is_viewed', val)"
+              />
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-neutral-600 dark:text-neutral-400">Testado</span>
+              <ToggleSwitch
+                :modelValue="versionStatus[version.version]?.is_tested || false"
+                :loading="versionStatus[version.version]?.saving?.is_tested || false"
+                @update:modelValue="(val) => updateVersionStatus(version.version, 'is_tested', val)"
+              />
+            </div>
+          </div>
+        </template>
+        <div class="changelog-version border-b border-neutral-200 dark:border-neutral-700 pb-0 last:border-b-0 last:pb-0 flex flex-row gap-4">
+          <div class="space-y-4">
+            <!-- Conteúdo de texto -->
+            <div
+              class="changelog-description prose prose-sm max-w-none dark:prose-invert mb-4"
+              v-html="version.description"
+            ></div>
+
+            <!-- Módulos com informações detalhadas -->
+            <div>
+
+              <div v-if="version.involved && version.involved.length > 0" class="mt-4 pt-4">
+                <div class="flex flex-wrap gap-5">
+                  <div
+                    v-for="(person, personIndex) in version.involved"
+                    :key="personIndex"
+                    class="inline-flex flex-col"
+                  >
+                    <span class="font-semibold text-sm">
+                      {{ person.name }}
+                    </span>
+                    <span class="text-[10px] -mt-0.5 text-neutral-500 dark:text-neutral-400">
+                      {{ person.role }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+
+
+            <Card
+              title="Feedback"
+              subtitle="Comente e contribua com sua visão e experiência"
+
+              collapsible
+              :collapsedDefault="!isVersionExpanded(version.version, index)"
+              :persistId="`changelog-${version.version}`"
+              :persistAuto="false"
+              appearance="outline"
+            >
+              <!-- Formulário de Feedback -->
+                <div class="space-y-3">
+                  <div class="grid grid-cols-3 gap-3">
+                    <FormField
+                      :id="`feedback-satisfaction-${version.version}`"
+                      label="Satisfação"
+                      type="rating-10"
+                      :value="versionStatus[version.version]?.feedback?.satisfaction || 0"
+                      @update:value="(val) => updateFeedback(version.version, 'satisfaction', val)"
+                    />
+                    <FormField
+                      :id="`feedback-functionality-${version.version}`"
+                      label="Funcionalidade"
+                      type="rating-10"
+                      :value="versionStatus[version.version]?.feedback?.functionality || 0"
+                      @update:value="(val) => updateFeedback(version.version, 'functionality', val)"
+                    />
+                    <FormField
+                      :id="`feedback-design-${version.version}`"
+                      label="Design"
+                      type="rating-10"
+                      :value="versionStatus[version.version]?.feedback?.design || 0"
+                      @update:value="(val) => updateFeedback(version.version, 'design', val)"
+                    />
+                    <FormField
+                      :id="`feedback-userexperience-${version.version}`"
+                      label="Experiência do Usuário"
+                      type="rating-10"
+                      :value="versionStatus[version.version]?.feedback?.userexperience || 0"
+                      @update:value="(val) => updateFeedback(version.version, 'userexperience', val)"
+                    />
+                    <FormField
+                      :id="`feedback-performance-${version.version}`"
+                      label="Performance"
+                      type="rating-10"
+                      :value="versionStatus[version.version]?.feedback?.performance || 0"
+                      @update:value="(val) => updateFeedback(version.version, 'performance', val)"
+                    />
+                    <FormField
+                      :id="`feedback-utility-${version.version}`"
+                      label="Utilidade"
+                      type="rating-10"
+                      :value="versionStatus[version.version]?.feedback?.utility || 0"
+                      @update:value="(val) => updateFeedback(version.version, 'utility', val)"
+                    />
+                  </div>
+                  <div class="flex w-full gap-5">
+                    <FormField
+                      :id="`feedback-comment-${version.version}`"
+                      label="Comentário"
+                      type="textarea"
+                      :value="versionStatus[version.version]?.feedback?.comment || ''"
+                      placeholder="Deixe seu comentário sobre esta versão..."
+                      :rows="3"
+                      @update:value="(val) => updateFeedback(version.version, 'comment', val)"
+                      class="flex-1"
+                    />
+                    <FormField
+                      :id="`feedback-bugreport-${version.version}`"
+                      label="Relatório de Bug"
+                      type="textarea"
+                      :value="versionStatus[version.version]?.feedback?.bugreport || ''"
+                      placeholder="Descreva algum bug encontrado..."
+                      :rows="3"
+                      @update:value="(val) => updateFeedback(version.version, 'bugreport', val)"
+                      class="flex-1"
+                    />
+                  </div>
+                </div>
+            </Card>
+
+            <div v-if="version.modules && version.modules.length > 0" class="mt-4">
+              <div class="space-y-2">
+                <div
+                  v-for="(module, moduleIndex) in version.modules"
+                  :key="moduleIndex"
+                  class="py-1 pr-2 pb-2"
+                >
+                  <div class="font-semibold text-sm text-neutral-900 dark:text-neutral-100 mb-2">
+                    {{ typeof module === 'string' ? module : module.name }}
+                  </div>
+                  <div v-if="typeof module === 'object' && module.files && module.files.length > 0" class="space-y-2">
+                    <div
+                      v-for="(file, fileIndex) in module.files"
+                      :key="fileIndex"
+                      class="text-xs flex gap-3 items-center pl-3"
+                    >
+                      <div class=" flex-1 font-medium text-neutral-700 dark:text-neutral-300">{{ file.name }}</div>
+                      <div v-if="file.description" class="flex-3  text-neutral-500 dark:text-neutral-400">
+                        {{ file.description }}
+                      </div>
+                      <div v-if="file.path" class="flex-2  text-neutral-400 dark:text-neutral-500 font-mono text-[10px]">
+                        {{ file.path }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="w-[30%]">
+            <!-- Imagem principal (largura inteira) -->
+            <div v-if="version.image" class="w-full relative group">
+              <img
+                :src="version.image"
+                :alt="version.name"
+                class="rounded-lg w-full shadow-sm cursor-pointer hover:opacity-80 transition-opacity"
+                style="max-height: 400px; object-fit: contain;"
+                @error="handleImageError"
+                @click="openImageModalFromVersion(version)"
+              />
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors rounded-lg flex items-center justify-center pointer-events-none">
+                <Icon name="ZoomIn" class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+              </div>
+            </div>
+
+            <!-- Galeria de imagens (images + screens) - 2 por linha -->
+            <div v-if="getGalleryImages(version).length > 0" class="w-full mb-2!">
+              <div class="text-xs font-medium text-neutral-600 dark:text-neutral-400 mb-2 mt-2!">
+                Galeria de imagens:
+              </div>
+              <div class="grid grid-cols-5 gap-2">
+                <div
+                  v-for="(galleryItem, galleryIndex) in getGalleryImages(version)"
+                  :key="galleryIndex"
+                  class="relative group cursor-pointer aspect-square rounded-lg overflow-hidden shadow-sm hover:opacity-90 transition-opacity"
+                  :style="{ backgroundImage: `url(${galleryItem.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }"
+                  @click="openImageModalFromGallery(version, galleryIndex)"
+                >
+                  <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors rounded-lg flex items-center justify-center">
+                    <Icon name="ZoomIn" class="w-5 h-5 text-white opacity-0 group-hover:opacity-100 transition-opacity absolute" />
+                    <span class="text-white text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity px-2 text-center line-clamp-2 mt-6">
+                      {{ galleryItem.name || galleryItem.description }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </Card>
+    </div>
+  </div>
+
+  <!-- Modal de imagem ampliada -->
+  <AppModal
+    v-model:open="imageModalOpen"
+    :title="selectedImageAlt"
+    :closable="false"
+    :maskClosable="true"
+    size="xl"
+    variant="modal"
+  >
+    <div class="flex items-center justify-center p-4 relative">
+      <img
+        v-if="selectedImage"
+        :src="selectedImage"
+        :alt="selectedImageAlt"
+        class="max-w-full max-h-[80vh] rounded-lg shadow-lg"
+        @error="handleImageError"
+      />
+    </div>
+    <template #footer>
+      <div class="flex items-center justify-between w-full">
+        <div class="flex gap-2">
+          <SecondaryButton
+            :label="'Anterior'"
+            icon="ChevronLeft"
+            :disabled="currentImageIndex === 0"
+            @click="previousImage"
+          />
+          <SecondaryButton
+            :label="'Próximo'"
+            icon="ChevronRight"
+            :disabled="currentImageIndex >= allGalleryImages.length - 1"
+            @click="nextImage"
+          />
+        </div>
+        <div class="text-xs text-neutral-500 dark:text-neutral-400">
+          {{ currentImageIndex + 1 }} / {{ allGalleryImages.length }}
+        </div>
+        <SecondaryButton :label="$t('common.close')" @click="imageModalOpen = false" />
+      </div>
+    </template>
+  </AppModal>
+</template>
+
+<script setup lang="ts">
+import { ref, onMounted, watch, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { LoadingOutlined } from '@ant-design/icons-vue'
+import { getJSON, postJSON } from '@/services/http'
+import AppModal from '@components/ui/AppModal.vue'
+import SecondaryButton from '@components/ui/buttons/SecondaryButton.vue'
+import Card from '@components/ui/Card.vue'
+import Icon from '@components/ui/Icon.vue'
+import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
+import FormField from '@components/forms/FormField.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
+
+interface ChangelogImage {
+  name: string
+  description: string
+  image: string
+}
+
+interface ChangelogModule {
+  name: string
+  files?: Array<{
+    name: string
+    description: string
+    path: string
+  }>
+}
+
+interface ChangelogVersion {
+  version: string
+  type: string
+  name: string
+  description: string
+  image?: string
+  images?: ChangelogImage[] | string[]
+  date: string
+  modules?: ChangelogModule[] | string[]
+  screens?: ChangelogImage[]
+  involved?: Array<{
+    name: string
+    role: string
+    email?: string
+  }>
+}
+
+const props = defineProps<{
+  autoOpen?: boolean
+}>()
+
+const emit = defineEmits<{
+  close: []
+  versionsViewed: [versions: string[]]
+}>()
+
+const { t } = useI18n()
+const loading = ref(false)
+const error = ref<string | null>(null)
+const unviewedVersions = ref<ChangelogVersion[]>([])
+const imageModalOpen = ref(false)
+const selectedImage = ref<string | null>(null)
+const selectedImageAlt = ref<string>('')
+const allGalleryImages = ref<Array<{ name?: string; description?: string; image: string }>>([])
+const currentImageIndex = ref(0)
+const expandedVersions = ref<Set<string>>(new Set())
+const cardRefs = ref<Map<string, any>>(new Map())
+const versionStatus = ref<Record<string, {
+  is_viewed: boolean
+  is_tested: boolean
+  open_count: number
+  feedback: {
+    satisfaction?: number
+    functionality?: number
+    design?: number
+    userexperience?: number
+    performance?: number
+    utility?: number
+    comment?: string
+    bugreport?: string
+  } | null
+  saving?: {
+    is_viewed?: boolean
+    is_tested?: boolean
+    feedback?: boolean
+  }
+}>>({})
+
+// Funções para gerenciar URL
+const updateUrlParams = (expanded: string[]) => {
+  try {
+    const url = new URL(window.location.href)
+    if (expanded.length > 0) {
+      url.searchParams.set('changelog_expanded', expanded.join(','))
+    } else {
+      url.searchParams.delete('changelog_expanded')
+    }
+    window.history.replaceState({}, '', url.toString())
+  } catch (err) {
+    console.error('Erro ao atualizar URL:', err)
+  }
+}
+
+const readExpandedFromUrl = (): Set<string> => {
+  try {
+    const url = new URL(window.location.href)
+    const expandedParam = url.searchParams.get('changelog_expanded')
+    if (expandedParam) {
+      return new Set(expandedParam.split(',').filter(Boolean))
+    }
+  } catch (err) {
+    console.error('Erro ao ler URL:', err)
+  }
+  return new Set()
+}
+
+const isVersionExpanded = (version: string, index: number): boolean => {
+  // Se há versões expandidas na URL, usa elas
+  if (expandedVersions.value.size > 0) {
+    return expandedVersions.value.has(version)
+  }
+  // Caso contrário, primeiro card (index 0) aberto por padrão
+  return index === 0
+}
+
+// Observa mudanças nos cards e atualiza URL
+const handleCardToggle = (version: string, isExpanded: boolean) => {
+  if (isExpanded) {
+    expandedVersions.value.add(version)
+  } else {
+    expandedVersions.value.delete(version)
+  }
+  updateUrlParams(Array.from(expandedVersions.value))
+}
+
+// Observa mudanças no localStorage do Card e sincroniza com URL
+const syncCardStateFromLocalStorage = () => {
+  const newExpanded = new Set<string>()
+  unviewedVersions.value.forEach((version: ChangelogVersion) => {
+    try {
+      const key = `ui:card:collapsed:changelog-${version.version}`
+      const stored = localStorage.getItem(key)
+      if (stored === 'false') {
+        newExpanded.add(version.version)
+      }
+    } catch {}
+  })
+
+  // Se não há nada no localStorage e não há na URL, expande o primeiro
+  if (newExpanded.size === 0 && expandedVersions.value.size === 0 && unviewedVersions.value.length > 0) {
+    newExpanded.add(unviewedVersions.value[0].version)
+  }
+
+  expandedVersions.value = newExpanded
+  if (newExpanded.size > 0) {
+    updateUrlParams(Array.from(newExpanded))
+  }
+}
+
+const fetchChangelog = async () => {
+  loading.value = true
+  error.value = null
+
+  try {
+    const response = await getJSON('/v1/changelog')
+
+    // A API retorna { success: true, data: { ... } }
+    // getJSON retorna res.data, então temos { success: true, data: { ... } }
+    const data = response?.data || response
+
+    console.log('Changelog response:', response)
+    console.log('Changelog data:', data)
+
+    if (data) {
+      // Se não há versões não vistas, mostra todas as versões
+      if (data.has_unviewed && data.unviewed_versions && data.unviewed_versions.length > 0) {
+        unviewedVersions.value = data.unviewed_versions
+      } else if (data.versions && data.versions.length > 0) {
+        // Mostra todas as versões se não há versões não vistas
+        unviewedVersions.value = data.versions
+      } else {
+        unviewedVersions.value = []
+      }
+
+      // Carrega dados de status para cada versão
+      await Promise.all(unviewedVersions.value.map(async (version) => {
+        await loadVersionData(version.version)
+        // Incrementa contador de aberturas
+        await incrementOpenCount(version.version)
+      }))
+    } else {
+      unviewedVersions.value = []
+    }
+
+    console.log('Unviewed versions:', unviewedVersions.value)
+  } catch (err: any) {
+    console.error('Erro ao buscar changelog:', err)
+    error.value = err.response?.data?.message || 'Erro ao carregar changelog'
+  } finally {
+    loading.value = false
+  }
+}
+
+const loadVersionData = async (version: string) => {
+  try {
+    const response = await getJSON(`/v1/changelog/${version}/data`)
+    const data = response?.data || response
+
+    if (data) {
+      // Cria um objeto novo com saving separado para cada versão
+      versionStatus.value[version] = {
+        is_viewed: data.is_viewed || false,
+        is_tested: data.is_tested || false,
+        open_count: data.open_count || 0,
+        feedback: data.feedback || null,
+        saving: {
+          is_viewed: false,
+          is_tested: false,
+        },
+      }
+    }
+  } catch (err) {
+    console.error(`Erro ao carregar dados da versão ${version}:`, err)
+    // Inicializa com valores padrão e saving separado para cada versão
+    versionStatus.value[version] = {
+      is_viewed: false,
+      is_tested: false,
+      open_count: 0,
+      feedback: null,
+      saving: {
+        is_viewed: false,
+        is_tested: false,
+      },
+    }
+  }
+}
+
+const incrementOpenCount = async (version: string) => {
+  try {
+    console.log('Incrementando open_count para versão:', version)
+    const response = await postJSON('/v1/changelog/increment-open-count', { version })
+    console.log('Resposta do increment-open-count:', response)
+  } catch (err: any) {
+    console.error(`Erro ao incrementar contador para versão ${version}:`, err)
+    console.error('Detalhes do erro:', {
+      message: err?.message,
+      response: err?.response?.data,
+      status: err?.response?.status,
+      headers: err?.response?.headers,
+    })
+  }
+}
+
+const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tested', value: boolean) => {
+  // Garante que o objeto existe e tem sua própria referência de saving
+  if (!versionStatus.value[version]) {
+    versionStatus.value[version] = {
+      is_viewed: false,
+      is_tested: false,
+      open_count: 0,
+      feedback: null,
+      saving: {
+        is_viewed: false,
+        is_tested: false,
+      },
+    }
+  }
+
+  // CRIA um novo objeto saving para garantir isolamento completo (não compartilhado)
+  versionStatus.value[version].saving = {
+    ...versionStatus.value[version].saving,
+    [field]: true,
+  }
+
+  try {
+    console.log(`Atualizando ${field} para versão ${version}:`, value)
+    const response = await postJSON('/v1/changelog/update-status', {
+      version,
+      [field]: value,
+    })
+
+    console.log('Resposta do update-status:', response)
+
+    // postJSON retorna res.data, que já é { success: true, data: { ... } }
+    const apiData = response?.data || response
+
+    console.log('Dados extraídos da API:', apiData)
+
+    if (apiData) {
+      // Atualiza APENAS a versão específica com os valores retornados pela API
+      if (!versionStatus.value[version]) {
+        versionStatus.value[version] = {
+          is_viewed: false,
+          is_tested: false,
+          open_count: 0,
+          feedback: null,
+          saving: {
+            is_viewed: false,
+            is_tested: false,
+          },
+        }
+      }
+
+      // Atualiza apenas os campos retornados pela API para esta versão específica
+      if (typeof apiData.is_viewed !== 'undefined') {
+        versionStatus.value[version].is_viewed = apiData.is_viewed
+      }
+      if (typeof apiData.is_tested !== 'undefined') {
+        versionStatus.value[version].is_tested = apiData.is_tested
+      }
+
+      // Garante que o campo específico está atualizado
+      versionStatus.value[version][field] = value
+
+      console.log(`Status ${field} atualizado com sucesso para versão ${version}:`, value)
+    } else {
+      console.warn('Resposta vazia ou inválida, mas atualizando localmente')
+      // Mesmo assim atualiza localmente se a requisição foi bem-sucedida
+      versionStatus.value[version][field] = value
+    }
+  } catch (err: any) {
+    console.error(`Erro ao atualizar ${field} para versão ${version}:`, err)
+    console.error('Detalhes do erro:', {
+      message: err?.message,
+      response: err?.response?.data,
+      status: err?.response?.status,
+      headers: err?.response?.headers,
+    })
+    // Reverte o valor em caso de erro
+    if (versionStatus.value[version]) {
+      versionStatus.value[version][field] = !value
+    }
+  } finally {
+    // Remove o loading apenas para o campo específico da versão específica
+    // CRIA um novo objeto saving para garantir isolamento completo
+    if (versionStatus.value[version]) {
+      versionStatus.value[version].saving = {
+        ...(versionStatus.value[version].saving || {
+          is_viewed: false,
+          is_tested: false,
+        }),
+        [field]: false,
+      }
+    }
+  }
+}
+
+const updateFeedback = async (version: string, field: string, value: any) => {
+  // Garante que o objeto existe e tem sua própria referência de saving
+  if (!versionStatus.value[version]) {
+    versionStatus.value[version] = {
+      is_viewed: false,
+      is_tested: false,
+      open_count: 0,
+      feedback: {},
+      saving: {
+        is_viewed: false,
+        is_tested: false,
+        feedback: false,
+      },
+    }
+  }
+
+  if (!versionStatus.value[version].feedback) {
+    versionStatus.value[version].feedback = {}
+  }
+
+  // CRIA um novo objeto saving para garantir isolamento completo (não compartilhado)
+  // Isso garante que cada versão tenha sua própria referência de saving
+  versionStatus.value[version].saving = {
+    ...(versionStatus.value[version].saving || {
+      is_viewed: false,
+      is_tested: false,
+      feedback: false,
+    }),
+    feedback: true,
+  }
+
+  // Atualiza localmente primeiro
+  versionStatus.value[version].feedback[field] = value
+
+  // Debounce para não fazer muitas requisições
+  clearTimeout((versionStatus.value[version] as any).feedbackTimeout)
+  ;(versionStatus.value[version] as any).feedbackTimeout = setTimeout(async () => {
+    try {
+      const feedback = { ...versionStatus.value[version].feedback }
+      const response = await postJSON('/v1/changelog/update-status', {
+        version,
+        feedback,
+      })
+
+      const data = response?.data || response
+      if (data && data.feedback) {
+        versionStatus.value[version].feedback = data.feedback
+      }
+    } catch (err) {
+      console.error(`Erro ao atualizar feedback para versão ${version}:`, err)
+    } finally {
+      // CRIA um novo objeto saving para garantir isolamento completo
+      if (versionStatus.value[version]) {
+        versionStatus.value[version].saving = {
+          ...(versionStatus.value[version].saving || {
+            is_viewed: false,
+            is_tested: false,
+            feedback: false,
+          }),
+          feedback: false,
+        }
+      }
+    }
+  }, 500)
+}
+
+const markVersionsAsViewed = async () => {
+  if (unviewedVersions.value.length === 0) {
+    return
+  }
+
+  const versions = unviewedVersions.value.map((v) => v.version)
+
+  try {
+    await postJSON('/v1/changelog/mark-multiple-viewed', { versions })
+    emit('versionsViewed', versions)
+  } catch (err) {
+    console.error('Erro ao marcar versões como vistas:', err)
+  }
+}
+
+const getVersionTypeClass = (type: string) => {
+  const classes: Record<string, string> = {
+    production: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+    dev: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
+    hmg: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
+    alpha: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200',
+    beta: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200',
+    mg: 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200',
+  }
+
+  return classes[type] || classes.production
+}
+
+const formatDate = (dateString: string) => {
+  if (!dateString) {
+    return ''
+  }
+
+  try {
+    const date = new Date(dateString)
+    return new Intl.DateTimeFormat('pt-BR', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    }).format(date)
+  } catch {
+    return dateString
+  }
+}
+
+const handleImageError = (event: Event) => {
+  const img = event.target as HTMLImageElement
+  img.style.display = 'none'
+}
+
+const openImageModal = (imageUrl: string, alt: string) => {
+  selectedImage.value = imageUrl
+  selectedImageAlt.value = alt
+  imageModalOpen.value = true
+}
+
+const openImageModalFromVersion = (version: ChangelogVersion) => {
+  const gallery = getGalleryImages(version)
+  // Se houver imagem principal, adiciona no início da galeria
+  if (version.image) {
+    gallery.unshift({
+      name: version.name,
+      description: '',
+      image: version.image,
+    })
+  }
+  allGalleryImages.value = gallery
+  currentImageIndex.value = 0
+  selectedImage.value = gallery[0].image
+  selectedImageAlt.value = gallery[0].name || gallery[0].description || version.name
+  imageModalOpen.value = true
+}
+
+const openImageModalFromGallery = (version: ChangelogVersion, index: number) => {
+  const gallery = getGalleryImages(version)
+  // Se houver imagem principal, adiciona no início da galeria
+  if (version.image) {
+    gallery.unshift({
+      name: version.name,
+      description: '',
+      image: version.image,
+    })
+    // Ajusta o índice porque adicionamos a imagem principal no início
+    index = index + 1
+  }
+  allGalleryImages.value = gallery
+  currentImageIndex.value = index
+  selectedImage.value = gallery[index].image
+  selectedImageAlt.value = gallery[index].name || gallery[index].description || `${version.name} - Imagem ${index}`
+  imageModalOpen.value = true
+}
+
+const nextImage = () => {
+  if (currentImageIndex.value < allGalleryImages.value.length - 1) {
+    currentImageIndex.value++
+    const image = allGalleryImages.value[currentImageIndex.value]
+    selectedImage.value = image.image
+    selectedImageAlt.value = image.name || image.description || `Imagem ${currentImageIndex.value + 1}`
+  }
+}
+
+const previousImage = () => {
+  if (currentImageIndex.value > 0) {
+    currentImageIndex.value--
+    const image = allGalleryImages.value[currentImageIndex.value]
+    selectedImage.value = image.image
+    selectedImageAlt.value = image.name || image.description || `Imagem ${currentImageIndex.value + 1}`
+  }
+}
+
+const getGalleryImages = (version: ChangelogVersion): Array<{ name?: string; description?: string; image: string }> => {
+  const gallery: Array<{ name?: string; description?: string; image: string }> = []
+
+  // Adiciona imagens do array images
+  if (version.images && Array.isArray(version.images)) {
+    version.images.forEach((img) => {
+      if (typeof img === 'string') {
+        gallery.push({ image: img })
+      } else if (img && typeof img === 'object' && 'image' in img) {
+        gallery.push({
+          name: img.name,
+          description: img.description,
+          image: img.image,
+        })
+      }
+    })
+  }
+
+  // Adiciona screens
+  if (version.screens && Array.isArray(version.screens)) {
+    version.screens.forEach((screen) => {
+      if (screen && typeof screen === 'object' && 'image' in screen) {
+        gallery.push({
+          name: screen.name,
+          description: screen.description,
+          image: screen.image,
+        })
+      }
+    })
+  }
+
+  return gallery
+}
+
+onMounted(() => {
+  // Lê versões expandidas da URL
+  expandedVersions.value = readExpandedFromUrl()
+
+  fetchChangelog().then(() => {
+    // Aplica versões expandidas da URL ao localStorage dos cards
+    if (expandedVersions.value.size > 0) {
+      expandedVersions.value.forEach((version: string) => {
+        try {
+          const key = `ui:card:collapsed:changelog-${version}`
+          localStorage.setItem(key, 'false') // false = não collapsed = expandido
+        } catch {}
+      })
+    } else if (unviewedVersions.value.length > 0) {
+      // Se não há versões na URL, expande o primeiro por padrão
+      const firstVersion = unviewedVersions.value[0].version
+      expandedVersions.value.add(firstVersion)
+      updateUrlParams([firstVersion])
+      try {
+        const key = `ui:card:collapsed:changelog-${firstVersion}`
+        localStorage.setItem(key, 'false')
+      } catch {}
+    }
+
+    // Observa mudanças no localStorage para sincronizar com URL
+    syncCardStateFromLocalStorage()
+
+    // Observa mudanças no localStorage periodicamente
+    const interval = setInterval(() => {
+      syncCardStateFromLocalStorage()
+    }, 500)
+
+    // Limpa o intervalo quando o componente for desmontado
+    return () => clearInterval(interval)
+  })
+})
+
+// Observa mudanças nas versões e atualiza estado expandido
+watch(unviewedVersions, (newVersions) => {
+  // Garante que versões da URL que não existem mais sejam removidas
+  const validVersions = new Set(newVersions.map(v => v.version))
+  const filtered = new Set(Array.from(expandedVersions.value).filter(v => validVersions.has(v)))
+
+  // Se não há versões expandidas e há versões disponíveis, expande a primeira
+  if (filtered.size === 0 && newVersions.length > 0) {
+    filtered.add(newVersions[0].version)
+  }
+
+  expandedVersions.value = filtered
+  if (filtered.size > 0) {
+    updateUrlParams(Array.from(filtered))
+    // Sincroniza com localStorage
+    filtered.forEach((version: string) => {
+      try {
+        const key = `ui:card:collapsed:changelog-${version}`
+        localStorage.setItem(key, 'false')
+      } catch {}
+    })
+  }
+}, { deep: true })
+
+defineExpose({
+  markVersionsAsViewed,
+  fetchChangelog,
+  unviewedVersions,
+})
+</script>
+
+<style scoped>
+.changelog-description :deep(p) {
+  margin-bottom: 0.75rem;
+}
+
+.changelog-description :deep(ul),
+.changelog-description :deep(ol) {
+  margin-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.changelog-description :deep(li) {
+  margin-bottom: 0.25rem;
+}
+
+.changelog-description :deep(h1),
+.changelog-description :deep(h2),
+.changelog-description :deep(h3) {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.changelog-description :deep(a) {
+  color: rgb(59 130 246);
+  text-decoration: underline;
+}
+
+.changelog-description :deep(a:hover) {
+  color: rgb(37 99 235);
+}
+</style>
+

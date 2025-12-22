@@ -56,10 +56,12 @@ import { useI18n } from 'vue-i18n'
 import PageHeader from '../layout/PageHeader.vue'
 import FooterBar from '@components/layout/FooterBar.vue'
 import AppGlobalModal from '@/components/ui/AppGlobalModal.vue'
+import { useChangelog } from '@/composables/useChangelog'
 
 const page = usePage()
 const { t } = useI18n()
 const user = computed(() => page.props.auth?.user || { name: t('common.user') })
+const { checkAndOpenIfNeeded } = useChangelog()
 
 function goAction(action) {
   if (action.href) router.visit(action.href)
@@ -84,6 +86,7 @@ const defaultActions = ref([
   { label: t('menu.components'), value: 'components', icon: 'Shapes', href: '/componentes'},
   { label: t('menu.apiDocs'), value: 'api-docs', icon: 'Book', href: '/api/v1/docs/ui'},
   { label: t('menu.themeBuilder'), value: 'theme-builder', icon: 'Palette', href: '/theme-builder'},
+  { label: 'Changelog', value: 'changelog', icon: 'Sparkles', action: 'changelog'},
 ])
 
 const _footerActions = computed(() => props.footerActions.length ? [...defaultActions.value, ...props.footerActions] : defaultActions.value)
@@ -108,6 +111,11 @@ onMounted(() => {
   }
   window.addEventListener('resize', _handleResize)
   _handleResize()
+
+  // Verifica changelog automaticamente ao carregar a página
+  if (user.value && user.value.id) {
+    checkAndOpenIfNeeded()
+  }
 })
 
 onUnmounted(() => {

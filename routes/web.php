@@ -182,7 +182,21 @@ Route::get('/componentes', fn () => Inertia::render('components/Componentes'))->
 Route::get('/theme-builder', fn () => Inertia::render('ThemeBuilder/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::post('/logout', function () {
+    // Capturar o business_id antes de fazer flush
+    $businessId = session('user.business_id') ?? session('business_id');
+    $slug = null;
+
+    if ($businessId) {
+        $business = \App\Models\Business::find($businessId);
+        $slug = $business?->slug;
+    }
+
     session()->flush();
+
+    // Redirecionar para login com slug se disponível
+    if ($slug) {
+        return redirect()->route('login.tenant', ['slugOrDomain' => $slug]);
+    }
 
     return redirect()->route('login');
 })->middleware(\App\Http\Middleware\EnsureAuthenticated::class)->name('logout');

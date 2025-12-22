@@ -98,12 +98,23 @@ export const useAuthStore = defineStore('auth', {
       if (this._expiryTimer) { clearTimeout(this._expiryTimer); this._expiryTimer = null }
     },
     async logout() {
+      // Capturar o slug do business antes de limpar a sessão
+      const businessSlug = this.business?.slug || null
       try {
         const token = typeof document !== 'undefined' ? (document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement | null)?.content : ''
         await fetch('/logout', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token || '', 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({}) })
       } catch {}
       this.clearSession()
-      try { if (typeof window !== 'undefined') window.location.href = '/login' } catch {}
+      // Redirecionar para login com slug se disponível, caso contrário login neutro
+      try {
+        if (typeof window !== 'undefined') {
+          if (businessSlug) {
+            window.location.href = `/${businessSlug}/login`
+          } else {
+            window.location.href = '/login'
+          }
+        }
+      } catch {}
     },
     _scheduleExpiry() {
       if (this._expiryTimer) { clearTimeout(this._expiryTimer); this._expiryTimer = null }

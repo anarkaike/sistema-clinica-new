@@ -38,6 +38,16 @@ if [ ! -f "artisan" ]; then
     exit 1
 fi
 
+# Função para restaurar .env original
+restore_original_env() {
+    if [ "$USE_TEMP_ENV" = true ] && [ -n "$ORIGINAL_ENV_BACKUP" ] && [ -f "$ORIGINAL_ENV_BACKUP" ]; then
+        info "Restaurando arquivo .env original..."
+        cp "$ORIGINAL_ENV_BACKUP" .env
+        rm "$ORIGINAL_ENV_BACKUP"
+        success "Arquivo .env original restaurado com sucesso!"
+    fi
+}
+
 # Fazer backup do .env original (será restaurado no final)
 ORIGINAL_ENV_BACKUP=""
 if [ -f ".env" ]; then
@@ -221,6 +231,111 @@ else
     info "Usando arquivo .env atual..."
 fi
 
+# Validar e corrigir arquivo .env antes de executar
+info "Validando arquivo .env..."
+
+# Verificar e corrigir valores com espaços sem aspas
+ENV_FIXED=false
+TEMP_ENV=".env.temp.$$"
+while IFS= read -r line || [ -n "$line" ]; do
+    # Ignorar linhas vazias, comentários e linhas já com aspas
+    if [[ -z "$line" ]] || [[ "$line" =~ ^[[:space:]]*# ]] || [[ "$line" =~ ^[[:space:]]*$ ]]; then
+        echo "$line" >> "$TEMP_ENV"
+        continue
+    fi
+    
+    # Verificar se linha tem = e se o valor tem espaços sem aspas
+    if [[ "$line" =~ ^([^=]+)=(.*)$ ]]; then
+        key="${BASH_REMATCH[1]}"
+        value="${BASH_REMATCH[2]}"
+        
+        # Se valor tem espaços e não está entre aspas, adicionar aspas
+        if [[ "$value" =~ [[:space:]] ]] && [[ ! "$value" =~ ^[\"\'][^\"\']*[\"\']$ ]]; then
+            # Remover espaços iniciais/finais e adicionar aspas
+            value_trimmed=$(echo "$value" | xargs)
+            echo "${key}=\"${value_trimmed}\"" >> "$TEMP_ENV"
+            ENV_FIXED=true
+        else
+            echo "$line" >> "$TEMP_ENV"
+        fi
+    else
+        echo "$line" >> "$TEMP_ENV"
+    fi
+done < .env
+
+# Verificar se DB_CONNECTION está definido, se não, detectar automaticamente
+DB_CONNECTION_ADDED=false
+if ! grep -q "^DB_CONNECTION=" "$TEMP_ENV" 2>/dev/null; then
+    # Se tem DB_HOST e DB_DATABASE, provavelmente é PostgreSQL
+    if grep -q "^DB_HOST=" "$TEMP_ENV" && grep -q "^DB_DATABASE=" "$TEMP_ENV"; then
+        echo "DB_CONNECTION=pgsql" >> "$TEMP_ENV"
+        DB_CONNECTION_ADDED=true
+        ENV_FIXED=true
+    elif grep -q "^DB_DATABASE=" "$TEMP_ENV"; then
+        # Se só tem DB_DATABASE sem host, pode ser SQLite
+        DB_DATABASE_VALUE=$(grep "^DB_DATABASE=" "$TEMP_ENV" | cut -d '=' -f2 | tr -d '"' | tr -d "'" | xargs)
+        if [[ "$DB_DATABASE_VALUE" == ":memory:" ]] || [[ "$DB_DATABASE_VALUE" =~ \.sqlite$ ]] || [[ "$DB_DATABASE_VALUE" =~ \.db$ ]]; then
+            echo "DB_CONNECTION=sqlite" >> "$TEMP_ENV"
+            DB_CONNECTION_ADDED=true
+            ENV_FIXED=true
+        else
+            echo "DB_CONNECTION=mysql" >> "$TEMP_ENV"
+            DB_CONNECTION_ADDED=true
+            ENV_FIXED=true
+        fi
+    fi
+fi
+
+# Substituir o .env
+mv "$TEMP_ENV" .env
+
+# Exibir mensagens de correção
+if [ "$ENV_FIXED" = true ]; then
+    CORRECTION_MSGS=()
+    if [ "$DB_CONNECTION_ADDED" = true ]; then
+        DB_CONNECTION_VALUE=$(grep "^DB_CONNECTION=" .env | cut -d '=' -f2 | tr -d '"' | tr -d "'" | xargs)
+        CORRECTION_MSGS+=("DB_CONNECTION=$DB_CONNECTION_VALUE adicionado")
+    fi
+    if [ -n "${CORRECTION_MSGS[*]}" ]; then
+        warning "Arquivo .env corrigido: $(IFS=', '; echo "${CORRECTION_MSGS[*]}")"
+    fi
+fi
+
+# Limpar cache de configuração
+if ! php artisan config:clear > /dev/null 2>&1; then
+    error "Falha ao limpar cache de configuração"
+    restore_original_env
+    exit 1
+fi
+
+# Tentar carregar o .env para validar
+VALIDATION_OUTPUT=$(php -r "
+    require __DIR__ . '/vendor/autoload.php';
+    try {
+        \$app = require_once __DIR__ . '/bootstrap/app.php';
+        \$app->make('Illuminate\Contracts\Console\Kernel')->bootstrap();
+        echo 'OK';
+    } catch (Exception \$e) {
+        echo 'ERROR: ' . \$e->getMessage();
+        exit(1);
+    }
+" 2>&1)
+
+if [ $? -ne 0 ] || [ "$VALIDATION_OUTPUT" != "OK" ]; then
+    error "Arquivo .env inválido!"
+    if [[ "$VALIDATION_OUTPUT" =~ ERROR: ]]; then
+        error "Detalhes: ${VALIDATION_OUTPUT#ERROR: }"
+    fi
+    echo ""
+    warning "Verifique se todos os valores com espaços estão entre aspas:"
+    warning "  ❌ APP_NAME=Sistema Clínica"
+    warning "  ✅ APP_NAME=\"Sistema Clínica\""
+    echo ""
+    restore_original_env
+    exit 1
+fi
+success "Arquivo .env válido!"
+
 # Exibir informações do ambiente
 echo ""
 info "═══════════════════════════════════════════════════════════"
@@ -246,19 +361,75 @@ fi
 
 echo ""
 
+# Verificar configuração do banco de dados antes de executar
+info "Verificando configuração do banco de dados..."
+
+DB_CONNECTION=$(grep "^DB_CONNECTION=" .env 2>/dev/null | cut -d '=' -f2 | tr -d '"' | tr -d "'" | xargs)
+DB_HOST=$(grep "^DB_HOST=" .env 2>/dev/null | cut -d '=' -f2 | tr -d '"' | tr -d "'" | xargs)
+DB_DATABASE=$(grep "^DB_DATABASE=" .env 2>/dev/null | cut -d '=' -f2 | tr -d '"' | tr -d "'" | xargs)
+
+if [ -z "$DB_CONNECTION" ]; then
+    warning "DB_CONNECTION não definido, usando padrão: mysql"
+    DB_CONNECTION="mysql"
+fi
+
+info "DB_CONNECTION: $DB_CONNECTION"
+if [ -n "$DB_HOST" ]; then
+    info "DB_HOST: $DB_HOST"
+fi
+if [ -n "$DB_DATABASE" ]; then
+    info "DB_DATABASE: $DB_DATABASE"
+fi
+
+# Para PostgreSQL, verificar se as credenciais estão definidas
+if [ "$DB_CONNECTION" = "pgsql" ] || [ "$DB_CONNECTION" = "postgres" ]; then
+    DB_USERNAME=$(grep "^DB_USERNAME=" .env 2>/dev/null | cut -d '=' -f2 | tr -d '"' | tr -d "'" | xargs)
+    DB_PASSWORD=$(grep "^DB_PASSWORD=" .env 2>/dev/null | cut -d '=' -f2 | tr -d '"' | tr -d "'" | xargs)
+    
+    # Para ambientes locais (localhost/127.0.0.1), PostgreSQL pode usar autenticação peer/trust
+    # Nesses casos, DB_USERNAME e DB_PASSWORD podem estar vazios
+    IS_LOCAL=false
+    if [ -z "$DB_HOST" ] || [ "$DB_HOST" = "localhost" ] || [ "$DB_HOST" = "127.0.0.1" ]; then
+        IS_LOCAL=true
+    fi
+    
+    if [ "$IS_LOCAL" = false ]; then
+        # Para servidores remotos, credenciais são obrigatórias
+        if [ -z "$DB_USERNAME" ] || [ -z "$DB_PASSWORD" ]; then
+            error "Configuração PostgreSQL incompleta!"
+            error "DB_USERNAME e DB_PASSWORD são obrigatórios para PostgreSQL remoto"
+            error "DB_HOST: $DB_HOST"
+            restore_original_env
+            exit 1
+        fi
+        info "DB_USERNAME: $DB_USERNAME"
+        info "DB_PASSWORD: [oculto]"
+    else
+        # Para ambientes locais, apenas avisar se não estiver definido
+        if [ -z "$DB_USERNAME" ]; then
+            warning "DB_USERNAME não definido - usando autenticação peer/trust do PostgreSQL"
+        else
+            info "DB_USERNAME: $DB_USERNAME"
+        fi
+        if [ -z "$DB_PASSWORD" ]; then
+            warning "DB_PASSWORD não definido - usando autenticação peer/trust do PostgreSQL"
+        else
+            info "DB_PASSWORD: [oculto]"
+        fi
+    fi
+    
+    # Pular teste de conexão - o migrate:fresh vai validar a conexão
+    # Testar conexão pode travar em servidores remotos ou com latência alta
+    info "Configuração PostgreSQL verificada"
+    warning "Teste de conexão pulado - o migrate:fresh validará a conexão automaticamente"
+    warning "Se houver problemas de conexão, o migrate mostrará o erro específico"
+fi
+
+echo ""
+
 # Executar migrate:fresh --seed
 info "Executando migrate:fresh --seed..."
 echo ""
-
-# Função para restaurar .env original
-restore_original_env() {
-    if [ "$USE_TEMP_ENV" = true ] && [ -n "$ORIGINAL_ENV_BACKUP" ] && [ -f "$ORIGINAL_ENV_BACKUP" ]; then
-        info "Restaurando arquivo .env original..."
-        cp "$ORIGINAL_ENV_BACKUP" .env
-        rm "$ORIGINAL_ENV_BACKUP"
-        success "Arquivo .env original restaurado com sucesso!"
-    fi
-}
 
 # Executar migrate:fresh --seed
 if php artisan migrate:fresh --seed; then

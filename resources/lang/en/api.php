@@ -55,4 +55,24 @@ return [
         'name' => 'name',
         'description' => 'description',
     ],
+
+    // Changelog
+    'changelog' => [
+        'file_not_found' => 'Changelog file not found',
+        'invalid_json' => 'Invalid changelog file',
+        'error_loading' => 'Error loading changelog',
+        'error_marking_viewed' => 'Error marking version as viewed',
+        'error_incrementing_count' => 'Error incrementing open count',
+        'error_updating_status' => 'Error updating version status',
+        'error_loading_version_data' => 'Error loading version data',
+        'marked_as_viewed' => 'Version marked as viewed',
+        'marked_multiple_as_viewed' => 'Versions marked as viewed',
+        'version' => 'version',
+        'versions' => 'versions',
+        'error_marking_viewed' => 'Error marking version as viewed',
+        'marked_as_viewed' => 'Version marked as viewed',
+        'marked_multiple_as_viewed' => 'Versions marked as viewed',
+        'version' => 'version',
+        'versions' => 'versions',
+    ],
 ];
