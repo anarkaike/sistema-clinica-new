@@ -2,30 +2,30 @@
   "cookies": [
     {
       "name": "XSRF-TOKEN",
-      "value": "eyJpdiI6InRNRjZqbVo1U0cwRXVyRVNOYzFUQmc9PSIsInZhbHVlIjoiVk9tRVljNEd3WHp1THd4RlFSeFlJMlJ1STZqdFdRRUxobmpuVE5vZUdxL0llaEFteTBMWk1SVkNLUXVsU09RLzZsa1B5NlZvbU1iWGYvMmhRT0VrZUcvQjVMRzBQVkdCNWF0RXZnU1BsRHRORjBUWWltUVlmYU5BeldUWC96ZXkiLCJtYWMiOiJhNTYxY2QwZDMxZmM2ZGFkYjUyYWYxOTM0NGU1NGQ2MGExNGYwOWEyOTZkYmRhZmEzMTBiMzM4ZmI5MTk2ODUxIiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6ImpObGtxZWFsbTBLdGFXK3l2UFJZRFE9PSIsInZhbHVlIjoibVRNQktNOE43a0lVY3UyY0tUYURFc3BQc2FqNllVS2NzWXd5TEhYSlZIbEgyNnY5bjJvcVozcjgzTDdlblRpRHh5cWUzYlJMaXZlcllkd21MdjVzSnYzZ1Y4elg1bDJDcjRFTkhrRXo4SFVhaUdIZDdvbUw3N3FZQkpZWEZRVmciLCJtYWMiOiJhOTMxMjA0NGFiYjI5YTRjZTdkNjhkZTJiNWNhOTMxZGJlODlhNTg4YTNjNzRmMjg2MWJhMjg0YjkzOTg1YjJhIiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1766222425.337105,
+      "expires": 1766442056.961296,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "laravel-session",
-      "value": "eyJpdiI6Ii91SSttTGoyV2EycHFKd01hZnVreGc9PSIsInZhbHVlIjoiRzBnV1NYK29kK2oxZ3NtOTNqN1hzTnZLSU0vRyt2NVpTeStOUG1ieXk0WGh5aWRmcTROVzZncmd6MFZueVZCdUh4MDVpWmNRSUFWd3FySVNwaGhrQjl4Y3FkZndZMmIvYVNWbS9mZUZsNC83cnFvcGl1RWJibEVKeWpJbEJDNFgiLCJtYWMiOiIyMzNhN2IyZGI0MDQyZDgxNjM4NGFiZDUyNjk3OWZhMGFkZmZjZTAwNzE4ZDBiODBmZjZkMGJlZmUxN2JmNGFmIiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6IlhHR1NJYkNia01tT2liTTY0MUgya3c9PSIsInZhbHVlIjoidi84OUZmUVN3VTlodHpKa0tqcHljMnIzNXhKV0JlbE9FSDJYbTBTUSszR05USHBLcEFSUUxEdzFSWnZxWUxEb0tCaUtnRHk3QkdDYVJrMlR0R0ZTVm1LY0JOTHF2bnNsZkptaWU5SC9jbVh4Q0xZeXhJWHhVRzJ4bGtGa05TMm8iLCJtYWMiOiI2NjRlYjExNzhiMTAzYTMwZjk2Njg1MThkZmY0MzA0NGZlMWZmNTY3MWNhMzQ0Njc0OWM4ZDA1MTgzZWViMjQ1IiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1766222425.337162,
+      "expires": 1766442056.961341,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
     },
     {
-      "name": "5QYHaPDlpfYC3Yjv3v1QEtQNiRLnvn4LWK3WPaoa",
-      "value": "eyJpdiI6ImhMM0svdzlkWWJQdU44Ym5sS3ZTd1E9PSIsInZhbHVlIjoicUJ5alJmbFY1TmlsZ3FTZTJOR0JJakszNWU1VXprVDEvekFYMGRTOStFVXlob1dHWUtSZXBwUDBRdmhzRVkyL2txZEhUM3krdWpGUVpnK1pvSHFVV2VTSmp6TlJtNjIxQ3Zkd081eXNubGNMNlpkVkZDMjQxM21wY0xJMitEaVhZQk9CQTh3UUtWaDJldW5uRHdEeG5sb2hNSngvR0o1NG90Z2tyb1NQNllyZG5IL3l4MG9CeENkNENrbm8vOUJPQjFBaGo1b0lhRDUrUEhCTFNURlA3ZnkxUUJWUmVMK0drMXMvMUZWUy82MU0yaC9MdTdLMkc3WkRZUm5tekFYL2lPbW9CYW90Q21yYjAvVHJ4bVREcXJhVmhQZzh1T0xZVGZGTFA5aDNCV2E3OGdEeEJIMWJ2QWh5WFNUZmNsYkwxdlRnQ3FRaGVDczYzcDAwNXpOZW9SRGxZQWxCWSt0TFE1cy9nK0dmQzJDc0VkMHJFM1lXK0JaSWFjZkREMnRyQWh0QXRBRmR3YUlpVXZtZlJraUU5NXg3VUE5eUVJRE9UdFZWMFFlWjRzd25UeXgyVklUS1BSVE9OeWdzYURYSkI0K0o1SUhWWlZRUlMrUHVXby9aR2pBNXhBSG1GTUJKYkE1aFdtMXZCMDFNcXVJc0VHZjF4bU9NdGkzWUxWenFqV1VIMWFtNHVjZ1pMM2xaZERtNUZmT3hsa2FiKzFyWUQ4NzBRTTVCN3RCVFo4dzFQa3VOYW4raktaSzE2b2kvS0FXNW1pVC93elhQaCtsdlo3alZ4S2l3b2k3S09PTzhyYVQ2NHBjS3E2VnBrZFJuSXkrNnlwSC80dGRNZ0d6MUg3VWNCaVIyRVVRaUZpd1VPeFljOVBMME5QdXZoV3ZhOXJLaFlFVTZzZjk1QXpscUhkN1U5cm9uVGQzdFB1ZXZzcDNGVXZmWjJneDZ4NlVWNHZydmlSK3dQdXRPdjV2ZTlmZWZtWkszOHI5ZjNWbzA5NThJNmxKZEVLMzBlZVZZSlJteGR0MlZobndJY3VUbzNsMG01NmswbDhJeW4zeWI5dGMxSnZHRkxlcz0iLCJtYWMiOiJiNmRmMTE3ZDM1MmE1Y2FlZjZmNDA3OTlkZmNhZTQxMGRhZmYxMGUyNDEwNGIzNTg4ZDdkMmY3MGJkNTNiY2E0IiwidGFnIjoiIn0%3D",
+      "name": "LSp5VmDjn7Qo5akbJmIveAwWgEUEIHoP5Q3OfVlw",
+      "value": "eyJpdiI6IjQrVXc4VFovNzJOM1BGa2w3dE96Z3c9PSIsInZhbHVlIjoiT1g4aW1xbGF0MzZjNXJIWTRaemNmSm5oOURzVXBwblEvcGg2QmJiNkZUZlVDT2wvMnQ4YzI1OG1ZbVNUcUgvOXI4dGxIVHM1dkVHYnRUSGdCYnNTNThPeG5GK09iWjltK2o2ZDd6ZFhIdFpWbm9kZUdaZm9zMHVZS05ranFjbGJTUGxkMXV4M2hEQjNEYzZDMURoeVRrWWpaR0c3WFJHT0VQQTJ4dHpzL0ZNMWl0eDUzQjRqOVBPaFZuZ0RqS25TSFVlcHA0aVpvR1l3Qk9XbnNkT0NwUkcrdndsSG1NYTBrMHJmUm9JeXZDanpLc2hkTGFEWDNlbUJSK2FMZjk0TjVsVEk2VVRWRUpwM3lpOUIxcFVnZGt4b0VYczdtRVdyUFAwRnRkZ0pOOWxSY0ZONmV4NlJEa2M5WkNxendPRzJQRGsrMmRlSEtjOUxuUHVSbDV0THhvcFR1cE5EQUxGUHFiM082V2Jka3VDTjY3VnlYRnZrTzh2dlRMMUozelB4NitnczNaWGZJbm1XMXVjWlQyblJBVU9SVExRRHRKOGdWdFZMOWdtMGpFSE5XSkZJbnBmZldUQmxRbVlNeXJ4L1BTZzJxWGJORUg1TGVpWDJMUkI2dG5iaHdId3U5TGxnL283azh6U0srR0hLTE5oa3BEVFFPaVJQWFY2UWZZM2tDd2tjcHNJTGtEZnJKMVUrUTYvbHlYTjNPMWdOWE1QK0U5enNwZzYvcVl6d1hqS3BIMXEvOEhrWjlqS1gzWElrSUFiaFN3cnNKUGpCWmZsbUlCSHZNRGcyNnZ1VWpab24xUm9nR29pM0svVlR3RS9tS3R0eE5GbmtCRUVnaG9veEpvUmUrM0Z1VGxyeHpoczdIZ3VUMzFITjJYZ1VGbUlrS2FuRzNXSXZWcC9IY3FDSDdZMTJwOE9oWFNuNVRYZmVENE5TeXVXcHU3dUlmaVJucWhreDUwa1lvSzRkQldGeEZBVjh4YnJ6ZnkxbUZQNzl4cVFaU2U1a3Vhc2RhOVM1TzdnWklVRlpGVUduMTBhZG95WXhCWXVCN0RyaDNOWWZnaGIrSTlKUCtscz0iLCJtYWMiOiI3ZjE3M2I4NDA2NDY3ZGQwMmEwZmM3YjRiNzg0OTczYzZhNDE3NmVjYjZjZTk1MGZjMzNlYTM2MWUyNzJmYmNhIiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1766222425.337188,
+      "expires": 1766442056.96136,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
@@ -37,7 +37,7 @@
       "localStorage": [
         {
           "name": "auth:session",
-          "value": "{\"token\":\"50|h0MNF9MCUeVhg7KXcvySz0AsyCjRhtPKqlSHk4h838ff5812\",\"refreshToken\":null,\"user\":{\"id\":87,\"name\":\"Usuário Teste E2E\",\"email\":\"test@example.com\",\"preferred_locale\":null,\"business_id\":null,\"business_unit_id\":null,\"role\":null},\"business\":null,\"businessUnit\":null,\"expiresAt\":1766244020,\"membership\":null}"
+          "value": "{\"token\":\"28|FKsbnL1NYnUu2Tx2DqfSXbTTqbE8nqISHqWuNLfffa61f186\",\"refreshToken\":null,\"user\":{\"id\":2,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":1,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":1,\"name\":\"Kilback Ltd\"},\"businessUnit\":null,\"expiresAt\":1766463656,\"membership\":{\"membership_id\":2,\"business_id\":1,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"}}"
         },
         {
           "name": "users",
@@ -61,7 +61,7 @@
         },
         {
           "name": "businesses",
-          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+          "value": "{\"records\":[{\"id\":1,\"business_id\":1,\"name\":\"Kilback Ltd\",\"domain\":\"mclaughlin\",\"slug\":\"accusantium-et-alias-sint-eveniet\",\"colors\":[],\"images\":[]}],\"order\":[1],\"indexes\":[],\"summaries\":[]}"
         },
         {
           "name": "userLocale",

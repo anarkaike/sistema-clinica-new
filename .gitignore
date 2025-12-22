@@ -33,3 +33,7 @@ Thumbs.db
 test-results
 playwright-report
 coverage
+# Perfil persistente do Chrome para Playwright
+tests/playwright/.chrome-profile
+tests/playwright/screenshots/*
+.mcp.json

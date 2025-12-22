@@ -63,8 +63,11 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
     {
         return UserChangelogView::query()
             ->where('user_id', $userId)
+            ->where('is_viewed', true)
             ->when($businessId !== null, function ($query) use ($businessId) {
                 $query->where('business_id', $businessId);
+            }, function ($query) {
+                $query->whereNull('business_id');
             })
             ->pluck('version')
             ->toArray();
@@ -77,6 +80,8 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
             ->where('version', $version)
             ->when($businessId !== null, function ($query) use ($businessId) {
                 $query->where('business_id', $businessId);
+            }, function ($query) {
+                $query->whereNull('business_id');
             })
             ->first();
     }
@@ -107,10 +112,21 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
                     'version' => $version,
                     'business_id' => $businessId,
                     'viewed_at' => now(),
-                    'is_viewed' => false,
+                    'is_opened' => now(),
+                    'is_viewed' => true,
                     'is_tested' => false,
+                    'is_readed' => false,
                     'open_count' => 0,
                 ]);
+            } else {
+                // Se existe mas ainda não foi marcado como visto, marca agora
+                $isFirstTime = ! $view->is_viewed;
+                if ($isFirstTime) {
+                    $view->update([
+                        'is_viewed' => true,
+                        'is_opened' => $view->is_opened ?? now(),
+                    ]);
+                }
             }
 
             \Illuminate\Support\Facades\Log::info('Repositório incrementOpenCount - Registro encontrado/criado', [
@@ -164,18 +180,23 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
                     'viewed_at' => now(),
                     'is_viewed' => false,
                     'is_tested' => false,
+                    'is_readed' => false,
                     'open_count' => 0,
                 ]);
             }
 
+            // Remove is_opened dos dados para garantir que não seja atualizado manualmente
+            $updateData = $data;
+            unset($updateData['is_opened']);
+
             \Illuminate\Support\Facades\Log::info('Atualizando view no repositório', [
                 'user_id' => $userId,
                 'version' => $version,
-                'data' => $data,
+                'data' => $updateData,
                 'view_id' => $view->user_changelog_view_id,
             ]);
 
-            $view->update($data);
+            $view->update($updateData);
             $view->refresh();
 
             \Illuminate\Support\Facades\Log::info('View atualizado com sucesso', [

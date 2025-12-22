@@ -231,11 +231,18 @@ class ChangelogController
                 'user_id' => $user->id,
                 'version' => $version,
                 'open_count' => $view->open_count,
+                'is_viewed' => $view->is_viewed,
+                'is_opened' => $view->is_opened,
             ]);
 
             return $this->successResponse([
                 'version' => $version,
+                'is_viewed' => $view->is_viewed,
+                'is_tested' => $view->is_tested,
+                'is_readed' => $view->is_readed,
+                'is_opened' => $view->is_opened?->toIso8601String(),
                 'open_count' => $view->open_count,
+                'feedback' => $view->feedback,
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
             Log::warning('Erro de validação ao incrementar open_count', [
@@ -346,6 +353,7 @@ class ChangelogController
                 'version' => 'required|string|max:50',
                 'is_viewed' => 'sometimes|boolean',
                 'is_tested' => 'sometimes|boolean',
+                'is_readed' => 'sometimes|boolean',
                 'feedback' => 'sometimes|array',
                 'feedback.satisfaction' => 'sometimes|integer|min:0|max:10',
                 'feedback.functionality' => 'sometimes|integer|min:0|max:10',
@@ -373,12 +381,24 @@ class ChangelogController
                 $businessId = null; // Define como null se não existir
             }
 
+            // Garante que is_opened não possa ser atualizado via API
+            if ($request->has('is_opened')) {
+                Log::warning('Tentativa de atualizar is_opened via API - ignorado', [
+                    'user_id' => $user->id,
+                    'version' => $version,
+                ]);
+            }
+
             if ($request->has('is_viewed')) {
                 $data['is_viewed'] = $request->boolean('is_viewed');
             }
 
             if ($request->has('is_tested')) {
                 $data['is_tested'] = $request->boolean('is_tested');
+            }
+
+            if ($request->has('is_readed')) {
+                $data['is_readed'] = $request->boolean('is_readed');
             }
 
             if ($request->has('feedback')) {
@@ -400,12 +420,15 @@ class ChangelogController
                 'version' => $version,
                 'is_viewed' => $view->is_viewed,
                 'is_tested' => $view->is_tested,
+                'is_readed' => $view->is_readed,
             ]);
 
             return $this->successResponse([
                 'version' => $version,
                 'is_viewed' => $view->is_viewed,
                 'is_tested' => $view->is_tested,
+                'is_readed' => $view->is_readed,
+                'is_opened' => $view->is_opened?->toIso8601String(),
                 'feedback' => $view->feedback,
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
@@ -496,6 +519,8 @@ class ChangelogController
                     'version' => $version,
                     'is_viewed' => false,
                     'is_tested' => false,
+                    'is_readed' => false,
+                    'is_opened' => null,
                     'open_count' => 0,
                     'feedback' => null,
                 ]);
@@ -505,6 +530,8 @@ class ChangelogController
                 'version' => $version,
                 'is_viewed' => $view->is_viewed,
                 'is_tested' => $view->is_tested,
+                'is_readed' => $view->is_readed,
+                'is_opened' => $view->is_opened?->toIso8601String(),
                 'open_count' => $view->open_count,
                 'feedback' => $view->feedback,
             ]);

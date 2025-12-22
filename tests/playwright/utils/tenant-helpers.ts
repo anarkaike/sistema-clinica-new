@@ -79,7 +79,7 @@ export async function createTestBusiness(
     echo json_encode(['business_id' => \$business->business_id, 'name' => \$business->name, 'slug' => \$business->slug]);
   `;
 
-  const { execSync } = require('child_process');
+  const { execSync } = await import('child_process');
   const result = execSync(
     `php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
     { cwd: process.cwd(), encoding: 'utf-8' }
@@ -145,7 +145,7 @@ export async function createMembership(
     ]);
   `;
 
-  const { execSync } = require('child_process');
+  const { execSync } = await import('child_process');
   const result = execSync(
     `php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
     { cwd: process.cwd(), encoding: 'utf-8' }

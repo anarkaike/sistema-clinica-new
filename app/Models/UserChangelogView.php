@@ -23,15 +23,17 @@ class UserChangelogView extends Model
 
     public $timestamps = true;
 
-    protected $fillable = ['user_id', 'business_id', 'version', 'viewed_at', 'is_viewed', 'is_tested', 'open_count', 'feedback'];
+    protected $fillable = ['user_id', 'business_id', 'version', 'viewed_at', 'is_opened', 'is_viewed', 'is_tested', 'is_readed', 'open_count', 'feedback'];
 
     protected $casts = [
         'viewed_at' => 'datetime',
+        'is_opened' => 'datetime',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'deleted_at' => 'datetime',
         'is_viewed' => 'boolean',
         'is_tested' => 'boolean',
+        'is_readed' => 'boolean',
         'open_count' => 'integer',
         'feedback' => 'array',
     ];
