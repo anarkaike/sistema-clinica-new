@@ -86,7 +86,7 @@ const defaultActions = ref([
   { label: t('menu.components'), value: 'components', icon: 'Shapes', href: '/componentes'},
   { label: t('menu.apiDocs'), value: 'api-docs', icon: 'Book', href: '/api/v1/docs/ui'},
   { label: t('menu.themeBuilder'), value: 'theme-builder', icon: 'Palette', href: '/theme-builder'},
-  { label: 'Changelog', value: 'changelog', icon: 'Sparkles', action: 'changelog'},
+  // Changelog agora é renderizado diretamente no FooterBar, não precisa estar aqui
 ])
 
 const _footerActions = computed(() => props.footerActions.length ? [...defaultActions.value, ...props.footerActions] : defaultActions.value)
