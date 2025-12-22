@@ -299,7 +299,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch, computed, type ComputedRef } from 'vue'
+import { ref, onMounted, watch, computed, nextTick, type ComputedRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { LoadingOutlined } from '@ant-design/icons-vue'
 import { getJSON, postJSON } from '@/services/http'
@@ -517,7 +517,7 @@ const getVersionStatus = (version: string) => {
 // Função para atualizar o status de uma versão específica
 // ESTRATÉGIA: Atualiza APENAS a versão específica, sem tocar nas outras
 // Isso evita re-renderização desnecessária de outros componentes
-const updateVersionStatusValue = (version: string, updates: {
+const updateVersionStatusValue = async (version: string, updates: {
   is_viewed?: boolean
   is_tested?: boolean
   is_readed?: boolean
@@ -568,10 +568,45 @@ const updateVersionStatusValue = (version: string, updates: {
 
   // CRÍTICO: Cria uma NOVA referência para o objeto versionStatus.value inteiro
   // Isso garante que o Vue detecte a mudança de forma granular e não re-renderize outras versões
-  // Estratégia: cria um novo objeto Record copiando todas as versões, mas substituindo apenas a versão atualizada
-  const updatedVersionStatus: typeof versionStatus.value = { ...versionStatus.value }
-  updatedVersionStatus[version] = newStatus
+  // Estratégia: cria um novo objeto Record copiando todas as versões com DEEP COPY, mas substituindo apenas a versão atualizada
+  // IMPORTANTE: Deep copy garante que cada versão tenha sua própria referência completamente isolada
+  const updatedVersionStatus: typeof versionStatus.value = {}
+
+  // Deep copy de todas as versões existentes (exceto a que está sendo atualizada)
+  for (const [v, status] of Object.entries(versionStatus.value)) {
+    if (v === version) {
+      // Para a versão que está sendo atualizada, usa o novo status (já é uma nova referência)
+      updatedVersionStatus[v] = newStatus
+    } else {
+      // Para as outras versões, cria uma NOVA referência completa (deep copy)
+      // Isso garante que mudanças em uma versão não afetem outras
+      updatedVersionStatus[v] = {
+        is_viewed: status.is_viewed,
+        is_tested: status.is_tested,
+        is_readed: status.is_readed,
+        is_opened: status.is_opened,
+        open_count: status.open_count,
+        feedback: status.feedback ? { ...status.feedback } : null,
+        saving: {
+          is_viewed: status.saving?.is_viewed ?? false,
+          is_tested: status.saving?.is_tested ?? false,
+          is_readed: status.saving?.is_readed ?? false,
+          feedback: status.saving?.feedback ?? false,
+        },
+      }
+    }
+  }
+
+  // Se a versão não existia antes, adiciona ela
+  if (!versionStatus.value[version]) {
+    updatedVersionStatus[version] = newStatus
+  }
+
+  // Atualiza o ref com o novo objeto (isso força o Vue a detectar a mudança)
   versionStatus.value = updatedVersionStatus
+
+  // Aguarda o próximo tick do Vue para garantir que a reatividade foi processada
+  await nextTick()
 
   // #region agent log
   const afterState = Object.keys(versionStatus.value).reduce((acc, v) => {
@@ -586,7 +621,18 @@ const updateVersionStatusValue = (version: string, updates: {
   const changedVersions = Object.keys(beforeState).filter(v =>
     JSON.stringify(beforeState[v]) !== JSON.stringify(afterState[v])
   )
-  fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:550',message:'updateVersionStatusValue EXIT',data:{version,afterState,changedVersions,expectedChanged:[version],unexpectedChanges:changedVersions.filter(v=>v!==version)},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H1'})}).catch(()=>{});
+  const unexpectedChanges = changedVersions.filter(v => v !== version)
+
+  // VALIDAÇÃO CRÍTICA: Verifica se apenas a versão esperada mudou
+  if (unexpectedChanges.length > 0) {
+    console.error(`[updateVersionStatusValue] ⚠️ ATENÇÃO: Versões inesperadas foram alteradas:`, unexpectedChanges)
+    console.error(`[updateVersionStatusValue] Estado antes:`, beforeState)
+    console.error(`[updateVersionStatusValue] Estado depois:`, afterState)
+  } else {
+    console.log(`[updateVersionStatusValue] ✅ Apenas a versão ${version} foi alterada corretamente`)
+  }
+
+  fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:550',message:'updateVersionStatusValue EXIT',data:{version,afterState,changedVersions,expectedChanged:[version],unexpectedChanges},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H1'})}).catch(()=>{});
   // #endregion
 }
 
@@ -765,7 +811,7 @@ const loadVersionData = async (version: string) => {
 
     if (data) {
       // CRIA um novo objeto completamente isolado para esta versão específica
-      updateVersionStatusValue(version, {
+      await updateVersionStatusValue(version, {
         is_viewed: data.is_viewed || false,
         is_tested: data.is_tested || false,
         is_readed: data.is_readed || false,
@@ -783,7 +829,7 @@ const loadVersionData = async (version: string) => {
   } catch (err) {
     console.error(`Erro ao carregar dados da versão ${version}:`, err)
     // CRIA um novo objeto completamente isolado para esta versão específica
-    updateVersionStatusValue(version, {
+    await updateVersionStatusValue(version, {
       is_viewed: false,
       is_tested: false,
       is_readed: false,
@@ -809,7 +855,7 @@ const incrementOpenCount = async (version: string) => {
     // Atualiza o estado local com os dados retornados diretamente
     const data = response?.data || response
     if (data) {
-      updateVersionStatusValue(version, {
+      await updateVersionStatusValue(version, {
         is_viewed: data.is_viewed ?? false,
         is_tested: data.is_tested ?? false,
         is_readed: data.is_readed ?? false,
@@ -855,7 +901,7 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
   // Atualização otimista: atualiza o valor do campo imediatamente para melhor UX
   // CRIA um novo objeto completamente isolado APENAS para esta versão específica
   // Apenas o campo específico recebe loading=true e o valor é atualizado
-  updateVersionStatusValue(version, {
+  await updateVersionStatusValue(version, {
     [field]: value, // Atualiza o valor imediatamente (otimista)
     saving: {
       is_viewed: field === 'is_viewed' ? true : currentBefore.saving.is_viewed,
@@ -900,7 +946,7 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       // #endregion
       // Atualiza com os dados da API, garantindo que o campo específico tenha o valor correto
       // IMPORTANTE: Usa o valor enviado para o campo específico, e os dados da API para os outros campos
-      updateVersionStatusValue(version, {
+      await updateVersionStatusValue(version, {
         // Para o campo que foi atualizado, sempre usa o valor que foi enviado
         is_viewed: field === 'is_viewed' ? value : (apiData.is_viewed !== undefined ? apiData.is_viewed : current.is_viewed),
         is_tested: field === 'is_tested' ? value : (apiData.is_tested !== undefined ? apiData.is_tested : current.is_tested),
@@ -943,7 +989,7 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       console.warn('Resposta vazia ou inválida, mas atualizando localmente')
       // CRIA um novo objeto completamente isolado APENAS para esta versão específica
       const current = getVersionStatusRef(version)
-      updateVersionStatusValue(version, {
+      await updateVersionStatusValue(version, {
         [field]: value,
         saving: {
           is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
@@ -963,7 +1009,7 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
     })
     // Reverte o valor em caso de erro - CRIA um novo objeto completamente isolado
     const current = getVersionStatusRef(version)
-    updateVersionStatusValue(version, {
+    await updateVersionStatusValue(version, {
       [field]: !value,
       saving: {
         is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
@@ -976,7 +1022,7 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
     // Remove o loading apenas para o campo específico da versão específica
     // CRIA um novo objeto completamente isolado APENAS para esta versão específica
     const current = getVersionStatusRef(version)
-    updateVersionStatusValue(version, {
+    await updateVersionStatusValue(version, {
       saving: {
         is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
         is_tested: field === 'is_tested' ? false : current.saving.is_tested,
@@ -1010,14 +1056,14 @@ const updateFeedback = async (version: string, field: string, value: any) => {
   const currentStatus = getVersionStatusRef(version)
 
   if (!currentStatus.feedback) {
-    updateVersionStatusValue(version, {
+    await updateVersionStatusValue(version, {
       feedback: {},
     })
   }
 
   // Atualiza localmente primeiro usando a função helper
   const currentFeedback = getVersionStatusRef(version).feedback || {}
-  updateVersionStatusValue(version, {
+  await updateVersionStatusValue(version, {
     feedback: {
       ...currentFeedback,
       [field]: value,
@@ -1041,7 +1087,7 @@ const updateFeedback = async (version: string, field: string, value: any) => {
       const data = response?.data || response
       if (data && data.feedback) {
         // CRIA um novo objeto completamente isolado para esta versão específica
-        updateVersionStatusValue(version, {
+        await updateVersionStatusValue(version, {
           feedback: data.feedback,
         })
       }
@@ -1050,7 +1096,7 @@ const updateFeedback = async (version: string, field: string, value: any) => {
     } finally {
       // CRIA um novo objeto completamente isolado para esta versão específica
       const current = getVersionStatusRef(version)
-      updateVersionStatusValue(version, {
+      await updateVersionStatusValue(version, {
         saving: {
           feedback: false,
         },

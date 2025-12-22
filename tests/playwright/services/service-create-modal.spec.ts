@@ -1,8 +1,14 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
 import { ensureAuthenticated } from '../utils/auth-session';
+import { ServicesPage } from '../page-objects/ServicesPage';
 
 /**
  * E2E: Cadastro de serviço via modal em /services
+ *
+ * Este teste usa os novos padrões:
+ * - Page Object (ServicesPage) para encapsular interações
+ * - Helpers de navegação e espera inteligente
+ * - Assertions customizadas
  *
  * Premissas:
  * - Usuário autenticado via ensureAuthenticated usando role demo (admin por padrão)
@@ -16,39 +22,23 @@ test.describe('Serviços - cadastro via modal', () => {
       role: 'admin', // Admin tem permissões para criar serviços
     });
 
-    const timestamp = Date.now();
-    const serviceName = `Serviço E2E ${timestamp}`;
+    // Criar instância do Page Object
+    const servicesPage = new ServicesPage(page);
+    
+    // Navegar para página de serviços (usa helper de navegação)
+    await servicesPage.goto();
 
-    await page.goto('/services');
-    await page.waitForLoadState('networkidle');
+    // Criar serviço usando Page Object (abre modal, preenche e salva)
+    const serviceName = await servicesPage.createService({
+      duration: 30,
+      price: 10000, // R$ 100,00 em centavos
+      minSessions: 1,
+      maxSessions: 1,
+    });
 
-    // Abrir modal de criação
-    const openCreate = page.locator('[data-cy="entity-index-create"]');
-    await expect(openCreate).toBeVisible({ timeout: 15_000 });
-    await openCreate.click();
-
-    // Preencher formulário (aba principal)
-    await expect(page.locator('[data-cy="service-form-name"] input')).toBeVisible({ timeout: 15_000 });
-    await page.locator('[data-cy="service-form-name"] input').fill(serviceName);
-
-    // Duração (input-number do Ant)
-    await page.locator('[data-cy="service-form-duration"] input').fill('30');
-
-    // Preço (campo monetário: digitos => últimos 2 são centavos)
-    await page.locator('[data-cy="service-form-price"] input').fill('10000'); // R$ 100,00
-
-    // Sessões mín/max (backend exige ambos)
-    await page.locator('[data-cy="service-form-min-sessions"] input').fill('1');
-    await page.locator('[data-cy="service-form-max-sessions"] input').fill('1');
-
-    // Salvar
-    const saveButton = page.locator('[data-cy="modal-save"]');
-    await expect(saveButton).toBeVisible({ timeout: 10_000 });
-    await saveButton.click();
-
-    // Modal deve fechar e o serviço deve aparecer na lista (business novo tende a estar vazio)
-    await expect(page.locator('.ant-modal')).toHaveCount(0, { timeout: 15_000 });
-    await expect(page.getByText(serviceName).first()).toBeVisible({ timeout: 15_000 });
+    // Verificar que serviço foi criado e modal foi fechado
+    await servicesPage.expectServiceInList(serviceName);
+    await servicesPage.expectModalClosed();
   });
 });
 
