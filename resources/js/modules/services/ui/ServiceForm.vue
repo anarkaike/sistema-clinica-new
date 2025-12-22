@@ -5,7 +5,6 @@
 </template>
 
 <script lang="ts" setup>
-import { useForm } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
 import { watch, ref, Ref, computed } from 'vue'
 import { Service } from '../domain/model'
@@ -17,6 +16,9 @@ import ServiceRecommendationsForm from './forms/ServiceRecommendationsForm.vue'
 import ServiceProfessionalsLine from './forms/ServiceProfessionalsLine.vue'
 import ServiceProfessionalsForm from './forms/ServiceProfessionalsForm.vue'
 import Collapse from '@/components/ui/Collapse.vue'
+import { useAuthStore } from '@/stores/auth'
+import { pinia } from '@/stores'
+import { useCreateService, useUpdateService } from '../data/queries'
 
 const { t }           = useI18n()
 const { editingEntity, clearEditingEntity } = useEditingEntity()
@@ -39,9 +41,15 @@ const panels = {
   },
 }
 
-const form = useForm<Service>({
+const auth = useAuthStore(pinia)
+const businessId = computed(() => Number(auth?.user?.business_id || 0))
+
+const createMutation = useCreateService()
+const updateMutation = useUpdateService()
+
+const form = ref<Service>({
   id:                           Number(editingEntity.value?.id) || 0,
-  business_id:                  Number(editingEntity.value?.business_id) || 0,
+  business_id:                  Number(editingEntity.value?.business_id) || businessId.value || 0,
   name:                         editingEntity.value?.name || '',
   image:                        editingEntity.value?.image || null,
   description:                  editingEntity.value?.description || null,
@@ -50,39 +58,78 @@ const form = useForm<Service>({
   price_promotional:            editingEntity.value?.price_promotional || null,
   is_active:                    editingEntity.value?.is_active || false,
   is_package_only:              editingEntity.value?.is_package_only || false,
-  category_id:                  editingEntity.value?.category_id || null,
+  // compat: backend usa service_categorie_id, UI usa category_id
+  category_id:                  (editingEntity.value as any)?.category_id ?? (editingEntity.value as any)?.service_categorie_id ?? null,
   min_sessions:                 editingEntity.value?.min_sessions || null,
   max_sessions:                 editingEntity.value?.max_sessions || null,
   session_frequency_notes:      editingEntity.value?.session_frequency_notes || '',
   pre_service_recommendations:  editingEntity.value?.pre_service_recommendations || '',
-  pos_service_recommendations:  editingEntity.value?.pos_service_recommendations || '',
+  // compat: backend usa post_service_recommendations, UI usa pos_service_recommendations
+  pos_service_recommendations:  (editingEntity.value as any)?.pos_service_recommendations ?? (editingEntity.value as any)?.post_service_recommendations ?? '',
 })
 
 watch(editingEntity, (service) => {
   if (service) {
-    form.defaults(service as Service)
-    form.reset()
+    form.value = {
+      ...(service as any),
+      id: Number((service as any)?.id ?? (service as any)?.service_id ?? 0),
+      business_id: Number((service as any)?.business_id ?? businessId.value ?? 0),
+      category_id: (service as any)?.category_id ?? (service as any)?.service_categorie_id ?? null,
+      pos_service_recommendations: (service as any)?.pos_service_recommendations ?? (service as any)?.post_service_recommendations ?? '',
+    } as Service
   } else {
-    form.reset()
+    form.value = {
+      id: 0,
+      business_id: businessId.value || 0,
+      name: '',
+      image: null,
+      description: null,
+      duration_minutes: 0,
+      price: 0,
+      price_promotional: null,
+      is_active: false,
+      is_package_only: false,
+      category_id: null,
+      min_sessions: null,
+      max_sessions: null,
+      session_frequency_notes: '',
+      pre_service_recommendations: '',
+      pos_service_recommendations: '',
+    } as Service
   }
 }, { immediate: true })
 
-watch(() => form.name, (newName) => {
+watch(() => form.value.name, (newName) => {
   console.log('form.name updated:', newName)
 })
 
 const submit = () => {
-  const options = {
-    onSuccess: () => {
-      emit('close')
-      clearEditingEntity()
-    },
+  const payload: any = {
+    ...form.value,
+    business_id: Number(form.value.business_id || businessId.value || 0),
+    service_categorie_id: form.value.category_id ?? null,
+    post_service_recommendations: (form.value as any).pos_service_recommendations ?? '',
   }
+  delete payload.category_id
+  delete payload.pos_service_recommendations
 
   if (editingEntity.value) {
-    form.put(`/services/${editingEntity.value.id}`, options)
+    updateMutation.mutate(
+      { id: Number(editingEntity.value.id), payload },
+      {
+        onSuccess: () => {
+          emit('close')
+          clearEditingEntity()
+        },
+      }
+    )
   } else {
-    form.post('/services', options)
+    createMutation.mutate(payload, {
+      onSuccess: () => {
+        emit('close')
+        clearEditingEntity()
+      },
+    })
   }
 }
 
