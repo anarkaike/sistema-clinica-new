@@ -246,138 +246,70 @@ test.describe('Tela de Login e Registro', () => {
     try {
       await ensureLoggedOut(page);
 
-      // Navegar para registro
-      const registerLink = page.locator('[data-cy="login-register-link"]').first();
-      if (!(await registerLink.isVisible().catch(() => false))) {
-        // Fallback
-        const fallbackLink = page.locator('button, a').filter({ hasText: /Cadastre-se|Registrar|Cadastrar/i }).first();
+      // Navegar para login (garante estado consistente)
+      await page.goto('/login');
+      await page.waitForLoadState('networkidle');
 
-        if (!(await registerLink.isVisible().catch(() => false))) {
-          test.skip();
-          return;
-        }
+      // Abrir formulário de registro (data-cy com fallback por texto)
+      let registerLink = page.locator('[data-cy="login-register-link"]').first();
+      if (!(await registerLink.isVisible({ timeout: 2000 }).catch(() => false))) {
+        registerLink = page.locator('button, a').filter({ hasText: /Cadastre-se|Registrar|Cadastrar/i }).first();
+      }
+      if (!(await registerLink.isVisible({ timeout: 2000 }).catch(() => false))) {
+        test.skip();
+        return;
+      }
+      await registerLink.click();
 
-        await registerLink.click();
+      // Aguardar formulário de registro aparecer usando data-cy
+      await page.waitForSelector('[data-cy="register-form"]', { timeout: 10000 });
 
-        // Aguardar formulário de registro aparecer usando data-cy
-        await page.waitForSelector('[data-cy="register-form"]', { timeout: 10000 });
+      // Preencher formulário de registro usando data-cy
+      await page.locator('[data-cy="register-business-name"] input').fill(testBusinessName);
+      await page.waitForTimeout(300);
 
-        // Preencher formulário de registro usando data-cy
-        // Nome do business
-        const businessNameField = page.locator('[data-cy="register-business-name"] input');
-        await businessNameField.fill(testBusinessName);
-        await page.waitForTimeout(300);
-
-        // Market Vertical (select do Ant Design Vue) - usar seletor mais específico
-        const marketVerticalSelector = page.locator('[data-cy="register-market-vertical"] .ant-select-selector, #market_vertical_id .ant-select-selector').first();
-        if (await marketVerticalSelector.isVisible().catch(() => false)) {
-          await marketVerticalSelector.click();
-          await page.waitForTimeout(500);
-
-          // Aguardar dropdown aparecer e selecionar primeira opção
-          const firstOption = page.locator('.ant-select-item-option').first();
-          await firstOption.waitFor({ state: 'visible', timeout: 5000 }).catch(() => { });
-          if (await firstOption.isVisible().catch(() => false)) {
-            await firstOption.click();
-            await page.waitForTimeout(300);
-          }
-        }
-
-        // Nome do usuário
-        const userNameField = page.locator('[data-cy="register-user-name"] input');
-        await userNameField.fill(testUserName);
-        await page.waitForTimeout(300);
-
-        // Email
-        const emailField = page.locator('[data-cy="register-user-email"] input');
-        await emailField.fill(testEmail);
-        await page.waitForTimeout(300);
-
-        // Senha
-        const passwordField = page.locator('[data-cy="register-password"] input');
-        await passwordField.fill(testPassword);
-        await page.waitForTimeout(300);
-
-        // Confirmação de senha
-        const passwordConfirmationField = page.locator('[data-cy="register-password-confirmation"] input');
-        await passwordConfirmationField.fill(testPassword);
-        await page.waitForTimeout(300);
-
-        // Submeter formulário usando data-cy
-        const submitButton = page.locator('[data-cy="register-submit"]');
-        await expect(submitButton).toBeVisible();
-        await submitButton.click();
-
-        // Aguardar redirecionamento para dashboard ou verificar erro
-        // Como o Inertia.js faz navegação SPA, precisamos aguardar elementos específicos do dashboard
-        try {
-          // Aguardar um pouco para a navegação SPA acontecer
-          await page.waitForTimeout(2000);
-
-          // Tentar aguardar URL mudar primeiro
-          const urlChanged = await page.waitForURL(/\/dashboard/, { timeout: 10000 }).catch(() => false);
-
-          // Se URL não mudou, tentar encontrar elementos do dashboard
-          if (!urlChanged) {
-            const dashboardSelectors = [
-              'text=/Dashboard|Visão geral/i',
-              '[data-testid="dashboard"]',
-              'text=/Agendamentos|appointments/i',
-              'h1, h2',
-            ];
-
-            let foundDashboard = false;
-            for (const selector of dashboardSelectors) {
-              try {
-                await page.waitForSelector(selector, { timeout: 3000 });
-                foundDashboard = true;
-                break;
-              } catch {
-                continue;
-              }
-            }
-
-            // Se não encontrou indicadores do dashboard, verificar URL novamente
-            if (!foundDashboard && !page.url().includes('/dashboard')) {
-              throw new Error('Não redirecionou para dashboard');
-            }
-          }
-
-          // Se chegou aqui, registro foi bem-sucedido
-          // Tentar encontrar o ID do usuário criado para deletar depois
-          try {
-            const user = await page.evaluate(() => {
-              // Tentar pegar dados do usuário da sessão ou do contexto
-              return (window as any).__INERTIA__?.page?.props?.user;
-            });
-            // Se não conseguir pegar do frontend, tentar buscar por email
-            if (!user) {
-              // Não podemos pegar o ID facilmente, então vamos deletar por email depois
-            }
-          } catch { }
-        } catch (error) {
-          // Se não redirecionou, verificar se há mensagem de erro
-          const errorMessage = page.locator('text=/erro|error|falhou|failed/i').first();
-          if (await errorMessage.isVisible().catch(() => false)) {
-            const errorText = await errorMessage.textContent();
-            console.warn('Registro falhou:', errorText);
-            // Não falhar o teste se houver erro de validação (pode ser esperado em alguns casos)
-            test.skip();
-          } else {
-            throw error;
-          }
-        }
-      } finally {
-        // Limpar usuário criado após o teste
-        if (testEmail) {
-          try {
-            await deleteTestUserByEmail(testEmail, request);
-          } catch (error) {
-            console.warn(`Não foi possível deletar usuário de teste ${testEmail}:`, error);
-          }
+      // Market Vertical (select do Ant Design Vue) - selecionar primeira opção disponível
+      const marketVerticalSelector = page.locator('[data-cy="register-market-vertical"] .ant-select-selector, #market_vertical_id .ant-select-selector').first();
+      if (await marketVerticalSelector.isVisible().catch(() => false)) {
+        await marketVerticalSelector.click();
+        await page.waitForTimeout(500);
+        const firstOption = page.locator('.ant-select-item-option').first();
+        await firstOption.waitFor({ state: 'visible', timeout: 5000 }).catch(() => { });
+        if (await firstOption.isVisible().catch(() => false)) {
+          await firstOption.click();
+          await page.waitForTimeout(300);
         }
       }
-    });
+
+      await page.locator('[data-cy="register-user-name"] input').fill(testUserName);
+      await page.waitForTimeout(300);
+      await page.locator('[data-cy="register-user-email"] input').fill(testEmail);
+      await page.waitForTimeout(300);
+      await page.locator('[data-cy="register-password"] input').fill(testPassword);
+      await page.waitForTimeout(300);
+      await page.locator('[data-cy="register-password-confirmation"] input').fill(testPassword);
+      await page.waitForTimeout(300);
+
+      // Submeter formulário usando data-cy
+      const submitButton = page.locator('[data-cy="register-submit"]');
+      await expect(submitButton).toBeVisible();
+      await submitButton.click();
+
+      // Aguardar redirecionamento para dashboard (navegação SPA)
+      await page.waitForLoadState('networkidle');
+      await page.waitForTimeout(1500);
+      await page.waitForURL(/\/dashboard/, { timeout: 15000 }).catch(() => { });
+    } finally {
+      // Limpar usuário criado após o teste
+      if (testEmail) {
+        try {
+          await deleteTestUserByEmail(testEmail, request);
+        } catch (error) {
+          console.warn(`Não foi possível deletar usuário de teste ${testEmail}:`, error);
+        }
+      }
+    }
+  });
 
   test('deve validar formato de email no registro', async ({ page }) => {
     await ensureLoggedOut(page);

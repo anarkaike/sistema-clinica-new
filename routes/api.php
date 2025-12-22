@@ -12,6 +12,10 @@ if (app()->environment(['local', 'testing'])) {
     Route::post('test/users/create', [\App\Http\Controllers\Test\TestUserController::class, 'createUser']);
     Route::post('test/users/delete-by-email', [\App\Http\Controllers\Test\TestUserController::class, 'deleteUserByEmail']);
     Route::delete('test/users/{id}', [\App\Http\Controllers\Test\TestUserController::class, 'deleteUserById']);
+    Route::post('test/businesses/create', [\App\Http\Controllers\Test\TestBusinessController::class, 'createBusiness']);
+    Route::delete('test/businesses/{id}', [\App\Http\Controllers\Test\TestBusinessController::class, 'deleteBusinessById']);
+    Route::post('test/memberships/create', [\App\Http\Controllers\Test\TestMembershipController::class, 'createMembership']);
+    Route::delete('test/memberships/{id}', [\App\Http\Controllers\Test\TestMembershipController::class, 'deleteMembershipById']);
 }
 
 Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->group(function () {
