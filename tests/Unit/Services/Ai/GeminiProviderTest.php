@@ -3,15 +3,12 @@
 namespace Tests\Unit\Services\Ai;
 
 use App\Services\Ai\Providers\GeminiProvider;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class GeminiProviderTest extends TestCase
 {
-    use RefreshDatabase;
-
     protected function setUp(): void
     {
         parent::setUp();

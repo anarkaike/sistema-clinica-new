@@ -4,15 +4,12 @@ namespace Tests\Feature\Services\Ai;
 
 use App\Services\Ai\AiServiceManager;
 use App\Services\Ai\Providers\NullProvider;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class AiServiceManagerFallbackTest extends TestCase
 {
-    use RefreshDatabase;
-
     protected function setUp(): void
     {
         parent::setUp();
