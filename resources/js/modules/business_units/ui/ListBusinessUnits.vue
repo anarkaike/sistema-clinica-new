@@ -12,7 +12,7 @@
 import ListCard from '@components/lists/ListCard.vue'
 import ListEntityItem from '@components/lists/ListEntityItem.vue'
 import { ref, computed, watch } from 'vue'
-import { autoModules } from '../../auto/entities'
+import { autoModules } from '@modules/auto/entities'
 import { pinia } from '@/stores'
 import { storeToRefs } from 'pinia'
 import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
