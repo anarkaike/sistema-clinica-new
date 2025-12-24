@@ -46,7 +46,52 @@ export const useAuthStore = defineStore('auth', {
     _expiryTimer: null as any
   }),
   getters: {
-    isAuthenticated: (state): boolean => !!state.token
+    isAuthenticated: (state): boolean => !!state.token,
+
+    // ID do business
+    businessId: (state): number => {
+      if (state.business?.business_id) {
+        return Number(state.business.business_id)
+      }
+      if (state.membership?.business_id) {
+        return Number(state.membership.business_id)
+      }
+      if (state.user?.business_id) {
+        return Number(state.user.business_id)
+      }
+      return 0
+    },
+
+    // ID da unidade de negócio
+    businessUnitId: (state): number => {
+      if (state.businessUnit?.business_unit_id) {
+        return Number(state.businessUnit.business_unit_id)
+      }
+      if (state.membership?.business_unit_id) {
+        return Number(state.membership.business_unit_id)
+      }
+      return 0
+    },
+
+    // ID do usuário logado
+    userId: (state): number => {
+      return state.user?.id ?? 0
+    },
+
+    // Nome do usuário logado
+    userName: (state): string => {
+      return state.user?.name ?? ''
+    },
+
+    // Email do usuário logado
+    userEmail: (state): string => {
+      return state.user?.email ?? ''
+    },
+
+    // Role (perfil) do usuário no business atual
+    userRole: (state): string | null => {
+      return state.membership?.role ?? null
+    }
   },
   actions: {
     setSession(payload: Partial<AuthSession>) {
