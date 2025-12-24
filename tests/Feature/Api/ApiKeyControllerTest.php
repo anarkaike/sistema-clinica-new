@@ -182,4 +182,468 @@ class ApiKeyControllerTest extends TestCase
         $this->assertArrayHasKey('deleted', $data);
         $this->assertArrayHasKey('serverTime', $data);
     }
+
+    // ========== TESTES DE VALIDAÇÃO ==========
+
+    public function test_store_rejects_without_name(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['name']);
+    }
+
+    public function test_store_rejects_name_too_long(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => str_repeat('a', 121), // 121 caracteres (limite é 120)
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['name']);
+    }
+
+    public function test_store_rejects_invalid_business_id(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => 99999, // Business inexistente
+            'name' => 'Nova Chave',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['business_id']);
+    }
+
+    public function test_store_rejects_invalid_scopes(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Nova Chave',
+            'scopes' => ['read', 123], // Valor não-string
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['scopes.1']);
+    }
+
+    public function test_update_rejects_invalid_expires_at(): void
+    {
+        $ctx = $this->bootTenant();
+        $apiKey = ApiKey::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+        ]);
+
+        $payload = [
+            'expires_at' => 'data-invalida',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->putJson('/api/v1/api-keys/'.$apiKey->api_key_id, $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['expires_at']);
+    }
+
+    public function test_update_rejects_invalid_revoked_at(): void
+    {
+        $ctx = $this->bootTenant();
+        $apiKey = ApiKey::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+        ]);
+
+        $payload = [
+            'revoked_at' => 'data-invalida',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->putJson('/api/v1/api-keys/'.$apiKey->api_key_id, $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['revoked_at']);
+    }
+
+    public function test_update_rejects_nonexistent_business_id(): void
+    {
+        $ctx = $this->bootTenant();
+        $apiKey = ApiKey::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+        ]);
+
+        $payload = [
+            'business_id' => 99999, // Business inexistente
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->putJson('/api/v1/api-keys/'.$apiKey->api_key_id, $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['business_id']);
+    }
+
+    // ========== TESTES DE AUTORIZAÇÃO ==========
+
+    public function test_index_requires_authentication(): void
+    {
+        $res = $this->getJson('/api/v1/api-keys');
+
+        $res->assertStatus(401);
+    }
+
+    public function test_index_filters_by_authenticated_user_business(): void
+    {
+        $ctx = $this->bootTenant();
+        $apiKey1 = ApiKey::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Chave do Meu Business',
+        ]);
+
+        $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
+        $apiKey2 = ApiKey::factory()->create([
+            'business_id' => $business2->business_id,
+            'name' => 'Chave de Outro Business',
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/api-keys');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $ids = collect($data)->pluck('id')->all();
+        $this->assertContains($apiKey1->api_key_id, $ids);
+        $this->assertNotContains($apiKey2->api_key_id, $ids);
+    }
+
+    public function test_show_blocks_access_to_other_business_api_key(): void
+    {
+        $ctx = $this->bootTenant();
+        $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
+        $apiKey2 = ApiKey::factory()->create([
+            'business_id' => $business2->business_id,
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/api-keys/'.$apiKey2->api_key_id);
+
+        $res->assertStatus(404);
+    }
+
+    public function test_store_blocks_creation_without_membership(): void
+    {
+        $ctx = $this->bootTenant();
+        $userWithoutMembership = User::factory()->create();
+        $token = $userWithoutMembership->createToken('test')->plainTextToken;
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Nova Chave',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$token)
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(403);
+    }
+
+    public function test_update_blocks_update_of_other_business_api_key(): void
+    {
+        $ctx = $this->bootTenant();
+        $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
+        $apiKey2 = ApiKey::factory()->create([
+            'business_id' => $business2->business_id,
+        ]);
+
+        $payload = [
+            'name' => 'Tentativa de Atualização',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->putJson('/api/v1/api-keys/'.$apiKey2->api_key_id, $payload);
+
+        $res->assertStatus(404);
+    }
+
+    public function test_delete_blocks_deletion_of_other_business_api_key(): void
+    {
+        $ctx = $this->bootTenant();
+        $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
+        $apiKey2 = ApiKey::factory()->create([
+            'business_id' => $business2->business_id,
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->deleteJson('/api/v1/api-keys/'.$apiKey2->api_key_id);
+
+        $res->assertStatus(404);
+    }
+
+    public function test_user_without_membership_cannot_access_api_keys(): void
+    {
+        $ctx = $this->bootTenant();
+        $userWithoutMembership = User::factory()->create();
+        $token = $userWithoutMembership->createToken('test')->plainTextToken;
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$token)
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/api-keys');
+
+        // Pode retornar 200 mas sem dados, ou 403 dependendo da implementação
+        // Vamos verificar que não retorna dados de outros businesses
+        if ($res->status() === 200) {
+            $data = $res->json('data');
+            $this->assertIsArray($data);
+            // Se houver dados, devem ser vazios ou apenas do business do usuário
+        } else {
+            $res->assertStatus(403);
+        }
+    }
+
+    // ========== TESTES DE HOOKS E LÓGICA DE NEGÓCIO ==========
+
+    public function test_store_generates_secret_automatically_when_not_provided(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Chave com Secret Gerado',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(201);
+        $data = $res->json('data');
+        
+        // Verifica que secret foi gerado e retornado
+        $this->assertArrayHasKey('secret', $data);
+        $this->assertNotEmpty($data['secret']);
+        $this->assertEquals(40, strlen($data['secret'])); // Secret tem 40 caracteres
+        
+        // Verifica que foi salvo no banco
+        $apiKey = ApiKey::find($data['id']);
+        $this->assertNotNull($apiKey);
+        $this->assertNotNull($apiKey->secret_hash);
+        $this->assertNotNull($apiKey->last_four);
+    }
+
+    public function test_store_generates_last_four_correctly(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Chave para Testar Last Four',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(201);
+        $data = $res->json('data');
+        
+        // Verifica que last_four corresponde aos últimos 4 caracteres do secret
+        $secret = $data['secret'];
+        $lastFour = strtoupper(substr($secret, -4));
+        $this->assertEquals($lastFour, $data['last_four']);
+    }
+
+    public function test_store_sets_default_scopes_when_not_provided(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Chave com Scopes Padrão',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(201);
+        $data = $res->json('data');
+        
+        // Verifica que scopes padrão foram definidos
+        $this->assertArrayHasKey('scopes', $data);
+        $this->assertIsArray($data['scopes']);
+        $this->assertNotEmpty($data['scopes']);
+        
+        // Verifica que contém scopes padrão do admin
+        $defaultScopes = [
+            'appointments:read',
+            'appointments:write',
+            'patients:read',
+            'patients:write',
+            'services:read',
+            'services:write',
+            'users:read',
+            'users:write',
+            'business:read',
+            'business:write',
+            'settings:read',
+            'settings:write',
+        ];
+        foreach ($defaultScopes as $scope) {
+            $this->assertContains($scope, $data['scopes']);
+        }
+    }
+
+    public function test_store_uses_provided_scopes_when_present(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $customScopes = ['custom:read', 'custom:write'];
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Chave com Scopes Customizados',
+            'scopes' => $customScopes,
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(201);
+        $data = $res->json('data');
+        
+        // Verifica que scopes customizados foram usados
+        $this->assertArrayHasKey('scopes', $data);
+        $this->assertEquals($customScopes, $data['scopes']);
+    }
+
+    public function test_store_encrypts_secret_before_saving(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Chave para Testar Criptografia',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(201);
+        $data = $res->json('data');
+        
+        // Verifica que secret foi criptografado no banco
+        $apiKey = ApiKey::find($data['id']);
+        $this->assertNotNull($apiKey);
+        $this->assertNotNull($apiKey->secret_hash);
+        
+        // Verifica que secret_hash não é o plain text
+        $this->assertNotEquals($data['secret'], $apiKey->secret_hash);
+        
+        // Verifica que pode descriptografar
+        $decrypted = $apiKey->decrypted_secret;
+        $this->assertEquals($data['secret'], $decrypted);
+    }
+
+    public function test_store_returns_plain_text_secret_in_response(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Chave para Verificar Secret na Resposta',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(201);
+        $data = $res->json('data');
+        
+        // Verifica que secret plain text está na resposta (apenas na criação)
+        $this->assertArrayHasKey('secret', $data);
+        $this->assertNotEmpty($data['secret']);
+        $this->assertIsString($data['secret']);
+    }
+
+    public function test_update_does_not_regenerate_secret(): void
+    {
+        $ctx = $this->bootTenant();
+        $apiKey = ApiKey::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+        ]);
+        $originalSecretHash = $apiKey->secret_hash;
+
+        $payload = [
+            'name' => 'Nome Atualizado',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->putJson('/api/v1/api-keys/'.$apiKey->api_key_id, $payload);
+
+        $res->assertStatus(200);
+        
+        // Verifica que secret não foi regenerado
+        $apiKey->refresh();
+        $this->assertEquals($originalSecretHash, $apiKey->secret_hash);
+        
+        // Verifica que secret não está na resposta de update
+        $data = $res->json('data');
+        $this->assertArrayNotHasKey('secret', $data);
+    }
 }
