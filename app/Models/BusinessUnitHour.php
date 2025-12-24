@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SyncScopes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class BusinessUnitHour extends Model
 {
     use HasFactory;
+    use SyncScopes;
 
     protected $table = 'business_unit_hours';
 

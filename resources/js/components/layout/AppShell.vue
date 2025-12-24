@@ -222,6 +222,7 @@ const menuItems = computed(() => [
   { key: 'agenda', label: t('menu.agenda'), icon: 'Calendar', href: '/agenda' },
   { key: 'comandas', label: t('menu.orders'), icon: 'ReceiptText', href: '/comandas' },
   { key: 'pacientes', label: t('menu.patients'), icon: 'Users', href: '/pacientes' },
+  { key: 'documentos', label: t('menu.docs'), icon: 'FileText', href: '/documentos' },
   {
     key: 'config', label: t('menu.settings'), icon: 'Settings', children: [
       { key: 'config-geral', label: t('menu.settingsGeneral'), href: '/settings', icon: 'Settings' },

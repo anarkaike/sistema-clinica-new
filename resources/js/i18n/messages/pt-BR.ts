@@ -218,6 +218,7 @@ export default {
     agenda: 'Agenda',
     orders: 'Comandas',
     patients: 'Pacientes',
+    docs: 'Documentos',
     settings: 'Configurações',
     settingsGeneral: 'Geral',
     settingsPackages: 'Pacotes',
@@ -574,14 +575,21 @@ export default {
         publicLink: 'Link Público'
       }
     },
-    stakeholders: {
-      title: 'Stakeholders',
+    participants: {
+      title: 'Participantes',
       selectUser: 'Selecionar Usuário',
       selectRole: 'Selecionar Papel',
-      add: 'Adicionar Stakeholder',
-      currentStakeholders: 'Stakeholders Atuais',
-      noStakeholders: 'Nenhum stakeholder vinculado',
+      add: 'Adicionar Participante',
+      currentParticipants: 'Participantes Atuais',
+      noParticipants: 'Nenhum participante vinculado',
       unknownRole: 'Papel desconhecido'
+    },
+    settings: {
+      title: 'Configurações'
+    },
+    tooltips: {
+      participants: 'Número de participantes vinculados ao documento',
+      accessControl: 'Nível de controle de acesso do documento'
     }
   },
   services: {
@@ -663,18 +671,38 @@ export default {
     createTitle: 'Criar Pacote',
     createSubtitle: 'Criar um novo pacote de serviços',
     creatingNewPackage: 'Criando um novo pacote de serviços',
+    creatingNewService: 'Criando um novo procedimento',
     editTitle: 'Editar Pacote',
     editSubtitle: 'Atualizar pacote de serviços',
     editPackage: 'Editar Pacote',
     editingPackage: 'Editando um pacote de serviços',
     status: 'Status',
     itemsLabel: 'Itens',
+    addService: 'Adicionar',
+    addNewService: 'Cadastrar novo procedimento',
     fields: {
       name: 'Nome',
       description: 'Descrição',
       totalPrice: 'Preço Total',
       discount: 'Desconto',
-      status: 'Status'
+      status: 'Status',
+      service: 'Procedimento'
+    },
+    items: {
+      title: 'Itens do Pacote',
+      empty: 'Nenhum item adicionado ao pacote',
+      addPrompt: 'Adicionar um procedimento ao pacote:',
+      addButton: 'Adicionar Item',
+      itemTotal: 'Total do item',
+      item: 'item',
+      items: 'itens',
+      unknownService: 'Procedimento desconhecido',
+      fields: {
+        service: 'Procedimento',
+        price: 'Preço',
+        sessions: 'Sessões Incluídas',
+        subtotal: 'Subtotal'
+      }
     },
     registeredNewPackage: 'Cadastrado Novo Pacote "<b>{name}</b>"',
     newPackage: 'Novo Pacote',

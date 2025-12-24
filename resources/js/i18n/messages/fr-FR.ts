@@ -376,6 +376,71 @@ const frFR: MessageSchema = {
       actionButton: 'Enregistrer la première procédure'
     }
   },
+  servicePackages: {
+    title: 'Forfaits de Services',
+    subtitle: 'Gérer les forfaits de services et procédures',
+    titlePage: 'Gestion des Forfaits de Services',
+    subtitlePage: 'Gérer les forfaits de services et procédures',
+    newPackage: 'Nouveau Forfait',
+    searchPlaceholder: 'Rechercher des forfaits par nom ou description...',
+    createTitle: 'Créer un Forfait',
+    createSubtitle: 'Créer un nouveau forfait de services',
+    creatingNewPackage: 'Création d\'un nouveau forfait de services',
+    creatingNewService: 'Création d\'une nouvelle procédure',
+    editTitle: 'Modifier le Forfait',
+    editSubtitle: 'Mettre à jour le forfait de services',
+    editPackage: 'Modifier le Forfait',
+    editingPackage: 'Modification d\'un forfait de services',
+    status: 'Statut',
+    itemsLabel: 'Éléments',
+    addService: 'Ajouter',
+    addNewService: 'Enregistrer une nouvelle procédure',
+    noDescription: 'Aucune description fournie.',
+    fields: {
+      name: 'Nom',
+      description: 'Description',
+      totalPrice: 'Prix Total',
+      discount: 'Remise',
+      status: 'Statut',
+      service: 'Procédure'
+    },
+    items: {
+      title: 'Éléments du Forfait',
+      empty: 'Aucun élément ajouté au forfait',
+      addPrompt: 'Ajouter une procédure au forfait:',
+      addButton: 'Ajouter un Élément',
+      itemTotal: 'Total de l\'élément',
+      item: 'élément',
+      items: 'éléments',
+      unknownService: 'Procédure inconnue',
+      fields: {
+        service: 'Procédure',
+        price: 'Prix',
+        sessions: 'Sessions Incluses',
+        subtotal: 'Sous-total'
+      }
+    },
+    registeredNewPackage: 'Nouveau Forfait «<b>{name}</b>» enregistré',
+    tooltips: {
+      packageValue: 'Valeur du forfait',
+      discountAmount: 'Montant de la remise',
+      itemsCount: 'Nombre d\'éléments dans le forfait'
+    },
+    filters: {
+      status: 'Statut',
+      createdAt: 'Créé le',
+      createdPeriod: 'Période de création'
+    },
+    emptyState: {
+      title: 'Aucun forfait enregistré',
+      description: 'Commencez à organiser vos forfaits de services en enregistrant le premier forfait. Gérez les valeurs, remises et éléments en un seul endroit.',
+      actionButton: 'Enregistrer le premier forfait'
+    },
+    placeholders: { name: 'Forfait Promotionnel' },
+    created: 'Forfait créé avec succès',
+    updated: 'Forfait mis à jour avec succès',
+    saveFailed: 'Échec de l\'enregistrement'
+  },
   agenda: {
     title: 'Agenda',
     subtitle: 'Gérer vos rendez‑vous et disponibilités',

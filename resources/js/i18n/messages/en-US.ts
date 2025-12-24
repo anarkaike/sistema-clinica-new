@@ -171,7 +171,7 @@ export default {
       title: 'Schedule',
       recentAppointmentsCount: '{count} recent appointments'
     },
-    orders: 'Orders', patients: 'Patients', settings: 'Settings', settingsGeneral: 'General',
+    orders: 'Orders', patients: 'Patients', docs: 'Documents', settings: 'Settings', settingsGeneral: 'General',
     settingsPackages: 'Packages', settingsProcedures: 'Procedures',
     servicePackages: 'Service Packages', settingsServices: 'Services',
     settingsUsers: 'Users', settingsApi: 'API Reference', components: 'Components', apiDocs: 'API Docs',
@@ -472,12 +472,69 @@ export default {
     searchPlaceholder: 'Search transactions by method or status...'
   },
   servicePackages: {
-    title: 'Service Packages', subtitle: 'Groupings of services with total price', searchPlaceholder: 'Search packages...',
-    createTitle: 'New Package', createSubtitle: 'Create service package', editTitle: 'Edit Package', editSubtitle: 'Update service package',
-    fields: { name: 'Name', description: 'Description', totalPrice: 'Total Price', discount: 'Discount', active: 'Active' },
-    placeholders: { name: 'Promo Package' },
+    title: 'Service Packages',
+    subtitle: 'Manage service packages and procedures',
+    titlePage: 'Service Package Management',
+    subtitlePage: 'Manage service packages and procedures',
+    newPackage: 'New Package',
+    searchPlaceholder: 'Search packages by name or description...',
+    createTitle: 'Create Package',
+    createSubtitle: 'Create a new service package',
+    creatingNewPackage: 'Creating a new service package',
+    creatingNewService: 'Creating a new procedure',
+    editTitle: 'Edit Package',
+    editSubtitle: 'Update service package',
+    editPackage: 'Edit Package',
+    editingPackage: 'Editing a service package',
+    status: 'Status',
     itemsLabel: 'Items',
-    created: 'Package created successfully', updated: 'Package updated successfully', saveFailed: 'Failed to save'
+    addService: 'Add',
+    addNewService: 'Register new procedure',
+    noDescription: 'No description provided.',
+    fields: {
+      name: 'Name',
+      description: 'Description',
+      totalPrice: 'Total Price',
+      discount: 'Discount',
+      status: 'Status',
+      service: 'Procedure'
+    },
+    items: {
+      title: 'Package Items',
+      empty: 'No items added to package',
+      addPrompt: 'Add a procedure to package:',
+      addButton: 'Add Item',
+      itemTotal: 'Item total',
+      item: 'item',
+      items: 'items',
+      unknownService: 'Unknown procedure',
+      fields: {
+        service: 'Procedure',
+        price: 'Price',
+        sessions: 'Sessions Included',
+        subtotal: 'Subtotal'
+      }
+    },
+    registeredNewPackage: 'Registered New Package "<b>{name}</b>"',
+    tooltips: {
+      packageValue: 'Package value',
+      discountAmount: 'Discount amount',
+      itemsCount: 'Number of items in package'
+    },
+    filters: {
+      status: 'Status',
+      createdAt: 'Created at',
+      createdPeriod: 'Creation period'
+    },
+    emptyState: {
+      title: 'No packages registered',
+      description: 'Start organizing your service packages by registering the first package. Manage values, discounts and items in one place.',
+      actionButton: 'Register first package'
+    },
+    placeholders: { name: 'Promo Package' },
+    created: 'Package created successfully',
+    updated: 'Package updated successfully',
+    saveFailed: 'Failed to save'
   },
   settings: {
     title: 'Settings', subtitle: 'Manage your business settings', saveChanges: 'Save Changes',

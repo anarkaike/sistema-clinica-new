@@ -911,7 +911,7 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 - **Total de Entidades:** ~45 entidades
 - **Completas (Backend + Frontend):** 2 (Users, Services)
-- **Backend Completo (sem Frontend):** ~20 entidades ✅ **ATUALIZADO**
+- **Backend Completo (sem Frontend):** ~22 entidades ✅ **ATUALIZADO**
 - **Quase Completas:** ~10 entidades
 - **Parcialmente Implementadas:** ~13 entidades
 
@@ -924,6 +924,13 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 - ✅ AnamnesisAnswer, AnamnesisQuestionScope, UserWorkSchedule
 - ✅ AnamnesisQuestion (sync customizado para perguntas globais)
 - ✅ ApiKey, BusinessUnit, ServicePackage, ServicePackageItem (padronizados)
+- ✅ BusinessUnitHour (sync customizado via business_unit_id)
+- ✅ Doc (sync já existia com lógica de visibilidade)
+
+**Padronizações Realizadas:**
+- ✅ PatientController migrado de SyncValidator para SyncPatientsRequest
+- ✅ SyncUsersRequest migrado de FormRequest para BaseSyncRequest
+- ✅ Todos os Sync Requests agora estendem BaseSyncRequest
 
 **Testes Criados:**
 - ✅ SaleSyncTest, TransactionSyncTest, AppointmentSyncTest
@@ -931,11 +938,13 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 - ✅ PatientFeedbackSyncTest, MembershipSyncTest
 - ✅ AppointmentIntegrationSyncTest, CalendarIntegrationSyncTest
 - ✅ NotificationSettingSyncTest, UserWorkScheduleSyncTest
+- ✅ BusinessUnitHourSyncTest (9 testes)
 
 **Resources Corrigidos:**
 - ✅ Normalização de IDs (appointment_id → id, etc.)
 - ✅ Formatação de timestamps usando BaseResource::iso()
 - ✅ Correção de campos (status_lookup_id, external_payment_id, etc.)
+- ✅ BusinessUnitHourResource corrigido (id, timestamps, business_unit_id)
 
 ### Problemas Mais Comuns
 

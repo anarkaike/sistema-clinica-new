@@ -21,8 +21,8 @@ class RoleRepositoryTest extends TestCase
 
     public function test_all_returns_paginated_results(): void
     {
-        Role::factory()->create();
-        Role::factory()->create();
+        Role::factory()->create(['role_name' => 'Role 1 '.uniqid(), 'slug' => 'role-1-'.uniqid()]);
+        Role::factory()->create(['role_name' => 'Role 2 '.uniqid(), 'slug' => 'role-2-'.uniqid()]);
 
         $result = $this->repository->all();
 
@@ -32,7 +32,7 @@ class RoleRepositoryTest extends TestCase
 
     public function test_find_returns_role_when_exists(): void
     {
-        $role = Role::factory()->create();
+        $role = Role::factory()->create(['role_name' => 'Test Role '.uniqid(), 'slug' => 'test-role-'.uniqid()]);
 
         $result = $this->repository->find($role->role_id);
 
@@ -89,7 +89,7 @@ class RoleRepositoryTest extends TestCase
 
     public function test_delete_soft_deletes_role(): void
     {
-        $role = Role::factory()->create();
+        $role = Role::factory()->create(['role_name' => 'Delete Role '.uniqid(), 'slug' => 'delete-role-'.uniqid()]);
 
         $result = $this->repository->delete($role->role_id);
 
@@ -115,10 +115,11 @@ class RoleRepositoryTest extends TestCase
 
     public function test_query_can_be_chained(): void
     {
-        $role = Role::factory()->create(['slug' => 'admin']);
+        $slug = 'admin-'.uniqid();
+        $role = Role::factory()->create(['role_name' => 'Admin Role '.uniqid(), 'slug' => $slug]);
 
         $result = $this->repository->query()
-            ->where('slug', 'admin')
+            ->where('slug', $slug)
             ->first();
 
         $this->assertInstanceOf(Role::class, $result);
@@ -127,24 +128,26 @@ class RoleRepositoryTest extends TestCase
 
     public function test_query_can_filter_by_slug(): void
     {
-        Role::factory()->create(['slug' => 'admin']);
-        Role::factory()->create(['slug' => 'user']);
+        $slug1 = 'admin-'.uniqid();
+        $slug2 = 'user-'.uniqid();
+        Role::factory()->create(['role_name' => 'Admin Role '.uniqid(), 'slug' => $slug1]);
+        Role::factory()->create(['role_name' => 'User Role '.uniqid(), 'slug' => $slug2]);
 
         $result = $this->repository->query()
-            ->where('slug', 'admin')
+            ->where('slug', $slug1)
             ->get();
 
         $this->assertGreaterThanOrEqual(1, $result->count());
         foreach ($result as $item) {
-            $this->assertEquals('admin', $item->slug);
+            $this->assertEquals($slug1, $item->slug);
         }
     }
 
     public function test_query_can_filter_by_is_admin_saas(): void
     {
-        Role::factory()->create(['is_admin_saas' => true]);
-        Role::factory()->create(['is_admin_saas' => false]);
-        Role::factory()->create(['is_admin_saas' => false]);
+        Role::factory()->create(['role_name' => 'Admin Role '.uniqid(), 'slug' => 'admin-role-'.uniqid(), 'is_admin_saas' => true]);
+        Role::factory()->create(['role_name' => 'User Role 1 '.uniqid(), 'slug' => 'user-role-1-'.uniqid(), 'is_admin_saas' => false]);
+        Role::factory()->create(['role_name' => 'User Role 2 '.uniqid(), 'slug' => 'user-role-2-'.uniqid(), 'is_admin_saas' => false]);
 
         $result = $this->repository->query()
             ->where('is_admin_saas', true)
@@ -166,7 +169,7 @@ class RoleRepositoryTest extends TestCase
 
     public function test_find_handles_string_id(): void
     {
-        $role = Role::factory()->create();
+        $role = Role::factory()->create(['role_name' => 'String ID Role '.uniqid(), 'slug' => 'string-id-role-'.uniqid()]);
 
         $result = $this->repository->find((string) $role->role_id);
 
@@ -176,24 +179,32 @@ class RoleRepositoryTest extends TestCase
 
     public function test_update_handles_partial_data(): void
     {
+        $uniqueId = uniqid();
         $role = Role::factory()->create([
-            'role_name' => 'Original Name',
+            'role_name' => 'Original Name '.$uniqueId,
+            'slug' => 'original-name-'.$uniqueId,
             'description' => 'Original Description',
         ]);
 
         $result = $this->repository->update($role->role_id, [
-            'role_name' => 'Updated Name',
+            'role_name' => 'Updated Name '.$uniqueId,
         ]);
 
         $this->assertTrue($result);
         $role->refresh();
-        $this->assertEquals('Updated Name', $role->role_name);
+        $this->assertEquals('Updated Name '.$uniqueId, $role->role_name);
         $this->assertEquals('Original Description', $role->description); // Preservado
     }
 
     public function test_all_respects_pagination(): void
     {
-        Role::factory()->count(30)->create();
+        $uniqueId = uniqid();
+        for ($i = 0; $i < 30; $i++) {
+            Role::factory()->create([
+                'role_name' => 'Role '.$i.' '.$uniqueId,
+                'slug' => 'role-'.$i.'-'.$uniqueId,
+            ]);
+        }
 
         $result = $this->repository->all();
 
@@ -216,31 +227,44 @@ class RoleRepositoryTest extends TestCase
 
     public function test_query_can_search_by_role_name(): void
     {
-        Role::factory()->create(['role_name' => 'Administrator']);
-        Role::factory()->create(['role_name' => 'User']);
-        Role::factory()->create(['role_name' => 'Manager']);
+        $uniqueId = uniqid();
+        Role::factory()->create(['role_name' => 'Administrator '.$uniqueId, 'slug' => 'administrator-'.$uniqueId]);
+        Role::factory()->create(['role_name' => 'User '.$uniqueId, 'slug' => 'user-'.$uniqueId]);
+        Role::factory()->create(['role_name' => 'Manager '.$uniqueId, 'slug' => 'manager-'.$uniqueId]);
 
         $result = $this->repository->query()
-            ->where('role_name', 'like', '%Admin%')
+            ->where('role_name', 'like', '%Administrator%')
             ->get();
 
         $this->assertGreaterThanOrEqual(1, $result->count());
         foreach ($result as $item) {
-            $this->assertStringContainsString('Admin', $item->role_name);
+            $this->assertStringContainsString('Administrator', $item->role_name);
         }
     }
 
     public function test_query_can_order_by_role_name(): void
     {
-        Role::factory()->create(['role_name' => 'Zebra']);
-        Role::factory()->create(['role_name' => 'Alpha']);
-        Role::factory()->create(['role_name' => 'Beta']);
+        $timestamp = time();
+        $role1 = Role::factory()->create([
+            'role_name' => 'Zebra Role '.$timestamp.'_1',
+            'slug' => 'zebra-role-'.$timestamp.'_1',
+        ]);
+        $role2 = Role::factory()->create([
+            'role_name' => 'Alpha Role '.$timestamp.'_2',
+            'slug' => 'alpha-role-'.$timestamp.'_2',
+        ]);
+        $role3 = Role::factory()->create([
+            'role_name' => 'Beta Role '.$timestamp.'_3',
+            'slug' => 'beta-role-'.$timestamp.'_3',
+        ]);
 
         $result = $this->repository->query()
+            ->whereIn('role_id', [$role1->role_id, $role2->role_id, $role3->role_id])
             ->orderBy('role_name', 'asc')
             ->get();
 
-        $this->assertGreaterThanOrEqual(3, $result->count());
-        $this->assertEquals('Alpha', $result->first()->role_name);
+        $this->assertEquals(3, $result->count());
+        $roleNames = $result->pluck('role_name')->all();
+        $this->assertStringContainsString('Alpha', $roleNames[0]);
     }
 }

@@ -217,13 +217,21 @@ class UserPatientRepositoryTest extends TestCase
 
     public function test_query_can_order_by_created_at(): void
     {
-        $oldPatient = $this->createUserPatient();
-        $oldPatient->update(['created_at' => now()->subDay()]);
+        $user1 = User::factory()->create();
+        $user2 = User::factory()->create();
 
-        $newPatient = $this->createUserPatient();
-        $newPatient->update(['created_at' => now()]);
+        $oldPatient = UserPatient::factory()->create([
+            'user_id' => $user1->id,
+            'created_at' => now()->subDay(),
+        ]);
+
+        $newPatient = UserPatient::factory()->create([
+            'user_id' => $user2->id,
+            'created_at' => now(),
+        ]);
 
         $result = $this->repository->query()
+            ->whereIn('user_patient_id', [$oldPatient->user_patient_id, $newPatient->user_patient_id])
             ->orderBy('created_at', 'desc')
             ->first();
 
