@@ -1,4 +1,4 @@
-import { createEntityKeys } from '../../../utils/keys'
+import { createEntityKeys } from '@utils/keys'
 
 export const usersKeys = createEntityKeys('users')
-export { keyToString } from '../../../utils/keys'
+export { keyToString } from '@utils/keys'

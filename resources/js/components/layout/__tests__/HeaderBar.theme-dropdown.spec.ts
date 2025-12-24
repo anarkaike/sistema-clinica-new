@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import HeaderBar from '../../layout/HeaderBar.vue'
 import { createPinia, setActivePinia } from 'pinia'
-import { useThemeStore } from '../../../stores/theme'
+import { useThemeStore } from '@stores/theme'
 
 describe('HeaderBar tema dropdown', () => {
   it('renderiza botão de tema', () => {

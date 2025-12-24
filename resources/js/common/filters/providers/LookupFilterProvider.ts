@@ -1,5 +1,5 @@
 import { computed, type ComputedRef } from 'vue'
-import { useLookupsByType } from '../../../modules/lookups/data/queries'
+import { useLookupsByType } from '@modules/lookups/data/queries'
 import type { FilterProvider } from '../types/FilterProvider'
 import type { FilterOption } from '../types/FilterCategory'
 

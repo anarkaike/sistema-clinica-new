@@ -1,7 +1,7 @@
 import { salesKeys } from './keys'
 import { listSales, listSalesNoCache, getSaleById, createSale, updateSale, removeSale } from './api'
 import { useSalesCatalog } from '../catalog/sales.store'
-import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
+import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { saleMatches } from '../utils/filter'
 
 const q = createEntityQueries<any>({

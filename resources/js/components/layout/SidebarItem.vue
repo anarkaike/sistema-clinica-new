@@ -153,7 +153,7 @@
 import { ref, computed, watch } from 'vue'
 import { Link, usePage } from '@inertiajs/vue3'
 import Icon from '../ui/Icon.vue'
-import { getContrastColor, isValidHex } from '@/utils/colors'
+import { getContrastColor, isValidHex } from '@utils/colors'
 
 const props = defineProps({ item: Object, collapsed: Boolean, animating: Boolean })
 const STORE_KEY = `ui:submenu:${props.item?.key}`

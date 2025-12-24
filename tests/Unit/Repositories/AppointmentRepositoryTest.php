@@ -23,7 +23,7 @@ class AppointmentRepositoryTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->repository = new AppointmentRepository();
+        $this->repository = new AppointmentRepository;
     }
 
     public function test_all_returns_paginated_results(): void
@@ -33,9 +33,9 @@ class AppointmentRepositoryTest extends TestCase
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
         $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
         $user = User::factory()->create();
-        $userPatient = UserPatient::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
         $service = Service::factory()->create(['business_id' => $business->business_id]);
-        
+
         Appointment::factory()->count(5)->create([
             'business_id' => $business->business_id,
             'business_unit_id' => $businessUnit->business_unit_id,
@@ -57,7 +57,7 @@ class AppointmentRepositoryTest extends TestCase
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
         $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
         $user = User::factory()->create();
-        $userPatient = UserPatient::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
         $service = Service::factory()->create(['business_id' => $business->business_id]);
         $appointment = Appointment::factory()->create([
             'business_id' => $business->business_id,
@@ -87,9 +87,9 @@ class AppointmentRepositoryTest extends TestCase
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
         $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
         $user = User::factory()->create();
-        $userPatient = UserPatient::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
         $service = Service::factory()->create(['business_id' => $business->business_id]);
-        
+
         $data = [
             'business_id' => $business->business_id,
             'business_unit_id' => $businessUnit->business_unit_id,
@@ -98,7 +98,6 @@ class AppointmentRepositoryTest extends TestCase
             'service_id' => $service->service_id,
             'start_time' => now()->addDay(),
             'end_time' => now()->addDay()->addHour(),
-            'status' => 'scheduled',
         ];
 
         $result = $this->repository->create($data);
@@ -106,7 +105,6 @@ class AppointmentRepositoryTest extends TestCase
         $this->assertInstanceOf(Appointment::class, $result);
         $this->assertDatabaseHas('appointments', [
             'appointment_id' => $result->appointment_id,
-            'status' => 'scheduled',
         ]);
     }
 
@@ -117,7 +115,7 @@ class AppointmentRepositoryTest extends TestCase
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
         $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
         $user = User::factory()->create();
-        $userPatient = UserPatient::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
         $service = Service::factory()->create(['business_id' => $business->business_id]);
         $appointment = Appointment::factory()->create([
             'business_id' => $business->business_id,
@@ -125,21 +123,20 @@ class AppointmentRepositoryTest extends TestCase
             'user_patient_id' => $userPatient->user_patient_id,
             'user_id' => $user->id,
             'service_id' => $service->service_id,
-            'status' => 'scheduled',
         ]);
 
-        $result = $this->repository->update($appointment->appointment_id, ['status' => 'completed']);
+        $result = $this->repository->update($appointment->appointment_id, ['source' => 'test']);
 
         $this->assertTrue($result);
         $this->assertDatabaseHas('appointments', [
             'appointment_id' => $appointment->appointment_id,
-            'status' => 'completed',
+            'source' => 'test',
         ]);
     }
 
     public function test_update_returns_false_when_not_exists(): void
     {
-        $result = $this->repository->update(99999, ['status' => 'completed']);
+        $result = $this->repository->update(99999, ['source' => 'test']);
 
         $this->assertFalse($result);
     }
@@ -151,7 +148,7 @@ class AppointmentRepositoryTest extends TestCase
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
         $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
         $user = User::factory()->create();
-        $userPatient = UserPatient::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
         $service = Service::factory()->create(['business_id' => $business->business_id]);
         $appointment = Appointment::factory()->create([
             'business_id' => $business->business_id,

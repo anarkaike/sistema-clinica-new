@@ -10,7 +10,7 @@ import dayGridPlugin from '@fullcalendar/daygrid'
 import timeGridPlugin from '@fullcalendar/timegrid'
 import interactionPlugin from '@fullcalendar/interaction'
 import listPlugin from '@fullcalendar/list'
-import { useLocaleStore } from '../../stores/locale'
+import { useLocaleStore } from '@stores/locale'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 

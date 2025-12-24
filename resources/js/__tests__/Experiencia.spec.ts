@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import Experiencia from '../Pages/Experiencia/Index.vue'
+import Experiencia from '@pages/Experiencia/Index.vue'
 import ChartCardLine from '@components/charts/ChartCardLine.vue'
 import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
 

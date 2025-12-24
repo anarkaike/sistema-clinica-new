@@ -31,8 +31,8 @@ import { useI18n } from 'vue-i18n'
 import { useListServices } from '../data/queries'
 import { useServicesCatalog } from '../catalog/services.store'
 import { storeToRefs } from 'pinia'
-import { pinia } from '../../../stores'
-import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
+import { pinia } from '@/stores'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
 import { serviceMatches, scopeByBusiness } from '../utils/filter'
 
 const { t } = useI18n()

@@ -1,8 +1,7 @@
 import { test } from '@playwright/test';
 import { ensureAuthenticated } from '../utils/auth-session';
-import { createTestUser } from '../utils/laravel-helpers';
 import { createTestBusiness, createMembership, TestBusiness } from '../utils/tenant-helpers';
-import { navigateTo, waitForURL, waitForInertiaNavigation } from '../utils';
+import { navigateTo, waitForURL, waitForInertiaNavigation, getApiUrl, getLocalStorageItem, createTestUserWithCleanup, logout, DEFAULT_TIMEOUTS } from '../utils';
 import { createTestCleanup } from '../utils/test-cleanup';
 import { TestDataFactory } from '../factories';
 
@@ -12,14 +11,20 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
   let businessA: TestBusiness;
   let businessB: TestBusiness;
   let userId: number;
-  const cleanup = createTestCleanup();
+  let cleanup = createTestCleanup();
 
   test.beforeAll(async ({ request }) => {
-    // Criar usuário de teste usando Factory
+    // Criar usuário de teste usando Factory e helper
     testUserEmail = TestDataFactory.generateEmail('tenant-test');
     testPassword = 'password123';
-    userId = await createTestUser(testUserEmail, testPassword, 'Usuário Teste Tenant', request);
-    cleanup.register('users', userId);
+    const userResult = await createTestUserWithCleanup(
+      testUserEmail,
+      testPassword,
+      'Usuário Teste Tenant',
+      request
+    );
+    userId = userResult.userId;
+    cleanup = userResult.cleanup;
 
     // Criar dois businesses usando Factory
     const businessAData = TestDataFactory.generateBusinessData({ name: 'Business A' });
@@ -52,7 +57,7 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
     });
 
     // Aguardar redirecionamento para dashboard
-    await waitForURL(page, /\/dashboard/, 10000);
+    await waitForURL(page, /\/dashboard/, DEFAULT_TIMEOUTS.dashboard);
 
     // Tentar acessar business B diretamente (sem membership)
     await navigateTo(page, `/${businessB.slug}/dashboard`);
@@ -77,12 +82,11 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
     await navigateTo(page, `/${businessA.slug}/dashboard`);
 
     // Verificar que slug foi salvo no localStorage
-    const lastSlug = await page.evaluate(() => localStorage.getItem('last_business_slug'));
+    const lastSlug = await getLocalStorageItem(page, 'last_business_slug');
     expect(lastSlug).toBe(businessA.slug);
 
     // Logout e login novamente
-    await navigateTo(page, '/logout');
-    await waitForURL(page, /\/login/, 5000);
+    await logout(page);
 
     await ensureAuthenticated(page, {
       credentials: { email: testUserEmail, password: testPassword },
@@ -108,7 +112,7 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
     
     if (sessionCookie) {
       // Fazer request à API sem header X-Business-Id
-      const responseWithoutHeader = await apiRequest.get(`${process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:8000'}/api/v1/services`, {
+      const responseWithoutHeader = await apiRequest.get(getApiUrl('/services'), {
         headers: {
           'Cookie': `laravel-session=${sessionCookie.value}`,
           'Accept': 'application/json',
@@ -116,7 +120,7 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
       });
 
       // Fazer request com header X-Business-Id correto
-      const responseWithHeader = await apiRequest.get(`${process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:8000'}/api/v1/services`, {
+      const responseWithHeader = await apiRequest.get(getApiUrl('/services'), {
         headers: {
           'Cookie': `laravel-session=${sessionCookie.value}`,
           'X-Business-Id': String(businessA.business_id),
@@ -150,7 +154,7 @@ test.describe('Multi-Tenant: Troca de Contexto e Isolamento', () => {
       const sessionCookie = cookies.find(c => c.name === 'laravel-session');
 
       if (sessionCookie) {
-        const response = await page.request.get(`${process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:8000'}/api/v1/services`, {
+        const response = await page.request.get(getApiUrl('/services'), {
           headers: {
             'Cookie': `laravel-session=${sessionCookie.value}`,
             'X-Business-Id': String(businessC.business_id),

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { nextTick } from 'vue'
-import { useLayoutDensity, useDensityClasses } from '@/composables/layoutDensity'
+import { useLayoutDensity, useDensityClasses } from '@composables/layoutDensity'
 
 describe('useLayoutDensity', () => {
   it('inicia com valor padrão e alterna corretamente', async () => {

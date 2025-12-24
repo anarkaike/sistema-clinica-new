@@ -1,4 +1,4 @@
-import { User } from '../../users/domain/model';
+import { User } from '@modules/users/domain/model';
 
 export interface UserProfessional extends User {
   user_professional_id: number;

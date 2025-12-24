@@ -1,9 +1,9 @@
 import { patientsKeys } from './keys'
 import { listPatients, listPatientsNoCache, getPatientById, createPatient, updatePatient, removePatient, syncDelta } from './api'
 import { usePatientsCatalog } from '../catalog/patients.store'
-import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
+import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 
-import { normalizeText } from '../../../utils/text'
+import { normalizeText } from '@utils/text'
 function normalize(val: any) { return normalizeText(val) }
 
 const q = createEntityQueries<any>({

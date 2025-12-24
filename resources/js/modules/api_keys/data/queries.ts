@@ -9,8 +9,8 @@ import {
   syncDelta
 } from './api'
 import { useApiKeysCatalog } from '../catalog/apiKeys.store'
-import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
-import { normalizeText } from '../../../utils/text'
+import { createEntityQueries } from '@common/queries/entityQueriesFactory'
+import { normalizeText } from '@utils/text'
 
 const q = createEntityQueries<any>({
   keys: apiKeysKeys,

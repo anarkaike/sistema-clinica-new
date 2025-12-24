@@ -7,6 +7,8 @@ use App\Models\BusinessUnit;
 use App\Models\MarketVertical;
 use App\Models\PatientFeedback;
 use App\Models\Plan;
+use App\Models\User;
+use App\Models\UserPatient;
 use App\Repositories\PatientFeedbackRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -20,7 +22,7 @@ class PatientFeedbackRepositoryTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->repository = new PatientFeedbackRepository();
+        $this->repository = new PatientFeedbackRepository;
     }
 
     public function test_all_returns_paginated_results(): void
@@ -28,7 +30,14 @@ class PatientFeedbackRepositoryTest extends TestCase
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
-        PatientFeedback::factory()->count(5)->create(['business_id' => $business->business_id]);
+        $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+        PatientFeedback::factory()->count(5)->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
 
         $result = $this->repository->all();
 
@@ -41,7 +50,14 @@ class PatientFeedbackRepositoryTest extends TestCase
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
-        $feedback = PatientFeedback::factory()->create(['business_id' => $business->business_id]);
+        $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+        $feedback = PatientFeedback::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
 
         $result = $this->repository->find($feedback->patient_feedback_id);
 
@@ -62,10 +78,13 @@ class PatientFeedbackRepositoryTest extends TestCase
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
         $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
-        
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+
         $data = [
             'business_id' => $business->business_id,
             'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
             'rating' => 5,
             'comment' => 'Excelente atendimento!',
         ];
@@ -84,7 +103,15 @@ class PatientFeedbackRepositoryTest extends TestCase
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
-        $feedback = PatientFeedback::factory()->create(['business_id' => $business->business_id, 'rating' => 3]);
+        $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+        $feedback = PatientFeedback::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+            'rating' => 3,
+        ]);
 
         $result = $this->repository->update($feedback->patient_feedback_id, ['rating' => 5]);
 
@@ -107,7 +134,14 @@ class PatientFeedbackRepositoryTest extends TestCase
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
-        $feedback = PatientFeedback::factory()->create(['business_id' => $business->business_id]);
+        $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+        $feedback = PatientFeedback::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
 
         $result = $this->repository->delete($feedback->patient_feedback_id);
 

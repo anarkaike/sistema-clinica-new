@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import * as api from '../../lookups/data/api'
+import * as api from '@modules/lookups/data/api'
 import { getUserStatusOptions } from '../data/lookups'
 
 describe('users lookups', () => {

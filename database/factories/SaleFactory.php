@@ -18,7 +18,6 @@ class SaleFactory extends Factory
             'total_amount' => fake()->randomFloat(2, 0, 1000),
             'discount_amount' => fake()->randomFloat(2, 0, 1000),
             'final_amount' => fake()->randomFloat(2, 0, 1000),
-            'status' => fake()->word(),
             'notes' => fake()->word(),
             'created_by' => fake()->randomNumber(),
             'updated_by' => fake()->randomNumber(),

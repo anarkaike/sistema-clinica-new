@@ -21,12 +21,12 @@
 import { reactive, computed, ref }       from 'vue'
 import { useI18n }        from 'vue-i18n'
 import { login, getSessionContext }          from '../data/api'
-import { useAuthStore }   from '@/stores/auth.js'
+import { useAuthStore }   from '@stores/auth.js'
 import { router }         from '@inertiajs/vue3'
 import FormField          from '@components/forms/FormField.vue'
 import GlobalButton       from '@components/ui/buttons/GlobalButton.vue'
-import { useBusinessesCatalog } from '@/modules/businesses/catalog/businesses.store'
-import { useBusinessUnitsCatalog } from '@/modules/business_units/catalog/business_units.store'
+import { useBusinessesCatalog } from '@modules/businesses/catalog/businesses.store'
+import { useBusinessUnitsCatalog } from '@modules/business_units/catalog/business_units.store'
 import { pinia } from '@/stores'
 
 const { t }       = useI18n()

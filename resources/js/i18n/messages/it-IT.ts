@@ -530,6 +530,8 @@ const itIT: MessageSchema = {
     address: 'Indirizzo',
     openingHours: 'Orari di Apertura',
     repeatHours: 'Ripeti orari',
+    replicateSchedule: 'Replica a tutti i giorni',
+    scheduleReplicated: 'Orario replicato a tutti i giorni',
     days: {
       segunda: 'Lunedì',
       terça: 'Martedì',
@@ -550,7 +552,49 @@ const itIT: MessageSchema = {
     alertReminders: 'Promemoria Appuntamenti',
     alertRemindersDesc: 'Invia promemoria automatici per gli appuntamenti.',
     alertMarketing: 'Comunicazioni di Marketing',
-    alertMarketingDesc: 'Ricevi campagne e promozioni per i pazienti.'
+    alertMarketingDesc: 'Ricevi campagne e promozioni per i pazienti.',
+    anamnesis: {
+      title: 'Anamnesi',
+      subtitle: 'Gestisci le domande di anamnesi per i tuoi pazienti',
+      tabs: {
+        active: 'Attive',
+        global: 'Globali',
+        business: 'Azienda',
+        unit: 'Unità'
+      },
+      active: {
+        title: 'Domande Attive',
+        subtitle: 'Domande attualmente in uso',
+        empty: 'Nessuna domanda attiva trovata'
+      },
+      global: {
+        title: 'Domande Globali',
+        subtitle: 'Domande disponibili globalmente nel sistema',
+        empty: 'Nessuna domanda globale trovata'
+      },
+      business: {
+        title: 'Domande dell\'Azienda',
+        subtitle: 'Domande specifiche per questa azienda',
+        comingSoon: 'Prossimamente'
+      },
+      unit: {
+        title: 'Domande dell\'Unità',
+        subtitle: 'Domande specifiche per questa unità',
+        comingSoon: 'Prossimamente'
+      },
+      required: 'Obbligatoria',
+      optional: 'Opzionale',
+      options: 'opzioni',
+      types: {
+        text: 'Testo',
+        longText: 'Testo Lungo',
+        yesNo: 'Sì/No',
+        singleSelect: 'Selezione Singola',
+        multipleSelect: 'Selezione Multipla'
+      },
+      activateForBusiness: 'Attiva per Azienda',
+      activateForUnit: 'Attiva per Unità'
+    }
   },
   stat: {
     vsPrevMonth: 'rispetto al mese precedente',
@@ -790,6 +834,16 @@ const itIT: MessageSchema = {
       SettingsPage: {
         text: {
           periodo_de_teste: 'Periodo di Prova'
+        }
+      },
+      Tabs: {
+        GeneralSettingsTab: {
+          label: {
+            fundo_do_login: 'Sfondo di Accesso'
+          }
+        },
+        CompanySettingsTab: {
+          confirmDeletePeriod: 'Sei sicuro di voler eliminare il periodo {start} - {end}?'
         }
       }
     }

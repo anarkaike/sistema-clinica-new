@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\Sale;
 use App\Repositories\Contracts\SaleRepositoryInterface;
+use Illuminate\Database\Eloquent\Builder;
 
 class SaleRepository implements SaleRepositoryInterface
 {

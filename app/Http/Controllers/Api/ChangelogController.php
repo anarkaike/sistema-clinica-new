@@ -101,11 +101,26 @@ class ChangelogController
             $viewedVersions = $this->changelogViewRepository->getViewedVersions($user->id, $businessId);
             $unviewedVersions = [];
 
+            Log::debug('[Changelog] Verificando versões não vistas', [
+                'user_id' => $user->id,
+                'business_id' => $businessId,
+                'total_versions' => count($processedVersions),
+                'viewed_versions' => $viewedVersions,
+                'viewed_count' => count($viewedVersions),
+            ]);
+
             foreach ($processedVersions as $version) {
                 if (! in_array($version['version'], $viewedVersions, true)) {
                     $unviewedVersions[] = $version;
                 }
             }
+
+            Log::debug('[Changelog] Resultado da verificação', [
+                'user_id' => $user->id,
+                'unviewed_count' => count($unviewedVersions),
+                'unviewed_versions' => array_map(fn ($v) => $v['version'], $unviewedVersions),
+                'has_unviewed' => count($unviewedVersions) > 0,
+            ]);
 
             // Prepara mensagem de alerta se houver duplicatas
             $duplicateWarning = null;

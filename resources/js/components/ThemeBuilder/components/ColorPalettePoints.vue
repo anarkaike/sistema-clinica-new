@@ -142,10 +142,10 @@ import ColorPalettePointsModify from './ColorPalettePointsModify.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 const visible = ref(false)
-import { colorTabs } from '../../../utils/theme.js'
-import { getBaseHex } from '../../../utils/paletteBase.ts'
-import { lightenHex, darkenHex, saturateHex, desaturateHex } from '../../../utils/color.js'
-import { getGlobalFieldMods } from '../../../utils/themeMods.ts'
+import { colorTabs } from '@utils/theme.js'
+import { getBaseHex } from '@utils/paletteBase.ts'
+import { lightenHex, darkenHex, saturateHex, desaturateHex } from '@utils/color.js'
+import { getGlobalFieldMods } from '@utils/themeMods.ts'
 import { Modal } from 'ant-design-vue'
 
 defineOptions({ inheritAttrs: false })

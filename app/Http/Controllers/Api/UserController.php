@@ -34,6 +34,45 @@ class UserController extends ResourceController
         $query = parent::buildFetchQueryBase($request, $requestedRelations);
         $term = $request->get('search');
 
+        // Eager load memberships com relacionamentos para o business atual
+        $ctx = \App\Services\TenantContext::fromRequest($request);
+        $businessId = $ctx->businessId();
+
+        if ($businessId) {
+            $query->with(['memberships' => function ($q) use ($businessId) {
+                $q->where('business_id', $businessId)
+                    ->whereNull('deleted_at')
+                    ->with(['role', 'businessUnit']);
+            }]);
+        }
+
+        // Filtra usuários admin-saas: usuários não admin-saas não veem outros admin-saas
+        $user = $request->user();
+        $isAdminSaas = false;
+
+        if ($user && $businessId) {
+            // Verifica se o usuário tem algum membership com role slug = 'admin-saas' para este business
+            $isAdminSaas = $user->memberships()
+                ->where('business_id', $businessId)
+                ->whereNull('deleted_at')
+                ->whereHas('role', function ($q) {
+                    $q->where('slug', 'admin-saas');
+                })
+                ->exists();
+        }
+
+        // Se o usuário não for admin-saas, filtra usuários que têm role admin-saas
+        if (! $isAdminSaas && $businessId) {
+            $query->whereDoesntHave('memberships', function ($q) use ($businessId) {
+                $q->where('business_id', $businessId)
+                    ->whereNull('deleted_at')
+                    ->whereHas('role', function ($roleQuery) {
+                        $roleQuery->where('slug', 'admin-saas')
+                            ->orWhere('is_admin_saas', true);
+                    });
+            });
+        }
+
         return $query->search($term);
     }
 

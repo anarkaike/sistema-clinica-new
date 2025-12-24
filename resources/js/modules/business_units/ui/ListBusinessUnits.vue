@@ -13,9 +13,9 @@ import ListCard from '@components/lists/ListCard.vue'
 import ListEntityItem from '@components/lists/ListEntityItem.vue'
 import { ref, computed, watch } from 'vue'
 import { autoModules } from '../../auto/entities'
-import { pinia } from '../../../stores'
+import { pinia } from '@/stores'
 import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 

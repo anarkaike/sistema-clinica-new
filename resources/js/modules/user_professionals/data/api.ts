@@ -1,7 +1,7 @@
-import { createEntityApi } from '../../../common/api/entityApiFactory'
+import { createEntityApi } from '@common/api/entityApiFactory'
 import { UserProfessional } from '../domain/model'
 import { UserProfessionalSchema, CreateUserProfessionalInput, UpdateUserProfessionalInput } from '../domain/validation'
-import { getEntityFieldOptions } from '../../lookups/entity'
+import { getEntityFieldOptions } from '@modules/lookups/entity'
 
 const api = createEntityApi({
   basePath: '/user-professionals',

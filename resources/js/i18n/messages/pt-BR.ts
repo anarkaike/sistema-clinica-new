@@ -30,9 +30,37 @@ export default {
         label: 'Senha',
         placeholder: '••••••',
       },
+      passwordChange: {
+        placeholder: 'Deixe em branco para não alterar'
+      },
       passwordConfirmation: {
         label: 'Repetir Senha',
         placeholder: '••••••',
+      },
+      phone: {
+        label: 'Telefone',
+        placeholder: '(00) 00000-0000'
+      },
+      fullName: {
+        label: 'Nome Completo',
+        placeholder: 'Nome completo do usuário'
+      },
+      cpf: {
+        label: 'CPF',
+        placeholder: '000.000.000-00'
+      },
+      birthDate: {
+        label: 'Data de Nascimento'
+      },
+      avatar: {
+        label: 'Foto de Perfil'
+      },
+      status: {
+        label: 'Status'
+      },
+      role: {
+        label: 'Perfil',
+        placeholder: 'Selecione o perfil'
       }
     }
   },
@@ -501,7 +529,12 @@ export default {
     selectUser: 'Selecionar usuário',
     created: 'Usuário criado com sucesso',
     updated: 'Usuário atualizado com sucesso',
-    saveFailed: 'Falha ao salvar'
+    saveFailed: 'Falha ao salvar',
+    registeredNewUser: 'Cadastrado Novo Usuário "<b>{name}</b>"',
+    tooltips: {
+      email: 'E-mail do usuário',
+      phone: 'Telefone de contato'
+    }
   },
   business_units: {
     title: 'Unidade'
@@ -860,6 +893,8 @@ export default {
     address: 'Endereço',
     openingHours: 'Horário de Funcionamento',
     repeatHours: 'Repetir horários',
+    replicateSchedule: 'Replicar para todos os dias',
+    scheduleReplicated: 'Horário replicado para todos os dias',
     days: {
       segunda: 'Segunda-feira',
       terça: 'Terça-feira',
@@ -880,7 +915,49 @@ export default {
     alertReminders: 'Lembretes de Consulta',
     alertRemindersDesc: 'Enviar lembretes automáticos para consultas.',
     alertMarketing: 'Comunicações de Marketing',
-    alertMarketingDesc: 'Receber campanhas e promoções para pacientes.'
+    alertMarketingDesc: 'Receber campanhas e promoções para pacientes.',
+    anamnesis: {
+      title: 'Anamnese',
+      subtitle: 'Gerencie as perguntas de anamnese para seus pacientes',
+      tabs: {
+        active: 'Ativas',
+        global: 'Globais',
+        business: 'Negócio',
+        unit: 'Unidade'
+      },
+      active: {
+        title: 'Perguntas Ativas',
+        subtitle: 'Perguntas que estão sendo utilizadas atualmente',
+        empty: 'Nenhuma pergunta ativa encontrada'
+      },
+      global: {
+        title: 'Perguntas Globais',
+        subtitle: 'Perguntas disponíveis globalmente no sistema',
+        empty: 'Nenhuma pergunta global encontrada'
+      },
+      business: {
+        title: 'Perguntas do Negócio',
+        subtitle: 'Perguntas específicas para este negócio',
+        comingSoon: 'Em breve'
+      },
+      unit: {
+        title: 'Perguntas da Unidade',
+        subtitle: 'Perguntas específicas para esta unidade',
+        comingSoon: 'Em breve'
+      },
+      required: 'Obrigatória',
+      optional: 'Opcional',
+      options: 'opções',
+      types: {
+        text: 'Texto',
+        longText: 'Texto Longo',
+        yesNo: 'Sim/Não',
+        singleSelect: 'Seleção Única',
+        multipleSelect: 'Seleção Múltipla'
+      },
+      activateForBusiness: 'Ativar para Negócio',
+      activateForUnit: 'Ativar para Unidade'
+    }
   },
   metrics: {
     title: 'Métricas Operacionais',
@@ -1380,6 +1457,16 @@ export default {
       SettingsPage: {
         text: {
           periodo_de_teste: 'Período de Teste'
+        }
+      },
+      Tabs: {
+        GeneralSettingsTab: {
+          label: {
+            fundo_do_login: 'Fundo do Login'
+          }
+        },
+        CompanySettingsTab: {
+          confirmDeletePeriod: 'Tem certeza que deseja excluir o período {start} - {end}?'
         }
       }
     }

@@ -1,6 +1,6 @@
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
 import { persistQueryClient } from '@tanstack/query-persist-client-core'
-import { createQueryPersister } from '../../common/storage/queryPersist'
+import { createQueryPersister } from '@common/storage/queryPersist'
 
 // Cache de QueryClients por tenant/user para isolamento
 const queryClients = new Map<string, QueryClient>()

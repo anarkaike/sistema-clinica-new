@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import * as api from '../../lookups/data/api'
+import * as api from '@modules/lookups/data/api'
 import { getAppointmentStatusOptions } from '../data/lookups'
 
 describe('appointments lookups', () => {

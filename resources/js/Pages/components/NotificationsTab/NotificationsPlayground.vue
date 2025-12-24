@@ -31,7 +31,7 @@
 import { ref, computed } from 'vue'
 import * as notify from '@components/ui/notify'
 import Card from '@components/ui/Card.vue'
-import { useNotificationCategoryOptions, useNotificationSubcategoryOptions } from '../../../modules/notifications/data/lookups'
+import { useNotificationCategoryOptions, useNotificationSubcategoryOptions } from '@modules/notifications/data/lookups'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 const types = [ { label: 'open', value: 'open' }, { label: 'success', value: 'success' }, { label: 'info', value: 'info' }, { label: 'warning', value: 'warning' }, { label: 'error', value: 'error' } ]

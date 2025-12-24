@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { hexToRgba, lightenHex, darkenHex, saturateHex, desaturateHex } from '../../utils/color'
+import { hexToRgba, lightenHex, darkenHex, saturateHex, desaturateHex } from '@utils/color'
 
 describe('color utils', () => {
   it('hexToRgba converte corretamente', () => {

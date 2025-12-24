@@ -25,6 +25,14 @@ class Business extends Model
 
     protected $casts = ['colors' => 'array', 'images' => 'array', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    /**
+     * Define a chave de rota para o Orion resolver corretamente o ID
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'business_id';
+    }
+
     public function marketVertical()
     {
         return $this->belongsTo(\App\Models\MarketVertical::class, 'market_vertical_id', 'market_vertical_id');

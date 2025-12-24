@@ -1,6 +1,6 @@
-import { useLookupsByType } from '../../lookups/data/queries'
-import { getLookupsByType } from '../../lookups/data/api'
-import { toOptions } from '../../lookups/mappers'
+import { useLookupsByType } from '@modules/lookups/data/queries'
+import { getLookupsByType } from '@modules/lookups/data/api'
+import { toOptions } from '@modules/lookups/mappers'
 
 export async function getAppointmentStatusOptions(idMode: 'id' | 'value' = 'id') {
   const rows = await getLookupsByType('appointment_status', { onlyActive: true, sort: 'display_order' })

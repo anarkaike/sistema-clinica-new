@@ -1,2 +1,2 @@
-export { useUsersCatalog } from '../../users/catalog/users.store'
+export { useUsersCatalog } from '@modules/users/catalog/users.store'
 

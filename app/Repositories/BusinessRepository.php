@@ -14,7 +14,8 @@ class BusinessRepository implements BusinessRepositoryInterface
 
     public function find($id): ?Business
     {
-        return Business::query()->find($id);
+        // Usa whereKey para garantir que funciona com chave primária customizada
+        return Business::query()->whereKey($id)->first();
     }
 
     public function create(array $data): Business

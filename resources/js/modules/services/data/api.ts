@@ -1,5 +1,5 @@
-import { createEntityApi } from '../../../common/api/entityApiFactory'
-import { getEntityFieldOptions } from '../../lookups/entity'
+import { createEntityApi } from '@common/api/entityApiFactory'
+import { getEntityFieldOptions } from '@modules/lookups/entity'
 import { transformServiceFilters } from '../utils/filter'
 
 const api = createEntityApi({

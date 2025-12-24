@@ -21,16 +21,16 @@
 
 <script setup lang="ts">
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
-import ListTransactions from '../../modules/transactions/ui/ListTransactions.vue'
+import ListTransactions from '@modules/transactions/ui/ListTransactions.vue'
 import { ref, computed } from 'vue'
-import { useAuthStore } from '../../stores/auth'
-import { pinia } from '../../stores'
-import { useTransactionsCatalog } from '../../modules/transactions/catalog/transactions.store'
+import { useAuthStore } from '@stores/auth'
+import { pinia } from '@/stores'
+import { useTransactionsCatalog } from '@modules/transactions/catalog/transactions.store'
 import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '../../common/lists/useFilteredPagedList'
-import { useEntityIndex } from '../../common/lists/useEntityIndex'
-import { transactionsKeys } from '../../modules/transactions/data/keys'
-import { resyncStaleTransactions } from '../../modules/transactions/data/queries'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
+import { useEntityIndex } from '@common/lists/useEntityIndex'
+import { transactionsKeys } from '@modules/transactions/data/keys'
+import { resyncStaleTransactions } from '@modules/transactions/data/queries'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 

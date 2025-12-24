@@ -1,4 +1,4 @@
-import { getJSON, getJSONNoCache } from '../../../services/http'
+import { getJSON, getJSONNoCache } from '@services/http'
 import type { Lookup } from '../domain/model'
 import { LookupSchema } from '../domain/validation'
 

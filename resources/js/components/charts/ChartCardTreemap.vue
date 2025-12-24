@@ -16,7 +16,7 @@
 import Card from '../ui/Card.vue'
 import LegendPills from './LegendPills.vue'
 import { computed } from 'vue'
-import { getSeriesColors } from '../../utils/theme'
+import { getSeriesColors } from '@utils/theme'
 
 const props = defineProps({
   title: { type: String, required: true },

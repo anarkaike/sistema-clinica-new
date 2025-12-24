@@ -21,14 +21,14 @@
 
 <script setup>
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
-import ListBusinessUnits from '../../modules/business_units/ui/ListBusinessUnits.vue'
+import ListBusinessUnits from '@modules/business_units/ui/ListBusinessUnits.vue'
 import { ref, computed } from 'vue'
-import { useAuthStore } from '../../stores/auth'
-import { pinia } from '../../stores'
-import { autoModules } from '../../modules/auto/entities'
+import { useAuthStore } from '@stores/auth'
+import { pinia } from '@/stores'
+import { autoModules } from '@modules/auto/entities'
 import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '../../common/lists/useFilteredPagedList'
-import { useEntityIndex } from '../../common/lists/useEntityIndex'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
+import { useEntityIndex } from '@common/lists/useEntityIndex'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 

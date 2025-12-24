@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import Relatorios from '../Pages/Relatorios.vue'
+import Relatorios from '@pages/Relatorios.vue'
 
 describe('Página /relatorios', () => {
   it('renderiza cabeçalho e ações', () => {

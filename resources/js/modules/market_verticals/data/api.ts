@@ -1,4 +1,4 @@
-import { createEntityApi } from '../../../common/api/entityApiFactory'
+import { createEntityApi } from '@common/api/entityApiFactory'
 import type { MarketVertical } from '../domain/model'
 import { MarketVerticalSchema, CreateMarketVerticalInput, UpdateMarketVerticalInput } from '../domain/validation'
 

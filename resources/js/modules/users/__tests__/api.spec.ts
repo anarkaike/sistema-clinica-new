@@ -1,13 +1,14 @@
 import { describe, it, expect, vi } from 'vitest'
 import * as api from '../data/api'
-import * as httpMod from '../../../services/http'
+import * as httpMod from '@services/http'
 
 describe('users api', () => {
   it('listUsers achata filters em params e parseia', async () => {
     const getJSON = vi.spyOn(httpMod, 'getJSON').mockResolvedValue({
       data: [
-        { id: 1, business_id: 1, name: 'A', email: 'a@a.com' },
-        { id: 2, business_id: 1, name: 'B', email: 'b@b.com' }
+        // ⚠️ NOTA: API retorna membership data, não business_id diretamente
+        { id: 1, name: 'A', email: 'a@a.com', membership: { membership_id: 1, business_id: 1, role_id: 1 } },
+        { id: 2, name: 'B', email: 'b@b.com', membership: { membership_id: 2, business_id: 1, role_id: 1 } }
       ],
       meta: { total: 2, per_page: 10, current_page: 1 }
     } as any)
@@ -18,14 +19,31 @@ describe('users api', () => {
   })
 
   it('getUserById retorna usuário parseado', async () => {
-    const getJSON = vi.spyOn(httpMod, 'getJSON').mockResolvedValueOnce({ id: 1, business_id: 1, name: 'A', email: 'a@a.com' } as any)
+    // ⚠️ NOTA: API retorna membership data, não business_id diretamente
+    const getJSON = vi.spyOn(httpMod, 'getJSON').mockResolvedValueOnce({ 
+      id: 1, 
+      name: 'A', 
+      email: 'a@a.com',
+      membership: { membership_id: 1, business_id: 1, role_id: 1 }
+    } as any)
     const u = await api.getUserById(1, 1)
     expect(u).toMatchObject({ id: 1, name: 'A' })
   })
 
   it('create/update/remove delegam para http e validam payload', async () => {
-    vi.spyOn(httpMod, 'postJSON').mockResolvedValueOnce({ id: 3, business_id: 1, name: 'C', email: 'c@c.com' } as any)
-    vi.spyOn(httpMod, 'putJSON').mockResolvedValueOnce({ id: 1, business_id: 1, name: 'A2', email: 'a@a.com' } as any)
+    // ⚠️ NOTA: API retorna membership data, não business_id diretamente
+    vi.spyOn(httpMod, 'postJSON').mockResolvedValueOnce({ 
+      id: 3, 
+      name: 'C', 
+      email: 'c@c.com',
+      membership: { membership_id: 3, business_id: 1, role_id: 1 }
+    } as any)
+    vi.spyOn(httpMod, 'putJSON').mockResolvedValueOnce({ 
+      id: 1, 
+      name: 'A2', 
+      email: 'a@a.com',
+      membership: { membership_id: 1, business_id: 1, role_id: 1 }
+    } as any)
     vi.spyOn(httpMod, 'deleteJSON').mockResolvedValueOnce({ ok: true } as any)
     const created = await api.createUser({ business_id: 1, name: 'C', email: 'c@c.com' })
     expect(created).toMatchObject({ id: 3, name: 'C' })
@@ -36,8 +54,14 @@ describe('users api', () => {
   })
 
   it('syncDelta mapeia changed/deleted e serverTime', async () => {
+    // ⚠️ NOTA: API retorna membership data, não business_id diretamente
     vi.spyOn(httpMod, 'getJSON').mockResolvedValueOnce({
-      changed: [ { id: 1, business_id: 1, name: 'A', email: 'a@a.com' } ],
+      changed: [ { 
+        id: 1, 
+        name: 'A', 
+        email: 'a@a.com',
+        membership: { membership_id: 1, business_id: 1, role_id: 1 }
+      } ],
       deleted: [ { id: 2, deleted_at: '2024-01-01T00:00:00Z' } ],
       serverTime: '2025-01-01T00:00:00Z'
     } as any)

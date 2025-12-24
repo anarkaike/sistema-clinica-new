@@ -3,8 +3,8 @@ import { mount } from '@vue/test-utils'
 import RegisterForm from '../RegisterForm.vue'
 import { i18n } from '../../../../i18n'
 import { setActivePinia } from 'pinia'
-import { pinia } from '../../../../stores'
-import { useAuthStore } from '../../../../stores/auth'
+import { pinia } from '@/stores''
+import { useAuthStore } from '@/stores'/auth'
 import * as httpMod from '../../../../services/http'
 
 vi.mock('@inertiajs/vue3', () => ({ usePage: () => ({ props: { errors: {} } }) }))

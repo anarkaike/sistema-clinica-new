@@ -23,7 +23,7 @@ class Sale extends Model
 
     public $timestamps = true;
 
-    protected $fillable = ['business_id', 'business_unit_id', 'user_patient_id', 'total_amount', 'discount_amount', 'final_amount', 'status', 'notes', 'created_by', 'updated_by', 'deleted_by'];
+    protected $fillable = ['business_id', 'business_unit_id', 'user_patient_id', 'total_amount', 'discount_amount', 'final_amount', 'status_lookup_id', 'notes', 'created_by', 'updated_by', 'deleted_by'];
 
     protected $casts = ['total_amount' => 'decimal:2', 'discount_amount' => 'decimal:2', 'final_amount' => 'decimal:2', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 

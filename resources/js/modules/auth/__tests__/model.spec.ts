@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { setActivePinia } from 'pinia'
-import { pinia } from '../../../stores'
-import { useAuthStore } from '../../../stores/auth'
+import { pinia } from '@/stores'
+import { useAuthStore } from '@stores/auth'
 import { currentUser, currentBusiness, currentBusinessUnit } from '../domain/model'
 
 describe('auth domain model', () => {

@@ -16,7 +16,7 @@
 import Card from '../ui/Card.vue'
 import LegendPills from './LegendPills.vue'
 import { computed } from 'vue'
-import { getSeriesColors } from '../../utils/theme'
+import { getSeriesColors } from '@utils/theme'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 

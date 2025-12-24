@@ -110,7 +110,7 @@ import ChartCardBar from '@components/charts/ChartCardBar.vue'
 import EmptyState from '@components/ui/EmptyState.vue'
 import dayjs from 'dayjs'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useLayoutDensity, useGrid } from '@/composables/layoutDensity'
+import { useLayoutDensity, useGrid } from '@composables/layoutDensity'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 

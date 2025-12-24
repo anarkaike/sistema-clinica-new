@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\Appointment;
 use App\Repositories\Contracts\AppointmentRepositoryInterface;
+use Illuminate\Database\Eloquent\Builder;
 
 class AppointmentRepository implements AppointmentRepositoryInterface
 {

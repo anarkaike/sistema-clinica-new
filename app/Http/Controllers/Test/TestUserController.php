@@ -91,13 +91,14 @@ class TestUserController extends Controller
     /**
      * Deletar usuário de teste por ID
      */
-    public function deleteUserById(Request $request, int $id)
+    public function deleteUserById(Request $request, $id)
     {
         // Verificar se está em ambiente de teste
         if (app()->environment() !== 'testing' && app()->environment() !== 'local') {
             abort(404);
         }
 
+        $id = (int) $id;
         $user = User::find($id);
 
         if (! $user) {

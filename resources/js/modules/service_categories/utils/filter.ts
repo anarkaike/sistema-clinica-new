@@ -1,4 +1,4 @@
-import { normalizeText } from '../../../utils/text'
+import { normalizeText } from '@utils/text'
 
 export function normalize(val: any) {
   return normalizeText(val)

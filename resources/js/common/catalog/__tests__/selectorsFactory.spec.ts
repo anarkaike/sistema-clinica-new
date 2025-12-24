@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { createCatalogStore } from '../catalogFactory'
 import { createPinia, setActivePinia } from 'pinia'
-import { createEntityKeys, keyToString } from '../../../utils/keys'
+import { createEntityKeys, keyToString } from '@utils/keys'
 
 function setupStore() {
   setActivePinia(createPinia())

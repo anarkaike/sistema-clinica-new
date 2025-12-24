@@ -130,18 +130,18 @@
 import EntityFormPage from '@components/pages/EntityFormPage.vue'
 import { reactive, ref, onMounted } from 'vue'
 import { router, usePage } from '@inertiajs/vue3'
-import { UpdateSaleInput } from '../../modules/sales/domain/validation'
-import { useUpdateSale, useSaleById } from '../../modules/sales/data/queries'
+import { UpdateSaleInput } from '@modules/sales/domain/validation'
+import { useUpdateSale, useSaleById } from '@modules/sales/data/queries'
 import { useI18n } from 'vue-i18n'
-import { translateIssues } from '../../common/i18n/zod'
+import { translateIssues } from '@common/i18n/zod'
 import ServiceSelect from '@components/forms/ServiceSelect.vue'
-import ListSaleItems from '../../modules/sale_items/ui/ListSaleItems.vue'
-import { useCreateSaleItem } from '../../modules/sale_items/data/queries'
-import ListTransactions from '../../modules/transactions/ui/ListTransactions.vue'
-import { useCreateTransaction } from '../../modules/transactions/data/queries'
+import ListSaleItems from '@modules/sale_items/ui/ListSaleItems.vue'
+import { useCreateSaleItem } from '@modules/sale_items/data/queries'
+import ListTransactions from '@modules/transactions/ui/ListTransactions.vue'
+import { useCreateTransaction } from '@modules/transactions/data/queries'
 import Card from '@components/ui/Card.vue'
-import { useAuthStore } from '../../stores/auth'
-import { pinia } from '../../stores'
+import { useAuthStore } from '@stores/auth'
+import { pinia } from '@/stores'
 
 const { t } = useI18n()
 const page = usePage()
@@ -160,11 +160,11 @@ const newItem = reactive({ service_id: 0, quantity: 1, unit_price: 0 })
 const createTx = useCreateTransaction()
 const today = new Date().toISOString().slice(0,10)
 const newTx = reactive({ amount: 0, payment_method: '', status: 'paid', transaction_date: today })
-import { useSaleItemsCatalog } from '../../modules/sale_items/catalog/sale_items.store'
-import { useTransactionsCatalog } from '../../modules/transactions/catalog/transactions.store'
+import { useSaleItemsCatalog } from '@modules/sale_items/catalog/sale_items.store'
+import { useTransactionsCatalog } from '@modules/transactions/catalog/transactions.store'
 import { storeToRefs } from 'pinia'
 import { computed, watch } from 'vue'
-import { computeItemsTotal, computePaymentsTotal, computeFinalAmount } from '../../modules/sales/utils/totals'
+import { computeItemsTotal, computePaymentsTotal, computeFinalAmount } from '@modules/sales/utils/totals'
 const itemsStore = useSaleItemsCatalog(pinia)
 const txStore = useTransactionsCatalog(pinia)
 const { records: itemRecords } = storeToRefs(itemsStore)

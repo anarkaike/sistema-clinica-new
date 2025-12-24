@@ -15,12 +15,12 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useDebounceFn } from '../../common/utils/debounce'
-import { useServicesCatalog } from '../../modules/services/catalog/services.store'
+import { useDebounceFn } from '@common/utils/debounce'
+import { useServicesCatalog } from '@modules/services/catalog/services.store'
 import { storeToRefs } from 'pinia'
-import { pinia } from '../../stores'
-import { useFilteredPagedList } from '../../common/lists/useFilteredPagedList'
-import { serviceMatches, scopeByBusiness } from '../../modules/services/utils/filter'
+import { pinia } from '@/stores'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
+import { serviceMatches, scopeByBusiness } from '@modules/services/utils/filter'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 

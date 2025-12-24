@@ -95,7 +95,7 @@ import Badge from '@components/ui/Badge.vue'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useLayoutDensity, gridCols } from '@/composables/layoutDensity'
+import { useLayoutDensity, gridCols } from '@composables/layoutDensity'
 const defaultMessages: Record<string, string> = {
   'reports.title': 'Relatórios',
   'reports.subtitle': 'Análises e exportações',

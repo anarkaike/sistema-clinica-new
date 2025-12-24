@@ -254,14 +254,16 @@ public function scopeSearch($query, ?string $term)
 
 ## Casos Especiais
 
-### 1. Users (Sem business_id Direto)
+### 1. Users (Sem business_id Direto) ⚠️ CRÍTICO
 
-Users não têm `business_id` direto. Relacionamento via `memberships`:
+> 📚 **Documentação Completa**: Veja [Memberships](../padroes-database/memberships.md) para detalhes completos sobre o relacionamento users ↔ business.
+
+Users **NÃO têm** `business_id` direto. Relacionamento **EXCLUSIVAMENTE** via `memberships`:
 
 ```php
 class User extends Model
 {
-    use SyncScopes; // Não usa TenantOwned
+    use SyncScopes; // Não usa TenantOwned (users não tem business_id)
     
     public function scopeForBusiness($query, int $businessId)
     {
@@ -271,6 +273,9 @@ class User extends Model
     }
 }
 ```
+
+**❌ ERRADO**: `User::where('business_id', $id)` - essa coluna não existe!
+**✅ CORRETO**: `User::forBusiness($id)` - usa relacionamento memberships
 
 ### 2. Entidades Globais
 

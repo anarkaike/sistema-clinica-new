@@ -16,14 +16,14 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useListUsers } from '../../modules/users/data/queries'
-import { useDebounceFn } from '../../common/utils/debounce'
+import { useListUsers } from '@modules/users/data/queries'
+import { useDebounceFn } from '@common/utils/debounce'
 import { useI18n } from 'vue-i18n'
-import { useUsersCatalog } from '../../modules/users/catalog/users.store'
+import { useUsersCatalog } from '@modules/users/catalog/users.store'
 import { storeToRefs } from 'pinia'
-import { pinia } from '../../stores'
-import { useFilteredPagedList } from '../../common/lists/useFilteredPagedList'
-import { userMatches, scopeByBusiness } from '../../modules/users/utils/filter'
+import { pinia } from '@/stores'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
+import { userMatches, scopeByBusiness } from '@modules/users/utils/filter'
 const { t } = useI18n()
 
 const props = defineProps<{ businessId: number; modelValue: number }>()

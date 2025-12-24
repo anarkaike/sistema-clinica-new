@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { useLayoutDensity, gridCols } from '@/composables/layoutDensity'
+import { useLayoutDensity, gridCols } from '@composables/layoutDensity'
 
 describe('gridCols', () => {
   it('aplica colunas por densidade', () => {
