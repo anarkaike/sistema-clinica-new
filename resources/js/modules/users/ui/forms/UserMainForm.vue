@@ -11,23 +11,13 @@
         class="col-span-full flex justify-center"
       />
       <div class="flex-1 md:grid md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
-        <FormField
-          class="col-span-2"
-          id="full_name"
-          data-cy="user-form-full-name"
-          :label="t('entities.user.fullName.label')"
-          type="text"
-          v-model:value="localForm.full_name"
+        <FormField id="full_name" class="col-span-2" data-cy="user-form-full-name" type="text"
+          :label="t('entities.user.fullName.label')" v-model:value="localForm.full_name"
           :placeholder="t('entities.user.fullName.placeholder')"
         />
-        <FormField
-          id="email"
-          data-cy="user-form-email"
-          :label="t('entities.user.email.label')"
-          type="email"
-          v-model:value="localForm.email"
+        <FormField id="email" class="col-span-2" data-cy="user-form-email" type="email"
+          :label="t('entities.user.email.label')" v-model:value="localForm.email"
           :placeholder="t('entities.user.email.placeholder')"
-          autocomplete="email"
         />
         <FormField
           id="phone"
