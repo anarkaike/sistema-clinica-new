@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\SaleItem;
 use App\Repositories\Contracts\SaleItemRepositoryInterface;
+use Illuminate\Database\Eloquent\Builder;
 
 class SaleItemRepository implements SaleItemRepositoryInterface
 {
@@ -30,5 +31,10 @@ class SaleItemRepository implements SaleItemRepositoryInterface
     public function delete($id): bool
     {
         return SaleItem::query()->whereKey($id)->delete() > 0;
+    }
+
+    public function query(): Builder
+    {
+        return SaleItem::query();
     }
 }

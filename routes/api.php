@@ -94,6 +94,8 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Route::get('anamnesis-question-scopes/sync', [\App\Http\Controllers\Api\AnamnesisQuestionScopeController::class, 'sync']);
     Route::get('anamnesis-questions/sync', [\App\Http\Controllers\Api\AnamnesisQuestionController::class, 'sync']);
     Route::get('user-work-schedules/sync', [\App\Http\Controllers\Api\UserWorkScheduleController::class, 'sync']);
+    Route::get('docs/sync', [\App\Http\Controllers\Api\DocController::class, 'sync']);
+    Orion::resource('docs', \App\Http\Controllers\Api\DocController::class);
     Route::get('anamnesis-questions/globals', [\App\Http\Controllers\Api\AnamnesisQuestionController::class, 'globals']);
     Route::get('anamnesis-questions/active', [\App\Http\Controllers\Api\AnamnesisQuestionController::class, 'active']);
     Orion::resource('anamnesis-answers', \App\Http\Controllers\Api\AnamnesisAnswerController::class);

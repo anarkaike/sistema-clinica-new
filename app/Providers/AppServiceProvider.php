@@ -138,6 +138,7 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\UserProfessional::observe(\App\Observers\UserProfessionalObserver::class);
         \App\Models\UserWorkSchedule::observe(\App\Observers\UserWorkScheduleObserver::class);
         \App\Models\User::observe(\App\Observers\UserObserver::class);
+        \App\Models\Doc::observe(\App\Observers\DocObserver::class);
 
         // ModelObserver genérico para modelos sem Observer específico (dispara eventos ModelChanged)
         \App\Models\Cache::observe(ModelObserver::class);

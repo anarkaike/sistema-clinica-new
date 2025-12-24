@@ -3,11 +3,21 @@
 namespace Tests\Unit\Http\Requests;
 
 use App\Http\Requests\TransactionRequest;
+use App\Models\Business;
+use App\Models\BusinessUnit;
+use App\Models\MarketVertical;
+use App\Models\Plan;
+use App\Models\Sale;
+use App\Models\User;
+use App\Models\UserPatient;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
 class TransactionRequestTest extends TestCase
 {
+    use RefreshDatabase;
+
     protected function getRules(string $method = 'store'): array
     {
         $request = new TransactionRequest;
@@ -19,6 +29,32 @@ class TransactionRequestTest extends TestCase
         }
 
         return $rules;
+    }
+
+    protected function createTestData(): array
+    {
+        $mv = MarketVertical::factory()->create(['key' => 'test_'.uniqid().'_'.time()]);
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
+        ]);
+        $businessUnit = BusinessUnit::factory()->create([
+            'business_id' => $business->business_id,
+        ]);
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+        $sale = Sale::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
+
+        return [
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'sale_id' => $sale->sale_id,
+        ];
     }
 
     public function test_common_rules_include_required_fields(): void
@@ -35,15 +71,13 @@ class TransactionRequestTest extends TestCase
 
     public function test_validation_passes_with_valid_data(): void
     {
+        $testData = $this->createTestData();
         $rules = $this->getRules();
-        $data = [
-            'business_id' => 1,
-            'business_unit_id' => 1,
-            'sale_id' => 1,
+        $data = array_merge($testData, [
             'amount' => 100.00,
             'payment_method' => 'credit_card',
             'transaction_date' => now()->toIso8601String(),
-        ];
+        ]);
 
         $validator = Validator::make($data, $rules);
 
@@ -174,16 +208,15 @@ class TransactionRequestTest extends TestCase
 
     public function test_validation_accepts_valid_status_lookup_id(): void
     {
+        $testData = $this->createTestData();
+        $lookup = \App\Models\Lookup::factory()->create();
         $rules = $this->getRules();
-        $data = [
-            'business_id' => 1,
-            'business_unit_id' => 1,
-            'sale_id' => 1,
+        $data = array_merge($testData, [
             'amount' => 100.00,
             'payment_method' => 'credit_card',
             'transaction_date' => now()->toIso8601String(),
-            'status_lookup_id' => 1,
-        ];
+            'status_lookup_id' => $lookup->lookup_id,
+        ]);
 
         $validator = Validator::make($data, $rules);
 
@@ -192,16 +225,14 @@ class TransactionRequestTest extends TestCase
 
     public function test_validation_accepts_optional_external_payment_id(): void
     {
+        $testData = $this->createTestData();
         $rules = $this->getRules();
-        $data = [
-            'business_id' => 1,
-            'business_unit_id' => 1,
-            'sale_id' => 1,
+        $data = array_merge($testData, [
             'amount' => 100.00,
             'payment_method' => 'credit_card',
             'transaction_date' => now()->toIso8601String(),
             'external_payment_id' => 'EXT-12345',
-        ];
+        ]);
 
         $validator = Validator::make($data, $rules);
 
@@ -210,15 +241,13 @@ class TransactionRequestTest extends TestCase
 
     public function test_validation_accepts_negative_amount(): void
     {
+        $testData = $this->createTestData();
         $rules = $this->getRules();
-        $data = [
-            'business_id' => 1,
-            'business_unit_id' => 1,
-            'sale_id' => 1,
+        $data = array_merge($testData, [
             'amount' => -100.00,
             'payment_method' => 'credit_card',
             'transaction_date' => now()->toIso8601String(),
-        ];
+        ]);
 
         $validator = Validator::make($data, $rules);
 
@@ -228,15 +257,13 @@ class TransactionRequestTest extends TestCase
 
     public function test_validation_accepts_zero_amount(): void
     {
+        $testData = $this->createTestData();
         $rules = $this->getRules();
-        $data = [
-            'business_id' => 1,
-            'business_unit_id' => 1,
-            'sale_id' => 1,
+        $data = array_merge($testData, [
             'amount' => 0.00,
             'payment_method' => 'credit_card',
             'transaction_date' => now()->toIso8601String(),
-        ];
+        ]);
 
         $validator = Validator::make($data, $rules);
 
@@ -245,15 +272,13 @@ class TransactionRequestTest extends TestCase
 
     public function test_validation_accepts_large_amount(): void
     {
+        $testData = $this->createTestData();
         $rules = $this->getRules();
-        $data = [
-            'business_id' => 1,
-            'business_unit_id' => 1,
-            'sale_id' => 1,
+        $data = array_merge($testData, [
             'amount' => 999999.99,
             'payment_method' => 'credit_card',
             'transaction_date' => now()->toIso8601String(),
-        ];
+        ]);
 
         $validator = Validator::make($data, $rules);
 
@@ -262,18 +287,16 @@ class TransactionRequestTest extends TestCase
 
     public function test_validation_accepts_different_payment_methods(): void
     {
+        $testData = $this->createTestData();
         $paymentMethods = ['credit_card', 'pix', 'debit_card', 'cash', 'bank_transfer'];
 
         foreach ($paymentMethods as $method) {
             $rules = $this->getRules();
-            $data = [
-                'business_id' => 1,
-                'business_unit_id' => 1,
-                'sale_id' => 1,
+            $data = array_merge($testData, [
                 'amount' => 100.00,
                 'payment_method' => $method,
                 'transaction_date' => now()->toIso8601String(),
-            ];
+            ]);
 
             $validator = Validator::make($data, $rules);
 
@@ -283,15 +306,13 @@ class TransactionRequestTest extends TestCase
 
     public function test_validation_accepts_future_transaction_date(): void
     {
+        $testData = $this->createTestData();
         $rules = $this->getRules();
-        $data = [
-            'business_id' => 1,
-            'business_unit_id' => 1,
-            'sale_id' => 1,
+        $data = array_merge($testData, [
             'amount' => 100.00,
             'payment_method' => 'credit_card',
             'transaction_date' => now()->addDay()->toIso8601String(),
-        ];
+        ]);
 
         $validator = Validator::make($data, $rules);
 
@@ -301,15 +322,13 @@ class TransactionRequestTest extends TestCase
 
     public function test_validation_accepts_past_transaction_date(): void
     {
+        $testData = $this->createTestData();
         $rules = $this->getRules();
-        $data = [
-            'business_id' => 1,
-            'business_unit_id' => 1,
-            'sale_id' => 1,
+        $data = array_merge($testData, [
             'amount' => 100.00,
             'payment_method' => 'credit_card',
             'transaction_date' => now()->subDay()->toIso8601String(),
-        ];
+        ]);
 
         $validator = Validator::make($data, $rules);
 

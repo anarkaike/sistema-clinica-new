@@ -101,7 +101,15 @@ INSERT INTO lookups (type, value, label, display_order, is_active, color_hex, cr
 
   -- STATUS de Itens - Ativo/Inativo
   ('item_status', 'active',     'Ativo',      1, true, NULL, NOW()),
-  ('item_status', 'inactive',   'Inativo',    2, true, NULL, NOW())
+  ('item_status', 'inactive',   'Inativo',    2, true, NULL, NOW()),
+
+  -- PAPÉIS de Usuários em Documentos - Autor/Co-autor/Editor/Observador/Revisor/Proprietário
+  ('doc_user_role', 'owner',      'Proprietário', 1, true, NULL, NOW()),
+  ('doc_user_role', 'author',     'Autor',        2, true, NULL, NOW()),
+  ('doc_user_role', 'co_author',  'Co-autor',     3, true, NULL, NOW()),
+  ('doc_user_role', 'editor',     'Editor',       4, true, NULL, NOW()),
+  ('doc_user_role', 'reviewer',   'Revisor',      5, true, NULL, NOW()),
+  ('doc_user_role', 'viewer',     'Observador',   6, true, NULL, NOW())
 ON CONFLICT (type, value) DO NOTHING;
 SQL);
 
