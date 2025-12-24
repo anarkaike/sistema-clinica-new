@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { pinia } from '@/stores''
+import { pinia } from '@/stores'
 import { useRolesCatalog } from '../roles.store'
 import { selectList, selectById } from '../selectors'
 

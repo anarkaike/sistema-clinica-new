@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { defineComponent } from 'vue'
 import { mount } from '@vue/test-utils'
 import { VueQueryPlugin } from '@tanstack/vue-query'
-import { queryClient } from '@/app/bootstrap/queryClient''
+import { queryClient } from '@/app/bootstrap/queryClient'
 import { useLookupsByType } from '../queries'
 import * as api from '../api'
 

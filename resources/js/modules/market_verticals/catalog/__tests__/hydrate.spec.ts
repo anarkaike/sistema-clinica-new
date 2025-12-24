@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { useMarketVerticalsCatalog } from '../market_verticals.store'
-import { pinia } from '@/stores''
+import { pinia } from '@/stores'
 
 describe('market_verticals catalog hydrate', () => {
   it('carrega dados persistidos de localStorage', async () => {

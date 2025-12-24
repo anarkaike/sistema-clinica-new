@@ -2,11 +2,11 @@ import { describe, it, expect, vi } from 'vitest'
 import { ref, defineComponent } from 'vue'
 import { mount } from '@vue/test-utils'
 import { VueQueryPlugin } from '@tanstack/vue-query'
-import { queryClient } from '@/app/bootstrap/queryClient''
+import { queryClient } from '@/app/bootstrap/queryClient'
 import { useListRoles } from '../queries'
 import * as api from '../api'
 import { useRolesCatalog } from '@modules/roles/catalog/roles.store'
-import { pinia } from '@/stores''
+import { pinia } from '@/stores'
 
 describe('useListRoles', () => {
   it('returns placeholderData and then API results', async () => {
