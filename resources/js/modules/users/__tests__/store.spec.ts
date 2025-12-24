@@ -7,8 +7,9 @@ describe('users catalog store', () => {
 
   it('upsert and index maintenance', () => {
     const store = useUsersCatalog()
-    store.upsert({ id: 1, business_id: 1, name: 'A', email: 'a@a.com' })
-    store.upsert({ id: 2, business_id: 1, name: 'B', email: 'b@b.com' })
+    // ⚠️ NOTA: users NÃO têm business_id diretamente - use membership
+    store.upsert({ id: 1, name: 'A', email: 'a@a.com', membership: { membership_id: 1, business_id: 1, role_id: 1 } })
+    store.upsert({ id: 2, name: 'B', email: 'b@b.com', membership: { membership_id: 2, business_id: 1, role_id: 1 } })
     expect(store.byId.get(1)?.name).toBe('A')
     expect(store.allIds).toContain(2)
 

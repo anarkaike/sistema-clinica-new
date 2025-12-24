@@ -29,8 +29,8 @@
 import { ref, computed } from 'vue'
 import Card from '@components/ui/Card.vue'
 import FieldSelect from '@components/forms/FieldSelect.vue'
-import { useUserStatusOptions } from '../../../modules/users/data/lookups'
-import { useServiceStatusOptions } from '../../../modules/services/data/lookups'
+import { useUserStatusOptions } from '@modules/users/data/lookups'
+import { useServiceStatusOptions } from '@modules/services/data/lookups'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()

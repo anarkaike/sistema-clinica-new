@@ -49,7 +49,7 @@ import PatientRow from '@components/patients/PatientRow.vue'
 import PatientDetails from '@components/patients/PatientDetails.vue'
 import { usePage } from '@inertiajs/vue3'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
-import { useLookupsByType } from '../../modules/lookups/data/queries'
+import { useLookupsByType } from '@modules/lookups/data/queries'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 

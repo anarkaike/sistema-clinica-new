@@ -1,13 +1,14 @@
 import { test } from '@playwright/test';
 import { ensureLoggedOut } from '../utils/auth';
-import { createTestUser } from '../utils/laravel-helpers';
 import { LoginPage } from '../page-objects/LoginPage';
 import { RegisterPage } from '../page-objects/RegisterPage';
-import { waitForInertiaNavigation } from '../utils';
 import { expectURL, expectValidationError } from '../utils/custom-assertions';
 import { waitForAnySelector } from '../utils/wait-helpers';
+import { createTestUserWithCleanup, getDemoCredentials, DEFAULT_TIMEOUTS, createLogger } from '../utils';
 import { createTestCleanup } from '../utils/test-cleanup';
 import { TestDataFactory } from '../factories';
+
+const logger = createLogger('[AUTH]');
 
 /**
  * Testes E2E para Login e Registro
@@ -18,27 +19,41 @@ import { TestDataFactory } from '../factories';
  */
 
 test.describe('Tela de Login e Registro', () => {
-  const testEmail = process.env.E2E_TEST_EMAIL || 'test@example.com';
-  const testPassword = process.env.E2E_TEST_PASSWORD || 'password123';
+  // Usar credenciais demo se não especificadas
+  const demoCreds = getDemoCredentials('admin');
+  const testEmail = process.env.E2E_TEST_EMAIL || demoCreds.email;
+  const testPassword = process.env.E2E_TEST_PASSWORD || demoCreds.password;
   let testUserId: number | null = null;
-  const cleanup = createTestCleanup();
+  let cleanup: ReturnType<typeof createTestUserWithCleanup>['cleanup'] | null = null;
 
   test.beforeAll(async ({ request }) => {
-    // Criar usuário de teste antes de todos os testes
-    try {
-      testUserId = await createTestUser(testEmail, testPassword, 'Usuário Teste E2E', request);
-      cleanup.register('users', testUserId);
-      console.log(`Usuário de teste criado com sucesso: ID ${testUserId}, Email: ${testEmail}`);
-    } catch (error: any) {
-      console.error('Erro ao criar usuário de teste:', error.message);
-      // Não falhar o teste, mas logar o erro
-      testUserId = null;
+    // Criar usuário de teste apenas se credenciais customizadas forem fornecidas
+    if (process.env.E2E_TEST_EMAIL && process.env.E2E_TEST_PASSWORD) {
+      try {
+        const result = await createTestUserWithCleanup(
+          testEmail,
+          testPassword,
+          'Usuário Teste E2E',
+          request
+        );
+        testUserId = result.userId;
+        cleanup = result.cleanup;
+        logger.info(`Usuário de teste criado com sucesso: ID ${testUserId}, Email: ${testEmail}`);
+      } catch (error: any) {
+        logger.error('Erro ao criar usuário de teste:', error.message);
+        testUserId = null;
+      }
+    } else {
+      // Usar usuário demo existente
+      logger.info(`Usando usuário demo: ${testEmail}`);
     }
   });
 
   test.afterAll(async ({ request }) => {
-    // Limpar recursos criados
-    await cleanup.cleanup(request);
+    // Limpar recursos criados apenas se foram criados
+    if (cleanup) {
+      await cleanup.cleanup(request);
+    }
   });
 
   test('deve exibir a página de login corretamente', async ({ page }) => {
@@ -66,7 +81,7 @@ test.describe('Tela de Login e Registro', () => {
     const hasErrors = await waitForAnySelector(
       page,
       ['.ant-form-item-explain-error', '[role="alert"]'],
-      2000
+      DEFAULT_TIMEOUTS.element
     ).catch(() => null);
     
     // Se houver erros, verificar que estão visíveis
@@ -76,12 +91,6 @@ test.describe('Tela de Login e Registro', () => {
   });
 
   test('deve realizar login com credenciais válidas', async ({ page }) => {
-    // Verificar se o usuário de teste foi criado
-    if (!testUserId) {
-      test.skip();
-      return;
-    }
-
     const loginPage = new LoginPage(page);
     await loginPage.goto();
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { getPasswordScore, getStrengthPercent, getStrengthColor } from '../../utils/passwordStrength'
+import { getPasswordScore, getStrengthPercent, getStrengthColor } from '@utils/passwordStrength'
 
 describe('passwordStrength utils', () => {
   it('calcula score com critérios comuns', () => {

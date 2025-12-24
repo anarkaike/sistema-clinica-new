@@ -1,4 +1,4 @@
-import { normalizeText } from '../../../utils/text'
+import { normalizeText } from '@utils/text'
 export function normalize(val: any) { return normalizeText(val) }
 export function roleMatches(r: any, term: string) {
   const t = normalize(term); if (!t) return true

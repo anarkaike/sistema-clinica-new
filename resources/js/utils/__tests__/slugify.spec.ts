@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { slugify } from '../../utils/slugify'
+import { slugify } from '@utils/slugify'
 
 describe('slugify', () => {
   it('remove acentos e espaços, deixando hífens únicos', () => {

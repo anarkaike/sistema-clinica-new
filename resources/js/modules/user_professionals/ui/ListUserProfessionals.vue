@@ -2,14 +2,14 @@
 import { computed, ref, watch } from 'vue'
 import { useUserProfessionalsCatalog } from '../catalog/user_professionals.store'
 import { useListUserProfessionals } from '../data/queries'
-import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
-import ListCard from '../../../components/lists/ListCard.vue'
-import ListEntityItem from '../../../components/lists/ListEntityItem.vue'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
+import ListCard from '@components/lists/ListCard.vue'
+import ListEntityItem from '@components/lists/ListEntityItem.vue'
 import type { UserProfessional } from '../domain/model'
 
 import { userProfessionalMatches, scopeByBusiness } from '../utils/filter'
 import { storeToRefs } from 'pinia'
-import { pinia } from '../../../stores'
+import { pinia } from '@/stores'
 
 const props = defineProps({
   businessId: { type: Number, required: true },

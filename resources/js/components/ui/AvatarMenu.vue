@@ -52,8 +52,8 @@ import { computed, ref } from 'vue'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue'
 import { useI18n } from 'vue-i18n'
 import Icon from './Icon.vue'
-import { useLocaleStore } from '@/stores/locale'
-import { getFormattedLanguageName, nativeLanguageNames } from '@/i18n/language-names'
+import { useLocaleStore } from '@stores/locale'
+import { getFormattedLanguageName, nativeLanguageNames } from '@i18n/language-names'
 const props = defineProps({ user: Object })
 const { t } = useI18n()
 const initials = computed(() => {

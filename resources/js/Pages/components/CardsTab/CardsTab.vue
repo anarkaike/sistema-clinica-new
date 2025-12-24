@@ -9,7 +9,7 @@
 
 <script setup>
 import SessionHeader from '@components/layout/SessionHeader.vue'
-import Cards from '@/Pages/components/CardsTab/Cards.vue'
+import Cards from '@pages/components/CardsTab/Cards.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 </script>

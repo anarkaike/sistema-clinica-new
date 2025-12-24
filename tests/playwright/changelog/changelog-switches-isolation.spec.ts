@@ -2,9 +2,11 @@ import { test, expect, chromium, BrowserContext, Page, Locator } from '@playwrig
 import { ensureAuthenticated } from '../utils/auth-session';
 import { getDefaultDemoRole, DemoRole } from '../utils/demo-credentials';
 import { ChangelogModalPage, type SwitchType } from '../page-objects/ChangelogModalPage';
-import { navigateTo, waitForInertiaNavigation, waitForElementTransition, smallDelay } from '../utils';
+import { navigateTo, waitForInertiaNavigation, waitForElementTransition, smallDelay, waitForStateChange, DEFAULT_TIMEOUTS, createLogger } from '../utils';
 import * as os from 'os';
 import * as path from 'path';
+
+const logger = createLogger('[CHANGELOG]');
 
 // SwitchType já está exportado do ChangelogModalPage
 
@@ -42,27 +44,7 @@ interface SwitchCollection {
 // Funções helper removidas - agora usando ChangelogModalPage
 // Mantendo apenas funções específicas de isolamento que são únicas deste teste
 
-async function getVersionInfo(card: Locator, index: number): Promise<{ version: string; card: Locator }> {
-  const selectors = [
-    'a-tag',
-    '[data-testid="version-label"]',
-    '[data-version]',
-    'text=/\\d+\\.\\d+\\.\\d+/',
-  ];
-
-  for (const selector of selectors) {
-    const locator = card.locator(selector).first();
-    const hasLocator = await locator.count().catch(() => 0);
-    if (hasLocator > 0) {
-      const text = await locator.textContent().catch(() => null);
-      if (text) {
-        return { version: text.trim(), card };
-      }
-    }
-  }
-
-  return { version: `version-${index + 1}`, card };
-}
+// getVersionInfo movido para ChangelogModalPage
 
 async function collectSwitchStates(
   changelogModal: ChangelogModalPage,
@@ -71,7 +53,7 @@ async function collectSwitchStates(
   const { cards, count } = await changelogModal.findVersionCards();
   const states: SwitchState[] = [];
 
-  console.log(`🔍 Procurando switches "${switchType}" em ${count} cards...`);
+  logger.debug(`Procurando switches "${switchType}" em ${count} cards...`);
 
   for (let i = 0; i < count; i++) {
     const card = cards.nth(i);
@@ -79,20 +61,20 @@ async function collectSwitchStates(
     // Verifica se o card está visível antes de processar
     const cardVisible = await card.isVisible({ timeout: 1000 }).catch(() => false);
     if (!cardVisible) {
-      console.log(`  ⚠️ Card ${i + 1} não está visível, pulando...`);
+      logger.debug(`Card ${i + 1} não está visível, pulando...`);
       continue;
     }
 
     // Verifica se o card tem o texto do switch (indica que tem o switch)
     const hasSwitchLabel = await card.locator(`text=${switchType}`).first().isVisible({ timeout: 500 }).catch(() => false);
     if (!hasSwitchLabel) {
-      console.log(`  ⚠️ Card ${i + 1} não tem label "${switchType}", pulando...`);
+      logger.debug(`Card ${i + 1} não tem label "${switchType}", pulando...`);
       continue;
     }
 
-    const { version } = await getVersionInfo(card, i);
+    const { version } = await changelogModal.getVersionInfo(card, i);
     const switchElement = await changelogModal.findSwitchInCard(card, switchType).catch((error) => {
-      console.log(`  ❌ Erro ao encontrar switch "${switchType}" no card ${i + 1} (versão: ${version}):`, error.message);
+      logger.warn(`Erro ao encontrar switch "${switchType}" no card ${i + 1} (versão: ${version}):`, error.message);
       return null;
     });
 
@@ -102,16 +84,16 @@ async function collectSwitchStates(
 
     const visible = await switchElement.isVisible({ timeout: 2000 }).catch(() => false);
     if (!visible) {
-      console.log(`  ⚠️ Switch "${switchType}" encontrado mas não está visível no card ${i + 1} (versão: ${version})`);
+      logger.debug(`Switch "${switchType}" encontrado mas não está visível no card ${i + 1} (versão: ${version})`);
       continue;
     }
 
     const isActive = await changelogModal.isSwitchActive(switchElement);
     states.push({ version, isActive, switchElement });
-    console.log(`  ✅ Switch "${switchType}" encontrado para versão ${version} (ativo: ${isActive})`);
+    logger.debug(`Switch "${switchType}" encontrado para versão ${version} (ativo: ${isActive})`);
   }
 
-  console.log(`📊 Switches visíveis (${switchType}): ${states.length} de ${count} cards`);
+  logger.info(`Switches visíveis (${switchType}): ${states.length} de ${count} cards`);
 
   return { states, totalCards: count };
 }
@@ -135,7 +117,7 @@ async function captureAllSwitchesState(
     const hasSwitchLabel = await card.locator(`text=${switchType}`).first().isVisible({ timeout: 500 }).catch(() => false);
     if (!hasSwitchLabel) continue;
 
-    const { version } = await getVersionInfo(card, i);
+    const { version } = await changelogModal.getVersionInfo(card, i);
     const switchElement = await changelogModal.findSwitchInCard(card, switchType).catch(() => null);
     if (!switchElement) continue;
 
@@ -164,8 +146,8 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
       isHeadless = true;
     }
 
-    console.log(`🌐 Usando perfil do Chrome: ${userDataDir}`);
-    console.log(`📝 Perfil temporário isolado - não conflita com Chrome aberto`);
+    logger.info(`Usando perfil do Chrome: ${userDataDir}`);
+    logger.info(`Perfil temporário isolado - não conflita com Chrome aberto`);
 
     // IMPORTANTE: Usar perfil temporário para evitar conflitos com Chrome aberto
     // Adicionar flags para permitir múltiplas instâncias e evitar locks
@@ -188,7 +170,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
 
   test.afterAll(async () => {
     if (process.env.KEEP_BROWSER_OPEN === 'true') {
-      console.log('🌐 Navegador será mantido aberto. Pressione Ctrl+C para encerrar.');
+      logger.info('Navegador será mantido aberto. Pressione Ctrl+C para encerrar.');
       return;
     }
 
@@ -206,10 +188,10 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
       await navigateTo(page, '/dashboard', { waitFor: 'domcontentloaded', timeout: 5000 });
 
       if (page.url().includes('/login')) {
-        console.log(`🔐 Fazendo login com role demo: ${TEST_ROLE}`);
+        logger.info(`Fazendo login com role demo: ${TEST_ROLE}`);
         await ensureAuthenticated(page, { role: TEST_ROLE });
       } else {
-        console.log('✅ Sessão existente reutilizada no dashboard.');
+        logger.debug('Sessão existente reutilizada no dashboard.');
       }
     } catch {
       await ensureAuthenticated(page, { role: TEST_ROLE });
@@ -239,16 +221,15 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
         expect(errorMessage).toBeTruthy();
         expect(errorMessage).toContain('Erro');
 
-        const errorElement = page.locator('.changelog-modal .text-red-500').first();
+        const errorElement = changelogModal.getErrorElement();
         await expect(errorElement).toBeVisible();
 
-        const versions = page.locator('.changelog-version, [class*="changelog-version"]');
-        const versionCount = await versions.count();
+        const versionCount = await changelogModal.countVersionsWithFallback();
         expect(versionCount).toBe(0);
 
-        console.log(`✅ Erro detectado corretamente: ${errorMessage}`);
+        logger.info(`Erro detectado corretamente: ${errorMessage}`);
       } else {
-        console.log('✅ Modal carregou sem erros');
+        logger.info('Modal carregou sem erros');
       }
     } finally {
       await page.close();
@@ -286,9 +267,9 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
 
           // CAPTURA o estado de TODOS os switches ANTES do clique
           const allStatesBefore = await captureAllSwitchesState(changelogModal, switchType);
-          console.log(`  📸 Estado ANTES de todos os switches:`, allStatesBefore);
+          logger.debug(`Estado ANTES de todos os switches:`, allStatesBefore);
 
-          console.log(`  🖱️ Clicando no switch "${switchType}" da versão ${target.version} (estado antes: ${stateBefore})`);
+          logger.debug(`Clicando no switch "${switchType}" da versão ${target.version} (estado antes: ${stateBefore})`);
           
           // Rola até o elemento para garantir que está visível
           await target.switchElement.scrollIntoViewIfNeeded();
@@ -300,26 +281,24 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           // Espera pela animação e atualização do estado
           await waitForElementTransition(target.switchElement, 1000);
           
-          // Espera explicitamente pelo estado mudar
+          // Espera explicitamente pelo estado mudar usando helper de retry
           const expectedState = !stateBefore;
-          let stateAfter = await changelogModal.isSwitchActive(target.switchElement);
+          const stateChanged = await waitForStateChange(
+            page,
+            async () => await changelogModal.isSwitchActive(target.switchElement),
+            expectedState,
+            { maxAttempts: 6, delayBetweenAttempts: 500 }
+          );
           
-          // Tenta esperar até 3 segundos pelo estado mudar
-          let attempts = 0;
-          const maxAttempts = 6;
-          while (stateAfter !== expectedState && attempts < maxAttempts) {
-            await smallDelay(page, 500);
-            stateAfter = await changelogModal.isSwitchActive(target.switchElement);
-            attempts++;
-          }
+          expect(stateChanged).toBe(true);
           
-          console.log(`  📊 Estado após clique: ${stateAfter} (esperado: ${expectedState}, tentativas: ${attempts})`);
-          
+          // Verificar estado final
+          const stateAfter = await changelogModal.isSwitchActive(target.switchElement);
           expect(stateAfter).toBe(expectedState);
 
           // CAPTURA o estado de TODOS os switches DEPOIS do clique
           const allStatesAfter = await captureAllSwitchesState(changelogModal, switchType);
-          console.log(`  📸 Estado DEPOIS de todos os switches:`, allStatesAfter);
+          logger.debug(`Estado DEPOIS de todos os switches:`, allStatesAfter);
 
           // VERIFICA que apenas o switch clicado mudou
           for (const [version, stateAfter] of Object.entries(allStatesAfter)) {
@@ -327,14 +306,14 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
             if (version === target.version) {
               // O switch clicado deve ter mudado
               expect(stateAfter).toBe(!stateBefore);
-              console.log(`  ✅ Switch clicado (${version}) mudou corretamente: ${stateBefore} → ${stateAfter}`);
+              logger.debug(`Switch clicado (${version}) mudou corretamente: ${stateBefore} → ${stateAfter}`);
             } else {
               // Outros switches NÃO devem ter mudado
               expect(stateAfter).toBe(stateBefore);
               if (stateAfter !== stateBefore) {
-                console.error(`  ❌ ERRO: Switch de outra versão (${version}) mudou indevidamente: ${stateBefore} → ${stateAfter}`);
+                logger.error(`ERRO: Switch de outra versão (${version}) mudou indevidamente: ${stateBefore} → ${stateAfter}`);
               } else {
-                console.log(`  ✅ Switch de outra versão (${version}) permaneceu inalterado: ${stateBefore}`);
+                logger.debug(`Switch de outra versão (${version}) permaneceu inalterado: ${stateBefore}`);
               }
             }
           }
@@ -371,7 +350,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           const target = states[targetIndex];
           const stateBefore = target.isActive;
 
-          console.log(`  🖱️ Clicando no switch "${switchType}" da versão ${target.version} (estado antes: ${stateBefore})`);
+          logger.debug(`Clicando no switch "${switchType}" da versão ${target.version} (estado antes: ${stateBefore})`);
 
           await target.switchElement.scrollIntoViewIfNeeded();
           await smallDelay(page, 300);
@@ -379,15 +358,15 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           await waitForElementTransition(target.switchElement, 500);
 
           const expectedState = !stateBefore;
-          let stateAfter = await changelogModal.isSwitchActive(target.switchElement);
-          let attempts = 0;
-          const maxAttempts = 6;
-          while (stateAfter !== expectedState && attempts < maxAttempts) {
-            await smallDelay(page, 500);
-            stateAfter = await changelogModal.isSwitchActive(target.switchElement);
-            attempts++;
-          }
-
+          const stateChanged = await waitForStateChange(
+            page,
+            async () => await changelogModal.isSwitchActive(target.switchElement),
+            expectedState,
+            { maxAttempts: 6, delayBetweenAttempts: 500 }
+          );
+          
+          const stateAfter = await changelogModal.isSwitchActive(target.switchElement);
+          expect(stateChanged).toBe(true);
           expect(stateAfter).toBe(expectedState);
 
           for (let i = 0; i < states.length; i++) {
@@ -486,15 +465,15 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           await waitForElementTransition(target.switchElement, 500);
 
           const expectedState = !stateBefore;
-          let stateAfter = await changelogModal.isSwitchActive(target.switchElement);
-          let attempts = 0;
-          const maxAttempts = 6;
-          while (stateAfter !== expectedState && attempts < maxAttempts) {
-            await smallDelay(page, 500);
-            stateAfter = await changelogModal.isSwitchActive(target.switchElement);
-            attempts++;
-          }
-
+          const stateChanged = await waitForStateChange(
+            page,
+            async () => await changelogModal.isSwitchActive(target.switchElement),
+            expectedState,
+            { maxAttempts: 6, delayBetweenAttempts: 500 }
+          );
+          
+          const stateAfter = await changelogModal.isSwitchActive(target.switchElement);
+          expect(stateChanged).toBe(true);
           expect(stateAfter).toBe(expectedState);
 
           const firstState = await changelogModal.isSwitchActive(states[0].switchElement);

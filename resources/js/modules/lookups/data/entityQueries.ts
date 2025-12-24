@@ -2,8 +2,8 @@ import { useQuery } from '@tanstack/vue-query'
 import { unref } from 'vue'
 import { lookupsKeys } from './keys'
 import { getEntityFieldOptions } from '../entity'
-import { useAuthStore } from '../../../stores/auth'
-import { pinia } from '../../../stores'
+import { useAuthStore } from '@stores/auth'
+import { pinia } from '@/stores'
 
 export function useEntityFieldOptions(entity: string, field: string, opts: { idMode?: 'id' | 'value'; enabled?: any } = {}) {
   return useQuery({

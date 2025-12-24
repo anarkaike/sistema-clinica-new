@@ -3,8 +3,8 @@ import { unref } from 'vue'
 import { lookupsKeys } from './keys'
 import { getLookupsByType } from './api'
 import { toOptions } from '../mappers'
-import { useAuthStore } from '../../../stores/auth'
-import { pinia } from '../../../stores'
+import { useAuthStore } from '@stores/auth'
+import { pinia } from '@/stores'
 
 export function useLookupsByType(type: string, opts: { onlyActive?: boolean; sort?: 'display_order' | 'label'; idMode?: 'id' | 'value'; enabled?: any } = {}) {
   return useQuery({

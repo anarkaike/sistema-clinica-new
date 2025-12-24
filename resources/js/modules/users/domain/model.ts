@@ -1,11 +1,41 @@
-export interface User {
-  id: number
+export interface Membership {
+  membership_id: number
   business_id: number
-  name: string
-  email: string
-  phone?: string
-  role?: string
-  initials?: string
-  updated_at?: string
+  business_unit_id?: number | null
+  role_id: number
+  status_lookup_id?: number | null
+  role?: {
+    id: number
+    role_name: string
+    slug: string
+    description?: string | null
+    is_admin_saas?: boolean
+  } | null
+  business_unit?: {
+    id: number
+    business_id: number
+    name: string
+    email?: string | null
+    phone?: string | null
+  } | null
 }
 
+export interface User {
+  id: number
+  name: string
+  email: string
+  password?: string | null
+  password_confirmation?: string | null
+  phone?: string | null
+  full_name?: string | null
+  cpf?: string | null
+  birth_date?: string | null
+  avatar_url?: string | null
+  is_active?: boolean
+  role?: string | null
+  initials?: string | null
+  updated_at?: string | null
+  // Membership data para o business atual (via relacionamento memberships)
+  membership?: Membership | null
+  // ⚠️ NOTA: users NÃO têm business_id diretamente - use membership.business_id
+}

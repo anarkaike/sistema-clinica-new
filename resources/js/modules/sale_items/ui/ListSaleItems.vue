@@ -25,8 +25,8 @@ function formatTitle(it){ return `${t('sales.fields.quantity')}: ${it.quantity} 
 function formatSubtitle(it){ return `${t('sales.fields.total')}: ${t('common.currency')} ${Number(it.total_price).toFixed?.(2) ?? it.total_price}` }
 import { useSaleItemsCatalog } from '../catalog/sale_items.store'
 import { storeToRefs } from 'pinia'
-import { pinia } from '../../../stores'
-import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
+import { pinia } from '@/stores'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
 import { saleItemMatches, scopeByBusiness } from '../utils/filter'
 
 const props = defineProps({

@@ -1,4 +1,4 @@
-import { normalizeText } from '../../../utils/text'
+import { normalizeText } from '@utils/text'
 export function normalize(val) { return normalizeText(val) }
 export function serviceMatches(s, term) {
   const t = normalize(term); if (!t) return true

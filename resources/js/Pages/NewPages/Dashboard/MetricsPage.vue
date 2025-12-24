@@ -72,7 +72,7 @@ import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
 import Icon from '@components/ui/Icon.vue'
 import { ref } from 'vue'
-import { useLayoutDensity, gridCols } from '@/composables/layoutDensity'
+import { useLayoutDensity, gridCols } from '@composables/layoutDensity'
 import dayjs from 'dayjs'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()

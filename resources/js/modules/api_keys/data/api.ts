@@ -1,4 +1,4 @@
-import { createEntityApi } from '../../../common/api/entityApiFactory'
+import { createEntityApi } from '@common/api/entityApiFactory'
 
 const api = createEntityApi({
   basePath: '/v1/api-keys',

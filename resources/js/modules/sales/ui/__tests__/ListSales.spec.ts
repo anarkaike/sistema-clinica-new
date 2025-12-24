@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ListSales from '../ListSales.vue'
-import { pinia } from '../../../../stores'
-import { useSalesCatalog } from '../../catalog/sales.store'
+import { pinia } from '@/stores''
+import { useSalesCatalog } from '@modules/sales/catalog/sales.store'
 
 describe('ListSales', () => {
   it('renderiza status e subtítulo com valores', async () => {

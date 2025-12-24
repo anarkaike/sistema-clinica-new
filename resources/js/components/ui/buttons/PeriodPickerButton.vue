@@ -42,7 +42,7 @@ import updateLocale from 'dayjs/plugin/updateLocale'
 import { computed, ref, watch, nextTick, onMounted } from 'vue'
 import GlobalButton from './GlobalButton.vue'
 import { useI18n } from 'vue-i18n'
-import { useLocaleStore } from '@/stores/locale'
+import { useLocaleStore } from '@stores/locale'
 
 // Configure dayjs plugins
 dayjs.extend(localizedFormat)

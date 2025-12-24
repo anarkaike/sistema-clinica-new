@@ -61,7 +61,7 @@
       >
         <template #header-icon-left>
           <div class="text-xs w-full text-center text-neutral-500 dark:text-neutral-400">Versão</div>
-          <a-tag class="text-sm font-bold w-full m-0!">1.0.0</a-tag>
+          <a-tag class="text-sm font-bold w-full m-0!">{{ version.version }}</a-tag>
         </template>
         <template #actions>
           <div class="flex items-center gap-4">
@@ -72,7 +72,7 @@
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
                 </svg>
                 <div class="flex flex-col">
-                  <span class="text-xs font-medium text-green-600 dark:text-green-400">Visto</span>
+                  <span class="text-xs font-medium text-green-600 dark:text-green-400">Aberto</span>
                   <span v-if="getHumanizedViewedDate(version.version)" class="text-[10px] text-green-500 dark:text-green-500 opacity-75 leading-tight">
                     {{ getHumanizedViewedDate(version.version) }}
                   </span>
@@ -83,18 +83,7 @@
                 <span class="text-xs font-medium text-blue-600 dark:text-blue-400">Novo</span>
               </div>
             </div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs text-neutral-600 dark:text-neutral-400">Testado</span>
-              <ToggleSwitch
-                :key="`tested-${version.version}-${versionStatus[version.version]?.is_tested ?? false}`"
-                :modelValue="getVersionStatusIsTested(version.version).value"
-                :loading="getVersionStatusSaving(version.version).value.is_tested ?? false"
-                @update:modelValue="(val) => {
-                  updateVersionStatus(version.version, 'is_tested', val)
-                }"
-              />
-            </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2" @click.stop>
               <span class="text-xs text-neutral-600 dark:text-neutral-400">Lido</span>
               <ToggleSwitch
                 :key="`readed-${version.version}-${versionStatus[version.version]?.is_readed ?? false}`"
@@ -103,6 +92,19 @@
                 @update:modelValue="(val) => {
                   updateVersionStatus(version.version, 'is_readed', val)
                 }"
+                @click.stop
+              />
+            </div>
+            <div class="flex items-center gap-2" @click.stop>
+              <span class="text-xs text-neutral-600 dark:text-neutral-400">Testado</span>
+              <ToggleSwitch
+                :key="`tested-${version.version}-${versionStatus[version.version]?.is_tested ?? false}`"
+                :modelValue="getVersionStatusIsTested(version.version).value"
+                :loading="getVersionStatusSaving(version.version).value.is_tested ?? false"
+                @update:modelValue="(val) => {
+                  updateVersionStatus(version.version, 'is_tested', val)
+                }"
+                @click.stop
               />
             </div>
           </div>
@@ -114,145 +116,11 @@
               class="changelog-description prose prose-sm max-w-none dark:prose-invert mb-4"
               v-html="version.description"
             ></div>
-
-            <!-- Módulos com informações detalhadas -->
-            <div>
-
-              <div v-if="version.involved && version.involved.length > 0" class="mt-4 pt-4">
-                <div class="flex flex-wrap gap-5">
-                  <div
-                    v-for="(person, personIndex) in version.involved"
-                    :key="personIndex"
-                    class="inline-flex flex-col"
-                  >
-                    <span class="font-semibold text-sm">
-                      {{ person.name }}
-                    </span>
-                    <span class="text-[10px] -mt-0.5 text-neutral-500 dark:text-neutral-400">
-                      {{ person.role }}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-
-
-
-            <Card
-              title="Feedback"
-              subtitle="Comente e contribua com sua visão e experiência"
-
-              collapsible
-              :collapsedDefault="!isVersionExpanded(version.version, index)"
-              :persistId="`changelog-${version.version}`"
-              :persistAuto="false"
-              appearance="outline"
-            >
-              <!-- Formulário de Feedback -->
-                <div class="space-y-3">
-                  <div class="grid grid-cols-3 gap-3">
-                    <FormField
-                      :id="`feedback-satisfaction-${version.version}`"
-                      label="Satisfação"
-                      type="rating-10"
-                      :value="getVersionStatus(version.version).value.feedback?.satisfaction || 0"
-                      @update:value="(val) => updateFeedback(version.version, 'satisfaction', val)"
-                    />
-                    <FormField
-                      :id="`feedback-functionality-${version.version}`"
-                      label="Funcionalidade"
-                      type="rating-10"
-                      :value="getVersionStatus(version.version).value.feedback?.functionality || 0"
-                      @update:value="(val) => updateFeedback(version.version, 'functionality', val)"
-                    />
-                    <FormField
-                      :id="`feedback-design-${version.version}`"
-                      label="Design"
-                      type="rating-10"
-                      :value="getVersionStatus(version.version).value.feedback?.design || 0"
-                      @update:value="(val) => updateFeedback(version.version, 'design', val)"
-                    />
-                    <FormField
-                      :id="`feedback-userexperience-${version.version}`"
-                      label="Experiência do Usuário"
-                      type="rating-10"
-                      :value="getVersionStatus(version.version).value.feedback?.userexperience || 0"
-                      @update:value="(val) => updateFeedback(version.version, 'userexperience', val)"
-                    />
-                    <FormField
-                      :id="`feedback-performance-${version.version}`"
-                      label="Performance"
-                      type="rating-10"
-                      :value="getVersionStatus(version.version).value.feedback?.performance || 0"
-                      @update:value="(val) => updateFeedback(version.version, 'performance', val)"
-                    />
-                    <FormField
-                      :id="`feedback-utility-${version.version}`"
-                      label="Utilidade"
-                      type="rating-10"
-                      :value="getVersionStatus(version.version).value.feedback?.utility || 0"
-                      @update:value="(val) => updateFeedback(version.version, 'utility', val)"
-                    />
-                  </div>
-                  <div class="flex w-full gap-5">
-                    <FormField
-                      :id="`feedback-comment-${version.version}`"
-                      label="Comentário"
-                      type="textarea"
-                      :value="getVersionStatus(version.version).value.feedback?.comment || ''"
-                      placeholder="Deixe seu comentário sobre esta versão..."
-                      :rows="3"
-                      @update:value="(val) => updateFeedback(version.version, 'comment', val)"
-                      class="flex-1"
-                    />
-                    <FormField
-                      :id="`feedback-bugreport-${version.version}`"
-                      label="Relatório de Bug"
-                      type="textarea"
-                      :value="getVersionStatus(version.version).value.feedback?.bugreport || ''"
-                      placeholder="Descreva algum bug encontrado..."
-                      :rows="3"
-                      @update:value="(val) => updateFeedback(version.version, 'bugreport', val)"
-                      class="flex-1"
-                    />
-                  </div>
-                </div>
-            </Card>
-
-            <div v-if="version.modules && version.modules.length > 0" class="mt-4">
-              <div class="space-y-2">
-                <div
-                  v-for="(module, moduleIndex) in version.modules"
-                  :key="moduleIndex"
-                  class="py-1 pr-2 pb-2"
-                >
-                  <div class="font-semibold text-sm text-neutral-900 dark:text-neutral-100 mb-2">
-                    {{ typeof module === 'string' ? module : module.name }}
-                  </div>
-                  <div v-if="typeof module === 'object' && module.files && module.files.length > 0" class="space-y-2">
-                    <div
-                      v-for="(file, fileIndex) in module.files"
-                      :key="fileIndex"
-                      class="text-xs flex gap-3 items-center pl-3"
-                    >
-                      <div class=" flex-1 font-medium text-neutral-700 dark:text-neutral-300">{{ file.name }}</div>
-                      <div v-if="file.description" class="flex-3  text-neutral-500 dark:text-neutral-400">
-                        {{ file.description }}
-                      </div>
-                      <div v-if="file.path" class="flex-2  text-neutral-400 dark:text-neutral-500 font-mono text-[10px]">
-                        {{ file.path }}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
 
 
-          <div class="w-[30%]">
+          <div class="w-[30%]" v-if="version.image || getGalleryImages(version).length > 0">
             <!-- Imagem principal (largura inteira) -->
             <div v-if="version.image" class="w-full relative group">
               <img
@@ -294,6 +162,106 @@
 
 
         </div>
+
+
+
+
+          <Card
+          :key="`feedback-card-${version.version}-${feedbackCardKey.get(version.version) ?? 0}`"
+          ref="(el) => setFeedbackCardRef(version.version, el)"
+          title="Feedback"
+          subtitle="Comente e contribua com sua visão e experiência"
+          collapsible
+          :collapsedDefault="feedbackCardCollapsed.get(version.version) ?? true"
+          :persistId="`changelog-feedback-${version.version}`"
+          :persistAuto="false"
+          appearance="outline"
+        >
+          <!-- Formulário de Feedback -->
+          <div class="space-y-3">
+            <div class="grid grid-cols-3 gap-3">
+              <FormField
+                :id="`feedback-satisfaction-${version.version}`"
+                label="Satisfação"
+                type="rating-10"
+                :value="getVersionStatus(version.version).value.feedback?.satisfaction || 0"
+                @update:value="(val) => updateFeedback(version.version, 'satisfaction', val)"
+              />
+              <FormField
+                :id="`feedback-functionality-${version.version}`"
+                label="Funcionalidade"
+                type="rating-10"
+                :value="getVersionStatus(version.version).value.feedback?.functionality || 0"
+                @update:value="(val) => updateFeedback(version.version, 'functionality', val)"
+              />
+              <FormField
+                :id="`feedback-design-${version.version}`"
+                label="Design"
+                type="rating-10"
+                :value="getVersionStatus(version.version).value.feedback?.design || 0"
+                @update:value="(val) => updateFeedback(version.version, 'design', val)"
+              />
+              <FormField
+                :id="`feedback-userexperience-${version.version}`"
+                label="Experiência do Usuário"
+                type="rating-10"
+                :value="getVersionStatus(version.version).value.feedback?.userexperience || 0"
+                @update:value="(val) => updateFeedback(version.version, 'userexperience', val)"
+              />
+              <FormField
+                :id="`feedback-performance-${version.version}`"
+                label="Performance"
+                type="rating-10"
+                :value="getVersionStatus(version.version).value.feedback?.performance || 0"
+                @update:value="(val) => updateFeedback(version.version, 'performance', val)"
+              />
+              <FormField
+                :id="`feedback-utility-${version.version}`"
+                label="Utilidade"
+                type="rating-10"
+                :value="getVersionStatus(version.version).value.feedback?.utility || 0"
+                @update:value="(val) => updateFeedback(version.version, 'utility', val)"
+              />
+            </div>
+            <div class="flex w-full gap-5">
+              <FormField
+                :id="`feedback-comment-${version.version}`"
+                label="Comentário"
+                type="textarea"
+                :value="getVersionStatus(version.version).value.feedback?.comment || ''"
+                placeholder="Deixe seu comentário sobre esta versão..."
+                :rows="3"
+                @update:value="(val) => updateFeedback(version.version, 'comment', val)"
+                class="flex-1"
+              />
+              <FormField
+                :id="`feedback-bugreport-${version.version}`"
+                label="Relatório de Bug"
+                type="textarea"
+                :value="getVersionStatus(version.version).value.feedback?.bugreport || ''"
+                placeholder="Descreva algum bug encontrado..."
+                :rows="3"
+                @update:value="(val) => updateFeedback(version.version, 'bugreport', val)"
+                class="flex-1"
+              />
+            </div>
+            <div class="flex justify-end gap-3 pt-2" @click.stop>
+              <SecondaryButton
+                :label="'Deixar para depois'"
+                icon="Clock"
+                @click="() => collapseFeedbackCard(version.version)"
+              />
+              <PrimaryButton
+                :label="'Enviar'"
+                icon="Send"
+                :loading="getVersionStatusSaving(version.version).value.feedback ?? false"
+                @click="() => submitFeedback(version.version)"
+              />
+            </div>
+          </div>
+        </Card>
+
+
       </Card>
     </div>
   </div>
@@ -345,16 +313,18 @@
 import { ref, onMounted, watch, computed, nextTick, type ComputedRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { LoadingOutlined } from '@ant-design/icons-vue'
-import { getJSON, postJSON } from '@/services/http'
-import { humanizeDate } from '@/utils/humanizeDate'
+import { getJSON, postJSON } from '@services/http'
+import { humanizeDate } from '@utils/humanizeDate'
 import AppModal from '@components/ui/AppModal.vue'
 import SecondaryButton from '@components/ui/buttons/SecondaryButton.vue'
+import PrimaryButton from '@components/ui/buttons/PrimaryButton.vue'
 import Card from '@components/ui/Card.vue'
 import Icon from '@components/ui/Icon.vue'
+import * as notify from '@components/ui/notify'
 import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
 import FormField from '@components/forms/FormField.vue'
 import FieldInput from '@components/forms/FieldInput.vue'
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 
 interface ChangelogImage {
@@ -418,6 +388,10 @@ const allGalleryImages = ref<Array<{ name?: string; description?: string; image:
 const currentImageIndex = ref(0)
 const expandedVersions = ref<Set<string>>(new Set())
 const cardRefs = ref<Map<string, any>>(new Map())
+const feedbackCardRefs = ref<Map<string, any>>(new Map())
+const feedbackCardCollapsed = ref<Map<string, boolean>>(new Map())
+const feedbackCardKey = ref<Map<string, number>>(new Map()) // Usado para forçar re-render
+const feedbackToastShown = ref<Map<string, number>>(new Map()) // Controla toasts para evitar duplicatas
 const versionStatus = ref<Record<string, {
   is_viewed: boolean
   is_tested: boolean
@@ -805,28 +779,40 @@ const fetchChangelog = async () => {
 
       // Se não há versões não vistas, mostra todas as versões (para quando o usuário abre manualmente)
       if (data.has_unviewed && data.unviewed_versions && data.unviewed_versions.length > 0) {
+        // PRIMEIRO: Marca todas as versões não vistas como vistas ANTES de exibir
+        // Isso garante que na próxima abertura do modal, elas não aparecerão novamente
+        const versionsToMark = data.unviewed_versions.map((v: ChangelogVersion) => v.version)
+
+        try {
+          // Marca todas as versões como vistas de uma vez via API
+          await postJSON('/v1/changelog/mark-multiple-viewed', { versions: versionsToMark })
+          console.log('✅ Versões marcadas como vistas:', versionsToMark)
+        } catch (err) {
+          console.error('❌ Erro ao marcar versões como vistas:', err)
+          // Continua mesmo se falhar, para não bloquear a exibição
+        }
+
+        // Define as versões para exibir
         unviewedVersions.value = data.unviewed_versions
 
-        // Marca todas as versões não vistas como vistas automaticamente ao abrir o modal
         // Incrementa contador de aberturas e carrega dados de status para cada versão
-        // A ordem é importante: primeiro incrementa (que marca is_viewed automaticamente na primeira vez), depois carrega os dados
+        // Isso atualiza o estado local com os dados mais recentes (incluindo is_opened)
         await Promise.all(unviewedVersions.value.map(async (version) => {
-          // Incrementa contador de aberturas (isso marca is_viewed = true automaticamente na primeira vez)
+          // Incrementa contador de aberturas (isso também atualiza is_opened)
           await incrementOpenCount(version.version)
           // Depois carrega os dados atualizados
           await loadVersionData(version.version)
-          // Garante que is_viewed está marcado como true após carregar os dados
-          const currentStatus = getVersionStatusRef(version.version)
-          if (!currentStatus.is_viewed) {
-            await updateVersionStatusValue(version.version, {
-              is_viewed: true,
-            })
-          }
         }))
       } else if (data.versions && data.versions.length > 0) {
         // Mostra todas as versões se não há versões não vistas (abertura manual)
         // Neste caso, não marca automaticamente como visto, pois o usuário já viu tudo
         unviewedVersions.value = data.versions
+
+        // Ainda assim, incrementa o contador para rastrear aberturas
+        await Promise.all(unviewedVersions.value.map(async (version) => {
+          await incrementOpenCount(version.version)
+          await loadVersionData(version.version)
+        }))
       } else {
         unviewedVersions.value = []
       }
@@ -978,10 +964,6 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       const current = getVersionStatusRef(version)
       console.log(`[updateVersionStatus] Atualizando com dados da API para versão ${version}:`, apiData)
 
-      // #region agent log
-      const beforeApiUpdate = Object.keys(versionStatus.value).reduce((acc,k)=>{acc[k]={is_viewed:versionStatus.value[k]?.is_viewed,is_tested:versionStatus.value[k]?.is_tested,is_readed:versionStatus.value[k]?.is_readed,saving:versionStatus.value[k]?.saving};return acc},{});
-      fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:842',message:'BEFORE updateVersionStatusValue (API response)',data:{version,field,value,apiData,beforeApiUpdate},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H3'})}).catch(()=>{});
-      // #endregion
       // Atualiza com os dados da API, garantindo que o campo específico tenha o valor correto
       // IMPORTANTE: Usa o valor enviado para o campo específico, e os dados da API para os outros campos
       await updateVersionStatusValue(version, {
@@ -1001,10 +983,6 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       })
 
       const finalStatus = getVersionStatusRef(version)
-      // #region agent log
-      const afterApiUpdate = Object.keys(versionStatus.value).reduce((acc,k)=>{acc[k]={is_viewed:versionStatus.value[k]?.is_viewed,is_tested:versionStatus.value[k]?.is_tested,is_readed:versionStatus.value[k]?.is_readed,saving:versionStatus.value[k]?.saving};return acc},{});
-      fetch('http://127.0.0.1:7242/ingest/85273dfa-addb-4225-998c-55d3592037e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'ChangelogModal.vue:863',message:'AFTER updateVersionStatusValue (API response)',data:{version,field,value,afterApiUpdate,changedVersions:Object.keys(beforeApiUpdate).filter(k=>JSON.stringify(beforeApiUpdate[k])!==JSON.stringify(afterApiUpdate[k]))},timestamp:Date.now(),sessionId:'debug-session',runId:'run4',hypothesisId:'H3'})}).catch(()=>{});
-      // #endregion
       console.log(`[updateVersionStatus] Status ${field} atualizado com sucesso para versão ${version}:`, value)
       console.log(`[updateVersionStatus] Estado FINAL para versão ${version}:`, {
         is_viewed: finalStatus.is_viewed,
@@ -1112,35 +1090,331 @@ const updateFeedback = async (version: string, field: string, value: any) => {
   })
 
   // Debounce para não fazer muitas requisições
+  // Marca que há um debounce pendente para evitar que submitFeedback mostre toast duplicado
   clearTimeout((versionStatus.value[version] as any).feedbackTimeout)
-  ;(versionStatus.value[version] as any).feedbackTimeout = setTimeout(async () => {
-    try {
-      const currentStatus = getVersionStatusRef(version)
-      const feedback = currentStatus.feedback ? { ...currentStatus.feedback } : {}
-      const response = await postJSON('/v1/changelog/update-status', {
-        version,
-        feedback,
-      })
 
-      const data = response?.data || response
-      if (data && data.feedback) {
+  // Marca que não foi enviado manualmente ainda
+  if (!(versionStatus.value[version] as any).feedbackSubmitted) {
+    ;(versionStatus.value[version] as any).feedbackTimeout = setTimeout(async () => {
+      // Verifica se não foi enviado manualmente enquanto o timeout estava aguardando
+      if ((versionStatus.value[version] as any).feedbackSubmitted) {
+        return // Não executa se já foi enviado manualmente
+      }
+
+      try {
+        const currentStatus = getVersionStatusRef(version)
+        const feedback = currentStatus.feedback ? { ...currentStatus.feedback } : {}
+        const response = await postJSON('/v1/changelog/update-status', {
+          version,
+          feedback,
+        })
+
+        const data = response?.data || response
+        if (data && data.feedback) {
+          // CRIA um novo objeto completamente isolado para esta versão específica
+          await updateVersionStatusValue(version, {
+            feedback: data.feedback,
+          })
+        }
+        // Não mostra toast aqui - apenas o submitFeedback deve mostrar toast
+      } catch (err) {
+        console.error(`Erro ao atualizar feedback para versão ${version}:`, err)
+        // Não mostra toast aqui - apenas o submitFeedback deve mostrar toast
+      } finally {
         // CRIA um novo objeto completamente isolado para esta versão específica
+        const current = getVersionStatusRef(version)
         await updateVersionStatusValue(version, {
-          feedback: data.feedback,
+          saving: {
+            feedback: false,
+          },
         })
       }
+    }, 500)
+  }
+}
+
+/**
+ * Define a referência do card de feedback para uma versão
+ */
+const setFeedbackCardRef = (version: string, el: any) => {
+  if (el) {
+    feedbackCardRefs.value.set(version, el)
+  } else {
+    feedbackCardRefs.value.delete(version)
+  }
+}
+
+/**
+ * Colapsa o card de feedback de uma versão
+ * Esta função garante que o card seja fechado usando múltiplas estratégias
+ */
+const collapseFeedbackCard = async (version: string): Promise<void> => {
+  return new Promise((resolve) => {
+    // Estratégia 1: Atualiza o estado reativo e localStorage primeiro
+    feedbackCardCollapsed.value.set(version, true)
+
+    const persistId = `changelog-feedback-${version}`
+    const storageKey = `ui:card:collapsed:${persistId}`
+
+    try {
+      localStorage.setItem(storageKey, 'true')
     } catch (err) {
-      console.error(`Erro ao atualizar feedback para versão ${version}:`, err)
-    } finally {
-      // CRIA um novo objeto completamente isolado para esta versão específica
-      const current = getVersionStatusRef(version)
+      // Ignora erros de localStorage
+    }
+
+    let resolved = false
+    const markResolved = () => {
+      if (!resolved) {
+        resolved = true
+        resolve()
+      }
+    }
+
+    // Função auxiliar para fechar o card
+    const tryCollapse = (): boolean => {
+      // Estratégia 2: Tenta usar a referência do componente (mais confiável)
+      const cardRef = feedbackCardRefs.value.get(version)
+      if (cardRef) {
+        // Tenta usar collapse() primeiro (sempre fecha)
+        if (typeof (cardRef as any).collapse === 'function') {
+          try {
+            ;(cardRef as any).collapse()
+            // Força atualização do estado reativo também
+            feedbackCardCollapsed.value.set(version, true)
+            setTimeout(() => markResolved(), 100)
+            return true
+          } catch (err) {
+            console.warn('[collapseFeedbackCard] Erro ao chamar collapse():', err)
+          }
+        }
+
+        // Fallback: usa toggleCollapse() se collapse() não funcionou
+        if (typeof (cardRef as any).toggleCollapse === 'function') {
+          try {
+            const isCollapsed = (cardRef as any).collapsed
+            if (isCollapsed === false || isCollapsed === undefined || isCollapsed === null) {
+              ;(cardRef as any).toggleCollapse()
+              // Força atualização do estado reativo também
+              feedbackCardCollapsed.value.set(version, true)
+              setTimeout(() => markResolved(), 100)
+              return true
+            } else {
+              // Já está fechado
+              markResolved()
+              return true
+            }
+          } catch (err) {
+            console.warn('[collapseFeedbackCard] Erro ao chamar toggleCollapse():', err)
+          }
+        }
+
+        // Tenta acessar diretamente a propriedade collapsed e forçar o fechamento
+        try {
+          if ((cardRef as any).collapsed !== undefined) {
+            ;(cardRef as any).collapsed.value = true
+            feedbackCardCollapsed.value.set(version, true)
+            setTimeout(() => markResolved(), 100)
+            return true
+          }
+        } catch (err) {
+          // Continua para DOM
+        }
+      }
+
+      // Estratégia 3: Usa DOM para encontrar e fechar o card
+      // Busca todos os cards de feedback
+      const allCards = document.querySelectorAll('.rounded-\\[10px\\]')
+
+      for (const card of Array.from(allCards)) {
+        const header = card.querySelector('[data-testid="card-header"]')
+        if (!header || !header.textContent?.includes('Feedback')) {
+          continue
+        }
+
+        // Verifica se é o card da versão correta
+        let foundVersion = false
+        let currentElement: Element | null = card.parentElement
+
+        // Procura pela versão nos elementos pais
+        let levels = 0
+        while (currentElement && !foundVersion && levels < 10) {
+          const versionTag = currentElement.querySelector('a-tag')
+          if (versionTag && versionTag.textContent === version) {
+            foundVersion = true
+            break
+          }
+          currentElement = currentElement.parentElement
+          levels++
+        }
+
+        if (foundVersion) {
+          const content = card.querySelector('[data-testid="card-content"]')
+          if (content) {
+            const isVisible = window.getComputedStyle(content as HTMLElement).display !== 'none'
+
+            if (isVisible) {
+              // Tenta clicar no botão de toggle primeiro
+              const toggleButton = card.querySelector('[data-role="card-toggle"]')
+              if (toggleButton) {
+                ;(toggleButton as HTMLElement).click()
+                setTimeout(() => markResolved(), 150)
+              } else {
+                // Se não encontrou o botão, clica no header
+                ;(header as HTMLElement).click()
+                setTimeout(() => markResolved(), 150)
+              }
+              return true
+            } else {
+              // Já está fechado
+              markResolved()
+              return true
+            }
+          }
+        }
+      }
+
+      return false
+    }
+
+    // Estratégia 4: Força re-render mudando a key do componente
+    const currentKey = feedbackCardKey.value.get(version) ?? 0
+    feedbackCardKey.value.set(version, currentKey + 1)
+
+    // Aguarda um pouco para o re-render acontecer
+    nextTick(() => {
+      // Tenta fechar usando a referência atualizada
+      if (tryCollapse()) {
+        return
+      }
+
+      // Se ainda não funcionou, tenta após delays progressivos
+      setTimeout(() => {
+        if (tryCollapse()) {
+          return
+        }
+        setTimeout(() => {
+          if (tryCollapse()) {
+            return
+          }
+          setTimeout(() => {
+            if (tryCollapse()) {
+              return
+            }
+            // Última tentativa - resolve mesmo se não funcionou
+            markResolved()
+          }, 300)
+        }, 200)
+      }, 100)
+    })
+  })
+}
+
+/**
+ * Envia o feedback imediatamente (sem debounce)
+ */
+const submitFeedback = async (version: string) => {
+  // Proteção contra múltiplas chamadas simultâneas
+  const submittingKey = `submitting-${version}`
+  if ((versionStatus.value[version] as any)?.[submittingKey]) {
+    console.warn(`[submitFeedback] Já está enviando feedback para versão ${version}, ignorando chamada duplicada`)
+    return
+  }
+
+  try {
+    // Marca que está enviando para evitar chamadas duplicadas
+    if (!versionStatus.value[version]) {
+      versionStatus.value[version] = {} as any
+    }
+    ;(versionStatus.value[version] as any)[submittingKey] = true
+    ;(versionStatus.value[version] as any).feedbackSubmitted = true
+
+    // Cancela qualquer timeout pendente de updateFeedback para evitar duplicação
+    const timeout = (versionStatus.value[version] as any)?.feedbackTimeout
+    if (timeout) {
+      clearTimeout(timeout)
+      ;(versionStatus.value[version] as any).feedbackTimeout = null
+    }
+
+    const currentStatus = getVersionStatusRef(version)
+    const feedback = currentStatus.feedback ? { ...currentStatus.feedback } : {}
+
+    // Marca como salvando
+    await updateVersionStatusValue(version, {
+      saving: {
+        feedback: true,
+      },
+    })
+
+    // Envia imediatamente
+    const response = await postJSON('/v1/changelog/update-status', {
+      version,
+      feedback,
+    })
+
+    const data = response?.data || response
+    if (data && data.feedback) {
       await updateVersionStatusValue(version, {
-        saving: {
-          feedback: false,
-        },
+        feedback: data.feedback,
       })
     }
-  }, 500)
+
+    // Mostra toast de sucesso (apenas uma vez, com proteção contra duplicatas)
+    const lastToastTime = feedbackToastShown.value.get(version) || 0
+    const now = Date.now()
+    const timeSinceLastToast = now - lastToastTime
+
+    // Só mostra toast se não foi mostrado nos últimos 2 segundos (evita duplicatas)
+    if (timeSinceLastToast > 2000) {
+      feedbackToastShown.value.set(version, now)
+      const toastKey = `feedback-success-${version}`
+      notify.success({
+        key: toastKey,
+        message: 'Feedback enviado com sucesso',
+        description: 'Seu feedback foi salvo e será considerado para melhorias futuras.',
+        duration: 4,
+      })
+    }
+
+    // Colapsa o card após enviar
+    await nextTick()
+    await collapseFeedbackCard(version)
+  } catch (err: any) {
+    console.error(`Erro ao enviar feedback para versão ${version}:`, err)
+
+    // Mostra toast de erro (apenas uma vez, com proteção contra duplicatas)
+    const lastToastTime = feedbackToastShown.value.get(`error-${version}`) || 0
+    const now = Date.now()
+    const timeSinceLastToast = now - lastToastTime
+
+    // Só mostra toast se não foi mostrado nos últimos 2 segundos (evita duplicatas)
+    if (timeSinceLastToast > 2000) {
+      feedbackToastShown.value.set(`error-${version}`, now)
+      const toastKey = `feedback-error-${version}`
+      notify.error({
+        key: toastKey,
+        message: 'Erro ao enviar feedback',
+        description: err?.message || 'Ocorreu um erro ao salvar seu feedback. Tente novamente.',
+        duration: 5,
+      })
+    }
+
+    // Mesmo em caso de erro, tenta fechar o card
+    await collapseFeedbackCard(version)
+  } finally {
+    // Reseta as flags após um delay para permitir novos envios
+    setTimeout(() => {
+      if (versionStatus.value[version]) {
+        ;(versionStatus.value[version] as any)[submittingKey] = false
+        ;(versionStatus.value[version] as any).feedbackSubmitted = false
+      }
+    }, 1000)
+
+    await updateVersionStatusValue(version, {
+      saving: {
+        feedback: false,
+      },
+    })
+  }
 }
 
 const markVersionsAsViewed = async () => {

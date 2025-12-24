@@ -158,15 +158,15 @@ import SecondaryButton from '@components/ui/buttons/SecondaryButton.vue'
 import PaginationBar from '@components/ui/PaginationBar.vue'
 import Icon from '@components/ui/Icon.vue'
 
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '@/common/lists/useFilteredPagedList'
-import { computePages } from '@/common/lists/pagination'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
+import { computePages } from '@common/lists/pagination'
 import { useListServiceCategories, useCreateServiceCategory, useUpdateServiceCategory, useRemoveServiceCategory } from '../data/queries'
 import { useServiceCategoriesCatalog } from '../catalog/service_categories.store'
 import { serviceCategoryMatches, scopeByBusinessUnit } from '../utils/filter'
-import { http } from '@/services/http'
+import { http } from '@services/http'
 
 const { t } = useI18n()
 

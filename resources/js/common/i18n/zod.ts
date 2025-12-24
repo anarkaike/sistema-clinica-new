@@ -1,5 +1,5 @@
 import type { ZodIssue } from 'zod'
-import { i18n } from '../../i18n'
+import { i18n } from '@i18n'
 const i18nAny: any = i18n
 
 export function translateIssue(issue: ZodIssue): string {

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { login, registerBusiness, requestPasswordReset } from '../data/api'
-import * as httpMod from '../../../services/http'
+import * as httpMod from '@services/http'
 
 describe('auth api forms', () => {
   beforeEach(() => { vi.resetModules(); vi.restoreAllMocks() })

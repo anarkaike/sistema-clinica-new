@@ -1,7 +1,7 @@
 import { marketVerticalsKeys } from './keys'
 import { listMarketVerticals, listMarketVerticalsNoCache, getMarketVerticalById, createMarketVertical, updateMarketVertical, removeMarketVertical, syncDelta } from './api'
 import { useMarketVerticalsCatalog } from '../catalog/market_verticals.store'
-import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
+import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 
 function norm(s: string){ return String(s || '').trim().toLowerCase() }
 

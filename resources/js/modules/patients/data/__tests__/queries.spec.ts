@@ -2,11 +2,11 @@ import { describe, it, expect, vi } from 'vitest'
 import { ref, defineComponent } from 'vue'
 import { mount } from '@vue/test-utils'
 import { VueQueryPlugin } from '@tanstack/vue-query'
-import { queryClient } from '../../../../app/bootstrap/queryClient'
+import { queryClient } from '@/app/bootstrap/queryClient''
 import { useListPatients } from '../queries'
 import * as api from '../api'
-import { usePatientsCatalog } from '../../catalog/patients.store'
-import { pinia } from '../../../../stores'
+import { usePatientsCatalog } from '@modules/patients/catalog/patients.store'
+import { pinia } from '@/stores''
 
 describe('useListPatients', () => {
   it('returns placeholderData and then API results', async () => {

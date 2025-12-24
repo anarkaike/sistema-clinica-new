@@ -1,8 +1,11 @@
 import { test as setup } from '@playwright/test';
 import { login } from './utils/auth';
 import { getDefaultDemoCredentials, getDemoCredentials, getDefaultDemoRole } from './utils/demo-credentials';
+import { createLogger } from './utils/logger';
 import fs from 'fs';
 import path from 'path';
+
+const logger = createLogger('[AUTH-SETUP]');
 
 /**
  * Setup de autenticação para testes E2E
@@ -30,7 +33,7 @@ setup('autenticar usuário de teste', async ({ page }) => {
     const demoCreds = getDefaultDemoCredentials();
     testEmail = demoCreds.email;
     testPassword = demoCreds.password;
-    console.log(`📋 Usando credenciais demo: ${testEmail} (role: ${demoCreds.role})`);
+    logger.info(`Usando credenciais demo: ${testEmail} (role: ${demoCreds.role})`);
   }
 
   try {
@@ -48,10 +51,10 @@ setup('autenticar usuário de teste', async ({ page }) => {
   } catch (error) {
     // Se o login falhar, não quebrar os testes que não precisam de auth
     // Apenas logar o erro
-    console.warn('⚠️  Setup de autenticação falhou. Testes que não precisam de auth ainda funcionarão.');
-    console.warn('   Erro:', error instanceof Error ? error.message : error);
-    console.warn('   Dica: Execute as seeders (php artisan db:seed) para criar usuários demo');
-    console.warn('   Ou configure E2E_TEST_EMAIL e E2E_TEST_PASSWORD para credenciais customizadas');
+    logger.warn('Setup de autenticação falhou. Testes que não precisam de auth ainda funcionarão.');
+    logger.warn('Erro:', error instanceof Error ? error.message : error);
+    logger.warn('Dica: Execute as seeders (php artisan db:seed) para criar usuários demo');
+    logger.warn('Ou configure E2E_TEST_EMAIL e E2E_TEST_PASSWORD para credenciais customizadas');
     
     // Criar arquivo vazio para não quebrar dependências
     const authDir = path.join(process.cwd(), 'tests/playwright/.auth');

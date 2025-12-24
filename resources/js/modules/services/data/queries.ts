@@ -1,7 +1,7 @@
 import { servicesKeys } from './keys'
 import { listServices, listServicesNoCache, getServiceById, createService, updateService, removeService, syncDelta } from './api'
 import { useServicesCatalog } from '../catalog/services.store'
-import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
+import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { normalize as normalizeTerm } from '../utils/filter'
 
 const q = createEntityQueries<any>({

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import * as entity from '../../../lookups/entity'
+import * as entity from '@modules/lookups/entity'
 import { getServiceStatusOptions } from '../lookups'
 
 describe('services lookups', () => {

@@ -42,10 +42,10 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { getGlobalMods, setGlobalMods, DEFAULT_GLOBAL_MODS, type AppearanceKey, type SubScopeKey, type FieldMods, type ModifyOp } from '../../../utils/themeMods'
-import { subScopes as scopes } from '../../../utils/theme'
-import { getPaletteBaseHexMap, setPaletteBaseHexMap, DEFAULT_BASE_HEX } from '../../../utils/paletteBase'
-import { colorTabs } from '../../../utils/theme'
+import { getGlobalMods, setGlobalMods, DEFAULT_GLOBAL_MODS, type AppearanceKey, type SubScopeKey, type FieldMods, type ModifyOp } from '@utils/themeMods'
+import { subScopes as scopes } from '@utils/theme'
+import { getPaletteBaseHexMap, setPaletteBaseHexMap, DEFAULT_BASE_HEX } from '@utils/paletteBase'
+import { colorTabs } from '@utils/theme'
 
 const apps: AppearanceKey[] = ['soft','solid','outline','ghost']
 const appLabel = (a: string) => ({ soft:'Soft', solid:'Solid', outline:'Outline', ghost:'Ghost' } as any)[a] || a

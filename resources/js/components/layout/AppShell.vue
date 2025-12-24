@@ -56,7 +56,7 @@ import { useI18n } from 'vue-i18n'
 import PageHeader from '../layout/PageHeader.vue'
 import FooterBar from '@components/layout/FooterBar.vue'
 import AppGlobalModal from '@/components/ui/AppGlobalModal.vue'
-import { useChangelog } from '@/composables/useChangelog'
+import { useChangelog } from '@composables/useChangelog'
 
 const page = usePage()
 const { t } = useI18n()
@@ -113,8 +113,26 @@ onMounted(() => {
   _handleResize()
 
   // Verifica changelog automaticamente ao carregar a página
+  // Só verifica uma vez por sessão para evitar múltiplas verificações
   if (user.value && user.value.id) {
-    checkAndOpenIfNeeded()
+    const hasCheckedChangelog = sessionStorage.getItem('changelog_checked')
+    const checkTimestamp = sessionStorage.getItem('changelog_check_timestamp')
+    const now = Date.now()
+    
+    // Só verifica se nunca verificou ou se passou mais de 5 minutos desde a última verificação
+    const shouldCheck = !hasCheckedChangelog || 
+                       !checkTimestamp || 
+                       (now - parseInt(checkTimestamp, 10)) > 300000 // 5 minutos
+    
+    if (shouldCheck) {
+      checkAndOpenIfNeeded().then(() => {
+        // Marca que já verificou nesta sessão
+        sessionStorage.setItem('changelog_checked', 'true')
+        sessionStorage.setItem('changelog_check_timestamp', now.toString())
+      })
+    } else {
+      console.log('[Changelog] Verificação recente detectada, pulando verificação automática')
+    }
   }
 })
 

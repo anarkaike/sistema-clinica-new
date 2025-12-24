@@ -1,4 +1,4 @@
-import { UserProfessional } from '../../user_professionals/domain/model'
+import { UserProfessional } from '@modules/user_professionals/domain/model'
 
 export interface Service {
   id: number

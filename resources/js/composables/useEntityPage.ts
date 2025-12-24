@@ -1,9 +1,9 @@
 import { ref, computed, type Ref, type ComputedRef } from 'vue'
-import { useAuthStore } from '../stores/auth'
+import { useAuthStore } from '@stores/auth'
 import { pinia } from '../stores'
 import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '../common/lists/useFilteredPagedList'
-import { useEntityIndex } from '../common/lists/useEntityIndex'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
+import { useEntityIndex } from '@common/lists/useEntityIndex'
 import { useFilterCounts } from './useFilterCounts'
 
 interface UseEntityPageOptions<T> {
@@ -90,6 +90,7 @@ export function useEntityPage<T extends { id?: string | number }>(options: UseEn
     filterCounts
   }
 }
+
 
 
 

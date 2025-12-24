@@ -151,14 +151,14 @@
   </template>
 
 <script setup lang="ts">
-import { useDebounceFn } from '@/common/utils/debounce'
+import { useDebounceFn } from '@common/utils/debounce'
 import Icon from '../../Icon.vue'
 import dayjs from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
 import FieldInput from '@/components/forms/FieldInput.vue'
 dayjs.extend(customParseFormat)
 import { computed, ref, watch } from 'vue'
-import SecondaryButton from '@/components/ui/buttons/SecondaryButton.vue'
+import SecondaryButton from '@buttons/SecondaryButton.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 

@@ -1,4 +1,7 @@
 import { APIRequestContext } from '@playwright/test';
+import { createLogger } from './logger';
+
+const logger = createLogger('[TENANT]');
 
 /**
  * Helpers para criar e gerenciar tenants (businesses) e memberships nos testes E2E
@@ -62,7 +65,7 @@ export async function createTestBusiness(
     }
   } catch (error) {
     // Se API não disponível, usar tinker
-    console.warn('API de criação de business não disponível, usando tinker');
+    logger.warn('API de criação de business não disponível, usando tinker');
   }
 
   // Fallback: usar tinker
@@ -168,7 +171,7 @@ export async function deleteTestBusiness(
       },
     });
   } catch (error: any) {
-    console.warn(`Erro ao deletar business ${businessId}: ${error.message}`);
+    logger.warn(`Erro ao deletar business ${businessId}: ${error.message}`);
   }
 }
 

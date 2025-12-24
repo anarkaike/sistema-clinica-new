@@ -1,6 +1,6 @@
 import axios, { AxiosRequestConfig } from 'axios'
-import { configureAxiosAuth } from '../utils/axiosAuth'
-import { buildKey, getEtag, setEtag } from '../common/http/cache'
+import { configureAxiosAuth } from '@utils/axiosAuth'
+import { buildKey, getEtag, setEtag } from '@common/http/cache'
 import { router } from '@inertiajs/vue3'
 
 export const http = axios.create({

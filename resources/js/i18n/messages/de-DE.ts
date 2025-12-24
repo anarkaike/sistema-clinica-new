@@ -586,6 +586,8 @@ const deDE: MessageSchema = {
     address: 'Adresse',
     openingHours: 'Öffnungszeiten',
     repeatHours: 'Zeiten wiederholen',
+    replicateSchedule: 'Auf alle Tage replizieren',
+    scheduleReplicated: 'Zeitplan auf alle Tage repliziert',
     days: {
       segunda: 'Montag',
       terça: 'Dienstag',
@@ -606,7 +608,49 @@ const deDE: MessageSchema = {
     alertReminders: 'Terminerinnerungen',
     alertRemindersDesc: 'Automatische Erinnerungen für Termine senden.',
     alertMarketing: 'Marketing‑Kommunikation',
-    alertMarketingDesc: 'Kampagnen und Aktionen für Patienten erhalten.'
+    alertMarketingDesc: 'Kampagnen und Aktionen für Patienten erhalten.',
+    anamnesis: {
+      title: 'Anamnese',
+      subtitle: 'Anamnese-Fragen für Ihre Patienten verwalten',
+      tabs: {
+        active: 'Aktiv',
+        global: 'Global',
+        business: 'Unternehmen',
+        unit: 'Einheit'
+      },
+      active: {
+        title: 'Aktive Fragen',
+        subtitle: 'Derzeit verwendete Fragen',
+        empty: 'Keine aktiven Fragen gefunden'
+      },
+      global: {
+        title: 'Globale Fragen',
+        subtitle: 'Global im System verfügbare Fragen',
+        empty: 'Keine globalen Fragen gefunden'
+      },
+      business: {
+        title: 'Unternehmensfragen',
+        subtitle: 'Spezifische Fragen für dieses Unternehmen',
+        comingSoon: 'Demnächst verfügbar'
+      },
+      unit: {
+        title: 'Einheitsfragen',
+        subtitle: 'Spezifische Fragen für diese Einheit',
+        comingSoon: 'Demnächst verfügbar'
+      },
+      required: 'Erforderlich',
+      optional: 'Optional',
+      options: 'Optionen',
+      types: {
+        text: 'Text',
+        longText: 'Langer Text',
+        yesNo: 'Ja/Nein',
+        singleSelect: 'Einzelauswahl',
+        multipleSelect: 'Mehrfachauswahl'
+      },
+      activateForBusiness: 'Für Unternehmen aktivieren',
+      activateForUnit: 'Für Einheit aktivieren'
+    }
   },
   stat: {
     vsPrevMonth: 'im Vergleich zum Vormonat',
@@ -828,6 +872,16 @@ const deDE: MessageSchema = {
       SettingsPage: {
         text: {
           periodo_de_teste: 'Testzeitraum'
+        }
+      },
+      Tabs: {
+        GeneralSettingsTab: {
+          label: {
+            fundo_do_login: 'Anmeldehintergrund'
+          }
+        },
+        CompanySettingsTab: {
+          confirmDeletePeriod: 'Sind Sie sicher, dass Sie den Zeitraum {start} - {end} löschen möchten?'
         }
       }
     }

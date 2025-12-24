@@ -18,6 +18,15 @@
     :input-class="inputClass"
     :min-width="minWidth"
   />
+  <FieldInputCpf
+    v-else-if="type==='cpf'"
+    v-model:value="model"
+    :placeholder="placeholder"
+    :disabled="disabled"
+    :theme="theme"
+    :input-class="inputClass"
+    :min-width="minWidth"
+  />
   <FieldTextEditor
     v-else-if="type==='richtext'"
     v-model:value="model"
@@ -62,6 +71,7 @@ import Icon from '@components/ui/Icon.vue'
 import GradientPicker from '@components/ThemeBuilder/components/LibGradientPicker.vue'
 import BackgroundPicker from '@components/ThemeBuilder/components/BackgroundPicker.vue'
 import FieldInputMoney from './FieldInputMoney.vue'
+import FieldInputCpf from './FieldInputCpf.vue'
 import FieldTextEditor from './FieldTextEditor.vue'
 import FieldToggle from './FieldToggle.vue'
 const attrs = useAttrs()
@@ -150,8 +160,8 @@ const proxy = computed(() => {
 })
 const model = computed({
   get(){ return props.type === 'gradient' ? proxy.value : local.value },
-  set(v){ 
-    local.value = v 
+  set(v){
+    local.value = v
     emit('update:value', v)
     emit('change', v)
   }
@@ -188,8 +198,8 @@ const compProps = computed(() => {
   const base = { placeholder: props.placeholder, disabled: props.disabled, style }
   if (props.type === 'textarea') return { ...base, rows: props.rows, ...attrs }
   if (props.type === 'number') return { ...base, min: props.min, max: props.max, step: props.step, ...attrs }
-  if (props.type === 'date') return { ...base, ...attrs }
-  if (props.type === 'datetime') return { ...base, showTime: true, ...attrs }
+  if (props.type === 'date') return { ...base, format: 'DD/MM/YYYY', valueFormat: 'YYYY-MM-DD', ...attrs }
+  if (props.type === 'datetime') return { ...base, showTime: true, format: 'DD/MM/YYYY HH:mm', valueFormat: 'YYYY-MM-DD HH:mm:ss', ...attrs }
   if (props.type === 'time') return { ...base, ...attrs }
   if (props.type === 'daterange') return { ...base, ...attrs }
   if (props.type === 'date-week') return { ...base, picker: 'week', ...attrs }
@@ -211,7 +221,10 @@ const compProps = computed(() => {
 /* Estilos globais para tema claro (sem scoped para garantir aplicação nos componentes AntD) */
 .field-input-light.ant-input-affix-wrapper,
 .field-input-light.ant-input,
-.field-input-light .ant-select-selector {
+.field-input-light .ant-select-selector,
+.field-input-light.ant-input-number,
+.field-input-light.ant-picker,
+.field-input-light.ant-textarea {
   background-color: #ffffff !important;
   background: #ffffff !important;
   color: #1f2937 !important;
@@ -224,12 +237,48 @@ const compProps = computed(() => {
   color: #1f2937 !important;
 }
 
+/* Garantir que inputs dentro de affix-wrapper tenham cor correta */
+.field-input-light.ant-input-affix-wrapper input,
+.field-input-light.ant-input-affix-wrapper .ant-input {
+  color: #1f2937 !important;
+}
+
+/* Placeholders */
 .field-input-light input::placeholder,
-.field-input-light .ant-select-selection-placeholder {
+.field-input-light .ant-select-selection-placeholder,
+.field-input-light .ant-picker-input input::placeholder {
   color: #9ca3af !important;
 }
 
-.field-input-light .ant-select-arrow {
+/* Ícones e setas */
+.field-input-light .ant-select-arrow,
+.field-input-light .ant-picker-suffix,
+.field-input-light .anticon {
   color: #6b7280 !important;
+}
+
+/* Estados de hover e focus */
+.field-input-light.ant-input-affix-wrapper:hover,
+.field-input-light.ant-input:hover,
+.field-input-light.ant-input:focus,
+.field-input-light.ant-input-affix-wrapper:focus,
+.field-input-light.ant-input-affix-wrapper-focused,
+.field-input-light .ant-select-selector:hover,
+.field-input-light .ant-select-focused .ant-select-selector {
+  border-color: #c7d2fe !important;
+  color: #1f2937 !important;
+}
+
+/* Garantir que texto digitado seja visível */
+.field-input-light.ant-input-affix-wrapper input.ant-input,
+.field-input-light.ant-input,
+.field-input-light .ant-select-selection-item,
+.field-input-light .ant-select-selection-search-input {
+  color: #1f2937 !important;
+}
+
+/* Date picker inputs */
+.field-input-light .ant-picker-input > input {
+  color: #1f2937 !important;
 }
 </style>

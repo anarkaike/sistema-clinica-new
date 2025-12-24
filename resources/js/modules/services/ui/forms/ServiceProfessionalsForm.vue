@@ -13,7 +13,7 @@
 import FormField from '@components/forms/FormField.vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Service } from '../../domain/model'
+import { Service } from '@modules/services/domain/model'
 
 const { t } = useI18n()
 

@@ -14,7 +14,7 @@ vi.mock('@/stores/auth.js', () => ({
 }))
 
 import LoginForm from '../LoginForm.vue'
-import { login } from '../../data/api'
+import { login } from '@modules/auth/data/api'
 
 describe('LoginForm submit', () => {
   it('clica no botão e dispara submit via a-form', async () => {

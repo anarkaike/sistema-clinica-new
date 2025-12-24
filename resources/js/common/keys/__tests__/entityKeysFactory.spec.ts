@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createEntityKeys, keyToString } from '../../../utils/keys'
+import { createEntityKeys, keyToString } from '@utils/keys'
 
 describe('createEntityKeys', () => {
   const keys = createEntityKeys('services')

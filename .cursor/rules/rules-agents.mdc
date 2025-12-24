@@ -5,3 +5,26 @@ alwaysApply: true
 - Neste sistema a tabela tenant chama business, então toda referência a tenant deve ser substituída por business e a coluna id é business_id
 - Sempre que for implementar estrutura laravel use o mcp laravel-boost
 - Sempre escreva as strings literais usando as funções i18n em (garantindo a tradução) todos os idiomas no front end e back end
+
+## ⚠️ CRÍTICO: Relacionamento Users ↔ Business via Memberships
+
+**REGRA ABSOLUTA**: A tabela `users` **NÃO possui** a coluna `business_id` diretamente.
+
+O relacionamento entre `users`, `business`, `business_unit` e `role` é feito **EXCLUSIVAMENTE** através da tabela `memberships`.
+
+### ❌ NUNCA faça:
+- `User::where('business_id', $id)` - users não tem business_id!
+- `$user->business_id` - essa coluna não existe!
+- Assumir que users tem business_id direto
+
+### ✅ SEMPRE faça:
+- `User::forBusiness($businessId)` - usar scope que filtra via memberships
+- `User::whereHas('memberships', function($q) use ($id) { $q->where('business_id', $id); })`
+- Obter business_id via `$user->membershipForBusiness($businessId)`
+
+**📚 Documentação Completa**: `docs/padroes-database/memberships.md` - **LEIA ANTES** de trabalhar com usuários!
+
+**🔗 Referências Relacionadas**:
+- `docs/padroes-backend/multi-tenancy.md` - Seção "Casos Especiais: Users"
+- `docs/padroes-backend/models.md` - Seção "Users (Sem business_id Direto)"
+- `docs/entidades/entidade-users.md` - Documentação da entidade users

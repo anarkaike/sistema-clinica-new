@@ -1,4 +1,4 @@
-import { createEntityApi } from '../../../common/api/entityApiFactory'
+import { createEntityApi } from '@common/api/entityApiFactory'
 import type { ServiceCategory } from '../domain/model'
 
 const api = createEntityApi({

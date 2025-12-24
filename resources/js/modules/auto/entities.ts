@@ -1,4 +1,4 @@
-import { createEntityModule } from '../../common/entity/moduleFactory'
+import { createEntityModule } from '@common/entity/moduleFactory'
 
 const entityNames = [
   'api_keys',

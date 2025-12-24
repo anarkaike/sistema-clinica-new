@@ -1,7 +1,7 @@
 import { saleItemsKeys } from './keys'
 import { listSaleItems, listSaleItemsNoCache, getSaleItemById, createSaleItem, updateSaleItem, removeSaleItem } from './api'
 import { useSaleItemsCatalog } from '../catalog/sale_items.store'
-import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
+import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { saleItemMatches } from '../utils/filter'
 
 const q = createEntityQueries<any>({

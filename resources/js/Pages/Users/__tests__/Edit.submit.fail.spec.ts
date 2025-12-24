@@ -2,7 +2,7 @@ import { nextTick, ref } from 'vue';
 import { flushPromises, mount } from '@vue/test-utils';
 import { createPinia } from 'pinia';
 import Edit from '../Edit.vue';
-import { useUserById } from '@/modules/users/data/queries';
+import { useUserById } from '@modules/users/data/queries';
 
 vi.mock('@inertiajs/vue3', () => ({ router: { visit: vi.fn() }, usePage: vi.fn(() => ({ props: { id: 1 } })) }))
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (k: any) => (typeof k === 'string' ? k : '') }) }))

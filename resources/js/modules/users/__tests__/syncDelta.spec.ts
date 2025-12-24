@@ -13,7 +13,8 @@ const server = setupServer(
   http.get('/api/v1/users/sync', () => {
     return HttpResponse.json({
       changed: [
-        { id: 1, business_id: 1, name: 'A', email: 'a@a.com' }
+        // ⚠️ NOTA: API retorna membership data, não business_id diretamente
+        { id: 1, name: 'A', email: 'a@a.com', membership: { membership_id: 1, business_id: 1, role_id: 1 } }
       ],
       deleted: [
         { id: 2, deleted_at: '2024-01-01T00:00:00Z' }
@@ -51,7 +52,8 @@ describe('users sync delta', () => {
   })
 })
     vi.spyOn(api, 'syncDelta').mockResolvedValue({
-      changed: [ { id: 1, business_id: 1, name: 'A', email: 'a@a.com' } ],
+      // ⚠️ NOTA: API retorna membership data, não business_id diretamente
+      changed: [ { id: 1, name: 'A', email: 'a@a.com', membership: { membership_id: 1, business_id: 1, role_id: 1 } } ],
       deleted: [ { id: 2, deleted_at: '2024-01-01T00:00:00Z' } ],
       serverTime: '2025-01-01T00:00:00Z'
     } as any)

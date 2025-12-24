@@ -1,5 +1,5 @@
 import type { ApiKey } from '../domain/model'
-import { normalizeText } from '../../../utils/text'
+import { normalizeText } from '@utils/text'
 
 export function apiKeyMatches(apiKey: ApiKey, term: string): boolean {
   const normalized = normalizeText(term)

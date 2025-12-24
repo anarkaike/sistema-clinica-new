@@ -66,9 +66,37 @@ export {
 export {
   login,
   isAuthenticated,
-  logout,
+  logout as logoutBasic,
   ensureLoggedOut as ensureLoggedOutBasic,
 } from './auth';
+
+// Logout helpers (prefer these over auth.ts logout)
+export {
+  logout,
+  logoutViaUserMenu,
+  logoutViaSidebar,
+} from './logout-helpers';
+
+// Common helpers
+export {
+  DEFAULT_TIMEOUTS,
+  getApiUrl,
+  authenticateAndWaitForDashboard,
+  expectOnDashboard,
+  createTestUserWithCleanup,
+  getLocalStorageItem,
+  setLocalStorageItem,
+  removeLocalStorageItem,
+  clearLocalStorage,
+} from './common-helpers';
+
+// Retry helpers
+export {
+  waitForConditionWithRetry,
+  waitForStateChange,
+  waitForLocatorStateWithRetry,
+  type RetryOptions,
+} from './retry-helpers';
 
 export {
   getDemoCredentials,
@@ -101,4 +129,20 @@ export {
   type TestBusiness,
   type TestMembership,
 } from './tenant-helpers';
+
+// Logger
+export {
+  logger,
+  createLogger,
+  type Logger,
+  type LogLevel,
+} from './logger';
+
+// Form helpers
+export {
+  selectDropdownOption,
+  fillInput,
+  clearInput,
+  type SelectDropdownOptions,
+} from './form-helpers';
 

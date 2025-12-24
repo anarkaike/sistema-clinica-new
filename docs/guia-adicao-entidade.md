@@ -42,7 +42,7 @@
   - Orquestra regras de negócio complexas, evitando lógica no controller.
 - `app/Http/Controllers/<Entidade>Controller.php`
   - Endpoints CRUD; paginar, filtrar por `business_id`, ordenar; usar Resources.
-  - Para entidades sem coluna direta `business_id` (ex.: `users`), use `ResourceController` com escopo por `TenantContext` e aplique policies por posse (membership).
+  - Para entidades sem coluna direta `business_id` (ex.: `users`), use `ResourceController` com escopo por `TenantContext` e aplique policies por posse (membership). **⚠️ IMPORTANTE**: Veja [Memberships](padroes-database/memberships.md) - users **NÃO tem** business_id, relacionamento via `memberships`.
   - Preferir herdar a lógica de `sync` via `SyncableController` definindo apenas colunas de `deleted` (ex.: `services.service_id as id` ou `users.id`) e `Resource` da entidade.
   - Para entidades globais (ex.: `roles`), desabilitar filtro por `business_id` e expor `sync` global; endpoints CRUD continuam sob `v1` autenticado.
   - Para entidades derivadas (ex.: `patients` em `user_patients`), escopar por `business_id` via relacionamento (`users.memberships`) e retornar dados combinados (user + patient) no `Resource`.
@@ -53,7 +53,7 @@
   - Dados de teste/seed; sempre atribuir `business_id` coerente.
 - `app/Observers/<Entidade>Observer.php` (opcional)
   - Auditoria, normalização ou side-effects ao criar/atualizar/excluir.
-  - Para `users`, criar `Membership` automaticamente no `created` usando `TenantContext`/`business_id` da request.
+  - Para `users`, criar `Membership` automaticamente no `created` usando `TenantContext`/`business_id` da request. **⚠️ CRÍTICO**: users **NÃO tem** business_id - sempre criar via `memberships` table. Veja [Memberships](padroes-database/memberships.md).
 
 ### Estruturas (exemplos simplificados)
 - Migration:

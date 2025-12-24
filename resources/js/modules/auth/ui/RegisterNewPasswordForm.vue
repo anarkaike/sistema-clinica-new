@@ -23,7 +23,7 @@
 <script setup lang="ts">
 import { reactive, ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@stores/auth.js'
 import { router } from '@inertiajs/vue3'
 import { verifyPasswordReset, resetPassword, cancelPasswordReset } from '../data/api'
 import FormField from '@components/forms/FormField.vue'

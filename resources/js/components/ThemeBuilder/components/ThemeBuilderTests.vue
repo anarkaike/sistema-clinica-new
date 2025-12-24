@@ -27,7 +27,7 @@
 </template>
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
-import { pickActive, toCssVarsAll, applyCssVars } from '../../../utils/themeEngine'
+import { pickActive, toCssVarsAll, applyCssVars } from '@utils/themeEngine'
 import ComponentExamples from './Components2/ComponentExamples.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()

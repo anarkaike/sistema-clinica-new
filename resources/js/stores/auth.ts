@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { Business, BusinessUnit } from '../modules/auth/domain/model'
+import type { Business, BusinessUnit } from '@modules/auth/domain/model'
 
 const STORAGE_KEY = 'auth:session'
 

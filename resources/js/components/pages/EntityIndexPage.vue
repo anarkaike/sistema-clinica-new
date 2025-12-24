@@ -25,7 +25,9 @@
           <template #extra>
             <div class="flex gap-2 items-center">
               <LoadingOutlined v-if="syncing" class="w-5 h-5" />
-              <RefreshCcw v-else @click="onSyncNow" class="w-5 h-5" v-tooltip="(syncLabel && syncLabel.length) ? syncLabel : t('common.sync')" />
+              <a-tooltip v-else :title="(syncLabel && syncLabel.length) ? syncLabel : t('common.sync')">
+                <RefreshCcw @click="onSyncNow" class="w-5 h-5 cursor-pointer" />
+              </a-tooltip>
               <span class="text-xs text-neutral-500">{{ (lastSyncText && lastSyncText.length) ? lastSyncText : t('common.lastSync') }}: {{ lastSyncLabel }}</span>
             </div>
           </template>
@@ -45,15 +47,15 @@ import AppShell from '@components/layout/AppShell.vue'
 import Card from '@components/ui/Card.vue'
 import PaginationBar from '@components/ui/PaginationBar.vue'
 import { ref, watch, type PropType, type Component } from 'vue'
-import { useDebounceFn } from '../../common/utils/debounce'
+import { useDebounceFn } from '@common/utils/debounce'
 import { useI18n } from 'vue-i18n'
-import { useLayoutDensity } from '@/composables/layoutDensity'
+import { useLayoutDensity } from '@composables/layoutDensity'
 import { LoadingOutlined } from '@ant-design/icons-vue'
 import { RefreshCcw } from 'lucide-vue-next'
-import { useModal } from '@/composables/useModal'
-import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'
-import GlobalButton from '@/components/ui/buttons/GlobalButton.vue'
-import ModalHeaderActionsDropdown from '@/components/ui/buttons/ModalHeaderActionsDropdown.vue'
+import { useModal } from '@composables/useModal'
+import CreateUpdateButton from '@buttons/CreateUpdateButton.vue'
+import GlobalButton from '@buttons/GlobalButton.vue'
+import ModalHeaderActionsDropdown from '@buttons/ModalHeaderActionsDropdown.vue'
 
 const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
 

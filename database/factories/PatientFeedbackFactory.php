@@ -14,7 +14,7 @@ class PatientFeedbackFactory extends Factory
         return [
             'business_id' => fake()->randomNumber(),
             'business_unit_id' => fake()->randomNumber(),
-            'appointment_id' => fake()->randomNumber(),
+            'appointment_id' => null,
             'user_patient_id' => fake()->randomNumber(),
             'rating' => fake()->randomNumber(),
             'comment' => fake()->word(),

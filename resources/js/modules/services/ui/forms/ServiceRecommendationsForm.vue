@@ -14,7 +14,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Service } from '../../domain/model'
+import { Service } from '@modules/services/domain/model'
 import FormField from '@/components/forms/FieldInput.vue'
 
 const { t } = useI18n()

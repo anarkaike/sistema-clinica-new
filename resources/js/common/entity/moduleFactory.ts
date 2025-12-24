@@ -1,4 +1,4 @@
-import { createEntityKeys, keyToString } from '../../utils/keys'
+import { createEntityKeys, keyToString } from '@utils/keys'
 import { createEntityApi } from '../api/entityApiFactory'
 import { createEntityQueries } from '../queries/entityQueriesFactory'
 import { createCatalogStore } from '../catalog/catalogFactory'

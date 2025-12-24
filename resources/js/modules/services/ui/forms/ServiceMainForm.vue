@@ -44,9 +44,9 @@
 import FormField from '@components/forms/FormField.vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Service } from '../../domain/model'
-import { useServiceStatusOptions, useServiceCategoryOptions } from '../../data/lookups'
-import { useAuthStore } from '@/stores/auth'
+import { Service } from '@modules/services/domain/model'
+import { useServiceStatusOptions, useServiceCategoryOptions } from '@modules/services/data/lookups'
+import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 
 const { t } = useI18n()

@@ -15,8 +15,8 @@ import { ref, computed, watch } from 'vue'
 import { useListServicePackages } from '../data/queries'
 import { useServicePackagesCatalog } from '../catalog/service_packages.store'
 import { storeToRefs } from 'pinia'
-import { pinia } from '../../../stores'
-import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
+import { pinia } from '@/stores'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 

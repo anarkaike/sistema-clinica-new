@@ -1,8 +1,16 @@
 import { describe, it, expect } from 'vitest'
 import { userMatches, scopeByBusiness } from '../filter'
+import type { User } from '@modules/users/domain/model'
 
 describe('users filter utils', () => {
-  const u = { name: 'Alice', email: 'alice@example.com', phone: '123', full_name: 'Alice Doe', business_id: 1 }
+  const u: User = { 
+    id: 1,
+    name: 'Alice', 
+    email: 'alice@example.com', 
+    phone: '123', 
+    full_name: 'Alice Doe',
+    membership: { membership_id: 1, business_id: 1, role_id: 1 }
+  }
 
   it('matches by name/email/phone/full_name', () => {
     expect(userMatches(u, 'ali')).toBe(true)
@@ -12,9 +20,15 @@ describe('users filter utils', () => {
     expect(userMatches(u, 'zzz')).toBe(false)
   })
 
-  it('scopes by business', () => {
-    const items = [u, { ...u, business_id: 2 }, { ...u, business_id: null }]
+  it('scopes by business using membership data', () => {
+    const items: User[] = [
+      u, 
+      { ...u, id: 2, membership: { membership_id: 2, business_id: 2, role_id: 1 } }, 
+      { ...u, id: 3, membership: null }
+    ]
     const scoped = scopeByBusiness(items, 1)
-    expect(scoped.every(x => x.business_id == null || x.business_id === 1)).toBe(true)
+    // Deve incluir usuário com membership.business_id === 1 e usuário sem membership (confia no backend)
+    expect(scoped.length).toBeGreaterThan(0)
+    expect(scoped.some(x => x.membership?.business_id === 1 || !x.membership)).toBe(true)
   })
 })

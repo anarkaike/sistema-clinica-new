@@ -47,7 +47,7 @@ import { ref, getCurrentInstance, h, computed } from 'vue'
 import Card from '@components/ui/Card.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import AppModal from '@components/ui/AppModal.vue'
-import { openModal, openDrawer } from '@/composables/useAppModal'
+import { openModal, openDrawer } from '@composables/useAppModal'
 import { Input, Button } from 'ant-design-vue'
 import { useI18n } from 'vue-i18n'
 

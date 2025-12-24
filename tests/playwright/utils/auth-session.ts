@@ -6,6 +6,9 @@ import {
   DemoRole,
   DemoCredentials,
 } from './demo-credentials';
+import { createLogger } from './logger';
+
+const logger = createLogger('[AUTH-SESSION]');
 
 /**
  * Camada de abstração para gerenciamento de sessão de autenticação
@@ -182,7 +185,7 @@ export async function ensureAuthenticated(
 
     // Verificar URL atual
     const currentUrl = page.url();
-    console.log(`🔍 URL após login: ${currentUrl}`);
+    logger.debug(`URL após login: ${currentUrl}`);
 
     // Se ainda está na página de login, o login falhou
     if (currentUrl.includes('/login')) {

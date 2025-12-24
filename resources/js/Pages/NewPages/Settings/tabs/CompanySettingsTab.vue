@@ -90,7 +90,7 @@
                     <button
                       @click="replicateSchedule(d, schedule)"
                       class="text-purple-600 hover:text-purple-800"
-                      :title="t('settings.replicateSchedule') || 'Replicar para todos os dias'"
+                      :title="t('settings.replicateSchedule')"
                     >
                       <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path>
@@ -110,7 +110,7 @@
                     <div v-if="deleteConfirm[d]?.[index]" class="absolute z-50 bottom-full left-1/2 transform -translate-x-1/2 mb-2">
                       <GlobalButton
                         :confirm="true"
-                        :confirm-text="`Tem certeza que deseja excluir o período ${workSchedules.value[d][index].start} - ${workSchedules.value[d][index].end}?`"
+                        :confirm-text="t('NewPages.Settings.Tabs.CompanySettingsTab.confirmDeletePeriod', { start: workSchedules.value[d][index].start, end: workSchedules.value[d][index].end })"
                         @confirm="executeDelete(d, index)"
                         @click="cancelDelete(d, index)"
                         class="shadow-lg border border-gray-200"
@@ -164,14 +164,14 @@ import Card from '@components/ui/Card.vue'
 import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
 import TimeField from '@components/ui/TimeField.vue'
 import TimeRangePickerButton from '@components/ui/buttons/TimeRangePickerButton.vue'
-import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'
+import CreateUpdateButton from '@buttons/CreateUpdateButton.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import FormField from '@components/forms/FormField.vue'
 import { useI18n } from 'vue-i18n'
 import * as notifyI18n from '@components/ui/notify-i18n'
-import { putJSON } from '@/services/http'
+import { putJSON } from '@services/http'
 const { t } = useI18n()
-import { autoModules } from '@/modules/auto/entities'
+import { autoModules } from '@modules/auto/entities'
 
 const props = defineProps({
   businessUnit: { type: Object, default: () => null },
@@ -432,7 +432,7 @@ const replicateSchedule = (sourceDay, schedule) => {
   })
   
   if (count > 0) {
-      notifyI18n.successRaw('Horário replicado para todos os dias')
+      notifyI18n.successT('settings.scheduleReplicated')
   }
 }
 

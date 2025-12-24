@@ -39,16 +39,40 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
 
     public function markAsViewed(int $userId, ?int $businessId, string $version): UserChangelogView
     {
-        return UserChangelogView::firstOrCreate(
-            [
+        $view = UserChangelogView::where('user_id', $userId)
+            ->where('version', $version)
+            ->when($businessId !== null, function ($query) use ($businessId) {
+                $query->where('business_id', $businessId);
+            }, function ($query) {
+                $query->whereNull('business_id');
+            })
+            ->first();
+
+        if (! $view) {
+            $view = UserChangelogView::create([
                 'user_id' => $userId,
                 'version' => $version,
-            ],
-            [
                 'business_id' => $businessId,
                 'viewed_at' => now(),
-            ]
-        );
+                'is_opened' => now(),
+                'is_viewed' => true,
+                'is_tested' => false,
+                'is_readed' => false,
+                'open_count' => 0,
+            ]);
+        } else {
+            // Atualiza para marcar como visto se ainda não estiver
+            if (! $view->is_viewed) {
+                $view->update([
+                    'is_viewed' => true,
+                    'viewed_at' => $view->viewed_at ?? now(),
+                    'is_opened' => $view->is_opened ?? now(),
+                ]);
+                $view->refresh();
+            }
+        }
+
+        return $view;
     }
 
     public function hasViewedVersion(int $userId, ?int $businessId, string $version): bool
@@ -61,16 +85,27 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
 
     public function getViewedVersions(int $userId, ?int $businessId): array
     {
-        return UserChangelogView::query()
+        $query = UserChangelogView::query()
             ->where('user_id', $userId)
             ->where('is_viewed', true)
             ->when($businessId !== null, function ($query) use ($businessId) {
                 $query->where('business_id', $businessId);
             }, function ($query) {
                 $query->whereNull('business_id');
-            })
-            ->pluck('version')
-            ->toArray();
+            });
+
+        $versions = $query->pluck('version')->toArray();
+
+        \Illuminate\Support\Facades\Log::debug('[Changelog] getViewedVersions', [
+            'user_id' => $userId,
+            'business_id' => $businessId,
+            'viewed_versions' => $versions,
+            'count' => count($versions),
+            'sql' => $query->toSql(),
+            'bindings' => $query->getBindings(),
+        ]);
+
+        return $versions;
     }
 
     public function getVersionData(int $userId, ?int $businessId, string $version): ?UserChangelogView

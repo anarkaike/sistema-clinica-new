@@ -2,7 +2,7 @@ import { usersKeys } from './keys'
 import { listUsers, listUsersNoCache, getUserById, createUser, updateUser, removeUser, syncDelta } from './api'
 import { useUsersCatalog } from '../catalog/users.store'
 import type { User } from '../domain/model'
-import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
+import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 
 const q = createEntityQueries<User>({
   keys: usersKeys,

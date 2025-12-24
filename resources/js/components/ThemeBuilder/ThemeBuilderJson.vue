@@ -23,7 +23,7 @@
 
 <script setup>
 import { computed } from 'vue';
-import { buildCssFromTheme } from '../../utils/themeEngine'
+import { buildCssFromTheme } from '@utils/themeEngine'
 import SessionHeader from '@components/layout/SessionHeader.vue'
 const screenForm = defineModel('screenForm', {
   type: Object,

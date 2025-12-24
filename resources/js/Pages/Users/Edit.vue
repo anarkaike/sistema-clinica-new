@@ -38,10 +38,10 @@
 import EntityFormPage from '@components/pages/EntityFormPage.vue'
 import { reactive, ref, onMounted } from 'vue'
 import { router, usePage } from '@inertiajs/vue3'
-import { UpdateUserInput } from '../../modules/users/domain/validation'
-import { useUpdateUser, useUserById } from '../../modules/users/data/queries'
+import { UpdateUserInput } from '@modules/users/domain/validation'
+import { useUpdateUser, useUserById } from '@modules/users/data/queries'
 import { useI18n } from 'vue-i18n'
-import { translateIssues } from '../../common/i18n/zod'
+import { translateIssues } from '@common/i18n/zod'
 
 const { t } = useI18n()
 const page = usePage()

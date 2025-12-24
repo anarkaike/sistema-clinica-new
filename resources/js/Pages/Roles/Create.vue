@@ -29,10 +29,10 @@
 import EntityFormPage from '@components/pages/EntityFormPage.vue'
 import { reactive, ref } from 'vue'
 import { router } from '@inertiajs/vue3'
-import { CreateRoleInput } from '../../modules/roles/domain/validation'
-import { useCreateRole } from '../../modules/roles/data/queries'
+import { CreateRoleInput } from '@modules/roles/domain/validation'
+import { useCreateRole } from '@modules/roles/data/queries'
 import { useI18n } from 'vue-i18n'
-import { translateIssues } from '../../common/i18n/zod'
+import { translateIssues } from '@common/i18n/zod'
 
 const { t } = useI18n()
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { useLayoutDensity, useGrid } from '@/composables/layoutDensity'
+import { useLayoutDensity, useGrid } from '@composables/layoutDensity'
 
 describe('useGrid', () => {
   it('retorna cards e charts reativos em um único objeto', () => {

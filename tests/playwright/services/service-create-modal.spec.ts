@@ -1,6 +1,7 @@
 import { test } from '@playwright/test';
-import { ensureAuthenticated } from '../utils/auth-session';
+import { authenticateAndWaitForDashboard } from '../utils';
 import { ServicesPage } from '../page-objects/ServicesPage';
+import { TestDataFactory } from '../factories';
 
 /**
  * E2E: Cadastro de serviço via modal em /services
@@ -17,18 +18,13 @@ import { ServicesPage } from '../page-objects/ServicesPage';
  */
 test.describe('Serviços - cadastro via modal', () => {
   test('deve cadastrar um serviço pelo modal em /services', async ({ page }) => {
-    // Garantir autenticação usando role demo (admin por padrão)
-    await ensureAuthenticated(page, {
-      role: 'admin', // Admin tem permissões para criar serviços
-    });
+    // Garantir autenticação e aguardar dashboard
+    await authenticateAndWaitForDashboard(page, { role: 'admin' });
 
-    // Criar instância do Page Object
     const servicesPage = new ServicesPage(page);
-    
-    // Navegar para página de serviços (usa helper de navegação)
     await servicesPage.goto();
 
-    // Criar serviço usando Page Object (abre modal, preenche e salva)
+    // Criar serviço usando Page Object com dados da Factory
     const serviceName = await servicesPage.createService({
       duration: 30,
       price: 10000, // R$ 100,00 em centavos
@@ -42,7 +38,7 @@ test.describe('Serviços - cadastro via modal', () => {
   });
 
   test('deve validar campos obrigatórios no formulário', async ({ page }) => {
-    await ensureAuthenticated(page, { role: 'admin' });
+    await authenticateAndWaitForDashboard(page, { role: 'admin' });
 
     const servicesPage = new ServicesPage(page);
     await servicesPage.goto();
@@ -58,7 +54,7 @@ test.describe('Serviços - cadastro via modal', () => {
   });
 
   test('deve cancelar criação de serviço', async ({ page }) => {
-    await ensureAuthenticated(page, { role: 'admin' });
+    await authenticateAndWaitForDashboard(page, { role: 'admin' });
 
     const servicesPage = new ServicesPage(page);
     await servicesPage.goto();

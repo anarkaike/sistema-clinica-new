@@ -1,7 +1,7 @@
 import { rolesKeys } from './keys'
 import { listRoles, listRolesNoCache, getRoleById, createRole, updateRole, removeRole, syncDelta } from './api'
 import { useRolesCatalog } from '../catalog/roles.store'
-import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
+import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 
 function normalize(val: any) { return String(val || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') }
 

@@ -197,6 +197,8 @@ class LookupController extends ResourceController
 
 ### Entidades com Relacionamento Indireto
 
+> 📚 **Documentação Completa**: Veja [Memberships](../padroes-database/memberships.md) para detalhes sobre o relacionamento users ↔ business.
+
 Para entidades que não têm `business_id` direto mas são relacionadas via outra tabela (ex: `users` via `memberships`):
 
 ```php

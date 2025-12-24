@@ -10,6 +10,10 @@
 - Representa usuários do sistema (operadores/administradores) e metadados associados.
 - Multi-tenant via memberships (usuário vinculado a um `business_id`).
 
+> ⚠️ **CRÍTICO**: A tabela `users` **NÃO possui** a coluna `business_id` diretamente. O relacionamento com `business`, `business_unit` e `role` é feito **EXCLUSIVAMENTE** através da tabela `memberships`.
+> 
+> 📚 **Documentação Completa**: Veja [Memberships](../padroes-database/memberships.md) para detalhes completos sobre como trabalhar com usuários e businesses.
+
 ## Colunas principais
 - `id` (PK)
 - `name`, `email`, `full_name`, `phone`, `cpf`, `avatar_url`
@@ -20,8 +24,12 @@
 
 ## Regras
 - Busca: `name`, `email`, `phone`, `full_name` com `ILIKE`.
-- Escopo `forBusiness(businessId)`: via relacionamento `memberships`.
+- Escopo `forBusiness(businessId)`: via relacionamento `memberships` (users **NÃO tem** business_id direto).
 - Sync Delta: `changedSince(updated_since)`, `excludeIds(ids)`, `onlyDeleted()`.
+
+**⚠️ IMPORTANTE**: 
+- ❌ **NUNCA** use `User::where('business_id', $id)` - essa coluna não existe!
+- ✅ **SEMPRE** use `User::forBusiness($id)` - filtra via relacionamento memberships
 
 ## Backend
 - Controller: `Api\UserController` (Orion)

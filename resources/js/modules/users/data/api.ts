@@ -1,13 +1,14 @@
-import { createEntityApi } from '../../../common/api/entityApiFactory'
+import { createEntityApi } from '@common/api/entityApiFactory'
 import { User } from '../domain/model'
 import { UserSchema, CreateUserInput, UpdateUserInput } from '../domain/validation'
-import { getEntityFieldOptions } from '../../lookups/entity'
+import { getEntityFieldOptions } from '@modules/lookups/entity'
 
 const api = createEntityApi({
   basePath: '/users',
   syncPath: '/v1/users/sync',
-  normalizeListItem: (u: any, business_id: number) => UserSchema.parse({ business_id, ...u }) as User,
-  normalizeById: (u: any, business_id: number) => UserSchema.parse({ business_id, ...u }) as User
+  // ⚠️ NOTA: users NÃO têm business_id diretamente - a API retorna membership data
+  normalizeListItem: (u: any, business_id: number) => UserSchema.parse(u) as User,
+  normalizeById: (u: any, business_id: number) => UserSchema.parse(u) as User
 })
 
 export async function listUsers(params: { business_id: number; search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
@@ -28,7 +29,8 @@ export async function getUserById(business_id: number, id: number) {
 export async function createUser(payload: any) {
   const parsed = CreateUserInput.parse(payload)
   const data = await api.create(parsed)
-  return UserSchema.parse({ business_id: parsed.business_id, ...data }) as User
+  // ⚠️ NOTA: users NÃO têm business_id diretamente - a API retorna membership data
+  return UserSchema.parse(data) as User
 }
 
 export async function updateUser(id: number, payload: any) {
@@ -44,7 +46,8 @@ export async function removeUser(id: number) {
 
 export async function syncDelta(params: { business_id: number; updated_since?: string; exclude_ids?: number[] }) {
   const { changed, deleted, serverTime } = await api.syncDelta(params)
-  const normalized = (changed || []).map((u: any) => UserSchema.parse({ business_id: params.business_id, ...u })) as User[]
+  // ⚠️ NOTA: users NÃO têm business_id diretamente - a API retorna membership data
+  const normalized = (changed || []).map((u: any) => UserSchema.parse(u)) as User[]
   const tombstones = (deleted || []).map((d: any) => ({ id: Number(d.id), deleted_at: d.deleted_at }))
   return { changed: normalized, deleted: tombstones, serverTime }
 }

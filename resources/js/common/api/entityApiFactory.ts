@@ -1,5 +1,5 @@
-import { getJSON, getJSONNoCache, postJSON, putJSON, deleteJSON } from '../../services/http'
-import { buildListParams } from '../../common/http/queryParams'
+import { getJSON, getJSONNoCache, postJSON, putJSON, deleteJSON } from '@services/http'
+import { buildListParams } from '@common/http/queryParams'
 
 type NormalizeFn = (entity: any, business_id: number) => any
 
