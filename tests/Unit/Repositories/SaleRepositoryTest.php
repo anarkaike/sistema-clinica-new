@@ -2,7 +2,13 @@
 
 namespace Tests\Unit\Repositories;
 
+use App\Models\Business;
+use App\Models\BusinessUnit;
+use App\Models\MarketVertical;
+use App\Models\Plan;
 use App\Models\Sale;
+use App\Models\User;
+use App\Models\UserPatient;
 use App\Repositories\SaleRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -21,7 +27,17 @@ class SaleRepositoryTest extends TestCase
 
     public function test_all_returns_paginated_results(): void
     {
-        Sale::factory()->count(5)->create();
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+        Sale::factory()->count(5)->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
 
         $result = $this->repository->all();
 
@@ -31,7 +47,17 @@ class SaleRepositoryTest extends TestCase
 
     public function test_find_returns_model_when_exists(): void
     {
-        $sale = Sale::factory()->create();
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+        $sale = Sale::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
 
         $result = $this->repository->find($sale->sale_id);
 
@@ -48,12 +74,18 @@ class SaleRepositoryTest extends TestCase
 
     public function test_create_creates_new_model(): void
     {
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
         $data = [
-            'business_id' => 1,
-            'user_patient_id' => 1,
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
             'total_amount' => 100.00,
             'final_amount' => 100.00,
-            'status' => 'pending',
         ];
 
         $result = $this->repository->create($data);
@@ -61,20 +93,30 @@ class SaleRepositoryTest extends TestCase
         $this->assertInstanceOf(Sale::class, $result);
         $this->assertDatabaseHas('sales', [
             'sale_id' => $result->sale_id,
-            'status' => 'pending',
+            'total_amount' => 100.00,
         ]);
     }
 
     public function test_update_modifies_existing_model(): void
     {
-        $sale = Sale::factory()->create(['status' => 'pending']);
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+        $sale = Sale::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
 
-        $result = $this->repository->update($sale->sale_id, ['status' => 'completed']);
+        $result = $this->repository->update($sale->sale_id, ['notes' => 'Venda atualizada']);
 
         $this->assertTrue($result);
         $this->assertDatabaseHas('sales', [
             'sale_id' => $sale->sale_id,
-            'status' => 'completed',
+            'notes' => 'Venda atualizada',
         ]);
     }
 

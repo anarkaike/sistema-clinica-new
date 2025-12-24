@@ -44,8 +44,10 @@ class SaleControllerTest extends TestCase
         ]);
 
         $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
+        $businessUnit2 = BusinessUnit::factory()->create(['business_id' => $business2->business_id]);
         $sale2 = Sale::factory()->create([
             'business_id' => $business2->business_id,
+            'business_unit_id' => $businessUnit2->business_unit_id,
             'user_patient_id' => $userPatient->user_patient_id,
         ]);
 

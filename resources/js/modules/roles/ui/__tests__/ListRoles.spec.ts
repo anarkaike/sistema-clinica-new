@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ListRoles from '../ListRoles.vue'
-import { pinia } from '@/stores''
+import { pinia } from '@/stores'
 import { useRolesCatalog } from '@modules/roles/catalog/roles.store'
 vi.mock('@inertiajs/vue3', () => {
   return { router: { visit: vi.fn() } }
