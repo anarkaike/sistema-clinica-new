@@ -15,4 +15,19 @@ class LookupController extends ResourceController
     {
         return false;
     }
+
+    public function searchableBy(): array
+    {
+        return ['type', 'value', 'label'];
+    }
+
+    public function filterableBy(): array
+    {
+        return ['type', 'is_active'];
+    }
+
+    public function sortableBy(): array
+    {
+        return ['display_order', 'label', 'type', 'value', 'created_at', 'updated_at'];
+    }
 }

@@ -132,6 +132,11 @@ class SaleItemControllerTest extends TestCase
             'service_id' => $service->service_id,
             'quantity' => 1,
         ]);
+        $item = $item->fresh();
+
+        // Debug: verificar se o modelo foi criado corretamente
+        $this->assertNotNull($item->business_id, 'SaleItem deve ter business_id');
+        $this->assertEquals($ctx['business']->business_id, $item->business_id, 'SaleItem deve ter o business_id correto');
 
         $payload = [
             'business_id' => $ctx['business']->business_id,
@@ -147,6 +152,11 @@ class SaleItemControllerTest extends TestCase
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
             ->putJson('/api/v1/sale-items/'.$item->sale_item_id, $payload);
+
+        // Debug: verificar resposta
+        if ($res->status() !== 200) {
+            $this->fail('Expected 200 but got '.$res->status().'. Response: '.$res->getContent());
+        }
 
         $res->assertStatus(200);
         $this->assertDatabaseHas('sale_items', [
@@ -201,11 +211,21 @@ class SaleItemControllerTest extends TestCase
             'service_id' => $service->service_id,
             'quantity' => 2,
         ]);
+        $item = $item->fresh();
+
+        // Debug: verificar se o modelo foi criado corretamente
+        $this->assertNotNull($item->business_id, 'SaleItem deve ter business_id');
+        $this->assertEquals($ctx['business']->business_id, $item->business_id, 'SaleItem deve ter o business_id correto');
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
             ->getJson('/api/v1/sale-items/'.$item->sale_item_id);
+
+        // Debug: verificar resposta
+        if ($res->status() !== 200) {
+            $this->fail('Expected 200 but got '.$res->status().'. Response: '.$res->getContent());
+        }
 
         $res->assertStatus(200);
         $res->assertJsonPath('data.sale_item_id', $item->sale_item_id);

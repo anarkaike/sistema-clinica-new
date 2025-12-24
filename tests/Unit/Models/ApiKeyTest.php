@@ -14,7 +14,7 @@ class ApiKeyTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_getDecryptedSecretAttribute_decrypts_valid_secret_hash(): void
+    public function test_get_decrypted_secret_attribute_decrypts_valid_secret_hash(): void
     {
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
@@ -32,23 +32,32 @@ class ApiKeyTest extends TestCase
         $this->assertEquals($secret, $decrypted);
     }
 
-    public function test_getDecryptedSecretAttribute_returns_null_for_empty_secret_hash(): void
+    public function test_get_decrypted_secret_attribute_returns_null_for_empty_secret_hash(): void
     {
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
 
+        // Como secret_hash é NOT NULL no banco, vamos testar com string vazia
+        // que também deve retornar null no método getDecryptedSecretAttribute
         $apiKey = ApiKey::factory()->create([
             'business_id' => $business->business_id,
-            'secret_hash' => null,
         ]);
+        
+        // Usar reflection para setar secret_hash como string vazia para testar o método
+        $reflection = new \ReflectionClass($apiKey);
+        $property = $reflection->getProperty('attributes');
+        $property->setAccessible(true);
+        $attributes = $property->getValue($apiKey);
+        $attributes['secret_hash'] = '';
+        $property->setValue($apiKey, $attributes);
 
         $decrypted = $apiKey->decrypted_secret;
 
         $this->assertNull($decrypted);
     }
 
-    public function test_getDecryptedSecretAttribute_returns_null_for_old_bcrypt_key(): void
+    public function test_get_decrypted_secret_attribute_returns_null_for_old_bcrypt_key(): void
     {
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
@@ -67,7 +76,7 @@ class ApiKeyTest extends TestCase
         $this->assertNull($decrypted);
     }
 
-    public function test_getDecryptedSecretAttribute_handles_decryption_exceptions(): void
+    public function test_get_decrypted_secret_attribute_handles_decryption_exceptions(): void
     {
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
@@ -126,4 +135,3 @@ class ApiKeyTest extends TestCase
         $this->assertEquals($expiresAt->format('Y-m-d H:i:s'), $apiKey->expires_at->format('Y-m-d H:i:s'));
     }
 }
-

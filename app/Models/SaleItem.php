@@ -27,6 +27,11 @@ class SaleItem extends Model
 
     protected $casts = ['unit_price' => 'decimal:2', 'total_price' => 'decimal:2', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    public function getRouteKeyName(): string
+    {
+        return 'sale_item_id';
+    }
+
     public function business()
     {
         return $this->belongsTo(\App\Models\Business::class, 'business_id', 'business_id');

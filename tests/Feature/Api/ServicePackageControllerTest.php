@@ -42,7 +42,11 @@ class ServicePackageControllerTest extends TestCase
         ]);
 
         $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
-        $package2 = ServicePackage::factory()->create(['business_id' => $business2->business_id]);
+        $businessUnit2 = BusinessUnit::factory()->create(['business_id' => $business2->business_id]);
+        $package2 = ServicePackage::factory()->create([
+            'business_id' => $business2->business_id,
+            'business_unit_id' => $businessUnit2->business_unit_id,
+        ]);
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
@@ -148,7 +152,7 @@ class ServicePackageControllerTest extends TestCase
             ->getJson('/api/v1/service-packages/'.$package->service_package_id);
 
         $res->assertStatus(200);
-        $res->assertJsonPath('data.service_package_id', $package->service_package_id);
+        $res->assertJsonPath('data.id', $package->service_package_id);
         $res->assertJsonPath('data.name', 'Pacote para Visualizar');
     }
 
