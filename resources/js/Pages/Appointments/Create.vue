@@ -51,12 +51,14 @@ import { useCreateAppointment } from '@modules/appointments/data/queries'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { translateIssues } from '@common/i18n/zod'
+import { storeToRefs } from 'pinia'
 
 const { t } = useI18n()
 const auth = useAuthStore(pinia)
-const business_id = Number(auth?.user?.business_id || 0)
+const { businessId } = storeToRefs(auth)
+
 const form = reactive({
-  business_id,
+  business_id: businessId.value,
   business_unit_id: null,
   user_patient_id: null,
   user_id: null,
@@ -105,4 +107,3 @@ function goBack() {
   router.visit('/appointments')
 }
 </script>
-

@@ -20,12 +20,12 @@
       <FiltersButton :categories="patientFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="pf" :counts="filterCounts" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
-      <ListPatients 
-        :businessId="businessId" 
-        :search="search" 
-        :searchLive="searchLive" 
-        :page="page" 
-        :per_page="per_page" 
+      <ListPatients
+        :businessId="businessId"
+        :search="search"
+        :searchLive="searchLive"
+        :page="page"
+        :per_page="per_page"
         :filters="filters"
         @delete-click="onDeletePatient"
       />
@@ -61,7 +61,7 @@ const filters = ref({})
 
 const syncing = ref(false)
 const auth = useAuthStore(pinia)
-const businessId = computed(() => Number(auth?.user?.business_id || 0))
+const { businessId } = storeToRefs(auth)
 const store = usePatientsCatalog(pinia)
 const { records } = storeToRefs(store)
 

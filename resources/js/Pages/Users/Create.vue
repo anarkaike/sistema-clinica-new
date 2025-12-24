@@ -41,11 +41,13 @@ import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useI18n } from 'vue-i18n'
 import { translateIssues } from '@common/i18n/zod'
+import { storeToRefs } from 'pinia'
 
 const { t } = useI18n()
 const auth = useAuthStore(pinia)
-const business_id = Number(auth?.user?.business_id || 0)
-const form = reactive({ business_id, name: '', email: '', phone: '', role: '' })
+const { businessId } = storeToRefs(auth)
+
+const form = reactive({ business_id: businessId.value, name: '', email: '', phone: '', role: '' })
 const saving = ref(false)
 const error = ref('')
 const success = ref('')

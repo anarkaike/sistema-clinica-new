@@ -47,7 +47,7 @@ const filters = ref({})
 
 const syncing = ref(false)
 const auth = useAuthStore(pinia)
-const businessId = computed(() => Number(auth?.user?.business_id || 0))
+const { businessId } = storeToRefs(auth)
 const store = useSalesCatalog(pinia)
 const { records } = storeToRefs(store)
 const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: saleMatches as any, scopeFn: ((arr, bid) => scopeByBusiness(arr, bid)) as any })

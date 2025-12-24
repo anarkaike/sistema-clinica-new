@@ -41,11 +41,10 @@ const filters = ref({})
 
 const syncing = ref(false)
 const auth = useAuthStore(pinia)
-const businessId = computed(() => Number(auth?.user?.business_id || 0))
+const { businessId } = storeToRefs(auth)
 const saleId = ref(0)
 const store = useTransactionsCatalog(pinia)
 const { records } = storeToRefs(store)
 const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: (() => true) as any, scopeFn: ((arr, bid) => arr.filter(x => x?.business_id == null || x?.business_id === bid)) as any })
 const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, transactionsKeys, resyncStaleTransactions, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
 </script>
-

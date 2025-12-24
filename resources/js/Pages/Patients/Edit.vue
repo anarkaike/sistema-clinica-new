@@ -29,20 +29,13 @@ import { translateIssues } from '@common/i18n/zod'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import type { Patient } from '@modules/patients/domain/model'
+import { storeToRefs } from 'pinia'
 
 const { t } = useI18n()
 const page = usePage()
 const id = Number(page.props?.id || 0)
 const auth = useAuthStore(pinia)
-const businessId = computed(() => {
-  if (auth?.user?.business_id) {
-    return Number(auth.user.business_id)
-  }
-  if (auth?.membership?.business_id) {
-    return Number(auth.membership.business_id)
-  }
-  return 0
-})
+const { businessId } = storeToRefs(auth)
 
 const form = reactive<Partial<Patient>>({
   id: 0,
