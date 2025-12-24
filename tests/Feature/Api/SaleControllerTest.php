@@ -41,7 +41,6 @@ class SaleControllerTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_patient_id' => $userPatient->user_patient_id,
-            'status' => 'completed',
         ]);
 
         $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
@@ -69,7 +68,6 @@ class SaleControllerTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_patient_id' => $userPatient->user_patient_id,
-            'status' => 'completed',
             'notes' => 'Venda importante',
         ]);
 
@@ -95,7 +93,6 @@ class SaleControllerTest extends TestCase
             'total_amount' => 100.00,
             'discount_amount' => 10.00,
             'final_amount' => 90.00,
-            'status' => 'pending',
             'notes' => 'Venda teste',
         ];
 
@@ -110,7 +107,6 @@ class SaleControllerTest extends TestCase
             'user_patient_id' => $userPatient->user_patient_id,
             'total_amount' => 100.00,
             'final_amount' => 90.00,
-            'status' => 'pending',
         ]);
     }
 
@@ -122,7 +118,6 @@ class SaleControllerTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_patient_id' => $userPatient->user_patient_id,
-            'status' => 'pending',
         ]);
 
         $payload = [
@@ -132,7 +127,6 @@ class SaleControllerTest extends TestCase
             'total_amount' => 150.00,
             'discount_amount' => 15.00,
             'final_amount' => 135.00,
-            'status' => 'completed',
             'notes' => 'Venda atualizada',
         ];
 
@@ -144,7 +138,6 @@ class SaleControllerTest extends TestCase
         $res->assertStatus(200);
         $this->assertDatabaseHas('sales', [
             'sale_id' => $sale->sale_id,
-            'status' => 'completed',
             'final_amount' => 135.00,
         ]);
     }
@@ -178,7 +171,6 @@ class SaleControllerTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_patient_id' => $userPatient->user_patient_id,
-            'status' => 'completed',
         ]);
 
         $res = $this
@@ -188,6 +180,5 @@ class SaleControllerTest extends TestCase
 
         $res->assertStatus(200);
         $res->assertJsonPath('data.sale_id', $sale->sale_id);
-        $res->assertJsonPath('data.status', 'completed');
     }
 }
