@@ -10,7 +10,6 @@
           :options="serviceOptions"
           :placeholder="t('services.selectService')"
           :searchable="true"
-          :loading="isLoading"
         />
       </div>
       <CreateUpdateButton
@@ -25,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormField from '@components/forms/FormField.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
@@ -51,39 +50,79 @@ const emit = defineEmits(['update:modelValue', 'service-added'])
 
 const label = computed(() => props.label || t('servicePackages.fields.service'))
 
-const search = ref('')
-const page = ref(1)
-const perPage = ref(20)
+const store = useServicesCatalog(pinia)
+const { records } = storeToRefs(store)
 const businessIdRef = computed(() => props.businessId)
 
+// Carrega serviços da API primeiro para garantir dados
 const params = computed(() => ({
   business_id: props.businessId,
-  search: search.value,
-  page: page.value,
-  per_page: perPage.value,
+  search: '',
+  page: 1,
+  per_page: 100,
   filters: { is_active: true }
 }))
 
-const query = useListServices(props.businessId, params)
-const isLoading = computed(() => query.isLoading?.value || false)
+const query = useListServices(props.businessId, params.value)
 
-const store = useServicesCatalog(pinia)
-const { records } = storeToRefs(store)
+// Garante que os serviços sejam carregados quando o componente for montado
+onMounted(() => {
+  if (props.businessId > 0) {
+    query.refetch?.()
+  }
+})
+
+// Usa o mesmo padrão do ServiceSelect que funciona - busca do catálogo
+const searchRef = ref('')
+const pageRef = ref(1)
+const perPageRef = ref(1000)
+
 const { items } = useFilteredPagedList(records, {
   businessIdRef,
-  searchRef: search,
-  pageRef: page,
-  perPageRef: perPage,
+  searchRef,
+  pageRef,
+  perPageRef,
   matchFn: serviceMatches,
   scopeFn: (arr, bid) => scopeByBusiness(arr, bid)
 })
 
+// Combina serviços do catálogo e da API, filtrando apenas ativos
 const serviceOptions = computed(() => {
-  return (items.value || []).map((s: any) => ({
-    value: s.id || s.service_id,
-    label: `${s.name}${s.code ? ` (${s.code})` : ''}`,
-    id: s.id || s.service_id
-  }))
+  // Prioriza catálogo, mas usa API se catálogo estiver vazio
+  const catalogServices = (items.value || []).filter((s: any) => {
+    const isActive = s?.is_active !== false
+    const matchesBusiness = !props.businessId || Number(s?.business_id || 0) === props.businessId
+    return isActive && matchesBusiness
+  })
+  
+  const apiServices = (query.data?.value?.rows || []).filter((s: any) => s?.is_active !== false)
+  
+  // Usa catálogo se tiver dados, senão usa API
+  const sourceServices = catalogServices.length > 0 ? catalogServices : apiServices
+  
+  // Remove duplicatas
+  const uniqueServices = new Map()
+  
+  sourceServices.forEach((s: any) => {
+    const id = s.id || s.service_id
+    if (id && !uniqueServices.has(id)) {
+      uniqueServices.set(id, s)
+    }
+  })
+  
+  return Array.from(uniqueServices.values()).map((s: any) => {
+    const id = s.id || s.service_id
+    const name = String(s?.name || '').trim()
+    const code = String(s?.code || '').trim()
+    
+    if (!name || name === 'null') return null
+    
+    return {
+      value: id,
+      label: code ? `${name} (${code})` : name,
+      id: id
+    }
+  }).filter((opt: any) => opt !== null && opt.label && opt.label !== 'null')
 })
 
 const selectedServiceId = ref<number | null>(props.modelValue || null)
@@ -113,23 +152,13 @@ const handleOpenAddModal = async () => {
       }
     })
 
-    if (result?.action === 'ok' && result?.data) {
-      // O ServiceForm já cria o serviço via mutation
-      // Aguardamos um pouco para o catálogo atualizar
-      await new Promise(resolve => setTimeout(resolve, 500))
-      
-      // Recarrega a lista de serviços
-      await query.refetch?.()
-      
-      // Emite evento para o componente pai
-      emit('service-added', result.data)
-      
-      // Seleciona automaticamente o novo serviço se tiver ID
-      if (result.data?.id || result.data?.service_id) {
-        const newId = result.data.id || result.data.service_id
-        selectedServiceId.value = Number(newId)
-      }
-    }
+    // Após fechar o modal, aguarda um pouco e recarrega a lista
+    // para incluir o novo serviço (se foi criado)
+    await new Promise(resolve => setTimeout(resolve, 1000))
+    await query.refetch?.()
+    
+    // Emite evento para o componente pai
+    emit('service-added', result?.data)
   } catch (error) {
     console.error('Erro ao abrir modal de cadastro de serviço:', error)
   }

@@ -1,5 +1,5 @@
 import { salesKeys } from './keys'
-import { listSales, listSalesNoCache, getSaleById, createSale, updateSale, removeSale } from './api'
+import { listSales, listSalesNoCache, getSaleById, createSale, updateSale, removeSale, syncDelta } from './api'
 import { useSalesCatalog } from '../catalog/sales.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { saleMatches } from '../utils/filter'
@@ -13,11 +13,7 @@ const q = createEntityQueries<any>({
     create: createSale,
     update: updateSale,
     remove: removeSale,
-    syncDelta: async (p: any) => {
-      const { sales, meta } = await listSalesNoCache(p)
-      const serverTime = (meta?.serverTime as string) || new Date().toISOString()
-      return { changed: sales, deleted: [], serverTime }
-    }
+    syncDelta
   },
   useCatalog: useSalesCatalog,
   placeholderFilter: (e: any, term: string) => saleMatches(e, term)

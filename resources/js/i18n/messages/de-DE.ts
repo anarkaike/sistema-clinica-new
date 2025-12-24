@@ -384,6 +384,71 @@ const deDE: MessageSchema = {
       actionButton: 'Erstes Verfahren registrieren'
     }
   },
+  servicePackages: {
+    title: 'Dienstleistungspakete',
+    subtitle: 'Dienstleistungspakete und Verfahren verwalten',
+    titlePage: 'Dienstleistungspaket-Verwaltung',
+    subtitlePage: 'Dienstleistungspakete und Verfahren verwalten',
+    newPackage: 'Neues Paket',
+    searchPlaceholder: 'Pakete nach Name oder Beschreibung suchen...',
+    createTitle: 'Paket erstellen',
+    createSubtitle: 'Neues Dienstleistungspaket erstellen',
+    creatingNewPackage: 'Neues Dienstleistungspaket wird erstellt',
+    creatingNewService: 'Neues Verfahren wird erstellt',
+    editTitle: 'Paket bearbeiten',
+    editSubtitle: 'Dienstleistungspaket aktualisieren',
+    editPackage: 'Paket bearbeiten',
+    editingPackage: 'Dienstleistungspaket wird bearbeitet',
+    status: 'Status',
+    itemsLabel: 'Artikel',
+    addService: 'Hinzufügen',
+    addNewService: 'Neues Verfahren registrieren',
+    noDescription: 'Keine Beschreibung angegeben.',
+    fields: {
+      name: 'Name',
+      description: 'Beschreibung',
+      totalPrice: 'Gesamtpreis',
+      discount: 'Rabatt',
+      status: 'Status',
+      service: 'Verfahren'
+    },
+    items: {
+      title: 'Paketartikel',
+      empty: 'Keine Artikel zum Paket hinzugefügt',
+      addPrompt: 'Verfahren zum Paket hinzufügen:',
+      addButton: 'Artikel hinzufügen',
+      itemTotal: 'Artikelgesamt',
+      item: 'Artikel',
+      items: 'Artikel',
+      unknownService: 'Unbekanntes Verfahren',
+      fields: {
+        service: 'Verfahren',
+        price: 'Preis',
+        sessions: 'Enthaltene Sitzungen',
+        subtotal: 'Zwischensumme'
+      }
+    },
+    registeredNewPackage: 'Neues Paket «<b>{name}</b>» registriert',
+    tooltips: {
+      packageValue: 'Paketwert',
+      discountAmount: 'Rabattbetrag',
+      itemsCount: 'Anzahl der Artikel im Paket'
+    },
+    filters: {
+      status: 'Status',
+      createdAt: 'Erstellt am',
+      createdPeriod: 'Erstellungszeitraum'
+    },
+    emptyState: {
+      title: 'Keine Pakete registriert',
+      description: 'Beginnen Sie mit der Organisation Ihrer Dienstleistungspakete, indem Sie das erste Paket registrieren. Verwalten Sie Werte, Rabatte und Artikel an einem Ort.',
+      actionButton: 'Erstes Paket registrieren'
+    },
+    placeholders: { name: 'Werbeaktion-Paket' },
+    created: 'Paket erfolgreich erstellt',
+    updated: 'Paket erfolgreich aktualisiert',
+    saveFailed: 'Speichern fehlgeschlagen'
+  },
   agenda: {
     title: 'Terminkalender',
     subtitle: 'Termine und Verfügbarkeiten verwalten',

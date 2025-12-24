@@ -2,7 +2,8 @@ import { createEntityApi } from '@common/api/entityApiFactory'
 import { SaleSchema, CreateSaleInput, UpdateSaleInput } from '../domain/validation'
 
 const api = createEntityApi({
-  basePath: '/sales',
+  basePath: '/v1/sales',
+  syncPath: '/v1/sales/sync',
   normalizeListItem: (e: any, business_id: number) => SaleSchema.parse({ id: e?.id ?? e?.sale_id, business_id, ...e }),
   normalizeById: (e: any, business_id: number) => SaleSchema.parse({ id: e?.id ?? e?.sale_id, business_id, ...e })
 })
@@ -30,3 +31,6 @@ export async function updateSale(id: number, payload: any) {
   return SaleSchema.parse({ ...data })
 }
 export async function removeSale(id: number) { return await api.remove(id) }
+export async function syncDelta(params: { business_id: number; updated_since?: string; exclude_ids?: number[] }) {
+  return await api.syncDelta(params)
+}

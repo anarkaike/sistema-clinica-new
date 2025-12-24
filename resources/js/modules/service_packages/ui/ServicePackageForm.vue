@@ -6,11 +6,15 @@
 
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n'
-import { watch, ref, Ref, computed } from 'vue'
+import { watch, ref, Ref, computed, h } from 'vue'
 import { ServicePackage } from '../domain/model'
 import { useEditingEntity } from '@composables/useEditingEntity'
 import ServicePackageMainForm from './forms/ServicePackageMainForm.vue'
 import ServicePackageMainLine from './forms/ServicePackageMainLine.vue'
+import ServicePackageDescriptionForm from './forms/ServicePackageDescriptionForm.vue'
+import ServicePackageDescriptionLine from './forms/ServicePackageDescriptionLine.vue'
+import ServicePackageItemsForm from './forms/ServicePackageItemsForm.vue'
+import ServicePackageItemsLine from './forms/ServicePackageItemsLine.vue'
 import Collapse from '@/components/ui/Collapse.vue'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
@@ -19,16 +23,73 @@ import { useCreateServicePackage, useUpdateServicePackage } from '../data/querie
 const { t } = useI18n()
 const { editingEntity, clearEditingEntity } = useEditingEntity()
 const emit = defineEmits(['close'])
-const activeFormTab: Ref<string[]> = ref(['main'])
+const activeFormTab: Ref<string[]> = ref(['main', 'description', 'items'])
 const activeClass = (tab: string) => (activeFormTab.value || []).includes(tab) ? '!font-bold' : ''
+
+const packageItems = ref<any[]>([])
+
+// Cria componentes wrappers que passam as funções de callback
+const ServicePackageMainFormWrapper = {
+  props: ['modelValue'],
+  emits: ['update:modelValue'],
+  setup(props: any, { emit }: any) {
+    return () => h(ServicePackageMainForm, {
+      modelValue: props.modelValue,
+      'onUpdate:modelValue': (val: any) => emit('update:modelValue', val),
+    })
+  }
+}
+
+const ServicePackageDescriptionFormWrapper = {
+  props: ['modelValue'],
+  emits: ['update:modelValue'],
+  setup(props: any, { emit }: any) {
+    return () => h(ServicePackageDescriptionForm, {
+      modelValue: props.modelValue,
+      'onUpdate:modelValue': (val: any) => emit('update:modelValue', val),
+    })
+  }
+}
+
+const ServicePackageItemsFormWrapper = {
+  props: ['modelValue'],
+  emits: ['update:modelValue'],
+  setup(props: any, { emit }: any) {
+    const handleItemsChanged = (items: any[]) => {
+      packageItems.value = items
+    }
+    return () => h(ServicePackageItemsForm, {
+      modelValue: props.modelValue,
+      'onUpdate:modelValue': (val: any) => emit('update:modelValue', val),
+      onItemsChanged: handleItemsChanged
+    })
+  }
+}
+
+const ServicePackageItemsLineWrapper = {
+  props: ['modelValue'],
+  emits: ['update:modelValue'],
+  setup(props: any, { emit }: any) {
+    return () => h(ServicePackageItemsLine, {
+      modelValue: props.modelValue,
+      'onUpdate:modelValue': (val: any) => emit('update:modelValue', val),
+      itemsCount: packageItems.value.length
+    })
+  }
+}
 
 const panels = {
   main: {
     header: ServicePackageMainLine,
-    content: ServicePackageMainForm,
-    props: {
-      onItemsChanged: handleItemsChanged
-    }
+    content: ServicePackageMainFormWrapper,
+  },
+  description: {
+    header: ServicePackageDescriptionLine,
+    content: ServicePackageDescriptionFormWrapper,
+  },
+  items: {
+    header: ServicePackageItemsLineWrapper,
+    content: ServicePackageItemsFormWrapper,
   },
 }
 
@@ -74,11 +135,7 @@ watch(editingEntity, (servicePackage) => {
   }
 }, { immediate: true })
 
-const packageItems = ref<any[]>([])
-
-const handleItemsChanged = (items: any[]) => {
-  packageItems.value = items
-}
+// handleItemsChanged será definido no wrapper acima
 
 const submit = async () => {
   const payload: any = {

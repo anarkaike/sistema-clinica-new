@@ -369,6 +369,71 @@ const jaJP: MessageSchema = {
       actionButton: '最初の手順を登録'
     }
   },
+  servicePackages: {
+    title: 'サービスパッケージ',
+    subtitle: 'サービスパッケージと手順を管理',
+    titlePage: 'サービスパッケージ管理',
+    subtitlePage: 'サービスパッケージと手順を管理',
+    newPackage: '新しいパッケージ',
+    searchPlaceholder: '名前または説明でパッケージを検索...',
+    createTitle: 'パッケージを作成',
+    createSubtitle: '新しいサービスパッケージを作成',
+    creatingNewPackage: '新しいサービスパッケージを作成中',
+    creatingNewService: '新しい手順を作成中',
+    editTitle: 'パッケージを編集',
+    editSubtitle: 'サービスパッケージを更新',
+    editPackage: 'パッケージを編集',
+    editingPackage: 'サービスパッケージを編集中',
+    status: 'ステータス',
+    itemsLabel: 'アイテム',
+    addService: '追加',
+    addNewService: '新しい手順を登録',
+    noDescription: '説明が提供されていません。',
+    fields: {
+      name: '名前',
+      description: '説明',
+      totalPrice: '合計価格',
+      discount: '割引',
+      status: 'ステータス',
+      service: '手順'
+    },
+    items: {
+      title: 'パッケージアイテム',
+      empty: 'パッケージにアイテムが追加されていません',
+      addPrompt: 'パッケージに手順を追加:',
+      addButton: 'アイテムを追加',
+      itemTotal: 'アイテム合計',
+      item: 'アイテム',
+      items: 'アイテム',
+      unknownService: '不明な手順',
+      fields: {
+        service: '手順',
+        price: '価格',
+        sessions: '含まれるセッション',
+        subtotal: '小計'
+      }
+    },
+    registeredNewPackage: '新しいパッケージ「<b>{name}</b>」を登録',
+    tooltips: {
+      packageValue: 'パッケージ価値',
+      discountAmount: '割引額',
+      itemsCount: 'パッケージ内のアイテム数'
+    },
+    filters: {
+      status: 'ステータス',
+      createdAt: '作成日',
+      createdPeriod: '作成期間'
+    },
+    emptyState: {
+      title: '登録されたパッケージがありません',
+      description: '最初のパッケージを登録して、サービスパッケージの整理を始めましょう。価値、割引、アイテムを一箇所で管理できます。',
+      actionButton: '最初のパッケージを登録'
+    },
+    placeholders: { name: 'プロモーションパッケージ' },
+    created: 'パッケージが正常に作成されました',
+    updated: 'パッケージが正常に更新されました',
+    saveFailed: '保存に失敗しました'
+  },
   agenda: {
     title: 'スケジュール', subtitle: '予約と空き状況を管理', newAppointment: '+ 新規予約',
     calendar: 'カレンダー', dayOccupancy: '当日の稼働', status: 'ステータス', viewDay: '日表示', viewWeek: '週表示', viewList: '予約一覧',

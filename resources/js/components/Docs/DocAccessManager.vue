@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-4">
-    <div class="border rounded-lg p-4 dark:border-white/20">
+    <div>
       <h3 class="text-lg font-semibold mb-4 dark:text-white">
         {{ t('docs.access.title') }}
       </h3>
