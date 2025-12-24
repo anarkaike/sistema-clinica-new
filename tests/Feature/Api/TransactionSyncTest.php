@@ -320,4 +320,3 @@ class TransactionSyncTest extends TestCase
         $this->assertContains($transaction3->transaction_id, $changedIds); // Deve aparecer
     }
 }
-

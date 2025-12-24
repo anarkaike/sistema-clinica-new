@@ -14,7 +14,7 @@ class SaleResource extends BaseResource
             'total_amount' => $this->total_amount,
             'discount_amount' => $this->discount_amount,
             'final_amount' => $this->final_amount,
-            'status' => $this->status,
+            'status_lookup_id' => $this->status_lookup_id,
             'notes' => $this->notes,
             'created_at' => $this->iso($this->created_at),
             'updated_at' => $this->iso($this->updated_at),

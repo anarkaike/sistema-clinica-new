@@ -13,8 +13,8 @@ test.describe('Login - Testes E2E Completos', () => {
     cleanup = createTestCleanup()
   })
 
-  test.afterEach(async () => {
-    await cleanup()
+  test.afterEach(async ({ request }) => {
+    await cleanup.cleanup(request)
   })
 
   test('deve fazer login com credenciais válidas e redirecionar para dashboard', async ({ page, request }) => {

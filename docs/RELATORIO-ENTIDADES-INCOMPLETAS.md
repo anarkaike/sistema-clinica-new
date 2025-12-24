@@ -185,22 +185,19 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ ApiKey
+### ✅ ApiKey
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ⚠️ Quase Completo (Frontend)
 
 **Backend:**
-- ✅ Model: `ApiKey.php`
+- ✅ Model: `ApiKey.php` (SyncScopes + TenantOwned) ✅ **VERIFICADO**
 - ✅ Request: `ApiKeyRequest.php`
 - ✅ Policy: `ApiKeyPolicy.php`
 - ✅ Resource: `ApiKeyResource.php` + Collection
-- ✅ Controller: `ApiKeyController.php` (tem método `sync()`)
+- ✅ Controller: `ApiKeyController.php` (com sync usando SyncableController) ✅ **VERIFICADO**
 - ✅ Factory: `ApiKeyFactory.php`
-- ✅ Rota sync: `GET /api/v1/api-keys/sync` (linha 81, 25)
-- ⚠️ **VERIFICAR:** Se Model usa `SyncScopes`
-- ⚠️ **VERIFICAR:** Se Model usa `TenantOwned`
-- ⚠️ **VERIFICAR:** Se sync usa `SyncableController` trait
-- ❌ **FALTA:** Sync Request específico (`SyncApiKeysRequest.php`)
+- ✅ Sync Request: `SyncApiKeysRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/api-keys/sync` ✅ **VERIFICADA**
 
 **Frontend:**
 - ✅ `api.ts` existe
@@ -218,21 +215,20 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ Appointment
+### ✅ Appointment
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ⚠️ Verificar Frontend
 
 **Backend:**
-- ✅ Model: `Appointment.php`
+- ✅ Model: `Appointment.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO**
 - ✅ Request: `AppointmentRequest.php`
 - ✅ Policy: `AppointmentPolicy.php`
-- ✅ Resource: `AppointmentResource.php` + Collection
-- ✅ Controller: `AppointmentController.php`
+- ✅ Resource: `AppointmentResource.php` ✅ **CORRIGIDO** (normalização de id)
+- ✅ Controller: `AppointmentController.php` (com sync) ✅ **IMPLEMENTADO**
 - ✅ Factory: `AppointmentFactory.php`
-- ⚠️ **VERIFICAR:** Se Model usa `SyncScopes` e `TenantOwned`
-- ❌ **FALTA:** Sync endpoint
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Rota sync
+- ✅ Sync Request: `SyncAppointmentsRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/appointments/sync` ✅ **ADICIONADA**
+- ✅ Testes: `AppointmentSyncTest.php` (10 testes) ✅ **CRIADO**
 
 **Frontend:**
 - ⚠️ **VERIFICAR:** Se existe módulo completo
@@ -292,18 +288,17 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ### ✅ BusinessUnit
 
-**Status:** ✅ Quase Completo
+**Status:** ✅ Completo (Backend) / ⚠️ Quase Completo (Frontend)
 
 **Backend:**
-- ✅ Model: `BusinessUnit.php` (SyncScopes + TenantOwned)
+- ✅ Model: `BusinessUnit.php` (SyncScopes + TenantOwned) ✅ **VERIFICADO**
 - ✅ Request: `BusinessUnitRequest.php`
 - ✅ Policy: `BusinessUnitPolicy.php`
 - ✅ Resource: `BusinessUnitResource.php` + Collection
-- ✅ Controller: `BusinessUnitController.php` (tem método `sync()`)
+- ✅ Controller: `BusinessUnitController.php` (com sync usando SyncableController) ✅ **VERIFICADO**
 - ✅ Factory: `BusinessUnitFactory.php`
-- ✅ Rota sync: `GET /api/v1/business-units/sync` (linha 96)
-- ⚠️ **VERIFICAR:** Se sync usa `SyncableController` trait
-- ❌ **FALTA:** Sync Request específico (`SyncBusinessUnitsRequest.php`)
+- ✅ Sync Request: `SyncBusinessUnitsRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/business-units/sync` ✅ **VERIFICADA**
 
 **Frontend:**
 - ✅ `catalog/business_units.store.ts` existe
@@ -644,19 +639,18 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ### ✅ Sale
 
-**Status:** ✅ Quase Completo
+**Status:** ✅ Completo (Backend) / ⚠️ Quase Completo (Frontend)
 
 **Backend:**
-- ✅ Model: `Sale.php` (verificar se usa SyncScopes e TenantOwned)
+- ✅ Model: `Sale.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO**
 - ✅ Request: `SaleRequest.php`
 - ✅ Policy: `SalePolicy.php`
-- ✅ Resource: `SaleResource.php` + Collection
-- ✅ Controller: `SaleController.php`
+- ✅ Resource: `SaleResource.php` ✅ **CORRIGIDO** (status_lookup_id)
+- ✅ Controller: `SaleController.php` (com sync) ✅ **IMPLEMENTADO**
 - ✅ Factory: `SaleFactory.php`
-- ⚠️ **VERIFICAR:** Se Model usa `SyncScopes` e `TenantOwned`
-- ❌ **FALTA:** Sync endpoint
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Rota sync
+- ✅ Sync Request: `SyncSalesRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/sales/sync` ✅ **ADICIONADA**
+- ✅ Testes: `SaleSyncTest.php` (10 testes) ✅ **CRIADO**
 
 **Frontend:**
 - ✅ Módulo completo existe (`resources/js/modules/sales/`)
@@ -667,26 +661,24 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 - ❌ **FALTA:** `catalog/selectors.ts`
 
 **Inconsistências:**
-- ⚠️ Falta sync endpoint no backend
 - ⚠️ Falta selectors no frontend
 
 ---
 
 ### ✅ SaleItem
 
-**Status:** ✅ Quase Completo
+**Status:** ✅ Completo (Backend) / ⚠️ Quase Completo (Frontend)
 
 **Backend:**
-- ✅ Model: `SaleItem.php` (verificar traits)
+- ✅ Model: `SaleItem.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO**
 - ✅ Request: `SaleItemRequest.php`
 - ✅ Policy: `SaleItemPolicy.php`
 - ✅ Resource: `SaleItemResource.php` + Collection
-- ✅ Controller: `SaleItemController.php`
+- ✅ Controller: `SaleItemController.php` (com sync) ✅ **IMPLEMENTADO**
 - ✅ Factory: `SaleItemFactory.php`
-- ⚠️ **VERIFICAR:** Se Model usa `SyncScopes` e `TenantOwned`
-- ❌ **FALTA:** Sync endpoint
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Rota sync
+- ✅ Sync Request: `SyncSaleItemsRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/sale-items/sync` ✅ **ADICIONADA**
+- ✅ Testes: `SaleItemSyncTest.php` (10 testes) ✅ **CRIADO**
 
 **Frontend:**
 - ✅ Módulo completo existe (`resources/js/modules/sale_items/`)
@@ -697,7 +689,6 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 - ❌ **FALTA:** Pages
 
 **Inconsistências:**
-- ⚠️ Falta sync endpoint no backend
 - ⚠️ Falta selectors e pages no frontend
 
 ---
@@ -755,20 +746,17 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ### ✅ ServicePackage
 
-**Status:** ✅ Quase Completo
+**Status:** ✅ Completo (Backend) / ✅ Completo (Frontend)
 
 **Backend:**
-- ✅ Model: `ServicePackage.php` (verificar se usa SyncScopes e TenantOwned)
+- ✅ Model: `ServicePackage.php` (SyncScopes + TenantOwned) ✅ **VERIFICADO**
 - ✅ Request: `ServicePackageRequest.php`
 - ✅ Policy: `ServicePackagePolicy.php`
 - ✅ Resource: `ServicePackageResource.php` + Collection
-- ✅ Controller: `ServicePackageController.php` (tem método `sync()`)
+- ✅ Controller: `ServicePackageController.php` (com sync usando SyncableController) ✅ **VERIFICADO**
 - ✅ Factory: `ServicePackageFactory.php`
-- ✅ Rota sync: `POST /api/v1/service-packages/sync` (linha 124)
-- ⚠️ **VERIFICAR:** Se Model usa `SyncScopes` e `TenantOwned`
-- ⚠️ **VERIFICAR:** Se sync usa `SyncableController` trait
-- ⚠️ **OBSERVAÇÃO:** Sync usa POST ao invés de GET (inconsistência?)
-- ❌ **FALTA:** Sync Request específico (`SyncServicePackagesRequest.php`)
+- ✅ Sync Request: `SyncServicePackagesRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/service-packages/sync` ✅ **PADRONIZADA** (era POST)
 
 **Frontend:**
 - ✅ Módulo completo existe (`resources/js/modules/service_packages/`)
@@ -783,22 +771,19 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ ServicePackageItem
+### ✅ ServicePackageItem
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ❌ Frontend Ausente
 
 **Backend:**
-- ✅ Model: `ServicePackageItem.php`
+- ✅ Model: `ServicePackageItem.php` (SyncScopes) ✅ **VERIFICADO**
 - ✅ Request: `ServicePackageItemRequest.php`
 - ✅ Policy: `ServicePackageItemPolicy.php`
 - ✅ Resource: `ServicePackageItemResource.php` + Collection
-- ✅ Controller: `ServicePackageItemController.php` (tem método `sync()`)
+- ✅ Controller: `ServicePackageItemController.php` (com sync usando SyncableController) ✅ **VERIFICADO**
 - ✅ Factory: `ServicePackageItemFactory.php`
-- ✅ Rota sync: `POST /api/v1/service-package-items/sync` (linha 122)
-- ⚠️ **VERIFICAR:** Se Model usa `SyncScopes` e `TenantOwned`
-- ⚠️ **VERIFICAR:** Se sync usa `SyncableController` trait
-- ⚠️ **OBSERVAÇÃO:** Sync usa POST ao invés de GET (inconsistência?)
-- ❌ **FALTA:** Sync Request específico
+- ✅ Sync Request: `SyncServicePackageItemsRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/service-package-items/sync` ✅ **PADRONIZADA** (era POST)
 
 **Frontend:**
 - ❌ **FALTA:** Módulo completo
@@ -834,45 +819,42 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ### ✅ SystemNotification
 
-**Status:** ✅ Quase Completo
+**Status:** ✅ Completo (Backend) / ❌ Frontend Ausente
 
 **Backend:**
-- ✅ Model: `SystemNotification.php` (verificar se usa SyncScopes e TenantOwned)
+- ✅ Model: `SystemNotification.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO**
 - ✅ Request: `SystemNotificationRequest.php`
 - ✅ Policy: `SystemNotificationPolicy.php`
-- ✅ Resource: `SystemNotificationResource.php` + Collection
-- ✅ Controller: `SystemNotificationController.php` (tem método `sync()`)
-- ✅ Factory: `SystemNotificationFactory.php`
-- ✅ Sync Request: `SyncSystemNotificationsRequest.php`
-- ⚠️ **VERIFICAR:** Se Model usa `SyncScopes` e `TenantOwned`
-- ⚠️ **VERIFICAR:** Se sync usa `SyncableController` trait
-- ❌ **FALTA:** Rota sync em `routes/api.php`
+- ✅ Resource: `SystemNotificationResource.php` ✅ **CORRIGIDO** (status_lookup_id)
+- ✅ Controller: `SystemNotificationController.php` (com sync) ✅ **VERIFICADO**
+- ✅ Factory: `SystemNotificationFactory.php` ✅ **CORRIGIDO** (foreign keys)
+- ✅ Sync Request: `SyncSystemNotificationsRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/system-notifications/sync` ✅ **ADICIONADA**
+- ✅ Testes: `SystemNotificationSyncTest.php` (10 testes) ✅ **CRIADO**
 
 **Frontend:**
 - ❌ **FALTA:** Módulo completo
 - ❌ **FALTA:** Todas as camadas frontend
 
 **Inconsistências:**
-- ⚠️ Controller tem sync mas falta rota
 - ⚠️ Frontend completamente ausente
 
 ---
 
 ### ✅ Transaction
 
-**Status:** ✅ Quase Completo
+**Status:** ✅ Completo (Backend) / ⚠️ Quase Completo (Frontend)
 
 **Backend:**
-- ✅ Model: `Transaction.php` (verificar se usa SyncScopes e TenantOwned)
+- ✅ Model: `Transaction.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO**
 - ✅ Request: `TransactionRequest.php`
 - ✅ Policy: `TransactionPolicy.php`
-- ✅ Resource: `TransactionResource.php` + Collection
-- ✅ Controller: `TransactionController.php`
+- ✅ Resource: `TransactionResource.php` ✅ **CORRIGIDO** (status_lookup_id, external_payment_id)
+- ✅ Controller: `TransactionController.php` (com sync) ✅ **IMPLEMENTADO**
 - ✅ Factory: `TransactionFactory.php`
-- ⚠️ **VERIFICAR:** Se Model usa `SyncScopes` e `TenantOwned`
-- ❌ **FALTA:** Sync endpoint
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Rota sync
+- ✅ Sync Request: `SyncTransactionsRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/transactions/sync` ✅ **ADICIONADA**
+- ✅ Testes: `TransactionSyncTest.php` (10 testes) ✅ **CRIADO**
 
 **Frontend:**
 - ✅ Módulo completo existe (`resources/js/modules/transactions/`)
@@ -884,7 +866,6 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 - ❌ **FALTA:** Pages `Create.vue`, `Edit.vue` (se aplicável)
 
 **Inconsistências:**
-- ⚠️ Falta sync endpoint no backend
 - ⚠️ Falta selectors no frontend
 
 ---

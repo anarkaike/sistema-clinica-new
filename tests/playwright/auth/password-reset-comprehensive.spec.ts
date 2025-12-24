@@ -13,8 +13,8 @@ test.describe('Recuperação de Senha - Testes E2E Completos', () => {
     cleanup = createTestCleanup()
   })
 
-  test.afterEach(async () => {
-    await cleanup()
+  test.afterEach(async ({ request }) => {
+    await cleanup.cleanup(request)
   })
 
   test('deve solicitar recuperação de senha com email válido', async ({ page, request }) => {

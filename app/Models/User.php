@@ -89,6 +89,24 @@ class User extends Authenticatable
         return $this->hasMany(\App\Models\CalendarIntegration::class, 'user_id', 'id');
     }
 
+    /**
+     * Documentos onde o usuário é o dono
+     */
+    public function ownedDocs()
+    {
+        return $this->hasMany(\App\Models\Doc::class, 'owner_id', 'id');
+    }
+
+    /**
+     * Documentos vinculados ao usuário (com papéis via doc_users)
+     */
+    public function docs()
+    {
+        return $this->belongsToMany(\App\Models\Doc::class, 'doc_users', 'user_id', 'doc_id')
+            ->withPivot('link_type_lookup_id', 'created_at', 'updated_at')
+            ->withTimestamps();
+    }
+
     public function scopeForBusiness($query, int $businessId)
     {
         return $query->whereHas('memberships', function ($q) use ($businessId) {
