@@ -44,7 +44,14 @@ class ScheduleOverrideControllerTest extends TestCase
         ]);
 
         $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
-        $override2 = ScheduleOverride::factory()->create(['business_id' => $business2->business_id]);
+        $businessUnit2 = BusinessUnit::factory()->create(['business_id' => $business2->business_id]);
+        $professional2 = User::factory()->create();
+        Membership::factory()->create(['user_id' => $professional2->id, 'business_id' => $business2->business_id, 'role_id' => $ctx['role']->role_id]);
+        $override2 = ScheduleOverride::factory()->create([
+            'business_id' => $business2->business_id,
+            'business_unit_id' => $businessUnit2->business_unit_id,
+            'user_id' => $professional2->id,
+        ]);
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])

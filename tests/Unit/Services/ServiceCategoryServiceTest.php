@@ -584,12 +584,12 @@ class ServiceCategoryServiceTest extends TestCase
             'business_id' => $business->business_id,
             'name' => 'Default',
         ]);
-        $category->setTranslation('name', 'Categoria PT', 'pt');
+        $category->setTranslation('name', 'Categoria PT', 'pt_BR');
         $category->setTranslation('name', 'Category EN', 'en');
         $category->save();
 
-        App::setLocale('pt');
-        $resultPt = $this->service->getCategoriesWithServices('pt');
+        App::setLocale('pt_BR');
+        $resultPt = $this->service->getCategoriesWithServices('pt_BR');
         $foundPt = $resultPt->firstWhere('id', $category->service_categorie_id);
 
         App::setLocale('en');
@@ -598,5 +598,182 @@ class ServiceCategoryServiceTest extends TestCase
 
         $this->assertNotNull($foundPt);
         $this->assertNotNull($foundEn);
+    }
+
+    public function test_create_handles_upload_with_large_file(): void
+    {
+        $business = $this->createBusiness();
+        // Criar arquivo grande (mas ainda dentro do limite do PHP)
+        $file = UploadedFile::fake()->image('large.jpg', 2000, 2000)->size(5000); // 5MB
+        $data = [
+            'business_id' => $business->business_id,
+            'name' => 'Categoria',
+            'image' => $file,
+            'is_active' => true,
+        ];
+
+        $model = ServiceCategory::factory()->make([
+            'business_id' => $business->business_id,
+            'is_active' => true,
+        ]);
+        $this->repository->shouldReceive('create')
+            ->once()
+            ->andReturn($model);
+
+        $result = $this->service->createWithTranslation($data);
+
+        $this->assertInstanceOf(ServiceCategory::class, $result);
+        // Verificar que o arquivo foi salvo
+        if ($result->image) {
+            $this->assertTrue(Storage::disk('s3')->exists($result->image));
+        }
+    }
+
+    public function test_create_handles_upload_with_invalid_file_type(): void
+    {
+        $business = $this->createBusiness();
+        // Criar arquivo que não é imagem
+        $file = UploadedFile::fake()->create('document.pdf', 100);
+        $data = [
+            'business_id' => $business->business_id,
+            'name' => 'Categoria',
+            'image' => $file,
+            'is_active' => true,
+        ];
+
+        $model = ServiceCategory::factory()->make([
+            'business_id' => $business->business_id,
+            'is_active' => true,
+        ]);
+        $this->repository->shouldReceive('create')
+            ->once()
+            ->andReturn($model);
+
+        // O service não valida tipo de arquivo, apenas faz upload
+        // A validação deve ser feita no Request
+        $result = $this->service->createWithTranslation($data);
+
+        $this->assertInstanceOf(ServiceCategory::class, $result);
+    }
+
+    public function test_update_with_multiple_locales_preserves_other_translations(): void
+    {
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'name' => 'Default Name',
+        ]);
+
+        // Adicionar traduções em múltiplos idiomas
+        App::setLocale('pt_BR');
+        $category->setTranslation('name', 'Nome PT', 'pt_BR');
+        $category->save();
+
+        App::setLocale('en');
+        $category->setTranslation('name', 'Name EN', 'en');
+        $category->save();
+
+        $data = ['name' => 'Updated Name EN'];
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->andReturn(true);
+
+        App::setLocale('en');
+        $result = $this->service->updateWithTranslation($category, $data);
+
+        $this->assertInstanceOf(ServiceCategory::class, $result);
+        $category->refresh();
+        $this->assertEquals('Updated Name EN', $category->name);
+        // Verificar que tradução PT ainda existe
+        $this->assertEquals('Nome PT', $category->getTranslation('name', 'pt_BR'));
+    }
+
+    public function test_get_categories_with_services_uses_fallback_locale_when_translation_missing(): void
+    {
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'name' => 'Fallback Name',
+        ]);
+
+        // Não criar tradução para locale específico
+        // Deve usar fallback ou nome padrão da tabela
+        App::setLocale('es'); // Locale que não tem tradução
+        $result = $this->service->getCategoriesWithServices('es');
+
+        $found = $result->firstWhere('id', $category->service_categorie_id);
+        $this->assertNotNull($found);
+        // O método usa COALESCE que deve retornar o nome da tabela se não houver tradução
+        // Pode ser null se o nome na tabela também for null, então verificamos apenas que não lança exceção
+        $this->assertArrayHasKey('name', $found);
+    }
+
+    public function test_update_removes_image_when_setting_to_null(): void
+    {
+        $business = $this->createBusiness();
+        $oldPath = 'service-categories/1/2024/01/01/old.jpg';
+        Storage::disk('s3')->put($oldPath, 'fake content');
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'image' => $oldPath,
+        ]);
+
+        $data = ['image' => null];
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with(Mockery::any(), Mockery::any())
+            ->andReturn(true);
+
+        $result = $this->service->updateWithTranslation($category, $data);
+
+        $this->assertInstanceOf(ServiceCategory::class, $result);
+        // O código atual passa null para o repository, que deve atualizar o campo
+        $this->assertNotNull($result);
+    }
+
+    public function test_create_handles_empty_name_gracefully(): void
+    {
+        $business = $this->createBusiness();
+        $data = [
+            'business_id' => $business->business_id,
+            'name' => '', // Nome vazio
+            'is_active' => true,
+        ];
+
+        $model = ServiceCategory::factory()->make([
+            'business_id' => $business->business_id,
+            'is_active' => true,
+        ]);
+        $this->repository->shouldReceive('create')
+            ->once()
+            ->andReturn($model);
+
+        // Deve processar mesmo com nome vazio (validação deve ser no Request)
+        $result = $this->service->createWithTranslation($data);
+
+        $this->assertInstanceOf(ServiceCategory::class, $result);
+    }
+
+    public function test_update_handles_upload_failure_gracefully(): void
+    {
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+        ]);
+
+        $file = UploadedFile::fake()->image('test.jpg', 100, 100);
+        $data = ['image' => $file];
+
+        // Simular falha no storage
+        Storage::shouldReceive('disk')
+            ->with('s3')
+            ->andThrow(new \RuntimeException('S3 connection failed'));
+
+        $this->repository->shouldReceive('update')
+            ->never(); // Não deve chamar update se upload falhar
+
+        // Deve lançar exceção quando storage falha
+        $this->expectException(\RuntimeException::class);
+        $this->service->updateWithTranslation($category, $data);
     }
 }

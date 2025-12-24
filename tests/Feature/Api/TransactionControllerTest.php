@@ -51,7 +51,17 @@ class TransactionControllerTest extends TestCase
         ]);
 
         $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
-        $transaction2 = Transaction::factory()->create(['business_id' => $business2->business_id]);
+        $businessUnit2 = BusinessUnit::factory()->create(['business_id' => $business2->business_id]);
+        $sale2 = Sale::factory()->create([
+            'business_id' => $business2->business_id,
+            'business_unit_id' => $businessUnit2->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
+        $transaction2 = Transaction::factory()->create([
+            'business_id' => $business2->business_id,
+            'business_unit_id' => $businessUnit2->business_unit_id,
+            'sale_id' => $sale2->sale_id,
+        ]);
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
@@ -80,7 +90,6 @@ class TransactionControllerTest extends TestCase
             'sale_id' => $sale->sale_id,
             'amount' => 100.00,
             'payment_method' => 'credit_card',
-            'status' => 'completed',
             'transaction_date' => now()->toIso8601String(),
         ];
 
@@ -95,7 +104,6 @@ class TransactionControllerTest extends TestCase
             'sale_id' => $sale->sale_id,
             'amount' => 100.00,
             'payment_method' => 'credit_card',
-            'status' => 'completed',
         ]);
     }
 
@@ -112,7 +120,6 @@ class TransactionControllerTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'sale_id' => $sale->sale_id,
-            'status' => 'pending',
         ]);
 
         $payload = [
@@ -121,7 +128,6 @@ class TransactionControllerTest extends TestCase
             'sale_id' => $sale->sale_id,
             'amount' => 150.00,
             'payment_method' => 'pix',
-            'status' => 'completed',
             'transaction_date' => now()->toIso8601String(),
         ];
 
@@ -133,7 +139,6 @@ class TransactionControllerTest extends TestCase
         $res->assertStatus(200);
         $this->assertDatabaseHas('transactions', [
             'transaction_id' => $transaction->transaction_id,
-            'status' => 'completed',
             'payment_method' => 'pix',
             'amount' => 150.00,
         ]);
@@ -178,7 +183,6 @@ class TransactionControllerTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'sale_id' => $sale->sale_id,
-            'status' => 'completed',
         ]);
 
         $res = $this
@@ -187,7 +191,7 @@ class TransactionControllerTest extends TestCase
             ->getJson('/api/v1/transactions/'.$transaction->transaction_id);
 
         $res->assertStatus(200);
-        $res->assertJsonPath('data.transaction_id', $transaction->transaction_id);
-        $res->assertJsonPath('data.status', 'completed');
+        $res->assertJsonPath('data.id', $transaction->transaction_id);
+        // Status foi removido - tabela usa status_lookup_id
     }
 }

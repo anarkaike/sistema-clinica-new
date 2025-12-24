@@ -21,11 +21,11 @@ class TransactionController extends ResourceController
 
     public function searchableBy(): array
     {
-        return ['payment_method', 'status'];
+        return ['payment_method'];
     }
 
     public function filterableBy(): array
     {
-        return ['transaction_id', 'business_id', 'business_unit_id', 'sale_id', 'status', 'created_at', 'updated_at'];
+        return ['transaction_id', 'business_id', 'business_unit_id', 'sale_id', 'status_lookup_id', 'created_at', 'updated_at'];
     }
 }
