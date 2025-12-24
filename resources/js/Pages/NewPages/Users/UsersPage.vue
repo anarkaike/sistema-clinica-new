@@ -47,7 +47,7 @@
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
 import ListUsers from '@modules/users/ui/ListUsers.vue'
-import { ref, computed } from 'vue'
+import { ref, computed, Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
@@ -63,6 +63,7 @@ import UserForm from '@modules/users/ui/UserForm.vue'
 import { useFilterCounts } from '@composables/useFilterCounts'
 import type { User } from '@modules/users/domain/model'
 import { FilterCategoryFactory } from '@common/filters/factory/FilterCategoryFactory'
+import { useUserFilters } from '@/modules/users/composables/useUserFilters'
 import { useRemoveUser } from '@modules/users/data/queries'
 
 const { t } = useI18n()
@@ -78,56 +79,12 @@ const userStatusOptions = useUserStatusOptions('value')
 const auth = useAuthStore(pinia)
 const { businessId } = storeToRefs(auth)
 
-// Cria factory de filtros
-const filterFactory = new FilterCategoryFactory(businessId)
-
-// Cria os filtros usando a factory
-const statusFilterRef = filterFactory.createLookupFilter({
-  key: 'status',
-  lookupType: 'user_status',
-  label: t('users.filters.status'),
-  icon: 'BadgeCheck',
-  field: 'is_active',
-  selection: 'single',
-  valueMapper: (user: any) => user?.is_active ? 'active' : 'inactive'
-})
-
-const profileFilterRef = filterFactory.createProviderFilter({
-  key: 'perfil',
-  providerKey: 'user_profile',
-  label: t('users.filters.profile'),
-  icon: 'Users',
-  field: 'role',
-  searchable: true,
-  searchPlaceholder: t('users.filters.searchProfiles'),
-  selection: 'multiple'
-})
-
-const createdAtFilter = filterFactory.createPeriodFilter({
-  key: 'criado_em',
-  label: t('users.filters.createdAt'),
-  title: t('users.filters.createdPeriod'),
-  icon: 'Calendar'
-})
-
-const accessTimeFilter = filterFactory.createTimeRangeFilter({
-  key: 'hora_acesso',
-  label: t('users.filters.accessTime'),
-  title: t('users.filters.accessTimeRange'),
-  icon: 'Clock'
-})
-
-const userFilterCategories = computed(() => [
-  statusFilterRef.value,
-  profileFilterRef.value,
-  createdAtFilter,
-  accessTimeFilter
-])
+const { userFilterCategories } = useUserFilters({ businessId: businessId.value, t })
 
 const syncing = ref(false)
 const store = useUsersCatalog(pinia)
-const { records } = storeToRefs(store)
-const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches as any, scopeFn: ((arr, bid) => scopeByBusiness(arr, bid)) as any })
+const { records } = storeToRefs(store) as { records: Ref<Map<any, User>> }
+const { meta } = useFilteredPagedList<User>(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches, scopeFn: scopeByBusiness })
 const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, usersKeys, resyncStale, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
 
 const { filterCounts } = useFilterCounts({
@@ -180,9 +137,6 @@ const handleDeleteUser = async (user: User) => {
   align-items: center;
   gap: 8px;
 }
-</style>
-
-<style scoped>
 :deep(.ant-tabs-tab-active) {
   background: rgba(255,255,255,0.1) !important;
 
