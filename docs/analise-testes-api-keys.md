@@ -9,9 +9,9 @@ Esta análise identifica gaps na cobertura de testes do fluxo completo de `api_k
 
 ### Cobertura Atual
 - **Testes Feature**: 7 testes básicos (CRUD + sync)
-- **Testes Unitários**: 0 testes
+- **Testes Unitários**: 33+ testes (Model, Request, Observer, Policy)
 - **Testes de Integração**: 0 testes
-- **Cobertura Estimada**: ~30-40%
+- **Cobertura Estimada**: ~60-70%
 
 ---
 
@@ -85,7 +85,7 @@ Esta análise identifica gaps na cobertura de testes do fluxo completo de `api_k
 - ✅ `delete()` remove modelo (soft delete)
 
 #### 1.2 ApiKey Model (`tests/Unit/Models/ApiKeyTest.php`)
-**Falta completamente**
+**Implementado**
 
 **Cenários a testar:**
 - ✅ `getDecryptedSecretAttribute()` descriptografa secret_hash válido
@@ -94,9 +94,10 @@ Esta análise identifica gaps na cobertura de testes do fluxo completo de `api_k
 - ✅ `getDecryptedSecretAttribute()` trata exceções de descriptografia
 - ✅ Relacionamento `business()` funciona corretamente
 - ✅ Casts funcionam (scopes como array, timestamps como datetime)
+- ✅ Scope `TenantOwned` funciona corretamente
 
 #### 1.3 ApiKeyObserver (`tests/Unit/Observers/ApiKeyObserverTest.php`)
-**Falta completamente**
+**Implementado**
 
 **Cenários a testar:**
 - ✅ `saving()` remove `plain_secret` antes de salvar
@@ -106,7 +107,7 @@ Esta análise identifica gaps na cobertura de testes do fluxo completo de `api_k
 - ✅ `deleted()` executa após exclusão
 
 #### 1.4 ApiKeyRequest (`tests/Unit/Requests/ApiKeyRequestTest.php`)
-**Falta completamente**
+**Implementado**
 
 **Cenários a testar:**
 - ✅ `storeRules()` valida campos obrigatórios
@@ -130,6 +131,23 @@ Esta análise identifica gaps na cobertura de testes do fluxo completo de `api_k
 - ✅ Normaliza `api_key_id` para `id`
 - ✅ Formata timestamps como ISO8601
 - ✅ Trata valores null corretamente
+
+#### 1.6 ApiKeyPolicy (`tests/Unit/Policies/ApiKeyPolicyTest.php`)
+**Implementado**
+
+**Cenários a testar:**
+- ✅ `viewAny()` permite acesso a usuários autenticados
+- ✅ `view()` permite acesso a api_key do próprio business
+- ✅ `view()` bloqueia acesso a api_key de outro business
+- ✅ `create()` permite criação para usuários autenticados
+- ✅ `update()` permite atualização de api_key do próprio business
+- ✅ `update()` bloqueia atualização de api_key de outro business
+- ✅ `delete()` permite exclusão de api_key do próprio business
+- ✅ `delete()` bloqueia exclusão de api_key de outro business
+- ✅ `restore()` permite restauração de api_key do próprio business
+- ✅ `restore()` bloqueia restauração de api_key de outro business
+- ✅ `forceDelete()` permite exclusão permanente de api_key do próprio business
+- ✅ `forceDelete()` bloqueia exclusão permanente de api_key de outro business
 
 ### 2. Testes Feature - Validações (0 testes)
 
@@ -203,57 +221,49 @@ Esta análise identifica gaps na cobertura de testes do fluxo completo de `api_k
 
 #### 🔴 **PRIORIDADE ALTA** (Implementar primeiro)
 
-1. **Testes Unitários - Repository** (6 testes)
-   - Base para outros testes
-   - Padrão já estabelecido no projeto
-   - Complexidade: Baixa
-
-2. **Testes Feature - Validações** (7 testes)
+1. **Testes Feature - Validações** (7 testes)
    - Crítico para segurança
    - Previne dados inválidos
    - Complexidade: Baixa
 
-3. **Testes Feature - Autorizações** (7 testes)
+2. **Testes Feature - Autorizações** (7 testes)
    - Crítico para segurança multi-tenant
    - Previne acesso não autorizado
    - Complexidade: Média
 
-4. **Testes Feature - Hooks e Lógica** (7 testes)
+3. **Testes Feature - Hooks e Lógica** (7 testes)
    - Testa lógica de negócio crítica
    - Geração de secret, scopes padrão
    - Complexidade: Média
 
 #### 🟡 **PRIORIDADE MÉDIA** (Implementar depois)
 
-5. **Testes Unitários - Model** (6 testes)
-   - Testa descriptografia e relacionamentos
-   - Complexidade: Baixa
-
-6. **Testes Unitários - Observer** (5 testes)
-   - Testa remoção de plain_secret
-   - Complexidade: Baixa
-
-7. **Testes Feature - Edge Cases** (10 testes)
+1. **Testes Feature - Edge Cases** (10 testes)
    - Melhora robustez
    - Complexidade: Média
 
-8. **Testes Feature - Soft Delete** (4 testes)
+2. **Testes Feature - Soft Delete** (4 testes)
    - Testa comportamento de exclusão
    - Complexidade: Baixa
 
 #### 🟢 **PRIORIDADE BAIXA** (Implementar por último)
 
-9. **Testes Unitários - Request** (10 testes)
+1. **Testes Unitários - Repository** (6 testes)
+   - Base para outros testes
+   - Padrão já estabelecido no projeto
+   - Complexidade: Baixa
+
+2. **Testes Unitários - Request** (10 testes)
    - Validações já testadas em Feature
    - Complexidade: Baixa
 
-10. **Testes Unitários - Resource** (6 testes)
-    - Serialização já testada indiretamente
-    - Complexidade: Baixa
+3. **Testes Unitários - Resource** (6 testes)
+   - Serialização já testada indiretamente
+   - Complexidade: Baixa
 
-11. **Testes de Integração** (4 testes)
-    - Testa fluxos completos
-    - Complexidade: Alta
+4. **Testes de Integração** (4 testes)
+   - Testa fluxos completos
+   - Complexidade: Alta
 
 ---
 
