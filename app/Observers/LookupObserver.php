@@ -12,7 +12,7 @@ class LookupObserver
      */
     public function created(Lookup $lookup): void
     {
-        $this->invalidateLookupCache($lookup->category_lookup_id);
+        $this->invalidateLookupCache($lookup->type);
     }
 
     /**
@@ -20,7 +20,7 @@ class LookupObserver
      */
     public function updated(Lookup $lookup): void
     {
-        $this->invalidateLookupCache($lookup->category_lookup_id);
+        $this->invalidateLookupCache($lookup->type);
     }
 
     /**
@@ -28,15 +28,19 @@ class LookupObserver
      */
     public function deleted(Lookup $lookup): void
     {
-        $this->invalidateLookupCache($lookup->category_lookup_id);
+        $this->invalidateLookupCache($lookup->type);
     }
 
     /**
-     * Invalida cache de lookups por categoria
+     * Invalida cache de lookups por tipo
      */
-    protected function invalidateLookupCache(int $categoryLookupId): void
+    protected function invalidateLookupCache(?string $type): void
     {
+        if ($type === null) {
+            return;
+        }
+
         // TODO: Implementar invalidação de cache de lookups
-        // Cache::forget("lookups_category_{$categoryLookupId}");
+        // Cache::forget("lookups_type_{$type}");
     }
 }

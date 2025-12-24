@@ -217,11 +217,13 @@ class SaleItemControllerTest extends TestCase
 
         $item1 = SaleItem::factory()->create([
             'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'sale_id' => $sale1->sale_id,
             'service_id' => $service->service_id,
         ]);
         $item2 = SaleItem::factory()->create([
             'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'sale_id' => $sale2->sale_id,
             'service_id' => $service->service_id,
         ]);

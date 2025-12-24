@@ -56,16 +56,19 @@ trait EnforcesTenantOwnership
         }
 
         // Verificar business_id primeiro (mais comum)
-        if (isset($model->business_id)) {
-            $businessId = (int) $model->business_id;
+        // Usar getAttribute para garantir que o valor seja carregado mesmo se não estiver nos atributos
+        $businessId = $model->getAttribute('business_id');
+        if ($businessId !== null) {
+            $businessId = (int) $businessId;
             if ($businessId > 0) {
                 return $businessId;
             }
         }
 
         // Fallback para created_by_business_id
-        if (isset($model->created_by_business_id)) {
-            $businessId = (int) $model->created_by_business_id;
+        $createdByBusinessId = $model->getAttribute('created_by_business_id');
+        if ($createdByBusinessId !== null) {
+            $businessId = (int) $createdByBusinessId;
             if ($businessId > 0) {
                 return $businessId;
             }
@@ -90,10 +93,14 @@ trait EnforcesTenantOwnership
             'model_business_id' => $modelBiz,
             'model_exists' => $model->exists,
             'model_attributes' => $model->getAttributes(),
+            'model_wasRecentlyCreated' => $model->wasRecentlyCreated ?? false,
+            'model_original' => $model->getOriginal(),
+            'model_getAttribute_business_id' => $model->getAttribute('business_id'),
+            'model_business_id_direct' => $model->business_id ?? 'NOT_SET',
         ];
 
         if ($modelBiz === null) {
-            Log::debug('EnforcesTenantOwnership::owns - Model has no business_id, allowing', $logContext);
+            Log::info('EnforcesTenantOwnership::owns - Model has no business_id, allowing', $logContext);
 
             return true;
         }
