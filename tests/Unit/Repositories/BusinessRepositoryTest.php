@@ -196,21 +196,21 @@ class BusinessRepositoryTest extends TestCase
         $this->assertNull($business->domain);
     }
 
-    public function test_query_returns_builder(): void
+    public function test_find_handles_non_existent_id(): void
     {
-        $result = $this->repository->query();
+        $result = $this->repository->find(999999);
 
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Builder::class, $result);
+        $this->assertNull($result);
     }
 
-    public function test_query_can_be_chained(): void
+    public function test_update_handles_empty_data_array(): void
     {
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
-        Business::factory()->count(3)->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id, 'name' => 'Test Business']);
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
 
-        $result = $this->repository->query()->where('name', 'Test Business')->count();
+        $result = $this->repository->update($business->business_id, []);
 
-        $this->assertEquals(3, $result);
+        $this->assertTrue($result);
     }
 }

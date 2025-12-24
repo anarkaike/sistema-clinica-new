@@ -608,7 +608,6 @@ class BusinessRegistrationServiceTest extends TestCase
         $this->assertEquals('Matriz', $result['unit']->name);
     }
 
-
     public function test_register_handles_special_characters_in_name(): void
     {
         $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
@@ -696,5 +695,118 @@ class BusinessRegistrationServiceTest extends TestCase
             'role_id' => $result['role']->role_id,
             'status' => 'active',
         ]);
+    }
+
+    public function test_register_handles_extremely_long_business_name(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['business']['name'] = str_repeat('A', 500);
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals(500, strlen($result['business']->name));
+    }
+
+    public function test_register_handles_special_characters_in_all_fields(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = [
+            'business' => [
+                'name' => 'Empresa & Cia. Ltda. - "Especial"',
+                'market_vertical_id' => $mv->market_vertical_id,
+                'domain' => 'empresa-especial.com.br',
+            ],
+            'unit' => [
+                'name' => 'Unidade "Principal"',
+                'email' => 'principal+teste@empresa.com',
+                'address' => 'Rua dos Testes, 123 - Apto. 45',
+            ],
+            'user' => [
+                'name' => 'José "João" da Silva',
+                'email' => 'jose+teste@empresa.com',
+                'password' => 'senha@123#especial',
+            ],
+        ];
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('Empresa & Cia. Ltda. - "Especial"', $result['business']->name);
+        $this->assertEquals('Unidade "Principal"', $result['unit']->name);
+        $this->assertEquals('José "João" da Silva', $result['user']->name);
+    }
+
+    public function test_register_handles_zero_tax_rate(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['unit']['tax_rate'] = 0;
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('0.00', (string) $result['unit']->tax_rate);
+    }
+
+    public function test_register_handles_very_high_tax_rate(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['unit']['tax_rate'] = 99.99;
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('99.99', (string) $result['unit']->tax_rate);
+    }
+
+    public function test_register_handles_all_timezones(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $timezones = ['America/Sao_Paulo', 'America/New_York', 'Europe/London', 'Asia/Tokyo', 'Australia/Sydney'];
+
+        foreach ($timezones as $timezone) {
+            $payload = $this->getPayload();
+            $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+            $payload['unit']['email'] = "test-{$timezone}@test.com";
+            $payload['user']['email'] = "user-{$timezone}@test.com";
+            $payload['unit']['timezone'] = $timezone;
+
+            $result = $this->service->register($payload);
+
+            $this->assertEquals($timezone, $result['unit']->timezone);
+        }
+    }
+
+    public function test_register_handles_multiple_registrations_sequentially(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+
+        for ($i = 1; $i <= 5; $i++) {
+            $payload = [
+                'business' => [
+                    'name' => "Empresa {$i}",
+                    'market_vertical_id' => $mv->market_vertical_id,
+                ],
+                'unit' => [
+                    'email' => "empresa{$i}@test.com",
+                ],
+                'user' => [
+                    'name' => "Admin {$i}",
+                    'email' => "admin{$i}@test.com",
+                    'password' => 'senha123',
+                ],
+            ];
+
+            $result = $this->service->register($payload);
+
+            $this->assertEquals("Empresa {$i}", $result['business']->name);
+            $this->assertEquals("empresa{$i}@test.com", $result['unit']->email);
+        }
+
+        $this->assertEquals(5, Business::count());
+        $this->assertEquals(5, BusinessUnit::count());
+        $this->assertEquals(5, User::count());
     }
 }

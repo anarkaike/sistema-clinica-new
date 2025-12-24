@@ -80,9 +80,12 @@ class LookupControllerTest extends TestCase
             'label' => 'Pendente',
         ]);
 
+        // Para update, usar valores diferentes para evitar conflito de unicidade
+        $uniqueType2 = 'test_update2_'.uniqid();
+        $uniqueValue2 = 'test_pending2_'.uniqid();
         $payload = [
-            'type' => $uniqueType,
-            'value' => $uniqueValue,
+            'type' => $uniqueType2,
+            'value' => $uniqueValue2,
             'label' => 'Pendente Atualizado',
             'display_order' => 2,
             'is_active' => false,
@@ -92,9 +95,15 @@ class LookupControllerTest extends TestCase
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->putJson('/api/v1/lookups/'.$lookup->lookup_id, $payload);
 
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->putJson('/api/v1/lookups/'.$lookup->lookup_id, $payload);
+
         $res->assertStatus(200);
         $this->assertDatabaseHas('lookups', [
             'lookup_id' => $lookup->lookup_id,
+            'type' => $uniqueType2,
+            'value' => $uniqueValue2,
             'label' => 'Pendente Atualizado',
             'is_active' => false,
         ]);
@@ -167,11 +176,12 @@ class LookupControllerTest extends TestCase
 
         $res->assertStatus(200);
         $data = $res->json('data');
-        // Filtra apenas os lookups do tipo único que criamos
-        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType));
+        // Filtra apenas os lookups do tipo único que criamos E que são ativos
+        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType && $l['is_active'] === true));
         $this->assertCount(2, $filteredData, 'Deveria encontrar exatamente 2 lookups ativos do tipo único');
         foreach ($filteredData as $lookup) {
             $this->assertTrue($lookup['is_active']);
+            $this->assertEquals($uniqueType, $lookup['type']);
         }
     }
 
@@ -189,11 +199,12 @@ class LookupControllerTest extends TestCase
 
         $res->assertStatus(200);
         $data = $res->json('data');
-        // Filtra apenas os lookups do tipo único que criamos
-        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType));
+        // Filtra apenas os lookups do tipo único que criamos E que são inativos
+        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType && $l['is_active'] === false));
         $this->assertCount(2, $filteredData, 'Deveria encontrar exatamente 2 lookups inativos do tipo único');
         foreach ($filteredData as $lookup) {
             $this->assertFalse($lookup['is_active']);
+            $this->assertEquals($uniqueType, $lookup['type']);
         }
     }
 

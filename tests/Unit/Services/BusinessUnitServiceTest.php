@@ -834,4 +834,90 @@ class BusinessUnitServiceTest extends TestCase
             'day_of_week' => 1,
         ]);
     }
+
+    public function test_sync_business_unit_hours_handles_very_large_hours_array(): void
+    {
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $unit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+
+        $hours = [];
+        for ($i = 0; $i < 100; $i++) {
+            $hours[] = [
+                'day_of_week' => $i % 7,
+                'opening_time' => '09:00',
+                'closing_time' => '18:00',
+                'is_closed' => false,
+            ];
+        }
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->andReturn(true);
+
+        $this->service->updateWithHours($unit, [], $hours);
+
+        $this->assertLessThanOrEqual(7, $unit->fresh()->businessUnitHours->count());
+    }
+
+    public function test_sync_business_unit_hours_handles_duplicate_days(): void
+    {
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $unit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+
+        $hours = [
+            ['day_of_week' => 1, 'opening_time' => '09:00', 'closing_time' => '18:00', 'is_closed' => false],
+            ['day_of_week' => 1, 'opening_time' => '10:00', 'closing_time' => '19:00', 'is_closed' => false],
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->andReturn(true);
+
+        $this->service->updateWithHours($unit, [], $hours);
+
+        $unit->refresh();
+        $day1Hours = $unit->businessUnitHours->where('day_of_week', 1);
+        $this->assertCount(1, $day1Hours);
+        $this->assertEquals('10:00', $day1Hours->first()->opening_time);
+    }
+
+    public function test_update_with_hours_handles_all_fields_update(): void
+    {
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $unit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+
+        $data = [
+            'name' => 'Nome Completo',
+            'email' => 'completo@test.com',
+            'phone' => '11999999999',
+            'address' => 'Endereço Completo',
+            'timezone' => 'America/New_York',
+            'opening_time' => '08:00',
+            'closing_time' => '20:00',
+            'currency' => 'USD',
+            'tax_rate' => 20.5,
+        ];
+
+        $hours = [
+            ['day_of_week' => 1, 'opening_time' => '09:00', 'closing_time' => '18:00', 'is_closed' => false],
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->andReturn(true);
+
+        $result = $this->service->updateWithHours($unit, $data, $hours);
+
+        $this->assertEquals('Nome Completo', $result->name);
+        $this->assertEquals('completo@test.com', $result->email);
+        $this->assertEquals('11999999999', $result->phone);
+        $this->assertEquals('America/New_York', $result->timezone);
+        $this->assertEquals('USD', $result->currency);
+    }
 }
