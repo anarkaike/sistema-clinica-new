@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\ApiKey;
 use App\Models\Business;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
 
 class ApiKeyFactory extends Factory
@@ -19,7 +20,7 @@ class ApiKeyFactory extends Factory
         return [
             'business_id' => Business::factory(),
             'name' => fake()->words(3, true),
-            'secret_hash' => bcrypt($secret),
+            'secret_hash' => Crypt::encryptString($secret),
             'last_four' => strtoupper($lastFour),
             'scopes' => ['appointments:read', 'appointments:write'],
             'last_used_at' => fake()->optional()->dateTimeBetween('-30 days', 'now'),
