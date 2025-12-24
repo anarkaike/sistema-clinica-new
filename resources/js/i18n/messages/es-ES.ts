@@ -321,6 +321,71 @@ export default {
       actionButton: 'Registrar primer procedimiento'
     }
   },
+  servicePackages: {
+    title: 'Paquetes de Servicios',
+    subtitle: 'Gestionar paquetes de servicios y procedimientos',
+    titlePage: 'Gestión de Paquetes de Servicios',
+    subtitlePage: 'Gestionar paquetes de servicios y procedimientos',
+    newPackage: 'Nuevo Paquete',
+    searchPlaceholder: 'Buscar paquetes por nombre o descripción...',
+    createTitle: 'Crear Paquete',
+    createSubtitle: 'Crear un nuevo paquete de servicios',
+    creatingNewPackage: 'Creando un nuevo paquete de servicios',
+    creatingNewService: 'Creando un nuevo procedimiento',
+    editTitle: 'Editar Paquete',
+    editSubtitle: 'Actualizar paquete de servicios',
+    editPackage: 'Editar Paquete',
+    editingPackage: 'Editando un paquete de servicios',
+    status: 'Estado',
+    itemsLabel: 'Items',
+    addService: 'Añadir',
+    addNewService: 'Registrar nuevo procedimiento',
+    noDescription: 'No se proporcionó descripción.',
+    fields: {
+      name: 'Nombre',
+      description: 'Descripción',
+      totalPrice: 'Precio Total',
+      discount: 'Descuento',
+      status: 'Estado',
+      service: 'Procedimiento'
+    },
+    items: {
+      title: 'Items del Paquete',
+      empty: 'Ningún item añadido al paquete',
+      addPrompt: 'Añadir un procedimiento al paquete:',
+      addButton: 'Añadir Item',
+      itemTotal: 'Total del item',
+      item: 'item',
+      items: 'items',
+      unknownService: 'Procedimiento desconocido',
+      fields: {
+        service: 'Procedimiento',
+        price: 'Precio',
+        sessions: 'Sesiones Incluidas',
+        subtotal: 'Subtotal'
+      }
+    },
+    registeredNewPackage: 'Registrado Nuevo Paquete "<b>{name}</b>"',
+    tooltips: {
+      packageValue: 'Valor del paquete',
+      discountAmount: 'Valor del descuento',
+      itemsCount: 'Cantidad de items en el paquete'
+    },
+    filters: {
+      status: 'Estado',
+      createdAt: 'Creado en',
+      createdPeriod: 'Período de creación'
+    },
+    emptyState: {
+      title: 'Ningún paquete registrado',
+      description: 'Comience a organizar sus paquetes de servicios registrando el primer paquete. Gestione valores, descuentos e items en un solo lugar.',
+      actionButton: 'Registrar primer paquete'
+    },
+    placeholders: { name: 'Paquete Promocional' },
+    created: 'Paquete creado con éxito',
+    updated: 'Paquete actualizado con éxito',
+    saveFailed: 'Error al guardar'
+  },
   agenda: {
     title: 'Agenda', subtitle: 'Gestionar citas y disponibilidades', newAppointment: '+ Nueva Cita',
     calendar: 'Calendario', dayOccupancy: 'Ocupación del día', status: 'Estado', viewDay: 'Vista diaria', viewWeek: 'Vista semanal', viewList: 'Lista de citas',

@@ -312,6 +312,71 @@ const zhCN: MessageSchema = {
       actionButton: '注册第一个程序'
     }
   },
+  servicePackages: {
+    title: '服务包',
+    subtitle: '管理服务包和程序',
+    titlePage: '服务包管理',
+    subtitlePage: '管理服务包和程序',
+    newPackage: '新包',
+    searchPlaceholder: '按名称或描述搜索包...',
+    createTitle: '创建包',
+    createSubtitle: '创建新的服务包',
+    creatingNewPackage: '正在创建新的服务包',
+    creatingNewService: '正在创建新程序',
+    editTitle: '编辑包',
+    editSubtitle: '更新服务包',
+    editPackage: '编辑包',
+    editingPackage: '正在编辑服务包',
+    status: '状态',
+    itemsLabel: '项目',
+    addService: '添加',
+    addNewService: '注册新程序',
+    noDescription: '未提供描述。',
+    fields: {
+      name: '名称',
+      description: '描述',
+      totalPrice: '总价',
+      discount: '折扣',
+      status: '状态',
+      service: '程序'
+    },
+    items: {
+      title: '包项目',
+      empty: '未向包添加任何项目',
+      addPrompt: '向包添加程序:',
+      addButton: '添加项目',
+      itemTotal: '项目总计',
+      item: '项目',
+      items: '项目',
+      unknownService: '未知程序',
+      fields: {
+        service: '程序',
+        price: '价格',
+        sessions: '包含的会话',
+        subtotal: '小计'
+      }
+    },
+    registeredNewPackage: '已注册新包「<b>{name}</b>」',
+    tooltips: {
+      packageValue: '包价值',
+      discountAmount: '折扣金额',
+      itemsCount: '包中的项目数'
+    },
+    filters: {
+      status: '状态',
+      createdAt: '创建时间',
+      createdPeriod: '创建期间'
+    },
+    emptyState: {
+      title: '未注册任何包',
+      description: '通过注册第一个包开始组织您的服务包。在一个地方管理价值、折扣和项目。',
+      actionButton: '注册第一个包'
+    },
+    placeholders: { name: '促销包' },
+    created: '包创建成功',
+    updated: '包更新成功',
+    saveFailed: '保存失败'
+  },
   agenda: {
     title: '日程', subtitle: '管理预约与可用时段', newAppointment: '+ 新预约',
     calendar: '日历', dayOccupancy: '当日占用', status: '状态', viewDay: '日视图', viewWeek: '周视图', viewList: '预约列表',

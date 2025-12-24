@@ -375,6 +375,71 @@ const itIT: MessageSchema = {
       actionButton: 'Registra prima procedura'
     }
   },
+  servicePackages: {
+    title: 'Pacchetti di Servizi',
+    subtitle: 'Gestisci pacchetti di servizi e procedure',
+    titlePage: 'Gestione Pacchetti di Servizi',
+    subtitlePage: 'Gestisci pacchetti di servizi e procedure',
+    newPackage: 'Nuovo Pacchetto',
+    searchPlaceholder: 'Cerca pacchetti per nome o descrizione...',
+    createTitle: 'Crea Pacchetto',
+    createSubtitle: 'Crea un nuovo pacchetto di servizi',
+    creatingNewPackage: 'Creando un nuovo pacchetto di servizi',
+    creatingNewService: 'Creando una nuova procedura',
+    editTitle: 'Modifica Pacchetto',
+    editSubtitle: 'Aggiorna pacchetto di servizi',
+    editPackage: 'Modifica Pacchetto',
+    editingPackage: 'Modificando un pacchetto di servizi',
+    status: 'Stato',
+    itemsLabel: 'Elementi',
+    addService: 'Aggiungi',
+    addNewService: 'Registra nuova procedura',
+    noDescription: 'Nessuna descrizione fornita.',
+    fields: {
+      name: 'Nome',
+      description: 'Descrizione',
+      totalPrice: 'Prezzo Totale',
+      discount: 'Sconto',
+      status: 'Stato',
+      service: 'Procedura'
+    },
+    items: {
+      title: 'Elementi del Pacchetto',
+      empty: 'Nessun elemento aggiunto al pacchetto',
+      addPrompt: 'Aggiungi una procedura al pacchetto:',
+      addButton: 'Aggiungi Elemento',
+      itemTotal: 'Totale elemento',
+      item: 'elemento',
+      items: 'elementi',
+      unknownService: 'Procedura sconosciuta',
+      fields: {
+        service: 'Procedura',
+        price: 'Prezzo',
+        sessions: 'Sessioni Incluse',
+        subtotal: 'Subtotale'
+      }
+    },
+    registeredNewPackage: 'Registrato Nuovo Pacchetto «<b>{name}</b>»',
+    tooltips: {
+      packageValue: 'Valore del pacchetto',
+      discountAmount: 'Importo dello sconto',
+      itemsCount: 'Numero di elementi nel pacchetto'
+    },
+    filters: {
+      status: 'Stato',
+      createdAt: 'Creato il',
+      createdPeriod: 'Periodo di creazione'
+    },
+    emptyState: {
+      title: 'Nessun pacchetto registrato',
+      description: 'Inizia a organizzare i tuoi pacchetti di servizi registrando il primo pacchetto. Gestisci valori, sconti ed elementi in un unico posto.',
+      actionButton: 'Registra primo pacchetto'
+    },
+    placeholders: { name: 'Pacchetto Promozionale' },
+    created: 'Pacchetto creato con successo',
+    updated: 'Pacchetto aggiornato con successo',
+    saveFailed: 'Salvataggio fallito'
+  },
   agenda: {
     title: 'Agenda', subtitle: 'Gestire appuntamenti e disponibilità', newAppointment: '+ Nuovo Appuntamento',
     calendar: 'Calendario', dayOccupancy: 'Occupazione del giorno', status: 'Stato', viewDay: 'Vista giorno', viewWeek: 'Vista settimana', viewList: 'Elenco appuntamenti',

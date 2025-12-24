@@ -103,14 +103,18 @@ INSERT INTO lookups (type, value, label, display_order, is_active, color_hex, cr
   ('item_status', 'active',     'Ativo',      1, true, NULL, NOW()),
   ('item_status', 'inactive',   'Inativo',    2, true, NULL, NOW()),
 
-  -- PAPÉIS de Usuários em Documentos - Autor/Co-autor/Editor/Observador/Revisor/Proprietário
-  ('doc_user_role', 'owner',      'Proprietário', 1, true, NULL, NOW()),
-  ('doc_user_role', 'author',     'Autor',        2, true, NULL, NOW()),
-  ('doc_user_role', 'co_author',  'Co-autor',     3, true, NULL, NOW()),
-  ('doc_user_role', 'editor',     'Editor',       4, true, NULL, NOW()),
-  ('doc_user_role', 'reviewer',   'Revisor',      5, true, NULL, NOW()),
-  ('doc_user_role', 'viewer',     'Observador',   6, true, NULL, NOW())
-ON CONFLICT (type, value) DO NOTHING;
+  -- PAPÉIS de Usuários em Documentos - Autor/Seguindo/Co-Autor/Revisor/Solicitante
+  ('doc_user_role', 'author',     'Autor',        1, true, NULL, NOW()),
+  ('doc_user_role', 'following', 'Seguindo',     2, true, NULL, NOW()),
+  ('doc_user_role', 'co_author',  'Co-Autor',     3, true, NULL, NOW()),
+  ('doc_user_role', 'reviewer',   'Revisor',      4, true, NULL, NOW()),
+  ('doc_user_role', 'requester',  'Solicitante',  5, true, NULL, NOW())
+ON CONFLICT (type, value) DO UPDATE
+SET
+  label = EXCLUDED.label,
+  display_order = EXCLUDED.display_order,
+  is_active = EXCLUDED.is_active,
+  updated_at = NOW();
 SQL);
 
         DB::statement(<<<'SQL'
