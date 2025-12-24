@@ -117,7 +117,9 @@ class ServiceCategoriesSyncTest extends TestCase
         $category2->deleted_at = Carbon::now()->subMinutes(2);
         $category2->save();
 
-        $response = $this->getJson('/api/v1/service-categories/sync?business_id='.$business->business_id.'&updated_since='.urlencode($since).'&exclude_ids[]='.$category1->service_categorie_id);
+        $response = $this->actingAs($ctx['user'])
+            ->withHeader('X-Business-Id', (string) $business->business_id)
+            ->getJson('/api/v1/service-categories/sync?business_id='.$business->business_id.'&updated_since='.urlencode($since).'&exclude_ids[]='.$category1->service_categorie_id);
 
         $response->assertStatus(200);
         $payload = $response->json();
@@ -131,10 +133,10 @@ class ServiceCategoriesSyncTest extends TestCase
     {
         $ctx = $this->bootTenant();
         $business1 = $ctx['business'];
-        $mv = MarketVertical::factory()->create();
+        $mv2 = MarketVertical::factory()->create(['key' => 'test-'.uniqid()]);
         $plan = Plan::factory()->create();
         $business2 = Business::factory()->create([
-            'market_vertical_id' => $mv->market_vertical_id,
+            'market_vertical_id' => $mv2->market_vertical_id,
             'plan_id' => $plan->plan_id,
         ]);
 

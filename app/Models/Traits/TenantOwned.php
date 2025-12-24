@@ -33,6 +33,15 @@ trait TenantOwned
      */
     public function resolveRouteBinding($value, $field = null)
     {
+        // Log IMEDIATO no início para garantir que seja capturado
+        \Illuminate\Support\Facades\Log::info('TenantOwned::resolveRouteBinding - CALLED', [
+            'model_class' => get_class($this),
+            'value' => $value,
+            'field' => $field,
+            'route_key_name' => $this->getRouteKeyName(),
+            'backtrace' => array_slice(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 5), 0, 3),
+        ]);
+
         $column = $field ?: $this->getRouteKeyName();
         $query = $this->where($column, $value);
 
@@ -72,7 +81,7 @@ trait TenantOwned
 
         $model = $query->first();
 
-        // Log para diagnóstico
+        // Log para diagnóstico - SEMPRE logar para testes
         \Illuminate\Support\Facades\Log::info('TenantOwned::resolveRouteBinding', [
             'model_class' => get_class($this),
             'value' => $value,
@@ -81,8 +90,10 @@ trait TenantOwned
             'filter_applied' => $appliedFilter,
             'model_found' => $model !== null,
             'model_business_id' => $model?->business_id ?? null,
+            'model_key' => $model?->getKey() ?? null,
             'query_sql' => $query->toSql(),
             'query_bindings' => $query->getBindings(),
+            'x_business_id_header' => request()?->header('X-Business-Id'),
         ]);
 
         // Se o modelo não foi encontrado e temos um filtro de business_id,

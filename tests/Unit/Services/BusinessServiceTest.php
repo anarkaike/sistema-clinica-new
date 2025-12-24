@@ -212,4 +212,336 @@ class BusinessServiceTest extends TestCase
 
         $this->assertInstanceOf(Business::class, $result);
     }
+
+    public function test_update_with_merge_handles_non_array_colors(): void
+    {
+        $business = Business::factory()->create([
+            'colors' => 'invalid',
+        ]);
+
+        $data = [
+            'colors' => [
+                'primary' => '#FF0000',
+            ],
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($business->business_id, Mockery::on(function ($arg) {
+                return isset($arg['colors']['primary']) &&
+                    $arg['colors']['primary'] === '#FF0000';
+            }))
+            ->andReturn(true);
+
+        $result = $this->service->updateWithMerge($business, $data);
+
+        $this->assertInstanceOf(Business::class, $result);
+    }
+
+    public function test_update_with_merge_handles_non_array_images(): void
+    {
+        $business = Business::factory()->create([
+            'images' => 'invalid',
+        ]);
+
+        $data = [
+            'images' => [
+                'logo' => 'logo.png',
+            ],
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($business->business_id, Mockery::on(function ($arg) {
+                return isset($arg['images']['logo']) &&
+                    $arg['images']['logo'] === 'logo.png';
+            }))
+            ->andReturn(true);
+
+        $result = $this->service->updateWithMerge($business, $data);
+
+        $this->assertInstanceOf(Business::class, $result);
+    }
+
+    public function test_update_with_merge_skips_colors_when_not_in_data(): void
+    {
+        $business = Business::factory()->create([
+            'colors' => ['primary' => '#FF0000'],
+        ]);
+
+        $data = ['name' => 'Updated Name'];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($business->business_id, $data)
+            ->andReturn(true);
+
+        $result = $this->service->updateWithMerge($business, $data);
+
+        $this->assertInstanceOf(Business::class, $result);
+        $business->refresh();
+        $this->assertEquals(['primary' => '#FF0000'], $business->colors);
+    }
+
+    public function test_update_with_merge_skips_images_when_not_in_data(): void
+    {
+        $business = Business::factory()->create([
+            'images' => ['logo' => 'logo.png'],
+        ]);
+
+        $data = ['name' => 'Updated Name'];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($business->business_id, $data)
+            ->andReturn(true);
+
+        $result = $this->service->updateWithMerge($business, $data);
+
+        $this->assertInstanceOf(Business::class, $result);
+        $business->refresh();
+        $this->assertEquals(['logo' => 'logo.png'], $business->images);
+    }
+
+    public function test_merge_associative_arrays_handles_non_array_base_value(): void
+    {
+        $base = [
+            'key' => 'string_value',
+        ];
+        $incoming = [
+            'key' => ['nested' => 'value'],
+        ];
+
+        $result = $this->service->mergeAssociativeArrays($base, $incoming);
+
+        $this->assertEquals(['nested' => 'value'], $result['key']);
+    }
+
+    public function test_merge_associative_arrays_handles_missing_base_key(): void
+    {
+        $base = [
+            'existing' => 'value',
+        ];
+        $incoming = [
+            'new_key' => [
+                'nested' => 'value',
+            ],
+        ];
+
+        $result = $this->service->mergeAssociativeArrays($base, $incoming);
+
+        $this->assertEquals(['nested' => 'value'], $result['new_key']);
+    }
+
+    public function test_merge_associative_arrays_handles_deeply_nested_arrays(): void
+    {
+        $base = [
+            'level1' => [
+                'level2' => [
+                    'level3' => [
+                        'value' => 'original',
+                        'other' => 'preserved',
+                    ],
+                ],
+            ],
+        ];
+        $incoming = [
+            'level1' => [
+                'level2' => [
+                    'level3' => [
+                        'value' => 'updated',
+                        'new' => 'added',
+                    ],
+                ],
+            ],
+        ];
+
+        $result = $this->service->mergeAssociativeArrays($base, $incoming);
+
+        $this->assertEquals('updated', $result['level1']['level2']['level3']['value']);
+        $this->assertEquals('preserved', $result['level1']['level2']['level3']['other']);
+        $this->assertEquals('added', $result['level1']['level2']['level3']['new']);
+    }
+
+    public function test_merge_associative_arrays_handles_mixed_types(): void
+    {
+        $base = [
+            'string' => 'value',
+            'number' => 123,
+            'boolean' => true,
+            'null' => null,
+            'array' => ['a', 'b'],
+        ];
+        $incoming = [
+            'string' => 'updated',
+            'number' => 456,
+            'boolean' => false,
+            'null' => 'not null',
+            'array' => ['c', 'd'],
+        ];
+
+        $result = $this->service->mergeAssociativeArrays($base, $incoming);
+
+        $this->assertEquals('updated', $result['string']);
+        $this->assertEquals(456, $result['number']);
+        $this->assertEquals(false, $result['boolean']);
+        $this->assertEquals('not null', $result['null']);
+        $this->assertEquals(['c', 'd'], $result['array']);
+    }
+
+    public function test_merge_associative_arrays_handles_large_arrays(): void
+    {
+        $base = [];
+        $incoming = [];
+
+        for ($i = 0; $i < 100; $i++) {
+            $base["key_$i"] = "value_$i";
+            $incoming["key_$i"] = "updated_$i";
+        }
+
+        $result = $this->service->mergeAssociativeArrays($base, $incoming);
+
+        $this->assertCount(100, $result);
+        $this->assertEquals('updated_0', $result['key_0']);
+        $this->assertEquals('updated_99', $result['key_99']);
+    }
+
+    public function test_merge_associative_arrays_handles_complex_colors_structure(): void
+    {
+        $base = [
+            'primary' => '#000000',
+            'secondary' => '#FFFFFF',
+            'accent' => [
+                'main' => '#FF0000',
+                'hover' => '#CC0000',
+            ],
+            'text' => [
+                'primary' => '#000000',
+                'secondary' => '#666666',
+            ],
+        ];
+        $incoming = [
+            'primary' => '#111111',
+            'accent' => [
+                'main' => '#00FF00',
+                'active' => '#00CC00',
+            ],
+            'text' => [
+                'primary' => '#333333',
+            ],
+            'background' => '#F5F5F5',
+        ];
+
+        $result = $this->service->mergeAssociativeArrays($base, $incoming);
+
+        $this->assertEquals('#111111', $result['primary']);
+        $this->assertEquals('#FFFFFF', $result['secondary']);
+        $this->assertEquals('#00FF00', $result['accent']['main']);
+        $this->assertEquals('#CC0000', $result['accent']['hover']);
+        $this->assertEquals('#00CC00', $result['accent']['active']);
+        $this->assertEquals('#333333', $result['text']['primary']);
+        $this->assertEquals('#666666', $result['text']['secondary']);
+        $this->assertEquals('#F5F5F5', $result['background']);
+    }
+
+    public function test_update_with_merge_handles_both_colors_and_images(): void
+    {
+        $business = Business::factory()->create([
+            'colors' => ['primary' => '#000000'],
+            'images' => ['logo' => 'logo1.png'],
+        ]);
+
+        $data = [
+            'colors' => [
+                'primary' => '#111111',
+                'secondary' => '#222222',
+            ],
+            'images' => [
+                'logo' => 'logo2.png',
+                'banner' => 'banner.png',
+            ],
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($business->business_id, Mockery::on(function ($arg) {
+                return isset($arg['colors']['primary']) &&
+                    $arg['colors']['primary'] === '#111111' &&
+                    isset($arg['colors']['secondary']) &&
+                    isset($arg['images']['logo']) &&
+                    $arg['images']['logo'] === 'logo2.png' &&
+                    isset($arg['images']['banner']);
+            }))
+            ->andReturn(true);
+
+        $result = $this->service->updateWithMerge($business, $data);
+
+        $this->assertInstanceOf(Business::class, $result);
+    }
+
+    public function test_update_with_merge_handles_empty_colors_update(): void
+    {
+        $business = Business::factory()->create([
+            'colors' => ['primary' => '#000000', 'secondary' => '#FFFFFF'],
+        ]);
+
+        $data = [
+            'colors' => [],
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($business->business_id, Mockery::on(function ($arg) {
+                return isset($arg['colors']) && is_array($arg['colors']);
+            }))
+            ->andReturn(true);
+
+        $result = $this->service->updateWithMerge($business, $data);
+
+        $this->assertInstanceOf(Business::class, $result);
+    }
+
+    public function test_update_with_merge_handles_empty_images_update(): void
+    {
+        $business = Business::factory()->create([
+            'images' => ['logo' => 'logo.png', 'banner' => 'banner.png'],
+        ]);
+
+        $data = [
+            'images' => [],
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($business->business_id, Mockery::on(function ($arg) {
+                return isset($arg['images']) && is_array($arg['images']);
+            }))
+            ->andReturn(true);
+
+        $result = $this->service->updateWithMerge($business, $data);
+
+        $this->assertInstanceOf(Business::class, $result);
+    }
+
+    public function test_merge_associative_arrays_preserves_order_when_possible(): void
+    {
+        $base = [
+            'a' => 1,
+            'b' => 2,
+            'c' => 3,
+        ];
+        $incoming = [
+            'd' => 4,
+            'a' => 10,
+            'e' => 5,
+        ];
+
+        $result = $this->service->mergeAssociativeArrays($base, $incoming);
+
+        $this->assertEquals(10, $result['a']);
+        $this->assertEquals(2, $result['b']);
+        $this->assertEquals(3, $result['c']);
+        $this->assertEquals(4, $result['d']);
+        $this->assertEquals(5, $result['e']);
+    }
 }

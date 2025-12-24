@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test'
 import { LoginPage } from '../page-objects/LoginPage'
 import { DashboardPage } from '../page-objects/DashboardPage'
-import { createTestCleanup, TestDataFactory } from '../utils/test-data'
-import { expectURL, expectOnDashboard } from '../utils/common-helpers'
+import { createTestCleanup } from '../utils/test-cleanup'
+import { TestDataFactory } from '../factories'
+import { expectURL } from '../utils/custom-assertions'
+import { expectOnDashboard } from '../utils/common-helpers'
 
 test.describe('Login - Testes E2E Completos', () => {
   let cleanup: ReturnType<typeof createTestCleanup>

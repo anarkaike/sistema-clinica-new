@@ -12,13 +12,13 @@ class LookupFactory extends Factory
     public function definition(): array
     {
         return [
-            'type' => fake()->word(),
-            'value' => fake()->word(),
+            'type' => fake()->unique()->word().'_'.fake()->randomNumber(5),
+            'value' => fake()->unique()->word().'_'.fake()->randomNumber(5),
             'label' => fake()->word(),
             'display_order' => fake()->randomNumber(),
             'is_active' => fake()->boolean(),
             'metadata' => [],
-            'color_hex' => fake()->word(),
+            'color_hex' => fake()->hexColor(),
         ];
     }
 }

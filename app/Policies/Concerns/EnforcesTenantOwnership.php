@@ -15,25 +15,25 @@ trait EnforcesTenantOwnership
             $request = request();
             $ctx = TenantContext::fromRequest($request);
             $id = $ctx->businessId();
-            
+
             Log::info('EnforcesTenantOwnership::userBusinessId', [
                 'user_id' => $user->id,
                 'context_business_id' => $id,
                 'x_business_id_header' => $request?->header('X-Business-Id'),
             ]);
-            
+
             if ($id) {
                 // Verificar se o usuário tem membership no business do header
                 $hasMembership = $user->memberships()
                     ->where('business_id', $id)
                     ->exists();
-                
+
                 Log::info('EnforcesTenantOwnership::userBusinessId - Membership check', [
                     'user_id' => $user->id,
                     'business_id' => $id,
                     'has_membership' => $hasMembership,
                 ]);
-                
+
                 if ($hasMembership) {
                     return (int) $id;
                 }
@@ -50,7 +50,7 @@ trait EnforcesTenantOwnership
             ->orderBy('created_at', 'desc')
             ->orderBy('membership_id', 'desc')
             ->value('business_id');
-            
+
         Log::info('EnforcesTenantOwnership::userBusinessId - Using fallback', [
             'user_id' => $user->id,
             'fallback_business_id' => $fallbackBusinessId,
@@ -157,9 +157,21 @@ trait EnforcesTenantOwnership
             'model_class' => get_class($model),
             'model_key' => $model->getKey(),
             'model_business_id' => $model->getAttribute('business_id'),
+            'model_exists' => $model->exists,
+            'model_attributes' => $model->getAttributes(),
+            'route' => request()?->route()?->uri() ?? 'unknown',
         ]);
-        
-        return $this->owns($user, $model);
+
+        $result = $this->owns($user, $model);
+
+        Log::info('EnforcesTenantOwnership::view - Result', [
+            'policy' => static::class,
+            'model_class' => get_class($model),
+            'model_key' => $model->getKey(),
+            'result' => $result,
+        ]);
+
+        return $result;
     }
 
     public function create(User $user): bool
@@ -176,7 +188,7 @@ trait EnforcesTenantOwnership
             'model_key' => $model->getKey(),
             'model_business_id' => $model->getAttribute('business_id'),
         ]);
-        
+
         return $this->owns($user, $model);
     }
 

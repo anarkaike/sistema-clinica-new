@@ -410,4 +410,63 @@ class ServiceCategoryServiceTest extends TestCase
         $this->assertNotNull($foundEn);
         $this->assertNotNull($foundPt);
     }
+
+    public function test_update_handles_error_deleting_old_image(): void
+    {
+        $business = $this->createBusiness();
+        $oldPath = 'service-categories/1/2024/01/01/old.jpg';
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'image' => $oldPath,
+        ]);
+
+        // Não criar o arquivo no storage fake para simular erro ao deletar
+        // O código ignora erros ao deletar, então não deve lançar exceção
+        $newFile = UploadedFile::fake()->image('new.jpg', 100, 100);
+        $data = ['image' => $newFile];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->andReturn(true);
+
+        // Não deve lançar exceção mesmo com erro ao deletar (try/catch interno)
+        $result = $this->service->updateWithTranslation($category, $data);
+
+        $this->assertInstanceOf(ServiceCategory::class, $result);
+    }
+
+    public function test_update_skips_image_deletion_when_no_old_image(): void
+    {
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'image' => null,
+        ]);
+
+        $newFile = UploadedFile::fake()->image('new.jpg', 100, 100);
+        $data = ['image' => $newFile];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->andReturn(true);
+
+        $result = $this->service->updateWithTranslation($category, $data);
+
+        $this->assertInstanceOf(ServiceCategory::class, $result);
+    }
+
+    public function test_get_categories_with_services_handles_null_locale(): void
+    {
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'name' => 'Test Category',
+        ]);
+
+        $result = $this->service->getCategoriesWithServices(null);
+
+        $found = $result->firstWhere('id', $category->service_categorie_id);
+        $this->assertNotNull($found);
+        $this->assertNotEmpty($found['name']);
+    }
 }

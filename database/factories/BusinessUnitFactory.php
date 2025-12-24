@@ -14,7 +14,7 @@ class BusinessUnitFactory extends Factory
         return [
             'business_id' => fake()->randomNumber(),
             'name' => fake()->name(),
-            'email' => fake()->safeEmail(),
+            'email' => fake()->unique()->safeEmail(),
             'phone' => fake()->phoneNumber(),
             'address' => fake()->word(),
             'timezone' => fake()->word(),

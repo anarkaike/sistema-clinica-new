@@ -194,6 +194,6 @@ class SaleControllerTest extends TestCase
         }
 
         $res->assertStatus(200);
-        $res->assertJsonPath('data.sale_id', $sale->sale_id);
+        $res->assertJsonPath('data.id', $sale->sale_id);
     }
 }
