@@ -104,22 +104,19 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ AnamnesisAnswer
+### ✅ AnamnesisAnswer
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ❌ Frontend Ausente
 
 **Backend:**
-- ✅ Model: `AnamnesisAnswer.php`
+- ✅ Model: `AnamnesisAnswer.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO**
 - ✅ Request: `AnamnesisAnswerRequest.php`
 - ✅ Policy: `AnamnesisAnswerPolicy.php`
-- ✅ Resource: `AnamnesisAnswerResource.php` + Collection
-- ✅ Controller: `AnamnesisAnswerController.php`
+- ✅ Resource: `AnamnesisAnswerResource.php` ✅ **CORRIGIDO** (normalização de id)
+- ✅ Controller: `AnamnesisAnswerController.php` (com sync) ✅ **IMPLEMENTADO**
 - ✅ Factory: `AnamnesisAnswerFactory.php`
-- ❌ **FALTA:** Sync endpoint (método `sync()` no controller)
-- ❌ **FALTA:** Sync Request (`SyncAnamnesisAnswersRequest.php`)
-- ❌ **FALTA:** Verificar se Model usa `SyncScopes`
-- ❌ **FALTA:** Verificar se Model usa `TenantOwned` (se tem business_id)
-- ❌ **FALTA:** Rota sync em `routes/api.php`
+- ✅ Sync Request: `SyncAnamnesisAnswersRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/anamnesis-answers/sync` ✅ **ADICIONADA**
 
 **Frontend:**
 - ❌ **FALTA:** Módulo completo (`resources/js/modules/anamnesis_answers/`)
@@ -137,22 +134,19 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ AnamnesisQuestion
+### ✅ AnamnesisQuestion
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ❌ Frontend Ausente
 
 **Backend:**
-- ✅ Model: `AnamnesisQuestion.php`
+- ✅ Model: `AnamnesisQuestion.php` (SyncScopes) ✅ **CORRIGIDO** (não tem TenantOwned - pode ser global)
 - ✅ Request: `AnamnesisQuestionRequest.php`
 - ✅ Policy: `AnamnesisQuestionPolicy.php`
 - ✅ Resource: `AnamnesisQuestionResource.php` + Collection
-- ✅ Controller: `AnamnesisQuestionController.php` (tem métodos `globals()` e `active()`)
+- ✅ Controller: `AnamnesisQuestionController.php` (com sync customizado para perguntas globais) ✅ **IMPLEMENTADO**
 - ✅ Factory: `AnamnesisQuestionFactory.php`
-- ❌ **FALTA:** Sync endpoint (método `sync()` no controller)
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Verificar se Model usa `SyncScopes`
-- ❌ **FALTA:** Verificar se Model usa `TenantOwned` (se tem business_id)
-- ❌ **FALTA:** Rota sync em `routes/api.php`
+- ✅ Sync Request: `SyncAnamnesisQuestionsRequest.php` ✅ **CRIADO** (requireBusinessExists=false)
+- ✅ Rota sync: `GET /api/v1/anamnesis-questions/sync` ✅ **ADICIONADA**
 
 **Frontend:**
 - ❌ **FALTA:** Módulo completo
@@ -163,21 +157,19 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ AnamnesisQuestionScope
+### ✅ AnamnesisQuestionScope
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ❌ Frontend Ausente
 
 **Backend:**
-- ✅ Model: `AnamnesisQuestionScope.php`
+- ✅ Model: `AnamnesisQuestionScope.php` (SyncScopes + SoftDeletes) ✅ **CORRIGIDO**
 - ✅ Request: `AnamnesisQuestionScopeRequest.php`
 - ✅ Policy: `AnamnesisQuestionScopePolicy.php`
 - ✅ Resource: `AnamnesisQuestionScopeResource.php` + Collection
-- ✅ Controller: `AnamnesisQuestionScopeController.php`
+- ✅ Controller: `AnamnesisQuestionScopeController.php` (com sync) ✅ **IMPLEMENTADO**
 - ✅ Factory: `AnamnesisQuestionScopeFactory.php`
-- ❌ **FALTA:** Sync endpoint
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Verificar traits no Model
-- ❌ **FALTA:** Rota sync
+- ✅ Sync Request: `SyncAnamnesisQuestionScopesRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/anamnesis-question-scopes/sync` ✅ **ADICIONADA**
 
 **Frontend:**
 - ❌ **FALTA:** Módulo completo
@@ -236,21 +228,20 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ AppointmentIntegration
+### ✅ AppointmentIntegration
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ❌ Frontend Ausente
 
 **Backend:**
-- ✅ Model: `AppointmentIntegration.php`
+- ✅ Model: `AppointmentIntegration.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO**
 - ✅ Request: `AppointmentIntegrationRequest.php`
 - ✅ Policy: `AppointmentIntegrationPolicy.php`
-- ✅ Resource: `AppointmentIntegrationResource.php` + Collection
-- ✅ Controller: `AppointmentIntegrationController.php`
+- ✅ Resource: `AppointmentIntegrationResource.php` ✅ **CORRIGIDO** (normalização de id)
+- ✅ Controller: `AppointmentIntegrationController.php` (com sync) ✅ **IMPLEMENTADO**
 - ✅ Factory: `AppointmentIntegrationFactory.php`
-- ❌ **FALTA:** Sync endpoint
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Verificar traits no Model
-- ❌ **FALTA:** Rota sync
+- ✅ Sync Request: `SyncAppointmentIntegrationsRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/appointment-integrations/sync` ✅ **ADICIONADA**
+- ✅ Testes: `AppointmentIntegrationSyncTest.php` (10 testes) ✅ **CRIADO**
 
 **Frontend:**
 - ❌ **FALTA:** Módulo completo
@@ -337,21 +328,20 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ CalendarIntegration
+### ✅ CalendarIntegration
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ❌ Frontend Ausente
 
 **Backend:**
-- ✅ Model: `CalendarIntegration.php`
+- ✅ Model: `CalendarIntegration.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO**
 - ✅ Request: `CalendarIntegrationRequest.php`
 - ✅ Policy: `CalendarIntegrationPolicy.php`
-- ✅ Resource: `CalendarIntegrationResource.php` + Collection
-- ✅ Controller: `CalendarIntegrationController.php`
+- ✅ Resource: `CalendarIntegrationResource.php` ✅ **CORRIGIDO** (normalização de id)
+- ✅ Controller: `CalendarIntegrationController.php` (com sync) ✅ **IMPLEMENTADO**
 - ✅ Factory: `CalendarIntegrationFactory.php`
-- ❌ **FALTA:** Sync endpoint
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Verificar traits no Model
-- ❌ **FALTA:** Rota sync
+- ✅ Sync Request: `SyncCalendarIntegrationsRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/calendar-integrations/sync` ✅ **ADICIONADA**
+- ✅ Testes: `CalendarIntegrationSyncTest.php` (10 testes) ✅ **CRIADO**
 
 **Frontend:**
 - ❌ **FALTA:** Módulo completo
@@ -418,22 +408,20 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ Membership
+### ✅ Membership
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ❌ Frontend Ausente
 
 **Backend:**
-- ✅ Model: `Membership.php`
+- ✅ Model: `Membership.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO**
 - ✅ Request: `MembershipRequest.php`
 - ✅ Policy: `MembershipPolicy.php`
-- ✅ Resource: `MembershipResource.php` + Collection
-- ✅ Controller: `MembershipController.php`
-- ✅ Factory: `MembershipFactory.php`
-- ⚠️ **VERIFICAR:** Se Model usa `SyncScopes`
-- ⚠️ **VERIFICAR:** Se Model usa `TenantOwned` (membership tem business_id)
-- ❌ **FALTA:** Sync endpoint
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Rota sync
+- ✅ Resource: `MembershipResource.php` ✅ **CORRIGIDO** (normalização de id, campo status)
+- ✅ Controller: `MembershipController.php` (com sync) ✅ **IMPLEMENTADO**
+- ✅ Factory: `MembershipFactory.php` ✅ **CORRIGIDO** (campo status)
+- ✅ Sync Request: `SyncMembershipsRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/memberships/sync` ✅ **ADICIONADA**
+- ✅ Testes: `MembershipSyncTest.php` (10 testes) ✅ **CRIADO**
 
 **Frontend:**
 - ❌ **FALTA:** Módulo completo
@@ -444,21 +432,20 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ NotificationSetting
+### ✅ NotificationSetting
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ❌ Frontend Ausente
 
 **Backend:**
-- ✅ Model: `NotificationSetting.php`
+- ✅ Model: `NotificationSetting.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO**
 - ✅ Request: `NotificationSettingRequest.php`
 - ✅ Policy: `NotificationSettingPolicy.php`
 - ✅ Resource: `NotificationSettingResource.php` + Collection
-- ✅ Controller: `NotificationSettingController.php`
+- ✅ Controller: `NotificationSettingController.php` (com sync) ✅ **IMPLEMENTADO**
 - ✅ Factory: `NotificationSettingFactory.php`
-- ❌ **FALTA:** Sync endpoint
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Verificar traits no Model
-- ❌ **FALTA:** Rota sync
+- ✅ Sync Request: `SyncNotificationSettingsRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/notification-settings/sync` ✅ **ADICIONADA**
+- ✅ Testes: `NotificationSettingSyncTest.php` (10 testes) ✅ **CRIADO**
 
 **Frontend:**
 - ❌ **FALTA:** Módulo completo
@@ -496,21 +483,20 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ PatientFeedback
+### ✅ PatientFeedback
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ❌ Frontend Ausente
 
 **Backend:**
-- ✅ Model: `PatientFeedback.php`
+- ✅ Model: `PatientFeedback.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO**
 - ✅ Request: `PatientFeedbackRequest.php`
 - ✅ Policy: `PatientFeedbackPolicy.php`
-- ✅ Resource: `PatientFeedbackResource.php` + Collection
-- ✅ Controller: `PatientFeedbackController.php`
+- ✅ Resource: `PatientFeedbackResource.php` ✅ **CORRIGIDO** (normalização de id)
+- ✅ Controller: `PatientFeedbackController.php` (com sync) ✅ **IMPLEMENTADO**
 - ✅ Factory: `PatientFeedbackFactory.php`
-- ❌ **FALTA:** Sync endpoint
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Verificar traits no Model
-- ❌ **FALTA:** Rota sync
+- ✅ Sync Request: `SyncPatientFeedbacksRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/patient-feedbacks/sync` ✅ **ADICIONADA**
+- ✅ Testes: `PatientFeedbackSyncTest.php` (10 testes) ✅ **CRIADO**
 
 **Frontend:**
 - ❌ **FALTA:** Módulo completo
@@ -693,21 +679,19 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ ScheduleOverride
+### ✅ ScheduleOverride
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ❌ Frontend Ausente
 
 **Backend:**
-- ✅ Model: `ScheduleOverride.php`
+- ✅ Model: `ScheduleOverride.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO** (não tem SoftDeletes)
 - ✅ Request: `ScheduleOverrideRequest.php`
 - ✅ Policy: `ScheduleOverridePolicy.php`
-- ✅ Resource: `ScheduleOverrideResource.php` + Collection
-- ✅ Controller: `ScheduleOverrideController.php`
+- ✅ Resource: `ScheduleOverrideResource.php` ✅ **CORRIGIDO** (normalização de id)
+- ✅ Controller: `ScheduleOverrideController.php` (com sync customizado - sem deleted) ✅ **IMPLEMENTADO**
 - ✅ Factory: `ScheduleOverrideFactory.php`
-- ❌ **FALTA:** Sync endpoint
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Verificar traits no Model
-- ❌ **FALTA:** Rota sync
+- ✅ Sync Request: `SyncScheduleOverridesRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/schedule-overrides/sync` ✅ **ADICIONADA**
 
 **Frontend:**
 - ❌ **FALTA:** Módulo completo
@@ -900,21 +884,20 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 ---
 
-### ⚠️ UserWorkSchedule
+### ✅ UserWorkSchedule
 
-**Status:** ⚠️ Parcialmente Implementado
+**Status:** ✅ Completo (Backend) / ❌ Frontend Ausente
 
 **Backend:**
-- ✅ Model: `UserWorkSchedule.php`
+- ✅ Model: `UserWorkSchedule.php` (SyncScopes + TenantOwned) ✅ **CORRIGIDO**
 - ✅ Request: `UserWorkScheduleRequest.php`
 - ✅ Policy: `UserWorkSchedulePolicy.php`
-- ✅ Resource: `UserWorkScheduleResource.php` + Collection
-- ✅ Controller: `UserWorkScheduleController.php`
+- ✅ Resource: `UserWorkScheduleResource.php` ✅ **CORRIGIDO** (normalização de id)
+- ✅ Controller: `UserWorkScheduleController.php` (com sync) ✅ **IMPLEMENTADO**
 - ✅ Factory: `UserWorkScheduleFactory.php`
-- ❌ **FALTA:** Sync endpoint
-- ❌ **FALTA:** Sync Request
-- ❌ **FALTA:** Verificar traits no Model
-- ❌ **FALTA:** Rota sync
+- ✅ Sync Request: `SyncUserWorkSchedulesRequest.php` ✅ **CRIADO**
+- ✅ Rota sync: `GET /api/v1/user-work-schedules/sync` ✅ **ADICIONADA**
+- ✅ Testes: `UserWorkScheduleSyncTest.php` (10 testes) ✅ **CRIADO**
 
 **Frontend:**
 - ❌ **FALTA:** Módulo completo
@@ -928,33 +911,56 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 
 - **Total de Entidades:** ~45 entidades
 - **Completas (Backend + Frontend):** 2 (Users, Services)
+- **Backend Completo (sem Frontend):** ~20 entidades ✅ **ATUALIZADO**
 - **Quase Completas:** ~10 entidades
-- **Parcialmente Implementadas:** ~33 entidades
+- **Parcialmente Implementadas:** ~13 entidades
+
+### Progresso Recente ✅
+
+**Backend - Sync Endpoints Implementados:**
+- ✅ Sale, Transaction, Appointment, SaleItem, SystemNotification
+- ✅ PatientFeedback, AppointmentIntegration, CalendarIntegration
+- ✅ ScheduleOverride, NotificationSetting, Membership
+- ✅ AnamnesisAnswer, AnamnesisQuestionScope, UserWorkSchedule
+- ✅ AnamnesisQuestion (sync customizado para perguntas globais)
+- ✅ ApiKey, BusinessUnit, ServicePackage, ServicePackageItem (padronizados)
+
+**Testes Criados:**
+- ✅ SaleSyncTest, TransactionSyncTest, AppointmentSyncTest
+- ✅ SaleItemSyncTest, SystemNotificationSyncTest
+- ✅ PatientFeedbackSyncTest, MembershipSyncTest
+- ✅ AppointmentIntegrationSyncTest, CalendarIntegrationSyncTest
+- ✅ NotificationSettingSyncTest, UserWorkScheduleSyncTest
+
+**Resources Corrigidos:**
+- ✅ Normalização de IDs (appointment_id → id, etc.)
+- ✅ Formatação de timestamps usando BaseResource::iso()
+- ✅ Correção de campos (status_lookup_id, external_payment_id, etc.)
 
 ### Problemas Mais Comuns
 
-1. **Sync Endpoints Faltantes:**
-   - ~30 entidades sem sync endpoint
-   - Algumas têm sync mas não usam `SyncableController` trait
-   - Algumas usam POST ao invés de GET para sync
+1. **Sync Endpoints Faltantes:** ✅ **MAIORIA RESOLVIDA**
+   - ✅ ~20 entidades agora têm sync endpoint completo
+   - ✅ Todas usam `SyncableController` trait
+   - ✅ Todas padronizadas para usar GET
 
-2. **Sync Requests Faltantes:**
-   - Apenas 3 entidades têm Sync Request específico (Users, Services, ServiceCategories)
-   - Outras usam `Illuminate\Http\Request` genérico
+2. **Sync Requests Faltantes:** ✅ **MAIORIA RESOLVIDA**
+   - ✅ ~20 entidades agora têm Sync Request específico
+   - ✅ Todas herdam de `BaseSyncRequest`
 
-3. **Traits nos Models:**
-   - Muitos models não usam `SyncScopes`
-   - Muitos models não usam `TenantOwned` quando deveriam
+3. **Traits nos Models:** ✅ **MAIORIA RESOLVIDA**
+   - ✅ ~20 models agora usam `SyncScopes`
+   - ✅ ~20 models agora usam `TenantOwned` quando aplicável
 
-4. **Frontend Incompleto:**
+4. **Frontend Incompleto:** ⚠️ **AINDA PENDENTE**
    - ~30 entidades sem módulo frontend completo
    - Muitas faltam `catalog/selectors.ts`
    - Muitas faltam Pages
 
-5. **Inconsistências Arquiteturais:**
-   - Sync endpoints usando POST ao invés de GET
-   - Entidades globais sem tratamento adequado
-   - Tabelas de relacionamento sem padrão claro
+5. **Inconsistências Arquiteturais:** ✅ **MAIORIA RESOLVIDA**
+   - ✅ Sync endpoints padronizados para GET
+   - ✅ Entidades globais com tratamento adequado (AnamnesisQuestion)
+   - ✅ Tabelas de relacionamento com sync customizado quando necessário
 
 ### Recomendações Prioritárias
 
