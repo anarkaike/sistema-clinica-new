@@ -486,4 +486,211 @@ class PatientServiceTest extends TestCase
         $this->assertIsArray($patient['anamnesis']);
         $this->assertIsArray($patient['indicacoes']);
     }
+
+    public function test_get_patients_list_handles_patients_with_very_long_names(): void
+    {
+        $user = User::factory()->create([
+            'name' => str_repeat('A', 500),
+            'full_name' => str_repeat('B', 500),
+        ]);
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+
+        $result = $this->service->getPatientsList();
+
+        $patient = $result->firstWhere('id', $userPatient->user_patient_id);
+        $this->assertNotNull($patient);
+        $this->assertIsString($patient['name']);
+        $this->assertNotEmpty($patient['name']);
+    }
+
+    public function test_get_patients_list_handles_patients_with_special_characters_in_name(): void
+    {
+        $user = User::factory()->create([
+            'name' => "O'Brien & O'Connell",
+            'full_name' => "Dr. José María O'Brien & O'Connell",
+        ]);
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+
+        $result = $this->service->getPatientsList();
+
+        $patient = $result->firstWhere('id', $userPatient->user_patient_id);
+        $this->assertNotNull($patient);
+        $this->assertStringContainsString('O\'Brien', $patient['name']);
+    }
+
+    public function test_get_patients_list_handles_very_large_spent_amounts(): void
+    {
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
+        ]);
+        $businessUnit = BusinessUnit::factory()->create([
+            'business_id' => $business->business_id,
+        ]);
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+
+        Sale::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+            'final_amount' => 999999.99,
+        ]);
+
+        $result = $this->service->getPatientsList();
+
+        $patient = $result->firstWhere('id', $userPatient->user_patient_id);
+        $this->assertNotNull($patient);
+        $this->assertGreaterThanOrEqual(999999.0, $patient['spent']);
+    }
+
+    public function test_get_patients_list_handles_patients_with_many_procedimentos(): void
+    {
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
+        ]);
+        $businessUnit = BusinessUnit::factory()->create([
+            'business_id' => $business->business_id,
+        ]);
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+        $service = Service::factory()->create(['business_id' => $business->business_id]);
+        $sale = Sale::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
+
+        SaleItem::factory()->count(50)->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $service->service_id,
+        ]);
+
+        $result = $this->service->getPatientsList();
+
+        $patient = $result->firstWhere('id', $userPatient->user_patient_id);
+        $this->assertNotNull($patient);
+        $this->assertCount(50, $patient['procedimentos']);
+    }
+
+    public function test_get_patients_metrics_handles_division_by_zero_gracefully(): void
+    {
+        // Sem pacientes, deve retornar 0 sem erro
+        $result = $this->service->getPatientsMetrics();
+
+        $this->assertEquals(0, $result['total']);
+        $this->assertEquals(0, $result['ativos']);
+        $this->assertEquals(0.0, $result['gastoTotal']);
+        $this->assertEquals(0.0, $result['gastoMedio']);
+        $this->assertIsInt($result['total']);
+        $this->assertIsInt($result['ativos']);
+        $this->assertIsFloat($result['gastoTotal']);
+        $this->assertIsFloat($result['gastoMedio']);
+    }
+
+    public function test_get_patients_list_handles_limit_boundary_values(): void
+    {
+        User::factory()->count(5)->create()->each(function ($user) {
+            UserPatient::factory()->create(['user_id' => $user->id]);
+        });
+
+        $result1 = $this->service->getPatientsList(1);
+        $result2 = $this->service->getPatientsList(5);
+        $result3 = $this->service->getPatientsList(10);
+
+        $this->assertLessThanOrEqual(1, $result1->count());
+        $this->assertLessThanOrEqual(5, $result2->count());
+        $this->assertLessThanOrEqual(10, $result3->count());
+    }
+
+    public function test_get_patients_list_validates_data_types(): void
+    {
+        $data = $this->createPatientWithSale();
+
+        $result = $this->service->getPatientsList();
+
+        $patient = $result->firstWhere('id', $data['userPatient']->user_patient_id);
+        $this->assertNotNull($patient);
+        $this->assertIsInt($patient['id']);
+        $this->assertIsString($patient['name']);
+        $this->assertIsString($patient['status']);
+        $this->assertIsFloat($patient['spent']);
+        $this->assertIsArray($patient['procedimentos']);
+    }
+
+    public function test_get_patients_metrics_validates_data_types(): void
+    {
+        $this->createPatientWithSale();
+
+        $result = $this->service->getPatientsMetrics();
+
+        $this->assertIsInt($result['total']);
+        $this->assertIsInt($result['ativos']);
+        $this->assertIsFloat($result['gastoTotal']);
+        $this->assertIsFloat($result['gastoMedio']);
+        $this->assertGreaterThanOrEqual(0, $result['total']);
+        $this->assertGreaterThanOrEqual(0, $result['ativos']);
+        $this->assertGreaterThanOrEqual(0.0, $result['gastoTotal']);
+        $this->assertGreaterThanOrEqual(0.0, $result['gastoMedio']);
+    }
+
+    public function test_get_patients_list_handles_unicode_in_names(): void
+    {
+        $user = User::factory()->create([
+            'name' => 'Иван',
+            'full_name' => 'Иван Петров',
+        ]);
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+
+        $result = $this->service->getPatientsList();
+
+        $patient = $result->firstWhere('id', $userPatient->user_patient_id);
+        $this->assertNotNull($patient);
+        $this->assertStringContainsString('Иван', $patient['name']);
+    }
+
+    public function test_get_patients_list_handles_very_large_limit(): void
+    {
+        User::factory()->count(10)->create()->each(function ($user) {
+            UserPatient::factory()->create(['user_id' => $user->id]);
+        });
+
+        $result = $this->service->getPatientsList(10000);
+
+        $this->assertLessThanOrEqual(10000, $result->count());
+        $this->assertGreaterThanOrEqual(10, $result->count());
+    }
+
+    public function test_get_patients_metrics_handles_very_large_spent_amounts(): void
+    {
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
+        ]);
+        $businessUnit = BusinessUnit::factory()->create([
+            'business_id' => $business->business_id,
+        ]);
+
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+        Sale::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+            'final_amount' => 9999999.99,
+        ]);
+
+        $result = $this->service->getPatientsMetrics();
+
+        $this->assertGreaterThanOrEqual(9999999.0, $result['gastoTotal']);
+    }
 }

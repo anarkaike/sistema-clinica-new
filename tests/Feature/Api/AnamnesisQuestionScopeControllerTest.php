@@ -35,8 +35,12 @@ class AnamnesisQuestionScopeControllerTest extends TestCase
     public function test_index_filters_by_business_id(): void
     {
         $ctx = $this->bootTenant();
-        $question = AnamnesisQuestion::factory()->create(['created_by_business_id' => $ctx['business']->business_id]);
-        
+        $question = AnamnesisQuestion::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'created_by_business_id' => $ctx['business']->business_id,
+            'created_by_business_unit_id' => $ctx['businessUnit']->business_unit_id,
+        ]);
+
         $scope1 = AnamnesisQuestionScope::factory()->create([
             'question_id' => $question->anamnesis_question_id,
             'business_id' => $ctx['business']->business_id,
@@ -44,9 +48,11 @@ class AnamnesisQuestionScopeControllerTest extends TestCase
         ]);
 
         $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
+        $businessUnit2 = BusinessUnit::factory()->create(['business_id' => $business2->business_id]);
         $scope2 = AnamnesisQuestionScope::factory()->create([
             'question_id' => $question->anamnesis_question_id,
             'business_id' => $business2->business_id,
+            'business_unit_id' => $businessUnit2->business_unit_id,
         ]);
 
         $res = $this
@@ -63,13 +69,18 @@ class AnamnesisQuestionScopeControllerTest extends TestCase
     public function test_store_creates_anamnesis_question_scope(): void
     {
         $ctx = $this->bootTenant();
-        $question = AnamnesisQuestion::factory()->create(['created_by_business_id' => $ctx['business']->business_id]);
+        $question = AnamnesisQuestion::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'created_by_business_id' => $ctx['business']->business_id,
+            'created_by_business_unit_id' => $ctx['businessUnit']->business_unit_id,
+        ]);
 
         $payload = [
             'question_id' => $question->anamnesis_question_id,
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'question_text_custom' => 'Texto customizado',
+            'display_order' => 1,
             'is_active' => true,
         ];
 
@@ -89,7 +100,11 @@ class AnamnesisQuestionScopeControllerTest extends TestCase
     public function test_update_modifies_anamnesis_question_scope(): void
     {
         $ctx = $this->bootTenant();
-        $question = AnamnesisQuestion::factory()->create(['created_by_business_id' => $ctx['business']->business_id]);
+        $question = AnamnesisQuestion::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'created_by_business_id' => $ctx['business']->business_id,
+            'created_by_business_unit_id' => $ctx['businessUnit']->business_unit_id,
+        ]);
         $scope = AnamnesisQuestionScope::factory()->create([
             'question_id' => $question->anamnesis_question_id,
             'business_id' => $ctx['business']->business_id,
@@ -120,7 +135,11 @@ class AnamnesisQuestionScopeControllerTest extends TestCase
     public function test_delete_removes_anamnesis_question_scope(): void
     {
         $ctx = $this->bootTenant();
-        $question = AnamnesisQuestion::factory()->create(['created_by_business_id' => $ctx['business']->business_id]);
+        $question = AnamnesisQuestion::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'created_by_business_id' => $ctx['business']->business_id,
+            'created_by_business_unit_id' => $ctx['businessUnit']->business_unit_id,
+        ]);
         $scope = AnamnesisQuestionScope::factory()->create([
             'question_id' => $question->anamnesis_question_id,
             'business_id' => $ctx['business']->business_id,
@@ -141,7 +160,11 @@ class AnamnesisQuestionScopeControllerTest extends TestCase
     public function test_show_returns_anamnesis_question_scope(): void
     {
         $ctx = $this->bootTenant();
-        $question = AnamnesisQuestion::factory()->create(['created_by_business_id' => $ctx['business']->business_id]);
+        $question = AnamnesisQuestion::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'created_by_business_id' => $ctx['business']->business_id,
+            'created_by_business_unit_id' => $ctx['businessUnit']->business_unit_id,
+        ]);
         $scope = AnamnesisQuestionScope::factory()->create([
             'question_id' => $question->anamnesis_question_id,
             'business_id' => $ctx['business']->business_id,
@@ -155,7 +178,7 @@ class AnamnesisQuestionScopeControllerTest extends TestCase
             ->getJson('/api/v1/anamnesis-question-scopes/'.$scope->scope_id);
 
         $res->assertStatus(200);
-        $res->assertJsonPath('data.scope_id', $scope->scope_id);
+        $res->assertJsonPath('data.id', $scope->scope_id);
         $res->assertJsonPath('data.question_text_custom', 'Texto para visualizar');
     }
 }

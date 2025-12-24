@@ -71,11 +71,18 @@ class LookupControllerTest extends TestCase
     public function test_update_modifies_lookup(): void
     {
         $ctx = $this->bootTenant();
-        $lookup = Lookup::factory()->create(['type' => 'status', 'value' => 'pending', 'label' => 'Pendente']);
+        // Usa tipo e valor únicos para evitar conflito com validação de unicidade
+        $uniqueType = 'test_update_'.uniqid();
+        $uniqueValue = 'test_pending_'.uniqid();
+        $lookup = Lookup::factory()->create([
+            'type' => $uniqueType,
+            'value' => $uniqueValue,
+            'label' => 'Pendente',
+        ]);
 
         $payload = [
-            'type' => 'status',
-            'value' => 'pending',
+            'type' => $uniqueType,
+            'value' => $uniqueValue,
             'label' => 'Pendente Atualizado',
             'display_order' => 2,
             'is_active' => false,
@@ -128,9 +135,9 @@ class LookupControllerTest extends TestCase
     {
         $ctx = $this->bootTenant();
         $uniqueType = 'test_filter_type_'.uniqid();
-        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'active', 'label' => 'Ativo']);
-        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'inactive', 'label' => 'Inativo']);
-        Lookup::factory()->create(['type' => 'service_status', 'value' => 'active', 'label' => 'Ativo']);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'active_'.uniqid(), 'label' => 'Ativo']);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'inactive_'.uniqid(), 'label' => 'Inativo']);
+        Lookup::factory()->create(['type' => 'service_status_'.uniqid(), 'value' => 'active_'.uniqid(), 'label' => 'Ativo']);
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
@@ -138,8 +145,10 @@ class LookupControllerTest extends TestCase
 
         $res->assertStatus(200);
         $data = $res->json('data');
-        $this->assertGreaterThanOrEqual(2, count($data));
-        foreach ($data as $lookup) {
+        // Filtra apenas os lookups do tipo único que criamos
+        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType));
+        $this->assertCount(2, $filteredData, 'Deveria encontrar exatamente 2 lookups do tipo único');
+        foreach ($filteredData as $lookup) {
             $this->assertEquals($uniqueType, $lookup['type']);
         }
     }
@@ -147,18 +156,21 @@ class LookupControllerTest extends TestCase
     public function test_index_filters_by_is_active_true(): void
     {
         $ctx = $this->bootTenant();
-        Lookup::factory()->create(['type' => 'status', 'value' => 'active', 'label' => 'Ativo', 'is_active' => true]);
-        Lookup::factory()->create(['type' => 'status', 'value' => 'inactive', 'label' => 'Inativo', 'is_active' => false]);
-        Lookup::factory()->create(['type' => 'status', 'value' => 'pending', 'label' => 'Pendente', 'is_active' => true]);
+        $uniqueType = 'test_is_active_'.uniqid();
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'active_'.uniqid(), 'label' => 'Ativo', 'is_active' => true]);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'inactive_'.uniqid(), 'label' => 'Inativo', 'is_active' => false]);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'pending_'.uniqid(), 'label' => 'Pendente', 'is_active' => true]);
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
-            ->getJson('/api/v1/lookups?filter[is_active]=true');
+            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType.'&filter[is_active]=true');
 
         $res->assertStatus(200);
         $data = $res->json('data');
-        $this->assertGreaterThanOrEqual(2, count($data));
-        foreach ($data as $lookup) {
+        // Filtra apenas os lookups do tipo único que criamos
+        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType));
+        $this->assertCount(2, $filteredData, 'Deveria encontrar exatamente 2 lookups ativos do tipo único');
+        foreach ($filteredData as $lookup) {
             $this->assertTrue($lookup['is_active']);
         }
     }
@@ -166,18 +178,21 @@ class LookupControllerTest extends TestCase
     public function test_index_filters_by_is_active_false(): void
     {
         $ctx = $this->bootTenant();
-        Lookup::factory()->create(['type' => 'status', 'value' => 'active', 'label' => 'Ativo', 'is_active' => true]);
-        Lookup::factory()->create(['type' => 'status', 'value' => 'inactive', 'label' => 'Inativo', 'is_active' => false]);
-        Lookup::factory()->create(['type' => 'status', 'value' => 'deleted', 'label' => 'Deletado', 'is_active' => false]);
+        $uniqueType = 'test_is_active_false_'.uniqid();
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'active_'.uniqid(), 'label' => 'Ativo', 'is_active' => true]);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'inactive_'.uniqid(), 'label' => 'Inativo', 'is_active' => false]);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'deleted_'.uniqid(), 'label' => 'Deletado', 'is_active' => false]);
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
-            ->getJson('/api/v1/lookups?filter[is_active]=false');
+            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType.'&filter[is_active]=false');
 
         $res->assertStatus(200);
         $data = $res->json('data');
-        $this->assertGreaterThanOrEqual(2, count($data));
-        foreach ($data as $lookup) {
+        // Filtra apenas os lookups do tipo único que criamos
+        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType));
+        $this->assertCount(2, $filteredData, 'Deveria encontrar exatamente 2 lookups inativos do tipo único');
+        foreach ($filteredData as $lookup) {
             $this->assertFalse($lookup['is_active']);
         }
     }
