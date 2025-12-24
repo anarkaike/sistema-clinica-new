@@ -2,13 +2,13 @@
 
 namespace Tests\Integration;
 
+use App\Models\Business;
 use App\Models\Lookup;
 use App\Models\MarketVertical;
 use App\Models\Membership;
 use App\Models\Plan;
 use App\Models\Role;
 use App\Models\User;
-use App\Models\Business;
 use App\Repositories\LookupRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -33,7 +33,7 @@ class LookupFlowTest extends TestCase
     public function test_complete_lookup_lifecycle(): void
     {
         $ctx = $this->bootTenant();
-        $repository = new LookupRepository();
+        $repository = new LookupRepository;
 
         // 1. CREATE - Criar lookup via API
         $createPayload = [
@@ -163,7 +163,7 @@ class LookupFlowTest extends TestCase
     {
         // Cria primeiro tenant
         $ctx1 = $this->bootTenant();
-        
+
         // Cria lookup global
         $lookup = Lookup::factory()->create([
             'type' => 'global_integration_'.uniqid(),
@@ -222,7 +222,7 @@ class LookupFlowTest extends TestCase
     public function test_lookup_repository_and_api_consistency(): void
     {
         $ctx = $this->bootTenant();
-        $repository = new LookupRepository();
+        $repository = new LookupRepository;
 
         // Criar via Repository
         $lookup = $repository->create([
@@ -270,7 +270,7 @@ class LookupFlowTest extends TestCase
     public function test_lookup_observer_integration(): void
     {
         $ctx = $this->bootTenant();
-        $repository = new LookupRepository();
+        $repository = new LookupRepository;
 
         // Criar lookup (observer deve ser chamado)
         $lookup = $repository->create([
@@ -341,7 +341,7 @@ class LookupFlowTest extends TestCase
 
         $filterByType->assertStatus(200);
         $typeData = $filterByType->json('data');
-        $typeIds = array_map(fn($l) => $l['lookup_id'], $typeData);
+        $typeIds = array_map(fn ($l) => $l['lookup_id'], $typeData);
         $this->assertContains($lookup1->lookup_id, $typeIds);
         $this->assertContains($lookup2->lookup_id, $typeIds);
         $this->assertContains($lookup3->lookup_id, $typeIds);
@@ -353,10 +353,25 @@ class LookupFlowTest extends TestCase
 
         $filterByTypeAndActive->assertStatus(200);
         $activeData = $filterByTypeAndActive->json('data');
-        $activeIds = array_map(fn($l) => $l['lookup_id'], $activeData);
-        $this->assertContains($lookup1->lookup_id, $activeIds);
-        $this->assertContains($lookup3->lookup_id, $activeIds);
-        $this->assertNotContains($lookup2->lookup_id, $activeIds);
+        // Filtra apenas os lookups do tipo único que criamos
+        $filteredActiveData = array_values(array_filter($activeData, fn ($l) => $l['type'] === $uniqueType));
+        $activeIds = array_map(fn ($l) => $l['lookup_id'], $filteredActiveData);
+
+        // Verifica que lookup1 e lookup3 (ativos) estão presentes
+        $this->assertContains($lookup1->lookup_id, $activeIds, 'Lookup1 ativo deve estar nos resultados');
+        $this->assertContains($lookup3->lookup_id, $activeIds, 'Lookup3 ativo deve estar nos resultados');
+
+        // Verifica que todos os resultados filtrados estão ativos (para os lookups que criamos)
+        foreach ($filteredActiveData as $lookup) {
+            if (in_array($lookup['lookup_id'], [$lookup1->lookup_id, $lookup2->lookup_id, $lookup3->lookup_id])) {
+                if ($lookup['lookup_id'] === $lookup2->lookup_id) {
+                    $this->fail('Lookup2 inativo não deveria estar nos resultados filtrados por is_active=true');
+                }
+                if (in_array($lookup['lookup_id'], [$lookup1->lookup_id, $lookup3->lookup_id])) {
+                    $this->assertTrue($lookup['is_active'], 'Lookups ativos devem ter is_active=true');
+                }
+            }
+        }
 
         // Teste 3: Buscar por texto
         $searchResponse = $this
@@ -365,7 +380,7 @@ class LookupFlowTest extends TestCase
 
         $searchResponse->assertStatus(200);
         $searchData = $searchResponse->json('data');
-        $searchIds = array_map(fn($l) => $l['lookup_id'], $searchData);
+        $searchIds = array_map(fn ($l) => $l['lookup_id'], $searchData);
         $this->assertContains($lookup2->lookup_id, $searchIds);
 
         // Teste 4: Ordenar por display_order
@@ -375,17 +390,25 @@ class LookupFlowTest extends TestCase
 
         $sortResponse->assertStatus(200);
         $sortData = $sortResponse->json('data');
-        $sortIds = array_map(fn($l) => $l['lookup_id'], $sortData);
+        // Filtra apenas os lookups do tipo único que criamos
+        $filteredSortData = array_values(array_filter($sortData, fn ($l) => $l['type'] === $uniqueType));
+        $sortIds = array_map(fn ($l) => $l['lookup_id'], $filteredSortData);
         // Verifica que está ordenado (primeiro deve ser lookup1, depois lookup2, depois lookup3)
         $lookup1Index = array_search($lookup1->lookup_id, $sortIds);
         $lookup2Index = array_search($lookup2->lookup_id, $sortIds);
         $lookup3Index = array_search($lookup3->lookup_id, $sortIds);
-        
-        if ($lookup1Index !== false && $lookup2Index !== false) {
-            $this->assertLessThan($lookup2Index, $lookup1Index, 'Lookup1 deve vir antes de Lookup2');
-        }
-        if ($lookup2Index !== false && $lookup3Index !== false) {
-            $this->assertLessThan($lookup3Index, $lookup2Index, 'Lookup2 deve vir antes de Lookup3');
+
+        // Verifica que todos os lookups criados estão presentes
+        $this->assertNotFalse($lookup1Index, 'Lookup1 deve estar nos resultados ordenados');
+        $this->assertNotFalse($lookup2Index, 'Lookup2 deve estar nos resultados ordenados');
+        $this->assertNotFalse($lookup3Index, 'Lookup3 deve estar nos resultados ordenados');
+
+        // Verifica ordenação (display_order crescente: 1 < 2 < 3)
+        if ($lookup1Index !== false && $lookup2Index !== false && $lookup3Index !== false) {
+            // Em ordem crescente, lookup1 (order 1) deve vir antes de lookup2 (order 2)
+            $this->assertLessThan($lookup2Index, $lookup1Index, 'Lookup1 (order 1) deve vir antes de Lookup2 (order 2)');
+            // lookup2 (order 2) deve vir antes de lookup3 (order 3)
+            $this->assertLessThan($lookup3Index, $lookup2Index, 'Lookup2 (order 2) deve vir antes de Lookup3 (order 3)');
         }
     }
 
@@ -429,9 +452,8 @@ class LookupFlowTest extends TestCase
         $this->assertEquals(2, $page2Meta['current_page']);
 
         // Verificar que páginas são diferentes
-        $page1Ids = array_map(fn($l) => $l['lookup_id'], $page1Data);
-        $page2Ids = array_map(fn($l) => $l['lookup_id'], $page2Data);
+        $page1Ids = array_map(fn ($l) => $l['lookup_id'], $page1Data);
+        $page2Ids = array_map(fn ($l) => $l['lookup_id'], $page2Data);
         $this->assertEmpty(array_intersect($page1Ids, $page2Ids), 'Páginas não devem ter itens duplicados');
     }
 }
-

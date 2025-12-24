@@ -19,6 +19,11 @@ class LookupRequest extends Request
 
     public function updateRules(): array
     {
-        return ['type' => [Rule::unique('lookups', 'type')->ignore($this->route('id'))], 'value' => [Rule::unique('lookups', 'value')->ignore($this->route('id'))]];
+        $lookupId = $this->route('lookup');
+
+        return [
+            'type' => [Rule::unique('lookups', 'type')->ignore($lookupId, 'lookup_id')],
+            'value' => [Rule::unique('lookups', 'value')->ignore($lookupId, 'lookup_id')],
+        ];
     }
 }

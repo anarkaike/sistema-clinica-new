@@ -145,4 +145,102 @@ class BusinessRegistrationFlowTest extends TestCase
         $this->assertCount(1, $business->memberships);
         $this->assertEquals($result['unit']->business_unit_id, $business->businessUnits->first()->business_unit_id);
     }
+
+    public function test_registration_flow_with_multiple_units_afterwards(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = [
+            'business' => [
+                'name' => 'Empresa Multi Unidade',
+                'market_vertical_id' => $mv->market_vertical_id,
+            ],
+            'unit' => [
+                'email' => 'matriz@empresa.com',
+            ],
+            'user' => [
+                'name' => 'Admin',
+                'email' => 'admin@empresa.com',
+                'password' => 'senha123',
+            ],
+        ];
+
+        $result = $this->service->register($payload);
+
+        $unit2 = BusinessUnit::factory()->create([
+            'business_id' => $result['business']->business_id,
+            'email' => 'filial1@empresa.com',
+        ]);
+
+        $unit3 = BusinessUnit::factory()->create([
+            'business_id' => $result['business']->business_id,
+            'email' => 'filial2@empresa.com',
+        ]);
+
+        $business = Business::with('businessUnits')->find($result['business']->business_id);
+
+        $this->assertCount(3, $business->businessUnits);
+        $this->assertTrue($business->businessUnits->contains('business_unit_id', $result['unit']->business_unit_id));
+        $this->assertTrue($business->businessUnits->contains('business_unit_id', $unit2->business_unit_id));
+        $this->assertTrue($business->businessUnits->contains('business_unit_id', $unit3->business_unit_id));
+    }
+
+    public function test_registration_flow_creates_usable_user_membership(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = [
+            'business' => [
+                'name' => 'Empresa Teste',
+                'market_vertical_id' => $mv->market_vertical_id,
+            ],
+            'unit' => [
+                'email' => 'teste@empresa.com',
+            ],
+            'user' => [
+                'name' => 'Usuário',
+                'email' => 'usuario@empresa.com',
+                'password' => 'senha123',
+            ],
+        ];
+
+        $result = $this->service->register($payload);
+
+        $user = User::with('memberships')->find($result['user']->id);
+
+        $this->assertCount(1, $user->memberships);
+        $membership = $user->memberships->first();
+        $this->assertEquals($result['business']->business_id, $membership->business_id);
+        $this->assertEquals($result['unit']->business_unit_id, $membership->business_unit_id);
+        $this->assertEquals('active', $membership->status);
+    }
+
+    public function test_registration_flow_with_existing_role_and_market_vertical(): void
+    {
+        $existingRole = Role::factory()->create(['slug' => 'admin']);
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+
+        $payload = [
+            'business' => [
+                'name' => 'Empresa Existente',
+                'market_vertical_id' => $mv->market_vertical_id,
+            ],
+            'unit' => [
+                'email' => 'existente@empresa.com',
+            ],
+            'user' => [
+                'name' => 'Admin',
+                'email' => 'admin@empresa.com',
+                'password' => 'senha123',
+            ],
+        ];
+
+        $roleCountBefore = Role::count();
+        $mvCountBefore = \App\Models\MarketVertical::count();
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals($roleCountBefore, Role::count());
+        $this->assertEquals($mvCountBefore, \App\Models\MarketVertical::count());
+        $this->assertEquals($existingRole->role_id, $result['role']->role_id);
+        $this->assertEquals($mv->market_vertical_id, $result['business']->market_vertical_id);
+    }
 }

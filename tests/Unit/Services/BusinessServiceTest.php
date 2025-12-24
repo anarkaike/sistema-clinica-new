@@ -762,4 +762,303 @@ class BusinessServiceTest extends TestCase
 
         $this->assertInstanceOf(Business::class, $result);
     }
+
+    public function test_merge_associative_arrays_handles_real_world_color_scheme_update(): void
+    {
+        // Cenário real: atualização de tema de cores
+        $base = [
+            'primary' => '#1976D2',
+            'secondary' => '#424242',
+            'accent' => '#82B1FF',
+            'error' => '#FF5252',
+            'info' => '#2196F3',
+            'success' => '#4CAF50',
+            'warning' => '#FB8C00',
+            'text' => [
+                'primary' => 'rgba(0, 0, 0, 0.87)',
+                'secondary' => 'rgba(0, 0, 0, 0.54)',
+                'disabled' => 'rgba(0, 0, 0, 0.38)',
+            ],
+            'background' => [
+                'default' => '#FAFAFA',
+                'paper' => '#FFFFFF',
+            ],
+        ];
+        $incoming = [
+            'primary' => '#1565C0', // Atualizar primary
+            'accent' => '#64B5F6', // Atualizar accent
+            'text' => [
+                'primary' => 'rgba(0, 0, 0, 0.9)', // Atualizar text.primary
+                'hint' => 'rgba(0, 0, 0, 0.38)', // Adicionar novo campo
+            ],
+        ];
+
+        $result = $this->service->mergeAssociativeArrays($base, $incoming);
+
+        $this->assertEquals('#1565C0', $result['primary']);
+        $this->assertEquals('#424242', $result['secondary']); // Preservado
+        $this->assertEquals('#64B5F6', $result['accent']);
+        $this->assertEquals('#FF5252', $result['error']); // Preservado
+        $this->assertEquals('rgba(0, 0, 0, 0.9)', $result['text']['primary']);
+        $this->assertEquals('rgba(0, 0, 0, 0.54)', $result['text']['secondary']); // Preservado
+        $this->assertEquals('rgba(0, 0, 0, 0.38)', $result['text']['disabled']); // Preservado
+        $this->assertEquals('rgba(0, 0, 0, 0.38)', $result['text']['hint']); // Novo campo
+    }
+
+    public function test_merge_associative_arrays_handles_real_world_image_gallery_update(): void
+    {
+        // Cenário real: atualização de galeria de imagens
+        $base = [
+            'logo' => 'logos/main.png',
+            'favicon' => 'icons/favicon.ico',
+            'gallery' => [
+                'hero' => 'images/hero.jpg',
+                'about' => 'images/about.jpg',
+                'services' => 'images/services.jpg',
+            ],
+            'social' => [
+                'facebook' => 'social/facebook.png',
+                'instagram' => 'social/instagram.png',
+            ],
+        ];
+        $incoming = [
+            'logo' => 'logos/new-main.png', // Atualizar logo
+            'gallery' => [
+                'hero' => 'images/new-hero.jpg', // Atualizar hero
+                'contact' => 'images/contact.jpg', // Adicionar novo
+            ],
+            'social' => [
+                'twitter' => 'social/twitter.png', // Adicionar novo
+            ],
+        ];
+
+        $result = $this->service->mergeAssociativeArrays($base, $incoming);
+
+        $this->assertEquals('logos/new-main.png', $result['logo']);
+        $this->assertEquals('icons/favicon.ico', $result['favicon']); // Preservado
+        $this->assertEquals('images/new-hero.jpg', $result['gallery']['hero']);
+        $this->assertEquals('images/about.jpg', $result['gallery']['about']); // Preservado
+        $this->assertEquals('images/services.jpg', $result['gallery']['services']); // Preservado
+        $this->assertEquals('images/contact.jpg', $result['gallery']['contact']); // Novo
+        $this->assertEquals('social/facebook.png', $result['social']['facebook']); // Preservado
+        $this->assertEquals('social/twitter.png', $result['social']['twitter']); // Novo
+    }
+
+    public function test_update_with_merge_handles_complete_branding_update(): void
+    {
+        // Cenário real: atualização completa de branding
+        $business = Business::factory()->create([
+            'colors' => [
+                'primary' => '#000000',
+                'secondary' => '#FFFFFF',
+            ],
+            'images' => [
+                'logo' => 'old-logo.png',
+            ],
+        ]);
+
+        $data = [
+            'name' => 'New Business Name',
+            'colors' => [
+                'primary' => '#FF5722',
+                'secondary' => '#FFC107',
+                'accent' => '#00BCD4',
+                'background' => '#F5F5F5',
+            ],
+            'images' => [
+                'logo' => 'new-logo.png',
+                'favicon' => 'new-favicon.ico',
+                'banner' => 'new-banner.jpg',
+            ],
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($business->business_id, Mockery::on(function ($arg) {
+                return isset($arg['name']) &&
+                    $arg['name'] === 'New Business Name' &&
+                    isset($arg['colors']['primary']) &&
+                    $arg['colors']['primary'] === '#FF5722' &&
+                    isset($arg['colors']['secondary']) &&
+                    $arg['colors']['secondary'] === '#FFC107' &&
+                    isset($arg['colors']['accent']) &&
+                    isset($arg['images']['logo']) &&
+                    $arg['images']['logo'] === 'new-logo.png' &&
+                    isset($arg['images']['favicon']) &&
+                    isset($arg['images']['banner']);
+            }))
+            ->andReturn(true);
+
+        $result = $this->service->updateWithMerge($business, $data);
+
+        $this->assertInstanceOf(Business::class, $result);
+    }
+
+    public function test_merge_associative_arrays_handles_configuration_merge_scenario(): void
+    {
+        // Cenário real: merge de configurações
+        $base = [
+            'settings' => [
+                'notifications' => [
+                    'email' => true,
+                    'sms' => false,
+                    'push' => true,
+                ],
+                'privacy' => [
+                    'public_profile' => false,
+                    'show_email' => false,
+                ],
+            ],
+            'features' => ['feature1', 'feature2'],
+        ];
+        $incoming = [
+            'settings' => [
+                'notifications' => [
+                    'email' => false, // Atualizar
+                    'push' => false, // Atualizar
+                    'whatsapp' => true, // Adicionar
+                ],
+                'privacy' => [
+                    'public_profile' => true, // Atualizar
+                ],
+            ],
+            'features' => ['feature3', 'feature4'], // Substituir array sequencial
+        ];
+
+        $result = $this->service->mergeAssociativeArrays($base, $incoming);
+
+        $this->assertFalse($result['settings']['notifications']['email']);
+        $this->assertFalse($result['settings']['notifications']['sms']); // Preservado
+        $this->assertFalse($result['settings']['notifications']['push']);
+        $this->assertTrue($result['settings']['notifications']['whatsapp']); // Novo
+        $this->assertTrue($result['settings']['privacy']['public_profile']);
+        $this->assertFalse($result['settings']['privacy']['show_email']); // Preservado
+        $this->assertEquals(['feature3', 'feature4'], $result['features']); // Substituído
+    }
+
+    public function test_update_with_merge_handles_data_type_coercion(): void
+    {
+        // Testar coerção de tipos
+        $business = Business::factory()->create([
+            'colors' => ['primary' => '#000000'],
+        ]);
+
+        $data = [
+            'colors' => (object) ['primary' => '#111111'], // Objeto ao invés de array
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($business->business_id, Mockery::type('array'))
+            ->andReturn(true);
+
+        $result = $this->service->updateWithMerge($business, $data);
+
+        $this->assertInstanceOf(Business::class, $result);
+    }
+
+    public function test_merge_associative_arrays_handles_empty_string_vs_null(): void
+    {
+        $base = [
+            'key1' => 'value1',
+            'key2' => null,
+            'key3' => '',
+        ];
+        $incoming = [
+            'key1' => '', // Substituir por string vazia
+            'key2' => 'value2', // Substituir null por valor
+            'key3' => null, // Substituir string vazia por null
+        ];
+
+        $result = $this->service->mergeAssociativeArrays($base, $incoming);
+
+        $this->assertEquals('', $result['key1']);
+        $this->assertEquals('value2', $result['key2']);
+        $this->assertNull($result['key3']);
+    }
+
+    public function test_update_with_merge_handles_sequential_array_replacement(): void
+    {
+        $business = Business::factory()->create([
+            'colors' => [
+                'palette' => ['#000000', '#FFFFFF', '#FF0000'],
+            ],
+        ]);
+
+        $data = [
+            'colors' => [
+                'palette' => ['#111111', '#222222'], // Array sequencial deve ser substituído
+            ],
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($business->business_id, Mockery::on(function ($arg) {
+                return isset($arg['colors']['palette']) &&
+                    $arg['colors']['palette'] === ['#111111', '#222222'];
+            }))
+            ->andReturn(true);
+
+        $result = $this->service->updateWithMerge($business, $data);
+
+        $this->assertInstanceOf(Business::class, $result);
+    }
+
+    public function test_merge_associative_arrays_handles_boolean_values(): void
+    {
+        $base = [
+            'enabled' => true,
+            'visible' => false,
+            'optional' => null,
+        ];
+        $incoming = [
+            'enabled' => false,
+            'visible' => true,
+            'optional' => true,
+        ];
+
+        $result = $this->service->mergeAssociativeArrays($base, $incoming);
+
+        $this->assertFalse($result['enabled']);
+        $this->assertTrue($result['visible']);
+        $this->assertTrue($result['optional']);
+        $this->assertIsBool($result['enabled']);
+        $this->assertIsBool($result['visible']);
+        $this->assertIsBool($result['optional']);
+    }
+
+    public function test_update_with_merge_handles_nested_merge_with_mixed_types(): void
+    {
+        $business = Business::factory()->create([
+            'colors' => [
+                'theme' => [
+                    'light' => ['primary' => '#FFFFFF'],
+                    'dark' => ['primary' => '#000000'],
+                ],
+            ],
+        ]);
+
+        $data = [
+            'colors' => [
+                'theme' => [
+                    'light' => ['secondary' => '#F5F5F5'], // Adicionar ao light
+                    'dark' => ['primary' => '#111111'], // Atualizar dark
+                ],
+            ],
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($business->business_id, Mockery::on(function ($arg) {
+                return isset($arg['colors']['theme']['light']['primary']) &&
+                    isset($arg['colors']['theme']['light']['secondary']) &&
+                    isset($arg['colors']['theme']['dark']['primary']) &&
+                    $arg['colors']['theme']['dark']['primary'] === '#111111';
+            }))
+            ->andReturn(true);
+
+        $result = $this->service->updateWithMerge($business, $data);
+
+        $this->assertInstanceOf(Business::class, $result);
+    }
 }
