@@ -273,3 +273,4 @@ class ServiceCategorySecurityTest extends TestCase
         $response->assertJsonValidationErrors(['business_id']);
     }
 }
+

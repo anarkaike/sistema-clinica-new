@@ -13,8 +13,8 @@
         />
       </div>
       <CreateUpdateButton
-        :label="t('servicePackages.addService')"
         icon="Plus"
+        onlyicon
         appearance="default"
         @click="handleOpenAddModal"
         :tooltip="t('servicePackages.addNewService')"
@@ -36,9 +36,13 @@ import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
 import { serviceMatches, scopeByBusiness } from '@modules/services/utils/filter'
 import { useCreateService } from '@modules/services/data/queries'
 import { openModal } from '@composables/useAppModal'
+import { useEditingEntity } from '@composables/useEditingEntity'
 import ServiceForm from '@modules/services/ui/ServiceForm.vue'
+import { getCurrentInstance, h } from 'vue'
 
 const { t } = useI18n()
+const { setEditingEntity, clearEditingEntity } = useEditingEntity()
+const instance = getCurrentInstance()
 
 const props = defineProps<{
   businessId: number
@@ -141,24 +145,56 @@ const createMutation = useCreateService()
 
 const handleOpenAddModal = async () => {
   try {
+    // Limpa a entidade de edição para garantir modo de criação
+    setEditingEntity(null)
+    
+    // Cria um wrapper que conecta o evento 'close' do ServiceForm com o callback 'ok' do modal
+    const ServiceFormWrapper = {
+      setup(componentProps: any, { emit }: any) {
+        const handleClose = (data?: any) => {
+          // Quando o ServiceForm fecha (após salvar), emite 'ok' com os dados do serviço criado
+          emit('ok', data)
+        }
+        
+        // Intercepta o evento 'close' do ServiceForm
+        return () => h(ServiceForm, {
+          ...componentProps,
+          businessId: componentProps.businessId,
+          onClose: handleClose
+        })
+      }
+    }
+    
+    // Abre um modal independente (não drawer) por cima do primeiro modal
+    // usando useAppModal que cria modais em containers separados, permitindo sobreposição
     const result = await openModal({
-      component: ServiceForm,
+      component: ServiceFormWrapper as any,
+      componentProps: {
+        businessId: props.businessId
+      },
       modalProps: {
         title: t('services.newService'),
         subtitle: t('servicePackages.creatingNewService'),
-        width: '800px',
-        okText: t('common.save'),
-        cancelText: t('common.cancel')
-      }
+        variant: 'modal', // Modal em vez de drawer para aparecer por cima
+        size: 'lg',
+        maskClosable: true,
+        closable: true
+      },
+      appContext: instance?.appContext || null
     })
 
-    // Após fechar o modal, aguarda um pouco e recarrega a lista
-    // para incluir o novo serviço (se foi criado)
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    await query.refetch?.()
-    
-    // Emite evento para o componente pai
-    emit('service-added', result?.data)
+    // Após fechar o modal, recarrega a lista para incluir o novo serviço
+    if (result?.action === 'ok' && result?.data) {
+      await query.refetch?.()
+      // Seleciona o novo serviço automaticamente se retornou dados
+      if (result.data.id || result.data.service_id) {
+        selectedServiceId.value = result.data.id || result.data.service_id
+        emit('service-added', result.data)
+      }
+    } else {
+      // Mesmo que tenha cancelado, recarrega para garantir dados atualizados
+      await query.refetch?.()
+    }
   } catch (error) {
     console.error('Erro ao abrir modal de cadastro de serviço:', error)
   }

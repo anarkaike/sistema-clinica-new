@@ -29,10 +29,16 @@ class DocResource extends BaseResource
             'users' => $this->whenLoaded('users', function () {
                 return $this->users->map(function ($user) {
                     return [
-                        'id' => $user->id,
+                        'id' => $user->pivot->doc_user_id ?? $user->pivot->id ?? null,
+                        'user_id' => $user->id,
                         'name' => $user->name,
                         'email' => $user->email,
                         'link_type_lookup_id' => $user->pivot->link_type_lookup_id,
+                        'user' => [
+                            'id' => $user->id,
+                            'name' => $user->name,
+                            'email' => $user->email,
+                        ],
                     ];
                 });
             }),

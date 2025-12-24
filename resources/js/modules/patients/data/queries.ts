@@ -1,30 +1,41 @@
 import { patientsKeys } from './keys'
 import { listPatients, listPatientsNoCache, getPatientById, createPatient, updatePatient, removePatient, syncDelta } from './api'
 import { usePatientsCatalog } from '../catalog/patients.store'
+import type { Patient } from '../domain/model'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
-
 import { normalizeText } from '@utils/text'
-function normalize(val: any) { return normalizeText(val) }
 
-const q = createEntityQueries<any>({
+function normalize(val: any) {
+  return normalizeText(val)
+}
+
+const q = createEntityQueries<Patient>({
   keys: patientsKeys,
   api: {
-    list: async (p: any) => { const { patients, meta } = await listPatients(p); return { items: patients, meta } },
-    listNoCache: async (p: any) => { const { patients, meta } = await listPatientsNoCache(p); return { items: patients, meta } },
+    list: async (p: any) => {
+      const { patients, meta } = await listPatients(p)
+      return { items: patients, meta }
+    },
+    listNoCache: async (p: any) => {
+      const { patients, meta } = await listPatientsNoCache(p)
+      return { items: patients, meta }
+    },
     getById: getPatientById,
     create: createPatient,
     update: updatePatient,
     remove: removePatient,
-    syncDelta
+    syncDelta,
   },
   useCatalog: usePatientsCatalog,
-  placeholderFilter: (e: any, term: string) => {
+  placeholderFilter: (p: any, term: string) => {
     const t = normalize(term)
-    const name = normalize(e?.name)
-    const email = normalize(e?.email)
-    const phone = normalize(e?.phone)
-    return name.includes(t) || email.includes(t) || phone.includes(t)
-  }
+    if (!t) return true
+    const name = normalize(p?.name || p?.full_name)
+    const email = normalize(p?.email)
+    const phone = normalize(p?.phone)
+    const cpf = normalize(p?.cpf)
+    return name.includes(t) || email.includes(t) || phone.includes(t) || cpf.includes(t)
+  },
 })
 
 export const useListPatients = q.useList

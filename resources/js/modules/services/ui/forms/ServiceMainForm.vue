@@ -32,8 +32,8 @@
     </div>
     <div class="md:flex mt-3 gap-3">
       <div class="min-w-[200px] gap-5 space-y-2.5!">
-        <FormField id="min_sessions" data-cy="service-form-min-sessions" label="Mínimo de Sessões" type="text" v-model:value="localForm.min_sessions" />
-        <FormField id="max_sessions" data-cy="service-form-max-sessions" label="Previsão de Sessões" type="text" v-model:value="localForm.max_sessions" />
+        <FormField id="min_sessions" data-cy="service-form-min-sessions" label="Mínimo de Sessões" type="number" :onlyNumbers="true" v-model:value="localForm.min_sessions" />
+        <FormField id="max_sessions" data-cy="service-form-max-sessions" label="Previsão de Sessões" type="number" :onlyNumbers="true" v-model:value="localForm.max_sessions" />
       </div>
       <FormField id="description" data-cy="service-form-description" label="Descrição" class="row-span-2 flex-auto" type="richtext" v-model:value="localForm.description" />
     </div>
@@ -64,7 +64,15 @@ const localForm = computed({
 
 // Obtém businessId para buscar categorias
 const auth = useAuthStore(pinia)
-const businessId = computed(() => Number(auth?.user?.business_id || 0))
+const businessId = computed(() => {
+  // Tenta obter business_id de múltiplas fontes (fallback)
+  return Number(
+    auth?.business?.business_id || 
+    auth?.membership?.business_id || 
+    auth?.user?.business_id || 
+    0
+  )
+})
 
 // Busca opções de status dinamicamente
 const statusQuery = useServiceStatusOptions('value')
