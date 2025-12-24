@@ -12,28 +12,51 @@ trait EnforcesTenantOwnership
     protected function userBusinessId(User $user): ?int
     {
         try {
-            $ctx = TenantContext::fromRequest(request());
+            $request = request();
+            $ctx = TenantContext::fromRequest($request);
             $id = $ctx->businessId();
+            
+            Log::info('EnforcesTenantOwnership::userBusinessId', [
+                'user_id' => $user->id,
+                'context_business_id' => $id,
+                'x_business_id_header' => $request?->header('X-Business-Id'),
+            ]);
+            
             if ($id) {
                 // Verificar se o usuário tem membership no business do header
                 $hasMembership = $user->memberships()
                     ->where('business_id', $id)
                     ->exists();
+                
+                Log::info('EnforcesTenantOwnership::userBusinessId - Membership check', [
+                    'user_id' => $user->id,
+                    'business_id' => $id,
+                    'has_membership' => $hasMembership,
+                ]);
+                
                 if ($hasMembership) {
                     return (int) $id;
                 }
             }
         } catch (\Throwable $e) {
-            Log::debug('EnforcesTenantOwnership::userBusinessId - Error getting context', [
+            Log::info('EnforcesTenantOwnership::userBusinessId - Error getting context', [
                 'error' => $e->getMessage(),
                 'user_id' => $user->id,
+                'trace' => $e->getTraceAsString(),
             ]);
         }
 
-        return $user->memberships()
+        $fallbackBusinessId = $user->memberships()
             ->orderBy('created_at', 'desc')
             ->orderBy('membership_id', 'desc')
             ->value('business_id');
+            
+        Log::info('EnforcesTenantOwnership::userBusinessId - Using fallback', [
+            'user_id' => $user->id,
+            'fallback_business_id' => $fallbackBusinessId,
+        ]);
+
+        return $fallbackBusinessId;
     }
 
     protected function modelTenantId(Model $model): ?int
