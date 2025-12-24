@@ -12,12 +12,13 @@
 import ListCard from '@components/lists/ListCard.vue'
 import ListEntityItem from '@components/lists/ListEntityItem.vue'
 import { ref, computed, watch } from 'vue'
-import { autoModules } from '@modules/auto/entities'
-import { pinia } from '@/stores'
+import { useListBusinessUnits } from '../data/queries'
+import { useBusinessUnitsCatalog } from '../catalog/business_units.store'
 import { storeToRefs } from 'pinia'
+import { pinia } from '@/stores'
 import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
-import { useI18n } from 'vue-i18n'
-const { t } = useI18n()
+import { businessUnitMatches, scopeByBusiness } from '../utils/filter'
+import { router } from '@inertiajs/vue3'
 
 const props = defineProps({
   businessId: { type: Number, required: true },
@@ -29,25 +30,28 @@ const props = defineProps({
 })
 
 const expanded = ref({})
-const formatSubtitle = (u) => {
+
+function formatSubtitle(u) {
   const parts = [u.email, u.phone, u.address].filter(Boolean)
   return parts.join(' • ')
 }
+
 const params = computed(() => ({ search: props.search, page: props.page, per_page: props.per_page, filters: props.filters }))
-const query = autoModules.business_units.queries.useList(props.businessId, params)
-const store = autoModules.business_units.useCatalog(pinia)
+const query = useListBusinessUnits(props.businessId, params)
+const store = useBusinessUnitsCatalog(pinia)
 const { records } = storeToRefs(store)
 const { items } = useFilteredPagedList(records, {
   businessIdRef: computed(() => props.businessId),
   searchRef: computed(() => props.searchLive),
   pageRef: computed(() => props.page),
   perPageRef: computed(() => props.per_page),
-  matchFn: (e, term) => {
-    const t = String(term || '').toLowerCase()
-    return [e.name, e.email, e.phone, e.address].some(v => String(v || '').toLowerCase().includes(t))
-  },
-  scopeFn: (arr, bid) => (bid ? arr.filter(e => (e?.business_id == null || e?.business_id === bid)) : arr)
+  matchFn: businessUnitMatches,
+  scopeFn: (arr, bid) => scopeByBusiness(arr, bid)
 })
 
 watch([() => props.businessId, params], () => { try { query.refetch?.() } catch {} }, { immediate: true })
+
+function onEdit(id) {
+  router.visit(`/business-units/${id}/edit`)
+}
 </script>

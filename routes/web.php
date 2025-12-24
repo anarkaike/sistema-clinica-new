@@ -174,10 +174,17 @@ Route::get('/sales/{id}/edit', fn ($id) => Inertia::render('Sales/Edit', ['id' =
 
 Route::get('/transactions', fn () => Inertia::render('Transactions/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
+Route::get('/appointments', fn () => Inertia::render('Appointments/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/appointments/create', fn () => Inertia::render('Appointments/Create'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/appointments/{id}/edit', fn ($id) => Inertia::render('Appointments/Edit', ['id' => $id]))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+
 Route::get('/profile', fn () => Inertia::render('Profile/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/agenda', fn () => Inertia::render('NewPages/Schedule/SchedulePage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/comandas', fn () => Inertia::render('Comandas/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/pacientes', [\App\Http\Controllers\PatientsController::class, 'index'])->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/pacientes', fn () => Inertia::render('Patients/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/patients', fn () => Inertia::render('Patients/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/patients/create', fn () => Inertia::render('Patients/Create'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/patients/{id}/edit', fn ($id) => Inertia::render('Patients/Edit', ['id' => $id]))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/documentos', fn () => Inertia::render('Docs/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class)->name('docs.index');
 Route::get('/componentes', fn () => Inertia::render('components/Componentes'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/theme-builder', fn () => Inertia::render('ThemeBuilder/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);

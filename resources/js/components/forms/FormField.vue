@@ -41,6 +41,7 @@
           :options="options"
           :label="label"
           :labelPosition="effectiveLabelPosition"
+          :onlyNumbers="onlyNumbers"
           :class="inputWidthClass" 
         />
       </template>

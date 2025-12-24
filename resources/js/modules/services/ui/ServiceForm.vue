@@ -117,16 +117,16 @@ const submit = () => {
     updateMutation.mutate(
       { id: Number(editingEntity.value.id), payload },
       {
-        onSuccess: () => {
-          emit('close')
+        onSuccess: (data) => {
+          emit('close', data)
           clearEditingEntity()
         },
       }
     )
   } else {
     createMutation.mutate(payload, {
-      onSuccess: () => {
-        emit('close')
+      onSuccess: (data) => {
+        emit('close', data)
         clearEditingEntity()
       },
     })

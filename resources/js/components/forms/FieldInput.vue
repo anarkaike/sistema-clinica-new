@@ -45,7 +45,7 @@
     :theme="theme"
     class="inline-block"
   />
-  <component v-else-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" :class="inputClass" @keypress="handleKeypress">
+  <component v-else-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" :class="inputClass" @keypress="handleKeypress" @paste="handlePaste">
     <template v-if="type==='textarea' && rows">
       <slot />
     </template>
@@ -60,7 +60,7 @@
   </component>
   <div v-else class="relative">
     <Icon v-if="iconLeft" :name="iconLeft" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10" :class="iconClass" />
-    <component :is="compName" v-model:value="model" v-bind="compProps" :class="[inputClass, 'has-prefix-icon']" @keypress="handleKeypress" />
+    <component :is="compName" v-model:value="model" v-bind="compProps" :class="[inputClass, 'has-prefix-icon']" @keypress="handleKeypress" @paste="handlePaste" />
   </div>
 </template>
 
@@ -107,6 +107,28 @@ const handleKeypress = (e) => {
     const charCode = (e.which) ? e.which : e.keyCode
     if (charCode > 31 && (charCode < 48 || charCode > 57)) {
       e.preventDefault()
+    }
+  }
+}
+
+const handlePaste = (e) => {
+  if (props.onlyNumbers) {
+    e.preventDefault()
+    const paste = (e.clipboardData || window.clipboardData).getData('text')
+    const numbersOnly = paste.replace(/\D/g, '')
+    if (numbersOnly) {
+      const target = e.target
+      const start = target.selectionStart || 0
+      const end = target.selectionEnd || 0
+      const currentValue = target.value || ''
+      const newValue = currentValue.substring(0, start) + numbersOnly + currentValue.substring(end)
+      local.value = newValue
+      emit('update:value', newValue)
+      emit('change', newValue)
+      // Restaurar posição do cursor após atualização
+      setTimeout(() => {
+        target.setSelectionRange(start + numbersOnly.length, start + numbersOnly.length)
+      }, 0)
     }
   }
 }

@@ -307,3 +307,4 @@ class ServiceCategoryConcurrencyTest extends TestCase
         $this->assertContains($category->name, ['Atualizado por User 1', 'Atualizado por User 2']);
     }
 }
+

@@ -75,11 +75,13 @@ class Doc extends Model
 
     /**
      * Usuários vinculados ao documento com seus papéis
+     * Permite múltiplos papéis por usuário (um usuário pode ser Autor e Revisor, por exemplo)
      */
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(\App\Models\User::class, 'doc_users', 'doc_id', 'user_id')
-            ->withPivot('link_type_lookup_id', 'created_at', 'updated_at')
+            ->using(\App\Models\DocUser::class)
+            ->withPivot('doc_user_id', 'link_type_lookup_id', 'created_at', 'updated_at')
             ->withTimestamps();
     }
 
