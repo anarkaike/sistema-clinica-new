@@ -122,14 +122,24 @@ class SaleRepositoryTest extends TestCase
 
     public function test_update_returns_false_when_not_exists(): void
     {
-        $result = $this->repository->update(99999, ['status' => 'completed']);
+        $result = $this->repository->update(99999, ['notes' => 'teste']);
 
         $this->assertFalse($result);
     }
 
     public function test_delete_removes_model(): void
     {
-        $sale = Sale::factory()->create();
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        $user = User::factory()->create();
+        $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
+        $sale = Sale::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
 
         $result = $this->repository->delete($sale->sale_id);
 

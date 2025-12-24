@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import RegisterForm from '../RegisterForm.vue'
-import { i18n } from '../../../../i18n'
+import { i18n } from '@/i18n''
 
 vi.mock('@inertiajs/vue3', () => ({
   usePage: () => ({ props: { auth: { token: null }, errors: { 'unit.email': 'Email da unidade inválido' } } })
