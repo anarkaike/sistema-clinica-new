@@ -63,6 +63,7 @@ import UserForm from '@modules/users/ui/UserForm.vue'
 import { useFilterCounts } from '@composables/useFilterCounts'
 import type { User } from '@modules/users/domain/model'
 import { FilterCategoryFactory } from '@common/filters/factory/FilterCategoryFactory'
+import { useRemoveUser } from '@modules/users/data/queries'
 
 const { t } = useI18n()
 const search = ref('')
@@ -164,9 +165,23 @@ const handleEditUser = (user: User) => {
   entityIndexPageRef.value?.openEditModal(user)
 }
 
-const handleDeleteUser = (user: User) => {
-  // TODO: Implementar lógica de exclusão
-  console.log('Delete user:', user)
+const removeMutation = useRemoveUser()
+
+const handleDeleteUser = async (user: User) => {
+  const id = Number(user?.id ?? 0)
+  if (!id) {
+    return
+  }
+
+  try {
+    await removeMutation.mutateAsync(id)
+    // A mutation já atualiza o catálogo automaticamente
+    // Refetch para garantir dados atualizados
+    await resyncStale(businessId.value, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
+  } catch (error) {
+    // As notificações de erro já são tratadas no onError do mutation
+    console.error('Erro ao excluir usuário:', error)
+  }
 }
 
 </script>

@@ -1,5 +1,5 @@
 import type { Lookup, LookupOption } from './domain/model'
-import { i18n } from '../../i18n'
+import { i18n } from '@i18n'
 
 export function toOptions(rows: Lookup[], idMode: 'id' | 'value' = 'id'): LookupOption[] {
   return (rows || []).map(r => {

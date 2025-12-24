@@ -1,4 +1,4 @@
-import type { SaleItem } from '../../sale_items/domain/model'
+import type { SaleItem } from '@modules/sale_items/domain/model'
 import type { Transaction } from '@modules/transactions/domain/model'
 
 export function computeItemsTotal(items: Array<Partial<SaleItem>>): number {
