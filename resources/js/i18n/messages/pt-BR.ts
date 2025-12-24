@@ -539,6 +539,51 @@ export default {
   business_units: {
     title: 'Unidade'
   },
+  docs: {
+    title: 'Documentos',
+    subtitle: 'Gerencie documentos e taxonomias',
+    newDoc: 'Novo Documento',
+    searchPlaceholder: 'Buscar documentos...',
+    createTitle: 'Criar Documento',
+    editTitle: 'Editar Documento',
+    fields: {
+      title: 'Título',
+      titlePlaceholder: 'Digite o título do documento',
+      content: 'Conteúdo',
+      contentPlaceholder: 'Digite o conteúdo do documento',
+      excerpt: 'Resumo',
+      excerptPlaceholder: 'Digite um resumo do documento (máx. 500 caracteres)'
+    },
+    emptyState: {
+      title: 'Nenhum documento encontrado',
+      description: 'Comece a organizar seus documentos criando o primeiro documento. Gerencie visibilidade, acesso e taxonomias em um só lugar.',
+      actionButton: 'Criar primeiro documento'
+    },
+    access: {
+      title: 'Controle de Acesso',
+      visibilityLevel: 'Nível de Visibilidade',
+      publicToken: 'Token Público',
+      publicTokenDescription: 'Use este token para compartilhar o documento via link público',
+      noTokenGenerated: 'Nenhum token gerado ainda',
+      linkedUsers: 'Usuários Vinculados',
+      unknownRole: 'Papel desconhecido',
+      levels: {
+        private: 'Privado',
+        unit: 'Unidade',
+        business: 'Business',
+        publicLink: 'Link Público'
+      }
+    },
+    stakeholders: {
+      title: 'Stakeholders',
+      selectUser: 'Selecionar Usuário',
+      selectRole: 'Selecionar Papel',
+      add: 'Adicionar Stakeholder',
+      currentStakeholders: 'Stakeholders Atuais',
+      noStakeholders: 'Nenhum stakeholder vinculado',
+      unknownRole: 'Papel desconhecido'
+    }
+  },
   services: {
     title: 'Serviços',
     subtitle: 'Gerencie serviços e procedimentos',
@@ -606,6 +651,47 @@ export default {
       title: 'Nenhum procedimento cadastrado',
       description: 'Comece a organizar seus serviços cadastrando o primeiro procedimento. Gerencie valores, durações, sessões e muito mais em um só lugar.',
       actionButton: 'Cadastrar primeiro procedimento'
+    }
+  },
+  servicePackages: {
+    title: 'Pacotes de Serviços',
+    subtitle: 'Gerencie pacotes de serviços e procedimentos',
+    titlePage: 'Gestão de Pacotes de Serviços',
+    subtitlePage: 'Gerencie pacotes de serviços e procedimentos',
+    newPackage: 'Novo Pacote',
+    searchPlaceholder: 'Buscar pacotes por nome ou descrição...',
+    createTitle: 'Criar Pacote',
+    createSubtitle: 'Criar um novo pacote de serviços',
+    creatingNewPackage: 'Criando um novo pacote de serviços',
+    editTitle: 'Editar Pacote',
+    editSubtitle: 'Atualizar pacote de serviços',
+    editPackage: 'Editar Pacote',
+    editingPackage: 'Editando um pacote de serviços',
+    status: 'Status',
+    itemsLabel: 'Itens',
+    fields: {
+      name: 'Nome',
+      description: 'Descrição',
+      totalPrice: 'Preço Total',
+      discount: 'Desconto',
+      status: 'Status'
+    },
+    registeredNewPackage: 'Cadastrado Novo Pacote "<b>{name}</b>"',
+    newPackage: 'Novo Pacote',
+    tooltips: {
+      packageValue: 'Valor do pacote',
+      discountAmount: 'Valor do desconto',
+      itemsCount: 'Quantidade de itens no pacote'
+    },
+    filters: {
+      status: 'Status',
+      createdAt: 'Criado em',
+      createdPeriod: 'Período de criação'
+    },
+    emptyState: {
+      title: 'Nenhum pacote cadastrado',
+      description: 'Comece a organizar seus pacotes de serviços cadastrando o primeiro pacote. Gerencie valores, descontos e itens em um só lugar.',
+      actionButton: 'Cadastrar primeiro pacote'
     }
   },
   agenda: {
@@ -1282,6 +1368,8 @@ export default {
     view: 'Visualizar',
     analyze: 'Analisar',
     remove: 'Remover',
+    copy: 'Copiar',
+    by: 'por',
     details: 'Detalhes',
     refresh: 'Atualizar',
     download: 'Baixar',

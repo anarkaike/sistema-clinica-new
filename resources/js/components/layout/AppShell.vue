@@ -226,7 +226,7 @@ const menuItems = computed(() => [
     key: 'config', label: t('menu.settings'), icon: 'Settings', children: [
       { key: 'config-geral', label: t('menu.settingsGeneral'), href: '/settings', icon: 'Settings' },
       { key: 'services', label: t('menu.settingsProcedures'), href: '/services', icon: 'Scissors' },
-      { key: 'service-packages', label: t('menu.servicePackages'), href: '/sevice-packages', icon: 'CreditCard' },
+      { key: 'service-packages', label: t('menu.servicePackages'), href: '/service-packages', icon: 'CreditCard' },
       { key: 'users', label: t('menu.settingsUsers'), href: '/users', icon: 'Users' },
     ]
   }

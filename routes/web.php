@@ -178,6 +178,7 @@ Route::get('/profile', fn () => Inertia::render('Profile/Index'))->middleware(\A
 Route::get('/agenda', fn () => Inertia::render('NewPages/Schedule/SchedulePage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/comandas', fn () => Inertia::render('Comandas/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/pacientes', [\App\Http\Controllers\PatientsController::class, 'index'])->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/documentos', fn () => Inertia::render('Docs/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class)->name('docs.index');
 Route::get('/componentes', fn () => Inertia::render('components/Componentes'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/theme-builder', fn () => Inertia::render('ThemeBuilder/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
