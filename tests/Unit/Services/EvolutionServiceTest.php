@@ -177,4 +177,213 @@ class EvolutionServiceTest extends TestCase
             return true;
         });
     }
+
+    public function test_send_text_handles_http_errors(): void
+    {
+        Http::fake([
+            'evolution.local/api/message/sendText/*' => Http::response([
+                'error' => 'Internal Server Error',
+            ], 500),
+        ]);
+
+        $svc = new EvolutionService(1);
+        $dto = SendTextMessageData::from([
+            'number' => '+5511999999999',
+            'text' => 'Teste',
+        ]);
+
+        $resp = $svc->sendText($dto, 'inst1');
+
+        $this->assertSame('unknown', $resp->status);
+        $this->assertSame('', $resp->externalId);
+    }
+
+    public function test_send_media_handles_http_errors(): void
+    {
+        Http::fake([
+            'evolution.local/api/message/sendMedia/*' => Http::response([
+                'error' => 'Bad Request',
+            ], 400),
+        ]);
+
+        $svc = new EvolutionService(1);
+        $dto = SendMediaMessageData::from([
+            'number' => '+5511888888888',
+            'mediatype' => 'image',
+            'mimetype' => 'image/png',
+            'caption' => 'Teste',
+            'media' => 'data:image/png;base64,AAA',
+            'fileName' => 't.png',
+        ]);
+
+        $resp = $svc->sendMedia($dto, 'inst1');
+
+        $this->assertSame('unknown', $resp->status);
+        $this->assertSame('', $resp->externalId);
+    }
+
+    public function test_send_text_retries_on_failure(): void
+    {
+        Config::set('evolution.retry.times', 2);
+        Config::set('evolution.retry.sleep', 0);
+
+        $attempts = 0;
+        Http::fake(function ($request) use (&$attempts) {
+            $attempts++;
+            if ($attempts < 2) {
+                return Http::response(['error' => 'Service Unavailable'], 503);
+            }
+
+            return Http::response([
+                'status' => 'sent',
+                'key' => ['id' => 'MSG123'],
+            ], 200);
+        });
+
+        $svc = new EvolutionService(1);
+        $dto = SendTextMessageData::from([
+            'number' => '+5511999999999',
+            'text' => 'Teste',
+        ]);
+
+        $resp = $svc->sendText($dto, 'inst1');
+
+        $this->assertSame('MSG123', $resp->externalId);
+        $this->assertSame(2, $attempts);
+    }
+
+    public function test_client_includes_idempotency_header_when_provided(): void
+    {
+        Http::fake([
+            'evolution.local/api/message/sendText/*' => Http::response([
+                'status' => 'sent',
+                'key' => ['id' => 'MSG123'],
+            ], 200),
+        ]);
+
+        $svc = new EvolutionService(1);
+        $dto = SendTextMessageData::from([
+            'number' => '+5511999999999',
+            'text' => 'Teste',
+            'idempotencyKey' => 'TEST-IDEMP-123',
+        ]);
+
+        $svc->sendText($dto, 'inst1');
+
+        Http::assertSent(function ($request) {
+            return $request->hasHeader('X-Idempotency-Key', 'TEST-IDEMP-123');
+        });
+    }
+
+    public function test_client_uses_custom_timeout(): void
+    {
+        Config::set('evolution.timeout', 30);
+
+        Http::fake([
+            'evolution.local/api/message/sendText/*' => Http::response([
+                'status' => 'sent',
+                'key' => ['id' => 'MSG123'],
+            ], 200),
+        ]);
+
+        $svc = new EvolutionService(1);
+        $dto = SendTextMessageData::from([
+            'number' => '+5511999999999',
+            'text' => 'Teste',
+        ]);
+
+        $svc->sendText($dto, 'inst1');
+
+        Http::assertSent(function ($request) {
+            return true;
+        });
+    }
+
+    public function test_resolve_token_handles_malformed_credentials(): void
+    {
+        if (! Schema::hasTable('business_integrations')) {
+            $this->markTestSkipped('Tabela business_integrations não existe');
+        }
+
+        DB::table('business_integrations')->insert([
+            'business_id' => 789,
+            'provider' => 'evolution',
+            'status' => 'active',
+            'credentials' => 'invalid-json',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $svc = new EvolutionService(789);
+        $reflection = new \ReflectionClass($svc);
+        $method = $reflection->getMethod('resolveToken');
+        $method->setAccessible(true);
+        $token = $method->invoke($svc);
+
+        $this->assertEquals('DEFAULT_TOKEN', $token);
+    }
+
+    public function test_resolve_token_handles_missing_credentials_field(): void
+    {
+        if (! Schema::hasTable('business_integrations')) {
+            $this->markTestSkipped('Tabela business_integrations não existe');
+        }
+
+        DB::table('business_integrations')->insert([
+            'business_id' => 321,
+            'provider' => 'evolution',
+            'status' => 'active',
+            'credentials' => json_encode(['other_field' => 'value']),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $svc = new EvolutionService(321);
+        $reflection = new \ReflectionClass($svc);
+        $method = $reflection->getMethod('resolveToken');
+        $method->setAccessible(true);
+        $token = $method->invoke($svc);
+
+        $this->assertEquals('DEFAULT_TOKEN', $token);
+    }
+
+    public function test_send_text_handles_empty_response(): void
+    {
+        Http::fake([
+            'evolution.local/api/message/sendText/*' => Http::response([], 200),
+        ]);
+
+        $svc = new EvolutionService(1);
+        $dto = SendTextMessageData::from([
+            'number' => '+5511999999999',
+            'text' => 'Teste',
+        ]);
+
+        $resp = $svc->sendText($dto, 'inst1');
+
+        $this->assertSame('unknown', $resp->status);
+        $this->assertSame('', $resp->externalId);
+    }
+
+    public function test_send_media_handles_empty_response(): void
+    {
+        Http::fake([
+            'evolution.local/api/message/sendMedia/*' => Http::response([], 200),
+        ]);
+
+        $svc = new EvolutionService(1);
+        $dto = SendMediaMessageData::from([
+            'number' => '+5511888888888',
+            'mediatype' => 'image',
+            'mimetype' => 'image/png',
+            'caption' => 'Teste',
+            'media' => 'data:image/png;base64,AAA',
+            'fileName' => 't.png',
+        ]);
+
+        $resp = $svc->sendMedia($dto, 'inst1');
+
+        $this->assertSame('unknown', $resp->status);
+        $this->assertSame('', $resp->externalId);
+    }
 }

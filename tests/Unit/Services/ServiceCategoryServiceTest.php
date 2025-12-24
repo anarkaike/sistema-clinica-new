@@ -21,6 +21,7 @@ class ServiceCategoryServiceTest extends TestCase
     use RefreshDatabase;
 
     protected ServiceCategoryRepositoryInterface $repository;
+
     protected ServiceCategoryService $service;
 
     protected function setUp(): void
@@ -37,21 +38,19 @@ class ServiceCategoryServiceTest extends TestCase
         parent::tearDown();
     }
 
-    protected static ?MarketVertical $sharedMarketVertical = null;
-    protected static ?Plan $sharedPlan = null;
-
     protected function createBusiness(): Business
     {
-        if (self::$sharedMarketVertical === null) {
-            self::$sharedMarketVertical = MarketVertical::factory()->create();
-        }
-        if (self::$sharedPlan === null) {
-            self::$sharedPlan = Plan::factory()->create();
-        }
+        static $counter = 0;
+        $counter++;
+
+        $mv = MarketVertical::factory()->create([
+            'key' => 'test-'.time().'-'.$counter.'-'.uniqid(),
+        ]);
+        $plan = Plan::factory()->create();
 
         return Business::factory()->create([
-            'market_vertical_id' => self::$sharedMarketVertical->market_vertical_id,
-            'plan_id' => self::$sharedPlan->plan_id,
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
         ]);
     }
 
@@ -308,5 +307,107 @@ class ServiceCategoryServiceTest extends TestCase
 
         $this->assertInstanceOf(ServiceCategory::class, $result);
     }
-}
 
+    public function test_get_categories_with_services_returns_empty_when_no_categories(): void
+    {
+        $result = $this->service->getCategoriesWithServices();
+
+        $this->assertEmpty($result);
+        $this->assertInstanceOf(\Illuminate\Support\Collection::class, $result);
+    }
+
+    public function test_get_categories_with_services_returns_empty_items_when_no_services(): void
+    {
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+        ]);
+
+        $result = $this->service->getCategoriesWithServices();
+
+        $found = $result->firstWhere('id', $category->service_categorie_id);
+        $this->assertNotNull($found);
+        $this->assertEquals(0, $found['count']);
+        $this->assertEmpty($found['items']);
+    }
+
+    public function test_get_categories_with_services_groups_services_correctly(): void
+    {
+        $business = $this->createBusiness();
+        $category1 = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'name' => 'Categoria 1',
+        ]);
+        $category2 = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'name' => 'Categoria 2',
+        ]);
+
+        Service::factory()->count(2)->create([
+            'business_id' => $business->business_id,
+            'service_categorie_id' => $category1->service_categorie_id,
+        ]);
+        Service::factory()->count(3)->create([
+            'business_id' => $business->business_id,
+            'service_categorie_id' => $category2->service_categorie_id,
+        ]);
+
+        $result = $this->service->getCategoriesWithServices();
+
+        $found1 = $result->firstWhere('id', $category1->service_categorie_id);
+        $found2 = $result->firstWhere('id', $category2->service_categorie_id);
+
+        $this->assertNotNull($found1);
+        $this->assertNotNull($found2);
+        $this->assertEquals(2, $found1['count']);
+        $this->assertEquals(3, $found2['count']);
+        $this->assertCount(2, $found1['items']);
+        $this->assertCount(3, $found2['items']);
+    }
+
+    public function test_get_categories_with_services_formats_price_correctly(): void
+    {
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+        ]);
+
+        Service::factory()->create([
+            'business_id' => $business->business_id,
+            'service_categorie_id' => $category->service_categorie_id,
+            'price' => 100.50,
+        ]);
+
+        $result = $this->service->getCategoriesWithServices();
+
+        $found = $result->firstWhere('id', $category->service_categorie_id);
+        $this->assertNotNull($found);
+        $this->assertNotEmpty($found['items']);
+        $service = $found['items']->first();
+        $this->assertIsFloat($service['price']);
+        $this->assertEquals(100.50, $service['price']);
+    }
+
+    public function test_get_categories_with_services_uses_specific_locale(): void
+    {
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'name' => 'Default Name',
+        ]);
+        $category->setTranslation('name', 'Nome PT', 'pt_BR');
+        $category->setTranslation('name', 'Name EN', 'en');
+        $category->save();
+
+        App::setLocale('en');
+        $resultEn = $this->service->getCategoriesWithServices('en');
+        $foundEn = $resultEn->firstWhere('id', $category->service_categorie_id);
+
+        App::setLocale('pt_BR');
+        $resultPt = $this->service->getCategoriesWithServices('pt_BR');
+        $foundPt = $resultPt->firstWhere('id', $category->service_categorie_id);
+
+        $this->assertNotNull($foundEn);
+        $this->assertNotNull($foundPt);
+    }
+}

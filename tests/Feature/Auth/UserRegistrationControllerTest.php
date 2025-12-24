@@ -181,15 +181,21 @@ class UserRegistrationControllerTest extends TestCase
 
     public function test_store_uses_patient_role_as_default(): void
     {
-        $ctx = $this->bootTenant();
-        $patientRole = Role::factory()->create(['slug' => 'patient', 'role_name' => 'Paciente']);
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        // Não criar role patient aqui - deixar o controller criar ou usar existente
+        $patientRole = Role::firstOrCreate(
+            ['slug' => 'patient'],
+            ['role_name' => 'Paciente']
+        );
 
         $payload = [
             'name' => 'Novo Usuário',
             'email' => 'novo@example.com',
             'password' => 'senha123456',
             'password_confirmation' => 'senha123456',
-            'business_id' => $ctx['business']->business_id,
+            'business_id' => $business->business_id,
             // Não especificar role - deve usar 'patient' como padrão
         ];
 

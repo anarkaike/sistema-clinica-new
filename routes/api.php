@@ -119,7 +119,9 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Orion::resource('service-categories', \App\Http\Controllers\Api\ServiceCategoryController::class);
     Route::get('service-categories/sync', [\App\Http\Controllers\Api\ServiceCategoryController::class, 'sync']);
     Orion::resource('service-package-items', \App\Http\Controllers\Api\ServicePackageItemController::class);
+    Route::post('service-package-items/sync', [\App\Http\Controllers\Api\ServicePackageItemController::class, 'sync']);
     Orion::resource('service-packages', \App\Http\Controllers\Api\ServicePackageController::class);
+    Route::post('service-packages/sync', [\App\Http\Controllers\Api\ServicePackageController::class, 'sync']);
     Orion::resource('services', \App\Http\Controllers\Api\ServiceController::class);
     Orion::resource('users', \App\Http\Controllers\Api\UserController::class);
     Orion::resource('roles', \App\Http\Controllers\Api\RoleController::class);
