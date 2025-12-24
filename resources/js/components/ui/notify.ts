@@ -1,5 +1,5 @@
 import { notification } from 'ant-design-vue'
-import { i18n } from '../../i18n'
+import { i18n } from '@/i18n'
 
 function translateIfKey(text: any): any {
   if (typeof text !== 'string') return text

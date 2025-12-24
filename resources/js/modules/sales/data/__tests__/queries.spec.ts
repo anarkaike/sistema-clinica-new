@@ -2,11 +2,11 @@ import { describe, it, expect, vi } from 'vitest'
 import { ref, defineComponent } from 'vue'
 import { mount } from '@vue/test-utils'
 import { VueQueryPlugin } from '@tanstack/vue-query'
-import { queryClient } from '@/app/bootstrap/queryClient''
+import { queryClient } from '@/app/bootstrap/queryClient'
 import { useListSales } from '../queries'
 import * as api from '../api'
 import { useSalesCatalog } from '@modules/sales/catalog/sales.store'
-import { pinia } from '@/stores''
+import { pinia } from '@/stores'
 
 describe('useListSales', () => {
   it('retorna placeholderData e depois resultados da API', async () => {

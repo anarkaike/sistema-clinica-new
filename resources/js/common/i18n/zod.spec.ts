@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import { translateIssue, translateIssues } from './zod'
 import type { ZodIssue } from 'zod'
-import { i18n } from '../../i18n'
+import { i18n } from '@/i18n'
 const tg: any = (i18n.global as any).t
 
 describe('translateIssue(s)', () => {

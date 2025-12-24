@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ListPatients from '../ListPatients.vue'
-import { pinia } from '@/stores''
+import { pinia } from '@/stores'
 import { usePatientsCatalog } from '@modules/patients/catalog/patients.store'
 
 describe('ListPatients', () => {

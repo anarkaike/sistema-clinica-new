@@ -1,5 +1,5 @@
 import * as notify from './notify'
-import { i18n } from '../../i18n'
+import { i18n } from '@/i18n'
 const i18nAny: any = i18n
 
 type Params = Record<string, any>
