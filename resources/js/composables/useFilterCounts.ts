@@ -17,7 +17,7 @@ interface FilterOptions {
   matchFunction: (item: any, searchTerm: string) => boolean; // Ex: serviceMatches ou scheduleMatches
   summaryKeyGenerator?: (businessId: number, params: { search: string; filters: Record<string, any> }) => string; // Opcional, para resumo baseado em store
   store?: any; // Opcional, se estiver usando um store para resumo
-  scopeFunction?: (allRecords: Array<any>, businessId: string) => Array<any>; // Opcional, ex: scopeByBusiness
+  scopeFunction?: (allRecords: Array<any>, businessId: number) => Array<any>; // Opcional, ex: scopeByBusiness
 }
 
 export function useFilterCounts(options: FilterOptions) {

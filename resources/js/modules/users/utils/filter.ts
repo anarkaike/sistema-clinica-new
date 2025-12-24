@@ -6,7 +6,7 @@ export function normalize(val: any) {
   return String(val || '').toLowerCase()
 }
 
-export function userMatches(u: { name: any; email: any; phone: any; full_name: any }, term: any) {
+export function userMatches(u: User, term: string) {
   const t = normalize(term)
   if (!t) return true
   const name = normalize(u?.name)

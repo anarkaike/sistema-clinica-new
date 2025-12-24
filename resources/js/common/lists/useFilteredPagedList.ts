@@ -1,18 +1,30 @@
-import { computed } from 'vue'
+import { computed, Ref } from 'vue'
+
+interface FilteredPagedListOptions<T> {
+  businessIdRef?: Ref<number | null | undefined>;
+  searchRef?: Ref<string>;
+  pageRef?: Ref<number>;
+  perPageRef?: Ref<number>;
+  matchFn?: (item: T, term: string) => boolean;
+  scopeFn?: (items: T[], businessId: number) => T[];
+}
 
 export function useFilteredPagedList<T>(
-  byIdRef: any,
-  {
-  businessIdRef,
-  searchRef,
-  pageRef,
-  perPageRef,
-  matchFn = ((_: T) => true) as (item: T, term: string) => boolean,
-  scopeFn = ((items: T[], businessId: number) => {
-    if (!businessId) return items
-    return items.filter(u => (u as any)?.business_id == null || (u as any)?.business_id === businessId)
-  }) as (items: T[], businessId: number) => T[]
-}) {
+  byIdRef: Ref<Map<any, T>>,
+  options: FilteredPagedListOptions<T>
+) {
+  const {
+    businessIdRef,
+    searchRef,
+    pageRef,
+    perPageRef,
+    matchFn = ((_: T) => true),
+    scopeFn = ((items: T[], businessId: number) => {
+      if (!businessId) return items
+      return items.filter(u => (u as any)?.business_id == null || (u as any)?.business_id === businessId)
+    })
+  } = options
+
   const items = computed(() => {
     const businessId = businessIdRef?.value || 0
     const term = String(searchRef?.value || '')
