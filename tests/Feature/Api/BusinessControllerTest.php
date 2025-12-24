@@ -421,13 +421,30 @@ class BusinessControllerTest extends TestCase
         $res->assertJsonValidationErrors(['market_vertical_id']);
     }
 
-    public function test_validation_accepts_null_plan_id(): void
+    public function test_validation_requires_plan_id_to_be_integer_when_provided(): void
     {
         $ctx = $this->bootTenant();
 
         $payload = [
             'market_vertical_id' => $ctx['mv']->market_vertical_id,
-            'plan_id' => null,
+            'plan_id' => 'not-an-integer',
+            'name' => 'Nova Empresa',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->postJson('/api/v1/businesses', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['plan_id']);
+    }
+
+    public function test_validation_accepts_omitted_plan_id(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
             'name' => 'Nova Empresa',
         ];
 
@@ -438,7 +455,6 @@ class BusinessControllerTest extends TestCase
         $res->assertStatus(201);
         $this->assertDatabaseHas('businesses', [
             'name' => 'Nova Empresa',
-            'plan_id' => null,
         ]);
     }
 

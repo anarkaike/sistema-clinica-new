@@ -237,4 +237,186 @@ class EvolutionApiTest extends TestCase
 
         $this->assertIsArray($result);
     }
+
+    public function test_message_send_text_validates_business_id_in_header(): void
+    {
+        Http::fake([
+            'evolution.local/api/messages/text' => Http::response([
+                'status' => 'sent',
+                'key' => ['id' => 'MSG123'],
+            ], 200),
+        ]);
+
+        $api = new EvolutionApi(999);
+        $api->messageSendText('inst1', [
+            'number' => '+5511999999999',
+            'text' => 'Teste',
+        ], 'IDEMP-123');
+
+        Http::assertSent(function ($request) {
+            return $request->hasHeader('X-Business-Id', '999');
+        });
+    }
+
+    public function test_message_send_media_validates_business_id_in_header(): void
+    {
+        Http::fake([
+            'evolution.local/api/messages/media' => Http::response([
+                'status' => 'queued',
+                'key' => ['id' => 'MSG456'],
+            ], 200),
+        ]);
+
+        $api = new EvolutionApi(888);
+        $api->messageSendMedia('inst1', [
+            'number' => '+5511888888888',
+            'mediatype' => 'image',
+            'mimetype' => 'image/png',
+            'caption' => 'Teste',
+            'media' => 'data:image/png;base64,AAA',
+            'fileName' => 'test.png',
+        ], 'IDEMP-456');
+
+        Http::assertSent(function ($request) {
+            return $request->hasHeader('X-Business-Id', '888');
+        });
+    }
+
+    public function test_message_send_text_handles_different_status_codes(): void
+    {
+        Http::fake([
+            'evolution.local/api/messages/text' => Http::response([
+                'status' => 'pending',
+                'key' => ['id' => 'MSG123'],
+            ], 202),
+        ]);
+
+        $api = new EvolutionApi(1);
+        $result = $api->messageSendText('inst1', [
+            'number' => '+5511999999999',
+            'text' => 'Teste',
+        ], 'IDEMP-123');
+
+        $this->assertSame('pending', $result['status']);
+    }
+
+    public function test_message_send_media_handles_different_media_types(): void
+    {
+        $mediaTypes = ['image', 'video', 'document', 'audio'];
+
+        foreach ($mediaTypes as $mediaType) {
+            Http::fake([
+                'evolution.local/api/messages/media' => Http::response([
+                    'status' => 'queued',
+                    'key' => ['id' => 'MSG'.$mediaType],
+                ], 200),
+            ]);
+
+            $api = new EvolutionApi(1);
+            $result = $api->messageSendMedia('inst1', [
+                'number' => '+5511888888888',
+                'mediatype' => $mediaType,
+                'mimetype' => $mediaType === 'image' ? 'image/png' : 'application/pdf',
+                'caption' => 'Teste',
+                'media' => 'data:image/png;base64,AAA',
+                'fileName' => 'test.'.($mediaType === 'image' ? 'png' : 'pdf'),
+            ], 'IDEMP-'.$mediaType);
+
+            $this->assertSame('queued', $result['status']);
+        }
+    }
+
+    public function test_message_send_text_handles_retry_sleep(): void
+    {
+        Config::set('evolution.retry.times', 2);
+        Config::set('evolution.retry.sleep', 10);
+
+        $attempts = 0;
+        Http::fake(function ($request) use (&$attempts) {
+            $attempts++;
+            if ($attempts < 2) {
+                return Http::response(['error' => 'Service Unavailable'], 503);
+            }
+
+            return Http::response([
+                'status' => 'sent',
+                'key' => ['id' => 'MSG123'],
+            ], 200);
+        });
+
+        $api = new EvolutionApi(1);
+        $result = $api->messageSendText('inst1', [
+            'number' => '+5511999999999',
+            'text' => 'Teste',
+        ], 'IDEMP-123');
+
+        $this->assertSame('sent', $result['status']);
+        $this->assertSame(2, $attempts);
+    }
+
+    public function test_message_send_text_handles_base_url_with_trailing_slash(): void
+    {
+        Config::set('evolution.base_url', 'https://evolution.local/');
+
+        Http::fake([
+            'evolution.local/api/messages/text' => Http::response([
+                'status' => 'sent',
+                'key' => ['id' => 'MSG123'],
+            ], 200),
+        ]);
+
+        $api = new EvolutionApi(1);
+        $result = $api->messageSendText('inst1', [
+            'number' => '+5511999999999',
+            'text' => 'Teste',
+        ], 'IDEMP-123');
+
+        $this->assertSame('sent', $result['status']);
+    }
+
+    public function test_message_send_media_handles_long_captions(): void
+    {
+        Http::fake([
+            'evolution.local/api/messages/media' => Http::response([
+                'status' => 'queued',
+                'key' => ['id' => 'MSG456'],
+            ], 200),
+        ]);
+
+        $api = new EvolutionApi(1);
+        $longCaption = str_repeat('A', 1000);
+        $result = $api->messageSendMedia('inst1', [
+            'number' => '+5511888888888',
+            'mediatype' => 'image',
+            'mimetype' => 'image/png',
+            'caption' => $longCaption,
+            'media' => 'data:image/png;base64,AAA',
+            'fileName' => 'test.png',
+        ], 'IDEMP-456');
+
+        Http::assertSent(function ($request) use ($longCaption) {
+            return $request->data()['caption'] === $longCaption;
+        });
+    }
+
+    public function test_message_send_text_handles_special_characters(): void
+    {
+        Http::fake([
+            'evolution.local/api/messages/text' => Http::response([
+                'status' => 'sent',
+                'key' => ['id' => 'MSG123'],
+            ], 200),
+        ]);
+
+        $api = new EvolutionApi(1);
+        $specialText = 'Mensagem com acentos: áéíóú ção';
+        $result = $api->messageSendText('inst1', [
+            'number' => '+5511999999999',
+            'text' => $specialText,
+        ], 'IDEMP-123');
+
+        Http::assertSent(function ($request) use ($specialText) {
+            return $request->data()['text'] === $specialText;
+        });
+    }
 }

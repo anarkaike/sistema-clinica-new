@@ -11,9 +11,10 @@ class LookupFactory extends Factory
 
     public function definition(): array
     {
+        $uniqueId = uniqid('', true);
         return [
-            'type' => fake()->unique()->word().'_'.fake()->randomNumber(5),
-            'value' => fake()->unique()->word().'_'.fake()->randomNumber(5),
+            'type' => 'type_'.$uniqueId,
+            'value' => 'value_'.$uniqueId,
             'label' => fake()->word(),
             'display_order' => fake()->randomNumber(),
             'is_active' => fake()->boolean(),
