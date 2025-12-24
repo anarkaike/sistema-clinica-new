@@ -525,4 +525,62 @@ class BusinessUnitServiceTest extends TestCase
             'is_closed' => false,
         ]);
     }
+
+    public function test_update_with_hours_removes_hours_key_from_data(): void
+    {
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $unit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+
+        $data = [
+            'name' => 'Nome Atualizado',
+            'hours' => 'should be removed',
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($unit->business_unit_id, Mockery::on(function ($arg) {
+                return !isset($arg['hours']) && isset($arg['name']);
+            }))
+            ->andReturn(true);
+
+        $this->service->updateWithHours($unit, $data, null);
+    }
+
+    public function test_sync_business_unit_hours_handles_empty_new_hours_array(): void
+    {
+        $mv = MarketVertical::factory()->create();
+        $plan = Plan::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $unit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+
+        $existingHour = BusinessUnitHour::factory()->create([
+            'business_unit_id' => $unit->business_unit_id,
+            'day_of_week' => 1,
+            'opening_time' => '09:00',
+            'closing_time' => '18:00',
+            'is_closed' => false,
+        ]);
+
+        $hours = [
+            [
+                'day_of_week' => 1,
+                'opening_time' => '09:00',
+                'closing_time' => '18:00',
+                'is_closed' => false,
+            ],
+        ];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->andReturn(true);
+
+        $this->service->updateWithHours($unit, [], $hours);
+
+        $this->assertDatabaseHas('business_unit_hours', [
+            'business_unit_id' => $unit->business_unit_id,
+            'day_of_week' => 1,
+        ]);
+    }
 }

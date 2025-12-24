@@ -74,22 +74,26 @@ trait TenantOwned
 
         // Log para diagnóstico
         \Illuminate\Support\Facades\Log::info('TenantOwned::resolveRouteBinding', [
-            'model_class' => static::class,
+            'model_class' => get_class($this),
             'value' => $value,
             'field' => $column,
             'business_id_filter' => $businessId,
             'filter_applied' => $appliedFilter,
             'model_found' => $model !== null,
             'model_business_id' => $model?->business_id ?? null,
+            'query_sql' => $query->toSql(),
+            'query_bindings' => $query->getBindings(),
         ]);
 
         // Se o modelo não foi encontrado e temos um filtro de business_id,
         // isso pode indicar que o modelo não pertence ao business_id do contexto
         if (! $model && $appliedFilter) {
             \Illuminate\Support\Facades\Log::warning('TenantOwned::resolveRouteBinding - Model not found with business_id filter', [
-                'model_class' => static::class,
+                'model_class' => get_class($this),
                 'value' => $value,
                 'business_id_filter' => $businessId,
+                'query_sql' => $query->toSql(),
+                'query_bindings' => $query->getBindings(),
             ]);
         }
 

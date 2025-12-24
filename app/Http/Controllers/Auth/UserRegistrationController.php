@@ -60,10 +60,10 @@ class UserRegistrationController extends Controller
                 // Fallback para admin se patient não existir
                 $role = Role::where('slug', 'admin')->first();
                 if (! $role) {
-                    $role = Role::create([
-                        'slug' => 'patient',
-                        'role_name' => 'Paciente',
-                    ]);
+                    $role = Role::firstOrCreate(
+                        ['slug' => 'patient'],
+                        ['role_name' => 'Paciente']
+                    );
                 }
             }
         }

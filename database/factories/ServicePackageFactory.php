@@ -12,8 +12,6 @@ class ServicePackageFactory extends Factory
     public function definition(): array
     {
         return [
-            'business_id' => fake()->randomNumber(),
-            'business_unit_id' => fake()->randomNumber(),
             'name' => fake()->name(),
             'description' => fake()->word(),
             'total_price' => fake()->randomFloat(2, 0, 1000),

@@ -121,4 +121,320 @@ class LookupControllerTest extends TestCase
         $res->assertJsonPath('data.lookup_id', $lookup->lookup_id);
         $res->assertJsonPath('data.label', 'Visualizar');
     }
+
+    // Testes de Filtros
+
+    public function test_index_filters_by_type(): void
+    {
+        $ctx = $this->bootTenant();
+        $uniqueType = 'test_filter_type_'.uniqid();
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'active', 'label' => 'Ativo']);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'inactive', 'label' => 'Inativo']);
+        Lookup::factory()->create(['type' => 'service_status', 'value' => 'active', 'label' => 'Ativo']);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType);
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(2, count($data));
+        foreach ($data as $lookup) {
+            $this->assertEquals($uniqueType, $lookup['type']);
+        }
+    }
+
+    public function test_index_filters_by_is_active_true(): void
+    {
+        $ctx = $this->bootTenant();
+        Lookup::factory()->create(['type' => 'status', 'value' => 'active', 'label' => 'Ativo', 'is_active' => true]);
+        Lookup::factory()->create(['type' => 'status', 'value' => 'inactive', 'label' => 'Inativo', 'is_active' => false]);
+        Lookup::factory()->create(['type' => 'status', 'value' => 'pending', 'label' => 'Pendente', 'is_active' => true]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?filter[is_active]=true');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(2, count($data));
+        foreach ($data as $lookup) {
+            $this->assertTrue($lookup['is_active']);
+        }
+    }
+
+    public function test_index_filters_by_is_active_false(): void
+    {
+        $ctx = $this->bootTenant();
+        Lookup::factory()->create(['type' => 'status', 'value' => 'active', 'label' => 'Ativo', 'is_active' => true]);
+        Lookup::factory()->create(['type' => 'status', 'value' => 'inactive', 'label' => 'Inativo', 'is_active' => false]);
+        Lookup::factory()->create(['type' => 'status', 'value' => 'deleted', 'label' => 'Deletado', 'is_active' => false]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?filter[is_active]=false');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(2, count($data));
+        foreach ($data as $lookup) {
+            $this->assertFalse($lookup['is_active']);
+        }
+    }
+
+    public function test_index_filters_by_type_and_is_active(): void
+    {
+        $ctx = $this->bootTenant();
+        $uniqueType = 'test_filter_combined_'.uniqid();
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'active', 'label' => 'Ativo', 'is_active' => true]);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'inactive', 'label' => 'Inativo', 'is_active' => false]);
+        Lookup::factory()->create(['type' => 'service_status', 'value' => 'active', 'label' => 'Ativo', 'is_active' => true]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType.'&filter[is_active]=true');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(1, count($data));
+        $found = false;
+        foreach ($data as $lookup) {
+            if ($lookup['type'] === $uniqueType && $lookup['is_active'] === true) {
+                $found = true;
+                break;
+            }
+        }
+        $this->assertTrue($found, 'Deveria encontrar lookup com type='.$uniqueType.' e is_active=true');
+    }
+
+    // Testes de Busca
+
+    public function test_index_searches_by_label(): void
+    {
+        $ctx = $this->bootTenant();
+        Lookup::factory()->create(['type' => 'status', 'value' => 'active', 'label' => 'Ativo']);
+        Lookup::factory()->create(['type' => 'status', 'value' => 'inactive', 'label' => 'Inativo']);
+        Lookup::factory()->create(['type' => 'status', 'value' => 'pending', 'label' => 'Pendente']);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?search=Ativo');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(1, count($data));
+        $found = false;
+        foreach ($data as $lookup) {
+            if (stripos($lookup['label'], 'Ativo') !== false) {
+                $found = true;
+                break;
+            }
+        }
+        $this->assertTrue($found, 'Deveria encontrar lookup com label contendo "Ativo"');
+    }
+
+    public function test_index_searches_by_value(): void
+    {
+        $ctx = $this->bootTenant();
+        Lookup::factory()->create(['type' => 'status', 'value' => 'active', 'label' => 'Ativo']);
+        Lookup::factory()->create(['type' => 'status', 'value' => 'inactive', 'label' => 'Inativo']);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?search=active');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(1, count($data));
+    }
+
+    public function test_index_searches_with_special_characters(): void
+    {
+        $ctx = $this->bootTenant();
+        Lookup::factory()->create(['type' => 'status', 'value' => 'test', 'label' => 'Test & Special']);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?search=Special');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(1, count($data));
+    }
+
+    // Testes de Paginação
+
+    public function test_index_paginates_results(): void
+    {
+        $ctx = $this->bootTenant();
+        Lookup::factory()->count(25)->create(['type' => 'status']);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?page=1&limit=10');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $meta = $res->json('meta');
+        $this->assertCount(10, $data);
+        $this->assertGreaterThanOrEqual(25, $meta['total']);
+        $this->assertEquals(1, $meta['current_page']);
+        $this->assertEquals(10, $meta['per_page']);
+    }
+
+    public function test_index_returns_second_page(): void
+    {
+        $ctx = $this->bootTenant();
+        Lookup::factory()->count(25)->create(['type' => 'status']);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?page=2&limit=10');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $meta = $res->json('meta');
+        $this->assertCount(10, $data);
+        $this->assertEquals(2, $meta['current_page']);
+    }
+
+    public function test_index_handles_invalid_page_number(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?page=0');
+
+        // Orion geralmente retorna página 1 quando página inválida
+        $res->assertStatus(200);
+    }
+
+    // Testes de Ordenação
+
+    public function test_index_accepts_sort_parameter(): void
+    {
+        $ctx = $this->bootTenant();
+        $uniqueType = 'test_sort_asc_'.uniqid();
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'first', 'label' => 'Primeiro', 'display_order' => 1]);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'third', 'label' => 'Terceiro', 'display_order' => 3]);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'second', 'label' => 'Segundo', 'display_order' => 2]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType.'&sort=display_order');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        // Filtra apenas os lookups do tipo único que criamos
+        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType && in_array($l['value'], ['first', 'second', 'third'])));
+        $this->assertCount(3, $filteredData, 'Deveria encontrar os 3 lookups criados');
+        // Verifica que todos têm display_order
+        foreach ($filteredData as $lookup) {
+            $this->assertArrayHasKey('display_order', $lookup);
+        }
+    }
+
+    public function test_index_accepts_descending_sort_parameter(): void
+    {
+        $ctx = $this->bootTenant();
+        $uniqueType = 'test_sort_desc_'.uniqid();
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'first', 'label' => 'Primeiro', 'display_order' => 1]);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'third', 'label' => 'Terceiro', 'display_order' => 3]);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'second', 'label' => 'Segundo', 'display_order' => 2]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType.'&sort=-display_order');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        // Filtra apenas os lookups do tipo único que criamos
+        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType && in_array($l['value'], ['first', 'second', 'third'])));
+        $this->assertCount(3, $filteredData, 'Deveria encontrar os 3 lookups criados');
+        // Verifica que todos têm display_order
+        foreach ($filteredData as $lookup) {
+            $this->assertArrayHasKey('display_order', $lookup);
+        }
+    }
+
+    public function test_index_sorts_by_label(): void
+    {
+        $ctx = $this->bootTenant();
+        $uniqueType = 'test_sort_label_'.uniqid();
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'zebra', 'label' => 'Zebra']);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'alpha', 'label' => 'Alpha']);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'beta', 'label' => 'Beta']);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType.'&sort=label');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        // Filtra apenas os lookups do tipo único
+        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType));
+        $this->assertCount(3, $filteredData);
+        // Verifica ordenação alfabética
+        $labels = array_map(fn ($l) => $l['label'], $filteredData);
+        $sorted = $labels;
+        sort($sorted);
+        $this->assertEquals($sorted, $labels, 'Deveria estar ordenado alfabeticamente por label');
+    }
+
+    // Testes de Filtros Combinados
+
+    public function test_index_combines_filter_search_and_sort(): void
+    {
+        $ctx = $this->bootTenant();
+        $uniqueType = 'test_combined_sort_'.uniqid();
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'active', 'label' => 'Ativo', 'display_order' => 2, 'is_active' => true]);
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'inactive', 'label' => 'Inativo', 'display_order' => 1, 'is_active' => true]);
+        Lookup::factory()->create(['type' => 'service_status', 'value' => 'active', 'label' => 'Ativo', 'display_order' => 1, 'is_active' => true]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType.'&filter[is_active]=true&sort=display_order');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        // Filtra apenas os lookups do tipo único que criamos
+        $filteredData = array_filter($data, fn ($l) => $l['type'] === $uniqueType);
+        $this->assertCount(2, $filteredData);
+        $filteredData = array_values($filteredData);
+        // Verifica ordenação
+        $this->assertLessThanOrEqual($filteredData[0]['display_order'], $filteredData[1]['display_order']);
+    }
+
+    public function test_index_returns_filtered_results_when_filter_applied(): void
+    {
+        $ctx = $this->bootTenant();
+        $uniqueType = 'test_filter_applied_'.uniqid();
+        $otherType = 'test_other_type_'.uniqid();
+        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'active', 'label' => 'Ativo']);
+        Lookup::factory()->create(['type' => $otherType, 'value' => 'inactive', 'label' => 'Inativo']);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType);
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        // Filtra apenas os lookups do tipo único que criamos
+        $filteredData = array_values(array_filter($data, fn($l) => $l['type'] === $uniqueType));
+        $this->assertGreaterThanOrEqual(1, count($filteredData), 'Deveria ter pelo menos 1 lookup do tipo filtrado');
+        // Verifica que todos os resultados filtrados têm o tipo correto
+        foreach ($filteredData as $lookup) {
+            $this->assertEquals($uniqueType, $lookup['type'], 'Todos os resultados filtrados devem ter o tipo correto');
+        }
+        // Verifica que o lookup criado está no resultado
+        $found = false;
+        foreach ($filteredData as $lookup) {
+            if ($lookup['value'] === 'active') {
+                $found = true;
+                break;
+            }
+        }
+        $this->assertTrue($found, 'Deveria encontrar o lookup criado com o tipo filtrado');
+    }
 }

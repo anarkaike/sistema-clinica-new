@@ -151,6 +151,14 @@ trait EnforcesTenantOwnership
 
     public function view(User $user, Model $model): bool
     {
+        Log::info('EnforcesTenantOwnership::view - Called', [
+            'policy' => static::class,
+            'user_id' => $user->id,
+            'model_class' => get_class($model),
+            'model_key' => $model->getKey(),
+            'model_business_id' => $model->getAttribute('business_id'),
+        ]);
+        
         return $this->owns($user, $model);
     }
 
@@ -161,6 +169,14 @@ trait EnforcesTenantOwnership
 
     public function update(User $user, Model $model): bool
     {
+        Log::info('EnforcesTenantOwnership::update - Called', [
+            'policy' => static::class,
+            'user_id' => $user->id,
+            'model_class' => get_class($model),
+            'model_key' => $model->getKey(),
+            'model_business_id' => $model->getAttribute('business_id'),
+        ]);
+        
         return $this->owns($user, $model);
     }
 
