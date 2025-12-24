@@ -426,3 +426,4 @@ O `UserRegistrationController` está tentando criar usuário com `business_id` d
 4. **Integração**: Testes de integração entre User e relacionamentos são importantes
 5. **E2E**: Testes end-to-end garantem que o fluxo completo funciona do ponto de vista do usuário
 
+

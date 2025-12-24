@@ -81,7 +81,15 @@ const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null
 
 // Obtém businessId para a factory
 const auth = useAuthStore(pinia)
-const businessId = computed(() => Number(auth?.user?.business_id || 0))
+const businessId = computed(() => {
+  // Tenta obter business_id de múltiplas fontes (fallback)
+  return Number(
+    auth?.business?.business_id || 
+    auth?.membership?.business_id || 
+    auth?.user?.business_id || 
+    0
+  )
+})
 
 // Log para debug
 watch(businessId, (newId) => {

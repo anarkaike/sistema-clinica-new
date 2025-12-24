@@ -149,19 +149,44 @@ const newParticipant = ref({
 
 // Lookups para papéis
 const docUserRoles = useLookupsByType('doc_user_role', { idMode: 'id' })
-const roleOptions = vueComputed(() => docUserRoles.data?.value || [])
+const roleOptions = vueComputed(() => {
+  const roles = docUserRoles.data?.value || []
+  // O formato já está correto (value, label) do mapper, mas garantimos
+  return roles.map((role: any) => ({
+    value: role.value ?? role.id,
+    label: role.label ?? 'Desconhecido'
+  }))
+})
 
-// Lista de usuários
-const usersQuery = useListUsers(props.businessId, vueComputed(() => ({ page: 1, per_page: 100 })))
+// Lista de usuários - só busca se businessId for válido
+const usersQueryParams = vueComputed(() => {
+  if (!props.businessId || props.businessId <= 0) {
+    return { page: 1, per_page: 0 } // Retorna params vazios ao invés de null
+  }
+  return { page: 1, per_page: 100 }
+})
+
+const usersQuery = useListUsers(props.businessId, usersQueryParams)
 const userOptions = vueComputed(() => {
+  if (!props.businessId || props.businessId <= 0) {
+    return []
+  }
+  
   const data = usersQuery.data?.value
-  const users = data?.items || data?.users || []
-  return users
+  if (!data) {
+    return []
+  }
+  
+  // A API retorna { items: users, meta }
+  const users = data?.items || []
+  const options = users
     .map((user: any) => ({
       value: user.id,
       label: `${user.name || ''} (${user.email || ''})`.trim(),
     }))
     .filter((opt: any) => opt.label && opt.label !== '()')
+  
+  return options
 })
 
 // Verifica se pode adicionar participante

@@ -244,10 +244,65 @@ export default {
     title: 'Pacientes',
     subtitle: 'Gerencie o cadastro e histórico dos seus pacientes',
     createTitle: 'Novo Paciente',
+    createSubtitle: 'Cadastrar um novo paciente',
+    editTitle: 'Editar Paciente',
+    editSubtitle: 'Atualizar dados do paciente',
+    searchPlaceholder: 'Buscar pacientes por nome, email, telefone...',
     tabs: { list: 'Lista de Pacientes', recentProcedures: 'Procedimentos Recentes' },
     metrics: { totalPatients: 'Total de Pacientes', activePatients: 'Pacientes Ativos', totalSpend: 'Gasto Total', averageSpend: 'Gasto Médio' },
-    searchPlaceholder: 'Buscar pacientes por nome, email, telefone...',
-    filters: { origin: 'Origem' }
+    filters: { origin: 'Origem' },
+    fields: {
+      userId: 'Usuário',
+      email: 'E-mail',
+      phone: 'Telefone',
+      cpf: 'CPF',
+      emergencyContactName: 'Nome do Contato de Emergência',
+      emergencyContactPhone: 'Telefone do Contato de Emergência',
+      origin: 'Origem',
+      originLookup: 'Origem (Lookup)',
+      addressStreet: 'Rua',
+      addressNumber: 'Número',
+      addressComplement: 'Complemento',
+      addressNeighborhood: 'Bairro',
+      addressCity: 'Cidade',
+      addressState: 'Estado',
+      addressZipCode: 'CEP',
+      notesPublic: 'Observações Públicas',
+      notesPrivate: 'Observações Privadas'
+    },
+    placeholders: {
+      selectUser: 'Selecione um usuário',
+      origin: 'Ex: Indicação, Site, etc.',
+      selectOrigin: 'Selecione a origem',
+      emergencyContactName: 'Nome do contato',
+      emergencyContactPhone: '(00) 00000-0000',
+      addressStreet: 'Rua, Avenida, etc.',
+      addressNumber: '123',
+      addressComplement: 'Apto, Bloco, etc.',
+      addressNeighborhood: 'Nome do bairro',
+      addressCity: 'Nome da cidade',
+      addressState: 'UF',
+      addressZipCode: '00000-000',
+      notesPublic: 'Observações visíveis para o paciente',
+      notesPrivate: 'Observações apenas para a equipe'
+    },
+    sections: {
+      userData: 'Dados do Usuário',
+      emergencyContact: 'Contato de Emergência',
+      origin: 'Origem',
+      address: 'Endereço',
+      notes: 'Observações'
+    },
+    messages: {
+      userCannotBeChanged: 'O usuário não pode ser alterado após a criação'
+    },
+    created: 'Paciente criado com sucesso',
+    updated: 'Paciente atualizado com sucesso',
+    saveFailed: 'Falha ao salvar paciente',
+    loadFailed: 'Falha ao carregar paciente',
+    deleteConfirmTitle: 'Confirmar Exclusão',
+    deleteConfirmMessage: 'Tem certeza que deseja excluir o paciente "{name}"? Esta ação não pode ser desfeita.',
+    deleteFailed: 'Falha ao excluir paciente'
   },
   components: {
     catalog: {
@@ -680,6 +735,7 @@ export default {
     itemsLabel: 'Itens',
     addService: 'Adicionar',
     addNewService: 'Cadastrar novo procedimento',
+    noDescription: 'Nenhuma descrição fornecida.',
     fields: {
       name: 'Nome',
       description: 'Descrição',
