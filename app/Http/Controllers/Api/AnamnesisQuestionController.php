@@ -2,16 +2,21 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\AnamnesisQuestionRequest;
+use App\Http\Requests\SyncAnamnesisQuestionsRequest;
 use App\Http\Resources\AnamnesisQuestionResource;
 use App\Models\AnamnesisQuestion;
 use App\Services\TenantContext;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Carbon;
 use Orion\Http\Requests\Request;
 
 class AnamnesisQuestionController extends ResourceController
 {
+    use SyncableController;
+
     protected $model = AnamnesisQuestion::class;
 
     protected $request = AnamnesisQuestionRequest::class;
@@ -106,5 +111,46 @@ class AnamnesisQuestionController extends ResourceController
         // Permite filtrar por created_by_business_id e created_by_business_unit_id manualmente
         // via query string, mas não força filtro de tenant
         return parent::buildFetchQueryBase($request, $requestedRelations);
+    }
+
+    public function sync(SyncAnamnesisQuestionsRequest $request)
+    {
+        $validated = $request->validated();
+        $businessId = isset($validated['business_id']) ? (int) $validated['business_id'] : null;
+        $updatedSince = $validated['updated_since'] ?? null;
+        $since = $updatedSince ? Carbon::parse($updatedSince) : null;
+        $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
+
+        // AnamnesisQuestion não tem business_id direto, filtra por created_by_business_id
+        $changedQuery = AnamnesisQuestion::query()
+            ->changedSince($since)
+            ->excludeIds($excludeIds);
+
+        if ($businessId) {
+            $changedQuery->where(function ($q) use ($businessId) {
+                $q->where('created_by_business_id', $businessId)
+                    ->orWhereNull('created_by_business_id'); // Inclui globais
+            });
+        }
+
+        $deletedQuery = AnamnesisQuestion::query()
+            ->select(['anamnesis_questions.anamnesis_question_id as id', 'anamnesis_questions.deleted_at'])
+            ->onlyDeleted()
+            ->when($since, function ($q) use ($since) {
+                $q->where('anamnesis_questions.deleted_at', '>=', $since);
+            });
+
+        if ($businessId) {
+            $deletedQuery->where(function ($q) use ($businessId) {
+                $q->where('created_by_business_id', $businessId)
+                    ->orWhereNull('created_by_business_id');
+            });
+        }
+
+        return response()->json([
+            'changed' => AnamnesisQuestionResource::collection($changedQuery->get()),
+            'deleted' => $deletedQuery->get(),
+            'serverTime' => Carbon::now()->toIso8601String(),
+        ]);
     }
 }
