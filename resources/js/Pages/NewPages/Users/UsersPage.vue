@@ -176,8 +176,8 @@ const handleDeleteUser = async (user: User) => {
   try {
     await removeMutation.mutateAsync(id)
     // A mutation já atualiza o catálogo automaticamente
-    // Refetch para garantir dados atualizados
-    await resyncStale(businessId.value, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
+    // Força sincronização para garantir dados atualizados
+    await onSyncNow()
   } catch (error) {
     // As notificações de erro já são tratadas no onError do mutation
     console.error('Erro ao excluir usuário:', error)
