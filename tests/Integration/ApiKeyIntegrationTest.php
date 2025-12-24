@@ -178,9 +178,7 @@ class ApiKeyIntegrationTest extends TestCase
         $sync1 = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/api-keys/sync', [
-                'business_id' => $ctx['business']->business_id,
-            ]);
+            ->getJson('/api/v1/api-keys/sync?business_id='.$ctx['business']->business_id);
 
         $sync1->assertStatus(200);
         $changed1 = collect($sync1->json('changed'))->pluck('id')->all();
@@ -209,10 +207,7 @@ class ApiKeyIntegrationTest extends TestCase
         $sync2 = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/api-keys/sync', [
-                'business_id' => $ctx['business']->business_id,
-                'updated_since' => $since->toIso8601String(),
-            ]);
+            ->getJson('/api/v1/api-keys/sync?business_id='.$ctx['business']->business_id.'&updated_since='.urlencode($since->toIso8601String()));
 
         $sync2->assertStatus(200);
         $changed2 = collect($sync2->json('changed'))->pluck('id')->all();
@@ -320,7 +315,7 @@ class ApiKeyIntegrationTest extends TestCase
 
         // Verificar que todas foram criadas
         $this->assertCount(10, $apiKeys);
-        
+
         // Verificar que performance é razoável (menos de 5 segundos para 10 criações)
         $this->assertLessThan(5, $duration, 'Operações em massa devem ser rápidas');
     }
@@ -363,7 +358,7 @@ class ApiKeyIntegrationTest extends TestCase
         // Ou que ainda existem mas com business deletado
         $apiKey1->refresh();
         $apiKey2->refresh();
-        
+
         // Dependendo da configuração de cascade, podem ser deletadas ou não
         // Vamos apenas verificar que não há erro
         $this->assertTrue(true);

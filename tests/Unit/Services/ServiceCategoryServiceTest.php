@@ -469,4 +469,134 @@ class ServiceCategoryServiceTest extends TestCase
         $this->assertNotNull($found);
         $this->assertNotEmpty($found['name']);
     }
+
+    public function test_get_categories_with_services_returns_correct_structure(): void
+    {
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'is_active' => true,
+        ]);
+        $service = Service::factory()->create([
+            'business_id' => $business->business_id,
+            'service_categorie_id' => $category->service_categorie_id,
+            'price' => 50.00,
+        ]);
+
+        $result = $this->service->getCategoriesWithServices();
+
+        $found = $result->firstWhere('id', $category->service_categorie_id);
+        $this->assertNotNull($found);
+        $this->assertArrayHasKey('id', $found);
+        $this->assertArrayHasKey('name', $found);
+        $this->assertArrayHasKey('active', $found);
+        $this->assertArrayHasKey('count', $found);
+        $this->assertArrayHasKey('items', $found);
+        $this->assertIsBool($found['active']);
+        $this->assertIsInt($found['count']);
+        $this->assertIsIterable($found['items']);
+        $this->assertCount(1, $found['items']);
+        $this->assertEquals(50.0, $found['items']->first()['price']);
+    }
+
+    public function test_get_categories_with_services_handles_inactive_categories(): void
+    {
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'is_active' => false,
+        ]);
+
+        $result = $this->service->getCategoriesWithServices();
+
+        $found = $result->firstWhere('id', $category->service_categorie_id);
+        $this->assertNotNull($found);
+        $this->assertFalse($found['active']);
+    }
+
+    public function test_create_with_translation_handles_special_characters_in_name(): void
+    {
+        App::setLocale('pt');
+        $business = $this->createBusiness();
+        $data = [
+            'business_id' => $business->business_id,
+            'name' => 'Categoria com Acentos: áéíóú ção',
+            'is_active' => true,
+        ];
+
+        $model = ServiceCategory::factory()->make($data);
+        $this->repository->shouldReceive('create')
+            ->once()
+            ->andReturn($model);
+
+        $result = $this->service->createWithTranslation($data);
+
+        $this->assertInstanceOf(ServiceCategory::class, $result);
+        $this->assertEquals('Categoria com Acentos: áéíóú ção', $result->name);
+    }
+
+    public function test_update_with_translation_handles_special_characters(): void
+    {
+        App::setLocale('pt');
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'name' => 'Nome Antigo',
+        ]);
+
+        $data = ['name' => 'Nome Novo: áéíóú ção'];
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->andReturn(true);
+
+        $result = $this->service->updateWithTranslation($category, $data);
+
+        $this->assertInstanceOf(ServiceCategory::class, $result);
+        $category->refresh();
+        $this->assertEquals('Nome Novo: áéíóú ção', $category->name);
+    }
+
+    public function test_get_categories_with_services_handles_services_with_zero_price(): void
+    {
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+        ]);
+        $service = Service::factory()->create([
+            'business_id' => $business->business_id,
+            'service_categorie_id' => $category->service_categorie_id,
+            'price' => 0.0,
+        ]);
+
+        $result = $this->service->getCategoriesWithServices();
+
+        $found = $result->firstWhere('id', $category->service_categorie_id);
+        $this->assertNotNull($found);
+        $serviceItem = $found['items']->first();
+        $this->assertEquals(0.0, $serviceItem['price']);
+    }
+
+    public function test_get_categories_with_services_handles_multiple_locales_correctly(): void
+    {
+        $business = $this->createBusiness();
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'name' => 'Default',
+        ]);
+        $category->setTranslation('name', 'Categoria PT', 'pt');
+        $category->setTranslation('name', 'Category EN', 'en');
+        $category->save();
+
+        App::setLocale('pt');
+        $resultPt = $this->service->getCategoriesWithServices('pt');
+        $foundPt = $resultPt->firstWhere('id', $category->service_categorie_id);
+
+        App::setLocale('en');
+        $resultEn = $this->service->getCategoriesWithServices('en');
+        $foundEn = $resultEn->firstWhere('id', $category->service_categorie_id);
+
+        $this->assertNotNull($foundPt);
+        $this->assertNotNull($foundEn);
+    }
 }

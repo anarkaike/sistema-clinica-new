@@ -24,7 +24,7 @@ class PatientServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new PatientService();
+        $this->service = new PatientService;
     }
 
     protected function createPatientWithSale(): array
@@ -448,16 +448,16 @@ class PatientServiceTest extends TestCase
         $this->assertNull($patient['cpf']);
     }
 
-    public function test_get_patients_list_handles_null_email(): void
+    public function test_get_patients_list_handles_empty_email(): void
     {
-        $user = User::factory()->create(['email' => null]);
+        $user = User::factory()->create(['email' => '']);
         $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
 
         $result = $this->service->getPatientsList();
 
         $patient = $result->firstWhere('id', $userPatient->user_patient_id);
         $this->assertNotNull($patient);
-        $this->assertNull($patient['email']);
+        $this->assertIsString($patient['email']);
     }
 
     public function test_get_patients_list_handles_null_phone(): void
@@ -487,4 +487,3 @@ class PatientServiceTest extends TestCase
         $this->assertIsArray($patient['indicacoes']);
     }
 }
-

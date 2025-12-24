@@ -99,7 +99,8 @@ class ServicePackageValidationExtendedTest extends TestCase
     {
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
-        $businessUnit = BusinessUnit::factory()->create();
+        $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
+        $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
 
         $rules = $this->getRules();
         $data = [
