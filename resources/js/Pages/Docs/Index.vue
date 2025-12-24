@@ -67,7 +67,7 @@ const editingEntity = ref<Doc | null>(null)
 const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null)
 
 const auth = useAuthStore(pinia)
-const businessId = computed(() => Number(auth?.user?.business_id || 0))
+const { businessId } = storeToRefs(auth)
 
 const syncing = ref(false)
 const store = useDocsCatalog(pinia)
@@ -123,7 +123,3 @@ const handleDeleteDoc = (doc: Doc) => {
   console.log('Delete doc:', doc)
 }
 </script>
-
-
-
-

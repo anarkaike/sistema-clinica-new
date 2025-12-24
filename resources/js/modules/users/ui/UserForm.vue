@@ -15,6 +15,7 @@ import Collapse from '@/components/ui/Collapse.vue'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useCreateUser, useUpdateUser } from '../data/queries'
+import { storeToRefs } from 'pinia'
 
 const { t } = useI18n()
 const { editingEntity, clearEditingEntity } = useEditingEntity()
@@ -30,23 +31,7 @@ const panels = {
 }
 
 const auth = useAuthStore(pinia)
-// ⚠️ NOTA: business_id vem do auth.user (injetado pelo middleware para contexto de sessão)
-// Mas users NÃO têm business_id diretamente - é usado apenas para criar membership
-const businessId = computed(() => {
-  // Tenta obter do auth.user (injetado pelo middleware)
-  if (auth?.user?.business_id) {
-    return Number(auth.user.business_id)
-  }
-  // Fallback: tenta obter do membership do auth
-  if (auth?.membership?.business_id) {
-    return Number(auth.membership.business_id)
-  }
-  // Fallback: tenta obter do business do auth
-  if (auth?.business?.business_id) {
-    return Number(auth.business.business_id)
-  }
-  return 0
-})
+const { businessId } = storeToRefs(auth)
 
 const createMutation = useCreateUser()
 const updateMutation = useUpdateUser()
@@ -170,4 +155,3 @@ defineExpose({
   color: #1f2937 !important;
 }
 </style>
-

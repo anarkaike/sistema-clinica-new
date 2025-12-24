@@ -1,9 +1,10 @@
 import type { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios'
 import { pinia } from '../stores'
 import { useAuthStore } from '@stores/auth'
+import { storeToRefs } from 'pinia'
 // lazy import to avoid pulling axios/http in test environments unnecessarily
 
-type NavigateFn = (url: string) => void
+type NavigateFn = (url: string) => void;
 
 let refreshing = false
 let pendingQueue: Array<(token: string | null) => void> = []
@@ -34,7 +35,8 @@ async function tryRefreshToken(): Promise<string | null> {
 export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn) {
   client.interceptors.request.use((config: InternalAxiosRequestConfig) => {
     const auth = useAuthStore(pinia)
-    
+    const { businessId } = storeToRefs(auth)
+
     // Tentar carregar do storage se não tiver token
     // IMPORTANTE: Sempre tentar carregar, pois a store pode não estar inicializada ainda
     if (!auth.token) {
@@ -59,24 +61,23 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
         console.warn('Erro ao carregar auth do storage:', err)
       }
     }
-    
+
     // Validação de tenant membership antes de fazer requests
     if (auth.isAuthenticated && auth.user) {
-      const businessId = auth.business?.business_id || auth.user.business_id
-      
+
       // Se usuário autenticado mas sem membership válida, redirecionar
-      if (businessId && !auth.membership) {
+      if (businessId.value && !auth.membership) {
         const url = (config.url || '').toString()
-        const isAuthEndpoint = /\/auth\//.test(url) || /\/login/.test(url) || /\/register/.test(url)
+        const isAuthEndpoint = /\\/auth\\//.test(url) || /\\/login/.test(url) || /\\/register/.test(url)
         const isSelectTenant = url.includes('/select-tenant')
-        
+
         if (!isAuthEndpoint && !isSelectTenant && navigate) {
           console.warn('[Tenant] No valid membership, redirecting to tenant selection')
           navigate('/select-tenant')
           return Promise.reject(new Error('No valid tenant membership'))
         }
       }
-      
+
       // Valida se o business_id da request corresponde ao membership
       const requestedBusinessId = config.headers?.['X-Business-Id'] as string | undefined
       if (requestedBusinessId && auth.membership) {
@@ -89,13 +90,13 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
         }
       }
     }
-    
+
     const token = auth.token
     // Remover console.log em produção - apenas debug
     if (process.env.NODE_ENV === 'development') {
       console.log('axiosAuth:token', token ? 'present' : 'null', 'isAuthenticated:', auth.isAuthenticated)
     }
-    
+
     if (token) {
       config.headers = (config.headers || ({} as any)) as any
       ;(config.headers as any).Authorization = `Bearer ${token}`
@@ -107,10 +108,9 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
         console.warn('axiosAuth: Tentando acessar endpoint protegido sem token:', url)
       }
     }
-    const bid = (auth.user?.business_id != null ? Number(auth.user.business_id) : (auth.business?.business_id != null ? Number(auth.business.business_id) : 0))
-    if (bid > 0) {
+    if (businessId.value > 0) {
       config.headers = (config.headers || ({} as any)) as any
-      ;(config.headers as any)['X-Business-Id'] = String(bid)
+      ;(config.headers as any)['X-Business-Id'] = String(businessId.value)
     }
     return config
   })

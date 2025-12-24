@@ -197,18 +197,7 @@ const localForm = computed({
 
 // Obtém businessId para buscar usuários e lookups
 const auth = useAuthStore(pinia)
-const businessId = computed(() => {
-  if (auth?.user?.business_id) {
-    return Number(auth.user.business_id)
-  }
-  if (auth?.membership?.business_id) {
-    return Number(auth.membership.business_id)
-  }
-  if (auth?.business?.business_id) {
-    return Number(auth.business.business_id)
-  }
-  return 0
-})
+const { businessId } = storeToRefs(auth)
 
 // Busca usuários para o select
 const usersParams = computed(() => ({
@@ -239,7 +228,7 @@ const userOptions = computed(() => {
   // Fallback para dados da query
   const queryData = usersQuery.data?.value
   const queryRows = queryData?.rows || []
-  
+
   if (Array.isArray(queryRows) && queryRows.length > 0) {
     return queryRows
       .filter((user: any) => user.is_active !== false)
@@ -297,7 +286,3 @@ const originOptions = computed(() => {
   color: #1f2937 !important;
 }
 </style>
-
-
-
-

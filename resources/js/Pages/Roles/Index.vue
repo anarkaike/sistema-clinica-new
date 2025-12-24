@@ -48,7 +48,7 @@ const filters = ref({})
 
 const syncing = ref(false)
 const auth = useAuthStore(pinia)
-const businessId = computed(() => Number(auth?.user?.business_id || 0))
+const { businessId } = storeToRefs(auth)
 const store = useRolesCatalog(pinia)
 const { records } = storeToRefs(store)
 const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: roleMatches as any, scopeFn: ((arr) => scopeGlobal(arr, 0)) as any })

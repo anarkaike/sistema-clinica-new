@@ -1,112 +1,112 @@
 <template>
   <div>
     <div class="flex flex-col md:flex-row gap-3">
-      <FormField 
-        id="avatar_url" 
-        data-cy="user-form-avatar" 
-        :label="t('entities.user.avatar.label')" 
-        type="image" 
-        v-model="localForm.avatar_url" 
-        imageVariant="circle" 
-        class="col-span-full flex justify-center" 
+      <FormField
+        id="avatar_url"
+        data-cy="user-form-avatar"
+        :label="t('entities.user.avatar.label')"
+        type="image"
+        v-model="localForm.avatar_url"
+        imageVariant="circle"
+        class="col-span-full flex justify-center"
       />
       <div class="flex-1 md:grid md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
-        <FormField 
-          class="col-span-2" 
-          id="full_name" 
-          data-cy="user-form-full-name" 
-          :label="t('entities.user.fullName.label')" 
-          type="text" 
-          v-model:value="localForm.full_name" 
+        <FormField
+          class="col-span-2"
+          id="full_name"
+          data-cy="user-form-full-name"
+          :label="t('entities.user.fullName.label')"
+          type="text"
+          v-model:value="localForm.full_name"
           :placeholder="t('entities.user.fullName.placeholder')"
         />
-        <FormField 
-          id="email" 
-          data-cy="user-form-email" 
-          :label="t('entities.user.email.label')" 
-          type="email" 
-          v-model:value="localForm.email" 
+        <FormField
+          id="email"
+          data-cy="user-form-email"
+          :label="t('entities.user.email.label')"
+          type="email"
+          v-model:value="localForm.email"
           :placeholder="t('entities.user.email.placeholder')"
           autocomplete="email"
         />
-        <FormField 
-          id="phone" 
-          data-cy="user-form-phone" 
-          :label="t('entities.user.phone.label')" 
-          type="text" 
-          v-model:value="localForm.phone" 
+        <FormField
+          id="phone"
+          data-cy="user-form-phone"
+          :label="t('entities.user.phone.label')"
+          type="text"
+          v-model:value="localForm.phone"
           :placeholder="t('entities.user.phone.placeholder')"
         />
-        <FormField 
-          id="status" 
+        <FormField
+          id="status"
           data-cy="user-form-status"
-          :label="t('entities.user.status.label')" 
-          type="select" 
-          v-model:value="displayStatus" 
+          :label="t('entities.user.status.label')"
+          type="select"
+          v-model:value="displayStatus"
           :options="statusOptions"
         />
-        <FormField 
-          id="role" 
+        <FormField
+          id="role"
           data-cy="user-form-role"
-          :label="t('entities.user.role.label')" 
-          type="select" 
-          v-model:value="localForm.role" 
+          :label="t('entities.user.role.label')"
+          type="select"
+          v-model:value="localForm.role"
           :options="roleOptions"
           :placeholder="t('entities.user.role.placeholder')"
         />
-        <FormField 
-          id="cpf" 
-          data-cy="user-form-cpf" 
-          :label="t('entities.user.cpf.label')" 
-          type="cpf" 
-          v-model:value="localForm.cpf" 
+        <FormField
+          id="cpf"
+          data-cy="user-form-cpf"
+          :label="t('entities.user.cpf.label')"
+          type="cpf"
+          v-model:value="localForm.cpf"
           :placeholder="t('entities.user.cpf.placeholder')"
         />
-        <FormField 
-          id="birth_date" 
-          data-cy="user-form-birth-date" 
-          :label="t('entities.user.birthDate.label')" 
-          type="date" 
+        <FormField
+          id="birth_date"
+          data-cy="user-form-birth-date"
+          :label="t('entities.user.birthDate.label')"
+          type="date"
           v-model:value="localForm.birth_date"
         />
       </div>
     </div>
     <div v-if="!editingEntity" class="mt-3 grid grid-cols-2 gap-3">
-      <FormField 
-        id="password" 
-        data-cy="user-form-password" 
-        :label="t('entities.user.password.label')" 
-        type="password" 
-        v-model:value="localForm.password" 
+      <FormField
+        id="password"
+        data-cy="user-form-password"
+        :label="t('entities.user.password.label')"
+        type="password"
+        v-model:value="localForm.password"
         :placeholder="t('entities.user.password.placeholder')"
         autocomplete="new-password"
       />
-      <FormField 
-        id="password_confirmation" 
-        data-cy="user-form-password-confirmation" 
-        :label="t('entities.user.passwordConfirmation.label')" 
-        type="password" 
-        v-model:value="localForm.password_confirmation" 
+      <FormField
+        id="password_confirmation"
+        data-cy="user-form-password-confirmation"
+        :label="t('entities.user.passwordConfirmation.label')"
+        type="password"
+        v-model:value="localForm.password_confirmation"
         :placeholder="t('entities.user.passwordConfirmation.placeholder')"
         autocomplete="new-password"
       />
     </div>
     <div v-else class="mt-3 grid grid-cols-2 gap-3">
-      <FormField 
-        id="password" 
-        data-cy="user-form-password" 
-        :label="t('entities.user.password.label')" 
-        type="password" 
-        v-model:value="localForm.password" 
+      <FormField
+        id="password"
+        data-cy="user-form-password"
+        :label="t('entities.user.password.label')"
+        type="password"
+        v-model:value="localForm.password"
         :placeholder="t('entities.user.passwordChange.placeholder')"
         autocomplete="new-password"
       />
-      <FormField 
-        id="password_confirmation" 
-        data-cy="user-form-password-confirmation" 
-        :label="t('entities.user.passwordConfirmation.label')" 
-        type="password" 
-        v-model:value="localForm.password_confirmation" 
+      <FormField
+        id="password_confirmation"
+        data-cy="user-form-password-confirmation"
+        :label="t('entities.user.passwordConfirmation.label')"
+        type="password"
+        v-model:value="localForm.password_confirmation"
         :placeholder="t('entities.user.passwordConfirmation.placeholder')"
         autocomplete="new-password"
       />
@@ -144,21 +144,7 @@ const localForm = computed({
 // Obtém businessId para buscar roles
 // ⚠️ NOTA: business_id vem do auth.user (injetado pelo middleware para contexto de sessão)
 const auth = useAuthStore(pinia)
-const businessId = computed(() => {
-  // Tenta obter do auth.user (injetado pelo middleware)
-  if (auth?.user?.business_id) {
-    return Number(auth.user.business_id)
-  }
-  // Fallback: tenta obter do membership do auth
-  if (auth?.membership?.business_id) {
-    return Number(auth.membership.business_id)
-  }
-  // Fallback: tenta obter do business do auth
-  if (auth?.business?.business_id) {
-    return Number(auth.business.business_id)
-  }
-  return 0
-})
+const { businessId } = storeToRefs(auth)
 
 // Busca opções de status dinamicamente
 const statusQuery = useUserStatusOptions('value')
@@ -207,7 +193,7 @@ const roleOptions = computed(() => {
   // Se catálogo vazio, tenta usar dados do query
   const queryData = rolesQuery.data?.value
   const queryRows = queryData?.rows || []
-  
+
   if (Array.isArray(queryRows) && queryRows.length > 0) {
     return queryRows
       .filter((role: any) => {
@@ -236,4 +222,3 @@ const displayStatus = computed({
   },
 })
 </script>
-
