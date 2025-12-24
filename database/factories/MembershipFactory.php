@@ -11,18 +11,12 @@ class MembershipFactory extends Factory
 
     public function definition(): array
     {
-        $userId = \App\Models\User::inRandomOrder()->value('id');
-        $businessId = \App\Models\Business::inRandomOrder()->value('business_id');
-        $businessUnitId = \App\Models\BusinessUnit::inRandomOrder()->value('business_unit_id');
-        $roleId = \App\Models\Role::inRandomOrder()->value('role_id');
-        $statusId = \App\Models\Lookup::where('type', 'status')->where('value', 'active')->value('lookup_id');
-
         return [
-            'user_id' => $userId,
-            'business_id' => $businessId,
-            'business_unit_id' => $businessUnitId,
-            'role_id' => $roleId,
-            'status_lookup_id' => $statusId,
+            'user_id' => \App\Models\User::factory(),
+            'business_id' => \App\Models\Business::factory(),
+            'business_unit_id' => \App\Models\BusinessUnit::factory(),
+            'role_id' => \App\Models\Role::factory(),
+            'status' => fake()->randomElement(['active', 'inactive', 'pending']),
         ];
     }
 }
