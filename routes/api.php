@@ -84,6 +84,15 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Route::get('appointments/sync', [\App\Http\Controllers\Api\AppointmentController::class, 'sync']);
     Route::get('sale-items/sync', [\App\Http\Controllers\Api\SaleItemController::class, 'sync']);
     Route::get('system-notifications/sync', [\App\Http\Controllers\Api\SystemNotificationController::class, 'sync']);
+    Route::get('patient-feedbacks/sync', [\App\Http\Controllers\Api\PatientFeedbackController::class, 'sync']);
+    Route::get('appointment-integrations/sync', [\App\Http\Controllers\Api\AppointmentIntegrationController::class, 'sync']);
+    Route::get('calendar-integrations/sync', [\App\Http\Controllers\Api\CalendarIntegrationController::class, 'sync']);
+    Route::get('schedule-overrides/sync', [\App\Http\Controllers\Api\ScheduleOverrideController::class, 'sync']);
+    Route::get('notification-settings/sync', [\App\Http\Controllers\Api\NotificationSettingController::class, 'sync']);
+    Route::get('memberships/sync', [\App\Http\Controllers\Api\MembershipController::class, 'sync']);
+    Route::get('anamnesis-answers/sync', [\App\Http\Controllers\Api\AnamnesisAnswerController::class, 'sync']);
+    Route::get('anamnesis-question-scopes/sync', [\App\Http\Controllers\Api\AnamnesisQuestionScopeController::class, 'sync']);
+    Route::get('user-work-schedules/sync', [\App\Http\Controllers\Api\UserWorkScheduleController::class, 'sync']);
     Route::get('anamnesis-questions/globals', [\App\Http\Controllers\Api\AnamnesisQuestionController::class, 'globals']);
     Route::get('anamnesis-questions/active', [\App\Http\Controllers\Api\AnamnesisQuestionController::class, 'active']);
     Orion::resource('anamnesis-answers', \App\Http\Controllers\Api\AnamnesisAnswerController::class);
@@ -124,9 +133,9 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Route::get('service-categories/sync', [\App\Http\Controllers\Api\ServiceCategoryController::class, 'sync']);
     Orion::resource('service-categories', \App\Http\Controllers\Api\ServiceCategoryController::class);
     Orion::resource('service-package-items', \App\Http\Controllers\Api\ServicePackageItemController::class);
-    Route::post('service-package-items/sync', [\App\Http\Controllers\Api\ServicePackageItemController::class, 'sync']);
+    Route::get('service-package-items/sync', [\App\Http\Controllers\Api\ServicePackageItemController::class, 'sync']);
     Orion::resource('service-packages', \App\Http\Controllers\Api\ServicePackageController::class);
-    Route::post('service-packages/sync', [\App\Http\Controllers\Api\ServicePackageController::class, 'sync']);
+    Route::get('service-packages/sync', [\App\Http\Controllers\Api\ServicePackageController::class, 'sync']);
     Orion::resource('services', \App\Http\Controllers\Api\ServiceController::class);
     Orion::resource('users', \App\Http\Controllers\Api\UserController::class);
     Orion::resource('roles', \App\Http\Controllers\Api\RoleController::class);

@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\ServicePackageItemRequest;
+use App\Http\Requests\SyncServicePackageItemsRequest;
 use App\Models\ServicePackageItem;
-use App\Support\SyncValidator;
 use Illuminate\Support\Carbon;
 
 class ServicePackageItemController extends ResourceController
@@ -31,9 +31,9 @@ class ServicePackageItemController extends ResourceController
         return ['service_package_item_id', 'service_package_id', 'service_id', 'created_at', 'updated_at'];
     }
 
-    public function sync(\Illuminate\Http\Request $request)
+    public function sync(SyncServicePackageItemsRequest $request)
     {
-        $validated = SyncValidator::validate($request, true);
+        $validated = $request->validated();
         $businessId = (int) ($validated['business_id'] ?? 0);
         $updatedSince = $validated['updated_since'] ?? null;
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;

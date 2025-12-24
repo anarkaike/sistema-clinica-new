@@ -31,6 +31,9 @@ class LookupSecurityTest extends TestCase
     public function test_sql_injection_in_type_field(): void
     {
         $ctx = $this->bootTenant();
+        // Cria um lookup para verificar que a tabela funciona
+        $testLookup = Lookup::factory()->create();
+
         $maliciousType = "'; DROP TABLE lookups; --";
 
         $payload = [
@@ -49,13 +52,16 @@ class LookupSecurityTest extends TestCase
         // O importante é que não deve executar SQL malicioso
         $this->assertContains($res->status(), [201, 422], 'Deve criar ou rejeitar, mas não executar SQL');
 
-        // Verifica que a tabela ainda existe
-        $this->assertDatabaseHas('lookups', ['type' => 'status'] ?? []);
+        // Verifica que a tabela ainda existe e o lookup de teste ainda está lá
+        $this->assertDatabaseHas('lookups', ['lookup_id' => $testLookup->lookup_id]);
     }
 
     public function test_sql_injection_in_value_field(): void
     {
         $ctx = $this->bootTenant();
+        // Cria um lookup para verificar que a tabela funciona
+        $testLookup = Lookup::factory()->create();
+
         $maliciousValue = "1' OR '1'='1";
 
         $payload = [
@@ -71,13 +77,16 @@ class LookupSecurityTest extends TestCase
             ->postJson('/api/v1/lookups', $payload);
 
         $this->assertContains($res->status(), [201, 422]);
-        // Verifica que não houve SQL injection
-        $this->assertDatabaseHas('lookups', ['type' => 'status'] ?? []);
+        // Verifica que não houve SQL injection - o lookup de teste ainda existe
+        $this->assertDatabaseHas('lookups', ['lookup_id' => $testLookup->lookup_id]);
     }
 
     public function test_sql_injection_in_label_field(): void
     {
         $ctx = $this->bootTenant();
+        // Cria um lookup para verificar que a tabela funciona
+        $testLookup = Lookup::factory()->create();
+
         $maliciousLabel = "'; DELETE FROM lookups WHERE '1'='1";
 
         $payload = [
@@ -93,8 +102,8 @@ class LookupSecurityTest extends TestCase
             ->postJson('/api/v1/lookups', $payload);
 
         $this->assertContains($res->status(), [201, 422]);
-        // Verifica que não houve SQL injection
-        $this->assertDatabaseHas('lookups', ['type' => 'status'] ?? []);
+        // Verifica que não houve SQL injection - o lookup de teste ainda existe
+        $this->assertDatabaseHas('lookups', ['lookup_id' => $testLookup->lookup_id]);
     }
 
     public function test_xss_in_label_field(): void
@@ -194,6 +203,9 @@ class LookupSecurityTest extends TestCase
     public function test_sql_injection_in_filter_parameter(): void
     {
         $ctx = $this->bootTenant();
+        // Cria um lookup para verificar que a tabela funciona
+        $testLookup = Lookup::factory()->create();
+
         $maliciousFilter = "'; DROP TABLE lookups; --";
 
         $res = $this
@@ -202,13 +214,16 @@ class LookupSecurityTest extends TestCase
 
         // Deve retornar 200 (sem resultados) ou 422, não executar SQL
         $this->assertContains($res->status(), [200, 422]);
-        // Verifica que a tabela ainda existe
-        $this->assertDatabaseHas('lookups', ['type' => 'status'] ?? []);
+        // Verifica que a tabela ainda existe - o lookup de teste ainda está lá
+        $this->assertDatabaseHas('lookups', ['lookup_id' => $testLookup->lookup_id]);
     }
 
     public function test_sql_injection_in_search_parameter(): void
     {
         $ctx = $this->bootTenant();
+        // Cria um lookup para verificar que a tabela funciona
+        $testLookup = Lookup::factory()->create();
+
         $maliciousSearch = "1' UNION SELECT * FROM users --";
 
         $res = $this
@@ -217,8 +232,8 @@ class LookupSecurityTest extends TestCase
 
         // Deve retornar 200 (sem resultados) ou 422, não executar SQL
         $this->assertContains($res->status(), [200, 422]);
-        // Verifica que não houve SQL injection
-        $this->assertDatabaseHas('lookups', ['type' => 'status'] ?? []);
+        // Verifica que não houve SQL injection - o lookup de teste ainda existe
+        $this->assertDatabaseHas('lookups', ['lookup_id' => $testLookup->lookup_id]);
     }
 
     public function test_sql_injection_in_sort_parameter(): void

@@ -284,4 +284,3 @@ class SaleSyncTest extends TestCase
         $this->assertContains($sale3->sale_id, $changedIds); // Deve aparecer
     }
 }
-

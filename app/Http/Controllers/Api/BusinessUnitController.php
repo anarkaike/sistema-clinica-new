@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\BusinessUnitRequest;
+use App\Http\Requests\SyncBusinessUnitsRequest;
 use App\Http\Resources\BusinessUnitResource;
 use App\Models\BusinessUnit;
 use App\Repositories\Contracts\BusinessUnitRepositoryInterface;
 use App\Services\BusinessUnitService;
-use App\Support\SyncValidator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Orion\Http\Requests\Request;
@@ -73,9 +73,9 @@ class BusinessUnitController extends ResourceController
         return $query;
     }
 
-    public function sync(\Illuminate\Http\Request $request)
+    public function sync(SyncBusinessUnitsRequest $request)
     {
-        $validated = SyncValidator::validate($request, true);
+        $validated = $request->validated();
         $businessId = (int) ($validated['business_id'] ?? 0);
         $updatedSince = $validated['updated_since'] ?? null;
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;
