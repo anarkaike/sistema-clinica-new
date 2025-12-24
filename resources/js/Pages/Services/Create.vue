@@ -55,11 +55,13 @@ import { useCreateService } from '@modules/services/data/queries'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { translateIssues } from '@common/i18n/zod'
+import { storeToRefs } from 'pinia'
 
 const { t } = useI18n()
 const auth = useAuthStore(pinia)
-const business_id = Number(auth?.user?.business_id || 0)
-const form = reactive({ business_id, name: '', description: '', duration_minutes: 30, price: 0, price_promotional: 0, is_active: true, is_package_only: false })
+const { businessId } = storeToRefs(auth)
+
+const form = reactive({ business_id: businessId.value, name: '', description: '', duration_minutes: 30, price: 0, price_promotional: 0, is_active: true, is_package_only: false })
 const saving = ref(false)
 const error = ref('')
 const success = ref('')
