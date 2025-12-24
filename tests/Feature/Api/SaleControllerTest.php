@@ -179,10 +179,19 @@ class SaleControllerTest extends TestCase
         ]);
         $sale = $sale->fresh();
 
+        // Debug: verificar se o modelo foi criado corretamente
+        $this->assertNotNull($sale->business_id, 'Sale deve ter business_id');
+        $this->assertEquals($ctx['business']->business_id, $sale->business_id, 'Sale deve ter o business_id correto');
+
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
             ->getJson('/api/v1/sales/'.$sale->sale_id);
+
+        // Debug: verificar resposta
+        if ($res->status() !== 200) {
+            $this->fail('Expected 200 but got '.$res->status().'. Response: '.$res->getContent());
+        }
 
         $res->assertStatus(200);
         $res->assertJsonPath('data.sale_id', $sale->sale_id);
