@@ -76,23 +76,7 @@ const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null
 const userStatusOptions = useUserStatusOptions('value')
 
 const auth = useAuthStore(pinia)
-// ⚠️ NOTA: business_id vem do auth.user (injetado pelo middleware HandleInertiaRequests para contexto de sessão)
-// Isso é válido para contexto de sessão, mas users NÃO têm business_id diretamente na tabela
-const businessId = computed(() => {
-  // Tenta obter do auth.user (injetado pelo middleware)
-  if (auth?.user?.business_id) {
-    return Number(auth.user.business_id)
-  }
-  // Fallback: tenta obter do membership do auth
-  if (auth?.membership?.business_id) {
-    return Number(auth.membership.business_id)
-  }
-  // Fallback: tenta obter do business do auth
-  if (auth?.business?.business_id) {
-    return Number(auth.business.business_id)
-  }
-  return 0
-})
+const { businessId } = storeToRefs(auth)
 
 // Cria factory de filtros
 const filterFactory = new FilterCategoryFactory(businessId)
