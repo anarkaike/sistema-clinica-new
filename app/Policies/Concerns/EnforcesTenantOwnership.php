@@ -3,8 +3,9 @@
 namespace App\Policies\Concerns;
 
 use App\Models\User;
-use Illuminate\Database\Eloquent\Model;
 use App\Services\TenantContext;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 trait EnforcesTenantOwnership
 {
@@ -23,7 +24,12 @@ trait EnforcesTenantOwnership
                 }
             }
         } catch (\Throwable $e) {
+            Log::debug('EnforcesTenantOwnership::userBusinessId - Error getting context', [
+                'error' => $e->getMessage(),
+                'user_id' => $user->id,
+            ]);
         }
+
         return $user->memberships()
             ->orderBy('created_at', 'desc')
             ->orderBy('membership_id', 'desc')
@@ -32,11 +38,37 @@ trait EnforcesTenantOwnership
 
     protected function modelTenantId(Model $model): ?int
     {
-        if (isset($model->business_id) && (int) $model->business_id) {
-            return (int) $model->business_id;
+        // Se o modelo tem uma chave mas não está carregado (não existe ou não tem atributos),
+        // tentar recarregar do banco
+        if ($model->getKey() && (! $model->exists || empty($model->getAttributes()))) {
+            try {
+                $freshModel = $model->fresh();
+                if ($freshModel) {
+                    $model = $freshModel;
+                }
+            } catch (\Throwable $e) {
+                Log::debug('EnforcesTenantOwnership::modelTenantId - Error refreshing model', [
+                    'error' => $e->getMessage(),
+                    'model_class' => get_class($model),
+                    'model_key' => $model->getKey(),
+                ]);
+            }
         }
-        if (isset($model->created_by_business_id) && (int) $model->created_by_business_id) {
-            return (int) $model->created_by_business_id;
+
+        // Verificar business_id primeiro (mais comum)
+        if (isset($model->business_id)) {
+            $businessId = (int) $model->business_id;
+            if ($businessId > 0) {
+                return $businessId;
+            }
+        }
+
+        // Fallback para created_by_business_id
+        if (isset($model->created_by_business_id)) {
+            $businessId = (int) $model->created_by_business_id;
+            if ($businessId > 0) {
+                return $businessId;
+            }
         }
 
         return null;
@@ -47,11 +79,39 @@ trait EnforcesTenantOwnership
         $userBiz = $this->userBusinessId($user);
         $modelBiz = $this->modelTenantId($model);
 
+        // Log detalhado para diagnóstico
+        $logContext = [
+            'policy' => static::class,
+            'method' => debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 2)[1]['function'] ?? 'unknown',
+            'user_id' => $user->id,
+            'user_business_id' => $userBiz,
+            'model_class' => get_class($model),
+            'model_key' => $model->getKey(),
+            'model_business_id' => $modelBiz,
+            'model_exists' => $model->exists,
+            'model_attributes' => $model->getAttributes(),
+        ];
+
         if ($modelBiz === null) {
+            Log::debug('EnforcesTenantOwnership::owns - Model has no business_id, allowing', $logContext);
+
             return true;
         }
 
-        return $userBiz !== null && $userBiz === $modelBiz;
+        $result = $userBiz !== null && $userBiz === $modelBiz;
+
+        if (! $result) {
+            // Sempre logar falhas com INFO para garantir visibilidade em testes
+            Log::info('EnforcesTenantOwnership::owns - Authorization DENIED', array_merge($logContext, [
+                'reason' => $userBiz === null ? 'user_has_no_business' : 'business_mismatch',
+                'user_business_id' => $userBiz,
+                'model_business_id' => $modelBiz,
+                'request_headers' => request()?->headers->all() ?? [],
+                'x_business_id_header' => request()?->header('X-Business-Id'),
+            ]));
+        }
+
+        return $result;
     }
 
     public function viewAny(User $user): bool

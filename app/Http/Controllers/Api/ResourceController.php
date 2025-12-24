@@ -83,4 +83,50 @@ class ResourceController extends Controller
 
         return (bool) self::$columnCache[$key];
     }
+
+    /**
+     * Sobrescreve newModelQuery do Orion para aplicar filtro de business_id
+     * em todas as queries, incluindo show e update (não apenas index).
+     * Isso garante que a autorização funcione corretamente.
+     */
+    public function newModelQuery(): Builder
+    {
+        $query = parent::newModelQuery();
+
+        if (! $this->businessFilterEnabled()) {
+            return $query;
+        }
+
+        // Tenta obter business_id do contexto atual (request)
+        try {
+            $request = request();
+            if ($request) {
+                // Tenta obter business_id diretamente do TenantContext
+                $ctx = \App\Services\TenantContext::fromRequest($request);
+                $businessId = $ctx->businessId();
+                
+                if ($businessId) {
+                    $model = $this->resolveModel();
+                    $scope = $this->businessScopeMethod();
+                    $eloquentScopeMethod = $scope ? ('scope'.ucfirst($scope)) : null;
+
+                    if ($scope && $eloquentScopeMethod && method_exists($model, $eloquentScopeMethod)) {
+                        return $query->{$scope}($businessId);
+                    }
+
+                    $table = $model->getTable();
+                    foreach ($this->businessColumnCandidates() as $column) {
+                        if ($this->tableHasColumnCached($table, $column)) {
+                            return $query->where($table.'.'.$column, $businessId);
+                        }
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            // Se não conseguir obter o contexto, retorna query sem filtro
+            // (pode acontecer em testes ou contextos especiais)
+        }
+
+        return $query;
+    }
 }
