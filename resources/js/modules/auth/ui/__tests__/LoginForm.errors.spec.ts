@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import Antd from 'ant-design-vue'
-import { i18n } from '../../../../i18n'
+import { i18n } from '@/i18n''
 
 vi.mock('../../data/api', () => ({
   login: vi.fn(async () => null)

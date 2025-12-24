@@ -1,12 +1,12 @@
 <template>
-  <ListCard 
-    :items="items" 
-    key-field="id" 
-    v-model:expandedMap="expanded" 
-    @edit-click="(u) => $emit('edit-click', u)"
-    @delete-click="(u) => $emit('delete-click', u)"
-    @view-click="(u) => $emit('view-click', u)"
-    @dashboard-click="(u) => $emit('dashboard-click', u)"
+  <ListCard
+    :items="items"
+    key-field="id"
+    v-model:expandedMap="expanded"
+    @edit-click="editClick"
+    @delete-click="deleteClick"
+    @view-click="viewClick"
+    @dashboard-click="dashboardClick"
   >
     <template #item="{ item: u }">
       <ListEntityItem :initials="u.initials || (u.name?.slice(0,2)?.toUpperCase())" :title="u.name" :subtitle="formatSubtitle(u)" />
@@ -31,6 +31,7 @@ import { watch }                        from 'vue'
 import { useFilteredPagedList }         from '@common/lists/useFilteredPagedList'
 import { userMatches, scopeByBusiness } from '../utils/filter'
 import { useI18n } from 'vue-i18n'
+import type { User } from '../domain/model'
 
 const props = defineProps({
   businessId: { type: Number, required: true },
@@ -44,6 +45,11 @@ const props = defineProps({
 const emit = defineEmits(['edit-click', 'delete-click', 'view-click', 'dashboard-click'])
 const expanded = ref({})
 const { t } = useI18n()
+
+const editClick = (u: User) => emit('edit-click', u)
+const deleteClick = (u: User) => emit('delete-click', u)
+const viewClick = (u: User) => emit('view-click', u)
+const dashboardClick = (u: User) => emit('dashboard-click', u)
 
 const formatSubtitle = (u) => {
   const parts = [u.role || t('common.user'), u.email, u.phone].filter(Boolean)
