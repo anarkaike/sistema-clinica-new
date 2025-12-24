@@ -13,8 +13,8 @@ class MembershipFactory extends Factory
     {
         return [
             'user_id' => \App\Models\User::factory(),
-            'business_id' => \App\Models\Business::factory(),
-            'business_unit_id' => \App\Models\BusinessUnit::factory(),
+            'business_id' => $businessId = \App\Models\Business::factory(),
+            'business_unit_id' => \App\Models\BusinessUnit::factory(['business_id' => $businessId]),
             'role_id' => \App\Models\Role::factory(),
             'status' => fake()->randomElement(['active', 'inactive', 'pending']),
         ];
