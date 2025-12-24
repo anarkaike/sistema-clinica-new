@@ -53,7 +53,20 @@ class SaleItemControllerTest extends TestCase
         ]);
 
         $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
-        $item2 = SaleItem::factory()->create(['business_id' => $business2->business_id]);
+        $businessUnit2 = BusinessUnit::factory()->create(['business_id' => $business2->business_id]);
+        $userPatient2 = UserPatient::factory()->create();
+        $service2 = Service::factory()->create(['business_id' => $business2->business_id]);
+        $sale2 = Sale::factory()->create([
+            'business_id' => $business2->business_id,
+            'business_unit_id' => $businessUnit2->business_unit_id,
+            'user_patient_id' => $userPatient2->user_patient_id,
+        ]);
+        $item2 = SaleItem::factory()->create([
+            'business_id' => $business2->business_id,
+            'business_unit_id' => $businessUnit2->business_unit_id,
+            'sale_id' => $sale2->sale_id,
+            'service_id' => $service2->service_id,
+        ]);
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])

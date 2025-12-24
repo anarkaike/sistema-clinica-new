@@ -79,7 +79,7 @@ class UserRegistrationController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        // Criar membership explicitamente
+        // Criar membership explicitamente (usar updateOrCreate para evitar duplicação com observer)
         $membershipData = [
             'user_id' => $user->id,
             'business_id' => $business->business_id,
@@ -97,7 +97,14 @@ class UserRegistrationController extends Controller
             }
         }
 
-        Membership::create($membershipData);
+        // Usar updateOrCreate para evitar duplicação se o observer já criou
+        Membership::updateOrCreate(
+            [
+                'user_id' => $user->id,
+                'business_id' => $business->business_id,
+            ],
+            $membershipData
+        );
 
         // Login automático após registro
         $token = $user->createToken('auth_token')->plainTextToken;

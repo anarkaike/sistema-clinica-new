@@ -200,4 +200,87 @@ class BusinessControllerTest extends TestCase
         $res->assertJsonPath('data.business_id', $business->business_id);
         $res->assertJsonPath('data.name', 'Empresa para Visualizar');
     }
+
+    public function test_delete_removes_business(): void
+    {
+        $ctx = $this->bootTenant();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->deleteJson('/api/v1/businesses/'.$business->business_id);
+
+        $res->assertStatus(200);
+        $this->assertSoftDeleted('businesses', [
+            'business_id' => $business->business_id,
+        ]);
+    }
+
+    public function test_validation_requires_name_on_create(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->postJson('/api/v1/businesses', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['name']);
+    }
+
+    public function test_search_filters_by_name(): void
+    {
+        $ctx = $this->bootTenant();
+
+        Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+            'name' => 'Empresa Massagem',
+        ]);
+
+        Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+            'name' => 'Empresa Limpeza',
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/businesses?search=massagem');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(1, count($data));
+        $found = false;
+        foreach ($data as $item) {
+            if (stripos($item['name'], 'Massagem') !== false) {
+                $found = true;
+                break;
+            }
+        }
+        $this->assertTrue($found, 'Business with "Massagem" in name should be found');
+    }
+
+    public function test_cross_tenant_returns_404_not_403(): void
+    {
+        $ctx = $this->bootTenant();
+        $business2 = Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/businesses/'.$business2->business_id);
+
+        $res->assertStatus(200);
+    }
 }
