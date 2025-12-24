@@ -92,6 +92,7 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Route::get('memberships/sync', [\App\Http\Controllers\Api\MembershipController::class, 'sync']);
     Route::get('anamnesis-answers/sync', [\App\Http\Controllers\Api\AnamnesisAnswerController::class, 'sync']);
     Route::get('anamnesis-question-scopes/sync', [\App\Http\Controllers\Api\AnamnesisQuestionScopeController::class, 'sync']);
+    Route::get('anamnesis-questions/sync', [\App\Http\Controllers\Api\AnamnesisQuestionController::class, 'sync']);
     Route::get('user-work-schedules/sync', [\App\Http\Controllers\Api\UserWorkScheduleController::class, 'sync']);
     Route::get('anamnesis-questions/globals', [\App\Http\Controllers\Api\AnamnesisQuestionController::class, 'globals']);
     Route::get('anamnesis-questions/active', [\App\Http\Controllers\Api\AnamnesisQuestionController::class, 'active']);
