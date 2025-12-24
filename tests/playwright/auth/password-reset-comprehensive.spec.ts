@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test'
 import { LoginPage } from '../page-objects/LoginPage'
 import { DashboardPage } from '../page-objects/DashboardPage'
-import { createTestCleanup, TestDataFactory } from '../utils/test-data'
-import { expectURL, expectOnDashboard } from '../utils/common-helpers'
+import { createTestCleanup } from '../utils/test-cleanup'
+import { TestDataFactory } from '../factories'
+import { expectURL } from '../utils/custom-assertions'
+import { expectOnDashboard } from '../utils/common-helpers'
 
 test.describe('Recuperação de Senha - Testes E2E Completos', () => {
   let cleanup: ReturnType<typeof createTestCleanup>
@@ -93,7 +95,7 @@ test.describe('Recuperação de Senha - Testes E2E Completos', () => {
     
     // Se o token for válido, deve redirecionar para formulário de nova senha
     // Como não temos acesso direto ao token gerado, vamos testar o fluxo completo
-    await loginPage.goto(`/login?page=forgot-new-password&email=${encodeURIComponent(email)}&token=validtoken`)
+    await page.goto(`/login?page=forgot-new-password&email=${encodeURIComponent(email)}&token=validtoken`)
 
     // Se token for inválido, deve mostrar erro
     // Se válido, deve mostrar formulário
@@ -202,7 +204,7 @@ test.describe('Recuperação de Senha - Testes E2E Completos', () => {
 
     const loginPage = new LoginPage(page)
     await loginPage.goto()
-    await loginPage.clickForgotPassword()
+    await loginPage.clickForgotPasswordLink()
 
     // Interceptar requisição para simular delay
     await page.route('**/v1/auth/forgot-password', async (route) => {

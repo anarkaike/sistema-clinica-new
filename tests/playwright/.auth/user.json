@@ -1,4 +1,57 @@
 {
-  "cookies": [],
-  "origins": []
+  "cookies": [
+    {
+      "name": "XSRF-TOKEN",
+      "value": "eyJpdiI6InMxU012elY5dDJtenpiSUNFWmFVSFE9PSIsInZhbHVlIjoiUHVMcXA4eDBoTzVZQmxxWUxLclc3VkU1cVBPWWs5K0EvTHhKSC9xQmJHUHZkTWM1aUpYZUxVL1NqUDBObjVWbVMwWEFQajVyYlFqTUtRQXB1TnVxcmJmdGV2dUNIUDNBOFhsd2JpckphUWJGSzV0dDAya1JvNFZDL2hRMXRzeG0iLCJtYWMiOiJkNGEwMzIxZTc1MDJlZjNiMzk3YzhlOGQ4Nzc4Mzc1MzkxZjJkMDM3MzQwMTgxYjg0MmUwMjczMWM3OTcxZDU5IiwidGFnIjoiIn0%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1766553674.118877,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "laravel-session",
+      "value": "eyJpdiI6IjhMdDMvTzRjNkw2cWNQYXQwYUxwb3c9PSIsInZhbHVlIjoiU1FVZ3V0azJ2cWJXNjFBNkNTaXNaTTU4bnY1a0hCRld6ZXkrSVJZNDc1MlhFV2NKdGJzb0d4eHdLWitmMHFnMVhQUUVoSGFCSmJkUllZVFlrOXNRaGpOb0MxZUh3eDhXMVNqTmZUYlEvMVZLMUJWQTVheTVEampZY1JqQ3ZobEEiLCJtYWMiOiJkNzI1Y2YxOGIwOGM2ZjZmN2M1NWE0MWFmN2ZkNmVhNDIyNTlkYTc2Y2M5NzVlZWFiMGVjYzBiMTkzMGM2ZjU5IiwidGFnIjoiIn0%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1766553674.126142,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "Mtkf3y78InsHEcdTg3r9lq7jqBHfKS0nHg9GLCkc",
+      "value": "eyJpdiI6IldzZVp3eEEycXFQcGVXeks4VnFaS3c9PSIsInZhbHVlIjoicEt3bUtkNDlWUVBiTElNeU1yZFc4ajZYejZnL2t5KzZkZEQxVTN2UzJQdFhSZVpXSU1LS0xWRjYyZFRiQTNxNjM1UDJua3JHR21xT2RnUW9La1d5bUU4dUVJYWdoN2p6ekFaeFRJZ1RMRHo4UHZ1TlhUQ085VzJ1QWZFWktmL05SeTlVb3IxdjdyWkxTMmdkaThLeUZxU1pYamIxSk1JbHhreEY0MnI2TGd6dFh6RkxnTzc1R1hXU1hSTjFMMGlnRFlCY2FYMEtKbEdqZVBqYm5Ndkp4NjZhL01UeWxWd3JtcER5bXlLQmYwaC9CZEMrUTF2UnYzTWdZdVpOWFVNbEhweU95RDJzMkZXYlhNVm9lSHp4NHQ2bjhjZEs3SkJFSk53T09iUitPTVBrNURmS25MdFB1dHlpU3NGODUxSCsrVEJrejJwZVMva2YvMEJ3MWxWVmtrcHU4UVdpNFRYUnVRWndBaUt5aGp2OXFtOUVLb0E1c3RpN25jRzhPSXRVT2pRaUpKMmhzSmhIV1hOTlQ4YXo0YVo5QVR3cHlzai8vQ05paDNENXZGSFh5SmRLMlJ0MktjTHlhcVpWeUE0ayIsIm1hYyI6Ijg3MmJjNjE1ZDhmYmE2YTRmMGNhOTU5MWFjNTVkNjJjNmU4M2IxYmMxNmMyN2I3NTUxY2M2OGFiN2Y2OTQyOGQiLCJ0YWciOiIifQ%3D%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1766553674.126256,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "http://localhost:8000",
+      "localStorage": [
+        {
+          "name": "userLocale",
+          "value": "pt-BR"
+        },
+        {
+          "name": "users",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "services",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "market_verticals",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        }
+      ]
+    }
+  ]
 }

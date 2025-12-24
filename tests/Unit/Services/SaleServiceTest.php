@@ -323,4 +323,208 @@ class SaleServiceTest extends TestCase
 
         $this->assertInstanceOf(Sale::class, $result);
     }
+
+    public function test_recalculate_totals_handles_multiple_items_with_precision(): void
+    {
+        $data = $this->createSale([
+            'total_amount' => 0,
+            'discount_amount' => 0,
+            'final_amount' => 0,
+        ]);
+        $sale = $data['sale'];
+
+        SaleItem::factory()->create([
+            'business_id' => $data['business']->business_id,
+            'business_unit_id' => $data['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $data['service']->service_id,
+            'total_price' => 10.33,
+        ]);
+        SaleItem::factory()->create([
+            'business_id' => $data['business']->business_id,
+            'business_unit_id' => $data['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $data['service']->service_id,
+            'total_price' => 20.67,
+        ]);
+        SaleItem::factory()->create([
+            'business_id' => $data['business']->business_id,
+            'business_unit_id' => $data['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $data['service']->service_id,
+            'total_price' => 5.00,
+        ]);
+
+        $this->repository->shouldReceive('find')
+            ->once()
+            ->with($sale->sale_id)
+            ->andReturn($sale);
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($sale->sale_id, [
+                'total_amount' => 36.00,
+                'final_amount' => 36.00,
+            ])
+            ->andReturn(true);
+
+        $result = $this->service->recalculateTotals($sale->sale_id);
+
+        $this->assertInstanceOf(Sale::class, $result);
+    }
+
+    public function test_recalculate_totals_handles_large_discount(): void
+    {
+        $data = $this->createSale([
+            'total_amount' => 0,
+            'discount_amount' => 1000.00,
+            'final_amount' => 0,
+        ]);
+        $sale = $data['sale'];
+
+        SaleItem::factory()->create([
+            'business_id' => $data['business']->business_id,
+            'business_unit_id' => $data['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $data['service']->service_id,
+            'total_price' => 500.00,
+        ]);
+
+        $this->repository->shouldReceive('find')
+            ->once()
+            ->with($sale->sale_id)
+            ->andReturn($sale);
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($sale->sale_id, [
+                'total_amount' => 500.00,
+                'final_amount' => 0,
+            ])
+            ->andReturn(true);
+
+        $result = $this->service->recalculateTotals($sale->sale_id);
+
+        $this->assertInstanceOf(Sale::class, $result);
+        $this->assertGreaterThanOrEqual(0, $result->final_amount);
+    }
+
+    public function test_recalculate_totals_handles_exact_discount_match(): void
+    {
+        $data = $this->createSale([
+            'total_amount' => 0,
+            'discount_amount' => 100.00,
+            'final_amount' => 0,
+        ]);
+        $sale = $data['sale'];
+
+        SaleItem::factory()->create([
+            'business_id' => $data['business']->business_id,
+            'business_unit_id' => $data['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $data['service']->service_id,
+            'total_price' => 100.00,
+        ]);
+
+        $this->repository->shouldReceive('find')
+            ->once()
+            ->with($sale->sale_id)
+            ->andReturn($sale);
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($sale->sale_id, [
+                'total_amount' => 100.00,
+                'final_amount' => 0,
+            ])
+            ->andReturn(true);
+
+        $result = $this->service->recalculateTotals($sale->sale_id);
+
+        $this->assertInstanceOf(Sale::class, $result);
+        $this->assertEquals(0, $result->final_amount);
+    }
+
+    public function test_recalculate_totals_validates_sale_id_type(): void
+    {
+        $this->repository->shouldReceive('find')
+            ->once()
+            ->with(0)
+            ->andReturn(null);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Sale 0 not found');
+
+        $this->service->recalculateTotals(0);
+    }
+
+    public function test_recalculate_totals_handles_negative_discount(): void
+    {
+        $data = $this->createSale([
+            'total_amount' => 0,
+            'discount_amount' => -10.00,
+            'final_amount' => 0,
+        ]);
+        $sale = $data['sale'];
+
+        SaleItem::factory()->create([
+            'business_id' => $data['business']->business_id,
+            'business_unit_id' => $data['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $data['service']->service_id,
+            'total_price' => 100.00,
+        ]);
+
+        $this->repository->shouldReceive('find')
+            ->once()
+            ->with($sale->sale_id)
+            ->andReturn($sale);
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($sale->sale_id, [
+                'total_amount' => 100.00,
+                'final_amount' => 110.00,
+            ])
+            ->andReturn(true);
+
+        $result = $this->service->recalculateTotals($sale->sale_id);
+
+        $this->assertInstanceOf(Sale::class, $result);
+    }
+
+    public function test_recalculate_totals_handles_very_large_amounts(): void
+    {
+        $data = $this->createSale([
+            'total_amount' => 0,
+            'discount_amount' => 0,
+            'final_amount' => 0,
+        ]);
+        $sale = $data['sale'];
+
+        SaleItem::factory()->create([
+            'business_id' => $data['business']->business_id,
+            'business_unit_id' => $data['businessUnit']->business_unit_id,
+            'sale_id' => $sale->sale_id,
+            'service_id' => $data['service']->service_id,
+            'total_price' => 999999.99,
+        ]);
+
+        $this->repository->shouldReceive('find')
+            ->once()
+            ->with($sale->sale_id)
+            ->andReturn($sale);
+
+        $this->repository->shouldReceive('update')
+            ->once()
+            ->with($sale->sale_id, [
+                'total_amount' => 999999.99,
+                'final_amount' => 999999.99,
+            ])
+            ->andReturn(true);
+
+        $result = $this->service->recalculateTotals($sale->sale_id);
+
+        $this->assertInstanceOf(Sale::class, $result);
+    }
 }

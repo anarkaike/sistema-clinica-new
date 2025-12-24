@@ -471,4 +471,266 @@ class BusinessUnitControllerTest extends TestCase
         $this->assertArrayHasKey('hours', $data);
         $this->assertCount(1, $data['hours']);
     }
+
+    public function test_filter_by_name(): void
+    {
+        $ctx = $this->bootTenant();
+
+        BusinessUnit::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Unidade Filtrada',
+        ]);
+
+        BusinessUnit::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Outra Unidade',
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/business-units?filter[name]=Filtrada');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(1, count($data));
+        $found = false;
+        foreach ($data as $item) {
+            if (stripos($item['name'], 'Filtrada') !== false) {
+                $found = true;
+                break;
+            }
+        }
+        $this->assertTrue($found);
+    }
+
+    public function test_filter_by_business_id(): void
+    {
+        $ctx = $this->bootTenant();
+        $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
+        $unit2 = BusinessUnit::factory()->create(['business_id' => $business2->business_id]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/business-units?filter[business_id]='.$ctx['business']->business_id);
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        foreach ($data as $item) {
+            $this->assertEquals($ctx['business']->business_id, $item['business_id']);
+        }
+    }
+
+    public function test_search_by_phone(): void
+    {
+        $ctx = $this->bootTenant();
+
+        BusinessUnit::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Unidade Telefone',
+            'phone' => '11987654321',
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/business-units?search=98765');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(1, count($data));
+    }
+
+    public function test_search_by_address(): void
+    {
+        $ctx = $this->bootTenant();
+
+        BusinessUnit::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Unidade Endereço',
+            'address' => 'Rua das Flores, 123',
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/business-units?search=Flores');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(1, count($data));
+    }
+
+    public function test_update_without_hours_preserves_existing_hours(): void
+    {
+        $ctx = $this->bootTenant();
+
+        BusinessUnitHour::factory()->create([
+            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'day_of_week' => 1,
+            'opening_time' => '09:00',
+            'closing_time' => '18:00',
+            'is_closed' => false,
+        ]);
+
+        $payload = [
+            'name' => 'Nome Atualizado',
+            'email' => $ctx['unit']->email,
+            'timezone' => 'America/Sao_Paulo',
+            'currency' => 'BRL',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->putJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id, $payload);
+
+        $res->assertStatus(200);
+        $this->assertDatabaseHas('business_unit_hours', [
+            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'day_of_week' => 1,
+        ]);
+    }
+
+    public function test_validation_rejects_invalid_email_format(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Unidade Teste',
+            'email' => 'email-invalido',
+            'timezone' => 'America/Sao_Paulo',
+            'currency' => 'BRL',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/business-units', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['email']);
+    }
+
+    public function test_validation_rejects_invalid_timezone(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Unidade Teste',
+            'email' => 'teste@test.com',
+            'timezone' => 'Invalid/Timezone',
+            'currency' => 'BRL',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/business-units', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['timezone']);
+    }
+
+    public function test_validation_rejects_invalid_currency(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Unidade Teste',
+            'email' => 'teste@test.com',
+            'timezone' => 'America/Sao_Paulo',
+            'currency' => 'INVALID',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/business-units', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['currency']);
+    }
+
+    public function test_update_validation_requires_email_when_provided(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'name' => 'Nome Atualizado',
+            'email' => 'invalid-email',
+            'timezone' => 'America/Sao_Paulo',
+            'currency' => 'BRL',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->putJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id, $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['email']);
+    }
+
+    public function test_cannot_access_deleted_unit(): void
+    {
+        $ctx = $this->bootTenant();
+        $ctx['unit']->delete();
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id);
+
+        $res->assertStatus(404);
+    }
+
+    public function test_index_excludes_deleted_units(): void
+    {
+        $ctx = $this->bootTenant();
+        $deletedUnit = BusinessUnit::factory()->create(['business_id' => $ctx['business']->business_id]);
+        $deletedUnit->delete();
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/business-units');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $ids = array_column($data, 'id');
+        $this->assertNotContains($deletedUnit->business_unit_id, $ids);
+    }
+
+    public function test_update_hours_with_invalid_day_of_week(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'name' => $ctx['unit']->name,
+            'email' => $ctx['unit']->email,
+            'timezone' => 'America/Sao_Paulo',
+            'currency' => 'BRL',
+            'hours' => [
+                [
+                    'day_of_week' => 99,
+                    'opening_time' => '09:00',
+                    'closing_time' => '18:00',
+                    'is_closed' => false,
+                ],
+            ],
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->putJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id, $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['hours.0.day_of_week']);
+    }
 }
