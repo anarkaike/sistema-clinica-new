@@ -97,8 +97,9 @@ export default defineConfig({
   ],
 
   // Servidor web para desenvolvimento (opcional)
+  // Usa --env=testing para carregar .env.testing durante os testes E2E
   webServer: {
-    command: 'php artisan serve --host=127.0.0.1 --port=8000 --no-interaction',
+    command: 'php artisan serve --host=127.0.0.1 --port=8000 --env=testing --no-interaction',
     url: 'http://127.0.0.1:8000',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,

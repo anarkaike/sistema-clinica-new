@@ -3,6 +3,8 @@
     :items="items"
     key-field="id"
     v-model:expandedMap="expanded"
+    :showEditButton="true"
+    :showDeleteButton="true"
     @edit-click="editClick"
     @delete-click="deleteClick"
     @view-click="viewClick"
@@ -31,7 +33,6 @@ import { watch }                        from 'vue'
 import { useFilteredPagedList }         from '@common/lists/useFilteredPagedList'
 import { userMatches, scopeByBusiness } from '../utils/filter'
 import { useI18n } from 'vue-i18n'
-import type { User } from '../domain/model'
 
 const props = defineProps({
   businessId: { type: Number, required: true },
@@ -46,10 +47,10 @@ const emit = defineEmits(['edit-click', 'delete-click', 'view-click', 'dashboard
 const expanded = ref({})
 const { t } = useI18n()
 
-const editClick = (u: User) => emit('edit-click', u)
-const deleteClick = (u: User) => emit('delete-click', u)
-const viewClick = (u: User) => emit('view-click', u)
-const dashboardClick = (u: User) => emit('dashboard-click', u)
+const editClick = (u) => emit('edit-click', u)
+const deleteClick = (u) => emit('delete-click', u)
+const viewClick = (u) => emit('view-click', u)
+const dashboardClick = (u) => emit('dashboard-click', u)
 
 const formatSubtitle = (u) => {
   const parts = [u.role || t('common.user'), u.email, u.phone].filter(Boolean)

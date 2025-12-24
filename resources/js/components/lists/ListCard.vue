@@ -64,6 +64,10 @@ interface ListCardProps<T> {
   persistAuto?: boolean;
   emptyState?: EmptyStateConfig | null;
   deletingIds?: Set<number>;
+  showEditButton?: boolean;
+  showDeleteButton?: boolean;
+  showViewButton?: boolean;
+  showDashboardButton?: boolean;
 }
 
 const props = defineProps<ListCardProps<T>>()
@@ -86,17 +90,17 @@ const instance = getCurrentInstance()
 // - vnode.props com prefixo 'on' e diferentes formatos (onEditClick, onEdit-click)
 function hasListener(eventName: string): boolean {
   if (!instance) return false
-  
+
   // Converte 'edit-click' para diferentes formatos possíveis
-  const camelCase = eventName.split('-').map((part, i) => 
+  const camelCase = eventName.split('-').map((part, i) =>
     i === 0 ? part : part.charAt(0).toUpperCase() + part.slice(1)
   ).join('')
   const pascalCase = camelCase.charAt(0).toUpperCase() + camelCase.slice(1)
-  
+
   // Verifica em attrs
   if (`on${pascalCase}` in attrs || `on${camelCase}` in attrs) return true
   if (`on${eventName}` in attrs) return true
-  
+
   // Verifica em vnode.props
   const props = instance.vnode?.props
   if (props) {
@@ -106,15 +110,37 @@ function hasListener(eventName: string): boolean {
     const hyphenated = `on${eventName.split('-').map((p, i) => i === 0 ? p : p.charAt(0).toUpperCase() + p.slice(1)).join('')}`
     if (hyphenated in props) return true
   }
-  
+
   return false
 }
 
 // Verifica se há listeners passados para os eventos
-const hasEditClick = computed(() => hasListener('edit-click'))
-const hasDeleteClick = computed(() => hasListener('delete-click'))
-const hasViewClick = computed(() => hasListener('view-click'))
-const hasDashboardClick = computed(() => hasListener('dashboard-click'))
+// Usa props explícitas se fornecidas, caso contrário tenta detectar automaticamente
+const hasEditClick = computed(() => {
+  // Prioridade: props explícitas > detecção de listener
+  if (props.showEditButton !== undefined) {
+    return Boolean(props.showEditButton)
+  }
+  return hasListener('edit-click')
+})
+
+const hasDeleteClick = computed(() => {
+  // Prioridade: props explícitas > detecção de listener
+  if (props.showDeleteButton !== undefined) {
+    return Boolean(props.showDeleteButton)
+  }
+  return hasListener('delete-click')
+})
+
+const hasViewClick = computed(() => {
+  if (props.showViewButton !== undefined) return Boolean(props.showViewButton)
+  return hasListener('view-click')
+})
+
+const hasDashboardClick = computed(() => {
+  if (props.showDashboardButton !== undefined) return Boolean(props.showDashboardButton)
+  return hasListener('dashboard-click')
+})
 
 const editClick = (item: T)           => emit('edit-click', item)
 const deleteClick = (item: T)         => emit('delete-click', item)

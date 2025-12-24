@@ -21,11 +21,11 @@ class SaleController extends ResourceController
 
     public function searchableBy(): array
     {
-        return ['status', 'notes'];
+        return ['notes'];
     }
 
     public function filterableBy(): array
     {
-        return ['sale_id', 'business_id', 'business_unit_id', 'user_patient_id', 'status', 'created_at', 'updated_at'];
+        return ['sale_id', 'business_id', 'business_unit_id', 'user_patient_id', 'status_lookup_id', 'created_at', 'updated_at'];
     }
 }
