@@ -27,6 +27,11 @@ class Sale extends Model
 
     protected $casts = ['total_amount' => 'decimal:2', 'discount_amount' => 'decimal:2', 'final_amount' => 'decimal:2', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    public function getRouteKeyName(): string
+    {
+        return 'sale_id';
+    }
+
     public function business()
     {
         return $this->belongsTo(\App\Models\Business::class, 'business_id', 'business_id');
