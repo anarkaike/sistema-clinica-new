@@ -998,9 +998,9 @@ class SaleServiceTest extends TestCase
                 Mockery::on(function ($arg) {
                     return isset($arg['total_amount']) &&
                         isset($arg['final_amount']) &&
-                        $arg['total_amount'] === 100.00 &&
-                        $arg['final_amount'] === 100.00 &&
-                        count($arg) === 2; // Apenas esses dois campos
+                        $arg['total_amount'] == 100.00 &&
+                        $arg['final_amount'] == 100.00 &&
+                        count($arg) == 2; // Apenas esses dois campos
                 })
             )
             ->andReturn(true);

@@ -2,12 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SyncScopes;
+use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class AnamnesisQuestionScope extends Model
 {
     use HasFactory;
+    use SyncScopes;
+    use TenantOwned;
 
     protected $table = 'anamnesis_question_scopes';
 

@@ -1887,4 +1887,215 @@ class ApiKeyControllerTest extends TestCase
         // Filtro pode não funcionar exatamente como esperado, mas deve retornar dados válidos
         $this->assertIsArray($data);
     }
+
+    // ========== TESTES DE EDGE CASES E SEGURANÇA ==========
+
+    public function test_store_handles_sql_injection_attempt_in_name(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => "'; DROP TABLE api_keys; --",
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        // Deve aceitar como string normal (ORM protege contra SQL injection)
+        $res->assertStatus(201);
+        $data = $res->json('data');
+        $this->assertEquals("'; DROP TABLE api_keys; --", $data['name']);
+
+        // Verificar que tabela ainda existe
+        $this->assertDatabaseHas('api_keys', [
+            'api_key_id' => $data['id'],
+        ]);
+    }
+
+    public function test_store_handles_xss_attempt_in_name(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => '<script>alert("XSS")</script>',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        // Deve aceitar como string normal (sanitização deve ser feita no frontend)
+        $res->assertStatus(201);
+        $data = $res->json('data');
+        $this->assertEquals('<script>alert("XSS")</script>', $data['name']);
+    }
+
+    public function test_update_handles_null_scopes_explicitly(): void
+    {
+        $ctx = $this->bootTenant();
+        $apiKey = ApiKey::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'scopes' => ['read', 'write'],
+        ]);
+
+        $payload = [
+            'scopes' => null,
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->putJson('/api/v1/api-keys/'.$apiKey->api_key_id, $payload);
+
+        $res->assertStatus(200);
+        $apiKey->refresh();
+        $this->assertNull($apiKey->scopes);
+    }
+
+    public function test_store_handles_negative_business_id(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => -1,
+            'name' => 'Test',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['business_id']);
+    }
+
+    public function test_store_handles_zero_business_id(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => 0,
+            'name' => 'Test',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['business_id']);
+    }
+
+    public function test_store_handles_invalid_date_format_for_expires_at(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Test',
+            'expires_at' => 'invalid-date-format',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['expires_at']);
+    }
+
+    public function test_store_handles_far_future_date(): void
+    {
+        $ctx = $this->bootTenant();
+        $farFuture = now()->addYears(100);
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Chave Futura',
+            'expires_at' => $farFuture->toIso8601String(),
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        $res->assertStatus(201);
+        $data = $res->json('data');
+        $this->assertNotNull($data['expires_at']);
+    }
+
+    public function test_store_handles_far_past_date(): void
+    {
+        $ctx = $this->bootTenant();
+        $farPast = now()->subYears(100);
+
+        $payload = [
+            'business_id' => $ctx['business']->business_id,
+            'name' => 'Chave Passada',
+            'expires_at' => $farPast->toIso8601String(),
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/api-keys', $payload);
+
+        // Deve aceitar mesmo que já expirado (validação apenas de formato)
+        $res->assertStatus(201);
+        $data = $res->json('data');
+        $this->assertNotNull($data['expires_at']);
+    }
+
+    public function test_index_handles_very_large_page_number(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/api-keys?page=999999');
+
+        // Deve retornar página vazia ou última página válida
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertIsArray($data);
+    }
+
+    public function test_index_handles_negative_page_number(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/api-keys?page=-1');
+
+        // Deve tratar como página 1 ou retornar erro
+        $this->assertContains($res->status(), [200, 422]);
+    }
+
+    public function test_show_handles_non_existent_id_with_sql_injection(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->getJson('/api/v1/api-keys/1\'; DROP TABLE api_keys; --');
+
+        // Deve retornar 404, não executar SQL
+        $res->assertStatus(404);
+
+        // Verificar que tabela ainda existe (verificando que podemos fazer query)
+        $this->assertDatabaseHas('api_keys', []);
+    }
 }

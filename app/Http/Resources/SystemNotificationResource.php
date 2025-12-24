@@ -14,7 +14,7 @@ class SystemNotificationResource extends BaseResource
             'title' => $this->title,
             'message' => $this->message,
             'type' => $this->type,
-            'status' => $this->status,
+            'status_lookup_id' => $this->status_lookup_id,
             'category_lookup_id' => $this->category_lookup_id,
             'subcategory_lookup_id' => $this->subcategory_lookup_id,
             'read_at' => $this->iso($this->read_at),

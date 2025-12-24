@@ -1,3 +1,9 @@
+import { APIRequestContext } from '@playwright/test';
+import { createTestUser } from '../utils/laravel-helpers';
+import { createTestUserWithCleanup } from '../utils/common-helpers';
+import { createTestBusiness, createMembership, TestBusiness } from '../utils/tenant-helpers';
+import { TestCleanup } from '../utils/test-cleanup';
+
 /**
  * Factory de dados de teste
  * 
@@ -195,6 +201,93 @@ export function generateRandomString(length: number = 10): string {
 }
 
 /**
+ * Cria um usuário de teste e registra no cleanup
+ */
+export async function createUserWithCleanup(
+  request: APIRequestContext,
+  cleanup: TestCleanup,
+  options: {
+    email?: string;
+    password?: string;
+    name?: string;
+  } = {}
+): Promise<{ email: string; password: string; userId: number }> {
+  const userData = generateUserData({
+    email: options.email,
+    password: options.password,
+    name: options.name,
+  });
+
+  const { userId, cleanup: testCleanup } = await createTestUserWithCleanup(
+    userData.email,
+    userData.password,
+    userData.name,
+    request,
+    cleanup
+  );
+
+  return {
+    email: userData.email,
+    password: userData.password,
+    userId,
+  };
+}
+
+/**
+ * Cria um business com um usuário admin e registra no cleanup
+ */
+export async function createBusinessWithAdmin(
+  request: APIRequestContext,
+  cleanup: TestCleanup,
+  options: {
+    businessName?: string;
+    businessSlug?: string;
+    adminEmail?: string;
+    adminPassword?: string;
+    adminName?: string;
+  } = {}
+): Promise<{ business: TestBusiness; email: string; password: string; userId: number }> {
+  const businessData = generateBusinessData({
+    name: options.businessName,
+    slug: options.businessSlug,
+  });
+
+  const userData = generateUserData({
+    email: options.adminEmail,
+    password: options.adminPassword,
+    name: options.adminName || 'Admin Test',
+  });
+
+  // Criar business
+  const business = await createTestBusiness(request, {
+    name: businessData.name,
+    slug: businessData.slug,
+  });
+  cleanup.register('businesses', business.business_id);
+
+  // Criar usuário admin
+  const { userId, cleanup: testCleanup } = await createTestUserWithCleanup(
+    userData.email,
+    userData.password,
+    userData.name,
+    request,
+    cleanup
+  );
+
+  // Criar membership com role admin (role_id 1 geralmente é admin)
+  await createMembership(request, userId, business.business_id, {
+    role_id: 1, // Assumindo que role_id 1 é admin
+  });
+
+  return {
+    business,
+    email: userData.email,
+    password: userData.password,
+    userId,
+  };
+}
+
+/**
  * Classe factory principal (opcional, para uso orientado a objetos)
  */
 export class TestDataFactory {
@@ -208,5 +301,7 @@ export class TestDataFactory {
   static generateSlug = generateSlug;
   static generateRandomNumber = generateRandomNumber;
   static generateRandomString = generateRandomString;
+  static createUserWithCleanup = createUserWithCleanup;
+  static createBusinessWithAdmin = createBusinessWithAdmin;
 }
 

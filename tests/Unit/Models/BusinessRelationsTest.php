@@ -91,11 +91,24 @@ class BusinessRelationsTest extends TestCase
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
-        $user = \App\Models\User::factory()->create();
         $role = \App\Models\Role::factory()->create();
-        \App\Models\Membership::factory()->count(3)->create([
+        // Criar 3 usuários diferentes para evitar violação de constraint única
+        $user1 = \App\Models\User::factory()->create();
+        $user2 = \App\Models\User::factory()->create();
+        $user3 = \App\Models\User::factory()->create();
+        \App\Models\Membership::factory()->create([
             'business_id' => $business->business_id,
-            'user_id' => $user->id,
+            'user_id' => $user1->id,
+            'role_id' => $role->role_id,
+        ]);
+        \App\Models\Membership::factory()->create([
+            'business_id' => $business->business_id,
+            'user_id' => $user2->id,
+            'role_id' => $role->role_id,
+        ]);
+        \App\Models\Membership::factory()->create([
+            'business_id' => $business->business_id,
+            'user_id' => $user3->id,
             'role_id' => $role->role_id,
         ]);
 
@@ -147,9 +160,11 @@ class BusinessRelationsTest extends TestCase
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
         $unit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        $userPatient = \App\Models\UserPatient::factory()->create();
         \App\Models\Sale::factory()->count(3)->create([
             'business_id' => $business->business_id,
             'business_unit_id' => $unit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
         ]);
 
         $sales = $business->sales;
@@ -166,9 +181,16 @@ class BusinessRelationsTest extends TestCase
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
         $unit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
+        $userPatient = \App\Models\UserPatient::factory()->create();
+        $sale = \App\Models\Sale::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $unit->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+        ]);
         \App\Models\Transaction::factory()->count(4)->create([
             'business_id' => $business->business_id,
             'business_unit_id' => $unit->business_unit_id,
+            'sale_id' => $sale->sale_id,
         ]);
 
         $transactions = $business->transactions;
@@ -190,11 +212,13 @@ class BusinessRelationsTest extends TestCase
             'business_unit_id' => $unit->business_unit_id,
         ]);
         $user = \App\Models\User::factory()->create();
+        $userPatient = \App\Models\UserPatient::factory()->create();
         \App\Models\Appointment::factory()->count(3)->create([
             'business_id' => $business->business_id,
             'business_unit_id' => $unit->business_unit_id,
             'service_id' => $service->service_id,
             'user_id' => $user->id,
+            'user_patient_id' => $userPatient->user_patient_id,
         ]);
 
         $appointments = $business->appointments;
