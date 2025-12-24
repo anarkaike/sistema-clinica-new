@@ -91,12 +91,6 @@ class ResourceController extends Controller
      */
     public function newModelQuery(): Builder
     {
-        \Illuminate\Support\Facades\Log::info('ResourceController::newModelQuery - CALLED', [
-            'controller' => get_class($this),
-            'model' => $this->model ?? 'null',
-            'route' => request()?->route()?->uri() ?? 'unknown',
-        ]);
-
         $query = parent::newModelQuery();
 
         if (! $this->businessFilterEnabled()) {
@@ -110,12 +104,6 @@ class ResourceController extends Controller
                 // Tenta obter business_id diretamente do TenantContext
                 $ctx = \App\Services\TenantContext::fromRequest($request);
                 $businessId = $ctx->businessId();
-
-                \Illuminate\Support\Facades\Log::info('ResourceController::newModelQuery - Business ID', [
-                    'controller' => get_class($this),
-                    'business_id' => $businessId,
-                    'x_business_id_header' => $request->header('X-Business-Id'),
-                ]);
 
                 if ($businessId) {
                     $model = $this->resolveModel();

@@ -23,7 +23,7 @@ class Transaction extends Model
 
     public $timestamps = true;
 
-    protected $fillable = ['business_id', 'business_unit_id', 'sale_id', 'amount', 'payment_method', 'status', 'transaction_date', 'external_payment_id', 'created_by', 'updated_by', 'deleted_by'];
+    protected $fillable = ['business_id', 'business_unit_id', 'sale_id', 'amount', 'payment_method', 'status_lookup_id', 'transaction_date', 'external_payment_id', 'created_by', 'updated_by', 'deleted_by'];
 
     protected $casts = ['amount' => 'decimal:2', 'transaction_date' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
