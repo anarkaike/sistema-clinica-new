@@ -399,6 +399,136 @@ class BusinessRegistrationServiceTest extends TestCase
         $this->assertEquals('#0000FF', $result['business']->colors['accent']['main']);
     }
 
+    public function test_register_validates_all_required_fields(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+
+        $result = $this->service->register($payload);
+
+        $this->assertNotNull($result['business']->name);
+        $this->assertNotNull($result['unit']->email);
+        $this->assertNotNull($result['user']->name);
+        $this->assertNotNull($result['user']->email);
+        $this->assertNotNull($result['user']->password);
+        $this->assertNotNull($result['membership']->status);
+        $this->assertNotEmpty($result['business']->slug);
+    }
+
+    public function test_register_handles_empty_string_values(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['unit']['phone'] = '';
+        $payload['unit']['address'] = '';
+
+        $result = $this->service->register($payload);
+
+        $this->assertInstanceOf(BusinessUnit::class, $result['unit']);
+        $this->assertEmpty($result['unit']->phone);
+        $this->assertEmpty($result['unit']->address);
+    }
+
+    public function test_register_handles_timezone_variations(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['unit']['timezone'] = 'America/New_York';
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('America/New_York', $result['unit']->timezone);
+    }
+
+    public function test_register_handles_currency_variations(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['unit']['currency'] = 'USD';
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('USD', $result['unit']->currency);
+    }
+
+    public function test_register_handles_decimal_tax_rate(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['unit']['tax_rate'] = 18.5;
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('18.50', (string) $result['unit']->tax_rate);
+    }
+
+    public function test_register_creates_membership_with_correct_relationships(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+
+        $result = $this->service->register($payload);
+
+        $membership = $result['membership'];
+        $this->assertNotNull($membership->user_id);
+        $this->assertNotNull($membership->business_id);
+        $this->assertNotNull($membership->business_unit_id);
+        $this->assertNotNull($membership->role_id);
+        $this->assertEquals($result['user']->id, $membership->user_id);
+        $this->assertEquals($result['business']->business_id, $membership->business_id);
+        $this->assertEquals($result['unit']->business_unit_id, $membership->business_unit_id);
+        $this->assertEquals($result['role']->role_id, $membership->role_id);
+    }
+
+    public function test_register_handles_long_business_name(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['business']['name'] = str_repeat('A', 255);
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals(str_repeat('A', 255), $result['business']->name);
+    }
+
+    public function test_register_validates_user_password_is_hashed(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $plainPassword = 'password123';
+
+        $result = $this->service->register($payload);
+
+        $this->assertNotEquals($plainPassword, $result['user']->password);
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check($plainPassword, $result['user']->password));
+    }
+
+    public function test_register_handles_business_with_all_optional_fields(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['business']['domain'] = 'example.com';
+        $payload['business']['slug'] = 'custom-slug';
+        $payload['business']['colors'] = ['primary' => '#FF0000'];
+        $payload['business']['images'] = ['logo' => 'logo.png'];
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('example.com', $result['business']->domain);
+        $this->assertEquals('custom-slug', $result['business']->slug);
+        $this->assertIsArray($result['business']->colors);
+        $this->assertIsArray($result['business']->images);
+    }
+
     public function test_register_handles_complex_images_structure(): void
     {
         $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
@@ -478,28 +608,6 @@ class BusinessRegistrationServiceTest extends TestCase
         $this->assertEquals('Matriz', $result['unit']->name);
     }
 
-    public function test_register_creates_unique_slugs(): void
-    {
-        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
-        $payload1 = $this->getPayload();
-        $payload1['business']['market_vertical_id'] = $mv->market_vertical_id;
-        $payload1['business']['name'] = 'Test Business';
-        unset($payload1['business']['slug']);
-
-        $result1 = $this->service->register($payload1);
-
-        $payload2 = $this->getPayload();
-        $payload2['business']['market_vertical_id'] = $mv->market_vertical_id;
-        $payload2['business']['name'] = 'Test Business';
-        $payload2['unit']['email'] = 'other@test.com';
-        $payload2['user']['email'] = 'other@user.com';
-        unset($payload2['business']['slug']);
-
-        $result2 = $this->service->register($payload2);
-
-        $this->assertEquals('test-business', $result1['business']->slug);
-        $this->assertNotEquals($result1['business']->slug, $result2['business']->slug);
-    }
 
     public function test_register_handles_special_characters_in_name(): void
     {

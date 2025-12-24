@@ -100,5 +100,107 @@ class AiServiceTest extends TestCase
 
         $this->assertNull($result);
     }
+
+    public function test_suggest_handles_empty_string_error(): void
+    {
+        Config::set('ai.enabled', true);
+        Config::set('app.debug', true);
+
+        $this->manager->shouldReceive('suggest')
+            ->once()
+            ->with('', [])
+            ->andReturn(null);
+
+        $result = $this->service->suggest('', []);
+
+        $this->assertNull($result);
+    }
+
+    public function test_suggest_handles_complex_context(): void
+    {
+        Config::set('ai.enabled', true);
+        Config::set('app.debug', true);
+
+        $context = [
+            'file' => 'Test.php',
+            'line' => 42,
+            'code' => 'function test() { return null; }',
+            'stack' => ['trace1', 'trace2'],
+        ];
+
+        $this->manager->shouldReceive('suggest')
+            ->once()
+            ->with('Error message', $context)
+            ->andReturn('Suggestion');
+
+        $result = $this->service->suggest('Error message', $context);
+
+        $this->assertEquals('Suggestion', $result);
+    }
+
+    public function test_suggest_handles_empty_context(): void
+    {
+        Config::set('ai.enabled', true);
+        Config::set('app.debug', true);
+
+        $this->manager->shouldReceive('suggest')
+            ->once()
+            ->with('Error', [])
+            ->andReturn('Suggestion');
+
+        $result = $this->service->suggest('Error', []);
+
+        $this->assertEquals('Suggestion', $result);
+    }
+
+    public function test_is_enabled_handles_config_not_set(): void
+    {
+        Config::set('ai.enabled', null);
+        Config::set('app.debug', true);
+
+        $this->assertFalse($this->service->isEnabled());
+    }
+
+    public function test_is_enabled_handles_debug_not_set(): void
+    {
+        Config::set('ai.enabled', true);
+        Config::set('app.debug', null);
+
+        $this->assertFalse($this->service->isEnabled());
+    }
+
+    public function test_suggest_handles_long_error_messages(): void
+    {
+        Config::set('ai.enabled', true);
+        Config::set('app.debug', true);
+
+        $longError = str_repeat('Error message. ', 100);
+
+        $this->manager->shouldReceive('suggest')
+            ->once()
+            ->with($longError, [])
+            ->andReturn('Suggestion');
+
+        $result = $this->service->suggest($longError, []);
+
+        $this->assertEquals('Suggestion', $result);
+    }
+
+    public function test_suggest_handles_special_characters_in_error(): void
+    {
+        Config::set('ai.enabled', true);
+        Config::set('app.debug', true);
+
+        $specialError = 'Erro com acentos: áéíóú ção';
+
+        $this->manager->shouldReceive('suggest')
+            ->once()
+            ->with($specialError, [])
+            ->andReturn('Sugestão');
+
+        $result = $this->service->suggest($specialError, []);
+
+        $this->assertEquals('Sugestão', $result);
+    }
 }
 

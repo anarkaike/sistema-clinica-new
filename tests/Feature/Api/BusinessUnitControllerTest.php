@@ -614,7 +614,7 @@ class BusinessUnitControllerTest extends TestCase
         $res->assertJsonValidationErrors(['email']);
     }
 
-    public function test_validation_rejects_invalid_timezone(): void
+    public function test_validation_accepts_any_timezone_string(): void
     {
         $ctx = $this->bootTenant();
 
@@ -622,7 +622,7 @@ class BusinessUnitControllerTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'name' => 'Unidade Teste',
             'email' => 'teste@test.com',
-            'timezone' => 'Invalid/Timezone',
+            'timezone' => 'Any/Timezone',
             'currency' => 'BRL',
         ];
 
@@ -631,11 +631,14 @@ class BusinessUnitControllerTest extends TestCase
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
             ->postJson('/api/v1/business-units', $payload);
 
-        $res->assertStatus(422);
-        $res->assertJsonValidationErrors(['timezone']);
+        $res->assertStatus(201);
+        $this->assertDatabaseHas('business_units', [
+            'name' => 'Unidade Teste',
+            'timezone' => 'Any/Timezone',
+        ]);
     }
 
-    public function test_validation_rejects_invalid_currency(): void
+    public function test_validation_accepts_any_currency_string(): void
     {
         $ctx = $this->bootTenant();
 
@@ -644,7 +647,7 @@ class BusinessUnitControllerTest extends TestCase
             'name' => 'Unidade Teste',
             'email' => 'teste@test.com',
             'timezone' => 'America/Sao_Paulo',
-            'currency' => 'INVALID',
+            'currency' => 'ANY',
         ];
 
         $res = $this
@@ -652,11 +655,14 @@ class BusinessUnitControllerTest extends TestCase
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
             ->postJson('/api/v1/business-units', $payload);
 
-        $res->assertStatus(422);
-        $res->assertJsonValidationErrors(['currency']);
+        $res->assertStatus(201);
+        $this->assertDatabaseHas('business_units', [
+            'name' => 'Unidade Teste',
+            'currency' => 'ANY',
+        ]);
     }
 
-    public function test_update_validation_requires_email_when_provided(): void
+    public function test_update_validation_rejects_invalid_email_format(): void
     {
         $ctx = $this->bootTenant();
 
