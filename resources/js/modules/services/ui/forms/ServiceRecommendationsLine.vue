@@ -25,7 +25,7 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue'
-import { Service } from '../../domain/model'
+import { Service } from '@modules/services/domain/model'
 import { ExclamationCircleOutlined, CheckOutlined } from '@ant-design/icons-vue'
 
 const props = defineProps<{

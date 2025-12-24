@@ -2,11 +2,11 @@ import { describe, it, expect, vi } from 'vitest'
 import { ref, defineComponent } from 'vue'
 import { mount } from '@vue/test-utils'
 import { VueQueryPlugin } from '@tanstack/vue-query'
-import { queryClient } from '../../../../app/bootstrap/queryClient'
+import { queryClient } from '@/app/bootstrap/queryClient''
 import { useListMarketVerticals } from '../queries'
 import * as api from '../api'
-import { useMarketVerticalsCatalog } from '../../catalog/market_verticals.store'
-import { pinia } from '../../../../stores'
+import { useMarketVerticalsCatalog } from '@modules/market_verticals/catalog/market_verticals.store'
+import { pinia } from '@/stores''
 
 describe('useListMarketVerticals', () => {
   it('retorna placeholderData imediato e atualiza após API', async () => {

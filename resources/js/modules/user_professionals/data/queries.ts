@@ -10,9 +10,9 @@ import {
 } from './api'
 import { useUserProfessionalsCatalog } from '../catalog/user_professionals.store' // Será criado em breve
 import type { UserProfessional } from '../domain/model'
-import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
-import { useAuthStore } from '../../../stores/auth'
-import { pinia } from '../../../stores'
+import { createEntityQueries } from '@common/queries/entityQueriesFactory'
+import { useAuthStore } from '@stores/auth'
+import { pinia } from '@/stores'
 
 const auth = useAuthStore(pinia)
 const businessId = Number(auth.user?.business_id || 0)

@@ -579,7 +579,7 @@ import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import VueGpickr from 'vue-gpickr';
 import Icon from '@/components/ui/Icon.vue';
 import FieldUpload from '@/components/forms/FieldUpload.vue';
-import { generateBackgroundCSS, getLayerCSS } from '@/utils/backgroundStyle';
+import { generateBackgroundCSS, getLayerCSS } from '@utils/backgroundStyle';
 import { Modal } from 'ant-design-vue';
 
 // Shim for LinearGradient

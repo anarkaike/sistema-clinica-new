@@ -29,7 +29,7 @@
 import { computed } from 'vue'
 import { useAttrs } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { http } from '@/services/http'
+import { http } from '@services/http'
 import Icon from '@components/ui/Icon.vue'
 const { t } = useI18n()
 const attrs = useAttrs()

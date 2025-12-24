@@ -722,6 +722,8 @@ export default {
     address: 'Dirección',
     openingHours: 'Horario de Atención',
     repeatHours: 'Repetir horarios',
+    replicateSchedule: 'Replicar para todos los días',
+    scheduleReplicated: 'Horario replicado para todos los días',
     days: {
       segunda: 'Lunes',
       terça: 'Martes',
@@ -742,7 +744,49 @@ export default {
     alertReminders: 'Recordatorios de Cita',
     alertRemindersDesc: 'Enviar recordatorios automáticos para citas.',
     alertMarketing: 'Comunicaciones de Marketing',
-    alertMarketingDesc: 'Recibir campañas y promociones para pacientes.'
+    alertMarketingDesc: 'Recibir campañas y promociones para pacientes.',
+    anamnesis: {
+      title: 'Anamnesis',
+      subtitle: 'Gestione las preguntas de anamnesis para sus pacientes',
+      tabs: {
+        active: 'Activas',
+        global: 'Globales',
+        business: 'Negocio',
+        unit: 'Unidad'
+      },
+      active: {
+        title: 'Preguntas Activas',
+        subtitle: 'Preguntas que se están utilizando actualmente',
+        empty: 'No se encontraron preguntas activas'
+      },
+      global: {
+        title: 'Preguntas Globales',
+        subtitle: 'Preguntas disponibles globalmente en el sistema',
+        empty: 'No se encontraron preguntas globales'
+      },
+      business: {
+        title: 'Preguntas del Negocio',
+        subtitle: 'Preguntas específicas para este negocio',
+        comingSoon: 'Próximamente'
+      },
+      unit: {
+        title: 'Preguntas de la Unidad',
+        subtitle: 'Preguntas específicas para esta unidad',
+        comingSoon: 'Próximamente'
+      },
+      required: 'Obligatoria',
+      optional: 'Opcional',
+      options: 'opciones',
+      types: {
+        text: 'Texto',
+        longText: 'Texto Largo',
+        yesNo: 'Sí/No',
+        singleSelect: 'Selección Única',
+        multipleSelect: 'Selección Múltiple'
+      },
+      activateForBusiness: 'Activar para Negocio',
+      activateForUnit: 'Activar para Unidad'
+    }
   },
   stat: {
     vsPrevMonth: 'vs mes anterior',
@@ -941,6 +985,16 @@ export default {
       SettingsPage: {
         text: {
           periodo_de_teste: 'Período de Prueba'
+        }
+      },
+      Tabs: {
+        GeneralSettingsTab: {
+          label: {
+            fundo_do_login: 'Fondo de Inicio de Sesión'
+          }
+        },
+        CompanySettingsTab: {
+          confirmDeletePeriod: '¿Está seguro de que desea eliminar el período {start} - {end}?'
         }
       }
     }

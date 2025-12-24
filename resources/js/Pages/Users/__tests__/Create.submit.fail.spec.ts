@@ -4,7 +4,7 @@ import { createPinia } from 'pinia'
 vi.mock('@inertiajs/vue3', () => ({ router: { visit: vi.fn() }, usePage: () => ({ props: { auth: { user: { business_id: 1 } } } }) }))
 vi.mock('../../modules/users/data/queries', () => ({ useCreateUser: () => ({ mutateAsync: vi.fn().mockRejectedValue(new Error('fail')) }) }))
 vi.mock('../../modules/users/domain/validation', () => ({ CreateUserInput: { parse: vi.fn() } }))
-import { useAuthStore } from '../../../stores/auth'
+import { useAuthStore } from '@stores/auth'
 import Create from '../Create.vue'
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (k: any) => (typeof k === 'string' ? k : '') }) }))
 

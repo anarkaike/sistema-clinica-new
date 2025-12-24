@@ -15,8 +15,8 @@ import { ref, computed, watch } from 'vue'
 import { useListPatients } from '../data/queries'
 import { usePatientsCatalog } from '../catalog/patients.store'
 import { storeToRefs } from 'pinia'
-import { pinia } from '../../../stores'
-import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
+import { pinia } from '@/stores'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
 import { patientsKeys } from '../data/keys'
 
 const props = defineProps({

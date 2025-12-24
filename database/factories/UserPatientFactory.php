@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use App\Models\UserPatient;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -12,7 +13,7 @@ class UserPatientFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => fake()->randomNumber(),
+            'user_id' => User::factory(),
             'emergency_contact_name' => fake()->word(),
             'emergency_contact_phone' => fake()->phoneNumber(),
             'notes_private' => fake()->word(),

@@ -1,4 +1,7 @@
 import { APIRequestContext } from '@playwright/test';
+import { createLogger } from './logger';
+
+const logger = createLogger('[LARAVEL]');
 
 /**
  * Helpers para interagir com o Laravel nos testes E2E
@@ -51,10 +54,10 @@ export async function deleteTestUser(userId: number, request: APIRequestContext)
       },
     });
     if (!response.ok() && response.status() !== 404) {
-      console.warn(`Erro ao deletar usuário ${userId}: ${response.status()} ${response.statusText()}`);
+      logger.warn(`Erro ao deletar usuário ${userId}: ${response.status()} ${response.statusText()}`);
     }
   } catch (error: any) {
-    console.warn(`Erro ao deletar usuário ${userId}: ${error.message}`);
+    logger.warn(`Erro ao deletar usuário ${userId}: ${error.message}`);
   }
 }
 
@@ -71,10 +74,10 @@ export async function deleteTestUserByEmail(email: string, request: APIRequestCo
     });
 
     if (!response.ok() && response.status() !== 404) {
-      console.warn(`Erro ao deletar usuário por email ${email}: ${response.status()} ${response.statusText()}`);
+      logger.warn(`Erro ao deletar usuário por email ${email}: ${response.status()} ${response.statusText()}`);
     }
   } catch (error: any) {
-    console.warn(`Erro ao deletar usuário por email ${email}: ${error.message}`);
+    logger.warn(`Erro ao deletar usuário por email ${email}: ${error.message}`);
   }
 }
 
@@ -94,7 +97,7 @@ export async function cleanupTestData(table: string, condition: string): Promise
       { cwd: process.cwd() }
     );
   } catch (error: any) {
-    console.warn(`Erro ao limpar dados de teste: ${error.message}`);
+    logger.warn(`Erro ao limpar dados de teste: ${error.message}`);
   }
 }
 

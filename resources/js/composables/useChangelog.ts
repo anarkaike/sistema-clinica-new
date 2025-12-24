@@ -1,7 +1,7 @@
 import { ref, onMounted } from 'vue'
 import { useModal } from './useModal'
 import ChangelogModal from '@/components/ChangelogModal.vue'
-import { getJSON, postJSON } from '@/services/http'
+import { getJSON, postJSON } from '@services/http'
 
 interface ChangelogVersion {
   version: string
@@ -18,11 +18,31 @@ interface ChangelogVersion {
 const unviewedCount = ref(0)
 const hasUnviewed = ref(false)
 const loading = ref(false)
+let isChecking = false
+let lastCheckTime = 0
+let modalClosedTime = 0
+const CHECK_COOLDOWN = 2000 // 2 segundos entre verificações
+const MODAL_CLOSE_COOLDOWN = 5000 // 5 segundos após fechar o modal, não reabre automaticamente
 
 export function useChangelog() {
   const { openModal, closeModal } = useModal()
 
   const checkChangelog = async () => {
+    // Evita múltiplas verificações simultâneas
+    if (isChecking) {
+      console.log('[Changelog] Verificação já em andamento, ignorando...')
+      return
+    }
+
+    // Cooldown para evitar verificações muito frequentes
+    const now = Date.now()
+    if (now - lastCheckTime < CHECK_COOLDOWN) {
+      console.log('[Changelog] Cooldown ativo, ignorando verificação...')
+      return
+    }
+
+    isChecking = true
+    lastCheckTime = now
     loading.value = true
 
     try {
@@ -55,10 +75,18 @@ export function useChangelog() {
       unviewedCount.value = 0
     } finally {
       loading.value = false
+      isChecking = false
     }
   }
 
   const openChangelogModal = async () => {
+    // Verifica se o modal foi fechado recentemente
+    const now = Date.now()
+    if (now - modalClosedTime < MODAL_CLOSE_COOLDOWN) {
+      console.log('[Changelog] Modal foi fechado recentemente, não reabrindo automaticamente')
+      return
+    }
+
     // Atualiza URL para indicar que o modal está aberto
     try {
       const url = new URL(window.location.href)
@@ -78,6 +106,11 @@ export function useChangelog() {
     })
   }
 
+  const markModalAsClosed = () => {
+    modalClosedTime = Date.now()
+    console.log('[Changelog] Modal fechado, cooldown ativado')
+  }
+
   const checkUrlForChangelog = (): boolean => {
     try {
       const url = new URL(window.location.href)
@@ -88,29 +121,45 @@ export function useChangelog() {
   }
 
   const checkAndOpenIfNeeded = async () => {
+    // Aguarda a verificação completar
     await checkChangelog()
 
     // Verifica se o modal deve ser aberto pela URL
     const shouldOpenFromUrl = checkUrlForChangelog()
 
-    // Só abre automaticamente se houver versões não vistas
-    // Se a URL tiver ?changelog=open mas não houver versões não vistas, não abre
-    const hasUnviewedVersions = hasUnviewed.value && unviewedCount.value > 0
+    // Validação rigorosa: só abre se realmente houver versões não vistas
+    const hasUnviewedVersions = hasUnviewed.value === true && 
+                                unviewedCount.value > 0 &&
+                                !loading.value
+
+    console.log('[Changelog] Verificação de abertura automática:', {
+      hasUnviewed: hasUnviewed.value,
+      unviewedCount: unviewedCount.value,
+      hasUnviewedVersions,
+      shouldOpenFromUrl,
+      loading: loading.value
+    })
 
     if (hasUnviewedVersions) {
       // Pequeno delay para não abrir imediatamente ao carregar a página
+      console.log('[Changelog] Abrindo modal automaticamente - há versões não vistas')
       setTimeout(() => {
         openChangelogModal()
       }, 1000)
-    } else if (shouldOpenFromUrl) {
+    } else {
       // Se a URL pedir para abrir mas não houver versões não vistas,
       // remove o parâmetro da URL para evitar abrir novamente
-      try {
-        const url = new URL(window.location.href)
-        url.searchParams.delete('changelog')
-        window.history.replaceState({}, '', url.toString())
-      } catch (err) {
-        console.error('Erro ao limpar parâmetro changelog da URL:', err)
+      if (shouldOpenFromUrl) {
+        console.log('[Changelog] URL pede para abrir, mas não há versões não vistas. Removendo parâmetro da URL.')
+        try {
+          const url = new URL(window.location.href)
+          url.searchParams.delete('changelog')
+          window.history.replaceState({}, '', url.toString())
+        } catch (err) {
+          console.error('Erro ao limpar parâmetro changelog da URL:', err)
+        }
+      } else {
+        console.log('[Changelog] Modal não será aberto - não há versões não vistas e não há parâmetro na URL')
       }
     }
   }
@@ -123,6 +172,7 @@ export function useChangelog() {
     openChangelogModal,
     checkAndOpenIfNeeded,
     checkUrlForChangelog,
+    markModalAsClosed,
   }
 }
 

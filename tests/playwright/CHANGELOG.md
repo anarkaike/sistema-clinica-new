@@ -22,6 +22,16 @@
 - `waitForAnimations()` - Aguarda animações CSS completarem
 - `waitForNetworkRequest()` - Aguarda requisição de rede
 
+#### Helpers de Animação (`utils/animation-helpers.ts`)
+- `waitForAnimationsToComplete()` - Aguarda animações CSS completarem
+- `waitForElementTransition()` - Aguarda transição de elemento específico
+- `smallDelay()` - Delay controlado (substitui waitForTimeout quando necessário)
+
+#### Helpers de Logout (`utils/logout-helpers.ts`)
+- `logout()` - Realiza logout usando qualquer método disponível (menu, sidebar ou rota)
+- `logoutViaUserMenu()` - Logout através do menu do usuário
+- `logoutViaSidebar()` - Logout através da sidebar
+
 #### Assertions Customizadas (`utils/custom-assertions.ts`)
 - `expectModalVisible()` / `expectModalHidden()`
 - `expectSuccessMessage()` / `expectErrorMessage()`
@@ -46,6 +56,7 @@
 
 #### Page Objects (`page-objects/`)
 - `LoginPage` - Encapsula interações com página de login
+- `RegisterPage` - Encapsula interações com formulário de registro
 - `ServicesPage` - Encapsula interações com página de serviços
 - `DashboardPage` - Encapsula interações com dashboard
 - `ChangelogModalPage` - Encapsula interações com modal de changelog

@@ -9,5 +9,5 @@
 
 <script setup>
 import SessionHeader from '@components/layout/SessionHeader.vue'
-import Buttons from '@/Pages/components/ButtonsTab/Buttons.vue'
+import Buttons from '@pages/components/ButtonsTab/Buttons.vue'
 </script>

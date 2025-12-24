@@ -10,9 +10,14 @@ Este diretório contém todos os testes E2E do sistema, organizados com padrões
 tests/playwright/
 ├── page-objects/          # Page Objects (LoginPage, ServicesPage, DashboardPage, etc)
 │   ├── LoginPage.ts
+│   ├── RegisterPage.ts
 │   ├── ServicesPage.ts
 │   ├── DashboardPage.ts
-│   └── ChangelogModalPage.ts
+│   ├── ChangelogModalPage.ts
+│   ├── UsersPage.ts
+│   ├── PatientsPage.ts
+│   ├── SchedulePage.ts
+│   └── SettingsPage.ts
 ├── factories/             # Factories de dados de teste
 │   └── test-data-factory.ts
 ├── utils/                 # Helpers reutilizáveis
@@ -27,6 +32,8 @@ tests/playwright/
 │   └── tenant-helpers.ts   # Helpers multi-tenant
 ├── fixtures/              # Fixtures customizadas
 │   └── authenticated-page.ts
+├── pages/                 # Testes de páginas principais
+│   └── pages-navigation.spec.ts
 ├── specs/                 # Testes organizados por domínio
 │   ├── auth/
 │   ├── services/
@@ -135,6 +142,8 @@ await cleanup.cleanup(request);
 4. **Limpe recursos** criados durante testes
 5. **Use factories** para gerar dados únicos
 6. **Use assertions customizadas** para melhor legibilidade
+7. **Use logger** em vez de `console.log` (configurável via `PLAYWRIGHT_LOG_LEVEL`)
+8. **Use helpers de formulário** para dropdowns e inputs (`selectDropdownOption`, `fillInput`)
 
 ## 🔧 Configuração
 
@@ -144,6 +153,7 @@ Variáveis de ambiente disponíveis:
 - `PLAYWRIGHT_HEADLESS` - Executar em modo headless (padrão: true)
 - `PLAYWRIGHT_USE_CHROME` - Usar Chrome instalado (padrão: true)
 - `E2E_TEST_USER_ROLE` - Role demo padrão (padrão: admin)
+- `PLAYWRIGHT_LOG_LEVEL` - Nível de log (debug, info, warn, error) (padrão: info)
 
 ## 📖 Exemplos
 

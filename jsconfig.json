@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["resources/js/*"],
+      "@components/*": ["resources/js/components/*"],
+      "@modules/*": ["resources/js/modules/*"],
+      "@common/*": ["resources/js/common/*"],
+      "@composables/*": ["resources/js/composables/*"],
+      "@stores/*": ["resources/js/stores/*"],
+      "@utils/*": ["resources/js/utils/*"],
+      "@i18n/*": ["resources/js/i18n/*"],
+      "@pages/*": ["resources/js/Pages/*"],
+      "@services/*": ["resources/js/services/*"],
+      "@layouts/*": ["resources/js/Layouts/*"],
+      "@buttons/*": ["resources/js/components/ui/buttons/*"]
+    }
+  },
+  "exclude": ["node_modules", "vendor", "storage", "bootstrap/cache"]
+}
+

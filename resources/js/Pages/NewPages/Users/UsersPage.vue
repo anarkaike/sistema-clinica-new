@@ -45,21 +45,24 @@
 
 <script setup lang="ts">
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
+import FiltersButton from '@components/ui/buttons/FiltersButton'
+import ListUsers from '@modules/users/ui/ListUsers.vue'
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useAuthStore } from '../../../stores/auth'
-import { pinia } from '../../../stores'
-import { useUsersCatalog } from '../../../modules/users/catalog/users.store'
+import { useAuthStore } from '@stores/auth'
+import { pinia } from '@/stores'
+import { useUsersCatalog } from '@modules/users/catalog/users.store'
 import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
-import { useEntityIndex } from '../../../common/lists/useEntityIndex'
-import { userMatches, scopeByBusiness } from '../../../modules/users/utils/filter'
-import { usersKeys, keyToString } from '../../../modules/users/data/keys'
-import { resyncStale } from '../../../modules/users/data/queries'
-import { useUserStatusOptions } from '../../../modules/users/data/lookups'
-import UserForm from '@/modules/auth/ui/UserForm.vue'
-import { useFilterCounts } from '@/composables/useFilterCounts'
-import type { User } from '../../../modules/users/domain/model'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
+import { useEntityIndex } from '@common/lists/useEntityIndex'
+import { userMatches, scopeByBusiness } from '@modules/users/utils/filter'
+import { usersKeys, keyToString } from '@modules/users/data/keys'
+import { resyncStale } from '@modules/users/data/queries'
+import { useUserStatusOptions } from '@modules/users/data/lookups'
+import UserForm from '@modules/users/ui/UserForm.vue'
+import { useFilterCounts } from '@composables/useFilterCounts'
+import type { User } from '@modules/users/domain/model'
+import { FilterCategoryFactory } from '@common/filters/factory/FilterCategoryFactory'
 
 const { t } = useI18n()
 const search = ref('')
@@ -71,40 +74,72 @@ const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null
 
 const userStatusOptions = useUserStatusOptions('value')
 
-
-const userFilterCategories = computed(() => ([
-  // FILTRO DE STATUS
-  {
-    key:'status', icon:'BadgeCheck', label: t('users.filters.status'), type:'options', selection:'single',
-    options: userStatusOptions.data?.value || []
-  },
-
-  // FILTRO DE PERFIL DE USUÁRIO
-  {
-    key:'perfil', icon:'Users', field:'role', label: t('users.filters.profile'), type:'options',
-    searchable:true, searchPlaceholder: t('users.filters.searchProfiles'), selection:'multiple',
-    options:[
-      { value:'admin', label: t('users.filters.admin') },
-      { value:'operador', label: t('users.filters.operator') },
-      { value:'recepcao', label: t('users.filters.reception') }
-    ]
-  },
-
-  // FILTRO DE DATA DE CRIAÇÃO
-  {
-    key:'criado_em', icon:'Calendar', label: t('users.filters.createdAt'), type:'period', title: t('users.filters.createdPeriod')
-  },
-
-  // FILTRO DE HORA DE ACESSO
-  {
-    key:'hora_acesso', icon:'Clock', label: t('users.filters.accessTime'), type:'time_range', title: t('users.filters.accessTimeRange')
+const auth = useAuthStore(pinia)
+// ⚠️ NOTA: business_id vem do auth.user (injetado pelo middleware HandleInertiaRequests para contexto de sessão)
+// Isso é válido para contexto de sessão, mas users NÃO têm business_id diretamente na tabela
+const businessId = computed(() => {
+  // Tenta obter do auth.user (injetado pelo middleware)
+  if (auth?.user?.business_id) {
+    return Number(auth.user.business_id)
   }
-]))
+  // Fallback: tenta obter do membership do auth
+  if (auth?.membership?.business_id) {
+    return Number(auth.membership.business_id)
+  }
+  // Fallback: tenta obter do business do auth
+  if (auth?.business?.business_id) {
+    return Number(auth.business.business_id)
+  }
+  return 0
+})
+
+// Cria factory de filtros
+const filterFactory = new FilterCategoryFactory(businessId)
+
+// Cria os filtros usando a factory
+const statusFilterRef = filterFactory.createLookupFilter({
+  key: 'status',
+  lookupType: 'user_status',
+  label: t('users.filters.status'),
+  icon: 'BadgeCheck',
+  field: 'is_active',
+  selection: 'single',
+  valueMapper: (user: any) => user?.is_active ? 'active' : 'inactive'
+})
+
+const profileFilterRef = filterFactory.createProviderFilter({
+  key: 'perfil',
+  providerKey: 'user_profile',
+  label: t('users.filters.profile'),
+  icon: 'Users',
+  field: 'role',
+  searchable: true,
+  searchPlaceholder: t('users.filters.searchProfiles'),
+  selection: 'multiple'
+})
+
+const createdAtFilter = filterFactory.createPeriodFilter({
+  key: 'criado_em',
+  label: t('users.filters.createdAt'),
+  title: t('users.filters.createdPeriod'),
+  icon: 'Calendar'
+})
+
+const accessTimeFilter = filterFactory.createTimeRangeFilter({
+  key: 'hora_acesso',
+  label: t('users.filters.accessTime'),
+  title: t('users.filters.accessTimeRange'),
+  icon: 'Clock'
+})
+
+const userFilterCategories = computed(() => [
+  statusFilterRef.value,
+  profileFilterRef.value,
+  createdAtFilter,
+  accessTimeFilter
+])
 
 const syncing = ref(false)
-
-const auth = useAuthStore(pinia)
-const businessId = computed(() => Number(auth?.user?.business_id || 0))
 const store = useUsersCatalog(pinia)
 const { records } = storeToRefs(store)
 const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches as any, scopeFn: ((arr, bid) => scopeByBusiness(arr, bid)) as any })
@@ -123,7 +158,9 @@ const { filterCounts } = useFilterCounts({
 })
 
 const handleEditUser = (user: User) => {
+  // Atualiza editingEntity local (para v-model)
   editingEntity.value = user
+  // Abre o modal (que vai atualizar o editingEntity global via useModal)
   entityIndexPageRef.value?.openEditModal(user)
 }
 

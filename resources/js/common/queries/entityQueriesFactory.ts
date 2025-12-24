@@ -1,7 +1,7 @@
 import { useQuery, useMutation } from '@tanstack/vue-query'
-import { successT, errorT, errorRaw } from '../../components/ui/notify-i18n'
+import { successT, errorT, errorRaw } from '@components/ui/notify-i18n'
 import { ZodError } from 'zod'
-import { translateIssues } from '../i18n/zod'
+import { translateIssues } from '@common/i18n/zod'
 import { computed, unref } from 'vue'
 
 export function createEntityQueries<T>(deps: {

@@ -42,6 +42,7 @@ Bem-vindo à documentação completa do sistema de gestão de clínica. Esta doc
 
 - **[Migrations](padroes-database/migrations.md)** - Estrutura e padrões de migrations
 - **[Factories e Seeders](padroes-database/factories-seeders.md)** - Dados de teste e seeders
+- **[Memberships](padroes-database/memberships.md)** - ⚠️ **CRÍTICO**: Relacionamento users ↔ business via memberships
 
 ### Convenções
 
@@ -145,6 +146,7 @@ docs/
 
 **Multi-Tenancy:**
 - [Padrões Multi-Tenancy](padroes-backend/multi-tenancy.md) - Estratégia completa
+- [Memberships](padroes-database/memberships.md) - ⚠️ **CRÍTICO**: Users NÃO têm business_id - relacionamento via memberships
 - [Guia de Adição de Entidades - Convenções de Escopo](guia-adicao-entidade.md#convenções-de-escopo)
 - [Controllers - Filtro Automático](padroes-backend/controllers.md#resourcecontroller---filtro-automático)
 - [Models - TenantOwned](padroes-backend/models.md#1-tenantowned)
@@ -164,7 +166,7 @@ docs/
 **Entidades:**
 - [Guia de Adição de Entidades](guia-adicao-entidade.md)
 - [Estrutura de Módulos Frontend](padroes-frontend/estrutura-modulos.md)
-- [Entidade: Users](entidades/entidade-users.md)
+- [Entidade: Users](entidades/entidade-users.md) - ⚠️ **Ver também**: [Memberships](padroes-database/memberships.md)
 - [Entidade: Services](entidades/entidade-services.md)
 - [Análise de Camadas](tasks/camadas-entidades.md)
 
@@ -198,6 +200,7 @@ docs/
 **Banco de Dados:**
 - [Migrations](padroes-database/migrations.md) - Compatibilidade SQLite/MySQL/PostgreSQL
 - [Factories e Seeders](padroes-database/factories-seeders.md) - Dados de teste
+- [Memberships](padroes-database/memberships.md) - ⚠️ **CRÍTICO**: Relacionamento users ↔ business (users NÃO têm business_id)
 
 ## 📝 Convenções de Documentação
 

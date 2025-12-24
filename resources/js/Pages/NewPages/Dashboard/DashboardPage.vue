@@ -58,10 +58,10 @@ import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 
 import { usePage } from '@inertiajs/vue3'
-import { useAuthStore } from '../../../stores/auth'
+import { useAuthStore } from '@stores/auth'
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useLayoutDensity, useDensityClasses, gridCols, useGridCards } from '@/composables/layoutDensity'
+import { useLayoutDensity, useDensityClasses, gridCols, useGridCards } from '@composables/layoutDensity'
 
 const defaultMessages: Record<string, string> = {
   'dashboard.title': 'Dashboard',

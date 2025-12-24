@@ -1,4 +1,4 @@
-import { keyToString } from '../../../utils/keys'
+import { keyToString } from '@utils/keys'
 
 export const authKeys = {
   session:            ['auth', 'session']                       as const,

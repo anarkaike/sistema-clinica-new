@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\Membership;
 use App\Repositories\Contracts\MembershipRepositoryInterface;
+use Illuminate\Database\Eloquent\Builder;
 
 class MembershipRepository implements MembershipRepositoryInterface
 {

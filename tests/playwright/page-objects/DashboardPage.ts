@@ -83,7 +83,30 @@ export class DashboardPage {
    * Verifica se está no dashboard
    */
   async isOnDashboard(): Promise<boolean> {
-    return this.page.url().includes('/dashboard');
+    try {
+      // Verificar se há indicadores de dashboard
+      const dashboardIndicator = this.title;
+      const isVisible = await dashboardIndicator.isVisible({ timeout: 5000 }).catch(() => false);
+      return isVisible || this.page.url().includes('/dashboard');
+    } catch {
+      return this.page.url().includes('/dashboard');
+    }
+  }
+
+  /**
+   * Verifica se está no dashboard e lança erro se não estiver
+   * 
+   * Útil para assertions em testes
+   * 
+   * @example
+   * ```typescript
+   * await dashboard.expectOnDashboard();
+   * ```
+   */
+  async expectOnDashboard(): Promise<void> {
+    const isOnDashboard = await this.isOnDashboard();
+    if (!isOnDashboard) {
+      throw new Error(`Esperado estar no dashboard, mas URL atual é: ${this.page.url()}`);
+    }
   }
 }
-

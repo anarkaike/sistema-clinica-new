@@ -1,4 +1,4 @@
-import { createEntityApi } from '../../../common/api/entityApiFactory'
+import { createEntityApi } from '@common/api/entityApiFactory'
 import { RoleSchema } from '../domain/validation'
 
 const api = createEntityApi({

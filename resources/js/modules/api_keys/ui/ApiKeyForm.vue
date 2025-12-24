@@ -27,8 +27,8 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { watch, reactive, computed } from 'vue'
-import { useEditingEntity } from '@/composables/useEditingEntity'
-import { useAuthStore } from '@/stores/auth'
+import { useEditingEntity } from '@composables/useEditingEntity'
+import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import FormField from '@components/forms/FormField.vue'
 import type { ApiKey } from '../domain/model'

@@ -576,8 +576,10 @@ const frFR: MessageSchema = {
     timezone: 'Fuseau Horaire',
     timezones: { sao_paulo_utc3: 'São Paulo (UTC-3)' },
     address: 'Adresse',
-    openingHours: 'Heures d’Ouverture',
+      openingHours: 'Heures d\'Ouverture',
     repeatHours: 'Répéter les horaires',
+    replicateSchedule: 'Répliquer à tous les jours',
+    scheduleReplicated: 'Horaires répliqués à tous les jours',
     days: {
       segunda: 'Lundi',
       terça: 'Mardi',
@@ -598,7 +600,49 @@ const frFR: MessageSchema = {
     alertReminders: 'Rappels de Rendez‑vous',
     alertRemindersDesc: 'Envoyer des rappels automatiques pour les rendez‑vous.',
     alertMarketing: 'Communications Marketing',
-    alertMarketingDesc: 'Recevoir des campagnes et promotions pour les patients.'
+    alertMarketingDesc: 'Recevoir des campagnes et promotions pour les patients.',
+    anamnesis: {
+      title: 'Anamnèse',
+      subtitle: 'Gérer les questions d\'anamnèse pour vos patients',
+      tabs: {
+        active: 'Actives',
+        global: 'Globales',
+        business: 'Entreprise',
+        unit: 'Unité'
+      },
+      active: {
+        title: 'Questions Actives',
+        subtitle: 'Questions actuellement utilisées',
+        empty: 'Aucune question active trouvée'
+      },
+      global: {
+        title: 'Questions Globales',
+        subtitle: 'Questions disponibles globalement dans le système',
+        empty: 'Aucune question globale trouvée'
+      },
+      business: {
+        title: 'Questions de l\'Entreprise',
+        subtitle: 'Questions spécifiques à cette entreprise',
+        comingSoon: 'Bientôt disponible'
+      },
+      unit: {
+        title: 'Questions de l\'Unité',
+        subtitle: 'Questions spécifiques à cette unité',
+        comingSoon: 'Bientôt disponible'
+      },
+      required: 'Obligatoire',
+      optional: 'Optionnel',
+      options: 'options',
+      types: {
+        text: 'Texte',
+        longText: 'Texte Long',
+        yesNo: 'Oui/Non',
+        singleSelect: 'Sélection Unique',
+        multipleSelect: 'Sélection Multiple'
+      },
+      activateForBusiness: 'Activer pour l\'Entreprise',
+      activateForUnit: 'Activer pour l\'Unité'
+    }
   },
   stat: {
     vsPrevMonth: 'par rapport au mois précédent',
@@ -827,6 +871,16 @@ const frFR: MessageSchema = {
       SettingsPage: {
         text: {
           periodo_de_teste: 'Période d\'Essai'
+        }
+      },
+      Tabs: {
+        GeneralSettingsTab: {
+          label: {
+            fundo_do_login: 'Arrière-plan de Connexion'
+          }
+        },
+        CompanySettingsTab: {
+          confirmDeletePeriod: 'Êtes-vous sûr de vouloir supprimer la période {start} - {end} ?'
         }
       }
     }

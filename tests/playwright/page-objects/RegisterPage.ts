@@ -3,6 +3,7 @@ import { navigateTo, waitForInertiaNavigation } from '../utils/navigation';
 import { expectVisibleAndEnabled } from '../utils/custom-assertions';
 import { waitForAnySelector } from '../utils/wait-helpers';
 import { smallDelay } from '../utils/animation-helpers';
+import { selectDropdownOption } from '../utils/form-helpers';
 
 /**
  * Interface para dados do formulário de registro
@@ -136,25 +137,9 @@ export class RegisterPage {
    */
   async selectMarketVertical(optionIndex: number = 0): Promise<void> {
     if (await this.marketVerticalField.isVisible({ timeout: 2000 }).catch(() => false)) {
-      await this.marketVerticalField.click();
-      
-      // Aguardar opções aparecerem
-      const firstOption = await waitForAnySelector(
-        this.page,
-        ['.ant-select-item-option'],
-        5_000
-      );
-      
-      // Selecionar opção específica ou primeira
-      const options = this.page.locator('.ant-select-item-option');
-      const count = await options.count();
-      if (count > optionIndex) {
-        await options.nth(optionIndex).click();
-      } else {
-        await firstOption.click();
-      }
-      
-      await smallDelay(this.page, 300);
+      await selectDropdownOption(this.page, this.marketVerticalField, {
+        optionIndex,
+      });
     }
   }
 

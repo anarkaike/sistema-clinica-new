@@ -514,13 +514,57 @@ export default {
     clinicInfo: 'Business Information', unitName: 'Unit Name', contactEmail: 'Contact Email', phone: 'Phone', timezone: 'Timezone', address: 'Full Address',
     timezones: { sao_paulo_utc3: 'São Paulo (UTC-3)' },
     openingHours: 'Opening Hours', repeatHours: 'Repeat hours',
+    replicateSchedule: 'Replicate to all days',
+    scheduleReplicated: 'Schedule replicated to all days',
     days: { segunda: 'monday', terça: 'tuesday', quarta: 'wednesday', quinta: 'thursday', sexta: 'friday', sabado: 'saturday', domingo: 'sunday' },
     open: 'Open', close: 'Close', closed: 'Closed',
     notificationPrefs: 'Notification Preferences',
     alertEmail: 'Email Alerts', alertEmailDesc: 'Receive important notifications by email',
     alertMessage: 'Message Alerts', alertMessageDesc: 'Receive urgent notifications by WhatsApp',
     alertReminders: 'Appointment Reminders', alertRemindersDesc: 'Send automatic reminders to patients',
-    alertMarketing: 'Marketing Emails', alertMarketingDesc: 'Receive tips and news about aesthetics'
+    alertMarketing: 'Marketing Emails', alertMarketingDesc: 'Receive tips and news about aesthetics',
+    anamnesis: {
+      title: 'Anamnesis',
+      subtitle: 'Manage anamnesis questions for your patients',
+      tabs: {
+        active: 'Active',
+        global: 'Global',
+        business: 'Business',
+        unit: 'Unit'
+      },
+      active: {
+        title: 'Active Questions',
+        subtitle: 'Questions currently being used',
+        empty: 'No active questions found'
+      },
+      global: {
+        title: 'Global Questions',
+        subtitle: 'Questions available globally in the system',
+        empty: 'No global questions found'
+      },
+      business: {
+        title: 'Business Questions',
+        subtitle: 'Questions specific to this business',
+        comingSoon: 'Coming soon'
+      },
+      unit: {
+        title: 'Unit Questions',
+        subtitle: 'Questions specific to this unit',
+        comingSoon: 'Coming soon'
+      },
+      required: 'Required',
+      optional: 'Optional',
+      options: 'options',
+      types: {
+        text: 'Text',
+        longText: 'Long Text',
+        yesNo: 'Yes/No',
+        singleSelect: 'Single Select',
+        multipleSelect: 'Multiple Select'
+      },
+      activateForBusiness: 'Activate for Business',
+      activateForUnit: 'Activate for Unit'
+    }
   },
   theme: {
     buttons: {
@@ -997,6 +1041,16 @@ export default {
       SettingsPage: {
         text: {
           periodo_de_teste: 'Trial Period'
+        }
+      },
+      Tabs: {
+        GeneralSettingsTab: {
+          label: {
+            fundo_do_login: 'Login Background'
+          }
+        },
+        CompanySettingsTab: {
+          confirmDeletePeriod: 'Are you sure you want to delete the period {start} - {end}?'
         }
       }
     }

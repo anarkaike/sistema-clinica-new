@@ -1,4 +1,4 @@
-import { computed, watchEffect, Ref, ref, onUnmounted } from 'vue'
+import { computed, watch, Ref, ref, onUnmounted } from 'vue'
 import { computePages } from './pagination'
 import { formatLastSync } from './lastSync'
 
@@ -34,26 +34,37 @@ export function useEntityIndex(
   const isResyncing = ref(false)
   const resyncTimer = ref<ReturnType<typeof setTimeout> | null>(null)
 
-  watchEffect(async () => {
-    const b = businessIdRef.value
-    if (!b) return
-    if (isResyncing.value) return
-    
-    // Debounce para evitar múltiplas execuções rápidas
-    if (resyncTimer.value) {
-      clearTimeout(resyncTimer.value)
-    }
-    
-    resyncTimer.value = setTimeout(async () => {
+  // Usa watch com dependências explícitas ao invés de watchEffect para evitar loops
+  watch(
+    [
+      () => businessIdRef.value,
+      () => paramsRefs.searchRef.value,
+      () => paramsRefs.pageRef.value,
+      () => paramsRefs.pageSizeRef.value,
+      () => paramsRefs.filtersRef.value
+    ],
+    async ([businessId, search, page, pageSize, filters]) => {
+      const b = businessId
+      if (!b) return
       if (isResyncing.value) return
-      isResyncing.value = true
-      try {
-        await resyncFn(b, { search: paramsRefs.searchRef.value, page: paramsRefs.pageRef.value, per_page: paramsRefs.pageSizeRef.value, filters: paramsRefs.filtersRef.value })
-      } finally {
-        isResyncing.value = false
+      
+      // Debounce para evitar múltiplas execuções rápidas
+      if (resyncTimer.value) {
+        clearTimeout(resyncTimer.value)
       }
-    }, 300) // Debounce de 300ms
-  })
+      
+      resyncTimer.value = setTimeout(async () => {
+        if (isResyncing.value) return
+        isResyncing.value = true
+        try {
+          await resyncFn(b, { search, page, per_page: pageSize, filters })
+        } finally {
+          isResyncing.value = false
+        }
+      }, 300) // Debounce de 300ms
+    },
+    { immediate: false } // Não executa imediatamente - só quando dependências mudarem
+  )
 
   // Limpa timer ao desmontar
   onUnmounted(() => {

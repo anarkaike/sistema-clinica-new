@@ -1,5 +1,13 @@
 <template>
-  <ListCard :items="items" key-field="id" v-model:expandedMap="expanded" @edit-click="editClick" @delete-click="deleteClick" @view-click="viewClick" @dashboard-click="dashboardClick">
+  <ListCard 
+    :items="items" 
+    key-field="id" 
+    v-model:expandedMap="expanded" 
+    @edit-click="(u) => $emit('edit-click', u)"
+    @delete-click="(u) => $emit('delete-click', u)"
+    @view-click="(u) => $emit('view-click', u)"
+    @dashboard-click="(u) => $emit('dashboard-click', u)"
+  >
     <template #item="{ item: u }">
       <ListEntityItem :initials="u.initials || (u.name?.slice(0,2)?.toUpperCase())" :title="u.name" :subtitle="formatSubtitle(u)" />
     </template>
@@ -18,10 +26,11 @@ import { ref, computed }                from 'vue'
 import { useListUsers }                 from '../data/queries'
 import { useUsersCatalog }              from '../catalog/users.store'
 import { storeToRefs }                  from 'pinia'
-import { pinia }                        from '../../../stores'
+import { pinia }                        from '@/stores'
 import { watch }                        from 'vue'
-import { useFilteredPagedList }         from '../../../common/lists/useFilteredPagedList'
+import { useFilteredPagedList }         from '@common/lists/useFilteredPagedList'
 import { userMatches, scopeByBusiness } from '../utils/filter'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
   businessId: { type: Number, required: true },
@@ -32,18 +41,15 @@ const props = defineProps({
   filters: { type: Object, default: () => ({}) }
 })
 
-const emit = defineEmits([])
-const editClick = (u) => emit('edit-click', u)
-const deleteClick = (u) => emit('delete-click', u)
-const viewClick = (u) => emit('view-click', u)
-const dashboardClick = (u) => emit('dashboard-click', u)
+const emit = defineEmits(['edit-click', 'delete-click', 'view-click', 'dashboard-click'])
 const expanded = ref({})
-import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
+
 const formatSubtitle = (u) => {
   const parts = [u.role || t('common.user'), u.email, u.phone].filter(Boolean)
   return parts.join(' • ')
 }
+
 const params = computed(() => ({ search: props.search, page: props.page, per_page: props.per_page, filters: props.filters }))
 const query = useListUsers(props.businessId, params)
 const store = useUsersCatalog(pinia)
@@ -56,7 +62,6 @@ const { items } = useFilteredPagedList(records, {
   matchFn: userMatches,
   scopeFn: (arr, bid) => scopeByBusiness(arr, bid)
 })
-
 
 watch([() => props.businessId, params], () => { try { query.refetch?.() } catch {} }, { immediate: true })
 </script>

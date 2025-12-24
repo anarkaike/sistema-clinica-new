@@ -202,6 +202,27 @@ export class ChangelogModalPage {
   }
 
   /**
+   * Obtém o locator do elemento de erro visual (text-red-500)
+   * 
+   * @returns Locator do elemento de erro
+   */
+  getErrorElement(): Locator {
+    return this.page.locator('.changelog-modal .text-red-500').first();
+  }
+
+  /**
+   * Conta versões usando seletores alternativos
+   * 
+   * Útil para verificar quando há erro e não há versões carregadas
+   * 
+   * @returns Número de versões encontradas
+   */
+  async countVersionsWithFallback(): Promise<number> {
+    const versions = this.page.locator('.changelog-version, [class*="changelog-version"]');
+    return await versions.count();
+  }
+
+  /**
    * Verifica se um switch está ativo
    * 
    * @param switchElement - Locator do switch
@@ -254,6 +275,43 @@ export class ChangelogModalPage {
    */
   async expectVisible(): Promise<void> {
     await expectModalVisible(this.page, '.changelog-modal');
+  }
+
+  /**
+   * Obtém informações da versão de um card
+   * 
+   * Tenta encontrar o número de versão usando múltiplas estratégias
+   * 
+   * @param card - Locator do card da versão
+   * @param index - Índice do card (usado como fallback)
+   * @returns Objeto com versão e card
+   * 
+   * @example
+   * ```typescript
+   * const { version, card } = await changelogModal.getVersionInfo(card, 0);
+   * console.log(`Versão encontrada: ${version}`);
+   * ```
+   */
+  async getVersionInfo(card: Locator, index: number): Promise<{ version: string; card: Locator }> {
+    const selectors = [
+      'a-tag',
+      '[data-testid="version-label"]',
+      '[data-version]',
+      'text=/\\d+\\.\\d+\\.\\d+/',
+    ];
+
+    for (const selector of selectors) {
+      const locator = card.locator(selector).first();
+      const hasLocator = await locator.count().catch(() => 0);
+      if (hasLocator > 0) {
+        const text = await locator.textContent().catch(() => null);
+        if (text) {
+          return { version: text.trim(), card };
+        }
+      }
+    }
+
+    return { version: `version-${index + 1}`, card };
   }
 }
 

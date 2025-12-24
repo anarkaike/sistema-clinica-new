@@ -1,6 +1,6 @@
 import type { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axios'
 import { pinia } from '../stores'
-import { useAuthStore } from '../stores/auth'
+import { useAuthStore } from '@stores/auth'
 // lazy import to avoid pulling axios/http in test environments unnecessarily
 
 type NavigateFn = (url: string) => void

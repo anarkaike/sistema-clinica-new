@@ -2,11 +2,11 @@ import { describe, it, expect, vi } from 'vitest'
 import { ref, defineComponent } from 'vue'
 import { mount } from '@vue/test-utils'
 import { VueQueryPlugin } from '@tanstack/vue-query'
-import { queryClient } from '../../../../app/bootstrap/queryClient'
+import { queryClient } from '@/app/bootstrap/queryClient''
 import { useListSaleItems } from '../queries'
 import * as api from '../api'
-import { useSaleItemsCatalog } from '../../catalog/sale_items.store'
-import { pinia } from '../../../../stores'
+import { useSaleItemsCatalog } from '@modules/sale_items/catalog/sale_items.store'
+import { pinia } from '@/stores''
 
 describe('useListSaleItems', () => {
   it('retorna placeholder e depois API', async () => {

@@ -4,8 +4,8 @@ import { createPinia, setActivePinia } from 'pinia'
 import Antd from 'ant-design-vue'
 import AvatarMenu from '../AvatarMenu.vue'
 import { i18n } from '../../../i18n'
-import { useLocaleStore } from '../../../stores/locale'
-import { getFormattedLanguageName } from '../../../i18n/language-names'
+import { useLocaleStore } from '@stores/locale'
+import { getFormattedLanguageName } from '@i18n/language-names'
 
 describe('AvatarMenu troca de idioma', () => {
   it('atualiza i18n e exibição ao alterar locale na store', async () => {

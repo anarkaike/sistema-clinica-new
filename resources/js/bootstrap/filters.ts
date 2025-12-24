@@ -1,8 +1,8 @@
 import { computed } from 'vue'
-import { useAuthStore } from '../stores/auth'
+import { useAuthStore } from '@stores/auth'
 import { pinia } from '../stores'
-import { FilterProviderRegistry } from '../common/filters/registry/FilterProviderRegistry'
-import { RoleFilterProvider } from '../common/filters/providers/RoleFilterProvider'
+import { FilterProviderRegistry } from '@common/filters/registry/FilterProviderRegistry'
+import { RoleFilterProvider } from '@common/filters/providers/RoleFilterProvider'
 
 /**
  * Inicializa e registra os providers de filtros padrão

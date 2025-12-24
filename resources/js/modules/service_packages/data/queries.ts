@@ -1,9 +1,9 @@
 import { servicePackagesKeys } from './keys'
 import { listServicePackages, listServicePackagesNoCache, getServicePackageById, createServicePackage, updateServicePackage, removeServicePackage, syncDelta } from './api'
 import { useServicePackagesCatalog } from '../catalog/service_packages.store'
-import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
+import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 
-import { normalizeText } from '../../../utils/text'
+import { normalizeText } from '@utils/text'
 function normalize(val: any) { return normalizeText(val) }
 
 const q = createEntityQueries<any>({

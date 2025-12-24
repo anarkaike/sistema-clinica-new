@@ -16,12 +16,12 @@ Refatorar toda a infraestrutura de testes Playwright para:
 
 ### Estatísticas
 
-- **Testes refatorados**: 4 arquivos principais
-- **Linhas de código removidas**: ~300 (duplicação)
-- **Novos helpers criados**: 20+
-- **Page Objects criados**: 4
+- **Testes refatorados**: 5 arquivos principais
+- **Linhas de código removidas**: ~350 (duplicação)
+- **Novos helpers criados**: 25+
+- **Page Objects criados**: 5
 - **Factories criados**: 1
-- **Documentação criada**: 4 arquivos
+- **Documentação criada**: 8 arquivos
 - **Arquivos temporários removidos**: 2
 
 ### Arquivos Refatorados
@@ -54,10 +54,13 @@ Refatorar toda a infraestrutura de testes Playwright para:
 - `wait-helpers.ts` - Esperas inteligentes (10 funções)
 - `custom-assertions.ts` - Assertions customizadas (15 funções)
 - `test-cleanup.ts` - Limpeza automática de recursos
+- `animation-helpers.ts` - Helpers para animações e transições
+- `logout-helpers.ts` - Helpers para logout (menu, sidebar, rota)
 - `index.ts` - Barrel exports
 
 #### Page Objects (`page-objects/`)
 - `LoginPage.ts` - Página de login
+- `RegisterPage.ts` - Formulário de registro
 - `DashboardPage.ts` - Dashboard
 - `ServicesPage.ts` - Página de serviços
 - `ChangelogModalPage.ts` - Modal de changelog

@@ -143,20 +143,20 @@
 import { ref, watch, h, computed, createVNode, reactive } from 'vue'
 import { Modal } from 'ant-design-vue'
 import { router, usePage } from '@inertiajs/vue3'
-import LoginPage from '@/Pages/Auth/LoginPage.vue'
+import LoginPage from '@pages/Auth/LoginPage.vue'
 import Card from '@components/ui/Card.vue'
-import CreateUpdateButton from '@/components/ui/buttons/CreateUpdateButton.vue'
+import CreateUpdateButton from '@buttons/CreateUpdateButton.vue'
 import FormField from '@components/forms/FormField.vue'
 import FieldUpload from '@components/forms/FieldUpload.vue'
 import BackgroundPicker from '@components/ThemeBuilder/components/BackgroundPicker.vue'
 import Icon from '@components/ui/Icon.vue'
-import { http } from '@/services/http'
+import { http } from '@services/http'
 import { useI18n } from 'vue-i18n'
-import { autoModules } from '@/modules/auto/entities'
-import { useAuthStore } from '@/stores/auth'
+import { autoModules } from '@modules/auto/entities'
+import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useQuery } from '@tanstack/vue-query'
-import { getJSON } from '@/services/http'
+import { getJSON } from '@services/http'
 
 const { t } = useI18n()
 const page = usePage()
@@ -231,7 +231,7 @@ const businessId = computed(() => {
   )
 })
 
-import { generateBackgroundCSS, hexToRgba } from '@/utils/backgroundStyle';
+import { generateBackgroundCSS, hexToRgba } from '@utils/backgroundStyle';
 
 const logoFiles = ref([])
 const loginBgFiles = ref([])

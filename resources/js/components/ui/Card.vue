@@ -46,8 +46,8 @@
 import { ref, computed, watch, onMounted } from 'vue'
 import GlobalButton from './buttons/GlobalButton.vue'
 import Icon from './Icon.vue'
-import { hexToRgba, lightenHex, darkenHex, saturateHex, desaturateHex } from '../../utils/color'
-import { useThemeStore } from '../../stores/theme'
+import { hexToRgba, lightenHex, darkenHex, saturateHex, desaturateHex } from '@utils/color'
+import { useThemeStore } from '@stores/theme'
 import { getActivePinia } from 'pinia'
  
 const props = defineProps({
@@ -95,7 +95,9 @@ watch(collapsed, v => {
 })
 
 function toggleCollapse() { collapsed.value = !collapsed.value }
-defineExpose({ toggleCollapse })
+function collapse() { collapsed.value = true }
+function expand() { collapsed.value = false }
+defineExpose({ toggleCollapse, collapse, expand, collapsed })
 
 function onHeaderClick(e) {
   if (!props.collapsible) return

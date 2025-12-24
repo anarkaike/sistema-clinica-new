@@ -62,9 +62,9 @@
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Icon from '@components/ui/Icon.vue'
-import { getJSON } from '@/services/http'
-import { currentBusiness, currentBusinessUnit } from '@/modules/auth/domain/model'
-import { useAuthStore } from '@/stores/auth'
+import { getJSON } from '@services/http'
+import { currentBusiness, currentBusinessUnit } from '@modules/auth/domain/model'
+import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 
 const { t } = useI18n()

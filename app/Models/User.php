@@ -4,9 +4,10 @@ namespace App\Models;
 
 use App\Models\Concerns\SyncScopes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -95,6 +96,28 @@ class User extends Authenticatable
         });
     }
 
+    /**
+     * Obtém a membership do usuário para um business específico
+     */
+    public function membershipForBusiness(int $businessId): ?\App\Models\Membership
+    {
+        return $this->memberships()
+            ->where('business_id', $businessId)
+            ->whereNull('deleted_at')
+            ->with(['role', 'businessUnit'])
+            ->first();
+    }
+
+    /**
+     * Obtém o role do usuário em um business específico
+     */
+    public function roleInBusiness(int $businessId): ?\App\Models\Role
+    {
+        $membership = $this->membershipForBusiness($businessId);
+
+        return $membership?->role;
+    }
+
     public function scopeSearch($query, ?string $term)
     {
         $t = trim((string) $term);
@@ -109,5 +132,23 @@ class User extends Authenticatable
                 ->orWhereRaw('users.phone ILIKE ?', [$pattern])
                 ->orWhereRaw('users.full_name ILIKE ?', [$pattern]);
         });
+    }
+
+    /**
+     * Mutator para fazer hash da senha automaticamente
+     * Só faz hash se o valor não estiver vazio e não for já um hash
+     */
+    public function setPasswordAttribute($value): void
+    {
+        if ($value && ! empty(trim((string) $value))) {
+            // Verifica se já é um hash (começa com $2y$ ou $2a$ ou $2b$ - bcrypt)
+            // ou se tem mais de 60 caracteres (tamanho típico de hash)
+            if (! preg_match('/^\$2[ayb]\$/', $value) && strlen($value) < 60) {
+                $this->attributes['password'] = Hash::make($value);
+            } else {
+                // Se já é um hash, mantém como está
+                $this->attributes['password'] = $value;
+            }
+        }
     }
 }

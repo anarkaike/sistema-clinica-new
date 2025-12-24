@@ -129,4 +129,38 @@ function onOk(){ emit('ok') }
   height: calc(100vh - 160px);
   overflow-y: auto;
 }
+
+/* Garantir que campos no modal tenham cores corretas no modo claro */
+html[data-theme="light"] :deep(.ant-modal .ant-input),
+html[data-theme="light"] :deep(.ant-modal .ant-input-affix-wrapper),
+html[data-theme="light"] :deep(.ant-modal .ant-input-number),
+html[data-theme="light"] :deep(.ant-modal .ant-picker),
+html[data-theme="light"] :deep(.ant-modal .ant-select .ant-select-selector),
+html[data-theme="light"] :deep(.ant-modal .ant-textarea) {
+  color: #1f2937 !important;
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] :deep(.ant-modal .ant-input-affix-wrapper .ant-input),
+html[data-theme="light"] :deep(.ant-modal .ant-input-affix-wrapper input) {
+  color: #1f2937 !important;
+  background-color: transparent !important;
+}
+
+html[data-theme="light"] :deep(.ant-modal .ant-input::placeholder),
+html[data-theme="light"] :deep(.ant-modal .ant-select-selection-placeholder),
+html[data-theme="light"] :deep(.ant-modal .ant-picker-input input::placeholder) {
+  color: #9ca3af !important;
+}
+
+html[data-theme="light"] :deep(.ant-modal .ant-select-arrow),
+html[data-theme="light"] :deep(.ant-modal .ant-picker-suffix),
+html[data-theme="light"] :deep(.ant-modal .anticon) {
+  color: #6b7280 !important;
+}
+
+html[data-theme="light"] :deep(.ant-modal .ant-select-selection-item),
+html[data-theme="light"] :deep(.ant-modal .ant-select-selection-search-input) {
+  color: #1f2937 !important;
+}
 </style>

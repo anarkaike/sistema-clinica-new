@@ -51,7 +51,7 @@
 import Icon from '@components/ui/Icon.vue'
 import { router } from '@inertiajs/vue3'
 import { PropType } from 'vue'
-import { useChangelog } from '@/composables/useChangelog'
+import { useChangelog } from '@composables/useChangelog'
 
 export interface InfoFooter {
   label: string

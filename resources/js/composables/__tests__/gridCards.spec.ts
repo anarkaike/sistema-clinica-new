@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { useLayoutDensity, useGridCards } from '@/composables/layoutDensity'
+import { useLayoutDensity, useGridCards } from '@composables/layoutDensity'
 
 describe('useGridCards', () => {
   it('exposes card presets as reactive properties', () => {

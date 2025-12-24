@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import Card from '../Card.vue'
-import { lightenHex, darkenHex, saturateHex } from '../../../utils/color'
+import { lightenHex, darkenHex, saturateHex } from '@utils/color'
 
 function hexToRgbString(hex: string){
   const h = hex.replace('#','')

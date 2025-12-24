@@ -36,7 +36,18 @@
           v-for="(button, index) in modalButtons"
           :key="index"
           :is="button.component"
-          v-bind="button.props"
+          v-bind="{
+            ...button.props,
+            onClick: button.props?.type === 'submit' 
+              ? () => {
+                  handleSave()
+                  // Também chama onClick original se existir
+                  if (button.props?.onClick) {
+                    button.props.onClick()
+                  }
+                }
+              : button.props?.onClick
+          }"
           appearance="outline"
         />
         <SecondaryButton
@@ -50,11 +61,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useModal } from '@/composables/useModal'
+import { ref, computed } from 'vue'
+import { useModal } from '@composables/useModal'
 import AppModal from '@components/ui/AppModal.vue'
 import SecondaryButton from '@components/ui/buttons/SecondaryButton.vue'
 import { useI18n } from 'vue-i18n'
+import { useChangelog } from '@composables/useChangelog'
+import ChangelogModal from '@/components/ChangelogModal.vue'
 
 const { t } = useI18n()
 const {
@@ -72,6 +85,17 @@ const {
   modalHeaderActions,
 } = useModal()
 
+const { markModalAsClosed } = useChangelog()
+
+// Verifica se o modal atual é o ChangelogModal
+// Como o componente é marcado com markRaw, precisamos verificar pelo nome
+const isChangelogModal = computed(() => {
+  if (!modalComponent.value) return false
+  // Verifica pelo nome do componente ou pelo título
+  const componentName = modalComponent.value?.__name || modalComponent.value?.name || ''
+  return componentName === 'ChangelogModal' || modalTitle.value === 'Changelog'
+})
+
 const componentInstance = ref<any>(null)
 
 const handleSave = () => {
@@ -86,6 +110,11 @@ const handleClose = () => {
   // Se for o ChangelogModal, marca versões como vistas antes de fechar
   if (componentInstance.value && typeof componentInstance.value.markVersionsAsViewed === 'function') {
     componentInstance.value.markVersionsAsViewed()
+  }
+  
+  // Se for o ChangelogModal, marca que foi fechado para evitar reabertura imediata
+  if (isChangelogModal.value) {
+    markModalAsClosed()
   }
   
   // Remove parâmetro changelog da URL ao fechar

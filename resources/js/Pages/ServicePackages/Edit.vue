@@ -42,10 +42,10 @@
 import EntityFormPage from '@components/pages/EntityFormPage.vue'
 import { reactive, ref, onMounted } from 'vue'
 import { router, usePage } from '@inertiajs/vue3'
-import { UpdateServicePackageInput } from '../../modules/service_packages/domain/validation'
-import { useUpdateServicePackage, useServicePackageById } from '../../modules/service_packages/data/queries'
+import { UpdateServicePackageInput } from '@modules/service_packages/domain/validation'
+import { useUpdateServicePackage, useServicePackageById } from '@modules/service_packages/data/queries'
 import { useI18n } from 'vue-i18n'
-import { translateIssues } from '../../common/i18n/zod'
+import { translateIssues } from '@common/i18n/zod'
 
 const { t } = useI18n()
 const page = usePage()

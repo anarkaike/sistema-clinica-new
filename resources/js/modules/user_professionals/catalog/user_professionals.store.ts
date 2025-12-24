@@ -1,4 +1,4 @@
-import { createCatalogStore } from '../../../common/catalog/catalogFactory'
+import { createCatalogStore } from '@common/catalog/catalogFactory'
 import { userProfessionalsKeys } from '../data/keys'
 import type { UserProfessional } from '../domain/model'
 

@@ -531,6 +531,8 @@ const jaJP: MessageSchema = {
     address: '住所',
     openingHours: '営業時間',
     repeatHours: '営業時間の繰り返し',
+    replicateSchedule: 'すべての日に複製',
+    scheduleReplicated: 'スケジュールをすべての日に複製しました',
     days: {
       segunda: '月曜日',
       terça: '火曜日',
@@ -551,7 +553,49 @@ const jaJP: MessageSchema = {
     alertReminders: '予約リマインダー',
     alertRemindersDesc: '予約の自動リマインダーを送信。',
     alertMarketing: 'マーケティング通知',
-    alertMarketingDesc: '患者向けのキャンペーンやプロモーションを受け取る。'
+    alertMarketingDesc: '患者向けのキャンペーンやプロモーションを受け取る。',
+    anamnesis: {
+      title: '問診',
+      subtitle: '患者の問診質問を管理',
+      tabs: {
+        active: 'アクティブ',
+        global: 'グローバル',
+        business: '事業',
+        unit: 'ユニット'
+      },
+      active: {
+        title: 'アクティブな質問',
+        subtitle: '現在使用中の質問',
+        empty: 'アクティブな質問が見つかりません'
+      },
+      global: {
+        title: 'グローバル質問',
+        subtitle: 'システム全体で利用可能な質問',
+        empty: 'グローバル質問が見つかりません'
+      },
+      business: {
+        title: '事業質問',
+        subtitle: 'この事業に固有の質問',
+        comingSoon: '近日公開'
+      },
+      unit: {
+        title: 'ユニット質問',
+        subtitle: 'このユニットに固有の質問',
+        comingSoon: '近日公開'
+      },
+      required: '必須',
+      optional: '任意',
+      options: 'オプション',
+      types: {
+        text: 'テキスト',
+        longText: '長文テキスト',
+        yesNo: 'はい/いいえ',
+        singleSelect: '単一選択',
+        multipleSelect: '複数選択'
+      },
+      activateForBusiness: '事業で有効化',
+      activateForUnit: 'ユニットで有効化'
+    }
   },
   stat: {
     vsPrevMonth: '前月比',
@@ -791,6 +835,16 @@ const jaJP: MessageSchema = {
       SettingsPage: {
         text: {
           periodo_de_teste: '試用期間'
+        }
+      },
+      Tabs: {
+        GeneralSettingsTab: {
+          label: {
+            fundo_do_login: 'ログイン背景'
+          }
+        },
+        CompanySettingsTab: {
+          confirmDeletePeriod: '期間 {start} - {end} を削除してもよろしいですか？'
         }
       }
     }

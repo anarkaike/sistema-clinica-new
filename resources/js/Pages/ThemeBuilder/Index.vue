@@ -294,10 +294,10 @@
 <script setup lang="ts">
 import ThemeBuilder                                                                                           from '@components/ThemeBuilder/ThemeBuilder.vue'
 import { ref, watch, computed, onMounted }                                                                    from 'vue'
-import GlobalButtonNew                                                                                        from '../../components/ui/buttons/GlobalButtonNew.vue'
-import CardNew                                                                                                from '../../components/ui/CardNew.vue'
-import Icon                                                                                                   from '../../components/ui/Icon.vue'
-import { loadThemePreset, resolveTokenTheme, composeLinearGradient, pickVariant, type Appearance, type Mode, type ResolveOptions } from '../../utils/paletteEngine'
+import GlobalButtonNew                                                                                        from '@components/ui/buttons/GlobalButtonNew.vue'
+import CardNew                                                                                                from '@components/ui/CardNew.vue'
+import Icon                                                                                                   from '@components/ui/Icon.vue'
+import { loadThemePreset, resolveTokenTheme, composeLinearGradient, pickVariant, type Appearance, type Mode, type ResolveOptions } from '@utils/paletteEngine'
 import AppShell                                                                                               from '@components/layout/AppShell.vue'
 import { useI18n } from 'vue-i18n'
 

@@ -1,4 +1,7 @@
 import { APIRequestContext } from '@playwright/test';
+import { createLogger } from './logger';
+
+const logger = createLogger('[CLEANUP]');
 
 /**
  * Helper para gerenciar limpeza de recursos de teste
@@ -111,8 +114,8 @@ export class TestCleanup {
         if (!response.ok() && response.status() !== 404) {
           const errorText = await response.text().catch(() => '');
           if (logErrors) {
-            console.warn(
-              `⚠️  Erro ao limpar ${resource.type} ${resource.id}: ${response.status()} ${response.statusText()} - ${errorText}`
+            logger.warn(
+              `Erro ao limpar ${resource.type} ${resource.id}: ${response.status()} ${response.statusText()} - ${errorText}`
             );
           }
           if (!continueOnError) {
@@ -123,8 +126,8 @@ export class TestCleanup {
         }
       } catch (error: any) {
         if (logErrors) {
-          console.warn(
-            `⚠️  Erro ao limpar ${resource.type} ${resource.id}: ${error.message}`
+          logger.warn(
+            `Erro ao limpar ${resource.type} ${resource.id}: ${error.message}`
           );
         }
         if (!continueOnError) {
@@ -159,8 +162,8 @@ export class TestCleanup {
         });
         this.unregister(resource.type, resource.id);
       } catch (error: any) {
-        console.warn(
-          `⚠️  Erro ao limpar ${resource.type} ${resource.id}: ${error.message}`
+        logger.warn(
+          `Erro ao limpar ${resource.type} ${resource.id}: ${error.message}`
         );
       }
     }

@@ -1,4 +1,4 @@
-import { ref, shallowRef, readonly, markRaw } from 'vue'
+import { ref, shallowRef, readonly, markRaw, nextTick } from 'vue'
 import type { Component } from 'vue'
 import { useEditingEntity, type EditableEntity } from './useEditingEntity'
 
@@ -35,18 +35,23 @@ export function useModal() {
     buttons?: ModalButton[],
     headerActions?: ModalButton[]
   }) => {
-    modalComponent.value = markRaw(options.component)
-    modalProps.value = options.props || {}
-    modalTitle.value = options.title || ''
-    modalSubtitle.value = options.subtitle || ''
-    modalVariant.value = options.variant || 'modal'
-    modalIcon.value = options.icon || ''
-    modalSize.value = options.size || 'md'
-    modalPlacement.value = options.placement || 'right'
-    modalButtons.value = options.buttons || []
-    modalHeaderActions.value = options.headerActions || []
+    // Define a entidade ANTES de configurar o modal para garantir que o formulário receba os dados
     setEditingEntity(options.entity || null)
-    isModalOpen.value = true
+    
+    // Aguarda o próximo tick para garantir que a entidade foi definida antes de abrir o modal
+    nextTick(() => {
+      modalComponent.value = markRaw(options.component)
+      modalProps.value = options.props || {}
+      modalTitle.value = options.title || ''
+      modalSubtitle.value = options.subtitle || ''
+      modalVariant.value = options.variant || 'modal'
+      modalIcon.value = options.icon || ''
+      modalSize.value = options.size || 'md'
+      modalPlacement.value = options.placement || 'right'
+      modalButtons.value = options.buttons || []
+      modalHeaderActions.value = options.headerActions || []
+      isModalOpen.value = true
+    })
   }
 
   const closeModal = () => {

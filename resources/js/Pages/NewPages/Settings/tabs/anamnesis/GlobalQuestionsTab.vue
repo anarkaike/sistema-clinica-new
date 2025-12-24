@@ -59,9 +59,9 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { getJSON, postJSON } from '@/services/http'
-import { currentBusiness } from '@/modules/auth/domain/model'
-import { useAuthStore } from '@/stores/auth'
+import { getJSON, postJSON } from '@services/http'
+import { currentBusiness } from '@modules/auth/domain/model'
+import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 
 const { t } = useI18n()
@@ -115,4 +115,5 @@ onMounted(() => {
   loadQuestions()
 })
 </script>
+
 

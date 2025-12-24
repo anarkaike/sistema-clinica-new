@@ -53,9 +53,9 @@ import EntityFormPage from '@components/pages/EntityFormPage.vue'
 import { reactive, ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { router, usePage } from '@inertiajs/vue3'
-import { UpdateServiceInput } from '../../modules/services/domain/validation'
-import { useUpdateService, useServiceById } from '../../modules/services/data/queries'
-import { translateIssues } from '../../common/i18n/zod'
+import { UpdateServiceInput } from '@modules/services/domain/validation'
+import { useUpdateService, useServiceById } from '@modules/services/data/queries'
+import { translateIssues } from '@common/i18n/zod'
 
 const { t } = useI18n()
 const page = usePage()

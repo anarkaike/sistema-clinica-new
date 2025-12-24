@@ -18,7 +18,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { http } from '@/services/http'
+import { http } from '@services/http'
 const props = defineProps({ label: String, fieldKey: { type: String, default: '' }, modelValue: { type: String, default: '' } })
 const emit = defineEmits(['uploaded', 'update:modelValue'])
 const preview = ref('')

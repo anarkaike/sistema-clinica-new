@@ -1,5 +1,5 @@
-import{ useAuthStore }  from '../../../stores/auth'
-import { pinia }          from '../../../stores'
+import{ useAuthStore }  from '@stores/auth'
+import { pinia }          from '@/stores'
 
 export interface User {
   id:                 number

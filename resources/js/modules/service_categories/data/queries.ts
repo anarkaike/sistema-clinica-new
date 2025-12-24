@@ -2,8 +2,8 @@ import { serviceCategoriesKeys } from './keys'
 import { listServiceCategories, listServiceCategoriesNoCache, getServiceCategoryById, createServiceCategory, updateServiceCategory, removeServiceCategory, syncDelta } from './api'
 import { useServiceCategoriesCatalog } from '../catalog/service_categories.store'
 import type { ServiceCategory } from '../domain/model'
-import { createEntityQueries } from '../../../common/queries/entityQueriesFactory'
-import { normalizeText } from '../../../utils/text'
+import { createEntityQueries } from '@common/queries/entityQueriesFactory'
+import { normalizeText } from '@utils/text'
 
 const q = createEntityQueries<ServiceCategory>({
   keys: serviceCategoriesKeys,

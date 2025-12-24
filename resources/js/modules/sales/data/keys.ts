@@ -1,5 +1,5 @@
-import { createEntityKeys } from '../../../utils/keys'
+import { createEntityKeys } from '@utils/keys'
 
 export const salesKeys = createEntityKeys('sales')
-export { keyToString } from '../../../utils/keys'
+export { keyToString } from '@utils/keys'
 

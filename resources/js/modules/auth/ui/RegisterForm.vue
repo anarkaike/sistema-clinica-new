@@ -41,11 +41,11 @@ import { reactive, computed, ref }         from 'vue'
 import { useI18n }          from 'vue-i18n'
 import { registerBusiness, getSessionContext } from '../data/api'
 import { usePage, router }  from '@inertiajs/vue3'
-import { useAuthStore }     from '@/stores/auth.js'
+import { useAuthStore }     from '@stores/auth.js'
 import FormField           from '@components/forms/FormField.vue'
 import GlobalButton         from '@components/ui/buttons/GlobalButton.vue'
-import { useListMarketVerticals } from '../../market_verticals/data/queries'
-import { slugify } from '@/utils/slugify'
+import { useListMarketVerticals } from '@modules/market_verticals/data/queries'
+import { slugify } from '@utils/slugify'
 
 const { t }     = useI18n()
 const emit      = defineEmits(['click-back-to-login'])

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { loadThemePreset, resolveTokenTheme, composeLinearGradient } from '../../utils/paletteEngine'
+import { loadThemePreset, resolveTokenTheme, composeLinearGradient } from '@utils/paletteEngine'
 
 describe('paletteEngine', () => {
   it('carrega preset light e resolve tokens básicos', async () => {

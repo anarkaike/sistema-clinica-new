@@ -33,12 +33,12 @@
 import { computed, ref, onMounted }        from 'vue'
 import { useI18n }              from 'vue-i18n'
 import LocaleSwitcher           from '@/components/ui/LocaleSwitcher.vue'
-import LoginForm                from '@/modules/auth/ui/LoginForm.vue'
-import RegisterForm             from '@/modules/auth/ui/RegisterForm.vue'
-import UserForm                 from '@/modules/auth/ui/UserForm.vue'
-import ForgotPasswordForm       from '@/modules/auth/ui/ForgotPasswordForm.vue'
-import RegisterNewPasswordForm  from '@/modules/auth/ui/RegisterNewPasswordForm.vue'
-import { generateBackgroundCSS } from '@/utils/backgroundStyle'
+import LoginForm                from '@modules/auth/ui/LoginForm.vue'
+import RegisterForm             from '@modules/auth/ui/RegisterForm.vue'
+import UserForm                 from '@modules/auth/ui/UserForm.vue'
+import ForgotPasswordForm       from '@modules/auth/ui/ForgotPasswordForm.vue'
+import RegisterNewPasswordForm  from '@modules/auth/ui/RegisterNewPasswordForm.vue'
+import { generateBackgroundCSS } from '@utils/backgroundStyle'
 
 const props = defineProps<{
   preview?: boolean

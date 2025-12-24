@@ -50,11 +50,11 @@ import EntityFormPage from '@components/pages/EntityFormPage.vue'
 import { reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { router } from '@inertiajs/vue3'
-import { CreateServiceInput } from '../../modules/services/domain/validation'
-import { useCreateService } from '../../modules/services/data/queries'
-import { useAuthStore } from '../../stores/auth'
-import { pinia } from '../../stores'
-import { translateIssues } from '../../common/i18n/zod'
+import { CreateServiceInput } from '@modules/services/domain/validation'
+import { useCreateService } from '@modules/services/data/queries'
+import { useAuthStore } from '@stores/auth'
+import { pinia } from '@/stores'
+import { translateIssues } from '@common/i18n/zod'
 
 const { t } = useI18n()
 const auth = useAuthStore(pinia)

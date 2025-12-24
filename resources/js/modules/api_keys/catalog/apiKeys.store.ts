@@ -1,4 +1,4 @@
-import { createCatalogStore } from '../../../common/catalog/catalogFactory'
+import { createCatalogStore } from '@common/catalog/catalogFactory'
 import { keyToString } from '../data/keys'
 
 export const useApiKeysCatalog = createCatalogStore<any>(

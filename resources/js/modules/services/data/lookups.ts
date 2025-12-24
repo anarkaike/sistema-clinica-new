@@ -1,7 +1,7 @@
-import { useEntityFieldOptions } from '../../lookups/data/entityQueries'
-import { getEntityFieldOptions } from '../../lookups/entity'
+import { useEntityFieldOptions } from '@modules/lookups/data/entityQueries'
+import { getEntityFieldOptions } from '@modules/lookups/entity'
 import { computed, type ComputedRef } from 'vue'
-import { useListServiceCategories } from '../../service_categories/data/queries'
+import { useListServiceCategories } from '@modules/service_categories/data/queries'
 
 /**
  * Busca opções de status de serviço de forma assíncrona

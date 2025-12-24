@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { createEntityModule } from '../moduleFactory'
-import * as httpMod from '../../../services/http'
+import * as httpMod from '@services/http'
 
 describe('createEntityModule basePath', () => {
   it('businesses update uses /v1/businesses/{id}', async () => {

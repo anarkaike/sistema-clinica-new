@@ -56,8 +56,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useLocaleStore } from '@/stores/locale'
-import { getFormattedLanguageName, nativeLanguageNames } from '@/i18n/language-names'
+import { useLocaleStore } from '@stores/locale'
+import { getFormattedLanguageName, nativeLanguageNames } from '@i18n/language-names'
 
 // Mapeamento de códigos de idioma para códigos de país
 const localeToCountry: Record<string, string> = {

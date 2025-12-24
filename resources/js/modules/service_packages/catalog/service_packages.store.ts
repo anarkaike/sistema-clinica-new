@@ -1,4 +1,4 @@
-import { createCatalogStore } from '../../../common/catalog/catalogFactory'
+import { createCatalogStore } from '@common/catalog/catalogFactory'
 import { keyToString } from '../data/keys'
 import type { ServicePackage } from '../domain/model'
 

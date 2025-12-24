@@ -127,7 +127,7 @@ import Badge from '@components/ui/Badge.vue'
 import Icon from '@components/ui/Icon.vue'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
-import { useLayoutDensity, gridCols } from '@/composables/layoutDensity'
+import { useLayoutDensity, gridCols } from '@composables/layoutDensity'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 

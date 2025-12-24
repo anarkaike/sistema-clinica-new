@@ -69,8 +69,8 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Service } from '../../domain/model'
-import { formatDuration } from '@/common/utils/durationFormatter'
+import { Service } from '@modules/services/domain/model'
+import { formatDuration } from '@common/utils/durationFormatter'
 import { MenuOutlined, SketchOutlined, DollarCircleOutlined, FieldTimeOutlined, PauseCircleOutlined, CheckCircleOutlined } from '@ant-design/icons-vue'
 
 const { t } = useI18n()

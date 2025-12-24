@@ -37,7 +37,7 @@
 </template>
 
 <script setup lang="ts" generic="T extends { id?: string | number }">
-import { reactive, watch, computed, useAttrs } from 'vue'
+import { reactive, watch, computed, useAttrs, getCurrentInstance } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import ListCardItem         from '@components/lists/ListCardItem.vue'
@@ -70,20 +70,56 @@ const props = defineProps<ListCardProps<T>>()
 
 interface ListCardEmits {
   (event: 'update:expandedMap', value: Record<string, boolean>): void;
+  (event: 'edit-click', item: T): void;
+  (event: 'delete-click', item: T): void;
+  (event: 'view-click', item: T): void;
+  (event: 'dashboard-click', item: T): void;
 }
 
 const emit = defineEmits<ListCardEmits>()
 const attrs = useAttrs()
+const instance = getCurrentInstance()
 
-const hasEditClick = computed(()      => !!attrs['onEditClick'])
-const hasDeleteClick = computed(()    => !!attrs['onDeleteClick'])
-const hasViewClick = computed(()      => !!attrs['onViewClick'])
-const hasDashboardClick = computed(() => !!attrs['onDashboardClick'])
+// Helper para verificar se um evento tem listener
+// No Vue 3, listeners podem aparecer em diferentes formatos:
+// - attrs com prefixo 'on' (onEditClick)
+// - vnode.props com prefixo 'on' e diferentes formatos (onEditClick, onEdit-click)
+function hasListener(eventName: string): boolean {
+  if (!instance) return false
+  
+  // Converte 'edit-click' para diferentes formatos possíveis
+  const camelCase = eventName.split('-').map((part, i) => 
+    i === 0 ? part : part.charAt(0).toUpperCase() + part.slice(1)
+  ).join('')
+  const pascalCase = camelCase.charAt(0).toUpperCase() + camelCase.slice(1)
+  
+  // Verifica em attrs
+  if (`on${pascalCase}` in attrs || `on${camelCase}` in attrs) return true
+  if (`on${eventName}` in attrs) return true
+  
+  // Verifica em vnode.props
+  const props = instance.vnode?.props
+  if (props) {
+    if (`on${pascalCase}` in props || `on${camelCase}` in props) return true
+    if (`on${eventName}` in props) return true
+    // Verifica também com hífen
+    const hyphenated = `on${eventName.split('-').map((p, i) => i === 0 ? p : p.charAt(0).toUpperCase() + p.slice(1)).join('')}`
+    if (hyphenated in props) return true
+  }
+  
+  return false
+}
 
-const editClick = (item: T)           => (attrs['onEditClick']      as Function)?.(item)
-const deleteClick = (item: T)         => (attrs['onDeleteClick']    as Function)?.(item)
-const viewClick = (item: T)           => (attrs['onViewClick']      as Function)?.(item)
-const dashboardClick = (item: T)      => (attrs['onDashboardClick'] as Function)?.(item)
+// Verifica se há listeners passados para os eventos
+const hasEditClick = computed(() => hasListener('edit-click'))
+const hasDeleteClick = computed(() => hasListener('delete-click'))
+const hasViewClick = computed(() => hasListener('view-click'))
+const hasDashboardClick = computed(() => hasListener('dashboard-click'))
+
+const editClick = (item: T)           => emit('edit-click', item)
+const deleteClick = (item: T)         => emit('delete-click', item)
+const viewClick = (item: T)           => emit('view-click', item)
+const dashboardClick = (item: T)      => emit('dashboard-click', item)
 
 
 function getPath(){ try { return new URL(window.location.href).pathname || '' } catch { return '' } }

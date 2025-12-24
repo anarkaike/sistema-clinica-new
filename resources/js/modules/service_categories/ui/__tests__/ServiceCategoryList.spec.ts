@@ -2,9 +2,9 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ServiceCategoryList from '../ServiceCategoryList.vue'
 import AppModal from '@components/ui/AppModal.vue'
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
-import { getJSON } from '@/services/http'
+import { getJSON } from '@services/http'
 
 vi.mock('@/services/http', () => ({
   getJSON: vi.fn(async () => ({ data: [], meta: {} })),

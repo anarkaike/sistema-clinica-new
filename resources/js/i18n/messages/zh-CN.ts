@@ -499,6 +499,8 @@ const zhCN: MessageSchema = {
     address: '地址',
     openingHours: '营业时间',
     repeatHours: '重复时间',
+    replicateSchedule: '复制到所有日期',
+    scheduleReplicated: '时间表已复制到所有日期',
     days: {
       segunda: '星期一',
       terça: '星期二',
@@ -519,7 +521,49 @@ const zhCN: MessageSchema = {
     alertReminders: '预约提醒',
     alertRemindersDesc: '自动发送预约提醒。',
     alertMarketing: '营销沟通',
-    alertMarketingDesc: '接收面向患者的活动与促销。'
+    alertMarketingDesc: '接收面向患者的活动与促销。',
+    anamnesis: {
+      title: '问诊',
+      subtitle: '管理患者的问诊问题',
+      tabs: {
+        active: '活跃',
+        global: '全局',
+        business: '企业',
+        unit: '单位'
+      },
+      active: {
+        title: '活跃问题',
+        subtitle: '当前正在使用的问题',
+        empty: '未找到活跃问题'
+      },
+      global: {
+        title: '全局问题',
+        subtitle: '系统中全局可用的问题',
+        empty: '未找到全局问题'
+      },
+      business: {
+        title: '企业问题',
+        subtitle: '此企业特定的问题',
+        comingSoon: '即将推出'
+      },
+      unit: {
+        title: '单位问题',
+        subtitle: '此单位特定的问题',
+        comingSoon: '即将推出'
+      },
+      required: '必填',
+      optional: '可选',
+      options: '选项',
+      types: {
+        text: '文本',
+        longText: '长文本',
+        yesNo: '是/否',
+        singleSelect: '单选',
+        multipleSelect: '多选'
+      },
+      activateForBusiness: '为企业激活',
+      activateForUnit: '为单位激活'
+    }
   },
   stat: {
     vsPrevMonth: '与上月相比',
@@ -759,6 +803,16 @@ const zhCN: MessageSchema = {
       SettingsPage: {
         text: {
           periodo_de_teste: '试用期'
+        }
+      },
+      Tabs: {
+        GeneralSettingsTab: {
+          label: {
+            fundo_do_login: '登录背景'
+          }
+        },
+        CompanySettingsTab: {
+          confirmDeletePeriod: '您确定要删除时间段 {start} - {end} 吗？'
         }
       }
     }

@@ -22,8 +22,8 @@ import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 const { t } = useI18n()
 import { useTransactionsCatalog } from '../catalog/transactions.store'
 import { storeToRefs } from 'pinia'
-import { pinia } from '../../../stores'
-import { useFilteredPagedList } from '../../../common/lists/useFilteredPagedList'
+import { pinia } from '@/stores'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
 import { transactionMatches, scopeByBusiness } from '../utils/filter'
 
 const props = defineProps({

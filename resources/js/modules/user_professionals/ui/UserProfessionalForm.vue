@@ -43,8 +43,8 @@ import { useForm, defineField } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import type { UserProfessional } from '../domain/model'
 import { CreateUserProfessionalInput, UpdateUserProfessionalInput } from '../domain/validation'
-import BaseInput from '../../../common/components/BaseInput.vue'
-import BaseTextarea from '../../../common/components/BaseTextarea.vue'
+import BaseInput from '@common/components/BaseInput.vue'
+import BaseTextarea from '@common/components/BaseTextarea.vue'
 
 const props = defineProps({
   initialData: { type: Object as () => UserProfessional | null, default: null },

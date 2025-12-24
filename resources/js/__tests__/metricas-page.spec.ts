@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import Metricas from '../Pages/Metricas.vue'
+import Metricas from '@pages/Metricas.vue'
 
 const stub = (name: string) => ({ name, props: ['title','subtitle'], template: `<div class="${name}">{{ title }}<slot/></div>` })
 

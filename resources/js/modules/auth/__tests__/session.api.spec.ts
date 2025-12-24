@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import * as httpMod from '../../../services/http'
+import * as httpMod from '@services/http'
 import { getSessionContext } from '../data/api'
 
 describe('auth session api', () => {

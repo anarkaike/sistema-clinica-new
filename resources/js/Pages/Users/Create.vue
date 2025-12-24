@@ -35,12 +35,12 @@
 import EntityFormPage from '@components/pages/EntityFormPage.vue'
 import { reactive, ref } from 'vue'
 import { router } from '@inertiajs/vue3'
-import { CreateUserInput } from '../../modules/users/domain/validation'
-import { useCreateUser } from '../../modules/users/data/queries'
-import { useAuthStore } from '../../stores/auth'
-import { pinia } from '../../stores'
+import { CreateUserInput } from '@modules/users/domain/validation'
+import { useCreateUser } from '@modules/users/data/queries'
+import { useAuthStore } from '@stores/auth'
+import { pinia } from '@/stores'
 import { useI18n } from 'vue-i18n'
-import { translateIssues } from '../../common/i18n/zod'
+import { translateIssues } from '@common/i18n/zod'
 
 const { t } = useI18n()
 const auth = useAuthStore(pinia)

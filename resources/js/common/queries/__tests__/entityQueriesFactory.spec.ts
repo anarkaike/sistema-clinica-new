@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { createEntityQueries } from '../entityQueriesFactory'
 import { createCatalogStore } from '../../catalog/catalogFactory'
-import { createEntityKeys, keyToString } from '../../../utils/keys'
+import { createEntityKeys, keyToString } from '@utils/keys'
 import { createPinia, setActivePinia } from 'pinia'
 
 describe('entityQueriesFactory usando keys.indexes', () => {

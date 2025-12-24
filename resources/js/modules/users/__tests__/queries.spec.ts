@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { useListUsers } from '../data/queries'
 import { usersKeys } from '../data/keys'
-import { http } from '../../../services/http'
+import { http } from '@services/http'
 import { setupServer } from 'msw/node'
 import { http, HttpResponse } from 'msw'
 import * as api from '../data/api'
@@ -15,8 +15,9 @@ const server = setupServer(
   http.get('/api/users', () => {
     return HttpResponse.json({
       data: [
-        { id: 1, business_id: 1, name: 'A', email: 'a@a.com' },
-        { id: 2, business_id: 1, name: 'B', email: 'b@b.com' }
+        // ⚠️ NOTA: API retorna membership data, não business_id diretamente
+        { id: 1, name: 'A', email: 'a@a.com', membership: { membership_id: 1, business_id: 1, role_id: 1 } },
+        { id: 2, name: 'B', email: 'b@b.com', membership: { membership_id: 2, business_id: 1, role_id: 1 } }
       ],
       meta: { total: 2, per_page: 10, current_page: 1 }
     })
@@ -55,8 +56,9 @@ describe('users queries', () => {
 })
     vi.spyOn(api, 'listUsers').mockResolvedValue({
       users: [
-        { id: 1, business_id: 1, name: 'A', email: 'a@a.com' },
-        { id: 2, business_id: 1, name: 'B', email: 'b@b.com' }
+        // ⚠️ NOTA: API retorna membership data, não business_id diretamente
+        { id: 1, name: 'A', email: 'a@a.com', membership: { membership_id: 1, business_id: 1, role_id: 1 } },
+        { id: 2, name: 'B', email: 'b@b.com', membership: { membership_id: 2, business_id: 1, role_id: 1 } }
       ],
       meta: { total: 2, per_page: 10, current_page: 1 }
     } as any)
