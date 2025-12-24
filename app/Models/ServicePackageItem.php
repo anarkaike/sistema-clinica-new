@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SyncScopes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -10,6 +11,7 @@ class ServicePackageItem extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    use SyncScopes;
 
     protected $table = 'service_package_items';
 
@@ -33,5 +35,12 @@ class ServicePackageItem extends Model
     public function service()
     {
         return $this->belongsTo(\App\Models\Service::class, 'service_id', 'service_id');
+    }
+
+    public function scopeForBusiness($query, int $businessId)
+    {
+        return $query->whereHas('servicePackage', function ($q) use ($businessId) {
+            $q->where('business_id', $businessId);
+        });
     }
 }

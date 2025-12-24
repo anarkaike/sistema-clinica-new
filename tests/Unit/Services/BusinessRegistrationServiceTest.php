@@ -271,4 +271,322 @@ class BusinessRegistrationServiceTest extends TestCase
         $this->assertArrayHasKey('membership', $result);
         $this->assertArrayHasKey('role', $result);
     }
+
+    public function test_register_uses_market_vertical_id_from_payload(): void
+    {
+        $mv1 = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $mv2 = \App\Models\MarketVertical::factory()->create(['key' => 'estetica']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv2->market_vertical_id;
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals($mv2->market_vertical_id, $result['business']->market_vertical_id);
+    }
+
+    public function test_register_handles_business_domain(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['business']['domain'] = 'custom-domain.com';
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('custom-domain.com', $result['business']->domain);
+    }
+
+    public function test_register_handles_business_colors_and_images(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['business']['colors'] = ['primary' => '#FF0000', 'secondary' => '#00FF00'];
+        $payload['business']['images'] = ['logo' => 'logo.png', 'banner' => 'banner.png'];
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals(['primary' => '#FF0000', 'secondary' => '#00FF00'], $result['business']->colors);
+        $this->assertEquals(['logo' => 'logo.png', 'banner' => 'banner.png'], $result['business']->images);
+    }
+
+    public function test_register_handles_unit_address(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['unit']['address'] = 'Rua Teste, 123';
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('Rua Teste, 123', $result['unit']->address);
+    }
+
+    public function test_register_handles_unit_opening_and_closing_time(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['unit']['opening_time'] = '08:00';
+        $payload['unit']['closing_time'] = '20:00';
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('08:00', $result['unit']->opening_time);
+        $this->assertEquals('20:00', $result['unit']->closing_time);
+    }
+
+    public function test_register_handles_unit_tax_rate(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['unit']['tax_rate'] = 15.5;
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('15.50', $result['unit']->tax_rate);
+    }
+
+    public function test_register_handles_null_plan_id(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        unset($payload['business']['plan_id']);
+
+        $result = $this->service->register($payload);
+
+        $this->assertNull($result['business']->plan_id);
+    }
+
+    public function test_register_accepts_valid_plan_id(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $plan = \App\Models\Plan::factory()->create();
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['business']['plan_id'] = $plan->plan_id;
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals($plan->plan_id, $result['business']->plan_id);
+    }
+
+    public function test_register_handles_complex_colors_structure(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['business']['colors'] = [
+            'primary' => '#FF0000',
+            'secondary' => '#00FF00',
+            'accent' => [
+                'main' => '#0000FF',
+                'hover' => '#0000AA',
+                'active' => '#0000CC',
+            ],
+            'text' => [
+                'primary' => '#000000',
+                'secondary' => '#666666',
+            ],
+        ];
+
+        $result = $this->service->register($payload);
+
+        $this->assertIsArray($result['business']->colors);
+        $this->assertEquals('#FF0000', $result['business']->colors['primary']);
+        $this->assertEquals('#0000FF', $result['business']->colors['accent']['main']);
+    }
+
+    public function test_register_handles_complex_images_structure(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['business']['images'] = [
+            'logo' => 'logo.png',
+            'banner' => 'banner.jpg',
+            'favicon' => 'favicon.ico',
+            'social' => [
+                'facebook' => 'fb.png',
+                'instagram' => 'ig.png',
+            ],
+        ];
+
+        $result = $this->service->register($payload);
+
+        $this->assertIsArray($result['business']->images);
+        $this->assertEquals('logo.png', $result['business']->images['logo']);
+        $this->assertEquals('fb.png', $result['business']->images['social']['facebook']);
+    }
+
+    public function test_register_handles_all_unit_optional_fields(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['unit'] = [
+            'email' => 'matriz@test.com',
+            'name' => 'Unidade Completa',
+            'phone' => '11999999999',
+            'address' => 'Rua Teste, 123, Bairro Teste, Cidade Teste',
+            'timezone' => 'America/New_York',
+            'opening_time' => '08:00',
+            'closing_time' => '20:00',
+            'currency' => 'USD',
+            'tax_rate' => 20.5,
+        ];
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('Unidade Completa', $result['unit']->name);
+        $this->assertEquals('11999999999', $result['unit']->phone);
+        $this->assertEquals('Rua Teste, 123, Bairro Teste, Cidade Teste', $result['unit']->address);
+        $this->assertEquals('America/New_York', $result['unit']->timezone);
+        $this->assertEquals('08:00', $result['unit']->opening_time);
+        $this->assertEquals('20:00', $result['unit']->closing_time);
+        $this->assertEquals('USD', $result['unit']->currency);
+        $this->assertEquals('20.50', $result['unit']->tax_rate);
+    }
+
+    public function test_register_handles_minimal_payload(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = [
+            'business' => [
+                'name' => 'Minimal Business',
+                'market_vertical_id' => $mv->market_vertical_id,
+            ],
+            'unit' => [
+                'email' => 'minimal@test.com',
+            ],
+            'user' => [
+                'name' => 'Minimal User',
+                'email' => 'minimal@user.com',
+                'password' => 'password123',
+            ],
+        ];
+
+        $result = $this->service->register($payload);
+
+        $this->assertInstanceOf(Business::class, $result['business']);
+        $this->assertInstanceOf(BusinessUnit::class, $result['unit']);
+        $this->assertInstanceOf(User::class, $result['user']);
+        $this->assertEquals('Minimal Business', $result['business']->name);
+        $this->assertEquals('minimal-business', $result['business']->slug);
+        $this->assertEquals('Matriz', $result['unit']->name);
+    }
+
+    public function test_register_creates_unique_slugs(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload1 = $this->getPayload();
+        $payload1['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload1['business']['name'] = 'Test Business';
+        unset($payload1['business']['slug']);
+
+        $result1 = $this->service->register($payload1);
+
+        $payload2 = $this->getPayload();
+        $payload2['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload2['business']['name'] = 'Test Business';
+        $payload2['unit']['email'] = 'other@test.com';
+        $payload2['user']['email'] = 'other@user.com';
+        unset($payload2['business']['slug']);
+
+        $result2 = $this->service->register($payload2);
+
+        $this->assertEquals('test-business', $result1['business']->slug);
+        $this->assertNotEquals($result1['business']->slug, $result2['business']->slug);
+    }
+
+    public function test_register_handles_special_characters_in_name(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['business']['name'] = 'Empresa & Cia. Ltda. - Filial 1';
+        unset($payload['business']['slug']);
+
+        $result = $this->service->register($payload);
+
+        $this->assertNotEmpty($result['business']->slug);
+        $this->assertStringNotContainsString('&', $result['business']->slug);
+        $this->assertStringNotContainsString('.', $result['business']->slug);
+    }
+
+    public function test_register_handles_unicode_characters(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['business']['name'] = 'Empresa São José';
+        $payload['user']['name'] = 'José da Silva';
+        unset($payload['business']['slug']);
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals('Empresa São José', $result['business']->name);
+        $this->assertEquals('José da Silva', $result['user']->name);
+        $this->assertNotEmpty($result['business']->slug);
+    }
+
+    public function test_register_rolls_back_on_user_creation_failure(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+        $payload['user']['email'] = null;
+
+        $businessCountBefore = Business::count();
+        $unitCountBefore = BusinessUnit::count();
+        $userCountBefore = User::count();
+
+        try {
+            $this->service->register($payload);
+            $this->fail('Expected exception was not thrown');
+        } catch (\Exception $e) {
+            // Expected exception
+        }
+
+        $this->assertEquals($businessCountBefore, Business::count());
+        $this->assertEquals($unitCountBefore, BusinessUnit::count());
+        $this->assertEquals($userCountBefore, User::count());
+    }
+
+    public function test_register_handles_existing_market_vertical_with_different_key(): void
+    {
+        $mv1 = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $mv2 = \App\Models\MarketVertical::factory()->create(['key' => 'estetica']);
+
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv2->market_vertical_id;
+
+        $result = $this->service->register($payload);
+
+        $this->assertEquals($mv2->market_vertical_id, $result['business']->market_vertical_id);
+    }
+
+    public function test_register_creates_membership_with_correct_foreign_keys(): void
+    {
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
+        $payload = $this->getPayload();
+        $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+
+        $result = $this->service->register($payload);
+
+        $membership = $result['membership'];
+        $this->assertEquals($result['user']->id, $membership->user_id);
+        $this->assertEquals($result['business']->business_id, $membership->business_id);
+        $this->assertEquals($result['unit']->business_unit_id, $membership->business_unit_id);
+        $this->assertEquals($result['role']->role_id, $membership->role_id);
+        $this->assertDatabaseHas('memberships', [
+            'user_id' => $result['user']->id,
+            'business_id' => $result['business']->business_id,
+            'business_unit_id' => $result['unit']->business_unit_id,
+            'role_id' => $result['role']->role_id,
+            'status' => 'active',
+        ]);
+    }
 }

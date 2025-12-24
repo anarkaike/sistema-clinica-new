@@ -217,6 +217,14 @@ class SaleItemControllerTest extends TestCase
         $this->assertNotNull($item->business_id, 'SaleItem deve ter business_id');
         $this->assertEquals($ctx['business']->business_id, $item->business_id, 'SaleItem deve ter o business_id correto');
 
+        // Debug: testar resolveRouteBinding diretamente
+        $testModel = new \App\Models\SaleItem;
+        $resolved = $testModel->resolveRouteBinding($item->sale_item_id);
+        if (! $resolved) {
+            $this->fail("resolveRouteBinding não encontrou o modelo. Item ID: {$item->sale_item_id}, Business ID: {$item->business_id}");
+        }
+        $this->assertEquals($item->sale_item_id, $resolved->sale_item_id, 'resolveRouteBinding deve encontrar o modelo correto');
+
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
@@ -228,7 +236,8 @@ class SaleItemControllerTest extends TestCase
         }
 
         $res->assertStatus(200);
-        $res->assertJsonPath('data.sale_item_id', $item->sale_item_id);
+        
+        $res->assertJsonPath('data.id', $item->sale_item_id);
         $res->assertJsonPath('data.quantity', 2);
     }
 

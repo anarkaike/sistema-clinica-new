@@ -116,8 +116,8 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Orion::resource('sale-items', \App\Http\Controllers\Api\SaleItemController::class);
     Orion::resource('sales', \App\Http\Controllers\Api\SaleController::class);
     Orion::resource('schedule-overrides', \App\Http\Controllers\Api\ScheduleOverrideController::class);
-    Orion::resource('service-categories', \App\Http\Controllers\Api\ServiceCategoryController::class);
     Route::get('service-categories/sync', [\App\Http\Controllers\Api\ServiceCategoryController::class, 'sync']);
+    Orion::resource('service-categories', \App\Http\Controllers\Api\ServiceCategoryController::class);
     Orion::resource('service-package-items', \App\Http\Controllers\Api\ServicePackageItemController::class);
     Route::post('service-package-items/sync', [\App\Http\Controllers\Api\ServicePackageItemController::class, 'sync']);
     Orion::resource('service-packages', \App\Http\Controllers\Api\ServicePackageController::class);

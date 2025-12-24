@@ -21,7 +21,17 @@ class ServiceCategoryRepositoryTest extends TestCase
 
     public function test_all_returns_paginated_results(): void
     {
-        ServiceCategory::factory()->count(5)->create();
+        // Criar business único para evitar conflitos
+        $mv = \App\Models\MarketVertical::factory()->create(['key' => 'test-'.uniqid()]);
+        $plan = \App\Models\Plan::factory()->create();
+        $business = \App\Models\Business::factory()->create([
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
+        ]);
+
+        ServiceCategory::factory()->count(5)->create([
+            'business_id' => $business->business_id,
+        ]);
 
         $result = $this->repository->all();
 

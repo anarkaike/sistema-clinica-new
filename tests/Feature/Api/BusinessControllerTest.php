@@ -283,4 +283,282 @@ class BusinessControllerTest extends TestCase
 
         $res->assertStatus(200);
     }
+
+    public function test_update_handles_empty_colors_update(): void
+    {
+        $ctx = $this->bootTenant();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+            'colors' => ['primary' => '#000000'],
+        ]);
+
+        $payload = [
+            'name' => $business->name,
+            'colors' => [],
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->putJson('/api/v1/businesses/'.$business->business_id, $payload);
+
+        $res->assertStatus(200);
+        $business->refresh();
+        $this->assertIsArray($business->colors);
+    }
+
+    public function test_update_handles_empty_images_update(): void
+    {
+        $ctx = $this->bootTenant();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+            'images' => ['logo' => 'logo.png'],
+        ]);
+
+        $payload = [
+            'name' => $business->name,
+            'images' => [],
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->putJson('/api/v1/businesses/'.$business->business_id, $payload);
+
+        $res->assertStatus(200);
+        $business->refresh();
+        $this->assertIsArray($business->images);
+    }
+
+    public function test_update_handles_deeply_nested_colors(): void
+    {
+        $ctx = $this->bootTenant();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+            'colors' => [
+                'primary' => '#000000',
+                'accent' => [
+                    'main' => '#FF0000',
+                    'hover' => '#CC0000',
+                ],
+            ],
+        ]);
+
+        $payload = [
+            'name' => $business->name,
+            'colors' => [
+                'accent' => [
+                    'main' => '#00FF00',
+                    'active' => '#00CC00',
+                ],
+            ],
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->putJson('/api/v1/businesses/'.$business->business_id, $payload);
+
+        $res->assertStatus(200);
+        $business->refresh();
+        $colors = $business->colors;
+        $this->assertEquals('#000000', $colors['primary']);
+        $this->assertEquals('#00FF00', $colors['accent']['main']);
+        $this->assertEquals('#CC0000', $colors['accent']['hover']);
+        $this->assertEquals('#00CC00', $colors['accent']['active']);
+    }
+
+    public function test_update_handles_complex_images_structure(): void
+    {
+        $ctx = $this->bootTenant();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+            'images' => [
+                'logo' => 'logo1.png',
+                'banner' => 'banner1.png',
+            ],
+        ]);
+
+        $payload = [
+            'name' => $business->name,
+            'images' => [
+                'logo' => 'logo2.png',
+                'social' => [
+                    'facebook' => 'fb.png',
+                    'instagram' => 'ig.png',
+                ],
+            ],
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->putJson('/api/v1/businesses/'.$business->business_id, $payload);
+
+        $res->assertStatus(200);
+        $business->refresh();
+        $images = $business->images;
+        $this->assertEquals('logo2.png', $images['logo']);
+        $this->assertEquals('banner1.png', $images['banner']);
+        $this->assertEquals('fb.png', $images['social']['facebook']);
+        $this->assertEquals('ig.png', $images['social']['instagram']);
+    }
+
+    public function test_validation_requires_market_vertical_id_on_create(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'plan_id' => $ctx['plan']->plan_id,
+            'name' => 'Nova Empresa',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->postJson('/api/v1/businesses', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['market_vertical_id']);
+    }
+
+    public function test_validation_accepts_null_plan_id(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => null,
+            'name' => 'Nova Empresa',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->postJson('/api/v1/businesses', $payload);
+
+        $res->assertStatus(201);
+        $this->assertDatabaseHas('businesses', [
+            'name' => 'Nova Empresa',
+            'plan_id' => null,
+        ]);
+    }
+
+    public function test_search_filters_by_slug(): void
+    {
+        $ctx = $this->bootTenant();
+
+        Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+            'name' => 'Empresa Teste',
+            'slug' => 'empresa-teste',
+        ]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/businesses?search=teste');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(1, count($data));
+    }
+
+    public function test_cannot_access_deleted_business(): void
+    {
+        $ctx = $this->bootTenant();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+        ]);
+        $business->delete();
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/businesses/'.$business->business_id);
+
+        $res->assertStatus(404);
+    }
+
+    public function test_index_excludes_deleted_businesses(): void
+    {
+        $ctx = $this->bootTenant();
+        $deletedBusiness = Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+        ]);
+        $deletedBusiness->delete();
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/businesses');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $ids = array_column($data, 'business_id');
+        $this->assertNotContains($deletedBusiness->business_id, $ids);
+    }
+
+    public function test_update_preserves_existing_colors_when_not_provided(): void
+    {
+        $ctx = $this->bootTenant();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+            'colors' => ['primary' => '#000000', 'secondary' => '#FFFFFF'],
+        ]);
+
+        $payload = [
+            'name' => 'Nome Atualizado',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->putJson('/api/v1/businesses/'.$business->business_id, $payload);
+
+        $res->assertStatus(200);
+        $business->refresh();
+        $this->assertEquals(['primary' => '#000000', 'secondary' => '#FFFFFF'], $business->colors);
+    }
+
+    public function test_update_preserves_existing_images_when_not_provided(): void
+    {
+        $ctx = $this->bootTenant();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+            'images' => ['logo' => 'logo.png', 'banner' => 'banner.png'],
+        ]);
+
+        $payload = [
+            'name' => 'Nome Atualizado',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->putJson('/api/v1/businesses/'.$business->business_id, $payload);
+
+        $res->assertStatus(200);
+        $business->refresh();
+        $this->assertEquals(['logo' => 'logo.png', 'banner' => 'banner.png'], $business->images);
+    }
+
+    public function test_update_with_only_name_does_not_use_service(): void
+    {
+        $ctx = $this->bootTenant();
+        $business = Business::factory()->create([
+            'market_vertical_id' => $ctx['mv']->market_vertical_id,
+            'plan_id' => $ctx['plan']->plan_id,
+        ]);
+
+        $payload = [
+            'name' => 'Nome Atualizado',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->putJson('/api/v1/businesses/'.$business->business_id, $payload);
+
+        $res->assertStatus(200);
+        $business->refresh();
+        $this->assertEquals('Nome Atualizado', $business->name);
+    }
 }

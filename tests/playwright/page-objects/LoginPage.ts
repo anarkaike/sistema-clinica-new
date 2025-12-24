@@ -133,6 +133,31 @@ export class LoginPage {
   }
 
   /**
+   * Clica no link "Esqueci a senha" (alias para compatibilidade)
+   */
+  async clickForgotPassword(): Promise<void> {
+    await this.clickForgotPasswordLink();
+  }
+
+  /**
+   * Clica no link de registro (alias para compatibilidade)
+   */
+  async clickRegister(): Promise<void> {
+    await this.clickRegisterLink();
+  }
+
+  /**
+   * Navega para página de login com slug
+   */
+  async goto(slug?: string): Promise<void> {
+    if (slug) {
+      await navigateTo(this.page, `/${slug}/login`);
+    } else {
+      await navigateTo(this.page, '/login');
+    }
+  }
+
+  /**
    * Verifica se está na página de login
    */
   async isOnLoginPage(): Promise<boolean> {

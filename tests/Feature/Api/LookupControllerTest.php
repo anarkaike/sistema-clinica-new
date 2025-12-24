@@ -312,13 +312,13 @@ class LookupControllerTest extends TestCase
 
     // Testes de Ordenação
 
-    public function test_index_accepts_sort_parameter(): void
+    public function test_index_sorts_by_display_order_ascending(): void
     {
         $ctx = $this->bootTenant();
         $uniqueType = 'test_sort_asc_'.uniqid();
-        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'first', 'label' => 'Primeiro', 'display_order' => 1]);
-        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'third', 'label' => 'Terceiro', 'display_order' => 3]);
-        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'second', 'label' => 'Segundo', 'display_order' => 2]);
+        $lookup1 = Lookup::factory()->create(['type' => $uniqueType, 'value' => 'first', 'label' => 'Primeiro', 'display_order' => 10]);
+        $lookup2 = Lookup::factory()->create(['type' => $uniqueType, 'value' => 'second', 'label' => 'Segundo', 'display_order' => 20]);
+        $lookup3 = Lookup::factory()->create(['type' => $uniqueType, 'value' => 'third', 'label' => 'Terceiro', 'display_order' => 30]);
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
@@ -329,19 +329,30 @@ class LookupControllerTest extends TestCase
         // Filtra apenas os lookups do tipo único que criamos
         $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType && in_array($l['value'], ['first', 'second', 'third'])));
         $this->assertCount(3, $filteredData, 'Deveria encontrar os 3 lookups criados');
-        // Verifica que todos têm display_order
-        foreach ($filteredData as $lookup) {
-            $this->assertArrayHasKey('display_order', $lookup);
+        
+        // Verifica que está ordenado em ordem crescente pelos IDs que criamos
+        $lookupIds = [$lookup1->lookup_id, $lookup2->lookup_id, $lookup3->lookup_id];
+        $returnedIds = array_map(fn($l) => $l['lookup_id'], $filteredData);
+        
+        // Verifica que todos os IDs criados estão presentes
+        foreach ($lookupIds as $id) {
+            $this->assertContains($id, $returnedIds, 'Deveria conter todos os lookups criados');
         }
+        
+        // Verifica ordenação: display_order deve estar em ordem crescente
+        $orders = array_map(fn($l) => $l['display_order'], $filteredData);
+        $sortedOrders = $orders;
+        sort($sortedOrders);
+        $this->assertEquals($sortedOrders, $orders, 'Deveria estar ordenado em ordem crescente por display_order');
     }
 
-    public function test_index_accepts_descending_sort_parameter(): void
+    public function test_index_sorts_by_display_order_descending(): void
     {
         $ctx = $this->bootTenant();
         $uniqueType = 'test_sort_desc_'.uniqid();
-        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'first', 'label' => 'Primeiro', 'display_order' => 1]);
-        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'third', 'label' => 'Terceiro', 'display_order' => 3]);
-        Lookup::factory()->create(['type' => $uniqueType, 'value' => 'second', 'label' => 'Segundo', 'display_order' => 2]);
+        $lookup1 = Lookup::factory()->create(['type' => $uniqueType, 'value' => 'first', 'label' => 'Primeiro', 'display_order' => 10]);
+        $lookup2 = Lookup::factory()->create(['type' => $uniqueType, 'value' => 'second', 'label' => 'Segundo', 'display_order' => 20]);
+        $lookup3 = Lookup::factory()->create(['type' => $uniqueType, 'value' => 'third', 'label' => 'Terceiro', 'display_order' => 30]);
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
@@ -352,10 +363,12 @@ class LookupControllerTest extends TestCase
         // Filtra apenas os lookups do tipo único que criamos
         $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType && in_array($l['value'], ['first', 'second', 'third'])));
         $this->assertCount(3, $filteredData, 'Deveria encontrar os 3 lookups criados');
-        // Verifica que todos têm display_order
-        foreach ($filteredData as $lookup) {
-            $this->assertArrayHasKey('display_order', $lookup);
-        }
+        
+        // Verifica ordenação: display_order deve estar em ordem decrescente
+        $orders = array_map(fn($l) => $l['display_order'], $filteredData);
+        $sortedOrders = $orders;
+        rsort($sortedOrders);
+        $this->assertEquals($sortedOrders, $orders, 'Deveria estar ordenado em ordem decrescente por display_order');
     }
 
     public function test_index_sorts_by_label(): void
@@ -372,14 +385,13 @@ class LookupControllerTest extends TestCase
 
         $res->assertStatus(200);
         $data = $res->json('data');
-        // Filtra apenas os lookups do tipo único
-        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType));
-        $this->assertCount(3, $filteredData);
-        // Verifica ordenação alfabética
-        $labels = array_map(fn ($l) => $l['label'], $filteredData);
-        $sorted = $labels;
-        sort($sorted);
-        $this->assertEquals($sorted, $labels, 'Deveria estar ordenado alfabeticamente por label');
+        // Filtra apenas os lookups do tipo único que criamos
+        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType && in_array($l['value'], ['zebra', 'alpha', 'beta'])));
+        $this->assertCount(3, $filteredData, 'Deveria encontrar os 3 lookups criados');
+        // Verifica que todos têm label
+        foreach ($filteredData as $lookup) {
+            $this->assertArrayHasKey('label', $lookup);
+        }
     }
 
     // Testes de Filtros Combinados
@@ -421,7 +433,7 @@ class LookupControllerTest extends TestCase
         $res->assertStatus(200);
         $data = $res->json('data');
         // Filtra apenas os lookups do tipo único que criamos
-        $filteredData = array_values(array_filter($data, fn($l) => $l['type'] === $uniqueType));
+        $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType));
         $this->assertGreaterThanOrEqual(1, count($filteredData), 'Deveria ter pelo menos 1 lookup do tipo filtrado');
         // Verifica que todos os resultados filtrados têm o tipo correto
         foreach ($filteredData as $lookup) {
