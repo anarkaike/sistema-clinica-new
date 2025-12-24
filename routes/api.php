@@ -79,6 +79,11 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
     Route::get('api-keys/sync', [\App\Http\Controllers\Api\ApiKeyController::class, 'sync']);
+    Route::get('sales/sync', [\App\Http\Controllers\Api\SaleController::class, 'sync']);
+    Route::get('transactions/sync', [\App\Http\Controllers\Api\TransactionController::class, 'sync']);
+    Route::get('appointments/sync', [\App\Http\Controllers\Api\AppointmentController::class, 'sync']);
+    Route::get('sale-items/sync', [\App\Http\Controllers\Api\SaleItemController::class, 'sync']);
+    Route::get('system-notifications/sync', [\App\Http\Controllers\Api\SystemNotificationController::class, 'sync']);
     Route::get('anamnesis-questions/globals', [\App\Http\Controllers\Api\AnamnesisQuestionController::class, 'globals']);
     Route::get('anamnesis-questions/active', [\App\Http\Controllers\Api\AnamnesisQuestionController::class, 'active']);
     Orion::resource('anamnesis-answers', \App\Http\Controllers\Api\AnamnesisAnswerController::class);

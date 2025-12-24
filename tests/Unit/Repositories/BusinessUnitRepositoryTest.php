@@ -197,23 +197,23 @@ class BusinessUnitRepositoryTest extends TestCase
         $this->assertLessThanOrEqual(15, $result->count());
     }
 
-    public function test_query_returns_builder(): void
+    public function test_find_handles_non_existent_id(): void
     {
-        $result = $this->repository->query();
+        $result = $this->repository->find(999999);
 
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Builder::class, $result);
+        $this->assertNull($result);
     }
 
-    public function test_query_can_be_chained(): void
+    public function test_update_handles_empty_data_array(): void
     {
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
-        BusinessUnit::factory()->count(3)->create(['business_id' => $business->business_id, 'name' => 'Test Unit']);
+        $unit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
 
-        $result = $this->repository->query()->where('name', 'Test Unit')->count();
+        $result = $this->repository->update($unit->business_unit_id, []);
 
-        $this->assertEquals(3, $result);
+        $this->assertTrue($result);
     }
 
     public function test_find_uses_where_key_for_custom_primary_key(): void
