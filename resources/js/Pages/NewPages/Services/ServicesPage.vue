@@ -32,6 +32,12 @@
     <template #header-actions>
       <FiltersButton :categories="serviceFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
     </template>
+    <template #pre-body-content>
+      <StatCard class="col-span-12 md:col-span-3" title="Total de Procedimentos" delta-sufix=" usuários inativos" :value="20" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Top Procedimentos" delta-sufix=" usuários inativos" :value="3" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Top Agendados" delta-sufix=" usuários inativos" :value="5" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Top Esquecidos" delta-sufix=" usuários inativos" :value="15" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+    </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <ListServices
         class="card-lg"
@@ -53,6 +59,7 @@
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
+import StatCard from '@components/ui/StatCard.vue'
 import ListServices from '@modules/services/ui/ListServices.vue'
 import ServiceForm from '@modules/services/ui/ServiceForm.vue'
 import { ref, computed, watch } from 'vue'
@@ -84,9 +91,9 @@ const auth = useAuthStore(pinia)
 const businessId = computed(() => {
   // Tenta obter business_id de múltiplas fontes (fallback)
   return Number(
-    auth?.business?.business_id || 
-    auth?.membership?.business_id || 
-    auth?.user?.business_id || 
+    auth?.business?.business_id ||
+    auth?.membership?.business_id ||
+    auth?.user?.business_id ||
     0
   )
 })

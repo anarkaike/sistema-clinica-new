@@ -24,6 +24,12 @@
     :formModalEditSubtitle="t('docs.editTitle')"
     :createButtonLabel="t('docs.newDoc')"
   >
+    <template #pre-body-content>
+      <StatCard class="col-span-12 md:col-span-3" title="Total de Docs" delta-sufix=" usuários inativos" :value="20" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Top Recentes" delta-sufix=" usuários inativos" :value="3" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Top Autor" delta-sufix=" usuários inativos" :value="5" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Top Revisor" delta-sufix=" usuários inativos" :value="15" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+    </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <ListDocs
         class="card-lg"
@@ -43,6 +49,7 @@
 
 <script setup lang="ts">
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
+import StatCard        from '@components/ui/StatCard.vue'
 import ListDocs from '@modules/docs/ui/ListDocs.vue'
 import DocForm from '@modules/docs/ui/DocForm.vue'
 import { ref, computed } from 'vue'

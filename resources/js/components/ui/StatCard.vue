@@ -36,6 +36,8 @@ const props = defineProps({
   locale: { type: String, default: 'pt-BR' },
   fractionDigits: { type: Number, default: 0 },
   delta: { type: Number, default: null },
+  deltaValuePrefix: { type: String, default: '' },
+  deltaValueSuffix: { type: String, default: '' },
   deltaSuffix: { type: String, default: '' },
   invert: { type: Boolean, default: false },
   loading: { type: Boolean, default: false },
@@ -79,7 +81,7 @@ const deltaDisplay = computed(() => {
   const num = abs.toLocaleString(props.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   const suffixText = props.deltaSuffix || t('stat.vsPrevMonth')
   const suffix = suffixText ? ` ${suffixText}` : ''
-  return `${sign}${num}%${suffix}`
+  return `${props.deltaValuePrefix}${sign}${num}${props.deltaValueSuffix}${suffix}`
 })
 
 const improved = computed(() => {

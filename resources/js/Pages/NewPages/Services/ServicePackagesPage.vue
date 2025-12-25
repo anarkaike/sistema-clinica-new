@@ -27,6 +27,12 @@
     <template #header-actions>
       <FiltersButton :categories="servicePackageFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="spf" :counts="filterCounts" />
     </template>
+    <template #pre-body-content>
+      <StatCard class="col-span-12 md:col-span-3" title="Total de Pacotes" delta-sufix=" usuários inativos" :value="20" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Top Pacotes" delta-sufix=" usuários inativos" :value="3" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Top Agendados" delta-sufix=" usuários inativos" :value="5" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Top Esquecidos" delta-sufix=" usuários inativos" :value="15" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+    </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <ListServicePackages
         class="card-lg"
@@ -47,6 +53,7 @@
 <script setup lang="ts">
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
+import StatCard        from '@components/ui/StatCard.vue'
 import ListServicePackages from '@modules/service_packages/ui/ListServicePackages.vue'
 import ServicePackageForm from '@modules/service_packages/ui/ServicePackageForm.vue'
 import { ref, computed, watch } from 'vue'

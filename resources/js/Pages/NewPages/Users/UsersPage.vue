@@ -27,10 +27,10 @@
       <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
     </template>
     <template #pre-body-content>
-      <StatCard class="col-span-3" title="Usuários Ativos" delta-sufix="usuários inativos" :value="530" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard class="col-span-3" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard class="col-span-3" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard class="col-span-3" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Usuários Ativos" delta-sufix=" usuários inativos" :value="20" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Usuários Inativos" delta-sufix=" usuários inativos" :value="5" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Profissionais" delta-sufix=" usuários inativos" :value="15" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Recepcionistas" delta-sufix=" usuários inativos" :value="3" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <div class="card-lg">
@@ -50,51 +50,45 @@
 </template>
 
 <script setup lang="ts">
-import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
-import FiltersButton from '@components/ui/buttons/FiltersButton'
-import StatCard        from '@components/ui/StatCard.vue'
-import ListUsers from '@modules/users/ui/ListUsers.vue'
-import { ref, computed, Ref } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useAuthStore } from '@stores/auth'
-import { pinia } from '@/stores'
-import { useUsersCatalog } from '@modules/users/catalog/users.store'
-import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
-import { useEntityIndex } from '@common/lists/useEntityIndex'
-import { userMatches, scopeByBusiness } from '@modules/users/utils/filter'
-import { usersKeys, keyToString } from '@modules/users/data/keys'
-import { resyncStale } from '@modules/users/data/queries'
-import { useUserStatusOptions } from '@modules/users/data/lookups'
-import UserForm from '@modules/users/ui/UserForm.vue'
-import { useFilterCounts } from '@composables/useFilterCounts'
-import type { User } from '@modules/users/domain/model'
-import { FilterCategoryFactory } from '@common/filters/factory/FilterCategoryFactory'
-import { useUserFilters } from '@/modules/users/composables/useUserFilters'
-import { useRemoveUser } from '@modules/users/data/queries'
+import EntityIndexPage                    from '@components/pages/EntityIndexPage.vue'
+import FiltersButton                      from '@components/ui/buttons/FiltersButton'
+import StatCard                           from '@components/ui/StatCard.vue'
+import ListUsers                          from '@modules/users/ui/ListUsers.vue'
+import { ref, Ref }                       from 'vue'
+import { useI18n }                        from 'vue-i18n'
+import { useAuthStore }                   from '@stores/auth'
+import { pinia }                          from '@/stores'
+import { useUsersCatalog }                from '@modules/users/catalog/users.store'
+import { storeToRefs }                    from 'pinia'
+import { useFilteredPagedList }           from '@common/lists/useFilteredPagedList'
+import { useEntityIndex }                 from '@common/lists/useEntityIndex'
+import { userMatches, scopeByBusiness }   from '@modules/users/utils/filter'
+import { usersKeys, keyToString }         from '@modules/users/data/keys'
+import { resyncStale }                    from '@modules/users/data/queries'
+import { useUserStatusOptions }           from '@modules/users/data/lookups'
+import UserForm                           from '@modules/users/ui/UserForm.vue'
+import { useFilterCounts }                from '@composables/useFilterCounts'
+import type { User }                      from '@modules/users/domain/model'
+import { useUserFilters }                 from '@/modules/users/composables/useUserFilters'
+import { useRemoveUser }                  from '@modules/users/data/queries'
 
-const { t } = useI18n()
-const search = ref('')
-const page = ref(1)
-const pageSize = ref(5)
-const filters = ref({})
-const editingEntity = ref<User | null>(null)
-const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null)
-
-const userStatusOptions = useUserStatusOptions('value')
-
-const auth = useAuthStore(pinia)
-const { businessId } = storeToRefs(auth)
-
-const userFilterCategories = useUserFilters({ businessId })
-
-const syncing = ref(false)
-const store = useUsersCatalog(pinia)
-const { records } = storeToRefs(store) as { records: Ref<Map<any, User>> }
-const { meta } = useFilteredPagedList<User>(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches, scopeFn: scopeByBusiness })
+const { t }                               = useI18n()
+const search                              = ref('')
+const page                                = ref(1)
+const pageSize                            = ref(5)
+const filters                             = ref({})
+const editingEntity                       = ref<User | null>(null)
+const entityIndexPageRef                  = ref<InstanceType<typeof EntityIndexPage> | null>(null)
+const userStatusOptions                   = useUserStatusOptions('value')
+const auth                                = useAuthStore(pinia)
+const { businessId }                      = storeToRefs(auth)
+const userFilterCategories                = useUserFilters({ businessId })
+const syncing                             = ref(false)
+const store                               = useUsersCatalog(pinia)
+const { records }                         = storeToRefs(store) as { records: Ref<Map<any, User>> }
+const { meta }                            = useFilteredPagedList<User>(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches, scopeFn: scopeByBusiness })
 const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, usersKeys, resyncStale, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
-
-const { filterCounts } = useFilterCounts({
+const { filterCounts }                    = useFilterCounts({
   search,
   filters,
   records,
@@ -109,6 +103,7 @@ const { filterCounts } = useFilterCounts({
 const handleEditUser = (user: User) => {
   // Atualiza editingEntity local (para v-model)
   editingEntity.value = user
+
   // Abre o modal (que vai atualizar o editingEntity global via useModal)
   entityIndexPageRef.value?.openEditModal(user)
 }
@@ -117,12 +112,11 @@ const removeMutation = useRemoveUser()
 
 const handleDeleteUser = async (user: User) => {
   const id = Number(user?.id ?? 0)
-  if (!id) {
-    return
-  }
+  if (!id) return
 
   try {
     await removeMutation.mutateAsync(id)
+
     // A mutation já atualiza o catálogo automaticamente
     // Força sincronização para garantir dados atualizados
     await onSyncNow()
