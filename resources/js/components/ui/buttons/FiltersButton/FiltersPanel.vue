@@ -32,7 +32,7 @@
               <Icon :name="cat.icon || 'Filter'" class="w-4 h-4" />
               <span>{{ cat.label }}</span>
             </div>
-            <span v-if="categoryActiveCount(cat)>0" class="min-w-[22px] h-6 px-2 rounded-full text-xs font-semibold flex items-center justify-center"
+            <span v-if="categoryActiveCount(cat)>0" class="min-w-[22px] h-6 px-2 rounded-full text-xs font-semibold flex items-center justify-center mr-2"
                   :class="active===cat.key ? 'bg-white text-blue-700' : 'bg-neutral-200 text-neutral-700'">{{ categoryActiveCount(cat) }}</span>
           </button>
         </div>
@@ -324,7 +324,7 @@ function presetClasses(p){
   const endMatch = v[1] === p.range[1].format('YYYY-MM-DD')
   const match = startMatch && endMatch
   
-  return match ? 'bg-blue-600 text-white' : 'hover:bg-neutral-100'
+  return match ? 'bg-white text-blue-700' : 'hover:bg-neutral-100'
 }
 
 const startBind = computed(() => {
