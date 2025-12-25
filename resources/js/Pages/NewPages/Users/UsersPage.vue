@@ -26,6 +26,12 @@
     <template #header-actions>
       <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
     </template>
+    <template #pre-body-content>
+      <StatCard class="col-span-3" title="Usuários Ativos" delta-sufix="usuários inativos" :value="530" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-3" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-3" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-3" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+    </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <div class="card-lg">
         <ListUsers
@@ -46,6 +52,7 @@
 <script setup lang="ts">
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
+import StatCard        from '@components/ui/StatCard.vue'
 import ListUsers from '@modules/users/ui/ListUsers.vue'
 import { ref, computed, Ref } from 'vue'
 import { useI18n } from 'vue-i18n'

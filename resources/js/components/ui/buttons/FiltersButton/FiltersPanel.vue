@@ -163,7 +163,8 @@ import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 type Option = { value: string; label?: string; icon?: string; count?: number }
-type Category = { key: string; label?: string; title?: string; icon?: string; type: 'options'|'date'|'time'|'period'|'hours'|'time_range'; selection?: 'single'|'multiple'; searchable?: boolean; searchPlaceholder?: string; options?: Option[] }
+type PredefinedPeriod = { key: string; label: string; hint: string; startDate: string; endDate: string }
+type Category = { key: string; label?: string; title?: string; icon?: string; type: 'options'|'date'|'time'|'period'|'hours'|'time_range'; selection?: 'single'|'multiple'; searchable?: boolean; searchPlaceholder?: string; options?: Option[]; predefinedPeriods?: PredefinedPeriod[] }
 const props = defineProps<{ categories: Category[]; modelValue: Record<string, any>; searchInput: string; searchPlaceholder?: string }>()
 const emit = defineEmits(['update:modelValue','clear','update:searchInput'])
 
