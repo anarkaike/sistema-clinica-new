@@ -1,14 +1,14 @@
 <template>
   <div>
     <ListCard
-      :items="items"
+      :items="items as Doc[]"
       key-field="id"
       v-model:expandedMap="expanded"
       :emptyState="emptyStateConfig"
       @edit-click="(d) => $emit('edit-click', d)"
       @delete-click="(d) => $emit('delete-click', d)"
     >
-      <template #item="{ item: doc }">
+      <template #item="{ item: doc }: { item: Doc }">
         <ListEntityItem
           :initials="(doc.title?.slice(0, 2)?.toUpperCase())"
           :title="doc.title"
@@ -113,11 +113,10 @@ const docMatches = (doc: Doc, search: string) => {
 }
 
 // Usar dados da query diretamente se disponível, senão usar filtered list
-const items = computed(() => {
-  const result = query.data?.value
-  if (result) {
-    // Se result tem rows, usar rows; caso contrário, usar items ou docs
-    const queryData = result.rows || result.items || result.docs || []
+const items = computed<Doc[]>(() => {
+  const result = query.data.value
+  if (result && result.rows) {
+    const queryData = result.rows || []
     if (queryData.length > 0) {
       return queryData
     }

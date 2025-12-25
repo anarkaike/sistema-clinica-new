@@ -1,59 +1,50 @@
 import { computed, Ref } from 'vue'
-import { FilterCategoryFactory, FilterCategory } from '@/Components/FilterDropdown/FilterCategoryFactory' // Assumindo o caminho correto
+import { FilterCategoryFactory } from '@/common/filters/factory/FilterCategoryFactory'
+import { useI18n } from 'vue-i18n'
+import type { FilterCategory } from '@/common/filters/types/FilterCategory'
 
 interface UseUserFiltersOptions {
-  businessId: number;
-  t: (key: string) => string; // Função de tradução
+  businessId: Ref<number | null | undefined>
 }
 
-export function useUserFilters(options: UseUserFiltersOptions) {
-  const { businessId, t } = options
+export function useUserFilters(options: UseUserFiltersOptions): Ref<FilterCategory[]> {
+  const { t } = useI18n()
+  const businessIdComputed = computed<number>(() => {
+    return options.businessId.value ?? 0;
+  });
+  const filterFactory = new FilterCategoryFactory(businessIdComputed);
 
-  const filterFactory = new FilterCategoryFactory(businessId)
-
-  const statusFilterRef = filterFactory.createLookupFilter({
-    key: 'status',
-    lookupType: 'user_status',
-    label: t('users.filters.status'),
-    icon: 'BadgeCheck',
-    field: 'is_active',
-    selection: 'single',
-    valueMapper: (user: any) => user?.is_active ? 'active' : 'inactive'
-  })
-
-  const profileFilterRef = filterFactory.createProviderFilter({
-    key: 'perfil',
-    providerKey: 'user_profile',
-    label: t('users.filters.profile'),
-    icon: 'Users',
-    field: 'role',
-    searchable: true,
-    searchPlaceholder: t('users.filters.searchProfiles'),
-    selection: 'multiple'
-  })
-
-  const createdAtFilter = filterFactory.createPeriodFilter({
-    key: 'criado_em',
-    label: t('users.filters.createdAt'),
-    title: t('users.filters.createdPeriod'),
-    icon: 'Calendar'
-  })
-
-  const accessTimeFilter = filterFactory.createTimeRangeFilter({
-    key: 'hora_acesso',
-    label: t('users.filters.accessTime'),
-    title: t('users.filters.accessTimeRange'),
-    icon: 'Clock'
-  })
-
-  const userFilterCategories = computed<FilterCategory[]>(() => [
-    statusFilterRef.value,
-    profileFilterRef.value,
-    createdAtFilter,
-    accessTimeFilter
+  return computed(() => [
+    filterFactory.createStaticFilter({
+      key: 'status',
+      label: t('users.filter.status.label'),
+      searchPlaceholder: t('users.filter.status.placeholder'),
+      options: [
+        { value: 'active', label: t('common.active') },
+        { value: 'inactive', label: t('common.inactive') },
+      ],
+    }).value,
+    filterFactory.createStaticFilter({
+      key: 'profile',
+      label: t('users.filter.profile.label'),
+      searchPlaceholder: t('users.filter.profile.placeholder'),
+      options: [
+        { value: 'admin', label: t('users.profile.admin') },
+        { value: 'doctor', label: t('users.profile.doctor') },
+        { value: 'patient', label: t('users.profile.patient') },
+      ],
+    }).value,
+    filterFactory.createPeriodFilter({
+      key: 'createdAt',
+      label: t('users.filter.createdAt.label'),
+      title: t('users.filter.createdAt.placeholder'),
+      usePredefinedPeriods: true,
+    }),
+    filterFactory.createPeriodFilter({
+      key: 'accessTime',
+      label: t('users.filter.accessTime.label'),
+      title: t('users.filter.accessTime.placeholder'),
+      usePredefinedPeriods: true,
+    }),
   ])
-
-  return {
-    userFilterCategories
-  }
 }

@@ -178,7 +178,7 @@ const userOptions = vueComputed(() => {
   }
   
   // A API retorna { items: users, meta }
-  const users = data?.items || []
+  const users = data?.rows || []
   const options = users
     .map((user: any) => ({
       value: user.id,

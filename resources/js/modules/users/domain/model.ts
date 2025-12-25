@@ -22,6 +22,7 @@ export interface Membership {
 
 export interface User {
   id: number
+  business_id: number
   name: string
   email: string
   password?: string | null

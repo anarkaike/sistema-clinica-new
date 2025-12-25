@@ -37,7 +37,7 @@ const id = Number(page.props?.id || 0)
 const auth = useAuthStore(pinia)
 const { businessId } = storeToRefs(auth)
 
-const form = reactive<Partial<Patient>>({
+const form = reactive<Patient>({
   id: 0,
   user_id: 0,
   emergency_contact_name: null,

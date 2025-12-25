@@ -79,7 +79,7 @@ const userStatusOptions = useUserStatusOptions('value')
 const auth = useAuthStore(pinia)
 const { businessId } = storeToRefs(auth)
 
-const { userFilterCategories } = useUserFilters({ businessId: businessId.value, t })
+const userFilterCategories = useUserFilters({ businessId })
 
 const syncing = ref(false)
 const store = useUsersCatalog(pinia)

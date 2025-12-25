@@ -1,4 +1,4 @@
-import type { Business } from '@modules/businesses/domain/model'
+import type { Business } from '@modules/auth/domain/model'
 
 export interface BusinessUnit {
   id: number

@@ -1,6 +1,6 @@
 import { computed, type ComputedRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import type { FilterCategory, FilterCategoryConfig, PredefinedPeriod } from '../types/FilterCategory'
+import type { FilterCategory, FilterCategoryConfig, PredefinedPeriod, FilterOption } from '../types/FilterCategory'
 import { FilterProviderRegistry } from '../registry/FilterProviderRegistry'
 import { LookupFilterProvider } from '../providers/LookupFilterProvider'
 import type { FilterProvider } from '../types/FilterProvider'
@@ -108,7 +108,6 @@ export class FilterCategoryFactory {
   }): ComputedRef<FilterCategory> {
     return this.create({
       ...config,
-      type: 'lookup' as any,
       lookupType: config.lookupType
     })
   }

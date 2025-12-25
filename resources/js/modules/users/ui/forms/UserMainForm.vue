@@ -20,12 +20,24 @@
           :placeholder="t('entities.user.email.placeholder')"
         />
         <FormField
-          id="phone"
-          data-cy="user-form-phone"
-          :label="t('entities.user.phone.label')"
-          type="text"
+          name="phone"
+          :id="formId('phone')"
+          :label="t('Phone')"
           v-model:value="localForm.phone"
-          :placeholder="t('entities.user.phone.placeholder')"
+          type="phone"
+          :phoneMask="'br_full'"
+          :placeholder="t('Enter phone')"
+          :theme="theme"
+          class="col-span-12 sm:col-span-6"
+        />
+        <FormField
+          name="email"
+          id="email"
+          data-cy="user-form-email"
+          :label="t('entities.user.email.label')"
+          type="email"
+          v-model:value="localForm.email"
+          :placeholder="t('entities.user.email.placeholder')"
         />
         <FormField
           id="status"
@@ -48,7 +60,7 @@
           id="cpf"
           data-cy="user-form-cpf"
           :label="t('entities.user.cpf.label')"
-          type="cpf"
+          type="cpfcnpj"
           v-model:value="localForm.cpf"
           :placeholder="t('entities.user.cpf.placeholder')"
         />
@@ -120,8 +132,11 @@ import { useEditingEntity } from '@composables/useEditingEntity'
 const { t } = useI18n()
 const { editingEntity } = useEditingEntity()
 
+const formId = (id: string) => `user-form-${id}`
+
 const props = defineProps<{
   modelValue: User
+  theme?: 'light' | 'dark'
 }>()
 
 const emit = defineEmits(['update:modelValue'])

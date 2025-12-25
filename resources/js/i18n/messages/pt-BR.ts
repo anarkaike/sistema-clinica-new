@@ -721,7 +721,7 @@ export default {
     subtitle: 'Gerencie pacotes de serviços e procedimentos',
     titlePage: 'Gestão de Pacotes de Serviços',
     subtitlePage: 'Gerencie pacotes de serviços e procedimentos',
-    newPackage: 'Novo Pacote',
+
     searchPlaceholder: 'Buscar pacotes por nome ou descrição...',
     createTitle: 'Criar Pacote',
     createSubtitle: 'Criar um novo pacote de serviços',
@@ -761,7 +761,7 @@ export default {
       }
     },
     registeredNewPackage: 'Cadastrado Novo Pacote "<b>{name}</b>"',
-    newPackage: 'Novo Pacote',
+
     tooltips: {
       packageValue: 'Valor do pacote',
       discountAmount: 'Valor do desconto',
