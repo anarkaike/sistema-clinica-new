@@ -1,4 +1,5 @@
 import { UserProfessional } from '@modules/user_professionals/domain/model'
+import { ServiceCategory } from '@modules/service_categories/domain/model'
 
 export interface Service {
   id: number
@@ -12,6 +13,7 @@ export interface Service {
   is_active: boolean
   is_package_only?: boolean
   category_id?: number | null
+  category?: ServiceCategory | null
   min_sessions?: number | null
   max_sessions?: number | null
   session_frequency_notes?: string | null

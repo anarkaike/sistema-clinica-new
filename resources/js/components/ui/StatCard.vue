@@ -6,7 +6,7 @@
     <div v-if="loading" class="animate-pulse space-y-2">
       <div class="h-6 w-24 bg-neutral-200 dark:bg-neutral-800 rounded"></div>
       <div class="h-3 w-32 bg-neutral-200 dark:bg-neutral-800 rounded"></div>
-    </div> 
+    </div>
     <template v-else>
       <div class="text-2xl font-semibold -mt-1">{{ formattedValue }}</div>
       <div v-if="deltaDisplay" class="text-xs flex items-center gap-1" :class="deltaClass" :title="deltaTooltip">
