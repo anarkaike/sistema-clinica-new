@@ -23,6 +23,8 @@
     :formModalEditSubtitle="t('users.editingUser')"
     :createButtonLabel="t('users.newUser')"
   >
+
+
     <template #header-actions>
       <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
     </template>
