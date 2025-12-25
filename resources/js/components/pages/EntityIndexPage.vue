@@ -16,11 +16,15 @@
       <CreateUpdateButton v-if="props.formComponent" data-cy="entity-index-create" :label="props.createButtonLabel" icon="Plus" @click="openFormModal()" />
     </template>
     <template #body-content>
+      <!-- : : : : : : : : : : : : PRE BODY CONTENT : : : : : : : : : : : : -->
+      <slot name="pre-body-content" :search="search" :searchLive="searchInput" :page="page" :per_page="pageSize" :filters="filters" />
+
       <Card class="col-span-12">
+        <!-- : : : : : : : : : : : : BODY CONTENT : : : : : : : : : : : : -->
         <div class="mt-1">
           <slot :search="search" :searchLive="searchInput" :page="page" :per_page="pageSize" :filters="filters" />
         </div>
-
+        <!-- : : : : : : : : : : : : PAGINAÇÃO : : : : : : : : : : : : -->
         <PaginationBar class="mt-3 px-2" v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
           <template #extra>
             <div class="flex gap-2 items-center">
@@ -32,9 +36,9 @@
             </div>
           </template>
         </PaginationBar>
-
       </Card>
-
+      <!-- : : : : : : : : : : : : POS BODY CONTENT : : : : : : : : : : : : -->
+      <slot name="pos-body-content" :search="search" :searchLive="searchInput" :page="page" :per_page="pageSize" :filters="filters" />
     </template>
     <template #footer-content>
 
