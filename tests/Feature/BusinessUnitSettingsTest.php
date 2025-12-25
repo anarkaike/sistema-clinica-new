@@ -7,6 +7,7 @@ use App\Models\BusinessUnit;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class BusinessUnitSettingsTest extends TestCase
@@ -39,7 +40,7 @@ class BusinessUnitSettingsTest extends TestCase
         // Define hours payload
         $payload = [
             'name' => $unit->name,
-            'email' => $unit->email,
+            'email' => Str::random(10).'@example.com',
             'timezone' => $unit->timezone,
             'currency' => 'BRL',
             'hours' => [
@@ -59,10 +60,9 @@ class BusinessUnitSettingsTest extends TestCase
         ];
 
         // Call API
-
         $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->withHeader('X-Business-Id', (string) $business->business_id)
-            ->putJson("/api/v1/business_units/{$unit->business_unit_id}", $payload);
+            ->putJson(sprintf('/api/v1/business-units/%s', $unit->business_unit_id), $payload);
 
         $response->assertStatus(200);
         
