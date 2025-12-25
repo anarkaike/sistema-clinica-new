@@ -39,11 +39,7 @@ class UserController extends ResourceController
         $businessId = $ctx->businessId();
 
         if ($businessId) {
-            $query->with(['memberships' => function ($q) use ($businessId) {
-                $q->where('business_id', $businessId)
-                    ->whereNull('deleted_at')
-                    ->with(['role', 'businessUnit']);
-            }]);
+            $query->forBusiness($businessId);
         }
 
         // Filtra usuários admin-saas: usuários não admin-saas não veem outros admin-saas
@@ -73,6 +69,15 @@ class UserController extends ResourceController
             });
         }
 
+        // Filtro por role_id ou role_slug
+        if ($request->has('role_id')) {
+            $query->withRole($request->get('role_id'));
+        }
+
+        if ($request->has('role_slug')) {
+            $query->withRole($request->get('role_slug'));
+        }
+
         return $query->search($term);
     }
 
@@ -89,7 +94,7 @@ class UserController extends ResourceController
 
     public function filterableBy(): array
     {
-        return ['id', 'name', 'email', 'phone', 'full_name', 'created_at', 'updated_at', 'memberships.business_id'];
+        return ['id', 'name', 'email', 'phone', 'full_name', 'created_at', 'updated_at', 'memberships.business_id', 'memberships.role_id', 'memberships.role.slug'];
     }
 
     public function exposedScopes(): array

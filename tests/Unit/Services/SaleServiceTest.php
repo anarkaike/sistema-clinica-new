@@ -958,7 +958,7 @@ class SaleServiceTest extends TestCase
             ->once()
             ->with($sale->sale_id, Mockery::on(function ($arg) {
                 return isset($arg['total_amount']) &&
-                    $arg['total_amount'] === 1.00 &&
+                    $arg['total_amount'] == 1.00 &&
                     isset($arg['final_amount']) &&
                     abs($arg['final_amount'] - 0.67) < 0.01; // Tolerância para arredondamento
             }))

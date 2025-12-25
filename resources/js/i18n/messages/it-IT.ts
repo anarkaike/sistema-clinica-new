@@ -27,6 +27,10 @@ const itIT: MessageSchema = {
       passwordConfirmation: {
         label: 'Conferma password',
         placeholder: '••••••',
+      },
+      role: {
+        label: 'Ruolo',
+        placeholder: 'Seleziona ruolo'
       }
     }
   },
