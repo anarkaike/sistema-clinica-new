@@ -93,8 +93,8 @@ class BusinessUnitController extends ResourceController
 
     public function update(Request $request, ...$args)
     {
-        $key = $args[0] ?? $request->route('business_unit');
-        $unit = $this->repository->find($key);
+        $businessUnit = $args[0];
+        $unit = $this->repository->find($businessUnit->business_unit_id);
 
         if (! $unit) {
             abort(404);

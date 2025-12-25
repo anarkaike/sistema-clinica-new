@@ -18,7 +18,7 @@ if (app()->environment(['local', 'testing'])) {
     Route::delete('test/memberships/{id}', [\App\Http\Controllers\Test\TestMembershipController::class, 'deleteMembershipById']);
 }
 
-Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->group(function () {
+Route::middleware(['api'])->group(function () {
     // Alias públicos de sync (sem autenticação) para testes e bootstrap
     Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
@@ -75,7 +75,7 @@ Route::middleware(['api', \App\Http\Middleware\TenantRequestContext::class])->gr
 });
 
 // scaffolded resources
-Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(function () {
+Route::prefix('v1')->middleware(['throttle:api'])->group(function () {
     Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
     Route::get('api-keys/sync', [\App\Http\Controllers\Api\ApiKeyController::class, 'sync']);
@@ -106,7 +106,9 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Orion::resource('appointment-integrations', \App\Http\Controllers\Api\AppointmentIntegrationController::class);
     Orion::resource('appointments', \App\Http\Controllers\Api\AppointmentController::class);
     Orion::resource('business-unit-hours', \App\Http\Controllers\Api\BusinessUnitHourController::class);
-    Orion::resource('business-units', \App\Http\Controllers\Api\BusinessUnitController::class);
+    // Orion::resource('business-units', \App\Http\Controllers\Api\BusinessUnitController::class);
+    
+            
     Orion::resource('businesses', \App\Http\Controllers\Api\BusinessController::class);
     Orion::resource('cache', \App\Http\Controllers\Api\CacheController::class);
     Orion::resource('cache-locks', \App\Http\Controllers\Api\CacheLockController::class);
@@ -148,11 +150,14 @@ Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:api'])->group(functio
     Route::get('patients/sync', [\App\Http\Controllers\Api\PatientController::class, 'sync']);
     Orion::resource('sessions', \App\Http\Controllers\Api\SessionController::class);
     Orion::resource('system-notifications', \App\Http\Controllers\Api\SystemNotificationController::class);
+    Route::put('business-units/{businessUnit:business_unit_id}', [\App\Http\Controllers\Api\BusinessUnitController::class, 'update']);
     Orion::resource('transactions', \App\Http\Controllers\Api\TransactionController::class);
     Orion::resource('user-patients', \App\Http\Controllers\Api\UserPatientController::class);
     Orion::resource('user-professionals', \App\Http\Controllers\Api\UserProfessionalController::class);
     Orion::resource('user-work-schedules', \App\Http\Controllers\Api\UserWorkScheduleController::class);
 });
+
+
 
 if (\Illuminate\Support\Facades\Route::hasMacro('webhooks')) {
     Route::webhooks('webhooks/evolution');
