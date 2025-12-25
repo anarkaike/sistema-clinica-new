@@ -37,3 +37,8 @@ coverage
 tests/playwright/.chrome-profile
 tests/playwright/screenshots/*
 .mcp.json
+database.sqlite
+
+# OpenMemory - IDE/Assistant specific rules
+CLAUDE.md
+AGENTS.md

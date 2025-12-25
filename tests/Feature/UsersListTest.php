@@ -30,6 +30,7 @@ class UsersListTest extends TestCase
 
         // filtro por business_id
         $actor = User::factory()->create();
+        Membership::factory()->create(['user_id' => $actor->id, 'business_id' => $b1->business_id, 'role_id' => $role->role_id, 'business_unit_id' => null]);
         $token = $actor->createToken('api')->plainTextToken;
         $res = $this->withHeader('Authorization', 'Bearer '.$token)->getJson('/api/v1/users?business_id='.$b1->business_id);
         $res->assertStatus(200);
