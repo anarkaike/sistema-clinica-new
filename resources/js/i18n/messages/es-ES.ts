@@ -113,7 +113,6 @@ export default {
     delete: 'Eliminar',
     submit: 'Enviar',
     all: 'Todos',
-    confirm: 'Confirmar',
     confirmQuestion: '¿Estás seguro de esta acción?',
     confirmDelete: '¿Estás seguro de que deseas eliminar este elemento?',
     confirmDeletePermanent: '¿Realmente deseas eliminar? Esta acción no se puede deshacer.',

@@ -18,10 +18,15 @@ export function useFilteredPagedList<T>(
     searchRef,
     pageRef,
     perPageRef,
-    matchFn = ((_: T) => true),
+    matchFn = ((_item: T, _term: string) => true),
     scopeFn = ((items: T[], businessId: number) => {
       if (!businessId) return items
-      return items.filter(u => (u as any)?.business_id == null || (u as any)?.business_id === businessId)
+      // A tipagem de T deve garantir que ele tenha business_id se esta função for usada.
+      // Caso contrário, a função específica da entidade deve ser fornecida.
+      return items.filter((item: T) => {
+        const businessIdProperty = (item as any)?.business_id; // Usar 'any' aqui é um fallback, o ideal é que T seja mais específico
+        return businessIdProperty == null || businessIdProperty === businessId;
+      });
     })
   } = options
 

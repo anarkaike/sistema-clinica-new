@@ -92,7 +92,7 @@ const { markModalAsClosed } = useChangelog()
 const isChangelogModal = computed(() => {
   if (!modalComponent.value) return false
   // Verifica pelo nome do componente ou pelo título
-  const componentName = modalComponent.value?.__name || modalComponent.value?.name || ''
+  const componentName = (modalComponent.value as any)?.__name || (modalComponent.value as any)?.name || ''
   return componentName === 'ChangelogModal' || modalTitle.value === 'Changelog'
 })
 

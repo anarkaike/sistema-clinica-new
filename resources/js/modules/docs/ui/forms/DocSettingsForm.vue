@@ -4,9 +4,13 @@
       :form="{
         visibility_level: localForm.visibility_level || 'private',
         public_token: localForm.public_token,
-        users: localForm.users || []
+        users: localForm.users?.map((docUser) => ({
+          id: docUser.id,
+          name: docUser.user?.name || '',
+          link_type_lookup_id: docUser.link_type_lookup_id,
+        })) || [],
       }"
-      @update:visibility_level="(val) => localForm.visibility_level = val"
+      @update:visibility_level="(val: 'business' | 'unit' | 'private' | 'public_link') => localForm.visibility_level = val"
       @update:public_token="(val) => localForm.public_token = val"
       @remove-user="handleRemoveUser"
     />

@@ -68,7 +68,7 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
       // Se usuário autenticado mas sem membership válida, redirecionar
       if (businessId.value && !auth.membership) {
         const url = (config.url || '').toString()
-        const isAuthEndpoint = /\\/auth\\//.test(url) || /\\/login/.test(url) || /\\/register/.test(url)
+        const isAuthEndpoint = /\/auth\//.test(url) || /\/login/.test(url) || /\/register/.test(url)
         const isSelectTenant = url.includes('/select-tenant')
 
         if (!isAuthEndpoint && !isSelectTenant && navigate) {

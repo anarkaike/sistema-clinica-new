@@ -1,7 +1,7 @@
 import { createEntityApi } from '@common/api/entityApiFactory'
 import type { Doc } from '../domain/model'
 
-const api = createEntityApi<Doc>({
+const api = createEntityApi({
   basePath: '/v1/docs',
   syncPath: '/v1/docs/sync',
   normalizeListItem: (e: any, business_id: number) => ({

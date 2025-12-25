@@ -9,8 +9,8 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
   let currentBusinessId: number | null | undefined = undefined
   let unsubscribeBroadcast: (() => void) | null = null
 
-  async function readPersist() { return await readEntity(entityKey, currentBusinessId) }
-  async function writePersist(payload: any) { return await writeEntity(entityKey, payload, currentBusinessId) }
+  async function readPersist() { return await readEntity(entityKey) }
+  async function writePersist(payload: any) { return await writeEntity(entityKey, payload) }
 
   const store = defineStore(storeName, {
     state: () => ({
@@ -161,7 +161,7 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
             storeInstance.order.push(data.entity.id)
           }
         }
-      } else if (data.entityKey === entityKey && data.type === 'CATALOG_REMOVE' && data.entityId) {
+      } else if (data.entityKey === entityKey && data.type === 'CATALOG_REMOVE' && typeof data.entityId === 'number') {
         // Remove registro recebido de outra aba
         const storeInstance = store()
         if (storeInstance) {

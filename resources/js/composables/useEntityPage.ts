@@ -1,13 +1,17 @@
 import { ref, computed, type Ref, type ComputedRef } from 'vue'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '../stores'
-import { storeToRefs } from 'pinia'
+import { storeToRefs, type StoreGeneric } from 'pinia'
 import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
 import { useEntityIndex } from '@common/lists/useEntityIndex'
 import { useFilterCounts } from './useFilterCounts'
 
+interface EntityStore<T> extends StoreGeneric {
+  records: Ref<Map<any, T>>
+}
+
 interface UseEntityPageOptions<T> {
-  store: any
+  store: EntityStore<T>
   keys: {
     summary: (businessId: number, params: { search: string; filters: Record<string, any> }) => readonly unknown[]
     list: (businessId: number, params: any) => readonly unknown[]

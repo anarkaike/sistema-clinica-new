@@ -38,6 +38,7 @@ const updateMutation = useUpdateUser()
 
 const form = ref<User>({
   id: Number(editingEntity.value?.id) || 0,
+  business_id: Number(editingEntity.value?.business_id || businessId.value) || 0,
   name: editingEntity.value?.name || '',
   email: editingEntity.value?.email || '',
   password: null,

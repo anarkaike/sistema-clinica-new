@@ -26,7 +26,7 @@ import { translateIssues } from '@common/i18n/zod'
 import type { Patient } from '@modules/patients/domain/model'
 
 const { t } = useI18n()
-const form = reactive<Partial<Patient>>({
+const form = reactive<Patient>({
   id: 0,
   user_id: 0,
   emergency_contact_name: null,

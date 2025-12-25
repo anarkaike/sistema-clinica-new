@@ -100,7 +100,7 @@ export default {
     sync: 'Sync',
     update: 'Update',
     generateReport: 'Generate Report', lastSync: 'Last sync', today: 'Today',
-    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirm: 'Confirm', confirmQuestion: 'Are you sure about this action?', confirmDelete: 'Are you sure you want to delete this item?', confirmDeletePermanent: 'Do you really want to delete? This action cannot be undone.', clear: 'Clear', apply: 'Apply', add: 'Add', close: 'Close', show: 'Show', view: 'View', analyze: 'Analyze', remove: 'Remove',
+    create: 'Create', edit: 'Edit', delete: 'Delete', submit: 'Submit', all: 'All', confirmQuestion: 'Are you sure about this action?', confirmDelete: 'Are you sure you want to delete this item?', confirmDeletePermanent: 'Do you really want to delete? This action cannot be undone.', clear: 'Clear', apply: 'Apply', add: 'Add', close: 'Close', show: 'Show', view: 'View', analyze: 'Analyze', remove: 'Remove',
     currency: '$',
     loading: 'Loading...', noResults: 'No results found',
     unavailable: 'Unavailable',
