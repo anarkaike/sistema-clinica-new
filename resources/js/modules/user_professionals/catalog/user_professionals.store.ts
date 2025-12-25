@@ -5,5 +5,5 @@ import type { UserProfessional } from '../domain/model'
 export const useUserProfessionalsCatalog = createCatalogStore<UserProfessional>(
   'user-professionals',
   'catalog.userProfessionals',
-  userProfessionalsKeys.all
+  (key: readonly unknown[]) => key.join('-')
 )

@@ -1,9 +1,9 @@
 <template>
   <a-form-item :name="name" v-bind="$attrs" :class="{'text-center': type === 'image' || type === 'icon', 'rating-10-form-item': type === 'rating-10'}">
-    <FormLabel 
-      v-if="type !== 'gradient' && type !== 'switch' && type !== 'checkbox'" 
-      :for-id="id" 
-      :text="label" 
+    <FormLabel
+      v-if="type !== 'gradient' && type !== 'switch' && type !== 'checkbox'"
+      :for-id="id"
+      :text="label"
       :theme="theme"
       :class="type === 'rating-10' ? 'rating-10-label' : ''"
     />
@@ -29,8 +29,8 @@
         </div>
       </template>
       <template v-else>
-        <FieldInput 
-          v-model:value="model" 
+        <FieldInput
+          v-model:value="model"
           :type="type"
           :id="id"
           :placeholder="placeholder"
@@ -42,7 +42,8 @@
           :label="label"
           :labelPosition="effectiveLabelPosition"
           :onlyNumbers="onlyNumbers"
-          :class="inputWidthClass" 
+          :phoneMask="phoneMask"
+          :class="inputWidthClass"
         />
       </template>
     </div>
@@ -81,6 +82,7 @@ const props = defineProps({
   imageVariant: { type: String, default: 'inline', validator: (value: string) => ['inline', 'square'].includes(value) },
   rows: { type: Number, default: 3 },
   labelPosition: { type: String, default: null, validator: (value: string | null) => !value || ['top', 'bottom', 'left', 'right'].includes(value) },
+  phoneMask: { type: String, default: 'br' },
 })
 const emit = defineEmits(['update:value','change'])
 

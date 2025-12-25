@@ -52,6 +52,7 @@ import { useI18n } from 'vue-i18n'
 import { patientMatches, scopeByBusiness } from '@modules/patients/utils/filter'
 import { useLookupsByType } from '@modules/lookups/data/queries'
 import { Modal } from 'ant-design-vue'
+import type { FilterCategory } from '@/common/filters/types/FilterCategory'
 
 const { t } = useI18n()
 const search = ref('')
@@ -84,7 +85,7 @@ const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(
 
 // Filtros
 const patientOrigin = useLookupsByType('patient_origin', { idMode: 'value' })
-const patientFilterCategories = computed(() => [
+const patientFilterCategories = computed<FilterCategory[]>(() => [
   {
     key: 'origem',
     label: t('patients.filters.origin'),
@@ -92,6 +93,7 @@ const patientFilterCategories = computed(() => [
     type: 'options',
     selection: 'single',
     options: patientOrigin.data?.value || [],
+    field: 'origin_id',
   },
 ])
 

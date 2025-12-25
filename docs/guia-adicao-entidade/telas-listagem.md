@@ -673,6 +673,100 @@ const { items, meta } = useFilteredPagedList(records, {
 
 **Propósito:** Gerencia entidade globalmente editada (compartilhada entre componentes)
 
+### useFilterComposables (Padrão de Filtros)
+
+**Localização:** `resources/js/modules/<entidade>/composables/use<Entidade>Filters.ts`
+
+**Propósito:** Centraliza a lógica de configuração dos filtros específicos de uma entidade, promovendo reusabilidade e organização. Este composable retorna as categorias de filtro (`FilterCategory[]`) que são utilizadas pelo componente `FiltersButton` no `EntityIndexPage`.
+
+**Estrutura:**
+Um `use<Entidade>Filters` composable tipicamente:
+1.  Importa `FilterCategoryFactory` para criar categorias de filtro de forma padronizada.
+2.  Define as opções de filtro (ex: status, tipo, período) usando a fábrica.
+3.  Retorna um `computed` que contém um array de `FilterCategory[]`.
+
+**Exemplo (`useUserFilters.ts`):**
+
+```typescript
+import { computed, Ref } from 'vue'
+import { FilterCategoryFactory } from '@/common/filters/factory/FilterCategoryFactory'
+import { useI18n } from 'vue-i18n'
+import { FilterCategory } from '@/common/filters/FilterCategory'
+
+interface UseUserFiltersOptions {
+  businessId: Ref<number | null | undefined>
+}
+
+export function useUserFilters(options: UseUserFiltersOptions): Ref<FilterCategory[]> {
+  const { t } = useI18n()
+  const filterFactory = new FilterCategoryFactory(options.businessId)
+
+  return computed(() => [
+    filterFactory.createSelectFilter({
+      name: 'status',
+      label: t('users.filter.status.label'),
+      placeholder: t('users.filter.status.placeholder'),
+      options: [
+        { value: 'active', label: t('common.active') },
+        { value: 'inactive', label: t('common.inactive') },
+      ],
+    }),
+    filterFactory.createSelectFilter({
+      name: 'profile',
+      label: t('users.filter.profile.label'),
+      placeholder: t('users.filter.profile.placeholder'),
+      options: [
+        { value: 'admin', label: t('users.profile.admin') },
+        { value: 'doctor', label: t('users.profile.doctor') },
+        { value: 'patient', label: t('users.profile.patient') },
+      ],
+    }),
+    filterFactory.createDateRangeFilter({
+      name: 'createdAt',
+      label: t('users.filter.createdAt.label'),
+      placeholder: t('users.filter.createdAt.placeholder'),
+    }),
+    filterFactory.createDateRangeFilter({
+      name: 'accessTime',
+      label: t('users.filter.accessTime.label'),
+      placeholder: t('users.filter.accessTime.placeholder'),
+    }),
+  ])
+}
+```
+
+**Integração com `EntityIndexPage` e `FiltersButton`:**
+
+No `script setup` da sua página de listagem (ex: `UsersPage.vue`), você importará e usará o composable de filtro:
+
+```typescript
+// ... outras importações
+import { useUserFilters } from '@/modules/users/composables/useUserFilters'
+
+// ... estado reativo e businessId
+
+// 6. Categorias de filtros
+const { userFilterCategories } = useUserFilters({ businessId })
+
+// ... restante do script
+```
+
+E no template, você passará `userFilterCategories` para o slot `header-actions` do `EntityIndexPage`:
+
+```vue
+<template #header-actions>
+  <FiltersButton
+    :categories="userFilterCategories"
+    v-model:modelValue="filters"
+    :persistInUrl="true"
+    paramPrefix="uf"
+    :counts="filterCounts"
+  />
+</template>
+```
+
+Dessa forma, a lógica de configuração dos filtros é encapsulada e reutilizável, mantendo a página de listagem mais limpa e focada na orquestração dos componentes.
+
 **Retorna:**
 - `editingEntity: Ref<EditableEntity | null>` - Entidade atual
 - `setEditingEntity: (entity) => void` - Define entidade

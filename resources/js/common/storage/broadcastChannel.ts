@@ -38,7 +38,7 @@ export function initBroadcastChannel(businessId: number | null | undefined): voi
 /**
  * Adiciona um listener para receber atualizações de outras abas
  */
-export function onCatalogUpdate(callback: (data: { type: string; entity?: any; entityKey?: string; businessId?: number }) => void): () => void {
+export function onCatalogUpdate(callback: (data: { type: string; entity?: any; entityKey?: string; businessId?: number; entityId?: number }) => void): () => void {
   listeners.add(callback)
 
   return () => {

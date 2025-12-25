@@ -27,6 +27,34 @@
     :input-class="inputClass"
     :min-width="minWidth"
   />
+  <FieldInputCnpj
+    v-else-if="type==='cnpj'"
+    v-model:value="model"
+    :placeholder="placeholder"
+    :disabled="disabled"
+    :theme="theme"
+    :input-class="inputClass"
+    :min-width="minWidth"
+  />
+  <FieldInputCpfCnpj
+    v-else-if="type==='cpf-cnpj'"
+    v-model:value="model"
+    :placeholder="placeholder"
+    :disabled="disabled"
+    :theme="theme"
+    :input-class="inputClass"
+    :min-width="minWidth"
+  />
+  <FieldInputPhone
+    v-else-if="type==='phone'"
+    v-model:value="model"
+    :placeholder="placeholder"
+    :disabled="disabled"
+    :theme="theme"
+    :input-class="inputClass"
+    :min-width="minWidth"
+    :mask="phoneMask"
+  />
   <FieldTextEditor
     v-else-if="type==='richtext'"
     v-model:value="model"
@@ -72,6 +100,9 @@ import GradientPicker from '@components/ThemeBuilder/components/LibGradientPicke
 import BackgroundPicker from '@components/ThemeBuilder/components/BackgroundPicker.vue'
 import FieldInputMoney from './FieldInputMoney.vue'
 import FieldInputCpf from './FieldInputCpf.vue'
+import FieldInputCnpj from './FieldInputCnpj.vue'
+import FieldInputCpfCnpj from './FieldInputCpfCnpj.vue'
+import FieldInputPhone from './FieldInputPhone.vue'
 import FieldTextEditor from './FieldTextEditor.vue'
 import FieldToggle from './FieldToggle.vue'
 const attrs = useAttrs()
@@ -96,6 +127,7 @@ const props = defineProps({
   id: { type: String, default: undefined },
   label: { type: String, default: '' },
   labelPosition: { type: String, default: null },
+  phoneMask: { type: String, default: 'br' },
 })
 const emit = defineEmits(['update:value','change'])
 const local = ref(props.value)

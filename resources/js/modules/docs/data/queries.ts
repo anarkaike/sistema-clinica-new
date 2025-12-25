@@ -10,10 +10,11 @@ import {
 } from './api'
 import { useDocsCatalog } from '../catalog/docs.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
+import type { Doc } from '../domain/model'
 
 const normalizeTerm = (s: any) => String(s || '').trim().toLowerCase()
 
-const q = createEntityQueries<any>({
+const q = createEntityQueries<Doc>({
   keys: docsKeys,
   api: {
     list: async (p: any) => {

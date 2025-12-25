@@ -113,7 +113,6 @@ const itIT: MessageSchema = {
     delete: 'Elimina',
     submit: 'Invia',
     all: 'Tutti',
-    confirm: 'Conferma',
     confirmQuestion: 'Sei sicuro di voler eseguire questa azione?',
     confirmDelete: 'Sei sicuro di voler eliminare questo elemento?',
     confirmDeletePermanent: 'Vuoi davvero eliminare? Questa azione non può essere annullata.',
