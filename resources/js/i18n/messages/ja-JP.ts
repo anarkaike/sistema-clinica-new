@@ -28,6 +28,10 @@ const jaJP: MessageSchema = {
       passwordConfirmation: {
         label: 'パスワードの確認',
         placeholder: '••••••',
+      },
+      role: {
+        label: '役割',
+        placeholder: '役割を選択'
       }
     }
   },

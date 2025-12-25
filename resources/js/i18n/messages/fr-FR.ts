@@ -27,6 +27,10 @@ const frFR: MessageSchema = {
       passwordConfirmation: {
         label: 'Confirmer le mot de passe',
         placeholder: '••••••',
+      },
+      role: {
+        label: 'Rôle',
+        placeholder: 'Sélectionner le rôle'
       }
     }
   },

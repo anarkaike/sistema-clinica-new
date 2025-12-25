@@ -114,6 +114,26 @@ class User extends Authenticatable
         });
     }
 
+    public function scopeForBusinessUnit($query, int $businessUnitId)
+    {
+        return $query->whereHas('memberships', function ($q) use ($businessUnitId) {
+            $q->where('business_unit_id', $businessUnitId);
+        });
+    }
+
+    public function scopeWithRole($query, $role)
+    {
+        return $query->whereHas('memberships', function ($q) use ($role) {
+            if (is_numeric($role)) {
+                $q->where('role_id', $role);
+            } else {
+                $q->whereHas('role', function ($roleQuery) use ($role) {
+                    $roleQuery->where('slug', $role);
+                });
+            }
+        });
+    }
+
     /**
      * Obtém a membership do usuário para um business específico
      */

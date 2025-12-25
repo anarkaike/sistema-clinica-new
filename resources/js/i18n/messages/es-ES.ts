@@ -26,6 +26,10 @@ export default {
       passwordConfirmation: {
         label: 'Confirmar contraseña',
         placeholder: '••••••',
+      },
+      role: {
+        label: 'Rol',
+        placeholder: 'Seleccionar rol'
       }
     }
   },

@@ -28,6 +28,10 @@ const zhCN: MessageSchema = {
       passwordConfirmation: {
         label: '确认密码',
         placeholder: '••••••',
+      },
+      role: {
+        label: '角色',
+        placeholder: '选择角色'
       }
     }
   },

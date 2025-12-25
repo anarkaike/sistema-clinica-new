@@ -27,6 +27,10 @@ const deDE: MessageSchema = {
       passwordConfirmation: {
         label:        'Passwort wiederholen',
         placeholder:  '••••••', 
+      },
+      role: {
+        label:        'Rolle',
+        placeholder:  'Rolle auswählen'
       }
     }
   },
