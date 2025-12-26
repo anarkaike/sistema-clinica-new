@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log; // Adicionado
 
 class BrowserLogController extends Controller
 {
@@ -14,26 +15,26 @@ class BrowserLogController extends Controller
             return response()->json(['status' => 'no logs received'], 200);
         }
 
-        $logFile = storage_path('logs/browser.log');
-        $logContent = '';
-
         foreach ($logs as $logData) {
             $message = $logData['message'] ?? 'No message provided';
-            $level = $logData['level'] ?? 'info';
+            $level = $logData['level'] ?? 'info'; // 'info', 'warn', 'error'
+
+                    // Mapeia 'warn' para 'warning' para compatibilidade com PSR-3
+                    if ($level === 'warn') {
+                        $level = 'warning';
+                    }
             $timestamp = $logData['timestamp'] ?? now()->toDateTimeString();
-            // Contexto pode ser adicionado aqui se necessário, mas por enquanto, apenas a mensagem
 
-            $logEntry = sprintf(
-                "[%s] %s.%s: %s\n",
-                $timestamp,
-                config('app.env'),
-                $level,
-                $message
-            );
-            $logContent .= $logEntry;
+            // Determina o canal de log com base no nível
+            $channel = match ($level) {
+                'error' => 'browser-error',
+                'warn' => 'browser-warn',
+                'info' => 'browser-info',
+                default => 'browser-info', // Fallback para info se o nível não for reconhecido
+            };
+
+            Log::channel($channel)->log($level, $message, ['timestamp' => $timestamp]);
         }
-
-        file_put_contents($logFile, $logContent, FILE_APPEND);
 
         return response()->json(['status' => 'success']);
     }

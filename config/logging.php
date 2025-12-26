@@ -73,6 +73,35 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'browser' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/browser.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'days' => env('LOG_DAILY_DAYS', 14),
+            'replace_placeholders' => true,
+        ],
+        'browser-error' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/browser-error.log'),
+            'level' => 'error',
+            'days' => env('LOG_DAILY_DAYS', 14),
+            'replace_placeholders' => true,
+        ],
+        'browser-warn' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/browser-warn.log'),
+            'level' => 'warning',
+            'days' => env('LOG_DAILY_DAYS', 14),
+            'replace_placeholders' => true,
+        ],
+        'browser-info' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/browser-info.log'),
+            'level' => 'info',
+            'days' => env('LOG_DAILY_DAYS', 14),
+            'replace_placeholders' => true,
+        ],
+
         'slack' => [
             'driver' => 'slack',
             'url' => env('LOG_SLACK_WEBHOOK_URL'),

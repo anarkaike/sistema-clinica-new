@@ -1,0 +1,242 @@
+# Services - Camada de Lógica de Negócio
+
+> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+
+## Visão Geral
+
+**Services** são classes que encapsulam lógica de negócio complexa, evitando que Controllers fiquem com muita responsabilidade.
+
+## Quando Criar um Service
+
+### ✅ Criar Service Quando:
+
+1. **Lógica complexa** que envolve múltiplos Models
+2. **Operações transacionais** que precisam rollback
+3. **Integrações externas** (APIs, webhooks)
+4. **Processamento assíncrono** ou em background
+5. **Validações de negócio** complexas
+
+### ❌ Não Criar Service Quando:
+
+1. **CRUD simples** (já coberto por Controller)
+2. **Lógica trivial** (pode ficar no Controller)
+3. **Apenas queries** (use Repository ou Model)
+
+## Estrutura Básica
+
+```php
+<?php
+
+namespace App\Services;
+
+class BusinessRegistrationService
+{
+    public function register(array $data): Business
+    {
+        return DB::transaction(function () use ($data) {
+            // Lógica complexa de registro
+            $business = Business::create($data);
+            
+            // Criar usuário admin
+            $user = User::create([...]);
+            
+            // Criar membership
+            Membership::create([...]);
+            
+            return $business;
+        });
+    }
+}
+```
+
+## Exemplos no Projeto
+
+### BusinessService
+
+**Arquivo:** `app/Services/BusinessService.php`
+
+**Propósito:** Encapsula lógica de merge de arrays associativos (colors, images) ao atualizar Business.
+
+**Uso:**
+```php
+$service = new BusinessService($businessRepository);
+$business = $service->updateWithMerge($business, $data);
+```
+
+**Implementação:**
+```php
+public function updateWithMerge(Business $business, array $data): Business
+{
+    if (isset($data['colors'])) {
+        $existing = is_array($business->colors) ? $business->colors : [];
+        $incoming = (array) ($data['colors'] ?? []);
+        $data['colors'] = $this->mergeAssociativeArrays($existing, $incoming);
+    }
+
+    if (isset($data['images'])) {
+        $existing = is_array($business->images) ? $business->images : [];
+        $incoming = (array) ($data['images'] ?? []);
+        $data['images'] = $this->mergeAssociativeArrays($existing, $incoming);
+    }
+
+    $this->repository->update($business->business_id, $data);
+
+    return $business->fresh();
+}
+```
+
+### ServiceCategoryService
+
+**Arquivo:** `app/Services/ServiceCategoryService.php`
+
+**Propósito:** Encapsula lógica de criação/atualização de ServiceCategory com traduções.
+
+**Uso:**
+```php
+$service = new ServiceCategoryService($repository);
+$category = $service->createWithTranslation($data);
+$category = $service->updateWithTranslation($category, $data);
+```
+
+### SaleService
+
+**Arquivo:** `app/Services/SaleService.php`
+
+**Propósito:** Encapsula lógica de recálculo de totais de venda baseado nos SaleItems.
+
+**Uso:**
+```php
+$service = new SaleService($saleRepository);
+$sale = $service->recalculateTotals($saleId);
+```
+
+### BusinessUnitService
+
+**Arquivo:** `app/Services/BusinessUnitService.php`
+
+**Propósito:** Encapsula lógica de atualização de BusinessUnit e sincronização de horários de funcionamento.
+
+**Uso:**
+```php
+$service = new BusinessUnitService($businessUnitRepository);
+$unit = $service->updateWithHours($unit, $data, $hours);
+```
+
+**Implementação:**
+```php
+public function updateWithHours(BusinessUnit $unit, array $data, ?array $hours = null): BusinessUnit
+{
+    // Atualiza dados básicos
+    $unitData = Arr::except($data, ['hours']);
+    $this->repository->update($unit->business_unit_id, $unitData);
+    
+    // Sincroniza horários se fornecidos
+    if ($hours !== null) {
+        $this->syncBusinessUnitHours($unit, $hours);
+    }
+    
+    return $unit->fresh(['businessUnitHours']);
+}
+```
+
+### BusinessRegistrationService
+
+**Arquivo:** `app/Services/BusinessRegistrationService.php`
+
+**Propósito:** Orquestra registro completo de business com rollback em caso de erro.
+
+**Uso:**
+```php
+$service = new BusinessRegistrationService();
+$business = $service->register($data);
+```
+
+### TenantContext
+
+**Arquivo:** `app/Services/TenantContext.php`
+
+**Propósito:** Encapsula lógica de extração de `business_id` de diferentes fontes.
+
+**Uso:**
+```php
+$ctx = TenantContext::fromRequest($request);
+$businessId = $ctx->businessId();
+```
+
+### EvolutionService
+
+**Arquivo:** `app/Services/Integrations/EvolutionService.php`
+
+**Propósito:** Encapsula integração com Evolution API (retry, idempotência).
+
+**Uso:**
+```php
+$service = new EvolutionService();
+$result = $service->sendMessage($data);
+```
+
+### AiService
+
+**Arquivo:** `app/Services/Ai/AiService.php`
+
+**Propósito:** Sistema de sugestões de IA para correção de erros. Gerencia múltiplos provedores (Gemini, OpenAI) com fallback automático.
+
+**Uso:**
+```php
+use App\Facades\AiService;
+
+if (AiService::isEnabled()) {
+    $suggestion = AiService::suggest($error, $context);
+}
+```
+
+**Integração Automática:** O serviço está integrado automaticamente ao `ExceptionHandler` para gerar sugestões de IA em todos os logs de erro quando `APP_DEBUG=true`.
+
+Para mais detalhes, consulte a [documentação completa de AI Services](ai-services.md).
+
+## Boas Práticas
+
+### 1. Usar Transações para Operações Complexas
+
+✅ **Bom:**
+```php
+public function register(array $data): Business
+{
+    return DB::transaction(function () use ($data) {
+        // Múltiplas operações com rollback automático
+    });
+}
+```
+
+### 2. Retornar Models ou DTOs
+
+✅ **Bom:**
+```php
+public function register(array $data): Business
+{
+    return $business;
+}
+```
+
+### 3. Lançar Exceções para Erros de Negócio
+
+✅ **Bom:**
+```php
+if ($business->exists) {
+    throw new BusinessAlreadyExistsException();
+}
+```
+
+## Referências
+
+- **Exemplos**: 
+  - `app/Services/BusinessRegistrationService.php`
+  - `app/Services/TenantContext.php`
+  - `app/Services/Integrations/EvolutionService.php`
+  - `app/Services/Ai/AiService.php` - Sistema de sugestões de IA
+- **Documentação Completa**: 
+  - [AI Services](ai-services.md) - Documentação detalhada do sistema de IA
+
+---
+
+**Última atualização**: 2025-01-15

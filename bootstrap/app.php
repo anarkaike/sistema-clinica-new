@@ -14,12 +14,20 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withProviders([
+        \Illuminate\Foundation\Providers\ConsoleSupportServiceProvider::class,
+        \Illuminate\Foundation\Providers\FoundationServiceProvider::class,
         \App\Providers\McpServiceProvider::class,
-        \App\Providers\AuthServiceProvider::class,
         \App\Providers\EventServiceProvider::class,
         \App\Providers\RepositoryServiceProvider::class,
-    ])
-    ->withMiddleware(function (Middleware $middleware): void {
+        \App\Providers\AppServiceProvider::class,
+        \Illuminate\Filesystem\FilesystemServiceProvider::class,
+        \Illuminate\Mail\MailServiceProvider::class,
+        \Illuminate\Cache\CacheServiceProvider::class,
+        \Illuminate\Database\DatabaseServiceProvider::class,
+        \Illuminate\Auth\AuthServiceProvider::class,
+        \Illuminate\Queue\QueueServiceProvider::class,
+        \App\Providers\AuthServiceProvider::class,
+    ])->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
             \App\Http\Middleware\LocaleMiddleware::class,
             \App\Http\Middleware\HandleInertiaRequests::class,
