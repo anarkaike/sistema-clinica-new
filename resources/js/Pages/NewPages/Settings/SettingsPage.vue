@@ -13,6 +13,8 @@
       { label: t('common.footerStats.canceledTotal', { count: 5 }), value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
     ]"
     >
+
+    <!-- .........:::::::::: HEADER ACTIONS - Select para navegar entre abas no mobile ::::::::::......... -->
     <template #header-actions>
       <div class="relative settings-header-select md:hidden">
         <div class="absolute inset-y-0 left-3 flex items-center gap-2 pointer-events-none">
@@ -45,54 +47,11 @@
         <CreateUpdateButton v-if="showSaveButton" :loading="saving" :disabled="saving" @click="onSave" />
       </div>
     </template>
+
+
+    <!-- .........:::::::::: BODY CONTENT - Corpo da página SETTINGS ::::::::::......... -->
     <template #body-content>
       <div class="col-span-12 !w-full">
-        <div class="w-full mb-2">
-          <div class="flex flex-wrap items-center justify-between gap-5 px-3 pb-2">
-            <div class="inline-flex flex items-center gap-5">
-              <Icon name="User" class="w-4 h-4 text-neutral-600" />
-              <span class="flex flex-col md:flex-row gap-x-1">
-                <span class="text-xs text-neutral-400">ID</span>
-                <span class="text-xs text-neutral-900">{{ auth.user?.id || '-' }}</span>
-              </span>
-              <span class="flex flex-col md:flex-row gap-x-1">
-                <span class="text-xs text-neutral-400 font-bold">{{ t('entities.user.name.label') }}:</span>
-                <span class="text-xs text-neutral-900 font-bold">{{ auth.user?.name || '-' }}</span>
-              </span>
-              <span class="flex flex-col md:flex-row gap-x-1">
-                <span class="text-xs text-neutral-500">{{ t('entities.user.email.label') }}:</span>
-                <span class="text-xs text-neutral-900">{{ auth.user?.email || '-' }}</span>
-              </span>
-            </div>
-            <div class="inline-flex items-center gap-5">
-              <Icon name="Building" class="w-4 h-4 text-neutral-600" />
-              <span class="flex flex-col md:flex-row gap-x-1">
-                <span class="text-xs text-neutral-400">ID</span>
-                <span class="text-xs text-neutral-900">{{ businessId }}</span>
-              </span>
-              <span class="flex flex-col md:flex-row gap-x-1">
-                <span class="text-xs text-neutral-500">{{ t('entities.business.name.label') }}:</span>
-                <span class="text-xs text-neutral-900 font-bold">{{ (business?.value?.name || auth.business?.name) || '-' }}</span>
-              </span>
-            </div>
-            <div class="inline-flex items-center gap-5">
-              <Icon name="Store" class="w-4 h-4 text-neutral-600" />
-              <span class="flex flex-col md:flex-row gap-x-1">
-                <span class="text-xs text-neutral-400">ID</span>
-                <span class="text-xs text-neutral-900">{{ selectedBusinessUnitId || (auth.businessUnit?.business_unit_id || '-') }}</span>
-              </span>
-              <span class="flex flex-col md:flex-row gap-x-1">
-                <span class="text-xs text-neutral-500">{{ t('business_units.title') }}:</span>
-                <span class="text-xs text-neutral-900 font-bold">{{ selectedBusinessUnit?.name || '-' }}</span>
-              </span>
-              <span class="flex flex-col md:flex-row gap-x-1">
-                <DollarOutlined class="w-4 h-4 !text-neutral-500 -mt-[0.5px]" />
-                <span class="text-xs text-neutral-500">{{$t('Commons.text.plano_ativo')}}</span>
-                <span class="text-xs text-neutral-900 font-bold">{{$t('NewPages.Settings.SettingsPage.text.periodo_de_teste')}}</span>
-              </span>
-            </div>
-          </div>
-        </div>
         <div class="hidden md:block w-full !pb-0 !mb-0 !text-center">
           <a-tabs  type="card" v-model:activeKey="tab" size="large" class="w-[calc(100%-20px)] text-center !mx-[10px]">
             <a-tab-pane v-for="t in tabs" :key="t.value" :tab="t.label" />
@@ -109,41 +68,29 @@
           ref="generalTabRef"
         />
 
-        <div v-else-if="tab==='empresa'" class="space-y-6">
-          <CompanySettingsTab
-            :businessUnit="selectedBusinessUnit"
-            :saving="saving"
-            @save="onSave"
-            ref="companyTabRef"
-          />
-        </div>
+        <CompanySettingsTab v-else-if="tab==='empresa'" class="space-y-6"
+                            :businessUnit="selectedBusinessUnit" :saving="saving" @save="onSave" ref="companyTabRef" />
+        <NotificationsSettingsTab  v-else-if="tab==='notificacoes'" class="space-y-6" :businessUnit="selectedBusinessUnit" ref="notificationsTabRef" />
+        <ProceduresCategorySettingsTab  v-else-if="tab==='procedimentos'" class="space-y-6" :businessUnit="selectedBusinessUnit" />
+        <ApiKeysSettingsTab  v-else-if="tab==='api'" class="space-y-6" :businessUnit="selectedBusinessUnit" />
+        <AnamnesisSettingsTab  v-else-if="tab==='anamnesis'" class="space-y-6" :businessUnit="selectedBusinessUnit" />
 
-        <div v-else-if="tab==='notificacoes'" class="space-y-6">
-          <NotificationsSettingsTab :businessUnit="selectedBusinessUnit" ref="notificationsTabRef" />
-        </div>
-
-        <div v-else-if="tab==='procedimentos'" class="space-y-6">
-          <ProceduresCategorySettingsTab :businessUnit="selectedBusinessUnit" />
-        </div>
-
-        <div v-else-if="tab==='api'" class="space-y-6">
-          <ApiKeysSettingsTab :businessUnit="selectedBusinessUnit" />
-        </div>
-
-        <div v-else-if="tab==='anamnesis'" class="space-y-6">
-          <AnamnesisSettingsTab :businessUnit="selectedBusinessUnit" />
-        </div>
+        <BusinessInfoBar />
       </div>
     </template>
+
+
     <template #footer-content></template>
+
+
   </AppShell>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import {ref, computed, onMounted, watch} from 'vue'
 import AppShell from '@components/layout/AppShell.vue'
 import Icon from '@components/ui/Icon.vue'
-import { useI18n } from 'vue-i18n'
+import {useI18n} from 'vue-i18n'
 import CreateUpdateButton from '@buttons/CreateUpdateButton.vue'
 import * as notifyI18n from '@components/ui/notify-i18n'
 import GeneralSettingsTab from './tabs/GeneralSettingsTab.vue'
@@ -152,15 +99,16 @@ import NotificationsSettingsTab from './tabs/NotificationsSettingsTab.vue'
 import ProceduresCategorySettingsTab from './tabs/ProceduresCategorySettingsTab.vue'
 import ApiKeysSettingsTab from './tabs/ApiKeysSettingsTab.vue'
 import AnamnesisSettingsTab from './tabs/AnamnesisSettingsTab.vue'
-import { useAuthStore } from '@stores/auth'
-import { pinia } from '@/stores'
-import { useQuery } from '@tanstack/vue-query'
-import { getJSON } from '@services/http'
-import { currentBusiness, currentBusinessUnit } from '@modules/auth/domain/model'
-import { autoModules } from '@modules/auto/entities'
-import { storeToRefs } from 'pinia'
-import { DollarOutlined } from '@ant-design/icons-vue'
-import { useLayoutDensity } from '@composables/layoutDensity'
+import {useAuthStore} from '@stores/auth'
+import {pinia} from '@/stores'
+import {useQuery} from '@tanstack/vue-query'
+import {getJSON} from '@services/http'
+import {currentBusiness, currentBusinessUnit} from '@modules/auth/domain/model'
+import {autoModules} from '@modules/auto/entities'
+import {storeToRefs} from 'pinia'
+import {DollarOutlined} from '@ant-design/icons-vue'
+import {useLayoutDensity} from '@composables/layoutDensity'
+import BusinessInfoBar from '@/modules/auth/components/BusinessInfoBar.vue'
 
 const { t } = useI18n()
 const { density: mobileView } = useLayoutDensity('ui:settingsLayoutDensity', 'normal')

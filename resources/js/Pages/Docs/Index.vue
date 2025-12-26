@@ -130,3 +130,4 @@ const handleDeleteDoc = (doc: Doc) => {
   console.log('Delete doc:', doc)
 }
 </script>
+
