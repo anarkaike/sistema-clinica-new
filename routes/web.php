@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\Log;
 
 Route::get('/', fn () => redirect('/login'));
 
@@ -98,9 +99,9 @@ $loginPageHandler = function ($slugOrDomain = null) {
             'logo' => $business->images['logo'] ?? null,
             'colors' => $business->colors ?? [], // Envia array vazio se null
         ];
-        \Log::info('Login: Branding carregado', ['business_id' => $business->business_id, 'domain' => $host, 'param' => $slugOrDomain]);
+        Log::info('Login: Branding carregado', ['business_id' => $business->business_id, 'domain' => $host, 'param' => $slugOrDomain]);
     } else {
-        \Log::info('Login: Nenhum business encontrado ou sem cores', ['host' => $host]);
+        Log::info('Login: Nenhum business encontrado ou sem cores', ['host' => $host]);
     }
 
     // Passar a configuração bruta do bgLogin para o frontend processar com generateBackgroundCSS
@@ -180,7 +181,7 @@ Route::get('/appointments/{id}/edit', fn ($id) => Inertia::render('Appointments/
 
 Route::get('/profile', fn () => Inertia::render('Profile/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/agenda', fn () => Inertia::render('NewPages/Schedule/SchedulePage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/comandas', fn () => Inertia::render('Comandas/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/comandas', fn () => Inertia::render('NewPage/SalesPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/pacientes', fn () => Inertia::render('Patients/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/patients', fn () => Inertia::render('Patients/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/patients/create', fn () => Inertia::render('Patients/Create'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
