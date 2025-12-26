@@ -1,0 +1,45 @@
+{
+  "sales": {
+    "title": "Vendas",
+    "subtitle": "Gerencie suas vendas",
+    "titlePage": "Vendas",
+    "subtitlePage": "Lista de todas as vendas",
+    "searchPlaceholder": "Buscar vendas...",
+    "newSale": "Nova Venda",
+    "creatingNewSale": "Criando nova venda",
+    "editSale": "Editar Venda",
+    "editingSale": "Editando venda",
+    "fields": {
+      "preSaleRecommendations": "Recomendações Pré-Venda",
+      "postSaleRecommendations": "Recomendações Pós-Venda",
+      "professionals": "Profissionais",
+      "name": "Nome da Venda",
+      "status": "Status",
+      "price": "Preço",
+      "description": "Descrição"
+    }
+  },
+  "Commons": {
+    "text": {
+      "recomendacoes_pre_venda": "Recomendações Pré-Venda",
+      "recomendacoes_pos_venda": "Recomendações Pós-Venda",
+      "profissionais_associados": "profissionais associados",
+      "nenhum_profissional_associado": "Nenhum profissional associado"
+    }
+  },
+  "Modules": {
+    "Sales": {
+      "Ui": {
+        "Forms": {
+          "SaleRecommendationsLine": {
+            "text": {
+              "sem_recomendacoes_pre_pos": "Sem recomendações pré/pós",
+              "sem_recomendacoes_pre_venda": "Sem recomendações pré-venda",
+              "sem_recomendacoes_pos_venda": "Sem recomendações pós-venda"
+            }
+          }
+        }
+      }
+    }
+  }
+}
