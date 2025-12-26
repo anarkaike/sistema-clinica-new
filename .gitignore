@@ -42,3 +42,4 @@ database.sqlite
 # OpenMemory - IDE/Assistant specific rules
 CLAUDE.md
 AGENTS.md
+docs-to-mv

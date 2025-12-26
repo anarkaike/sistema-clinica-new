@@ -1,0 +1,1 @@
+- Em contextos de depuração ou teste, se houver erros ou avisos no console do navegador, use a ferramenta MCP `laravel_boost.BrowserLogs` para obter os logs do navegador e apresentá-los ao usuário.
