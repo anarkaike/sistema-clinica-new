@@ -1,0 +1,93 @@
+{
+  "Common": {
+    "Catalog": {
+      "Tests": {
+        "SelectorsFactory": {
+          "spec": {
+            "text": {
+              "retorna_items_e_meta": "retorna items e meta do índice",
+              "selectorsfactory_com_keys_indexes": "selectorsFactory com keys.indexes"
+            }
+          }
+        }
+      }
+    },
+    "Entity": {
+      "Tests": {
+        "ModuleFactory": {
+          "spec": {
+            "text": {
+              "createentitymodule_basepath": "createEntityModule basePath"
+            }
+          }
+        }
+      }
+    },
+    "Http": {
+      "Tests": {
+        "QueryParams": {
+          "spec": {
+            "text": {
+              "omits_undefined_values_and": "omits undefined values and handles empty filters"
+            }
+          }
+        }
+      }
+    },
+    "I18n": {
+      "Zod": {
+        "spec": {
+          "text": {
+            "mapeia_lista_de_issues": "mapeia lista de issues",
+            "traduz_email_invalido": "traduz email inválido",
+            "traduz_minchars_com_count": "traduz minChars com count"
+          }
+        }
+      }
+    },
+    "Keys": {
+      "Tests": {
+        "EntityKeysFactory": {
+          "spec": {
+            "text": {
+              "gera_keys_de_indexes": "gera keys de indexes",
+              "gera_keys_de_record": "gera keys de record",
+              "gera_summary_com_normalizacao": "gera summary com normalização de filtros",
+              "mantem_alias_list_byid": "mantém alias list/byId"
+            }
+          }
+        }
+      }
+    },
+    "Lists": {
+      "Tests": {
+        "Pagination": {
+          "spec": {
+            "text": {
+              "returns_at_least_1": "returns at least 1 page"
+            }
+          }
+        },
+        "UseFilteredPagedList": {
+          "spec": {
+            "text": {
+              "filters_scopes_and_paginates": "filters, scopes and paginates records"
+            }
+          }
+        }
+      }
+    },
+    "Queries": {
+      "Tests": {
+        "EntityQueriesFactory": {
+          "spec": {
+            "text": {
+              "entityqueriesfactory_usando_keys_indexes": "entityQueriesFactory usando keys.indexes",
+              "seta_index_e_summary": "seta index e summary ao listar"
+            }
+          }
+        }
+      }
+    }
+  }
+}

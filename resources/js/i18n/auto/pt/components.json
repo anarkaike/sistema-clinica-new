@@ -1,0 +1,1051 @@
+{
+  "Calendar": {
+    "Tests": {
+      "MiniMonth": {
+        "spec": {
+          "text": {
+            "mostra_badge_de_contagem": "mostra badge de contagem quando counts é fornecido",
+            "renderiza_dias_sem_fundo": "renderiza dias sem fundo por padrão"
+          }
+        }
+      }
+    }
+  },
+  "Charts": {
+    "Tests": {
+      "ChartCardMixed": {
+        "spec": {
+          "heading": {
+            "fluxo_de_caixa": "Fluxo de caixa"
+          },
+          "text": {
+            "fluxo_de_caixa": "Fluxo de caixa",
+            "renderiza_mixed_com_serie": "renderiza mixed com série coluna e linha"
+          }
+        }
+      },
+      "ChartCards": {
+        "spec": {
+          "text": {
+            "aplica_donutsize_padrao_e": "aplica donutSize padrão e permite override",
+            "renderiza_chartcardbar_com_titulo": "renderiza ChartCardBar com título e apexchart",
+            "renderiza_chartcarddonut_com_titulo": "renderiza ChartCardDonut com título e apexchart",
+            "renderiza_chartcardline_com_titulo": "renderiza ChartCardLine com título e apexchart"
+          }
+        }
+      },
+      "LegendPills": {
+        "spec": {
+          "text": {
+            "renderiza_itens_e_suporta": "renderiza itens e suporta posição top/bottom"
+          }
+        }
+      },
+      "NewCharts": {
+        "mount": {
+          "spec": {
+            "text": {
+              "mount_new_chart_cards": "Mount new chart cards"
+            }
+          }
+        }
+      }
+    }
+  },
+  "Forms": {
+    "Tests": {
+      "FieldInput": {
+        "colorGradient": {
+          "spec": {
+            "text": {
+              "fieldinput_tipos_color_e": "FieldInput tipos color e gradient",
+              "renderiza_gradientpicker_e_preserva": "renderiza GradientPicker e preserva estrutura do objeto",
+              "renderiza_input_type_color": "renderiza input type=color e atualiza v-model"
+            }
+          }
+        },
+        "test": {
+          "text": {
+            "fieldinput_number_v_model": "FieldInput number v-model"
+          }
+        }
+      },
+      "FieldSelect": {
+        "test": {
+          "text": {
+            "fieldselect_select_v_model": "FieldSelect select v-model"
+          }
+        }
+      },
+      "FieldToggle": {
+        "test": {
+          "text": {
+            "fieldtoggle_checkbox_v_model": "FieldToggle checkbox v-model"
+          }
+        }
+      },
+      "FieldUpload": {
+        "auto": {
+          "spec": {
+            "text": {
+              "envia_para_v1_uploads": "envia para /v1/uploads e emite uploaded com path",
+              "fieldupload_auto_mode": "FieldUpload auto mode",
+              "size_10_type": ", size: 10, type:",
+              "uploads_4_2025_12": "uploads/4/2025/12/16/file.png"
+            }
+          }
+        }
+      },
+      "FormField": {
+        "select": {
+          "searchable": {
+            "spec": {
+              "text": {
+                "formfield_passes_searchable_false": "FormField passes searchable=false to FieldInput for select"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Layout": {
+    "Tests": {
+      "HeaderBar": {
+        "spec": {
+          "text": {
+            "headerbar_theme_icon_visibility": "HeaderBar theme icon visibility",
+            "tooltip_has_md_block": "tooltip has md:block and no !hidden"
+          }
+        },
+        "themeDropdown": {
+          "spec": {
+            "text": {
+              "headerbar_tema_dropdown": "HeaderBar tema dropdown",
+              "mantem_coerencia_visual_do": "mantém coerência visual do botão independente da seleção",
+              "renderiza_botao_de_tema": "renderiza botão de tema"
+            }
+          }
+        }
+      },
+      "HeaderHeights": {
+        "spec": {
+          "text": {
+            "header_heights_consistency": "Header heights consistency",
+            "height_class_is_present": "height class is present on both",
+            "sidebar_and_main_header": "sidebar and main header expose a height class"
+          }
+        }
+      },
+      "PageHeader": {
+        "attrs": {
+          "spec": {
+            "text": {
+              "aplica_classes_passadas_via": "aplica classes passadas via attrs"
+            }
+          }
+        },
+        "spec": {
+          "text": {
+            "renderiza_acoes_pelo_slot": "renderiza ações pelo slot",
+            "renderiza_titulo_e_subtitulo": "renderiza título e subtítulo"
+          }
+        }
+      },
+      "Sidebar": {
+        "collapseDelay": {
+          "spec": {
+            "text": {
+              "emite_update_collapsed_somente": "emite update:collapsed somente após 300ms",
+              "sidebar_delay_de_emissao": "Sidebar delay de emissão ao colapsar"
+            }
+          }
+        },
+        "collapseTransform": {
+          "spec": {
+            "text": {
+              "sidebar_transform_durante_colapso": "Sidebar transform durante colapso no mobile"
+            }
+          }
+        },
+        "desktop": {
+          "collapse": {
+            "spec": {
+              "text": {
+                "permanece_md_sticky_e": "permanece md:sticky e não usa md:fixed durante retração",
+                "sidebar_desktop_sem_animacao": "Sidebar desktop sem animação na retração"
+              }
+            }
+          },
+          "expand": {
+            "spec": {
+              "text": {
+                "permanece_md_sticky_e": "permanece md:sticky e não usa md:fixed durante expansão",
+                "sidebar_desktop_sem_animacao": "Sidebar desktop sem animação na expansão"
+              }
+            }
+          }
+        },
+        "footer": {
+          "spec": {
+            "text": {
+              "renderiza_botao_de_sair": "renderiza botão de sair com ícone vermelho e emite logout"
+            }
+          }
+        },
+        "header": {
+          "brand": {
+            "spec": {
+              "text": {
+                "header_brand_visibilidade_durante": "Header brand visibilidade durante animação",
+                "oculta_durante_expansao_e": "oculta durante expansão e mostra após",
+                "oculta_durante_retracao_e": "oculta durante retração e permanece oculto após"
+              }
+            }
+          }
+        },
+        "mobile": {
+          "spec": {
+            "text": {
+              "exibe_backdrop_no_mobile": "exibe backdrop no mobile quando sidebar expandida e fecha ao clique após animação",
+              "sidebar_mobile_overlay": "Sidebar mobile overlay"
+            }
+          }
+        },
+        "toggleArrow": {
+          "color": {
+            "spec": {
+              "text": {
+                "sidebar_toggle_arrow_color": "Sidebar toggle arrow color",
+                "usa_dark_text_white": "usa dark:text-white no ícone"
+              }
+            }
+          }
+        }
+      },
+      "SidebarItem": {
+        "activeDark": {
+          "text": {
+            "spec": {
+              "text": {
+                "item_simples_ativo_usa": "item simples ativo usa dark:text-white",
+                "sidebaritem_active_text_icon": "SidebarItem active text/icon color in dark"
+              }
+            }
+          }
+        },
+        "blockCloseActive": {
+          "spec": {
+            "text": {
+              "nao_fecha_grupo_quando": "não fecha grupo quando hasActiveChild é true",
+              "sidebaritem_bloqueio_de_fechar": "SidebarItem bloqueio de fechar quando há subitem ativo"
+            }
+          }
+        },
+        "chevron": {
+          "spec": {
+            "text": {
+              "mostra_chevron_quando_nao": "mostra chevron quando não há subitem ativo",
+              "oculta_chevron_quando_ha": "oculta chevron quando há subitem ativo",
+              "sidebaritem_chevron_visibility": "SidebarItem chevron visibility"
+            }
+          }
+        },
+        "persistence": {
+          "spec": {
+            "text": {
+              "salva_open_true_no": "salva open=true no localStorage e restaura em novo mount",
+              "sidebaritem_persistencia_de_submenu": "SidebarItem persistência de submenu aberto"
+            }
+          }
+        },
+        "spec": {
+          "text": {
+            "aplica_azul_no_item": "aplica azul no item simples ativo",
+            "aplica_estilo_de_ativo": "aplica estilo de ativo em subitem e sombra/gradiente no container aberto",
+            "mostra_icones_dos_submenus": "mostra ícones dos submenus quando colapsado e aberto",
+            "nao_duplica_icones_dos": "não duplica ícones dos submenus quando colapsado"
+          }
+        }
+      },
+      "SidebarLayout": {
+        "spec": {
+          "text": {
+            "mantem_header_e_footer": "mantém header e footer fixos e body com scroll"
+          }
+        }
+      },
+      "SidebarTooltip": {
+        "expanded": {
+          "spec": {
+            "text": {
+              "nao_renderiza_a_tooltip": "não renderiza a-tooltip quando expandido",
+              "sidebar_tooltip_no_expandido": "Sidebar tooltip no expandido"
+            }
+          }
+        },
+        "spec": {
+          "text": {
+            "renderiza_a_tooltip_com": "renderiza a-tooltip com title do item no colapsado",
+            "sidebar_tooltip_em_itens": "Sidebar tooltip em itens quando colapsado"
+          }
+        }
+      }
+    }
+  },
+  "Lists": {
+    "Tests": {
+      "CardList": {
+        "spec": {
+          "text": {
+            "renderiza_itens_e_slots": "renderiza itens e slots"
+          }
+        }
+      },
+      "ListCard": {
+        "persistence": {
+          "spec": {
+            "text": {
+              "listcard_persistencia_de_expandido": "ListCard persistência de expandido",
+              "restaura_expandido_do_storage": "restaura expandido do storage quando persistAuto/persistId"
+            }
+          }
+        },
+        "singleExpand": {
+          "spec": {
+            "text": {
+              "mantem_apenas_um_item": "mantém apenas um item expandido"
+            }
+          }
+        }
+      },
+      "ListCardItem": {
+        "a11y": {
+          "spec": {
+            "text": {
+              "alterna_expandido_via_enter": "alterna expandido via Enter e Space",
+              "expoe_role_tabindex_e": "expõe role, tabindex e aria-expanded",
+              "listcarditem_acessibilidade_e_teclado": "ListCardItem acessibilidade e teclado"
+            }
+          }
+        },
+        "actionsClass": {
+          "spec": {
+            "text": {
+              "aplica_classes_extras_na": "aplica classes extras na área de ações",
+              "listcarditem_actionsclass_prop": "ListCardItem – actionsClass prop"
+            }
+          }
+        },
+        "actionsLayout": {
+          "spec": {
+            "text": {
+              "listcarditem_layout_de_actions": "ListCardItem – layout de actions",
+              "usa_max_25_wrap": "usa max 25%, wrap e alinhamento à direita"
+            }
+          }
+        },
+        "disabledLoading": {
+          "spec": {
+            "text": {
+              "exibe_skeleton_e_nao": "exibe skeleton e não alterna quando loading",
+              "listcarditem_disabled_e_loading": "ListCardItem disabled e loading",
+              "nao_alterna_quando_disabled": "não alterna quando disabled"
+            }
+          }
+        },
+        "expandedClass": {
+          "spec": {
+            "text": {
+              "aplica_classes_extras_no": "aplica classes extras no container da área expandida",
+              "listcarditem_expandedclass_prop": "ListCardItem – expandedClass prop"
+            }
+          }
+        },
+        "expandedEffects": {
+          "spec": {
+            "text": {
+              "aplica_sombra_leve_e": "aplica sombra leve e scale quando expandido",
+              "listcarditem_expanded_visual_effects": "ListCardItem expanded visual effects"
+            }
+          }
+        },
+        "props": {
+          "effects": {
+            "spec": {
+              "text": {
+                "aplica_transform_scale_configuravel": "aplica transform scale configurável quando expandido",
+                "listcarditem_props_de_aparencia": "ListCardItem props de aparência e efeitos",
+                "usa_border_escura_no": "usa border escura no modo dark quando expandido"
+              }
+            }
+          }
+        },
+        "stopBubble": {
+          "spec": {
+            "text": {
+              "clicar_dentro_do_expanded": "clicar dentro do expanded não alterna expandir",
+              "clicar_em_actions_nao": "clicar em actions não alterna expandir; Toggle alterna",
+              "listcarditem_stop_bubble_on": "ListCardItem – stop bubble on actions/expanded"
+            }
+          }
+        },
+        "tooltip": {
+          "spec": {
+            "text": {
+              "listcarditem_tooltip_no_viewbutton": "ListCardItem – tooltip no ViewButton",
+              "mostra_titulo_de_expandir": "mostra título de expandir quando fechado",
+              "mostra_titulo_de_recolher": "mostra título de recolher quando aberto"
+            }
+          }
+        }
+      }
+    }
+  },
+  "Pages": {
+    "Tests": {
+      "EntityFormPage": {
+        "spec": {
+          "text": {
+            "criar_um_novo_registro": "Criar um novo registro",
+            "renderiza_cabecalho_alerts_campos": "renderiza cabeçalho, alerts, campos e ações",
+            "salvo_com_sucesso": "Salvo com sucesso"
+          }
+        }
+      },
+      "EntityIndexPage": {
+        "spec": {
+          "text": {
+            "gestao_de_usuarios": "Gestão de usuários",
+            "renderiza_cabecalho_busca_lista": "renderiza cabeçalho, busca, lista e paginação"
+          }
+        }
+      }
+    }
+  },
+  "Ui": {
+    "AppModal": {
+      "test": {
+        "text": {
+          "aciona_variant_drawer_com": "aciona variant drawer com placement",
+          "emite_cancel_ao_clicar": "emite cancel ao clicar no botão padrão",
+          "renderiza_titulo_subtitulo_e": "renderiza título, subtítulo e ícone no header"
+        }
+      }
+    },
+    "Buttons": {
+      "DatePickerButton": {
+        "text": {
+          "loading_type_boolean_default": "}, loading: { type: Boolean, default: false }, tooltipPlacement: { type: String, default:"
+        }
+      },
+      "FiltersButton": {
+        "Tests": {
+          "FiltersButton": {
+            "spec": {
+              "text": {
+                "renderiza_botao_e_conteudo": "renderiza botão e conteúdo do popover com painel"
+              }
+            }
+          },
+          "FiltersPanel": {
+            "spec": {
+              "text": {
+                "adiciona_multiplas_horas_no": "adiciona múltiplas horas no tipo hours",
+                "define_data_e_limpa": "define data e limpa",
+                "define_hora_e_limpa": "define hora e limpa",
+                "define_intervalo_de_hora": "define intervalo de hora e aplica",
+                "define_periodo_via_preset": "define período via preset",
+                "lista_categorias_e_permite": "lista categorias e permite selecionar opção única",
+                "suporta_selecao_multipla_e": "suporta seleção múltipla e limpar todos"
+              }
+            }
+          }
+        }
+      },
+      "FocalContextButton": {
+        "text": {
+          "loading_type_boolean_default": "}, loading: { type: Boolean, default: false }, appearance: { type: String, default:"
+        }
+      },
+      "GlobalButton": {
+        "text": {
+          "bg_transparent_border_border": "bg-transparent border border-black text-black"
+        }
+      },
+      "SendDropdownButton": {
+        "text": {
+          "enviar_via_email": "Enviar via Email",
+          "enviar_via_whatsapp": "Enviar via WhatsApp"
+        }
+      },
+      "Tests": {
+        "DatePickerButton": {
+          "spec": {
+            "text": {
+              "emite_clear_via_acao": "emite clear via ação do componente",
+              "renderiza_label_padrao_e": "renderiza label padrão e label formatado quando modelValue é passado"
+            }
+          }
+        },
+        "DateTimeButtons": {
+          "invalidDate": {
+            "spec": {
+              "text": {
+                "date_time_buttons_nao": "Date/Time buttons não exibem \"Invalid Date\"",
+                "datepickerbutton_label_seguro_quando": "DatePickerButton label seguro quando valor inválido",
+                "timepickerbutton_label_seguro_quando": "TimePickerButton label seguro quando valor inválido"
+              }
+            }
+          }
+        },
+        "DeleteConfirmButton": {
+          "advanced": {
+            "spec": {
+              "text": {
+                "aceita_confirmtext_customizado_e": "aceita confirmText customizado e oculta label com onlyicon",
+                "confirma": "Confirma?",
+                "deleteconfirmbutton_advanced": "DeleteConfirmButton advanced",
+                "deseja_realmente_excluir": "Deseja realmente excluir?",
+                "propaga_confirmtext_padrao_para": "propaga confirmText padrão para GlobalButton"
+              }
+            }
+          }
+        },
+        "EditButton": {
+          "spec": {
+            "text": {
+              "renderiza_label_padrao_e": "renderiza label padrão e emite click"
+            }
+          }
+        },
+        "GlobalButton": {
+          "basic": {
+            "spec": {
+              "text": {
+                "confirm_abre_e_confirma": "confirm: abre e confirma",
+                "disabledclass_e_iconclass_refletem": "disabledClass e iconClass refletem props"
+              }
+            }
+          },
+          "broadcast": {
+            "spec": {
+              "text": {
+                "abrir_um_fecha_os": "abrir um fecha os demais via broadcast"
+              }
+            }
+          },
+          "caret": {
+            "confirm": {
+              "spec": {
+                "text": {
+                  "confirmaction_emite_confirm_e": "confirmAction emite confirm e fecha",
+                  "globalbutton_caret_with_confirm": "GlobalButton caret with confirm"
+                }
+              }
+            }
+          },
+          "confirm": {
+            "popover": {
+              "a11y": {
+                "spec": {
+                  "text": {
+                    "aria_haspopup_e_aria": "aria-haspopup e aria-expanded alternam, foco retorna ao botão após Escape"
+                  }
+                }
+              },
+              "spec": {
+                "text": {
+                  "escape_fecha_quando_aberto": "Escape fecha quando aberto",
+                  "prioriza_conteudo_de_popover": "prioriza conteúdo de popover quando ambos estão ativos",
+                  "tem_certeza_desta_acao": "Tem certeza desta ação?"
+                }
+              }
+            }
+          },
+          "darkGhostBlack": {
+            "spec": {
+              "text": {
+                "globalbutton_dark_ghost_black": "GlobalButton dark ghost black",
+                "usa_texto_icone_cinza": "usa texto/ícone cinza no ghost dark"
+              }
+            }
+          },
+          "darkOutlineBlack": {
+            "spec": {
+              "text": {
+                "aplica_cor_e_borda": "aplica cor e borda mais claras para outline no dark",
+                "globalbutton_dark_outline_black": "GlobalButton dark outline black"
+              }
+            }
+          },
+          "form": {
+            "submit": {
+              "spec": {
+                "text": {
+                  "atribui_htmltype_submit_ao": "atribui htmlType=submit ao botão interno",
+                  "globalbutton_form_submit": "GlobalButton form submit"
+                }
+              }
+            }
+          },
+          "ghost": {
+            "noShadow": {
+              "spec": {
+                "text": {
+                  "globalbutton_ghost_appearance_sem": "GlobalButton ghost appearance – sem sombra",
+                  "nao_aplica_box_shadow": "não aplica box-shadow no estado base",
+                  "nao_aplica_box_shadow_2": "não aplica box-shadow no hover"
+                }
+              }
+            }
+          },
+          "popover": {
+            "caret": {
+              "spec": {
+                "text": {
+                  "caret_aparece_com_popover": "caret aparece com popover e alterna rotação ao abrir/fechar",
+                  "caret_pode_ser_ocultado": "caret pode ser ocultado mesmo com popover",
+                  "globalbutton_popover_caret": "GlobalButton popover/caret"
+                }
+              }
+            }
+          },
+          "tooltip": {
+            "spec": {
+              "text": {
+                "confirme_a_acao": "Confirme a ação",
+                "globalbutton_tooltip": "GlobalButton – tooltip",
+                "renderiza_tooltip_mesmo_com": "renderiza tooltip mesmo com confirm/popover"
+              }
+            }
+          }
+        },
+        "OpenCloseButton": {
+          "spec": {
+            "text": {
+              "mostra_label_conforme_estado": "mostra label conforme estado",
+              "toggle_emite_update_state": "toggle emite update:state alternando open/closed"
+            }
+          }
+        },
+        "PeriodPickerButton": {
+          "presets": {
+            "spec": {
+              "text": {
+                "label_para_este_mes": "label para Este mês e Este ano via modelValue",
+                "label_para_ultimos_7": "label para Últimos 7 dias via modelValue",
+                "periodpickerbutton_presets": "PeriodPickerButton presets",
+                "ultimos_7_dias": "Últimos 7 dias"
+              }
+            }
+          },
+          "spec": {
+            "text": {
+              "label_padrao_e_label": "label padrão e label de preset Hoje via modelValue",
+              "onrangechange_emite_custom_e": "onRangeChange emite custom e fecha"
+            }
+          },
+          "weekActive": {
+            "spec": {
+              "text": {
+                "label_e_classes_ativas": "label e classes ativas quando modelValue corresponde a semana atual",
+                "periodpickerbutton_semana_preset_ativo": "PeriodPickerButton semana preset ativo"
+              }
+            }
+          }
+        },
+        "PrimarySecondary": {
+          "onlyicon": {
+            "spec": {
+              "text": {
+                "primary_secondary_onlyicon": "Primary/Secondary onlyicon",
+                "primarybutton_oculta_label_com": "PrimaryButton oculta label com onlyicon",
+                "secondarybutton_oculta_label_com": "SecondaryButton oculta label com onlyicon"
+              }
+            }
+          }
+        },
+        "PrimarySecondaryDeleteCreate": {
+          "spec": {
+            "text": {
+              "createupdatebutton_renderiza_label_padrao": "CreateUpdateButton renderiza label padrão e emite click",
+              "deleteconfirmbutton_emite_confirm": "DeleteConfirmButton emite confirm",
+              "primarybutton_renderiza_label_e": "PrimaryButton renderiza label e emite click",
+              "secondarybutton_renderiza_label_e": "SecondaryButton renderiza label e emite click"
+            }
+          }
+        },
+        "ReportButton": {
+          "spec": {
+            "text": {
+              "renderiza_label_e_icone": "renderiza label e ícone e emite click"
+            }
+          }
+        },
+        "TimePickerButton": {
+          "spec": {
+            "text": {
+              "limpa_valor_e_emite": "limpa valor e emite clear via ação do componente",
+              "renderiza_label_padrao_e": "renderiza label padrão e label formatado quando value é passado"
+            }
+          }
+        },
+        "TimeRangePickerButton": {
+          "spec": {
+            "text": {
+              "clear_e_apply_emitem": "clear e apply emitem corretamente",
+              "intervalo_de_horario": "Intervalo de Horário",
+              "label_padrao_e_com": "label padrão e com start/end"
+            }
+          }
+        },
+        "ViewButton": {
+          "spec": {
+            "text": {
+              "renderiza_label_por_padrao": "renderiza label por padrão e oculta com onlyicon"
+            }
+          }
+        }
+      },
+      "TimePickerButton": {
+        "text": {
+          "loading_type_boolean_default": "}, loading: { type: Boolean, default: false }, tooltipPlacement: { type: String, default:"
+        }
+      },
+      "TimeRangePickerButton": {
+        "text": {
+          "loading_type_boolean_default": "}, loading: { type: Boolean, default: false }, tooltipPlacement: { type: String, default:"
+        }
+      }
+    },
+    "Card": {
+      "text": {
+        "bg_gradient_to_br": "bg-gradient-to-br from-white via-white to-neutral-50 border border-neutral-200",
+        "bg_gradient_to_br_10": "bg-gradient-to-br from-white via-white to-pink-50 border border-pink-200",
+        "bg_gradient_to_br_11": "bg-gradient-to-br from-white via-white to-indigo-50 border border-indigo-200",
+        "bg_gradient_to_br_12": "bg-gradient-to-br from-white via-white to-fuchsia-50 border border-fuchsia-200",
+        "bg_gradient_to_br_13": "bg-gradient-to-br from-white via-white to-yellow-50 border border-yellow-200",
+        "bg_gradient_to_br_14": "bg-gradient-to-br from-white via-white to-orange-50 border border-orange-200",
+        "bg_gradient_to_br_15": "bg-gradient-to-br from-white via-white to-lime-50 border border-lime-200",
+        "bg_gradient_to_br_16": "bg-gradient-to-br from-white via-white to-emerald-50 border border-emerald-200",
+        "bg_gradient_to_br_17": "bg-gradient-to-br from-white via-white to-teal-50 border border-teal-200",
+        "bg_gradient_to_br_18": "bg-gradient-to-br from-white via-white to-slate-50 border border-slate-200",
+        "bg_gradient_to_br_19": "bg-gradient-to-br from-white via-white to-zinc-50 border border-zinc-200",
+        "bg_gradient_to_br_2": "bg-gradient-to-br from-white via-white to-green-50 border border-green-200",
+        "bg_gradient_to_br_20": "bg-gradient-to-br from-white via-white to-stone-50 border border-stone-200",
+        "bg_gradient_to_br_21": "bg-gradient-to-br from-white via-white to-gray-50 border border-gray-200",
+        "bg_gradient_to_br_22": "bg-gradient-to-br from-white to-neutral-100 border border-neutral-200",
+        "bg_gradient_to_br_23": "bg-gradient-to-br from-white to-green-100 border border-green-200",
+        "bg_gradient_to_br_24": "bg-gradient-to-br from-white to-sky-100 border border-sky-200",
+        "bg_gradient_to_br_25": "bg-gradient-to-br from-white to-violet-100 border border-violet-200",
+        "bg_gradient_to_br_26": "bg-gradient-to-br from-white to-amber-100 border border-amber-200",
+        "bg_gradient_to_br_27": "bg-gradient-to-br from-white to-blue-100 border border-blue-200",
+        "bg_gradient_to_br_28": "bg-gradient-to-br from-white to-cyan-100 border border-cyan-200",
+        "bg_gradient_to_br_29": "bg-gradient-to-br from-white to-rose-100 border border-rose-200",
+        "bg_gradient_to_br_3": "bg-gradient-to-br from-white via-white to-sky-50 border border-sky-200",
+        "bg_gradient_to_br_30": "bg-gradient-to-br from-white to-red-100 border border-red-200",
+        "bg_gradient_to_br_31": "bg-gradient-to-br from-white to-pink-100 border border-pink-200",
+        "bg_gradient_to_br_32": "bg-gradient-to-br from-white to-indigo-100 border border-indigo-200",
+        "bg_gradient_to_br_33": "bg-gradient-to-br from-white to-fuchsia-100 border border-fuchsia-200",
+        "bg_gradient_to_br_34": "bg-gradient-to-br from-white to-yellow-100 border border-yellow-200",
+        "bg_gradient_to_br_35": "bg-gradient-to-br from-white to-orange-100 border border-orange-200",
+        "bg_gradient_to_br_36": "bg-gradient-to-br from-white to-lime-100 border border-lime-200",
+        "bg_gradient_to_br_37": "bg-gradient-to-br from-white to-emerald-100 border border-emerald-200",
+        "bg_gradient_to_br_38": "bg-gradient-to-br from-white to-teal-100 border border-teal-200",
+        "bg_gradient_to_br_39": "bg-gradient-to-br from-white to-slate-100 border border-slate-200",
+        "bg_gradient_to_br_4": "bg-gradient-to-br from-white via-white to-violet-50 border border-violet-200",
+        "bg_gradient_to_br_40": "bg-gradient-to-br from-white to-zinc-100 border border-zinc-200",
+        "bg_gradient_to_br_41": "bg-gradient-to-br from-white to-stone-100 border border-stone-200",
+        "bg_gradient_to_br_42": "bg-gradient-to-br from-white to-gray-100 border border-gray-200",
+        "bg_gradient_to_br_5": "bg-gradient-to-br from-white via-white to-amber-50 border border-amber-200",
+        "bg_gradient_to_br_6": "bg-gradient-to-br from-white via-white to-blue-50 border border-blue-200",
+        "bg_gradient_to_br_7": "bg-gradient-to-br from-white via-white to-cyan-50 border border-cyan-200",
+        "bg_gradient_to_br_8": "bg-gradient-to-br from-white via-white to-rose-50 border border-rose-200",
+        "bg_gradient_to_br_9": "bg-gradient-to-br from-white via-white to-red-50 border border-red-200"
+      }
+    },
+    "FilterDropdown": {
+      "text": {
+        "dr_caio": "Dr. Caio",
+        "dra_alice": "Dra. Alice",
+        "dra_manuela": "Dra. Manuela"
+      }
+    },
+    "SearchBar": {
+      "heading": {
+        "resultado_da_busca": "Resultado da Busca:"
+      }
+    },
+    "Tests": {
+      "AppModal": {
+        "spec": {
+          "text": {
+            "aceita_props_de_titulo": "aceita props de título, subtítulo e ícone",
+            "emite_cancel_e_fecha": "emite cancel e fecha via onCancel",
+            "variant_drawer_respeita_placement": "variant drawer respeita placement top e calcula height"
+          }
+        }
+      },
+      "AvatarMenu": {
+        "locale": {
+          "spec": {
+            "text": {
+              "atualiza_i18n_e_exibicao": "atualiza i18n e exibição ao alterar locale na store",
+              "avatarmenu_troca_de_idioma": "AvatarMenu troca de idioma"
+            }
+          }
+        }
+      },
+      "Card": {
+        "appearance": {
+          "spec": {
+            "text": {
+              "card_appearance_styles": "Card appearance styles"
+            }
+          }
+        },
+        "classForwarding": {
+          "spec": {
+            "text": {
+              "aplica_classes_recebidas_no": "aplica classes recebidas no elemento raiz",
+              "card_class_forwarding": "Card class forwarding"
+            }
+          }
+        },
+        "ghost": {
+          "iconBg": {
+            "light": {
+              "spec": {
+                "text": {
+                  "is_more_transparent_in": "is more transparent in light mode"
+                }
+              }
+            }
+          }
+        },
+        "headerAppearanceOverride": {
+          "spec": {
+            "text": {
+              "card_headerappearance_override": "Card headerAppearance override",
+              "mantem_corpo_soft_e": "mantém corpo soft e header solid quando headerAppearance=solid"
+            }
+          }
+        },
+        "headerClick": {
+          "spec": {
+            "text": {
+              "card_header_click_toggle": "Card header click toggle",
+              "nao_toggle_pelo_header": "não toggle pelo header quando há actions=true",
+              "toggle_pelo_header_quando": "toggle pelo header quando não há actions"
+            }
+          }
+        },
+        "headerCursor": {
+          "spec": {
+            "text": {
+              "aplica_cursor_pointer_quando": "aplica cursor-pointer quando collapsible=true e actions=false",
+              "card_header_cursor_pointer": "Card header cursor-pointer",
+              "nao_aplica_cursor_pointer": "não aplica cursor-pointer quando collapsible=false",
+              "nao_aplica_cursor_pointer_2": "não aplica cursor-pointer quando actions=true mesmo com collapsible"
+            }
+          }
+        },
+        "headerIcon": {
+          "spec": {
+            "text": {
+              "actions_true_headericon": ", actions: true, headerIcon:",
+              "card_header_icon_feature": "Card header icon feature",
+              "renderiza_icone_no_header": "renderiza ícone no header quando headerIcon é passado"
+            }
+          }
+        },
+        "headerRounded": {
+          "spec": {
+            "text": {
+              "card_header_rounded_corners": "Card header rounded corners"
+            }
+          }
+        },
+        "headerSoft": {
+          "textDark": {
+            "spec": {
+              "text": {
+                "card_header_soft_text": "Card header soft text color",
+                "usa_texto_escuro_no": "usa texto escuro no header soft mesmo com corpo solid"
+              }
+            }
+          }
+        },
+        "outline": {
+          "iconBg": {
+            "light": {
+              "spec": {
+                "text": {
+                  "is_very_subtle_with": "is very subtle with low alpha"
+                }
+              }
+            }
+          }
+        },
+        "persistence": {
+          "spec": {
+            "text": {
+              "card_persistencia_de_aberto": "Card persistência de aberto/fechado",
+              "nao_persiste_quando_persistid": "não persiste quando persistId não é fornecido e persistAuto=false",
+              "salva_collapsed_true_no": "salva collapsed=true no localStorage e restaura em novo mount"
+            }
+          }
+        },
+        "soft": {
+          "black": {
+            "iconColor": {
+              "spec": {
+                "text": {
+                  "icon_color_is_pure": "icon color is pure black"
+                }
+              }
+            },
+            "textColor": {
+              "spec": {
+                "text": {
+                  "card_soft_black_text": "Card soft black text color"
+                }
+              }
+            }
+          },
+          "iconBg": {
+            "spec": {
+              "text": {
+                "is_more_transparent_in": "is more transparent in light mode",
+                "keeps_original_opacity_in": "keeps original opacity in dark mode"
+              }
+            }
+          }
+        },
+        "solid": {
+          "iconBg": {
+            "spec": {
+              "text": {
+                "is_slightly_more_transparent": "is slightly more transparent in light mode",
+                "keeps_original_opacity_in": "keeps original opacity in dark mode"
+              }
+            }
+          }
+        },
+        "spec": {
+          "text": {
+            "card_vue_default_appearance": "Card.vue default appearance borders",
+            "lightens_header_divider_border": "lightens header divider border by 20% on default appearance",
+            "lightens_outer_border_by": "lightens outer border by 20% on default appearance"
+          }
+        }
+      },
+      "FilterDropdown": {
+        "spec": {
+          "text": {
+            "abre_e_mostra_categorias": "abre e mostra categorias e painel",
+            "seleciona_opcao_e_emite": "seleciona opção e emite update:modelValue"
+          }
+        }
+      },
+      "GlobalButton": {
+        "size": {
+          "responsive": {
+            "spec": {
+              "text": {
+                "globalbutton_lg_aplica_text": "GlobalButton lg aplica text-base e sm:text-lg",
+                "globalbutton_md_usa_texto": "GlobalButton md usa texto menor no mobile e maior no sm+"
+              }
+            }
+          }
+        }
+      },
+      "LocaleSwitcher": {
+        "iconOnly": {
+          "spec": {
+            "text": {
+              "localeswitcher_modo_fechado_com": "LocaleSwitcher modo fechado com ícone apenas",
+              "oculta_o_label_quando": "oculta o label quando iconOnlyClosed está ativo"
+            }
+          }
+        },
+        "spec": {
+          "text": {
+            "aplica_backgroundcolor_e_textcolor": "aplica backgroundColor e textColor via props",
+            "background_color_rgb_18": "background-color: rgb(18, 52, 86)",
+            "localeswitcher_cores_customizadas": "LocaleSwitcher cores customizadas"
+          }
+        }
+      },
+      "NotificationBell": {
+        "spec": {
+          "text": {
+            "icone_tem_classe_dark": "ícone tem classe dark:text-white"
+          }
+        }
+      },
+      "Notify": {
+        "i18n": {
+          "spec": {
+            "text": {
+              "mantem_texto_quando_nao": "mantém texto quando não é chave i18n",
+              "notify_wrapper_i18n": "notify wrapper i18n",
+              "traduz_message_e_description": "traduz message e description quando são chaves i18n"
+            }
+          }
+        }
+      },
+      "Pagination": {
+        "spec": {
+          "text": {
+            "navega_para_primeira_pagina": "navega para primeira página com seta dupla",
+            "navega_para_proxima_pagina": "navega para próxima página",
+            "navega_para_ultima_pagina": "navega para última página com seta dupla",
+            "persiste_page_e_pagesize": "persiste page e pageSize na URL ao montar e ao mudar",
+            "renderiza_componente_de_paginacao": "renderiza componente de paginação"
+          }
+        }
+      },
+      "PaginationBar": {
+        "i18n": {
+          "spec": {
+            "text": {
+              "itens_por_pagina": "Itens por página",
+              "paginationbar_renders_i18n_labels": "PaginationBar renders i18n labels"
+            }
+          }
+        }
+      },
+      "PeriodPickerButton": {
+        "spec": {
+          "text": {
+            "emite_update_ao_aplicar": "emite update ao aplicar preset Hoje",
+            "renderiza_o_label_padrao": "renderiza o label padrão"
+          }
+        }
+      },
+      "StatCard": {
+        "classForwarding": {
+          "spec": {
+            "text": {
+              "repassa_class_para_card": "repassa class para Card interno",
+              "statcard_class_forwarding": "StatCard class forwarding"
+            }
+          }
+        },
+        "spec": {
+          "text": {
+            "exibe_delta_negativo_em": "exibe delta negativo em vermelho",
+            "exibe_delta_positivo_em": "exibe delta positivo em verde com sufixo",
+            "formata_valor_em_moeda": "formata valor em moeda BRL",
+            "inverte_cores_quando_invert": "inverte cores quando invert=true",
+            "mostra_tooltip_de_sem": "mostra tooltip de sem variação quando delta=0",
+            "renderiza_badge_de_rodape": "renderiza badge de rodapé com texto e cor",
+            "renderiza_icone_de_cabecalho": "renderiza ícone de cabeçalho via Card.headerIcon e aplica variante gradient"
+          }
+        }
+      }
+    }
+  }
+}

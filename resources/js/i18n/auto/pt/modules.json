@@ -1,0 +1,521 @@
+{
+  "Modules": {
+    "Appointments": {
+      "Tests": {
+        "Lookups": {
+          "spec": {
+            "text": {
+              "getappointmentstatusoptions_usa_type_appointment": "getAppointmentStatusOptions usa type appointment_status e mapeia opções"
+            }
+          }
+        }
+      }
+    },
+    "Auth": {
+      "Tests": {
+        "Api": {
+          "spec": {
+            "text": {
+              "refreshtoken_delega_para_http": "refreshToken delega para http e normaliza retorno"
+            }
+          }
+        },
+        "Forms": {
+          "api": {
+            "spec": {
+              "text": {
+                "auth_api_forms": "auth api forms",
+                "login_retorna_sessao_via": "login retorna sessão via API",
+                "password_confirmation": ", password_confirmation:",
+                "registerbusiness_retorna_sessao_via": "registerBusiness retorna sessão via API",
+                "requestpasswordreset_resolve_boolean_conforme": "requestPasswordReset resolve boolean conforme resultado"
+              }
+            }
+          }
+        },
+        "Model": {
+          "spec": {
+            "text": {
+              "auth_domain_model": "auth domain model",
+              "maps_session_user_to": "maps session user to typed User/Business/BusinessUnit"
+            }
+          }
+        },
+        "Queries": {
+          "spec": {
+            "text": {
+              "userefreshtoken_executa_mutation_e": "useRefreshToken executa mutation e retorna payload"
+            }
+          }
+        },
+        "Session": {
+          "api": {
+            "spec": {
+              "text": {
+                "auth_session_api": "auth session api",
+                "getsessioncontext_delega_para_http": "getSessionContext delega para http e normaliza retorno"
+              }
+            }
+          }
+        }
+      },
+      "Ui": {
+        "RegisterForm": {
+          "text": {
+            "erro_ao_registrar_business": "Erro ao registrar business",
+            "password_confirmation": ", password_confirmation:"
+          }
+        },
+        "RegisterNewPasswordForm": {
+          "text": {
+            "password_confirmation": ", password_confirmation:"
+          }
+        },
+        "Tests": {
+          "LoginForm": {
+            "errors": {
+              "spec": {
+                "text": {
+                  "mostra_mensagem_de_erro": "mostra mensagem de erro quando login falha"
+                }
+              }
+            },
+            "submit": {
+              "spec": {
+                "text": {
+                  "clica_no_botao_e": "clica no botão e dispara submit via a-form"
+                }
+              }
+            }
+          },
+          "RegisterForm": {
+            "errors": {
+              "spec": {
+                "text": {
+                  "email_da_unidade_invalido": "Email da unidade inválido"
+                }
+              }
+            },
+            "order": {
+              "mobile": {
+                "spec": {
+                  "text": {
+                    "ordem_mobile_submit_acima": "ordem mobile: submit acima e back abaixo; desktop mantém ordem original"
+                  }
+                }
+              }
+            },
+            "slug": {
+              "spec": {
+                "text": {
+                  "envia_business_slug_gerado": "envia business.slug gerado pelo nome e popula business/unit na sessão"
+                }
+              }
+            },
+            "spec": {
+              "text": {
+                "chama_setsession_ao_registrar": "chama setSession ao registrar com sucesso"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Lookups": {
+      "Data": {
+        "Tests": {
+          "Api": {
+            "spec": {
+              "text": {
+                "getlookupsbytype_retorna_rows_filtrados": "getLookupsByType retorna rows filtrados por type"
+              }
+            }
+          },
+          "EntityQueries": {
+            "spec": {
+              "text": {
+                "returns_options_for_users": "returns options for users.status"
+              }
+            }
+          },
+          "Queries": {
+            "enabled": {
+              "spec": {
+                "text": {
+                  "nao_dispara_query_quando": "não dispara query quando enabled=false"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tests": {
+        "Entity": {
+          "spec": {
+            "text": {
+              "lookups_entity_mapping": "lookups entity mapping",
+              "maps_users_status_to": "maps users.status to user_status type and returns options"
+            }
+          }
+        }
+      }
+    },
+    "MarketVerticals": {
+      "Catalog": {
+        "Tests": {
+          "Hydrate": {
+            "spec": {
+              "text": {
+                "carrega_dados_persistidos_de": "carrega dados persistidos de localStorage",
+                "market_verticals_catalog_hydrate": "market_verticals catalog hydrate"
+              }
+            }
+          }
+        }
+      },
+      "Data": {
+        "Tests": {
+          "Queries": {
+            "spec": {
+              "text": {
+                "retorna_placeholderdata_imediato_e": "retorna placeholderData imediato e atualiza após API"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Patients": {
+      "Catalog": {
+        "Tests": {
+          "Selectors": {
+            "spec": {
+              "text": {
+                "selectbyid_returns_entity_or": "selectById returns entity or null",
+                "selectlist_returns_items_and": "selectList returns items and meta from index"
+              }
+            }
+          }
+        }
+      },
+      "Data": {
+        "Tests": {
+          "Queries": {
+            "spec": {
+              "text": {
+                "returns_placeholderdata_and_then": "returns placeholderData and then API results"
+              }
+            }
+          }
+        }
+      },
+      "Ui": {
+        "Tests": {
+          "ListPatients": {
+            "spec": {
+              "text": {
+                "renderiza_nome_e_subtitulo": "renderiza nome e subtítulo email • phone"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Roles": {
+      "Catalog": {
+        "Tests": {
+          "Selectors": {
+            "spec": {
+              "text": {
+                "selectbyid_returns_entity_or": "selectById returns entity or null",
+                "selectlist_returns_items_and": "selectList returns items and meta from index"
+              }
+            }
+          }
+        }
+      },
+      "Data": {
+        "Tests": {
+          "Queries": {
+            "spec": {
+              "text": {
+                "returns_placeholderdata_and_then": "returns placeholderData and then API results"
+              }
+            }
+          }
+        }
+      },
+      "Ui": {
+        "Tests": {
+          "ListRoles": {
+            "spec": {
+              "text": {
+                "navigates_to_edit_on": "navigates to edit on button click"
+              }
+            }
+          }
+        }
+      }
+    },
+    "SaleItems": {
+      "Data": {
+        "Tests": {
+          "Queries": {
+            "spec": {
+              "text": {
+                "retorna_placeholder_e_depois": "retorna placeholder e depois API"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Sales": {
+      "Data": {
+        "Tests": {
+          "Queries": {
+            "spec": {
+              "text": {
+                "retorna_placeholderdata_e_depois": "retorna placeholderData e depois resultados da API"
+              }
+            }
+          }
+        }
+      },
+      "Ui": {
+        "Tests": {
+          "ListSales": {
+            "spec": {
+              "text": {
+                "renderiza_status_e_subtitulo": "renderiza status e subtítulo com valores"
+              }
+            }
+          }
+        }
+      },
+      "Utils": {
+        "Tests": {
+          "Totals": {
+            "spec": {
+              "text": {
+                "computes_final_amount_with": "computes final amount with discount",
+                "computes_items_total_from": "computes items total from total_price when present",
+                "computes_items_total_from_2": "computes items total from quantity and unit_price when total_price missing",
+                "computes_payments_total": "computes payments total",
+                "sales_totals_utils": "sales totals utils"
+              }
+            }
+          }
+        }
+      }
+    },
+    "ServicePackages": {
+      "Catalog": {
+        "Tests": {
+          "Selectors": {
+            "spec": {
+              "text": {
+                "selectbyid_returns_entity_or": "selectById returns entity or null",
+                "selectlist_returns_items_and": "selectList returns items and meta from index",
+                "service_packages_selectors": "service_packages selectors"
+              }
+            }
+          }
+        }
+      },
+      "Data": {
+        "Tests": {
+          "Queries": {
+            "spec": {
+              "text": {
+                "returns_placeholderdata_and_then": "returns placeholderData and then API results"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Services": {
+      "Catalog": {
+        "Tests": {
+          "Selectors": {
+            "spec": {
+              "text": {
+                "selectbyid_returns_entity_or": "selectById returns entity or null",
+                "selectlist_returns_items_and": "selectList returns items and meta from index"
+              }
+            }
+          }
+        }
+      },
+      "Data": {
+        "Tests": {
+          "Lookups": {
+            "spec": {
+              "text": {
+                "getservicestatusoptions_usa_type_service": "getServiceStatusOptions usa type service_status e mapeia opções"
+              }
+            }
+          },
+          "Queries": {
+            "spec": {
+              "text": {
+                "returns_placeholderdata_immediately_and": "returns placeholderData immediately and updates after API"
+              }
+            }
+          }
+        }
+      },
+      "Domain": {
+        "Tests": {
+          "Validation": {
+            "spec": {
+              "text": {
+                "createserviceinput_validates_required_fields": "CreateServiceInput validates required fields",
+                "serviceschema_accepts_valid_entity": "ServiceSchema accepts valid entity",
+                "updateserviceinput_allows_partial_updates": "UpdateServiceInput allows partial updates"
+              }
+            }
+          }
+        }
+      },
+      "Ui": {
+        "Forms": {
+          "ServiceMainForm": {
+            "label": {
+              "minimo_de_sessoes": "Mínimo de Sessões",
+              "nome_do_procedimento": "Nome do Procedimento",
+              "previsao_de_sessoes": "Previsão de Sessões",
+              "so_em_pacote": "Só em pacote"
+            }
+          },
+          "ServiceRecommendationsLine": {
+            "text": {
+              "sem_recomendacoes_pos_sessao": "Sem Recomendações Pós Sessão",
+              "sem_recomendacoes_pre_pos": "Sem Recomendações Pré/Pos Sessão",
+              "sem_recomendacoes_pre_sessao": "Sem Recomendações Pré Sessão"
+            }
+          }
+        },
+        "Tests": {
+          "ListServices": {
+            "spec": {
+              "text": {
+                "renderiza_nome_e_subtitulo": "renderiza nome e subtítulo #code • description"
+              }
+            }
+          }
+        }
+      },
+      "Utils": {
+        "Tests": {
+          "Filter": {
+            "spec": {
+              "text": {
+                "filtra_por_status_active": "filtra por status active",
+                "filtra_por_status_inactive": "filtra por status inactive",
+                "mapeia_status_active_para": "mapeia status active para is_active true",
+                "mapeia_status_inactive_para": "mapeia status inactive para is_active false",
+                "matches_by_name_code": "matches by name/code/description",
+                "nao_modifica_quando_status": "não modifica quando status não está presente",
+                "preserva_outros_filtros": "preserva outros filtros",
+                "retorna_todos_quando_nao": "retorna todos quando não há filtro de status",
+                "scopes_by_business": "scopes by business",
+                "services_filter_utils": "services filter utils"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Transactions": {
+      "Data": {
+        "Tests": {
+          "Queries": {
+            "spec": {
+              "text": {
+                "retorna_placeholder_e_depois": "retorna placeholder e depois API"
+              }
+            }
+          }
+        }
+      }
+    },
+    "UserProfessionals": {
+      "Domain": {
+        "Validation": {
+          "text": {
+            "user_professional_id": "User Professional ID"
+          }
+        }
+      }
+    },
+    "Users": {
+      "Tests": {
+        "Api": {
+          "spec": {
+            "text": {
+              "create_update_remove_delegam": "create/update/remove delegam para http e validam payload",
+              "getuserbyid_retorna_usuario_parseado": "getUserById retorna usuário parseado",
+              "listusers_achata_filters_em": "listUsers achata filters em params e parseia",
+              "syncdelta_mapeia_changed_deleted": "syncDelta mapeia changed/deleted e serverTime"
+            }
+          }
+        },
+        "Lookups": {
+          "spec": {
+            "text": {
+              "getuserstatusoptions_usa_type_user": "getUserStatusOptions usa type user_status e mapeia opções"
+            }
+          }
+        },
+        "Queries": {
+          "spec": {
+            "text": {
+              "uselistusers_populates_catalog_and": "useListUsers populates catalog and index"
+            }
+          }
+        },
+        "Store": {
+          "spec": {
+            "text": {
+              "upsert_and_index_maintenance": "upsert and index maintenance",
+              "users_catalog_store": "users catalog store"
+            }
+          }
+        },
+        "SyncDelta": {
+          "spec": {
+            "text": {
+              "aplica_changed_e_deleted": "aplica changed e deleted no catálogo",
+              "users_sync_delta": "users sync delta"
+            }
+          }
+        }
+      },
+      "Ui": {
+        "Tests": {
+          "ListUsers": {
+            "spec": {
+              "text": {
+                "renderiza_nome_e_subtitulo": "renderiza nome e subtítulo formatado"
+              }
+            }
+          }
+        }
+      },
+      "Utils": {
+        "Tests": {
+          "Filter": {
+            "spec": {
+              "text": {
+                "scopes_by_business": "scopes by business",
+                "users_filter_utils": "users filter utils"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

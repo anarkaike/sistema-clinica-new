@@ -1,0 +1,808 @@
+{
+  "Agenda": {
+    "Index": {
+      "text": {
+        "dr_felipe_ramos": "Dr. Felipe Ramos",
+        "dra_alice_morais": "Dra. Alice Morais",
+        "dra_bianca_azevedo": "Dra. Bianca Azevedo",
+        "visualizacao_da_semana": "Visualização da Semana",
+        "visualizacao_do_dia": "Visualização do Dia",
+        "visualizacao_em_lista": "Visualização em Lista"
+      }
+    },
+    "Tests": {
+      "Index": {
+        "spec": {
+          "text": {
+            "aba_ativa_possui_fundo": "aba ativa possui fundo azul e texto branco",
+            "posiciona_busca_dentro_de": "posiciona busca dentro de um card na área da direita",
+            "visualizacao_da_semana": "Visualização da Semana"
+          }
+        }
+      }
+    }
+  },
+  "Components": {
+    "AvatarTab": {
+      "AvatarTab": {
+        "title": {
+          "avatar_com_badge": "Avatar com Badge",
+          "gap_de_letras": "Gap de Letras",
+          "letras_e_cores": "Letras e Cores",
+          "tamanhos_e_formas": "Tamanhos e Formas"
+        }
+      }
+    },
+    "CardAppearanceMatrix": {
+      "text": {
+        "conteudo_de_exemplo": "Conteúdo de exemplo"
+      },
+      "title": {
+        "cards_combinacoes": "Cards – Combinações"
+      }
+    },
+    "CardsTab": {
+      "CardColor": {
+        "text": {
+          "conteudo_do_card": "Conteúdo do card"
+        }
+      }
+    },
+    "CollapseTab": {
+      "CollapseTab": {
+        "text": {
+          "background_f7f7f7_border_radius": "background: #f7f7f7; border-radius: 4px; margin-bottom: 8px; border: 1px solid #ddd;",
+          "content_text_collapsible": ", content: text, collapsible:"
+        }
+      }
+    },
+    "FormTab": {
+      "AutoCompleteExamples": {
+        "text": {
+          "ant_design_vue": "Ant Design Vue"
+        }
+      },
+      "InputExamples": {
+        "text": {
+          "ant_design_vue": "Ant Design Vue"
+        }
+      },
+      "UploadErrorExamples": {
+        "text": {
+          "falha_ao_enviar": "Falha ao enviar"
+        }
+      },
+      "UploadProgressExamples": {
+        "text": {
+          "progresso_com_multiple": "Progresso com multiple",
+          "simulacao_de_progresso": "Simulação de progresso"
+        }
+      }
+    },
+    "ModalsTab": {
+      "ModalVariantsCard": {
+        "text": {
+          "aberto_via_composable": "Aberto via composable",
+          "class_aptent_taciti_sociosqu": "Class aptent taciti sociosqu ad litora torquent per conubia nostra.",
+          "curabitur_sodales_ligula_in": "Curabitur sodales ligula in libero.",
+          "drawer_bottom_md_mask": "Drawer Bottom MD mask off",
+          "drawer_left_sm": "Drawer Left SM",
+          "drawer_right_sm": "Drawer Right SM",
+          "drawer_top_md": "Drawer Top MD",
+          "fusce_nec_tellus_sed": "Fusce nec tellus sed augue semper porta.",
+          "lorem_ipsum_dolor_sit": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "modal_lg_mask_off": "Modal LG mask off",
+          "modal_md_footer_custom": "Modal MD footer custom",
+          "modal_md_sem_footer": "Modal MD sem footer",
+          "modal_xl_closable_off": "Modal XL closable off"
+        }
+      }
+    },
+    "TabsTab": {
+      "TabsTab": {
+        "title": {
+          "centralizado_e_com_icone": "Centralizado e com ícone",
+          "scroll_e_muitas_abas": "Scroll e muitas abas",
+          "tipos_e_estados": "Tipos e estados"
+        }
+      }
+    },
+    "TagsBadgesTab": {
+      "TagsBadgesTab": {
+        "title": {
+          "badges_dot_e_offset": "Badges dot e offset",
+          "tags_badges": "Tags & Badges"
+        }
+      }
+    },
+    "Tests": {
+      "CardAppearanceMatrix": {
+        "spec": {
+          "text": {
+            "renderiza_16_combinacoes_header": "renderiza 16 combinações header/card"
+          }
+        }
+      },
+      "CardHeaderAppearanceGrid": {
+        "spec": {
+          "text": {
+            "aplica_estilos_diferentes_em": "aplica estilos diferentes em body soft / header solid",
+            "renderiza_16_combinacoes_para": "renderiza 16 combinações para um variant"
+          }
+        }
+      },
+      "IconsTab": {
+        "dark": {
+          "styles": {
+            "spec": {
+              "text": {
+                "aplica_fundo_preto_e": "aplica fundo preto e ícones/texto brancos",
+                "iconstab_dark_styles": "IconsTab dark styles"
+              }
+            }
+          }
+        }
+      },
+      "NotificationsPlayground": {
+        "lookups": {
+          "spec": {
+            "text": {
+              "notificationsplayground_lookups": "NotificationsPlayground lookups",
+              "renders_category_and_subcategory": "renders category and subcategory options from lookups"
+            }
+          }
+        }
+      }
+    }
+  },
+  "NewPages": {
+    "Dashboard": {
+      "DashboardPage": {
+        "text": {
+          "agendamentos_por_dia": "Agendamentos por Dia",
+          "confirmados_e_no_show": "Confirmados e No-Show",
+          "distribuicao_de_servicos": "Distribuição de serviços",
+          "receitas_por_mes": "Receitas por Mês",
+          "taxa_de_conversao": "Taxa de Conversão",
+          "visao_geral_de_desempenho": "Visão geral de desempenho"
+        }
+      },
+      "ReportsPage": {
+        "text": {
+          "analises_e_exportacoes": "Análises e exportações",
+          "distribuicao_de_procedimentos": "Distribuição de procedimentos",
+          "evolucao_por_mes": "Evolução por mês",
+          "quantidade_por_mes": "Quantidade por Mês"
+        }
+      }
+    },
+    "Schedule": {
+      "SchedulePage": {
+        "text": {
+          "dr_felipe_ramos": "Dr. Felipe Ramos",
+          "dra_alice_morais": "Dra. Alice Morais",
+          "dra_bianca_azevedo": "Dra. Bianca Azevedo",
+          "visualizacao_da_semana": "Visualização da Semana",
+          "visualizacao_do_dia": "Visualização do Dia",
+          "visualizacao_em_lista": "Visualização em Lista"
+        }
+      }
+    },
+    "Settings": {
+      "SettingsPage": {
+        "text": {
+          "periodo_de_teste": "Período de Teste"
+        }
+      },
+      "Tabs": {
+        "CompanySettingsTab": {
+          "text": {
+            "horario_replicado_para_todos": "Horário replicado para todos os dias"
+          }
+        },
+        "GeneralSettingsTab": {
+          "label": {
+            "fundo_do_login": "Fundo do Login"
+          }
+        },
+        "Tests": {
+          "GeneralSettingsTab": {
+            "onColorChange": {
+              "spec": {
+                "text": {
+                  "generalsettingstab_oncolorchange": "GeneralSettingsTab onColorChange",
+                  "nao_dispara_update_quando": "não dispara update quando valor não muda e dispara quando muda"
+                }
+              }
+            }
+          },
+          "Notifications": {
+            "spec": {
+              "text": {
+                "as_any_reminders": "as any, reminders:",
+                "mapeia_prefs_para_payload": "mapeia prefs para payload com flags booleanas",
+                "normaliza_valores_truthy_falsy": "normaliza valores truthy/falsy para boolean"
+              }
+            }
+          }
+        }
+      },
+      "Tests": {
+        "Index": {
+          "gradient": {
+            "spec": {
+              "text": {
+                "salva_brand_e_bglogin": "salva brand e bgLogin gradientes preservando estrutura",
+                "settings_index_gradient_save": "Settings Index gradient save"
+              }
+            }
+          },
+          "tabs": {
+            "responsive": {
+              "spec": {
+                "text": {
+                  "exibe_seletor_apenas_no": "exibe seletor apenas no mobile e abas no desktop",
+                  "settings_index_tabs_responsive": "Settings Index tabs responsive"
+                }
+              }
+            }
+          }
+        },
+        "SettingsPage": {
+          "urlSync": {
+            "spec": {
+              "text": {
+                "atualiza_tab_na_url": "atualiza ?tab na URL ao trocar de aba nas tabs desktop",
+                "le_tab_da_url": "lê ?tab da URL ao montar e seleciona a aba",
+                "settingspage_url_sync_with": "SettingsPage URL sync with tab"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Patients": {
+    "Create": {
+      "text": {
+        "emergency_contact_phone": ", emergency_contact_phone:"
+      }
+    },
+    "Edit": {
+      "text": {
+        "emergency_contact_phone": ", emergency_contact_phone:"
+      }
+    },
+    "Tests": {
+      "Create": {
+        "spec": {
+          "text": {
+            "renderiza_formulario_com_userselect": "renderiza formulário com UserSelect"
+          }
+        },
+        "submit": {
+          "fail": {
+            "spec": {
+              "text": {
+                "exibe_alert_de_erro": "exibe Alert de erro em falha",
+                "falha_ao_salvar": "Falha ao salvar",
+                "patients_create_submit_fail": "Patients Create Submit Fail"
+              }
+            }
+          }
+        }
+      },
+      "Edit": {
+        "spec": {
+          "text": {
+            "carrega_dados_e_exibe": "carrega dados e exibe formulário",
+            "emergency_contact_phone": ", emergency_contact_phone:"
+          }
+        }
+      },
+      "Index": {
+        "create": {
+          "spec": {
+            "text": {
+              "navega_para_patients_create": "navega para /patients/create ao clicar",
+              "patients_index_create_button": "Patients Index Create Button"
+            }
+          }
+        },
+        "spec": {
+          "text": {
+            "patients_index_page": "Patients Index Page",
+            "renderiza_header_e_botao": "renderiza header e botão de sincronização"
+          }
+        }
+      }
+    }
+  },
+  "Roles": {
+    "Tests": {
+      "Create": {
+        "spec": {
+          "text": {
+            "exibe_erro_em_validacao": "exibe erro em validação inválida",
+            "renderiza_formulario_e_permite": "renderiza formulário e permite preencher campos"
+          }
+        }
+      },
+      "Edit": {
+        "spec": {
+          "text": {
+            "carrega_dados_e_exibe": "carrega dados e exibe formulário"
+          }
+        }
+      },
+      "Index": {
+        "spec": {
+          "text": {
+            "renderiza_header_e_botao": "renderiza header e botão Novo Perfil",
+            "roles_index_page": "Roles Index Page"
+          }
+        }
+      }
+    }
+  },
+  "Sales": {
+    "Edit": {
+      "placeholder": {
+        "paid_pending": "paid/pending"
+      },
+      "text": {
+        "itens_da_venda": "Itens da venda",
+        "total_do_item_r": "Total do item: R$"
+      }
+    },
+    "Tests": {
+      "Create": {
+        "spec": {
+          "text": {
+            "renderiza_formulario_e_permite": "renderiza formulário e permite preencher campos de valores"
+          }
+        }
+      },
+      "Edit": {
+        "spec": {
+          "text": {
+            "carrega_dados_e_permite": "carrega dados e permite salvar"
+          }
+        }
+      }
+    }
+  },
+  "ServicePackages": {
+    "Tests": {
+      "Create": {
+        "spec": {
+          "text": {
+            "submete_e_navega_para": "submete e navega para /service-packages em sucesso"
+          }
+        }
+      },
+      "Edit": {
+        "spec": {
+          "text": {
+            "carrega_dados_e_salva": "carrega dados e salva com navegação"
+          }
+        }
+      },
+      "Index": {
+        "spec": {
+          "text": {
+            "pacotes_de_servico": "Pacotes de Serviço",
+            "renderiza_header_e_botao": "renderiza header e botão de sincronização",
+            "servicepackages_index_page": "ServicePackages Index Page"
+          }
+        }
+      }
+    }
+  },
+  "Services": {
+    "Tests": {
+      "Create": {
+        "spec": {
+          "text": {
+            "renderiza_formulario_e_permite": "renderiza formulário e permite preencher campos"
+          }
+        }
+      },
+      "Edit": {
+        "spec": {
+          "text": {
+            "carrega_dados_e_exibe": "carrega dados e exibe formulário"
+          }
+        },
+        "submit": {
+          "fail": {
+            "spec": {
+              "text": {
+                "exibe_alert_de_erro": "exibe Alert de erro em falha",
+                "falha_ao_salvar": "Falha ao salvar",
+                "services_edit_submit_fail": "Services Edit Submit Fail"
+              }
+            }
+          },
+          "spec": {
+            "text": {
+              "exibe_sucesso_apos_salvar": "exibe sucesso após salvar",
+              "services_edit_submit": "Services Edit Submit"
+            }
+          }
+        }
+      },
+      "Http": {
+        "spec": {
+          "text": {
+            "envia_if_none_match": "envia If-None-Match quando ETag está presente",
+            "post_put_delete_retornam": "post/put/delete retornam data",
+            "retorna_null_quando_status": "retorna null quando status é 304"
+          }
+        }
+      },
+      "Index": {
+        "create": {
+          "spec": {
+            "text": {
+              "services_index_create_button": "Services Index Create Button"
+            }
+          }
+        }
+      }
+    }
+  },
+  "Tests": {
+    "AntdInstall": {
+      "spec": {
+        "text": {
+          "ant_design_vue_plugin": "Ant Design Vue plugin",
+          "instala_sem_lancar_erro": "instala sem lançar erro"
+        }
+      }
+    },
+    "AvatarMenu": {
+      "spec": {
+        "text": {
+          "aplica_classes_de_light": "aplica classes de light e dark no avatar",
+          "shows_user_name_in": "shows user name in menu"
+        }
+      }
+    },
+    "ChartCardArea": {
+      "spec": {
+        "text": {
+          "renderiza_titulo_e_legendas": "renderiza título e legendas"
+        }
+      }
+    },
+    "Dashboard": {
+      "spec": {
+        "text": {
+          "dashboard_botoes_de_acao": "Dashboard – Botões de ação",
+          "renderiza_gerar_relatorio_com": "renderiza Gerar Relatório com ícone e Atualizar com ícone"
+        }
+      }
+    },
+    "DashboardDensity": {
+      "spec": {
+        "text": {
+          "alterna_classes_de_colunas": "alterna classes de colunas entre normal e compact",
+          "dashboard_densidade_de_cards": "Dashboard - densidade de cards"
+        }
+      }
+    },
+    "DashboardV2": {
+      "spec": {
+        "text": {
+          "evolucao_de_receita_e": "Evolução de Receita e Agendamentos",
+          "fluxo_de_caixa": "Fluxo de Caixa",
+          "renderiza_secoes_principais_conforme": "renderiza seções principais conforme o layout"
+        }
+      }
+    },
+    "Experiencia": {
+      "spec": {
+        "text": {
+          "evolucao_do_nps": "Evolução do NPS",
+          "experiencia_do_paciente": "Experiência do Paciente",
+          "origem_dos_pacientes": "Origem dos Pacientes",
+          "passa_series_e_opcoes": "passa séries e opções para gráficos",
+          "renderiza_titulos_principais_e": "renderiza títulos principais e seções"
+        }
+      }
+    },
+    "Financeiro": {
+      "spec": {
+        "text": {
+          "margem_de_lucro": "Margem de Lucro",
+          "metodos_de_pagamento": "Métodos de Pagamento",
+          "receita_por_procedimento": "Receita por Procedimento",
+          "receita_recorrente_vs_nova": "Receita Recorrente vs Nova",
+          "renderiza_secoes_principais_e": "renderiza seções principais e métricas"
+        }
+      }
+    },
+    "MetricasPage": {
+      "spec": {
+        "text": {
+          "exibe_cabecalho_e_blocos": "exibe cabeçalho e blocos principais"
+        }
+      }
+    },
+    "Relatorios": {
+      "spec": {
+        "text": {
+          "pagina_relatorios": "Página /relatorios",
+          "renderiza_cabecalho_e_acoes": "renderiza cabeçalho e ações",
+          "renderiza_kpis_principais": "renderiza KPIs principais"
+        }
+      }
+    },
+    "Sidebar": {
+      "spec": {
+        "text": {
+          "toggle_collapsed_state": "toggle collapsed state"
+        }
+      }
+    },
+    "SidebarAnimation": {
+      "spec": {
+        "text": {
+          "aplica_transicao_de_largura": "aplica transição de largura",
+          "icones_possuem_shrink_0": "ícones possuem shrink-0 para posição fixa",
+          "oculta_labels_durante_desretrair": "oculta labels durante desretrair e mostra após animação"
+        }
+      }
+    },
+    "SubmenuPersist": {
+      "spec": {
+        "text": {
+          "persists_open_state_to": "persists open state to localStorage",
+          "sidebaritem_submenu_persistence": "SidebarItem submenu persistence"
+        }
+      }
+    }
+  },
+  "ThemeBuilder": {
+    "Components": {
+      "BackgroundPicker": {
+        "heading": {
+          "resumo_das_camadas": "Resumo das Camadas"
+        },
+        "label": {
+          "arquivo_de_imagem": "Arquivo de Imagem",
+          "editor_de_gradiente": "Editor de Gradiente",
+          "seletor_de_cor": "Seletor de Cor"
+        },
+        "text": {
+          "alterna_a_exibicao_desta": "Alterna a exibição desta camada",
+          "aplica_o_estilo_copiado": "Aplica o estilo copiado sobre esta",
+          "camada_da_composicao": "camada da composição.",
+          "camada_e_a_insere": "camada e a insere logo acima.",
+          "camada_substituindo_configuracoes": "camada, substituindo configurações.",
+          "clique_para_enviar": "Clique para enviar",
+          "copia_as_configuracoes_desta": "Copia as configurações desta camada",
+          "cria_uma_copia_exata": "Cria uma cópia exata desta",
+          "esta_acao_nao_pode": "Esta ação não pode ser desfeita.",
+          "inferior_alterando_a_renderizacao": "inferior, alterando a renderização.",
+          "move_esta_camada_para": "Move esta camada para uma posição",
+          "mover_para_baixo": "Mover para Baixo",
+          "mover_para_cima": "Mover para Cima",
+          "nenhuma_camada_adicionada": "Nenhuma camada adicionada.",
+          "no_resultado_final": "no resultado final.",
+          "para_a_area_de": "para a área de transferência.",
+          "remove_permanentemente_esta": "Remove permanentemente esta",
+          "selecione_uma_camada_para": "Selecione uma camada para editar",
+          "subexposicao_de_cores": "Subexposição de Cores",
+          "superesposicao_de_cores": "Superesposição de Cores",
+          "superior_alterando_a_renderizacao": "superior, alterando a renderização.",
+          "use_o_menu_lateral": "Use o menu lateral para adicionar novas camadas de imagem, cor ou gradiente.",
+          "voce_esta_prestes_a": "Você está prestes a substituir o estilo da camada selecionada pelo estilo copiado.",
+          "voce_tem_certeza_que": "Você tem certeza que deseja excluir esta camada?"
+        },
+        "title": {
+          "arrastar_para_ordenar": "Arrastar para ordenar",
+          "excluir_camada": "Excluir Camada?",
+          "substituir_estilo_da_camada": "Substituir Estilo da Camada?"
+        }
+      },
+      "CardsTab": {
+        "CardColor": {
+          "text": {
+            "conteudo_do_card": "Conteúdo do card"
+          }
+        },
+        "Cards": {
+          "title": {
+            "header_vs_card_aparencias": "Header vs Card Aparências",
+            "taxa_de_conversao": "Taxa de Conversão"
+          }
+        },
+        "CardsTab": {
+          "title": {
+            "cards_estatisticas": "Cards & Estatisticas"
+          }
+        }
+      },
+      "ColorPalettePoints": {
+        "spec": {
+          "text": {
+            "altera_por_padrao_a": "altera por padrão a cor do primeiro ponto do degrade",
+            "ao_clicar_em_outro": "ao clicar em outro ponto altera a cor do ponto selecionado",
+            "destaca_o_numero_do": "destaca o número do ponto selecionado"
+          }
+        }
+      },
+      "Components2": {
+        "ComponentExamples": {
+          "text": {
+            "configuracao_padrao_do_componente": "Configuração padrão do componente"
+          },
+          "title": {
+            "exemplos_dos_componentes_para": "Exemplos dos componentes para visualização do tema:"
+          }
+        }
+      },
+      "GlobalModifies": {
+        "text": {
+          "base_por_paleta": "Base por Paleta"
+        }
+      },
+      "GradientPicker": {
+        "text": {
+          "preview_do_gradiente": "Preview do Gradiente",
+          "transparencia_do_ponto": "Transparência do Ponto"
+        }
+      },
+      "NewComponents": {
+        "StatCardNew": {
+          "text": {
+            "melhora_em_relacao_ao": "Melhora em relação ao período anterior",
+            "piora_em_relacao_ao": "Piora em relação ao período anterior"
+          }
+        }
+      },
+      "Tests": {
+        "ColorPalettePoints": {
+          "spec": {
+            "text": {
+              "abre_colorpicker_apos_criar": "abre colorpicker após criar novo ponto via confirmação",
+              "abre_o_colorpicker_ao": "abre o colorpicker ao clicar na label do ponto",
+              "adiciona_ponto_ao_clicar": "adiciona ponto ao clicar no slider após confirmação",
+              "altera_cor_do_ponto": "altera cor do ponto selecionado ao usar input de cor",
+              "altera_o_angulo_do": "altera o ângulo do degradê e reflete no preview",
+              "arrasta_a_borinha_do": "arrasta a borinha do knob para alterar o ângulo",
+              "deixa_o_slider_de": "deixa o slider de ângulo com 30% opaco sem foco e 100% com foco",
+              "destaca_ponto_selecionado_com": "destaca ponto selecionado com contorno colorido e borda arredondada",
+              "exclui_ponto_ao_dar": "exclui ponto ao dar duplo clique na label após confirmação",
+              "exclui_ponto_selecionado_ao": "exclui ponto selecionado ao clicar no ícone de lixeira com confirmação",
+              "gera_css_de_hover": "gera CSS de hover para cada label mantendo a cor do ponto",
+              "nao_adiciona_ponto_quando": "não adiciona ponto quando cancelar confirmação",
+              "nao_exclui_ponto_ao": "não exclui ponto ao cancelar confirmação no duplo clique",
+              "nao_exclui_ponto_selecionado": "não exclui ponto selecionado ao cancelar confirmação no ícone de lixeira",
+              "nao_move_os_dois": "não move os dois primeiros pontos ao clicar no trilho",
+              "preenche_preview_com_linear": "preenche preview com linear-gradient a partir de gradient",
+              "sincroniza_gradientpositions_dinamicamente_com": "sincroniza gradientPositions dinamicamente com gradient"
+            }
+          }
+        },
+        "ColorPalettePointsModify": {
+          "spec": {
+            "text": {
+              "emite_resultcolor_aplicado_a": "emite resultColor aplicado a partir de modifySettings",
+              "renderiza_controles_e_sliders": "renderiza controles e sliders"
+            }
+          }
+        },
+        "GradientPicker": {
+          "spec": {
+            "text": {
+              "abre_colorpicker_ao_clicar": "abre colorpicker ao clicar na label do ponto",
+              "abre_colorpicker_apos_adicionar": "abre colorpicker após adicionar ponto com confirmação",
+              "adiciona_ponto_ao_clicar": "adiciona ponto ao clicar no slider após confirmação",
+              "arrasta_a_borinha_do": "arrasta a borinha do knob para alterar o ângulo",
+              "atualiza_cor_e_posicao": "atualiza cor e posição dos pontos e o ângulo",
+              "posiciona_colorpicker_inline_abaixo": "posiciona colorpicker inline abaixo do ponto selecionado e abre ao clicar",
+              "renderiza_modo_popover_com": "renderiza modo popover com preview quadrado e abre conteúdo ao clicar",
+              "slider_de_angulo_fica": "slider de ângulo fica 30% opaco sem foco e 100% com foco"
+            }
+          }
+        }
+      }
+    },
+    "Index": {
+      "text": {
+        "ajustes_finos_da_paleta": "Ajustes Finos da Paleta",
+        "area_de_teste_de": "Área de Teste de Componentes",
+        "json_do_tema": "JSON do Tema",
+        "previa_botoes": "Prévia – Botões",
+        "previa_cards": "Prévia – Cards"
+      }
+    },
+    "ThemeBuilderJson": {
+      "title": {
+        "json_de_configuracao": "JSON de Configuração"
+      }
+    }
+  },
+  "Transactions": {
+    "Tests": {
+      "Index": {
+        "spec": {
+          "text": {
+            "monta_e_exibe_container": "monta e exibe container de lista"
+          }
+        }
+      }
+    }
+  },
+  "Users": {
+    "Tests": {
+      "Create": {
+        "spec": {
+          "text": {
+            "renderiza_formulario_e_permite": "renderiza formulário e permite preencher campos"
+          }
+        },
+        "submit": {
+          "fail": {
+            "spec": {
+              "text": {
+                "exibe_alert_de_erro": "exibe Alert de erro em falha",
+                "users_create_submit_fail": "Users Create Submit Fail"
+              }
+            }
+          },
+          "spec": {
+            "text": {
+              "exibe_sucesso_apos_salvar": "exibe sucesso após salvar",
+              "users_create_submit": "Users Create Submit"
+            }
+          }
+        }
+      },
+      "Edit": {
+        "spec": {
+          "text": {
+            "carrega_dados_e_exibe": "carrega dados e exibe formulário"
+          }
+        },
+        "submit": {
+          "fail": {
+            "spec": {
+              "text": {
+                "exibe_erro_ao_falhar": "exibe erro ao falhar ao salvar",
+                "failed_to_save": "Failed to save",
+                "users_edit_submit_fail": "Users Edit Submit Fail"
+              }
+            }
+          }
+        }
+      },
+      "Index": {
+        "create": {
+          "spec": {
+            "text": {
+              "navega_para_users_create": "navega para /users/create ao clicar",
+              "users_index_create_button": "Users Index Create Button"
+            }
+          }
+        },
+        "spec": {
+          "text": {
+            "renderiza_pageheader_com_botao": "renderiza PageHeader com botão global Novo Usuário",
+            "users_index_page": "Users Index Page"
+          }
+        }
+      },
+      "UsersIndex": {
+        "spec": {
+          "text": {
+            "exibe_titulo_e_botao": "exibe título e botão novo usuário"
+          }
+        }
+      }
+    }
+  }
+}

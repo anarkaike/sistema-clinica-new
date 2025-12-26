@@ -5,13 +5,8 @@
     class="card-container"
     :subtitle="t('settings.subtitle')"
     :useGridLayout="true"
-    :layoutDensity="mobileView"
-    :footerInfos="[
-      { label: t('common.footerStats.appointmentTotal', { count: 200 }), value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-80' } },
-      { label: t('common.footerStats.confirmedTotal', { count: 150 }), value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
-      { label: t('common.footerStats.noShowTotal', { count: 45 }), value: 'appointment_no-show', props: { class: '!text-amber-500 !bg-amber-50' } },
-      { label: t('common.footerStats.canceledTotal', { count: 5 }), value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
-    ]"
+    :layoutDensity="layoutDensity.mobileView"
+    :footerInfos="footerInfos"
     >
 
     <!-- .........:::::::::: HEADER ACTIONS - Select para navegar entre abas no mobile ::::::::::......... -->
@@ -37,10 +32,11 @@
         </a-select>
       </div>
       <div class="inline-flex items-center gap-2">
+        {{ console.log('Debugging businessUnitsPage:', businessUnitsPage) }}
+        {{ console.log('Debugging businessUnitsPage.businessUnitOptions:', businessUnitsPage.businessUnitOptions) }}
         <a-select
-          v-if="showBusinessUnitSelector"
-          v-model:value="selectedBusinessUnitId"
-          :options="businessUnitOptions"
+          v-model:value="businessUnitsPage.selectedBusinessUnitId"
+          :options="businessUnitsPage.businessUnitOptions"
           style="min-width: 220px"
           :placeholder="t('common.select')"
         />
@@ -57,38 +53,38 @@
             <a-tab-pane v-for="t in tabs" :key="t.value" :tab="t.label" />
           </a-tabs>
         </div>
-        <GeneralSettingsTab
-          v-if="tab==='geral'"
-          :business="businessWithId"
-          :businessId="businessId"
-          :businessUnit="selectedBusinessUnit"
-          :loading="generalLoading"
-          :saving="saving"
-          @save="onSave"
-          ref="generalTabRef"
+        <GeneralSettingsTab ref="generalTabRef" v-if="tab==='geral'" @save="onSave"
+          :business="businessesPage.businessWithId" :businessId="businessesPage.businessId" :businessUnit="businessUnitsPage.selectedBusinessUnit"
+          :loading="businessesPage.generalLoading" :saving="saving"
         />
-
-        <CompanySettingsTab v-else-if="tab==='empresa'" class="space-y-6"
-                            :businessUnit="selectedBusinessUnit" :saving="saving" @save="onSave" ref="companyTabRef" />
-        <NotificationsSettingsTab  v-else-if="tab==='notificacoes'" class="space-y-6" :businessUnit="selectedBusinessUnit" ref="notificationsTabRef" />
-        <ProceduresCategorySettingsTab  v-else-if="tab==='procedimentos'" class="space-y-6" :businessUnit="selectedBusinessUnit" />
-        <ApiKeysSettingsTab  v-else-if="tab==='api'" class="space-y-6" :businessUnit="selectedBusinessUnit" />
-        <AnamnesisSettingsTab  v-else-if="tab==='anamnesis'" class="space-y-6" :businessUnit="selectedBusinessUnit" />
+        <CompanySettingsTab ref="companyTabRef" v-else-if="tab==='empresa'" class="space-y-6"
+          :businessUnit="businessUnitsPage.selectedBusinessUnit" :saving="saving" @save="onSave"
+        />
+        <NotificationsSettingsTab ref="notificationsTabRef" v-else-if="tab==='notificacoes'" class="space-y-6" 
+          :businessUnit="businessUnitsPage.selectedBusinessUnit" 
+        />
+        <ProceduresCategorySettingsTab  v-else-if="tab==='procedimentos'" class="space-y-6" 
+          :businessUnit="businessUnitsPage.selectedBusinessUnit" 
+        />
+        <ApiKeysSettingsTab v-else-if="tab==='api'" class="space-y-6" 
+          :businessUnit="businessUnitsPage.selectedBusinessUnit" 
+        />
+        <AnamnesisSettingsTab  v-else-if="tab==='anamnesis'" class="space-y-6" 
+          :businessUnit="businessUnitsPage.selectedBusinessUnit"
+        />
       </div>
     </template>
 
 
     <template #footer-content></template>
 
-
   </AppShell>
 </template>
 
 <script setup>
-import {ref, computed, onMounted, watch} from 'vue'
+import {ref, computed, watch} from 'vue'
 import AppShell from '@components/layout/AppShell.vue'
 import Icon from '@components/ui/Icon.vue'
-import {useI18n} from 'vue-i18n'
 import CreateUpdateButton from '@buttons/CreateUpdateButton.vue'
 import * as notifyI18n from '@components/ui/notify-i18n'
 import GeneralSettingsTab from './tabs/GeneralSettingsTab.vue'
@@ -97,111 +93,52 @@ import NotificationsSettingsTab from './tabs/NotificationsSettingsTab.vue'
 import ProceduresCategorySettingsTab from './tabs/ProceduresCategorySettingsTab.vue'
 import ApiKeysSettingsTab from './tabs/ApiKeysSettingsTab.vue'
 import AnamnesisSettingsTab from './tabs/AnamnesisSettingsTab.vue'
-import {useAuthStore} from '@stores/auth'
-import {pinia} from '@/stores'
-import {useQuery} from '@tanstack/vue-query'
-import {getJSON} from '@services/http'
-import {currentBusiness, currentBusinessUnit} from '@modules/auth/domain/model'
-import {autoModules} from '@modules/auto/entities'
-import {storeToRefs} from 'pinia'
-import {DollarOutlined} from '@ant-design/icons-vue'
-import {useLayoutDensity} from '@composables/layoutDensity'
+import { useUrlParams } from '@composables/useUrlParams'
 
-const { t } = useI18n()
-const { density: mobileView } = useLayoutDensity('ui:settingsLayoutDensity', 'normal')
+import { useSettingsPage } from '@modules/settings/composables/useSettingsPage'
+
+const {
+  businessesPage,
+  businessUnitsPage,
+  context: {
+    t,
+    layoutDensity,
+    footerInfos,
+  }
+} = useSettingsPage()
 
 const tabs = [
-  { label: t('settings.tabs.general'), value: 'geral', icon: 'Settings' },
-  { label: t('settings.tabs.company'), value: 'empresa', icon: 'Building' },
-  { label: t('settings.tabs.notifications'), value: 'notificacoes', icon: 'Bell' },
-  { label: t('settings.tabs.proceduresCategory'), value: 'procedimentos', icon: 'Scissors' },
-  { label: t('settings.tabs.apiKeys'), value: 'api', icon: 'KeyRound' },
-  { label: t('settings.tabs.anamnesis'), value: 'anamnesis', icon: 'ClipboardList' }
+  { label: t('settings.tabs.general'),            value: 'geral',         icon: 'Settings'      },
+  { label: t('settings.tabs.company'),            value: 'empresa',       icon: 'Building'      },
+  { label: t('settings.tabs.notifications'),      value: 'notificacoes',  icon: 'Bell'          },
+  { label: t('settings.tabs.proceduresCategory'), value: 'procedimentos', icon: 'Scissors'      },
+  { label: t('settings.tabs.apiKeys'),            value: 'api',           icon: 'KeyRound'      }, 
+  { label: t('settings.tabs.anamnesis'),          value: 'anamnesis',     icon: 'ClipboardList' }
 ]
-const tab = ref('geral')
 const validTabs = tabs.map(x => x.value)
-function updateUrlTab(next) {
-  try {
-    const url = new URL(window.location.href)
-    url.searchParams.set('tab', String(next))
-    window.history.replaceState({}, '', url.toString())
-  } catch {}
-}
-onMounted(() => {
-  try {
-    const params = new URLSearchParams(window.location.search)
-    const fromUrl = params.get('tab')
-    if (fromUrl && validTabs.includes(fromUrl)) {
-      tab.value = fromUrl
-    } else {
-      updateUrlTab(tab.value)
-    }
-  } catch {
-    updateUrlTab(tab.value)
-  }
-})
+
+// Usar useUrlParams para gerenciar o parâmetro 'tab' na URL
+const tab = useUrlParams('tab', 'geral'); // 'geral' é o valor padrão
+
+// A lógica de validação da aba ainda é necessária para garantir que o valor da URL seja válido
 watch(tab, (key) => {
-  if (!validTabs.includes(String(key))) return
-  updateUrlTab(String(key))
-})
-const currentTab = computed(() => tabs.find(x => x.value === tab.value) || tabs[0])
-const days = ['segunda','terça','quarta','quinta','sexta','sabado','domingo']
-const auth = useAuthStore(pinia)
-const businessId = computed(() => currentBusiness()?.business_id || auth.business?.business_id || 0)
-const initialBusinessUnitId = computed(() => currentBusinessUnit()?.business_unit_id || auth.businessUnit?.business_unit_id || 0)
-const businessesCatalog = autoModules.businesses.useCatalog(pinia)
-const { records: bizRecords } = storeToRefs(businessesCatalog)
-onMounted(async () => {
-  try { await businessesCatalog.hydrate() } catch {}
-})
-const buParams = ref({ page: 1, per_page: 50, search: '' })
-const buQuery = useQuery({
-  queryKey: ['business_units', businessId, buParams],
-  queryFn: async () => {
-    const res = await getJSON('/v1/business-units', { params: { business_id: businessId.value, page: buParams.value.page, limit: buParams.value.per_page, search: buParams.value.search, include: 'businessUnitHours' } })
-    const rows = (res?.data || res || []).map((u) => ({ id: u?.id ?? u?.business_unit_id, ...u }))
-    const meta = res?.meta || {}
-    return { rows, meta }
-  },
-  enabled: computed(() => !!businessId.value)
-})
-const businessUnits = computed(() => buQuery?.data?.value?.rows || [])
-const selectedBusinessUnitId = ref(initialBusinessUnitId.value)
-const selectedBusinessUnit = computed(() => businessUnits.value.find((u) => Number(u.id ?? u.business_unit_id) === Number(selectedBusinessUnitId.value)) || auth.businessUnit || null)
-const businessQuery = useQuery({
-  queryKey: ['business', businessId],
-  queryFn: async () => {
-    const res = await getJSON(`/v1/businesses/${businessId.value}`)
-    const entity = res?.data ?? res
-    try {
-      const id = Number(entity?.id ?? entity?.business_id ?? businessId.value)
-      if (id) businessesCatalog.upsert({ id, ...(entity || {}) })
-    } catch {}
-    return entity
-  },
-  enabled: computed(() => !!businessId.value)
-})
-const generalLoading = computed(() => {
-  const loading = !!(businessQuery.isLoading?.value || businessQuery.isFetching?.value)
-  return loading && !businessWithId.value
-})
-const business = computed(() => {
-  const fromStore = bizRecords.value?.get(Number(businessId.value)) || null
-  return fromStore || businessQuery?.data?.value || auth.business || null
-})
-const businessWithId = computed(() => {
-  const b = business.value || null
-  if (!b) return null
-  const id = (b.id ?? b.business_id)
-  return id != null ? { ...b, id } : b
-})
-const showBusinessUnitSelector = computed(() => (businessUnits.value?.length || 0) > 1)
-const businessUnitOptions = computed(() => (businessUnits.value || []).map((u) => ({ label: u.name || `#${u.id ?? u.business_unit_id}`, value: Number(u.id ?? u.business_unit_id) })))
-const showSaveButton = computed(() => tab.value !== 'procedimentos' && tab.value !== 'api')
-const generalTabRef = ref()
-const companyTabRef = ref()
+  if (!validTabs.includes(String(key))) {
+    tab.value = 'geral'; // Redefine para 'geral' se o valor da URL for inválido
+  }
+});
+
+const debugBusinessUnitOptions = computed(() => {
+  console.log('Type of businessUnitsPage.businessUnitOptions:', typeof businessUnitsPage.businessUnitOptions);
+  console.log('Value of businessUnitsPage.businessUnitOptions:', businessUnitsPage.businessUnitOptions);
+  return businessUnitsPage.businessUnitOptions;
+});
+
+const currentTab          = computed(() => tabs.find(x => x.value === tab.value) || tabs[0])
+const showSaveButton      = computed(() => tab.value !== 'procedimentos' && tab.value !== 'api')
+const generalTabRef       = ref()
+const companyTabRef       = ref()
 const notificationsTabRef = ref()
-const saving = ref(false)
+const saving              = ref(false)
 
 async function onSave(){
   if (saving.value) return

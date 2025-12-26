@@ -1,0 +1,57 @@
+{
+  "Utils": {
+    "AxiosAuth": {
+      "text": {
+        "no_valid_tenant_membership": "No valid tenant membership"
+      }
+    },
+    "Tests": {
+      "Color": {
+        "spec": {
+          "text": {
+            "hextorgba_converte_corretamente": "hexToRgba converte corretamente",
+            "lighten_e_darken_retornam": "lighten e darken retornam hex válidos",
+            "saturate_e_desaturate_mantem": "saturate e desaturate mantêm formato hex"
+          }
+        }
+      },
+      "PaletteEngine": {
+        "spec": {
+          "text": {
+            "carrega_preset_light_e": "carrega preset light e resolve tokens básicos",
+            "resolve_gradiente_start_end": "resolve gradiente start/end e compõe CSS"
+          }
+        }
+      },
+      "PasswordStrength": {
+        "spec": {
+          "text": {
+            "abcd1234": "Abcd1234!",
+            "abcdef12": "Abcdef12!",
+            "calcula_score_com_criterios": "calcula score com critérios comuns",
+            "maps_to_percent_and": "maps to percent and color",
+            "percentual_e_cor_coerentes": "percentual e cor coerentes com score",
+            "scores_empty_and_short": "scores empty and short passwords",
+            "scores_with_character_variety": "scores with character variety"
+          }
+        }
+      },
+      "Slugify": {
+        "spec": {
+          "text": {
+            "clinica_sao_joao_24h": "Clínica São João 24h",
+            "remove_acentos_e_espacos": "remove acentos e espaços, deixando hífens únicos"
+          }
+        }
+      },
+      "Theme": {
+        "spec": {
+          "text": {
+            "getseriescolors_retorna_quantidade_solicitada": "getSeriesColors retorna quantidade solicitada e ordem base",
+            "getvariantstyles_retorna_mapa_para": "getVariantStyles retorna mapa para variantes e trata purple como violet"
+          }
+        }
+      }
+    }
+  }
+}

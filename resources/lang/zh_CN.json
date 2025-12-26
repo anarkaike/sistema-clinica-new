@@ -2,6 +2,7 @@
     "(and :count more error)": "(还有 :count 个错误)",
     "(and :count more errors)": "(还有 :count 个错误)",
     "A decryption key is required.": "需要解密密钥。",
+    "agenda.recentAppointmentsCount": "近期预约数量",
     "All rights reserved.": "版权所有。",
     "Encrypted environment file already exists.": "加密环境配置文件已存在。",
     "Encrypted environment file not found.": "未找到加密环境配置文件。",
@@ -44,6 +45,5 @@
     "Unauthorized": "未授权",
     "Verify Email Address": "验证 E-mail",
     "Whoops!": "哎呀！",
-    "You are receiving this email because we received a password reset request for your account.": "您收到此电子邮件是因为我们收到了您帐户的密码重设请求。",
-    "agenda.recentAppointmentsCount": "近期预约数量"
+    "You are receiving this email because we received a password reset request for your account.": "您收到此电子邮件是因为我们收到了您帐户的密码重设请求。"
 }
