@@ -2,6 +2,75 @@ import './bootstrap';
 import 'flowbite';
 import '../css/tailwind.css'
 import '../css/app.scss'
+
+// Interceptador de logs do console para enviar para o backend
+if (typeof window !== 'undefined') {
+    const originalConsoleLog = console.log;
+    const originalConsoleWarn = console.warn;
+    const originalConsoleError = console.error;
+
+    const logQueue = [];
+    let debounceTimeout = null;
+
+    const sendLogsToBackend = async () => {
+        if (logQueue.length === 0) return;
+
+        const logsToSend = [...logQueue];
+        logQueue.length = 0; // Limpa a fila
+
+        try {
+            await fetch('/api/browser-logs', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({ logs: logsToSend }),
+            });
+        } catch (error) {
+            originalConsoleError('Failed to send logs to backend:', error);
+        }
+    };
+
+    const debounceSendLogs = () => {
+        if (debounceTimeout) {
+            clearTimeout(debounceTimeout);
+        }
+        debounceTimeout = setTimeout(sendLogsToBackend, 1000); // Envia logs a cada 1 segundo
+    };
+
+    const captureLog = (level, ...args) => {
+        const message = args.map(arg => {
+            if (typeof arg === 'object' && arg !== null) {
+                try {
+                    return JSON.stringify(arg);
+                } catch (e) {
+                    return '[Circular JSON]';
+                }
+            }
+            return String(arg);
+        }).join(' ');
+
+        logQueue.push({ level, message, timestamp: new Date().toISOString() });
+        debounceSendLogs();
+    };
+
+    console.log = (...args) => {
+        originalConsoleLog(...args);
+        captureLog('info', ...args);
+    };
+
+    console.warn = (...args) => {
+        originalConsoleWarn(...args);
+        captureLog('warn', ...args);
+    };
+
+    console.error = (...args) => {
+        originalConsoleError(...args);
+        captureLog('error', ...args);
+    };
+}
+
 // estilos globais são carregados via entrada CSS do Vite
 
 // Configuração simplificada do Day.js
