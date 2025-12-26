@@ -15,11 +15,12 @@ class LaravelBoost extends Server
     MARKDOWN;
 
     protected array $tools = [
-        \App\Mcp\Tools\DatabaseSchema::class,
-        \App\Mcp\Tools\ApplicationInfo::class,
-        \App\Mcp\Tools\ListEnvVars::class,
-        \App\Mcp\Tools\GetConfig::class,
-    ];
+                \App\Mcp\Tools\DatabaseSchema::class,
+                \App\Mcp\Tools\ApplicationInfo::class,
+                \App\Mcp\Tools\ListEnvVars::class,
+                \App\Mcp\Tools\GetConfig::class,
+                \App\Mcp\Tools\AiLogProcessor::class,
+            ];
 
     protected array $resources = [];
 

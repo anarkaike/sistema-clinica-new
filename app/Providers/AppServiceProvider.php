@@ -52,18 +52,6 @@ class AppServiceProvider extends ServiceProvider
             \App\Repositories\UserChangelogViewRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\RoleRepositoryInterface::class,
-            \App\Repositories\RoleRepository::class
-        );
-        $this->app->bind(
-            \App\Repositories\Contracts\PasswordResetTokenRepositoryInterface::class,
-            \App\Repositories\PasswordResetTokenRepository::class
-        );
-        $this->app->bind(
-            \App\Repositories\Contracts\ServiceRepositoryInterface::class,
-            \App\Repositories\ServiceRepository::class
-        );
-        $this->app->bind(
             \App\Repositories\Contracts\SaleRepositoryInterface::class,
             \App\Repositories\SaleRepository::class
         );
@@ -74,10 +62,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             \App\Repositories\Contracts\ServiceCategoryRepositoryInterface::class,
             \App\Repositories\ServiceCategoryRepository::class
-        );
-        $this->app->bind(
-            \App\Repositories\Contracts\MembershipRepositoryInterface::class,
-            \App\Repositories\MembershipRepository::class
         );
         $this->app->bind(
             \App\Repositories\Contracts\BusinessUnitRepositoryInterface::class,
@@ -101,6 +85,14 @@ class AppServiceProvider extends ServiceProvider
         });
         if (config('app.env') === 'production') {
             URL::forceScheme('https');
+        }
+
+        if ($this->app->runningInConsole()) {
+            \Illuminate\Support\Facades\Log::info('AppServiceProvider: registering console commands');
+            $this->commands([
+                \App\Console\Commands\TestAiLogProcessorCommand::class,
+                \App\Console\Commands\InspectMcpResponseCommand::class,
+            ]);
         }
         // Observers específicos (podem ter lógica customizada)
         \App\Models\AnamnesisAnswer::observe(\App\Observers\AnamnesisAnswerObserver::class);

@@ -95,7 +95,7 @@ import ApiKeysSettingsTab from './tabs/ApiKeysSettingsTab.vue'
 import AnamnesisSettingsTab from './tabs/AnamnesisSettingsTab.vue'
 import { useUrlParams } from '@composables/useUrlParams'
 
-import { useSettingsPage } from '@modules/settings/composables/useSettingsPage'
+import { useSettingsPage } from '@/modules/ui/composables/useSettingsPage'
 
 const {
   businessesPage,
