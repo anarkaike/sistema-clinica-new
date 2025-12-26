@@ -33,6 +33,7 @@
         <div :class="bodyContentClass" class="grid !pb-[60px] grid-cols-12 relative w-full mt-[98px] md:mt-[74px] pt-1 md:pt-2 px-0 md:px-2 mt-2 !mb-5 !space-y-2 !md:space-y-2 gap-2 md:gap-2 text-left">
           <slot />
           <slot name="body-content" />
+          <BusinessInfoBar class="col-span-12" />
         </div>
       </main>
 
@@ -40,6 +41,7 @@
         <template #footer-content><slot name="footer-content" /></template>
         <template #footer-actions><slot name="footer-actions" /></template>
       </FooterBar>
+      
       <AppGlobalModal />
     </div>
   </div>
@@ -57,6 +59,7 @@ import PageHeader from '../layout/PageHeader.vue'
 import FooterBar from '@components/layout/FooterBar.vue'
 import AppGlobalModal from '@/components/ui/AppGlobalModal.vue'
 import { useChangelog } from '@composables/useChangelog'
+import BusinessInfoBar from '@/modules/auth/components/BusinessInfoBar.vue'
 
 const page = usePage()
 const { t } = useI18n()

@@ -74,8 +74,6 @@
         <ProceduresCategorySettingsTab  v-else-if="tab==='procedimentos'" class="space-y-6" :businessUnit="selectedBusinessUnit" />
         <ApiKeysSettingsTab  v-else-if="tab==='api'" class="space-y-6" :businessUnit="selectedBusinessUnit" />
         <AnamnesisSettingsTab  v-else-if="tab==='anamnesis'" class="space-y-6" :businessUnit="selectedBusinessUnit" />
-
-        <BusinessInfoBar />
       </div>
     </template>
 
@@ -108,7 +106,6 @@ import {autoModules} from '@modules/auto/entities'
 import {storeToRefs} from 'pinia'
 import {DollarOutlined} from '@ant-design/icons-vue'
 import {useLayoutDensity} from '@composables/layoutDensity'
-import BusinessInfoBar from '@/modules/auth/components/BusinessInfoBar.vue'
 
 const { t } = useI18n()
 const { density: mobileView } = useLayoutDensity('ui:settingsLayoutDensity', 'normal')

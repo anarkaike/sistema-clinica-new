@@ -1,7 +1,7 @@
 <template>
-  <div class="w-full mb-2">
-    <div class="text-center font-[100px] py-[30px] text-slate-600">
-      Seus dados de sessão
+  <div class="w-full opacity-20 hover:opacity-100 transition-opacity duration-300 mt-[100px]  mb-[50x]">
+    <div class="text-center text-[50px] text-slate-300 mb-[50px]">
+      Dados de Sessão
     </div>
     <div class="flex flex-wrap items-center justify-between gap-5 px-3 pb-2">
       <div class="inline-flex flex items-center gap-5">
