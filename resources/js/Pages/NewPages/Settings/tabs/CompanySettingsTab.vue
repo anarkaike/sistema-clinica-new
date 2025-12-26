@@ -1,5 +1,5 @@
 <template>
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+  <div v-bind="$attrs" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
     <Card :title="t('settings.clinicInfo')" class="!w-full">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
@@ -193,28 +193,28 @@ const days = ['segunda','terça','quarta','quinta','sexta','sabado','domingo']
 function maskPhone(value) {
   if (!value) return ''
   let numbers = value.replace(/\D/g, '')
-  
+
   // Adiciona 55 se for número local (10 ou 11 dígitos) e não começar com 55
   if ((numbers.length === 10 || numbers.length === 11) && !numbers.startsWith('55')) {
     numbers = '55' + numbers
   }
-  
+
   // Limita a 13 dígitos (55 + 2 DDD + 9 dígitos)
   if (numbers.length > 13) numbers = numbers.slice(0, 13)
 
   let formatted = ''
-  
+
   if (numbers.length > 0) {
     formatted += '+' + numbers.substring(0, 2)
   }
-  
+
   if (numbers.length > 2) {
     formatted += ' (' + numbers.substring(2, 4)
   }
-  
+
   if (numbers.length > 4) {
     formatted += ') '
-    
+
     if (numbers.length < 12) {
         formatted += numbers.substring(4)
     } else if (numbers.length === 12) { // Fixo: +55 (34) 3232-2020
@@ -223,7 +223,7 @@ function maskPhone(value) {
         formatted += numbers.substring(4, 9) + '-' + numbers.substring(9, 13)
     }
   }
-  
+
   return formatted
 }
 
@@ -414,14 +414,14 @@ const replicateSchedule = (sourceDay, schedule) => {
 
     // Ensure day is open
     opened.value[targetDay] = true
-    
+
     // Initialize array if needed
     if (!workSchedules.value[targetDay]) {
       workSchedules.value[targetDay] = []
     }
 
     // Check for duplicate
-    const exists = workSchedules.value[targetDay].some(s => 
+    const exists = workSchedules.value[targetDay].some(s =>
       s.start === schedule.start && s.end === schedule.end
     )
 
@@ -430,7 +430,7 @@ const replicateSchedule = (sourceDay, schedule) => {
       count++
     }
   })
-  
+
   if (count > 0) {
       notifyI18n.successT('settings.scheduleReplicated')
   }
@@ -470,7 +470,7 @@ const saveAll = async () => {
         currency: unitCurrency.value,
         hours: hours
     }
-    
+
     try {
         if (props.businessUnit?.id || props.businessUnit?.business_unit_id) {
             const id = props.businessUnit.id || props.businessUnit.business_unit_id
