@@ -10,5 +10,8 @@ export type Sale = {
   notes?: string | null
   created_at?: string | null
   updated_at?: string | null
+  pre_sale_recommendations?: string | null
+  pos_sale_recommendations?: string | null
+  professionals?: any[] | null
 }
 
