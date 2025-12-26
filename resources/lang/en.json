@@ -2,6 +2,7 @@
     "(and :count more error)": "(and :count more error)",
     "(and :count more errors)": "(and :count more error)|(and :count more errors)|(and :count more errors)",
     "A decryption key is required.": "A decryption key is required.",
+    "agenda.recentAppointmentsCount": "Recent appointments count",
     "All rights reserved.": "All rights reserved.",
     "Encrypted environment file already exists.": "Encrypted environment file already exists.",
     "Encrypted environment file not found.": "Encrypted environment file not found.",
@@ -42,11 +43,10 @@
     "Toggle navigation": "Toggle navigation",
     "Too Many Requests": "Too Many Requests",
     "Unauthorized": "Unauthorized",
-    "Verify Email Address": "Verify Email Address",
-    "Whoops!": "Whoops!",
-    "You are receiving this email because we received a password reset request for your account.": "You are receiving this email because we received a password reset request for your account.",
-    "agenda.recentAppointmentsCount": "Recent appointments count",
     "users": {
         "newUser": "New User"
-    }
+    },
+    "Verify Email Address": "Verify Email Address",
+    "Whoops!": "Whoops!",
+    "You are receiving this email because we received a password reset request for your account.": "You are receiving this email because we received a password reset request for your account."
 }
