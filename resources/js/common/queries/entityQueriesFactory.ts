@@ -146,7 +146,7 @@ export function createEntityQueries<T>(deps: {
   function useById(businessId: number, id: number) {
     const store = useCatalog()
     return useQuery({
-      queryKey: (keys.record ? keys.record(businessId, id) : keys.byId(businessId, id)),
+      queryKey: (keys.record ? keys.record(businessId, id) : keys.detail(businessId, id)),
       queryFn: async () => {
         const entity = await api.getById(businessId, id)
         if (entity) store.upsert(entity)

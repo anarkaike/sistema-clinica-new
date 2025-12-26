@@ -52,13 +52,13 @@
           />
         </div>
         <div class="md:col-span-2 text-right">
-            <CreateUpdateButton :loading="props.saving" :disabled="props.saving" @click="emit('save')" />
+            <CreateUpdateButton :loading="props.saving" :disabled="props.saving" @click="saveAll" />
         </div>
       </div>
     </Card>
     <Card :title="t('settings.openingHours')" class="!w-full">
       <div class="flex items-center gap-2 mb-2">
-        <button class="h-8 px-3 rounded-md bg-neutral-100 text-sm">{{ t('settings.repeatHours') }}</button>
+        <button class="h-8 px-3 rounded-md bg-neutral-100 text-sm" @click="replicateSchedule(days[0], workSchedules[days[0]][0])">{{ t('settings.repeatHours') }}</button>
       </div>
       <div class="grid grid-cols-1 gap-2">
         <div v-for="d in days" :key="d" class="rounded-md border border-neutral-200 p-3 flex items-center gap-5">
@@ -110,7 +110,7 @@
                     <div v-if="deleteConfirm[d]?.[index]" class="absolute z-50 bottom-full left-1/2 transform -translate-x-1/2 mb-2">
                       <GlobalButton
                         :confirm="true"
-                        :confirm-text="t('NewPages.Settings.Tabs.CompanySettingsTab.confirmDeletePeriod', { start: workSchedules.value[d][index].start, end: workSchedules.value[d][index].end })"
+                        :confirm-text="t('NewPages.Settings.Tabs.CompanySettingsTab.confirmDeletePeriod', { start: workSchedules[d][index].start, end: workSchedules[d][index].end })"
                         @confirm="executeDelete(d, index)"
                         @click="cancelDelete(d, index)"
                         class="shadow-lg border border-gray-200"
@@ -130,7 +130,7 @@
                     @clear="exitEditMode(d, index)"
                     :popover="true"
                     :sticky-popover="true"
-                    ref="timePickerRefs"
+                    
                     :data-day="d"
                   />
                 </template>
@@ -147,7 +147,7 @@
                 @clear="clearEditingSchedule(d)"
                 :popover="true"
                 :sticky-popover="true"
-                ref="timePickerRefs"
+                
                 :data-day="d"
               />
             </div>
@@ -171,7 +171,8 @@ import { useI18n } from 'vue-i18n'
 import * as notifyI18n from '@components/ui/notify-i18n'
 import { putJSON } from '@services/http'
 const { t } = useI18n()
-import { autoModules } from '@modules/auto/entities'
+import { computed } from 'vue'
+import { useBusinessUnitsPage } from '@modules/business_units/composables/useBusinessUnitsPage'
 
 const props = defineProps({
   businessUnit: { type: Object, default: () => null },
@@ -179,308 +180,10 @@ const props = defineProps({
   saving: { type: Boolean, default: false },
 })
 
+const businessId = computed(() => props.businessUnit?.id || props.businessUnit?.business_unit_id)
+const { unitName, unitEmail, unitPhone, unitTimezone, unitAddress, unitCurrency, days, opened, workSchedules, editingMode, editingSchedule, deleteConfirm, maskPhone, enterEditMode, exitEditMode, saveEditedSchedule, confirmDelete, executeDelete, cancelDelete, updateScheduleStart, updateScheduleEnd, saveSchedule, clearEditingSchedule, replicateSchedule, saveAll, hasEditingPeriod } = useBusinessUnitsPage(businessId)
+
 const emit = defineEmits(['save'])
-
-const unitName = ref(props.businessUnit?.name || '')
-const unitEmail = ref(props.businessUnit?.email || '')
-const unitPhone = ref(props.businessUnit?.phone || '')
-const unitTimezone = ref(props.businessUnit?.timezone || '')
-const unitAddress = ref(props.businessUnit?.address || '')
-const unitCurrency = ref(props.businessUnit?.currency || 'BRL')
-const days = ['segunda','terça','quarta','quinta','sexta','sabado','domingo']
-
-// Phone Mask
-function maskPhone(value) {
-  if (!value) return ''
-  let numbers = value.replace(/\D/g, '')
-
-  // Adiciona 55 se for número local (10 ou 11 dígitos) e não começar com 55
-  if ((numbers.length === 10 || numbers.length === 11) && !numbers.startsWith('55')) {
-    numbers = '55' + numbers
-  }
-
-  // Limita a 13 dígitos (55 + 2 DDD + 9 dígitos)
-  if (numbers.length > 13) numbers = numbers.slice(0, 13)
-
-  let formatted = ''
-
-  if (numbers.length > 0) {
-    formatted += '+' + numbers.substring(0, 2)
-  }
-
-  if (numbers.length > 2) {
-    formatted += ' (' + numbers.substring(2, 4)
-  }
-
-  if (numbers.length > 4) {
-    formatted += ') '
-
-    if (numbers.length < 12) {
-        formatted += numbers.substring(4)
-    } else if (numbers.length === 12) { // Fixo: +55 (34) 3232-2020
-        formatted += numbers.substring(4, 8) + '-' + numbers.substring(8, 12)
-    } else { // Celular: +55 (34) 97687-1674
-        formatted += numbers.substring(4, 9) + '-' + numbers.substring(9, 13)
-    }
-  }
-
-  return formatted
-}
-
-watch(unitPhone, (newVal) => {
-  const masked = maskPhone(newVal)
-  if (masked !== newVal) {
-    unitPhone.value = masked
-  }
-})
-const closed = ref({})
-const opened = ref({})
-const workSchedules = ref({})
-const editingSchedule = ref({})
-const editingIndex = ref({})
-const timePickerRefs = ref({})
-const editingMode = ref({}) // Novo estado para controlar modo de edição por período
-const deleteConfirm = ref({}) // Estado para controlar popover de confirmação de exclusão
-
-// Map frontend days to backend day_of_week
-const dayMap = {
-  'domingo': 0,
-  'segunda': 1,
-  'terça': 2,
-  'quarta': 3,
-  'quinta': 4,
-  'sexta': 5,
-  'sabado': 6
-}
-
-// Inverse map for loading
-const dayMapInverse = {
-  0: 'domingo',
-  1: 'segunda',
-  2: 'terça',
-  3: 'quarta',
-  4: 'quinta',
-  5: 'sexta',
-  6: 'sabado'
-}
-
-
-watch(() => props.businessUnit, (bu) => {
-  unitName.value = bu?.name || ''
-  unitEmail.value = bu?.email || ''
-  unitPhone.value = bu?.phone || ''
-  unitTimezone.value = bu?.timezone || ''
-  unitAddress.value = bu?.address || ''
-  unitCurrency.value = bu?.currency || 'BRL'
-
-  // Clear existing
-  days.forEach(day => {
-    opened.value[day] = false
-    workSchedules.value[day] = []
-  })
-
-  if (bu?.hours && Array.isArray(bu.hours)) {
-    bu.hours.forEach(h => {
-        const dayName = dayMapInverse[h.day_of_week]
-        if (dayName) {
-            if (!h.is_closed && h.opening_time && h.closing_time) {
-                opened.value[dayName] = true
-                const start = h.opening_time.substring(0, 5)
-                const end = h.closing_time.substring(0, 5)
-                workSchedules.value[dayName].push({ start, end })
-            }
-        }
-    })
-  }
-}, { immediate: true, deep: true })
-
-// Inicializar dados reativos
-days.forEach(day => {
-  if (!workSchedules.value[day]) {
-    opened.value[day] = false
-    workSchedules.value[day] = []
-  }
-  editingSchedule.value[day] = { start: '', end: '' }
-  editingIndex.value[day] = null
-  editingMode.value[day] = {} // Objeto para controlar modo de edição por período
-  deleteConfirm.value[day] = {} // Objeto para controlar popover de confirmação de exclusão
-})
-
-// Funções para gerenciar horários
-const enterEditMode = (day, index) => {
-  const schedule = workSchedules.value[day][index]
-  editingSchedule.value[day] = { ...schedule }
-  editingIndex.value[day] = index
-  editingMode.value[day][index] = true
-
-  // Abrir o popover programaticamente após o próximo tick
-  nextTick(() => {
-    const ref = timePickerRefs.value[day]
-    if (ref && ref.$el && ref.$el.querySelector) {
-      // Tentar encontrar o botão dentro do componente e clicar para abrir o popover
-      const button = ref.$el.querySelector('button')
-      if (button) {
-        button.click()
-      }
-    }
-  })
-}
-
-const exitEditMode = (day, index) => {
-  editingMode.value[day][index] = false
-  editingSchedule.value[day] = { start: '', end: '' }
-  editingIndex.value[day] = null
-}
-
-const saveEditedSchedule = (day, index) => {
-  const schedule = editingSchedule.value[day]
-  if (schedule.start && schedule.end) {
-    workSchedules.value[day][index] = { ...schedule }
-    exitEditMode(day, index)
-  }
-}
-
-const hasEditingPeriod = (day) => {
-  const dayEditingMode = editingMode.value[day]
-  return dayEditingMode && Object.values(dayEditingMode).some(mode => mode === true)
-}
-
-const confirmDelete = (day, index) => {
-  // Mostrar popover de confirmação de exclusão
-  deleteConfirm.value[day][index] = true
-}
-
-const executeDelete = (day, index) => {
-  // Executar exclusão após confirmação
-  removeSchedule(day, index)
-  deleteConfirm.value[day][index] = false
-}
-
-const cancelDelete = (day, index) => {
-  // Cancelar exclusão
-  deleteConfirm.value[day][index] = false
-}
-
-const updateScheduleStart = (day, start) => {
-  editingSchedule.value[day].start = start
-}
-
-const updateScheduleEnd = (day, end) => {
-  editingSchedule.value[day].end = end
-}
-
-const saveSchedule = (day) => {
-  const schedule = editingSchedule.value[day]
-  if (schedule.start && schedule.end) {
-    if (editingIndex.value[day] !== null) {
-      // Editando horário existente
-      workSchedules.value[day][editingIndex.value[day]] = { ...schedule }
-    } else {
-      // Adicionando novo horário
-      if (!workSchedules.value[day]) {
-        workSchedules.value[day] = []
-      }
-      workSchedules.value[day].push({ ...schedule })
-    }
-    // Limpar dados completamente para o botão voltar ao estado inicial
-    nextTick(() => {
-      clearEditingSchedule(day)
-    })
-  }
-}
-
-const clearEditingSchedule = (day) => {
-  // Forçar limpeza completa para o botão voltar ao estado "Adicionar Horários"
-  editingSchedule.value[day] = { start: '', end: '' }
-  editingIndex.value[day] = null
-
-  // Forçar reatividade do Vue
-  const temp = editingSchedule.value[day]
-  editingSchedule.value[day] = { start: '', end: '' }
-  editingSchedule.value[day] = temp
-  editingSchedule.value[day] = { start: '', end: '' }
-}
-
-const removeSchedule = (day, index) => {
-  if (workSchedules.value[day]) {
-    workSchedules.value[day].splice(index, 1)
-  }
-}
-
-const replicateSchedule = (sourceDay, schedule) => {
-  let count = 0
-  days.forEach(targetDay => {
-    if (targetDay === sourceDay) return
-
-    // Ensure day is open
-    opened.value[targetDay] = true
-
-    // Initialize array if needed
-    if (!workSchedules.value[targetDay]) {
-      workSchedules.value[targetDay] = []
-    }
-
-    // Check for duplicate
-    const exists = workSchedules.value[targetDay].some(s =>
-      s.start === schedule.start && s.end === schedule.end
-    )
-
-    if (!exists) {
-      workSchedules.value[targetDay].push({ ...schedule })
-      count++
-    }
-  })
-
-  if (count > 0) {
-      notifyI18n.successT('settings.scheduleReplicated')
-  }
-}
-
-
-
-const saveAll = async () => {
-    const hours = []
-    days.forEach(day => {
-        const dayIdx = dayMap[day]
-        if (opened.value[day] && workSchedules.value[day].length > 0) {
-            workSchedules.value[day].forEach(sch => {
-                hours.push({
-                    day_of_week: dayIdx,
-                    opening_time: sch.start,
-                    closing_time: sch.end,
-                    is_closed: false
-                })
-            })
-        } else {
-             hours.push({
-                day_of_week: dayIdx,
-                opening_time: null,
-                closing_time: null,
-                is_closed: true
-             })
-        }
-    })
-
-    const payload = {
-        name: unitName.value,
-        email: unitEmail.value,
-        timezone: unitTimezone.value,
-        phone: unitPhone.value,
-        address: unitAddress.value,
-        currency: unitCurrency.value,
-        hours: hours
-    }
-
-    try {
-        if (props.businessUnit?.id || props.businessUnit?.business_unit_id) {
-            const id = props.businessUnit.id || props.businessUnit.business_unit_id
-            await autoModules.business_units.api.update(id, payload)
-        }
-    } catch (e) {
-        console.error('Failed to save business unit settings', e)
-        throw e
-    }
-}
 
 defineExpose({ saveAll })
 </script>
