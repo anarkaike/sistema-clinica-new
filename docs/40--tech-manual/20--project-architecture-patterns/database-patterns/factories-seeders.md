@@ -1,6 +1,16 @@
-# Factories e Seeders - Dados de Teste
+---
+title: Factories e Seeders
+subtitle: Dados de Teste e População Inicial
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+[⬅️ Voltar para Padrões de Banco de Dados](README.md)
+
+# 🌱 Factories e Seeders - Dados de Teste
+
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 ## Visão Geral
 
@@ -171,7 +181,3 @@ Service::factory()->inactive()->create();
 - **Exemplos**: 
   - `database/factories/ServiceFactory.php`
   - `database/factories/UserFactory.php`
-
----
-
-**Última atualização**: 2025-01-XX
