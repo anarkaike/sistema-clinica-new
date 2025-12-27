@@ -55,41 +55,6 @@ Nossa documentação segue uma **Filosofia de "Docs as Code"**, onde a documenta
 
 ---
 
-#### 🧱 Componentes Globais
-Estes elementos devem estar presentes em quase todos os arquivos para garantir a padronização.
-
-##### 1. Cabeçalho de Navegação (Breadcrumbs)
-Situa o leitor na árvore de diretórios e fornece links rápidos para retornar aos níveis superiores.
-```markdown
-> 🍞 **Caminho**: [Home](../../README.md) > [Seção Pai](../README.md) > Esta Página
-```
-
-##### 2. Metadados do Documento (Frontmatter-like)
-Informações rápidas sobre a última atualização e responsabilidade.
-```markdown
-# 🏷️ Título da Página (H1)
-**Subtítulo descritivo em negrito que resume o objetivo.**
-> 📅 **Última Atualização**: 2024-03-20 | 👤 **Autor**: Nome
-```
-
-##### 3. Blocos de Destaque (Admonitions)
-Use a sintaxe de alertas do GitHub para hierarquizar a informação.
-
-*   `> [!NOTE]` (Nota): Informações neutras, contexto adicional.
-*   `> [!TIP]` (Dica): Atalhos, produtividade, "pulo do gato".
-*   `> [!IMPORTANT]` (Importante): Dados cruciais para o entendimento.
-*   `> [!WARNING]` (Atenção): Riscos, erros comuns, coisas a evitar.
-*   `> [!CAUTION]` (Cuidado): Ações destrutivas ou críticas.
-
-##### 4. Rodapé "Veja Também"
-Obrigatório no final de cada arquivo para manter a teia de conhecimento conectada.
-```markdown
-> 🔗 **Veja também**:
-> *   **[Link Relacionado](../path.md)**: Descrição curta.
-```
-
----
-
 #### 📄 Detalhamento dos Templates
 Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicação de seus blocos internos.
 
