@@ -81,7 +81,7 @@ Before implementing, identify the nature of the task and consult the specific gu
 
 ## 🧪 Testing Philosophy
 - **Colocation**: Frontend tests live inside the module: `resources/js/modules/{domain}/__tests__`.
-- **Backend Tests**: Feature tests live in `tests/Feature/{Domain}`.
+- **Backend Tests**: Feature tests live in `tests/Feature/{Domain}` (PHPUnit).
 - **Rule**: If you break it, you fix it. If you add it, you test it.
 
 ## 📚 Comprehensive Documentation Index
