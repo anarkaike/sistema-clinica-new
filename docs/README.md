@@ -199,13 +199,107 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
             - [`11--new-entity-guide.md`](40--tech-manual/40--entities/11--new-entity-guide.md): Guia passo-a-passo para criar novas entidades.
             - [`22--entity-page-list.md`](40--tech-manual/40--entities/22--entity-page-list.md): Mapeamento de Entidades vs Páginas do Sistema.
             - **[`entities/`](40--tech-manual/40--entities/entities/)**: Documentação detalhada de cada entidade (Model).
+                - [`anamnesis.entity.md`](40--tech-manual/40--entities/entities/anamnesis.entity.md): Fichas de Anamnese.
+                - [`appointment.entity.md`](40--tech-manual/40--entities/entities/appointment.entity.md): Agendamentos e Consultas.
+                - [`business.entity.md`](40--tech-manual/40--entities/entities/business.entity.md): Clínicas (Tenants).
+                - [`business_unit.entity.md`](40--tech-manual/40--entities/entities/business_unit.entity.md): Unidades de Negócio.
+                - [`doc.entity.md`](40--tech-manual/40--entities/entities/doc.entity.md): Documentos e Arquivos (GED).
+                - [`lookup.entity.md`](40--tech-manual/40--entities/entities/lookup.entity.md): Tabelas Auxiliares e Dicionários.
+                - [`market_vertical.entity.md`](40--tech-manual/40--entities/entities/market_vertical.entity.md): Segmentos de Mercado.
+                - [`membership.entity.md`](40--tech-manual/40--entities/entities/membership.entity.md): Vínculo Usuário-Clínica.
+                - [`module.entity.md`](40--tech-manual/40--entities/entities/module.entity.md): Módulos do Sistema.
+                - [`notification.entity.md`](40--tech-manual/40--entities/entities/notification.entity.md): Notificações do Sistema.
+                - [`patient.entity.md`](40--tech-manual/40--entities/entities/patient.entity.md): Pacientes.
+                - [`permission.entity.md`](40--tech-manual/40--entities/entities/permission.entity.md): Permissões de Acesso.
+                - [`plan.entity.md`](40--tech-manual/40--entities/entities/plan.entity.md): Planos e Assinaturas SaaS.
+                - [`role.entity.md`](40--tech-manual/40--entities/entities/role.entity.md): Papéis de Usuário.
+                - [`sale.entity.md`](40--tech-manual/40--entities/entities/sale.entity.md): Vendas e Orçamentos.
+                - [`sale_item.entity.md`](40--tech-manual/40--entities/entities/sale_item.entity.md): Itens de Venda.
+                - [`service.entity.md`](40--tech-manual/40--entities/entities/service.entity.md): Serviços Oferecidos.
+                - [`service_package.entity.md`](40--tech-manual/40--entities/entities/service_package.entity.md): Pacotes de Serviços.
+                - [`taxonomy.entity.md`](40--tech-manual/40--entities/entities/taxonomy.entity.md): Categorias e Classificações.
+                - [`transaction.entity.md`](40--tech-manual/40--entities/entities/transaction.entity.md): Transações Financeiras.
+                - [`user_professional.entity.md`](40--tech-manual/40--entities/entities/user_professional.entity.md): Profissionais de Saúde.
+                - [`users.entity.md`](40--tech-manual/40--entities/entities/users.entity.md): Usuários do Sistema.
+                - [`work_schedule.entity.md`](40--tech-manual/40--entities/entities/work_schedule.entity.md): Escalas de Trabalho.
         - **[`50--devops/`](40--tech-manual/50--devops/)** _(Infraestrutura)_
-            - [`README.md`](40--tech-manual/50--devops/README.md): Guia de Infraestrutura e Deploy.
-            - [`render-blueprint.md`](40--tech-manual/50--devops/render-blueprint.md): Configuração para Render.com.
-        - **[`60--known-errors/`](40--tech-manual/60--known-errors/)** _(Erros Conhecidos)_
-            - [`README.md`](40--tech-manual/60--known-errors/README.md): Base de conhecimento de erros e soluções.
-    - **[`55--tech-stack/`](55--tech-stack/)** _(Tecnologias)_
-        - [`README.md`](55--tech-stack/README.md): Índice de tecnologias.
-        - [`laravel.md`](55--tech-stack/laravel.md): Framework Backend.
-        - [`vue.md`](55--tech-stack/vue.md): Framework Frontend.
-        - ... (e muitos outros)
+            - [`README.md`](40--tech-manual/50--devops/README.md): Visão geral de DevOps.
+            - [`render-blueprint.md`](40--tech-manual/50--devops/render-blueprint.md): Configuração de Deploy no Render.
+        - **[`60--known-errors/`](40--tech-manual/60--known-errors/)** _(Base de Conhecimento)_
+            - [`README.md`](40--tech-manual/60--known-errors/README.md): Soluções para erros conhecidos.
+        - **[`80--backlog/`](40--tech-manual/80--backlog/)** _(Débitos Técnicos)_
+            - [`README.md`](40--tech-manual/80--backlog/README.md): Lista de melhorias e débitos técnicos.
+    - **[`55--tech-stack/`](55--tech-stack/)** _(Pilha Tecnológica)_
+        - [`README.md`](55--tech-stack/README.md): Visão geral das tecnologias utilizadas.
+        - [`ant-design-vue.md`](55--tech-stack/ant-design-vue.md): Biblioteca de Componentes UI.
+        - [`apexcharts.md`](55--tech-stack/apexcharts.md): Biblioteca de Gráficos.
+        - [`dayjs.md`](55--tech-stack/dayjs.md): Manipulação de Datas e Horas.
+        - [`flysystem-s3.md`](55--tech-stack/flysystem-s3.md): Armazenamento de Arquivos (S3).
+        - [`fullcalendar.md`](55--tech-stack/fullcalendar.md): Componente de Calendário.
+        - [`inertia.md`](55--tech-stack/inertia.md): Protocolo de Monólito Moderno.
+        - [`laravel.md`](55--tech-stack/laravel.md): Framework PHP Backend.
+        - [`laravel-orion.md`](55--tech-stack/laravel-orion.md): API REST e JSON-API.
+        - [`laravel-sanctum.md`](55--tech-stack/laravel-sanctum.md): Autenticação SPA/API.
+        - [`mailersend.md`](55--tech-stack/mailersend.md): Serviço de Envio de Emails.
+        - [`php.md`](55--tech-stack/php.md): Linguagem de Programação Backend.
+        - [`phpunit.md`](55--tech-stack/phpunit.md): Framework de Testes Backend.
+        - [`pinia.md`](55--tech-stack/pinia.md): Gerenciamento de Estado Global.
+        - [`playwright.md`](55--tech-stack/playwright.md): Testes End-to-End (E2E).
+        - [`postgresql.md`](55--tech-stack/postgresql.md): Sistema de Banco de Dados Relacional.
+        - [`redis.md`](55--tech-stack/redis.md): Cache e Filas em Memória.
+        - [`tailwind-css.md`](55--tech-stack/tailwind-css.md): Framework CSS Utilitário.
+        - [`tanstack-query.md`](55--tech-stack/tanstack-query.md): Gerenciamento de Estado de Servidor.
+        - [`typescript.md`](55--tech-stack/typescript.md): Superset Tipado de JavaScript.
+        - [`vee-validate-zod.md`](55--tech-stack/vee-validate-zod.md): Validação de Formulários e Schemas.
+        - [`vitest.md`](55--tech-stack/vitest.md): Runner de Testes Unitários Frontend.
+        - [`vue.md`](55--tech-stack/vue.md): Framework JavaScript Reativo.
+    - **[`70--external/`](70--external/)** _(Recursos Externos)_
+        - [`README.md`](70--external/README.md): Links e referências externas.
+        - [`EvolutionAPI.postman_collection.json`](70--external/EvolutionAPI.postman_collection.json): Collection Postman da API de Mensagens.
+    - **[`80--analyses-wip/`](80--analyses-wip/)** _(Análises em Progresso)_
+        - [`README.md`](80--analyses-wip/README.md): Índice de análises e rascunhos.
+        - [`MELHORIAS-README.md`](80--analyses-wip/MELHORIAS-README.md): Propostas de melhoria para documentação.
+        - [`O_QUE_FALTA.md`](80--analyses-wip/O_QUE_FALTA.md): Lista de pendências identificadas.
+        - [`PLANO-ACAO-MELHORIAS.md`](80--analyses-wip/PLANO-ACAO-MELHORIAS.md): Plano de ação para refatoração.
+        - [`PLANO-ACAO-RESUMO.md`](80--analyses-wip/PLANO-ACAO-RESUMO.md): Resumo executivo de melhorias.
+        - [`RELATORIO-ENTIDADES-INCOMPLETAS.md`](80--analyses-wip/RELATORIO-ENTIDADES-INCOMPLETAS.md): Relatório de cobertura de docs.
+        - [`RELATORIO-PADROES-E-LACUNAS.md`](80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md): Análise de conformidade com padrões.
+        - [`TESTES-FALTANTES-SERVICE-PACKAGES.md`](80--analyses-wip/TESTES-FALTANTES-SERVICE-PACKAGES.md): Lacunas de teste em pacotes.
+        - [`analise-cobertura-business-businessunit.md`](80--analyses-wip/analise-cobertura-business-businessunit.md): Análise de cobertura de testes.
+        - [`analise-cobertura-testes-lookup.md`](80--analyses-wip/analise-cobertura-testes-lookup.md): Análise de testes de lookup.
+        - [`analise-testes-api-keys.md`](80--analyses-wip/analise-testes-api-keys.md): Análise de segurança de API Keys.
+        - [`analise-testes-service-categories.md`](80--analyses-wip/analise-testes-service-categories.md): Análise de categorias de serviço.
+        - [`relatorio-cobertura-service-categories.md`](80--analyses-wip/relatorio-cobertura-service-categories.md): Relatório final de cobertura.
+    - **[`90--legacies/`](90--legacies/)** _(Legado)_
+        - [`README.md`](90--legacies/README.md): Documentação de sistemas e códigos antigos.
+        - **[`history/`](90--legacies/history/)**: Histórico de banco de dados e decisões.
+            - [`DATABASE_ERD.md`](90--legacies/history/DATABASE_ERD.md): Diagrama ER de versões anteriores.
+            - [`MULTI_TENANT_SECURITY.md`](90--legacies/history/MULTI_TENANT_SECURITY.md): Análise da segurança multi-tenant legada.
+            - [`SEEDERS.md`](90--legacies/history/SEEDERS.md): Histórico de estratégias de seeders.
+            - [`TABELAS_MULTI_TENANT.md`](90--legacies/history/TABELAS_MULTI_TENANT.md): Estrutura de tabelas legadas.
+        - **[`legacy-system-react/`](90--legacies/legacy-system-react/)**: Dump e schemas do sistema antigo em React.
+            - [`0000_baseline_schema.sql`](90--legacies/legacy-system-react/0000_baseline_schema.sql): Schema base SQL.
+            - [`0001_baseline_rls.sql`](90--legacies/legacy-system-react/0001_baseline_rls.sql): Row Level Security (RLS) SQL.
+            - [`0002_baseline_seeds.sql`](90--legacies/legacy-system-react/0002_baseline_seeds.sql): Seeds base SQL.
+            - [`0003_database_objects.sql`](90--legacies/legacy-system-react/0003_database_objects.sql): Objetos de banco SQL.
+            - [`0004_expand_demo_schedules.sql`](90--legacies/legacy-system-react/0004_expand_demo_schedules.sql): Expansão de agendamentos demo SQL.
+            - [`schema.ts`](90--legacies/legacy-system-react/schema.ts): Schema TypeScript do sistema legado.
+    - **[`99--tmps/`](99--tmps/)** _(Temporários)_
+        - [`README.md`](99--tmps/README.md): Área de arquivos temporários e descartáveis.
+        - [`theme.json`](99--tmps/theme.json): Configuração de tema temporária.
+    - **[`doc-templates/`](doc-templates/)** _(Modelos de Documentação)_
+        - [`README.md`](doc-templates/README.md): Guia de uso dos templates.
+        - [`00-folder-readme.md`](doc-templates/00-folder-readme.md): Template para README de diretório.
+        - [`01-entity.md`](doc-templates/01-entity.md): Template para documentação de Entidade.
+        - [`02-tech-pattern.md`](doc-templates/02-tech-pattern.md): Template para Padrão Técnico.
+        - [`03-task-feature.md`](doc-templates/03-task-feature.md): Template para Tarefa ou Feature.
+        - [`04-analysis-rfc.md`](doc-templates/04-analysis-rfc.md): Template para RFC ou Análise Técnica.
+        - [`05-user-guide.md`](doc-templates/05-user-guide.md): Template para Guia do Usuário.
+        - [`06-bug-error.md`](doc-templates/06-bug-error.md): Template para Relatório de Bug/Erro.
+        - [`07-business-rule.md`](doc-templates/07-business-rule.md): Template para Regra de Negócio.
+        - [`08-tech-stack-item.md`](doc-templates/08-tech-stack-item.md): Template para Item de Stack Tecnológica.
+---
+
+<div align="center">
+  <small>Documentação mantida com 💜 pelo time Alpha Clinic</small>
+</div>

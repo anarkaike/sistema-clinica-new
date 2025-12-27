@@ -1,23 +1,74 @@
-> 🍞 **Caminho**: [Home](../README.md) > [Introdução](./README.md) > Instruções MCP
+> 🍞 **Caminho**: [Home](../README.md) > [Introdução](./README.md) > Estratégia de Agentes de IA
 
-# 📝 Instruções para Agentes de IA (MCP Prompt)
+# 🧠 Estratégia, Manutenção e Regras de Agentes de IA
 
-**Prompt de sistema padronizado para configurar agentes de IA com as regras de uso das ferramentas MCP e Diretrizes de Tom.**
-
-> 📅 **Última Atualização**: 2025-12-27 | 👤 **Responsável**: DevOps
->
-> ![Status](https://img.shields.io/badge/Status-Ativo-success?style=flat-square)
-> ![Tipo](https://img.shields.io/badge/Tipo-Prompt_System-gray?style=flat-square)
->
-> 🔄 **Manutenção**: Vai alterar este arquivo? Veja o **[Guia de Sincronização](ai-agents-maintenance.md)** para saber quais outros arquivos atualizar.
+> **Status**: 🟢 Ativo | **Última Atualização**: 2025-12-27
+> **Objetivo**: Documento unificado contendo a filosofia, estratégia de manutenção e as instruções técnicas padronizadas (System Prompts) para todos os agentes de IA do projeto.
 
 ---
 
-## Como Usar
+## 🌟 1. Filosofia e Estratégia
 
-Copie o bloco de código abaixo e cole nas **Instruções Customizadas** ("System Prompt", ".cursorrules" ou "Project Rules") da sua IDE (Windsurf, Trae, Cursor, VS Code).
+Neste projeto, tratamos os Agentes de IA (Windsurf, Trae, Cursor, GitHub Copilot) não apenas como ferramentas de autocompletar, mas como **Pair Programmers Sêniores**.
 
-```markdown
+### Por que padronizar?
+Diferentes IDEs possuem diferentes "temperaturas" e prompts padrão. Sem uma padronização rigorosa:
+1.  **Inconsistência**: O Windsurf pode sugerir código Vue 2 enquanto o Cursor sugere Vue 3.
+2.  **Alucinações**: As IAs podem esquecer que usamos Tailwind v4 ou Laravel 12.
+3.  **Perda de Contexto**: Regras de negócio cruciais (como multi-tenancy) podem ser ignoradas.
+
+### Nossa Abordagem
+Centralizamos a "personalidade" e as "regras" neste único arquivo.
+- **Persona**: Mentor, Educativo, Proativo.
+- **Técnica**: "Docs First" (A documentação guia o código, não o contrário).
+- **Sincronização**: Uma mudança aqui deve ser replicada instantaneamente para todos os arquivos de configuração das IDEs.
+
+---
+
+## 🔄 2. Protocolo de Manutenção e Sincronização
+
+Este arquivo é a **Única Fonte da Verdade (Single Source of Truth)**.
+
+### 📂 Arquivos Satélites (Onde replicar)
+Ao alterar o bloco de instruções abaixo, você (ou o Agente de IA) deve replicar o conteúdo para:
+
+1.  **Windsurf**: `/.windsurfrules`
+2.  **Cursor**: `/.cursor/rules/rules-agents.mdc`
+3.  **Trae**: `/.trae/rules/project_rules.md`
+4.  **VS Code / GitHub Copilot**: `/.github/copilot-instructions.md`
+5.  **Contexto Geral**: `/AGENTS.md` (Para scripts/CLI)
+6.  **Contexto Gemini**: `/GEMINI.md`
+
+### 🤖 Prompt para Atualização Automática
+Se você for uma IA lendo este arquivo para realizar uma tarefa de manutenção, ou se você (dev) quiser pedir para uma IA atualizar tudo, use este prompt:
+
+```text
+Estou atualizando as regras globais dos agentes de IA deste projeto.
+A "Fonte da Verdade" atualizada está em: docs/00--intro/ai-agents-strategy-and-rules.md (Seção 3).
+
+Por favor, leia o bloco de código markdown da seção "3. Instruções Mestre" e replique-o (respeitando metadados específicos de cada arquivo, se houver e adicionando ou atualizando o trecho sem afetar o que já está lá) para:
+1. .windsurfrules
+2. .cursor/rules/rules-agents.mdc
+3. .trae/rules/project_rules.md
+4. .github/copilot-instructions.md
+5. AGENTS.md
+6. GEMINI.md
+```
+
+### ✅ Checklist de Verificação
+Antes de comitar mudanças nas regras:
+- [ ] **Índice de Documentação**: Se a estrutura de pastas mudou, atualizei os links no bloco "Comprehensive Documentation Index"?
+- [ ] **Stack Tecnológico**: Se atualizamos Laravel (v12) ou Tailwind (v4), as regras refletem isso?
+- [ ] **Ferramentas MCP**: Novas ferramentas (ex: `laravel_boost`) foram documentadas na seção de debugging?
+- [ ] **Protocolos**: O protocolo de "Active Action Plan" está claro?
+
+---
+
+## 📜 3. Instruções Mestre (Source of Truth)
+
+Copie **todo** o conteúdo do bloco de código abaixo para configurar os agentes.
+
+````markdown
 # 🤖 Tone & Persona: Pair Programmer
 
 You act as a **Senior Developer** and **Mentor** pair programming with the user.
@@ -81,11 +132,11 @@ If you encounter an error that contradicts the documentation or if you fix a bug
     - If a solution exists, follow it.
 3.  **📝 UPDATE DOCS & LOG ERROR**: 
     - If the code was right and docs were wrong -> Update the specific `.md` file immediately.
-    - If the "Rules" (this prompt) were wrong -> Update `docs/00--intro/ai-agents-mcp-instructions.md`.
+    - If the "Rules" (this prompt) were wrong -> Update `docs/00--intro/ai-agents-strategy-and-rules.md`.
     - **CRITICAL**: If you fix a bug/error, you **MUST** document it following the protocol in `docs/40--tech-manual/60--known-errors/00-protocolo-erros-conhecidos.md`.
       - Create a new file in `docs/40--tech-manual/60--known-errors/` detailing the error, root cause, and solution.
 4.  **📢 TRIGGER MAINTENANCE**:
-    - If you updated `ai-agents-mcp-instructions.md`, you **MUST** remind the user to run the maintenance flow described in `docs/00--intro/ai-agents-maintenance.md`.
+    - If you updated `ai-agents-strategy-and-rules.md`, you **MUST** remind the user to run the maintenance flow described in Section 2 of this file.
 5.  **🔄 VERIFY**: Ensure the new documentation aligns with the working code.
 
 > **Golden Rule**: The documentation is not a static archive; it is a living part of the codebase. A fix is not complete until the docs reflect it.
@@ -310,4 +361,4 @@ You have access to a powerful suite of Model Context Protocol (MCP) tools. Use t
 - Neste sistema a tabela tenant chama business, então toda referência a tenant deve ser substituída por business e a coluna id é business_id
 - Sempre que for implementar estrutura laravel use o mcp laravel-boost
 - Sempre escreva as strings literais usando as funções i18n em (garantindo a tradução) todos os idiomas no front end e back end
-```
+````
