@@ -1,8 +1,26 @@
-# Especificação de Migração de Banco de Dados (Legado → Laravel)
+---
+title: Migração de Banco de Dados
+subtitle: Estratégias e padrões para evolução do esquema de dados
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](README.md) para navegar por toda a documentação do sistema.
+[⬅️ Voltar para Manual Técnico](README.md)
 
-> 📜 **Documentação Histórica**: Este documento descreve a migração do sistema legado. Para documentação histórica completa, veja [docs/historico/](historico/).
+# 🗄️ Migração de Banco de Dados
+
+## Visão Geral
+
+A migração do banco de dados legado para a nova estrutura Laravel segue uma estratégia incremental e segura. Este documento detalha como as tabelas antigas são mapeadas, transformadas e migradas para o novo schema, garantindo integridade e suporte a multi-tenancy.
+
+!!! warning "Atenção Crítica"
+    Todas as migrações devem considerar o **Soft Delete** e o **Business ID** (Multi-tenancy) para evitar vazamento de dados entre clínicas.
+
+## 🔗 Links Relacionados
+*   [Padrões de Nomenclatura](00--nomenclatura.md) - Regras para nomes de tabelas e colunas.
+*   [Lookups](00--lookups.md) - Tratamento de tabelas de domínio fixo.
+*   [Arquitetura Backend](20--project-architecture-patterns/backend/README.md) - Uso de Migrations e Seeders no Laravel.
 
 ## Objetivo
 - Replicar 100% da estrutura do banco do sistema legado no novo projeto Laravel, preservando multi-tenant por `business` e acrescentando melhorias de consistência.

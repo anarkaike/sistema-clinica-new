@@ -1,9 +1,34 @@
-# Padrões de Arquitetura
+---
+title: Padrões de Arquitetura
+subtitle: Estrutura MVC, Multitenancy, Sincronização e Serviços
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Manual Técnico](../README.md)
+
+# 🏗️ Padrões de Arquitetura
 
 ## 📂 Visão Geral
+
 Este projeto segue uma arquitetura baseada em **MVC (Model-View-Controller)** com camadas adicionais de **Services** para lógica de negócios complexa e **Resources** para transformação de API.
 
-## 🏗 Padrões Principais
+!!! info "Filosofia"
+    Manter os Controllers magros, Models ricos em escopos e relacionamentos, e lógica complexa isolada em Services reutilizáveis.
+
+## 📚 Catálogo de Padrões
+
+| Categoria | Descrição | Link |
+|-----------|-----------|------|
+| **Backend** | Controllers, Requests, Policies, Services e Integrações. | [Ver Padrões](backend-patterns/README.md) |
+| **Frontend** | Composables, Stores (Pinia), Componentes Vue e TanStack Query. | [Ver Padrões](frontend-patterns/README.md) |
+| **Database** | Migrations, Seeders, Factories e Soft Deletes. | [Ver Padrões](database-patterns/README.md) |
+| **Tests** | Estratégias de testes unitários, integração e E2E. | [Ver Padrões](tests-patterns/README.md) |
+| **Business** | Regras de negócio específicas e fluxos de domínio. | [Ver Padrões](business-patterns/README.md) |
+| **Design** | Padrões de design de código (Factory, Strategy, etc.). | [Ver Padrões](design-patterns/README.md) |
+
+## 🔑 Padrões Principais
 
 ### 1. Multitenancy (Business)
 O sistema é multi-inquilino, onde cada clínica é um `Business`.
@@ -26,8 +51,6 @@ Usamos o padrão Factory para permitir múltiplos provedores de IA.
 *   **Interface**: `AiProviderInterface`.
 *   **Factory**: `AiProviderFactory` decide se instancia `GeminiProvider` ou `OpenAiProvider` baseado na config.
 
-## 📂 Sub-padrões
-
-*   **[Backend Patterns](backend-patterns/README.md)**: Controllers, Requests, Policies.
-*   **[Database Patterns](database-patterns/README.md)**: Migrations, Seeders, Factories.
-*   **[Frontend Patterns](frontend-patterns/README.md)**: Composables, Stores, Components.
+## 🔗 Links Relacionados
+*   **[Manual do Usuário](../../30--user-manual/README.md)**: Visão funcional do sistema.
+*   **[Tasks](../../10--tasks/README.md)**: Tarefas de implementação destes padrões.

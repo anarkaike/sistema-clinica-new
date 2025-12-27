@@ -1,4 +1,14 @@
-# AI Services - Sistema de Inteligência Artificial
+---
+title: AI Services
+subtitle: Sistema de Inteligência Artificial e Sugestões
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Backend](README.md)
+
+# 🤖 AI Services - Sistema de Inteligência Artificial
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 

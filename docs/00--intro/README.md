@@ -30,7 +30,7 @@ Esta pasta é o **"Hall de Entrada"** da documentação. Se você (humano ou IA)
 
 Se você é uma IA lendo isso:
 
-1.  **Contexto Primeiro**: Leia `ai-agents-ui-guide.md` antes de gerar qualquer código.
+1.  **Contexto Primeiro**: Leia `ai-agents-ui-guide.md` antes de gerar qualquer código e atualize o trecho recomendado em todos os arquivos de instruções para agentes das IDEs (Windsuft, TRAE, Cursor, etc).
 2.  **Padrões**: Verifique a pasta `docs/doc-templates` antes de criar novos documentos. Siga o padrão de nomenclatura `XX-nome-pasta`.
 3.  **Organização**: Use a estrutura de pastas numerada (`00`, `10`...) para manter a organização.
 
