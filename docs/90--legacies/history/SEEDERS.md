@@ -1,6 +1,20 @@
-# Sistema de Seeders - Zenith System Insight
+---
+title: Sistema de Seeders - Zenith System Insight
+subtitle: Seeders Legados
+description: Documentação do sistema de seeders do sistema legado (Supabase/Drizzle).
+last_updated: 2025-01-XX
+author: Sistema Clínica Team
+status: deprecated
+---
+> 🏠 [Docs](../../README.md) > [Legacies](../README.md) > [History](../README.md) > Seeders
 
-> ⚠️ **DOCUMENTAÇÃO HISTÓRICA**: Este documento refere-se ao sistema legado e é mantido apenas para referência histórica. Para documentação atual do sistema Laravel, veja [docs/README.md](../README.md).
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../../README.md) para navegar por toda a documentação do sistema.
+
+> [!WARNING]
+> **Documentação Histórica**: Este documento refere-se ao sistema legado e é mantido apenas para referência histórica.
+
+
 
 Este documento descreve como usar o sistema de seeders nativo do Supabase CLI para popular a base de dados com dados iniciais.
 

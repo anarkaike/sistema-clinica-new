@@ -1,4 +1,18 @@
-# Sistema Legado e Histórico
+---
+title: Sistema Legado e Histórico
+subtitle: Documentação Legada
+description: Documentação, esquemas e arquivos de referência do sistema legado (React/Node) para fins históricos.
+last_updated: 2025-01-XX
+author: Sistema Clínica Team
+status: deprecated
+---
+> 🏠 [Docs](../README.md) > [Legacies](./README.md)
+
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+
+> [!WARNING]
+> **Conteúdo Depreciado**: Este diretório contém informações sobre versões antigas do sistema. Não use como referência para novas implementações.
 
 ## 📂 Visão Geral
 Museu do projeto. Contém documentação, esquemas de banco de dados e arquivos de referência do sistema antigo (React/Node ou versão anterior) que serviu de base para o sistema atual.

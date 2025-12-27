@@ -1,6 +1,20 @@
-# Sistema de Segurança Multi-Tenant - Filtros Automáticos
+---
+title: Sistema de Segurança Multi-Tenant - Filtros Automáticos
+subtitle: Segurança Multi-Tenant Legada
+description: Documentação do sistema de filtros automáticos multi-tenant do sistema legado.
+last_updated: 2025-01-XX
+author: Sistema Clínica Team
+status: deprecated
+---
+> 🏠 [Docs](../../README.md) > [Legacies](../README.md) > [History](../README.md) > Segurança Multi-Tenant
 
-> ⚠️ **DOCUMENTAÇÃO HISTÓRICA**: Este documento refere-se ao sistema legado e é mantido apenas para referência histórica. Para documentação atual do sistema Laravel, veja [docs/README.md](../README.md) e [docs/guia-adicao-entidade.md](../guia-adicao-entidade.md).
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../../README.md) para navegar por toda a documentação do sistema.
+
+> [!WARNING]
+> **Documentação Histórica**: Este documento refere-se ao sistema legado e é mantido apenas para referência histórica.
+
+
 
 ## 📋 Visão Geral
 

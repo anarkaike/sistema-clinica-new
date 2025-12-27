@@ -1,3 +1,11 @@
+---
+title: [Nome do Padrão Técnico]
+subtitle: [Subtítulo Opcional]
+description: [Descrição curta]
+author: [Nome]
+status: proposed
+---
+
 > 🍞 **Caminho**: [Home](../../README.md) > [Padrões Técnicos](../README.md) > [Nome do Padrão]
 
 # 🏗️ [Nome do Padrão Técnico]

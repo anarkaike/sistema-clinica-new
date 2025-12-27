@@ -1,9 +1,25 @@
-# Análise de Cobertura de Testes - Service Categories
+---
+title: Análise de Cobertura de Testes - Service Categories
+subtitle: Cobertura Service Categories
+description: Identificação de gaps de cobertura de testes e proposta de melhorias para Service Categories.
+author: Sistema Clínica Team
+status: draft
+---
 
-**Data:** 2025-01-11  
-**Objetivo:** Identificar gaps de cobertura de testes e propor melhorias
+> 🍞 **Caminho**: [Home](../README.md) > [Análises](./README.md) > Cobertura Service Categories
+
+# 🧪 Análise de Cobertura de Testes: Service Categories
+
+**Identificação de gaps de cobertura de testes e proposta de melhorias para Service Categories.**
+
+> 📅 **Última Atualização**: 2025-01-11 | 👤 **Autor**: Sistema Clínica Team
+>
+> ![Status](https://img.shields.io/badge/Status-Draft-gray?style=flat-square)
 
 ---
+
+> 🔗 **Relacionados**: [Padrões de Testes](../40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md)
+> 📑 **Índice**: [Resumo](#-resumo-executivo) • [Componentes](#-análise-detalhada-por-componente) • [Integração](#-testes-de-integração-faltantes) • [Priorização](#-priorização-de-implementação) • [Plano](#-plano-de-implementação-sugerido)
 
 ## 📊 Resumo Executivo
 

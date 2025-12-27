@@ -1,3 +1,11 @@
+---
+title: [Nome da Entidade]
+subtitle: [Subtítulo Opcional]
+description: [Descrição curta]
+author: [Nome]
+status: active
+---
+
 > 🍞 **Caminho**: [Home](../../README.md) > [Entidades](../README.md) > [NomeEntidade]
 
 # 🧊 [Nome da Entidade]

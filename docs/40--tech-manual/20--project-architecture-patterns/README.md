@@ -1,20 +1,28 @@
 ---
 title: Padrões de Arquitetura
 subtitle: Estrutura MVC, Multitenancy, Sincronização e Serviços
-last_update: 2025-12-27
+description: Visão geral e catálogo dos padrões arquiteturais do sistema (Backend, Frontend, Database, etc.).
 author: Sistema Clínica Team
-status: active
 ---
 
-[⬅️ Voltar para Manual Técnico](../README.md)
+> b **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > Arquitetura
 
 # 🏗️ Padrões de Arquitetura
+
+**Guia central dos padrões de design, estrutura de código e decisões arquiteturais do projeto.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Manual do Usuário](../../30--user-manual/README.md) • [Tasks](../../10--tasks/README.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Catálogo](#-catálogo-de-padrões) • [Padrões Principais](#-padrões-principais)
 
 ## 📂 Visão Geral
 
 Este projeto segue uma arquitetura baseada em **MVC (Model-View-Controller)** com camadas adicionais de **Services** para lógica de negócios complexa e **Resources** para transformação de API.
 
-!!! info "Filosofia"
+!!! info "Filosofia do Projeto"
     Manter os Controllers magros, Models ricos em escopos e relacionamentos, e lógica complexa isolada em Services reutilizáveis.
 
 ## 📚 Catálogo de Padrões
@@ -31,26 +39,30 @@ Este projeto segue uma arquitetura baseada em **MVC (Model-View-Controller)** co
 ## 🔑 Padrões Principais
 
 ### 1. Multitenancy (Business)
+
 O sistema é multi-inquilino, onde cada clínica é um `Business`.
+
 *   **Implementação**: `App\Models\Traits\TenantOwned`.
 *   **Regra**: Todo Model que pertence a uma clínica deve usar esta trait. O `TenantRequestContext` middleware injeta o escopo global automaticamente.
 *   **Refatoração Importante**: Antigamente chamava-se `Tenant`, agora é `Business`. A coluna no banco é `business_id`.
 
 ### 2. Sincronização (Syncable)
+
 Para suportar operações offline ou otimizar carregamento, usamos um padrão de sincronização.
+
 *   **Implementação**: `App\Http\Controllers\Api\Concerns\SyncableController`.
 *   **Uso**: Endpoints `Sync...Request` permitem enviar apenas o que mudou desde a última sincronização (`last_sync_timestamp`).
 
 ### 3. Camada de Serviço (Services)
+
 Lógica de negócio complexa não deve ficar no Controller.
+
 *   **Local**: `App\Services`.
 *   **Exemplo**: `BusinessRegistrationService` orquestra a criação de usuário, business e configurações iniciais.
 
 ### 4. Abstração de IA (AI Service)
+
 Usamos o padrão Factory para permitir múltiplos provedores de IA.
+
 *   **Interface**: `AiProviderInterface`.
 *   **Factory**: `AiProviderFactory` decide se instancia `GeminiProvider` ou `OpenAiProvider` baseado na config.
-
-## 🔗 Links Relacionados
-*   **[Manual do Usuário](../../30--user-manual/README.md)**: Visão funcional do sistema.
-*   **[Tasks](../../10--tasks/README.md)**: Tarefas de implementação destes padrões.
