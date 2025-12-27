@@ -1,17 +1,38 @@
-# Guia Completo para Adicionar Nova Entidade/Tabela
+---
+title: Guia de Nova Entidade
+subtitle: Adicionando Novas Tabelas e Models
+description: Guia completo para adicionar novas entidades/tabelas ao sistema.
+last_updated: 2025-12-27
+author: Sistema Clínica Team
+---
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../../../README.md) para navegar por toda a documentação do sistema.
+> 🏠 [Docs](../../../README.md) > [Tech Manual](../../README.md) > [Entidades](README.md) > Getting Started
 
-> 🔗 **Documentação Relacionada**: 
+# 🚀 Guia Completo para Adicionar Nova Entidade/Tabela
+
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../../../README.md) para navegar por toda a documentação do sistema.
+
+> [!NOTE]
+> **Documentação Relacionada**:
 > - [Guia de Lookups](../00--lookups.md) - Para campos com lookups (FK)
 > - [Guia de i18n](../i18n.md) - Para internacionalização
 > - [Entidade: Users](entities/users.entity.md) - Exemplo de implementação completa
 > - [Entidade: Services](entities/services.entity.md) - Exemplo de implementação completa
 
+## 📑 Conteúdo
+
+| Seção | Descrição |
+| :--- | :--- |
+| [Visão Geral](#visão-geral) | Objetivos e princípios básicos |
+| [Backend](#backend-laravel) | Migrations, Models, Controllers e Policies |
+| [Frontend](#frontend-vue--inertia) | Estrutura de pastas, API e Componentes |
+| [Checklist](#checklist-de-criaçãomodificação) | Passos para garantir a implementação correta |
+
 ## Visão Geral
-- Objetivo: incluir uma nova entidade/tabela com escopo multi-tenant (`business_id`) e catálogo global reativo persistido.
-- Abrangência: backend (Laravel) e frontend (Vue + Inertia + TanStack Query + Catálogo normalizado).
-- Princípios: fonte única de verdade no catálogo, requests centralizados, chaves de cache com escopo, render sempre do catálogo, testes em todas as camadas.
+- **Objetivo**: incluir uma nova entidade/tabela com escopo multi-tenant (`business_id`) e catálogo global reativo persistido.
+- **Abrangência**: backend (Laravel) e frontend (Vue + Inertia + TanStack Query + Catálogo normalizado).
+- **Princípios**: fonte única de verdade no catálogo, requests centralizados, chaves de cache com escopo, render sempre do catálogo, testes em todas as camadas.
 
 ## Convenções de Escopo
 - Todas as consultas e mutações devem considerar `business_id` (tenant atual), incluído em filtros, policies e escopos.
@@ -42,7 +63,8 @@
   - Orquestra regras de negócio complexas, evitando lógica no controller.
 - `app/Http/Controllers/<Entidade>Controller.php`
   - Endpoints CRUD; paginar, filtrar por `business_id`, ordenar; usar Resources.
-  - Para entidades sem coluna direta `business_id` (ex.: `users`), use `ResourceController` com escopo por `TenantContext` e aplique policies por posse (membership). **⚠️ IMPORTANTE**: Veja [Memberships](../20--project-architecture-patterns/database-patterns/memberships.md) - users **NÃO tem** business_id, relacionamento via `memberships`.
+  - Para entidades sem coluna direta `business_id` (ex.: `users`), use `ResourceController` com escopo por `TenantContext` e aplique policies por posse (membership).
+  - **⚠️ IMPORTANTE**: Veja [Memberships](../20--project-architecture-patterns/database-patterns/memberships.md) - users **NÃO tem** business_id, relacionamento via `memberships`.
   - Preferir herdar a lógica de `sync` via `SyncableController` definindo apenas colunas de `deleted` (ex.: `services.service_id as id` ou `users.id`) e `Resource` da entidade.
   - Para entidades globais (ex.: `roles`), desabilitar filtro por `business_id` e expor `sync` global; endpoints CRUD continuam sob `v1` autenticado.
   - Para entidades derivadas (ex.: `patients` em `user_patients`), escopar por `business_id` via relacionamento (`users.memberships`) e retornar dados combinados (user + patient) no `Resource`.
@@ -53,7 +75,8 @@
   - Dados de teste/seed; sempre atribuir `business_id` coerente.
 - `app/Observers/<Entidade>Observer.php` (opcional)
   - Auditoria, normalização ou side-effects ao criar/atualizar/excluir.
-  - Para `users`, criar `Membership` automaticamente no `created` usando `TenantContext`/`business_id` da request. **⚠️ CRÍTICO**: users **NÃO tem** business_id - sempre criar via `memberships` table. Veja [Memberships](../20--project-architecture-patterns/database-patterns/memberships.md).
+  - Para `users`, criar `Membership` automaticamente no `created` usando `TenantContext`/`business_id` da request.
+  - **⚠️ CRÍTICO**: users **NÃO tem** business_id - sempre criar via `memberships` table. Veja [Memberships](../20--project-architecture-patterns/database-patterns/memberships.md).
 
 ### Estruturas (exemplos simplificados)
 - Migration:
@@ -242,7 +265,8 @@ const { data } = useServicesList(businessId, { page: 1 })
 
 ### Exemplo: Index.vue usando EntityIndexPage
 
-> 📚 **Documentação Completa:** Veja [Telas de Listagem de Entidade](guia-adicao-entidade/telas-listagem.md) para documentação detalhada sobre EntityIndexPage, padrões, fluxos e implementação completa.
+> [!TIP]
+> **Documentação Completa**: Veja [Telas de Listagem de Entidade](../../../30--user-manual/README.md) para documentação detalhada sobre EntityIndexPage, padrões, fluxos e implementação completa.
 
 ```vue
 <template>

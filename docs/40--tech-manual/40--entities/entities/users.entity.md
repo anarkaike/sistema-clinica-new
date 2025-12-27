@@ -1,18 +1,31 @@
-# Entidade: Users
+---
+title: Entidade Users
+subtitle: Usuários e Acessos
+description: Documentação técnica da entidade Users e sua relação com Businesses.
+last_updated: 2025-12-27
+author: Sistema Clínica Team
+---
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 🏠 [Docs](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Users
 
-> 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../guia-adicao-entidade.md) - Guia completo para adicionar novas entidades
-> - [Entidade: Services](entidade-services.md) - Outro exemplo de implementação
+# 📦 Entidade: Users
+
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../../../../README.md) para navegar por toda a documentação do sistema.
+
+> [!NOTE]
+> **Documentação Relacionada**:
+> - [Guia de Adição de Entidades](../00--getting-started.md) - Guia completo para adicionar novas entidades
+> - [Entidade: Services](services.entity.md) - Outro exemplo de implementação
 
 ## Utilidade
 - Representa usuários do sistema (operadores/administradores) e metadados associados.
 - Multi-tenant via memberships (usuário vinculado a um `business_id`).
 
-> ⚠️ **CRÍTICO**: A tabela `users` **NÃO possui** a coluna `business_id` diretamente. O relacionamento com `business`, `business_unit` e `role` é feito **EXCLUSIVAMENTE** através da tabela `memberships`.
-> 
-> 📚 **Documentação Completa**: Veja [Memberships](../padroes-database/memberships.md) para detalhes completos sobre como trabalhar com usuários e businesses.
+> [!CAUTION]
+> **CRÍTICO**: A tabela `users` **NÃO possui** a coluna `business_id` diretamente. O relacionamento com `business`, `business_unit` e `role` é feito **EXCLUSIVAMENTE** através da tabela `memberships`.
+>
+> 📚 **Documentação Completa**: Veja [Memberships](../../20--project-architecture-patterns/database-patterns/memberships.md) para detalhes completos sobre como trabalhar com usuários e businesses.
 
 ## Colunas principais
 - `id` (PK)
@@ -27,9 +40,10 @@
 - Escopo `forBusiness(businessId)`: via relacionamento `memberships` (users **NÃO tem** business_id direto).
 - Sync Delta: `changedSince(updated_since)`, `excludeIds(ids)`, `onlyDeleted()`.
 
-**⚠️ IMPORTANTE**: 
-- ❌ **NUNCA** use `User::where('business_id', $id)` - essa coluna não existe!
-- ✅ **SEMPRE** use `User::forBusiness($id)` - filtra via relacionamento memberships
+> [!WARNING]
+> **IMPORTANTE**:
+> - ❌ **NUNCA** use `User::where('business_id', $id)` - essa coluna não existe!
+> - ✅ **SEMPRE** use `User::forBusiness($id)` - filtra via relacionamento memberships
 
 ## Backend
 - Controller: `Api\UserController` (Orion)
@@ -48,4 +62,5 @@
 - Filtros: `modules/users/utils/filter.ts` (`userMatches`, `scopeByBusiness`)
 - UI: `Pages/Users/Index.vue`, `modules/users/ui/ListUsers.vue`
 - Paginação: usa `summary.meta.total` + `pageSize` da UI; busca client-side instantânea com `searchLive` e request debounced com `search`.
+
 

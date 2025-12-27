@@ -1,9 +1,19 @@
+---
+title: Catalog Pattern
+subtitle: Arquitetura de Estado Normalizado
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Frontend](./README.md)
+
 # Catalog Pattern - Arquitetura de Estado Normalizado
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Para criar catalog para nova entidade
+> - [Guia de Adição de Entidades](../../../40--entities/00--getting-started.md) - Para criar catalog para nova entidade
 > - [TanStack Query](./tanstack-query.md) - Integração com queries
 > - [Estrutura de Módulos](./estrutura-modulos.md) - Organização dos módulos
 

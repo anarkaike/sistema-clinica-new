@@ -1,4 +1,22 @@
-# Backlog Técnico
+---
+title: Backlog Técnico
+subtitle: Débitos e Melhorias
+description: Lista de débitos técnicos, refatorações e melhorias arquiteturais.
+last_updated: 2025-12-27
+author: Sistema Clínica Team
+---
+
+> 🏠 [Docs](../../README.md) > [Tech Manual](../README.md) > Backlog
+
+# 📋 Backlog Técnico
+
+## 📑 Índice
+
+| Categoria | Descrição |
+| :--- | :--- |
+| [Refatoração](#refatoração) | Melhorias de código e estrutura |
+| [Performance](#performance) | Otimizações de desempenho |
+| [Testes](#testes) | Aumento de cobertura e novos cenários |
 
 ## 📂 Visão Geral
 Lista de débitos técnicos, refatorações desejadas e melhorias arquiteturais que não são "features" de produto, mas são necessárias para a saúde do código.
@@ -18,4 +36,5 @@ Lista de débitos técnicos, refatorações desejadas e melhorias arquiteturais 
 *   [ ] Criar testes E2E para fluxo de agendamento.
 
 ## 🤝 Priorização
-Itens aqui são puxados para `10--tasks` conforme a capacidade do time técnico permite.
+Itens aqui são puxados para [Tasks](../../10--tasks/README.md) conforme a capacidade do time técnico permite.
+

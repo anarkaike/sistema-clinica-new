@@ -1,10 +1,21 @@
-# Padrões de Testes Frontend
+---
+title: Frontend Test Patterns
+subtitle: Padrões de Testes Vitest e Vue
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
+[⬅️ Voltar para Padrões de Testes](README.md)
+
+# ⚡ Frontend Test Patterns - Vitest
+
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
 > - [TanStack Query](../frontend-patterns/tanstack-query.md) - Testes de queries
 > - [Catalog Pattern](../frontend-patterns/catalog-pattern.md) - Testes de stores
+> - [Playwright E2E](playwright.md) - Testes de integração
 
 ## Visão Geral
 

@@ -1,6 +1,16 @@
+---
+title: TanStack Query
+subtitle: Padrões e Estratégias de Cache
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Frontend](./README.md)
+
 # TanStack Query - Padrões e Estratégias
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
 > - [Catalog Pattern](./catalog-pattern.md) - Integração com catalog stores

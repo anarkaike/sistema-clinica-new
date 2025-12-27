@@ -1,4 +1,20 @@
-# DevOps & Infraestrutura
+---
+title: DevOps & Infraestrutura
+subtitle: Deploy, Docker e Manutenção
+description: Guia para implantação, monitoramento e manutenção da infraestrutura do sistema.
+last_updated: 2025-12-27
+author: Sistema Clínica Team
+---
+
+> 🏠 [Docs](../../README.md) > [Tech Manual](../README.md) > DevOps
+
+# 🔧 DevOps & Infraestrutura
+
+## 📑 Índice
+
+| Recurso | Descrição |
+| :--- | :--- |
+| [Render Blueprint](render-blueprint.md) | Guia de deploy automatizado no Render |
 
 ## 📂 Visão Geral
 Guia para implantação, monitoramento e manutenção da infraestrutura do sistema.
@@ -40,3 +56,4 @@ php artisan queue:work
 *   Nunca commite arquivos `.env`.
 *   Use `php artisan config:cache` em produção.
 *   Rotação de logs é configurada via Docker.
+
