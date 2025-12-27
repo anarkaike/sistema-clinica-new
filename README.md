@@ -259,71 +259,71 @@ Use as credenciais abaixo para explorar os diferentes perfis de acesso no ambien
 
 ### Geral
 1.  **O que é um Tenant?**
-    R: É uma "Business" ou Clínica. Cada clínica tem seus dados isolados das outras.
+    R: É uma "Business" ou Clínica. Cada clínica tem seus dados isolados das outras ([Multi-Tenancy](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)).
 2.  **Posso instalar em servidor compartilhado?**
-    R: Sim, mas recomenda-se VPS (DigitalOcean/AWS) devido ao uso de filas e workers.
+    R: Sim, mas recomenda-se VPS (DigitalOcean/AWS) devido ao uso de filas ([Redis](docs/55--tech-stack/redis.md)) e workers.
 3.  **O sistema é compatível com LGPD/GDPR?**
-    R: Sim, possui recursos de Soft Deletes, Logs de Auditoria e exportação de dados.
+    R: Sim, possui recursos de [Soft Deletes](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/soft-deletes.md), Logs de Auditoria e exportação de dados.
 4.  **Existe aplicativo móvel?**
     R: Atualmente é um PWA (Progressive Web App) totalmente responsivo.
 5.  **Como atualizo o sistema?**
-    R: Via `git pull`, `composer install`, `php artisan migrate` e `npm run build`.
+    R: Via `git pull`, `composer install`, `php artisan migrate` e `npm run build` ([DevOps](docs/40--tech-manual/50--devops/README.md)).
 
 ### Técnico
-6.  **Por que Inertia.js e não API REST separada?**
+6.  **Por que [Inertia.js](docs/55--tech-stack/inertia.md) e não API REST separada?**
     R: Para reduzir a complexidade de manter duas rotas, serializadores e estados duplicados. O Inertia oferece a experiência de SPA com a produtividade de Monolito.
 7.  **O que é o `TenantContext`?**
-    R: É um singleton que armazena o ID da clínica atual durante a requisição.
+    R: É um singleton que armazena o ID da clínica atual durante a requisição ([Multi-Tenancy](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)).
 8.  **Como adiciono uma nova coluna no banco?**
-    R: Crie uma migration padrão do Laravel. O sistema é banco único, então a alteração reflete para todos os tenants.
+    R: Crie uma [Migration](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/migrations.md) padrão do Laravel. O sistema é banco único, então a alteração reflete para todos os tenants.
 9.  **Posso usar UUIDs?**
-    R: O sistema usa IDs incrementais por padrão para performance de indexação, mas suporta UUIDs se configurado.
+    R: O sistema usa IDs incrementais por padrão para performance de indexação, mas suporta UUIDs se configurado ([PostgreSQL](docs/55--tech-stack/postgresql.md)).
 10. **Onde ficam as regras de validação?**
-    R: No Backend em `FormRequests` e no Frontend em schemas `Zod`.
+    R: No Backend em `FormRequests` ([Controllers](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)) e no Frontend em schemas [`Zod`](docs/55--tech-stack/vee-validate-zod.md).
 11. **Como debugar erros em produção?**
-    R: Os logs são salvos em `storage/logs`. Recomendamos usar o `laravel_boost.AiLogProcessor`.
+    R: Os logs são salvos em `storage/logs`. Recomendamos usar o `laravel_boost.AiLogProcessor` ([Error Handling](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/error-handling.md)).
 12. **O que é o "Sync Endpoint"?**
-    R: Um padrão de API que retorna apenas dados alterados desde a última sincronização (Delta Sync).
+    R: Um padrão de API que retorna apenas dados alterados desde a última sincronização ([Sync Endpoints](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/sync-endpoints.md)).
 
 ### Desenvolvimento
 13. **Como crio um novo módulo?**
-    R: Siga o guia em `docs/40--tech-manual/40--entities/11--new-entity-guide.md`.
-14. **Preciso saber Vue.js avançado?**
-    R: Conhecimentos de Composition API e Pinia são essenciais.
+    R: Siga o [Guia de Criação de Entidades](docs/40--tech-manual/40--entities/11--new-entity-guide.md).
+14. **Preciso saber [Vue.js](docs/55--tech-stack/vue.md) avançado?**
+    R: Conhecimentos de Composition API e [Pinia](docs/55--tech-stack/pinia.md) são essenciais.
 15. **Como rodo os testes apenas de um arquivo?**
-    R: `php artisan test tests/Feature/MeuTeste.php` ou `npx vitest meu-componente`.
+    R: `php artisan test tests/Feature/MeuTeste.php` ([PHPUnit](docs/55--tech-stack/phpunit.md)) ou `npx vitest meu-componente` ([Vitest](docs/55--tech-stack/vitest.md)).
 16. **O CSS não está aplicando, o que fazer?**
-    R: Verifique se o `npm run dev` está rodando ou se fez o build do Tailwind v4.
+    R: Verifique se o `npm run dev` está rodando ou se fez o build do [Tailwind v4](docs/55--tech-stack/tailwind-css.md).
 17. **Posso usar jQuery?**
-    R: Não. O projeto é estritamente Vue.js/Reactive.
+    R: Não. O projeto é estritamente [Vue.js](docs/55--tech-stack/vue.md)/Reactive.
 18. **Como adiciono uma nova tradução?**
-    R: Adicione as chaves em `lang/pt_BR/module.php` e use `{{ $t('module.key') }}`.
-19. **O que é o `laravel-orion`?**
+    R: Adicione as chaves em `lang/pt_BR/module.php` e use `{{ $t('module.key') }}` ([i18n](docs/40--tech-manual/i18n.md)).
+19. **O que é o [`laravel-orion`](docs/55--tech-stack/laravel-orion.md)?**
     R: Uma lib que gera endpoints de API CRUD automaticamente baseada em Models e Policies.
 20. **Como criar um usuário admin via terminal?**
-    R: Use o seeder: `php artisan db:seed --class=InitialAccessSeeder`.
+    R: Use o seeder: `php artisan db:seed --class=InitialAccessSeeder` ([Factories & Seeders](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/factories-seeders.md)).
 
 ### Banco de Dados & Performance
 21. **O banco aguenta quantos tenants?**
-    R: Com PostgreSQL bem tunado, milhares. O isolamento é lógico (row-level security).
+    R: Com [PostgreSQL](docs/55--tech-stack/postgresql.md) bem tunado, milhares. O isolamento é lógico ([Multi-Tenancy](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)).
 22. **Como funcionam os índices?**
     R: Toda tabela tenant-aware deve ter índice composto `(business_id, column)`.
-23. **Redis é obrigatório?**
+23. **[Redis](docs/55--tech-stack/redis.md) é obrigatório?**
     R: Opcional em dev, altamente recomendado em produção para Cache e Filas.
 24. **Como fazer backup de um tenant específico?**
-    R: O backup é do banco inteiro. A restauração parcial requer scripts customizados.
+    R: O backup é do banco inteiro. A restauração parcial requer scripts customizados ([DevOps](docs/40--tech-manual/50--devops/README.md)).
 25. **Onde são salvos os arquivos de upload?**
-    R: Localmente em `storage/app/public` ou S3 (configurável via `.env`).
+    R: Localmente em `storage/app/public` ou S3 (configurável via `.env`) ([Flysystem S3](docs/55--tech-stack/flysystem-s3.md)).
 
 ### Segurança
 26. **Como funciona a autenticação?**
-    R: Laravel Sanctum (Cookies para Web, Tokens para API externa).
+    R: [Laravel Sanctum](docs/55--tech-stack/laravel-sanctum.md) (Cookies para Web, Tokens para API externa).
 27. **Um tenant pode ver dados de outro?**
-    R: Não. O `TenantOwned` scope impede isso no nível da query SQL.
+    R: Não. O `TenantOwned` scope impede isso no nível da query SQL ([Multi-Tenancy](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)).
 28. **As senhas são criptografadas?**
-    R: Sim, usando Bcrypt/Argon2 (padrão Laravel).
+    R: Sim, usando Bcrypt/Argon2 (padrão [Laravel](docs/55--tech-stack/laravel.md)).
 29. **Existe Log de Auditoria?**
-    R: Sim, alterações críticas são registradas na tabela `user_changelog_views`.
+    R: Sim, alterações críticas são registradas na tabela `user_changelog_views` ([Observers](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/observers.md)).
 30. **Como rotacionar API Keys?**
     R: O usuário pode revogar e gerar novas chaves no painel de configurações.
 

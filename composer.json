@@ -54,8 +54,7 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "@composer dev-backend",
-            "npm run dev"
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fbbf24\" \"php artisan serve --host=0.0.0.0 --port=8000\" \"php artisan queue:listen --tries=1\" \"npm run dev\" --names=server,queue,vite --kill-others"
         ],
         "dev-backend": [
             "npx concurrently -c \"#93c5fd,#c4b5fd\" \"php artisan serve --host=0.0.0.0 --port=8000\" \"php artisan queue:listen --tries=1\" --names=server,queue --kill-others"
