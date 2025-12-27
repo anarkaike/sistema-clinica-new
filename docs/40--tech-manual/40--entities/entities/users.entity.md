@@ -2,21 +2,25 @@
 title: Entidade Users
 subtitle: Usuários e Acessos
 description: Documentação técnica da entidade Users e sua relação com Businesses.
-last_updated: 2025-12-27
 author: Sistema Clínica Team
+status: active
 ---
 
-> 🏠 [Docs](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Users
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Users
 
 # 📦 Entidade: Users
 
-> [!TIP]
-> **Índice da Documentação**: Veja [docs/README.md](../../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-> [!NOTE]
-> **Documentação Relacionada**:
-> - [Guia de Adição de Entidades](../00--getting-started.md) - Guia completo para adicionar novas entidades
-> - [Entidade: Services](services.entity.md) - Outro exemplo de implementação
+**Documentação técnica da entidade Users e sua relação com Businesses.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Services Entity](services.entity.md) • [Memberships](../../20--project-architecture-patterns/database-patterns/memberships.md)
+> 📑 **Índice**: [Utilidade](#-utilidade) • [Colunas](#-colunas-principais) • [Regras](#-regras) • [Backend](#-backend)
+
 
 ## Utilidade
 - Representa usuários do sistema (operadores/administradores) e metadados associados.

@@ -2,21 +2,25 @@
 title: Entidade Services
 subtitle: Serviços e Procedimentos
 description: Documentação técnica da entidade Services (Serviços e Procedimentos).
-last_updated: 2025-12-27
 author: Sistema Clínica Team
+status: active
 ---
 
-> 🏠 [Docs](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Services
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Services
 
 # 📦 Entidade: Services
 
-> [!TIP]
-> **Índice da Documentação**: Veja [docs/README.md](../../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-> [!NOTE]
-> **Documentação Relacionada**:
-> - [Guia de Adição de Entidades](../00--getting-started.md) - Guia completo para adicionar novas entidades
-> - [Entidade: Users](users.entity.md) - Outro exemplo de implementação
+**Documentação técnica da entidade Services (Serviços e Procedimentos).**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Users Entity](users.entity.md) • [Guia de Adição](../00--getting-started.md)
+> 📑 **Índice**: [Utilidade](#-utilidade) • [Colunas](#-colunas-principais) • [Regras](#-regras) • [Backend](#-backend)
+
 
 ## Utilidade
 - Representa serviços/procedimentos oferecidos pela clínica.
