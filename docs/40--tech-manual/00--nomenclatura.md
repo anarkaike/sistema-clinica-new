@@ -1,6 +1,24 @@
-# Convenções de Nomenclatura
+---
+title: Nomenclatura e Convenções
+subtitle: Padrões de código, banco de dados e arquivos
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: mandatory
+---
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+[⬅️ Voltar para Manual Técnico](README.md)
+
+# 📏 Nomenclatura e Convenções
+
+Este guia define os padrões de nomenclatura para garantir consistência e legibilidade em todo o código do Sistema Clínica.
+
+!!! danger "Regra de Ouro"
+    A consistência é mais importante que o padrão em si. Se encontrar um padrão diferente em um módulo antigo, refatore-o para o novo padrão ou siga a convenção local se a refatoração for inviável no momento.
+
+## 🔗 Links Relacionados
+*   [Arquitetura Backend](20--project-architecture-patterns/backend/README.md)
+*   [Arquitetura Frontend](20--project-architecture-patterns/frontend/README.md)
+*   [Migração de Banco de Dados](00--database-migration.md)
 
 ## Backend (PHP/Laravel)
 

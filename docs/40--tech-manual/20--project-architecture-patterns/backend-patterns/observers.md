@@ -1,4 +1,14 @@
-# Observers - Eventos de Model
+---
+title: Observers
+subtitle: Eventos de Modelo e Side Effects
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Backend](README.md)
+
+# 👁️ Observers - Eventos de Model
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 

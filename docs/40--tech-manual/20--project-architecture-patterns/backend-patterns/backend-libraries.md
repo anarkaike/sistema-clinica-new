@@ -1,4 +1,14 @@
-# Bibliotecas Backend
+---
+title: Bibliotecas Backend
+subtitle: Frameworks, Pacotes e Dependências
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Backend](README.md)
+
+# 📦 Bibliotecas Backend
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
