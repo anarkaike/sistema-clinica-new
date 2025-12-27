@@ -264,10 +264,11 @@ Certifique-se de ter instalado:
     ./vendor/bin/sail artisan key:generate
     ./vendor/bin/sail artisan migrate --seed
     ```
-4.  **Frontend**
+4.  **Levante a aplicação**
     ```bash
-    ./vendor/bin/sail npm run dev
+    ./vendor/bin/sail composer dev
     ```
+5.  **Acesse a aplicação**: `http://localhost:8000`
 
 ### Opção B: Sem Docker (Manual) 🛠️
 
@@ -276,20 +277,32 @@ Certifique-se de ter instalado:
     composer install
     npm install
     ```
-2.  **Configuração**
-    *   Copie o arquivo de ambiente: `cp .env.example .env`
+
+2.  **Copie .env**
+    ```bash
+    mv .env.example .env
+    ```
+
+2.  **Crie Banco de Dados**
+    *   Crie uma base de dados vazia no PostgreSQL.
     *   Configure o banco de dados no `.env` (DB_HOST, DB_DATABASE, etc).
-    *   Gere a chave: `php artisan key:generate`
-3.  **Banco de Dados**
+
+3.  **Gerando a chave de aplicação**
+    ```bash
+    php artisan key:generate
+    ```
+
+3.  **Popule o Banco de Dados**
+    Popule com os dados iniciais do projeto.
     ```bash
     php artisan migrate --seed
     ```
-4.  **Executar**
+4.  **Levante a Aplicação**
     Inicie todos os serviços (Server, Queue, Vite) com um único comando:
     ```bash
     composer dev
     ```
-
+5.  **Acesse a aplicação**: `http://localhost:8000`
 ---
 
 ## 🔑 Ambiente Demo (Credenciais)
