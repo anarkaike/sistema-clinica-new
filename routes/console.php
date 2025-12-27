@@ -28,3 +28,11 @@ Artisan::command('mail:test {to}', function (string $to) {
         $this->info('Email (LOG) gerado para '.$to);
     }
 })->purpose('Enviar email de teste via MailerSend');
+
+Artisan::command('inspect:mcp-response', function () {
+    $this->call(\App\Console\Commands\InspectMcpResponseCommand::class);
+})->purpose('Inspect MCP responses for AI log processing');
+
+Artisan::command('test:ai-log-processor', function () {
+    $this->call(\App\Console\Commands\TestAiLogProcessorCommand::class);
+})->purpose('Test AI log processor functionality');

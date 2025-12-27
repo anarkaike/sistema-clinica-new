@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Mcp\Request as McpRequest;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -170,5 +171,30 @@ class AppServiceProvider extends ServiceProvider
             } catch (\Throwable $e) {
             }
         }
+
+        // Sobrescrever a rota do Laravel Boost para processamento de logs com IA
+        \Illuminate\Support\Facades\Route::post('/_boost/browser-logs', function (\Illuminate\Http\Request $request) {
+            $aiLogProcessor = app(\App\Mcp\Tools\AiLogProcessor::class);
+            $aiService = app(\App\Services\Ai\AiService::class);
+
+            // Escrever os logs originais do navegador no browser.log
+            $browserLogs = $request->input('logs', []);
+            foreach ($browserLogs as $log) {
+                $message = $log['message'] ?? '';
+                if (empty($message) && !empty($log['data'])) {
+                    $message = is_array($log['data']) ? implode(' ', array_map(fn($item) => is_string($item) ? $item : json_encode($item), $log['data'])) : $log['data'];
+                }
+                \Illuminate\Support\Facades\Log::channel('browser')->info($message, $log['context'] ?? $log);
+            }
+
+            // Criar um "request" simulado para o AiLogProcessor
+            // O AiLogProcessor agora é responsável por coletar logs de todas as fontes
+            $mcpRequest = new McpRequest($request->all());
+
+            // Chamar o AiLogProcessor para obter a resposta estruturada
+            $response = $aiLogProcessor->handle($mcpRequest);
+
+            return response($response->content());
+        })->middleware('api');
     }
 }

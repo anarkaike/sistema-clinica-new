@@ -3,8 +3,8 @@ import { PatientSchema, CreatePatientInput, UpdatePatientInput } from '../domain
 import type { Patient } from '../domain/model'
 
 const api = createEntityApi({
-  basePath: '/api/v1/patients',
-  syncPath: '/api/v1/patients/sync',
+  basePath: '/v1/patients',
+  syncPath: '/v1/patients/sync',
   normalizeListItem: (e: any, business_id: number) => {
     const normalized = {
       id: e?.id ?? e?.user_patient_id,

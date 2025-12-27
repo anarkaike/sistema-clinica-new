@@ -6,6 +6,9 @@
         "artisan",
         "boost:mcp"
       ]
+    },
+    "vue-mcp": {
+      "url": "http://localhost:5173/__mcp/sse"
     }
   }
 }

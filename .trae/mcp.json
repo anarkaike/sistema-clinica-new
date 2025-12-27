@@ -1,9 +1,13 @@
 {
-  "mcpServers": [
-    {
+  "mcpServers": {
+    "larave-bosst": {
       "name": "laravel_boost",
       "command": ["php", "artisan", "mcp:serve", "laravel-boost"],
       "env": {}
+    },
+    "vue-mcp": {
+      "name": "vue_mcp",
+      "url": "http://localhost:5173/__mcp/sse"
     }
-  ]
+  }
 }
