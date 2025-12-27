@@ -1,6 +1,16 @@
+---
+title: HTTP Client
+subtitle: Cliente HTTP Padronizado
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Frontend](./README.md)
+
 # HTTP Client - Cliente HTTP Padronizado
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 ## Visão Geral
 

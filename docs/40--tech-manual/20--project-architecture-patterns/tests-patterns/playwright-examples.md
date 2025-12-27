@@ -1,10 +1,24 @@
-# Exemplos Práticos de Testes Playwright
+---
+title: Playwright Examples
+subtitle: Exemplos Práticos de Testes E2E
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
 
-> 📚 **Documentação Principal**: Veja [playwright.md](./playwright.md) para a documentação completa.
+[⬅️ Voltar para Padrões de Testes](README.md)
+
+# 🎭 Exemplos Práticos de Testes Playwright
+
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+
+> 🔗 **Documentação Relacionada**: 
+> - [Padrões E2E](playwright.md) - Documentação principal
+> - [Seletores](playwright-selectors.md) - Lista de seletores
 
 Este documento contém exemplos práticos e completos de como usar os helpers, Page Objects e padrões criados para testes E2E.
 
-## 📋 Índice
+## 📋 Conteúdo
 
 1. [Teste Simples com Page Object](#teste-simples-com-page-object)
 2. [Teste com Factory e Cleanup](#teste-com-factory-e-cleanup)

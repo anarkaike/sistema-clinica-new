@@ -1,4 +1,14 @@
-# Seletores data-cy para Testes E2E
+---
+title: Playwright Selectors
+subtitle: Catálogo de Seletores Data-CY
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Testes](README.md)
+
+# 🎯 Seletores data-cy para Testes E2E
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 

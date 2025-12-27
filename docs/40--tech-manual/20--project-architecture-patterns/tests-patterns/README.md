@@ -1,4 +1,14 @@
-# Padrões de Testes
+---
+title: Test Patterns
+subtitle: Padrões de Testes Automatizados
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Arquitetura](../README.md)
+
+# 🧪 Test Patterns - Padrões de Testes
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
@@ -6,16 +16,17 @@
 
 Estratégia de qualidade e testes automatizados do sistema. Utilizamos uma pirâmide de testes que inclui testes unitários, de integração (feature) e ponta-a-ponta (E2E).
 
-## 📑 Índice de Padrões
+## 📑 Conteúdo
 
-| Arquivo | Descrição |
+| Documento | Descrição |
 |:--- |:--- |
-| **[Backend Patterns](./backend-test-patterns.md)** | Padrões para testes PHPUnit (Feature e Unit), incluindo setup de tenants, traits e coverage. |
-| **[Frontend Patterns](./frontend-test-patterns.md)** | Padrões para testes Vitest e Vue Test Utils, incluindo mocks (MSW), testes de componentes e stores. |
-| **[Playwright E2E](./playwright.md)** | Guia completo de testes End-to-End com Playwright, Page Objects e Helpers. |
-| **[Exemplos Playwright](./playwright-examples.md)** | Receitas e casos de uso comuns para testes E2E. |
-| **[Seletores Playwright](./playwright-selectors.md)** | Catálogo de seletores estáveis (`data-cy`) para automação. |
-| **[Plano de Cobertura](./services-coverage-plan.md)** | Estratégia e metas de cobertura de testes para módulos críticos. |
+| **[Backend Patterns](backend-test-patterns.md)** | Padrões para testes PHPUnit (Feature e Unit), setup de tenants e coverage |
+| **[Frontend Patterns](frontend-test-patterns.md)** | Padrões para testes Vitest e Vue Test Utils, mocks e stores |
+| **[Playwright E2E](playwright.md)** | Guia completo de testes End-to-End com Playwright |
+| **[Exemplos Playwright](playwright-examples.md)** | Receitas e casos de uso comuns para testes E2E |
+| **[Seletores Playwright](playwright-selectors.md)** | Catálogo de seletores estáveis (`data-cy`) para automação |
+| **[Plano de Cobertura](services-coverage-plan.md)** | Estratégia e metas de cobertura de testes |
+| **[Resumo de Cobertura](services-coverage-summary.md)** | Status atual da cobertura de testes |
 
 ## 🧪 Estratégia de Testes
 

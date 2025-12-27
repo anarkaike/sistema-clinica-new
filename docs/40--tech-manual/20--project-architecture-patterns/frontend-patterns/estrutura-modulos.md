@@ -1,9 +1,19 @@
+---
+title: Estrutura de Módulos Frontend
+subtitle: Organização de Arquivos e Pastas por Entidade
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Frontend](./README.md)
+
 # Estrutura de Módulos Frontend
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Para criar módulo completo
+> - [Guia de Adição de Entidades](../../../40--entities/00--getting-started.md) - Para criar módulo completo
 > - [Catalog Pattern](./catalog-pattern.md) - Estrutura do catalog
 > - [TanStack Query](./tanstack-query.md) - Estrutura de queries
 
