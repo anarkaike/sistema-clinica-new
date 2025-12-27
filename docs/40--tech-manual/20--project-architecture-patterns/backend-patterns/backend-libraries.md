@@ -1,16 +1,23 @@
 ---
 title: Bibliotecas Backend
 subtitle: Frameworks, Pacotes e Dependências
-last_update: 2025-12-27
+description: Lista das principais bibliotecas e frameworks utilizados no backend.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Backend](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Bibliotecas
 
 # 📦 Bibliotecas Backend
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+**Visão geral das principais bibliotecas, frameworks e dependências do ecossistema Laravel utilizadas no projeto.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Backend Patterns](README.md) • [Frontend Patterns](../frontend-patterns/README.md)
+> 📑 **Índice**: [Laravel Framework](#-laravel-framework-120) • [Laravel Orion](#-laravel-orion-223) • [Inertia Laravel](#-inertia-laravel-20) • [Sanctum](#-laravel-sanctum-42)
 
 ## Principais Bibliotecas
 

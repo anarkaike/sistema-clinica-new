@@ -1,20 +1,23 @@
 ---
 title: Padrões de Models
 subtitle: Traits, Scopes e Eloquent
-last_update: 2025-12-27
+description: Diretrizes para implementação de Models Eloquent, Traits e Scopes.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Backend](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Models
 
 # 🧱 Padrões de Models
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+**Diretrizes para implementação de Models Eloquent, uso de Traits (TenantOwned, SyncScopes) e Soft Deletes.**
 
-> 🔗 **Documentação Relacionada**: 
-> - [Multi-Tenancy](./multi-tenancy.md) - TenantOwned trait
-> - [Controllers](./controllers.md) - Scopes usados em controllers
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Multi-Tenancy](multi-tenancy.md) • [Controllers](controllers.md) • [Database Patterns](../database-patterns/README.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Traits](#-traits-disponíveis) • [Padrões](#-padrões-de-models) • [Soft Deletes](#-soft-deletes)
 
 
 ## Visão Geral

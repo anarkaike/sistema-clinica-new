@@ -1,52 +1,52 @@
 ---
 title: Padrões de Controllers
 subtitle: ResourceController, Orion e API REST
-last_update: 2025-12-27
+description: Documentação detalhada sobre a implementação de controllers usando Laravel Orion e padrões REST.
 author: Sistema Clínica Team
-status: active
 ---
 
-[⬅️ Voltar para Padrões de Backend](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](./README.md) > Controllers
 
 # 🎮 Padrões de Controllers
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+**Guia definitivo para implementação de controllers RESTful com Laravel Orion e ResourceController.**
 
-> 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Para criar novos controllers
-> - [Multi-Tenancy](./multi-tenancy.md) - Contexto de tenant nos controllers
-> - [Sync Endpoints](./sync-endpoints.md) - Endpoints de sincronização
-> - [Memberships](../database-patterns/memberships.md) - Relacionamento users ↔ business
+> � **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
 
-## Visão Geral
+---
+
+> 🔗 **Relacionados**: [Multi-Tenancy](./multi-tenancy.md) • [Sync Endpoints](./sync-endpoints.md) • [Resources](./resources.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Arquitetura](#-arquitetura) • [ResourceController](#-resourcecontroller-base) • [Exemplos](#-exemplos-completos)
+
+## 📂 Visão Geral
 
 Todos os controllers de API no sistema herdam de `ResourceController`, que por sua vez estende `Orion\Http\Controllers\Controller`. Este padrão fornece:
 
-- **Filtro automático multi-tenant** por `business_id`
-- **Scaffolding completo** via Laravel Orion (CRUD automático)
-- **Cache de verificação de colunas** para performance
-- **Escopo automático** quando disponível no Model
+-   **Filtro automático multi-tenant** por `business_id`
+-   **Scaffolding completo** via Laravel Orion (CRUD automático)
+-   **Cache de verificação de colunas** para performance
+-   **Escopo automático** quando disponível no Model
 
-## Arquitetura
+## 🏗️ Arquitetura
 
+```mermaid
+graph TD
+    A[ResourceController] -->|Extends| B[Orion\Http\Controllers\Controller]
+    B -->|Extends| C[Illuminate\Routing\Controller]
+    D[ServiceController] -->|Extends| A
+    E[UserController] -->|Extends| A
 ```
-ResourceController (app/Http/Controllers/Api/ResourceController.php)
-  ↓
-Orion\Http\Controllers\Controller
-  ↓
-Illuminate\Routing\Controller
-```
 
-## ResourceController Base
+## 🛠️ ResourceController Base
 
 ### Propósito
 
 O `ResourceController` é a classe base que todos os controllers de API devem herdar. Ele fornece:
 
-1. **Filtro automático por tenant** (`business_id`)
-2. **Cache de verificação de colunas** para evitar queries repetidas ao Schema
-3. **Resolução automática de escopo** `forBusiness()` quando disponível
-4. **Fallback inteligente** para filtro direto por coluna
+1.  **Filtro automático por tenant** (`business_id`)
+2.  **Cache de verificação de colunas** para evitar queries repetidas ao Schema
+3.  **Resolução automática de escopo** `forBusiness()` quando disponível
+4.  **Fallback inteligente** para filtro direto por coluna
 
 ### Métodos Protegidos Principais
 
@@ -63,11 +63,11 @@ protected function buildFetchQueryBase(
 
 **Fluxo de execução:**
 
-1. Constrói query base via Orion
-2. Verifica se filtro de tenant está habilitado (`businessFilterEnabled()`)
-3. Obtém `business_id` do contexto (`TenantContext`)
-4. Tenta usar scope `forBusiness()` se disponível no Model
-5. Fallback para filtro direto por coluna `business_id`
+1.  Constrói query base via Orion
+2.  Verifica se filtro de tenant está habilitado (`businessFilterEnabled()`)
+3.  Obtém `business_id` do contexto (`TenantContext`)
+4.  Tenta usar scope `forBusiness()` se disponível no Model
+5.  Fallback para filtro direto por coluna `business_id`
 
 #### `businessFilterEnabled(): bool`
 
@@ -92,7 +92,7 @@ Array de colunas candidatas para filtro direto. Padrão: `['business_id', 'creat
 
 Verifica se uma tabela tem uma coluna, usando cache estático para evitar queries repetidas ao Schema.
 
-## Criando um Controller
+## 🚀 Criando um Controller
 
 ### Exemplo Básico
 
@@ -112,12 +112,12 @@ class ServiceController extends ResourceController
 ```
 
 Isso já fornece CRUD completo via Orion:
-- `GET /api/v1/services` - Listagem
-- `GET /api/v1/services/{id}` - Detalhes
-- `POST /api/v1/services` - Criar
-- `PUT /api/v1/services/{id}` - Atualizar
-- `PATCH /api/v1/services/{id}` - Atualização parcial
-- `DELETE /api/v1/services/{id}` - Excluir
+-   `GET /api/v1/services` - Listagem
+-   `GET /api/v1/services/{id}` - Detalhes
+-   `POST /api/v1/services` - Criar
+-   `PUT /api/v1/services/{id}` - Atualizar
+-   `PATCH /api/v1/services/{id}` - Atualização parcial
+-   `DELETE /api/v1/services/{id}` - Excluir
 
 ### Customizando Filtros e Busca
 
@@ -208,7 +208,7 @@ class LookupController extends ResourceController
 
 ### Entidades com Relacionamento Indireto
 
-> 📚 **Documentação Completa**: Veja [Memberships](../padroes-database/memberships.md) para detalhes sobre o relacionamento users ↔ business.
+> � **Relacionamento**: Veja [Memberships](../database-patterns/memberships.md) para detalhes sobre users ↔ business.
 
 Para entidades que não têm `business_id` direto mas são relacionadas via outra tabela (ex: `users` via `memberships`):
 
@@ -233,7 +233,7 @@ class UserController extends ResourceController
 }
 ```
 
-## Laravel Orion
+## 🌌 Laravel Orion
 
 ### O que é Orion?
 
@@ -241,11 +241,11 @@ class UserController extends ResourceController
 
 ### Recursos Utilizados
 
-1. **CRUD Automático**: Cria endpoints RESTful automaticamente
-2. **Filtros e Busca**: Sistema de filtros e busca integrado
-3. **Relacionamentos**: Suporte a eager loading via `include`
-4. **Paginação**: Paginação automática
-5. **Validação**: Integração com Form Requests
+1.  **CRUD Automático**: Cria endpoints RESTful automaticamente
+2.  **Filtros e Busca**: Sistema de filtros e busca integrado
+3.  **Relacionamentos**: Suporte a eager loading via `include`
+4.  **Paginação**: Paginação automática
+5.  **Validação**: Integração com Form Requests
 
 ### Convenções Orion
 
@@ -253,17 +253,17 @@ class UserController extends ResourceController
 
 Orion cria rotas automaticamente baseado no nome do controller:
 
-- `ServiceController` → `/api/v1/services`
-- `UserController` → `/api/v1/users`
+-   `ServiceController` → `/api/v1/services`
+-   `UserController` → `/api/v1/users`
 
 #### Query Parameters Suportados
 
-- `search` - Busca textual
-- `filter[field]=value` - Filtros por campo
-- `sort=field,-field2` - Ordenação (prefixo `-` para DESC)
-- `include=relation1,relation2` - Eager loading
-- `page=1` - Paginação
-- `limit=20` - Limite de resultados
+-   `search` - Busca textual
+-   `filter[field]=value` - Filtros por campo
+-   `sort=field,-field2` - Ordenação (prefixo `-` para DESC)
+-   `include=relation1,relation2` - Eager loading
+-   `page=1` - Paginação
+-   `limit=20` - Limite de resultados
 
 #### Exemplo de Request
 
@@ -285,7 +285,7 @@ Route::prefix('v1')
     });
 ```
 
-## Padrões e Boas Práticas
+## ✅ Padrões e Boas Práticas
 
 ### 1. Sempre Herdar de ResourceController
 
@@ -374,7 +374,7 @@ protected function businessFilterEnabled(): bool
 }
 ```
 
-## Endpoints Customizados
+## 🔌 Endpoints Customizados
 
 ### Adicionando Endpoints Além do CRUD
 
@@ -401,15 +401,15 @@ Registre a rota manualmente em `routes/api.php`:
 Route::get('services/sync', [ServiceController::class, 'sync']);
 ```
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 ### Problema: Filtro Multi-Tenant Não Funciona
 
 **Causa:** Model não tem scope `forBusiness()` nem coluna `business_id`
 
 **Solução:** 
-1. Adicionar scope `forBusiness()` no Model, OU
-2. Adicionar coluna `business_id` na tabela
+1.  Adicionar scope `forBusiness()` no Model, OU
+2.  Adicionar coluna `business_id` na tabela
 
 ### Problema: Entidade Global Retornando 404
 
@@ -429,7 +429,7 @@ Route::get('services/sync', [ServiceController::class, 'sync']);
 
 **Solução:** Adicionar campos ao array `filterableBy()`
 
-## Exemplos Completos
+## 📝 Exemplos Completos
 
 ### Controller Simples (Service)
 
@@ -536,15 +536,11 @@ class LookupController extends ResourceController
 }
 ```
 
-## Referências
+## 📚 Referências
 
-- **ResourceController**: `app/Http/Controllers/Api/ResourceController.php`
-- **Orion Documentation**: https://tailflow.github.io/laravel-orion-docs/
-- **Exemplos**: 
-  - `app/Http/Controllers/Api/ServiceController.php`
-  - `app/Http/Controllers/Api/UserController.php`
-  - `app/Http/Controllers/Api/LookupController.php`
-
----
-
-**Última atualização**: 2025-01-XX
+-   **ResourceController**: `app/Http/Controllers/Api/ResourceController.php`
+-   **Orion Documentation**: https://tailflow.github.io/laravel-orion-docs/
+-   **Exemplos**: 
+    -   `app/Http/Controllers/Api/ServiceController.php`
+    -   `app/Http/Controllers/Api/UserController.php`
+    -   `app/Http/Controllers/Api/LookupController.php`

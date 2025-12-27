@@ -1,52 +1,57 @@
 ---
 title: Multi-Tenancy
 subtitle: Isolamento de Dados e Contexto de Negócio
-last_update: 2025-12-27
+description: Estratégia de isolamento por tenant, TenantContext, TenantOwned e segurança.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Backend](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Multi-Tenancy
 
-# 🏢 Multi-Tenancy - Estratégia de Isolamento por Tenant
+# 🏢 Multi-Tenancy
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+**Estratégia de isolamento de dados por tenant (Business) e gerenciamento de contexto.**
 
-> 🔗 **Documentação Relacionada**: 
-> - [Controllers](./controllers.md) - Filtro automático de tenant
-> - [Models](./models.md) - Traits TenantOwned
-> - [Authorization](./authorization.md) - Policies multi-tenant
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
 
-## Visão Geral
+---
+
+> 🔗 **Relacionados**: [Models](models.md) • [Authorization](authorization.md) • [Controllers](controllers.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Arquitetura](#-arquitetura-multi-tenant) • [TenantContext](#-tenantcontext) • [Middleware](#-tenantrequestcontext-middleware) • [Filtros](#-resourcecontroller---filtro-automático) • [Traits](#-tenantowned-trait) • [Casos Especiais](#-casos-especiais) • [Segurança](#-segurança)
+
+## 🔭 Visão Geral
 
 O sistema implementa **multi-tenancy** usando o padrão de **shared database, isolated data**. Todos os dados são armazenados na mesma base de dados, mas isolados por `business_id` (tenant).
 
 ### Princípios
 
-1. **Isolamento total**: Cada tenant só acessa seus próprios dados
-2. **Filtro automático**: Controllers aplicam filtro automaticamente
-3. **Segurança em camadas**: Middleware + Controller + Policy + Model
-4. **Performance**: Índices compostos para queries eficientes
+1.  **Isolamento total**: Cada tenant só acessa seus próprios dados
+2.  **Filtro automático**: Controllers aplicam filtro automaticamente
+3.  **Segurança em camadas**: Middleware + Controller + Policy + Model
+4.  **Performance**: Índices compostos para queries eficientes
 
-## Arquitetura Multi-Tenant
+---
+
+## 🏗️ Arquitetura Multi-Tenant
 
 ### Camadas de Isolamento
 
-```
-1. Middleware (TenantRequestContext)
-   ↓ Extrai business_id do header/sessão
-   
-2. Controller (ResourceController)
-   ↓ Aplica filtro automático na query
-   
-3. Policy (EnforcesTenantOwnership)
-   ↓ Valida ownership antes de operações
-   
-4. Model (TenantOwned trait)
-   ↓ Auto-preenche business_id no creating
+```mermaid
+flowchart TD
+    Req[Request] --> Middleware[Middleware: TenantRequestContext]
+    Middleware --> Controller[Controller: ResourceController]
+    Controller --> Policy[Policy: EnforcesTenantOwnership]
+    Policy --> Model[Model: TenantOwned Trait]
+    
+    Middleware -- Extrai business_id --> Context[TenantContext]
+    Controller -- Usa business_id --> Query[Eloquent Query]
+    Policy -- Valida business_id --> Access[Access Control]
+    Model -- Auto-preenche business_id --> DB[(Database)]
 ```
 
-## TenantContext
+---
+
+## 🧩 TenantContext
 
 ### O que é?
 
@@ -64,10 +69,10 @@ $businessId = $ctx->businessId(); // int|null
 
 ### Fontes de business_id (ordem de prioridade)
 
-1. **Header `X-Business-Id`** (mais comum em APIs)
-2. **Sessão** (`session('business_id')`)
-3. **Usuário autenticado** (via `memberships`)
-4. **Request input** (`$request->input('business_id')`)
+1.  **Header `X-Business-Id`** (mais comum em APIs)
+2.  **Sessão** (`session('business_id')`)
+3.  **Usuário autenticado** (via `memberships`)
+4.  **Request input** (`$request->input('business_id')`)
 
 ### Implementação
 
@@ -98,16 +103,18 @@ public static function fromRequest(Request $request): self
 }
 ```
 
-## TenantRequestContext Middleware
+---
+
+## 🛡️ TenantRequestContext Middleware
 
 ### Propósito
 
 O middleware `TenantRequestContext` é responsável por:
 
-1. Extrair `business_id` da request
-2. Configurar contexto de cache/sessão por tenant
-3. Adicionar headers de resposta
-4. Configurar contexto de log
+1.  Extrair `business_id` da request
+2.  Configurar contexto de cache/sessão por tenant
+3.  Adicionar headers de resposta
+4.  Configurar contexto de log
 
 ### Funcionalidades
 
@@ -158,7 +165,9 @@ $response->header('X-Request-Id', $requestId);
 $response->header('X-Locale', app()->getLocale());
 ```
 
-## ResourceController - Filtro Automático
+---
+
+## 🎮 ResourceController - Filtro Automático
 
 ### Como Funciona
 
@@ -202,15 +211,17 @@ class LookupController extends ResourceController
 }
 ```
 
-## TenantOwned Trait
+---
+
+## 🧬 TenantOwned Trait
 
 ### Propósito
 
 O trait `TenantOwned` fornece:
 
-1. Auto-preenchimento de `business_id` no evento `creating`
-2. Scope `forBusiness()` para queries
-3. Cache de verificação de coluna
+1.  Auto-preenchimento de `business_id` no evento `creating`
+2.  Scope `forBusiness()` para queries
+3.  Cache de verificação de coluna
 
 ### Uso no Model
 
@@ -257,11 +268,13 @@ public function scopeForBusiness($query, int $businessId)
 }
 ```
 
-## Casos Especiais
+---
 
-### 1. Users (Relacionamento Indireto) ⚠️ CRÍTICO
+## ⚠️ Casos Especiais
 
-> 📚 **Documentação Completa**: Veja [Memberships](../padroes-database/memberships.md) para detalhes completos sobre o relacionamento users ↔ business.
+### 1. Users (Relacionamento Indireto)
+
+> 📚 **Documentação Completa**: Veja [Memberships](../database-patterns/memberships.md) para detalhes completos sobre o relacionamento users ↔ business.
 
 Users **NÃO têm** `business_id` direto. O relacionamento é **EXCLUSIVAMENTE** via `memberships`:
 
@@ -277,16 +290,16 @@ class User extends Model
 }
 ```
 
-**❌ ERRADO**: `User::where('business_id', $id)` - essa coluna não existe!
-**✅ CORRETO**: `User::forBusiness($id)` - usa relacionamento memberships
+❌ **ERRADO**: `User::where('business_id', $id)` - essa coluna não existe!
+✅ **CORRETO**: `User::forBusiness($id)` - usa relacionamento memberships
 
 ### 2. Entidades Globais
 
 Algumas entidades são globais e não têm `business_id`:
 
-- `lookups` - Catálogo global de valores
-- `roles` - Roles globais do sistema
-- `permissions` - Permissões globais
+-   `lookups` - Catálogo global de valores
+-   `roles` - Roles globais do sistema
+-   `permissions` - Permissões globais
 
 **Solução:** Desabilitar filtro no controller:
 
@@ -301,8 +314,8 @@ protected function businessFilterEnabled(): bool
 
 Algumas entidades são derivadas de outras e não têm `business_id` direto:
 
-- `user_patients` - Relaciona `users` (que tem `memberships`)
-- `professional_services` - Relaciona `users` e `services`
+-   `user_patients` - Relaciona `users` (que tem `memberships`)
+-   `professional_services` - Relaciona `users` e `services`
 
 **Solução:** Usar scope customizado que filtra via relacionamento:
 
@@ -315,7 +328,9 @@ public function scopeForBusiness($query, int $businessId)
 }
 ```
 
-## Policies Multi-Tenant
+---
+
+## 🔒 Policies Multi-Tenant
 
 ### EnforcesTenantOwnership Trait
 
@@ -366,7 +381,9 @@ protected function enforceTenantOwnership(User $user, Model $model): bool
 }
 ```
 
-## Banco de Dados
+---
+
+## 🗄️ Banco de Dados
 
 ### Estrutura de Tabelas
 
@@ -401,18 +418,20 @@ CREATE INDEX idx_business_deleted ON services(business_id, deleted_at);
 
 Tabelas sem `business_id`:
 
-- `lookups` - Catálogo global
-- `roles` - Roles globais
-- `permissions` - Permissões globais
+-   `lookups` - Catálogo global
+-   `roles` - Roles globais
+-   `permissions` - Permissões globais
 
-## Segurança
+---
+
+## 🔐 Segurança
 
 ### Camadas de Proteção
 
-1. **Middleware**: Extrai e valida `business_id`
-2. **Controller**: Aplica filtro automático na query
-3. **Policy**: Valida ownership antes de operações
-4. **Model**: Auto-preenche `business_id` no creating
+1.  **Middleware**: Extrai e valida `business_id`
+2.  **Controller**: Aplica filtro automático na query
+3.  **Policy**: Valida ownership antes de operações
+4.  **Model**: Auto-preenche `business_id` no creating
 
 ### Prevenção de Vazamento de Dados
 
@@ -446,7 +465,9 @@ if ($service->business_id !== $businessId) {
 }
 ```
 
-## Boas Práticas
+---
+
+## ✅ Boas Práticas
 
 ### 1. Sempre Use Scopes para Queries
 
@@ -505,50 +526,50 @@ Log::info('Service created', [
 ]);
 ```
 
-## Troubleshooting
+---
+
+## 🔧 Troubleshooting
 
 ### Problema: Filtro Multi-Tenant Não Funciona
 
 **Causa:** Model não tem scope `forBusiness()` nem coluna `business_id`
 
 **Solução:**
-1. Adicionar trait `TenantOwned` ao Model, OU
-2. Implementar scope `forBusiness()` manualmente, OU
-3. Adicionar coluna `business_id` na tabela
+1.  Adicionar trait `TenantOwned` ao Model, OU
+2.  Implementar scope `forBusiness()` manualmente, OU
+3.  Adicionar coluna `business_id` na tabela
 
 ### Problema: Dados de Outro Tenant Aparecem
 
 **Causa:** Query sem filtro de tenant
 
 **Solução:**
-- Sempre usar scope `forBusiness()` ou filtro direto
-- Verificar se `businessFilterEnabled()` retorna `true`
+-   Sempre usar scope `forBusiness()` ou filtro direto
+-   Verificar se `businessFilterEnabled()` retorna `true`
 
 ### Problema: 403 em Recurso Próprio
 
 **Causa:** Policy não valida corretamente
 
 **Solução:**
-- Verificar se Policy usa `EnforcesTenantOwnership`
-- Verificar se `TenantContext` está retornando `business_id` correto
+-   Verificar se Policy usa `EnforcesTenantOwnership`
+-   Verificar se `TenantContext` está retornando `business_id` correto
 
 ### Problema: business_id Não Preenchido no Create
 
 **Causa:** Trait `TenantOwned` não aplicado ou `TenantContext` sem `business_id`
 
 **Solução:**
-- Adicionar trait `TenantOwned` ao Model
-- Verificar se header `X-Business-Id` está sendo enviado
-- Verificar se middleware `TenantRequestContext` está aplicado
-
-## Referências
-
-- **TenantContext**: `app/Services/TenantContext.php`
-- **TenantRequestContext**: `app/Http/Middleware/TenantRequestContext.php`
-- **TenantOwned**: `app/Models/Traits/TenantOwned.php`
-- **EnforcesTenantOwnership**: `app/Policies/Concerns/EnforcesTenantOwnership.php`
-- **ResourceController**: `app/Http/Controllers/Api/ResourceController.php`
+-   Adicionar trait `TenantOwned` ao Model
+-   Verificar se header `X-Business-Id` está sendo enviado
+-   Verificar se middleware `TenantRequestContext` está aplicado
 
 ---
 
-**Última atualização**: 2025-01-XX
+## 📚 Referências
+
+-   **TenantContext**: `app/Services/TenantContext.php`
+-   **TenantRequestContext**: `app/Http/Middleware/TenantRequestContext.php`
+-   **TenantOwned**: `app/Models/Traits/TenantOwned.php`
+-   **EnforcesTenantOwnership**: `app/Policies/Concerns/EnforcesTenantOwnership.php`
+-   **ResourceController**: `app/Http/Controllers/Api/ResourceController.php`

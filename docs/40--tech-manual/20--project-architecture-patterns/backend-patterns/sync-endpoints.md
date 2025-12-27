@@ -1,40 +1,46 @@
 ---
 title: Sync Endpoints
 subtitle: Sincronização Incremental e Delta Sync
-last_update: 2025-12-27
+description: Protocolo de sincronização incremental para clientes offline-first.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Backend](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Sync Endpoints
 
-# 🔄 Sync Endpoints - Sincronização Incremental
+# 🔄 Sync Endpoints
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+**Protocolo de sincronização incremental (Delta Sync) para otimização de tráfego e suporte a offline-first.**
 
-> 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Para criar sync endpoint
-> - [Models](./models.md) - SyncScopes trait
-> - [Controllers](./controllers.md) - SyncableController trait
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
 
-## Visão Geral
+---
 
-O sistema implementa **sincronização incremental (delta sync)** para permitir que clientes sincronizem apenas dados modificados desde a última sincronização, reduzindo tráfego de rede e melhorando performance.
+> 🔗 **Relacionados**: [Models](models.md) • [Controllers](controllers.md) • [Guia de Adição de Entidades](../../40--entities/00--getting-started.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Conceito](#-conceito) • [SyncableController](#-syncablecontroller-trait) • [Protocolo](#-como-funciona) • [Exemplo](#-exemplo-prático) • [Boas Práticas](#-boas-práticas)
 
-## Conceito
+## 🔭 Visão Geral
 
-Em vez de buscar todos os dados sempre, o cliente:
+O sistema implementa **sincronização incremental (delta sync)** para permitir que clientes sincronizem apenas dados modificados desde a última sincronização, reduzindo drasticamente o tráfego de rede e melhorando a performance, especialmente em dispositivos móveis.
 
-1. Envia `updated_since` (timestamp da última sync)
-2. Backend retorna apenas registros modificados desde então
-3. Backend também retorna registros deletados (tombstones)
-4. Cliente atualiza apenas o que mudou
+---
 
-## SyncableController Trait
+## 💡 Conceito
+
+Em vez de buscar todos os dados sempre (Full Sync), o cliente:
+
+1.  Envia `updated_since` (timestamp da última sync).
+2.  Backend retorna apenas registros modificados desde então.
+3.  Backend também retorna registros deletados (tombstones) para que o cliente possa removê-los localmente.
+4.  Cliente atualiza apenas o que mudou em seu banco local (IndexedDB/SQLite).
+
+---
+
+## 🧬 SyncableController Trait
 
 ### Propósito
 
-O trait `SyncableController` fornece método padronizado `performSync()` para criar endpoints de sincronização.
+O trait `SyncableController` fornece o método padronizado `performSync()` para criar endpoints de sincronização com o mínimo de código boilerplate.
 
 ### Uso
 
@@ -87,12 +93,12 @@ protected function performSync(
 
 **Parâmetros:**
 
-1. **`$modelClass`**: Classe do Model (ex: `Service::class`)
-2. **`$businessId`**: ID do tenant
-3. **`$since`**: Carbon instance ou null (timestamp da última sync)
-4. **`$excludeIds`**: Array de IDs a excluir (já conhecidos pelo cliente)
-5. **`$deletedSelect`**: Array de colunas para query de deletados (ex: `['services.service_id as id', 'services.deleted_at']`)
-6. **`$resourceClass`**: Classe Resource opcional para serialização
+1.  **`$modelClass`**: Classe do Model (ex: `Service::class`)
+2.  **`$businessId`**: ID do tenant
+3.  **`$since`**: Carbon instance ou null (timestamp da última sync)
+4.  **`$excludeIds`**: Array de IDs a excluir (já conhecidos pelo cliente)
+5.  **`$deletedSelect`**: Array de colunas para query de deletados (ex: `['services.service_id as id', 'services.deleted_at']`)
+6.  **`$resourceClass`**: Classe Resource opcional para serialização
 
 **Retorno:**
 
@@ -104,40 +110,9 @@ protected function performSync(
 }
 ```
 
-## Request de Validação
+---
 
-### SyncServicesRequest
-
-```php
-<?php
-
-namespace App\Http\Requests;
-
-use App\Support\SyncValidator;
-
-class SyncServicesRequest extends SyncValidator
-{
-    // Herda validação de SyncValidator
-}
-```
-
-### SyncValidator
-
-Validação base para sync requests:
-
-```php
-public function rules(): array
-{
-    return [
-        'business_id' => 'required|integer|exists:businesses,business_id',
-        'updated_since' => 'nullable|date',
-        'exclude_ids' => 'nullable|array',
-        'exclude_ids.*' => 'integer',
-    ];
-}
-```
-
-## Como Funciona
+## ⚙️ Como Funciona
 
 ### 1. Query de Registros Modificados
 
@@ -179,9 +154,46 @@ return response()->json([
 ]);
 ```
 
-## Formato de Resposta
+---
 
-### Sucesso
+## 📝 Request de Validação
+
+### SyncServicesRequest
+
+```php
+<?php
+
+namespace App\Http\Requests;
+
+use App\Support\SyncValidator;
+
+class SyncServicesRequest extends SyncValidator
+{
+    // Herda validação de SyncValidator
+}
+```
+
+### SyncValidator
+
+Validação base para sync requests:
+
+```php
+public function rules(): array
+{
+    return [
+        'business_id' => 'required|integer|exists:businesses,business_id',
+        'updated_since' => 'nullable|date',
+        'exclude_ids' => 'nullable|array',
+        'exclude_ids.*' => 'integer',
+    ];
+}
+```
+
+---
+
+## 💻 Exemplo Prático
+
+### Formato de Resposta
 
 ```json
 {
@@ -209,15 +221,9 @@ return response()->json([
 }
 ```
 
-### Campos
+### Uso no Frontend
 
-- **`changed`**: Array de registros modificados/criados (formato Resource)
-- **`deleted`**: Array de tombstones `{ id, deleted_at }`
-- **`serverTime`**: Timestamp ISO8601 do servidor (usado como `updated_since` na próxima sync)
-
-## Uso no Frontend
-
-### Primeira Sincronização
+#### Primeira Sincronização
 
 ```typescript
 // Sem updated_since - busca tudo
@@ -226,7 +232,7 @@ const { changed, deleted, serverTime } = await api.syncDelta({
 })
 ```
 
-### Sincronizações Subsequentes
+#### Sincronizações Subsequentes
 
 ```typescript
 // Com updated_since - busca apenas mudanças
@@ -237,23 +243,9 @@ const { changed, deleted, serverTime } = await api.syncDelta({
 })
 ```
 
-## Rotas
+---
 
-### Registro de Rotas
-
-```php
-// routes/api.php
-
-// Sync público (sem autenticação) para bootstrap
-Route::get('services/sync', [ServiceController::class, 'sync']);
-
-// Sync autenticado
-Route::prefix('v1')->middleware(['auth:sanctum'])->group(function () {
-    Route::get('services/sync', [ServiceController::class, 'sync']);
-});
-```
-
-## Casos Especiais
+## ⚠️ Casos Especiais
 
 ### 1. Entidades com Primary Key Não Padrão
 
@@ -264,7 +256,7 @@ return $this->performSync(
     $businessId,
     $since,
     $excludeIds,
-    ['services.service_id as id', 'services.deleted_at'], // Alias necessário
+    ['services.service_id as id', 'services.deleted_at'], // Alias necessário para 'id'
     ServiceResource::class
 );
 ```
@@ -278,7 +270,7 @@ Se entidade não usa soft delete, ajuste `deletedSelect`:
 ['services.service_id as id']
 ```
 
-**Nota:** `onlyDeleted()` não funcionará, mas `deleted` será array vazio.
+**Nota:** `onlyDeleted()` não funcionará, mas `deleted` será array vazio, o que é correto (hard delete não é rastreável facilmente sem log de auditoria).
 
 ### 3. Entidades Globais
 
@@ -287,12 +279,14 @@ Para entidades globais (ex: `lookups`), não aplicar filtro de tenant:
 ```php
 public function sync(SyncLookupsRequest $request)
 {
-    // Não usar performSync (aplica filtro de tenant)
+    // Não usar performSync (pois ele aplica filtro de tenant)
     // Implementar manualmente sem filtro de tenant
 }
 ```
 
-## Boas Práticas
+---
+
+## ✅ Boas Práticas
 
 ### 1. Sempre Usar SyncableController
 
@@ -340,33 +334,33 @@ return $this->performSync(..., ServiceResource::class);
 return $this->performSync(..., null); // Sem serialização consistente
 ```
 
-## Troubleshooting
+---
+
+## 🔧 Troubleshooting
 
 ### Problema: Sync Retorna Dados de Outro Tenant
 
-**Causa:** Filtro de tenant não aplicado
+**Causa:** Filtro de tenant não aplicado.
 
 **Solução:**
-- Verificar se Model tem scope `forBusiness()`
-- Verificar se `performSync()` está sendo usado corretamente
+-   Verificar se Model tem scope `forBusiness()`.
+-   Verificar se `performSync()` está sendo usado corretamente.
 
 ### Problema: Deleted Não Funciona
 
-**Causa:** Model não usa SoftDeletes ou `deletedSelect` incorreto
+**Causa:** Model não usa SoftDeletes ou `deletedSelect` incorreto.
 
 **Solução:**
-- Adicionar `use SoftDeletes;` no Model
-- Verificar `deletedSelect` inclui `deleted_at`
-
-## Referências
-
-- **SyncableController**: `app/Http/Controllers/Concerns/SyncableController.php`
-- **SyncScopes**: `app/Models/Concerns/SyncScopes.php`
-- **SyncValidator**: `app/Support/SyncValidator.php`
-- **Exemplos**: 
-  - `app/Http/Controllers/Api/ServiceController.php`
-  - `app/Http/Controllers/Api/UserController.php`
+-   Adicionar `use SoftDeletes;` no Model.
+-   Verificar `deletedSelect` inclui `deleted_at`.
 
 ---
 
-**Última atualização**: 2025-01-XX
+## 📚 Referências
+
+-   **SyncableController**: `app/Http/Controllers/Concerns/SyncableController.php`
+-   **SyncScopes**: `app/Models/Concerns/SyncScopes.php`
+-   **SyncValidator**: `app/Support/SyncValidator.php`
+-   **Exemplos**:
+    -   `app/Http/Controllers/Api/ServiceController.php`
+    -   `app/Http/Controllers/Api/UserController.php`
