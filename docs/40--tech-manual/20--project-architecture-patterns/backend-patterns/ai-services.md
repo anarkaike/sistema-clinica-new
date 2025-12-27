@@ -10,6 +10,8 @@ status: active
 
 # 🤖 AI Services
 
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **Sistema de Inteligência Artificial para sugestões automáticas de correção de erros e análise de logs.**
 
 > 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team

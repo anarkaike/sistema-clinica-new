@@ -2,24 +2,25 @@
 title: Entidades do Sistema
 subtitle: Visão Geral e Catálogo de Models
 description: Documentação dos Models Eloquent e suas relações no banco de dados.
-last_updated: 2025-12-27
 author: Sistema Clínica Team
+status: active
 ---
 
-> 🏠 [Docs](../../README.md) > [Tech Manual](../README.md) > Entidades
+> 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../README.md) > Entidades
 
 # 📦 Entidades do Sistema
 
-## 📑 Índice
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-| Recurso | Descrição |
-| :--- | :--- |
-| [Getting Started](00--getting-started.md) | Guia completo para adicionar novas entidades/tabelas |
-| [Services Entity](entities/services.entity.md) | Documentação da entidade Services |
-| [Users Entity](entities/users.entity.md) | Documentação da entidade Users |
+**Documentação dos Models Eloquent e suas relações no banco de dados.**
 
-## 📂 Visão Geral
-Documentação dos Models Eloquent e suas relações no banco de dados.
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Backend Patterns](../20--project-architecture-patterns/backend-patterns/README.md) • [Database Patterns](../20--project-architecture-patterns/database-patterns/README.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Entidades Core](#-entidades-core) • [Agendamento](#-agendamento)
+
 
 ## 🔑 Entidades Core
 

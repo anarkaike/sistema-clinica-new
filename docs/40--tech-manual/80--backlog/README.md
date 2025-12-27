@@ -36,5 +36,5 @@ Lista de débitos técnicos, refatorações desejadas e melhorias arquiteturais 
 *   [ ] Criar testes E2E para fluxo de agendamento.
 
 ## 🤝 Priorização
-Itens aqui são puxados para [Tasks](../../10--tasks/README.md) conforme a capacidade do time técnico permite.
+Itens aqui são puxados para [Tasks](../../10--tasks/README.md) conforme a capacidade do time técnico.
 

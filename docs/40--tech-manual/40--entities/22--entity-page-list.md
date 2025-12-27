@@ -1,11 +1,26 @@
-# Telas de Listagem de Entidade
+---
+title: Telas de Listagem de Entidade
+subtitle: Padrão EntityIndexPage
+description: Padrões, fluxos e regras para telas de listagem de entidades (EntityIndexPage).
+author: Sistema Clínica Team
+status: active
+---
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../../README.md) > [Entidades](README.md) > Entity Index Page
 
-> 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../guia-adicao-entidade.md) - Visão geral completa
-> - [Componentes Reutilizáveis](../padroes-frontend/componentes-reutilizaveis.md) - Componentes base
-> - [Estrutura de Módulos](../padroes-frontend/estrutura-modulos.md) - Organização de código
+# 📋 Telas de Listagem de Entidade
+
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
+**Detalhamento dos padrões, fluxos e regras para telas de listagem de entidades no sistema.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Componentes Reutilizáveis](../20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md) • [Estrutura de Módulos](../20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Arquitetura](#-arquitetura-e-componentes) • [Componentes](#-componentes-principais)
+
 
 ## Visão Geral
 

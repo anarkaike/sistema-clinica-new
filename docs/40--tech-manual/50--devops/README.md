@@ -2,22 +2,25 @@
 title: DevOps & Infraestrutura
 subtitle: Deploy, Docker e Manutenção
 description: Guia para implantação, monitoramento e manutenção da infraestrutura do sistema.
-last_updated: 2025-12-27
 author: Sistema Clínica Team
+status: active
 ---
 
-> 🏠 [Docs](../../README.md) > [Tech Manual](../README.md) > DevOps
+> 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../README.md) > DevOps
 
 # 🔧 DevOps & Infraestrutura
 
-## 📑 Índice
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-| Recurso | Descrição |
-| :--- | :--- |
-| [Render Blueprint](render-blueprint.md) | Guia de deploy automatizado no Render |
+**Guia para implantação, monitoramento e manutenção da infraestrutura do sistema.**
 
-## 📂 Visão Geral
-Guia para implantação, monitoramento e manutenção da infraestrutura do sistema.
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Render Blueprint](render-blueprint.md)
+> 📑 **Índice**: [Pipeline de Deploy](#-pipeline-de-deploy) • [Docker](#-docker) • [Comandos Úteis](#-comandos-úteis)
+
 
 ## 🚀 Pipeline de Deploy
 

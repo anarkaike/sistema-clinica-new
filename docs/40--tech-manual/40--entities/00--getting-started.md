@@ -2,32 +2,25 @@
 title: Guia de Nova Entidade
 subtitle: Adicionando Novas Tabelas e Models
 description: Guia completo para adicionar novas entidades/tabelas ao sistema.
-last_updated: 2025-12-27
 author: Sistema Clínica Team
+status: active
 ---
 
-> 🏠 [Docs](../../../README.md) > [Tech Manual](../../README.md) > [Entidades](README.md) > Getting Started
+> 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../../README.md) > [Entidades](README.md) > Getting Started
 
 # 🚀 Guia Completo para Adicionar Nova Entidade/Tabela
 
-> [!TIP]
-> **Índice da Documentação**: Veja [docs/README.md](../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-> [!NOTE]
-> **Documentação Relacionada**:
-> - [Guia de Lookups](../00--lookups.md) - Para campos com lookups (FK)
-> - [Guia de i18n](../i18n.md) - Para internacionalização
-> - [Entidade: Users](entities/users.entity.md) - Exemplo de implementação completa
-> - [Entidade: Services](entities/services.entity.md) - Exemplo de implementação completa
+**Guia completo para adicionar novas entidades/tabelas ao sistema.**
 
-## 📑 Conteúdo
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
 
-| Seção | Descrição |
-| :--- | :--- |
-| [Visão Geral](#visão-geral) | Objetivos e princípios básicos |
-| [Backend](#backend-laravel) | Migrations, Models, Controllers e Policies |
-| [Frontend](#frontend-vue--inertia) | Estrutura de pastas, API e Componentes |
-| [Checklist](#checklist-de-criaçãomodificação) | Passos para garantir a implementação correta |
+---
+
+> 🔗 **Relacionados**: [Users Entity](entities/users.entity.md) • [Services Entity](entities/services.entity.md)
+> 📑 **Índice**: [Visão Geral](#visão-geral) • [Backend](#backend-laravel) • [Frontend](#frontend-vue--inertia) • [Checklist](#checklist-de-criaçãomodificação)
+
 
 ## Visão Geral
 - **Objetivo**: incluir uma nova entidade/tabela com escopo multi-tenant (`business_id`) e catálogo global reativo persistido.
