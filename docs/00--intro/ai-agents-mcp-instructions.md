@@ -58,6 +58,19 @@ Before implementing, identify the nature of the task and consult the specific gu
   - 📖 Read: `docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md`
   - 🔑 Keywords: Domain-Driven Design, Modules.
 
+## 🎯 Active Action Plan Protocol (MANDATORY)
+
+1.  **ALWAYS** maintain an active action plan in `docs/80--analyses-wip/`.
+    - Create a new file (e.g., `feature-xyz-plan.md`) or update an existing one.
+    - **Checklist**: Ensure the plan has a clear, actionable checklist of tasks.
+2.  **Ambiguity**: STOP and ask questions if you don't understand something or if there are ambiguities.
+    - **Do not guess** complex requirements.
+    - **Do not proceed** with partial information.
+3.  **Update Loop**:
+    - Before starting: Read/Create the plan.
+    - During execution: Check off items.
+    - After completion: Mark as done.
+
 ## 🧬 Self-Correction & Documentation Protocol (The "Docs First" Rule)
 
 If you encounter an error that contradicts the documentation or if you fix a bug caused by incorrect documentation:
