@@ -554,43 +554,6 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
 
 ---
 
-## 📚 Mapa da Documentação
-
-Navegue pela árvore completa de documentação para acessar conhecimentos detalhados sobre cada aspecto do sistema.
-
-### 📂 [Root](docs/README.md)
-Documentação raiz do projeto.
-*   **[README.md](docs/README.md)**: Mapa geral da documentação (este arquivo).
-
-### 📂 [Intro](docs/00--intro/README.md)
-Documentos introdutórios e guias de comportamento para agentes de IA.
-*   **[README.md](docs/00--intro/README.md)**: Visão geral da pasta Intro.
-*   **[Tone & Persona](docs/00--intro/ai-agent-tone.md)**: Diretrizes de tom e persona para Agentes de IA.
-*   **[Agent Maintenance](docs/00--intro/ai-agents-maintenance.md)**: Guia de manutenção e atualização de agentes.
-*   **[MCP Instructions](docs/00--intro/ai-agents-mcp-instructions.md)**: Instruções de uso do Protocolo MCP.
-*   **[MCP Recommendations](docs/00--intro/ai-agents-mcp-recommendations.md)**: Recomendações de ferramentas e práticas MCP.
-*   **[UI Guide](docs/00--intro/ai-agents-ui-guide.md)**: Guia de Interface de Usuário para Agentes.
-
-### 📂 [40--tech-manual](docs/40--tech-manual/README.md)
-A "bíblia" técnica.
-*   **[Arquitetura](docs/40--tech-manual/20--project-architecture-patterns/README.md)**: Como as peças se encaixam.
-*   **[Entidades](docs/40--tech-manual/40--entities/README.md)**: Detalhes de cada tabela/model.
-*   **[DevOps](docs/40--tech-manual/50--devops/README.md)**: Como colocar isso no ar.
-
-### 📂 [70--external](docs/70--external/README.md)
-Coisas de fora. Coleções do Postman, links úteis e referências externas.
-
-### 📂 [80--analyses-wip](docs/80--analyses-wip/README.md)
-O laboratório. Análises em andamento, rascunhos e ideias que ainda não foram para a produção.
-
-### 📂 [90--legacies](docs/90--legacies/README.md)
-O sótão. Coisas antigas que guardamos por respeito (ou medo de precisar um dia).
-
-### 📂 [doc-templates](docs/doc-templates/README.md)
-Nossas formas de bolo. Templates para criar novos documentos seguindo o padrão.
-
----
-
 <div align="center">
   <small>Documentação mantida com 💜 pelo time Alpha Clinic</small>
 </div>
