@@ -1,8 +1,32 @@
-# Testes Faltantes para Service Packages
+---
+title: Testes Faltantes - Service Packages
+subtitle: Análise de Cobertura de Testes
+description: Lista detalhada de testes faltantes para Service Packages e Service Package Items.
+author: Sistema de Análise de Testes
+status: draft
+---
+
+> 🍞 **Caminho**: [Home](../README.md) > [Análises](./README.md) > Testes Faltantes - Service Packages
+
+# 🧪 Testes Faltantes: Service Packages
+
+**Lista detalhada de testes faltantes para Service Packages e Service Package Items, comparando com a cobertura de testes de entidades similares.**
+
+> 📅 **Última Atualização**: 2025-01-11 | 👤 **Autor**: Sistema de Análise de Testes
+>
+> ![Status](https://img.shields.io/badge/Status-Draft-gray?style=flat-square)
+
+---
+
+> 🔗 **Relacionados**: [Padrões de Testes](../40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md)
+> 📑 **Índice**: [Resumo](#-resumo-executivo) • [Testes Existentes](#-testes-existentes) • [Testes Faltantes](#-testes-faltantes)
 
 ## 📊 Resumo Executivo
 
 Este documento lista todos os testes que estão faltando para a funcionalidade completa de **Service Packages** e **Service Package Items**, comparando com a cobertura de testes de entidades similares (como `SaleItem`).
+
+> [!NOTE]
+> Para padrões de testes, consulte [Tests Patterns](../40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md).
 
 ---
 

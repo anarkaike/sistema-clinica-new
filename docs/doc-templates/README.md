@@ -1,6 +1,19 @@
-# Templates de Documentação
+---
+title: Templates de Documentação
+subtitle: Guia de Estilo e Modelos
+description: Templates padrão para manter a consistência, clareza e padronização visual em toda a documentação do projeto.
+author: Sistema Clínica Team
+status: active
+---
 
-Esta pasta contém templates padrão (Markdown) para manter a consistência na documentação do projeto.
+> 🍞 **Caminho**: [Home](../README.md) > Templates
+
+# 🎨 Templates de Documentação
+
+Esta pasta contém templates padrão (Markdown) para manter a consistência na documentação do projeto. O objetivo é garantir que todos os documentos compartilhem a mesma estrutura visual e cognitiva.
+
+> [!TIP]
+> **Como Usar**: Copie o código fonte ("raw") do template desejado e cole no seu novo arquivo. Preencha as seções entre colchetes `[...]`.
 
 ## 📦 Templates Disponíveis
 
@@ -23,6 +36,7 @@ Esta pasta contém templates padrão (Markdown) para manter a consistência na d
 *   **[Regra de Negócio](07-business-rule.md)** (`07-business-rule.md`): Para documentar regras de negócio complexas, critérios de aceitação e exceções. Ideal para ser referenciado por tarefas e entidades.
 
 ## 🚀 Como Usar
+
 1.  Escolha o template adequado para o seu documento.
 2.  Copie o conteúdo "raw" do arquivo `.md`.
 3.  Cole no seu novo arquivo.
