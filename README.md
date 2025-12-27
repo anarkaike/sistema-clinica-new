@@ -35,8 +35,8 @@ O propósito central do projeto é servir como uma **Implementação de Referên
 Abaixo listamos as decisões arquiteturais que diferenciam este projeto de um CRUD padrão.
 
 ### Backend & Core
-*   **Single Database Multi-Tenancy**: Isolamento de dados via [`Global Scopes`](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/models.md) e [`TenantContext`](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md) middleware, eliminando a sobrecarga de gerenciar múltiplos bancos de dados.
-*   **Service-Oriented Architecture (SOA)**: [Controllers](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md) magros que delegam lógica para [Services](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md), facilitando testes unitários e reutilização (ex: API vs Web).
+*   **[Single Database Multi-Tenancy](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**: Isolamento de dados via [`Global Scopes`](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/models.md) e [`TenantContext`](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md) middleware, eliminando a sobrecarga de gerenciar múltiplos bancos de dados.
+*   **[Service-Oriented Architecture (SOA)](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)**: [Controllers](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md) magros que delegam lógica para [Services](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md), facilitando testes unitários e reutilização (ex: API vs Web).
 *   **Strict Typing & DTOs**: Uso intensivo de PHP 8.2 features, [Data Transfer Objects](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md) e Enums para garantir integridade de dados entre camadas.
 *   **Orion API**: Implementação de [APIs RESTful](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md) completas com filtragem avançada, sorting e includes via `tailflow/laravel-orion`, reduzindo boilerplate.
 *   **Transactional Emails**: Integração com `MailerSend` para alta entregabilidade de notificações transacionais.
@@ -195,7 +195,7 @@ O sistema é dividido em módulos funcionais isolados, cobrindo 100% das operaç
 ### ⚙️ Configurações & Sistema
 *   **Notifications**: Central de Notificações e Configurações de Preferência (`SystemNotification`, `NotificationSetting`).
 *   **Docs & Templates**: Gestão de documentos, Termos e Modelos (`Doc`, `DocUser`).
-*   **Lookups**: Tabelas auxiliares e Dicionários de Dados (`Lookup`).
+*   **[Lookups](docs/40--tech-manual/00--lookups.md)**: Tabelas auxiliares e Dicionários de Dados (`Lookup`).
 *   **Auditing & Logs**: Logs de Auditoria, Rastreabilidade e Jobs (`UserChangelogView`, `Job`, `FailedJob`).
 *   **Cache & Locks**: Gestão de Cache Distribuído e Concorrência (`Cache`, `CacheLock`).
 
