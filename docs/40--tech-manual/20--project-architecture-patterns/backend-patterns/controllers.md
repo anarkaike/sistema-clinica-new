@@ -1,11 +1,12 @@
 # Padrões de Controllers - ResourceController e Orion
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../guia-adicao-entidade.md) - Para criar novos controllers
+> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Para criar novos controllers
 > - [Multi-Tenancy](./multi-tenancy.md) - Contexto de tenant nos controllers
 > - [Sync Endpoints](./sync-endpoints.md) - Endpoints de sincronização
+> - [Memberships](../database-patterns/memberships.md) - Relacionamento users ↔ business
 
 ## Visão Geral
 

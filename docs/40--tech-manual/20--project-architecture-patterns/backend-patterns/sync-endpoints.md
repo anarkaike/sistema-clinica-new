@@ -1,9 +1,9 @@
 # Sync Endpoints - Sincronização Incremental
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../guia-adicao-entidade.md) - Para criar sync endpoint
+> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Para criar sync endpoint
 > - [Models](./models.md) - SyncScopes trait
 > - [Controllers](./controllers.md) - SyncableController trait
 

@@ -6,13 +6,13 @@ Bem-vindo à documentação técnica do Sistema Clínica. Este manual é destina
 ## 🛠 Stack Tecnológica
 
 ### Backend
-*   **Framework**: Laravel 11.x
-*   **Linguagem**: PHP 8.2+
+*   **Framework**: Laravel 12.x + Inertia
+*   **Linguagem**: PHP 8.3+
 *   **Banco de Dados**: PostgreSQL 16+
 *   **API**: RESTful com Resources JSON
 
 ### Frontend
-*   **Framework**: Vue.js 3 (Composition API)
+*   **Framework**: Vue.js 3 (Composition API) + Inertia
 *   **Build Tool**: Vite
 *   **Estilização**: Tailwind CSS + Shadcn UI
 

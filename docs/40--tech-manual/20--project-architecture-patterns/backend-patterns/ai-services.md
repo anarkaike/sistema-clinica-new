@@ -1,6 +1,6 @@
 # AI Services - Sistema de Inteligência Artificial
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
 > - [Error Handling](error-handling.md) - Integração de sugestões de IA em logs de erro

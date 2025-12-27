@@ -1,10 +1,12 @@
 # Padrões de Testes E2E com Playwright
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Abstração de Autenticação](../../tests/playwright/README-AUTH.md) - Sistema de autenticação
-> - [Seletores data-cy](../test-selectors-data-cy.md) - Convenções de seletores
+> - [Exemplos Práticos](playwright-examples.md) - Receitas e casos de uso
+> - [Seletores Data-CY](playwright-selectors.md) - Catálogo de seletores estáveis
+> - [Autenticação em Testes](../../../../../../tests/playwright/README-AUTH.md) - Guia completo de autenticação
+> - [Page Object Model](https://playwright.dev/docs/pom) - Conceito oficial
 
 ## Visão Geral
 

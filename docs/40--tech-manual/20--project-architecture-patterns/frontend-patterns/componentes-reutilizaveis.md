@@ -1,104 +1,92 @@
 # Componentes Reutilizáveis
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../guia-adicao-entidade.md) - Exemplos de uso
-> - [Guia UI para Agentes](../guia-ui-agentes.md) - Diretrizes de estilização
+> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Exemplos de uso
+> - [Estrutura de Módulos](./estrutura-modulos.md) - Organização dos componentes
 
 ## Visão Geral
 
-O sistema possui componentes Vue reutilizáveis que padronizam a estrutura de páginas e listas, reduzindo duplicação de código e garantindo consistência visual.
+O sistema possui uma biblioteca rica de componentes Vue reutilizáveis que padronizam a interface e reduzem a duplicação de código.
 
-## Componentes Principais
+## Layouts de Página
 
 ### 1. EntityIndexPage
 
 **Arquivo:** `resources/js/components/pages/EntityIndexPage.vue`
 
-**Propósito:** Página base para listagens de entidades com busca, paginação e sincronização.
+**Propósito:** Wrapper padrão para todas as telas de listagem. Gerencia layout, título, paginação e status de sincronização.
 
-#### Props
-
-```typescript
-interface Props {
-  title: string
-  subtitle?: string
-  pages?: PaginationMeta
-  lastSyncLabel?: string
-  lastSyncText?: string
-  syncing?: boolean
-  onSyncNow?: () => void
-  searchPlaceholder?: string
-  search?: string
-  page?: number
-  pageSize?: number
-  filters?: Record<string, any>
-}
-```
-
-#### Slots
-
-- **`header-actions`**: Ações no cabeçalho (ex: botão "Novo")
-- **`toolbar`**: Barra de ferramentas (ex: filtros)
-- **`default`**: Conteúdo principal (lista)
-
-#### Exemplo de Uso
-
+**Uso:**
 ```vue
-<template>
-  <EntityIndexPage
-    title="Serviços"
-    subtitle="Gerencie seus serviços"
-    :pages="pages"
-    :lastSyncLabel="lastSyncLabel"
-    :syncing="syncing"
-    :onSyncNow="onSyncNow"
-    searchPlaceholder="Buscar serviços..."
-    v-model:search="search"
-    v-model:page="page"
-    v-model:pageSize="pageSize"
-    v-model:filters="filters"
-  >
-    <template #header-actions>
-      <CreateUpdateButton label="Novo Serviço" icon="Plus" />
-    </template>
-    
-    <template #toolbar>
-      <FiltersButton 
-        :categories="serviceFilterCategories" 
-        v-model:modelValue="filters" 
-      />
-    </template>
-    
-    <template #default="{ search, searchLive, page, per_page, filters }">
-      <ListServices 
-        :businessId="businessId"
-        :search="search"
-        :searchLive="searchLive"
-        :page="page"
-        :per_page="per_page"
-        :filters="filters"
-      />
-    </template>
-  </EntityIndexPage>
-</template>
+<EntityIndexPage
+  title="Serviços"
+  :pages="pages"
+  :onSyncNow="onSyncNow"
+  v-model:search="search"
+>
+  <template #header-actions>
+    <CreateUpdateButton @click="create" />
+  </template>
+  
+  <template #toolbar>
+    <FiltersButton :categories="categories" v-model="filters" />
+  </template>
+
+  <template #default>
+    <!-- Componente de lista do módulo -->
+    <ListServices ... />
+  </template>
+</EntityIndexPage>
 ```
 
 ### 2. EntityFormPage
 
 **Arquivo:** `resources/js/components/pages/EntityFormPage.vue`
 
-**Propósito:** Página base para formulários Create/Edit com cabeçalho, alerts e ações padrão.
+**Propósito:** Wrapper para formulários de criação/edição.
 
-#### Props
+## Botões Comuns
 
+Localizados em `resources/js/components/ui/buttons/`.
+
+| Componente | Propósito | Exemplo |
+|------------|-----------|---------|
+| `CreateUpdateButton` | Botão primário para criar ou salvar (muda texto/ícone baseado no contexto) | `<CreateUpdateButton label="Novo" />` |
+| `FiltersButton` | Botão que abre drawer de filtros avançados | `<FiltersButton :categories="cats" v-model="filters" />` |
+| `DeleteConfirmButton` | Botão de delete com popover de confirmação integrado | `<DeleteConfirmButton @confirm="remove" />` |
+| `GlobalButton` | Botão base estilizado com suporte a ícones e variantes | `<GlobalButton icon="Save">Salvar</GlobalButton>` |
+
+## UI Components
+
+Localizados em `resources/js/components/ui/`.
+
+- **AppModal**: Modal padrão do sistema (`<AppModal v-model="isOpen">`).
+- **Card**: Container padrão com header e slots (`<Card title="Dados">`).
+- **Badge**: Indicadores de status (`<Badge variant="success">Ativo</Badge>`).
+
+## Composables de Lista
+
+### useEntityIndex
+
+**Arquivo:** `resources/js/common/lists/useEntityIndex.ts`
+
+Helper que conecta o Catalog Store com a Página de Listagem, fornecendo:
+- Cálculo de paginação (`pages`)
+- Label de última sincronização (`lastSyncLabel`)
+- Função de resync manual (`onSyncNow`)
+
+**Uso:**
 ```typescript
-interface Props {
-  title: string
-  subtitle?: string
-  saving?: boolean
-  success?: boolean
+const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(
+  businessId, 
+  store, 
+  keys, 
+  resyncFn, 
+  { searchRef, pageRef, pageSizeRef, filtersRef }
+)
+```
   error?: string | null
   submitLabel?: string
   submitIcon?: string

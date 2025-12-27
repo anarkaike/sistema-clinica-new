@@ -1,10 +1,10 @@
 # Plano de Implementação de Testes para Services
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
 > - [Padrões de Testes Backend](backend.md) - Padrões gerais de testes
-> - [Services - Camada de Lógica de Negócio](../padroes-backend/services.md) - Documentação de services
+> - [Services - Camada de Lógica de Negócio](../backend-patterns/services.md) - Documentação de services
 
 ## 📊 Situação Atual
 
@@ -357,7 +357,7 @@ php artisan test --coverage --min=90
 ## 🔗 Referências
 
 - **Padrões de Teste:** [docs/padroes-testes/backend.md](backend.md)
-- **Documentação de Services:** [docs/padroes-backend/services.md](../padroes-backend/services.md)
+- **Documentação de Services:** [docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md](../backend-patterns/services.md)
 - **Exemplos de Testes:** 
   - `tests/Unit/Services/TenantContextTest.php`
   - `tests/Unit/Services/EvolutionServiceTest.php`

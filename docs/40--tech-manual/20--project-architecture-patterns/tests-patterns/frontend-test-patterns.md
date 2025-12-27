@@ -1,10 +1,10 @@
 # Padrões de Testes Frontend
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [TanStack Query](../padroes-frontend/tanstack-query.md) - Testes de queries
-> - [Catalog Pattern](../padroes-frontend/catalog-pattern.md) - Testes de stores
+> - [TanStack Query](../frontend-patterns/tanstack-query.md) - Testes de queries
+> - [Catalog Pattern](../frontend-patterns/catalog-pattern.md) - Testes de stores
 
 ## Visão Geral
 
