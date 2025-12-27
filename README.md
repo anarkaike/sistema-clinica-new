@@ -163,31 +163,31 @@ graph TD
 O sistema é dividido em módulos funcionais isolados, cobrindo 100% das operações de uma clínica moderna e garantindo cobertura total das entidades do sistema.
 
 ### 🏥 Core & Administração (SaaS)
-*   **Businesses (Tenants)**: Gestão da Clínica, Configurações de Marca, Fuso Horário e Localização (`Business`).
-*   **Business Units**: Gestão de Filiais/Unidades de atendimento físicas (`BusinessUnit`, `BusinessUnitHour`).
+*   **Businesses (Tenants)**: Gestão da Clínica, Configurações de Marca, Fuso Horário e Localização ([`Business`](docs/40--tech-manual/40--entities/entities/business.entity.md)).
+*   **Business Units**: Gestão de Filiais/Unidades de atendimento físicas ([`BusinessUnit`](docs/40--tech-manual/40--entities/entities/business_unit.entity.md), `BusinessUnitHour`).
 *   **Market Verticals**: Segmentação de nicho da clínica (ex: Dental, Psicologia) para personalização (`MarketVertical`).
 *   **Plans & Subscription**: Gestão de Planos SaaS, Limites e Ciclos de Cobrança (`Plan`, `PlanTranslation`).
 *   **Modules Management**: Ativação/Desativação de módulos de sistema (Feature Toggles) (`Module`, `PlanModule`).
 
 ### 🔐 Acesso & Segurança
 *   **Auth & Session**: Login, Registro, Recuperação, Token de Acesso Pessoal e Sessão ([`User`](docs/40--tech-manual/40--entities/entities/users.entity.md), `PersonalAccessToken`, `Session`).
-*   **[Roles & Permissions](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md)**: Controle de acesso granular (RBAC) e Matriz de Permissões (`Role`, `Permission`, `RolePermission`).
-*   **[Memberships](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/memberships.md)**: Vínculo entre Usuário e Clínica com controle de status e papéis (`Membership`).
+*   **[Roles & Permissions](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md)**: Controle de acesso granular (RBAC) e Matriz de Permissões ([`Role`](docs/40--tech-manual/40--entities/entities/role.entity.md), `Permission`, `RolePermission`).
+*   **[Memberships](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/memberships.md)**: Vínculo entre Usuário e Clínica com controle de status e papéis ([`Membership`](docs/40--tech-manual/40--entities/entities/membership.entity.md)).
 *   **API Keys**: Gestão de chaves de API para integrações externas e webhooks (`ApiKey`).
 
 ### 📅 Operação Clínica & Agenda
-*   **Appointments**: Agendamento, Status (Confirmado, Cancelado, Atendido) e Reagendamento (`Appointment`).
+*   **Appointments**: Agendamento, Status (Confirmado, Cancelado, Atendido) e Reagendamento ([`Appointment`](docs/40--tech-manual/40--entities/entities/appointment.entity.md)).
 *   **Integrations**: Sincronização com calendários externos como Google/Outlook (`AppointmentIntegration`, `CalendarIntegration`).
-*   **Patients**: Prontuário Eletrônico (PEP), Dados Demográficos e Vínculos (`UserPatient`).
+*   **Patients**: Prontuário Eletrônico (PEP), Dados Demográficos e Vínculos ([`UserPatient`](docs/40--tech-manual/40--entities/entities/patient.entity.md)).
 *   **Anamnesis**: Fichas de Anamnese dinâmicas com perguntas e respostas (`AnamnesisQuestion`, `AnamnesisAnswer`).
 *   **Professionals**: Cadastro de Corpo Clínico e gestão de profissionais (`UserProfessional`).
 *   **Work Schedules**: Escalas de trabalho, turnos e bloqueios de agenda (`UserWorkSchedule`, `ScheduleOverride`).
 *   **Feedback (NPS)**: Coleta de avaliação e feedback de pacientes pós-consulta (`PatientFeedback`).
 
 ### 💰 Financeiro & Vendas
-*   **Sales & Budgets**: Criação de Orçamentos, Vendas e Pedidos (`Sale`, `SaleItem`).
-*   **Transactions**: Controle de Pagamentos, Estornos, Fluxo de Caixa (`Transaction`).
-*   **Services**: Catálogo de procedimentos e serviços oferecidos ([`Service`](docs/40--tech-manual/40--entities/entities/services.entity.md), `ServiceTranslation`).
+*   **Sales & Budgets**: Criação de Orçamentos, Vendas e Pedidos ([`Sale`](docs/40--tech-manual/40--entities/entities/sale.entity.md), [`SaleItem`](docs/40--tech-manual/40--entities/entities/sale_item.entity.md)).
+*   **Transactions**: Controle de Pagamentos, Estornos, Fluxo de Caixa ([`Transaction`](docs/40--tech-manual/40--entities/entities/transaction.entity.md)).
+*   **Services**: Catálogo de procedimentos e serviços oferecidos ([`Service`](docs/40--tech-manual/40--entities/entities/service.entity.md), `ServiceTranslation`).
 *   **Service Packages**: Pacotes promocionais e tratamentos seriados (`ServicePackage`, `ServicePackageItem`).
 *   **Taxonomies**: Categorias de Serviços e Classificações (`ServiceCategory`, `Taxonomy`).
 *   **Professionals Services**: Vínculo de serviços habilitados por profissional (`ProfessionalService`).

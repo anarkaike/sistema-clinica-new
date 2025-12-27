@@ -1,7 +1,7 @@
 ---
 title: Entidades do Sistema
-subtitle: Visão Geral e Catálogo de Models
-description: Documentação dos Models Eloquent e suas relações no banco de dados.
+subtitle: Catálogo Completo de Models e Tabelas
+description: Mapa detalhado de todas as entidades do sistema, seus relacionamentos e regras de negócio.
 author: Sistema Clínica Team
 status: active
 ---
@@ -12,59 +12,75 @@ status: active
 
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-**Documentação dos Models Eloquent e suas relações no banco de dados.**
+Bem-vindo ao catálogo oficial de entidades (Models) do Sistema Clínica. Aqui você encontra a definição técnica, regras de negócio e estrutura de dados de cada objeto do domínio.
 
-> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+> 📅 **Última Atualização**: 2025-12-27
 
 ---
 
-> 🔗 **Relacionados**: [Backend Patterns](../20--project-architecture-patterns/backend-patterns/README.md) • [Database Patterns](../20--project-architecture-patterns/database-patterns/README.md)
-> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Entidades Core](#-entidades-core) • [Agendamento](#-agendamento)
+## 🗺️ Mapa de Entidades
 
+### 🏢 Core & Multi-tenancy
+A espinha dorsal da arquitetura SaaS. Define quem acessa o quê.
 
-## 🔑 Entidades Core
+| Entidade | Descrição | Link |
+| :--- | :--- | :--- |
+| **Business** | O Tenant (Clínica). Entidade raiz de todos os dados isolados. | [📄 Docs](entities/business.entity.md) |
+| **User** | O usuário autenticável global. | [📄 Docs](entities/users.entity.md) |
+| **Membership** | O elo entre User e Business. Define permissões e acesso. | [📄 Docs](entities/membership.entity.md) |
+| **BusinessUnit** | Unidades físicas/filiais de uma clínica. | [📄 Docs](entities/business_unit.entity.md) |
+| **Role** | Papéis e perfis de acesso (ex: Médico, Recepcionista). | [📄 Docs](entities/role.entity.md) |
 
-### 🏢 Business (Antigo Tenant)
-A entidade raiz. Representa a clínica/empresa.
-*   **Model**: `App\Models\Business`
-*   **Tabela**: `businesses`
-*   **Relações**: Tem muitos [Users](entities/users.entity.md), Patients, Appointments.
+### 🏥 Operacional & Clínico
+O dia a dia da clínica: pacientes e atendimentos.
 
-### 👤 User
-Usuário do sistema (pode ser médico, recepcionista ou admin).
-*   **Model**: `App\Models\User`
-*   **Tabela**: `users`
-*   **Relações**: Pertence a muitos Businesses (via [Memberships](../20--project-architecture-patterns/database-patterns/memberships.md)).
+| Entidade | Descrição | Link |
+| :--- | :--- | :--- |
+| **Patient** | O paciente. Implementado via `UserPatient` para isolamento. | [📄 Docs](entities/patient.entity.md) |
+| **Appointment** | O agendamento/consulta. Coração da operação. | [📄 Docs](entities/appointment.entity.md) |
 
-### 🤒 Patient
-O cliente da clínica.
-*   **Model**: `App\Models\Patient`
-*   **Tabela**: `patients`
-*   **Relações**: Pertence a um Business. Tem muitos Appointments.
+### 🛍️ Catálogo & Serviços
+O que a clínica vende ou oferece.
 
-## 📅 Agendamento
+| Entidade | Descrição | Link |
+| :--- | :--- | :--- |
+| **Service** | Serviços agendáveis (consultas, exames). | [📄 Docs](entities/service.entity.md) |
 
-### Appointment
-A consulta em si.
-*   **Model**: `App\Models\Appointment`
-*   **Relações**: `patient_id`, `professional_id` (User), `service_id`.
+### 💰 Financeiro
+Fluxo de caixa e faturamento.
 
-## 🧠 Inteligência & Dados
+| Entidade | Descrição | Link |
+| :--- | :--- | :--- |
+| **Sale** | Venda ou Orçamento. Agregador de itens financeiros. | [📄 Docs](entities/sale.entity.md) |
+| **SaleItem** | Itens individuais de uma venda (snapshot de preço). | [📄 Docs](entities/sale_item.entity.md) |
+| **Transaction** | Movimentações financeiras (pagamentos, estornos). | [📄 Docs](entities/transaction.entity.md) |
 
-### Anamnesis
-Fichas de anamnese dinâmicas.
-*   **Models**: `AnamnesisQuestion`, `AnamnesisAnswer`, `AnamnesisQuestionScope`.
+---
 
-## 📜 Lista Completa de Models
-*(Gerada automaticamente a partir de `app/Models`)*
+## 🏗️ Padrões Gerais
 
-*   `ApiKey`: Chaves de API para integrações.
-*   `BusinessUnit`: Unidades físicas da clínica.
-*   `Sale`: Vendas e financeiro.
-*   `Transaction`: Movimentações financeiras detalhadas.
-*   `ProfessionalService`: Serviços que um profissional específico realiza.
-*   `SystemNotification`: Notificações in-app.
+Todas as entidades seguem os padrões definidos no [Backend Patterns](../20--project-architecture-patterns/backend-patterns/README.md).
 
-## 🔗 Links Relacionados
-*   [Template de Documentação de Entidade](../../doc-templates/01-entity.md)
+### Regras Universais
+1. **Tenant Aware**: Quase todas as tabelas (exceto `users`, `roles`) possuem `business_id`.
+2. **Soft Deletes**: Deleção lógica é padrão para segurança de dados.
+3. **Audit**: `created_by`, `updated_by` e `deleted_by` são mantidos automaticamente.
+4. **Timestamps**: Todas usam `created_at` e `updated_at`.
 
+### Diagrama Geral (Simplificado)
+
+```mermaid
+erDiagram
+    User ||--o{ Membership : "possui"
+    Business ||--o{ Membership : "tem"
+    Business ||--o{ BusinessUnit : "possui"
+    Membership }o--|| Role : "tem"
+    
+    Business ||--o{ Patient : "atende"
+    Business ||--o{ Appointment : "agenda"
+    Patient ||--o{ Appointment : "solicita"
+    
+    Business ||--o{ Sale : "fatura"
+    Sale ||--o{ SaleItem : "contém"
+    Sale ||--o{ Transaction : "recebe"
+```
