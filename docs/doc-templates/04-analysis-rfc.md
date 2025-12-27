@@ -1,27 +1,74 @@
-# Análise: [Título da Análise]
+> 🍞 **Caminho**: [Home](../../README.md) > [Análises](../README.md) > [Título da Análise]
 
-> **Autor**: [Nome]
-> **Data**: YYYY-MM-DD
-> **Status**: [Em Aberto | Concluído | Pausado]
+# 🔍 Análise: [Título da Análise/RFC]
 
-## 🧐 Problema / Investigação
-[Descreva o problema, bug ou cenário complexo que está sendo analisado.]
+**[Resumo do problema ou proposta em investigação]**
+
+> 📅 **Data**: YYYY-MM-DD | 👤 **Autor**: [Nome]
+>
+> ![Status](https://img.shields.io/badge/Status-Em_Aberto-blue?style=flat-square) <!-- Em Aberto, Concluído, Pausado -->
+
+---
+
+> 📑 **Índice**: [Investigação](#-processo-de-investigação) • [Conclusão](#-conclusões--solução-recomendada)
+
+## 🧐 Problema / Cenário
+
+[Descreva detalhadamente o problema, bug intermitente ou necessidade de mudança arquitetural.]
+
+> [!IMPORTANT]
+> **Impacto**: Descreva qual o impacto atual (ex: lentidão, erros para 5% dos usuários).
 
 ## 🧪 Hipóteses
-1.  **Hipótese A**: [Descrição]
-2.  **Hipótese B**: [Descrição]
+
+| ID | Hipótese | Probabilidade | Status |
+| :--- | :--- | :--- | :--- |
+| H1 | O problema é no banco de dados (lock) | Alta | ⏳ Em validação |
+| H2 | O problema é na rede (timeout) | Baixa | ❌ Descartada |
 
 ## 🔍 Processo de Investigação
-[Passos tomados para investigar. Logs analisados, testes realizados, trechos de código verificados.]
 
-### Evidências
-```text
-Log de erro ou query SQL
+### Mapa de Investigação
+
+```mermaid
+graph TD
+    Start[Início] --> CheckLog[Verificar Logs]
+    CheckLog -->|Erro Encontrado| AnalyzeStack[Analisar Stack Trace]
+    CheckLog -->|Sem Erro| Reproduce[Tentar Reproduzir]
 ```
 
+### Evidências Coletadas
+
+<details>
+<summary>👀 Clique para ver os Logs de Erro</summary>
+
+```json
+{
+  "level": "error",
+  "message": "Connection timeout",
+  "context": { ... }
+}
+```
+</details>
+
+<details>
+<summary>👀 Clique para ver a Query SQL suspeita</summary>
+
+```sql
+SELECT * FROM huge_table WHERE non_indexed_col = 'X';
+```
+</details>
+
 ## 💡 Conclusões & Solução Recomendada
-[Resumo do que foi descoberto e qual o caminho a seguir.]
+
+**Veredito**: [A Hipótese H1 foi confirmada.]
+
+**Recomendação Técnica**:
+1.  Criar índice na coluna X.
+2.  Refatorar query para usar paginação.
 
 ## 📅 Plano de Ação (Próximos Passos)
-- [ ] Passo 1
-- [ ] Passo 2
+
+- [ ] Criar Migration de índice (Task #123).
+- [ ] Monitorar performance por 24h.
+- [ ] Atualizar documentação de padrões de banco.

@@ -1,17 +1,43 @@
-# [Nome da Pasta/Categoria]
+> 🍞 **Caminho**: [Home](../../README.md) > [Pasta Pai](../README.md) > Esta Pasta
 
-## 📂 Visão Geral
-[Descrição breve do que esta pasta contém e qual seu propósito na estrutura do projeto.]
+# 📂 [Nome da Pasta]
+
+**[Descrição curta e impactante do propósito desta pasta em uma frase]**
+
+> 📅 **Última Atualização**: YYYY-MM-DD | 👤 **Responsável**: [Nome/Time]
+
+---
+
+## 🎯 Visão Geral
+
+[Explique o "Porquê" desta pasta existir. O que ela agrupa? Qual domínio de conhecimento?]
+
+> [!TIP]
+> **Dica**: Mantenha esta descrição atualizada para ajudar novos desenvolvedores a se localizarem.
 
 ## 📑 Conteúdo
 
-### [Subpasta ou Grupo de Arquivos]
-*   **[Arquivo/Link]**: Descrição do que é.
-*   **[Arquivo/Link]**: Descrição do que é.
+Aqui você encontra:
 
-## 🤝 Convenções desta Pasta
-*   [Regra 1: Ex: Todo arquivo deve começar com data YYYY-MM-DD]
-*   [Regra 2: Ex: Imagens devem ficar em ./assets]
+### 📁 [Subpasta Principal]
+> [!NOTE]
+> Breve descrição do que há nesta subpasta.
+
+- **[📄 Arquivo Importante](./link-arquivo.md)**: Descrição do arquivo.
+- **[📄 Outro Arquivo](./link-arquivo.md)**: Descrição do arquivo.
+
+### 📁 [Outra Subpasta]
+- **[📄 Arquivo](./link.md)**: Descrição.
+
+## 🤝 Convenções Locais
+
+Regras específicas para arquivos neste diretório:
+
+1.  **Nomenclatura**: [Ex: `snake_case` para arquivos SQL]
+2.  **Estrutura**: [Ex: Todo arquivo deve ter um cabeçalho]
 
 ## 🔗 Links Relacionados
-*   [Link para pasta pai ou relacionada]
+
+> 🔗 **Ver também**:
+> - [Documentação Pai](../README.md)
+> - [Link Externo Relevante](https://...)

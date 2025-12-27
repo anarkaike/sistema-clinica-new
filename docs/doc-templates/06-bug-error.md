@@ -1,44 +1,86 @@
-# Bug: [Título do Erro]
+> 🍞 **Caminho**: [Home](../../README.md) > [Erros Conhecidos](../README.md) > [ID Erro]
 
-> **ID**: [BUG-XXX]
-> **Status**: [Aberto | Em Análise | Corrigido | Não Reproduzível]
-> **Severidade**: [Baixa | Média | Alta | Crítica]
-> **Reportado por**: [Nome] em YYYY-MM-DD
+# 🐛 Bug: [Título Descritivo do Erro]
 
-## 🐛 Descrição
-[Descrição concisa do erro.]
+**[Resumo do impacto do erro para o usuário]**
+
+> 📅 **Reportado em**: YYYY-MM-DD | 👤 **Reporter**: [Nome]
+>
+> ![ID](https://img.shields.io/badge/ID-BUG--123-gray?style=flat-square)
+> ![Status](https://img.shields.io/badge/Status-Aberto-red?style=flat-square) <!-- Aberto, Em Análise, Corrigido -->
+> ![Severidade](https://img.shields.io/badge/Severidade-Alta-red?style=flat-square) <!-- Baixa, Média, Alta, Crítica -->
+
+---
+
+## 📋 Descrição do Problema
+
+[Descreva o que acontece, em contraste com o que deveria acontecer.]
+
+### Comportamento Esperado
+O sistema deveria salvar o formulário e redirecionar para a listagem.
+
+### Comportamento Atual
+O sistema exibe um loader infinito e lança um erro 500 no console.
 
 ## 🔄 Passos para Reproduzir
-1.  Vá para a tela '...'
-2.  Clique em '...'
-3.  Role para baixo até '...'
-4.  Veja o erro
 
-## 🧐 Comportamento Esperado
-[O que deveria acontecer?]
+1.  Faça login como **Admin**.
+2.  Navegue para **Configurações > Usuários**.
+3.  Clique em **Novo Usuário**.
+4.  Preencha o nome com emojis (ex: "Teste 🚀").
+5.  Clique em **Salvar**.
 
-## 💥 Comportamento Atual
-[O que realmente acontece?]
+> [!WARNING]
+> **Frequência**: O erro acontece em 100% das tentativas com emojis.
 
-## 📸 Evidências (Screenshots / Logs)
-```text
-Cole logs de erro aqui
+## 📸 Evidências
+
+<details>
+<summary>👀 Screenshot do Erro</summary>
+
+![Erro na Tela](./assets/error-screenshot.png)
+</details>
+
+<details>
+<summary>📄 Logs do Backend (Laravel)</summary>
+
+```log
+[2024-03-20 10:00:00] local.ERROR: SQLSTATE[HY000]: General error: 1366 Incorrect string value: '\xF0\x9F\x9A\x80' for column 'name'
+Stack trace:
+#0 ...
 ```
-[Cole screenshots aqui]
+</details>
+
+<details>
+<summary>💻 Logs do Console (Browser)</summary>
+
+```javascript
+POST /api/users 500 (Internal Server Error)
+Error: Request failed with status code 500
+    at createError (createError.js:16)
+```
+</details>
 
 ## 🌍 Ambiente
-*   **OS**: [ex: macOS, Windows]
-*   **Browser**: [ex: Chrome 120]
-*   **Versão do Sistema**: [ex: v1.2.0]
 
-## 🕵️‍♂️ Análise de Causa Raiz (Técnico)
-*   **Arquivo suspeito**: `path/to/file.ts`
-*   **Causa**: [Explicação técnica do porquê ocorreu. Ex: Null pointer exception devido a falta de validação...]
+- [ ] **OS**: [ex: macOS 14]
+- [ ] **Browser**: [ex: Chrome 120]
+- [ ] **Versão do Sistema**: [ex: v2.1.0]
+- [ ] **Dispositivo**: [ex: Desktop]
 
-## 🛠 Solução Implementada
-[Link para PR ou commit]
-[Descrição da correção]
+## 🕵️‍♂️ Análise Técnica (Para Devs)
+
+*   **Causa Raiz**: O banco de dados não está com charset `utf8mb4` configurado na tabela de usuários.
+*   **Arquivo Suspeito**: `database/migrations/2023_..._create_users_table.php`
+
+## 🛠 Solução (Se já corrigido)
+
+**PR Relacionado**: [#456 - Fix charset support](https://github.com/...)
+
+**Correção**:
+Alterado o charset da tabela para `utf8mb4`.
 
 ## ✅ Verificação
-- [ ] Teste de reprodução criado (falha antes, passa depois)
-- [ ] Teste manual realizado
+
+- [ ] Teste automatizado de regressão criado.
+- [ ] Validado manualmente em Staging.

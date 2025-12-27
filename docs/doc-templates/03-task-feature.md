@@ -1,34 +1,62 @@
-# Task: [ID] - [Título da Tarefa]
+> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task [ID]
 
-> **Status**: [Backlog | In Progress | Review | Done]
-> **Prioridade**: [Low | Medium | High | Critical]
-> **Assigned**: [Nome]
+# ✅ Task: [ID] - [Título da Tarefa]
 
-## 📌 Descrição
-[Descrição clara do que precisa ser feito.]
+**[Objetivo principal da tarefa em uma frase]**
+
+> 📅 **Criado em**: YYYY-MM-DD | 👤 **Assigned**: [Nome]
+>
+> ![Status](https://img.shields.io/badge/Status-Backlog-gray?style=flat-square) <!-- Backlog, In Progress, Review, Done -->
+> ![Prioridade](https://img.shields.io/badge/Prioridade-Média-yellow?style=flat-square) <!-- Low, Medium, High, Critical -->
+
+---
+
+> 🔗 **Relacionados**: [Épico Pai](./epic-link.md) • [Design Figma](https://...)
+> 📑 **Índice**: [Objetivos](#-objetivos--acceptance-criteria) • [Plano](#-plano-de-implementação)
+
+## 📌 Descrição Detalhada
+
+[Descreva o que precisa ser feito com detalhes suficientes para um dev iniciar sem muitas dúvidas.]
+
+> [!TIP]
+> **Contexto de Negócio**: O usuário precisa disso porque...
 
 ## 🎯 Objetivos / Acceptance Criteria
-- [ ] O usuário deve conseguir...
-- [ ] O sistema deve validar...
-- [ ] A performance deve ser...
+
+**O que define "Pronto" (Definition of Done)?**
+
+- [ ] O usuário deve conseguir realizar a ação X.
+- [ ] O sistema deve validar Y.
+- [ ] A resposta da API deve ser < 200ms.
+- [ ] Testes automatizados cobrindo os cenários de sucesso e erro.
 
 ## 🛠 Plano de Implementação
 
-### 1. Backend
-- [ ] Migration: `[nome_tabela]`
-- [ ] Model & Factory
-- [ ] Controller & Routes
-- [ ] Tests
+### 1. Backend (Laravel)
+- [ ] **Database**: Migration para tabela `[tabela]`
+- [ ] **Model**: Criar Model, Factory e Seeder.
+- [ ] **API**: Endpoint `POST /api/...`
+- [ ] **Testes**: Feature Test para o endpoint.
 
-### 2. Frontend
-- [ ] Criar componente X
-- [ ] Integrar com API
-- [ ] Tratamento de Erros
+### 2. Frontend (Vue.js)
+- [ ] **UI**: Criar componente visual conforme Figma.
+- [ ] **Integração**: Conectar com endpoint da API.
+- [ ] **Feedback**: Adicionar toasts de sucesso/erro.
+
+### 3. Validação Final
+- [ ] Review de Código.
+- [ ] Teste Manual no ambiente de Staging.
 
 ## ❓ Dúvidas & Riscos
-*   [Dúvida 1]
-*   [Risco identificado]
 
-## 🔗 Links Úteis
-*   [Design Figma]
-*   [Issue Relacionada]
+> [!WARNING]
+> **Riscos**:
+> *   Risco 1: Dependência externa X pode estar instável.
+
+*   **Q**: Como lidar com usuários sem permissão?
+    *   **A**: Redirecionar para 403.
+
+## 🔗 Referências
+
+*   [Link para Ticket no Jira/Trello]
+*   [Link para Documentação da API Externa]
