@@ -341,6 +341,145 @@ Use as credenciais abaixo para explorar os diferentes perfis:
 
 ---
 
+## 📚 Mapa da Documentação
+
+Abaixo, a estrutura completa em árvore da nossa documentação:
+
+- **[`docs/`](docs/)**
+    - **[`00--intro/`](docs/00--intro/)** _(Introdução e Guias Básicos)_
+        - [`README.md`](docs/00--intro/README.md): Visão geral, boas-vindas e primeiros passos na documentação.
+        - [`ai-agent-tone.md`](docs/00--intro/ai-agent-tone.md): Diretrizes de personalidade e tom para Agentes de IA.
+        - [`ai-agents-maintenance.md`](docs/00--intro/ai-agents-maintenance.md): Protocolos de manutenção e atualização da documentação por IAs.
+        - [`ai-agents-mcp-instructions.md`](docs/00--intro/ai-agents-mcp-instructions.md): Regras e instruções do sistema MCP (Model Context Protocol).
+        - [`ai-agents-ui-guide.md`](docs/00--intro/ai-agents-ui-guide.md): Guia de UI/UX e componentes visuais para desenvolvimento assistido.
+    - **[`10--tasks/`](docs/10--tasks/)** _(Gestão de Projetos e Kanban)_
+        - [`README.md`](docs/10--tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
+        - **[`33--in-dev/`](docs/10--tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).
+        - **[`55--new/`](docs/10--tasks/55--new/)**: Backlog, novas solicitações e ideias futuras.
+        - **[`77--done/`](docs/10--tasks/77--done/)**: Histórico de tarefas concluídas e entregues.
+    - **[`20--changelog/`](docs/20--changelog/)** _(Registro de Mudanças)_
+        - [`README.md`](docs/20--changelog/README.md): Histórico de versões, releases e atualizações do sistema.
+    - **[`30--user-manual/`](docs/30--user-manual/)** _(Documentação para Usuários Finais)_
+        - [`README.md`](docs/30--user-manual/README.md): Índice do manual do usuário.
+        - [`00--getting-started.md`](docs/30--user-manual/00--getting-started.md): Guia de primeiros passos para novos usuários.
+        - **[`33--flows/`](docs/30--user-manual/33--flows/)**: Documentação detalhada de fluxos de uso (ex: Agendamento).
+    - **[`40--tech-manual/`](docs/40--tech-manual/)** _(Manual Técnico e Arquitetura)_
+        - [`README.md`](docs/40--tech-manual/README.md): Visão geral técnica e mapa do manual técnico.
+        - [`00--nomenclatura.md`](docs/40--tech-manual/00--nomenclatura.md): Convenções de nomes para código, banco de dados e arquivos.
+        - [`i18n.md`](docs/40--tech-manual/i18n.md): Guia de Internacionalização e tradução.
+        - **[`20--project-architecture-patterns/`](docs/40--tech-manual/20--project-architecture-patterns/)** _(Padrões de Arquitetura)_
+            - [`README.md`](docs/40--tech-manual/20--project-architecture-patterns/README.md): Índice de padrões arquiteturais.
+            - **[`backend-patterns/`](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/)**: Padrões de Backend (Controllers, Services, Repositories).
+            - **[`database-patterns/`](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/)**: Padrões de Banco de Dados (Migrations, Seeders, Multi-tenancy).
+            - **[`frontend-patterns/`](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/)**: Padrões de Frontend (Vue, Pinia, Componentes).
+            - **[`tests-patterns/`](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/)**: Estratégias e padrões de Testes (Unitários, E2E).
+        - **[`40--entities/`](docs/40--tech-manual/40--entities/)** _(Dicionário de Dados)_
+            - [`README.md`](docs/40--tech-manual/40--entities/README.md): Índice e mapa de relacionamento das entidades.
+            - [`11--new-entity-guide.md`](docs/40--tech-manual/40--entities/11--new-entity-guide.md): Guia passo-a-passo para criar novas entidades.
+            - [`22--entity-page-list.md`](docs/40--tech-manual/40--entities/22--entity-page-list.md): Mapeamento de Entidades vs Páginas do Sistema.
+            - **[`entities/`](docs/40--tech-manual/40--entities/entities/)**: Documentação detalhada de cada entidade (Model).
+                - [`anamnesis.entity.md`](docs/40--tech-manual/40--entities/entities/anamnesis.entity.md): Fichas de Anamnese.
+                - [`appointment.entity.md`](docs/40--tech-manual/40--entities/entities/appointment.entity.md): Agendamentos e Consultas.
+                - [`business.entity.md`](docs/40--tech-manual/40--entities/entities/business.entity.md): Clínicas (Tenants).
+                - [`business_unit.entity.md`](docs/40--tech-manual/40--entities/entities/business_unit.entity.md): Unidades de Negócio.
+                - [`doc.entity.md`](docs/40--tech-manual/40--entities/entities/doc.entity.md): Documentos e Arquivos (GED).
+                - [`lookup.entity.md`](docs/40--tech-manual/40--entities/entities/lookup.entity.md): Tabelas Auxiliares e Dicionários.
+                - [`market_vertical.entity.md`](docs/40--tech-manual/40--entities/entities/market_vertical.entity.md): Segmentos de Mercado.
+                - [`membership.entity.md`](docs/40--tech-manual/40--entities/entities/membership.entity.md): Vínculo Usuário-Clínica.
+                - [`module.entity.md`](docs/40--tech-manual/40--entities/entities/module.entity.md): Módulos do Sistema.
+                - [`notification.entity.md`](docs/40--tech-manual/40--entities/entities/notification.entity.md): Notificações do Sistema.
+                - [`patient.entity.md`](docs/40--tech-manual/40--entities/entities/patient.entity.md): Pacientes.
+                - [`permission.entity.md`](docs/40--tech-manual/40--entities/entities/permission.entity.md): Permissões de Acesso.
+                - [`plan.entity.md`](docs/40--tech-manual/40--entities/entities/plan.entity.md): Planos e Assinaturas SaaS.
+                - [`role.entity.md`](docs/40--tech-manual/40--entities/entities/role.entity.md): Papéis de Usuário.
+                - [`sale.entity.md`](docs/40--tech-manual/40--entities/entities/sale.entity.md): Vendas e Orçamentos.
+                - [`sale_item.entity.md`](docs/40--tech-manual/40--entities/entities/sale_item.entity.md): Itens de Venda.
+                - [`service.entity.md`](docs/40--tech-manual/40--entities/entities/service.entity.md): Serviços Oferecidos.
+                - [`service_package.entity.md`](docs/40--tech-manual/40--entities/entities/service_package.entity.md): Pacotes de Serviços.
+                - [`taxonomy.entity.md`](docs/40--tech-manual/40--entities/entities/taxonomy.entity.md): Categorias e Classificações.
+                - [`transaction.entity.md`](docs/40--tech-manual/40--entities/entities/transaction.entity.md): Transações Financeiras.
+                - [`user_professional.entity.md`](docs/40--tech-manual/40--entities/entities/user_professional.entity.md): Profissionais de Saúde.
+                - [`users.entity.md`](docs/40--tech-manual/40--entities/entities/users.entity.md): Usuários do Sistema.
+                - [`work_schedule.entity.md`](docs/40--tech-manual/40--entities/entities/work_schedule.entity.md): Escalas de Trabalho.
+        - **[`50--devops/`](docs/40--tech-manual/50--devops/)** _(Infraestrutura)_
+            - [`README.md`](docs/40--tech-manual/50--devops/README.md): Visão geral de DevOps.
+            - [`render-blueprint.md`](docs/40--tech-manual/50--devops/render-blueprint.md): Configuração de Deploy no Render.
+        - **[`60--known-errors/`](docs/40--tech-manual/60--known-errors/)** _(Base de Conhecimento)_
+            - [`README.md`](docs/40--tech-manual/60--known-errors/README.md): Soluções para erros conhecidos.
+        - **[`80--backlog/`](docs/40--tech-manual/80--backlog/)** _(Débitos Técnicos)_
+            - [`README.md`](docs/40--tech-manual/80--backlog/README.md): Lista de melhorias e débitos técnicos.
+    - **[`55--tech-stack/`](docs/55--tech-stack/)** _(Pilha Tecnológica)_
+        - [`README.md`](docs/55--tech-stack/README.md): Visão geral das tecnologias utilizadas.
+        - [`ant-design-vue.md`](docs/55--tech-stack/ant-design-vue.md): Biblioteca de Componentes UI.
+        - [`apexcharts.md`](docs/55--tech-stack/apexcharts.md): Biblioteca de Gráficos.
+        - [`dayjs.md`](docs/55--tech-stack/dayjs.md): Manipulação de Datas e Horas.
+        - [`flysystem-s3.md`](docs/55--tech-stack/flysystem-s3.md): Armazenamento de Arquivos (S3).
+        - [`fullcalendar.md`](docs/55--tech-stack/fullcalendar.md): Componente de Calendário.
+        - [`inertia.md`](docs/55--tech-stack/inertia.md): Protocolo de Monólito Moderno.
+        - [`laravel.md`](docs/55--tech-stack/laravel.md): Framework PHP Backend.
+        - [`laravel-orion.md`](docs/55--tech-stack/laravel-orion.md): API REST e JSON-API.
+        - [`laravel-sanctum.md`](docs/55--tech-stack/laravel-sanctum.md): Autenticação SPA/API.
+        - [`mailersend.md`](docs/55--tech-stack/mailersend.md): Serviço de Envio de Emails.
+        - [`php.md`](docs/55--tech-stack/php.md): Linguagem de Programação Backend.
+        - [`phpunit.md`](docs/55--tech-stack/phpunit.md): Framework de Testes Backend.
+        - [`pinia.md`](docs/55--tech-stack/pinia.md): Gerenciamento de Estado Global.
+        - [`playwright.md`](docs/55--tech-stack/playwright.md): Testes End-to-End (E2E).
+        - [`postgresql.md`](docs/55--tech-stack/postgresql.md): Sistema de Banco de Dados Relacional.
+        - [`redis.md`](docs/55--tech-stack/redis.md): Cache e Filas em Memória.
+        - [`tailwind-css.md`](docs/55--tech-stack/tailwind-css.md): Framework CSS Utilitário.
+        - [`tanstack-query.md`](docs/55--tech-stack/tanstack-query.md): Gerenciamento de Estado de Servidor.
+        - [`typescript.md`](docs/55--tech-stack/typescript.md): Superset Tipado de JavaScript.
+        - [`vee-validate-zod.md`](docs/55--tech-stack/vee-validate-zod.md): Validação de Formulários e Schemas.
+        - [`vitest.md`](docs/55--tech-stack/vitest.md): Runner de Testes Unitários Frontend.
+        - [`vue.md`](docs/55--tech-stack/vue.md): Framework JavaScript Reativo.
+    - **[`70--external/`](docs/70--external/)** _(Recursos Externos)_
+        - [`README.md`](docs/70--external/README.md): Links e referências externas.
+        - [`EvolutionAPI.postman_collection.json`](docs/70--external/EvolutionAPI.postman_collection.json): Collection Postman da API de Mensagens.
+    - **[`80--analyses-wip/`](docs/80--analyses-wip/)** _(Análises em Progresso)_
+        - [`README.md`](docs/80--analyses-wip/README.md): Índice de análises e rascunhos.
+        - [`MELHORIAS-README.md`](docs/80--analyses-wip/MELHORIAS-README.md): Propostas de melhoria para documentação.
+        - [`O_QUE_FALTA.md`](docs/80--analyses-wip/O_QUE_FALTA.md): Lista de pendências identificadas.
+        - [`PLANO-ACAO-MELHORIAS.md`](docs/80--analyses-wip/PLANO-ACAO-MELHORIAS.md): Plano de ação para refatoração.
+        - [`PLANO-ACAO-RESUMO.md`](docs/80--analyses-wip/PLANO-ACAO-RESUMO.md): Resumo executivo de melhorias.
+        - [`RELATORIO-ENTIDADES-INCOMPLETAS.md`](docs/80--analyses-wip/RELATORIO-ENTIDADES-INCOMPLETAS.md): Relatório de cobertura de docs.
+        - [`RELATORIO-PADROES-E-LACUNAS.md`](docs/80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md): Análise de conformidade com padrões.
+        - [`TESTES-FALTANTES-SERVICE-PACKAGES.md`](docs/80--analyses-wip/TESTES-FALTANTES-SERVICE-PACKAGES.md): Lacunas de teste em pacotes.
+        - [`analise-cobertura-business-businessunit.md`](docs/80--analyses-wip/analise-cobertura-business-businessunit.md): Análise de cobertura de testes.
+        - [`analise-cobertura-testes-lookup.md`](docs/80--analyses-wip/analise-cobertura-testes-lookup.md): Análise de testes de lookup.
+        - [`analise-testes-api-keys.md`](docs/80--analyses-wip/analise-testes-api-keys.md): Análise de segurança de API Keys.
+        - [`analise-testes-service-categories.md`](docs/80--analyses-wip/analise-testes-service-categories.md): Análise de categorias de serviço.
+        - [`relatorio-cobertura-service-categories.md`](docs/80--analyses-wip/relatorio-cobertura-service-categories.md): Relatório final de cobertura.
+    - **[`90--legacies/`](docs/90--legacies/)** _(Legado)_
+        - [`README.md`](docs/90--legacies/README.md): Documentação de sistemas e códigos legados.
+        - **[`history/`](docs/90--legacies/history/)**: Histórico de banco de dados e decisões.
+            - [`DATABASE_ERD.md`](docs/90--legacies/history/DATABASE_ERD.md): Diagrama ER de versões anteriores.
+            - [`MULTI_TENANT_SECURITY.md`](docs/90--legacies/history/MULTI_TENANT_SECURITY.md): Análise de segurança multi-tenant legada.
+            - [`SEEDERS.md`](docs/90--legacies/history/SEEDERS.md): Histórico de estratégias de seeders.
+            - [`TABELAS_MULTI_TENANT.md`](docs/90--legacies/history/TABELAS_MULTI_TENANT.md): Estrutura de tabelas legadas.
+        - **[`legacy-system-react/`](docs/90--legacies/legacy-system-react/)**: Dump e schemas do sistema antigo em React.
+            - [`0000_baseline_schema.sql`](docs/90--legacies/legacy-system-react/0000_baseline_schema.sql): Schema base SQL.
+            - [`0001_baseline_rls.sql`](docs/90--legacies/legacy-system-react/0001_baseline_rls.sql): Row Level Security (RLS) SQL.
+            - [`0002_baseline_seeds.sql`](docs/90--legacies/legacy-system-react/0002_baseline_seeds.sql): Seeds base SQL.
+            - [`0003_database_objects.sql`](docs/90--legacies/legacy-system-react/0003_database_objects.sql): Objetos de banco SQL.
+            - [`0004_expand_demo_schedules.sql`](docs/90--legacies/legacy-system-react/0004_expand_demo_schedules.sql): Expansão de agendamentos demo SQL.
+            - [`schema.ts`](docs/90--legacies/legacy-system-react/schema.ts): Schema TypeScript do sistema legado.
+    - **[`99--tmps/`](docs/99--tmps/)** _(Temporários)_
+        - [`README.md`](docs/99--tmps/README.md): Área de arquivos temporários e descartáveis.
+        - [`theme.json`](docs/99--tmps/theme.json): Configuração de tema temporária.
+    - **[`doc-templates/`](docs/doc-templates/)** _(Modelos de Documentação)_
+        - [`README.md`](docs/doc-templates/README.md): Guia de uso dos templates.
+        - [`00-folder-readme.md`](docs/doc-templates/00-folder-readme.md): Template para README de diretório.
+        - [`01-entity.md`](docs/doc-templates/01-entity.md): Template para documentação de Entidade.
+        - [`02-tech-pattern.md`](docs/doc-templates/02-tech-pattern.md): Template para Padrão Técnico.
+        - [`03-task-feature.md`](docs/doc-templates/03-task-feature.md): Template para Tarefa ou Feature.
+        - [`04-analysis-rfc.md`](docs/doc-templates/04-analysis-rfc.md): Template para RFC ou Análise Técnica.
+        - [`05-user-guide.md`](docs/doc-templates/05-user-guide.md): Template para Guia do Usuário.
+        - [`06-bug-error.md`](docs/doc-templates/06-bug-error.md): Template para Relatório de Bug/Erro.
+        - [`07-business-rule.md`](docs/doc-templates/07-business-rule.md): Template para Regra de Negócio.
+        - [`08-tech-stack-item.md`](docs/doc-templates/08-tech-stack-item.md): Template para Item de Stack Tecnológica.
+
+---
+
 ## ❓ FAQ (Perguntas Frequentes)
 
 ### Geral
