@@ -1,16 +1,23 @@
 ---
 title: Error Handling
 subtitle: Tratamento de Exceções e Logs
-last_update: 2025-12-27
+description: Estratégias de tratamento de erros, exceções e logging padronizado.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Backend](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Error Handling
 
-# ⚠️ Error Handling - Tratamento de Erros
+# ⚠️ Error Handling
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+**Padrões para tratamento de exceções, respostas de erro (RFC 7807) e logging contextual.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [AI Services](ai-services.md) • [Backend Patterns](README.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Handler Global](#-handler-global) • [Formato de Resposta](#-formato-de-resposta) • [Logging](#-logging)
 
 ## Visão Geral
 

@@ -1,35 +1,43 @@
 ---
 title: API Resources
 subtitle: Serialização e Transformação de Dados
-last_update: 2025-12-27
+description: Padrões de API Resources, normalização de dados e performance.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Backend](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > API Resources
 
-# 📤 API Resources - Serialização de Dados
+# 📤 API Resources
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+**Classes responsáveis por transformar Models Eloquent em respostas JSON padronizadas.**
 
-> 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Para criar resources de novas entidades
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
 
-## Visão Geral
+---
+
+> 🔗 **Relacionados**: [Controllers](controllers.md) • [Models](models.md) • [Guia de Adição de Entidades](../../40--entities/00--getting-started.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [BaseResource](#-baseresource) • [Criando um Resource](#-criando-um-resource) • [Collections](#-collections) • [Convenções](#-convenções) • [Boas Práticas](#-boas-práticas)
+
+## 🔭 Visão Geral
 
 **API Resources** são classes que transformam Models Eloquent em arrays JSON para respostas da API. Todos os Resources herdam de `BaseResource` que fornece helpers comuns.
 
-## BaseResource
+Isso garante que a estrutura da API seja desacoplada da estrutura do banco de dados, permitindo mudanças no banco sem quebrar contratos de API.
+
+---
+
+## 🧱 BaseResource
 
 ### Propósito
 
-`BaseResource` é a classe base que fornece funcionalidades comuns a todos os Resources.
+`BaseResource` é a classe base que fornece funcionalidades comuns a todos os Resources do sistema.
 
 ### Métodos Disponíveis
 
 #### `iso($value): ?string`
 
-Converte timestamps para formato ISO8601:
+Converte timestamps para formato ISO8601 de forma consistente:
 
 ```php
 protected function iso($value): ?string
@@ -44,9 +52,11 @@ protected function iso($value): ?string
 'updated_at' => $this->iso($this->updated_at),
 ```
 
-**Por que usar:** Garante formato consistente de timestamps em todas as respostas da API.
+**Por que usar:** Garante formato consistente de timestamps em todas as respostas da API, facilitando o parse no frontend.
 
-## Criando um Resource
+---
+
+## 🛠️ Criando um Resource
 
 ### Estrutura Básica
 
@@ -76,13 +86,13 @@ class ServiceResource extends BaseResource
 
 ### Normalização de IDs
 
-Se a primary key não é `id`, normalize:
+Se a primary key não é `id`, normalize para `id` na saída da API:
 
 ```php
 'id' => $this->service_id ?? $this->id,
 ```
 
-**Por que:** Frontend espera sempre `id`, não `service_id`.
+**Por que:** O frontend espera sempre `id` para listas e operações de CRUD, independentemente do nome da coluna no banco (ex: `service_id`).
 
 ### Campos Ocultos
 
@@ -93,7 +103,7 @@ Nunca exponha campos sensíveis:
 'password' => $this->password,
 
 // ✅ Bom: Ocultar password
-// Não incluir no array
+// Simplesmente não incluir no array retornado
 ```
 
 **Exemplo UserResource:**
@@ -121,7 +131,7 @@ Sempre use `iso()` para timestamps:
 
 ### Campos Condicionais
 
-Use `when()` para campos condicionais:
+Use `when()` para campos condicionais ou carregados sob demanda:
 
 ```php
 'deleted_at' => $this->when($this->deleted_at, function () {
@@ -129,7 +139,7 @@ Use `when()` para campos condicionais:
 }),
 ```
 
-Ou simplesmente:
+Ou simplesmente (o helper `iso` trata nulls):
 
 ```php
 'deleted_at' => $this->iso($this->deleted_at), // Retorna null se não existir
@@ -137,16 +147,16 @@ Ou simplesmente:
 
 ### Relacionamentos
 
-Inclua relacionamentos quando necessário:
+Inclua relacionamentos quando necessário, sempre usando `whenLoaded` para evitar problemas de N+1 queries:
 
 ```php
 'business' => new BusinessResource($this->whenLoaded('business')),
 'service_category' => new ServiceCategoryResource($this->whenLoaded('serviceCategorie')),
 ```
 
-**Nota:** Use `whenLoaded()` para evitar N+1 queries.
+---
 
-## Collections
+## 📦 Collections
 
 ### Criando Collection
 
@@ -169,12 +179,13 @@ return ServiceResource::collection($services);
 return new ServiceCollection($services);
 ```
 
-## Convenções
+---
+
+## 📏 Convenções
 
 ### 1. Serialização Canônica
 
 ✅ **Bom:** Sempre retornar mesmo formato
-
 ```php
 // Sempre retorna 'id', nunca 'service_id'
 'id' => $this->service_id ?? $this->id,
@@ -183,34 +194,33 @@ return new ServiceCollection($services);
 ### 2. Timestamps ISO8601
 
 ✅ **Bom:** Sempre usar `iso()`
-
 ```php
 'created_at' => $this->iso($this->created_at),
 ```
 
 ❌ **Ruim:**
 ```php
-'created_at' => $this->created_at->toIso8601String(), // Verboso
+'created_at' => $this->created_at->toIso8601String(), // Verboso e propenso a erro em nulls
 ```
 
 ### 3. Campos Ocultos
 
 ✅ **Bom:** Nunca expor campos sensíveis
-
 ```php
 // UserResource não inclui password
 ```
 
 ### 4. Normalização de Tipos
 
-✅ **Bom:** Garantir tipos consistentes
-
+✅ **Bom:** Garantir tipos consistentes (cast)
 ```php
 'is_active' => (bool) $this->is_active,
 'price' => (float) $this->price,
 ```
 
-## Exemplos Completos
+---
+
+## 🧩 Exemplos Completos
 
 ### ServiceResource
 
@@ -277,7 +287,9 @@ class UserResource extends BaseResource
 }
 ```
 
-## Boas Práticas
+---
+
+## ✅ Boas Práticas
 
 ### 1. Sempre Herdar de BaseResource
 
@@ -288,7 +300,7 @@ class ServiceResource extends BaseResource
 
 ❌ **Ruim:**
 ```php
-class ServiceResource extends JsonResource // Perde helpers
+class ServiceResource extends JsonResource // Perde helpers iso()
 ```
 
 ### 2. Usar iso() para Timestamps
@@ -317,13 +329,11 @@ class ServiceResource extends JsonResource // Perde helpers
 // Não incluir password, tokens, etc.
 ```
 
-## Referências
-
-- **BaseResource**: `app/Http/Resources/BaseResource.php`
-- **Exemplos**: 
-  - `app/Http/Resources/ServiceResource.php`
-  - `app/Http/Resources/UserResource.php`
-
 ---
 
-**Última atualização**: 2025-01-XX
+## 📚 Referências
+
+-   **BaseResource**: `app/Http/Resources/BaseResource.php`
+-   **Exemplos**:
+    -   `app/Http/Resources/ServiceResource.php`
+    -   `app/Http/Resources/UserResource.php`
