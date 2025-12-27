@@ -1,0 +1,29 @@
+# Templates de Documentação
+
+Esta pasta contém templates padrão (Markdown) para manter a consistência na documentação do projeto.
+
+## 📦 Templates Disponíveis
+
+### 1. Estruturais
+*   **[Folder README](00-folder-readme.md)** (`00-folder-readme.md`): Use como `README.md` na raiz de novas pastas para explicar o conteúdo e convenções.
+
+### 2. Técnicos
+*   **[Entidade](01-entity.md)** (`01-entity.md`): Para documentar novas tabelas/models do sistema (Backend + Frontend).
+*   **[Padrão Técnico](02-tech-pattern.md)** (`02-tech-pattern.md`): Para registrar decisões de arquitetura, padrões de código ou novas bibliotecas.
+
+### 3. Gestão & Processos
+*   **[Tarefa/Feature](03-task-feature.md)** (`03-task-feature.md`): Para especificar novas tarefas na pasta `10--tasks`.
+*   **[Análise/RFC](04-analysis-rfc.md)** (`04-analysis-rfc.md`): Para investigações complexas, debugs profundos ou propostas de mudança (Request for Comments) na pasta `80--analyses-wip`.
+
+### 4. Usuário Final
+*   **[Guia do Usuário](05-user-guide.md)** (`05-user-guide.md`): Para criar manuais e tutoriais de uso do sistema na pasta `30--user-manual`.
+
+### 5. Qualidade & Manutenção
+*   **[Bug Report](06-bug-error.md)** (`06-bug-error.md`): Padronização para reporte de erros, bugs e falhas.
+*   **[Regra de Negócio](07-business-rule.md)** (`07-business-rule.md`): Para documentar regras de negócio complexas, critérios de aceitação e exceções. Ideal para ser referenciado por tarefas e entidades.
+
+## 🚀 Como Usar
+1.  Escolha o template adequado para o seu documento.
+2.  Copie o conteúdo "raw" do arquivo `.md`.
+3.  Cole no seu novo arquivo.
+4.  Preencha as seções entre colchetes `[...]` e remova as instruções que não se aplicam.
