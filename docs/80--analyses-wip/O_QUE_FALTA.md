@@ -1,4 +1,18 @@
-# O Que Falta Fazer (Além de Executar Testes)
+---
+title: O Que Falta
+subtitle: Lacunas e Pendências
+description: Levantamento de lacunas, problemas e pendências técnicas.
+last_updated: 2025-12-27
+author: Sistema Clínica Team
+status: draft
+---
+
+> 🏠 [Docs](../README.md) > [Analyses WIP](./README.md) > O Que Falta
+
+# 🚧 O Que Falta Fazer (Além de Executar Testes)
+
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
 
 ## 🔴 Problemas Identificados
 

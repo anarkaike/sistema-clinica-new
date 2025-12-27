@@ -1,10 +1,21 @@
-# Plano de Implementação de Testes para Services
+---
+title: Services Coverage Plan
+subtitle: Plano de Implementação de Testes
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Testes](README.md)
+
+# 📋 Plano de Implementação de Testes para Services
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Padrões de Testes Backend](backend.md) - Padrões gerais de testes
+> - [Padrões de Testes Backend](backend-test-patterns.md) - Padrões gerais de testes
 > - [Services - Camada de Lógica de Negócio](../backend-patterns/services.md) - Documentação de services
+> - [Resumo de Cobertura](services-coverage-summary.md) - Status atual
 
 ## 📊 Situação Atual
 

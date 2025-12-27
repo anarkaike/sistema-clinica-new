@@ -1,6 +1,20 @@
-# Plano de Ação - Resolução de Questões do Relatório
+---
+title: Plano de Ação - Melhorias
+subtitle: Resolução de Questões do Relatório
+description: Plano de ação detalhado para resolução de questões identificadas no relatório de padrões.
+last_updated: 2025-12-27
+author: Sistema Clínica Team
+status: draft
+---
 
-**Data:** 2025-01-XX  
+> 🏠 [Docs](../README.md) > [Analyses WIP](./README.md) > Plano de Ação - Melhorias
+
+# 📋 Plano de Ação - Resolução de Questões do Relatório
+
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+
+**Data:** 2025-01-XX
 **Baseado em:** [RELATORIO-PADROES-E-LACUNAS.md](RELATORIO-PADROES-E-LACUNAS.md)
 
 ---
@@ -47,7 +61,7 @@ Este plano de ação aborda as questões levantadas no relatório de padrões, o
 
 **Opção A: Remover Repositories (Recomendado)**
 - **Ação:** Remover todos os Repositories e Interfaces não utilizados
-- **Justificativa:** 
+- **Justificativa:**
   - Controllers já usam Models diretamente via Orion
   - Adiciona complexidade sem benefício
   - Laravel/Orion já fornece abstração suficiente
@@ -407,5 +421,5 @@ Este plano de ação aborda as questões levantadas no relatório de padrões, o
 
 ---
 
-**Última atualização**: 2025-01-XX  
+**Última atualização**: 2025-01-XX
 **Status**: Aguardando aprovação para execução

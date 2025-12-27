@@ -1,9 +1,19 @@
+---
+title: Componentes Reutilizáveis
+subtitle: Biblioteca de Componentes UI e Layouts
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Frontend](./README.md)
+
 # Componentes Reutilizáveis
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Exemplos de uso
+> - [Guia de Adição de Entidades](../../../40--entities/00--getting-started.md) - Exemplos de uso
 > - [Estrutura de Módulos](./estrutura-modulos.md) - Organização dos componentes
 
 ## Visão Geral

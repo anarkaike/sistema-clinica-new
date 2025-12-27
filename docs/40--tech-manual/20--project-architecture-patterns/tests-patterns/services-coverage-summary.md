@@ -1,10 +1,20 @@
-# Resumo de Cobertura de Testes - Services
+---
+title: Services Coverage Summary
+subtitle: Resumo de Cobertura de Testes
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Testes](README.md)
+
+# 📊 Resumo de Cobertura de Testes - Services
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
 > - [Plano de Implementação](services-coverage-plan.md) - Plano detalhado de implementação
-> - [Padrões de Testes Backend](backend.md) - Padrões gerais de testes
+> - [Padrões de Testes Backend](backend-test-patterns.md) - Padrões gerais de testes
 
 ## 📊 Resumo Executivo
 

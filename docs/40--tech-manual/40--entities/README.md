@@ -1,4 +1,22 @@
-# Entidades do Sistema
+---
+title: Entidades do Sistema
+subtitle: Visão Geral e Catálogo de Models
+description: Documentação dos Models Eloquent e suas relações no banco de dados.
+last_updated: 2025-12-27
+author: Sistema Clínica Team
+---
+
+> 🏠 [Docs](../../README.md) > [Tech Manual](../README.md) > Entidades
+
+# 📦 Entidades do Sistema
+
+## 📑 Índice
+
+| Recurso | Descrição |
+| :--- | :--- |
+| [Getting Started](00--getting-started.md) | Guia completo para adicionar novas entidades/tabelas |
+| [Services Entity](entities/services.entity.md) | Documentação da entidade Services |
+| [Users Entity](entities/users.entity.md) | Documentação da entidade Users |
 
 ## 📂 Visão Geral
 Documentação dos Models Eloquent e suas relações no banco de dados.
@@ -9,13 +27,13 @@ Documentação dos Models Eloquent e suas relações no banco de dados.
 A entidade raiz. Representa a clínica/empresa.
 *   **Model**: `App\Models\Business`
 *   **Tabela**: `businesses`
-*   **Relações**: Tem muitos Users, Patients, Appointments.
+*   **Relações**: Tem muitos [Users](entities/users.entity.md), Patients, Appointments.
 
 ### 👤 User
 Usuário do sistema (pode ser médico, recepcionista ou admin).
 *   **Model**: `App\Models\User`
 *   **Tabela**: `users`
-*   **Relações**: Pertence a muitos Businesses (via `Membership`).
+*   **Relações**: Pertence a muitos Businesses (via [Memberships](../20--project-architecture-patterns/database-patterns/memberships.md)).
 
 ### 🤒 Patient
 O cliente da clínica.
@@ -48,3 +66,4 @@ Fichas de anamnese dinâmicas.
 
 ## 🔗 Links Relacionados
 *   [Template de Documentação de Entidade](../../doc-templates/01-entity.md)
+

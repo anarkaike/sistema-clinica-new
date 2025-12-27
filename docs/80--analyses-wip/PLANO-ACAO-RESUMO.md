@@ -1,6 +1,20 @@
-# Plano de Ação - Resumo Executivo
+---
+title: Plano de Ação - Resumo
+subtitle: Resumo Executivo
+description: Resumo executivo do plano de ação de melhorias.
+last_updated: 2025-12-27
+author: Sistema Clínica Team
+status: draft
+---
 
-**Baseado em:** [RELATORIO-PADROES-E-LACUNAS.md](RELATORIO-PADROES-E-LACUNAS.md)  
+> 🏠 [Docs](../README.md) > [Analyses WIP](./README.md) > Plano de Ação - Resumo
+
+# 📋 Plano de Ação - Resumo Executivo
+
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+
+**Baseado em:** [RELATORIO-PADROES-E-LACUNAS.md](RELATORIO-PADROES-E-LACUNAS.md)
 **Plano Completo:** [PLANO-ACAO-MELHORIAS.md](PLANO-ACAO-MELHORIAS.md)
 
 ---
@@ -247,5 +261,5 @@ Resolver as questões levantadas no relatório de padrões, focando em:
 
 ---
 
-**Status:** Aguardando aprovação para execução  
+**Status:** Aguardando aprovação para execução
 **Última atualização:** 2025-01-XX

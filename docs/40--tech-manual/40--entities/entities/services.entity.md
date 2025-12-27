@@ -1,10 +1,22 @@
-# Entidade: Services
+---
+title: Entidade Services
+subtitle: Serviços e Procedimentos
+description: Documentação técnica da entidade Services (Serviços e Procedimentos).
+last_updated: 2025-12-27
+author: Sistema Clínica Team
+---
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 🏠 [Docs](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Services
 
-> 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../guia-adicao-entidade.md) - Guia completo para adicionar novas entidades
-> - [Entidade: Users](entidade-users.md) - Outro exemplo de implementação
+# 📦 Entidade: Services
+
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../../../../README.md) para navegar por toda a documentação do sistema.
+
+> [!NOTE]
+> **Documentação Relacionada**:
+> - [Guia de Adição de Entidades](../00--getting-started.md) - Guia completo para adicionar novas entidades
+> - [Entidade: Users](users.entity.md) - Outro exemplo de implementação
 
 ## Utilidade
 - Representa serviços/procedimentos oferecidos pela clínica.
@@ -45,4 +57,5 @@
 - Filtros: `modules/services/utils/filter.ts` (`serviceMatches`, `scopeByBusiness`)
 - UI: `Pages/Services/Index.vue`, `modules/services/ui/ListServices.vue`
 - Paginação: usa `summary.meta.total` + `pageSize` da UI; busca client-side instantânea com `searchLive` e request debounced com `search`.
+
 

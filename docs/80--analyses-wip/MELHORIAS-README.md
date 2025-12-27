@@ -1,6 +1,20 @@
-# Proposta de Melhorias para README.md
+---
+title: Melhorias README
+subtitle: Proposta de Melhorias
+description: Proposta de melhorias para o README principal.
+last_updated: 2025-12-27
+author: Sistema Clínica Team
+status: review
+---
 
-**Data:** 2025-01-XX  
+> 🏠 [Docs](../README.md) > [Analyses WIP](./README.md) > Melhorias README
+
+# 📝 Proposta de Melhorias para README.md
+
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+
+**Data:** 2025-01-XX
 **Baseado em:** Análise completa da documentação em `/docs` e boas práticas de README
 
 ---
@@ -17,7 +31,7 @@ Após análise completa da documentação existente em `/docs` e comparação co
 
 **Problema:** A seção "Catálogo Local e Paginação (Users)" no final do README é muito técnica e específica para estar no README principal.
 
-**Solução:** 
+**Solução:**
 - Remover esta seção do README.md
 - Mover para `docs/padroes-frontend/catalog-pattern.md` (já existe e é o lugar apropriado)
 - Adicionar link no README apontando para a documentação completa
@@ -86,7 +100,7 @@ Após análise completa da documentação existente em `/docs` e comparação co
    cp .env.example .env
    php artisan key:generate
    ```
-   
+
    Edite o `.env` com suas configurações de banco de dados:
    ```env
    DB_CONNECTION=pgsql

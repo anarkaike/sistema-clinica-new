@@ -1,4 +1,21 @@
-# Erros Conhecidos (Known Errors)
+---
+title: Erros Conhecidos
+subtitle: Base de Conhecimento de Erros
+description: Base de conhecimento para erros diagnosticados e limitações conhecidas.
+last_updated: 2025-12-27
+author: Sistema Clínica Team
+---
+
+> 🏠 [Docs](../../README.md) > [Tech Manual](../README.md) > Known Errors
+
+# 🐛 Erros Conhecidos (Known Errors)
+
+## 📑 Índice
+
+| Erro | Sintoma | Solução |
+| :--- | :--- | :--- |
+| [ERR-001] Timeout na Sincronização | App trava ao sincronizar muitos dados | Paginação em lote |
+| [ERR-002] Business ID nulo em Jobs | Jobs falham ao acessar models tenant | Passar business_id manualmente |
 
 ## 📂 Visão Geral
 Base de conhecimento para erros que já foram diagnosticados e resolvidos, ou limitações conhecidas do sistema.
@@ -20,3 +37,4 @@ Use o template `06-bug-error.md` na pasta `10--tasks/55--new` para novos bugs. Q
 
 ## 🔗 Links Relacionados
 *   [Template de Bug Report](../../doc-templates/06-bug-error.md)
+

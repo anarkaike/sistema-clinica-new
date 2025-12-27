@@ -1,10 +1,21 @@
-# Padrões de Testes Backend
+---
+title: Backend Test Patterns
+subtitle: Padrões de Testes PHPUnit
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
+[⬅️ Voltar para Padrões de Testes](README.md)
+
+# 🐘 Backend Test Patterns - PHPUnit
+
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../../../40--entities/00--getting-started.md) - Para criar testes de novas entidades
+> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Para criar testes de novas entidades
 > - [Multi-Tenancy](../backend-patterns/multi-tenancy.md) - Testes de isolamento
+> - [Services Coverage](../tests-patterns/services-coverage-plan.md) - Plano de cobertura
 
 ## Visão Geral
 
