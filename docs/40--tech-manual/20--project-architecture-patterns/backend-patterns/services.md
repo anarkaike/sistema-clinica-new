@@ -1,36 +1,51 @@
 ---
-title: Padrões de Services
-subtitle: Camada de Lógica de Negócio e Integrações
-last_update: 2025-12-27
+title: Services
+subtitle: Regras de Negócio e Integrações
+description: Camada de serviço para lógica de negócio complexa e integrações.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Backend](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Services
 
 # 🧠 Services
 
-## Visão Geral
- 
-**Services** são classes que encapsulam lógica de negócio complexa, evitando que Controllers fiquem com muita responsabilidade.
+**Camada responsável por encapsular regras de negócio complexas, transações e integrações.**
 
-## Quando Criar um Service
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Repositories](repositories.md) • [Controllers](controllers.md) • [AI Services](ai-services.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Quando Usar](#-quando-criar-um-service) • [Estrutura](#-estrutura-básica) • [Exemplos](#-exemplos-no-projeto) • [Boas Práticas](#-boas-práticas)
+
+## 🔭 Visão Geral
+
+**Services** são classes que encapsulam lógica de negócio complexa, evitando que Controllers fiquem com muita responsabilidade (Fat Controller) e permitindo o reuso dessa lógica.
+
+Eles orquestram operações entre Models, Repositories e outros Services.
+
+---
+
+## 🚦 Quando Criar um Service
 
 ### ✅ Criar Service Quando:
 
-1. **Lógica complexa** que envolve múltiplos Models, Repository, outras Services, etc
-2. **Operações transacionais** que precisam rollback
-3. **Integrações externas** (APIs, webhooks)
-4. **Processamento assíncrono** ou em background
-5. **Validações de negócio** complexas
+1.  **Lógica complexa** que envolve múltiplos Models, Repository, outras Services, etc.
+2.  **Operações transacionais** que precisam de rollback atômico.
+3.  **Integrações externas** (APIs de pagamento, webhooks, Evolution API).
+4.  **Processamento assíncrono** ou em background (Jobs).
+5.  **Validações de negócio** complexas que não cabem no Form Request.
 
 ### ❌ Não Criar Service Quando:
 
-1. **CRUD simples** (já coberto por Controller/Laravel Orion)
-2. **Lógica trivial** (pode ficar no Controller)
-3. **Apenas queries** (use Repository ou Model)
+1.  **CRUD simples** (já coberto por Controller/Laravel Orion).
+2.  **Lógica trivial** (ex: update simples de um campo).
+3.  **Apenas queries** (use Repository ou Model Scope).
 
-## Estrutura Básica
+---
+
+## 🏗️ Estrutura Básica
 
 ```php
 <?php
@@ -57,7 +72,9 @@ class BusinessRegistrationService
 }
 ```
 
-## Exemplos no Projeto
+---
+
+## 🧩 Exemplos no Projeto
 
 ### BusinessService
 
@@ -163,7 +180,7 @@ $business = $service->register($data);
 
 **Arquivo:** `app/Services/TenantContext.php`
 
-**Propósito:** Encapsula lógica de extração de `business_id` de diferentes fontes.
+**Propósito:** Encapsula lógica de extração de `business_id` de diferentes fontes (Header, Session, User).
 
 **Uso:**
 ```php
@@ -175,7 +192,7 @@ $businessId = $ctx->businessId();
 
 **Arquivo:** `app/Services/Integrations/EvolutionService.php`
 
-**Propósito:** Encapsula integração com Evolution API (retry, idempotência).
+**Propósito:** Encapsula integração com Evolution API (retry, idempotência, envio de mensagens).
 
 **Uso:**
 ```php
@@ -200,9 +217,11 @@ if (AiService::isEnabled()) {
 
 **Integração Automática:** O serviço está integrado automaticamente ao `ExceptionHandler` para gerar sugestões de IA em todos os logs de erro quando `APP_DEBUG=true`.
 
-Para mais detalhes, consulte a [documentação completa de AI Services](ai-services.md).
+> 🔗 Veja mais em: [AI Services](ai-services.md).
 
-## Boas Práticas
+---
+
+## ✅ Boas Práticas
 
 ### 1. Usar Transações para Operações Complexas
 
@@ -235,12 +254,14 @@ if ($business->exists) {
 }
 ```
 
-## Referências
+---
 
-- **Exemplos**: 
-  - `app/Services/BusinessRegistrationService.php`
-  - `app/Services/TenantContext.php`
-  - `app/Services/Integrations/EvolutionService.php`
-  - `app/Services/Ai/AiService.php` - Sistema de sugestões de IA
-- **Documentação Completa**: 
-  - [AI Services](ai-services.md) - Documentação detalhada do sistema de IA
+## 📚 Referências
+
+-   **Exemplos**:
+    -   `app/Services/BusinessRegistrationService.php`
+    -   `app/Services/TenantContext.php`
+    -   `app/Services/Integrations/EvolutionService.php`
+    -   `app/Services/Ai/AiService.php` - Sistema de sugestões de IA
+-   **Documentação Completa**:
+    -   [AI Services](ai-services.md) - Documentação detalhada do sistema de IA

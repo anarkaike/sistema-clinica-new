@@ -1,14 +1,22 @@
 ---
 title: Padrões de Backend
 subtitle: Diretrizes para desenvolvimento Laravel, API e Serviços
-last_update: 2025-12-27
+description: Guia completo de padrões de backend (Controllers, Services, Resources, etc.).
 author: Sistema Clínica Team
-status: active
 ---
 
-[⬅️ Voltar para Arquitetura](../README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > Backend Patterns
 
 # 🐘 Padrões de Backend
+
+**Diretrizes essenciais para o desenvolvimento de backend com Laravel, focando em manutenibilidade, testabilidade e escalabilidade.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Frontend Patterns](../frontend-patterns/README.md) • [Database Patterns](../database-patterns/README.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Pilares](#-pilares-da-arquitetura) • [Índice de Padrões](#-índice-de-padrões)
 
 ## 📂 Visão Geral
 
@@ -17,40 +25,50 @@ Diretrizes para escrita de código PHP no lado do servidor (Laravel). O foco é 
 ## 🏗️ Pilares da Arquitetura
 
 ### 🎮 Controllers
+
 Os controllers devem ser "magros". Eles servem apenas para:
+
 1.  Receber a requisição.
 2.  Validar dados (via FormRequest).
 3.  Chamar um Service ou Model.
 4.  Retornar uma resposta padronizada (via Resource).
 
-**[Saiba mais sobre Controllers](controllers.md)**
+> 📘 **Detalhes**: Veja [Controllers](./controllers.md) para implementação com Laravel Orion.
 
 ### 🛡️ Requests (Validação)
+
 Toda entrada de dados deve ser validada por um `FormRequest`.
+
 *   **Local**: `App\Http\Requests`.
 *   **Regra**: Nunca use `$request->validate()` diretamente no controller.
 *   **Autorização**: O método `authorize()` deve verificar permissões via Policy.
 
 ### 📦 Resources (API Response)
+
 Usamos API Resources para transformar models em JSON.
+
 *   **Local**: `App\Http\Resources`.
 *   **Padrão**: Snake Case para chaves do JSON (`first_name`, não `firstName`).
 *   **Datas**: Sempre retornar ISO-8601 (`Y-m-d H:i:s`).
 
-**[Saiba mais sobre Resources](resources.md)**
+> 📘 **Detalhes**: Veja [Resources](./resources.md) para padronização de respostas.
 
 ### 👮 Policies (Autorização)
+
 Toda ação deve ser autorizada.
+
 *   **Local**: `App\Policies`.
 *   **Uso**: `$this->authorize('view', $model)` no controller.
 
-**[Saiba mais sobre Authorization](authorization.md)**
+> 📘 **Detalhes**: Veja [Authorization](./authorization.md) para controle de acesso.
 
 ### 🧠 Services
+
 Lógica de negócio complexa, integrações externas e operações que envolvem múltiplos models.
+
 *   **Exemplo**: `EvolutionService` lida com a complexidade da API do WhatsApp, expondo métodos simples como `sendMessage()`.
 
-**[Saiba mais sobre Services](services.md)**
+> 📘 **Detalhes**: Veja [Services](./services.md) para regras de negócio complexas.
 
 ## 📚 Índice de Padrões
 

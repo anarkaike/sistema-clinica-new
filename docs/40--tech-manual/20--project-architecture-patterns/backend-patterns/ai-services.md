@@ -1,20 +1,23 @@
 ---
 title: AI Services
 subtitle: Sistema de Inteligência Artificial e Sugestões
-last_update: 2025-12-27
+description: Documentação do sistema de IA para sugestões de correção de erros e integração com Gemini/OpenAI.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Backend](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > AI Services
 
-# 🤖 AI Services - Sistema de Inteligência Artificial
+# 🤖 AI Services
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+**Sistema de Inteligência Artificial para sugestões automáticas de correção de erros e análise de logs.**
 
-> 🔗 **Documentação Relacionada**: 
-> - [Error Handling](error-handling.md) - Integração de sugestões de IA em logs de erro
-> - [Services](services.md) - Padrões gerais de serviços
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Error Handling](error-handling.md) • [Services](services.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Arquitetura](#-arquitetura) • [Configuração](#-configuração) • [Uso](#-uso)
 
 ## Visão Geral
 

@@ -1,39 +1,54 @@
 ---
 title: Repositories
 subtitle: Camada de Acesso a Dados e Abstração
-last_update: 2025-12-27
+description: Padrão Repository, abstração de queries e contratos de interface.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Backend](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Repositories
 
-# 🗄️ Repositories - Camada de Acesso a Dados
+# 🗄️ Repositories
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+**Camada de abstração para acesso a dados, facilitando testes e manutenção.**
 
-## Visão Geral
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
 
-**Repositories** são classes que encapsulam lógica de acesso a dados, abstraindo queries Eloquent e facilitando testes e manutenção.
+---
 
-## Quando Usar Repositories
+> 🔗 **Relacionados**: [Services](services.md) • [Models](models.md) • [Controllers](controllers.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Quando Usar](#-quando-usar-repositories) • [Estrutura](#-estrutura-básica) • [Registro](#-registro-no-serviceprovider) • [Uso](#-uso-em-controllers) • [Boas Práticas](#-boas-práticas)
+
+## 🔭 Visão Geral
+
+**Repositories** são classes que encapsulam a lógica de acesso a dados, abstraindo queries Eloquent complexas e facilitando testes unitários através de mocking.
+
+Eles agem como uma coleção em memória de objetos de domínio, permitindo adicionar, remover e buscar objetos.
+
+---
+
+## 🚦 Quando Usar Repositories
 
 ### ✅ Usar Repository Quando:
 
-1. **Abstrair queries complexas** do Controller
-2. **Facilitar testes** (mock de Repository)
-3. **Centralizar lógica de acesso a dados**
-4. **Trocar implementação** de acesso a dados facilmente
+1.  **Abstrair queries complexas** do Controller (ex: filtros dinâmicos, joins, subqueries)
+2.  **Facilitar testes** (permite mockar a interface do Repository sem tocar no banco)
+3.  **Centralizar lógica de acesso a dados** (evita duplicação de queries)
+4.  **Trocar implementação** de acesso a dados facilmente (embora raro em projetos Laravel puros, é boa prática arquitetural)
 
 ### ❌ Não Usar Repository Quando:
 
-1. **Queries simples** (pode usar Model diretamente)
-2. **Lógica de negócio** (use Service)
-3. **Validação** (use Form Request)
+1.  **Queries simples** (ex: `User::find($id)` - pode usar Model diretamente em casos triviais)
+2.  **Lógica de negócio** (deve estar no Service)
+3.  **Validação** (deve estar no Form Request)
 
-## Estrutura Básica
+---
+
+## 🏗️ Estrutura Básica
 
 ### Interface
+
+O contrato que define os métodos disponíveis.
 
 ```php
 <?php
@@ -60,6 +75,8 @@ interface UserRepositoryInterface
 ```
 
 ### Implementação
+
+A implementação concreta usando Eloquent.
 
 ```php
 <?php
@@ -103,9 +120,11 @@ class UserRepository implements UserRepositoryInterface
 }
 ```
 
-## Registro no ServiceProvider
+---
 
-Todos os Repositories são registrados no `AppServiceProvider::register()`:
+## 📦 Registro no ServiceProvider
+
+Todos os Repositories são registrados no `AppServiceProvider::register()` para injeção de dependência.
 
 ```php
 public function register(): void
@@ -124,7 +143,9 @@ public function register(): void
 }
 ```
 
-## Uso em Controllers
+---
+
+## 💻 Uso em Controllers
 
 ### Injeção de Dependência
 
@@ -187,11 +208,13 @@ public function request(Request $request): JsonResponse
 }
 ```
 
-## Métodos Específicos
+---
+
+## 🔧 Métodos Específicos
 
 ### Query Builder
 
-Para casos onde é necessário usar scopes ou queries complexas:
+Para casos onde é necessário usar scopes ou queries complexas no Controller, o Repository pode expor o Builder (use com moderação).
 
 ```php
 interface RoleRepositoryInterface
@@ -226,7 +249,9 @@ interface PasswordResetTokenRepositoryInterface
 }
 ```
 
-## Boas Práticas
+---
+
+## ✅ Boas Práticas
 
 ### 1. Usar Interfaces
 
@@ -288,39 +313,41 @@ public function update($id, array $data): bool
 }
 ```
 
-## Padrão de Nomenclatura
+---
 
-- **Interface**: `{Model}RepositoryInterface` (ex: `UserRepositoryInterface`)
-- **Implementação**: `{Model}Repository` (ex: `UserRepository`)
-- **Diretório**: `app/Repositories/` e `app/Repositories/Contracts/`
+## 🏷️ Padrão de Nomenclatura
 
-## Controllers Refatorados
-
-Os seguintes Controllers foram refatorados para usar Repositories:
-
-- `BusinessController` - Usa `BusinessRepository` e `BusinessService`
-- `ServiceCategoryController` - Usa `ServiceCategoryRepository` e `ServiceCategoryService`
-- `SaleController` - Usa `SaleRepository`
-- `AppointmentController` - Usa `AppointmentRepository`
-- `ServiceController` - Usa `ServiceRepository`
-- `UserController` - Usa `UserRepository`
-- `MembershipController` - Usa `MembershipRepository`
-- `RoleController` - Usa `RoleRepository`
-- `PatientController` - Usa `UserPatientRepository`
-- `PasswordResetController` - Usa múltiplos Repositories
-- `AuthController` - Usa `UserRepository`
-- `BusinessUnitController` - Usa `BusinessUnitRepository` e `BusinessUnitService`
-- `TransactionController` - Usa `TransactionRepository`
-
-## Referências
-
-- **Exemplos**: 
-  - `app/Repositories/UserRepository.php`
-  - `app/Repositories/BusinessRepository.php`
-  - `app/Repositories/PasswordResetTokenRepository.php`
-  - `app/Http/Controllers/Api/PasswordResetController.php` - Uso de múltiplos Repositories
-  - `app/Http/Controllers/Api/BusinessController.php` - Uso de Repository e Service
+-   **Interface**: `{Model}RepositoryInterface` (ex: `UserRepositoryInterface`)
+-   **Implementação**: `{Model}Repository` (ex: `UserRepository`)
+-   **Diretório**: `app/Repositories/` e `app/Repositories/Contracts/`
 
 ---
 
-**Última atualização**: 2025-01-XX
+## 🔄 Controllers Refatorados
+
+Os seguintes Controllers foram refatorados para usar Repositories:
+
+-   `BusinessController` - Usa `BusinessRepository` e `BusinessService`
+-   `ServiceCategoryController` - Usa `ServiceCategoryRepository` e `ServiceCategoryService`
+-   `SaleController` - Usa `SaleRepository`
+-   `AppointmentController` - Usa `AppointmentRepository`
+-   `ServiceController` - Usa `ServiceRepository`
+-   `UserController` - Usa `UserRepository`
+-   `MembershipController` - Usa `MembershipRepository`
+-   `RoleController` - Usa `RoleRepository`
+-   `PatientController` - Usa `UserPatientRepository`
+-   `PasswordResetController` - Usa múltiplos Repositories
+-   `AuthController` - Usa `UserRepository`
+-   `BusinessUnitController` - Usa `BusinessUnitRepository` e `BusinessUnitService`
+-   `TransactionController` - Usa `TransactionRepository`
+
+---
+
+## 📚 Referências
+
+-   **Exemplos**:
+    -   `app/Repositories/UserRepository.php`
+    -   `app/Repositories/BusinessRepository.php`
+    -   `app/Repositories/PasswordResetTokenRepository.php`
+    -   `app/Http/Controllers/Api/PasswordResetController.php` - Uso de múltiplos Repositories
+    -   `app/Http/Controllers/Api/BusinessController.php` - Uso de Repository e Service

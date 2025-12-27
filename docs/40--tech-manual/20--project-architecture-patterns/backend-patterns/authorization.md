@@ -1,20 +1,23 @@
 ---
 title: Authorization
 subtitle: Policies, Gates e Controle de Acesso
-last_update: 2025-12-27
+description: Padrões de autorização, policies e controle de acesso multi-tenant.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Backend](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Authorization
 
-# 🔐 Authorization - Policies e Autorização
+# 🔐 Authorization
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+**Padrões de autorização utilizando Laravel Policies e Traits de controle de acesso multi-tenant.**
 
-> 🔗 **Documentação Relacionada**: 
-> - [Multi-Tenancy](./multi-tenancy.md) - Contexto de tenant
-> - [Controllers](./controllers.md) - Uso de policies em controllers
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Multi-Tenancy](multi-tenancy.md) • [Controllers](controllers.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Traits](#-enforcestenantownership-trait) • [Métodos](#-métodos-fornecidos) • [Customização](#-customizando-policies)
 
 ## Visão Geral
 
