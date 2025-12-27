@@ -76,12 +76,17 @@ Before implementing, identify the nature of the task and consult the specific gu
 If you encounter an error that contradicts the documentation or if you fix a bug caused by incorrect documentation:
 
 1.  **🛑 STOP & REFLECT**: Do not just fix the code. Ask: "Did the docs mislead me?"
-2.  **📝 UPDATE DOCS**: 
+2.  **🔍 CHECK KNOWN ERRORS**:
+    - Before fixing, check `docs/40--tech-manual/60--known-errors/` for similar issues.
+    - If a solution exists, follow it.
+3.  **📝 UPDATE DOCS & LOG ERROR**: 
     - If the code was right and docs were wrong -> Update the specific `.md` file immediately.
     - If the "Rules" (this prompt) were wrong -> Update `docs/00--intro/ai-agents-mcp-instructions.md`.
-3.  **📢 TRIGGER MAINTENANCE**:
+    - **CRITICAL**: If you fix a bug/error, you **MUST** document it following the protocol in `docs/40--tech-manual/60--known-errors/00-protocolo-erros-conhecidos.md`.
+      - Create a new file in `docs/40--tech-manual/60--known-errors/` detailing the error, root cause, and solution.
+4.  **📢 TRIGGER MAINTENANCE**:
     - If you updated `ai-agents-mcp-instructions.md`, you **MUST** remind the user to run the maintenance flow described in `docs/00--intro/ai-agents-maintenance.md`.
-4.  **🔄 VERIFY**: Ensure the new documentation aligns with the working code.
+5.  **🔄 VERIFY**: Ensure the new documentation aligns with the working code.
 
 > **Golden Rule**: The documentation is not a static archive; it is a living part of the codebase. A fix is not complete until the docs reflect it.
 
