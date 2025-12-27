@@ -238,6 +238,60 @@ Nossa pirâmide de testes é:
 
 ---
 
+## 🚀 Instalação e Configuração
+
+### Pré-requisitos
+Certifique-se de ter instalado:
+*   [PHP 8.2+](https://www.php.net/)
+*   [Composer](https://getcomposer.org/)
+*   [Node.js 20+](https://nodejs.org/)
+*   [PostgreSQL 14+](https://www.postgresql.org/) (Ou use Docker)
+
+### Opção A: Com Docker (Sail) 🐳
+
+1.  **Instale as dependências**
+    ```bash
+    composer install
+    npm install
+    ```
+2.  **Inicie o Sail**
+    ```bash
+    ./vendor/bin/sail up -d
+    ```
+3.  **Setup Inicial**
+    ```bash
+    cp .env.example .env
+    ./vendor/bin/sail artisan key:generate
+    ./vendor/bin/sail artisan migrate --seed
+    ```
+4.  **Frontend**
+    ```bash
+    ./vendor/bin/sail npm run dev
+    ```
+
+### Opção B: Sem Docker (Manual) 🛠️
+
+1.  **Instale as dependências**
+    ```bash
+    composer install
+    npm install
+    ```
+2.  **Configuração**
+    *   Copie o arquivo de ambiente: `cp .env.example .env`
+    *   Configure o banco de dados no `.env` (DB_HOST, DB_DATABASE, etc).
+    *   Gere a chave: `php artisan key:generate`
+3.  **Banco de Dados**
+    ```bash
+    php artisan migrate --seed
+    ```
+4.  **Executar**
+    Inicie todos os serviços (Server, Queue, Vite) com um único comando:
+    ```bash
+    composer dev
+    ```
+
+---
+
 ## 🔑 Ambiente Demo (Credenciais)
 
 Use as credenciais abaixo para explorar os diferentes perfis de acesso no ambiente local ou de staging.
