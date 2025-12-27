@@ -1,62 +1,56 @@
-> 🍞 **Caminho**: [Home](../README.md) > Introdução e Visão Geral
+> 🔗 **Links Rápidos**: [Manual Técnico](../40--tech-manual/README.md) • [Guia UI Agentes](./ai-agents-ui-guide.md) • [Guia de Tom para IA](./ai-agent-tone.md) • [Glossário](./glossary.md)
 
-# 📂 Introdução e Visão Geral
+## 📘 Visão Geral
 
-**Ponto de partida oficial para desenvolvedores e agentes de IA que interagem com o Sistema Clínica.**
+Bem-vindo à documentação do **Sistema Clínica**. Esta seção introdutória fornece o contexto necessário para entender o projeto, suas regras e como navegar por este conhecimento.
 
-> 📅 **Última Atualização**: 2025-02-23 | 👤 **Responsável**: Time de Documentação
->
-> ![Status](https://img.shields.io/badge/Status-Ativo-success?style=flat-square)
-> ![Público](https://img.shields.io/badge/Público-Todos-blue?style=flat-square)
+### 🤖 Para Agentes de IA
+Se você é um assistente de IA (Trae, Cursor, Windsurf, Copilot), consulte o [Guia de Tom e Estilo](./ai-agent-tone.md) para entender como interagir conosco e manter a documentação no padrão desejado.
 
 ---
 
-## 🎯 Visão Geral
+## 📑 Conteúdo Essencial
 
-Esta pasta é o **"Hall de Entrada"** da documentação. Se você (humano ou IA) acabou de chegar, comece por aqui. Ela contém as diretrizes fundamentais, regras de interação para IA e o mapa completo do projeto.
+Aqui estão os documentos que definem "como jogamos o jogo" por aqui:
 
-## 📑 Conteúdo
+### 🤖 Para Nossos Amigos Robôs (IAs)
 
-### Documentos Principais
+*   **[Instruções para Agentes de IA](ai-agents-ui-guide.md)**: 🚨 **Leitura Obrigatória para IA**. Define stack, regras de código, estilo e proibições. Se você é uma IA, leia isso antes de escrever uma linha de código.
+*   **[Recomendações MCP](ai-agents-mcp-recommendations.md)**: Guia sobre como usar as ferramentas MCP (Model Context Protocol) disponíveis para turbinar sua inteligência.
+*   **[Instruções MCP](ai-agents-mcp-instructions.md)**: Prompt de sistema para configurar a IDE com as regras de MCP.
 
-| Arquivo | Descrição |
-| :--- | :--- |
-| **[Instruções para Agentes de IA](ai-agents-ui-guide.md)** | 🚨 **Leitura Obrigatória para IA**. Define stack, regras de código, estilo e proibições. |
-| **[Recomendações MCP](ai-agents-mcp-recommendations.md)** | Guia sobre como usar as ferramentas MCP (Model Context Protocol) disponíveis. |
-| **[Instruções MCP](ai-agents-mcp-instructions.md)** | Prompt de sistema para configurar a IDE com as regras de MCP. |
-| **[Índice Legado](legacy-index.md)** | 🏛️ Preservação histórica da estrutura antiga (útil para links quebrados). |
+### 🏛️ Para Historiadores
 
-### 🤖 Para Agentes de IA
+*   **[Índice Legado](legacy-index.md)**: Preservação histórica da estrutura antiga. Útil se você encontrou um link quebrado perdido por aí.
 
-Se você é uma IA lendo isso:
+---
 
-1.  **Contexto Primeiro**: Leia `ai-agents-ui-guide.md` antes de gerar qualquer código e atualize o trecho recomendado em todos os arquivos de instruções para agentes das IDEs (Windsuft, TRAE, Cursor, etc).
-2.  **Padrões**: Verifique a pasta `docs/doc-templates` antes de criar novos documentos. Siga o padrão de nomenclatura `XX-nome-pasta`.
-3.  **Organização**: Use a estrutura de pastas numerada (`00`, `10`...) para manter a organização.
+## 🤝 Regras da Casa (Convenções)
 
-## 🤝 Convenções desta Pasta
+Para manter a sanidade mental de todos, seguimos algumas regras simples nesta pasta:
 
-*   Arquivos aqui devem ser de alto nível e aplicáveis a todo o projeto.
-*   Prefira prefixos `00--` para garantir que esta pasta apareça primeiro.
+1.  **Alto Nível**: Arquivos aqui devem ser genéricos e aplicáveis a todo o projeto. Detalhes técnicos vão no **[Manual Técnico](../40--tech-manual/README.md)**.
+2.  **Prefixos**: Usamos prefixos `00--` para garantir que esta pasta apareça primeiro.
+3.  **Human & AI Friendly**: Escrevemos pensando que tanto um humano quanto uma IA vão ler. Clareza é rei.
 
 ---
 
 ## 🧭 Mapa Completo da Documentação
 
-Abaixo você encontra links diretos para a documentação de todas as áreas do projeto, organizados hierarquicamente:
+Abaixo você encontra atalhos diretos para todas as áreas do projeto, organizados hierarquicamente:
 
 ### 📋 Gestão e Planejamento
-*   **[Gestão de Tarefas](../10--tasks/README.md)**: Kanban, backlog e tarefas prioritárias.
+*   **[Gestão de Tarefas](../10--tasks/README.md)**: Nosso Kanban e backlog.
     *   [Em Desenvolvimento](../10--tasks/33--in-dev/README.md)
     *   [Novas Tarefas](../10--tasks/55--new/README.md)
     *   [Tarefas Concluídas](../10--tasks/77--done/README.md)
-*   **[Changelog](../20--changelog/README.md)**: Registro cronológico de mudanças.
+*   **[Changelog](../20--changelog/README.md)**: O histórico de mudanças.
 
 ### 📖 Manuais
-*   **[Manual do Usuário](../30--user-manual/README.md)**: Guias para o usuário final.
+*   **[Manual do Usuário](../30--user-manual/README.md)**: Guias para quem usa o sistema.
     *   [Primeiros Passos](../30--user-manual/00--getting-started.md)
     *   [Fluxos de Uso](../30--user-manual/33--flows/README.md)
-*   **[Manual Técnico](../40--tech-manual/README.md)**: Documentação profunda para devs.
+*   **[Manual Técnico](../40--tech-manual/README.md)**: Aprofundamento para devs.
     *   [Arquitetura e Padrões](../40--tech-manual/20--project-architecture-patterns/README.md)
     *   [Entidades](../40--tech-manual/40--entities/README.md)
     *   [DevOps & Infra](../40--tech-manual/50--devops/README.md)
@@ -67,3 +61,9 @@ Abaixo você encontra links diretos para a documentação de todas as áreas do 
 *   **[Análises em Andamento (WIP)](../80--analyses-wip/README.md)**: Rascunhos e investigações.
 *   **[Legado](../90--legacies/README.md)**: Arquivos do sistema antigo.
 *   **[Templates de Documentação](../doc-templates/README.md)**: Modelos padrão.
+
+---
+
+<div align="center">
+  <small>Alpha Clinic Docs • Introdução</small>
+</div>
