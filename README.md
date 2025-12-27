@@ -24,35 +24,61 @@
 
 ## 👋 Visão Geral e Propósito
 
-O **Alpha Clinic** não é apenas um sistema de gestão; é uma **implementação de referência técnica** para arquiteturas SaaS modernas. Ele foi projetado para resolver o desafio de escalar aplicações multi-tenant mantendo a base de código limpa, testável e modular.
+O **Alpha Clinic** é um sistema de gestão SaaS (Software as a Service) multi-tenant projetado para escalar horizontalmente. A arquitetura resolve problemas comuns de isolamento de dados e manutenção de código em aplicações de grande porte.
 
-Diferente de monolitos tradicionais, o Alpha Clinic adota uma abordagem **Modular Monolith** no frontend e **Service-Oriented** no backend, permitindo que equipes cresçam sem colidir constantemente no mesmo código.
+O propósito central do projeto é servir como uma **Implementação de Referência (Reference Implementation)** para arquiteturas Laravel modernas, demonstrando como desacoplar regras de negócio (Backend Service Layer) da interface de usuário (Frontend Modular Monolith). O sistema suporta múltiplas clínicas (Tenants) em uma única base de dados, utilizando isolamento lógico rigoroso.
 
-### 🎯 Diferenciais Técnicos
-- **Single Database Multi-Tenancy**: Isolamento lógico robusto sem a complexidade de múltiplos bancos de dados.
-- **Offline-First Readiness**: Arquitetura de "Sync Endpoints" preparada para sincronização futura com dispositivos móveis.
-- **AI-Driven Development**: O projeto já nasce integrado com ferramentas de LLM para análise de logs e auto-correção de erros (via Laravel Boost/MCP).
-- **Domain-Driven Frontend**: O frontend Vue.js não é apenas uma "view", mas possui camadas de domínio, dados e UI separadas por funcionalidade.
+---
+
+## 🎯 Diferenciais Técnicos
+
+Abaixo listamos as decisões arquiteturais que diferenciam este projeto de um CRUD padrão.
+
+### Backend & Core
+*   **Single Database Multi-Tenancy**: Isolamento de dados via `Global Scopes` e `TenantContext` middleware, eliminando a sobrecarga de gerenciar múltiplos bancos de dados.
+*   **Service-Oriented Architecture (SOA)**: Controllers magros que delegam lógica para Services, facilitando testes unitários e reutilização (ex: API vs Web).
+*   **Strict Typing & DTOs**: Uso intensivo de PHP 8.2 features, Data Transfer Objects e Enums para garantir integridade de dados entre camadas.
+*   **Orion API**: Implementação de APIs RESTful completas com filtragem avançada, sorting e includes via `tailflow/laravel-orion`, reduzindo boilerplate.
+*   **Transactional Emails**: Integração com `MailerSend` para alta entregabilidade de notificações transacionais.
+*   **Cloud Storage Ready**: Configurado com `Flysystem S3` para escalabilidade de armazenamento de arquivos (prontuários, exames).
+
+### Frontend & UX
+*   **Modular Monolith Frontend**: Vue.js organizado por domínios (DDD), onde cada módulo possui suas próprias camadas de UI, Dados e Estado.
+*   **Offline-First Readiness**: Protocolo de "Sync Endpoints" desenhado para suportar futura sincronização com aplicativos móveis em ambientes instáveis.
+*   **State Management Normalizado**: Padrão "Catalog" com Pinia, evitando duplicação de entidades na memória e inconsistências de UI.
+*   **Type-Safe Forms**: Validação robusta com `Zod` e `Vee-Validate` integrada aos tipos TypeScript gerados do backend.
+*   **Componentes Enterprise**: Wrappers customizados sobre `Ant Design Vue` para padronização visual e comportamental.
+
+### DevOps & Qualidade
+*   **AI-Driven Development**: Integração nativa com LLMs para análise de logs e auto-correção (Laravel Boost/MCP).
+*   **Test Pyramid Strategy**: Cobertura abrangente com Unitários (PHPUnit/Vitest), Integração e E2E (Playwright).
+*   **Dockerized Environment**: Ambiente de desenvolvimento padronizado via Laravel Sail/Docker.
 
 ---
 
 ## 🛠️ Stack Tecnológica
 
-Uma seleção curada de ferramentas de ponta para 2025.
+Ferramentas selecionadas para garantir performance, tipagem estática e manutenibilidade.
 
 | Categoria | Tecnologia | Versão | Propósito |
 | :--- | :--- | :--- | :--- |
 | **Backend** | **Laravel** | `12.0` | Framework core. |
 | | **PHP** | `8.2` | Linguagem base com strict typing. |
 | | **Laravel Sanctum** | `4.2` | Autenticação SPA e API Tokens. |
-| | **Laravel Orion** | `2.23` | Criação rápida de APIs REST completas. |
+| | **Laravel Orion** | `2.23` | APIs RESTful rápidas e padronizadas. |
 | | **MailerSend** | `2.12` | Gateway transacional de e-mails. |
+| | **Flysystem S3** | `3.0` | Abstração de armazenamento em nuvem. |
 | **Frontend** | **Vue.js** | `3.5` | Framework reativo (Composition API). |
-| | **Inertia.js** | `2.0` | Monolito moderno (sem API REST complexa para views). |
+| | **TypeScript** | `5.6` | Superset tipado para JavaScript (Strict). |
+| | **Inertia.js** | `2.0` | Monolito moderno (SPA sem complexidade de API). |
 | | **Tailwind CSS** | `4.0` | Estilização utility-first (nova engine). |
 | | **Ant Design Vue** | `4.2` | Biblioteca de componentes UI Enterprise. |
 | | **Pinia** | `3.0` | Gerenciamento de estado global. |
 | | **TanStack Query** | `5.0` | Gerenciamento de estado de servidor (caching). |
+| | **Vee-Validate + Zod** | `4.15` | Validação de formulários e schemas. |
+| | **ApexCharts** | `3.0` | Dashboards e visualização de dados. |
+| | **FullCalendar** | `6.1` | Gestão complexa de agendas e eventos. |
+| | **Day.js** | `1.11` | Manipulação leve de datas e timezones. |
 | **Dados** | **PostgreSQL** | `14+` | Banco de dados relacional. |
 | | **Redis** | `7.0` | Cache e Filas (recomendado para prod). |
 | **QA** | **Playwright** | `1.57` | Testes End-to-End (E2E). |
@@ -108,32 +134,44 @@ graph TD
 
 ## 📦 Funcionalidades e Módulos
 
-O sistema é dividido em módulos funcionais isolados:
+O sistema é dividido em módulos funcionais isolados, cobrindo 100% das operações de uma clínica moderna e garantindo cobertura total das entidades do sistema.
 
-### 🏥 Core & Administração
-*   **Auth**: Login, Registro, Recuperação de Senha, Contexto de Sessão, Envio de convite.
-*   **Businesses**: Gestão da Clínica (Tenant), Configurações.
-*   **Business Units**: Gestão de Filiais/Unidades de atendimento.
-*   **Roles & Permissions**: Controle de acesso granular (ACL).
-*   **API Keys**: Gestão de chaves para integrações externas.
+### 🏥 Core & Administração (SaaS)
+*   **Businesses (Tenants)**: Gestão da Clínica, Configurações de Marca, Fuso Horário e Localização (`Business`).
+*   **Business Units**: Gestão de Filiais/Unidades de atendimento físicas (`BusinessUnit`, `BusinessUnitHour`).
+*   **Market Verticals**: Segmentação de nicho da clínica (ex: Dental, Psicologia) para personalização (`MarketVertical`).
+*   **Plans & Subscription**: Gestão de Planos SaaS, Limites e Ciclos de Cobrança (`Plan`, `PlanTranslation`).
+*   **Modules Management**: Ativação/Desativação de módulos de sistema (Feature Toggles) (`Module`, `PlanModule`).
 
-### 📅 Operação Clínica
-*   **Appointments**: Agendamento, Status (Confirmado, Cancelado), Reagendamento.
-*   **Patients**: Prontuário, Dados Pessoais, Histórico.
-*   **Professionals**: Médicos, Dentistas, Terapeutas (vinculados a Users).
-*   **Business Unit Hours**: Configuração de horários de funcionamento por unidade.
+### 🔐 Acesso & Segurança
+*   **Auth & Session**: Login, Registro, Recuperação, Token de Acesso Pessoal e Sessão (`User`, `PersonalAccessToken`, `Session`).
+*   **Roles & Permissions**: Controle de acesso granular (RBAC) e Matriz de Permissões (`Role`, `Permission`, `RolePermission`).
+*   **Memberships**: Vínculo entre Usuário e Clínica com controle de status e papéis (`Membership`).
+*   **API Keys**: Gestão de chaves de API para integrações externas e webhooks (`ApiKey`).
 
+### 📅 Operação Clínica & Agenda
+*   **Appointments**: Agendamento, Status (Confirmado, Cancelado, Atendido) e Reagendamento (`Appointment`).
+*   **Integrations**: Sincronização com calendários externos como Google/Outlook (`AppointmentIntegration`, `CalendarIntegration`).
+*   **Patients**: Prontuário Eletrônico (PEP), Dados Demográficos e Vínculos (`UserPatient`).
+*   **Anamnesis**: Fichas de Anamnese dinâmicas com perguntas e respostas (`AnamnesisQuestion`, `AnamnesisAnswer`).
+*   **Professionals**: Cadastro de Corpo Clínico e gestão de profissionais (`UserProfessional`).
+*   **Work Schedules**: Escalas de trabalho, turnos e bloqueios de agenda (`UserWorkSchedule`, `ScheduleOverride`).
+*   **Feedback (NPS)**: Coleta de avaliação e feedback de pacientes pós-consulta (`PatientFeedback`).
 
 ### 💰 Financeiro & Vendas
-*   **Sales**: Venda de serviços, orçamentos.
-*   **Sale Items**: Itens individuais de uma venda.
-*   **Services**: Catálogo de procedimentos e consultas com preços.
-*   **Service Categories**: Organização taxonômica dos serviços.
+*   **Sales & Budgets**: Criação de Orçamentos, Vendas e Pedidos (`Sale`, `SaleItem`).
+*   **Transactions**: Controle de Pagamentos, Estornos, Fluxo de Caixa (`Transaction`).
+*   **Services**: Catálogo de procedimentos e serviços oferecidos (`Service`, `ServiceTranslation`).
+*   **Service Packages**: Pacotes promocionais e tratamentos seriados (`ServicePackage`, `ServicePackageItem`).
+*   **Taxonomies**: Categorias de Serviços e Classificações (`ServiceCategory`, `Taxonomy`).
+*   **Professionals Services**: Vínculo de serviços habilitados por profissional (`ProfessionalService`).
 
-### ⚙️ Configurações & Auxiliares
-*   **Market Verticals**: Segmentação de mercado da clínica (Odonto, Médica, Estética).
-*   **Lookups**: Tabelas auxiliares do sistema.
-*   **Docs**: Gestão de documentos e templates.
+### ⚙️ Configurações & Sistema
+*   **Notifications**: Central de Notificações e Configurações de Preferência (`SystemNotification`, `NotificationSetting`).
+*   **Docs & Templates**: Gestão de documentos, Termos e Modelos (`Doc`, `DocUser`).
+*   **Lookups**: Tabelas auxiliares e Dicionários de Dados (`Lookup`).
+*   **Auditing & Logs**: Logs de Auditoria, Rastreabilidade e Jobs (`UserChangelogView`, `Job`, `FailedJob`).
+*   **Cache & Locks**: Gestão de Cache Distribuído e Concorrência (`Cache`, `CacheLock`).
 
 ---
 
@@ -145,7 +183,8 @@ A segurança é garantida em três níveis de profundidade:
     *   O `TenantRequestContext` garante que toda requisição tenha um `business_id` válido associado.
     *   Tentativas de acesso cruzado (Cross-Tenant) são bloqueadas na raiz.
 
-2.  **Nível de Aplicação (Policies)**:
+2.  **Nível de Aplicação (Policies & Permissions)**:
+    *   Integração com `spatie/laravel-permission` (via adapter customizado) para controle granular de funcionalidades (ex: `appointments.create`).
     *   Laravel Policies (`EnforcesTenantOwnership`) verificam se o recurso solicitado (ex: Paciente ID 50) pertence ao Business ID atual.
 
 3.  **Nível de Banco de Dados (Global Scopes)**:
@@ -173,128 +212,195 @@ Não aceitamos código sem testes. Nossa pirâmide de testes é:
 
 ---
 
-## 🚀 Guia de Desenvolvimento
+## 🔑 Ambiente Demo (Credenciais)
 
-Para garantir consistência e qualidade, todo novo módulo deve implementar as camadas listadas abaixo. Consulte o [Guia Completo de Nova Entidade](docs/40--tech-manual/40--entities/11--new-entity-guide.md) para detalhes técnicos.
+Use as credenciais abaixo para explorar os diferentes perfis de acesso no ambiente local ou de staging.
 
-### 🐘 Backend (Laravel)
-
-| Camada | Arquivo/Path | Status | Descrição |
+| Role | E-mail | Senha | Acesso |
 | :--- | :--- | :--- | :--- |
-| **Migration** | `database/migrations/xxx_create_table.php` | 🔴 **Obrigatório** | Schema com `business_id` (FK), SoftDeletes e Índices. |
-| **Model** | `app/Models/Entity.php` | 🔴 **Obrigatório** | Eloquent com `TenantOwned` e `SoftDeletes`. |
-| **FormRequest** | `app/Http/Requests/EntityStoreRequest.php` | 🔴 **Obrigatório** | Validação e autorização (`authorize()`). |
-| **Policy** | `app/Policies/EntityPolicy.php` | 🔴 **Obrigatório** | ACL (view, create, update, delete, restore). |
-| **Resource** | `app/Http/Resources/EntityResource.php` | 🔴 **Obrigatório** | Transformação JSON canônica (sem campos sensíveis). |
-| **Controller** | `app/Http/Controllers/EntityController.php` | 🔴 **Obrigatório** | Orquestração CRUD usando `TenantContext`. |
-| **Route** | `routes/api.php` | 🔴 **Obrigatório** | Endpoints versionados (`v1`) e protegidos (`auth:sanctum`). |
-| **Factory** | `database/factories/EntityFactory.php` | 🔴 **Obrigatório** | Geração de dados dummy coerentes com Tenant. |
-| **Seeder** | `database/seeders/EntitySeeder.php` | 🔴 **Obrigatório** | População inicial para dev/staging. |
-| **Feature Test** | `tests/Feature/Api/EntityTest.php` | 🔴 **Obrigatório** | Testes de integração de API e Banco. |
-| **Service** | `app/Services/EntityService.php` | 🟡 **Opcional** | Regras de negócio complexas (se Controller engordar). |
-| **Observer** | `app/Observers/EntityObserver.php` | 🟡 **Opcional** | Side-effects (logs, disparos de eventos). |
+| **Super Admin** | `admin@demo.com` | `password` | Acesso total ao sistema e configurações globais. |
+| **Clinic Owner** | `owner@demo.com` | `password` | Gestão completa de uma clínica (Tenant). |
+| **Manager** | `manager@demo.com` | `password` | Gestão operacional (sem acesso a financeiro sensível). |
+| **Doctor** | `doctor@demo.com` | `password` | Agenda, Prontuários e Anamneses. |
+| **Receptionist** | `reception@demo.com` | `password` | Agendamento e cadastro de pacientes. |
+| **Patient** | `patient@demo.com` | `password` | Visualização de agendamentos e histórico próprio. |
 
-### 🎨 Frontend (Vue.js + DDD)
-
-| Camada | Arquivo/Path | Status | Descrição |
-| :--- | :--- | :--- | :--- |
-| **API Client** | `modules/<entity>/api.ts` | 🔴 **Obrigatório** | Funções Axios (`list`, `create`, `syncDelta`). |
-| **Queries** | `modules/<entity>/queries.ts` | 🔴 **Obrigatório** | Hooks TanStack Query (`useList`, `useCreate`). |
-| **Model/Type** | `modules/<entity>/models.ts` | 🔴 **Obrigatório** | Interfaces TypeScript estritas. |
-| **Validation** | `modules/<entity>/validation.ts` | 🔴 **Obrigatório** | Schemas Zod para forms e validação de domínio. |
-| **Store** | `modules/<entity>/catalog/store.ts` | 🔴 **Obrigatório** | Pinia Store para catálogo normalizado. |
-| **Selectors** | `modules/<entity>/catalog/selectors.ts` | 🔴 **Obrigatório** | Lógica de seleção e computed properties. |
-| **UI List** | `modules/<entity>/ui/ListEntity.vue` | 🔴 **Obrigatório** | Componente de listagem isolado. |
-| **UI Form** | `modules/<entity>/ui/EntityForm.vue` | 🔴 **Obrigatório** | Componente de formulário reutilizável. |
-| **Page Index** | `Pages/<Entity>/Index.vue` | 🔴 **Obrigatório** | Usa `EntityIndexPage` (Layout Padrão). |
-| **Page Actions** | `Pages/<Entity>/Create.vue` | 🔴 **Obrigatório** | Usa `EntityFormPage` (Layout Padrão). |
-| **Unit Test** | `modules/<entity>/__tests__/*.test.ts` | 🔴 **Obrigatório** | Testes de componentes e lógica de domínio. |
-
-### Convenções de Código
-*   **PHP**: Strict types (`declare(strict_types=1);`). PSR-12.
-*   **Vue**: Composition API com `<script setup lang="ts">`.
-*   **CSS**: Tailwind v4 apenas. Evite CSS customizado (`.css`) a menos que estritamente necessário.
-*   **i18n**: Nunca use strings hardcoded. Use `{{ $t('module.key') }}`.
-
----
-
-## 📚 Mapa da Documentação
-
-Para aprofundamento, consulte os manuais específicos organizados por área:
-
-### 📘 [Tech Manual](docs/40--tech-manual/README.md)
-A "bíblia" técnica. Detalhes profundos de implementação e padrões.
-- **[Nomenclatura](docs/40--tech-manual/00--nomenclatura.md)**: Convenções de nomes para arquivos, classes e variáveis.
-- **[Internacionalização (i18n)](docs/40--tech-manual/i18n.md)**: Padrões de tradução e localização.
-- **[Entidades](docs/40--tech-manual/40--entities/README.md)**: Documentação específica de cada entidade de negócio.
-
-### 🐘 [Backend Patterns](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/README.md)
-Arquitetura Laravel, Services e Eloquent.
-- **[Multi-Tenancy](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**: Segurança e isolamento de dados por clínica.
-- **[Services](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)**: Camada de regras de negócio.
-- **[Controllers](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)**: Camada de orquestração HTTP.
-- **[Resources](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/resources.md)**: Transformação e serialização de dados (API).
-- **[Authorization](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md)**: Policies, Gates e controle de acesso.
-- **[Sync Endpoints](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/sync-endpoints.md)**: Padrões para sincronização offline-first.
-- **[Error Handling](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/error-handling.md)**: Padronização de erros e exceções.
-
-### 🎨 [Frontend Patterns](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/README.md)
-Vue.js, Pinia, Inertia e padrões de UI.
-- **[Estrutura de Módulos](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**: Arquitetura DDD no frontend (Data/Domain/Catalog/UI).
-- **[Catalog Pattern](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/catalog-pattern.md)**: Gerenciamento de estado global normalizado (Pinia).
-- **[TanStack Query](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/tanstack-query.md)**: Caching e Server State.
-- **[HTTP Client](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/http-client.md)**: Configuração do Axios e Interceptors.
-- **[Componentes Reutilizáveis](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md)**: Biblioteca de componentes UI.
-
-### 💾 [Database Schema](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/README.md)
-Modelagem de dados e persistência.
-- **[Memberships](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/memberships.md)**: Relação complexa Usuário <-> Negócio (Tenant).
-- **[Migrations](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/migrations.md)**: Padrões para criação de tabelas e índices.
-- **[Soft Deletes](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/soft-deletes.md)**: Estratégia de exclusão lógica.
-- **[Factories & Seeders](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/factories-seeders.md)**: Geração de dados de teste.
-
-### 🧪 [Testing Strategy](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md)
-Garantia de qualidade e testes automatizados.
-- **[Backend Tests](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md)**: Padrões para PHPUnit/Pest.
-- **[Frontend Tests](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md)**: Padrões para Vitest.
-- **[E2E (Playwright)](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/playwright.md)**: Testes de ponta a ponta.
-
-### 👥 [User Manual](docs/30--user-manual/README.md)
-Guias para operação do sistema.
-- **[Getting Started](docs/30--user-manual/00--getting-started.md)**: Primeiros passos no sistema.
-- **[Fluxos de Uso](docs/30--user-manual/33--flows/README.md)**: Navegação pelos fluxos principais.
-
-### 🚀 [DevOps](docs/40--tech-manual/50--devops/README.md)
-Infraestrutura e Deploy.
-- **[Render Blueprint](docs/40--tech-manual/50--devops/render-blueprint.md)**: Configuração de deploy no Render.com.
-
----
-
-## 🧪 Ambiente Demo (Credenciais)
-
-O comando `php artisan db:seed` cria um cenário completo.
-
-| Papel | E-mail | Senha | Acesso |
-| :--- | :--- | :--- | :--- |
-| **Dono (Admin)** | `admin@alphaclinic.com` | `password` | Total + Configurações |
-| **Profissional** | `dr.house@alphaclinic.com` | `password` | Agenda + Prontuários |
-| **Recepção** | `recepcao@alphaclinic.com` | `password` | Agenda + Pacientes |
+> **Nota**: A senha padrão para todos os usuários demo é `password`.
 
 ---
 
 ## ❓ FAQ (Perguntas Frequentes)
 
-**P: Onde configuro o nome da minha clínica?**
-R: No menu "Configurações > Minha Clínica" (requer permissão de Admin).
+### Geral
+1.  **O que é um Tenant?**
+    R: É uma "Business" ou Clínica. Cada clínica tem seus dados isolados das outras.
+2.  **Posso instalar em servidor compartilhado?**
+    R: Sim, mas recomenda-se VPS (DigitalOcean/AWS) devido ao uso de filas e workers.
+3.  **O sistema é compatível com LGPD/GDPR?**
+    R: Sim, possui recursos de Soft Deletes, Logs de Auditoria e exportação de dados.
+4.  **Existe aplicativo móvel?**
+    R: Atualmente é um PWA (Progressive Web App) totalmente responsivo.
+5.  **Como atualizo o sistema?**
+    R: Via `git pull`, `composer install`, `php artisan migrate` e `npm run build`.
 
-**P: Como adiciono um novo usuário?**
-R: Envie um convite por e-mail via "Equipe > Convidar Membro". O usuário receberá um link mágico.
+### Técnico
+6.  **Por que Inertia.js e não API REST separada?**
+    R: Para reduzir a complexidade de manter duas rotas, serializadores e estados duplicados. O Inertia oferece a experiência de SPA com a produtividade de Monolito.
+7.  **O que é o `TenantContext`?**
+    R: É um singleton que armazena o ID da clínica atual durante a requisição.
+8.  **Como adiciono uma nova coluna no banco?**
+    R: Crie uma migration padrão do Laravel. O sistema é banco único, então a alteração reflete para todos os tenants.
+9.  **Posso usar UUIDs?**
+    R: O sistema usa IDs incrementais por padrão para performance de indexação, mas suporta UUIDs se configurado.
+10. **Onde ficam as regras de validação?**
+    R: No Backend em `FormRequests` e no Frontend em schemas `Zod`.
+11. **Como debugar erros em produção?**
+    R: Os logs são salvos em `storage/logs`. Recomendamos usar o `laravel_boost.AiLogProcessor`.
+12. **O que é o "Sync Endpoint"?**
+    R: Um padrão de API que retorna apenas dados alterados desde a última sincronização (Delta Sync).
 
-**P: O sistema funciona offline?**
-R: Parcialmente. A arquitetura suporta, mas o frontend PWA ainda está em desenvolvimento (Roadmap 2025).
+### Desenvolvimento
+13. **Como crio um novo módulo?**
+    R: Siga o guia em `docs/40--tech-manual/40--entities/11--new-entity-guide.md`.
+14. **Preciso saber Vue.js avançado?**
+    R: Conhecimentos de Composition API e Pinia são essenciais.
+15. **Como rodo os testes apenas de um arquivo?**
+    R: `php artisan test tests/Feature/MeuTeste.php` ou `npx vitest meu-componente`.
+16. **O CSS não está aplicando, o que fazer?**
+    R: Verifique se o `npm run dev` está rodando ou se fez o build do Tailwind v4.
+17. **Posso usar jQuery?**
+    R: Não. O projeto é estritamente Vue.js/Reactive.
+18. **Como adiciono uma nova tradução?**
+    R: Adicione as chaves em `lang/pt_BR/module.php` e use `{{ $t('module.key') }}`.
+19. **O que é o `laravel-orion`?**
+    R: Uma lib que gera endpoints de API CRUD automaticamente baseada em Models e Policies.
+20. **Como criar um usuário admin via terminal?**
+    R: Use o seeder: `php artisan db:seed --class=InitialAccessSeeder`.
+
+### Banco de Dados & Performance
+21. **O banco aguenta quantos tenants?**
+    R: Com PostgreSQL bem tunado, milhares. O isolamento é lógico (row-level security).
+22. **Como funcionam os índices?**
+    R: Toda tabela tenant-aware deve ter índice composto `(business_id, column)`.
+23. **Redis é obrigatório?**
+    R: Opcional em dev, altamente recomendado em produção para Cache e Filas.
+24. **Como fazer backup de um tenant específico?**
+    R: O backup é do banco inteiro. A restauração parcial requer scripts customizados.
+25. **Onde são salvos os arquivos de upload?**
+    R: Localmente em `storage/app/public` ou S3 (configurável via `.env`).
+
+### Segurança
+26. **Como funciona a autenticação?**
+    R: Laravel Sanctum (Cookies para Web, Tokens para API externa).
+27. **Um tenant pode ver dados de outro?**
+    R: Não. O `TenantOwned` scope impede isso no nível da query SQL.
+28. **As senhas são criptografadas?**
+    R: Sim, usando Bcrypt/Argon2 (padrão Laravel).
+29. **Existe Log de Auditoria?**
+    R: Sim, alterações críticas são registradas na tabela `user_changelog_views`.
+30. **Como rotacionar API Keys?**
+    R: O usuário pode revogar e gerar novas chaves no painel de configurações.
 
 ---
 
-<div align="center">
-  <sub>Alpha Clinic System © 2024-2025 • Documentação Interna Confidencial</sub>
-</div>
+## 📚 Mapa da Documentação
+
+Navegue pela árvore completa de documentação para acessar conhecimentos detalhados sobre cada aspecto do sistema.
+
+### 📂 [Root](docs/README.md)
+Documentação raiz do projeto.
+*   **[README.md](docs/README.md)**: Mapa geral da documentação (este arquivo).
+
+### 📂 [Intro](docs/00--intro/README.md)
+Documentos introdutórios e guias de comportamento para agentes de IA.
+*   **[README.md](docs/00--intro/README.md)**: Visão geral da pasta Intro.
+*   **[Tone & Persona](docs/00--intro/ai-agent-tone.md)**: Diretrizes de tom e persona para Agentes de IA.
+*   **[Agent Maintenance](docs/00--intro/ai-agents-maintenance.md)**: Guia de manutenção e atualização de agentes.
+*   **[MCP Instructions](docs/00--intro/ai-agents-mcp-instructions.md)**: Instruções de uso do Protocolo MCP.
+*   **[MCP Recommendations](docs/00--intro/ai-agents-mcp-recommendations.md)**: Recomendações de ferramentas e práticas MCP.
+*   **[UI Guide](docs/00--intro/ai-agents-ui-guide.md)**: Guia de Interface de Usuário para Agentes.
+*   **[Legacy Index](docs/00--intro/legacy-index.md)**: Índice de documentação legada.
+
+### 📂 [Tasks](docs/10--tasks/README.md)
+Gestão de tarefas, backlog e rastreamento de progresso.
+*   **[README.md](docs/10--tasks/README.md)**: Visão geral da gestão de tarefas.
+*   **[New Tasks](docs/10--tasks/55--new/README.md)**: Tarefas novas aguardando triagem.
+*   **[Done Tasks](docs/10--tasks/77--done/README.md)**: Arquivo de tarefas concluídas.
+*   **📂 In Development**:
+    *   **[README.md](docs/10--tasks/33--in-dev/README.md)**: Tarefas atualmente em desenvolvimento.
+    *   **[Camadas Entidades](docs/10--tasks/33--in-dev/00001---camadas-entidades.md)**: Análise das camadas de entidades.
+    *   **[Cobertura Testes Usuários](docs/10--tasks/33--in-dev/00002---analise-cobertura-testes-usuarios.md)**: Análise de cobertura de testes.
+
+### 📂 [Changelog](docs/20--changelog/README.md)
+Registro de alterações e histórico de versões.
+*   **[README.md](docs/20--changelog/README.md)**: Índice do Changelog.
+*   **[Changelog Guide](docs/20--changelog/changelog-guide.md)**: Guia de como escrever logs de alteração eficazes.
+
+### 📂 [User Manual](docs/30--user-manual/README.md)
+Manuais voltados para o usuário final do sistema.
+*   **[README.md](docs/30--user-manual/README.md)**: Índice do Manual do Usuário.
+*   **[Getting Started](docs/30--user-manual/00--getting-started.md)**: Guia de primeiros passos no sistema.
+*   **[Flows](docs/30--user-manual/33--flows/README.md)**: Fluxos de uso principais detalhados.
+
+### 📂 [Tech Manual](docs/40--tech-manual/README.md)
+A "bíblia" técnica do projeto, contendo padrões, guias e referências.
+*   **[README.md](docs/40--tech-manual/README.md)**: Índice do Manual Técnico.
+*   **[Lookups](docs/40--tech-manual/00--lookups.md)**: Referência de tabelas auxiliares (Lookups).
+*   **[Nomenclatura](docs/40--tech-manual/00--nomenclatura.md)**: Convenções de nomenclatura de arquivos e classes.
+*   **[i18n](docs/40--tech-manual/i18n.md)**: Guia de internacionalização e traduções.
+*   **[Known Errors](docs/40--tech-manual/60--known-errors/README.md)**: Base de conhecimento de erros conhecidos.
+*   **[Backlog](docs/40--tech-manual/80--backlog/README.md)**: Backlog técnico e débitos técnicos.
+
+#### 📂 [Arquitetura & Padrões](docs/40--tech-manual/20--project-architecture-patterns/README.md)
+*   **[Visão Geral](docs/40--tech-manual/20--project-architecture-patterns/README.md)**: Introdução aos padrões de arquitetura.
+*   **📂 Backend Patterns**:
+    *   **[README.md](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/README.md)**: Índice de padrões backend.
+    *   **[AI Services](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/ai-services.md)**: Integração com LLMs e IA.
+    *   **[Authorization](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md)**: Controle de acesso e Policies.
+    *   **[Libraries](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/backend-libraries.md)**: Bibliotecas backend aprovadas.
+    *   **[Controllers](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)**: Padrões para controladores.
+    *   **[Error Handling](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/error-handling.md)**: Tratamento de exceções.
+    *   **[Models](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/models.md)**: Eloquent e Models.
+    *   **[Multi-Tenancy](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**: Isolamento de dados por Tenant.
+    *   **[Observers](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/observers.md)**: Eventos de modelo e observers.
+    *   **[Repositories](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/repositories.md)**: Padrão Repository (opcional).
+    *   **[Services](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)**: Camada de serviço e regras de negócio.
+    *   **[Sync Endpoints](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/sync-endpoints.md)**: Sincronização offline-first.
+*   **📂 Business Patterns**:
+    *   **📂 Appointments**:
+        *   **[README](docs/40--tech-manual/20--project-architecture-patterns/business-patterns/appointments/README.md)**: Visão geral de Agendamentos.
+        *   **[Cancelamento](docs/40--tech-manual/20--project-architecture-patterns/business-patterns/appointments/appointment-cancellation.md)**: Fluxo de cancelamento.
+        *   **[Reagendamento](docs/40--tech-manual/20--project-architecture-patterns/business-patterns/appointments/appointment-rescheduling.md)**: Fluxo de reagendamento.
+        *   **[Agendamento](docs/40--tech-manual/20--project-architecture-patterns/business-patterns/appointments/appointment-scheduling.md)**: Fluxo de criação de agendamento.
+    *   **📂 Businesses**:
+        *   **[README](docs/40--tech-manual/20--project-architecture-patterns/business-patterns/businesses/README.md)**: Visão geral de Clínicas.
+*   **📂 Database Patterns**:
+    *   **[README.md](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/README.md)**: Índice de padrões de banco de dados.
+    *   **[Factories & Seeders](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/factories-seeders.md)**: Geração de dados de teste.
+    *   **[Memberships](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/memberships.md)**: Relacionamento Usuário-Clínica.
+    *   **[Migrations](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/migrations.md)**: Controle de versão do banco.
+    *   **[Soft Deletes](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/soft-deletes.md)**: Exclusão lógica de dados.
+*   **📂 Design Patterns**:
+    *   **[README.md](docs/40--tech-manual/20--project-architecture-patterns/design-patterns/README.md)**: Padrões de Design de Código.
+*   **📂 Frontend Patterns**:
+    *   **[README.md](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/README.md)**: Índice de padrões frontend.
+    *   **[Reusable Components](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md)**: Componentes UI compartilhados.
+    *   **[Module Structure](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**: Organização DDD no frontend.
+    *   **[HTTP Client](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/http-client.md)**: Configuração do Axios.
+    *   **[TanStack Query](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/tanstack-query.md)**: Gerenciamento de estado server-side.
+*   **📂 Test Patterns**:
+    *   **[README.md](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md)**: Índice de padrões de testes.
+    *   **[Backend Tests](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md)**: Padrões para testes PHPUnit.
+    *   **[Frontend Tests](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md)**: Padrões para testes Vitest.
+    *   **[Playwright](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/playwright.md)**: Testes E2E.
+
+#### 📂 [Entities](docs/40--tech-manual/40--entities/README.md)
+*   **[README.md](docs/40--tech-manual/40--entities/README.md)**: Índice de Entidades.
+*   **[New Entity Guide](docs/40--tech-manual/40--entities/11--new-entity-guide.md)**: Guia passo-a-passo para criar novas entidades.
+
+### 📂 [DevOps](docs/40--tech-manual/50--devops/README.md)
+*   **[README.md](docs/40--tech-manual/50--devops/README.md)**: Práticas de DevOps e Deploy.
+
+### 📂 [External](docs/70--external/README.md)
+Arquivos e referências externas.
+*   **[Postman Collection](docs/70--external/EvolutionAPI.postman_collection.json)**: Coleção do Postman para testes de API.
