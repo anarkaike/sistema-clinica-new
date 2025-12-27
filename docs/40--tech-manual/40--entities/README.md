@@ -38,6 +38,9 @@ O dia a dia da clínica: pacientes e atendimentos.
 | :--- | :--- | :--- |
 | **Patient** | O paciente. Implementado via `UserPatient` para isolamento. | [📄 Docs](entities/patient.entity.md) |
 | **Appointment** | O agendamento/consulta. Coração da operação. | [📄 Docs](entities/appointment.entity.md) |
+| **Anamnesis** | Fichas e questionários médicos. | [📄 Docs](entities/anamnesis.entity.md) |
+| **UserProfessional** | Dados estendidos de médicos e profissionais. | [📄 Docs](entities/user_professional.entity.md) |
+| **WorkSchedule** | Escalas de trabalho e horários. | [📄 Docs](entities/work_schedule.entity.md) |
 
 ### 🛍️ Catálogo & Serviços
 O que a clínica vende ou oferece.
@@ -45,6 +48,8 @@ O que a clínica vende ou oferece.
 | Entidade | Descrição | Link |
 | :--- | :--- | :--- |
 | **Service** | Serviços agendáveis (consultas, exames). | [📄 Docs](entities/service.entity.md) |
+| **ServicePackage** | Pacotes e combos de serviços. | [📄 Docs](entities/service_package.entity.md) |
+| **Taxonomy** | Categorias e classificações. | [📄 Docs](entities/taxonomy.entity.md) |
 
 ### 💰 Financeiro
 Fluxo de caixa e faturamento.
@@ -54,6 +59,19 @@ Fluxo de caixa e faturamento.
 | **Sale** | Venda ou Orçamento. Agregador de itens financeiros. | [📄 Docs](entities/sale.entity.md) |
 | **SaleItem** | Itens individuais de uma venda (snapshot de preço). | [📄 Docs](entities/sale_item.entity.md) |
 | **Transaction** | Movimentações financeiras (pagamentos, estornos). | [📄 Docs](entities/transaction.entity.md) |
+
+### ⚙️ Sistema & Configurações
+Entidades auxiliares e de configuração global.
+
+| Entidade | Descrição | Link |
+| :--- | :--- | :--- |
+| **MarketVertical** | Segmento de mercado (ex: Dental, Fisio). | [📄 Docs](entities/market_vertical.entity.md) |
+| **Plan** | Planos e Assinaturas SaaS. | [📄 Docs](entities/plan.entity.md) |
+| **Module** | Módulos do sistema. | [📄 Docs](entities/module.entity.md) |
+| **Permission** | Permissões granulares de acesso. | [📄 Docs](entities/permission.entity.md) |
+| **Notification** | Configurações e logs de notificação. | [📄 Docs](entities/notification.entity.md) |
+| **Doc** | Gestão de arquivos e documentos (GED). | [📄 Docs](entities/doc.entity.md) |
+| **Lookup** | Dicionários de dados e tabelas auxiliares. | [📄 Docs](entities/lookup.entity.md) |
 
 ---
 

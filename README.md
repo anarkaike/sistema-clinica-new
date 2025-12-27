@@ -165,13 +165,13 @@ O sistema é dividido em módulos funcionais isolados, cobrindo 100% das operaç
 ### 🏥 Core & Administração (SaaS)
 *   **Businesses (Tenants)**: Gestão da Clínica, Configurações de Marca, Fuso Horário e Localização ([`Business`](docs/40--tech-manual/40--entities/entities/business.entity.md)).
 *   **Business Units**: Gestão de Filiais/Unidades de atendimento físicas ([`BusinessUnit`](docs/40--tech-manual/40--entities/entities/business_unit.entity.md), `BusinessUnitHour`).
-*   **Market Verticals**: Segmentação de nicho da clínica (ex: Dental, Psicologia) para personalização (`MarketVertical`).
-*   **Plans & Subscription**: Gestão de Planos SaaS, Limites e Ciclos de Cobrança (`Plan`, `PlanTranslation`).
-*   **Modules Management**: Ativação/Desativação de módulos de sistema (Feature Toggles) (`Module`, `PlanModule`).
+*   **Market Verticals**: Segmentação de nicho da clínica (ex: Dental, Psicologia) para personalização ([`MarketVertical`](docs/40--tech-manual/40--entities/entities/market_vertical.entity.md)).
+*   **Plans & Subscription**: Gestão de Planos SaaS, Limites e Ciclos de Cobrança ([`Plan`](docs/40--tech-manual/40--entities/entities/plan.entity.md), `PlanTranslation`).
+*   **Modules Management**: Ativação/Desativação de módulos de sistema (Feature Toggles) ([`Module`](docs/40--tech-manual/40--entities/entities/module.entity.md), `PlanModule`).
 
 ### 🔐 Acesso & Segurança
 *   **Auth & Session**: Login, Registro, Recuperação, Token de Acesso Pessoal e Sessão ([`User`](docs/40--tech-manual/40--entities/entities/users.entity.md), `PersonalAccessToken`, `Session`).
-*   **[Roles & Permissions](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md)**: Controle de acesso granular (RBAC) e Matriz de Permissões ([`Role`](docs/40--tech-manual/40--entities/entities/role.entity.md), `Permission`, `RolePermission`).
+*   **[Roles & Permissions](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md)**: Controle de acesso granular (RBAC) e Matriz de Permissões ([`Role`](docs/40--tech-manual/40--entities/entities/role.entity.md), [`Permission`](docs/40--tech-manual/40--entities/entities/permission.entity.md), `RolePermission`).
 *   **[Memberships](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/memberships.md)**: Vínculo entre Usuário e Clínica com controle de status e papéis ([`Membership`](docs/40--tech-manual/40--entities/entities/membership.entity.md)).
 *   **API Keys**: Gestão de chaves de API para integrações externas e webhooks (`ApiKey`).
 
@@ -179,23 +179,23 @@ O sistema é dividido em módulos funcionais isolados, cobrindo 100% das operaç
 *   **Appointments**: Agendamento, Status (Confirmado, Cancelado, Atendido) e Reagendamento ([`Appointment`](docs/40--tech-manual/40--entities/entities/appointment.entity.md)).
 *   **Integrations**: Sincronização com calendários externos como Google/Outlook (`AppointmentIntegration`, `CalendarIntegration`).
 *   **Patients**: Prontuário Eletrônico (PEP), Dados Demográficos e Vínculos ([`UserPatient`](docs/40--tech-manual/40--entities/entities/patient.entity.md)).
-*   **Anamnesis**: Fichas de Anamnese dinâmicas com perguntas e respostas (`AnamnesisQuestion`, `AnamnesisAnswer`).
-*   **Professionals**: Cadastro de Corpo Clínico e gestão de profissionais (`UserProfessional`).
-*   **Work Schedules**: Escalas de trabalho, turnos e bloqueios de agenda (`UserWorkSchedule`, `ScheduleOverride`).
+*   **Anamnesis**: Fichas de Anamnese dinâmicas com perguntas e respostas ([`AnamnesisQuestion`](docs/40--tech-manual/40--entities/entities/anamnesis.entity.md), `AnamnesisAnswer`).
+*   **Professionals**: Cadastro de Corpo Clínico e gestão de profissionais ([`UserProfessional`](docs/40--tech-manual/40--entities/entities/user_professional.entity.md)).
+*   **Work Schedules**: Escalas de trabalho, turnos e bloqueios de agenda ([`UserWorkSchedule`](docs/40--tech-manual/40--entities/entities/work_schedule.entity.md), `ScheduleOverride`).
 *   **Feedback (NPS)**: Coleta de avaliação e feedback de pacientes pós-consulta (`PatientFeedback`).
 
 ### 💰 Financeiro & Vendas
 *   **Sales & Budgets**: Criação de Orçamentos, Vendas e Pedidos ([`Sale`](docs/40--tech-manual/40--entities/entities/sale.entity.md), [`SaleItem`](docs/40--tech-manual/40--entities/entities/sale_item.entity.md)).
 *   **Transactions**: Controle de Pagamentos, Estornos, Fluxo de Caixa ([`Transaction`](docs/40--tech-manual/40--entities/entities/transaction.entity.md)).
 *   **Services**: Catálogo de procedimentos e serviços oferecidos ([`Service`](docs/40--tech-manual/40--entities/entities/service.entity.md), `ServiceTranslation`).
-*   **Service Packages**: Pacotes promocionais e tratamentos seriados (`ServicePackage`, `ServicePackageItem`).
-*   **Taxonomies**: Categorias de Serviços e Classificações (`ServiceCategory`, `Taxonomy`).
+*   **Service Packages**: Pacotes promocionais e tratamentos seriados ([`ServicePackage`](docs/40--tech-manual/40--entities/entities/service_package.entity.md), `ServicePackageItem`).
+*   **Taxonomies**: Categorias de Serviços e Classificações (`ServiceCategory`, [`Taxonomy`](docs/40--tech-manual/40--entities/entities/taxonomy.entity.md)).
 *   **Professionals Services**: Vínculo de serviços habilitados por profissional (`ProfessionalService`).
 
 ### ⚙️ Configurações & Sistema
-*   **Notifications**: Central de Notificações e Configurações de Preferência (`SystemNotification`, `NotificationSetting`).
-*   **Docs & Templates**: Gestão de documentos, Termos e Modelos (`Doc`, `DocUser`).
-*   **[Lookups](docs/40--tech-manual/00--lookups.md)**: Tabelas auxiliares e Dicionários de Dados (`Lookup`).
+*   **Notifications**: Central de Notificações e Configurações de Preferência ([`SystemNotification`](docs/40--tech-manual/40--entities/entities/notification.entity.md), `NotificationSetting`).
+*   **Docs & Templates**: Gestão de documentos, Termos e Modelos ([`Doc`](docs/40--tech-manual/40--entities/entities/doc.entity.md), `DocUser`).
+*   **[Lookups](docs/40--tech-manual/00--lookups.md)**: Tabelas auxiliares e Dicionários de Dados ([`Lookup`](docs/40--tech-manual/40--entities/entities/lookup.entity.md)).
 *   **Auditing & Logs**: Logs de Auditoria, Rastreabilidade e Jobs (`UserChangelogView`, `Job`, `FailedJob`).
 *   **Cache & Locks**: Gestão de Cache Distribuído e Concorrência (`Cache`, `CacheLock`).
 
