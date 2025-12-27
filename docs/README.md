@@ -35,7 +35,47 @@ Quer colocar a mão na massa? Nosso **[quadro de tarefas](10--tasks/README.md)**
 ### 👥 Como o usuário usa isso?
 Às vezes a gente esquece, mas tem gente de verdade usando o sistema! O **[manual do usuário](30--user-manual/README.md)** explica as funcionalidades do ponto de vista de quem opera a clínica, cobrindo desde **[fluxos principais](30--user-manual/33--flows/README.md)** até detalhes de cada tela.
 
+
 ---
+
+### 🎨 Design System da Documentação
+
+Para garantir consistência cognitiva, utilizamos "componentes" padronizados em nossos arquivos Markdown.
+
+#### 1. Cabeçalho Padrão (Header)
+Todo documento deve iniciar com breadcrumbs e título claro.
+
+```markdown
+> 🍞 **Caminho**: [Home](../../README.md) > [Seção Pai](../README.md) > Esta Página
+
+# 🏷️ Título da Página (H1)
+
+**Subtítulo descritivo em negrito que resume o objetivo do documento em uma frase.**
+
+> 📅 **Última Atualização**: 2024-03-20 | 👤 **Autor**: Nome
+```
+
+#### 2. Blocos de Destaque (Admonitions)
+Use a sintaxe de alertas do GitHub para hierarquizar a informação.
+
+```markdown
+> [!NOTE]
+> **Nota**: Informações úteis, mas não críticas.
+
+> [!TIP]
+> **Dica**: Atalhos, sugestões de produtividade ou "pulo do gato".
+
+> [!IMPORTANT]
+> **Importante**: Informação crucial para o entendimento do tópico.
+
+> [!WARNING]
+> **Atenção**: Alerta sobre possíveis erros ou comportamentos inesperados.
+
+> [!CAUTION]
+> 
+
+---
+
 
 ## 📂 Detalhamento por Diretório
 
@@ -225,7 +265,6 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
         - [`06-bug-error.md`](doc-templates/06-bug-error.md): Template para Relatório de Bug/Erro.
         - [`07-business-rule.md`](doc-templates/07-business-rule.md): Template para Regra de Negócio.
         - [`08-tech-stack-item.md`](doc-templates/08-tech-stack-item.md): Template para Item de Stack Tecnológica.
-
 ---
 
 <div align="center">
