@@ -1,8 +1,19 @@
-## Instruções para Agentes de IA (MCP Tools)
+> 🍞 **Caminho**: [Home](../README.md) > [Introdução](./README.md) > Instruções MCP
 
-Copie e cole o bloco abaixo nas instruções customizadas ("System Prompt" ou ".cursorrules" ou "Project Rules") da sua IDE (Windsurf, Trae, Cursor, VS Code).
+# 📝 Instruções para Agentes de IA (MCP Prompt)
+
+**Prompt de sistema padronizado para configurar agentes de IA com as regras de uso das ferramentas MCP.**
+
+> 📅 **Última Atualização**: 2025-02-23 | 👤 **Responsável**: DevOps
+>
+> ![Status](https://img.shields.io/badge/Status-Ativo-success?style=flat-square)
+> ![Tipo](https://img.shields.io/badge/Tipo-Prompt_System-gray?style=flat-square)
 
 ---
+
+## Como Usar
+
+Copie o bloco de código abaixo e cole nas **Instruções Customizadas** ("System Prompt", ".cursorrules" ou "Project Rules") da sua IDE (Windsurf, Trae, Cursor, VS Code).
 
 ```markdown
 # MCP Tools & Debugging Guidelines

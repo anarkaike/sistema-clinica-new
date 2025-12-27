@@ -1,11 +1,27 @@
+> 🍞 **Caminho**: [Home](../README.md) > [Changelog](./README.md) > Guia de Atualização
+
 # 📋 Guia de Atualização do Changelog
 
-Este guia explica como atualizar o arquivo `changelog.json` para adicionar novas versões e melhorias ao sistema.
+**Instruções detalhadas para manutenção do histórico de versões do sistema.**
+
+> 📅 **Última Atualização**: 2025-02-23 | 👤 **Responsável**: Equipe de Desenvolvimento
+>
+> ![Status](https://img.shields.io/badge/Status-Ativo-success?style=flat-square)
+> ![Tipo](https://img.shields.io/badge/Tipo-Guia-green?style=flat-square)
+
+## 📑 Conteúdo
+
+### 🎯 Objetivo
+Este guia explica como atualizar o arquivo `changelog.json` para adicionar novas versões e melhorias ao sistema, garantindo que os usuários sejam notificados corretamente sobre as novidades.
+
+---
 
 ## 📁 Localização dos Arquivos
 
-- **Arquivo JSON**: `/docs/changelog.json`
-- **Pasta de Imagens**: `/public/changelog-images/`
+*   **Arquivo JSON**: `/docs/changelog.json`
+*   **Pasta de Imagens**: `/public/changelog-images/`
+
+---
 
 ## 🚀 Como Atualizar o Changelog
 
@@ -13,9 +29,9 @@ Este guia explica como atualizar o arquivo `changelog.json` para adicionar novas
 
 Quando você começar a trabalhar em uma nova tarefa/feature:
 
-1. Abra o arquivo `/docs/changelog.json`
-2. Adicione uma nova entrada no array `versions` com as informações da sua feature
-3. **NÃO** atualize o `current_version` ainda (isso será feito antes do deploy)
+1.  Abra o arquivo `/docs/changelog.json`.
+2.  Adicione uma nova entrada no array `versions` com as informações da sua feature.
+3.  **NÃO** atualize o `current_version` ainda (isso será feito antes do deploy).
 
 **Exemplo:**
 
@@ -42,10 +58,10 @@ Quando você começar a trabalhar em uma nova tarefa/feature:
 
 Antes de fazer o merge para produção ou deploy:
 
-1. Atualize o campo `current_version` para a versão mais recente
-2. Altere o `type` das versões que serão lançadas para `"production"`
-3. Verifique se todas as imagens estão na pasta `/public/changelog-images/`
-4. Certifique-se de que as datas estão corretas
+1.  Atualize o campo `current_version` para a versão mais recente.
+2.  Altere o `type` das versões que serão lançadas para `"production"`.
+3.  Verifique se todas as imagens estão na pasta `/public/changelog-images/`.
+4.  Certifique-se de que as datas estão corretas.
 
 **Exemplo:**
 
@@ -63,17 +79,19 @@ Antes de fazer o merge para produção ou deploy:
 }
 ```
 
+---
+
 ## 📝 Estrutura do JSON
 
 ### Campos Obrigatórios
 
-- `current_version` (string): Versão atual do sistema (ex: "1.23")
-- `versions` (array): Array de objetos de versão
+*   `current_version` (string): Versão atual do sistema (ex: "1.23").
+*   `versions` (array): Array de objetos de versão.
 
 ### Campos de Cada Versão
 
 | Campo | Tipo | Obrigatório | Descrição |
-|-------|------|-------------|-----------|
+| :--- | :--- | :--- | :--- |
 | `version` | string | ✅ | Número da versão (ex: "1.23") |
 | `type` | string | ✅ | Tipo: `"dev"`, `"hmg"`, `"alpha"`, `"beta"`, `"mg"`, `"production"` |
 | `name` | string | ✅ | Nome/título da versão |
@@ -84,13 +102,15 @@ Antes de fazer o merge para produção ou deploy:
 | `modules` | array | ❌ | Array de módulos afetados (ex: ["users", "services"]) |
 | `screens` | array | ❌ | Array de telas afetadas (ex: ["usersScreen", "serviceScreen"]) |
 
+---
+
 ## 🖼️ Trabalhando com Imagens
 
 ### Adicionar Imagens
 
-1. Coloque as imagens na pasta `/public/changelog-images/`
-2. Use caminhos relativos começando com `/changelog-images/`
-3. Formatos suportados: PNG, JPG, JPEG, GIF, WebP
+1.  Coloque as imagens na pasta `/public/changelog-images/`.
+2.  Use caminhos relativos começando com `/changelog-images/`.
+3.  Formatos suportados: PNG, JPG, JPEG, GIF, WebP.
 
 **Exemplo:**
 
@@ -105,11 +125,12 @@ Antes de fazer o merge para produção ou deploy:
 ```
 
 ### Boas Práticas para Imagens
+*   Use nomes descritivos (ex: `modal-usuarios-v1.23.png`).
+*   Otimize as imagens antes de adicionar (reduza tamanho quando possível).
+*   Use screenshots claros e bem enquadrados.
+*   Para banners, use dimensões consistentes.
 
-- Use nomes descritivos (ex: `modal-usuarios-v1.23.png`)
-- Otimize as imagens antes de adicionar (reduza tamanho quando possível)
-- Use screenshots claros e bem enquadrados
-- Para banners, use dimensões consistentes
+---
 
 ## ✍️ Formatação HTML na Descrição
 
@@ -122,95 +143,99 @@ Você pode usar HTML na descrição para formatar o texto:
 ```
 
 **Tags HTML permitidas:**
-- `<p>`, `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>`, `<h6>`
-- `<ul>`, `<ol>`, `<li>`
-- `<strong>`, `<em>`, `<b>`, `<i>`
-- `<a>` (links)
-- `<br>`, `<hr>`
-- `<div>`, `<span>`
+*   `<p>`, `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>`, `<h6>`
+*   `<ul>`, `<ol>`, `<li>`
+*   `<strong>`, `<em>`, `<b>`, `<i>`
+*   `<a>` (links)
+*   `<br>`, `<hr>`
+*   `<div>`, `<span>`
 
-⚠️ **Atenção**: O conteúdo HTML será sanitizado para segurança, mas evite scripts ou conteúdo malicioso.
+> ⚠️ **Atenção**: O conteúdo HTML será sanitizado para segurança, mas evite scripts ou conteúdo malicioso.
+
+---
 
 ## 📅 Formato de Data
 
 Use o formato ISO 8601 com timezone UTC:
 
-- ✅ Correto: `"2025-12-21T23:00:00Z"`
-- ❌ Incorreto: `"2025-12-21 23:00:00"`
-- ❌ Incorreto: `"21/12/2025"`
+*   ✅ Correto: `"2025-12-21T23:00:00Z"`
+*   ❌ Incorreto: `"2025-12-21 23:00:00"`
+*   ❌ Incorreto: `"21/12/2025"`
+
+---
 
 ## 🔄 Fluxo de Trabalho Recomendado
 
-1. **Início da Branch**: Adicione entrada com `type: "dev"`
-2. **Durante Desenvolvimento**: Atualize a descrição conforme necessário
-3. **Antes do Merge**: Mude `type` para `"production"` e atualize `current_version`
-4. **Após Deploy**: O sistema automaticamente notificará os usuários sobre as novas versões
+1.  **Início da Branch**: Adicione entrada com `type: "dev"`.
+2.  **Durante Desenvolvimento**: Atualize a descrição conforme necessário.
+3.  **Antes do Merge**: Mude `type` para `"production"` e atualize `current_version`.
+4.  **Após Deploy**: O sistema automaticamente notificará os usuários sobre as novas versões.
+
+---
 
 ## ❓ Perguntas Frequentes
 
-### Quando devo adicionar uma nova entrada?
+<details>
+<summary><strong>Quando devo adicionar uma nova entrada?</strong></summary>
 
 Sempre que houver uma mudança significativa que os usuários devem saber:
-- Novas funcionalidades
-- Melhorias importantes
-- Correções críticas
-- Mudanças na interface
+*   Novas funcionalidades
+*   Melhorias importantes
+*   Correções críticas
+*   Mudanças na interface
+</details>
 
-### Posso ter múltiplas versões no mesmo changelog?
+<details>
+<summary><strong>Posso ter múltiplas versões no mesmo changelog?</strong></summary>
 
 Sim! O sistema mostra todas as versões que o usuário ainda não viu, ordenadas por data.
 
-⚠️ **Importante:** Cada versão deve ter um número único. Não use o mesmo número de versão duas vezes.
+> ⚠️ **Importante:** Cada versão deve ter um número único. Não use o mesmo número de versão duas vezes.
+</details>
 
-### O que acontece se eu esquecer de atualizar o current_version?
+<details>
+<summary><strong>O que acontece se eu esquecer de atualizar o current_version?</strong></summary>
 
 Os usuários não serão notificados automaticamente. Certifique-se de atualizar antes do deploy.
+</details>
 
-### Posso remover versões antigas?
+<details>
+<summary><strong>Posso remover versões antigas?</strong></summary>
 
 Não é recomendado. O sistema usa as versões para rastrear o que cada usuário já viu. Versões antigas podem ser mantidas para histórico.
+</details>
+
+---
 
 ## 🐛 Solução de Problemas
 
 ### Imagem não aparece
-
-- Verifique se o caminho está correto (deve começar com `/changelog-images/`)
-- Confirme que o arquivo existe em `/public/changelog-images/`
-- Verifique permissões do arquivo
+*   Verifique se o caminho está correto (deve começar com `/changelog-images/`).
+*   Confirme que o arquivo existe em `/public/changelog-images/`.
+*   Verifique permissões do arquivo.
 
 ### JSON inválido
-
-- Use um validador JSON online para verificar a sintaxe
-- Certifique-se de que todas as strings estão entre aspas duplas
-- Verifique vírgulas (não deve ter vírgula após o último item)
+*   Use um validador JSON online para verificar a sintaxe.
+*   Certifique-se de que todas as strings estão entre aspas duplas.
+*   Verifique vírgulas (não deve ter vírgula após o último item).
 
 ### Usuários não estão sendo notificados
-
-- Verifique se `current_version` está atualizado
-- Confirme que o `type` está como `"production"`
-- Verifique se a data está no formato correto
+*   Verifique se `current_version` está atualizado.
+*   Confirme que o `type` está como `"production"`.
+*   Verifique se a data está no formato correto.
 
 ### Versões Duplicadas Detectadas
-
 Se você ver um alerta sobre versões duplicadas no sistema:
 
 **O que significa?**
-- Múltiplas entradas no `changelog.json` têm o mesmo número de versão
-- Isso pode causar confusão sobre qual versão o usuário realmente viu
-
-**Por que acontece?**
-- Erro ao adicionar nova versão (copiou e esqueceu de alterar o número)
-- Merge de branches com versões conflitantes
-- Edição manual do JSON sem atenção
+*   Múltiplas entradas no `changelog.json` têm o mesmo número de versão.
+*   Isso pode causar confusão sobre qual versão o usuário realmente viu.
 
 **Como corrigir?**
-
-1. **Abra o arquivo** `/docs/changelog.json`
-2. **Localize as versões duplicadas** listadas no alerta
-3. **Renomeie uma delas** para uma versão única:
-   - Exemplo: Se há duas `"1.4.0"`, renomeie uma para `"1.4.1"`
-   - Ou use um número de versão completamente diferente
-4. **Ou remova a entrada duplicada** se for um erro
+1.  **Abra o arquivo** `/docs/changelog.json`.
+2.  **Localize as versões duplicadas** listadas no alerta.
+3.  **Renomeie uma delas** para uma versão única (ex: `"1.4.1"`).
+4.  **Ou remova a entrada duplicada** se for um erro.
 
 **Exemplo de correção:**
 
@@ -232,9 +257,7 @@ Se você ver um alerta sobre versões duplicadas no sistema:
 }
 ```
 
-**Nota:** O sistema continuará funcionando mesmo com duplicatas, mas é recomendado corrigir para evitar confusão.
+---
 
 ## 📞 Suporte
-
 Se tiver dúvidas ou problemas, consulte a equipe de desenvolvimento.
-

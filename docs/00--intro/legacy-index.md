@@ -1,88 +1,96 @@
-# Documentação do Sistema (Índice Legado)
+> 🍞 **Caminho**: [Home](../README.md) > [Introdução](./README.md) > Índice Legado
 
-> ⚠️ **Aviso:** Este é um arquivo de preservação histórica. Muitos links abaixo podem estar quebrados devido à reestruturação da documentação. Para o índice atualizado, consulte [docs/README.md](../README.md) ou [docs/40--tech-manual/README.md](../40--tech-manual/README.md).
+# 🏛️ Índice Legado da Documentação
+
+**Arquivo de preservação histórica do antigo README raiz.**
+
+> 📅 **Última Atualização**: Preservado em 2025 | 👤 **Responsável**: Arquivo
+>
+> ![Status](https://img.shields.io/badge/Status-Depreciado-red?style=flat-square)
+> ![Tipo](https://img.shields.io/badge/Tipo-Arquivo_Histórico-gray?style=flat-square)
+
+---
+
+> [!WARNING]
+> **Aviso de Depreciação**: Este arquivo é mantido apenas para referência histórica. Muitos links podem estar quebrados. Para a documentação atual, consulte o [Índice Principal](../README.md).
+
+## 📚 Conteúdo Original
 
 Bem-vindo à documentação completa do sistema de gestão de clínica. Esta documentação está organizada por categorias para facilitar a navegação.
-
-## 📚 Índice
 
 ### Guias Principais
 
 - **[Guia de Adição de Entidades](guia-adicao-entidade.md)** - Guia completo para adicionar novas entidades/tabelas ao sistema (backend e frontend)
-- **[Guia de Internacionalização (i18n)](i18n.md)** - Documentação completa sobre internacionalização, incluindo como adicionar novos idiomas
-- **[Guia de Lookups](lookups.md)** - Arquitetura e padrões para o sistema de lookups (catálogo central de valores tipados)
-- **[Guia de UI para Agentes](guia-ui-agentes.md)** - Diretrizes de estilização e componentização para agentes de IA
+- **[Guia de Internacionalização (i18n)](../40--tech-manual/i18n.md)** - Documentação completa sobre internacionalização
+- **[Guia de Lookups](lookups.md)** - Arquitetura e padrões para o sistema de lookups
+- **[Guia de UI para Agentes](ai-agents-ui-guide.md)** - Diretrizes de estilização e componentização
 
 ### Padrões Backend
 
-- **[Controllers](padroes-backend/controllers.md)** - ResourceController e padrão Orion
-- **[Models](padroes-backend/models.md)** - Traits e Concerns (TenantOwned, SyncScopes)
-- **[Resources](padroes-backend/resources.md)** - API Resources e serialização
-- **[Authorization](padroes-backend/authorization.md)** - Policies e autorização multi-tenant
-- **[Multi-Tenancy](padroes-backend/multi-tenancy.md)** - Estratégia de isolamento por tenant
-- **[Sync Endpoints](padroes-backend/sync-endpoints.md)** - Sincronização incremental (delta sync)
-- **[Error Handling](padroes-backend/error-handling.md)** - Tratamento de erros (RFC 7807)
-- **[AI Services](padroes-backend/ai-services.md)** - Sistema de sugestões de IA para erros
-- **[Repositories](padroes-backend/repositories.md)** - Camada de acesso a dados
-- **[Services](padroes-backend/services.md)** - Camada de lógica de negócio
-- **[Observers](padroes-backend/observers.md)** - Eventos de Model
+- **[Controllers](../40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)** - ResourceController e padrão Orion
+- **[Models](../40--tech-manual/20--project-architecture-patterns/backend-patterns/models.md)** - Traits e Concerns (TenantOwned, SyncScopes)
+- **[Resources](../40--tech-manual/20--project-architecture-patterns/backend-patterns/resources.md)** - API Resources e serialização
+- **[Authorization](../40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md)** - Policies e autorização multi-tenant
+- **[Multi-Tenancy](../40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)** - Estratégia de isolamento por tenant
+- **[Sync Endpoints](../40--tech-manual/20--project-architecture-patterns/backend-patterns/sync-endpoints.md)** - Sincronização incremental (delta sync)
+- **[Error Handling](../40--tech-manual/20--project-architecture-patterns/backend-patterns/error-handling.md)** - Tratamento de erros (RFC 7807)
+- **[AI Services](../40--tech-manual/20--project-architecture-patterns/backend-patterns/ai-services.md)** - Sistema de sugestões de IA para erros
+- **[Repositories](../40--tech-manual/20--project-architecture-patterns/backend-patterns/repositories.md)** - Camada de acesso a dados
+- **[Services](../40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)** - Camada de lógica de negócio
+- **[Observers](../40--tech-manual/20--project-architecture-patterns/backend-patterns/observers.md)** - Eventos de Model
 
 ### Padrões Frontend
 
-- **[Catalog Pattern](padroes-frontend/catalog-pattern.md)** - Arquitetura de estado normalizado
-- **[TanStack Query](padroes-frontend/tanstack-query.md)** - Padrões e estratégias de queries
-- **[Estrutura de Módulos](padroes-frontend/estrutura-modulos.md)** - Organização de módulos por entidade
-- **[Componentes Reutilizáveis](padroes-frontend/componentes-reutilizaveis.md)** - EntityIndexPage, EntityFormPage, etc.
-- **[HTTP Client](padroes-frontend/http-client.md)** - Cliente HTTP com ETag e cache
+- **[Catalog Pattern](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/catalog-pattern.md)** - Arquitetura de estado normalizado
+- **[TanStack Query](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/tanstack-query.md)** - Padrões e estratégias de queries
+- **[Estrutura de Módulos](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)** - Organização de módulos por entidade
+- **[Componentes Reutilizáveis](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md)** - EntityIndexPage, EntityFormPage, etc.
+- **[HTTP Client](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/http-client.md)** - Cliente HTTP com ETag e cache
 
 ### Padrões de Testes
 
-- **[Testes Backend](padroes-testes/backend.md)** - PHPUnit e padrões de testes
-- **[Testes Frontend](padroes-testes/frontend.md)** - Vitest, Vue Test Utils e MSW
+- **[Testes Backend](../40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md)** - PHPUnit e padrões de testes
+- **[Testes Frontend](../40--tech-manual/20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md)** - Vitest, Vue Test Utils e MSW
 
 ### Padrões de Banco de Dados
 
-- **[Migrations](padroes-database/migrations.md)** - Estrutura e padrões de migrations
-- **[Factories e Seeders](padroes-database/factories-seeders.md)** - Dados de teste e seeders
-- **[Memberships](padroes-database/memberships.md)** - ⚠️ **CRÍTICO**: Relacionamento users ↔ business via memberships
+- **[Migrations](../40--tech-manual/20--project-architecture-patterns/database-patterns/migrations.md)** - Estrutura e padrões de migrations
+- **[Factories e Seeders](../40--tech-manual/20--project-architecture-patterns/database-patterns/factories-seeders.md)** - Dados de teste e seeders
+- **[Memberships](../40--tech-manual/20--project-architecture-patterns/database-patterns/memberships.md)** - ⚠️ **CRÍTICO**: Relacionamento users ↔ business via memberships
 
 ### Convenções
 
-- **[Nomenclatura](convencoes/nomenclatura.md)** - Convenções de nomenclatura (backend e frontend)
+- **[Nomenclatura](../40--tech-manual/00--nomenclatura.md)** - Convenções de nomenclatura (backend e frontend)
 
 ### Bibliotecas
 
-- **[Bibliotecas Backend](bibliotecas/backend.md)** - Laravel, Orion, Sanctum, etc.
-- **[Bibliotecas Frontend](bibliotecas/frontend.md)** - Vue, TanStack Query, Ant Design, etc.
+- **[Bibliotecas Backend](../40--tech-manual/20--project-architecture-patterns/backend-patterns/backend-libraries.md)** - Laravel, Orion, Sanctum, etc.
+- **[Bibliotecas Frontend](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md)** - Vue, TanStack Query, Ant Design, etc.
 
 ### Entidades
 
-Documentação específica sobre entidades implementadas:
-
-- **[Entidade: Users](entidades/entidade-users.md)** - Documentação da entidade de usuários
-- **[Entidade: Services](entidades/entidade-services.md)** - Documentação da entidade de serviços/procedimentos
+- **[Entidade: Users](../40--tech-manual/40--entities/entities/users.entity.md)** - Documentação da entidade de usuários
+- **[Entidade: Services](../40--tech-manual/40--entities/entities/services.entity.md)** - Documentação da entidade de serviços/procedimentos
 
 ### Infraestrutura e Deploy
 
-- **[Migração de Banco de Dados](database-migration.md)** - Especificação de migração do sistema legado para Laravel
-- **[Deploy com Render](render-blueprint.md)** - Guia de deploy usando Render Blueprint
+- **[Migração de Banco de Dados](../40--tech-manual/00--database-migration.md)** - Especificação de migração do sistema legado para Laravel
+- **[Deploy com Render](../40--tech-manual/50--devops/render-blueprint.md)** - Guia de deploy usando Render Blueprint
 
 ### Tarefas e Análises
 
-- **[Análise de Camadas das Entidades](tasks/camadas-entidades.md)** - Análise detalhada das camadas de backend e frontend para entidades
+- **[Análise de Camadas das Entidades](../10--tasks/33--in-dev/00001---camadas-entidades.md)** - Análise detalhada das camadas de backend e frontend para entidades
 
 ### Documentação Histórica
 
-Documentação do sistema legado (mantida para referência histórica):
+- **[ERD do Sistema Legado](../90--legacies/history/DATABASE_ERD.md)** - Diagrama de relacionamento de entidades do sistema legado
+- **[Segurança Multi-Tenant (Legado)](../90--legacies/history/MULTI_TENANT_SECURITY.md)** - Sistema de segurança multi-tenant do sistema legado
+- **[Tabelas Multi-Tenant (Legado)](../90--legacies/history/TABELAS_MULTI_TENANT.md)** - Análise de tabelas multi-tenant do sistema legado
+- **[Seeders do Sistema Legado](../90--legacies/history/SEEDERS.md)** - Documentação sobre seeders do sistema legado
 
-- **[ERD do Sistema Legado](historico/DATABASE_ERD.md)** - Diagrama de relacionamento de entidades do sistema legado
-- **[Segurança Multi-Tenant (Legado)](historico/MULTI_TENANT_SECURITY.md)** - Sistema de segurança multi-tenant do sistema legado
-- **[Tabelas Multi-Tenant (Legado)](historico/TABELAS_MULTI_TENANT.md)** - Análise de tabelas multi-tenant do sistema legado
-- **[Seeders do Sistema Legado](historico/SEEDERS.md)** - Documentação sobre seeders do sistema legado
+## 🗂️ Estrutura de Pastas Original
 
-## 🗂️ Estrutura de Pastas
-
-```
+```text
 docs/
 ├── README.md                    # Este arquivo - índice principal
 ├── guia-adicao-entidade.md      # Guia completo para adicionar entidades
@@ -94,148 +102,12 @@ docs/
 ├── RELATORIO-PADROES-E-LACUNAS.md # Relatório de análise de padrões
 │
 ├── padroes-backend/             # Padrões de backend
-│   ├── controllers.md
-│   ├── models.md
-│   ├── resources.md
-│   ├── authorization.md
-│   ├── multi-tenancy.md
-│   ├── sync-endpoints.md
-│   ├── error-handling.md
-│   ├── ai-services.md
-│   ├── repositories.md
-│   ├── services.md
-│   └── observers.md
-│
 ├── padroes-frontend/            # Padrões de frontend
-│   ├── catalog-pattern.md
-│   ├── tanstack-query.md
-│   ├── estrutura-modulos.md
-│   ├── componentes-reutilizaveis.md
-│   └── http-client.md
-│
 ├── padroes-testes/              # Padrões de testes
-│   ├── backend.md
-│   └── frontend.md
-│
 ├── padroes-database/            # Padrões de banco de dados
-│   ├── migrations.md
-│   └── factories-seeders.md
-│
 ├── convencoes/                  # Convenções
-│   └── nomenclatura.md
-│
 ├── bibliotecas/                 # Bibliotecas
-│   ├── backend.md
-│   └── frontend.md
-│
 ├── entidades/                   # Documentação por entidade
-│   ├── entidade-users.md
-│   └── entidade-services.md
-│
 ├── tasks/                       # Tarefas e análises
-│   └── camadas-entidades.md
-│
 └── historico/                   # Documentação histórica (sistema legado)
-    ├── DATABASE_ERD.md
-    ├── MULTI_TENANT_SECURITY.md
-    ├── TABELAS_MULTI_TENANT.md
-    └── SEEDERS.md
 ```
-
-## 🔗 Referências Cruzadas
-
-### Por Tópico
-
-**Multi-Tenancy:**
-- [Padrões Multi-Tenancy](padroes-backend/multi-tenancy.md) - Estratégia completa
-- [Memberships](padroes-database/memberships.md) - ⚠️ **CRÍTICO**: Users NÃO têm business_id - relacionamento via memberships
-- [Guia de Adição de Entidades - Convenções de Escopo](guia-adicao-entidade.md#convenções-de-escopo)
-- [Controllers - Filtro Automático](padroes-backend/controllers.md#resourcecontroller---filtro-automático)
-- [Models - TenantOwned](padroes-backend/models.md#1-tenantowned)
-- [Authorization - Policies](padroes-backend/authorization.md)
-- [Migração de Banco - Multi-Tenant](database-migration.md#multi-tenant-mapeamento-e-regras)
-- [Histórico: Segurança Multi-Tenant](historico/MULTI_TENANT_SECURITY.md)
-
-**Lookups:**
-- [Guia de Lookups](lookups.md)
-- [Guia de Adição de Entidades - Campos com Lookups](guia-adicao-entidade.md#campos-com-lookups-fk--padrões-e-auxiliares)
-- [Guia de i18n - Lookups Globais](i18n.md#lookups-globais-ui)
-
-**Internacionalização:**
-- [Guia de i18n](i18n.md)
-- [Guia de Adição de Entidades - i18n](guia-adicao-entidade.md) (referência indireta)
-
-**Entidades:**
-- [Guia de Adição de Entidades](guia-adicao-entidade.md)
-- [Estrutura de Módulos Frontend](padroes-frontend/estrutura-modulos.md)
-- [Entidade: Users](entidades/entidade-users.md) - ⚠️ **Ver também**: [Memberships](padroes-database/memberships.md)
-- [Entidade: Services](entidades/entidade-services.md)
-- [Análise de Camadas](tasks/camadas-entidades.md)
-
-**Arquitetura Frontend:**
-- [Catalog Pattern](padroes-frontend/catalog-pattern.md) - Estado normalizado
-- [TanStack Query](padroes-frontend/tanstack-query.md) - Queries e cache
-- [Estrutura de Módulos](padroes-frontend/estrutura-modulos.md) - Organização
-- [Componentes Reutilizáveis](padroes-frontend/componentes-reutilizaveis.md) - EntityIndexPage, etc.
-- [HTTP Client](padroes-frontend/http-client.md) - Cliente HTTP
-
-**Arquitetura Backend:**
-- [Controllers](padroes-backend/controllers.md) - ResourceController e Orion
-- [Models](padroes-backend/models.md) - Traits e Concerns
-- [Resources](padroes-backend/resources.md) - Serialização API
-- [Authorization](padroes-backend/authorization.md) - Policies
-- [Sync Endpoints](padroes-backend/sync-endpoints.md) - Sincronização incremental
-- [Error Handling](padroes-backend/error-handling.md) - Tratamento de erros com sugestões de IA
-- [AI Services](padroes-backend/ai-services.md) - Sistema de sugestões de IA para erros
-- [Repositories](padroes-backend/repositories.md) - Camada de acesso a dados
-- [Services](padroes-backend/services.md) - Camada de lógica de negócio
-- [Observers](padroes-backend/observers.md) - Eventos de Model
-
-**Testes:**
-- [Testes Backend](padroes-testes/backend.md) - PHPUnit
-- [Testes Frontend](padroes-testes/frontend.md) - Vitest e MSW
-
-**IA e Debugging:**
-- [AI Services](padroes-backend/ai-services.md) - Sistema de sugestões de IA para erros
-- [Error Handling](padroes-backend/error-handling.md) - Tratamento de erros com integração de IA
-
-**Banco de Dados:**
-- [Migrations](padroes-database/migrations.md) - Compatibilidade SQLite/MySQL/PostgreSQL
-- [Factories e Seeders](padroes-database/factories-seeders.md) - Dados de teste
-- [Memberships](padroes-database/memberships.md) - ⚠️ **CRÍTICO**: Relacionamento users ↔ business (users NÃO têm business_id)
-
-## 📝 Convenções de Documentação
-
-- **Documentação Atual**: Arquivos na raiz de `docs/` e subpastas `entidades/` e `tasks/`
-- **Documentação Histórica**: Arquivos em `docs/historico/` - referem-se ao sistema legado e são mantidos apenas para referência
-- **Referências**: Use links relativos entre documentos para facilitar navegação
-- **Atualização**: Documentação deve ser atualizada sempre que houver mudanças significativas no código
-
-## 🚀 Início Rápido
-
-Para começar a trabalhar com o sistema:
-
-1. **Adicionar uma nova entidade**: Leia o [Guia de Adição de Entidades](guia-adicao-entidade.md)
-2. **Adicionar um novo idioma**: Consulte a seção [Como Adicionar um Novo Idioma](i18n.md#como-adicionar-um-novo-idioma) no guia de i18n
-3. **Entender a arquitetura**: Veja o [README.md](../README.md) na raiz do projeto
-4. **Consultar entidades existentes**: Veja os exemplos em `docs/entidades/`
-
-## 📖 Documentação Adicional
-
-Para informações sobre:
-- **Arquitetura geral**: Veja `README.md` na raiz do projeto
-- **Configuração de agentes de IA**: Veja `CLAUDE.md`, `AGENTS.md` ou `GEMINI.md` na raiz
-- **Estrutura do código**: Explore os diretórios `app/`, `resources/`, `database/` e `tests/`
-
----
-
-**Última atualização**: 2025-01-15  
-**Versão da documentação**: 2.1
-
----
-
-## 📊 Relatório de Padrões
-
-Para análise completa dos padrões implementados e lacunas na documentação, consulte:
-
-- **[Relatório de Padrões e Lacunas](RELATORIO-PADROES-E-LACUNAS.md)** - Análise detalhada de todos os padrões e oportunidades de melhoria

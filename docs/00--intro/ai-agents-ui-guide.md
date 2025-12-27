@@ -1,77 +1,105 @@
-# Guia de Estilização e Componentização para Agentes de IA
+> 🍞 **Caminho**: [Home](../README.md) > [Introdução](./README.md) > Guia UI Agentes
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../README.md) para navegar por toda a documentação do sistema.
+# 🤖 Guia de Estilização e Componentização para Agentes de IA
 
-> 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../40--tech-manual/40--entities/00--getting-started.md) - Para criar componentes de UI para novas entidades
+**Diretrizes obrigatórias para assistentes de IA gerarem interfaces consistentes e funcionais.**
 
-## Princípios
-- Use `Tailwind` para layout e espaçamentos (flex, grid, gap, m/p, w/h, responsivo).
-- Use uma única biblioteca de componentes por tela/fluxo. Evite misturar “motores”.
-- Sempre crie wrappers para componentes das bibliotecas, evitando usar diretamente os componentes da biblioteca exceto para primitivos acessíveis.
-- Sempre encapsule o uso de multiplos componentes ou configurações em wrappers para nossa biblioteca local de componentes
-- Para componentes prontos, use `Ant Design Vue`. Para primitivos acessíveis, use `@headlessui/vue` com Tailwind.
-- Não estilize o interior dos componentes da biblioteca com utilitários Tailwind; personalize via tokens/tema da própria biblioteca, sempre dark e light.
-- Mantenha acessibilidade (foco, ARIA, estados) intrínseca da biblioteca escolhida.
-- Use o MCP `vue-mcp` para interações com o vue.
+> 📅 **Última Atualização**: 2025-02-23 | 👤 **Responsável**: Frontend Lead
+>
+> ![Status](https://img.shields.io/badge/Status-Mandatório-red?style=flat-square)
+> ![Stack](https://img.shields.io/badge/Stack-Vue3_Tailwind_AntD-blue?style=flat-square)
 
-## Stack Atual
-- Vue 3 + Inertia.
-- Tailwind v4 (`@import 'tailwindcss'` em `resources/css/app.css`).
-- Ant Design Vue registrado: `resources/js/app.js:3-4` e `resources/js/app.js:17`.
-- Headless UI em primitivos: `resources/js/components/ui/FilterDropdown.vue:58`.
-- Flowbite plugin presente para utilitários Tailwind; não utilizar atributos `data-*` (não há uso em telas).
+---
 
-## Bibliotecas e Uso
-- Ant Design Vue
-  - Registro do plugin: `resources/js/app.js:17`.
-  - Tema e variantes via `ConfigProvider`/tokens (cores, radius, tipografia, tamanhos).
-  - Tabs verticais: `a-tabs` com `tabPosition="left" | "right"`.
-  - Encapsule em wrappers do Design System (ex.: `Button`, `Card`, `Table`) e evite usar `a-*` diretamente nas páginas.
-- Headless UI
-  - Use para `Menu`, `Dialog`, `Tabs`, `Combobox`; estilize com Tailwind.
-  - Exemplo de import: `resources/js/components/ui/FilterDropdown.vue:58`.
-- Flowbite
-  - Não usar atributos `data-*` nem JS de interações. Somente classes/utilitários Tailwind quando necessário.
+> 🔗 **Relacionados**: [Guia de Adição de Entidades](../40--tech-manual/40--entities/00--getting-started.md) • [Manual Técnico](../40--tech-manual/README.md)
+> 📑 **Índice**: [Princípios](#-princípios) • [Stack](#-stack-atual) • [Boas Práticas](#-boas-práticas) • [Proibições](#-proibições)
 
-## Cores e Tema
-- Governança via tokens da biblioteca em uso (AntD `ConfigProvider`).
-- Defina paleta base: `primary`, `success`, `warning`, `error`, `info` e estados de foco.
-- Tailwind pode aplicar cores no layout externo (backgrounds de seção, separadores), não dentro do componente AntD.
-- Temas claro/escuro: prefira variáveis CSS/tokens globais para alternância consistente.
+## 📐 Princípios Fundamentais
 
-## Espaçamentos e Layout
-- Utilize a escala padrão do Tailwind para `m-*`, `p-*`, `gap-*`, `space-*`, `rounded-*`, `shadow-*`.
-- Aplique Tailwind no wrapper do componente (`class` do container). Evite alterar espaçamentos internos do componente da biblioteca salvo via tokens.
-- Padronize grids responsivos com `grid-cols-*` e breakpoints (`sm`, `md`, `lg`, `xl`).
+1.  **Tailwind First**: Use `Tailwind` para layout e espaçamentos (flex, grid, gap, m/p, w/h, responsivo).
+2.  **Motor Único**: Use uma única biblioteca de componentes por tela/fluxo. Evite misturar “motores” (ex: AntD + Headless UI no mesmo form).
+3.  **Wrappers**: Sempre encapsule componentes de bibliotecas em wrappers locais (`resources/js/components/ui/...`). Não use componentes crus da lib nas páginas, exceto primitivos acessíveis.
+4.  **Estilização Externa**: Não estilize o *interior* dos componentes da biblioteca com utilitários Tailwind; personalize via tokens/tema da própria biblioteca (`ConfigProvider`).
+5.  **Acessibilidade**: Mantenha a acessibilidade (foco, ARIA, estados) intrínseca da biblioteca escolhida.
+6.  **Ferramentas**: Use o MCP `vue-mcp` para inspecionar e validar componentes Vue.
 
-## Boas Práticas
-- Um motor por tela: escolha AntD ou Headless UI para uma página; não mescle ambos no mesmo bloco interativo.
-- Centralize tema: configure tokens globais e evite cores ad-hoc no interior de componentes.
-- Evite overrides profundos (`:deep(.ant-*)`); se necessário, aplique no wrapper do Design System e documente.
-- Crie testes (Vitest) mínimos ao introduzir novos componentes ou plugins.
+## 🛠 Stack Atual
 
-## Proibições
-- Não misturar bibliotecas no mesmo componente (ex.: `a-dropdown` + `Menu` Headless UI juntos).
-- Não aplicar utilitários de cor Tailwind dentro de componentes AntD para substituir variantes (`type="primary"`).
-- Não usar `data-*` do Flowbite para JS de interações.
+*   **Framework**: Vue 3 + Inertia.js.
+*   **CSS**: Tailwind v4 (`@import 'tailwindcss'` em `resources/css/app.css`).
+*   **Componentes Ricos**: Ant Design Vue (registrado globalmente).
+*   **Primitivos Acessíveis**: Headless UI (para Dropdowns, Dialogs customizados).
+*   **Utilitários**: Flowbite plugin (apenas classes CSS, **sem JS**).
 
-## Exemplos
-- Botão AntD com Tailwind no wrapper:
-  - `<a-button class="ml-2" type="primary" size="small">Ação</a-button>`
-- Menu com Headless UI + Tailwind:
-  - Ver `resources/js/components/ui/FilterDropdown.vue:2-8,58`.
+### Detalhes de Implementação
 
-## Referências de Código
-- Registro AntD: `resources/js/app.js:3-4` (imports) e `resources/js/app.js:17` (`app.use(Antd)`).
-- Headless UI: `resources/js/components/ui/FilterDropdown.vue:58` (imports). 
+| Biblioteca | Uso Recomendado | Referência de Código |
+| :--- | :--- | :--- |
+| **Ant Design Vue** | Tabelas complexas, Forms, Tabs, Data Display. | `resources/js/app.js:17` |
+| **Headless UI** | Menus customizados, Combobox, Dialogs leves. | `resources/js/components/ui/FilterDropdown.vue` |
+| **Flowbite** | Apenas classes utilitárias. **PROIBIDO** usar atributos `data-*`. | `tailwind.config.js` |
 
-## Direcionalidade
-- “Na frente” refere-se ao lado direito do elemento. Posicione ações secundárias à esquerda e primárias “na frente” à direita quando aplicável.
+## 🎨 Cores e Tema
 
-## Procedimento para Agentes
-- Ao criar/alterar telas:
-  - Selecionar a biblioteca de componentes para o fluxo.
-  - Usar Tailwind para layout; tokens da biblioteca para tema.
-  - Encapsular componentes em wrappers de Design System.
-  - Adicionar teste Vitest básico (instalação/uso) e validar build.
+*   **Governança**: Via tokens da biblioteca (`ConfigProvider` do AntD).
+*   **Paleta**: `primary`, `success`, `warning`, `error`, `info`.
+*   **Dark Mode**: Prefira variáveis CSS/tokens globais para alternância.
+*   **Tailwind**: Use para backgrounds de seção e separadores externos.
+
+## 📏 Espaçamentos e Layout
+
+*   Utilize a escala padrão do Tailwind: `m-*`, `p-*`, `gap-*`, `space-*`, `rounded-*`, `shadow-*`.
+*   Aplique Tailwind no **wrapper** do componente (`class` do container).
+*   Padronize grids responsivos: `grid-cols-1 md:grid-cols-2 lg:grid-cols-4`.
+
+## ✅ Boas Práticas
+
+> [!TIP]
+> **Consistência é chave**: Se uma tela usa Ant Design, toda a interação deve parecer Ant Design.
+
+*   **Centralize o Tema**: Configure tokens globais e evite cores ad-hoc (`text-[#123456]`).
+*   **Overrides Raros**: Evite `:deep(.ant-*)`. Se necessário, faça no wrapper do Design System e documente o motivo.
+*   **Testes**: Crie testes (Vitest) mínimos ao introduzir novos componentes.
+
+## 🚫 Proibições
+
+> [!CAUTION]
+> **Violações que quebram a UI ou a manutenção:**
+
+1.  ❌ **Misturar Bibliotecas**: Não coloque um `Menu` do Headless UI dentro de um `a-dropdown` do AntD.
+2.  ❌ **Invasão de Estilo**: Não force classes Tailwind dentro de props de estilo do AntD (ex: não tente sobrescrever `ant-btn-primary` com `bg-blue-500`).
+3.  ❌ **Flowbite JS**: Não use atributos `data-*` do Flowbite que dependam do JS deles. O projeto não carrega o JS do Flowbite.
+
+## 💻 Exemplos de Código
+
+### Botão AntD (Correto - Wrapper)
+
+```vue
+<!-- resources/js/components/ui/Button.vue -->
+<template>
+  <a-button 
+    :type="type" 
+    :class="['ml-2', customClass]" 
+    :size="size"
+  >
+    <slot />
+  </a-button>
+</template>
+```
+
+### Direcionalidade ("Na Frente")
+
+> [!NOTE]
+> **Convenção**: "Na frente" refere-se ao lado **direito** do elemento (leitura LTR).
+> *   Ações Secundárias: Esquerda.
+> *   Ações Primárias: Direita ("Na frente").
+
+## 🤖 Procedimento para Agentes
+
+Ao criar ou alterar telas, siga este checklist:
+
+1.  [ ] Se não existir componente global local, selecionar a biblioteca de componentes adequada para o fluxo (AntD vs Headless) e criar o componente/wrapper que precisa.
+2.  [ ] Usar Tailwind apenas para layout e posicionamento.
+3.  [ ] Usar tokens da biblioteca para cores e temas, dark e light.
+4.  [ ] Encapsular novos padrões em wrappers reutilizáveis sempre.
+5.  [ ] Validar build e acessibilidade básica.
