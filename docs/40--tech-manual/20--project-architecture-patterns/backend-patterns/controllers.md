@@ -9,6 +9,8 @@ author: Sistema Clínica Team
 
 # 🎮 Padrões de Controllers
 
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **Guia definitivo para implementação de controllers RESTful com Laravel Orion e ResourceController.**
 
 > � **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team

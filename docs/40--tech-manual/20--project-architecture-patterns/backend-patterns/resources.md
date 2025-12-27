@@ -10,6 +10,8 @@ status: active
 
 # 📤 API Resources
 
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **Classes responsáveis por transformar Models Eloquent em respostas JSON padronizadas.**
 
 > 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team

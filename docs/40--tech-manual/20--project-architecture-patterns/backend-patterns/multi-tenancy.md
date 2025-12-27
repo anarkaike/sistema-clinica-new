@@ -10,6 +10,8 @@ status: active
 
 # 🏢 Multi-Tenancy
 
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **Estratégia de isolamento de dados por tenant (Business) e gerenciamento de contexto.**
 
 > 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
