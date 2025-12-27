@@ -20,20 +20,44 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
 
 Reference: `docs/00--intro/ai-agent-tone.md`
 
-## 📚 Critical Documentation References
-Before implementing changes, consult these key documents to ensure compliance with project standards:
+## 📚 Comprehensive Documentation Index
+Consult these guides to ensure compliance with the project's architecture and standards.
 
-- **Technical Overview**: `docs/40--tech-manual/README.md`
-- **Naming Conventions**: `docs/40--tech-manual/00--nomenclatura.md`
-- **I18n Guidelines**: `docs/40--tech-manual/i18n.md`
-- **Database & Memberships (Crucial)**: `docs/40--tech-manual/20--project-architecture-patterns/database-patterns/memberships.md`
+### 📍 Start Here
+- **Documentation Root & Map**: `docs/README.md`
+- **Technical Manual Overview**: `docs/40--tech-manual/README.md`
+
+### 🏗️ Core Architecture & Layers
+- **Controllers**: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md`
+- **Services (Business Logic)**: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md`
+- **Repositories (Data Access)**: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/repositories.md`
+- **Models & Eloquent**: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/models.md`
+- **API Resources**: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/resources.md`
+- **Authorization (Policies)**: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md`
+- **Error Handling**: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/error-handling.md`
+
+### 💾 Database & Multi-tenancy
 - **Multi-tenancy Rules**: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md`
-- **Backend Architecture**:
-  - Models: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/models.md`
-  - Controllers: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md`
-  - Services: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md`
-- **Frontend Patterns**: `docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/README.md`
-- **Testing Standards**: `docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md`
+- **Memberships (User <-> Business)**: `docs/40--tech-manual/20--project-architecture-patterns/database-patterns/memberships.md`
+- **Migrations**: `docs/40--tech-manual/20--project-architecture-patterns/database-patterns/migrations.md`
+- **Factories & Seeders**: `docs/40--tech-manual/20--project-architecture-patterns/database-patterns/factories-seeders.md`
+- **Soft Deletes**: `docs/40--tech-manual/20--project-architecture-patterns/database-patterns/soft-deletes.md`
+
+### 🎨 Frontend Ecosystem
+- **Module Structure**: `docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md`
+- **Reusable Components**: `docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md`
+- **HTTP Client (Axios)**: `docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/http-client.md`
+- **TanStack Query**: `docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/tanstack-query.md`
+
+### 🧪 Testing Strategy
+- **Backend Tests**: `docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md`
+- **Frontend Tests**: `docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md`
+- **E2E (Playwright)**: `docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/playwright.md`
+
+### 📏 Cross-Cutting Standards
+- **Naming Conventions**: `docs/40--tech-manual/00--nomenclatura.md`
+- **Internationalization (i18n)**: `docs/40--tech-manual/i18n.md`
+- **Sync Endpoints (Offline-First)**: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/sync-endpoints.md`
 
 ---
 
