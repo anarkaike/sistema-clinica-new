@@ -1,53 +1,82 @@
-# Entidade: Anamnesis (Ficha de Anamnese)
+# Anamnesis (Questionário Médico)
 
-> **Descrição Técnica**: Sistema dinâmico de perguntas (`AnamnesisQuestion`) e respostas (`AnamnesisAnswer`) para criar fichas médicas personalizáveis. Permite diferentes tipos de campos (texto, múltipla escolha, sim/não).
+## 1. Visão Geral
+O módulo de Anamnese gerencia os questionários médicos, suas perguntas, escopos (regras de negócio por unidade/empresa) e respostas dos pacientes.
 
-## 1. Metadados Técnicos
+Permite a criação de questionários personalizados por vertical de mercado, com personalizações específicas por unidade de negócio.
 
-| Atributo | Valor |
-| :--- | :--- |
-| **Tabelas DB** | `anamnesis_questions`, `anamnesis_answers` |
-| **Models** | `AnamnesisQuestion`, `AnamnesisAnswer` |
-| **Tenant Aware?** | ✅ Sim (Perguntas e Respostas pertencem ao Business) |
-| **Soft Deletes?** | ✅ Sim |
+## 2. Modelos Relacionados
 
-## 2. Estrutura de Dados (ERD)
+### 2.1. AnamnesisQuestion (`anamnesis_questions`)
+Representa uma pergunta base do questionário.
+- **PK**: `anamnesis_question_id`
+- **Escopo**: Global (Market Vertical) ou Unidade Específica
+- **Tipos**: Texto, Multi-escolha, Booleano, etc.
 
-```mermaid
-erDiagram
-  AnamnesisQuestion ||--o{ AnamnesisAnswer : "recebe"
-  AnamnesisQuestion }o--|| Business : "pertence"
-  AnamnesisAnswer }o--|| Appointment : "vinculada a (opcional)"
-  AnamnesisAnswer }o--|| UserPatient : "responde"
-  
-  AnamnesisQuestion {
-    bigint id PK
-    string text
-    string type "text, boolean, choice"
-    json options "se choice"
-    boolean is_active
-    integer order
-  }
+### 2.2. AnamnesisQuestionScope (`anamnesis_question_scopes`)
+Define personalizações da pergunta para uma unidade ou negócio específico.
+- **PK**: `scope_id`
+- **Relacionamento**: Pertence a uma `AnamnesisQuestion`
+- **Função**: Sobrescrever texto, opções ou obrigatoriedade de uma pergunta base.
 
-  AnamnesisAnswer {
-    bigint id PK
-    bigint question_id FK
-    bigint patient_id FK
-    bigint appointment_id FK
-    text value_text
-    json value_json
-  }
+### 2.3. AnamnesisAnswer (`anamnesis_answers`)
+Armazena as respostas dadas pelos pacientes.
+- **PK**: `anamnesis_answer_id`
+- **Relacionamento**: Pertence a `AnamnesisQuestion` e `UserPatient`
+- **Tenant**: `business_id` (Multi-tenant)
+
+## 3. Estrutura de Dados
+
+### Tabela `anamnesis_questions`
+| Coluna | Tipo | Descrição |
+|Ref|---|---|
+| `anamnesis_question_id` | PK | Identificador único |
+| `market_vertical_id` | FK | Vertical de mercado associada |
+| `question_text` | String | Texto da pergunta |
+| `question_type` | Enum | Tipo (text, radio, checkbox, etc.) |
+| `options` | JSON | Opções de resposta (para selects/radios) |
+| `is_required` | Bool | Se é obrigatória por padrão |
+
+### Tabela `anamnesis_question_scopes`
+| Coluna | Tipo | Descrição |
+|Ref|---|---|
+| `scope_id` | PK | Identificador único |
+| `question_id` | FK | Pergunta base |
+| `business_id` | FK | Empresa (Tenant) |
+| `question_text_custom` | String | Texto personalizado (opcional) |
+| `options_custom` | JSON | Opções personalizadas (opcional) |
+
+### Tabela `anamnesis_answers`
+| Coluna | Tipo | Descrição |
+|Ref|---|---|
+| `anamnesis_answer_id` | PK | Identificador único |
+| `business_id` | FK | Empresa (Tenant) |
+| `user_patient_id` | FK | Paciente que respondeu |
+| `anamnesis_question_id` | FK | Pergunta respondida |
+| `answer_value` | Text | Valor da resposta |
+
+## 4. Relacionamentos Principais
+
+- **AnamnesisQuestion**
+  - `hasMany` **AnamnesisQuestionScope**
+  - `hasMany` **AnamnesisAnswer**
+  - `belongsTo` **MarketVertical**
+
+- **AnamnesisAnswer**
+  - `belongsTo` **UserPatient**
+  - `belongsTo` **Business**
+
+## 5. Regras de Negócio
+1. **Herança de Perguntas**: Uma unidade herda perguntas da vertical de mercado, mas pode personalizá-las via `AnamnesisQuestionScope`.
+2. **Respostas por Tenant**: As respostas são isoladas por `business_id`.
+3. **Soft Deletes**: Perguntas e respostas suportam exclusão lógica.
+
+## 6. Integração Orion
+
+O módulo é exposto via Laravel Orion para CRUD completo.
+
+```php
+// Routes
+Orion::resource('anamnesis-questions', AnamnesisQuestionController::class);
+Orion::resource('anamnesis-answers', AnamnesisAnswerController::class);
 ```
-
-## 3. Regras de Negócio
-
-### 3.1. Versionamento
-- Alterar uma pergunta **não** deve invalidar respostas antigas. Recomenda-se "desativar" (`is_active=false`) a pergunta antiga e criar uma nova se a mudança for semântica.
-
-### 3.2. Escopo
-- Perguntas podem ser globais da clínica ou específicas de uma especialidade (`MarketVertical` ou `Taxonomy`).
-
-## 4. Implementação Frontend
-
-### 4.1. Renderização Dinâmica
-- O frontend itera sobre a lista de `AnamnesisQuestion` ativa e renderiza o componente correto (`<InputText>`, `<RadioGroup>`) baseado no `type`.

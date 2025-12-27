@@ -1,12 +1,72 @@
 > 🍞 **Caminho**: [Home](../README.md) > [Manual do Usuário](./README.md) > Início Rápido
 
-# 🚀 Início Rápido e Índice Geral
+# 🚀 Início Rápido
+
+**Guia passo-a-passo para rodar o projeto em sua máquina local.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Responsável**: DevOps
+>
+> ![Status](https://img.shields.io/badge/Status-Active-success?style=flat-square)
+
+## ⚡ Instalação e Execução
+
+### Pré-requisitos
+*   PHP 8.2+
+*   Node.js 20+
+*   PostgreSQL 14+
+*   Composer
+*   Redis (Opcional para dev, recomendado)
+
+### 1. Configuração Inicial
+
+```bash
+# Instalar dependências PHP e Node
+composer install
+npm install
+
+# Copiar arquivo de ambiente
+cp .env.example .env
+
+# Gerar chave da aplicação
+php artisan key:generate
+```
+
+### 2. Banco de Dados
+
+Crie um banco de dados vazio no PostgreSQL e configure o `.env`:
+
+```ini
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=sistema_clinica
+DB_USERNAME=seu_usuario
+DB_PASSWORD=sua_senha
+```
+
+Em seguida, rode o script de ambiente fresco:
+
+```bash
+# Cria tabelas e popula com dados de teste
+npm run db:fresh-env
+```
+
+### 3. Rodando o Servidor
+
+Utilize o comando unificado para rodar Backend (Laravel), Frontend (Vite) e Queue Worker:
+
+```bash
+npm run dev
+```
+
+Acesse: `http://localhost:8000`
+
+---
+
+# 📚 Índice de Documentação
 
 **Bem-vindo à documentação completa do sistema de gestão de clínica. Esta documentação está organizada por categorias para facilitar a navegação.**
 
-> 📅 **Última Atualização**: 2025-12-27 | 👤 **Responsável**: Documentação
->
-> ![Status](https://img.shields.io/badge/Status-Ativo-success?style=flat-square)
 > ![Tipo](https://img.shields.io/badge/Tipo-Índice_Geral-blue?style=flat-square)
 
 ## 📚 Índice de Documentação
