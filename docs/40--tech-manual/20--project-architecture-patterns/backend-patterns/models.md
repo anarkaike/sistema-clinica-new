@@ -1,10 +1,21 @@
-# Padrões de Models - Traits e Concerns
+---
+title: Padrões de Models
+subtitle: Traits, Scopes e Eloquent
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Backend](README.md)
+
+# 🧱 Padrões de Models
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
 > - [Multi-Tenancy](./multi-tenancy.md) - TenantOwned trait
 > - [Controllers](./controllers.md) - Scopes usados em controllers
+
 
 ## Visão Geral
 

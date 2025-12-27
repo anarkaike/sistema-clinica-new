@@ -1,4 +1,14 @@
-# Multi-Tenancy - Estratégia de Isolamento por Tenant
+---
+title: Multi-Tenancy
+subtitle: Isolamento de Dados e Contexto de Negócio
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Backend](README.md)
+
+# 🏢 Multi-Tenancy - Estratégia de Isolamento por Tenant
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 

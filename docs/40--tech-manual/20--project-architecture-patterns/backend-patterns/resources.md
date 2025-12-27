@@ -1,4 +1,14 @@
-# API Resources - Serialização de Dados
+---
+title: API Resources
+subtitle: Serialização e Transformação de Dados
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Backend](README.md)
+
+# 📤 API Resources - Serialização de Dados
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 

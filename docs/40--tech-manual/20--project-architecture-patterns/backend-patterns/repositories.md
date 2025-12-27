@@ -1,4 +1,14 @@
-# Repositories - Camada de Acesso a Dados
+---
+title: Repositories
+subtitle: Camada de Acesso a Dados e Abstração
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Backend](README.md)
+
+# 🗄️ Repositories - Camada de Acesso a Dados
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 

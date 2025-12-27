@@ -1,18 +1,27 @@
-# Lookups — Guia de Arquitetura e Padrões
+---
+title: Lookups (Tabelas Auxiliares)
+subtitle: Arquitetura unificada para domínios de valores fixos
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: stable
+---
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](README.md) para navegar por toda a documentação do sistema.
+[⬅️ Voltar para Manual Técnico](README.md)
 
-> 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](guia-adicao-entidade.md) - Seção sobre campos com lookups (FK)
-> - [Guia de i18n](i18n.md) - Lookups globais (UI) usam i18n para tradução
+# 📋 Lookups (Tabelas Auxiliares)
 
-## Visão Geral
-Lookups são o catálogo central de valores tipados usados em listas controladas (status, categorias, origens, etc.). Eles são globais ao sistema (não multi-tenant) e servem como fonte única de verdade para rótulos, ordenação, atividade e, opcionalmente, cor e metadados.
+## Conceito
 
-Principais objetivos:
-- Padronizar domínios de valores por `type` (ex.: `user_status`, `service_status`, `appointment_status`, `patient_origin`).
-- Evitar duplicidade por tipo/valor com unicidade `(type, value)`.
-- Fornecer rótulos (`label`), ordenação (`display_order`), atividade (`is_active`), metadados (`metadata`) e cor (`color_hex`) para UI.
+O sistema utiliza uma abordagem unificada para tabelas auxiliares (lookups) para evitar a proliferação de pequenas tabelas de domínio. Em vez de criar uma tabela física para cada tipo de status ou categoria (ex: `status_agendamento`, `tipo_sanguineo`), utilizamos uma estrutura centralizada e otimizada.
+
+!!! tip "Vantagens"
+    *   **Performance:** Cache agressivo no backend e frontend.
+    *   **Manutenção:** Adicionar um novo domínio não requer migration (apenas seeder).
+    *   **Consistência:** Interface única para buscar opções em todo o sistema.
+
+## 🔗 Integrações
+*   **[Internacionalização (i18n)](i18n.md):** Os `labels` dos lookups são chaves de tradução.
+*   **[Frontend Patterns](20--project-architecture-patterns/frontend/README.md):** Componentes `FieldSelect` consomem esta API automaticamente.
 
 ## Modelo de Dados
 Tabela: `lookups`
