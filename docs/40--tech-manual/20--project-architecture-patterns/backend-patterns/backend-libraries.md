@@ -10,6 +10,8 @@ status: active
 
 # 📦 Bibliotecas Backend
 
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **Visão geral das principais bibliotecas, frameworks e dependências do ecossistema Laravel utilizadas no projeto.**
 
 > 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team

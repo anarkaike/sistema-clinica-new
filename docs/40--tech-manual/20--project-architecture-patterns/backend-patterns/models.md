@@ -10,6 +10,8 @@ status: active
 
 # 🧱 Padrões de Models
 
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **Diretrizes para implementação de Models Eloquent, uso de Traits (TenantOwned, SyncScopes) e Soft Deletes.**
 
 > 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team

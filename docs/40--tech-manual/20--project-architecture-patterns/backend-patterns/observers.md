@@ -10,6 +10,8 @@ status: active
 
 # 👁️ Observers
 
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **Classes que escutam eventos de Models Eloquent para executar lógica adicional (side effects).**
 
 > 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
