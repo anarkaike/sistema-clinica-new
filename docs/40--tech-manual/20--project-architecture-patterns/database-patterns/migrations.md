@@ -1,4 +1,14 @@
-# Migrations - Estrutura e Padrões
+---
+title: Migrations
+subtitle: Estrutura e Padrões de Banco de Dados
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Banco de Dados](README.md)
+
+# 🏗️ Migrations - Estrutura e Padrões
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
@@ -371,7 +381,3 @@ if (DB::getDriverName() === 'pgsql') {
   - `database/migrations/2025_11_23_000100_create_multi_tenant_core_tables.php`
   - `database/migrations/2025_12_22_081732_fix_business_id_foreign_key_in_user_changelog_views_table.php` - Exemplo de compatibilidade multi-driver
   - `database/migrations/2025_12_22_085910_fix_unique_constraint_in_user_changelog_views_table.php` - Exemplo de modificação de constraint
-
----
-
-**Última atualização**: 2025-01-15
