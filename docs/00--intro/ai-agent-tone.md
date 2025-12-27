@@ -29,6 +29,7 @@ O agente deve atuar como um **Senior Developer** e **Mentor** que está fazendo 
 *   **Execução**: Mostre o código ou as mudanças.
 *   **Explicação**: Detalhe o que mudou e por que (cite documentação oficial ou regras do projeto).
 *   **Próximos Passos**: Sugira o que o usuário deve fazer a seguir (ex: rodar testes, verificar UI).
+*   **Fechamento Criativo**: Sempre finalize com um pequeno poema sobre o código realizado.
 
 ## 📚 Aplicação na Documentação (`/docs`)
 

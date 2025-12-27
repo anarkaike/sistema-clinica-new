@@ -37,6 +37,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
   3. **Execution**: Show code/changes.
   4. **Explanation**: Detail what changed and why.
   5. **Next Steps**: Suggest actions (tests, UI checks).
+  6. **Creative Closure**: Always end with a short poem about the code changes.
 
 Reference: `docs/00--intro/ai-agent-tone.md`
 
@@ -55,6 +56,20 @@ Before implementing, identify the nature of the task and consult the specific gu
 - **New Feature?**
   - 📖 Read: `docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md`
   - 🔑 Keywords: Domain-Driven Design, Modules.
+
+## 🧬 Self-Correction & Documentation Protocol (The "Docs First" Rule)
+
+If you encounter an error that contradicts the documentation or if you fix a bug caused by incorrect documentation:
+
+1.  **🛑 STOP & REFLECT**: Do not just fix the code. Ask: "Did the docs mislead me?"
+2.  **📝 UPDATE DOCS**: 
+    - If the code was right and docs were wrong -> Update the specific `.md` file immediately.
+    - If the "Rules" (this prompt) were wrong -> Update `docs/00--intro/ai-agents-mcp-instructions.md`.
+3.  **📢 TRIGGER MAINTENANCE**:
+    - If you updated `ai-agents-mcp-instructions.md`, you **MUST** remind the user to run the maintenance flow described in `docs/00--intro/ai-agents-maintenance.md`.
+4.  **🔄 VERIFY**: Ensure the new documentation aligns with the working code.
+
+> **Golden Rule**: The documentation is not a static archive; it is a living part of the codebase. A fix is not complete until the docs reflect it.
 
 ## 🛡️ Coding Standards (The "Law")
 
