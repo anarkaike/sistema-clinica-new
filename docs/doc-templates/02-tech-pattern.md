@@ -1,40 +1,78 @@
-# [Nome do Padrão Técnico]
+> 🍞 **Caminho**: [Home](../../README.md) > [Padrões Técnicos](../README.md) > [Nome do Padrão]
 
-> **Categoria**: [Backend | Frontend | DevOps | Database]
-> **Status**: [Proposto | Em Uso | Deprecado]
-> **Data**: YYYY-MM-DD
+# 🏗️ [Nome do Padrão Técnico]
+
+**[Resumo executivo do padrão e seu objetivo principal]**
+
+> 📅 **Última Atualização**: YYYY-MM-DD | 👤 **Autor**: [Nome]
+>
+> ![Status](https://img.shields.io/badge/Status-Proposto-blue?style=flat-square) <!-- Use: Proposto, Em Uso, Deprecado -->
+> ![Categoria](https://img.shields.io/badge/Categoria-Backend-orange?style=flat-square) <!-- Use: Backend, Frontend, DevOps, DB -->
+
+---
+
+> 🔗 **Relacionados**: [Padrão Anterior](./old-pattern.md) • [RFC Original](../rfcs/001.md)
+> 📑 **Índice**: [Problema](#-contexto--problema) • [Solução](#-solução-proposta) • [Implementação](#-implementação)
 
 ## 🎯 Contexto & Problema
-[Descreva o cenário e o problema que este padrão visa resolver. Por que precisamos disso?]
+
+[Descreva o cenário atual. Por que o jeito antigo não funciona mais? Qual a dor?]
+
+> [!NOTE]
+> **Contexto**: Explicar limitações de performance, legibilidade ou escalabilidade.
 
 ## 💡 Solução Proposta
-[Explicação detalhada da abordagem técnica escolhida.]
+
+[Explicação detalhada da nova abordagem.]
+
+### Diagrama Conceitual
+
+```mermaid
+graph TD
+    A[Problema] -->|Resolve com| B(Novo Padrão)
+    B --> C{Benefícios}
+    C --> D[Manutenibilidade]
+    C --> E[Performance]
+```
 
 ### Princípios Chave
-1.  [Princípio 1]
-2.  [Princípio 2]
+1.  **[Princípio 1]**: [Descrição]
+2.  **[Princípio 2]**: [Descrição]
 
-## 🔨 Implementação
+## hammer_and_wrench: Implementação
 
 ### Estrutura de Arquivos
+
 ```text
-path/to/module/
-├── FileA.ts
-└── FileB.ts
+src/
+├── Domain/
+│   └── Pattern/
+│       ├── BaseClass.ts
+│       └── Interface.ts
 ```
 
 ### Exemplo de Código
-```php
-// ou javascript/typescript
-public function example() {
-    // Código demonstrativo
+
+**`path/to/example.ts`**
+
+```typescript
+// Exemplo prático de como aplicar o padrão
+export class Example implements Pattern {
+    execute() {
+        // ...
+    }
 }
 ```
 
 ## ⚠️ Anti-Patterns (O que NÃO fazer)
-*   [Exemplo de uso incorreto]
-*   [Erro comum]
 
-## 📚 Referências
-*   [Link para documentação oficial]
-*   [Link para PR relacionado]
+> [!CAUTION]
+> **Evite**: Não utilize este padrão para casos simples onde X resolveria.
+
+*   ❌ **Erro Comum 1**: [Descrição]
+*   ❌ **Erro Comum 2**: [Descrição]
+
+## 📚 Referências & Leitura Adicional
+
+*   [Link para Documentação Oficial](https://...)
+*   [Artigo ou Livro de Referência](https://...)
