@@ -8,63 +8,88 @@ status: active
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Users
 
-# 📦 Entidade: Users
+# 👤 Entidade: Users
 
-![Status](https://img.shields.io/badge/Status-Active-brightgreen)
-
-**Documentação técnica da entidade Users e sua relação com Businesses.**
+**Representa usuários do sistema (operadores, médicos, recepcionistas, administradores).**
 
 > 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+>
+> ![Status](https://img.shields.io/badge/Status-Ativo-success?style=flat-square)
 
 ---
 
-> 🔗 **Relacionados**: [Services Entity](services.entity.md) • [Memberships](../../20--project-architecture-patterns/database-patterns/memberships.md)
-> 📑 **Índice**: [Utilidade](#-utilidade) • [Colunas](#-colunas-principais) • [Regras](#-regras) • [Backend](#-backend)
+> 🔗 **Relacionados**: [Memberships](../../20--project-architecture-patterns/database-patterns/memberships.md) • [Authentication](../../20--project-architecture-patterns/backend-patterns/authorization.md)
+> 📑 **Índice**: [Metadados](#-metadados-técnicos) • [Estrutura](#-estrutura-de-dados) • [Regras](#-regras-de-negócio--policies) • [Implementação](#-backend-implementation)
 
+## 📋 Metadados Técnicos
 
-## Utilidade
-- Representa usuários do sistema (operadores/administradores) e metadados associados.
-- Multi-tenant via memberships (usuário vinculado a um `business_id`).
+| Atributo | Valor |
+| :--- | :--- |
+| **Tabela DB** | `users` |
+| **Model Laravel** | `App\Models\User` |
+| **Chave Primária** | `id` |
+| **Tenant Aware?** | ❌ Não (Global, vinculado via Membership) |
+| **Auditoria?** | ✅ Sim (`created_by`, `updated_by`) |
+| **Soft Deletes?** | ✅ Sim |
+
+## 🏗 Estrutura de Dados
+
+### Diagrama de Relacionamento (ERD)
+
+```mermaid
+erDiagram
+    User ||--o{ Membership : "possui acessos"
+    User ||--o{ UserPatient : "perfil paciente"
+    User ||--o{ UserProfessional : "perfil profissional"
+    Membership }o--|| Business : "acessa"
+    User {
+        bigint id PK
+        string name
+        string email
+        string password
+        string cpf
+        string phone
+        timestamp created_at
+    }
+```
+
+### Dicionário de Dados
+
+| Coluna | Tipo | Obrigatório | Descrição |
+| :--- | :--- | :---: | :--- |
+| `id` | `bigint` | ✅ | Identificador único (PK) |
+| `name` | `string` | ✅ | Nome de exibição (username) |
+| `full_name` | `string` | ✅ | Nome completo real |
+| `email` | `string` | ✅ | E-mail de login (Único) |
+| `cpf` | `string` | ❌ | Documento Federal |
+| `phone` | `string` | ❌ | Telefone principal |
+| `avatar_url` | `string` | ❌ | URL da foto de perfil |
+| `is_active` | `boolean` | ✅ | Bloqueio de acesso global |
 
 > [!CAUTION]
 > **CRÍTICO**: A tabela `users` **NÃO possui** a coluna `business_id` diretamente. O relacionamento com `business`, `business_unit` e `role` é feito **EXCLUSIVAMENTE** através da tabela `memberships`.
->
-> 📚 **Documentação Completa**: Veja [Memberships](../../20--project-architecture-patterns/database-patterns/memberships.md) para detalhes completos sobre como trabalhar com usuários e businesses.
 
-## Colunas principais
-- `id` (PK)
-- `name`, `email`, `full_name`, `phone`, `cpf`, `avatar_url`
-- `birth_date`, `last_login_at`
-- `is_active`, `force_clear_cache`
-- `created_by`, `updated_by`, `deleted_by`
-- `timestamps`: `created_at`, `updated_at`, `deleted_at`
+## 🔒 Regras de Negócio & Policies
 
-## Regras
-- Busca: `name`, `email`, `phone`, `full_name` com `ILIKE`.
-- Escopo `forBusiness(businessId)`: via relacionamento `memberships` (users **NÃO tem** business_id direto).
-- Sync Delta: `changedSince(updated_since)`, `excludeIds(ids)`, `onlyDeleted()`.
+- **Create**: Aberto (Registro) ou via Convite (Invite).
+- **Scope**: `forBusiness($id)` filtra usuários que têm membership na clínica.
+- **Sync**: Suporta sincronização offline via `SyncScopes`.
 
-> [!WARNING]
-> **IMPORTANTE**:
-> - ❌ **NUNCA** use `User::where('business_id', $id)` - essa coluna não existe!
-> - ✅ **SEMPRE** use `User::forBusiness($id)` - filtra via relacionamento memberships
+## 💻 Backend Implementation
 
-## Backend
-- Controller: `Api\UserController` (Orion)
-  - `searchableBy`: `name,email,phone,full_name`
-  - `buildFetchQueryBase`: aplica `forBusiness` e `search(term)`
-  - `sync`: retorna `{ changed, deleted, serverTime }`
-- Policy: `UserPolicy` (mapeada em `AuthServiceProvider`)
-- Requests: `UserRequest`, `SyncUsersRequest`
+### Controller & Routes
+**`routes/api/v1/users.php`**
 
-## Frontend
-- Catálogo: `modules/users/catalog/users.store.ts`
-  - `records/order/indexes/summaries`, persistência em IndexedDB (`sistema-clinica/catalog` → key `users`)
-- Keys: `modules/users/data/keys.ts` (`list/byId/summary`)
-- API: `modules/users/data/api.ts` (`list/getById/create/update/remove/syncDelta`) usando `buildListParams`
-- Queries: `modules/users/data/queries.ts` (`useListUsers`, `useUserById`, `useSyncDelta`, `resyncStale`)
-- Filtros: `modules/users/utils/filter.ts` (`userMatches`, `scopeByBusiness`)
-- UI: `Pages/Users/Index.vue`, `modules/users/ui/ListUsers.vue`
-- Paginação: usa `summary.meta.total` + `pageSize` da UI; busca client-side instantânea com `searchLive` e request debounced com `search`.
+- `GET /api/v1/users` - *Listagem (Global ou Contextual)*
+- `GET /api/v1/users/me` - *Dados do usuário logado*
 
+### Relações Chave
+- `memberships()`: Acessos do usuário.
+- `userPatients()`: Se o usuário for um paciente.
+- `userProfessionals()`: Se o usuário for um médico/profissional.
 
+## 🖥 Frontend Implementation
+
+### State Management
+- **Store**: `useAuthStore` (Pinia) - Usuário logado.
+- **Service**: `services/users.service.ts`
