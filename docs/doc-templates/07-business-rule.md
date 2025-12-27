@@ -85,3 +85,10 @@ graph TD
     RN001[Esta Regra] -->|Depende de| RN005[Regra de Horário Comercial]
     RN001 -->|Impacta| Flow01[Fluxo de Checkout]
 ```
+
+## 🔗 Veja Também
+
+> 🔗 **Links Relacionados**:
+> *   **[Entidades](../40--tech-manual/40--entities/README.md)**: Dados envolvidos.
+> *   **[Fluxos](../30--user-manual/33--flows/README.md)**: Onde a regra é aplicada.
+

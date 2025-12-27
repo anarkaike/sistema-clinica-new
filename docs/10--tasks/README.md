@@ -29,7 +29,7 @@ Seguimos um fluxo simples de 3 etapas. Mova os arquivos entre as pastas conforme
 | :--- | :--- | :--- |
 | **1. A Fazer** | **[📂 55--new](55--new/README.md)** | O backlog. Features solicitadas, bugs encontrados e ideias malucas. Se não começamos ainda, está aqui. |
 | **2. Fazendo** | **[📂 33--in-dev](33--in-dev/README.md)** | O canteiro de obras. Tarefas que estão ativamente sendo codificadas. **Nota:** Tente manter poucas coisas aqui para não perder o foco. |
-| **3. Feito** | **[📂 77--done](77--done/README.md)** | O troféu. Tarefas finalizadas, testadas e mergeadas. Nosso histórico de vitórias. |
+| **3. Feito** | **[📂 77--done](77--done/README.md)** | O troféu. Tarefas finalizadas, testadas e mergeadas. Nosso histórico de vitórias. Lembre-se de atualizar o **[Changelog](../20--changelog/README.md)**. |
 
 ---
 

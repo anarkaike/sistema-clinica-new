@@ -28,8 +28,8 @@ Organizamos o conteúdo de forma que você possa ir do macro (arquitetura) ao mi
 
 ### 📐 Arquitetura e Padrões
 A base de tudo. Se você não ler isso, vai escrever código legado no dia 1.
-*   **[Arquitetura de Projeto](20--project-architecture-patterns/README.md)**: Padrões de Backend (Laravel) e Frontend (Vue/Inertia).
-*   **[Multi-Tenancy](20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**: Como separamos os dados dos clientes.
+*   **[Arquitetura de Projeto](20--project-architecture-patterns/README.md)**: Padrões de **[Backend](20--project-architecture-patterns/backend-patterns/README.md)** (**[Laravel](../55--tech-stack/laravel.md)**) e **[Frontend](20--project-architecture-patterns/frontend-patterns/README.md)** (**[Vue](../55--tech-stack/vue.md)**/**[Inertia](../55--tech-stack/inertia.md)**).
+*   **[Multi-Tenancy](20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**: Como separamos os dados dos clientes (**[Business vs Tenant](20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**).
 *   **[Internacionalização (i18n)](i18n.md)**: Como falamos múltiplas línguas.
 
 ### 🧩 Entidades e Dados
@@ -41,6 +41,10 @@ A base de tudo. Se você não ler isso, vai escrever código legado no dia 1.
 *   **[Nomenclatura](00--nomenclatura.md)**: Como dar nomes às coisas (e evitar brigas nos PRs).
 *   **[DevOps](50--devops/README.md)**: Pipelines, deploy e infraestrutura.
 *   **[Erros Conhecidos](60--known-errors/README.md)**: Se deu ruim, olhe aqui antes de chorar.
+
+> 🔗 **Veja também**:
+> *   **[Tech Stack](../55--tech-stack/README.md)**: Lista de tecnologias e versões.
+> *   **[Tarefas Técnicas](../10--tasks/33--in-dev/README.md)**: O que está sendo codado agora.
 
 ---
 
@@ -63,24 +67,40 @@ A base de tudo. Se você não ler isso, vai escrever código legado no dia 1.
 Explicação detalhada do que você encontrará em cada pasta deste manual.
 
 ### [`20--project-architecture-patterns`](20--project-architecture-patterns/) (Padrões de Arquitetura)
-Define as regras do jogo. O [README](20--project-architecture-patterns/README.md) é o ponto de partida.
-*   **[backend-patterns](20--project-architecture-patterns/backend-patterns/)**: Padrões Laravel ([Controllers](20--project-architecture-patterns/backend-patterns/controllers.md), [Services](20--project-architecture-patterns/backend-patterns/services.md), [Repositories](20--project-architecture-patterns/backend-patterns/repositories.md), [Models](20--project-architecture-patterns/backend-patterns/models.md)).
-*   **[business-patterns](20--project-architecture-patterns/business-patterns/)**: Regras de negócio específicas por domínio (Ex: [Agendamentos](20--project-architecture-patterns/business-patterns/appointments/README.md)).
-*   **[database-patterns](20--project-architecture-patterns/database-patterns/)**: Estrutura de dados, [Migrations](20--project-architecture-patterns/database-patterns/migrations.md) e [Multi-tenancy](20--project-architecture-patterns/database-patterns/memberships.md).
-*   **[frontend-patterns](20--project-architecture-patterns/frontend-patterns/)**: Arquitetura Vue.js, [Estrutura de Módulos](20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md), [Componentes Reutilizáveis](20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md) e **[Componentes Globais](20--project-architecture-patterns/frontend-patterns/global-components/README.md)**.
-*   **[tests-patterns](20--project-architecture-patterns/tests-patterns/)**: Estratégias de teste ([Backend](20--project-architecture-patterns/tests-patterns/backend-test-patterns.md), [Frontend](20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md), [E2E](20--project-architecture-patterns/tests-patterns/playwright.md)).
+Define as regras do jogo. O **[README de Arquitetura](20--project-architecture-patterns/README.md)** é o ponto de partida.
+*   **[backend-patterns](20--project-architecture-patterns/backend-patterns/)**: Padrões **[Laravel](../55--tech-stack/laravel.md)** (**[Controllers](20--project-architecture-patterns/backend-patterns/controllers.md)**, **[Services](20--project-architecture-patterns/backend-patterns/services.md)**, **[Repositories](20--project-architecture-patterns/backend-patterns/repositories.md)**, **[Models](20--project-architecture-patterns/backend-patterns/models.md)**).
+*   **[business-patterns](20--project-architecture-patterns/business-patterns/)**: Regras de negócio específicas por domínio (Ex: **[Agendamentos](20--project-architecture-patterns/business-patterns/appointments/README.md)**).
+*   **[database-patterns](20--project-architecture-patterns/database-patterns/)**: Estrutura de dados, **[Migrations](20--project-architecture-patterns/database-patterns/migrations.md)** e **[Multi-tenancy](20--project-architecture-patterns/database-patterns/memberships.md)**.
+*   **[frontend-patterns](20--project-architecture-patterns/frontend-patterns/)**: Arquitetura **[Vue.js](../55--tech-stack/vue.md)**, **[Estrutura de Módulos](20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**, **[Componentes Reutilizáveis](20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md)** e **[Componentes Globais](20--project-architecture-patterns/frontend-patterns/global-components/README.md)**.
+*   **[tests-patterns](20--project-architecture-patterns/tests-patterns/)**: Estratégias de teste (**[Backend](20--project-architecture-patterns/tests-patterns/backend-test-patterns.md)**, **[Frontend](20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md)**, **[E2E](20--project-architecture-patterns/tests-patterns/playwright.md)**).
+
+> 🔗 **Veja também**:
+> *   **[Service Layer](20--project-architecture-patterns/backend-patterns/services.md)**: Entenda por que não usamos controllers gordos.
+> *   **[Catalog Pattern](20--project-architecture-patterns/frontend-patterns/catalog-pattern.md)**: Como gerenciamos estado no front.
 
 ### [`40--entities`](40--entities/) (Entidades)
 O Dicionário de Dados do sistema.
-*   **[entities](40--entities/entities/)**: Documentação individual de cada Model (ex: [Patient](40--entities/entities/patient.entity.md), [Appointment](40--entities/entities/appointment.entity.md)).
-*   **Guias**: [Como criar nova entidade](40--entities/11--new-entity-guide.md) e [Lista de Páginas](40--entities/22--entity-page-list.md).
+*   **[entities](40--entities/entities/)**: Documentação individual de cada Model (ex: **[Patient](40--entities/entities/patient.entity.md)**, **[Appointment](40--entities/entities/appointment.entity.md)**).
+*   **Guias**: **[Como criar nova entidade](40--entities/11--new-entity-guide.md)** e **[Lista de Páginas](40--entities/22--entity-page-list.md)**.
+
+> 🔗 **Veja também**:
+> *   **[Padrões de Banco de Dados](20--project-architecture-patterns/database-patterns/README.md)**: Migrations e Seeders.
+> *   **[Lookups](00--lookups.md)**: Tabelas auxiliares.
 
 ### [`50--devops`](50--devops/) (DevOps)
 Infraestrutura e Deploy.
-*   [Blueprint do Render](50--devops/render-blueprint.md).
+*   **[Blueprint do Render](50--devops/render-blueprint.md)**: Configuração de PaaS.
+
+> 🔗 **Veja também**:
+> *   **[Tech Stack](../55--tech-stack/README.md)**: Tecnologias de infra.
+> *   **[Variáveis de Ambiente](../55--tech-stack/laravel.md)**: Configurações do Laravel.
 
 ### [`60--known-errors`](60--known-errors/) (Erros Conhecidos)
 Base de conhecimento para troubleshooting.
+*   **[Protocolo de Erros](60--known-errors/00-protocolo-erros-conhecidos.md)**: Como registrar novos bugs.
+
+> 🔗 **Veja também**:
+> *   **[Test Patterns](20--project-architecture-patterns/tests-patterns/README.md)**: Como prevenir erros.
 
 ### [`80--backlog`](80--backlog/) (Débitos Técnicos)
 Lista de melhorias técnicas e refatorações pendentes.

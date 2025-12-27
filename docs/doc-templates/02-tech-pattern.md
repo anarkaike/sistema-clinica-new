@@ -49,7 +49,7 @@ graph TD
 1.  **[Princípio 1]**: [Descrição]
 2.  **[Princípio 2]**: [Descrição]
 
-## hammer_and_wrench: Implementação
+## 🛠️ Implementação
 
 ### Estrutura de Arquivos
 
@@ -86,3 +86,9 @@ export class Example implements Pattern {
 
 *   [Link para Documentação Oficial](https://...)
 *   [Artigo ou Livro de Referência](https://...)
+
+## 🔗 Veja Também
+
+> 🔗 **Links Relacionados**:
+> *   **[Padrões Backend](../20--project-architecture-patterns/backend-patterns/README.md)**: Contexto backend.
+> *   **[Padrões Frontend](../20--project-architecture-patterns/frontend-patterns/README.md)**: Contexto frontend.

@@ -68,3 +68,9 @@ status: backlog
 
 *   [Link para Ticket no Jira/Trello]
 *   [Link para Documentação da API Externa]
+
+## 🔗 Veja Também
+
+> 🔗 **Links Relacionados**:
+> *   **[Manual Técnico](../../40--tech-manual/README.md)**: Dúvidas de implementação.
+> *   **[Fluxos de Usuário](../../30--user-manual/33--flows/README.md)**: Como deve funcionar.
