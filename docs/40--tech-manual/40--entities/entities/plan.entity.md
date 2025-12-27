@@ -6,8 +6,8 @@
 
 | Atributo | Valor |
 | :--- | :--- |
-| **Tabela DB** | `plans` |
-| **Model Laravel** | `App\Models\Plan` |
+| **Tabela DB** | `plans`, `plan_modules` |
+| **Model Laravel** | `App\Models\Plan`, `App\Models\PlanModule` |
 | **Tenant Aware?** | ❌ Não (Global/Sistema) |
 | **Soft Deletes?** | ✅ Sim |
 | **Chave Primária** | `plan_id` |

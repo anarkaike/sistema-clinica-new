@@ -1,47 +1,66 @@
-# Entidade: Notification (Notificações)
+# Notification (Notificações)
 
-> **Descrição Técnica**: Gerencia as notificações enviadas aos usuários e pacientes (Email, SMS, Push, In-App). Centraliza configurações de preferência e logs de envio.
+## 1. Visão Geral
+Sistema central de notificações do sistema, gerenciando tanto as notificações in-app (`SystemNotification`) quanto as preferências de contato do usuário (`NotificationSetting`).
 
-## 1. Metadados Técnicos
+## 2. Modelos Relacionados
 
-| Atributo | Valor |
-| :--- | :--- |
-| **Tabelas DB** | `system_notifications`, `notification_settings` |
-| **Models** | `SystemNotification`, `NotificationSetting` |
-| **Tenant Aware?** | ✅ Sim |
-| **Soft Deletes?** | ✅ Sim |
+### 2.1. SystemNotification (`system_notifications`)
+Notificações geradas pelo sistema para o usuário (ex: "Novo agendamento", "Pagamento confirmado").
+- **PK**: `notification_id`
+- **Tenant**: `business_id`, `business_unit_id`
+- **Relacionamentos**: `User`, `Lookup` (para categorização).
 
-## 2. Estrutura de Dados (ERD)
+### 2.2. NotificationSetting (`notification_settings`)
+Preferências de comunicação do usuário (email, SMS, etc.).
+- **PK**: `notification_setting_id`
+- **Escopo**: Pode ser por `business_id` (configuração do tenant) ou por `user_id` (preferência do usuário).
 
-```mermaid
-erDiagram
-  User ||--o{ NotificationSetting : "configura"
-  User ||--o{ SystemNotification : "recebe"
-  SystemNotification }o--|| Business : "origem"
-  
-  SystemNotification {
-    bigint id PK
-    string type "App\Notifications\AppointmentCreated"
-    text data "JSON payload"
-    timestamp read_at
-  }
+## 3. Estrutura de Dados
 
-  NotificationSetting {
-    bigint id PK
-    string channel "email, sms"
-    boolean enabled
-    string event_type "appointment_reminder"
-  }
+### Tabela `system_notifications`
+| Coluna | Tipo | Descrição |
+|Ref|---|---|
+| `notification_id` | PK | Identificador único |
+| `business_id` | FK | Empresa (Tenant) |
+| `user_id` | FK | Usuário destinatário |
+| `title` | String | Título curto |
+| `message` | Text | Conteúdo da notificação |
+| `type` | String | Tipo (info, success, warning, error) |
+| `read_at` | DateTime | Data de leitura (null = não lida) |
+| `related_entity_type` | String | Polimórfico (ex: `App\Models\Appointment`) |
+| `related_entity_id` | Int | ID da entidade relacionada |
+
+### Tabela `notification_settings`
+| Coluna | Tipo | Descrição |
+|Ref|---|---|
+| `notification_setting_id` | PK | Identificador único |
+| `business_unit_id` | FK | Unidade (opcional) |
+| `business_id` | FK | Empresa (opcional) |
+| `user_id` | FK | Usuário (opcional) |
+| `email_alerts` | Bool | Receber alertas por email? |
+| `msg_alerts` | Bool | Receber SMS/WhatsApp? |
+| `appointment_reminders` | Bool | Lembretes de agendamento? |
+| `marketing_emails` | Bool | Emails de marketing? |
+
+## 4. Relacionamentos Principais
+
+- **SystemNotification**
+  - `belongsTo` **User** (destinatário)
+  - `belongsTo` **Business** (contexto)
+  - `belongsTo` **Lookup** (categoria/subcategoria)
+
+- **NotificationSetting**
+  - `belongsTo` **User**
+  - `belongsTo` **BusinessUnit**
+
+## 5. Regras de Negócio
+1. **Envio Assíncrono**: A criação de uma `SystemNotification` geralmente dispara eventos para canais em tempo real (Pusher/Echo).
+2. **Preferências**: Antes de enviar um email ou SMS, o sistema deve verificar `NotificationSetting` para o usuário/unidade.
+3. **Polimorfismo**: `related_entity_type` permite linkar a notificação à origem (clicar na notificação abre o agendamento, por exemplo).
+
+## 6. Integração Orion
+```php
+Orion::resource('system-notifications', SystemNotificationController::class);
+Orion::resource('notification-settings', NotificationSettingController::class);
 ```
-
-## 3. Regras de Negócio
-
-### 3.1. Canais
-- O sistema verifica `NotificationSetting` antes de disparar um evento. Se o usuário desativou "SMS para Lembretes", o Job é cancelado ou pulado.
-
-### 3.2. Providers
-- Integração com `MailerSend` (Email) e gateways de SMS/WhatsApp via Jobs assíncronos.
-
-## 4. Implementação Backend
-- Uso intensivo do sistema de `Notifications` nativo do Laravel (`php artisan make:notification`).
-- Armazenamento em banco (`database` channel) para exibir o "sininho" no topo do painel.

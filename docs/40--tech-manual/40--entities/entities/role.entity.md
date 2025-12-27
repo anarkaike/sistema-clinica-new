@@ -6,8 +6,8 @@
 
 | Atributo | Valor |
 | :--- | :--- |
-| **Tabela DB** | `roles` |
-| **Model Laravel** | `App\Models\Role` |
+| **Tabela DB** | `roles`, `role_permissions` |
+| **Model Laravel** | `App\Models\Role`, `App\Models\RolePermission` |
 | **Tenant Aware?** | ❌ Não (Geralmente global/SaaS, mas verifique implementação específica) |
 | **Soft Deletes?** | ✅ Sim |
 | **Chave Primária** | `role_id` |

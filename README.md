@@ -47,7 +47,7 @@ Abaixo listamos as decisões arquiteturais que diferenciam este projeto de um CR
 *   **Offline-First Readiness**: Protocolo de ["Sync Endpoints"](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/sync-endpoints.md) desenhado para suportar futura sincronização com aplicativos móveis em ambientes instáveis.
 *   **State Management Normalizado**: Padrão ["Catalog"](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/catalog-pattern.md) com Pinia, evitando duplicação de entidades na memória e inconsistências de UI.
 *   **Type-Safe Forms**: Validação robusta com [`Zod`](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md) e `Vee-Validate` integrada aos tipos TypeScript gerados do backend.
-*   **Componentes Enterprise**: Wrappers customizados sobre [`Ant Design Vue`](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md) para padronização visual e comportamental.
+*   **Componentes Enterprise**: Wrappers customizados ([Global Components](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/global-components/README.md)) sobre [`Ant Design Vue`](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md) para padronização visual e comportamental.
 
 ### DevOps & Qualidade
 *   **[AI-Driven Development](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/ai-services.md)**: Integração nativa com LLMs para análise de logs e auto-correção (Laravel Boost/MCP).
@@ -555,5 +555,5 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
 ---
 
 <div align="center">
-  <small>Documentação mantida com 💜 pelo time Alpha Clinic</small>
+  <small>Documentação mantida com 💜</small>
 </div>

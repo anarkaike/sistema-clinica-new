@@ -31,3 +31,7 @@ Esta pasta contém a documentação detalhada de cada tecnologia, biblioteca e f
 - [Playwright](playwright.md)
 - [Vitest](vitest.md)
 - [PHPUnit](phpunit.md)
+
+## DevOps & Tooling
+- [Scripts & Tooling](tooling-scripts.md)
+

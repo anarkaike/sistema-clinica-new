@@ -39,8 +39,12 @@ O dia a dia da clínica: pacientes e atendimentos.
 | **Patient** | O paciente. Implementado via `UserPatient` para isolamento. | [📄 Docs](entities/patient.entity.md) |
 | **Appointment** | O agendamento/consulta. Coração da operação. | [📄 Docs](entities/appointment.entity.md) |
 | **Anamnesis** | Fichas e questionários médicos. | [📄 Docs](entities/anamnesis.entity.md) |
+| **AnamnesisQuestion** | Perguntas e questionários configuráveis. | [📄 Docs](entities/anamnesis_question.entity.md) |
 | **UserProfessional** | Dados estendidos de médicos e profissionais. | [📄 Docs](entities/user_professional.entity.md) |
+| **ProfessionalService** | Vínculo de serviços habilitados por profissional. | [📄 Docs](entities/professional_service.entity.md) |
 | **WorkSchedule** | Escalas de trabalho e horários. | [📄 Docs](entities/work_schedule.entity.md) |
+| **ScheduleOverride** | Exceções de agenda (folgas, feriados). | [📄 Docs](entities/schedule_override.entity.md) |
+| **AppointmentIntegration** | Integração com calendários externos (Google/Outlook). | [📄 Docs](entities/appointment_integration.entity.md) |
 
 ### 🛍️ Catálogo & Serviços
 O que a clínica vende ou oferece.
@@ -70,6 +74,8 @@ Entidades auxiliares e de configuração global.
 | **Module** | Módulos do sistema. | [📄 Docs](entities/module.entity.md) |
 | **Permission** | Permissões granulares de acesso. | [📄 Docs](entities/permission.entity.md) |
 | **Notification** | Configurações e logs de notificação. | [📄 Docs](entities/notification.entity.md) |
+| **SystemNotification** | Notificações in-app geradas pelo sistema. | [📄 Docs](entities/system_notification.entity.md) |
+| **UserChangelogView** | Rastreamento de visualização de changelogs. | [📄 Docs](entities/user_changelog_view.entity.md) |
 | **Doc** | Gestão de arquivos e documentos (GED). | [📄 Docs](entities/doc.entity.md) |
 | **Lookup** | Dicionários de dados e tabelas auxiliares. | [📄 Docs](entities/lookup.entity.md) |
 

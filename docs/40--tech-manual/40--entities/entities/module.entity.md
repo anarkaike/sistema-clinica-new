@@ -1,40 +1,36 @@
 # Entidade: Module (Módulos do Sistema)
 
-> **Descrição Técnica**: Representa grandes blocos funcionais do sistema (ex: "Financeiro", "Telemedicina", "Estoque"). Usado para Feature Toggling baseado no plano contratado.
+> **Caminho**: [Home](../../../../README.md) > [Docs](../../../README.md) > [Entidades](../README.md) > Module
 
-## 1. Metadados Técnicos
+Representa grandes blocos funcionais do sistema (ex: "Financeiro", "Telemedicina", "Estoque"). Usado para Feature Toggling baseado no plano contratado.
 
-| Atributo | Valor |
-| :--- | :--- |
-| **Tabela DB** | `modules` |
-| **Model Laravel** | `App\Models\Module` |
-| **Tenant Aware?** | ❌ Não (Global/Sistema) |
-| **Soft Deletes?** | ❌ Não (Geralmente hard-coded ou fixo) |
+---
 
-## 2. Estrutura de Dados (ERD)
+## 1. 🗺️ Estrutura de Dados (ERD)
 
 ```mermaid
 erDiagram
   Module }o--o{ Plan : "disponível em"
+  Module ||--o{ PlanModule : "vinculado via"
+
   Module {
     bigint module_id PK
-    string slug "financial, telemedicine"
-    string name
+    string module_key "Ex: financial, telemedicine"
+    string module_name
     string description
   }
 ```
 
-## 3. Regras de Negócio
+## 2. 📝 Regras de Negócio
 
-### 3.1. Feature Flags
-- O frontend usa a lista de módulos ativos do `Business` atual para esconder/mostrar menus.
-- O backend (`Middleware`) bloqueia rotas de módulos não contratados.
+*   **Feature Flags**: O frontend usa a lista de módulos ativos do `Business` atual para esconder/mostrar menus.
+*   **Controle de Acesso**: O backend (`Middleware`) bloqueia rotas de módulos não contratados.
+*   **Gestão**: Módulos são gerenciados administrativamente, não pelos inquilinos.
 
-## 4. Implementação Backend
+## 3. 💻 Implementação Laravel
 
-### 4.1. Verificação
-```php
-if (! $business->hasModule('telemedicine')) {
-    abort(403, 'Módulo não contratado.');
-}
-```
+*   **Model**: `App\Models\Module`
+*   **Traits**:
+    *   `SoftDeletes`: Permite inativar módulos sem perder histórico.
+*   **Relacionamentos**:
+    *   `plans()`: BelongsToMany via `plan_modules`.

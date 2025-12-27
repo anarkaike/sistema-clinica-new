@@ -67,8 +67,8 @@ export const {
   remove: removeService,
   syncDelta
 } = createEntityApi({
-  basePath: '/api/v1/services',
-  syncPath: '/api/v1/services/sync',
+  basePath: '/v1/services',
+  syncPath: '/v1/services/sync',
   normalizeListItem: (entity, business_id) => ({
     id: entity.service_id ?? entity.id,
     ...entity,
