@@ -52,6 +52,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Log Processor Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Configurações específicas para a ferramenta AiLogProcessor.
+    |
+    */
+
+    'log_processor' => [
+        'system_prompt' => 'Você é um especialista em análise de logs de sistemas Laravel 12 + Inertia + Vue 3 + Vite + Postgre. Analise os logs fornecidos e identifique padrões, erros e eventos importantes. Para cada insight, cite explicitamente os trechos de logs que fundamentam sua conclusão.',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Gemini Configuration
     |--------------------------------------------------------------------------
     |

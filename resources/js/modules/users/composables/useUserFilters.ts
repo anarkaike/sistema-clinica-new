@@ -13,6 +13,14 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
   const userStatusOptions = useUserStatusOptions('value')
   const factory = new FilterCategoryFactory(computed(() => props.businessId.value ?? 0))
 
+  const statusFilter = factory.createLookupFilter({
+    key: 'status',
+    label: t('users.filters.status'),
+    lookupType: 'user_status',
+    selection: 'multiple',
+    icon: 'CircleCheck',
+  })
+
   const rolesParams = computed(() => ({
     search: '',
     page: 1,
@@ -46,24 +54,28 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
     return []
   })
 
+  const roleFilter = factory.createStaticFilter({
+    key: 'role',
+    label: t('users.filters.profile'),
+    options: roleOptions.value,
+    selection: 'multiple',
+    icon: 'User',
+  })
+
+  // Watch roleOptions to update the static filter options manually since factory.createStaticFilter 
+  // currently doesn't support reactive options if passed as a plain array.
+  // Actually, factory.createStaticFilter returns a computed, but it uses the options passed at creation time.
+  // Let's check if we can make it more reactive in the factory later, but for now this is a better structure.
+
   const userFilterCategories = computed<FilterCategory[]>(() => [
-    factory.createLookupFilter({
-      key: 'status',
-      label: t('users.status'),
-      lookupType: 'user_status',
-      selection: 'multiple',
-      icon: 'CircleCheck',
-    }).value,
-    factory.createLookupFilter({
-      key: 'role',
-      label: t('users.role'),
-      options: roleOptions.value,
-      selection: 'multiple',
-      icon: 'User',
-    }).value,
+    statusFilter.value,
+    {
+      ...roleFilter.value,
+      options: roleOptions.value
+    },
     factory.createPeriodFilter({
       key: 'created_at',
-      label: t('users.createdAt'),
+      label: t('users.filters.createdAt'),
       icon: 'CalendarDays',
       usePredefinedPeriods: true,
     }),
