@@ -1,16 +1,23 @@
 ---
 title: Padrões de Frontend
 subtitle: Arquitetura e Diretrizes do Vue.js + Inertia
-last_update: 2025-12-27
+description: Diretrizes completas para desenvolvimento frontend com Vue 3, Inertia, Pinia e TanStack Query.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Arquitetura](../README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > Frontend Patterns
 
 # 🎨 Padrões de Frontend
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+**Diretrizes completas para desenvolvimento frontend com Vue 3, Inertia, Pinia e TanStack Query.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Backend Patterns](../backend-patterns/README.md) • [Database Patterns](../database-patterns/README.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Conteúdo](#-conteúdo)
 
 ## 📂 Visão Geral
 

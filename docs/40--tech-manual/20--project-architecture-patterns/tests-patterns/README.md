@@ -1,14 +1,16 @@
 ---
 title: Test Patterns
 subtitle: Padrões de Testes Automatizados
-last_update: 2025-12-27
+description: Estratégia de qualidade e testes automatizados do sistema (Unitários, Integração e E2E).
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Arquitetura](../README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > Test Patterns
 
 # 🧪 Test Patterns - Padrões de Testes
+
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 

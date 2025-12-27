@@ -1,18 +1,27 @@
 ---
 title: Bibliotecas Frontend
 subtitle: Stack Tecnológico e Dependências
-last_update: 2025-12-27
+description: Visão geral das principais bibliotecas e frameworks utilizados no frontend.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Frontend](./README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > Bibliotecas
 
-# Bibliotecas Frontend
+# 📦 Bibliotecas Frontend
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-## Principais Bibliotecas
+**Stack tecnológico, frameworks e dependências principais do frontend.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Componentes](componentes-reutilizaveis.md) • [HTTP Client](http-client.md)
+> 📑 **Índice**: [Principais](#-principais-bibliotecas) • [Utilitários](#-utilitários)
+
+## 📚 Principais Bibliotecas
 
 ### Vue (^3.5.24)
 

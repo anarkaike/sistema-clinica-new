@@ -1,22 +1,27 @@
 ---
 title: Componentes Reutilizáveis
 subtitle: Biblioteca de Componentes UI e Layouts
-last_update: 2025-12-27
+description: Guia de componentes reutilizáveis, Shadcn UI e layouts do sistema.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Frontend](./README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > Componentes
 
-# Componentes Reutilizáveis
+# 🧩 Componentes Reutilizáveis
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-> 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../../../40--entities/00--getting-started.md) - Exemplos de uso
-> - [Estrutura de Módulos](./estrutura-modulos.md) - Organização dos componentes
+**Biblioteca de componentes UI, layouts e padrões de interface.**
 
-## Visão Geral
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Estrutura de Módulos](estrutura-modulos.md) • [Entities](../../../40--entities/00--getting-started.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [UI Kit](#-ui-kit) • [Layouts](#-layouts)
+
+## 🔭 Visão Geral
 
 O sistema possui uma biblioteca rica de componentes Vue reutilizáveis que padronizam a interface e reduzem a duplicação de código.
 

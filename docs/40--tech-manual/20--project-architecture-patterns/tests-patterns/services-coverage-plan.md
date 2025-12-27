@@ -1,14 +1,16 @@
 ---
 title: Services Coverage Plan
 subtitle: Plano de Implementação de Testes
-last_update: 2025-12-27
+description: Estratégia e metas de cobertura de testes para a camada de Services.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Testes](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Test Patterns](README.md) > Services Coverage Plan
 
 # 📋 Plano de Implementação de Testes para Services
+
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 

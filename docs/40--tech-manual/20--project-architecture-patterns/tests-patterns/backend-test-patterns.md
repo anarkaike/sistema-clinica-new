@@ -1,14 +1,16 @@
 ---
 title: Backend Test Patterns
 subtitle: Padrões de Testes PHPUnit
-last_update: 2025-12-27
+description: Guia completo para testes backend com PHPUnit, setup de tenants e coverage.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Testes](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Test Patterns](README.md) > Backend Test Patterns
 
 # 🐘 Backend Test Patterns - PHPUnit
+
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 

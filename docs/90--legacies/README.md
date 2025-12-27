@@ -1,21 +1,26 @@
 ---
-title: Sistema Legado e Histórico
-subtitle: Documentação Legada
+title: Legacies
+subtitle: Sistema Legado e Histórico
 description: Documentação, esquemas e arquivos de referência do sistema legado (React/Node) para fins históricos.
-last_updated: 2025-01-XX
 author: Sistema Clínica Team
 status: deprecated
 ---
-> 🏠 [Docs](../README.md) > [Legacies](./README.md)
 
-> [!TIP]
-> **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 🍞 **Caminho**: [Home](../../README.md) > Legacies
 
-> [!WARNING]
-> **Conteúdo Depreciado**: Este diretório contém informações sobre versões antigas do sistema. Não use como referência para novas implementações.
+# 🏛️ Legacies
+
+![Status](https://img.shields.io/badge/Status-Deprecated-red)
+
+**Museu do projeto. Contém documentação, esquemas de banco de dados e arquivos de referência do sistema antigo.**
+
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../README.md) para navegar por toda a documentação do sistema.
+
+> ⚠️ **Conteúdo Depreciado**: Este diretório contém informações sobre versões antigas do sistema. Não use como referência para novas implementações.
 
 ## 📂 Visão Geral
-Museu do projeto. Contém documentação, esquemas de banco de dados e arquivos de referência do sistema antigo (React/Node ou versão anterior) que serviu de base para o sistema atual.
+
+Contém documentação, esquemas de banco de dados e arquivos de referência do sistema antigo (React/Node ou versão anterior) que serviu de base para o sistema atual.
 
 ## 📑 Conteúdo
 
@@ -26,11 +31,13 @@ Documentação específica do frontend antigo em React. Útil para entender regr
 Documentos que já foram verdade no passado mas não refletem mais a realidade do projeto atual (ex: padrões de arquitetura abandonados).
 
 ## ⚠️ Aviso Importante
+
 **NÃO USE** este conteúdo como referência para novas implementações. Use apenas para:
 1.  Entender "como era feito" para fins de migração.
 2.  Investigação arqueológica de regras de negócio obscuras.
 3.  Consultar schemas de banco de dados antigos para scripts de migração.
 
 ## 🤝 Convenções desta Pasta
+
 *   Nunca apague nada daqui, a menos que contenha dados sensíveis (senhas, chaves).
 *   Se um documento da documentação ativa ficar obsoleto, mova-o para cá ao invés de deletar.

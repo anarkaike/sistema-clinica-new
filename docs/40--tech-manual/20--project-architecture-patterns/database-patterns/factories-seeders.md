@@ -1,18 +1,27 @@
 ---
 title: Factories e Seeders
 subtitle: Dados de Teste e População Inicial
-last_update: 2025-12-27
+description: Padrões para criação de factories e seeders para testes e desenvolvimento.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Banco de Dados](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Database Patterns](README.md) > Factories e Seeders
 
-# 🌱 Factories e Seeders - Dados de Teste
+# 🌱 Factories e Seeders
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-## Visão Geral
+**Padrões para geração de dados de teste e população inicial do banco de dados.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Migrations](migrations.md) • [Tests Patterns](../tests-patterns/README.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Factories](#-factories) • [Seeders](#-seeders)
+
+## 🔭 Visão Geral
 
 O sistema usa **Factories** para criar modelos em testes e **Seeders** para popular o banco com dados iniciais ou de demonstração.
 

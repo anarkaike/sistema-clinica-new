@@ -1,14 +1,16 @@
 ---
 title: Design Patterns
 subtitle: Padrões de Projeto (GoF) e Arquiteturais
-last_update: 2025-12-27
+description: Catálogo dos padrões de design (Factory, Adapter, Observer, etc.) aplicados na arquitetura do sistema.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Arquitetura](../README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > Design Patterns
 
-# 🎨 Design Patterns - Padrões de Projeto
+# 🎨 Design Patterns
+
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
 Esta seção documenta os padrões de design de software "GoF" ou arquiteturais aplicados especificamente neste projeto.
 

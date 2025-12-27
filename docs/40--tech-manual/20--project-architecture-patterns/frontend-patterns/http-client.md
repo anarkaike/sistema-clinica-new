@@ -1,18 +1,27 @@
 ---
 title: HTTP Client
-subtitle: Cliente HTTP Padronizado
-last_update: 2025-12-27
+subtitle: Axios, Interceptors e Cache
+description: Padrões para requisições HTTP, tratamento de erros e cache no frontend.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Frontend](./README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > HTTP Client
 
-# HTTP Client - Cliente HTTP Padronizado
+# 🌐 HTTP Client
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-## Visão Geral
+**Cliente HTTP padronizado com suporte a ETag, interceptors de autenticação e cancelamento automático.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [TanStack Query](tanstack-query.md) • [Backend Patterns](../backend-patterns/error-handling.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Funcionalidades](#-funcionalidades) • [Uso](#-uso-básico)
+
+## 🔭 Visão Geral
 
 O sistema usa um cliente HTTP único em `resources/js/services/http.ts` que fornece funcionalidades avançadas como cache ETag, interceptors de autenticação e cancelamento de requests.
 
