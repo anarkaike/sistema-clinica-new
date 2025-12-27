@@ -58,6 +58,83 @@ A base de tudo. Se você não ler isso, vai escrever código legado no dia 1.
 
 ---
 
+## 📂 Detalhamento por Diretório
+
+Explicação detalhada do que você encontrará em cada pasta deste manual.
+
+### [`20--project-architecture-patterns`](20--project-architecture-patterns/) (Padrões de Arquitetura)
+Define as regras do jogo. O [README](20--project-architecture-patterns/README.md) é o ponto de partida.
+*   **[backend-patterns](20--project-architecture-patterns/backend-patterns/)**: Padrões Laravel ([Controllers](20--project-architecture-patterns/backend-patterns/controllers.md), [Services](20--project-architecture-patterns/backend-patterns/services.md), [Repositories](20--project-architecture-patterns/backend-patterns/repositories.md), [Models](20--project-architecture-patterns/backend-patterns/models.md)).
+*   **[business-patterns](20--project-architecture-patterns/business-patterns/)**: Regras de negócio específicas por domínio (Ex: [Agendamentos](20--project-architecture-patterns/business-patterns/appointments/README.md)).
+*   **[database-patterns](20--project-architecture-patterns/database-patterns/)**: Estrutura de dados, [Migrations](20--project-architecture-patterns/database-patterns/migrations.md) e [Multi-tenancy](20--project-architecture-patterns/database-patterns/memberships.md).
+*   **[frontend-patterns](20--project-architecture-patterns/frontend-patterns/)**: Arquitetura Vue.js, [Estrutura de Módulos](20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md) e [Componentes](20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md).
+*   **[tests-patterns](20--project-architecture-patterns/tests-patterns/)**: Estratégias de teste ([Backend](20--project-architecture-patterns/tests-patterns/backend-test-patterns.md), [Frontend](20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md), [E2E](20--project-architecture-patterns/tests-patterns/playwright.md)).
+
+### [`40--entities`](40--entities/) (Entidades)
+O Dicionário de Dados do sistema.
+*   **[entities](40--entities/entities/)**: Documentação individual de cada Model (ex: [Patient](40--entities/entities/patient.entity.md), [Appointment](40--entities/entities/appointment.entity.md)).
+*   **Guias**: [Como criar nova entidade](40--entities/11--new-entity-guide.md) e [Lista de Páginas](40--entities/22--entity-page-list.md).
+
+### [`50--devops`](50--devops/) (DevOps)
+Infraestrutura e Deploy.
+*   [Blueprint do Render](50--devops/render-blueprint.md).
+
+### [`60--known-errors`](60--known-errors/) (Erros Conhecidos)
+Base de conhecimento para troubleshooting.
+
+### [`80--backlog`](80--backlog/) (Débitos Técnicos)
+Lista de melhorias técnicas e refatorações pendentes.
+
+---
+
+## 🗺️ Mapa da Documentação
+
+Abaixo, a estrutura completa em árvore deste diretório:
+
+- **[`40--tech-manual/`](./)**
+    - [`README.md`](README.md): Este arquivo.
+    - [`00--database-migration.md`](00--database-migration.md): Estratégia de migração do legado.
+    - [`00--lookups.md`](00--lookups.md): Documentação de tabelas auxiliares.
+    - [`00--nomenclatura.md`](00--nomenclatura.md): Padrões de nomenclatura do projeto.
+    - [`i18n.md`](i18n.md): Guia de internacionalização.
+    - **[`20--project-architecture-patterns/`](20--project-architecture-patterns/)**
+        - [`README.md`](20--project-architecture-patterns/README.md): Índice de padrões.
+        - **[`backend-patterns/`](20--project-architecture-patterns/backend-patterns/)**
+            - [`ai-services.md`](20--project-architecture-patterns/backend-patterns/ai-services.md): Integração com IA.
+            - [`authorization.md`](20--project-architecture-patterns/backend-patterns/authorization.md): ACL e Policies.
+            - [`controllers.md`](20--project-architecture-patterns/backend-patterns/controllers.md): Padrão de Controllers.
+            - [`models.md`](20--project-architecture-patterns/backend-patterns/models.md): Padrão de Models Eloquent.
+            - [`multi-tenancy.md`](20--project-architecture-patterns/backend-patterns/multi-tenancy.md): Arquitetura Multi-tenant.
+            - [`services.md`](20--project-architecture-patterns/backend-patterns/services.md): Service Layer.
+            - [`sync-endpoints.md`](20--project-architecture-patterns/backend-patterns/sync-endpoints.md): Sincronização offline-first.
+        - **[`business-patterns/`](20--project-architecture-patterns/business-patterns/)**
+            - **[`appointments/`](20--project-architecture-patterns/business-patterns/appointments/)**: Regras de Agendamento.
+            - **[`businesses/`](20--project-architecture-patterns/business-patterns/businesses/)**: Regras de Clínicas.
+            - **[`users/`](20--project-architecture-patterns/business-patterns/users/)**: Regras de Usuários.
+        - **[`database-patterns/`](20--project-architecture-patterns/database-patterns/)**
+            - [`migrations.md`](20--project-architecture-patterns/database-patterns/migrations.md): Padrão de Migrations.
+            - [`factories-seeders.md`](20--project-architecture-patterns/database-patterns/factories-seeders.md): Factories e Seeders.
+        - **[`frontend-patterns/`](20--project-architecture-patterns/frontend-patterns/)**
+            - [`estrutura-modulos.md`](20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md): Arquitetura Modular Vue.
+            - [`catalog-pattern.md`](20--project-architecture-patterns/frontend-patterns/catalog-pattern.md): Gerenciamento de Estado (Pinia).
+            - [`tanstack-query.md`](20--project-architecture-patterns/frontend-patterns/tanstack-query.md): Data Fetching.
+        - **[`tests-patterns/`](20--project-architecture-patterns/tests-patterns/)**
+            - [`backend-test-patterns.md`](20--project-architecture-patterns/tests-patterns/backend-test-patterns.md): Testes PHPUnit.
+            - [`frontend-test-patterns.md`](20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md): Testes Vitest.
+            - [`playwright.md`](20--project-architecture-patterns/tests-patterns/playwright.md): Testes E2E.
+    - **[`40--entities/`](40--entities/)**
+        - [`README.md`](40--entities/README.md): Índice de Entidades.
+        - **[`entities/`](40--entities/entities/)**: (Contém documentação de todas as 25+ entidades do sistema).
+    - **[`50--devops/`](50--devops/)**
+        - [`README.md`](50--devops/README.md): Guia DevOps.
+        - [`render-blueprint.md`](50--devops/render-blueprint.md): Deploy no Render.
+    - **[`60--known-errors/`](60--known-errors/)**
+        - [`README.md`](60--known-errors/README.md): Erros comuns e soluções.
+    - **[`80--backlog/`](80--backlog/)**
+        - [`README.md`](80--backlog/README.md): Débitos técnicos.
+
+---
+
 <div align="center">
   <small>Alpha Clinic Docs • Manual Técnico</small>
 </div>
