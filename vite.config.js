@@ -4,6 +4,7 @@ import laravel from 'laravel-vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import os from 'os'
+import { VueMcp } from 'vite-plugin-vue-mcp'
 
 function getLocalIPv4() {
   const nets = os.networkInterfaces()
@@ -54,6 +55,7 @@ export default defineConfig({
             refresh: true,
         }),
         vue(),
+        VueMcp(),
         tailwindcss(),
     ],
     server: {

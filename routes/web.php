@@ -10,6 +10,11 @@ use Illuminate\Support\Facades\Log;
 
 Route::get('/', fn () => redirect('/login'));
 
+Route::get('/test-log', function () {
+    Log::info('Test backend log entry from web route.');
+    return 'Log entry added!';
+});
+
 // Rota para alterar o idioma
 Route::post('/locale', [\App\Http\Controllers\LocaleController::class, 'setLocale'])->name('locale.set');
 

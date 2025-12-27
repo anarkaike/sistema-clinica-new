@@ -131,5 +131,8 @@ return [
 
 
     'providers' => \Illuminate\Support\ServiceProvider::defaultProviders()
+        ->merge([
+            Laravel\Boost\BoostServiceProvider::class,
+        ])
         ->toArray(),
 ];

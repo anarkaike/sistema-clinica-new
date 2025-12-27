@@ -4,7 +4,7 @@ import { UserSchema, CreateUserInput, UpdateUserInput } from '../domain/validati
 import { getEntityFieldOptions } from '@modules/lookups/entity'
 
 const api = createEntityApi({
-  basePath: '/users',
+  basePath: '/v1/users',
   syncPath: '/v1/users/sync',
   // ⚠️ NOTA: users NÃO têm business_id diretamente - a API retorna membership data
   normalizeListItem: (u: any, business_id: number) => UserSchema.parse(u) as User,
