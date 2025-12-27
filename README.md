@@ -62,28 +62,28 @@ Ferramentas selecionadas para garantir performance, tipagem estática e manuteni
 
 | Categoria | Tecnologia | Versão | Propósito |
 | :--- | :--- | :--- | :--- |
-| **Backend** | **Laravel** | `12.0` | Framework core. |
-| | **PHP** | `8.2` | Linguagem base com strict typing. |
-| | **[Laravel Sanctum](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md)** | `4.2` | Autenticação SPA e API Tokens. |
-| | **[Laravel Orion](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)** | `2.23` | APIs RESTful rápidas e padronizadas. |
-| | **MailerSend** | `2.12` | Gateway transacional de e-mails. |
-| | **Flysystem S3** | `3.0` | Abstração de armazenamento em nuvem. |
-| **Frontend** | **Vue.js** | `3.5` | Framework reativo (Composition API). |
-| | **TypeScript** | `5.6` | Superset tipado para JavaScript (Strict). |
-| | **Inertia.js** | `2.0` | Monolito moderno (SPA sem complexidade de API). |
-| | **Tailwind CSS** | `4.0` | Estilização utility-first (nova engine). |
-| | **Ant Design Vue** | `4.2` | Biblioteca de componentes UI Enterprise. |
-| | **[Pinia](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/catalog-pattern.md)** | `3.0` | Gerenciamento de estado global. |
-| | **[TanStack Query](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/tanstack-query.md)** | `5.0` | Gerenciamento de estado de servidor (caching). |
-| | **[Vee-Validate + Zod](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md)** | `4.15` | Validação de formulários e schemas. |
-| | **ApexCharts** | `3.0` | Dashboards e visualização de dados. |
-| | **FullCalendar** | `6.1` | Gestão complexa de agendas e eventos. |
-| | **Day.js** | `1.11` | Manipulação leve de datas e timezones. |
-| **Dados** | **PostgreSQL** | `14+` | Banco de dados relacional. |
-| | **Redis** | `7.0` | Cache e Filas (recomendado para prod). |
-| **QA** | **[Playwright](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/playwright.md)** | `1.57` | Testes End-to-End (E2E). |
-| | **[Vitest](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md)** | `4.0` | Testes Unitários de Componentes Frontend. |
-| | **[PHPUnit](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md)** | `11.5` | Testes Unitários e de Feature Backend. |
+| **Backend** | **[Laravel](docs/55--tech-stack/laravel.md)** | `12.0` | Framework core. |
+| | **[PHP](docs/55--tech-stack/php.md)** | `8.2` | Linguagem base com strict typing. |
+| | **[Laravel Sanctum](docs/55--tech-stack/laravel-sanctum.md)** | `4.2` | Autenticação SPA e API Tokens. |
+| | **[Laravel Orion](docs/55--tech-stack/laravel-orion.md)** | `2.23` | APIs RESTful rápidas e padronizadas. |
+| | **[MailerSend](docs/55--tech-stack/mailersend.md)** | `2.12` | Gateway transacional de e-mails. |
+| | **[Flysystem S3](docs/55--tech-stack/flysystem-s3.md)** | `3.0` | Abstração de armazenamento em nuvem. |
+| **Frontend** | **[Vue.js](docs/55--tech-stack/vue.md)** | `3.5` | Framework reativo (Composition API). |
+| | **[TypeScript](docs/55--tech-stack/typescript.md)** | `5.6` | Superset tipado para JavaScript (Strict). |
+| | **[Inertia.js](docs/55--tech-stack/inertia.md)** | `2.0` | Monolito moderno (SPA sem complexidade de API). |
+| | **[Tailwind CSS](docs/55--tech-stack/tailwind-css.md)** | `4.0` | Estilização utility-first (nova engine). |
+| | **[Ant Design Vue](docs/55--tech-stack/ant-design-vue.md)** | `4.2` | Biblioteca de componentes UI Enterprise. |
+| | **[Pinia](docs/55--tech-stack/pinia.md)** | `3.0` | Gerenciamento de estado global. |
+| | **[TanStack Query](docs/55--tech-stack/tanstack-query.md)** | `5.0` | Gerenciamento de estado de servidor (caching). |
+| | **[Vee-Validate + Zod](docs/55--tech-stack/vee-validate-zod.md)** | `4.15` | Validação de formulários e schemas. |
+| | **[ApexCharts](docs/55--tech-stack/apexcharts.md)** | `3.0` | Dashboards e visualização de dados. |
+| | **[FullCalendar](docs/55--tech-stack/fullcalendar.md)** | `6.1` | Gestão complexa de agendas e eventos. |
+| | **[Day.js](docs/55--tech-stack/dayjs.md)** | `1.11` | Manipulação leve de datas e timezones. |
+| **Dados** | **[PostgreSQL](docs/55--tech-stack/postgresql.md)** | `14+` | Banco de dados relacional. |
+| | **[Redis](docs/55--tech-stack/redis.md)** | `7.0` | Cache e Filas (recomendado para prod). |
+| **QA** | **[Playwright](docs/55--tech-stack/playwright.md)** | `1.57` | Testes End-to-End (E2E). |
+| | **[Vitest](docs/55--tech-stack/vitest.md)** | `4.0` | Testes Unitários de Componentes Frontend. |
+| | **[PHPUnit](docs/55--tech-stack/phpunit.md)** | `11.5` | Testes Unitários e de Feature Backend. |
 
 ---
 
