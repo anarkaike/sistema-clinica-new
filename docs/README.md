@@ -93,7 +93,7 @@ Obrigatório no final de cada arquivo para manter a teia de conhecimento conecta
 #### 📄 Detalhamento dos Templates
 Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicação de seus blocos internos.
 
-##### 1. Folder README (`00-folder-readme.md`)
+##### 1. Folder README ([`00-folder-readme.md`](doc-templates/00-folder-readme.md))
 *   **Propósito**: Atuar como o "Index" ou "Capa" de cada diretório. Nenhum diretório deve existir sem um README explicativo.
 *   **Visão**: Quem entra na pasta deve entender em 5 segundos: O que tem aqui? Quem cuida disso? O que é importante?
 *   **Estrutura Interna**:
@@ -101,7 +101,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `📑 Conteúdo`: Lista curada dos arquivos mais importantes (não liste tudo, apenas o vital).
     *   `🤝 Convenções Locais`: Regras que só valem ali (ex: "Aqui usamos Snake Case").
 
-##### 2. Entidade de Dados (`01-entity.md`)
+##### 2. Entidade de Dados ([`01-entity.md`](doc-templates/01-entity.md))
 *   **Propósito**: Documentar um "Objeto de Negócio" (Model) de ponta a ponta (Banco -> Backend -> Frontend).
 *   **Visão**: Eliminar a necessidade de abrir o banco de dados para entender uma tabela.
 *   **Estrutura Interna**:
@@ -110,7 +110,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🔒 Regras & Policies`: Quem pode criar, editar, ver? (Authorization).
     *   `💻 Implementação`: Rotas da API, Observers, e onde estão os arquivos Vue relacionados.
 
-##### 3. Padrão Técnico (`02-tech-pattern.md`)
+##### 3. Padrão Técnico ([`02-tech-pattern.md`](doc-templates/02-tech-pattern.md))
 *   **Propósito**: Registrar decisões de arquitetura e padrões de código (ADRs - Architecture Decision Records).
 *   **Visão**: Evitar "re-inventar a roda" e debates circulares. Se decidimos um padrão, ele vira lei.
 *   **Estrutura Interna**:
@@ -119,7 +119,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🛠 Implementação`: Como fazer na prática (Snippets de código, estrutura de pastas).
     *   `⚠️ Anti-Patterns`: O que **NÃO** fazer. Vacinas contra erros comuns.
 
-##### 4. Tarefa / Feature (`03-task-feature.md`)
+##### 4. Tarefa / Feature ([`03-task-feature.md`](doc-templates/03-task-feature.md))
 *   **Propósito**: Especificação técnica de uma demanda antes de escrever código (Tech Spec).
 *   **Visão**: "Pensar antes de codar". Reduzir retrabalho alinhando expectativas técnicas e de negócio.
 *   **Estrutura Interna**:
@@ -127,7 +127,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🛠 Plano de Implementação`: Checklist técnico dividido em Backend, Frontend e Validação.
     *   `❓ Dúvidas & Riscos`: Mapeamento prévio de bloqueios (ex: dependência de API externa).
 
-##### 5. Análise / RFC (`04-analysis-rfc.md`)
+##### 5. Análise / RFC ([`04-analysis-rfc.md`](doc-templates/04-analysis-rfc.md))
 *   **Propósito**: Investigação profunda de problemas complexos ou propostas de grandes mudanças (Request for Comments).
 *   **Visão**: Debugar com método científico (Hipótese -> Teste -> Conclusão).
 *   **Estrutura Interna**:
@@ -136,7 +136,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🔍 Processo`: Diário de bordo da investigação (Logs, Queries, Tentativas).
     *   `💡 Conclusão`: Veredito final e recomendação de correção.
 
-##### 6. Guia do Usuário (`05-user-guide.md`)
+##### 6. Guia do Usuário ([`05-user-guide.md`](doc-templates/05-user-guide.md))
 *   **Propósito**: Ensinar o usuário final a realizar uma tarefa no sistema.
 *   **Visão**: Empatia total. Linguagem simples, sem "technobabble" (jargão técnico).
 *   **Estrutura Interna**:
@@ -144,7 +144,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `📸 Screenshots`: Imagens ilustrativas (obrigatório).
     *   `❓ FAQ / Troubleshooting`: "Se der erro, faça isso". Antecipar frustrações.
 
-##### 7. Bug Report (`06-bug-error.md`)
+##### 7. Bug Report ([`06-bug-error.md`](doc-templates/06-bug-error.md))
 *   **Propósito**: Padronizar o relato de erros para facilitar a reprodução e correção.
 *   **Visão**: Um bug mal relatado é um bug não corrigido. Fatos > Opiniões.
 *   **Estrutura Interna**:
@@ -152,7 +152,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `📸 Evidências`: Prints, Logs do Backend, Logs do Console (obrigatório).
     *   `🕵️‍♂️ Análise Técnica`: Espaço para o dev documentar a causa raiz (Root Cause Analysis).
 
-##### 8. Regra de Negócio (`07-business-rule.md`)
+##### 8. Regra de Negócio ([`07-business-rule.md`](doc-templates/07-business-rule.md))
 *   **Propósito**: Isolar e documentar uma lógica de negócio complexa e reutilizável.
 *   **Visão**: Regras de negócio não devem ficar escondidas em `if/else` no código. Devem ser explícitas.
 *   **Estrutura Interna**:
@@ -160,7 +160,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🧪 Cenários (Gherkin)`: "Dado que... Quando... Então...". Testes de aceitação legíveis.
     *   `💻 Implementação`: Onde essa regra vive no código (Service/Class) e snippet.
 
-##### 9. Item de Tech Stack (`08-tech-stack-item.md`)
+##### 9. Item de Tech Stack ([`08-tech-stack-item.md`](doc-templates/08-tech-stack-item.md))
 *   **Propósito**: Justificar e explicar o uso de uma tecnologia específica no projeto.
 *   **Visão**: Cada dependência é um compromisso. Precisamos saber por que "casamos" com ela.
 *   **Estrutura Interna**:
@@ -370,5 +370,5 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
 ---
 
 <div align="center">
-  <small>Documentação mantida com 💜 pelo time Alpha Clinic</small>
+  <small>Documentação markdown mantida com 💜</small>
 </div>
