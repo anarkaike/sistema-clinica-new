@@ -241,13 +241,15 @@ Nossa pirâmide de testes é:
 ## 🚀 Instalação e Configuração
 
 ### Pré-requisitos
-Certifique-se de ter instalado:
 *   [PHP 8.2+](https://www.php.net/)
 *   [Composer](https://getcomposer.org/)
 *   [Node.js 20+](https://nodejs.org/)
 *   [PostgreSQL 14+](https://www.postgresql.org/) (Ou use Docker)
 
-### Opção A: Com Docker (Sail) 🐳
+---
+
+### Opção A: Com Laravel Sail (Recomendado) ⛵
+O Sail é uma interface leve para interagir com o Docker no ambiente Laravel.
 
 1.  **Instale as dependências**
     ```bash
@@ -264,50 +266,67 @@ Certifique-se de ter instalado:
     ./vendor/bin/sail artisan key:generate
     ./vendor/bin/sail artisan migrate --seed
     ```
-4.  **Levante a aplicação**
+4.  **Acesse a Aplicação**
+    *   URL: [http://localhost:80](http://localhost:80) (O Sail expõe na porta 80 por padrão, configure no docker-compose.yml se necessário)
+
+---
+
+### Opção B: Com Docker Compose Puro 🐳
+Para quem prefere gerenciar os containers diretamente sem o wrapper do Sail.
+
+1.  **Configure o Ambiente**
     ```bash
-    ./vendor/bin/sail composer dev
+    cp .env.example .env
     ```
-5.  **Acesse a aplicação**: `http://localhost:8000`
+2.  **Inicie os Containers**
+    ```bash
+    docker-compose up -d
+    ```
+3.  **Setup da Aplicação**
+    Execute os comandos dentro do container `app`:
+    ```bash
+    docker-compose exec app composer install
+    docker-compose exec app php artisan key:generate
+    docker-compose exec app php artisan migrate --seed
+    ```
+4.  **Acesse a Aplicação**
+    *   URL: [http://localhost:8080](http://localhost:8080) (Porta definida no `docker-compose.yml`)
 
-### Opção B: Sem Docker (Manual) 🛠️
+---
 
-1.  **Instale as dependências**
+### Opção C: Manualmente (Sem Docker) 🛠️
+Para rodar serviços nativamente na máquina do jeito antigo (requer PHP, Node e Postgres instalados).
+
+1.  **Instalação e Configuração**
     ```bash
     composer install
     npm install
-    ```
-
-2.  **Copie .env**
-    ```bash
-    mv .env.example .env
-    ```
-
-2.  **Crie Banco de Dados**
-    *   Crie uma base de dados vazia no PostgreSQL.
-    *   Configure o banco de dados no `.env` (DB_HOST, DB_DATABASE, etc).
-
-3.  **Gerando a chave de aplicação**
-    ```bash
+    cp .env.example .env
     php artisan key:generate
     ```
-
-3.  **Popule o Banco de Dados**
-    Popule com os dados iniciais do projeto.
-    ```bash
-    php artisan migrate --seed
-    ```
-4.  **Levante a Aplicação**
-    Inicie todos os serviços (Server, Queue, Vite) com um único comando:
+2.  **Banco de Dados**
+    *   Crie um banco PostgreSQL vazio (ex: `clinica`).
+    *   Configure o `.env` (DB_HOST, DB_PASSWORD, etc).
+    *   Rode as migrações: `php artisan migrate --seed`
+3.  **Executar**
     ```bash
     composer dev
     ```
-5.  **Acesse a aplicação**: `http://localhost:8000`
+4.  **Acesse a Aplicação**
+    *   URL: [http://localhost:8000](http://localhost:8000)
+
 ---
 
-## 🔑 Ambiente Demo (Credenciais)
+## 🔑 Ambiente Demo (Dados Pré-populados)
 
-Use as credenciais abaixo para explorar os diferentes perfis de acesso no ambiente local ou de staging.
+O **Ambiente Demo** é um cenário pronto para uso imediato, populado automaticamente pelos [Seeders](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/factories-seeders.md) durante a instalação (`migrate --seed`).
+
+**Objetivo:** Permitir testes rápidos, demonstração de funcionalidades e desenvolvimento sem a necessidade de cadastrar dados manualmente. O banco já vem com:
+*   🏢 **Clínicas (Tenants)** configuradas.
+*   👥 **Usuários** com diferentes perfis e permissões.
+*   📅 **Agendamentos**, Pacientes e Prontuários fictícios.
+
+Use as credenciais abaixo para explorar os diferentes perfis:
 
 | Role | E-mail | Senha | Acesso |
 | :--- | :--- | :--- | :--- |
