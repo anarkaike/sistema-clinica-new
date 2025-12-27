@@ -88,6 +88,15 @@ If you encounter an error that contradicts the documentation or if you fix a bug
 - **NEVER** assume a package is installed.
 - **ALWAYS** check `package.json` or `composer.json` before importing.
 
+### 5. ⚡ Hybrid Architecture (Inertia + API)
+- **Controller Responsibility**: Controllers defined in `routes/web.php` return `Inertia::render('Path/To/Page')`.
+- **Async First**: Once the page loads, **ALL** interactions (CRUD, Search, Pagination) must use async JSON requests via the standardized Data Layer (`modules/{domain}/data`).
+  - **NEVER** use full page reloads for actions.
+- **UI/UX Protocol**:
+  - **Always** block buttons/inputs during async operations (`isLoading` prop).
+  - **Always** use `debounce` (300-500ms) for search/filter inputs.
+  - **Always** provide visual feedback (Toasts) for success/error.
+
 ## 🧪 Testing Philosophy
 - **Colocation**: Frontend tests live inside the module: `resources/js/modules/{domain}/__tests__`.
 - **Backend Tests**: Feature tests live in `tests/Feature/{Domain}` (PHPUnit).
