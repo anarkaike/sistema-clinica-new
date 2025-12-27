@@ -164,6 +164,7 @@ Após executar os seeders, você pode acessar o sistema. As credenciais são exi
 
 ### Inteligência Artificial
 - Sistema de sugestões de IA para correção de erros (integração automática com logs)
+- **AiLogProcessor**: Ferramenta MCP avançada para análise consolidada de logs (Frontend + Backend + DB).
 - Suporte a múltiplos provedores (Gemini, OpenAI) com fallback automático
 
 ### Frontend
