@@ -1,3 +1,11 @@
+---
+title: Guia - [Título do Guia]
+subtitle: [Subtítulo Opcional]
+description: [Descrição curta]
+author: [Nome]
+status: active
+---
+
 > 🍞 **Caminho**: [Home](../../README.md) > [Manuais](../README.md) > [Título do Guia]
 
 # 📖 Guia: [Título do Fluxo/Funcionalidade]

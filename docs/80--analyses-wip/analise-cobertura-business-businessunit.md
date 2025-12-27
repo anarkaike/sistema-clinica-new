@@ -1,10 +1,20 @@
-# Análise de Cobertura de Testes - Business e BusinessUnit
+---
+title: Análise de Cobertura de Testes - Business e BusinessUnit
+subtitle: Business e BusinessUnit Services
+description: Análise detalhada da cobertura de testes para Business e BusinessUnit Services, identificando lacunas e propondo melhorias.
+last_updated: 2025-01-11
+author: Sistema Clínica Team
+status: draft
+---
+> 🏠 [Docs](../README.md) > [Analyses WIP](./README.md) > Business e BusinessUnit
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](README.md) para navegar por toda a documentação do sistema.
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
 
-> 🔗 **Documentação Relacionada**: 
-> - [Padrões de Testes Backend](padroes-testes/backend.md) - Padrões gerais de testes
-> - [Plano de Cobertura de Services](padroes-testes/services-coverage-plan.md) - Plano de implementação
+> [!NOTE]
+> **Documentação Relacionada**: 
+> - [Padrões de Testes Backend](../40--tech-manual/20--project-architecture-patterns/tests-patterns/backend.md) - Padrões gerais de testes
+> - [Plano de Cobertura de Services](../40--tech-manual/20--project-architecture-patterns/tests-patterns/services-coverage-plan.md) - Plano de implementação
 
 ## 📊 Resumo Executivo
 

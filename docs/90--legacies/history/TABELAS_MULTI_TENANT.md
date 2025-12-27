@@ -1,6 +1,20 @@
-# Análise de Tabelas Multi-Tenant
+---
+title: Análise de Tabelas Multi-Tenant
+subtitle: Tabelas Multi-Tenant Legadas
+description: Análise das tabelas multi-tenant do sistema legado.
+last_updated: 2025-01-XX
+author: Sistema Clínica Team
+status: deprecated
+---
+> 🏠 [Docs](../../README.md) > [Legacies](../README.md) > [History](../README.md) > Tabelas Multi-Tenant
 
-> ⚠️ **DOCUMENTAÇÃO HISTÓRICA**: Este documento refere-se ao sistema legado e é mantido apenas para referência histórica. Para documentação atual do sistema Laravel, veja [docs/README.md](../README.md) e [docs/database-migration.md](../database-migration.md).
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../../README.md) para navegar por toda a documentação do sistema.
+
+> [!WARNING]
+> **Documentação Histórica**: Este documento refere-se ao sistema legado e é mantido apenas para referência histórica.
+
+
 
 ## Tabelas com business_id E business_unit_id
 

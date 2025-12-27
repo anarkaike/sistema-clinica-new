@@ -1,3 +1,11 @@
+---
+title: Task [ID] - [Título da Tarefa]
+subtitle: [Subtítulo Opcional]
+description: [Descrição curta]
+author: [Nome]
+status: backlog
+---
+
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task [ID]
 
 # ✅ Task: [ID] - [Título da Tarefa]

@@ -1,7 +1,25 @@
-# 📊 Análise de Cobertura de Testes - ApiKeys
+---
+title: Análise de Cobertura de Testes - ApiKeys
+subtitle: Cobertura ApiKeys
+description: Análise de gaps na cobertura de testes do fluxo completo de api_keys.
+author: Sistema Clínica Team
+status: draft
+---
 
-> **Data**: 2025-01-XX  
-> **Status**: Análise completa realizada
+> 🍞 **Caminho**: [Home](../README.md) > [Análises](./README.md) > Cobertura ApiKeys
+
+# 🧪 Análise de Cobertura de Testes: ApiKeys
+
+**Análise de gaps na cobertura de testes do fluxo completo de api_keys e plano de aumento de cobertura priorizado.**
+
+> 📅 **Última Atualização**: 2025-01-11 | 👤 **Autor**: Sistema Clínica Team
+>
+> ![Status](https://img.shields.io/badge/Status-Draft-gray?style=flat-square)
+
+---
+
+> 🔗 **Relacionados**: [Padrões de Testes](../40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md)
+> 📑 **Índice**: [Resumo](#-sumário-executivo) • [Estrutura](#-estrutura-da-entidade-apikeys) • [Testes Existentes](#-testes-existentes) • [Gaps](#-gaps-identificados) • [Plano](#-plano-de-aumento-de-cobertura)
 
 ## 📋 Sumário Executivo
 

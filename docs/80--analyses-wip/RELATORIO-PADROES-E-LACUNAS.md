@@ -1,9 +1,25 @@
-# Relatório de Análise de Padrões e Lacunas na Documentação
+---
+title: Relatório de Padrões e Lacunas
+subtitle: Análise de Conformidade e Lacunas na Documentação
+description: Relatório detalhado dos padrões implementados no projeto e identificação de lacunas na documentação.
+author: Sistema Clínica Team
+status: draft
+---
 
-**Data:** 2025-01-XX  
-**Escopo:** Análise completa dos padrões implementados no projeto e identificação de lacunas na documentação
+> 🍞 **Caminho**: [Home](../README.md) > [Análises](./README.md) > Padrões e Lacunas
+
+# 🔍 Relatório de Análise de Padrões e Lacunas na Documentação
+
+**Análise completa dos padrões implementados no projeto e identificação de lacunas na documentação.**
+
+> 📅 **Última Atualização**: 2025-01-11 | 👤 **Autor**: Sistema Clínica Team
+>
+> ![Status](https://img.shields.io/badge/Status-Draft-gray?style=flat-square)
 
 ---
+
+> 🔗 **Relacionados**: [Manual Técnico](../40--tech-manual/README.md)
+> 📑 **Índice**: [Sumário](#-sumário-executivo) • [Backend](#1-padrões-de-arquitetura-backend) • [Frontend](#2-padrões-de-arquitetura-frontend)
 
 ## 📋 Sumário Executivo
 
@@ -11,7 +27,7 @@ Este relatório apresenta uma análise detalhada dos padrões arquiteturais, de 
 
 ### Principais Descobertas
 
-1. **Padrões bem documentados:** i18n, Lookups, Adição de Entidades, UI para Agentes
+1. **Padrões bem documentados:** [i18n](../40--tech-manual/i18n.md), [Lookups](../40--tech-manual/00--lookups.md), Adição de Entidades, UI para Agentes
 2. **Padrões parcialmente documentados:** Multi-tenancy, Sync/Delta, Catalog Pattern
 3. **Padrões não documentados:** ResourceController, Repositories, Services, Observers, Testes
 4. **Lacunas críticas:** Padrões de testes, estrutura de módulos frontend, convenções de nomenclatura
@@ -68,7 +84,7 @@ Criar `docs/padroes-backend/controllers.md` com:
 - Usado em: `ServiceController`, `UserController`, `RoleController`, `PatientController`, etc.
 
 **Documentação Existente:**
-- Mencionado em `guia-adicao-entidade.md` mas sem detalhes de implementação
+- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md) mas sem detalhes de implementação
 
 **Lacuna:**
 - Falta exemplo completo de uso
@@ -101,7 +117,7 @@ Expandir seção em `guia-adicao-entidade.md` ou criar `docs/padroes-backend/syn
    - Usado em: `User`, `Service`, `Role`, etc.
 
 **Documentação Existente:**
-- Mencionado em `guia-adicao-entidade.md` mas sem detalhes
+- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md) mas sem detalhes
 
 **Lacuna:**
 - Não explica quando usar cada trait
@@ -149,7 +165,7 @@ Criar `docs/padroes-backend/models.md` com:
 - 90+ Resources implementados
 
 **Documentação Existente:**
-- Mencionado em `guia-adicao-entidade.md`
+- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md)
 
 **Lacuna:**
 - Não explica por que usar `iso()` vs `toIso8601String()` direto
@@ -199,7 +215,7 @@ Criar `docs/padroes-backend/authorization.md`
 - Update usa `sometimes` para PATCH parcial
 
 **Documentação Existente:**
-- Mencionado em `guia-adicao-entidade.md`
+- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md)
 
 **Lacuna:**
 - Não explica estrutura de regras Orion
@@ -265,7 +281,7 @@ Criar `docs/padroes-backend/services.md`
 - Usa `TenantContext` para obter `business_id`
 
 **Documentação Existente:**
-- Mencionado em `guia-adicao-entidade.md` para Users
+- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md) para Users
 
 **Lacuna:**
 - Não há documentação geral sobre Observers
@@ -292,7 +308,7 @@ Criar `docs/padroes-backend/observers.md`
   - Cache de `business.locale` na sessão
 
 **Documentação Existente:**
-- Mencionado em `i18n.md` mas focado em locale
+- Mencionado em [i18n.md](../40--tech-manual/i18n.md) mas focado em locale
 
 **Lacuna:**
 - Não há documentação completa sobre multi-tenancy
@@ -314,7 +330,7 @@ Criar `docs/padroes-backend/multi-tenancy.md`
 - Define `App::setLocale()`
 
 **Documentação Existente:**
-- Bem documentado em `docs/i18n.md`
+- Bem documentado em [i18n.md](../40--tech-manual/i18n.md)
 
 ---
 
@@ -369,7 +385,7 @@ modules/<entidade>/
 ```
 
 **Documentação Existente:**
-- Estrutura mencionada em `guia-adicao-entidade.md`
+- Estrutura mencionada em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md)
 
 **Lacuna:**
 - Não explica propósito de cada pasta
@@ -399,7 +415,7 @@ Criar `docs/padroes-frontend/estrutura-modulos.md`
 - `resources/js/common/storage/catalogPersist.ts`
 
 **Documentação Existente:**
-- Mencionado em `guia-adicao-entidade.md` mas sem detalhes técnicos
+- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md) mas sem detalhes técnicos
 
 **Lacuna:**
 - Não explica arquitetura do catalog
@@ -431,7 +447,7 @@ Criar `docs/padroes-frontend/catalog-pattern.md`
 - `resources/js/common/queries/entityQueriesFactory.ts`
 
 **Documentação Existente:**
-- Mencionado em `guia-adicao-entidade.md`
+- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md)
 
 **Lacuna:**
 - Não explica estratégia de cache/staleTime
@@ -460,7 +476,7 @@ Expandir seção em `guia-adicao-entidade.md` ou criar `docs/padroes-frontend/ta
 - `resources/js/common/api/entityApiFactory.ts`
 
 **Documentação Existente:**
-- Mencionado em `guia-adicao-entidade.md`
+- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md)
 
 **Lacuna:**
 - Não explica normalização
@@ -484,7 +500,7 @@ Expandir seção em `guia-adicao-entidade.md`
 - `ListEntityItem` - item padrão de lista
 
 **Documentação Existente:**
-- Exemplos em `guia-adicao-entidade.md`
+- Exemplos em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md)
 
 **Lacuna:**
 - Não há documentação completa de props/slots
@@ -531,7 +547,7 @@ Criar `docs/padroes-frontend/http-client.md`
 - Integração com day.js
 
 **Documentação Existente:**
-- Bem documentado em `docs/i18n.md`
+- Bem documentado em [i18n.md](../40--tech-manual/i18n.md)
 
 ---
 
@@ -550,7 +566,7 @@ Criar `docs/padroes-frontend/http-client.md`
 - Objetos Postgres condicionais (`DB::getDriverName() === 'pgsql'`)
 
 **Documentação Existente:**
-- Mencionado em `guia-adicao-entidade.md`
+- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md)
 
 **Lacuna:**
 - Não há documentação sobre estratégia de migrations
@@ -575,7 +591,7 @@ Criar `docs/padroes-database/migrations.md`
 - Uso de `business_id` coerente
 
 **Documentação Existente:**
-- Mencionado em `guia-adicao-entidade.md`
+- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md)
 
 **Lacuna:**
 - Não há documentação sobre convenções de factories
@@ -599,7 +615,7 @@ Criar `docs/padroes-database/factories-seeders.md`
 - Exceções: `users` (via `memberships`), `lookups` (globais), `roles` (globais)
 
 **Documentação Existente:**
-- Mencionado em `guia-adicao-entidade.md` e `historico/MULTI_TENANT_SECURITY.md`
+- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md) e [historico/MULTI_TENANT_SECURITY.md](../90--legacies/historico/MULTI_TENANT_SECURITY.md)
 
 **Lacuna:**
 - Não há documentação atualizada sobre estratégia multi-tenant

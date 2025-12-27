@@ -1,7 +1,25 @@
-# Análise de Cobertura de Testes - Sistema de Lookup
+---
+title: Análise de Cobertura de Testes - Sistema de Lookup
+subtitle: Cobertura de Testes Lookup
+description: Análise de lacunas na cobertura de testes do sistema de lookup (backend e frontend).
+author: Sistema Clínica Team
+status: draft
+---
 
-> 📅 **Data da Análise:** 11/12/2025  
-> 📚 **Documentação Relacionada:** [docs/lookups.md](lookups.md)
+> 🍞 **Caminho**: [Home](../README.md) > [Análises](./README.md) > Cobertura Lookup
+
+# 🧪 Análise de Cobertura de Testes: Sistema de Lookup
+
+**Análise de lacunas na cobertura de testes do sistema de lookup, tanto no backend quanto no frontend, e plano de ação.**
+
+> 📅 **Última Atualização**: 2025-01-11 | 👤 **Autor**: Sistema Clínica Team
+>
+> ![Status](https://img.shields.io/badge/Status-Draft-gray?style=flat-square)
+
+---
+
+> 🔗 **Relacionados**: [Lookups Documentation](../40--tech-manual/40--entities/lookups.md)
+> 📑 **Índice**: [Resumo](#-resumo-executivo) • [Arquitetura](#-arquitetura-do-sistema-de-lookup) • [Cobertura Atual](#-cobertura-atual-de-testes)
 
 ## 📋 Resumo Executivo
 

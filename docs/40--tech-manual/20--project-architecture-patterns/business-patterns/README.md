@@ -2,16 +2,21 @@
 title: Business Patterns
 subtitle: Regras de Negócio e Processos
 description: Documentação dos padrões e regras de negócio fundamentais do sistema.
-last_updated: 2025-12-27
 author: Sistema Clínica Team
 ---
 
-> 🏠 [Docs](../../../../README.md) > [Tech Manual](../../README.md) > [Architecture Patterns](../README.md) > Business Patterns
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > Business Patterns
 
-# 💼 Business Patterns - Padrões de Negócio
+# 💼 Business Patterns
 
-> [!TIP]
-> **Índice da Documentação**: Veja [docs/README.md](../../../../README.md) para navegar por toda a documentação do sistema.
+**Padrões e regras de negócio fundamentais que orientam o desenvolvimento do sistema.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Backend Patterns](../backend-patterns/README.md)
+> 📑 **Índice**: [Conteúdo](#-conteúdo) • [Visão Geral](#ℹ️-visão-geral)
 
 ## 📑 Conteúdo
 

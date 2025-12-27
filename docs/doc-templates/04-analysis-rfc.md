@@ -1,3 +1,11 @@
+---
+title: Análise - [Título da Análise/RFC]
+subtitle: [Subtítulo Opcional]
+description: [Descrição curta]
+author: [Nome]
+status: in_progress
+---
+
 > 🍞 **Caminho**: [Home](../../README.md) > [Análises](../README.md) > [Título da Análise]
 
 # 🔍 Análise: [Título da Análise/RFC]

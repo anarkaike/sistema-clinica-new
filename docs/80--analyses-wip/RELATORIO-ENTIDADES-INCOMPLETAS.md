@@ -1,11 +1,24 @@
-# Relatório de Entidades Incompletas
+---
+title: Relatório de Entidades Incompletas
+subtitle: Análise de Conformidade
+description: Relatório detalhado sobre a conformidade das entidades do sistema com os padrões de referência.
+last_updated: 2025-12-27
+author: Sistema Clínica Team
+status: draft
+---
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](README.md) para navegar por toda a documentação do sistema.
+> 🏠 [Docs](../README.md) > [Analyses WIP](./README.md) > Relatório de Entidades Incompletas
 
-> 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](guia-adicao-entidade.md) - Padrão completo de implementação
-> - [Entidade: Users](entidades/entidade-users.md) - Referência completa
-> - [Entidade: Services](entidades/entidade-services.md) - Referência completa
+# 📋 Relatório de Entidades Incompletas
+
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+
+> [!NOTE]
+> **Documentação Relacionada**:
+> - [Guia de Adição de Entidades](../40--tech-manual/20--project-architecture-patterns/guia-adicao-entidade.md) - Padrão completo de implementação
+> - [Entidade: Users](../40--tech-manual/40--entities/entities/users.entity.md) - Referência completa
+> - [Entidade: Services](../40--tech-manual/40--entities/entities/services.entity.md) - Referência completa
 
 ## Metodologia
 
@@ -14,6 +27,8 @@ Este relatório compara cada entidade do sistema com as entidades de referência
 - ❌ Arquivos/camadas faltantes
 - ⚠️ Inconsistências arquiteturais
 - 🐛 Bugs ou problemas identificados
+
+---
 
 ## Padrão de Referência (Users e Services)
 

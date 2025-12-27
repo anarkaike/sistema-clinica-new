@@ -1,6 +1,20 @@
-# Diagrama de Relacionamento de Entidades (ERD)
+---
+title: Diagrama de Relacionamento de Entidades (ERD)
+subtitle: ERD Legado
+description: Diagrama de relacionamento de entidades do sistema legado.
+last_updated: 2025-10-02
+author: Sistema Clínica Team
+status: deprecated
+---
+> 🏠 [Docs](../../README.md) > [Legacies](../README.md) > [History](../README.md) > ERD
 
-> ⚠️ **DOCUMENTAÇÃO HISTÓRICA**: Este documento refere-se ao sistema legado e é mantido apenas para referência histórica. Para documentação atual do sistema Laravel, veja [docs/README.md](../README.md).
+> [!TIP]
+> **Índice da Documentação**: Veja [docs/README.md](../../README.md) para navegar por toda a documentação do sistema.
+
+> [!WARNING]
+> **Documentação Histórica**: Este documento refere-se ao sistema legado e é mantido apenas para referência histórica.
+
+
 
 **Sistema:** Zenith Clinic Insight  
 **Versão:** v15.0  
