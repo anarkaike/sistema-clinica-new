@@ -1,14 +1,16 @@
 ---
 title: Playwright Selectors
 subtitle: Catálogo de Seletores Data-CY
-last_update: 2025-12-27
+description: Lista de seletores estáveis (`data-cy`) para automação de testes E2E.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Testes](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Test Patterns](README.md) > Playwright Selectors
 
 # 🎯 Seletores data-cy para Testes E2E
+
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 

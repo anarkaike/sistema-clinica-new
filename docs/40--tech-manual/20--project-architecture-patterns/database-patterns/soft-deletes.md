@@ -1,22 +1,27 @@
 ---
 title: Soft Deletes
 subtitle: Exclusão Lógica e Sincronização
-last_update: 2025-12-27
+description: Implementação de Soft Deletes para suporte a sincronização e recuperação de dados.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Banco de Dados](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Database Patterns](README.md) > Soft Deletes
 
-# 🗑️ Soft Deletes - Exclusão Lógica
+# 🗑️ Soft Deletes
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-> 🔗 **Documentação Relacionada**: 
-> - [Migrations](./migrations.md) - Estrutura de tabelas
-> - [Models](../backend-patterns/models.md) - Traits e Scopes
+**Estratégia de exclusão lógica para preservação de histórico e suporte a Delta Sync.**
 
-## Visão Geral
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Migrations](migrations.md) • [Models](../backend-patterns/models.md) • [Sync Endpoints](../backend-patterns/sync-endpoints.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Implementação](#-implementação) • [Considerações](#-considerações)
+
+## 🔭 Visão Geral
 
 O sistema utiliza **Soft Deletes** em quase todas as entidades principais. Isso significa que registros não são removidos fisicamente do banco de dados, mas sim marcados como deletados através da coluna `deleted_at`.
 

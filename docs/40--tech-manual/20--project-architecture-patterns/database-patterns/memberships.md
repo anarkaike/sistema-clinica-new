@@ -1,23 +1,29 @@
 ---
 title: Memberships
 subtitle: Relacionamento Users ↔ Business
-last_update: 2025-12-27
+description: Arquitetura de relacionamento N:N entre usuários e businesses.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Banco de Dados](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Database Patterns](README.md) > Memberships
 
-# 👥 Memberships - Relacionamento Users ↔ Business
+# 👥 Memberships
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
+**Arquitetura crítica de relacionamento muitos-para-muitos entre usuários e tenants (businesses).**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Multi-Tenancy](../backend-patterns/multi-tenancy.md) • [Models](../backend-patterns/models.md) • [Users Entity](../../../40--entities/entities/users.entity.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Estrutura](#-estrutura-do-banco) • [Regras](#-regras-de-negócio)
 
 > ⚠️ **CRÍTICO PARA AGENTES DE IA**: Este é um conceito fundamental que **DEVE** ser sempre considerado ao trabalhar com usuários no sistema.
 
-> 🔗 **Documentação Relacionada**: 
-> - [Multi-Tenancy](../backend-patterns/multi-tenancy.md) - Estratégia de isolamento por tenant
-> - [Models](../backend-patterns/models.md) - Traits e scopes para models
-> - [Entidade: Users](../../40--entities/entities/users.entity.md) - Documentação específica da entidade users
+## 🔭 Visão Geral
 > - [Authorization](../backend-patterns/authorization.md) - Policies e autorização
 
 ## ⚠️ REGRA CRÍTICA: Users NÃO têm business_id

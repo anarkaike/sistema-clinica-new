@@ -1,23 +1,27 @@
 ---
-title: Estrutura de Módulos Frontend
-subtitle: Organização de Arquivos e Pastas por Entidade
-last_update: 2025-12-27
+title: Estrutura de Módulos
+subtitle: Organização de Arquivos e Pastas
+description: Padrão de organização de módulos frontend por entidade (Domain-Driven).
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Frontend](./README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > Estrutura de Módulos
 
-# Estrutura de Módulos Frontend
+# 🏗️ Estrutura de Módulos
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-> 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../../../40--entities/00--getting-started.md) - Para criar módulo completo
-> - [Catalog Pattern](./catalog-pattern.md) - Estrutura do catalog
-> - [TanStack Query](./tanstack-query.md) - Estrutura de queries
+**Organização de arquivos e pastas seguindo princípios de Domain-Driven Design no frontend.**
 
-## Visão Geral
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Catalog Pattern](catalog-pattern.md) • [TanStack Query](tanstack-query.md) • [Entities](../../../40--entities/00--getting-started.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Camadas](#-camadas) • [Exemplo](#-exemplo-prático)
+
+## 🔭 Visão Geral
 
 Cada entidade no frontend possui um módulo dedicado em `resources/js/modules/{entidade}/` seguindo uma estrutura padronizada que separa responsabilidades em camadas claras.
 

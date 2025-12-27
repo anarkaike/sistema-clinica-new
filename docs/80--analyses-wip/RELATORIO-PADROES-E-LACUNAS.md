@@ -3,18 +3,18 @@ title: Relatório de Padrões e Lacunas
 subtitle: Análise de Conformidade e Lacunas na Documentação
 description: Relatório detalhado dos padrões implementados no projeto e identificação de lacunas na documentação.
 author: Sistema Clínica Team
-status: draft
+status: active
 ---
 
-> 🍞 **Caminho**: [Home](../README.md) > [Análises](./README.md) > Padrões e Lacunas
+> 🍞 **Caminho**: [Home](../../README.md) > [Analyses WIP](./README.md) > Relatório de Padrões e Lacunas
 
 # 🔍 Relatório de Análise de Padrões e Lacunas na Documentação
+
+![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square)
 
 **Análise completa dos padrões implementados no projeto e identificação de lacunas na documentação.**
 
 > 📅 **Última Atualização**: 2025-01-11 | 👤 **Autor**: Sistema Clínica Team
->
-> ![Status](https://img.shields.io/badge/Status-Draft-gray?style=flat-square)
 
 ---
 

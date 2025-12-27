@@ -1,22 +1,27 @@
 ---
 title: Migrations
 subtitle: Estrutura e Padrões de Banco de Dados
-last_update: 2025-12-27
+description: Padrões para criação de migrations, convenções de nomenclatura e multi-tenancy.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Banco de Dados](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Database Patterns](README.md) > Migrations
 
-# 🏗️ Migrations - Estrutura e Padrões
+# 🏗️ Migrations
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-> 🔗 **Documentação Relacionada**: 
-> - [Multi-Tenancy](../backend-patterns/multi-tenancy.md) - Colunas business_id
-> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Para criar migrations
+**Padrões para versionamento de esquema de banco de dados e compatibilidade multi-driver.**
 
-## Visão Geral
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Multi-Tenancy](../backend-patterns/multi-tenancy.md) • [Soft Deletes](soft-deletes.md) • [Entities](../../../40--entities/00--getting-started.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Padrões](#-padrões-de-colunas) • [Índices](#-índices)
+
+## 🔭 Visão Geral
 
 As migrations são organizadas por funcionalidade e seguem padrões consistentes para garantir idempotência e compatibilidade multi-driver.
 

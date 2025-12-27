@@ -3,18 +3,18 @@ title: Testes Faltantes - Service Packages
 subtitle: Análise de Cobertura de Testes
 description: Lista detalhada de testes faltantes para Service Packages e Service Package Items.
 author: Sistema de Análise de Testes
-status: draft
+status: active
 ---
 
-> 🍞 **Caminho**: [Home](../README.md) > [Análises](./README.md) > Testes Faltantes - Service Packages
+> 🍞 **Caminho**: [Home](../../README.md) > [Analyses WIP](./README.md) > Testes Faltantes - Service Packages
 
 # 🧪 Testes Faltantes: Service Packages
+
+![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square)
 
 **Lista detalhada de testes faltantes para Service Packages e Service Package Items, comparando com a cobertura de testes de entidades similares.**
 
 > 📅 **Última Atualização**: 2025-01-11 | 👤 **Autor**: Sistema de Análise de Testes
->
-> ![Status](https://img.shields.io/badge/Status-Draft-gray?style=flat-square)
 
 ---
 

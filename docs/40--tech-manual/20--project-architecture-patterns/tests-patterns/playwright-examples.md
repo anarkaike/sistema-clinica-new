@@ -1,14 +1,16 @@
 ---
 title: Playwright Examples
 subtitle: Exemplos Práticos de Testes E2E
-last_update: 2025-12-27
+description: Receitas e casos de uso comuns para testes E2E com Playwright.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Testes](README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Test Patterns](README.md) > Playwright Examples
 
 # 🎭 Exemplos Práticos de Testes Playwright
+
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
