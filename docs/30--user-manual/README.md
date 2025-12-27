@@ -1,36 +1,49 @@
-> 🍞 **Caminho**: [Home](../README.md) > Manual do Usuário
+> 🍞 **Caminho**: [Home](../../README.md) > [Docs](../README.md) > Manual do Usuário
 
-# � Manual do Usuário
+<div align="center">
 
-**Documentação voltada para o usuário final do sistema (Recepcionistas, Médicos, Administradores, Pacientes).**
+# 📖 Manual do Usuário Alpha Clinic
 
-> 📅 **Última Atualização**: 2025-02-23 | 👤 **Responsável**: Equipe de Produto
->
-> ![Status](https://img.shields.io/badge/Status-Ativo-success?style=flat-square)
-> ![Tipo](https://img.shields.io/badge/Tipo-Manual_do_Usuário-blue?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Active-success?style=flat-square)
+![Audience](https://img.shields.io/badge/Audience-End_Users-orange?style=flat-square)
+
+**Guias didáticos para quem realmente usa o sistema: Recepcionistas, Médicos e Administradores.**
+
+</div>
+
+---
 
 ## 📂 Visão Geral
 
-A linguagem aqui deve ser **não-técnica**, didática e orientada a tarefas.
+Bem-vindo à seção "traduzida" da documentação. Aqui a linguagem é **não-técnica**, didática e focada em resolver problemas do dia a dia. Se você precisa saber "como faço X", você está no lugar certo.
+
+---
 
 ## 📑 Conteúdo
 
-| Seção | Diretório | Descrição |
-| :--- | :--- | :--- |
-| **1. Primeiros Passos** | **[🚀 00--getting-started](00--getting-started.md)** | Guias introdutórios para novos usuários (Login, Configuração, Navegação). |
-| **2. Fluxos de Trabalho** | **[🔄 33--flows](33--flows/README.md)** | Tutoriais passo-a-passo de processos de negócio (Agendamento, Atendimento, Faturamento). |
+Organizamos os manuais por jornada de uso:
 
-## 🤝 Convenções desta Pasta
+### 🚀 Começando
+*   **[Primeiros Passos](00--getting-started.md)**: Acabou de chegar? Aprenda a fazer login, configurar seu perfil e navegar pelo sistema sem se perder.
 
-::: tip Diretrizes
-*   **Linguagem**: Clara, direta e amigável. Evite jargão técnico (ex: "banco de dados", "erro 500").
-*   **Imagens**: Use screenshots para ilustrar cada passo importante.
-*   **Templates**: Use o template `05-user-guide.md`.
-*   **Foco no "Como Fazer"**: Os títulos devem ser ações (ex: "Como cadastrar paciente" ao invés de "Cadastro de Paciente").
-:::
+### 🔄 Fluxos do Dia a Dia
+*   **[Fluxos de Trabalho](33--flows/README.md)**: Tutoriais passo-a-passo para as tarefas mais comuns.
+    *   Como agendar uma consulta.
+    *   Como realizar um atendimento.
+    *   Como fechar o faturamento do dia.
 
-## 🔗 Links Relacionados
+---
 
-*   [Template de Guia do Usuário](../doc-templates/05-user-guide.md)
-*   [Manual Técnico](../40--tech-manual/README.md)
+## 💡 Dicas para quem escreve aqui
 
+Se você é um desenvolvedor contribuindo com esta seção, lembre-se:
+
+1.  **Sem "Tech-nês"**: O usuário não quer saber se o "banco de dados caiu". Ele quer saber "por que não salvou". Fale a língua dele.
+2.  **Imagens valem mais**: Um printscreen com uma setinha vermelha resolve mais dúvidas do que 3 parágrafos de texto.
+3.  **Ação > Teoria**: Títulos devem ser verbos de ação. "Como cadastrar paciente" é melhor que "Módulo de Cadastro de Pacientes".
+
+---
+
+<div align="center">
+  <small>Alpha Clinic Docs • Manual do Usuário</small>
+</div>

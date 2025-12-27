@@ -14,6 +14,8 @@ Esta pasta contém templates padrão (Markdown) para manter a consistência na d
 
 > [!TIP]
 > **Como Usar**: Copie o código fonte ("raw") do template desejado e cole no seu novo arquivo. Preencha as seções entre colchetes `[...]`.
+>
+> 🤖 **Para Agentes de IA**: Ao preencher estes templates, siga o [Guia de Tom e Estilo](../00--intro/ai-agent-tone.md). Seja amigável, educativo e claro.
 
 ## 📦 Templates Disponíveis
 

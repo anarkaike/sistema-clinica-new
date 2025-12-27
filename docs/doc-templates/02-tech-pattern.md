@@ -17,6 +17,8 @@ status: proposed
 > ![Status](https://img.shields.io/badge/Status-Proposto-blue?style=flat-square) <!-- Use: Proposto, Em Uso, Deprecado -->
 > ![Categoria](https://img.shields.io/badge/Categoria-Backend-orange?style=flat-square) <!-- Use: Backend, Frontend, DevOps, DB -->
 
+<!-- 🤖 AI NOTICE: Mantenha o tom amigável e educativo (ver docs/00--intro/ai-agent-tone.md) -->
+
 ---
 
 > 🔗 **Relacionados**: [Padrão Anterior](./old-pattern.md) • [RFC Original](../rfcs/001.md)
