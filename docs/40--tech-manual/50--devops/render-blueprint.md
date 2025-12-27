@@ -2,16 +2,25 @@
 title: Deploy com Render
 subtitle: Blueprint de Infraestrutura
 description: Guia para deploy automatizado no Render usando Blueprint.
-last_updated: 2025-12-27
 author: Sistema Clínica Team
+status: active
 ---
 
-> 🏠 [Docs](../../../README.md) > [Tech Manual](../../README.md) > [DevOps](README.md) > Render Blueprint
+> 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../README.md) > [DevOps](README.md) > Render Blueprint
 
 # 🚀 Deploy com Render (Blueprint)
 
-> [!TIP]
-> **Índice da Documentação**: Veja [docs/README.md](../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
+**Guia para deploy automatizado no Render usando Blueprint.**
+
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [DevOps](README.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Passos](#-passos) • [Notas](#-notas)
+
 
 ## Visão Geral
 - `render.yaml` define três recursos:

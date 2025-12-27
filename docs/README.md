@@ -278,8 +278,8 @@ Abaixo você encontra a árvore completa de todo o conhecimento acumulado no pro
     - [00-folder-readme.md](doc-templates/00-folder-readme.md) - *Template de Pasta*
     - [01-entity.md](doc-templates/01-entity.md) - *Template de Entidade*
     - [02-tech-pattern.md](doc-templates/02-tech-pattern.md) - *Template de Padrão Técnico*
-    - [03-task-feature.md](doc-templates/03-task-feature.md) - *Template de Tarefa*
-    - [04-analysis-rfc.md](doc-templates/04-analysis-rfc.md) - *Template de RFC*
-    - [05-user-guide.md](doc-templates/05-user-guide.md) - *Template de Guia*
-    - [06-bug-error.md](doc-templates/06-bug-error.md) - *Template de Bug*
+    - [03-task-feature.md](doc-templates/03-task-feature.md) - *Template de Tarefa/Feature*
+    - [04-analysis-rfc.md](doc-templates/04-analysis-rfc.md) - *Template de Análise/RFC*
+    - [05-user-guide.md](doc-templates/05-user-guide.md) - *Template de Guia de Usuário*
+    - [06-bug-error.md](doc-templates/06-bug-error.md) - *Template de Bug Report*
     - [07-business-rule.md](doc-templates/07-business-rule.md) - *Template de Regra de Negócio*

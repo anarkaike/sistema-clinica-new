@@ -615,7 +615,7 @@ Criar `docs/padroes-database/factories-seeders.md`
 - Exceções: `users` (via `memberships`), `lookups` (globais), `roles` (globais)
 
 **Documentação Existente:**
-- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md) e [historico/MULTI_TENANT_SECURITY.md](../90--legacies/historico/MULTI_TENANT_SECURITY.md)
+- Mencionado em [guia-adicao-entidade.md](../40--tech-manual/40--entities/00--getting-started.md) e [historico/MULTI_TENANT_SECURITY.md](../90--legacies/history/MULTI_TENANT_SECURITY.md)
 
 **Lacuna:**
 - Não há documentação atualizada sobre estratégia multi-tenant

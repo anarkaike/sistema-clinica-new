@@ -10,6 +10,8 @@ status: active
 
 # 🔐 Authorization
 
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **Padrões de autorização utilizando Laravel Policies e Traits de controle de acesso multi-tenant.**
 
 > 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
