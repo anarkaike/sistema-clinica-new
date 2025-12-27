@@ -44,8 +44,11 @@ Regras específicas para arquivos neste diretório:
 1.  **Nomenclatura**: [Ex: `snake_case` para arquivos SQL]
 2.  **Estrutura**: [Ex: Todo arquivo deve ter um cabeçalho]
 
+---
+
 ## 🔗 Links Relacionados
 
-> 🔗 **Ver também**:
-> - [Documentação Pai](../README.md)
-> - [Link Externo Relevante](https://...)
+> 🔗 **Veja também**:
+> *   **[Documentação Pai](../README.md)**: Contexto superior.
+> *   **[Documentação Relacionada](../caminho/para/outra/pasta/README.md)**: Assunto complementar.
+> *   **[Link Externo](https://...)**: Referência oficial.

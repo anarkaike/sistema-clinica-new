@@ -13,7 +13,7 @@
 Esta pasta contém todas as tarefas que foram identificadas mas ainda não começaram a ser desenvolvidas. 
 Aqui residem:
 - Especificações de novas funcionalidades.
-- Relatórios de bugs confirmados.
+- Relatórios de bugs confirmados (Verifique **[Erros Conhecidos](../../40--tech-manual/60--known-errors/README.md)** antes).
 - Débitos técnicos identificados.
 
 ## 🚀 Como Iniciar

@@ -63,5 +63,6 @@ Isso acontece quando falta preencher algum campo obrigatório ou você não tem 
 
 ## 🔗 Veja Também
 
-*   [Como editar um registro](./editar-registro.md)
-*   [Como excluir um registro](./excluir-registro.md)
+> 🔗 **Links Relacionados**:
+> *   **[Como editar um registro](./editar-registro.md)**: Instruções de edição.
+> *   **[Manual Completo](../30--user-manual/README.md)**: Índice do manual.

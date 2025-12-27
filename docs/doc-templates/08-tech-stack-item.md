@@ -66,6 +66,9 @@ path/to/folder/
 *   [Documentação Oficial](https://...)
 *   [Repositório GitHub](https://...)
 
-### 📘 Documentação Interna Relacionada
-*   [Guia X](../../40--tech-manual/...)
-*   [Padrão Y](../../40--tech-manual/...)
+## 🔗 Veja Também
+
+> 🔗 **Links Relacionados**:
+> *   **[Tech Stack](../55--tech-stack/README.md)**: Visão geral.
+> *   **[Manual Técnico](../40--tech-manual/README.md)**: Como implementar.
+

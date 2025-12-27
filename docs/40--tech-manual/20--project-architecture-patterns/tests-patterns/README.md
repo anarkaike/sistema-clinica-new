@@ -35,15 +35,18 @@ Estratégia de qualidade e testes automatizados do sistema. Utilizamos uma pirâ
 ### 1. Backend (PHPUnit)
 - **Feature Tests (`tests/Feature`)**: Foco principal. Testam endpoints API completos, simulando requisições HTTP reais, autenticação e banco de dados.
 - **Unit Tests (`tests/Unit`)**: Testam lógica de negócio isolada em Services e Helpers complexos.
+- **Ferramenta**: **[PHPUnit](../../../../55--tech-stack/phpunit.md)**.
 
 ### 2. Frontend (Vitest)
 - **Component Tests**: Validam renderização e interação de componentes Vue isolados.
-- **Store/Logic Tests**: Validam lógica de estado (Pinia) e composables complexos.
-- **Mocking**: Uso extensivo de MSW para simular respostas de API sem depender do backend.
+- **Store/Logic Tests**: Validam lógica de estado (**[Pinia](../../../../55--tech-stack/pinia.md)**) e composables complexos.
+- **Ferramentas**: **[Vitest](../../../../55--tech-stack/vitest.md)**.
 
 ### 3. E2E (Playwright)
 - **Critical Paths**: Testam fluxos críticos do usuário final (Login, Agendamento, Pagamento).
 - **Cross-Browser**: Garantem funcionamento em diferentes navegadores.
+- **Ferramenta**: **[Playwright](../../../../55--tech-stack/playwright.md)**.
+
 
 ## ✅ Checklist de Qualidade
 

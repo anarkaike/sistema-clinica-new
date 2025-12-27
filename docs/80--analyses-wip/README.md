@@ -29,8 +29,8 @@ status: active
 | [Testes Faltantes Services](./TESTES-FALTANTES-SERVICE-PACKAGES.md) | Lacunas de testes na camada de serviço. |
 | [Análise Cobertura Business](./analise-cobertura-business-businessunit.md) | Cobertura de testes do módulo Business/Unit. |
 | [Análise Cobertura Lookup](./analise-cobertura-testes-lookup.md) | Cobertura de testes do módulo Lookup. |
-| [Análise Testes API Keys](./analise-testes-api-keys.md) | Análise de testes de API Keys. |
-| [Análise Testes Categories](./analise-testes-service-categories.md) | Análise de testes de Service Categories. |
+| [Análise Testes API Keys](./analise-testes-api-keys.md) | Análise de testes de API Keys (**[Entity](../40--tech-manual/40--entities/entities/api_key.entity.md)**). |
+| [Análise Testes Categories](./analise-testes-service-categories.md) | Análise de testes de Service Categories (**[Entity](../40--tech-manual/40--entities/entities/service_category.entity.md)**). |
 | [Relatório Cobertura Categories](./relatorio-cobertura-service-categories.md) | Relatório detalhado de cobertura de Service Categories. |
 
 ## 📂 Visão Geral

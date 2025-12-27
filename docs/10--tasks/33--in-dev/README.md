@@ -11,7 +11,7 @@
 
 ## 📌 Objetivo
 Esta pasta contém as tarefas em andamento.
-**Regra de Ouro**: Mantenha o WIP (Work In Progress) baixo. Idealmente, foque em uma tarefa por vez para garantir qualidade e evitar troca de contexto.
+**Regra de Ouro**: Mantenha o WIP (Work In Progress) baixo. Idealmente, foque em uma tarefa por vez para garantir qualidade e evitar troca de contexto. Consulte sempre o **[Manual Técnico](../../40--tech-manual/README.md)** e os **[Padrões de Arquitetura](../../40--tech-manual/20--project-architecture-patterns/README.md)** ao desenvolver.
 
 ## 📋 Lista de Tarefas Ativas
 Verifique os arquivos nesta pasta para ver os detalhes de cada tarefa em andamento.

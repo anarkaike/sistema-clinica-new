@@ -30,15 +30,16 @@ status: active
 
 ## 🏗️ Visão Geral
 
-O sistema utiliza PostgreSQL como banco de dados principal. A modelagem segue princípios de multi-tenancy com isolamento lógico via `business_id`.
+O sistema utiliza **[PostgreSQL](../../../../55--tech-stack/postgresql.md)** como banco de dados principal. A modelagem segue princípios de multi-tenancy com isolamento lógico via `business_id` (Veja **[Multi-Tenancy](../backend-patterns/multi-tenancy.md)**).
 
 ### Diretrizes Principais
 
 1.  **UUIDs**: Usados como chaves primárias para facilitar sincronização e evitar conflitos.
 2.  **Multi-Tenancy**: Toda tabela de negócio deve ter `business_id`.
 3.  **Timestamps**: `created_at` e `updated_at` são obrigatórios.
-4.  **Soft Deletes**: Obrigatório para todas as entidades sincronizáveis.
+4.  **Soft Deletes**: Obrigatório para todas as entidades sincronizáveis (Veja **[Soft Deletes](soft-deletes.md)**).
 5.  **Constraints**: Foreign keys e constraints de integridade são fundamentais.
+
 
 > 🔗 **Documentação Relacionada**: 
 > - [Backend Patterns](../backend-patterns/README.md) - Integração com Models

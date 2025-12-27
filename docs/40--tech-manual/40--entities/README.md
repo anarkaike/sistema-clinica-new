@@ -21,7 +21,7 @@ Bem-vindo ao catálogo oficial de entidades (Models) do Sistema Clínica. Aqui v
 ## 🗺️ Mapa de Entidades
 
 ### 🏢 Core & Multi-tenancy
-A espinha dorsal da arquitetura SaaS. Define quem acessa o quê.
+A espinha dorsal da arquitetura SaaS. Define quem acessa o quê (**[veja mais](../20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**).
 
 | Entidade | Descrição | Link |
 | :--- | :--- | :--- |
@@ -87,7 +87,7 @@ Todas as entidades seguem os padrões definidos no [Backend Patterns](../20--pro
 
 ### Regras Universais
 1. **Tenant Aware**: Quase todas as tabelas (exceto `users`, `roles`) possuem `business_id`.
-2. **Soft Deletes**: Deleção lógica é padrão para segurança de dados.
+2. **[Soft Deletes](../20--project-architecture-patterns/database-patterns/soft-deletes.md)**: Deleção lógica é padrão para segurança de dados.
 3. **Audit**: `created_by`, `updated_by` e `deleted_by` são mantidos automaticamente.
 4. **Timestamps**: Todas usam `created_at` e `updated_at`.
 

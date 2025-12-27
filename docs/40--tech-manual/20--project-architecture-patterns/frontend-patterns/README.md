@@ -36,8 +36,9 @@ Este diretório contém as diretrizes e padrões para o desenvolvimento do front
 
 ## 🧩 Resumo Técnico
 
-*   **Framework UI**: Shadcn UI / Ant Design Vue.
-*   **Estilo**: Tailwind CSS 4.0.
-*   **Gerenciamento de Estado**: Pinia (Stores) + TanStack Query (Server State).
-*   **Comunicação**: Axios customizado (`services/http.ts`).
-*   **Rotas**: Inertia.js (file-based routing via Controllers Laravel).
+*   **Framework UI**: Shadcn UI / **[Ant Design Vue](../../../../55--tech-stack/ant-design-vue.md)**.
+*   **Estilo**: **[Tailwind CSS 4.0](../../../../55--tech-stack/tailwind-css.md)**.
+*   **Gerenciamento de Estado**: **[Pinia](../../../../55--tech-stack/pinia.md)** (Stores) + **[TanStack Query](../../../../55--tech-stack/tanstack-query.md)** (Server State).
+*   **Comunicação**: **[Axios](http-client.md)** customizado (`services/http.ts`).
+*   **Rotas**: **[Inertia.js](../../../../55--tech-stack/inertia.md)** (file-based routing via Controllers Laravel).
+

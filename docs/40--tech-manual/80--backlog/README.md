@@ -32,7 +32,7 @@ Lista de débitos técnicos, refatorações desejadas e melhorias arquiteturais 
 *   [ ] Otimizar query de `UserWorkSchedule`.
 
 ### Testes
-*   [ ] Aumentar cobertura de testes unitários para `AiService`.
+*   [ ] Aumentar cobertura de testes unitários para `AiService` (Veja **[AI Services](../20--project-architecture-patterns/backend-patterns/ai-services.md)**).
 *   [ ] Criar testes E2E para fluxo de agendamento.
 
 ## 🤝 Priorização
