@@ -2,16 +2,19 @@
 title: Analyses WIP
 subtitle: Análises em Andamento
 description: Espaço de trabalho para investigações técnicas, RFCs e rascunhos.
-last_updated: 2025-12-27
 author: Sistema Clínica Team
+status: active
 ---
 
-> 🏠 [Docs](../README.md) > Analyses WIP
+> 🍞 **Caminho**: [Home](../../README.md) > Analyses WIP
 
-# 🧪 Analyses WIP - Análises em Andamento
+# 🧪 Analyses WIP
 
-> [!TIP]
-> **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
+**Análises em Andamento, RFCs e documentos de trabalho.**
+
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../README.md) para navegar por toda a documentação do sistema.
 
 ## 📑 Conteúdo
 
@@ -46,12 +49,11 @@ Aqui você encontrará documentos que ainda não são "verdade absoluta" ou padr
 
 ## 🤝 Convenções desta Pasta
 
-> [!NOTE]
-> **Ciclo de Vida**
-
-*   **Transitoriedade**: Documentos aqui podem ser movidos para `40--tech-manual` quando finalizados/aprovados, ou para `90--legacies` quando obsoletos.
-*   **Status Claro**: Todo documento deve indicar seu status (Rascunho, Em Revisão, Aprovado).
-*   **Template**: Use `04-analysis-rfc.md`.
+> ℹ️ **Ciclo de Vida**
+>
+> *   **Transitoriedade**: Documentos aqui podem ser movidos para `40--tech-manual` quando finalizados/aprovados, ou para `90--legacies` quando obsoletos.
+> *   **Status Claro**: Todo documento deve indicar seu status (Rascunho, Em Revisão, Aprovado).
+> *   **Template**: Use `04-analysis-rfc.md`.
 
 ## 🔗 Links Relacionados
 *   [Template de Análise](../doc-templates/04-analysis-rfc.md)

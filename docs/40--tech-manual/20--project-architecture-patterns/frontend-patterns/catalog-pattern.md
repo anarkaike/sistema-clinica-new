@@ -1,23 +1,27 @@
 ---
 title: Catalog Pattern
 subtitle: Arquitetura de Estado Normalizado
-last_update: 2025-12-27
+description: Padrão de gerenciamento de estado normalizado com Pinia e IndexedDB.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Frontend](./README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > Catalog Pattern
 
-# Catalog Pattern - Arquitetura de Estado Normalizado
+# 🗃️ Catalog Pattern
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-> 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../../../40--entities/00--getting-started.md) - Para criar catalog para nova entidade
-> - [TanStack Query](./tanstack-query.md) - Integração com queries
-> - [Estrutura de Módulos](./estrutura-modulos.md) - Organização dos módulos
+**Arquitetura de estado normalizado para gerenciamento eficiente de dados no frontend.**
 
-## Visão Geral
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [TanStack Query](tanstack-query.md) • [Estrutura de Módulos](estrutura-modulos.md) • [Entities](../../../40--entities/00--getting-started.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Estrutura](#-estrutura) • [Stores](#-stores)
+
+## 🔭 Visão Geral
 
 O **Catalog Pattern** é a arquitetura central de gerenciamento de estado no frontend. Ele implementa um padrão de **estado normalizado** similar ao Redux, mas usando Pinia, com persistência IndexedDB e sincronização incremental com o backend.
 

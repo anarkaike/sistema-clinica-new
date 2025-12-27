@@ -3,11 +3,14 @@ title: Padrões de Arquitetura
 subtitle: Estrutura MVC, Multitenancy, Sincronização e Serviços
 description: Visão geral e catálogo dos padrões arquiteturais do sistema (Backend, Frontend, Database, etc.).
 author: Sistema Clínica Team
+status: active
 ---
 
-> b **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > Arquitetura
+> 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../README.md) > Arquitetura
 
 # 🏗️ Padrões de Arquitetura
+
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
 **Guia central dos padrões de design, estrutura de código e decisões arquiteturais do projeto.**
 
@@ -22,8 +25,9 @@ author: Sistema Clínica Team
 
 Este projeto segue uma arquitetura baseada em **MVC (Model-View-Controller)** com camadas adicionais de **Services** para lógica de negócios complexa e **Resources** para transformação de API.
 
-!!! info "Filosofia do Projeto"
-    Manter os Controllers magros, Models ricos em escopos e relacionamentos, e lógica complexa isolada em Services reutilizáveis.
+> ℹ️ **Filosofia do Projeto**
+>
+> Manter os Controllers magros, Models ricos em escopos e relacionamentos, e lógica complexa isolada em Services reutilizáveis.
 
 ## 📚 Catálogo de Padrões
 

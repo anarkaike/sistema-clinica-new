@@ -1,18 +1,23 @@
 ---
 title: Database Patterns
 subtitle: Padrões de Banco de Dados e Modelagem
-last_update: 2025-12-27
+description: Diretrizes para modelagem de dados, migrations, seeders e soft deletes.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Arquitetura](../README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > Database Patterns
 
-# 🗄️ Database Patterns - Padrões de Banco de Dados
+# 🗄️ Database Patterns
 
-Esta seção documenta as diretrizes para modelagem de dados, migrations, e interações com o banco de dados PostgreSQL.
+**Diretrizes para modelagem de dados, migrations, e interações com o banco de dados PostgreSQL.**
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Backend Patterns](../backend-patterns/README.md) • [Frontend Patterns](../frontend-patterns/README.md)
+> 📑 **Índice**: [Conteúdo](#-conteúdo)
 
 ## 📑 Conteúdo
 

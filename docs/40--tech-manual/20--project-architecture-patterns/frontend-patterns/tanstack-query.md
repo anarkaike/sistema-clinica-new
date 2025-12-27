@@ -1,22 +1,27 @@
 ---
 title: TanStack Query
-subtitle: Padrões e Estratégias de Cache
-last_update: 2025-12-27
+subtitle: Server State Management
+description: Estratégias de cache, sincronização e gerenciamento de estado do servidor.
 author: Sistema Clínica Team
 status: active
 ---
 
-[⬅️ Voltar para Padrões de Frontend](./README.md)
+> 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > TanStack Query
 
-# TanStack Query - Padrões e Estratégias
+# ⚡ TanStack Query
 
-> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-> 🔗 **Documentação Relacionada**: 
-> - [Catalog Pattern](./catalog-pattern.md) - Integração com catalog stores
-> - [Estrutura de Módulos](./estrutura-modulos.md) - Organização de queries
+**Padrões e estratégias para gerenciamento de estado do servidor, cache e sincronização.**
 
-## Visão Geral
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+
+---
+
+> 🔗 **Relacionados**: [Catalog Pattern](catalog-pattern.md) • [HTTP Client](http-client.md) • [Sync Endpoints](../backend-patterns/sync-endpoints.md)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Padrões](#-padrões-de-query) • [Mutations](#-mutations)
+
+## 🔭 Visão Geral
 
 O projeto usa **TanStack Query (React Query)** para gerenciamento de estado de servidor, cache e sincronização. Todas as queries seguem padrões consistentes através do `entityQueriesFactory`.
 
