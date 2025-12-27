@@ -1,4 +1,14 @@
-# Memberships - Relacionamento Users ↔ Business
+---
+title: Memberships
+subtitle: Relacionamento Users ↔ Business
+last_update: 2025-12-27
+author: Sistema Clínica Team
+status: active
+---
+
+[⬅️ Voltar para Padrões de Banco de Dados](README.md)
+
+# 👥 Memberships - Relacionamento Users ↔ Business
 
 > 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
@@ -480,11 +490,6 @@ Ao trabalhar com usuários, **SEMPRE** verifique:
 - **Model Membership**: `app/Models/Membership.php`
 - **Model User**: `app/Models/User.php`
 - **Migration**: `database/migrations/*_create_memberships_table.php`
-- **Multi-Tenancy**: `docs/padroes-backend/multi-tenancy.md`
-- **Models**: `docs/padroes-backend/models.md`
-- **Entidade Users**: `docs/entidades/entidade-users.md`
-
----
-
-**Última atualização**: 2025-01-XX
-
+- **Multi-Tenancy**: [Multi-Tenancy](../backend-patterns/multi-tenancy.md)
+- **Models**: [Models](../backend-patterns/models.md)
+- **Entidade Users**: [Entidade Users](../../40--entities/entities/users.entity.md)
