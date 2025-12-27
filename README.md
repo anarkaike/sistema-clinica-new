@@ -171,6 +171,137 @@ graph TD
 
 ---
 
+## 🎨 Design System da Documentação
+
+Nossa documentação segue uma **Filosofia de "Docs as Code"**, onde a documentação é tratada com o mesmo rigor e versionamento do código-fonte. O objetivo é reduzir a **Carga Cognitiva** de quem lê (seja um desenvolvedor júnior, sênior ou um Agente de IA), padronizando a estrutura visual e informacional.
+
+### 🧠 Filosofia & Estratégia
+1.  **Single Source of Truth**: Se não está na doc, não existe "oficialmente".
+2.  **Consistência Visual**: Todo arquivo do mesmo tipo deve ter a mesma "cara", facilitando o *scan* visual.
+3.  **Navegabilidade**: Links cruzados ("Veja também") e Breadcrumbs são obrigatórios para evitar becos sem saída.
+4.  **IA-Friendly**: Estruturas claras ajudam Agentes de IA a entenderem o contexto e recuperarem informações com precisão.
+5.  **Padronização de Títulos**: Títulos devem ser claros e descritivos. Utilize âncoras (links com `#`) para referenciar seções específicas dentro dos documentos, facilitando a navegação direta.
+
+---
+
+### 🧱 Componentes Globais
+Estes elementos devem estar presentes em quase todos os arquivos para garantir a padronização.
+
+#### 1. Cabeçalho de Navegação (Breadcrumbs)
+Situa o leitor na árvore de diretórios e fornece links rápidos para retornar aos níveis superiores.
+```markdown
+> 🍞 **Caminho**: [Home](README.md) > [Seção Pai](docs/README.md) > Esta Página
+```
+
+#### 2. Metadados do Documento (Frontmatter-like)
+Informações rápidas sobre a última atualização e responsabilidade.
+```markdown
+# 🏷️ Título da Página (H1)
+**Subtítulo descritivo em negrito que resume o objetivo.**
+> 📅 **Última Atualização**: 2024-03-20 | 👤 **Autor**: Nome
+```
+
+#### 3. Blocos de Destaque (Admonitions)
+Use a sintaxe de alertas do GitHub para hierarquizar a informação.
+
+*   `> [!NOTE]` (Nota): Informações neutras, contexto adicional.
+*   `> [!TIP]` (Dica): Atalhos, produtividade, "pulo do gato".
+*   `> [!IMPORTANT]` (Importante): Dados cruciais para o entendimento.
+*   `> [!WARNING]` (Atenção): Riscos, erros comuns, coisas a evitar.
+*   `> [!CAUTION]` (Cuidado): Ações destrutivas ou críticas.
+
+#### 4. Rodapé "Veja Também"
+Obrigatório no final de cada arquivo para manter a teia de conhecimento conectada.
+```markdown
+> 🔗 **Veja também**:
+> *   **[Link Relacionado](docs/path.md)**: Descrição curta.
+```
+
+---
+
+### 📄 Detalhamento dos Templates
+Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicação de seus blocos internos.
+
+#### 1. Folder README ([`00-folder-readme.md`](docs/doc-templates/00-folder-readme.md))
+*   **Propósito**: Atuar como o "Index" ou "Capa" de cada diretório. Nenhum diretório deve existir sem um README explicativo.
+*   **Visão**: Quem entra na pasta deve entender em 5 segundos: O que tem aqui? Quem cuida disso? O que é importante?
+*   **Estrutura Interna**:
+    *   `🎯 Visão Geral`: O "Pitch" do diretório. Resumo executivo.
+    *   `📑 Conteúdo`: Lista curada dos arquivos mais importantes (não liste tudo, apenas o vital).
+    *   `🤝 Convenções Locais`: Regras que só valem ali (ex: "Aqui usamos Snake Case").
+
+#### 2. Entidade de Dados ([`01-entity.md`](docs/doc-templates/01-entity.md))
+*   **Propósito**: Documentar um "Objeto de Negócio" (Model) de ponta a ponta (Banco -> Backend -> Frontend).
+*   **Visão**: Eliminar a necessidade de abrir o banco de dados para entender uma tabela.
+*   **Estrutura Interna**:
+    *   `📋 Metadados`: Tabela, Model, se é Multi-tenant, se tem Soft Delete.
+    *   `🏗 Estrutura de Dados`: Diagrama ERD (Mermaid) e Dicionário de Dados (Tabela de colunas).
+    *   `🔒 Regras & Policies`: Quem pode criar, editar, ver? (Authorization).
+    *   `💻 Implementação`: Rotas da API, Observers, e onde estão os arquivos Vue relacionados.
+
+#### 3. Padrão Técnico ([`02-tech-pattern.md`](docs/doc-templates/02-tech-pattern.md))
+*   **Propósito**: Registrar decisões de arquitetura e padrões de código (ADRs - Architecture Decision Records).
+*   **Visão**: Evitar "re-inventar a roda" e debates circulares. Se decidimos um padrão, ele vira lei.
+*   **Estrutura Interna**:
+    *   `🎯 Contexto & Problema`: A "dor" que originou o padrão. Por que mudamos?
+    *   `💡 Solução Proposta`: O "remédio". Diagramas conceituais e explicação teórica.
+    *   `🛠 Implementação`: Como fazer na prática (Snippets de código, estrutura de pastas).
+    *   `⚠️ Anti-Patterns`: O que **NÃO** fazer. Vacinas contra erros comuns.
+
+#### 4. Tarefa / Feature ([`03-task-feature.md`](docs/doc-templates/03-task-feature.md))
+*   **Propósito**: Especificação técnica de uma demanda antes de escrever código (Tech Spec).
+*   **Visão**: "Pensar antes de codar". Reduzir retrabalho alinhando expectativas técnicas e de negócio.
+*   **Estrutura Interna**:
+    *   `🎯 Objetivos (DoD)`: Definition of Done. Lista de checkboxes clara do que é "Pronto".
+    *   `🛠 Plano de Implementação`: Checklist técnico dividido em Backend, Frontend e Validação.
+    *   `❓ Dúvidas & Riscos`: Mapeamento prévio de bloqueios (ex: dependência de API externa).
+
+#### 5. Análise / RFC ([`04-analysis-rfc.md`](docs/doc-templates/04-analysis-rfc.md))
+*   **Propósito**: Investigação profunda de problemas complexos ou propostas de grandes mudanças (Request for Comments).
+*   **Visão**: Debugar com método científico (Hipótese -> Teste -> Conclusão).
+*   **Estrutura Interna**:
+    *   `🧐 Problema / Cenário`: Descrição rica do cenário (Logs, contexto).
+    *   `🧪 Hipóteses`: Tabela de suspeitas e status de validação.
+    *   `🔍 Processo`: Diário de bordo da investigação (Logs, Queries, Tentativas).
+    *   `💡 Conclusão`: Veredito final e recomendação de correção.
+
+#### 6. Guia do Usuário ([`05-user-guide.md`](docs/doc-templates/05-user-guide.md))
+*   **Propósito**: Ensinar o usuário final a realizar uma tarefa no sistema.
+*   **Visão**: Empatia total. Linguagem simples, sem "technobabble" (jargão técnico).
+*   **Estrutura Interna**:
+    *   `👣 Passo a Passo`: Instruções numeradas e sequenciais.
+    *   `📸 Screenshots`: Imagens ilustrativas (obrigatório).
+    *   `❓ FAQ / Troubleshooting`: "Se der erro, faça isso". Antecipar frustrações.
+
+#### 7. Bug Report ([`06-bug-error.md`](docs/doc-templates/06-bug-error.md))
+*   **Propósito**: Padronizar o relato de erros para facilitar a reprodução e correção.
+*   **Visão**: Um bug mal relatado é um bug não corrigido. Fatos > Opiniões.
+*   **Estrutura Interna**:
+    *   `🔄 Passos para Reproduzir`: Receita de bolo para causar o erro.
+    *   `📸 Evidências`: Prints, Logs do Backend, Logs do Console (obrigatório).
+    *   `🕵️‍♂️ Análise Técnica`: Espaço para o dev documentar a causa raiz (Root Cause Analysis).
+
+#### 8. Regra de Negócio ([`07-business-rule.md`](docs/doc-templates/07-business-rule.md))
+*   **Propósito**: Isolar e documentar uma lógica de negócio complexa e reutilizável.
+*   **Visão**: Regras de negócio não devem ficar escondidas em `if/else` no código. Devem ser explícitas.
+*   **Estrutura Interna**:
+    *   `📜 Definição Detalhada`: A regra em português claro.
+    *   `🧪 Cenários (Gherkin)`: "Dado que... Quando... Então...". Testes de aceitação legíveis.
+    *   `💻 Implementação`: Onde essa regra vive no código (Service/Class) e snippet.
+
+#### 9. Item de Tech Stack ([`08-tech-stack-item.md`](docs/doc-templates/08-tech-stack-item.md))
+*   **Propósito**: Justificar e explicar o uso de uma tecnologia específica no projeto.
+*   **Visão**: Cada dependência é um compromisso. Precisamos saber por que "casamos" com ela.
+*   **Estrutura Interna**:
+    *   `🏆 Por que escolhemos?`: Motivação técnica e de negócio.
+    *   `🏗 Implementação`: Como configuramos isso aqui? (Não copie a doc oficial, explique a *nossa* config).
+    *   `⚠️ Desafios`: Pegadinhas e lições aprendidas (Knowledge Base).
+
+> [!TIP]
+> **Acesso Rápido**: Os templates ficam em [`docs/doc-templates/`](docs/doc-templates/). Copie o conteúdo "raw" e seja feliz!
+
+---
+
 ## 🧩 Componentização Frontend
 
 Adotamos uma filosofia de **Wrapper Pattern** rigorosa. Não utilizamos componentes de bibliotecas de terceiros (como **[Ant Design Vue](docs/55--tech-stack/ant-design-vue.md)**) diretamente nas páginas de negócio.
@@ -675,6 +806,6 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
 ---
 
 <div align="center">
-  <small>Documentação mantida com 💜</small>
+  <small>Documentação markdown mantida com 💜</small>
 </div>
 
