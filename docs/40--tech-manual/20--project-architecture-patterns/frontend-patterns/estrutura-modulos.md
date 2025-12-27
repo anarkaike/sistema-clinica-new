@@ -1,9 +1,9 @@
 # Estrutura de Módulos Frontend
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](../guia-adicao-entidade.md) - Para criar módulo completo
+> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Para criar módulo completo
 > - [Catalog Pattern](./catalog-pattern.md) - Estrutura do catalog
 > - [TanStack Query](./tanstack-query.md) - Estrutura de queries
 
@@ -98,6 +98,44 @@ export const servicesKeys = {
 export function keyToString(key: readonly unknown[]): string {
   return JSON.stringify(key)
 }
+```
+
+## Integração com Pages (Inertia)
+
+Os módulos são agnósticos de rota e são consumidos pelas **Pages** do Inertia.
+
+### Estrutura de Pages
+
+**Diretório:** `resources/js/Pages/{Entidade}/`
+
+- **Index.vue**: Página de listagem.
+  - Usa `EntityIndexPage` (layout).
+  - Importa `List{Entidade}` do módulo (`ui/`).
+  - Usa `useEntityIndex` para orquestrar dados.
+- **Create.vue / Edit.vue**: Páginas de formulário.
+  - Usa `EntityFormPage` (layout).
+  - Importa `{Entidade}Form` do módulo (`ui/`).
+
+### Exemplo: `Pages/Services/Index.vue`
+
+```vue
+<script setup>
+import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
+import ListServices from '@modules/services/ui/ListServices.vue'
+import { useServicesCatalog } from '@modules/services/catalog/services.store'
+import { useEntityIndex } from '@common/lists/useEntityIndex'
+
+// 1. Configura Store e Filtros
+const store = useServicesCatalog()
+const { pages, onSyncNow } = useEntityIndex(..., store, ...)
+</script>
+
+<template>
+  <EntityIndexPage :pages="pages" ...>
+    <ListServices ... />
+  </EntityIndexPage>
+</template>
+```
 ```
 
 **Convenções:**

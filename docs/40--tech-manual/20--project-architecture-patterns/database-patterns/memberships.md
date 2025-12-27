@@ -1,14 +1,14 @@
 # Memberships - Relacionamento Users ↔ Business
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > ⚠️ **CRÍTICO PARA AGENTES DE IA**: Este é um conceito fundamental que **DEVE** ser sempre considerado ao trabalhar com usuários no sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Multi-Tenancy](../padroes-backend/multi-tenancy.md) - Estratégia de isolamento por tenant
-> - [Models](../padroes-backend/models.md) - Traits e scopes para models
-> - [Entidade: Users](../entidades/entidade-users.md) - Documentação específica da entidade users
-> - [Authorization](../padroes-backend/authorization.md) - Policies e autorização
+> - [Multi-Tenancy](../backend-patterns/multi-tenancy.md) - Estratégia de isolamento por tenant
+> - [Models](../backend-patterns/models.md) - Traits e scopes para models
+> - [Entidade: Users](../../40--entities/entities/users.entity.md) - Documentação específica da entidade users
+> - [Authorization](../backend-patterns/authorization.md) - Policies e autorização
 
 ## ⚠️ REGRA CRÍTICA: Users NÃO têm business_id
 
@@ -53,6 +53,7 @@ CREATE TABLE memberships (
     business_id BIGINT NOT NULL,
     business_unit_id BIGINT NULL,
     role_id BIGINT NOT NULL,
+    status VARCHAR(255) NULL,
     status_lookup_id BIGINT NULL,
     created_at TIMESTAMP,
     updated_at TIMESTAMP,

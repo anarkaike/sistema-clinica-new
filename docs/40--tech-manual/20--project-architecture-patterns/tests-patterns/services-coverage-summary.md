@@ -1,6 +1,6 @@
 # Resumo de Cobertura de Testes - Services
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
 > - [Plano de Implementação](services-coverage-plan.md) - Plano detalhado de implementação
@@ -221,7 +221,7 @@ Todos os testes seguem os padrões estabelecidos:
 ## 📚 Referências
 
 - **Padrões de Teste:** [docs/padroes-testes/backend.md](backend.md)
-- **Documentação de Services:** [docs/padroes-backend/services.md](../padroes-backend/services.md)
+- **Documentação de Services:** [docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md](../backend-patterns/services.md)
 - **Plano de Implementação:** [docs/padroes-testes/services-coverage-plan.md](services-coverage-plan.md)
 
 ---

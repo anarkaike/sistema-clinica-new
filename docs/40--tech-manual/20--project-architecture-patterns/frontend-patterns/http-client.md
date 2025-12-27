@@ -1,6 +1,6 @@
 # HTTP Client - Cliente HTTP Padronizado
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
 
 ## Visão Geral
 

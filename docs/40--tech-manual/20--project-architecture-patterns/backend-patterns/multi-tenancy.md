@@ -1,6 +1,6 @@
 # Multi-Tenancy - Estratégia de Isolamento por Tenant
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
 > - [Controllers](./controllers.md) - Filtro automático de tenant
