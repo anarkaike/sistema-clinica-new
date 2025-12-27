@@ -112,7 +112,7 @@ O fluxo de dados é bidirecional e estritamente tipado, garantindo integridade d
 
 ### 🎨 Estrutura de Módulos (Frontend)
 
-O frontend Vue.js organiza-se por **Domínio** (DDD), não por tipo de arquivo.
+O frontend Vue.js organiza-se por **Domínio** (DDD) e utiliza **Factories** para padronização. A arquitetura vai muito além de componentes visuais.
 
 ```mermaid
 graph TD
@@ -121,7 +121,8 @@ graph TD
     M --> UI[UI Layer]
     M --> Catalog[Catalog Layer]
     
-    Data --> API[api.ts: Axios Calls]
+    Data --> Factory[entityApiFactory.ts]
+    Factory --> API[api.ts: Axios + Interceptors]
     Data --> Keys[keys.ts: Query Keys]
     
     Domain --> Models[model.ts: Interfaces]
@@ -133,10 +134,27 @@ graph TD
     UI --> Components[Vue Components]
 ```
 
-*   **Data**: Comunicação pura com API.
-*   **Domain**: Tipos TypeScript e validações Zod agnósticas de framework.
-*   **Catalog**: Estado global daquela entidade (lista cacheada).
-*   **UI**: Componentes visuais que consomem o Catalog.
+#### Camadas Internas do Módulo
+*   **Data Layer (`data/`)**:
+    *   **API**: Gerado via `createEntityApi`, lida com CRUD e normalização de dados.
+    *   **Queries**: Hooks do TanStack Query (`useList`, `useById`) gerados via `entityQueriesFactory`.
+    *   **Lookups**: Dicionários estáticos ou dinâmicos para preenchimento de selects.
+*   **Domain Layer (`domain/`)**:
+    *   **Models**: Interfaces TypeScript puras que espelham o backend.
+    *   **Validation**: Schemas `Zod` para validação de formulários.
+*   **Catalog Layer (`catalog/`)**:
+    *   **Store**: Estado global normalizado (Pinia) para evitar prop drilling.
+    *   **Selectors**: Lógica de seleção e filtros reusáveis sobre o estado.
+*   **UI Layer (`ui/`)**:
+    *   **Components**: Componentes "burros" que recebem dados via props ou consomem Hooks.
+
+#### Camadas Globais (Core)
+*   **Service HTTP (`services/http.ts`)**:
+    *   **Interceptors**: Gerenciamento automático de ETag (Cache) e Tokens.
+    *   **Retry Logic**: Re-tentativa automática em falhas de rede (429, 503).
+*   **Factories (`common/`)**:
+    *   **EntityFactory**: Reduz boilerplate gerando métodos padrão de API e Queries.
+    *   **FiltersRegistry**: Sistema dinâmico de filtros globais.
 
 ---
 
