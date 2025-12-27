@@ -61,18 +61,38 @@ Use a sintaxe de alertas do GitHub para hierarquizar a informação.
 ```markdown
 > [!NOTE]
 > **Nota**: Informações úteis, mas não críticas.
+```
 
+> [!NOTE]
+> **Nota**: Informações úteis, mas não críticas.
+
+```markdown
+> [!TIP]
+> **Dica**: Atalhos, sugestões de produtividade ou "pulo do gato".
+```
 > [!TIP]
 > **Dica**: Atalhos, sugestões de produtividade ou "pulo do gato".
 
+```markdown
+> [!IMPORTANT]
+> **Importante**: Informação crucial para o entendimento do tópico.
+```
 > [!IMPORTANT]
 > **Importante**: Informação crucial para o entendimento do tópico.
 
+```markdown
+> [!WARNING]
+> **Atenção**: Alerta sobre possíveis erros ou comportamentos inesperados.
+````
 > [!WARNING]
 > **Atenção**: Alerta sobre possíveis erros ou comportamentos inesperados.
 
+```markdown
 > [!CAUTION]
-> 
+> **Cuidado**: Atenção especial necessária.
+``` 
+> [!CAUTION]
+> **Cuidado**: Atenção especial necessária.
 
 ---
 
@@ -238,19 +258,19 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
         - [`analise-testes-service-categories.md`](80--analyses-wip/analise-testes-service-categories.md): Análise de categorias de serviço.
         - [`relatorio-cobertura-service-categories.md`](80--analyses-wip/relatorio-cobertura-service-categories.md): Relatório final de cobertura.
     - **[`90--legacies/`](90--legacies/)** _(Legado)_
-        - [`README.md`](90--legacies/README.md): Documentação de sistemas e códe decisõis.
-      g     - [`DATABASE_ERD.mo`](90--lsga ies/history/DATABASE_ERD.md): Dlagrama ER de vereges anteriores.
-            - [`MULTI_TENANT_SECURITY.md`](90--legacies/history/MULTI_TENANT_SECURITY.md): Análise da degurança multi-tenant legadaos.
+        - [`README.md`](90--legacies/README.md): Documentação de sistemas e códigos antigos.
+        - **[`history/`](90--legacies/history/)**: Histórico de banco de dados e decisões.
+            - [`DATABASE_ERD.md`](90--legacies/history/DATABASE_ERD.md): Diagrama ER de versões anteriores.
+            - [`MULTI_TENANT_SECURITY.md`](90--legacies/history/MULTI_TENANT_SECURITY.md): Análise da segurança multi-tenant legada.
             - [`SEEDERS.md`](90--legacies/history/SEEDERS.md): Histórico de estratégias de seeders.
             - [`TABELAS_MULTI_TENANT.md`](90--legacies/history/TABELAS_MULTI_TENANT.md): Estrutura de tabelas legadas.
-        - **[`history/`](90--legacies/history/)**: Histórico de banco de dados e decisões.eact.
-            - [`0000_baseline_schema.sql`](90--legacies/legacy-system-r/0000_baseline_schema.sql): Schema base SQL.
+        - **[`legacy-system-react/`](90--legacies/legacy-system-react/)**: Dump e schemas do sistema antigo em React.
+            - [`0000_baseline_schema.sql`](90--legacies/legacy-system-react/0000_baseline_schema.sql): Schema base SQL.
             - [`0001_baseline_rls.sql`](90--legacies/legacy-system-react/0001_baseline_rls.sql): Row Level Security (RLS) SQL.
             - [`0002_baseline_seeds.sql`](90--legacies/legacy-system-react/0002_baseline_seeds.sql): Seeds base SQL.
             - [`0003_database_objects.sql`](90--legacies/legacy-system-react/0003_database_objects.sql): Objetos de banco SQL.
             - [`0004_expand_demo_schedules.sql`](90--legacies/legacy-system-react/0004_expand_demo_schedules.sql): Expansão de agendamentos demo SQL.
-            - [`schema.ts`](90--legacies/legacy-system-react/schema.ts): Schema TypeScript do sistema legado
-        - **[`legacy-system-react/`](90--legacies/legacy-system-react/)**: Dump e schemas do sistema antigo em React.
+            - [`schema.ts`](90--legacies/legacy-system-react/schema.ts): Schema TypeScript do sistema legado.
     - **[`99--tmps/`](99--tmps/)** _(Temporários)_
         - [`README.md`](99--tmps/README.md): Área de arquivos temporários e descartáveis.
         - [`theme.json`](99--tmps/theme.json): Configuração de tema temporária.
