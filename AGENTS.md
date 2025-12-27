@@ -23,6 +23,10 @@ Reference: `docs/00--intro/ai-agent-tone.md`
 ## 📚 Comprehensive Documentation Index
 Consult these guides to ensure compliance with the project's architecture and standards.
 
+### 📍 Start Here
+- **Documentation Root & Map**: `docs/README.md`
+- **Technical Manual Overview**: `docs/40--tech-manual/README.md`
+
 ### 🏗️ Core Architecture & Layers
 - **Controllers**: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md`
 - **Services (Business Logic)**: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md`
