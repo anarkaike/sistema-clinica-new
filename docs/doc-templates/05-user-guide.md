@@ -1,27 +1,59 @@
-# Guia: [Título do Fluxo/Funcionalidade]
+> 🍞 **Caminho**: [Home](../../README.md) > [Manuais](../README.md) > [Título do Guia]
 
-> **Público Alvo**: [Admin | Recepcionista | Médico | Paciente]
-> **Pré-requisitos**: [Ter conta criada, estar logado, etc.]
+# 📖 Guia: [Título do Fluxo/Funcionalidade]
 
-## 🏁 Objetivo
-[O que o usuário vai conseguir fazer ao seguir este guia?]
+**[Objetivo: O que o usuário vai aprender a fazer com este guia?]**
+
+> 📅 **Última Atualização**: YYYY-MM-DD
+>
+> ![Público](https://img.shields.io/badge/Público-Todos-green?style=flat-square) <!-- Admin, Médico, Recepcionista -->
+
+---
+
+> [!NOTE]
+> **Pré-requisitos**:
+> *   Estar logado no sistema.
+> *   Ter permissão de acesso ao módulo **[Nome Módulo]**.
 
 ## 👣 Passo a Passo
 
-### 1. [Nome do Passo]
-1.  Navegue até o menu **[Menu]**.
-2.  Clique no botão **[Botão]**.
-3.  Preencha o campo **[Campo]**.
+### 1. Acessando a Funcionalidade
 
-> **Nota**: [Informação importante ou dica]
+1.  No menu lateral, clique em **[Menu Principal]**.
+2.  Selecione a opção **[Submenu]**.
 
-### 2. [Nome do Passo]
-[Instruções...]
+![Screenshot do Menu](./assets/menu-example.png)
 
-## 📸 Screenshots
-[Espaço para imagens]
-*(Coloque as imagens na pasta `assets` ou use links)*
+### 2. Preenchendo os Dados
 
-## ❓ Solução de Problemas Comuns
-*   **Erro X**: Verifique se...
-*   **Não consigo salvar**: Certifique-se de que...
+Na tela que se abrir, preencha as informações:
+
+*   **Campo A**: Descrição do que colocar aqui.
+*   **Campo B**: Atenção, este campo é obrigatório.
+
+> [!TIP]
+> **Dica**: Use o botão "Importar" para agilizar o cadastro se você já tiver os dados em Excel.
+
+### 3. Finalizando
+
+1.  Clique no botão **Salvar** no canto inferior direito.
+2.  Aguarde a mensagem de confirmação: *"Registro salvo com sucesso!"*.
+
+## ❓ Solução de Problemas Comuns (FAQ)
+
+<details>
+<summary>🔴 Recebi um erro de "Dados Inválidos". O que fazer?</summary>
+
+Verifique se todos os campos marcados com * (asterisco) foram preenchidos corretamente. Datas devem estar no formato DD/MM/AAAA.
+</details>
+
+<details>
+<summary>🟡 O botão "Salvar" está desabilitado.</summary>
+
+Isso acontece quando falta preencher algum campo obrigatório ou você não tem permissão de escrita nesta tela.
+</details>
+
+## 🔗 Veja Também
+
+*   [Como editar um registro](./editar-registro.md)
+*   [Como excluir um registro](./excluir-registro.md)

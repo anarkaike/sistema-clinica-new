@@ -1,48 +1,79 @@
-# Regra de Negócio: [Nome da Regra]
+> 🍞 **Caminho**: [Home](../../README.md) > [Regras de Negócio](../README.md) > [ID Regra]
 
-> **ID**: [RN-XXX]
-> **Módulo**: [Ex: Agendamento, Faturamento]
-> **Entidades Afetadas**: `[EntityA]`, `[EntityB]`
-> **Status**: [Ativa | Deprecada | Proposta]
+# ⚖️ Regra de Negócio: [Nome da Regra]
 
-## 📜 Definição
-[Descrição clara e concisa da regra de negócio em linguagem natural. Ex: "Um paciente não pode ter dois agendamentos no mesmo horário com o mesmo médico."]
+**[Definição clara e única da regra em uma frase]**
 
-## 🎯 Critérios de Aceitação
-*   [ ] O sistema deve impedir X quando Y acontecer.
-*   [ ] O usuário deve ser notificado se Z.
-*   [ ] A operação deve ser registrada no log de auditoria.
+> 📅 **Última Atualização**: YYYY-MM-DD
+>
+> ![ID](https://img.shields.io/badge/ID-RN--001-gray?style=flat-square)
+> ![Status](https://img.shields.io/badge/Status-Ativa-success?style=flat-square) <!-- Ativa, Deprecada, Proposta -->
+> ![Módulo](https://img.shields.io/badge/Módulo-Agendamento-blue?style=flat-square)
 
-## 🧪 Casos de Uso (Cenários)
+---
 
-### Cenário 1: [Caminho Feliz]
-*   **Dado** que [condição inicial]
-*   **Quando** [ação do usuário/sistema]
-*   **Então** [resultado esperado]
+> 🔗 **Relacionados**: [Entidade: Agendamento](../entities/appointments.md)
+> 📑 **Índice**: [Definição](#-definição-detalhada) • [Cenários](#-cenários-de-teste-gherkin) • [Implementação](#-implementação-técnica)
 
-### Cenário 2: [Exceção/Erro]
-*   **Dado** que [condição inválida]
-*   **Quando** [ação]
-*   **Então** [deve retornar erro específico]
+## 📜 Definição Detalhada
 
-## 🚫 Exceções
-*   [Caso onde a regra não se aplica. Ex: "Em casos de emergência médica, a regra de conflito de horário pode ser sobrescrita por um Administrador."]
+[Explique a regra com detalhes. Ex: Um paciente não pode agendar duas consultas no mesmo horário, mesmo que com médicos diferentes.]
+
+> [!IMPORTANT]
+> **Motivação**: Evitar conflitos de agenda e duplicidade de faturamento.
+
+## 🧪 Cenários de Teste (Gherkin)
+
+Utilizamos a sintaxe Gherkin para descrever os cenários de aceitação.
+
+### Cenário 1: Tentativa de agendamento duplicado (Falha)
+
+```gherkin
+Dado que o paciente "João" já possui um agendamento para 10/10 às 14:00
+Quando o paciente tenta criar um novo agendamento para 10/10 às 14:00
+Então o sistema deve bloquear a operação
+E exibir a mensagem de erro "Conflito de horário detectado"
+```
+
+### Cenário 2: Agendamento em horário livre (Sucesso)
+
+```gherkin
+Dado que o paciente "João" NÃO possui agendamentos para 10/10 às 16:00
+Quando o paciente tenta criar um novo agendamento para 10/10 às 16:00
+Então o sistema deve confirmar o agendamento com sucesso
+```
+
+## 🚫 Exceções e Edge Cases
+
+*   **Exceção A**: Administradores podem forçar o agendamento (Override).
+*   **Exceção B**: Consultas de emergência não passam por esta validação.
 
 ## 💻 Implementação Técnica
 
 ### Onde a regra vive?
-*   **Camada**: [Backend (Policy/Service) | Frontend (Validação) | Database (Constraint)]
-*   **Classe/Arquivo**: `App\Services\AppointmentService.php`
-*   **Método**: `checkAvailability()`
 
-### Validação
+*   **Camada**: Backend (Service Layer)
+*   **Classe**: `App\Services\AppointmentService.php`
+*   **Método**: `checkAvailability(User $patient, Carbon $date)`
+
+### Snippet de Validação
+
 ```php
-// Exemplo de lógica de validação
-if ($this->hasConflict($appointment)) {
-    throw new BusinessRuleException('Conflito de horário detectado.');
+public function checkAvailability($patient, $date) {
+    $exists = Appointment::where('patient_id', $patient->id)
+        ->where('start_time', $date)
+        ->exists();
+
+    if ($exists) {
+        throw new BusinessRuleException('Conflito de horário.');
+    }
 }
 ```
 
 ## 🔗 Dependências
-*   [RN-001: Regra Relacionada]
-*   [Entidade: Appointments]
+
+```mermaid
+graph TD
+    RN001[Esta Regra] -->|Depende de| RN005[Regra de Horário Comercial]
+    RN001 -->|Impacta| Flow01[Fluxo de Checkout]
+```
