@@ -37,7 +37,59 @@ Quer colocar a mão na massa? Nosso **[quadro de tarefas](10--tasks/README.md)**
 
 ---
 
-## �️ Mapa da Documentação
+## 📂 Detalhamento por Diretório
+
+Explorando a documentação pasta por pasta para você não perder nenhum detalhe.
+
+### [`00--intro`](00--intro/) (Introdução)
+Aqui você encontra a base de tudo. Comece pelo [README](00--intro/README.md) para ter uma visão geral. Entenda a persona e o tom do nosso agente de IA em [ai-agent-tone.md](00--intro/ai-agent-tone.md) e confira os protocolos de manutenção da documentação em [ai-agents-maintenance.md](00--intro/ai-agents-maintenance.md). As regras técnicas e instruções para o sistema MCP estão em [ai-agents-mcp-instructions.md](00--intro/ai-agents-mcp-instructions.md), enquanto o guia visual de UI/UX para agentes está em [ai-agents-ui-guide.md](00--intro/ai-agents-ui-guide.md).
+
+### [`10--tasks`](10--tasks/) (Tarefas)
+Focado na gestão do projeto e fluxo de trabalho. O [README](10--tasks/README.md) explica como operamos. Você pode acompanhar as tarefas em desenvolvimento na pasta [33--in-dev](10--tasks/33--in-dev/), ver o backlog e novas ideias em [55--new](10--tasks/55--new/) e consultar o histórico de itens entregues em [77--done](10--tasks/77--done/).
+
+### [`20--changelog`](20--changelog/) (Mudanças)
+O registro histórico da evolução do sistema. O arquivo [README](20--changelog/README.md) centraliza as notas de versão, releases e atualizações importantes.
+
+### [`30--user-manual`](30--user-manual/) (Manual do Usuário)
+Documentação voltada para o usuário final do sistema. O índice principal está no [README](30--user-manual/README.md). Novos usuários devem começar pelo guia de primeiros passos em [00--getting-started.md](30--user-manual/00--getting-started.md). Para fluxos de uso específicos e detalhados, consulte a pasta [33--flows](30--user-manual/33--flows/).
+
+### [`40--tech-manual`](40--tech-manual/) (Manual Técnico)
+O coração da documentação para desenvolvedores. Inicie pelo [README](40--tech-manual/README.md).
+*   **Padrões Gerais**: Definições de [Nomenclatura](40--tech-manual/00--nomenclatura.md) e o guia de [Internacionalização (i18n)](40--tech-manual/i18n.md).
+*   **Arquitetura**: A pasta [20--project-architecture-patterns](40--tech-manual/20--project-architecture-patterns/) ([README](40--tech-manual/20--project-architecture-patterns/README.md)) detalha nossos padrões, divididos em subpastas: [backend-patterns](40--tech-manual/20--project-architecture-patterns/backend-patterns/), [database-patterns](40--tech-manual/20--project-architecture-patterns/database-patterns/), [frontend-patterns](40--tech-manual/20--project-architecture-patterns/frontend-patterns/) e [tests-patterns](40--tech-manual/20--project-architecture-patterns/tests-patterns/).
+*   **Entidades**: O Dicionário de Dados fica em [40--entities](40--tech-manual/40--entities/) ([README](40--tech-manual/40--entities/README.md)). Inclui guias como [11--new-entity-guide.md](40--tech-manual/40--entities/11--new-entity-guide.md) e a lista de páginas em [22--entity-page-list.md](40--tech-manual/40--entities/22--entity-page-list.md). A pasta [entities](40--tech-manual/40--entities/entities/) detalha cada Model: [Anamnesis](40--tech-manual/40--entities/entities/anamnesis.entity.md), [Appointment](40--tech-manual/40--entities/entities/appointment.entity.md), [Business](40--tech-manual/40--entities/entities/business.entity.md), [Business Unit](40--tech-manual/40--entities/entities/business_unit.entity.md), [Doc](40--tech-manual/40--entities/entities/doc.entity.md), [Lookup](40--tech-manual/40--entities/entities/lookup.entity.md), [Market Vertical](40--tech-manual/40--entities/entities/market_vertical.entity.md), [Membership](40--tech-manual/40--entities/entities/membership.entity.md), [Module](40--tech-manual/40--entities/entities/module.entity.md), [Notification](40--tech-manual/40--entities/entities/notification.entity.md), [Patient](40--tech-manual/40--entities/entities/patient.entity.md), [Permission](40--tech-manual/40--entities/entities/permission.entity.md), [Plan](40--tech-manual/40--entities/entities/plan.entity.md), [Role](40--tech-manual/40--entities/entities/role.entity.md), [Sale](40--tech-manual/40--entities/entities/sale.entity.md), [Sale Item](40--tech-manual/40--entities/entities/sale_item.entity.md), [Service](40--tech-manual/40--entities/entities/service.entity.md), [Service Package](40--tech-manual/40--entities/entities/service_package.entity.md), [Taxonomy](40--tech-manual/40--entities/entities/taxonomy.entity.md), [Transaction](40--tech-manual/40--entities/entities/transaction.entity.md), [User Professional](40--tech-manual/40--entities/entities/user_professional.entity.md), [Users](40--tech-manual/40--entities/entities/users.entity.md) e [Work Schedule](40--tech-manual/40--entities/entities/work_schedule.entity.md).
+*   **DevOps**: Infraestrutura e deploy são cobertos em [50--devops](40--tech-manual/50--devops/) ([README](40--tech-manual/50--devops/README.md)), incluindo o blueprint do Render em [render-blueprint.md](40--tech-manual/50--devops/render-blueprint.md).
+*   **Suporte**: Erros conhecidos estão em [60--known-errors](40--tech-manual/60--known-errors/) ([README](40--tech-manual/60--known-errors/README.md)) e débitos técnicos em [80--backlog](40--tech-manual/80--backlog/) ([README](40--tech-manual/80--backlog/README.md)).
+
+### [`55--tech-stack`](55--tech-stack/) (Tecnologias)
+Explicação detalhada de cada ferramenta da nossa stack. Veja o [README](55--tech-stack/README.md) geral.
+*   **Backend**: [Laravel](55--tech-stack/laravel.md), [PHP](55--tech-stack/php.md), [Sanctum](55--tech-stack/laravel-sanctum.md), [Orion](55--tech-stack/laravel-orion.md), [MailerSend](55--tech-stack/mailersend.md), [Flysystem S3](55--tech-stack/flysystem-s3.md).
+*   **Frontend**: [Vue.js](55--tech-stack/vue.md), [TypeScript](55--tech-stack/typescript.md), [Inertia](55--tech-stack/inertia.md), [Tailwind CSS](55--tech-stack/tailwind-css.md), [Ant Design Vue](55--tech-stack/ant-design-vue.md), [Pinia](55--tech-stack/pinia.md), [TanStack Query](55--tech-stack/tanstack-query.md), [Vee-Validate/Zod](55--tech-stack/vee-validate-zod.md), [ApexCharts](55--tech-stack/apexcharts.md), [FullCalendar](55--tech-stack/fullcalendar.md), [Day.js](55--tech-stack/dayjs.md).
+*   **Dados & QA**: [PostgreSQL](55--tech-stack/postgresql.md), [Redis](55--tech-stack/redis.md), [Playwright](55--tech-stack/playwright.md), [Vitest](55--tech-stack/vitest.md), [PHPUnit](55--tech-stack/phpunit.md).
+
+### [`70--external`](70--external/) (Externos)
+Recursos e referências externas ao projeto. Contém o [README](70--external/README.md) e arquivos auxiliares como a collection do Postman [EvolutionAPI.postman_collection.json](70--external/EvolutionAPI.postman_collection.json).
+
+### [`80--analyses-wip`](80--analyses-wip/) (Análises em Progresso)
+Área de trabalho para análises técnicas e planejamentos. Comece pelo [README](80--analyses-wip/README.md).
+Inclui planos de melhoria ([MELHORIAS-README.md](80--analyses-wip/MELHORIAS-README.md), [PLANO-ACAO-MELHORIAS.md](80--analyses-wip/PLANO-ACAO-MELHORIAS.md), [PLANO-ACAO-RESUMO.md](80--analyses-wip/PLANO-ACAO-RESUMO.md)) e relatórios de lacunas ([O_QUE_FALTA.md](80--analyses-wip/O_QUE_FALTA.md), [RELATORIO-ENTIDADES-INCOMPLETAS.md](80--analyses-wip/RELATORIO-ENTIDADES-INCOMPLETAS.md), [RELATORIO-PADROES-E-LACUNAS.md](80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md)).
+Também contém análises de cobertura de testes específicas: [Business/Unit](80--analyses-wip/analise-cobertura-business-businessunit.md), [Lookup](80--analyses-wip/analise-cobertura-testes-lookup.md), [API Keys](80--analyses-wip/analise-testes-api-keys.md), [Service Categories](80--analyses-wip/analise-testes-service-categories.md) (e seu [relatório](80--analyses-wip/relatorio-cobertura-service-categories.md)) e [Service Packages](80--analyses-wip/TESTES-FALTANTES-SERVICE-PACKAGES.md).
+
+### [`90--legacies`](90--legacies/) (Legado)
+Acervo histórico do projeto. [README](90--legacies/README.md).
+*   **Histórico**: A pasta [history](90--legacies/history/) contém diagramas antigos ([DATABASE_ERD.md](90--legacies/history/DATABASE_ERD.md)), análises de segurança ([MULTI_TENANT_SECURITY.md](90--legacies/history/MULTI_TENANT_SECURITY.md)), seeders ([SEEDERS.md](90--legacies/history/SEEDERS.md)) e tabelas ([TABELAS_MULTI_TENANT.md](90--legacies/history/TABELAS_MULTI_TENANT.md)).
+*   **Sistema React Antigo**: A pasta [legacy-system-react](90--legacies/legacy-system-react/) preserva dumps SQL ([Schema](90--legacies/legacy-system-react/0000_baseline_schema.sql), [RLS](90--legacies/legacy-system-react/0001_baseline_rls.sql), [Seeds](90--legacies/legacy-system-react/0002_baseline_seeds.sql), [Objects](90--legacies/legacy-system-react/0003_database_objects.sql), [Demo](90--legacies/legacy-system-react/0004_expand_demo_schedules.sql)) e definições TypeScript ([schema.ts](90--legacies/legacy-system-react/schema.ts)).
+
+### [`99--tmps`](99--tmps/) (Temporários)
+Arquivos temporários e descartáveis. [README](99--tmps/README.md) e configurações efêmeras como [theme.json](99--tmps/theme.json).
+
+### [`doc-templates`](doc-templates/) (Modelos)
+Templates padronizados para manter a consistência da documentação. [README](doc-templates/README.md).
+Modelos disponíveis: [Readme de Pasta](doc-templates/00-folder-readme.md), [Entidade](doc-templates/01-entity.md), [Padrão Técnico](doc-templates/02-tech-pattern.md), [Tarefa/Feature](doc-templates/03-task-feature.md), [RFC/Análise](doc-templates/04-analysis-rfc.md), [Guia do Usuário](doc-templates/05-user-guide.md), [Bug/Erro](doc-templates/06-bug-error.md), [Regra de Negócio](doc-templates/07-business-rule.md) e [Item de Stack](doc-templates/08-tech-stack-item.md).
+
+---
+
+## 🗺️ Mapa da Documentação
 
 Abaixo, a estrutura completa em árvore da nossa documentação:
 
