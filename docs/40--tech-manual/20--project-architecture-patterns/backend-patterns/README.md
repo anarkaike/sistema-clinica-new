@@ -36,7 +36,7 @@ Os controllers devem ser "magros". Eles servem apenas para:
 3.  Chamar um Service ou Model.
 4.  Retornar uma resposta padronizada (via Resource).
 
-> 📘 **Detalhes**: Veja [Controllers](./controllers.md) para implementação com Laravel Orion.
+> 📘 **Detalhes**: Veja [Controllers](./controllers.md) para implementação com **[Laravel Orion](../../../../55--tech-stack/laravel-orion.md)**.
 
 ### 🛡️ Requests (Validação)
 
@@ -65,6 +65,7 @@ Toda ação deve ser autorizada.
 
 > 📘 **Detalhes**: Veja [Authorization](./authorization.md) para controle de acesso.
 
+
 ### 🧠 Services
 
 Lógica de negócio complexa, integrações externas e operações que envolvem múltiplos models.
@@ -77,7 +78,7 @@ Lógica de negócio complexa, integrações externas e operações que envolvem 
 
 | Padrão | Descrição |
 |--------|-----------|
-| **[Controllers](controllers.md)** | ResourceController, Orion e API REST. |
+| **[Controllers](controllers.md)** | ResourceController, **[Orion](../../../../55--tech-stack/laravel-orion.md)** e API REST. |
 | **[Models](models.md)** | Traits, Scopes, Soft Deletes e Multitenancy. |
 | **[Services](services.md)** | Camada de serviço e lógica de negócio. |
 | **[Repositories](repositories.md)** | Abstração de acesso a dados (opcional). |

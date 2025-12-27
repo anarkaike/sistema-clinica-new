@@ -28,12 +28,12 @@ Use o template `06-bug-error.md` na pasta `10--tasks/55--new` para novos bugs. Q
 ### [ERR-001] Timeout na Sincronização
 *   **Sintoma**: App trava ao tentar sincronizar muitos dados pela primeira vez.
 *   **Causa**: Volume excessivo de dados sem paginação no endpoint de sync.
-*   **Solução**: Implementada paginação em lote no `SyncableController`.
+*   **Solução**: Implementada paginação em lote no `SyncableController` (Veja **[Sync Endpoints](../20--project-architecture-patterns/backend-patterns/sync-endpoints.md)**).
 
 ### [ERR-002] Business ID nulo em Jobs
 *   **Sintoma**: Jobs de fila falham ao acessar models tenant-owned.
 *   **Causa**: Contexto do tenant não é preservado automaticamente na fila.
-*   **Solução**: Passar `business_id` no construtor do Job e carregar manualmente.
+*   **Solução**: Passar `business_id` no construtor do Job e carregar manualmente (Veja **[Multi-Tenancy](../20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**).
 
 ## 🔗 Links Relacionados
 *   [Template de Bug Report](../../doc-templates/06-bug-error.md)

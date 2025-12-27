@@ -23,11 +23,11 @@ status: active
 
 ## 📂 Visão Geral
 
-Este projeto segue uma arquitetura baseada em **MVC (Model-View-Controller)** com camadas adicionais de **Services** para lógica de negócios complexa e **Resources** para transformação de API.
+Este projeto segue uma arquitetura baseada em **MVC ([Model](backend-patterns/models.md)-View-[Controller](backend-patterns/controllers.md))** com camadas adicionais de **[Services](backend-patterns/services.md)** para lógica de negócios complexa e **[Resources](backend-patterns/resources.md)** para transformação de API.
 
 > ℹ️ **Filosofia do Projeto**
 >
-> Manter os Controllers magros, Models ricos em escopos e relacionamentos, e lógica complexa isolada em Services reutilizáveis.
+> Manter os **[Controllers](backend-patterns/controllers.md)** magros, **[Models](backend-patterns/models.md)** ricos em escopos e relacionamentos, e lógica complexa isolada em **[Services](backend-patterns/services.md)** reutilizáveis.
 
 ## 📚 Catálogo de Padrões
 

@@ -13,8 +13,8 @@
 Esta pasta serve como histórico do que foi desenvolvido. 
 Tarefas aqui:
 - Tiveram seu código mergeado.
-- Passaram pelos testes.
-- Foram validadas.
+- Passaram pelos testes (Consulte **[Padrões de Testes](../../40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md)**).
+- Foram validadas e registradas no **[Changelog](../../20--changelog/README.md)**.
 
 ## 🧹 Manutenção
 Periodicamente, arquivos muito antigos podem ser consolidados em um Changelog ou arquivados em armazenamento frio se esta pasta se tornar muito grande.

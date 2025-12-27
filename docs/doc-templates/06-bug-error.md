@@ -92,3 +92,10 @@ Alterado o charset da tabela para `utf8mb4`.
 
 - [ ] Teste automatizado de regressão criado.
 - [ ] Validado manualmente em Staging.
+
+## 🔗 Veja Também
+
+> 🔗 **Links Relacionados**:
+> *   **[Erros Conhecidos](../40--tech-manual/60--known-errors/README.md)**: Lista completa.
+> *   **[Suporte](../30--user-manual/99--support.md)**: Canais de atendimento.
+

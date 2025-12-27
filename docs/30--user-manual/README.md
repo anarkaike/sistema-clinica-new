@@ -42,6 +42,11 @@ Se você é um desenvolvedor contribuindo com esta seção, lembre-se:
 2.  **Imagens valem mais**: Um printscreen com uma setinha vermelha resolve mais dúvidas do que 3 parágrafos de texto.
 3.  **Ação > Teoria**: Títulos devem ser verbos de ação. "Como cadastrar paciente" é melhor que "Módulo de Cadastro de Pacientes".
 
+> 🛠️ **Problemas Técnicos?**
+>
+> Se encontrar um erro de sistema recorrente, verifique ou reporte em **[Erros Conhecidos](../40--tech-manual/60--known-errors/README.md)**.
+
+
 ---
 
 <div align="center">

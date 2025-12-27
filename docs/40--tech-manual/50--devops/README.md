@@ -33,7 +33,7 @@ status: active
 O projeto é conteinerizado.
 *   **App**: PHP-FPM 8.2
 *   **Webserver**: Nginx
-*   **DB**: PostgreSQL 16
+*   **DB**: **[PostgreSQL 16](../../55--tech-stack/postgresql.md)**
 *   **Cache**: Redis
 
 ## 🔧 Comandos Úteis

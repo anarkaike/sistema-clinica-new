@@ -100,13 +100,8 @@ erDiagram
 const { data, isLoading } = useEntityList('[recurso]', filters);
 ```
 
-## 🧪 Estratégia de Testes
+## 🔗 Veja Também
 
-- [ ] **Unit**: Testar Model scopes e Accessors.
-- [ ] **Feature**: Testar CRUD completo com isolamento de tenant.
-- [ ] **E2E**: Testar fluxo de criação via formulário.
-
-## 📝 Notas e Débitos Técnicos
-
-> [!WARNING]
-> [Descreva aqui qualquer comportamento inesperado ou débito técnico conhecido]
+> 🔗 **Links Relacionados**:
+> *   **[Entidade Relacionada](./outra-entidade.md)**: Descrição da relação.
+> *   **[Regras de Negócio](../business-patterns/README.md)**: Regras que se aplicam aqui.

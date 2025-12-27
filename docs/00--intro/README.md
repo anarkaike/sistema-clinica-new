@@ -62,6 +62,7 @@ Abaixo você encontra atalhos diretos para todas as áreas do projeto, organizad
 ### 📚 Referências e Análises
 *   **[Documentação Externa](../70--external/README.md)**: APIs e manuais de terceiros.
 *   **[Análises em Andamento (WIP)](../80--analyses-wip/README.md)**: Rascunhos e investigações.
+*   **[Tech Stack](../55--tech-stack/README.md)**: Ferramentas, bibliotecas e scripts do projeto.
 *   **[Legado](../90--legacies/README.md)**: Arquivos do sistema antigo.
 *   **[Templates de Documentação](../doc-templates/README.md)**: Modelos padrão.
 
