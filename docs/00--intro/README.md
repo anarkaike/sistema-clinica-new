@@ -13,11 +13,14 @@ Se você é um assistente de IA (Trae, Cursor, Windsurf, Copilot), consulte o [G
 
 Aqui estão os documentos que definem "como jogamos o jogo" por aqui:
 
-### 🤖 Para Nossos Amigos Robôs (IAs)
+### 🤖 Inteligência Artificial
+Guias para configurar e interagir com nossos agentes de IA (Pair Programmers).
 
-*   **[Instruções para Agentes de IA](ai-agents-ui-guide.md)**: 🚨 **Leitura Obrigatória para IA**. Define stack, regras de código, estilo e proibições. Se você é uma IA, leia isso antes de escrever uma linha de código.
-*   **[Recomendações MCP](ai-agents-mcp-recommendations.md)**: Guia sobre como usar as ferramentas MCP (Model Context Protocol) disponíveis para turbinar sua inteligência.
-*   **[Instruções MCP](ai-agents-mcp-instructions.md)**: Prompt de sistema para configurar a IDE com as regras de MCP.
+- **[Instruções MCP (Prompt Mestre)](ai-agents-mcp-instructions.md)**: O prompt "copia e cola" para configurar sua IDE.
+- **[Guia de Manutenção de Agentes](ai-agents-maintenance.md)**: Lista de arquivos que devem ser atualizados quando as regras mudam.
+- **[Tom & Persona](ai-agent-tone.md)**: Detalhes sobre a personalidade do nosso Pair Programmer.
+- **[Recomendações MCP](ai-agents-mcp-recommendations.md)**: Ferramentas recomendadas.
+- **[Guia de UI](ai-agents-ui-guide.md)**: Como a IA deve lidar com interfaces.
 
 ### 🏛️ Para Historiadores
 
