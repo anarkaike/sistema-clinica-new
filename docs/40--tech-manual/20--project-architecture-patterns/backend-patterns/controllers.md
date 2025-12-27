@@ -539,6 +539,34 @@ class LookupController extends ResourceController
 }
 ```
 
+### ⚠️ Desafios & Soluções
+> [!NOTE]
+> **Desafio**: Customizar lógicas de negócio complexas dentro do fluxo padrão do Orion.
+> **Solução**: Uso dos hooks do Orion (`performStore`, `performUpdate`) para injetar lógica de Service Layer antes ou depois da persistência.
+
+## 🤝 Orion vs Repositories
+
+Uma dúvida comum é: *"Se usamos Orion, ainda precisamos de Repositories?"*
+
+**Resposta**: Sim, mas com papéis diferentes.
+
+1.  **CRUD Simples (90% dos casos)**: O Orion resolve sozinho via Eloquent. Não precisamos injetar Repository para fazer um `User::create()`.
+2.  **Lógica de Negócio Complexa**: Quando a criação envolve múltiplos passos, validações externas ou side-effects (ex: criar usuário + enviar email + integrar com API externa), **NÃO** colocamos isso no Controller.
+    *   Injetamos o `Service` ou `Repository` no Controller.
+    *   Chamamos o Service dentro do hook `performStore` do Orion.
+
+```php
+protected function performStore(User $user, array $data, string $pivotJson): void
+{
+    // ❌ Errado: Lógica complexa solta no controller
+    // Mail::to($user)->send(...);
+    // Payment::create(...);
+
+    // ✅ Certo: Delega para o Service/Repository
+    $this->userService->registerUser($user, $data);
+}
+```
+
 ## 📚 Referências
 
 -   **ResourceController**: `app/Http/Controllers/Api/ResourceController.php`

@@ -43,7 +43,30 @@ Eles orquestram operações entre Models, Repositories e outros Services.
 
 1.  **CRUD simples** (já coberto por Controller/Laravel Orion).
 2.  **Lógica trivial** (ex: update simples de um campo).
-3.  **Apenas queries** (use Repository ou Model Scope).
+
+---
+
+## 📊 Reporting Services (Exceção ao Padrão)
+
+Embora a regra geral seja evitar queries em Services, aceitamos o padrão de **Reporting Services** para relatórios e dashboards.
+
+**Por que?**
+O Eloquent e Repositories são ótimos para carregar Entidades completas, mas ineficientes para gerar métricas agregadas (somas, médias, contagens complexas com joins).
+
+**Exemplo: `PatientService`**
+Este serviço age como um *Read Model*, usando Query Builder (`DB::table`) para montar estruturas de dados otimizadas para o Frontend, sem hidratar Models pesados.
+
+```php
+// PatientService.php - Exemplo de Reporting Service
+public function getPatientsMetrics(): array
+{
+    // Query Builder direto para performance e agregação
+    return DB::table('user_patients as up')
+        ->join('users', ...)
+        ->selectRaw('COUNT(*) as total, SUM(spent) as revenue')
+        ->first();
+}
+```
 
 ---
 

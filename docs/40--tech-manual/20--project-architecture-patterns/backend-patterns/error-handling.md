@@ -52,7 +52,7 @@ O handler de exceções é configurado em `bootstrap/app.php`:
   "status": 500,
   "detail": "Error message",
   "request_id": "uuid",
-  "tenant_id": 1,
+  "business_id": 1,
   "locale": "pt_BR"
 }
 ```
@@ -64,7 +64,7 @@ O handler de exceções é configurado em `bootstrap/app.php`:
 - **`status`**: Código HTTP
 - **`detail`**: Mensagem de erro
 - **`request_id`**: UUID da request (para rastreamento)
-- **`tenant_id`**: ID do tenant (se disponível)
+- **`business_id`**: ID do tenant (se disponível)
 - **`locale`**: Locale atual
 
 ## Códigos de Status
@@ -78,7 +78,7 @@ O handler de exceções é configurado em `bootstrap/app.php`:
   "status": 401,
   "detail": "Unauthenticated.",
   "request_id": "...",
-  "tenant_id": null,
+  "business_id": null,
   "locale": "pt_BR"
 }
 ```
@@ -94,7 +94,7 @@ O handler de exceções é configurado em `bootstrap/app.php`:
   "status": 403,
   "detail": "This action is unauthorized.",
   "request_id": "...",
-  "tenant_id": 1,
+  "business_id": 1,
   "locale": "pt_BR"
 }
 ```

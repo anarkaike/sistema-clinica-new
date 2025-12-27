@@ -78,7 +78,12 @@ erDiagram
 - `GET /api/v1/services` - *Catálogo de serviços*
 - `POST /api/v1/services` - *Criar serviço*
 
-## 🖥 Frontend Implementation
+### Laravel Orion Configuration
+**`App\Http\Controllers\Api\ServiceController`**
+
+- **Searchable Fields**: `name`, `description` (via `searchableBy`)
+- **Scopes**: Aplica filtros de tenant automaticamente via `ResourceController`.
+- **Sync Endpoint**: Suporta sincronização delta retornando `{ changed, deleted, serverTime }`.
 
 ### Componentes
 - `ServiceSelect.vue`: Dropdown com busca e categorização.

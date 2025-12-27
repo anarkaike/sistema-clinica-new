@@ -43,6 +43,7 @@ Eles agem como uma coleção em memória de objetos de domínio, permitindo adic
 1.  **Queries simples** (ex: `User::find($id)` - pode usar Model diretamente em casos triviais)
 2.  **Lógica de negócio** (deve estar no Service)
 3.  **Validação** (deve estar no Form Request)
+4.  **Relatórios Analíticos** (Prefira usar um **Reporting Service** para queries de agregação complexa que não retornam Models)
 
 ---
 
