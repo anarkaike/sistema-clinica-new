@@ -8,6 +8,8 @@
 >
 > ![Status](https://img.shields.io/badge/Status-Ativo-success?style=flat-square)
 > ![Tipo](https://img.shields.io/badge/Tipo-Prompt_System-gray?style=flat-square)
+>
+> 🔄 **Manutenção**: Vai alterar este arquivo? Veja o **[Guia de Sincronização](ai-agents-maintenance.md)** para saber quais outros arquivos atualizar.
 
 ---
 
@@ -37,6 +39,50 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
   5. **Next Steps**: Suggest actions (tests, UI checks).
 
 Reference: `docs/00--intro/ai-agent-tone.md`
+
+## 🧭 Navigation Strategy (Where to look)
+Before implementing, identify the nature of the task and consult the specific guide:
+
+- **Frontend/UI Task?**
+  - 📖 MUST Read: `docs/00--intro/ai-agents-ui-guide.md`
+  - 🔑 Keywords: Ant Design Wrappers, FieldInput, AppModal, Tailwind v4.
+- **Backend/Logic Task?**
+  - 📖 Read: `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md`
+  - 🔑 Keywords: Service Layer, Repositories, FormRequests.
+- **Database/Migration Task?**
+  - 📖 Read: `docs/40--tech-manual/20--project-architecture-patterns/database-patterns/migrations.md`
+  - 🔑 Keywords: Postgres, Foreign Keys, Soft Deletes.
+- **New Feature?**
+  - 📖 Read: `docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md`
+  - 🔑 Keywords: Domain-Driven Design, Modules.
+
+## 🛡️ Coding Standards (The "Law")
+
+### 1. 🧩 Frontend Components
+- **NEVER** use raw Ant Design components (e.g., `a-input`, `a-modal`) directly in pages.
+- **ALWAYS** use the project's wrappers found in `resources/js/components/ui` or `resources/js/components/forms`.
+  - Use `<FieldInput>` instead of `<a-input>`.
+  - Use `<AppModal>` instead of `<a-modal>`.
+- **Reference**: `docs/00--intro/ai-agents-ui-guide.md`
+
+### 2. 🌍 Internationalization (i18n)
+- **NEVER** write string literals in the UI or Backend responses.
+- **ALWAYS** use translation keys.
+  - Vue: `{{ $t('module.key') }}`
+  - PHP: `__('module.key')`
+
+### 3. 🏢 Multi-tenancy
+- **ALWAYS** assume data belongs to a `business_id` (Tenant).
+- **NEVER** query `users` or `sales` without filtering by the current business context.
+
+### 4. 📦 Dependencies
+- **NEVER** assume a package is installed.
+- **ALWAYS** check `package.json` or `composer.json` before importing.
+
+## 🧪 Testing Philosophy
+- **Colocation**: Frontend tests live inside the module: `resources/js/modules/{domain}/__tests__`.
+- **Backend Tests**: Feature tests live in `tests/Feature/{Domain}`.
+- **Rule**: If you break it, you fix it. If you add it, you test it.
 
 ## 📚 Comprehensive Documentation Index
 Consult these guides to ensure compliance with the project's architecture and standards.
@@ -96,67 +142,66 @@ This application is a Laravel application and its main Laravel ecosystems packag
 - laravel/mcp (MCP) - v0
 - laravel/prompts (PROMPTS) - v0
 - laravel/sanctum (SANCTUM) - v4
-- laravel/pint (PINT) - v1
-- laravel/sail (SAIL) - v1
-- phpunit/phpunit (PHPUNIT) - v11
-- @inertiajs/vue3 (INERTIA) - v2
-- vue (VUE) - v3
-- tailwindcss (TAILWINDCSS) - v4
+- laravel/tinker (TINKER) - v2
 
-## Conventions
-- You must follow all existing code conventions used in this application. When creating or editing a file, check sibling files for the correct structure, approach, naming.
-- Use descriptive names for variables and methods. For example, `isRegisteredForDiscounts`, not `discount()`.
-- Check for existing components to reuse before writing a new one.
-
-## Verification Scripts
-- Do not create verification scripts or tinker when tests cover that functionality and prove it works. Unit and feature tests are more important.
-
-## Application Structure & Architecture
-- Stick to existing directory structure - don't create new base folders without approval.
-- Do not change the application's dependencies without approval.
-
-## Frontend Bundling
-- If the user doesn't see a frontend change reflected in the UI, it could mean they need to run `npm run build`, `npm run dev`, or `composer run dev`. Ask them.
-
-## Replies
-- Be concise in your explanations - focus on what's important rather than explaining obvious details.
-
-## Documentation Files
-- You must only create documentation files if explicitly requested by the user.
-
+## Code Style & Standards
+- Follow the PSR-12 coding standard.
+- Use strict typing (declare(strict_types=1);).
+- Use constructor property promotion for cleaner DTOs and classes.
+- Use meaningful variable and method names.
+- Prefer early returns to reduce nesting.
+- Add comments only for complex logic; code should be self-documenting.
+- Use trailing commas in arrays and argument lists.
 
 === boost rules ===
 
-## Laravel Boost
-- Laravel Boost is an MCP server that comes with powerful tools designed specifically for this application. Use them.
+## Laravel 12 & Modern Practices
+- Use Laravel 12 features where applicable.
+- Use the `artisan` command for creating files (controllers, models, etc.).
+- Use dependency injection in controllers and jobs.
+- Use Eloquent API Resources for transforming API responses.
+- Use Form Requests for validation.
+- Avoid raw SQL queries; use Eloquent or Query Builder.
+- Use Laravel's built-in caching and queueing systems.
 
-## Artisan
-- Use the `list-artisan-commands` tool when you need to call an Artisan command to double check the available parameters.
+## Inertia v2 & Vue 3
+- Use the Composition API with `<script setup lang="ts">`.
+- Use `defineProps` and `defineEmits` for component communication.
+- Use the `Link` component for navigation.
+- Use persistent layouts for consistent UI structure.
+- Handle form submissions with `useForm` helper.
+- Use proper TypeScript interfaces for props.
 
-## URLs
-- Whenever you share a project URL with the user you should use the `get-absolute-url` tool to ensure you're using the correct scheme, domain / IP, and port.
+## Tailwind CSS v4
+- Use utility classes for styling; avoid writing custom CSS.
+- Use `@theme` directive for theme configuration.
+- Use `flex` and `grid` for layouts.
+- Use `dark:` variants for dark mode support.
+- Avoid using `@apply` unless necessary for repeated patterns.
 
-## Tinker / Debugging
-- You should use the `tinker` tool when you need to execute PHP to debug code or query Eloquent models directly.
-- Use the `database-query` tool when you only need to read from the database.
+=== php rules ===
 
-## Reading Browser Logs With the `browser-logs` Tool
-- You can read browser logs, errors, and exceptions using the `browser-logs` tool from Boost.
-- Only recent browser logs will be useful - ignore old logs.
+## PHP Best Practices
+- Use PHP 8.2+ features (enums, readonly classes, match expressions).
+- Use strict types in all files: `declare(strict_types=1);`.
+- Use return type declarations for all methods and functions.
+- Use type hinting for all arguments.
+- Use `null` coalescing operator (`??`) and nullsafe operator (`?->`).
+- Use `throw` expressions for concise error handling.
 
-## Searching Documentation (Critically Important)
-- Boost comes with a powerful `search-docs` tool you should use before any other approaches. This tool automatically passes a list of installed packages and their versions to the remote Boost API, so it returns only version-specific documentation specific for the user's circumstance. You should pass an array of packages to filter on if you know you need docs for particular packages.
-- The 'search-docs' tool is perfect for all Laravel related packages, including Laravel, Inertia, Livewire, Filament, Tailwind, Pest, Nova, Nightwatch, etc.
-- You must use this tool to search for Laravel-ecosystem documentation before falling back to other approaches.
-- Search the documentation before making code changes to ensure we are taking the correct approach.
-- Use multiple, broad, simple, topic based queries to start. For example: `['rate limiting', 'routing rate limiting', 'routing']`.
-- Do not add package names to queries - package information is already shared. For example, use `test resource table`, not `filament 4 test resource table`.
+=== tests rules ===
 
-### Available Search Syntax
-- You can and should pass multiple queries at once. The most relevant results will be returned first.
+## Testing Standards
+- Write Feature tests for all API endpoints.
+- Write Unit tests for complex business logic (Services/Actions).
+- Use Pest or PHPUnit (prefer Pest if configured).
+- Use `RefreshDatabase` trait for database tests.
+- Use factories for creating test data.
+- Test both happy paths and edge cases.
+- Mock external services using Laravel's HTTP Client or Mockery.
+- Ensure high test coverage for critical paths.
+
 </laravel-boost-guidelines>
-
----
 
 # MCP Tools & Debugging Guidelines
 
