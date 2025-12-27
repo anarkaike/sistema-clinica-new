@@ -10,6 +10,8 @@ status: active
 
 # 🗄️ Repositories
 
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **Camada de abstração para acesso a dados, facilitando testes e manutenção.**
 
 > 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team

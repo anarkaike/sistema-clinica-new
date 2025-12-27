@@ -10,6 +10,8 @@ status: active
 
 # ⚠️ Error Handling
 
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **Padrões para tratamento de exceções, respostas de erro (RFC 7807) e logging contextual.**
 
 > 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team

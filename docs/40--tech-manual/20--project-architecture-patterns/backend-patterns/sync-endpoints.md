@@ -10,6 +10,8 @@ status: active
 
 # 🔄 Sync Endpoints
 
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+
 **Protocolo de sincronização incremental (Delta Sync) para otimização de tráfego e suporte a offline-first.**
 
 > 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
