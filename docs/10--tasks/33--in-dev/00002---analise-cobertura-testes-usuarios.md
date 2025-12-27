@@ -1,21 +1,38 @@
-# Análise de Cobertura de Testes - Fluxo de Usuários
+> 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > [Em Desenvolvimento](./README.md) > Análise de Cobertura de Testes
 
-> 📅 **Data da Análise**: 12/11/2025  
-> 🎯 **Objetivo**: Identificar lacunas na cobertura de testes do fluxo completo de usuários
+# 📊 Análise de Cobertura de Testes - Fluxo de Usuários
+
+**Relatório detalhado sobre a cobertura de testes atual e lacunas identificadas no fluxo de usuários.**
+
+> 📅 **Data da Análise**: 12/11/2025 | 👤 **Responsável**: QA
+>
+> ![Status](https://img.shields.io/badge/Status-Em_Progresso-yellow?style=flat-square)
+> ![Tipo](https://img.shields.io/badge/Tipo-Auditoria-blue?style=flat-square)
+
+## 📑 Conteúdo
+
+### 🎯 Objetivo
+Identificar lacunas na cobertura de testes do fluxo completo de usuários, garantindo a robustez do sistema.
+
+> 🔗 **Documentação Relacionada**:
+> - [Entidade: Users](../../40--tech-manual/40--entities/entidade-users.md)
+> - [Padrões de Testes](../../40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md)
+
+---
 
 ## 📊 Resumo Executivo
 
 ### Cobertura Atual
-- ✅ **Testes Unitários**: 1 arquivo (UserRepositoryTest) - Cobertura básica
-- ✅ **Testes Feature**: 6 arquivos - Cobertura parcial
-- ✅ **Testes E2E**: 2 arquivos - Cobertura básica de login/registro
+*   ✅ **Testes Unitários**: 1 arquivo (`UserRepositoryTest`) - Cobertura básica
+*   ✅ **Testes Feature**: 6 arquivos - Cobertura parcial
+*   ✅ **Testes E2E**: 2 arquivos - Cobertura básica de login/registro
 
 ### Lacunas Identificadas
-- ❌ **CRUD Completo**: Falta testes para CREATE, UPDATE, DELETE de usuários
-- ❌ **Registro de Usuários**: Sem testes para UserRegistrationController
-- ❌ **Políticas de Autorização**: Cobertura limitada de UserPolicy
-- ❌ **Edge Cases**: Muitos cenários não cobertos
-- ❌ **Integração com Memberships**: Testes limitados
+*   ❌ **CRUD Completo**: Falta testes para CREATE, UPDATE, DELETE de usuários
+*   ❌ **Registro de Usuários**: Sem testes para UserRegistrationController
+*   ❌ **Políticas de Autorização**: Cobertura limitada de UserPolicy
+*   ❌ **Edge Cases**: Muitos cenários não cobertos
+*   ❌ **Integração com Memberships**: Testes limitados
 
 ---
 
@@ -24,11 +41,11 @@
 ### 1. **UserController (API CRUD)**
 
 #### ✅ Testes Existentes
-- `UsersListTest.php` - Listagem e filtros básicos
-- `UsersAuthorizationTest.php` - Autenticação e escopo de tenant
-- `UsersSyncTest.php` - Sincronização delta
-- `UsersSyncEdgeTest.php` - Edge cases de sincronização
-- `UsersResourceHiddenTest.php` - Ocultação de campos sensíveis
+*   `UsersListTest.php` - Listagem e filtros básicos
+*   `UsersAuthorizationTest.php` - Autenticação e escopo de tenant
+*   `UsersSyncTest.php` - Sincronização delta
+*   `UsersSyncEdgeTest.php` - Edge cases de sincronização
+*   `UsersResourceHiddenTest.php` - Ocultação de campos sensíveis
 
 #### ❌ Lacunas Identificadas
 
@@ -90,8 +107,8 @@
 ### 2. **AuthController**
 
 #### ✅ Testes Existentes
-- `AuthControllerTest.php` - Token e logout básicos
-- `AuthSessionTest.php` - Endpoint de sessão
+*   `AuthControllerTest.php` - Token e logout básicos
+*   `AuthSessionTest.php` - Endpoint de sessão
 
 #### ❌ Lacunas Identificadas
 
@@ -154,15 +171,16 @@
 - [ ] Validação de business_id inexistente (deve falhar)
 - [ ] Validação de business_slug inexistente (deve falhar)
 
-**⚠️ PROBLEMA IDENTIFICADO**: 
-O `UserRegistrationController` está tentando criar usuário com `business_id` diretamente na linha 49, mas a tabela `users` **NÃO possui** essa coluna! Isso é um bug crítico que precisa ser corrigido antes dos testes.
+> [!CRITICAL]
+> **PROBLEMA IDENTIFICADO**: 
+> O `UserRegistrationController` está tentando criar usuário com `business_id` diretamente na linha 49, mas a tabela `users` **NÃO possui** essa coluna! Isso é um bug crítico que precisa ser corrigido antes dos testes.
 
 ---
 
 ### 4. **PasswordResetController**
 
 #### ✅ Testes Existentes
-- `PasswordResetTest.php` - Cobertura básica dos 4 endpoints
+*   `PasswordResetTest.php` - Cobertura básica dos 4 endpoints
 
 #### ❌ Lacunas Identificadas
 
@@ -206,7 +224,7 @@ O `UserRegistrationController` está tentando criar usuário com `business_id` d
 ### 5. **UserPolicy (Autorização)**
 
 #### ✅ Testes Existentes
-- `UsersAuthorizationTest.php` - Teste básico de view
+*   `UsersAuthorizationTest.php` - Teste básico de view
 
 #### ❌ Lacunas Identificadas
 
@@ -234,7 +252,7 @@ O `UserRegistrationController` está tentando criar usuário com `business_id` d
 ### 6. **UserRepository**
 
 #### ✅ Testes Existentes
-- `UserRepositoryTest.php` - CRUD básico
+*   `UserRepositoryTest.php` - CRUD básico
 
 #### ❌ Lacunas Identificadas
 
@@ -291,9 +309,9 @@ O `UserRegistrationController` está tentando criar usuário com `business_id` d
 ### 8. **Controllers Relacionados**
 
 #### ✅ Testes Existentes
-- `UserPatientControllerTest.php` - CRUD completo
-- `UserProfessionalControllerTest.php` - CRUD completo
-- `UserWorkScheduleControllerTest.php` - CRUD completo
+*   `UserPatientControllerTest.php` - CRUD completo
+*   `UserProfessionalControllerTest.php` - CRUD completo
+*   `UserWorkScheduleControllerTest.php` - CRUD completo
 
 #### ❌ Lacunas Identificadas
 - [ ] Testes de integração entre User e UserPatient
@@ -306,8 +324,8 @@ O `UserRegistrationController` está tentando criar usuário com `business_id` d
 ### 9. **Testes E2E (Playwright)**
 
 #### ✅ Testes Existentes
-- `login-register.spec.ts` - Login e registro básico
-- `register-login-flow.spec.ts` - Fluxo completo
+*   `login-register.spec.ts` - Login e registro básico
+*   `register-login-flow.spec.ts` - Fluxo completo
 
 #### ❌ Lacunas Identificadas
 
@@ -340,17 +358,17 @@ O `UserRegistrationController` está tentando criar usuário com `business_id` d
 ## 🎯 Priorização de Testes
 
 ### 🔴 **CRÍTICO (Alta Prioridade)**
-1. **UserRegistrationController** - Bug crítico identificado (business_id direto)
-2. **UserController CREATE** - Operação fundamental sem testes
-3. **UserController UPDATE** - Operação fundamental sem testes
-4. **UserController DELETE** - Operação fundamental sem testes
-5. **UserPolicy completo** - Segurança depende disso
+1.  **UserRegistrationController** - Bug crítico identificado (business_id direto)
+2.  **UserController CREATE** - Operação fundamental sem testes
+3.  **UserController UPDATE** - Operação fundamental sem testes
+4.  **UserController DELETE** - Operação fundamental sem testes
+5.  **UserPolicy completo** - Segurança depende disso
 
 ### 🟡 **IMPORTANTE (Média Prioridade)**
-6. **AuthController edge cases** - Melhorar cobertura
-7. **PasswordResetController edge cases** - Melhorar cobertura
-8. **UserRepository scopes** - Funcionalidades importantes
-9. **User Model métodos** - Lógica de negócio
+6.  **AuthController edge cases** - Melhorar cobertura
+7.  **PasswordResetController edge cases** - Melhorar cobertura
+8.  **UserRepository scopes** - Funcionalidades importantes
+9.  **User Model métodos** - Lógica de negócio
 10. **Testes E2E CRUD** - Experiência do usuário
 
 ### 🟢 **DESEJÁVEL (Baixa Prioridade)**
@@ -363,70 +381,65 @@ O `UserRegistrationController` está tentando criar usuário com `business_id` d
 ## 📋 Plano de Ação Recomendado
 
 ### Fase 1: Correção de Bugs Críticos
-1. ✅ Corrigir `UserRegistrationController` (remover business_id direto)
-2. ✅ Adicionar criação de membership após registro
-3. ✅ Testar correção
+1.  ✅ Corrigir `UserRegistrationController` (remover business_id direto)
+2.  ✅ Adicionar criação de membership após registro
+3.  ✅ Testar correção
 
 ### Fase 2: Testes CRUD Básicos
-1. ✅ Criar `UserControllerCreateTest.php`
-2. ✅ Criar `UserControllerUpdateTest.php`
-3. ✅ Criar `UserControllerDeleteTest.php`
-4. ✅ Criar `UserControllerShowTest.php`
+1.  ✅ Criar `UserControllerCreateTest.php`
+2.  ✅ Criar `UserControllerUpdateTest.php`
+3.  ✅ Criar `UserControllerDeleteTest.php`
+4.  ✅ Criar `UserControllerShowTest.php`
 
 ### Fase 3: Testes de Autorização
-1. ✅ Expandir `UserPolicy` com métodos create, update, delete
-2. ✅ Criar `UserPolicyTest.php` completo
-3. ✅ Adicionar testes de autorização nos controllers
+1.  ✅ Expandir `UserPolicy` com métodos create, update, delete
+2.  ✅ Criar `UserPolicyTest.php` completo
+3.  ✅ Adicionar testes de autorização nos controllers
 
 ### Fase 4: Testes de Edge Cases
-1. ✅ Expandir testes de AuthController
-2. ✅ Expandir testes de PasswordResetController
-3. ✅ Adicionar testes de UserRepository scopes
-4. ✅ Adicionar testes de User Model
+1.  ✅ Expandir testes de AuthController
+2.  ✅ Expandir testes de PasswordResetController
+3.  ✅ Adicionar testes de UserRepository scopes
+4.  ✅ Adicionar testes de User Model
 
 ### Fase 5: Testes E2E
-1. ✅ Criar testes E2E de CRUD de usuários
-2. ✅ Criar testes E2E de reset de senha
-3. ✅ Melhorar cobertura de fluxos de autenticação
+1.  ✅ Criar testes E2E de CRUD de usuários
+2.  ✅ Criar testes E2E de reset de senha
+3.  ✅ Melhorar cobertura de fluxos de autenticação
 
 ---
 
 ## 📊 Métricas de Cobertura
 
 ### Cobertura Atual (Estimada)
-- **Controllers**: ~40%
-- **Repositories**: ~60%
-- **Models**: ~10%
-- **Policies**: ~20%
-- **E2E**: ~30%
+*   **Controllers**: ~40%
+*   **Repositories**: ~60%
+*   **Models**: ~10%
+*   **Policies**: ~20%
+*   **E2E**: ~30%
 
 ### Cobertura Alvo
-- **Controllers**: 90%+
-- **Repositories**: 90%+
-- **Models**: 80%+
-- **Policies**: 100%
-- **E2E**: 70%+
+*   **Controllers**: 90%+
+*   **Repositories**: 90%+
+*   **Models**: 80%+
+*   **Policies**: 100%
+*   **E2E**: 70%+
 
 ---
 
 ## 🔗 Referências
 
-- [Documentação de Usuários](../entidades/entidade-users.md)
-- [Padrões de Database - Memberships](../padroes-database/memberships.md)
-- [Padrões de Testes](../padroes-testes/)
-- [Guia de Adição de Entidades](../guia-adicao-entidade.md)
+*   [Documentação de Usuários](../../40--tech-manual/40--entities/entidade-users.md)
+*   [Padrões de Database - Memberships](../../40--tech-manual/20--project-architecture-patterns/database-patterns/memberships.md)
+*   [Padrões de Testes](../../40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md)
+*   [Guia de Adição de Entidades](../../40--tech-manual/40--entities/00--getting-started.md)
 
 ---
 
 ## 📝 Notas Finais
 
-1. **Bug Crítico**: `UserRegistrationController` precisa ser corrigido antes de adicionar testes
-2. **Multi-tenancy**: Todos os testes devem considerar o contexto de business via memberships
-3. **Segurança**: Políticas de autorização são críticas e precisam de cobertura completa
-4. **Integração**: Testes de integração entre User e relacionamentos são importantes
-5. **E2E**: Testes end-to-end garantem que o fluxo completo funciona do ponto de vista do usuário
-
-
-
-
-
+1.  **Bug Crítico**: `UserRegistrationController` precisa ser corrigido antes de adicionar testes
+2.  **Multi-tenancy**: Todos os testes devem considerar o contexto de business via memberships
+3.  **Segurança**: Políticas de autorização são críticas e precisam de cobertura completa
+4.  **Integração**: Testes de integração entre User e relacionamentos são importantes
+5.  **E2E**: Testes end-to-end garantem que o fluxo completo funciona do ponto de vista do usuário
