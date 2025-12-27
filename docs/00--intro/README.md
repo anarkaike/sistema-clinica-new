@@ -16,8 +16,7 @@ Aqui estão os documentos que definem "como jogamos o jogo" por aqui:
 ### 🤖 Inteligência Artificial
 Guias para configurar e interagir com nossos agentes de IA (Pair Programmers).
 
-- **[Instruções MCP (Prompt Mestre)](ai-agents-mcp-instructions.md)**: O prompt "copia e cola" para configurar sua IDE.
-- **[Guia de Manutenção de Agentes](ai-agents-maintenance.md)**: Lista de arquivos que devem ser atualizados quando as regras mudam.
+- **[Estratégia e Regras de Agentes](ai-agents-strategy-and-rules.md)**: Fonte da Verdade, Estratégia, Manutenção e Prompt Mestre para IAs.
 - **[Tom & Persona](ai-agent-tone.md)**: Detalhes sobre a personalidade do nosso Pair Programmer.
 - **[Recomendações MCP](ai-agents-mcp-recommendations.md)**: Ferramentas recomendadas.
 - **[Guia de UI](ai-agents-ui-guide.md)**: Como a IA deve lidar com interfaces.
