@@ -89,18 +89,26 @@ Ferramentas selecionadas para garantir performance, tipagem estática e manuteni
 
 ## 🏗️ Arquitetura e Padrões
 
-### 🔄 Ciclo de Vida da Requisição (Backend)
+### 🔄 Ciclo de Vida da Requisição (End-to-End)
 
-O backend segue uma arquitetura em camadas estrita para evitar "Controllers Gordos".
+O fluxo de dados é bidirecional e estritamente tipado, garantindo integridade desde o clique do usuário até a persistência no banco.
 
-1.  **Request**: Chega via HTTP.
-2.  **Middleware (`TenantContext`)**: Intercepta a requisição, identifica o `business_id` (via Header ou Sessão) e injeta no contexto global.
-3.  **FormRequest**: Valida os dados de entrada antes de atingir o controlador.
-4.  **Controller**: Apenas orquestra. Recebe dados validados e chama o Serviço.
-5.  **Service Layer**: Contém a regra de negócio real (ex: "Não pode agendar se médico estiver de férias").
-6.  **Repository (Opcional)**: Abstrai queries complexas do Eloquent.
-7.  **Model**: Entidade do banco, protegida por **Global Scopes** de Tenant.
-8.  **API Resource**: Transforma o Model em JSON, removendo campos sensíveis.
+#### Frontend (Origem)
+1.  **Interaction**: Usuário interage com o Componente Vue (ex: `<AppointmentForm>`).
+2.  **Validation (Client-Side)**: `Zod` valida o schema do formulário em tempo real (UX imediata).
+3.  **Store/Action**: O componente dispara uma ação na `Pinia Store` ou `TanStack Query Mutation`.
+4.  **HTTP Client**: Axios intercepta a requisição, anexa o Token Bearer e o `X-Localization`.
+
+#### Backend (Processamento)
+5.  **Middleware (`TenantContext`)**: Intercepta a requisição, identifica o `business_id` (via Header ou Sessão) e injeta no contexto global.
+6.  **FormRequest**: Valida os dados de entrada novamente (Segurança/Regra de Negócio).
+7.  **Controller**: Apenas orquestra. Recebe dados validados e chama o Serviço.
+8.  **Service Layer**: Contém a regra de negócio real (ex: "Não pode agendar se médico estiver de férias").
+9.  **Repository/Model**: Acesso ao banco protegido por **Global Scopes** de Tenant (`TenantOwned`).
+10. **API Resource**: Transforma o Model em JSON, removendo campos sensíveis.
+
+#### Frontend (Retorno)
+11. **Reactivity**: A resposta atualiza o Cache do `TanStack Query`, refletindo instantaneamente na UI sem reload.
 
 ### 🎨 Estrutura de Módulos (Frontend)
 
