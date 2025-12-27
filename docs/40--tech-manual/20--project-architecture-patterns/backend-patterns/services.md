@@ -1,16 +1,16 @@
 # Services - Camada de Lógica de Negócio
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 ## Visão Geral
-
+ 
 **Services** são classes que encapsulam lógica de negócio complexa, evitando que Controllers fiquem com muita responsabilidade.
 
 ## Quando Criar um Service
 
 ### ✅ Criar Service Quando:
 
-1. **Lógica complexa** que envolve múltiplos Models
+1. **Lógica complexa** que envolve múltiplos Models, Repository, outras Services, etc
 2. **Operações transacionais** que precisam rollback
 3. **Integrações externas** (APIs, webhooks)
 4. **Processamento assíncrono** ou em background
@@ -18,7 +18,7 @@
 
 ### ❌ Não Criar Service Quando:
 
-1. **CRUD simples** (já coberto por Controller)
+1. **CRUD simples** (já coberto por Controller/Laravel Orion)
 2. **Lógica trivial** (pode ficar no Controller)
 3. **Apenas queries** (use Repository ou Model)
 

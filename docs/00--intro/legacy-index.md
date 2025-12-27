@@ -1,4 +1,6 @@
-# Documentação do Sistema
+# Documentação do Sistema (Índice Legado)
+
+> ⚠️ **Aviso:** Este é um arquivo de preservação histórica. Muitos links abaixo podem estar quebrados devido à reestruturação da documentação. Para o índice atualizado, consulte [docs/README.md](../README.md) ou [docs/40--tech-manual/README.md](../40--tech-manual/README.md).
 
 Bem-vindo à documentação completa do sistema de gestão de clínica. Esta documentação está organizada por categorias para facilitar a navegação.
 

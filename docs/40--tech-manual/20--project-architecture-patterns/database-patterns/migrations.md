@@ -1,10 +1,10 @@
 # Migrations - Estrutura e Padrões
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Multi-Tenancy](../padroes-backend/multi-tenancy.md) - Colunas business_id
-> - [Guia de Adição de Entidades](../guia-adicao-entidade.md) - Para criar migrations
+> - [Multi-Tenancy](../backend-patterns/multi-tenancy.md) - Colunas business_id
+> - [Guia de Adição de Entidades](../../40--entities/00--getting-started.md) - Para criar migrations
 
 ## Visão Geral
 

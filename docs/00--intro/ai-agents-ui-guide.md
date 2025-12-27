@@ -1,16 +1,19 @@
 # Guia de Estilização e Componentização para Agentes de IA
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
-> - [Guia de Adição de Entidades](guia-adicao-entidade.md) - Para criar componentes de UI para novas entidades
+> - [Guia de Adição de Entidades](../40--tech-manual/40--entities/00--getting-started.md) - Para criar componentes de UI para novas entidades
 
 ## Princípios
 - Use `Tailwind` para layout e espaçamentos (flex, grid, gap, m/p, w/h, responsivo).
 - Use uma única biblioteca de componentes por tela/fluxo. Evite misturar “motores”.
+- Sempre crie wrappers para componentes das bibliotecas, evitando usar diretamente os componentes da biblioteca exceto para primitivos acessíveis.
+- Sempre encapsule o uso de multiplos componentes ou configurações em wrappers para nossa biblioteca local de componentes
 - Para componentes prontos, use `Ant Design Vue`. Para primitivos acessíveis, use `@headlessui/vue` com Tailwind.
-- Não estilize o interior dos componentes da biblioteca com utilitários Tailwind; personalize via tokens/tema da própria biblioteca.
+- Não estilize o interior dos componentes da biblioteca com utilitários Tailwind; personalize via tokens/tema da própria biblioteca, sempre dark e light.
 - Mantenha acessibilidade (foco, ARIA, estados) intrínseca da biblioteca escolhida.
+- Use o MCP `vue-mcp` para interações com o vue.
 
 ## Stack Atual
 - Vue 3 + Inertia.

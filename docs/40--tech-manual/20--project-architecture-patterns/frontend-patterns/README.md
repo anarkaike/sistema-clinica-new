@@ -1,22 +1,26 @@
 # Padrões de Frontend
 
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
+
 ## 📂 Visão Geral
-Diretrizes para o desenvolvimento da interface em Vue.js.
 
-## 🧩 Componentes
-*   **Framework UI**: Shadcn UI (baseado em Radix Vue + Tailwind).
-*   **Estilo**: Tailwind CSS. Evite CSS puro (`<style>`) a menos que estritamente necessário.
-*   **Nomenclatura**: PascalCase (`UserProfile.vue`).
+Este diretório contém as diretrizes e padrões para o desenvolvimento do frontend do sistema (Vue.js + Inertia).
 
-## 🏪 Gerenciamento de Estado
-*   **Pinia**: Usado para estado global (Sessão do usuário, Configurações do Business).
-*   **Composables**: Lógica reutilizável deve ser extraída para `useFeature.ts`.
+## 📚 Conteúdo
 
-## 📡 Comunicação com API
-*   **Axios**: Cliente HTTP configurado globalmente com interceptors para auth.
-*   **TanStack Query (Vue Query)**: Recomendado para cache de dados server-side e estados de loading/error.
+| Arquivo | Descrição |
+|:--- |:--- |
+| **[Bibliotecas Frontend](./frontend-libraries.md)** | Lista das principais bibliotecas utilizadas e suas versões (Vue, AntDv, Tailwind, etc). |
+| **[Estrutura de Módulos](./estrutura-modulos.md)** | Organização de pastas para cada entidade (`data`, `catalog`, `domain`, `ui`). |
+| **[Catalog Pattern](./catalog-pattern.md)** | Arquitetura de gerenciamento de estado normalizado com Pinia e IndexedDB. |
+| **[TanStack Query](./tanstack-query.md)** | Estratégias de cache, queries e integração com o backend. |
+| **[Componentes Reutilizáveis](./componentes-reutilizaveis.md)** | Documentação dos componentes de UI (Buttons, Modals) e Layouts de página. |
+| **[HTTP Client](./http-client.md)** | Cliente HTTP centralizado com suporte a ETag, interceptors e cancelamento. |
 
-## 🌍 Internacionalização (i18n)
-*   Nunca escreva textos hardcoded.
-*   Use `$t('feature.key')` nos templates.
-*   Arquivos de tradução em `src/locales/`.
+## 🧩 Resumo Técnico
+
+*   **Framework UI**: Shadcn UI / Ant Design Vue.
+*   **Estilo**: Tailwind CSS 4.0.
+*   **Gerenciamento de Estado**: Pinia (Stores) + TanStack Query (Server State).
+*   **Comunicação**: Axios customizado (`services/http.ts`).
+*   **Rotas**: Inertia.js (file-based routing via Controllers Laravel).

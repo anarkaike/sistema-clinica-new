@@ -1,5 +1,11 @@
 # Seletores data-cy para Testes E2E
 
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../../README.md) para navegar por toda a documentação do sistema.
+
+> 🔗 **Documentação Relacionada**: 
+> - [Padrões de Testes E2E (Playwright)](playwright.md)
+> - [Exemplos de Testes Playwright](playwright-examples.md)
+
 Este documento lista todos os seletores `data-cy` implementados para facilitar os testes E2E com Playwright.
 
 ## Formulário de Login
@@ -82,4 +88,3 @@ await submitButton.click();
 
 - `tests/playwright/auth/login-register.spec.ts` - Testes de login e registro usando `data-cy`
 - `tests/playwright/auth/register-login-flow.spec.ts` - Teste completo de fluxo (cadastro → login → logout → login)
-

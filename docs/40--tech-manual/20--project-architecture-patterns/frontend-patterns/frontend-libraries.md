@@ -1,6 +1,6 @@
 # Bibliotecas Frontend
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
 
 ## Principais Bibliotecas
 
@@ -190,7 +190,7 @@ rest.get('/api/v1/services', (req, res, ctx) => {
 ## Referências
 
 - **package.json**: Lista completa de dependências
-- **Documentação de Testes**: [Padrões de Testes Frontend](../padroes-testes/frontend.md)
+- **Documentação de Testes**: [Padrões de Testes Frontend](../tests-patterns/frontend.md)
 
 ---
 

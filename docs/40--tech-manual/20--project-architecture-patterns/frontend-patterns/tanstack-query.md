@@ -1,6 +1,6 @@
 # TanStack Query - Padrões e Estratégias
 
-> 📚 **Índice da Documentação**: Veja [docs/README.md](../README.md) para navegar por toda a documentação do sistema.
+> 📚 **Índice da Documentação**: Veja [Índice da Documentação](../../../README.md) para navegar por toda a documentação do sistema.
 
 > 🔗 **Documentação Relacionada**: 
 > - [Catalog Pattern](./catalog-pattern.md) - Integração com catalog stores
@@ -98,6 +98,23 @@ const { data, isLoading } = useServiceById(1, 123)
 1. Verifica se registro existe no catalog
 2. Se existe, retorna do catalog (reativo)
 3. Se não existe, busca da API
+
+## Integração com Componentes
+
+### useEntityIndex
+
+Para listagens, o padrão é usar o composable `useEntityIndex` em `resources/js/common/lists/useEntityIndex.ts`. Ele abstrai a complexidade de conectar a paginação, busca e filtros com o Catalog Store e as queries de sincronização.
+
+```typescript
+// Em Pages/Services/Index.vue
+const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(
+  businessId,
+  store,             // Pinia Store
+  servicesKeys,      // Query Keys
+  resyncStaleServices, // Query Function
+  { searchRef, pageRef, pageSizeRef, filtersRef }
+)
+```
 4. Atualiza catalog após busca
 
 #### `useCreate()`

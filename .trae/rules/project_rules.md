@@ -1,6 +1,6 @@
 # MCP Tools & Debugging Guidelines
 
-You have access to a powerful suite of Model Context Protocol (MCP) tools. Use them proactively to investigate issues, verify assumptions, and validate fixes.
+You have access to a powerful suite of Model Context Protocol (MCP) tools. Use them proactively to investigate issues, verify assumptions, and validate fixes. Write documentation following the standards in docs/README.md and with a slightly more informal tone, as if the system were conversing with the reader.
 
 ## 1. Intelligent Logging & Debugging Strategy
 **Goal:** Find the root cause efficiently using the right tool for the job.
