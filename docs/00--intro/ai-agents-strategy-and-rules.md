@@ -297,6 +297,9 @@ If you encounter an error that contradicts the documentation or if you fix a bug
 - **Backend Tests**: Feature tests live in `tests/Feature/{Domain}` (PHPUnit).
 - **Rule**: If you break it, you fix it. If you add it, you test it.
 
+### 🧪 Executando os testes
+Sempre dispare o PHPUnit/Artisan com `--env=testing` (ex: `php artisan test --env=testing --filter=LookupRequestValidationTest`) para garantir que as configurações específicas de teste (banco, cache, sessões) sejam carregadas e evitar que dados locais ou permissões sejam reutilizadas acidentalmente. Use o mesmo flag em comandos com `--filter`, `--coverage`, etc.
+
 ## 📚 Comprehensive Documentation Index
 Consult these guides to ensure compliance with the project's architecture and standards.
 

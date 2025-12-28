@@ -1,4 +1,4 @@
-import { ref, computed, Ref } from 'vue'
+import { ref, computed, Ref, unref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FilterCategoryFactory } from '@common/filters/factory/FilterCategoryFactory'
 import { useUserStatusOptions } from '@modules/users/data/lookups'
@@ -27,11 +27,14 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
     per_page: 100,
     filters: {}
   }))
-  const rolesQuery = useListRoles(props.businessId.value || 1, rolesParams)
+  
+  // Pass the Ref directly to support reactivity when businessId changes (e.g. after login/hydration)
+  const rolesQuery = useListRoles(props.businessId, rolesParams)
   const rolesStore = useRolesCatalog(pinia)
   const { records: rolesRecords } = storeToRefs(rolesStore)
 
   const roleOptions = computed(() => {
+    // Try to get from store first
     const catalogRoles = Array.from(rolesRecords.value.values())
     if (catalogRoles.length > 0) {
       return catalogRoles.map((role: any) => ({
@@ -41,8 +44,10 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
       }))
     }
 
+    // Fallback to query data
     const queryData = rolesQuery.data?.value
-    const queryRows = queryData?.rows || []
+    // entityQueriesFactory returns { rows: items, ... }
+    const queryRows = queryData?.rows || queryData?.items || []
 
     if (Array.isArray(queryRows) && queryRows.length > 0) {
       return queryRows.map((role: any) => ({
@@ -51,28 +56,29 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
         id: role.id || role.role_id,
       }))
     }
+    
     return []
   })
 
-  const roleFilter = factory.createStaticFilter({
-    key: 'role',
-    label: t('users.filters.profile'),
-    options: roleOptions.value,
-    selection: 'multiple',
-    icon: 'User',
+  // Create the filter inside a computed to ensure it updates when options change
+  const roleFilter = computed(() => {
+    const options = roleOptions.value
+    console.log('[useUserFilters] roleOptions updated:', options.length)
+    
+    // We create the filter config manually or use factory and override options
+    // Since factory.createStaticFilter returns a computed, we can use it but we need to pass current options
+    return factory.createStaticFilter({
+      key: 'role',
+      label: t('users.filters.profile'),
+      options: options,
+      selection: 'multiple',
+      icon: 'User',
+    }).value
   })
-
-  // Watch roleOptions to update the static filter options manually since factory.createStaticFilter 
-  // currently doesn't support reactive options if passed as a plain array.
-  // Actually, factory.createStaticFilter returns a computed, but it uses the options passed at creation time.
-  // Let's check if we can make it more reactive in the factory later, but for now this is a better structure.
 
   const userFilterCategories = computed<FilterCategory[]>(() => [
     statusFilter.value,
-    {
-      ...roleFilter.value,
-      options: roleOptions.value
-    },
+    roleFilter.value, // This is now fully reactive
     factory.createPeriodFilter({
       key: 'created_at',
       label: t('users.filters.createdAt'),

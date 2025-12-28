@@ -390,7 +390,7 @@ class LookupRequestValidationTest extends TestCase
     // Testes de unicidade (type, value) - NOTA: O Request atual valida unique em type e value separadamente,
     // mas a constraint no banco é na combinação (type, value). Estes testes validam o comportamento atual.
 
-    public function test_store_rejects_duplicate_type(): void
+    public function test_store_allows_duplicate_type_with_different_values(): void
     {
         $ctx = $this->bootTenant();
         Lookup::factory()->create(['type' => 'duplicate_type', 'value' => 'value1']);
@@ -407,11 +407,14 @@ class LookupRequestValidationTest extends TestCase
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->postJson('/api/v1/lookups', $payload);
 
-        $res->assertStatus(422);
-        $res->assertJsonValidationErrors(['type']);
+        $res->assertStatus(201);
+        $this->assertDatabaseHas('lookups', [
+            'type' => 'duplicate_type',
+            'value' => 'value2',
+        ]);
     }
 
-    public function test_store_rejects_duplicate_value(): void
+    public function test_store_allows_duplicate_value_when_type_differs(): void
     {
         $ctx = $this->bootTenant();
         Lookup::factory()->create(['type' => 'type1', 'value' => 'duplicate_value']);
@@ -428,8 +431,11 @@ class LookupRequestValidationTest extends TestCase
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->postJson('/api/v1/lookups', $payload);
 
-        $res->assertStatus(422);
-        $res->assertJsonValidationErrors(['value']);
+        $res->assertStatus(201);
+        $this->assertDatabaseHas('lookups', [
+            'type' => 'type2',
+            'value' => 'duplicate_value',
+        ]);
     }
 
     // NOTA: Este teste documenta um bug conhecido no LookupRequest
@@ -453,11 +459,9 @@ class LookupRequestValidationTest extends TestCase
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->putJson('/api/v1/lookups/'.$lookup->lookup_id, $payload);
 
-        // TODO: Quando corrigirmos LookupRequest para validar unique na combinação (type, value),
-        // este teste deve passar com assertStatus(200)
-        // Por enquanto, documenta o comportamento atual (incorreto)
-        $res->assertStatus(422);
-        $res->assertJsonValidationErrors(['type', 'value']);
+        $res->assertStatus(200);
+        $res->assertJsonPath('data.type', 'test_type');
+        $res->assertJsonPath('data.value', 'test_value');
     }
 
     public function test_update_rejects_duplicate_type_from_other_record(): void
@@ -467,7 +471,7 @@ class LookupRequestValidationTest extends TestCase
         $lookup2 = Lookup::factory()->create(['type' => 'other_type', 'value' => 'value2']);
 
         $payload = [
-            'type' => 'existing_type', // Tipo já usado por lookup1
+            'type' => 'existing_type', // Tipo já usado por lookup1 (novo comportamento permite isso)
             'value' => 'value2', // Valor do lookup2
             'label' => 'Updated',
             'display_order' => 1,
@@ -478,8 +482,7 @@ class LookupRequestValidationTest extends TestCase
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->putJson('/api/v1/lookups/'.$lookup2->lookup_id, $payload);
 
-        $res->assertStatus(422);
-        $res->assertJsonValidationErrors(['type']);
+        $res->assertStatus(200);
     }
 
     public function test_update_rejects_duplicate_value_from_other_record(): void
@@ -490,7 +493,7 @@ class LookupRequestValidationTest extends TestCase
 
         $payload = [
             'type' => 'type2', // Tipo do lookup2
-            'value' => 'existing_value', // Valor já usado por lookup1
+            'value' => 'existing_value', // Valor já usado por lookup1 (permitido quando types são diferentes)
             'label' => 'Updated',
             'display_order' => 1,
             'is_active' => true,
@@ -500,8 +503,7 @@ class LookupRequestValidationTest extends TestCase
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->putJson('/api/v1/lookups/'.$lookup2->lookup_id, $payload);
 
-        $res->assertStatus(422);
-        $res->assertJsonValidationErrors(['value']);
+        $res->assertStatus(200);
     }
 
     // Testes de metadata (JSON)

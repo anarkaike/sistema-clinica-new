@@ -10,8 +10,15 @@ return new class extends Migration
 
     public function up(): void
     {
+        if (Schema::getConnection()->getDriverName() === 'sqlite') {
+            return;
+        }
+
         try {
             Schema::table('system_notifications', function (Blueprint $table) {
+                if (! Schema::hasColumn('system_notifications', 'business_integration_id')) {
+                    $table->unsignedBigInteger('business_integration_id')->nullable()->after('business_id');
+                }
                 if (Schema::hasColumn('system_notifications', 'category_lookup_id')) {
                     $table->foreign('category_lookup_id')->references('lookup_id')->on('lookups');
                 }
@@ -106,7 +113,15 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (Schema::getConnection()->getDriverName() === 'sqlite') {
+            return;
+        }
+
         Schema::table('system_notifications', function (Blueprint $table) {
+            if (Schema::hasColumn('system_notifications', 'business_integration_id')) {
+                $table->dropForeign(['business_integration_id']);
+                $table->dropColumn(['business_integration_id', 'integration_type']);
+            }
             $table->dropForeign(['category_lookup_id']);
             $table->dropForeign(['subcategory_lookup_id']);
             $table->dropForeign(['status_lookup_id']);

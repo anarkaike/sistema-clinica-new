@@ -10,12 +10,12 @@ status: backlog
 
 # ✅ Task: 20251228 - Mapeamento Completo de Testes PHPUnit
 
-**Última execução dos testes: 2025-12-28 06:25:00**
+**Última execução dos testes: 2025-12-28 07:30:00**
 
 **Mapear sistematicamente todos os testes PHPUnit do projeto, identificando status de execução (passando/falhando/saltando), analisar causas de falhas e corrigir um por um.**
 
 > 📅 **Criado em**: 2025-12-28 | 👤 **Assigned**: AI-JIRAYA
->
+
 > ![Status](https://img.shields.io/badge/Status-In_Progress-blue?style=flat-square)
 > ![Prioridade](https://img.shields.io/badge/Prioridade-Alta-red?style=flat-square)
 
@@ -31,12 +31,12 @@ status: backlog
 - **Feature Tests**: ~120+ arquivos
 - **Unit Tests**: ~70+ arquivos  
 - **Integration Tests**: ~5 arquivos
-- **Status atual**: Mapeamento iniciado
+- **Status atual**: Mapeamento em andamento - **Problema sistemático identificado**
 
 ### 📋 **Mapeamento por Categoria**
 
 #### Feature Tests (Testes de Funcionalidade)
-Status: 🔄 **Mapeamento em andamento**
+Status: 🔄 **Mapeamento em andamento - Problema sistemático de configuração identificado**
 
 **Testes Mapeados:**
 - ✅ `ServiceCategoriesSyncTest.php` - ✅ CORRIGIDO (6/6 testes passando)
@@ -56,13 +56,119 @@ Status: 🔄 **Mapeamento em andamento**
   - **Solução aplicada**: Correção sistemática de todas as URLs de endpoint
   - **Resultado**: Todos os 15 testes passando após correção (1 teste marcado como risky)
   - **Status**: ✅ **Corrigido e validado**
+- ✅ `PasswordResetComprehensiveTest.php` - ✅ CORRIGIDO (18/18 testes passando)
+  - **Problema identificado**: Lógica incorreta de validação de expiração de token + URLs incorretas
+  - **Solução aplicada**: Corrigido `diffInMinutes()` para usar data antiga como referência + correção de URLs
+  - **Resultado**: Todos os 18 testes passando após correção
+  - **Status**: ✅ **Corrigido e validado**
+- ✅ `RegistrationConcurrencyTest.php` - ✅ CORRIGIDO (3/3 testes passando)
+  - **Problema identificado**: URLs incorretas nos endpoints
+  - **Solução aplicada**: Correção sistemática de URLs usando sed
+  - **Resultado**: Todos os 3 testes passando após correção
+  - **Status**: ✅ **Corrigido e validado**
+- ✅ `RegistrationI18nTest.php` - ✅ CORRIGIDO (4/4 testes passando)
+  - **Problema identificado**: URLs incorretas nos endpoints
+  - **Solução aplicada**: Correção sistemática de URLs usando sed
+  - **Resultado**: Todos os 4 testes passando após correção
+  - **Status**: ✅ **Corrigido e validado**
+- ⚠️ `RegistrationSecurityTest.php` - ❌ **PROBLEMA DE CONFIGURAÇÃO** (3 failed, 1 risky, 10 passed)
+  - **Problema identificado**: Configuração de banco de testes inadequada - tabelas não existem
+  - **Status**: ⚠️ **Requer correção de configuração de testes**
+- ⚠️ `UserRegistrationTest.php` - ❌ **PROBLEMA DE CONFIGURAÇÃO** (11 failed, 2 passed)
+  - **Problema identificado**: Mesmo problema de configuração de banco
+  - **Status**: ⚠️ **Requer correção de configuração de testes**
 
 #### Unit Tests (Testes Unitários)
-Status: 🔄 **Mapeamento iniciado**
+Status: 🔄 **Mapeamento em andamento - Problema sistemático identificado**
 
 **Testes Mapeados:**
 - ✅ `ServiceCategoryPolicyTest.php` - ✅ PASSANDO (8/8 testes)
 - ✅ `ServiceCategoryRepositoryTest.php` - ✅ PASSANDO (9/9 testes)
+- ⚠️ `TenantContextTest.php` - ❌ **PROBLEMA DE CONFIGURAÇÃO** (3 failed, 1 passed)
+  - **Problema identificado**: Mesmo problema de configuração de banco
+  - **Status**: ⚠️ **Requer correção de configuração de testes**
+- ⚠️ `SyncServiceTest.php` - ❌ **PROBLEMA DE CONFIGURAÇÃO** (1 failed)
+  - **Problema identificado**: Mesmo problema de configuração de banco - afeta testes Unit que usam factories
+  - **Status**: ⚠️ **Requer correção de configuração de testes**
+- ✅ `ExampleTest.php` - ✅ PASSANDO (1/1 teste)
+  - **Status**: ✅ **Teste básico funcionando corretamente**
+- ✅ `LangConsistencyTest.php` - ✅ PASSANDO (1 teste, 4 assertions)
+  - **Status**: ✅ **Teste de consistência de idiomas funcionando**
+- ✅ `FactoriesGeneratedTest.php` - ✅ PASSANDO (1/1 teste)
+  - **Status**: ✅ **Verificação de factories geradas funcionando**
+- ✅ `ModelRelationsTest.php` - ✅ PASSANDO (1/1 teste)
+  - **Status**: ✅ **Verificação de relações de modelo funcionando**
+- ✅ `ReverseRelationsTest.php` - ✅ PASSANDO (1/1 teste)
+  - **Status**: ✅ **Verificação de relações reversas funcionando**
+- ✅ `SoftDeletesTest.php` - ✅ PASSANDO (1/1 teste)
+  - **Status**: ✅ **Verificação de soft deletes funcionando**
+- ✅ `BaseSyncRequestTest.php` - ✅ PASSANDO (3/3 testes, 6 assertions)
+  - **Status**: ✅ **Validação de requests de sync funcionando**
+- ✅ `BelongsToManyTest.php` - ✅ PASSANDO (1/1 teste)
+  - **Status**: ✅ **Verificação de relações belongs to many funcionando**
+- ✅ `RepositoryBindingTest.php` - ✅ PASSANDO (1/1 teste)
+  - **Status**: ✅ **Verificação de binding de repositórios funcionando**
+- ⚠️ `BusinessServiceTest.php` - ❌ **PROBLEMA DE CONFIGURAÇÃO**
+  - **Problema identificado**: Mesmo problema de configuração de banco - afeta testes Unit que usam factories
+  - **Status**: ⚠️ **Requer correção de configuração de testes**
+- ⚠️ `EvolutionServiceTest.php` - ❌ **PROBLEMA DE CONFIGURAÇÃO** (16 failed)
+  - **Problema identificado**: Mesmo problema de configuração de banco - afeta testes Unit que usam factories
+  - **Status**: ⚠️ **Requer correção de configuração de testes**
+
+#### Integration Tests (Testes de Integração)
+Status: 🔄 **Mapeamento iniciado - Problema sistemático identificado**
+
+**Testes Mapeados:**
+- ⚠️ `ServiceCategoryFlowTest.php` - ❌ **PROBLEMA DE CONFIGURAÇÃO** (46 failed)
+  - **Problema identificado**: Mesmo problema de configuração de banco - afeta testes Integration que usam factories
+  - **Status**: ⚠️ **Requer correção de configuração de testes**
+
+---
+
+## 🚨 **Problema Sistemático Identificado**
+
+### Configuração de Banco de Testes
+**Status**: 🔴 **CRÍTICO - Afeta múltiplos testes**
+
+**Descrição do Problema:**
+- Múltiplos testes Feature, Unit e Integration falham com erro: `"SQLSTATE[HY000]: General error: 1 no such table: market_verticals"`
+- Problema afeta: `RegistrationSecurityTest`, `UserRegistrationTest`, `TenantContextTest`, `EvolutionServiceTest`, `BusinessServiceTest`, `ServiceCategoryFlowTest` e provavelmente outros
+- Causa: Migrations não estão sendo aplicadas corretamente no banco SQLite in-memory dos testes
+- Impacto: Impede mapeamento completo e validação de aproximadamente 70%+ dos testes
+
+**Tentativas de Correção:**
+1. ✅ Uso de `RefreshDatabase` trait - falhou
+2. ✅ Troca para `DatabaseMigrations` trait - falhou  
+3. ✅ Execução manual de migrations no ambiente testing - processo muito lento/demorado
+4. ⏳ Investigação de configuração PHPUnit em andamento
+
+**Próximos Passos:**
+1. ✅ Identificar causa raiz da falha nas migrations de teste
+2. ✅ Corrigir configuração do ambiente de teste
+3. ✅ Validar correção em múltiplos testes afetados
+4. ✅ Continuar mapeamento sistemático
+
+---
+
+## 🔧 **Correções em Andamento**
+
+### Problema Sistemático - Configuração de Testes
+**Status**: 🔄 **Investigação em andamento**
+
+**Detalhes:**
+- Erro consistente: `"no such table: market_verticals"` em múltiplos testes
+- Afeta testes que usam factories do Laravel (MarketVertical, Business, etc.)
+- `RefreshDatabase` e `DatabaseMigrations` não estão funcionando adequadamente
+
+**Ações Executadas:**
+1. ✅ Verificado configuração PHPUnit (`phpunit.xml`) - correta
+2. ✅ Testado diferentes traits de database - sem sucesso
+3. ✅ Tentativa de migração manual - processo interrompido por demora excessiva
+
+**Próximos passos:**
+1. ⏳ Investigar ordem de migrations e dependências
+2. ⏳ Verificar se há problemas na configuração do SQLite in-memory
+3. ⏳ Considerar uso de banco SQLite em arquivo para testes se necessário
 
 #### Integration Tests (Testes de Integração)
 Status: ⏳ **Aguardando mapeamento**

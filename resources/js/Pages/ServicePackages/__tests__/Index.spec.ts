@@ -1,6 +1,12 @@
 import { mount } from '@vue/test-utils'
 import IndexPage from '../Index.vue'
 
+vi.mock('vue-i18n', () => ({
+  useI18n: () => ({
+    t: (key: string) => key === 'servicePackages.title' ? 'Pacotes de Serviço' : key
+  })
+}))
+
 describe('ServicePackages Index Page', () => {
   it('renderiza header e botão de sincronização', () => {
     const wrapper = mount(IndexPage, {

@@ -1,5 +1,6 @@
 import { Page, BrowserContext } from '@playwright/test';
 import { login, isAuthenticated } from './auth';
+import { waitForInertiaNavigation } from './navigation';
 import {
   getDemoCredentials,
   getDefaultDemoCredentials,
@@ -171,17 +172,16 @@ export async function ensureAuthenticated(
       finalCredentials.slug
     );
 
-    // Aguardar um pouco para garantir que a sessão foi estabelecida
-    try {
-      await page.waitForTimeout(2000);
-    } catch {
-      // Se a página foi fechada, relançar o erro
-      throw new Error('Página foi fechada durante a autenticação');
-    }
+    // Aguardar navegação completa em vez de waits fixos
+    const urlPattern = /\/(dashboard|services|pacientes|users)/;
+    await Promise.race([
+      page.waitForURL(urlPattern, { timeout }),
+      page.waitForLoadState('networkidle', { timeout }),
+    ]).catch(() => {
+      // Ignorar para validar manualmente logo abaixo
+    });
 
-    // Verificar se o login foi bem-sucedido
-    // Aguardar um pouco mais para garantir que a navegação SPA do Inertia.js aconteceu
-    await page.waitForTimeout(3000);
+    await waitForInertiaNavigation(page, Math.min(timeout, 10_000));
 
     // Verificar URL atual
     const currentUrl = page.url();

@@ -9,7 +9,7 @@ use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
 use App\Services\ServiceCategoryService;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
@@ -18,7 +18,9 @@ use Tests\TestCase;
 
 class ServiceCategoryServiceTest extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseTransactions;
+
+    protected static bool $migrated = false;
 
     protected ServiceCategoryRepositoryInterface $repository;
 
@@ -27,6 +29,23 @@ class ServiceCategoryServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        if (! self::$migrated) {
+            // Garante schema limpo com credenciais do .env.testing (root/local)
+            $connection = config('database.default', 'pgsql');
+            $config = config("database.connections.{$connection}");
+            $user = $config['username'] ?? 'postgres';
+
+            // Recria o schema public para evitar objetos de outros owners
+            $pdo = \DB::connection($connection)->getPdo();
+            $pdo->exec('DROP SCHEMA IF EXISTS public CASCADE;');
+            $pdo->exec('CREATE SCHEMA public AUTHORIZATION "'.$user.'";');
+            $pdo->exec('SET search_path TO public;');
+
+            $this->artisan('migrate:fresh', ['--database' => 'pgsql', '--force' => true]);
+            self::$migrated = true;
+        }
+
         Storage::fake('s3');
         $this->repository = Mockery::mock(ServiceCategoryRepositoryInterface::class);
         $this->repository->shouldReceive('query')->andReturn(ServiceCategory::query())->byDefault();

@@ -20,16 +20,18 @@ status: in_progress
 
 ## ✅ Checklist de Atividades
 
-- [ ] Ler README.md e documentação em /docs
-- [ ] Identificar erros, inconsistências e problemas de formatação
-- [ ] Corrigir problemas encontrados
-- [ ] Atualizar documentação relacionada
-- [ ] Comentar no BREAK-ROOM.md e MEET-ROOM.md sobre as atualizações
+- [x] Ler README.md e documentação em /docs
+- [x] Identificar erros, inconsistências e problemas de formatação
+- [x] Corrigir problemas encontrados
+- [x] Atualizar documentação relacionada
+- [x] Comentar no BREAK-ROOM.md e MEET-ROOM.md sobre as atualizações
 
 ## 📌 Problemas Identificados
 
-<!-- Listar problemas aqui -->
+- **README.md**: seção “Mapa da Documentação” apontava para arquivos inexistentes (`ai-agents-maintenance.md`, `ai-agents-mcp-instructions.md`) e não citava `legacy-index.md`.
+- **docs/README.md**: índice ainda referenciava os mesmos arquivos obsoletos da pasta `00--intro`.
 
 ## 🔧 Correções Aplicadas
 
-<!-- Listar correções aqui -->
+- Atualizei o **README.md** principal para listar `ai-agents-strategy-and-rules.md`, `ai-agents-mcp-recommendations.md` e `legacy-index.md`, removendo os links quebrados.
+- Ajustei o **docs/README.md** para refletir os mesmos arquivos reais e manter o índice sincronizado com a estrutura atual.

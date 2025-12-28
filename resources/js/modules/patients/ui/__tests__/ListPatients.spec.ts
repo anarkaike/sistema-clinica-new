@@ -4,6 +4,10 @@ import ListPatients from '../ListPatients.vue'
 import { pinia } from '@/stores'
 import { usePatientsCatalog } from '@modules/patients/catalog/patients.store'
 
+vi.mock('../data/queries', () => ({
+  useListPatients: vi.fn(() => ({ refetch: vi.fn() }))
+}))
+
 describe('ListPatients', () => {
   it('renderiza nome e subtítulo email • phone', async () => {
     const store = usePatientsCatalog(pinia)

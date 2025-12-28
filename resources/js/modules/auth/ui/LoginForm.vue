@@ -146,7 +146,9 @@ async function createWebSession(email: string, password: string, slug?: string) 
       credentials: 'same-origin',
       body: JSON.stringify({ username: email, password, slug })
     })
-  } catch {}
+  } catch (e) {
+    console.error('[LoginForm] Erro em createWebSession:', e)
+  }
 }
 </script>
 

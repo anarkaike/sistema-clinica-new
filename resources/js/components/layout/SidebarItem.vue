@@ -216,7 +216,7 @@ const activeStyle = computed(() => {
 
 const activeClasses = computed(() => {
     if (brandColor.value) {
-        return 'relative' // Base class, color applied via style
+        return 'relative dark:text-white' // Base class, color applied via style
     }
     return 'bg-gradient-to-r from-blue-600 to-blue-500 text-white relative dark:text-white'
 })

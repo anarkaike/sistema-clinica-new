@@ -16,15 +16,18 @@ class LookupRequest extends Request
     {
         $type = $this->input('type');
 
+        $valueRules = [
+            'required',
+            'string',
+            'max:100',
+        ];
+
+        if ($type) {
+            $valueRules[] = Rule::unique('lookups')->where(fn ($query) => $query->where('type', $type));
+        }
         return [
             'type' => 'required|string|max:100',
-            'value' => [
-                'required',
-                'string',
-                'max:100',
-                Rule::unique('lookups')
-                    ->where(fn ($query) => $query->where('type', $type ?? '')),
-            ],
+            'value' => $valueRules,
         ];
     }
 
@@ -33,16 +36,20 @@ class LookupRequest extends Request
         $lookupId = $this->route('lookup');
         $type = $this->input('type');
 
+        $valueRules = [
+            'required',
+            'string',
+            'max:100',
+        ];
+
+        if ($type) {
+            $valueRules[] = Rule::unique('lookups')
+                ->where(fn ($query) => $query->where('type', $type))
+                ->ignore($lookupId, 'lookup_id');
+        }
         return [
             'type' => 'required|string|max:100',
-            'value' => [
-                'required',
-                'string',
-                'max:100',
-                Rule::unique('lookups')
-                    ->where(fn ($query) => $query->where('type', $type ?? ''))
-                    ->ignore($lookupId, 'lookup_id'),
-            ],
+            'value' => $valueRules,
         ];
     }
 }

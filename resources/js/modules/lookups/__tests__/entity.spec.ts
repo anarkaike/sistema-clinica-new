@@ -2,6 +2,10 @@ import { describe, it, expect, vi } from 'vitest'
 import * as api from '../data/api'
 import { getEntityFieldOptions } from '../entity'
 
+vi.mock('@/i18n', () => ({
+  i18n: { global: { t: vi.fn((key) => key) } }
+}))
+
 describe('lookups entity mapping', () => {
   it('maps users.status to user_status type and returns options', async () => {
     vi.spyOn(api, 'getLookupsByType').mockResolvedValue([

@@ -2,12 +2,14 @@
 
 namespace App\Mcp\Tools;
 
+use App\Services\Logs\LogCleanupService;
+use Carbon\Carbon;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Tool;
 use App\Services\Ai\AiService; // Importar o AiService
-use Illuminate\Support\Facades\Log;
 
 class AiLogProcessor extends Tool
 {
@@ -19,71 +21,126 @@ class AiLogProcessor extends Tool
     public function handle(Request $request): Response
     {
         $aiService = app(AiService::class);
+        $aiAvailable = $aiService->isEnabled();
+        $allowWithoutDebug = (bool) config('ai.log_processor.allow_without_debug', false);
 
-        if (! $aiService->isEnabled()) {
-            return Response::json([
-                'status' => 'error',
-                'message' => 'O serviço de IA não está habilitado ou disponível.',
-            ]);
+        $aiGuidance = null;
+        if (! $aiAvailable) {
+            $aiGuidance = [
+                'status' => $allowWithoutDebug ? 'warning' : 'error',
+                'message' => 'Processamento com IA está indisponível. Ative APP_DEBUG=true e AI_ENABLED=true ou defina AI_LOG_PROCESSOR_ALLOW_PROD=true para usar em produção.',
+                'requirements' => [
+                    'APP_DEBUG=true',
+                    'AI_ENABLED=true',
+                    'AI_LOG_PROCESSOR_ALLOW_PROD=true (opcional para ambientes sem debug)',
+                ],
+            ];
+
+            if (! $allowWithoutDebug) {
+                return Response::json([
+                    'status' => 'error',
+                    'message' => $aiGuidance['message'],
+                    'requirements' => $aiGuidance['requirements'],
+                ]);
+            }
         }
 
-        $level = $request->get('level');
+        $levels = $this->normalizeLevels($request->get('levels'));
+        if (empty($levels)) {
+            $levels = config('ai.log_processor.default_levels', ['error', 'warning']);
+        }
         $messageContains = $request->get('message_contains');
-        $startTime = $request->get('start_time');
-        $endTime = $request->get('end_time');
+        $startTimeInput = $request->get('start_time');
+        $endTimeInput = $request->get('end_time');
         $limit = $request->get('limit', 500);
+
+        $startTime = $this->parseDate($startTimeInput);
+        if ($startTimeInput && ! $startTime) {
+            return Response::json([
+                'status' => 'error',
+                'message' => 'start_time inválido. Utilize um formato ISO8601 ou YYYY-MM-DD HH:MM:SS.',
+            ], 422);
+        }
+
+        $endTime = $this->parseDate($endTimeInput);
+        if ($endTimeInput && ! $endTime) {
+            return Response::json([
+                'status' => 'error',
+                'message' => 'end_time inválido. Utilize um formato ISO8601 ou YYYY-MM-DD HH:MM:SS.',
+            ], 422);
+        }
+
+        $this->cleanSourceLogs('backend');
+        $this->cleanSourceLogs('database');
 
         $allLogs = [];
         $processedSources = [];
 
         // Processar logs do Frontend
         \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: Calling getFilteredLogs for frontend.");
-        $frontendLogs = $this->getFilteredLogs('frontend', $level, $messageContains, $startTime, $endTime, $limit);
+        $frontendLogs = $this->getFilteredLogs('frontend', $levels, $messageContains, $startTime, $endTime, $limit);
         $allLogs = array_merge($allLogs, $frontendLogs);
         $processedSources['frontend'] = [
             'raw_logs' => $frontendLogs,
-            'ai_processed' => $this->processLogsWithAi($aiService, $frontendLogs, 'Resuma os seguintes logs do navegador: '),
+            'ai_processed' => $this->processLogsWithAi($aiService, $frontendLogs, 'Resuma os seguintes logs do navegador: ', $aiAvailable),
         ];
 
         // Processar logs do Backend (Laravel)
         \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: Calling getFilteredLogs for backend.");
-        $backendLogs = $this->getFilteredLogs('backend', $level, $messageContains, $startTime, $endTime, $limit);
+        $backendLogs = $this->getFilteredLogs('backend', $levels, $messageContains, $startTime, $endTime, $limit);
         $allLogs = array_merge($allLogs, $backendLogs);
         $processedSources['backend'] = [
             'raw_logs' => $backendLogs,
-            'ai_processed' => $this->processLogsWithAi($aiService, $backendLogs, 'Resuma os seguintes logs do backend Laravel: '),
+            'ai_processed' => $this->processLogsWithAi($aiService, $backendLogs, 'Resuma os seguintes logs do backend Laravel: ', $aiAvailable),
         ];
 
         // Processar logs do Database (PostgreSQL)
         \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: Calling getFilteredLogs for database.");
-        $databaseLogs = $this->getFilteredLogs('database', $level, $messageContains, $startTime, $endTime, $limit);
+        $databaseLogs = $this->getFilteredLogs('database', $levels, $messageContains, $startTime, $endTime, $limit);
         $allLogs = array_merge($allLogs, $databaseLogs);
         $processedSources['database'] = [
             'raw_logs' => $databaseLogs,
-            'ai_processed' => $this->processLogsWithAi($aiService, $databaseLogs, 'Analise detalhadamente os seguintes logs de queries do banco de dados, identificando padrões, problemas potenciais e eventos chave: '),
+            'ai_processed' => $this->processLogsWithAi($aiService, $databaseLogs, 'Analise detalhadamente os seguintes logs de queries do banco de dados, identificando padrões, problemas potenciais e eventos chave: ', $aiAvailable),
         ];
 
         // Gerar resumo global
-        $globalAiSummary = $this->processLogsWithAi($aiService, $allLogs, 'Forneça uma análise consolidada dos logs de todas as fontes (frontend, backend, database).');
+        $globalAiSummary = $this->processLogsWithAi($aiService, $allLogs, 'Forneça uma análise consolidada dos logs de todas as fontes (frontend, backend, database).', $aiAvailable);
 
         $response = [
             'analysis' => $globalAiSummary['analysis'] ?? [],
             'sources' => $processedSources,
+            'meta' => [
+                'ai' => [
+                    'available' => $aiAvailable,
+                    'guidance' => $aiGuidance,
+                ],
+                'global' => Arr::except($globalAiSummary, ['analysis']),
+            ],
         ];
 
         return Response::json($response);
     }
 
-    protected function processLogsWithAi(AiService $aiService, array $logs, string $promptPrefix): array
+    protected function processLogsWithAi(AiService $aiService, array $logs, string $promptPrefix, bool $aiAvailable): array
     {
         if (empty($logs)) {
             return ['analysis' => []];
         }
 
-        $logMessages = array_map(fn($log) => $log['message'] ?? $log['raw'], $logs);
-        
+        if (! $aiAvailable) {
+            return [
+                'analysis' => [],
+                'status' => 'skipped',
+                'message' => 'Processamento com IA desativado. Consulte os requisitos em meta.ai.guidance para habilitar.',
+            ];
+        }
+
+        $logMessages = array_map(fn ($log) => $log['message'] ?? $log['raw'], $logs);
+        $maxChars = (int) config('ai.log_processor.max_chars', 12000);
+        $logMessages = $this->truncateLogs($logMessages, $maxChars, $wasTruncated);
+
         $systemPrompt = config('ai.log_processor.system_prompt', 'Você é um especialista em análise de logs.');
-        
+
         $structurePrompt = <<<'EOT'
         Analise os logs fornecidos abaixo.
         Retorne APENAS um JSON válido contendo uma chave "analysis" que é um array de objetos.
@@ -97,7 +154,7 @@ class AiLogProcessor extends Tool
             ]
         }
         Se não houver nada relevante, retorne um array vazio em "analysis".
-        
+
         Logs para analisar:
         EOT;
 
@@ -105,20 +162,24 @@ class AiLogProcessor extends Tool
 
         try {
             $aiResponse = $aiService->suggest($fullPrompt, ['logs' => $logMessages]);
-            
+
             // Tenta extrair JSON de blocos de código markdown
             if (preg_match('/```json\s*([\s\S]*?)\s*```/', $aiResponse, $matches)) {
                 $cleanedResponse = $matches[1];
             } else {
                 $cleanedResponse = $aiResponse;
             }
-            
+
             $decodedResponse = json_decode($cleanedResponse, true);
 
             if (json_last_error() === JSON_ERROR_NONE && is_array($decodedResponse)) {
+                if ($wasTruncated) {
+                    $decodedResponse['meta']['truncated'] = true;
+                }
+
                 return $decodedResponse;
             }
-            
+
             // Fallback se não for JSON válido
             return [
                 'analysis' => [
@@ -132,9 +193,6 @@ class AiLogProcessor extends Tool
                 ]
             ];
         } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::channel('single')->error('Erro ao processar logs com IA', [
-                'error' => $e->getMessage(),
-            ]);
             return ['analysis' => []];
         }
     }
@@ -143,29 +201,17 @@ class AiLogProcessor extends Tool
      * Obtém logs filtrados dos arquivos de log com base na fonte.
      * @param string $source 'frontend', 'backend', 'database'
      */
-    protected function getFilteredLogs(string $source, ?string $level, ?string $messageContains, ?string $startTime, ?string $endTime, int $limit): array
+    protected function getFilteredLogs(string $source, array $levels, ?string $messageContains, ?Carbon $startTime, ?Carbon $endTime, int $limit): array
     {
-        \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: getFilteredLogs called for source: {$source}");
-        Log::channel('single')->info("DEBUG: Value of source before switch: {$source}");
-
         $logFiles = [];
         $logPath = storage_path('logs');
 
         switch ($source) {
             case 'frontend':
-                if ($level) {
-                    $logFiles = array_merge($logFiles, glob("{$logPath}/browser-{$level}-*.log"));
-                } else {
-                    $logFiles = array_merge($logFiles, glob("{$logPath}/browser-error-*.log"));
-                    $logFiles = array_merge($logFiles, glob("{$logPath}/browser-warn-*.log"));
-                    $logFiles = array_merge($logFiles, glob("{$logPath}/browser-info-*.log"));
-                }
-                if ($level) {
-                    $logFiles[] = "{$logPath}/browser-{$level}.log";
-                } else {
-                    $logFiles[] = "{$logPath}/browser-error.log";
-                    $logFiles[] = "{$logPath}/browser-warn.log";
-                    $logFiles[] = "{$logPath}/browser-info.log";
+                $targetLevels = empty($levels) ? ['error', 'warn', 'info'] : $levels;
+                foreach ($targetLevels as $lvl) {
+                    $logFiles = array_merge($logFiles, glob("{$logPath}/browser-{$lvl}-*.log") ?: []);
+                    $logFiles[] = "{$logPath}/browser-{$lvl}.log";
                 }
                 break;
             case 'backend':
@@ -178,29 +224,20 @@ class AiLogProcessor extends Tool
                 break;
         }
 
-        \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: Initial log files identified for source {$source}: " . json_encode($logFiles));
-
         $logFiles = array_unique($logFiles);
         $logFiles = array_filter($logFiles, function ($file) {
             $exists = File::exists($file);
-            \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: Checking file existence: {$file} - " . ($exists ? 'Exists' : 'Does not exist'));
             return $exists;
         });
 
-        \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: Final log files for source {$source}: " . json_encode($logFiles));
-
         $filteredLogs = [];
         foreach ($logFiles as $filePath) {
-            \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: Attempting to read file: {$filePath}");
             if (count($filteredLogs) >= $limit) {
-                \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: Limit reached before processing file: {$filePath}");
                 break;
             }
 
             $handle = fopen($filePath, 'r');
-if ($handle) {
-    Log::channel('single')->info("DEBUG: File handle is valid for {$filePath} for source {$source}");
-    // Ler o arquivo de trás para frente para obter os logs mais recentes primeiro (otimizado para memória e performance)
+            if ($handle) {
                 $lines = [];
                 $lineCount = 0;
                 $buffer = '';
@@ -224,14 +261,12 @@ if ($handle) {
 
                     // Process lines from the current chunk (from newest to oldest)
                     foreach (array_reverse($tempLines) as $line) {
-                        if (!empty(trim($line))) {
-                            // Add to the beginning of $lines to maintain chronological order
+                        if (! empty(trim($line))) {
                             array_unshift($lines, $line);
-                    Log::channel('single')->info("DEBUG: Line added to lines array for source {$source}: {$line}");
-                    $lineCount++;
-                    if ($lineCount >= $limit) {
-                        break 2; // Exit both loops once limit is reached
-                    }
+                            $lineCount++;
+                            if ($lineCount >= $limit) {
+                                break 2;
+                            }
                         }
                     }
                 }
@@ -242,32 +277,19 @@ if ($handle) {
                 }
 
                 fclose($handle);
-                // $lines is now in chronological order and contains at most $limit lines
-
                 foreach ($lines as $logLine) {
-                    Log::channel('single')->info("DEBUG: Processing logLine for source {$source}: " . $logLine);
                     if (empty(trim($logLine))) {
                         continue;
                     }
 
-                    // Filtrar logs de banco de dados se a fonte for 'database'
-                    Log::channel('single')->info("DEBUG: Checking for [DB] Query in logLine for database source: " . $logLine . " - Result: " . (str_contains($logLine, '[DB] Query') ? 'true' : 'false'));
-                    if ($source === 'database' && !str_contains($logLine, '[DB] Query')) {
-                        \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: LogLine filtered out for database source (no [DB] Query): " . $logLine);
+                    if ($source === 'database' && ! str_contains($logLine, '[DB] Query')) {
                         continue;
                     }
-                    // Filtrar outros logs se a fonte for 'backend' e não for de banco de dados
                     if ($source === 'backend' && str_contains($logLine, '[DB] Query')) {
-                        \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: Filtering out DB log for backend source: " . $logLine);
                         continue;
                     }
-
-                    \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: Attempting regex match for logLine for source {$source}: " . $logLine);
-                    $matchResult = preg_match('/^\[(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})\\] (\\w+)\\.(\\w+): (.*)/', $logLine, $matches);
-                    \Illuminate\Support\Facades\Log::channel('single')->info("DEBUG: MatchResult for source {$source}: " . ($matchResult ? 'true' : 'false') . ", Matches: " . json_encode($matches));
 
                     $logEntry = ['raw' => $logLine, 'message' => $logLine]; // Default
-
                     if (preg_match('/^\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\] (\w+)\.(\w+): (.*)/', $logLine, $matches)) {
                         $logTimestamp = $matches[1];
                         $logLevel = strtolower($matches[3]);
@@ -280,32 +302,125 @@ if ($handle) {
                             'raw' => $logLine,
                         ];
 
-                        if ($level && $logLevel !== $level) {
+                        if (! empty($levels) && ! in_array($logLevel, $levels, true)) {
                             continue;
                         }
-                        if ($startTime && strtotime($logTimestamp) < strtotime($startTime)) {
+                        if ($startTime && Carbon::parse($logTimestamp) < $startTime) {
                             continue;
                         }
-                        if ($endTime && strtotime($logTimestamp) > strtotime($endTime)) {
+                        if ($endTime && Carbon::parse($logTimestamp) > $endTime) {
                             continue;
                         }
-                        Log::channel('single')->info("DEBUG: Regex matched for logLine for source {$source}. Level: {$logLevel}, Message: {$logMessage}");
                     }
 
-                    if ($messageContains && ! str_contains(strtolower($logEntry['message']), strtolower($messageContains))) {
+                    if ($messageContains && ! str_contains(mb_strtolower($logEntry['message']), mb_strtolower($messageContains))) {
                         continue;
                     }
 
                     $filteredLogs[] = $logEntry;
-
                     if (count($filteredLogs) >= $limit) {
-                        Log::channel('single')->info("DEBUG: Log limit reached for source {$source}. Total filtered: " . count($filteredLogs));
-                        break 2; // Sair dos loops internos e externos
+                        break 2;
                     }
                 }
             }
         }
 
         return array_reverse($filteredLogs);
+    }
+
+    /**
+     * @param  string|array|null  $levels
+     */
+    protected function normalizeLevels($levels): array
+    {
+        if (is_null($levels)) {
+            return [];
+        }
+
+        if (is_string($levels)) {
+            $levels = explode(',', $levels);
+        }
+
+        $allowed = ['critical', 'error', 'warning', 'warn', 'info', 'debug'];
+
+        return array_values(array_unique(array_filter(array_map(function ($level) use ($allowed) {
+            $normalized = strtolower(trim((string) $level));
+            return in_array($normalized, $allowed, true) ? $normalized : null;
+        }, $levels))));
+    }
+
+    protected function parseDate(?string $value): ?Carbon
+    {
+        if (empty($value)) {
+            return null;
+        }
+
+        try {
+            return Carbon::parse($value)->setTimezone('UTC');
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    protected function truncateLogs(array $messages, int $maxChars, ?bool &$truncated = false): array
+    {
+        $truncated = false;
+        if ($maxChars <= 0) {
+            return $messages;
+        }
+
+        $collector = [];
+        $currentLength = 0;
+        foreach ($messages as $message) {
+            $length = mb_strlen($message);
+            if ($currentLength + $length > $maxChars) {
+                $available = $maxChars - $currentLength;
+                if ($available > 0) {
+                    $collector[] = mb_substr($message, 0, $available) . '...';
+                    $truncated = true;
+                }
+                break;
+            }
+            $collector[] = $message;
+            $currentLength += $length;
+        }
+
+        if (count($collector) < count($messages)) {
+            $truncated = true;
+        }
+
+        return $collector;
+    }
+
+    protected function cleanSourceLogs(string $source): void
+    {
+        $keepDays = (int) data_get(config('ai.log_processor.keep_days'), $source, 0);
+        if ($keepDays <= 0) {
+            return;
+        }
+
+        if ($source === 'frontend') {
+            app(LogCleanupService::class)->cleanBrowserLogs($keepDays);
+            return;
+        }
+
+        $logPath = storage_path('logs');
+        $pattern = match ($source) {
+            'backend', 'database' => 'laravel-*.log',
+            default => null,
+        };
+
+        if (! $pattern) {
+            return;
+        }
+
+        $threshold = Carbon::now()->subDays($keepDays)->startOfDay()->getTimestamp();
+        $files = glob($logPath . DIRECTORY_SEPARATOR . $pattern) ?: [];
+        foreach ($files as $file) {
+            $lastModified = @filemtime($file) ?: 0;
+            if ($lastModified < $threshold) {
+                File::delete($file);
+            }
+        }
     }
 }
