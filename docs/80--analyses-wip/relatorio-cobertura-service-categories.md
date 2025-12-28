@@ -12,7 +12,7 @@ status: completed
 
 **Relatório final da cobertura de testes para Service Categories, detalhando testes criados e cobertura alcançada.**
 
-> 📅 **Última Atualização**: 2025-01-11 | 👤 **Autor**: Sistema Clínica Team
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
 >
 > ![Status](https://img.shields.io/badge/Status-Completed-green?style=flat-square)
 
@@ -345,6 +345,6 @@ A entidade `service_categories` agora possui cobertura completa de testes em tod
 
 ---
 
-**Última atualização:** 2025-01-11  
+**Última atualização:** 2025-12-27  
 **Testes executados:** ✅ Todos passando (94/94)
 

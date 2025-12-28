@@ -9,7 +9,54 @@
 
 **Nosso quadro de comando central. Aqui definimos o que precisa ser feito.**
 
-</div>
+---
+
+## 📍 Estado Atual & Foco (IA Start Here)
+
+Esta seção direciona Agentes de IA e desenvolvedores para o contexto imediato do projeto.
+
+| Contexto | Status / Link | Descrição |
+| :--- | :--- | :--- |
+| **1. Projeto (Macro)** | **[🚀 Roadmap](../00--intro/README.md)** | Visão geral e objetivos de longo prazo. |
+| **2. Foco Imediato** | **[📂 33--in-dev](./33--in-dev/README.md)** | O que estamos codificando **AGORA**. A IA deve olhar aqui primeiro. |
+
+> **Instrução para IA**: Verifique a pasta `33--in-dev`.
+> - Se houver arquivos `.md` lá, **esse é o seu foco**. Leia o arquivo mais recente.
+> - Se a pasta estiver vazia, **consulte o usuário** ou crie uma nova task baseada no pedido atual.
+
+---
+
+## 🤖 Protocolo para Agentes de IA
+
+Regras mandatórias para garantir a continuidade e rastreabilidade do trabalho.
+
+### 1. Regra de Ouro: "Nulla Dies Sine Linea" (Nenhum dia sem uma linha)
+**Sempre deve existir uma Task aberta para qualquer esforço de desenvolvimento.**
+
+*   **Não comece a codar** sem ter um arquivo de task correspondente em `33--in-dev/`.
+*   Se o usuário pedir algo complexo e não houver task: **Crie uma task**.
+*   Se for uma correção rápida (quick fix): Você pode criar uma task simplificada ou usar uma task genérica de "Manutenção Diária".
+
+### 2. Fluxo de Criação Automática
+Se você (IA) receber uma instrução de desenvolvimento e `33--in-dev` estiver vazio:
+
+1.  **Analise o pedido**: Entenda o objetivo (Ex: "Criar página de Login").
+2.  **Crie o arquivo**: Use o template `docs/doc-templates/03-task-feature.md`.
+    *   Caminho: `docs/10--tasks/33--in-dev/TASK-[TIMESTAMP]-[NOME-CURTO].md`
+    *   Exemplo: `docs/10--tasks/33--in-dev/TASK-20241228-login-page.md`
+3.  **Preencha o básico**: Defina Objetivos e Plano de Implementação inicial.
+4.  **Avise o usuário**: "Criei a task X para rastrearmos este trabalho."
+
+### 3. Fluxo de Conclusão
+Quando o trabalho for finalizado e verificado:
+
+1.  **Atualize a Task**: Marque os checkboxes como concluídos `[x]`.
+2.  **Adicione Conclusão**: Escreva uma breve nota sobre como foi resolvido e links para arquivos criados.
+3.  **Mova para Done**:
+    ```bash
+    mv docs/10--tasks/33--in-dev/TASK-XXX.md docs/10--tasks/77--done/
+    ```
+4.  **Atualize o Changelog**: Se relevante, adicione entrada em `docs/20--changelog/README.md`.
 
 ---
 

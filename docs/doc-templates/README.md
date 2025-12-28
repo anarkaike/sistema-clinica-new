@@ -36,6 +36,7 @@ Esta pasta contém templates padrão (Markdown) para manter a consistência na d
 ### 5. Qualidade & Manutenção
 *   **[Bug Report](06-bug-error.md)** (`06-bug-error.md`): Padronização para reporte de erros, bugs e falhas.
 *   **[Regra de Negócio](07-business-rule.md)** (`07-business-rule.md`): Para documentar regras de negócio complexas, critérios de aceitação e exceções. Ideal para ser referenciado por tarefas e entidades.
+*   **[Teste Automatizado](09-automated-test.md)** (`09-automated-test.md`): Template para documentar arquivos de teste (Unit, Feature, E2E) e seus cenários.
 
 ## 🚀 Como Usar
 
