@@ -23,8 +23,8 @@
         </div>
         <div :class="['flex items-center justify-center md:justify-end w-full flex-1 flex-wrap gap-x-1 gap-y-0 basis-1/4 md:max-w-[25%]', actionsClass]" @click="stop">
           <slot name="actions" />
-          <a-tooltip :title="expandedState ? 'Recolher' : 'Expandir'" placement="top" :mouseEnterDelay="0.2">
-            <ViewButton onlyicon appearance="ghost" color="blue" @click="toggle" :icon="expandedState ? 'Eye' : 'EyeClosed'" />
+          <a-tooltip :title="expandedState ? t('common.collapse') : t('common.expand')" placement="top" :mouseEnterDelay="0.2">
+            <ViewButton onlyicon appearance="ghost" color="blue" @click="toggle" :icon="expandedState ? 'Eye' : 'EyeClosed'" :label="expandedState ? t('common.collapse') : t('common.expand')" />
           </a-tooltip>
         </div>
       </div>
@@ -49,6 +49,8 @@
 import Card from '@components/ui/Card.vue'
 import ViewButton from '@components/ui/buttons/ViewButton.vue'
 import { ref, watch, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 const props = defineProps({ 
   expanded: { type: Boolean, default: false }, 
   actionsClass: { type: String, default: '' }, 

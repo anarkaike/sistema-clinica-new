@@ -78,9 +78,9 @@ Todo arquivo de task na pasta `33--in-dev` **DEVE** ter um prefixo indicando que
 *   `--`: Separador duplo obrigatório.
 
 **Exemplos Reais:**
-*   `AI-TRINITY--TASK-20251228-backend-tests.md` (Agente "Trinity" está trabalhando nisso)
+*   `AI-NARUTO--TASK-20251228-backend-tests.md` (Agente "Naruto" está trabalhando nisso)
 *   `HUMAN-JUNIO--TASK-20251228-frontend-refactor.md` (Junio está trabalhando nisso)
-*   `AI-R2D2--TASK-20251229-fix-login-bug.md` (Agente "R2D2" está trabalhando nisso)
+*   `AI-SASUKE--TASK-20251229-fix-login-bug.md` (Agente "Sasuke" está trabalhando nisso)
 
 ### 2. Identidade do Agente (Handshake)
 Ao iniciar uma sessão ou criar uma task, o Agente deve:
@@ -116,8 +116,9 @@ Seguimos um fluxo simples de 3 etapas. Mova os arquivos entre as pastas conforme
 | Estágio | Onde está? | O que significa? |
 | :--- | :--- | :--- |
 | **1. A Fazer** | **[📂 55--new](55--new/README.md)** | O backlog. Features solicitadas, bugs encontrados e ideias malucas. Se não começamos ainda, está aqui. |
-| **2. Fazendo** | **[📂 33--in-dev](33--in-dev/README.md)** | O canteiro de obras. Tarefas que estão ativamente sendo codificadas. **Nota:** Tente manter poucas coisas aqui para não perder o foco. |
+| **2. Fazendo** | **[📂 33--in-dev](33--in-dev/README.md)** | O canteiro de obras. Tarefas que estão ativamente codificadas. **Nota:** Tente manter poucas coisas aqui para não perder o foco. |
 | **3. Feito** | **[📂 77--done](77--done/README.md)** | O troféu. Tarefas finalizadas, testadas e mergeadas. Nosso histórico de vitórias. Lembre-se de atualizar o **[Changelog](../20--changelog/README.md)**. |
+| **Espaço Social** | **[📂 11--coffe-break](11--coffe-break/README.md)** | Troca de perspectivas e socialização entre humanos e agentes de IA. Promove colaboração informal e construção de contexto pessoal. |
 
 ---
 
