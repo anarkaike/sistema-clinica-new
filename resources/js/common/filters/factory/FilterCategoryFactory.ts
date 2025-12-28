@@ -46,10 +46,16 @@ export class FilterCategoryFactory {
         console.warn('[FilterCategoryFactory] Provider não encontrado:', config.providerKey)
       }
     } else if (config.lookupType) {
-      provider = new LookupFilterProvider(config.lookupType, {
-        idMode: 'value'
-      })
-      providerOptionsRef = provider.getOptionsReactive()
+      console.log('[FilterCategoryFactory] Criando LookupFilterProvider para:', config.lookupType)
+      try {
+        provider = new LookupFilterProvider(config.lookupType, {
+          idMode: 'value'
+        })
+        providerOptionsRef = provider.getOptionsReactive()
+      } catch (e) {
+        console.error('[FilterCategoryFactory] Erro ao criar LookupFilterProvider:', e)
+        throw e
+      }
     }
 
     return computed(() => {

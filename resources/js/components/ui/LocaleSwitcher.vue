@@ -18,33 +18,33 @@
           </svg>
         </span>
       </template>
-      
-      <a-select-option 
-        v-for="loc in availableLocales" 
-        :key="loc.code" 
+
+      <a-select-option
+        v-for="loc in availableLocales"
+        :key="loc.code"
         :value="loc.code"
       >
         <div class="flex items-center gap-2">
-          <img 
-            :src="'https://flagcdn.com/24x18/' + (localeToCountry[loc.code] || 'us') + '.png'" 
+          <img
+            :src="'https://flagcdn.com/24x18/' + (localeToCountry[loc.code] || 'us') + '.png'"
             :alt="getLocalizedLanguageName(loc.code)"
             class="country-flag"
           />
           <span class="hidden md:block">{{ getLocalizedLanguageName(loc.code) }}</span>
         </div>
       </a-select-option>
-      
+
       <template #notFoundContent>
         <div class="p-2 text-center text-gray-500">
           {{ $t('common.noResults') }}
         </div>
       </template>
     </a-select>
-    
+
     <!-- Exibição personalizada do item selecionado -->
     <div class="selected-locale min-w-[50px]" :class="{ 'icon-only': props.iconOnlyClosed }" :style="selectedStyle">
-      <img 
-        :src="'https://flagcdn.com/24x18/' + (localeToCountry[selectedLocale] || 'us') + '.png'" 
+      <img
+        :src="'https://flagcdn.com/24x18/' + (localeToCountry[selectedLocale] || 'us') + '.png'"
         :alt="getLocalizedLanguageName(selectedLocale)"
         class="country-flag small mx-1"
       />
@@ -95,11 +95,17 @@ const store = useLocaleStore()
 const selectedLocale = ref(store.current)
 const availableLocales = computed(() => store.availableLocales)
 
+// Função para converter hex para rgb
+function hexToRgb(hex: string): string {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result ? `rgb(${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)})` : hex;
+}
+
 // Estilo aplicado ao item selecionado permitindo customização de cores
 const selectedStyle = computed<Record<string, string>>(() => {
   const style: Record<string, string> = {}
-  if (props.backgroundColor) style.backgroundColor = props.backgroundColor
-  if (props.textColor) style.color = props.textColor
+  if (props.backgroundColor) style.backgroundColor = hexToRgb(props.backgroundColor)
+  if (props.textColor) style.color = hexToRgb(props.textColor)
   return style
 })
 
@@ -122,17 +128,17 @@ async function onChange(val: LocaleCode) {
   try {
     // Obtém o token CSRF do meta tag
     const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
-    
+
     await fetch('/locale', {
       method: 'POST',
-      headers: { 
+      headers: {
         'Content-Type': 'application/json',
         'X-CSRF-TOKEN': token,
         'X-Requested-With': 'XMLHttpRequest'
       },
       body: JSON.stringify({ locale: val }),
     })
-    
+
     // Atualiza o idioma localmente mesmo se a requisição falhar
     await store.setLocale(val)
   } catch (error) {
@@ -188,7 +194,7 @@ async function onChange(val: LocaleCode) {
   line-height: 1.25rem;
   font-weight: 500;
   gap: 8px;
-  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   transition: background-color 0.2s;
   height: 32px;

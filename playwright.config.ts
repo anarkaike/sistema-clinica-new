@@ -1,6 +1,14 @@
 import { defineConfig, devices } from '@playwright/test';
 import os from 'os';
 
+const cpuCount = Math.max(1, os.cpus()?.length ?? 1);
+const isCI = !!process.env.CI;
+const envWorkerCount = process.env.PLAYWRIGHT_WORKERS
+  ? Math.max(1, Number.parseInt(process.env.PLAYWRIGHT_WORKERS, 10) || 1)
+  : undefined;
+const defaultWorkers = envWorkerCount
+  || (isCI ? Math.max(1, Math.min(4, Math.floor(cpuCount / 2))) : Math.max(1, Math.floor(cpuCount * 0.75)));
+
 /**
  * Configuração do Playwright para testes E2E
  *
@@ -14,7 +22,7 @@ export default defineConfig({
   testDir: './tests/playwright',
 
   // Timeout configurável por ambiente (maior em CI para estabilidade)
-  timeout: process.env.CI ? 60_000 : 60_000,
+  timeout: isCI ? 60_000 : 30_000,
 
   // Timeout para expect (assertions)
   expect: {
@@ -22,7 +30,7 @@ export default defineConfig({
   },
 
   // Executar testes em paralelo
-  fullyParallel: true,
+  fullyParallel: !isCI,
 
   // Falhar o build no CI se você deixar test.only no código
   forbidOnly: !!process.env.CI,
@@ -30,9 +38,8 @@ export default defineConfig({
   // Retry inteligente: apenas em CI e apenas para falhas flaky
   retries: process.env.CI ? 2 : 0,
 
-  // Workers baseados em CPU (paralelização inteligente)
-  // Em CI usa 1 para estabilidade, localmente usa metade dos CPUs
-  workers: process.env.CI ? 1 : Math.max(1, Math.floor(os.cpus().length / 2)),
+  // Workers configuráveis via PLAYWRIGHT_WORKERS
+  workers: defaultWorkers,
 
   // Reporter
   reporter: [
@@ -101,7 +108,7 @@ export default defineConfig({
   webServer: {
     command: 'php artisan serve --host=127.0.0.1 --port=8000 --env=testing --no-interaction',
     url: 'http://127.0.0.1:8000',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: process.env.PLAYWRIGHT_REUSE_SERVER === 'true' || !isCI,
     timeout: 120 * 1000,
   },
 });

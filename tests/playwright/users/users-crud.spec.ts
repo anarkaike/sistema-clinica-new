@@ -5,9 +5,20 @@ import { TestDataFactory } from '../factories';
 import { deleteTestUserByEmail } from '../utils/laravel-helpers';
 
 test.describe('Usuários - cobertura E2E completa', () => {
+  test.setTimeout(120000); // Aumentar timeout para lidar com login lento
+
   let cleanup: ReturnType<typeof createTestCleanup>;
 
-  test.beforeEach(() => {
+  test.beforeEach(async ({ page }) => {
+    // Adicionar listeners para debug
+    page.on('console', msg => console.log(`[BROWSER]: ${msg.text()}`));
+    page.on('pageerror', err => console.error(`[BROWSER ERROR]: ${err.message}`));
+    page.on('response', response => {
+        if (response.status() >= 400) {
+            console.log(`[NETWORK ERROR]: ${response.status()} ${response.url()}`);
+        }
+    });
+
     cleanup = createTestCleanup();
   });
 

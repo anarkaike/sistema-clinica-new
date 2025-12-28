@@ -20,13 +20,17 @@ export function createEntityQueries<T>(deps: {
 }) {
   const { keys, api, useCatalog, placeholderFilter } = deps
 
-  function useList(businessId: number, params: any) {
+  function useList(businessId: number | import('vue').Ref<number | null>, params: any) {
     const store = useCatalog()
     return useQuery({
-      queryKey: computed(() => (keys.indexes ? keys.indexes(businessId, unref(params)) : keys.list(businessId, unref(params)))),
+      queryKey: computed(() => {
+        const bid = unref(businessId) || 0
+        return keys.indexes ? keys.indexes(bid, unref(params)) : keys.list(bid, unref(params))
+      }),
       queryFn: async () => {
+        const bid = unref(businessId) || 0
         const p = unref(params)
-        const idxKey = (keys.indexes ? keys.indexes(businessId, p) : keys.list(businessId, p))
+        const idxKey = (keys.indexes ? keys.indexes(bid, p) : keys.list(bid, p))
         const cachedIndex = store.getIndex(idxKey)
         const maxCacheAge = 5 * 60 * 1000 // 5 minutos
 
@@ -40,13 +44,13 @@ export function createEntityQueries<T>(deps: {
               .filter(Boolean)
 
             // Buscar atualizações em background sem bloquear
-            api.list({ business_id: businessId, ...p }).then(res => {
+            api.list({ business_id: bid, ...p }).then(res => {
               if (res) {
                 const { items, meta } = res
                 items.forEach((e: any) => store.upsert(e))
                 const ids = items.map((e: any) => e.id)
                 store.setIndex(idxKey, ids, meta)
-                store.setSummary(keys.summary(businessId, p), meta)
+                store.setSummary(keys.summary(bid, p), meta)
                 store.persistNow().catch(() => { })
               }
             }).catch(() => { })
@@ -61,13 +65,13 @@ export function createEntityQueries<T>(deps: {
         }
 
         // Buscar dados frescos do servidor
-        const res = await api.list({ business_id: businessId, ...p })
+        const res = await api.list({ business_id: bid, ...p })
         if (res) {
           const { items, meta } = res
           items.forEach((e: any) => store.upsert(e))
           const ids = items.map((e: any) => e.id)
           store.setIndex(idxKey, ids, meta)
-          store.setSummary(keys.summary(businessId, p), meta)
+          store.setSummary(keys.summary(bid, p), meta)
           try { await store.persistNow() } catch { }
           return { ids, meta, rows: items }
         } else {
@@ -75,13 +79,13 @@ export function createEntityQueries<T>(deps: {
           const ids = idx?.ids || []
           const meta = idx?.meta || {}
           if (!ids.length) {
-            const res2 = await api.listNoCache({ business_id: businessId, ...p })
+            const res2 = await api.listNoCache({ business_id: bid, ...p })
             const { items, meta: meta2 } = res2
             items.forEach((e: any) => store.upsert(e))
             const ids2 = items.map((e: any) => e.id)
-            const idxKey2 = (keys.indexes ? keys.indexes(businessId, p) : keys.list(businessId, p))
+            const idxKey2 = (keys.indexes ? keys.indexes(bid, p) : keys.list(bid, p))
             store.setIndex(idxKey2, ids2, meta2)
-            store.setSummary(keys.summary(businessId, p), meta2)
+            store.setSummary(keys.summary(bid, p), meta2)
             try { await store.persistNow() } catch { }
             return { ids: ids2, meta: meta2, rows: items }
           }
@@ -90,11 +94,12 @@ export function createEntityQueries<T>(deps: {
         }
       },
       placeholderData: () => {
+        const bid = unref(businessId) || 0
         const p = unref(params) || {}
         const term = String(p.search || '').trim().toLowerCase()
         const per = Number(p.per_page || 10)
         const pg = Number(p.page || 1)
-        const idxKey = (keys.indexes ? keys.indexes(businessId, p) : keys.list(businessId, p))
+        const idxKey = (keys.indexes ? keys.indexes(bid, p) : keys.list(bid, p))
         const cachedIndex = store.getIndex(idxKey)
 
         // Usar índice cached se disponível

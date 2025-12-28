@@ -4,12 +4,12 @@ namespace Tests\Feature\Auth;
 
 use App\Models\Business;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Tests\TestCase;
 
 class RegistrationSecurityTest extends TestCase
 {
-    use RefreshDatabase;
+    use DatabaseMigrations;
 
     public function test_register_user_rejects_sql_injection_in_name(): void
     {

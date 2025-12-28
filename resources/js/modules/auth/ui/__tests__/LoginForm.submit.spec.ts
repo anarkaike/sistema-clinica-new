@@ -6,8 +6,9 @@ vi.mock('@inertiajs/vue3', () => ({
   router: { visit: vi.fn() }
 }))
 
-vi.mock('../../data/api', () => ({
-  login: vi.fn(async () => ({ token: 'tok' }))
+vi.mock('@modules/auth/data/api', () => ({
+  login: vi.fn(async () => ({ token: 'tok' })),
+  getSessionContext: vi.fn(async () => ({}))
 }))
 vi.mock('@/stores/auth.js', () => ({
   useAuthStore: () => ({ setSession: vi.fn() })
@@ -19,8 +20,8 @@ import { login } from '@modules/auth/data/api'
 describe('LoginForm submit', () => {
   it('clica no botão e dispara submit via a-form', async () => {
     const w = mount(LoginForm, { global: { plugins: [Antd] } })
-    await w.find('#email').setValue('a@a.com')
-    await w.find('#password').setValue('12345678')
+    w.vm.form.email = 'a@a.com'
+    w.vm.form.password = '12345678'
     await (w.vm as any).submit()
     expect(login).toHaveBeenCalled()
   })

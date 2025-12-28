@@ -105,6 +105,10 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (Schema::getConnection()->getDriverName() === 'sqlite') {
+            return;
+        }
+
         Schema::dropIfExists('api_keys');
         Schema::dropIfExists('businesses');
         Schema::dropIfExists('plan_modules');

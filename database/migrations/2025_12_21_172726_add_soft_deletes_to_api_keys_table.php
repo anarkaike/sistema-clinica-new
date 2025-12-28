@@ -11,8 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::getConnection()->getDriverName() === 'sqlite') {
+            return;
+        }
+
         Schema::table('api_keys', function (Blueprint $table) {
-            $table->softDeletes();
+            if (! Schema::hasColumn('api_keys', 'deleted_at')) {
+                $table->softDeletes();
+            }
             $table->index(['business_id', 'updated_at']);
             $table->index(['business_id', 'deleted_at']);
         });
@@ -23,10 +29,16 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (Schema::getConnection()->getDriverName() === 'sqlite') {
+            return;
+        }
+
         Schema::table('api_keys', function (Blueprint $table) {
+            if (Schema::hasColumn('api_keys', 'deleted_at')) {
+                $table->dropSoftDeletes();
+            }
             $table->dropIndex(['business_id', 'updated_at']);
             $table->dropIndex(['business_id', 'deleted_at']);
-            $table->dropSoftDeletes();
         });
     }
 };
