@@ -571,9 +571,10 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
     - **[`00--intro/`](docs/00--intro/)** _(Introdução e Guias Básicos)_
         - [`README.md`](docs/00--intro/README.md): Visão geral, boas-vindas e primeiros passos na documentação.
         - [`ai-agent-tone.md`](docs/00--intro/ai-agent-tone.md): Diretrizes de personalidade e tom para Agentes de IA.
-        - [`ai-agents-maintenance.md`](docs/00--intro/ai-agents-maintenance.md): Protocolos de manutenção e atualização da documentação por IAs.
-        - [`ai-agents-mcp-instructions.md`](docs/00--intro/ai-agents-mcp-instructions.md): Regras e instruções do sistema MCP (Model Context Protocol).
+        - [`ai-agents-strategy-and-rules.md`](docs/00--intro/ai-agents-strategy-and-rules.md): Protocolos de manutenção, atualização e governança da documentação.
+        - [`ai-agents-mcp-recommendations.md`](docs/00--intro/ai-agents-mcp-recommendations.md): Boas práticas para agentes operando via MCP (Model Context Protocol).
         - [`ai-agents-ui-guide.md`](docs/00--intro/ai-agents-ui-guide.md): Guia de UI/UX e componentes visuais para desenvolvimento assistido.
+        - [`legacy-index.md`](docs/00--intro/legacy-index.md): Índice rápido para navegar por materiais históricos.
     - **[`10--tasks/`](docs/10--tasks/)** _(Gestão de Projetos e Kanban)_
         - [`README.md`](docs/10--tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
         - **[`33--in-dev/`](docs/10--tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).

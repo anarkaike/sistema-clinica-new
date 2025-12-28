@@ -5,6 +5,7 @@
     v-model:expandedMap="expanded"
     :showEditButton="true"
     :showDeleteButton="true"
+    :emptyState="{ title: t('users.empty.title', 'Nenhum usuário encontrado'), description: t('users.empty.description', 'Tente ajustar os filtros ou adicionar um novo usuário.'), icon: 'Users' }"
     @edit-click="editClick"
     @delete-click="deleteClick"
     @view-click="viewClick"
@@ -44,6 +45,14 @@ const props = defineProps({
 const emit = defineEmits(['edit-click', 'delete-click', 'view-click', 'dashboard-click'])
 const expanded = ref({})
 const { t } = useI18n()
+
+watch(() => props.businessId, (bid) => {
+  console.log('[ListUsers] businessId changed:', bid)
+}, { immediate: true })
+
+watch(items, (list) => {
+  console.log('[ListUsers] items updated:', list.length)
+}, { immediate: true, deep: true })
 
 const editClick = (u) => emit('edit-click', u)
 const deleteClick = (u) => emit('delete-click', u)

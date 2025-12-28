@@ -16,69 +16,87 @@ export async function login(
   // Navegar para a página de login
   const loginUrl = slug ? `/${slug}/login` : '/login';
   await page.goto(loginUrl);
-  await page.waitForLoadState('networkidle');
+  await page.waitForLoadState('domcontentloaded');
 
   // Aguardar o formulário de login aparecer usando data-cy
-  await page.waitForSelector('[data-cy="login-email"]', { timeout: 10000 });
+  await page.waitForSelector('[data-cy="login-email"]', { state: 'visible', timeout: 15000 });
 
   // Preencher email usando data-cy
   const emailField = page.locator('[data-cy="login-email"] input');
   await emailField.fill(email);
-  await page.waitForTimeout(300);
 
   // Preencher senha usando data-cy
   const passwordField = page.locator('[data-cy="login-password"] input');
   await passwordField.fill(password);
-  await page.waitForTimeout(300);
 
   // Clicar no botão de login usando data-cy
   const loginButton = page.locator('[data-cy="login-submit"]');
   await expect(loginButton).toBeVisible();
+
+  // Promise para capturar a resposta da requisição de login Web
+  const webLoginPromise = page.waitForResponse(
+    response => response.url().includes('/login') && response.request().method() === 'POST',
+    { timeout: 30000 }
+  ).catch((e) => {
+      console.log('⚠️ Timeout ou erro aguardando POST /login (createWebSession):', e.message);
+      return null;
+  });
+
+  // Promise para capturar a resposta da API de token
+  const apiTokenPromise = page.waitForResponse(
+    response => response.url().includes('/v1/auth/token') && response.request().method() === 'POST',
+    { timeout: 30000 }
+  ).catch((e) => {
+      console.log('⚠️ Timeout ou erro aguardando POST /v1/auth/token:', e.message);
+      return null;
+  });
+
+  // Monitorar console do navegador para debug
+  page.on('console', msg => console.log(`[BROWSER]: ${msg.text()}`));
+
   await loginButton.click();
 
-  // Aguardar redirecionamento para o dashboard ou verificar se houve erro
-  // Como o Inertia.js faz navegação SPA, precisamos aguardar elementos específicos do dashboard
-  try {
-    // Aguardar um pouco para a navegação SPA acontecer
-    await page.waitForTimeout(2000);
-
-    // Tentar aguardar URL mudar primeiro
-    const urlChanged = await page.waitForURL(/\/dashboard/, { timeout: 5000 }).catch(() => false);
-
-    // Se URL não mudou, tentar encontrar elementos do dashboard
-    if (!urlChanged) {
-      const dashboardSelectors = [
-        'text=/Dashboard|Visão geral/i',
-        '[data-testid="dashboard"]',
-        'text=/Agendamentos|appointments/i',
-        'h1, h2',
-      ];
-
-      let foundDashboard = false;
-      for (const selector of dashboardSelectors) {
-        try {
-          await page.waitForSelector(selector, { timeout: 3000 });
-          foundDashboard = true;
-          break;
-        } catch {
-          continue;
-        }
-      }
-
-      // Se não encontrou indicadores do dashboard, verificar URL novamente
-      if (!foundDashboard && !page.url().includes('/dashboard')) {
-        throw new Error(`Login não redirecionou para dashboard. URL atual: ${page.url()}`);
-      }
+  // Verificar resposta da API primeiro
+  const apiResponse = await apiTokenPromise;
+  if (apiResponse) {
+    console.log(`[AUTH] API Token status: ${apiResponse.status()}`);
+    if (apiResponse.status() !== 200 && apiResponse.status() !== 201) {
+      console.log(`[AUTH] API Token error body: ${await apiResponse.text()}`);
+      // Tentamos capturar o request para ver o que foi enviado
+      try {
+        const postData = apiResponse.request().postData();
+        console.log(`[AUTH] Dados enviados na falha: ${postData}`);
+      } catch (e) {}
+      throw new Error(`Falha na API de login (/v1/auth/token): ${apiResponse.status()}`);
     }
-  } catch (error) {
-    // Se não redirecionou, verificar se há mensagem de erro
-    const errorMessage = page.locator('text=/falhou|inválido|incorreto|failed|invalid/i').first();
-    if (await errorMessage.isVisible().catch(() => false)) {
-      const errorText = await errorMessage.textContent();
-      throw new Error(`Login falhou: ${errorText}`);
-    }
-    throw new Error(`Login não redirecionou para dashboard. URL atual: ${page.url()}`);
+  } else {
+    console.log('[AUTH] Sem resposta da API (/v1/auth/token) capturada - possível timeout ou erro de rede');
   }
+
+  // Aguardar resposta do backend Web OU Redirecionamento para Dashboard
+  // Usamos race para não bloquear se o redirecionamento acontecer antes de capturarmos a resposta
+  const dashboardPromise = page.waitForURL(/\/dashboard/, { timeout: 45000 }).catch(() => 'dashboard_timeout');
+  
+  // Esperamos explicitamente pelo webLoginPromise também, se ele ocorrer
+  const webLoginResponse = await webLoginPromise;
+  if (webLoginResponse) {
+      console.log(`[AUTH] Web Login status: ${webLoginResponse.status()}`);
+  }
+
+  const navResult = await dashboardPromise;
+
+  if (navResult === 'dashboard_timeout') {
+    console.error('[AUTH] Timeout aguardando redirecionamento para /dashboard');
+    console.log('[AUTH] URL atual:', page.url());
+    // Verifica se houve erro visual
+    const errorMessage = page.locator('text=/falhou|inválido|incorreto|failed|invalid|essas credenciais/i').first();
+    if (await errorMessage.isVisible({ timeout: 2000 }).catch(() => false)) {
+        throw new Error(`Login falhou com mensagem na tela: ${await errorMessage.textContent()}`);
+    }
+    throw new Error('Login não redirecionou para dashboard (Timeout). Verifique se createWebSession falhou.');
+  }
+
+  console.log('[AUTH] Redirecionamento para dashboard detectado com sucesso');
 }
 
 /**

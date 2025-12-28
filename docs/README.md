@@ -143,7 +143,13 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
 Explorando a documentação pasta por pasta para você não perder nenhum detalhe.
 
 ### [`00--intro`](00--intro/) (Introdução)
-Aqui você encontra a base de tudo. Comece pelo [README](00--intro/README.md) para ter uma visão geral. Entenda a persona e o tom do nosso **[Agente de IA](00--intro/ai-agent-tone.md)** e confira os protocolos de manutenção da documentação em **[Manutenção por IAs](00--intro/ai-agents-maintenance.md)**. As regras técnicas e instruções para o sistema **[MCP (Model Context Protocol)](00--intro/ai-agents-mcp-instructions.md)** estão detalhadas, enquanto o **[Guia Visual de UI/UX](00--intro/ai-agents-ui-guide.md)** define padrões para agentes.
+Focado em contextualizar rapidamente novas pessoas. Você encontrará o **[README da pasta](00--intro/README.md)** com visão geral e, em seguida, guias como:
+
+- [`ai-agent-tone.md`](00--intro/ai-agent-tone.md) — Diretrizes de tom para agentes.
+- [`ai-agents-strategy-and-rules.md`](00--intro/ai-agents-strategy-and-rules.md) — Governança e manutenção contínua da documentação.
+- [`ai-agents-mcp-recommendations.md`](00--intro/ai-agents-mcp-recommendations.md) — Boas práticas para operar via MCP.
+- [`ai-agents-ui-guide.md`](00--intro/ai-agents-ui-guide.md) — Guia rápido de UI/UX para manter consistência.
+- [`legacy-index.md`](00--intro/legacy-index.md) — Índice para navegar por artefatos históricos.
 
 ### [`10--tasks`](10--tasks/) (Tarefas)
 Focado na gestão do projeto e fluxo de trabalho. O **[README de Tarefas](10--tasks/README.md)** explica como operamos. Você pode acompanhar as tarefas em **[Desenvolvimento (WIP)](10--tasks/33--in-dev/README.md)**, ver o **[Backlog e Novas Ideias](10--tasks/55--new/README.md)** e consultar o histórico de itens **[Entregues](10--tasks/77--done/README.md)**.
@@ -204,9 +210,10 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
     - **[`00--intro/`](00--intro/)** _(Introdução e Guias Básicos)_
         - [`README.md`](00--intro/README.md): Visão geral, boas-vindas e primeiros passos na documentação.
         - [`ai-agent-tone.md`](00--intro/ai-agent-tone.md): Diretrizes de personalidade e tom para Agentes de IA.
-        - [`ai-agents-maintenance.md`](00--intro/ai-agents-maintenance.md): Protocolos de manutenção e atualização da documentação por IAs.
-        - [`ai-agents-mcp-instructions.md`](00--intro/ai-agents-mcp-instructions.md): Regras e instruções do sistema MCP (Model Context Protocol).
+        - [`ai-agents-strategy-and-rules.md`](00--intro/ai-agents-strategy-and-rules.md): Protocolos de manutenção, atualização e governança da documentação.
+        - [`ai-agents-mcp-recommendations.md`](00--intro/ai-agents-mcp-recommendations.md): Boas práticas para agentes operando via MCP (Model Context Protocol).
         - [`ai-agents-ui-guide.md`](00--intro/ai-agents-ui-guide.md): Guia de UI/UX e componentes visuais para desenvolvimento assistido.
+        - [`legacy-index.md`](00--intro/legacy-index.md): Índice rápido para navegar por materiais históricos.
     - **[`10--tasks/`](10--tasks/)** _(Gestão de Projetos e Kanban)_
         - [`README.md`](10--tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
         - **[`33--in-dev/`](10--tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).

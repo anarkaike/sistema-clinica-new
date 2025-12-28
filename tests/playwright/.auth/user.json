@@ -1,47 +1,4 @@
 {
-  "cookies": [
-    {
-      "name": "XSRF-TOKEN",
-      "value": "eyJpdiI6InNaNGpjWGF5UVIrNXVCVmlmQWdQd1E9PSIsInZhbHVlIjoiT2xISlhHZzMycDNmRDJ5ekw0QWRnUXFTRHpiZVpmNnlGQjlEbXJLUmFFWUxXMGF0Y05DZmJPeEkrSHRQMW5oa0FLUlI3dmxndmZKTmltQU91OHQ1M3Y4SjdHeklCRGVvVlB6ODIzQUhjdVRyeVVrSlNuczAzRS9wUzZmcUdMdHUiLCJtYWMiOiJjM2ZhZGI5NDkxYTI4MzZiYTMwNTYyMDE1YzU3YTYwM2I0NmU2YzYyY2IxYmNjODI4MDBjOWVjNzlhY2Q5YzcwIiwidGFnIjoiIn0%3D",
-      "domain": "localhost",
-      "path": "/",
-      "expires": 1766921375.329366,
-      "httpOnly": false,
-      "secure": false,
-      "sameSite": "Lax"
-    },
-    {
-      "name": "laravel-session",
-      "value": "eyJpdiI6ImgxRU43bkZvVUJheFlBcm0zdzdrRmc9PSIsInZhbHVlIjoiMFlDSFRRSTd2N3BwR2tPZUJMYkIreklDQ0I3WnJkTlBnenk2Mkg2b3JEdGtGcXF0OWMvbWJKcWsraHBYTGYrRmRETVlSakFnNTdDOEVKZzRBT3ROQmM5aXY3NVZDM1FtQVhKeVpncnJSV0p1Um16YTkxdzZmRFdnUndLb0Fnb3MiLCJtYWMiOiI3NGQ5ZGVjNjcyMGE2NDY5YzM4MWMzNDRmNmY4ZWFhZDcyNTY1ZTM2MzNjNTQ2YzRmMzEyMTc3MTNlZGI3NGEwIiwidGFnIjoiIn0%3D",
-      "domain": "localhost",
-      "path": "/",
-      "expires": 1766921375.3301,
-      "httpOnly": true,
-      "secure": false,
-      "sameSite": "Lax"
-    }
-  ],
-  "origins": [
-    {
-      "origin": "http://localhost:8000",
-      "localStorage": [
-        {
-          "name": "userLocale",
-          "value": "pt-BR"
-        },
-        {
-          "name": "users",
-          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
-        },
-        {
-          "name": "services",
-          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
-        },
-        {
-          "name": "market_verticals",
-          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
-        }
-      ]
-    }
-  ]
+  "cookies": [],
+  "origins": []
 }

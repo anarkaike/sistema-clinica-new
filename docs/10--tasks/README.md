@@ -85,6 +85,11 @@ Todo arquivo de task na pasta `33--in-dev` **DEVE** ter um prefixo indicando que
 *   `HUMAN-JUNIO--TASK-20251228-frontend-refactor.md` (Junio está trabalhando nisso)
 *   `AI-SASUKE--TASK-20251229-fix-login-bug.md` (Agente "Sasuke" está trabalhando nisso)
 
+**Para Tasks de Correção de Testes (Backlog - 55--new):**
+*   `[DATA]-[NUMERO]-[DESCRICAO]--[NOME-EXATO-DO-TESTE].md`
+*   Exemplo: `TASK-20251228-01-correcao--RegistrationSecurityTest.md`
+*   **Quando iniciar**: Renomear para incluir prefixo do agente: `AI-NOME--TASK-20251228-01-correcao--RegistrationSecurityTest.md`
+
 ### 2. Identidade do Agente (Handshake)
 Ao iniciar uma sessão ou criar uma task, o Agente deve:
 1.  **Escolher um Codinome**: Se ainda não tiver um, escolha um nome aleatório (Ex: nomes de Sci-Fi, Deuses Gregos, Cientistas).

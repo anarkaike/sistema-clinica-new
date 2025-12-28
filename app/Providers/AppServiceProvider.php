@@ -93,6 +93,7 @@ class AppServiceProvider extends ServiceProvider
             $this->commands([
                 \App\Console\Commands\TestAiLogProcessorCommand::class,
                 \App\Console\Commands\InspectMcpResponseCommand::class,
+                \App\Console\Commands\AiLogsCommand::class,
             ]);
         }
         // Observers específicos (podem ter lógica customizada)
@@ -173,30 +174,79 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Sobrescrever a rota do Laravel Boost para processamento de logs com IA
-        /*
-        \Illuminate\Support\Facades\Route::post('/_boost/browser-logs', function (\Illuminate\Http\Request $request) {
-            $aiLogProcessor = app(\App\Mcp\Tools\AiLogProcessor::class);
-            $aiService = app(\App\Services\Ai\AiService::class);
+        if (config('ai.enabled')) {
+            \Illuminate\Support\Facades\Route::middleware(['api', 'throttle:60,1'])
+                ->post('/_boost/browser-logs', function (\Illuminate\Http\Request $request) {
+                    $token = $request->header('X-Boost-Token');
+                    $expectedToken = config('ai.log_processor.token');
+                    if ($expectedToken && ! hash_equals($expectedToken, (string) $token)) {
+                        return response()->json([
+                            'status' => 'error',
+                            'message' => 'Token inválido para acesso ao endpoint _boost/browser-logs.',
+                        ], 401);
+                    }
 
-            // Escrever os logs originais do navegador no browser.log
-            $browserLogs = $request->input('logs', []);
-            foreach ($browserLogs as $log) {
-                $message = $log['message'] ?? '';
-                if (empty($message) && !empty($log['data'])) {
-                    $message = is_array($log['data']) ? implode(' ', array_map(fn($item) => is_string($item) ? $item : json_encode($item), $log['data'])) : $log['data'];
-                }
-                \Illuminate\Support\Facades\Log::channel('browser')->info($message, $log['context'] ?? $log);
-            }
+                    $cleanupService = app(\App\Services\Logs\LogCleanupService::class);
+                    $keepDays = (int) config('ai.log_processor.keep_days.frontend', 2);
+                    $cleanupService->cleanBrowserLogs($keepDays);
 
-            // Criar um "request" simulado para o AiLogProcessor
-            // O AiLogProcessor agora é responsável por coletar logs de todas as fontes
-            $mcpRequest = new McpRequest($request->all());
+                    $browserLogs = $request->input('logs', []);
+                    foreach ($browserLogs as $log) {
+                        $message = $log['message'] ?? '';
+                        if (empty($message) && ! empty($log['data'])) {
+                            $message = is_array($log['data']) ? implode(' ', array_map(fn ($item) => is_string($item) ? $item : json_encode($item), $log['data'])) : $log['data'];
+                        }
+                        \Illuminate\Support\Facades\Log::channel('browser')->info($message, $log['context'] ?? $log);
+                    }
 
-            // Chamar o AiLogProcessor para obter a resposta estruturada
-            $response = $aiLogProcessor->handle($mcpRequest);
+                    $aiLogProcessor = app(\App\Mcp\Tools\AiLogProcessor::class);
+                    $mcpRequest = new McpRequest($request->all());
+                    $response = $aiLogProcessor->handle($mcpRequest);
 
-            return response($response->content());
-        })->middleware('api');
-        */
+                    return response($response->content());
+                });
+
+            \Illuminate\Support\Facades\Route::middleware(['api', 'throttle:30,1'])
+                ->get('/_boost/browser-logs/stream', function (\Illuminate\Http\Request $request) {
+                    $token = $request->header('X-Boost-Token');
+                    $expectedToken = config('ai.log_processor.token');
+                    if ($expectedToken && ! hash_equals($expectedToken, (string) $token)) {
+                        return response()->json([
+                            'status' => 'error',
+                            'message' => 'Token inválido para acesso ao endpoint _boost/browser-logs/stream.',
+                        ], 401);
+                    }
+
+                    $aiLogProcessor = app(\App\Mcp\Tools\AiLogProcessor::class);
+                    $mcpRequest = new McpRequest($request->all());
+                    $toolResponse = $aiLogProcessor->handle($mcpRequest);
+                    $payload = json_decode($toolResponse->content(), true) ?? [];
+
+                    return response()->stream(function () use ($payload) {
+                        $analysis = json_encode($payload['analysis'] ?? [], JSON_UNESCAPED_UNICODE);
+                        $sources = json_encode($payload['sources'] ?? [], JSON_UNESCAPED_UNICODE);
+                        $meta = json_encode($payload['meta'] ?? [], JSON_UNESCAPED_UNICODE);
+
+                        echo "event: analysis\n";
+                        echo "data: {$analysis}\n\n";
+
+                        echo "event: sources\n";
+                        echo "data: {$sources}\n\n";
+
+                        echo "event: meta\n";
+                        echo "data: {$meta}\n\n";
+
+                        echo "event: done\n";
+                        echo "data: {}\n\n";
+
+                        @ob_flush();
+                        @flush();
+                    }, 200, [
+                        'Content-Type' => 'text/event-stream',
+                        'Cache-Control' => 'no-cache',
+                        'X-Accel-Buffering' => 'no',
+                    ]);
+                });
+        }
     }
 }
