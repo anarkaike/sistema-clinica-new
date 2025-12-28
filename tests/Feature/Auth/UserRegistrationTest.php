@@ -37,7 +37,7 @@ class UserRegistrationTest extends TestCase
             'business_slug' => 'clinica-teste',
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200)
             ->assertJsonStructure([
@@ -82,7 +82,7 @@ class UserRegistrationTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -113,7 +113,7 @@ class UserRegistrationTest extends TestCase
 
         $response = $this->withHeaders([
             'X-Business-Id' => (string) $business->business_id,
-        ])->postJson('/v1/auth/register-user', $payload);
+        ])->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -136,7 +136,7 @@ class UserRegistrationTest extends TestCase
             'password_confirmation' => 'password123',
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(400)
             ->assertJson([
@@ -167,7 +167,7 @@ class UserRegistrationTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['email']);
@@ -190,7 +190,7 @@ class UserRegistrationTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['email']);
@@ -211,7 +211,7 @@ class UserRegistrationTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['password']);
@@ -232,7 +232,7 @@ class UserRegistrationTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['password']);
@@ -242,7 +242,7 @@ class UserRegistrationTest extends TestCase
     {
         $payload = [];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['name', 'email', 'password']);
@@ -258,7 +258,7 @@ class UserRegistrationTest extends TestCase
             'business_id' => 99999,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['business_id']);
@@ -274,7 +274,7 @@ class UserRegistrationTest extends TestCase
             'business_slug' => 'non-existent-slug',
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['business_slug']);
@@ -295,7 +295,7 @@ class UserRegistrationTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
         $data = $response->json();
@@ -326,7 +326,7 @@ class UserRegistrationTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 

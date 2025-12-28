@@ -17,6 +17,7 @@ class UserController extends ResourceController
     public function __construct(
         protected UserRepositoryInterface $repository
     ) {
+        $this->middleware('auth:sanctum');
         parent::__construct();
     }
 
@@ -95,6 +96,11 @@ class UserController extends ResourceController
     public function filterableBy(): array
     {
         return ['id', 'name', 'email', 'phone', 'full_name', 'created_at', 'updated_at', 'memberships.business_id', 'memberships.role_id', 'memberships.role.slug'];
+    }
+
+    public function sortableBy(): array
+    {
+        return ['id', 'name', 'email', 'created_at', 'updated_at'];
     }
 
     public function exposedScopes(): array

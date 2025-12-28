@@ -3,7 +3,7 @@ title: Task 20251228 - Implementar UserExpandedCard
 subtitle: Componente de Detalhes da Linha
 description: Criação do componente visual para exibir detalhes do usuário na expansão da lista.
 author: AI Agent
-status: in_progress
+status: completed
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251228
@@ -14,7 +14,7 @@ status: in_progress
 
 > 📅 **Criado em**: 2025-12-28 | 👤 **Assigned**: AI Agent
 >
-> ![Status](https://img.shields.io/badge/Status-In_Progress-blue?style=flat-square)
+> ![Status](https://img.shields.io/badge/Status-Completed-green?style=flat-square)
 > ![Prioridade](https://img.shields.io/badge/Prioridade-Média-yellow?style=flat-square)
 
 ---
