@@ -1,0 +1,6 @@
+- Leia o arquivo /README.md e todos os arquivos da pasta /docs e se contextualize
+- Veja se existe um arquivo chamado docs/80--analyses-wip/22--analysis-and-refactoring-for-standards-maintenance.md
+- Se existir, dê continuidade na analise (se não crie), complementando ao máximo cada detalhe do arquivo, checando implementações reais nos códigos do projeto
+- Quando estiver completo, pergunte se quer transformar em task e se sim, execute /new-task-analysis (.windsurf/workflows/new-task-analysis.md) com arquivo de analysis criado 
+- Atualize todas as documentações relacionadas
+- Se já existe a task com esse nome na pasta /docs/10--tasks/33--done ou /docs/10--tasks/33--in-dev ou /docs/10--tasks/33--new, deverá somar o conteudo de ambos arquivos no arquivo que ficará nas tasks e depois deletar o arquivo da analisis

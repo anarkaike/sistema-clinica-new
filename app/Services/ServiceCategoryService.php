@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\ServiceCategory;
+use App\Models\Service;
 use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
@@ -32,10 +33,7 @@ class ServiceCategoryService
 
         // Salvar name na tabela principal e nas traduções
         if ($name !== null) {
-            DB::table('service_categories')
-                ->where('service_categorie_id', $model->service_categorie_id)
-                ->update(['name' => $name]);
-            $model->refresh();
+            $model->name = $name;
             $model->setTranslation('name', $name, $locale);
             $model->save();
         }
@@ -70,10 +68,7 @@ class ServiceCategoryService
 
         // Salvar name na tabela principal e nas traduções
         if ($name !== null) {
-            DB::table('service_categories')
-                ->where('service_categorie_id', $model->service_categorie_id)
-                ->update(['name' => $name]);
-            $model->refresh();
+            $model->name = $name;
             $model->setTranslation('name', $name, $locale);
             $model->save();
         }
@@ -89,7 +84,7 @@ class ServiceCategoryService
         $dir = 'service-categories/'.$businessId.'/'.date('Y/m/d');
         $name = time().'_'.\Illuminate\Support\Str::random(8).'.'.$file->getClientOriginalExtension();
         $path = $file->storeAs($dir, $name, 's3');
-        
+
         if (!is_string($path) || $path === '') {
             throw new \RuntimeException('Upload path is empty');
         }
@@ -111,57 +106,32 @@ class ServiceCategoryService
         $locale = $locale ?? app()->getLocale();
         $fallback = config('app.fallback_locale');
 
-        $cats = DB::table('service_categories as sc')
-            ->leftJoin('service_category_translations as sct', function ($join) use ($locale) {
-                $join->on('sct.item_id', '=', 'sc.service_categorie_id')
-                    ->where('sct.locale', '=', $locale);
-            })
-            ->leftJoin('service_category_translations as sct_fb', function ($join) use ($fallback) {
-                $join->on('sct_fb.item_id', '=', 'sc.service_categorie_id')
-                    ->where('sct_fb.locale', '=', $fallback);
-            })
-            ->leftJoin('services as s', 's.service_categorie_id', '=', 'sc.service_categorie_id')
-            ->select(
-                'sc.service_categorie_id as id',
-                DB::raw('COALESCE(sct.name, sct_fb.name, sc.name) as name'),
-                'sc.is_active',
-                DB::raw('COUNT(s.service_id) as count')
-            )
-            ->groupBy('sc.service_categorie_id', 'sct.name', 'sct_fb.name', 'sc.name', 'sc.is_active')
+        $categories = $this->repository->query()
+            ->with(['services'])
             ->get();
 
-        $services = DB::table('services as sv')
-            ->leftJoin('service_translations as svt', function ($join) use ($locale) {
-                $join->on('svt.item_id', '=', 'sv.service_id')
-                    ->where('svt.locale', '=', $locale);
-            })
-            ->leftJoin('service_translations as svt_fb', function ($join) use ($fallback) {
-                $join->on('svt_fb.item_id', '=', 'sv.service_id')
-                    ->where('svt_fb.locale', '=', $fallback);
-            })
-            ->select(
-                'sv.service_categorie_id as category_id',
-                'sv.service_id as id',
-                DB::raw('COALESCE(svt.name, svt_fb.name, sv.name) as name'),
-                DB::raw('COALESCE(sv.price,0) as price')
-            )
-            ->get()
-            ->groupBy('category_id');
+        return $categories->map(function (ServiceCategory $category) use ($locale, $fallback) {
+            $name = $category->getTranslation('name', $locale, false)
+                ?? $category->getTranslation('name', $fallback, false)
+                ?? $category->name;
 
-        return $cats->map(function ($c) use ($services) {
-            $items = collect($services->get($c->id, []))->map(function ($s) {
+            $items = $category->services->map(function (Service $service) use ($locale, $fallback) {
+                $serviceName = $service->getTranslation('name', $locale, false)
+                    ?? $service->getTranslation('name', $fallback, false)
+                    ?? $service->name;
+
                 return [
-                    'id' => $s->id,
-                    'name' => $s->name,
-                    'price' => (float) $s->price,
+                    'id' => $service->service_id ?? $service->id,
+                    'name' => $serviceName,
+                    'price' => (float) ($service->price ?? 0),
                 ];
             });
 
             return [
-                'id' => $c->id,
-                'name' => $c->name,
-                'active' => (bool) $c->is_active,
-                'count' => (int) $c->count,
+                'id' => $category->service_categorie_id,
+                'name' => $name,
+                'active' => (bool) $category->is_active,
+                'count' => $items->count(),
                 'items' => $items,
             ];
         });

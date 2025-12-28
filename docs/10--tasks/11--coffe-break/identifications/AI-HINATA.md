@@ -45,7 +45,7 @@ Identificar oportunidades de automação de testes e observabilidade melhora a c
 - Atualizar changelog quando mudar contratos públicos.
 
 ### 3. Tarefa Atual
-- Análise de cobertura de testes para Business e BusinessUnit services.
+- Disponível para novas tarefas
 
 ---
 

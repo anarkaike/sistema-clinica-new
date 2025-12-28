@@ -2,18 +2,23 @@
 
 namespace App\Services;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use App\Services\TenantContext;
+use function class_basename;
 
 class SyncService
 {
     protected TenantContext $tenantContext;
+    protected Container $app;
 
-    public function __construct(TenantContext $tenantContext)
-    {
+    public function __construct(
+        TenantContext $tenantContext,
+        Container $app
+    ) {
         $this->tenantContext = $tenantContext;
+        $this->app = $app;
     }
 
     /**
@@ -36,11 +41,14 @@ class SyncService
         ?string $resourceClass = null
     ): array {
         // Buscar registros alterados
-        $changedQuery = $this->buildChangedQuery($modelClass, $businessId, $since, $excludeIds);
+        $repo = $this->resolveRepository($modelClass);
+        $baseQuery = $repo ? $repo->query() : $modelClass::query();
+
+        $changedQuery = $this->buildChangedQuery($baseQuery, $businessId, $since, $excludeIds);
         $changed = $this->getChangedData($changedQuery, $resourceClass);
 
         // Buscar registros deletados
-        $deletedQuery = $this->buildDeletedQuery($modelClass, $businessId, $since, $deletedSelect);
+        $deletedQuery = $this->buildDeletedQuery($baseQuery, $modelClass, $businessId, $since, $deletedSelect);
         $deleted = $deletedQuery->get();
 
         return [
@@ -53,10 +61,9 @@ class SyncService
     /**
      * Constrói query para registros alterados
      */
-    protected function buildChangedQuery(string $modelClass, int $businessId, ?Carbon $since, array $excludeIds): Builder
+    protected function buildChangedQuery(Builder $baseQuery, int $businessId, ?Carbon $since, array $excludeIds): Builder
     {
-        return $modelClass::query()
-            ->forBusiness($businessId)
+        return $baseQuery->forBusiness($businessId)
             ->changedSince($since)
             ->excludeIds($excludeIds);
     }
@@ -64,9 +71,9 @@ class SyncService
     /**
      * Constrói query para registros deletados
      */
-    protected function buildDeletedQuery(string $modelClass, int $businessId, ?Carbon $since, array $deletedSelect): Builder
+    protected function buildDeletedQuery(Builder $baseQuery, string $modelClass, int $businessId, ?Carbon $since, array $deletedSelect): Builder
     {
-        $query = $modelClass::query()
+        $query = $baseQuery->getModel()::query()
             ->select($deletedSelect)
             ->forBusiness($businessId)
             ->onlyDeleted();
@@ -101,5 +108,30 @@ class SyncService
     {
         $sinceCarbon = $since ? Carbon::parse($since) : null;
         return $this->sync($modelClass, $businessId, $sinceCarbon, $excludeIds, $deletedSelect, $resourceClass);
+    }
+
+    /**
+     * Resolve o repository a partir da classe do Model.
+     * Retorna null se não houver binding explícito.
+     */
+    protected function resolveRepository(string $modelClass)
+    {
+        $map = [
+            \App\Models\Appointment::class => \App\Repositories\Contracts\AppointmentRepositoryInterface::class,
+            \App\Models\Membership::class => \App\Repositories\Contracts\MembershipRepositoryInterface::class,
+            \App\Models\Role::class => \App\Repositories\Contracts\RoleRepositoryInterface::class,
+            \App\Models\User::class => \App\Repositories\Contracts\UserRepositoryInterface::class,
+            \App\Models\Service::class => \App\Repositories\Contracts\ServiceRepositoryInterface::class,
+            \App\Models\BusinessUnit::class => \App\Repositories\Contracts\BusinessUnitRepositoryInterface::class,
+            \App\Models\Transaction::class => \App\Repositories\Contracts\TransactionRepositoryInterface::class,
+            \App\Models\Sale::class => \App\Repositories\Contracts\SaleRepositoryInterface::class,
+            \App\Models\Patient::class => \App\Repositories\Contracts\UserPatientRepositoryInterface::class,
+        ];
+
+        if (! isset($map[$modelClass])) {
+            return null;
+        }
+
+        return $this->app->make($map[$modelClass]);
     }
 }

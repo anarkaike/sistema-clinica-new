@@ -9,7 +9,7 @@ use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
 use App\Services\ServiceCategoryService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
@@ -18,7 +18,7 @@ use Tests\TestCase;
 
 class ServiceCategoryServiceTest extends TestCase
 {
-    use RefreshDatabase;
+    use DatabaseMigrations;
 
     protected ServiceCategoryRepositoryInterface $repository;
 
@@ -29,6 +29,7 @@ class ServiceCategoryServiceTest extends TestCase
         parent::setUp();
         Storage::fake('s3');
         $this->repository = Mockery::mock(ServiceCategoryRepositoryInterface::class);
+        $this->repository->shouldReceive('query')->andReturn(ServiceCategory::query())->byDefault();
         $this->service = new ServiceCategoryService($this->repository);
     }
 

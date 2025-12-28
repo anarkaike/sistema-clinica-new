@@ -234,11 +234,11 @@ status: draft
 - Autorização baseada em business_id
 
 **Gaps Identificados:**
-- ❌ Testes de `create()`
-- ❌ Testes de `update()`
-- ❌ Testes de `delete()`
-- ❌ Testes de `view()`
-- ❌ Testes de multi-tenant isolation
+- ✅ Testes de `create()`
+- ✅ Testes de `update()`
+- ✅ Testes de `delete()`
+- ✅ Testes de `view()`
+- ✅ Testes de multi-tenant isolation
 
 **Testes Necessários:**
 ```php
@@ -462,5 +462,5 @@ status: draft
 
 ---
 
-**Próximos Passos:** Implementar testes seguindo a priorização acima, começando pelos testes críticos.
+**Próximos Passos:** Focar em testes de média/baixa prioridade ou outras entidades com gaps maiores - testes críticos já estão implementados.
 

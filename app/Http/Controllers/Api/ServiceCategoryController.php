@@ -8,6 +8,7 @@ use App\Http\Requests\SyncServiceCategoriesRequest;
 use App\Models\ServiceCategory;
 use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
 use App\Services\ServiceCategoryService;
+use App\Services\SyncService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use Orion\Http\Requests\Request;
@@ -18,8 +19,10 @@ class ServiceCategoryController extends ResourceController
 
     public function __construct(
         protected ServiceCategoryRepositoryInterface $repository,
-        protected ServiceCategoryService $service
+        protected ServiceCategoryService $service,
+        SyncService $syncService
     ) {
+        $this->syncService = $syncService;
         parent::__construct();
     }
 

@@ -39,7 +39,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(200)
             ->assertJsonStructure([
@@ -98,7 +98,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(200);
 
@@ -137,7 +137,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['business.name']);
@@ -168,7 +168,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['business.domain']);
@@ -199,7 +199,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['business.slug']);
@@ -232,7 +232,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['unit.email']);
@@ -259,7 +259,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['user.email']);
@@ -283,7 +283,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(200);
 
@@ -313,7 +313,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         // O service lança InvalidArgumentException que resulta em 500
         $this->assertTrue(in_array($response->status(), [422, 500]));
@@ -342,7 +342,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(200);
 
@@ -371,7 +371,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(200);
 
@@ -416,7 +416,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['user.password']);
@@ -430,7 +430,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             'user' => [],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors([
@@ -462,7 +462,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(200);
 
@@ -492,7 +492,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(200);
         $data = $response->json();
@@ -528,7 +528,7 @@ class BusinessRegistrationComprehensiveTest extends TestCase
         ];
 
         // Mock para forçar erro (se necessário)
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         // Se falhar, nada deve ser criado
         if ($response->status() !== 200) {

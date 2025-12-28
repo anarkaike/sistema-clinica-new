@@ -20,7 +20,7 @@ class RegistrationI18nTest extends TestCase
             'password' => 'short',
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422);
 
@@ -42,7 +42,7 @@ class RegistrationI18nTest extends TestCase
             'password' => 'short',
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422);
 
@@ -62,7 +62,7 @@ class RegistrationI18nTest extends TestCase
             'user' => [],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(422);
 
@@ -85,7 +85,7 @@ class RegistrationI18nTest extends TestCase
             'password_confirmation' => 'password123',
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(400);
         $message = $response->json('message');
