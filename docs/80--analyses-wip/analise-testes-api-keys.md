@@ -12,7 +12,7 @@ status: draft
 
 **Análise de gaps na cobertura de testes do fluxo completo de api_keys e plano de aumento de cobertura priorizado.**
 
-> 📅 **Última Atualização**: 2025-01-11 | 👤 **Autor**: Sistema Clínica Team
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
 >
 > ![Status](https://img.shields.io/badge/Status-Draft-gray?style=flat-square)
 

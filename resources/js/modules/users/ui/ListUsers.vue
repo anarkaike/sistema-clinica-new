@@ -14,9 +14,7 @@
       <ListEntityItem :initials="u.initials || (u.name?.slice(0,2)?.toUpperCase())" :title="u.name" :subtitle="formatSubtitle(u)" />
     </template>
     <template #item-expanded="{ item: u }">
-      <!-- Vamos criar um componente chamado UserExpandedCard.vue e implementar aqui. Será os dados detalhados do usuário que iremos carregar em áreas expandidas
-      Iremos receber ID do usuário, e esse UserExpandedCard.vue deverá buscar nas informações da base local os dados para preencher as informações internas.
-      -->
+      <UserExpandedCard :user="u" />
     </template>
   </ListCard>
 </template>
@@ -24,6 +22,7 @@
 <script setup>
 import ListCard                         from '@components/lists/ListCard.vue'
 import ListEntityItem                   from '@components/lists/ListEntityItem.vue'
+import UserExpandedCard                 from './UserExpandedCard.vue'
 import { ref, computed }                from 'vue'
 import { useListUsers }                 from '../data/queries'
 import { useUsersCatalog }              from '../catalog/users.store'

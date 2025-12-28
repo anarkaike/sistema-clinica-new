@@ -14,7 +14,7 @@ status: active
 
 **Lista detalhada de testes faltantes para Service Packages e Service Package Items, comparando com a cobertura de testes de entidades similares.**
 
-> 📅 **Última Atualização**: 2025-01-11 | 👤 **Autor**: Sistema de Análise de Testes
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema de Análise de Testes
 
 ---
 
@@ -375,7 +375,7 @@ php artisan test --coverage
 
 ---
 
-**Última atualização:** 2025-01-11
+**Última atualização:** 2025-12-27
 **Autor:** Sistema de Análise de Testes
 
 
