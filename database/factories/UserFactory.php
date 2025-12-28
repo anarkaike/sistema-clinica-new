@@ -34,4 +34,11 @@ class UserFactory extends Factory
             'business_id' => Business::factory(),
         ];
     }
+
+    public function withoutBusiness(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'business_id' => null,
+        ]);
+    }
 }

@@ -48,15 +48,56 @@ Se você (IA) receber uma instrução de desenvolvimento e `33--in-dev` estiver 
 4.  **Avise o usuário**: "Criei a task X para rastrearmos este trabalho."
 
 ### 3. Fluxo de Conclusão
-Quando o trabalho for finalizado e verificado:
+When the work is finished and verified:
 
-1.  **Atualize a Task**: Marque os checkboxes como concluídos `[x]`.
-2.  **Adicione Conclusão**: Escreva uma breve nota sobre como foi resolvido e links para arquivos criados.
-3.  **Mova para Done**:
+1.  **Update Task**: Mark checkboxes as done `[x]`.
+2.  **Add Conclusion**: Write a brief note on resolution and links to created files.
+3.  **Move to Done**:
     ```bash
-    mv docs/10--tasks/33--in-dev/TASK-XXX.md docs/10--tasks/77--done/
+    mv docs/10--tasks/33--in-dev/AGENT-NAME--TASK-XXX.md docs/10--tasks/77--done/
     ```
-4.  **Atualize o Changelog**: Se relevante, adicione entrada em `docs/20--changelog/README.md`.
+4.  **Update Changelog**: If relevant, add entry in `docs/20--changelog/README.md`.
+
+---
+
+## 🤖 Protocolo Multi-Agente (Colaboração Explícita)
+
+Para permitir que múltiplos Agentes de IA e Humanos trabalhem em paralelo sem conflitos, adotamos um sistema de **Identidade e Posse**.
+
+### 1. Nomenclatura de Arquivos (Prefixos)
+Todo arquivo de task na pasta `33--in-dev` **DEVE** ter um prefixo indicando quem é o "dono" atual daquela execução.
+
+**Formato:**
+`[TIPO]-[NOME]--TASK-[DATA]-[DESCRICAO].md`
+
+**Onde:**
+*   `[TIPO]`:
+    *   `AI`: Agente de Inteligência Artificial.
+    *   `HUMAN`: Desenvolvedor Humano.
+*   `[NOME]`: Nome do agente (gerado na sessão) ou do desenvolvedor.
+*   `--`: Separador duplo obrigatório.
+
+**Exemplos Reais:**
+*   `AI-TRINITY--TASK-20251228-backend-tests.md` (Agente "Trinity" está trabalhando nisso)
+*   `HUMAN-JUNIO--TASK-20251228-frontend-refactor.md` (Junio está trabalhando nisso)
+*   `AI-R2D2--TASK-20251229-fix-login-bug.md` (Agente "R2D2" está trabalhando nisso)
+
+### 2. Identidade do Agente (Handshake)
+Ao iniciar uma sessão ou criar uma task, o Agente deve:
+1.  **Escolher um Codinome**: Se ainda não tiver um, escolha um nome aleatório (Ex: nomes de Sci-Fi, Deuses Gregos, Cientistas).
+2.  **Manter a Identidade**: Use esse nome para prefixar qualquer arquivo que criar.
+3.  **Assinatura**: É encorajado que o Agente assine suas respostas finais com seu codinome (Ex: `~ AI-TRINITY`).
+
+### 3. Regras de Convivência e Limites
+*   **Limite de WIP (Work In Progress)**: Cada Agente deve manter **no máximo 3 tarefas** atribuídas a si mesmo (`AI-NOME--...`) simultaneamente na pasta `33--in-dev`.
+*   **Coesão de Contexto (Tarefas Paralelas)**: Se um agente assumir mais de uma tarefa simultânea (WIP > 1), elas **DEVEM** ser intimamente relacionadas (ex: editar o mesmo arquivo, mesmo fluxo de negócio ou componentes interconectados). **Não assuma tarefas desconexas** ao mesmo tempo.
+*   **Tarefas Livres (Pool)**: Tarefas sem atribuição devem ser nomeadas sem prefixo de agente (ex: `TASK-2025...`). Isso indica que estão disponíveis.
+*   **Proatividade**: Se você (Agente) estiver livre (WIP < 3) e ver tarefas sem prefixo ("Livre") na pasta `33--in-dev`, **pergunte ao desenvolvedor** se deve assumir uma delas.
+*   **Respeito à Posse**: Se você é `AI-ZEUS` e vê um arquivo `AI-HERA--TASK-XXX.md`, **NÃO EDITE** esse arquivo a menos que explicitamente solicitado pelo usuário para "assumir" a tarefa.
+*   **Passagem de Bastão (Handover)**: Se você precisar assumir uma tarefa de outro agente:
+    1.  Renomeie o arquivo para seu prefixo:
+        `mv AI-HERA--TASK-XXX.md AI-ZEUS--TASK-XXX.md`
+    2.  Adicione uma nota no topo do arquivo: "Assumido por AI-ZEUS em [Data]".
 
 ---
 

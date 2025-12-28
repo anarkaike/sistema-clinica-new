@@ -39,6 +39,10 @@ class UsersSyncEdgeTest extends TestCase
         $uB->deleted_at = Carbon::now()->subMinutes(2);
         $uB->save();
 
+        $actor = User::factory()->create();
+        Membership::factory()->create(['user_id' => $actor->id, 'business_id' => $business->business_id, 'role_id' => $role->role_id]);
+        $this->actingAs($actor);
+
         $resp = $this->getJson('/api/users/sync?business_id='.$business->business_id.'&updated_since='.urlencode($since->format('Y-m-d H:i:s')));
         $resp->assertStatus(200);
         $deletedIds = collect($resp->json('deleted'))->pluck('id')->all();
