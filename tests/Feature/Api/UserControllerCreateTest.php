@@ -29,6 +29,55 @@ class UserControllerCreateTest extends TestCase
         return compact('mv', 'plan', 'business', 'user', 'role', 'token');
     }
 
+    public function test_store_creates_membership_via_observer_with_header_only(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'name' => 'Novo Usuário Header',
+            'email' => 'novo_header@example.com',
+            'password' => 'senha123456',
+            // business_id não enviado no payload
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/users', $payload);
+
+        $res->assertStatus(201);
+        $data = $res->json('data');
+        $userId = $data['id'];
+
+        // Verificar que membership foi criada pelo observer usando o contexto do header
+        $this->assertDatabaseHas('memberships', [
+            'user_id' => $userId,
+            'business_id' => $ctx['business']->business_id,
+        ]);
+    }
+
+    public function test_store_fails_for_user_not_in_business(): void
+    {
+        $ctx = $this->bootTenant();
+        
+        // Criar outro usuário que não está no business
+        $outsider = User::factory()->create();
+        $token = $outsider->createToken('test')->plainTextToken;
+
+        $payload = [
+            'name' => 'Intruder',
+            'email' => 'intruder@example.com',
+            'password' => 'senha123456',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$token)
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->postJson('/api/v1/users', $payload);
+
+        $res->assertStatus(403);
+    }
+
     public function test_store_creates_user_with_valid_data(): void
     {
         $ctx = $this->bootTenant();

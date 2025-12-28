@@ -53,7 +53,8 @@ class UserController extends ResourceController
                 ->where('business_id', $businessId)
                 ->whereNull('deleted_at')
                 ->whereHas('role', function ($q) {
-                    $q->where('slug', 'admin-saas');
+                    $q->where('slug', 'admin-saas')
+                      ->orWhere('is_admin_saas', true);
                 })
                 ->exists();
         }
@@ -77,6 +78,22 @@ class UserController extends ResourceController
 
         if ($request->has('role_slug')) {
             $query->withRole($request->get('role_slug'));
+        }
+
+        // Apply sorting manually if provided (Orion workaround)
+        if ($request->has('sort')) {
+            $sortParams = explode(',', $request->query('sort'));
+            foreach ($sortParams as $sortParam) {
+                $direction = 'asc';
+                if (str_starts_with($sortParam, '-')) {
+                    $direction = 'desc';
+                    $sortParam = substr($sortParam, 1);
+                }
+                
+                if (in_array($sortParam, $this->sortableBy())) {
+                    $query->orderBy($sortParam, $direction);
+                }
+            }
         }
 
         return $query->search($term);

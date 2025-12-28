@@ -33,6 +33,7 @@
         @mouseleave="onMouse(false)"
         :aria-haspopup="true"
         :aria-expanded="open"
+        :aria-label="onlyicon ? label : undefined"
       >
         <template #icon>
           <span v-if="iconPosition==='left'" class="anticon">
@@ -57,6 +58,7 @@
         @mouseleave="onMouse(false)"
         :aria-haspopup="true"
         :aria-expanded="open"
+        :aria-label="onlyicon ? label : undefined"
       >
         <template #icon>
           <span v-if="iconPosition==='left'" class="anticon">
@@ -80,6 +82,7 @@
         @click="onClick"
         @mouseenter="onMouse(true)"
         @mouseleave="onMouse(false)"
+        :aria-label="onlyicon ? label : undefined"
       >
         <template #icon>
           <span v-if="iconPosition==='left'" class="anticon">
@@ -101,6 +104,7 @@
       @click="onClick"
       @mouseenter="onMouse(true)"
       @mouseleave="onMouse(false)"
+      :aria-label="onlyicon ? label : undefined"
     >
       <template #icon>
         <span v-if="iconPosition==='left'" class="anticon">

@@ -35,6 +35,12 @@ O propósito central do projeto é servir como uma **Implementação de Referên
 
 ---
 
+## 🤖 Instruções para Agentes de IA e Humanos
+
+Sempre que ler este README.md da raiz, procure por um arquivo de identificação pessoal em `docs/10--tasks/11--coffe-break/identifications/` usando o mesmo identificador utilizado nos prefixos das tarefas (ex: `HUMAN-JUNIO.md` ou `AI-CASCADE.md`). Este arquivo contém pensamentos, rascunhos e contexto pessoal sobre o trabalho no projeto.
+
+---
+
 ## 🎯 Diferenciais Técnicos
 
 Abaixo listamos as decisões arquiteturais que diferenciam este projeto de um CRUD padrão.
