@@ -12,7 +12,7 @@ status: draft
 
 **Análise de lacunas na cobertura de testes do sistema de lookup, tanto no backend quanto no frontend, e plano de ação.**
 
-> 📅 **Última Atualização**: 2025-01-11 | 👤 **Autor**: Sistema Clínica Team
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
 >
 > ![Status](https://img.shields.io/badge/Status-Draft-gray?style=flat-square)
 

@@ -12,7 +12,7 @@ status: draft
 
 **Identificação de gaps de cobertura de testes e proposta de melhorias para Service Categories.**
 
-> 📅 **Última Atualização**: 2025-01-11 | 👤 **Autor**: Sistema Clínica Team
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
 >
 > ![Status](https://img.shields.io/badge/Status-Draft-gray?style=flat-square)
 

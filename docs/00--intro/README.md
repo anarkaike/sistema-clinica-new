@@ -25,6 +25,9 @@ Guias para configurar e interagir com nossos agentes de IA (Pair Programmers).
 
 *   **[Índice Legado](legacy-index.md)**: Preservação histórica da estrutura antiga. Útil se você encontrou um link quebrado perdido por aí.
 
+### 📝 Templates & Padrões
+Antes de criar qualquer documento, verifique os **[Templates Oficiais](../doc-templates/README.md)**. Eles garantem que todos falemos a mesma língua.
+
 ---
 
 ## 🤝 Regras da Casa (Convenções)

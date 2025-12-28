@@ -4,7 +4,7 @@
 
 **Manual de uso das ferramentas do Model Context Protocol disponíveis no ambiente de desenvolvimento.**
 
-> 📅 **Última Atualização**: 2025-02-23 | 👤 **Responsável**: DevOps
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Responsável**: DevOps
 >
 > ![Status](https://img.shields.io/badge/Status-Ativo-success?style=flat-square)
 > ![Tecnologia](https://img.shields.io/badge/Tech-MCP-purple?style=flat-square)

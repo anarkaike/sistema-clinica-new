@@ -4,7 +4,7 @@
 
 **Repositório de tarefas pendentes, bugs reportados e especificações de features.**
 
-> 📅 **Última Atualização**: 2025-02-23 | 👤 **Responsável**: Gerência de Projetos
+> 📅 **Última Atualização**: 2025-12-27 | 👤 **Responsável**: Gerência de Projetos
 >
 > ![Status](https://img.shields.io/badge/Status-Ativo-success?style=flat-square)
 > ![Fase](https://img.shields.io/badge/Fase-Planejamento-yellow?style=flat-square)
