@@ -3,7 +3,8 @@ import 'flowbite';
 import '../css/tailwind.css'
 import '../css/app.scss'
 
-// Interceptador de logs do console para enviar para o backend
+// Interceptador de logs do console para enviar para o backend (DESATIVADO TEMPORARIAMENTE)
+/*
 if (typeof window !== 'undefined') {
     const originalConsoleLog = console.log;
     const originalConsoleWarn = console.warn;
@@ -70,6 +71,7 @@ if (typeof window !== 'undefined') {
         captureLog('error', ...args);
     };
 }
+*/
 
 // estilos globais são carregados via entrada CSS do Vite
 

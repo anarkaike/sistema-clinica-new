@@ -134,14 +134,14 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\Doc::observe(\App\Observers\DocObserver::class);
 
         // ModelObserver genérico para modelos sem Observer específico (dispara eventos ModelChanged)
-        \App\Models\Cache::observe(ModelObserver::class);
-        \App\Models\CacheLock::observe(ModelObserver::class);
-        \App\Models\FailedJob::observe(ModelObserver::class);
-        \App\Models\JobBatch::observe(ModelObserver::class);
-        \App\Models\Job::observe(ModelObserver::class);
-        \App\Models\Migration::observe(ModelObserver::class);
+        // \App\Models\Cache::observe(ModelObserver::class);
+        // \App\Models\CacheLock::observe(ModelObserver::class);
+        // \App\Models\FailedJob::observe(ModelObserver::class);
+        // \App\Models\JobBatch::observe(ModelObserver::class);
+        // \App\Models\Job::observe(ModelObserver::class);
+        // \App\Models\Migration::observe(ModelObserver::class);
         \App\Models\PasswordResetToken::observe(ModelObserver::class);
-        \App\Models\Session::observe(ModelObserver::class);
+        // \App\Models\Session::observe(ModelObserver::class);
         \App\Models\PersonalAccessToken::observe(ModelObserver::class);
 
         if (config('app.env') !== 'production') {
@@ -173,6 +173,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Sobrescrever a rota do Laravel Boost para processamento de logs com IA
+        /*
         \Illuminate\Support\Facades\Route::post('/_boost/browser-logs', function (\Illuminate\Http\Request $request) {
             $aiLogProcessor = app(\App\Mcp\Tools\AiLogProcessor::class);
             $aiService = app(\App\Services\Ai\AiService::class);
@@ -196,5 +197,6 @@ class AppServiceProvider extends ServiceProvider
 
             return response($response->content());
         })->middleware('api');
+        */
     }
 }

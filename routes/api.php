@@ -24,6 +24,7 @@ Route::middleware(['api'])->group(function () {
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
     Route::get('api-keys/sync', [\App\Http\Controllers\Api\ApiKeyController::class, 'sync']);
 
+    Route::post('auth/login', [\App\Http\Controllers\Api\AuthController::class, 'token']); // Alias para compatibilidade
     Route::post('v1/auth/token', [\App\Http\Controllers\Api\AuthController::class, 'token']);
     Route::post('v1/auth/register-business', [\App\Http\Controllers\Auth\BusinessRegistrationController::class, 'store'])
         ->middleware([\App\Http\Middleware\ApiAuditLogger::class]);

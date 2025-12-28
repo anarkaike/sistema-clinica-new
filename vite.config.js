@@ -55,7 +55,7 @@ export default defineConfig({
             refresh: true,
         }),
         vue(),
-        VueMcp(),
+        // VueMcp(),
         tailwindcss(),
     ],
     server: {
@@ -63,5 +63,12 @@ export default defineConfig({
         port: 5173,
         cors: true,
         hmr: { host: devHost },
+        proxy: {
+            '/api': {
+                target: 'http://localhost:8000',
+                changeOrigin: true,
+                secure: false,
+            },
+        },
     },
 });
