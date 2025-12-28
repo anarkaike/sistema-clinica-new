@@ -23,6 +23,8 @@ class AuthController
      */
     public function token(Request $request)
     {
+        \Illuminate\Support\Facades\Log::info('Login attempt', ['email' => $request->input('email')]);
+
         $request->validate([
             'email' => 'required|email',
             'password' => 'required|string|min:6',
@@ -33,7 +35,13 @@ class AuthController
 
         $user = $this->userRepository->findByEmail($request->input('email'));
 
-        if (! $user || ! Hash::check($request->input('password'), $user->password)) {
+        if (! $user) {
+            \Illuminate\Support\Facades\Log::warning('Login failed: user not found', ['email' => $request->input('email')]);
+            return $this->unauthorizedResponse(__('api.invalid_credentials'));
+        }
+
+        if (! Hash::check($request->input('password'), $user->password)) {
+            \Illuminate\Support\Facades\Log::warning('Login failed: invalid password', ['email' => $request->input('email')]);
             return $this->unauthorizedResponse(__('api.invalid_credentials'));
         }
 
