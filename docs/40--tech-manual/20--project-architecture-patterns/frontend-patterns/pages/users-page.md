@@ -23,6 +23,7 @@ Esta página gerencia os usuários do sistema dentro do contexto de um Tenant (`
 
 **Foco Atual (WIP)**:
 > 🚧 **Melhoria de UX e Performance**: Estamos focados em garantir que a lista carregue instantaneamente usando cache local (Dexie/LocalStorage via Pinia) e que os filtros sejam persistidos na URL.
+> 🧪 **Cobertura de Testes 100%**: Iniciamos um esforço concentrado para cobrir todos os fluxos com testes automatizados (Backend, Frontend e E2E). Veja [TASK-20251228-users-page-full-coverage](../../../../10--tasks/33--in-dev/TASK-20251228-users-page-full-coverage.md).
 
 **Arquivos Chave para Leitura**:
 1.  **UI Principal**: [`UsersPage.vue`](file:///resources/js/Pages/NewPages/Users/UsersPage.vue) (Orquestrador)
@@ -295,6 +296,7 @@ graph TD
     Page --> Metrics[StatCard Group]
     Page --> Filters[FiltersButton]
     Layout --> List[ListUsers]
+    List --> Expanded[UserExpandedCard]
     Layout --> Form[UserForm]
     Form --> MainForm[UserMainForm]
     

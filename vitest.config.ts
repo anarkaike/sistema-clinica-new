@@ -4,11 +4,70 @@ import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
   test: {
-    environment: 'jsdom',
+    // Ambiente de teste mais leve
+    environment: 'happy-dom',
     globals: true,
     setupFiles: ['resources/js/test/setup.ts'],
+
+    // Otimizações de desempenho
+    threads: true, // Execução em paralelo
+    isolate: false, // Desativa isolamento para ganho de performance (cuidado com efeitos colaterais)
+    cache: {
+      dir: 'node_modules/.vitest',
+    },
+
+    // Configuração de cobertura otimizada
+    coverage: {
+      enabled: !!process.env.COVERAGE,
+      reporter: ['text', 'json', 'html'],
+      exclude: [
+        '**/node_modules/**',
+        '**/dist/**',
+        '**/*.d.ts',
+        '**/tests/**',
+        '**/__mocks__/**',
+        '**/*.spec.ts',
+        '**/*.test.ts',
+        '**/test-utils/**'
+      ],
+      all: false,
+      clean: true,
+      cleanOnRerun: true,
+      skipFull: true,
+      perFile: false,
+      lines: 0,
+      functions: 0,
+      branches: 0,
+      statements: 0
+    },
+
+    // Exclusões para watch mode
+    watchExclude: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/.git/**',
+      '**/.idea/**',
+    ],
+
+    // Relatórios mínimos para execução rápida
+    reporters: process.env.CI ? 'dot' : 'default',
+    silent: false,
+    logHeapUsage: false,
+
+    // Timeout reduzido para falhas rápidas
+    testTimeout: 5000,
   },
-  plugins: [vue()],
+
+  plugins: [
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: (tag) => tag.startsWith('v-'),
+        },
+      },
+    }),
+  ],
+
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'resources/js'),
@@ -23,6 +82,16 @@ export default defineConfig({
       '@services': path.resolve(__dirname, 'resources/js/services'),
       '@layouts': path.resolve(__dirname, 'resources/js/Layouts'),
       '@buttons': path.resolve(__dirname, 'resources/js/components/ui/buttons'),
+      // Adiciona aliases para mocks comuns
+      '@test-utils': path.resolve(__dirname, 'tests/unit/utils'),
     },
+  },
+
+  // Otimização de build
+  build: {
+    target: 'esnext',
+    minify: 'terser',
+    sourcemap: false,
+    chunkSizeWarningLimit: 1000,
   },
 })
