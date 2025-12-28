@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\SyncUsersRequest;
 use App\Http\Requests\UserRequest;
 use App\Models\User;
-use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Services\UserService;
+use App\Http\Controllers\Concerns\SyncableController;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 
@@ -14,9 +14,8 @@ class UserController extends ResourceController
 {
     use SyncableController;
 
-    public function __construct(
-        protected UserRepositoryInterface $repository
-    ) {
+    public function __construct()
+    {
         $this->middleware('auth:sanctum');
         parent::__construct();
     }
@@ -61,14 +60,7 @@ class UserController extends ResourceController
 
         // Se o usuário não for admin-saas, filtra usuários que têm role admin-saas
         if (! $isAdminSaas && $businessId) {
-            $query->whereDoesntHave('memberships', function ($q) use ($businessId) {
-                $q->where('business_id', $businessId)
-                    ->whereNull('deleted_at')
-                    ->whereHas('role', function ($roleQuery) {
-                        $roleQuery->where('slug', 'admin-saas')
-                            ->orWhere('is_admin_saas', true);
-                    });
-            });
+            $query = $this->userService->buildUserQuery($businessId, $isAdminSaas);
         }
 
         // Filtro por role_id ou role_slug
@@ -89,7 +81,7 @@ class UserController extends ResourceController
                     $direction = 'desc';
                     $sortParam = substr($sortParam, 1);
                 }
-                
+
                 if (in_array($sortParam, $this->sortableBy())) {
                     $query->orderBy($sortParam, $direction);
                 }
@@ -107,7 +99,7 @@ class UserController extends ResourceController
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
 
-        return $this->performSync(User::class, $businessId, $since, $excludeIds, ['users.id', 'users.deleted_at'], \App\Http\Resources\UserResource::class);
+        return $this->userService->performSync($businessId, $since, $excludeIds);
     }
 
     public function filterableBy(): array

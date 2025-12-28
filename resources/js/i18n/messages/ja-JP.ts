@@ -376,6 +376,13 @@ const jaJP: MessageSchema = {
     subtitle: 'サービスパッケージと手順を管理',
     titlePage: 'サービスパッケージ管理',
     subtitlePage: 'サービスパッケージと手順を管理',
+    stats: {
+      totalPackages: '合計パッケージ',
+      topPackages: 'トップパッケージ',
+      topScheduled: '最も予定された',
+      topForgotten: '最も忘れられた',
+      deltaSuffix: '非アクティブユーザー'
+    },
     newPackage: '新しいパッケージ',
     searchPlaceholder: '名前または説明でパッケージを検索...',
     createTitle: 'パッケージを作成',

@@ -5,7 +5,7 @@ import Sidebar from '../layout/Sidebar.vue'
 const items = [
   { key: 'agenda', label: 'Agenda', icon: 'Calendar', href: '/agenda' },
   { key: 'config', label: 'Configurações', icon: 'Settings', children: [
-    { key: 'config-geral', label: 'Geral', href: '/settings' }
+    { key: 'config-geral', label: 'Geral', href: '/configuracoes' }
   ] }
 ]
 

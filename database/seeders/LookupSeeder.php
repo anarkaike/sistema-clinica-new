@@ -85,9 +85,6 @@ INSERT INTO lookups (type, value, label, display_order, is_active, color_hex, cr
   ('patient_origin', 'whatsapp',      'WhatsApp',       7, true, NULL,  NOW()),
   ('patient_origin', 'events',        'Eventos',        8, true, NULL,  NOW()),
   ('patient_origin', 'partnerships',  'Parcerias',      9, true, NULL,  NOW()),
-  ('patient_origin', 'whatsapp',      'WhatsApp',       7, true, NULL,  NOW()),
-  ('patient_origin', 'events',        'Eventos',        8, true, NULL,  NOW()),
-  ('patient_origin', 'partnerships',  'Parcerias',      9, true, NULL,  NOW()),
   ('patient_origin', 'website',       'Website',        10, true, NULL, NOW()),
   ('patient_origin', 'others',        'Outros',         99, true, NULL, NOW()),
 

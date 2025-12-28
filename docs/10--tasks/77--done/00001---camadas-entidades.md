@@ -99,8 +99,10 @@ A análise das camadas de frontend para a entidade 'User' revelou os seguintes a
 *   ✅ `resources/js/modules/users/catalog/selectors.ts`
 *   ✅ `resources/js/modules/users/domain/validation.ts`
 *   ✅ `resources/js/modules/users/ui/ListUsers.vue` (Componente de UI)
-*   ❌ `Pages` (componentes de página - ainda não identificados especificamente, mas `ListUsers.vue` é um componente de UI relevante)
-*   ❌ `UI components` (componentes de interface do usuário - `ListUsers.vue` é um exemplo)
+*   ✅ `resources/js/Pages/Users/Index.vue` (Página principal)
+*   ✅ `resources/js/Pages/Users/Create.vue` (Página de criação)
+*   ✅ `resources/js/Pages/Users/Edit.vue` (Página de edição)
+*   ✅ `resources/js/Pages/Users/__tests__/` (Testes das páginas)
 
 ---
 
@@ -109,7 +111,7 @@ A análise das camadas de frontend para a entidade 'User' revelou os seguintes a
 ### Camadas de Backend
 *   ✅ **Model:** `app/Models/Service.php`
 *   ✅ **Request:** `app/Http/Requests/ServiceRequest.php` (combina Store/Update)
-*   ❌ **Policy:** `app/Policies/ServicePolicy.php` (listado em `app/Providers/AuthServiceProvider.php` mas o arquivo não foi encontrado)
+*   ✅ **Policy:** `app/Policies/ServicePolicy.php` (existe e usa EnforcesTenantOwnership)
 *   ✅ **Resource:** `app/Http/Resources/ServiceResource.php`
 *   ✅ **Controller:** `app/Http/Controllers/ServiceController.php`
 *   ✅ **Factory:** `database/factories/ServiceFactory.php`
@@ -125,8 +127,10 @@ A análise das camadas de frontend para a entidade 'User' revelou os seguintes a
 *   ✅ `resources/js/modules/services/catalog/selectors.ts`
 *   ✅ `resources/js/modules/services/domain/validation.ts`
 *   ✅ `resources/js/modules/services/ui/ListServices.vue`
-*   ❌ `Pages` (componentes de página - ainda não identificados especificamente)
-*   ❌ `UI components` (componentes de interface do usuário)
+*   ✅ `resources/js/Pages/Services/Index.vue` (Página principal)
+*   ✅ `resources/js/Pages/Services/Create.vue` (Página de criação)
+*   ✅ `resources/js/Pages/Services/Edit.vue` (Página de edição)
+*   ✅ `resources/js/Pages/Services/__tests__/` (Testes das páginas)
 
 ---
 
@@ -239,7 +243,7 @@ A análise das camadas de frontend para a entidade 'User' revelou os seguintes a
 *   ✅ **Request:** `app/Http/Requests/PasswordResetTokenRequest.php`
 *   ✅ **Policy:** `app/Policies/PasswordResetTokenPolicy.php`
 *   ✅ **Resource:** `app/Http/Resources/PasswordResetTokenResource.php`
-*   ❌ **Controller:** `app/Http/Controllers/PasswordResetTokenController.php`
+*   ✅ **Controller:** `app/Http/Controllers/Api/PasswordResetTokenController.php` (existe e herda de ResourceController)
     *   *(Camada de Controle: Responsável por manipular as requisições HTTP e interagir com o serviço/repositório.)*
 *   ✅ **Factory:** `database/factories/PasswordResetTokenFactory.php` (✅ Existe)
 *   ❌ **Seeder:** `database/seeders/PasswordResetTokenSeeder.php`

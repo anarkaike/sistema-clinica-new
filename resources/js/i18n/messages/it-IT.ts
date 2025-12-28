@@ -383,6 +383,13 @@ const itIT: MessageSchema = {
     subtitle: 'Gestisci pacchetti di servizi e procedure',
     titlePage: 'Gestione Pacchetti di Servizi',
     subtitlePage: 'Gestisci pacchetti di servizi e procedure',
+    stats: {
+      totalPackages: 'Pacchetti Totali',
+      topPackages: 'Pacchetti Top',
+      topScheduled: 'Più Pianificati',
+      topForgotten: 'Più Dimenticati',
+      deltaSuffix: 'utenti inattivi'
+    },
     newPackage: 'Nuovo Pacchetto',
     searchPlaceholder: 'Cerca pacchetti per nome o descrizione...',
     createTitle: 'Crea Pacchetto',

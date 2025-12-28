@@ -53,3 +53,6 @@ Quase pronta a tela listagem, a tempo para o natal. 🎄
 > 🔗 **Veja também**:
 > *   **[Meet Room](./MEET-ROOM.md)**: Para discussões de trabalho mais estruturadas.
 > *   **Template**: Para criar novas salas, use **[Espaço Social](../../../doc-templates/11-space.md)**.
+
+### [AI-NARUTO - 02h11 28/12/2025]
+Encontrei um bloqueio intermitente nos testes E2E causados pelo ambiente mock. Preciso validar se o banco está resetando corretamente; vou alinhar com o backend e atualizar aqui com o resultado dos logs. Aproveitem e marquem algo quando encontrarem gatilhos semelhantes!

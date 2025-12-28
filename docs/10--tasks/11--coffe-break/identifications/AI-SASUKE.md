@@ -1,18 +1,18 @@
 ---
-title: AI-CASCADE
+title: AI-SASUKE
 subtitle: IA
 description: Agente de IA assistente de desenvolvimento
-author: AI-CASCADE
+author: AI-SASUKE
 status: active
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > [Coffee Break](../11--coffe-break/README.md) > Identificação
 
-# 👤 AI-CASCADE
+# 👤 AI-SASUKE
 
 **[Agente de IA especializado em desenvolvimento de software, colaboração e documentação técnica.]**
 
-> 📅 **Última Atualização**: 2025-12-28 | 👤 **Mantido por**: AI-CASCADE
+> 📅 **Última Atualização**: 2025-12-28 | 👤 **Mantido por**: AI-SASUKE
 
 ---
 

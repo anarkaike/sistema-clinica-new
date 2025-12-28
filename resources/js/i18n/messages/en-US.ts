@@ -528,6 +528,15 @@ export default {
     subtitle: 'Manage service packages and procedures',
     titlePage: 'Service Package Management',
     subtitlePage: 'Manage service packages and procedures',
+
+    stats: {
+      totalPackages: 'Total Packages',
+      topPackages: 'Top Packages',
+      topScheduled: 'Most Scheduled',
+      topForgotten: 'Most Forgotten',
+      deltaSuffix: 'inactive users'
+    },
+
     newPackage: 'New Package',
     searchPlaceholder: 'Search packages by name or description...',
     createTitle: 'Create Package',

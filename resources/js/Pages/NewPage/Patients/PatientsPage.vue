@@ -17,7 +17,8 @@
       <CreateUpdateButton :label="t('patients.createTitle')" icon="Plus" @click="onCreatePatient" />
     </template>
     <template #toolbar>
-      <FiltersButton :categories="patientFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="pf" :counts="filterCounts" />
+      <FiltersButton :categories="patientFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="pf"
+        :counts="filterCounts" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <ListPatients

@@ -12,7 +12,7 @@ vi.mock('@inertiajs/vue3', () => ({
 
 describe('SettingsPage URL sync with tab', () => {
   it('lê ?tab da URL ao montar e seleciona a aba', async () => {
-    window.history.replaceState({}, '', '/settings?tab=empresa')
+    window.history.replaceState({}, '', '/configuracoes?tab=empresa')
     const wrapper = mount(SettingsPage, {
       global: {
         stubs: {
@@ -26,7 +26,7 @@ describe('SettingsPage URL sync with tab', () => {
   })
 
   it('atualiza ?tab na URL ao trocar de aba nas tabs desktop', async () => {
-    window.history.replaceState({}, '', '/settings')
+    window.history.replaceState({}, '', '/configuracoes')
     const wrapper = mount(SettingsPage, {
       global: {
         stubs: {

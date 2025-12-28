@@ -7,7 +7,7 @@ vi.mock('../../modules/service_packages/data/queries', () => ({ useCreateService
 import Create from '../Create.vue'
 
 describe('ServicePackages Create', () => {
-  it('submete e navega para /service-packages em sucesso', async () => {
+  it('submete e navega para /pacotes-de-procedimentos em sucesso', async () => {
     const wrapper = mount(Create, { global: { plugins: [createPinia()], stubs: { AppShell: { template: '<div><slot /></div>' } } } })
     await wrapper.find('input[placeholder="Pacote Promo"]').setValue('Pacote A')
     expect(wrapper.find('form').exists()).toBe(true)

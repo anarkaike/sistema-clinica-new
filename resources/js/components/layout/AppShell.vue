@@ -41,7 +41,7 @@
         <template #footer-content><slot name="footer-content" /></template>
         <template #footer-actions><slot name="footer-actions" /></template>
       </FooterBar>
-      
+
       <AppGlobalModal />
     </div>
   </div>
@@ -121,12 +121,12 @@ onMounted(() => {
     const hasCheckedChangelog = sessionStorage.getItem('changelog_checked')
     const checkTimestamp = sessionStorage.getItem('changelog_check_timestamp')
     const now = Date.now()
-    
+
     // Só verifica se nunca verificou ou se passou mais de 5 minutos desde a última verificação
-    const shouldCheck = !hasCheckedChangelog || 
-                       !checkTimestamp || 
+    const shouldCheck = !hasCheckedChangelog ||
+                       !checkTimestamp ||
                        (now - parseInt(checkTimestamp, 10)) > 300000 // 5 minutos
-    
+
     if (shouldCheck) {
       checkAndOpenIfNeeded().then(() => {
         // Marca que já verificou nesta sessão
@@ -196,7 +196,7 @@ function onGoProfile() {
 }
 
 function onGoSettings() {
-  router.visit('/settings')
+  router.visit('/configuracoes')
 }
 
 function openDocs() {
@@ -228,9 +228,9 @@ const menuItems = computed(() => [
   { key: 'documentos', label: t('menu.docs'), icon: 'FileText', href: '/documentos' },
   {
     key: 'config', label: t('menu.settings'), icon: 'Settings', children: [
-      { key: 'config-geral', label: t('menu.settingsGeneral'), href: '/settings', icon: 'Settings' },
-      { key: 'services', label: t('menu.settingsProcedures'), href: '/services', icon: 'Scissors' },
-      { key: 'service-packages', label: t('menu.servicePackages'), href: '/service-packages', icon: 'CreditCard' },
+      { key: 'config-geral', label: t('menu.settingsGeneral'), href: '/configuracoes', icon: 'Settings' },
+      { key: 'services', label: t('menu.settingsProcedures'), href: '/procedimentos', icon: 'Scissors' },
+      { key: 'service-packages', label: t('menu.servicePackages'), href: '/pacotes-de-procedimentos', icon: 'CreditCard' },
       { key: 'users', label: t('menu.settingsUsers'), href: '/users', icon: 'Users' },
     ]
   }

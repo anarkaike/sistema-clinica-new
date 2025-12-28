@@ -111,7 +111,7 @@ O ponto de entrada da tela. O usuário acessa `/users` para visualizar a equipe.
 | `LST-02` | **Busca Textual** | Digitar "Maria" no input. | Filtrar lista localmente exibindo apenas matches (nome/email). | ✅ |
 | `LST-03` | **Paginação** | Ter > 10 usuários e clicar em "Próximo". | Avançar página sem reload (Client-side pagination). | ✅ |
 | `LST-04` | **Filtro Persistente** | Aplicar filtro "Inativo" e recarregar (F5). | A URL deve ter `?uf[status]=inactive` e a lista vir filtrada. | ✅ |
-| `LST-05` | **Empty State** | Buscar por termo inexistente. | Exibir componente de "Nenhum resultado encontrado". | ⚠️ |
+| `LST-05` | **Empty State** | Buscar por termo inexistente. | Exibir componente de "Nenhum resultado encontrado". | ✅ |
 | `FLT-01` | **Filtro Múltiplo** | Selecionar Status="Ativo" E Perfil="Admin". | Exibir apenas admins ativos. Badge no botão mostra "2". | ✅ |
 | `FLT-02` | **Filtro de Data** | Selecionar "Últimos 7 dias". | Exibir usuários criados recentemente. | ✅ |
 | `FLT-03` | **Limpar Filtros** | Clicar no "X" do badge ou "Limpar tudo". | Remover filtros da URL e restaurar lista completa. | ✅ |
@@ -346,15 +346,31 @@ Esta seção documenta a linha do tempo das decisões arquiteturais tomadas para
 
 ---
 
-## 📝 Backlog e Próximos Passos
+## 🧪 Cobertura de Testes e Bugs Prioritários
 
-Use esta lista para guiar o desenvolvimento. Marque como concluído ao finalizar.
+Esta página já possui um esquema sólido, mas o esforço atual de cobertura (`TASK-20251228-users-page-full-coverage`) indica brechas importantes. Use as linhas abaixo para relacionar pontos de teste com bugs ou gaps identificados pela auditoria:
 
-- [ ] **Mobile View**: Refatorar `ListUsers.vue` para usar layout de Cards em telas < 768px (atualmente quebra a tabela).
-- [ ] **Skeleton Loading**: Implementar feedback visual durante o carregamento inicial (hoje tela branca rápida).
-- [ ] **Métricas Reais**: Conectar os `StatCard` no topo da página com seletores reais do Pinia (`activeUsersCount`, `inactiveUsersCount`). Atualmente os números são estáticos (20, 5, 15).
-- [x] **Conteúdo Expandido**: Criar componente `UserExpandedCard.vue` para exibir detalhes do usuário ao expandir a linha (atualmente vazio).
-- [ ] **Exportação**: Adicionar botão para exportar lista filtrada para CSV/Excel.
+| Área | Status atual | Lacunas críticas | Referência de teste |
+| --- | --- | --- | --- |
+| **UserRegistration flow** | Testes backend parciais | Bug no backend que tenta escrever `business_id` direto no `users` (veja análise detalhada em `AI-NARUTO--TASK-20251228-analise-cobertura-testes-usuarios.md`). | Criar spec de integração (`UsersRegistration.spec.ts`) cobrindo multi-tenancy e validação 422. |
+| **CRUD (Create/Update/Delete/Show)** | Alguns casos | Falta testes de atualização parcial, exclusões e filtros com memberships. | `tests/playwright/users/users-crud.spec.ts` (em progresso) + novos vitest suits para `UserForm` e `ListUsers`. |
+| **Filtros persistentes e paginadores** | Cobertura existente em UI | Ainda há edge cases com múltiplos filtros (Status+Role+Dates) e reset de filtros via URL. | Expandir `ListUsers.spec.ts` para cobrir badge numérico, filtros combinados e reset. |
+| **Sincronização offline** | Monitores manuais | `syncDelta` não possui testes automatizados que validem conflito remoto vs dados locais. | Criar testes unitários para `users.store.ts` simulando delta conflitante/rollback. |
+| **Expansão de linha + UserExpandedCard** | Conteúdo pronto | O card exibe dados básicos mas falta validação e testes de segurança de campos sensíveis (ex: email interno, memberships). | Adicionar `UserExpandedCard.spec.ts` garantindo campos permitidos e animação de colapso. |
+
+## 🚧 Bugs e Implementações Pendentes
+
+- **UserRegistrationController/IA**: Corrigir o bug identificado (tentativa de escrever `business_id` direto no model `User`) antes de qualquer nova cobertura; documente a solução e confirme com QA/Backend antes de avançar com testes de fluxo.  
+- **Multi-tenancy com Memberships**: O frontend ainda assume que `business_id` vem atrelado ao user; precisamos documentar e reforçar na store (`users.store.ts`) o uso exclusivo de memberships, evitando uso fora do contexto.  
+- **Exportação e relatórios**: A funcionalidade de exportação ainda não existe; além do botão, precisamos garantir que filtros (como o badge) sejam aplicados ao CSV/Excel exportado.  
+- **Mobile view adaptativa**: UI quebra em <768px; considere criar layout de cards e reusar `ListCard` para manter consistência em dispositivos pequenos.
+
+## 🔄 Próximos Passos Recomendados
+
+1. **Hack de bugs críticos**: alinhe com backend o fix de `UserRegistrationController` e confirme se os testes backend que compõem `UserControllerCreateTest` e `AuthController` passaram.  
+2. **Estruturar novos testes**: documentar quais specs Vitest/Playwright precisam ser criados e mapear dependências entre eles (p.ex. `UserForm.spec.ts` deve reutilizar mocks de validação).  
+3. **Alinhar cobertura com tasks**: vincule cada novo teste listado acima (ex: `UsersListingFilters.spec.ts`) ao task `TASK-20251228-users-page-full-coverage` e atualize o template de QA.  
+4. **Manter o backlog vivo**: alimentar este arquivo sempre que um novo bug ou hipótese surgir (ex: sincronização delta ou exportação), referenciando tickets ou tarefas novas.
 
 ---
 

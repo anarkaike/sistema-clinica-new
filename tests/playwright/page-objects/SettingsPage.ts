@@ -4,7 +4,7 @@ import { waitForAnySelector } from '../utils/wait-helpers';
 import { DEFAULT_TIMEOUTS } from '../utils/common-helpers';
 
 /**
- * Page Object para a página de Configurações (/settings)
+ * Page Object para a página de Configurações (/configuracoes)
  */
 export class SettingsPage {
   constructor(private page: Page) {}
@@ -13,7 +13,7 @@ export class SettingsPage {
    * Navega para a página de configurações
    */
   async goto(): Promise<void> {
-    await navigateTo(this.page, '/settings');
+    await navigateTo(this.page, '/configuracoes');
     await this.waitForPageLoad();
   }
 
@@ -40,7 +40,7 @@ export class SettingsPage {
    */
   async isOnSettingsPage(): Promise<boolean> {
     const url = this.page.url();
-    return url.includes('/settings');
+    return url.includes('/configuracoes');
   }
 
   /**

@@ -29,22 +29,13 @@ class UserRegistrationController extends Controller
             'business_unit_id' => ['nullable', 'integer', 'exists:business_units,business_unit_id'],
         ]);
 
-        $business = null;
-
-        if (! empty($validated['business_id'])) {
-            $business = Business::find($validated['business_id']);
-        } elseif (! empty($validated['business_slug'])) {
-            $business = Business::where('slug', $validated['business_slug'])->first();
-        } else {
-            // Tenta obter do contexto do tenant se disponível
-            $tenantId = $request->header('X-Business-Id');
-            if ($tenantId) {
-                $business = Business::find($tenantId);
-            }
-        }
+        $business = $this->resolveBusinessContext($validated, $request);
 
         if (! $business) {
-            return response()->json(['message' => 'Business context required for registration'], 400);
+            return response()->json([
+                'success' => false,
+                'message' => 'Business context required for registration',
+            ], 400);
         }
 
         // Determinar role - prioridade: role_id > role_slug > 'patient' (padrão)
@@ -72,7 +63,6 @@ class UserRegistrationController extends Controller
             return response()->json(['message' => 'Role not found'], 404);
         }
 
-        // Criar usuário (SEM business_id - essa coluna não existe!)
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
@@ -118,5 +108,23 @@ class UserRegistrationController extends Controller
             'token' => $token,
             'expires_at' => $expiresAt,
         ]);
+    }
+
+    private function resolveBusinessContext(array $validated, Request $request): ?Business
+    {
+        if (! empty($validated['business_id'])) {
+            return Business::find($validated['business_id']);
+        }
+
+        if (! empty($validated['business_slug'])) {
+            return Business::where('slug', $validated['business_slug'])->first();
+        }
+
+        $tenantId = $request->header('X-Business-Id');
+        if ($tenantId) {
+            return Business::find($tenantId);
+        }
+
+        return null;
     }
 }

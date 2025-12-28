@@ -1,8 +1,8 @@
 ---
-title: HUMAN-JUNIO
+title: JUNIO
 subtitle: HUMANO
 description: Desenvolvedor do projeto Alpha Clinic
-author: AI-CASCADE
+author: JUNIO
 status: active
 ---
 

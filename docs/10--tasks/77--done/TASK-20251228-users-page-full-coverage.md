@@ -47,8 +47,8 @@ A página de usuários é crítica para o sistema. Precisamos garantir que futur
 
 ### 2. Frontend (Vitest)
 > Veja detalhes na sub-tarefa: [TASK-20251228-users-frontend-tests](./TASK-20251228-users-frontend-tests.md)
-- [ ] Criar/Atualizar `ListUsers.spec.ts`.
-- [ ] Criar `UserExpandedCard.spec.ts`.
+- [x] Criar/Atualizar `ListUsers.spec.ts`.
+- [x] Criar `UserExpandedCard.spec.ts`.
 
 ### 3. E2E (Playwright)
 > Veja detalhes na sub-tarefa: [TASK-20251228-users-e2e-tests](./TASK-20251228-users-e2e-tests.md)
