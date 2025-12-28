@@ -1,4 +1,63 @@
 {
-  "cookies": [],
-  "origins": []
+  "cookies": [
+    {
+      "name": "XSRF-TOKEN",
+      "value": "eyJpdiI6IjZ4eElpRFUwRURnNENpNEhHTGRRdmc9PSIsInZhbHVlIjoiVGd6L3JscDNUMzRVL2pvVXg1R3BSL0lPUTFNOGd0UTFRWHN4aURadm9hMHRRL3o0K3pieHZ0U0RoSTBCZW50SFBTNldxYWxtS0FFOFFqVXdRVEk1RFh4RzVOS3JPSkxEQWNlWlZHU1I4dzFaOHk2TU85M0dWM3dBWEVWc2hXTDEiLCJtYWMiOiI2MzNiMGExZGMzNzg1YWJjMjYzMjcwMGI2YjZjYTNmNDRhN2E5NTU2M2UyZWUxYzY1MWNlOGM4MzQzOTQzOGQ4IiwidGFnIjoiIn0%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1766918213.286833,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "laravel-session",
+      "value": "eyJpdiI6Indvcml4ZW9OWG1vOGY5K3dZayt6MHc9PSIsInZhbHVlIjoiTDMwTDlieTVHcTN1d2g2WDFIaUxaLy9kTUM1Qm9acEZ0Q0JqM1A2ZGRzZEdCY0dDTEFVVTVjSlY2d3hNNFZQRnA3LzRzN0RJVjJOZFJSalNqK1loUUxpS1Z2bW15Q2RBeXJidFlyTHo5SGVGdENNVFpjTExoSHhhTExPdS8zSUUiLCJtYWMiOiIxMzRjMmRhOTI5NjRiOGE0MDFiMDIwOGQyZDcxZjNiOWM2ZGNjMGJiNjljZDU4MDcyOTkzOGNmZDg5MDI0MDllIiwidGFnIjoiIn0%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1766918213.286879,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "http://localhost:8000",
+      "localStorage": [
+        {
+          "name": "auth:session",
+          "value": "{\"token\":\"19|TUlJUmVpEU2QLHaWw0gVPkHlO1JGqDBm0mT9H8XN1af99cb0\",\"refreshToken\":null,\"user\":{\"id\":14,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":1,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":1,\"name\":\"Little, Langworth and Cormier\"},\"businessUnit\":null,\"expiresAt\":1766939805,\"membership\":{\"membership_id\":2,\"business_id\":1,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"}}"
+        },
+        {
+          "name": "users",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "services",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "market_verticals",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "ui:submenu:dashboard",
+          "value": "true"
+        },
+        {
+          "name": "business_units",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "businesses",
+          "value": "{\"records\":[{\"id\":1,\"business_id\":1,\"name\":\"Little, Langworth and Cormier\",\"domain\":\"beatty\",\"slug\":\"ut-sint-similique-eveniet-ad-nemo-consectetur\",\"colors\":[],\"images\":[]}],\"order\":[1],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "userLocale",
+          "value": "pt-BR"
+        }
+      ]
+    }
+  ]
 }

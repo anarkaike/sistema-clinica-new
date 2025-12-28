@@ -6,7 +6,7 @@ import EditButton from '../EditButton.vue'
 describe('EditButton', () => {
   it('renderiza label padrão e emite click', () => {
     const w = mount(EditButton, { global: { plugins: [Antd] } })
-    expect(w.text()).toContain('Salvar')
+    expect(w.text()).toContain('Editar')
     w.vm.$emit('click')
     expect(w.emitted('click')).toBeTruthy()
   })

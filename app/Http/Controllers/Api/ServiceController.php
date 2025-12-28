@@ -4,9 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\ServiceRequest;
-use App\Http\Requests\SyncServicesRequest;
-use App\Models\Service;
-use App\Repositories\Contracts\ServiceRepositoryInterface;
+use App\Services\ServiceService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 
@@ -14,15 +12,15 @@ class ServiceController extends ResourceController
 {
     use SyncableController;
 
-    public function __construct(
-        protected ServiceRepositoryInterface $repository
-    ) {
-        parent::__construct();
-    }
-
     protected $model = Service::class;
 
     protected $request = ServiceRequest::class;
+
+    public function __construct(
+        protected ServiceService $serviceService
+    ) {
+        parent::__construct();
+    }
 
     public function searchableBy(): array
     {
@@ -47,7 +45,7 @@ class ServiceController extends ResourceController
         return ['forBusiness', 'changedSince', 'excludeIds', 'onlyDeleted'];
     }
 
-    public function sync(SyncServicesRequest $request)
+    public function sync(ServiceRequest $request)
     {
         $validated = $request->validated();
         $businessId = (int) ($validated['business_id'] ?? 0);
@@ -55,6 +53,6 @@ class ServiceController extends ResourceController
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
 
-        return $this->performSync(Service::class, $businessId, $since, $excludeIds, ['services.service_id as id', 'services.deleted_at'], \App\Http\Resources\ServiceResource::class);
+        return $this->serviceService->performSync(Service::class, $businessId, $since, $excludeIds, ['services.service_id as id', 'services.deleted_at'], \App\Http\Resources\ServiceResource::class);
     }
 }

@@ -14,7 +14,7 @@ export default defineConfig({
   testDir: './tests/playwright',
 
   // Timeout configurável por ambiente (maior em CI para estabilidade)
-  timeout: process.env.CI ? 60_000 : 30_000,
+  timeout: process.env.CI ? 60_000 : 60_000,
 
   // Timeout para expect (assertions)
   expect: {

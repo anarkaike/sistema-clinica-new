@@ -29,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         \App\Providers\AuthServiceProvider::class,
     ])->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
+            \App\Http\Middleware\TenantRequestContext::class,
             \App\Http\Middleware\LocaleMiddleware::class,
             \App\Http\Middleware\HandleInertiaRequests::class,
         ]);

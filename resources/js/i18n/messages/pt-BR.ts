@@ -722,6 +722,14 @@ export default {
     titlePage: 'Gestão de Pacotes de Serviços',
     subtitlePage: 'Gerencie pacotes de serviços e procedimentos',
 
+    stats: {
+      totalPackages: 'Pacotes Totais',
+      topPackages: 'Top Pacotes',
+      topScheduled: 'Mais Agendados',
+      topForgotten: 'Mais Esquecidos',
+      deltaSuffix: 'usuários inativos'
+    },
+
     searchPlaceholder: 'Buscar pacotes por nome ou descrição...',
     createTitle: 'Criar Pacote',
     createSubtitle: 'Criar um novo pacote de serviços',

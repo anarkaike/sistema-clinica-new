@@ -26,7 +26,7 @@ const deDE: MessageSchema = {
       },
       passwordConfirmation: {
         label:        'Passwort wiederholen',
-        placeholder:  '••••••', 
+        placeholder:  '••••••',
       },
       role: {
         label:        'Rolle',
@@ -66,7 +66,7 @@ const deDE: MessageSchema = {
     janDec:       'Jan bis Dez',
     select:       'Zeitraum auswählen',
     startDate:    'Startdatum',
-    endDate:      'Enddatum'  
+    endDate:      'Enddatum'
   },
   app: {
     title:        'Anwendungsname',
@@ -392,6 +392,13 @@ const deDE: MessageSchema = {
     subtitle: 'Dienstleistungspakete und Verfahren verwalten',
     titlePage: 'Dienstleistungspaket-Verwaltung',
     subtitlePage: 'Dienstleistungspakete und Verfahren verwalten',
+    stats: {
+      totalPackages: 'Gesamtpakete',
+      topPackages: 'Top-Pakete',
+      topScheduled: 'Am meisten geplant',
+      topForgotten: 'Am meisten vergessen',
+      deltaSuffix: 'inaktive Nutzer'
+    },
     newPackage: 'Neues Paket',
     searchPlaceholder: 'Pakete nach Name oder Beschreibung suchen...',
     createTitle: 'Paket erstellen',
@@ -469,9 +476,9 @@ const deDE: MessageSchema = {
     thisWeek: 'Diese Woche',
     thisMonth: 'Diesen Monat'
   },
-  sales: { 
-    title: 'Verkäufe', 
-    subtitle: 'Verkäufe verwalten', 
+  sales: {
+    title: 'Verkäufe',
+    subtitle: 'Verkäufe verwalten',
     searchPlaceholder: 'Verkäufe suchen...',
     fields: {
       total: 'Gesamtbetrag',

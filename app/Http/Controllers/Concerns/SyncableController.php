@@ -2,34 +2,23 @@
 
 namespace App\Http\Controllers\Concerns;
 
+use App\Repositories\RepositoryContracts\RepositoryRepositoryInterface;
+use Illuminate\Repositories\Database\Eloquent\RepositoriesBuilder;
+use Illuminate\Repositories\Support\RepositoriesCarbon;
+use App\Repositories\Services\SyncService;
 use Illuminate\Support\Carbon;
 
 trait SyncableController
 {
+    protected SyncService $syncService;
+
+    public function __construct(SyncService $syncService)
+    {
+        $this->syncService = $syncService;
+    }
+
     protected function performSync(string $modelClass, int $businessId, $since, array $excludeIds, array $deletedSelect, ?string $resourceClass = null)
     {
-        $changedQuery = $modelClass::query()
-            ->forBusiness($businessId)
-            ->changedSince($since)
-            ->excludeIds($excludeIds);
-
-        $deletedQuery = $modelClass::query()
-            ->select($deletedSelect)
-            ->forBusiness($businessId)
-            ->onlyDeleted()
-            ->when($since, function ($q) use ($modelClass, $since) {
-                $table = (new $modelClass)->getTable();
-                $q->where($table.'.deleted_at', '>=', $since);
-            });
-
-        $changed = $resourceClass
-            ? $resourceClass::collection($changedQuery->get())
-            : $changedQuery->get();
-
-        return response()->json([
-            'changed' => $changed,
-            'deleted' => $deletedQuery->get(),
-            'serverTime' => Carbon::now()->toIso8601String(),
-        ]);
+        return $this->syncService->performSync($modelClass, $businessId, $since, $excludeIds, $deletedSelect, $resourceClass);
     }
 }
