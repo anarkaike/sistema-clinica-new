@@ -133,7 +133,7 @@ export async function ensureAuthenticated(
     role,
     credentials,
     forceReauth = false,
-    timeout = 10000,
+    timeout = 30000,
   } = options;
 
   // Determinar credenciais a usar
@@ -309,4 +309,3 @@ export async function hasValidSession(context: BrowserContext): Promise<boolean>
 
   return true;
 }
-

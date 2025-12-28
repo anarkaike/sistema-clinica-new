@@ -384,6 +384,16 @@ export default {
     subtitle: 'Gestionar paquetes de servicios y procedimientos',
     titlePage: 'Gestión de Paquetes de Servicios',
     subtitlePage: 'Gestionar paquetes de servicios y procedimientos',
+
+    stats: {
+      totalPackages: 'Paquetes Totales',
+      topPackages: 'Principales Paquetes',
+      topScheduled: 'Más Programados',
+      topForgotten: 'Más Olvidados',
+      deltaSuffix: 'usuarios inactivos'
+    },
+
+    subtitlePage: 'Gestionar paquetes de servicios y procedimientos',
     newPackage: 'Nuevo Paquete',
     searchPlaceholder: 'Buscar paquetes por nombre o descripción...',
     createTitle: 'Crear Paquete',
@@ -679,11 +689,11 @@ export default {
   // Exemplo de outras seções (descomente e preencha conforme necessário):
   /*
   patients: {
-    title: 'Pacientes', 
+    title: 'Pacientes',
     subtitle: 'Gestionar el registro y el historial de los pacientes',
-    createTitle: 'Nuevo Paciente', 
+    createTitle: 'Nuevo Paciente',
     createSubtitle: 'Crear un nuevo paciente',
-    editTitle: 'Editar Paciente', 
+    editTitle: 'Editar Paciente',
     editSubtitle: 'Actualizar datos del paciente',
     // ... outros campos
   },

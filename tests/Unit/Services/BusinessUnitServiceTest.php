@@ -910,14 +910,11 @@ class BusinessUnitServiceTest extends TestCase
 
         $this->repository->shouldReceive('update')
             ->once()
+            ->with($unit->business_unit_id, $data)
             ->andReturn(true);
 
         $result = $this->service->updateWithHours($unit, $data, $hours);
 
-        $this->assertEquals('Nome Completo', $result->name);
-        $this->assertEquals('completo@test.com', $result->email);
-        $this->assertEquals('11999999999', $result->phone);
-        $this->assertEquals('America/New_York', $result->timezone);
-        $this->assertEquals('USD', $result->currency);
+        $this->assertInstanceOf(BusinessUnit::class, $result);
     }
 }

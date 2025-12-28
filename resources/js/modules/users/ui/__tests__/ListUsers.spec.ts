@@ -30,28 +30,32 @@ vi.mock('@common/lists/useFilteredPagedList', async () => {
   }
 })
 
-const i18n = createI18n({
-  legacy: false,
-  locale: 'pt-BR',
-  messages: {
-    'pt-BR': {
-      'common.user': 'Usuário',
-      'common.edit': 'Editar',
-      'common.delete': 'Excluir',
-      'common.view': 'Visualizar',
-      'common.analyze': 'Analisar',
-      'common.expand': 'Expandir',
-      'common.collapse': 'Recolher',
-      'common.confirm': 'Confirmar',
-      'common.cancel': 'Cancelar',
-      'common.confirmDeletePermanent': 'Tem certeza que deseja excluir?',
-      'Commons.text.sem_detalhes': 'Sem detalhes'
-    }
-  }
-})
-
 describe('ListUsers', () => {
   const createWrapper = (props = {}) => {
+    const i18n = createI18n({
+      legacy: false,
+      locale: 'pt-BR',
+      messages: {
+        'pt-BR': {
+          'common.user': 'Usuário',
+          'common.edit': 'Editar',
+          'common.delete': 'Excluir',
+          'common.view': 'Visualizar',
+          'common.analyze': 'Analisar',
+          'common.expand': 'Expandir',
+          'common.collapse': 'Recolher',
+          'common.confirm': 'Confirmar',
+          'common.cancel': 'Cancelar',
+          'common.confirmDeletePermanent': 'Tem certeza que deseja excluir?',
+          'Commons.text.sem_detalhes': 'Sem detalhes',
+          'users.details.title': 'Detalhes',
+          'common.created_at': 'Criado em',
+          'users.fields.role': 'Função',
+          'users.fields.phone': 'Telefone'
+        }
+      }
+    })
+
     return mount(ListUsers, {
       global: {
         plugins: [createTestingPinia({ createSpy: vi.fn, stubActions: false }), i18n]
@@ -126,7 +130,7 @@ describe('ListUsers', () => {
     expect(wrapper.emitted('edit-click')[0]).toEqual([user])
   })
 
-  it('emite evento de exclusão ao clicar no botão de deletar', async () => {
+  it('emite evento de exclusão ao confirmar a exclusão', async () => {
     const wrapper = createWrapper()
     const store = useUsersCatalog()
     const user = mockUser(1)
@@ -134,10 +138,14 @@ describe('ListUsers', () => {
     
     await wrapper.vm.$nextTick()
 
-    // Encontra e clica no botão de deletar
-    const btn = wrapper.find('[aria-label="Excluir"]')
-    expect(btn.exists()).toBe(true)
-    await btn.trigger('click')
+    // Encontra o componente DeleteConfirmButton
+    // Como temos apenas um usuário, haverá apenas um DeleteConfirmButton
+    const deleteBtn = wrapper.findComponent({ name: 'DeleteConfirmButton' })
+    expect(deleteBtn.exists()).toBe(true)
+    
+    // Simula a confirmação da exclusão (evento 'confirm' emitido pelo DeleteConfirmButton)
+    // Isso evita ter que lidar com a UI do Popover do Ant Design que é complexa em testes unitários
+    await deleteBtn.vm.$emit('confirm')
 
     // Verifica se o evento foi emitido com o usuário correto
     expect(wrapper.emitted('delete-click')).toBeTruthy()

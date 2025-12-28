@@ -384,6 +384,13 @@ const frFR: MessageSchema = {
     subtitle: 'Gérer les forfaits de services et procédures',
     titlePage: 'Gestion des Forfaits de Services',
     subtitlePage: 'Gérer les forfaits de services et procédures',
+    stats: {
+      totalPackages: 'Forfaits Totaux',
+      topPackages: 'Forfaits Principaux',
+      topScheduled: 'Plus Planifiés',
+      topForgotten: 'Plus Oubliés',
+      deltaSuffix: 'utilisateurs inactifs'
+    },
     newPackage: 'Nouveau Forfait',
     searchPlaceholder: 'Rechercher des forfaits par nom ou description...',
     createTitle: 'Créer un Forfait',

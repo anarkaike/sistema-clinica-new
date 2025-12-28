@@ -26,7 +26,7 @@
     :title-links="[{
       label: t('services.categories'),
       icon: 'Category',
-      to: '/services/categories'
+      to: '/configuracoes/procedimentos'
     }]"
   >
     <template #header-actions>

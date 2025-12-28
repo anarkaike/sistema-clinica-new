@@ -56,4 +56,15 @@ class BusinessService
 
         return $business->fresh();
     }
+
+    public function findBusiness($id)
+    {
+        return $this->repository->find($id);
+    }
+
+    public function updateBusiness($id, array $data)
+    {
+        $this->repository->update($id, $data);
+        return Business::find($id)->fresh();
+    }
 }

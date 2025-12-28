@@ -123,6 +123,8 @@ Route::get('/login', $loginPageHandler)->name('login');
 Route::get('/{slugOrDomain}/login', $loginPageHandler)->name('login.tenant');
 
 Route::post('/login', function () {
+    Log::info('Login attempt (Web)', ['username' => request('username'), 'slug' => request('slug')]);
+
     $data = request()->validate([
         'username' => ['required', 'email'],
         'password' => ['required', 'string'],
@@ -130,6 +132,15 @@ Route::post('/login', function () {
     ]);
 
     $user = User::query()->where('email', $data['username'])->first();
+
+    if (!$user) {
+        Log::warning('Login failed: user not found', ['username' => $data['username']]);
+    } elseif (! Hash::check($data['password'], (string) ($user->password))) {
+        Log::warning('Login failed: invalid password', ['username' => $data['username']]);
+    } else {
+        Log::info('Login success', ['user_id' => $user->id]);
+    }
+
     if (! $user || ! Hash::check($data['password'], (string) ($user->password))) {
         throw ValidationException::withMessages(['username' => __('auth.failed')]);
     }
@@ -167,28 +178,32 @@ Route::get('/financeiro', fn () => Inertia::render('NewPages/Dashboard/Financial
 Route::get('/relatorios', fn () => Inertia::render('NewPages/Dashboard/ReportsPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/experiencia', fn () => Inertia::render('NewPages/Dashboard/ExperiencePage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
-Route::get('/settings', fn () => Inertia::render('NewPages/Settings/SettingsPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/settings/procedimentos', [\App\Http\Controllers\ServiceCategoriesController::class, 'index'])->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::redirect('/settings', '/configuracoes')->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/configuracoes', fn () => Inertia::render('NewPages/Settings/SettingsPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/configuracoes/procedimentos', [\App\Http\Controllers\ServiceCategoriesController::class, 'index'])->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::get('/users', fn () => Inertia::render('NewPages/Users/UsersPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/services', fn () => Inertia::render('NewPages/Services/ServicesPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/service-packages', fn () => Inertia::render('NewPages/Services/ServicePackagesPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::redirect('/services', '/procedimentos')->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/procedimentos', fn () => Inertia::render('NewPages/Services/ServicesPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::redirect('/service-packages', '/pacotes-de-procedimentos')->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/pacotes-de-procedimentos', fn () => Inertia::render('NewPages/Services/ServicePackagesPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::get('/sales', fn () => Inertia::render('Sales/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/sales/create', fn () => Inertia::render('Sales/Create'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/sales/{id}/edit', fn ($id) => Inertia::render('Sales/Edit', ['id' => $id]))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-
 Route::get('/transactions', fn () => Inertia::render('Transactions/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::get('/appointments', fn () => Inertia::render('Appointments/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/appointments/create', fn () => Inertia::render('Appointments/Create'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/appointments/{id}/edit', fn ($id) => Inertia::render('Appointments/Edit', ['id' => $id]))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
+Route::get('/configuracoes', fn () => Inertia::render('NewPages/Settings/SettingsPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::redirect('/settings', '/configuracoes');
+
 Route::get('/profile', fn () => Inertia::render('Profile/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/agenda', fn () => Inertia::render('NewPages/Schedule/SchedulePage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/comandas', fn () => Inertia::render('NewPage/SalesPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/pacientes', fn () => Inertia::render('Patients/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
-Route::get('/patients', fn () => Inertia::render('Patients/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/comandas', fn () => Inertia::render('NewPages/Sales/SalesPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/pacientes', fn () => Inertia::render('NewPage/Patients/PatientsPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/patients', fn () => Inertia::render('NewPage/Patients/PatientsPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/patients/create', fn () => Inertia::render('Patients/Create'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/patients/{id}/edit', fn ($id) => Inertia::render('Patients/Edit', ['id' => $id]))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/documentos', fn () => Inertia::render('Docs/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class)->name('docs.index');

@@ -53,8 +53,11 @@ When the work is finished and verified:
 1.  **Update Task**: Mark checkboxes as done `[x]`.
 2.  **Add Conclusion**: Write a brief note on resolution and links to created files.
 3.  **Move to Done**:
+    1. Consolidate any analysis notes: copy the contents of `docs/80--analyses-wip/[analysis-file].md` into the concluding task file in `docs/10--tasks/[stage]/`, then delete the analysis file.
+    2. Remove any agent prefix from the task filename before moving it (e.g., rename `AI-TRINITY--TASK-20251228-example.md` → `TASK-20251228-example.md`).
+    3. Move the cleaned task file to `docs/10--tasks/77--done/`.
     ```bash
-    mv docs/10--tasks/33--in-dev/AGENT-NAME--TASK-XXX.md docs/10--tasks/77--done/
+    mv docs/10--tasks/33--in-dev/TASK-20251228-example.md docs/10--tasks/77--done/
     ```
 4.  **Update Changelog**: If relevant, add entry in `docs/20--changelog/README.md`.
 

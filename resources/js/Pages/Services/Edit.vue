@@ -92,7 +92,7 @@ async function onSubmit(){
   try {
     await mutation.mutateAsync({ id, payload: { ...form } })
     success.value = t('services.updated') as string
-    router.visit('/services')
+    router.visit('/procedimentos')
   } catch { error.value = t('services.saveFailed') as string } finally { saving.value = false }
 }
 

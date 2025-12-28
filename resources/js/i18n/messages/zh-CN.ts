@@ -319,6 +319,13 @@ const zhCN: MessageSchema = {
     subtitle: '管理服务包和程序',
     titlePage: '服务包管理',
     subtitlePage: '管理服务包和程序',
+    stats: {
+      totalPackages: '总包数',
+      topPackages: '热门包',
+      topScheduled: '预约最多',
+      topForgotten: '最少关注',
+      deltaSuffix: '非活跃用户'
+    },
     newPackage: '新包',
     searchPlaceholder: '按名称或描述搜索包...',
     createTitle: '创建包',

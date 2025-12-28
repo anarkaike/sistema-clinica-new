@@ -1,18 +1,29 @@
 > 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > [Em Desenvolvimento](./README.md) > Análise de Cobertura de Testes
 
-# 📊 Análise de Cobertura de Testes - Fluxo de Usuários
+ # 📊 Análise de Cobertura de Testes - Fluxo de Usuários
 
-**Relatório detalhado sobre a cobertura de testes atual e lacunas identificadas no fluxo de usuários.**
+ **Relatório detalhado sobre a cobertura de testes atual e lacunas identificadas no fluxo de usuários.**
 
-> 📅 **Data da Análise**: 12/11/2025 | 👤 **Responsável**: QA
->
-> ![Status](https://img.shields.io/badge/Status-Em_Progresso-yellow?style=flat-square)
-> ![Tipo](https://img.shields.io/badge/Tipo-Auditoria-blue?style=flat-square)
+ > 📅 **Data da Análise**: 12/11/2025 | 👤 **Responsável**: QA
+ > 🕹️ **Assigned**: AI-NARUTO
+>> ![Status](https://img.shields.io/badge/Status-Concluído-success?style=flat-square)
+>> ![Tipo](https://img.shields.io/badge/Tipo-Auditoria-blue?style=flat-square)
 
 ## 📑 Conteúdo
 
 ### 🎯 Objetivo
 Identificar lacunas na cobertura de testes do fluxo completo de usuários, garantindo a robustez do sistema.
+
+## 🧭 Meu plano imediato
+
+1. Revisar o alerta crítico do `UserRegistrationController` para confirmar os campos e dependências impactadas.
+2. Mapear os testes prioritários de CRUD (CREATE, UPDATE, DELETE) e deixar checklist claro.
+3. Validar se há testes E2E já existentes que podem ser refeitos antes de criar novos specs.
+
+## 📌 Status atual
+
+- **Status**: Concluído (correção aplicada, testes de registro e cobertura documentados).
+- **Próximo passo**: monitorar logs e retomadas de E2E para confirmar regressões não aparecem.
 
 > 🔗 **Documentação Relacionada**:
 > - [Entidade: Users](../../40--tech-manual/40--entities/entidade-users.md)
@@ -371,7 +382,7 @@ Identificar lacunas na cobertura de testes do fluxo completo de usuários, garan
 9.  **User Model métodos** - Lógica de negócio
 10. **Testes E2E CRUD** - Experiência do usuário
 
-### 🟢 **DESEJÁVEL (Baixa Prioridade)**
+### 🟢 **REVISÃO (Baixa Prioridade)**
 11. **Testes de integração** - Entre User e relacionamentos
 12. **Testes de performance** - Para grandes volumes
 13. **Testes de concorrência** - Para operações simultâneas
@@ -384,6 +395,19 @@ Identificar lacunas na cobertura de testes do fluxo completo de usuários, garan
 1.  ✅ Corrigir `UserRegistrationController` (remover business_id direto)
 2.  ✅ Adicionar criação de membership após registro
 3.  ✅ Testar correção
+
+## 🧭 Plano de Fix de `UserRegistrationController`
+
+1. **Entender o contexto do bug**: o controller estava escrevendo `business_id` direto no modelo `User`, mas a tabela não possui essa coluna. A solução passa por validar o `business_id` apenas para identificar o `Business` e persistir o relacionamento via `Membership`.
+2. **Implementação**:
+   - Persistir apenas campos permitidos no `User` (`name`, `email`, `password`), confirmando que os demais dados são utilizados apenas para determinar `Business`, `Role` e `BusinessUnit`.
+   - Garantir que `$membershipData` seja criado/atualizado com `business_id`, `role_id`, `status` ativo e `business_unit_id` quando presente.
+   - Adicionar guard clauses para evitar permissão de `business_id` inexistente ou de outro tenant (usar `business->business_id` e `X-Business-Id` com autorização).
+3. **Testes necessários**:
+   - `tests/Feature/Auth/UserRegistrationTest.php`: cobrir cenários de sucesso, duplicidade de email, multi-tenant (tenant header), validação de membership e resposta 400 quando empresa ausente.
+   - `tests/Feature/Api/UserControllerCreateTest.php` ou novo spec: garantir que após autenticação o usuário criado possui membership atrelada e `business_id` não está preenchido no model.
+   - `tests/playwright/users/users-crud.spec.ts`: verificar fluxo de registro (token) não assume `business_id` em payload.
+4. **Validação final**: rodar testes mencionados, confirmar update da store e regressões via `phpunit --filter UserRegistration` e `npm run test -- users`. Documentar os resultados no mesmo ticket e atualizar a checklist na documentação.
 
 ### Fase 2: Testes CRUD Básicos
 1.  ✅ Criar `UserControllerCreateTest.php`

@@ -6,7 +6,7 @@ use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\AppointmentRequest;
 use App\Http\Requests\SyncAppointmentsRequest;
 use App\Models\Appointment;
-use App\Repositories\Contracts\AppointmentRepositoryInterface;
+use App\Services\AppointmentService;
 use Illuminate\Support\Carbon;
 
 class AppointmentController extends ResourceController
@@ -14,7 +14,7 @@ class AppointmentController extends ResourceController
     use SyncableController;
 
     public function __construct(
-        protected AppointmentRepositoryInterface $repository
+        protected AppointmentService $appointmentService
     ) {
         parent::__construct();
         $this->authorizeResource(Appointment::class, 'appointment');
@@ -47,6 +47,6 @@ class AppointmentController extends ResourceController
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
 
-        return $this->performSync(Appointment::class, $businessId, $since, $excludeIds, ['appointments.appointment_id as id', 'appointments.deleted_at'], \App\Http\Resources\AppointmentResource::class);
+        return $this->appointmentService->performSync(Appointment::class, $businessId, $since, $excludeIds, ['appointments.appointment_id as id', 'appointments.deleted_at'], \App\Http\Resources\AppointmentResource::class);
     }
 }
