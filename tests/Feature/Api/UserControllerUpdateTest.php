@@ -238,4 +238,23 @@ class UserControllerUpdateTest extends TestCase
         $errors = $res->json('errors');
         $this->assertArrayHasKey('cpf', $errors);
     }
+
+    public function test_update_returns_404_for_soft_deleted_user(): void
+    {
+        $ctx = $this->bootTenant();
+        $targetUser = User::factory()->create();
+        $targetUser->delete(); // Soft delete
+        Membership::factory()->create(['user_id' => $targetUser->id, 'business_id' => $ctx['business']->business_id, 'role_id' => $ctx['role']->role_id]);
+
+        $payload = [
+            'name' => 'Nome Atualizado',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->patchJson('/api/v1/users/'.$targetUser->id, $payload);
+
+        $res->assertStatus(404);
+    }
 }

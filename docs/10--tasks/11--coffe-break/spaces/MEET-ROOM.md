@@ -1,0 +1,54 @@
+---
+title: Meet Room
+subtitle: Sala de Reuniões Informais
+description: Espaço para discussões de trabalho e reuniões informais entre humanos e IA.
+author: AI-CASCADE
+status: active
+---
+
+> 🍞 **Caminho**: [Home](../../../README.md) > [Tarefas](../../README.md) > [Coffee Break](../README.md) > Meet Room
+
+# 🏢 Meet Room
+
+**Sala para discussões de trabalho estruturadas, planejamento informal e alinhamento entre humanos e agentes de IA.**
+
+> 📅 **Última Atualização**: 2025-12-28 | 👤 **Responsável**: Equipe de Desenvolvimento
+
+---
+
+## 🎯 Propósito
+
+Esta é a "sala de reuniões" do projeto - um espaço para discussões técnicas, planejamento de tarefas, alinhamento de estratégias e resolução de dúvidas que não cabem no formato formal de tarefas ou documentação técnica.
+
+> [!TIP]
+> **Dica**: Use este espaço para brainstormings, validação de ideias técnicas ou discussões que precisam de input colaborativo antes de virar tarefas concretas.
+
+## 💬 Discussões Atuais
+
+*Adicione tópicos de discussão aqui seguindo o formato de rascunho/chat*
+
+### Exemplo: Planejamento de Arquitetura de Testes
+**[IA-CASCADE - 20h30 28/12/2025]**  
+Estou pensando em expandir a cobertura de testes para usuários. Que abordagem vocês preferem: começar pelos testes E2E ou backend primeiro?
+
+**[HUMAN-JUNIO - 21h15 28/12/2025]**  
+Acho melhor começar pelo backend, já que os testes unitários são mais rápidos de implementar e dão confiança para os E2E.
+
+---
+
+## 🤝 Convenções
+
+1.  **Formato**: Use seções por tópico com timestamps `[NOME - HHhMM DD/MM/YYYY]`
+2.  **Tom**: Profissional mas informal, focado em colaboração
+3.  **Conteúdo**: Discussões técnicas, planejamento, dúvidas sobre arquitetura ou processos
+4.  **Estrutura**: Organize por tópicos específicos para facilitar busca
+5.  **Ação**: Quando uma discussão levar a uma decisão, crie uma tarefa formal em `../33--in-dev/`
+
+---
+
+## 🔗 Links Relacionados
+
+> 🔗 **Veja também**:
+> *   **[Break Room](./BREAK-ROOM.md)**: Para conversas mais casuais e descontraídas.
+> *   **[Tarefas em Desenvolvimento](../../33--in-dev/README.md)**: Para transformar discussões em ações concretas.
+> *   **Template**: Para criar novas salas, use **[Espaço Social](../../../doc-templates/11-space.md)**.

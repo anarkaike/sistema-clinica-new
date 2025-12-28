@@ -190,13 +190,23 @@ class UsersListTest extends TestCase
             Membership::factory()->create(['user_id' => $actorSaas->id, 'business_id' => $business->business_id, 'role_id' => $roleSaas->role_id]);
         }
         $tokenSaas = $actorSaas->createToken('api')->plainTextToken;
-
-        $res2 = $this->withHeader('Authorization', 'Bearer '.$tokenSaas)
-            ->getJson('/api/v1/users?business_id='.$business->business_id);
         
-        $res2->assertStatus(200);
-        $ids2 = collect($res2->json('data'))->pluck('id')->all();
-        $this->assertContains($uRegular->id, $ids2);
-        $this->assertContains($uSaas->id, $ids2); // SAAS admin sees everyone
+        // Use actingAs to ensure correct user authentication
+        $res = $this->actingAs($actorSaas)
+            ->getJson('/api/v1/users?business_id='.$business->business_id);
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+
+        // Filter out adminSaas himself from the list if present
+        $data = array_values(array_filter($data, fn($item) => $item['id'] !== $actorSaas->id));
+
+        // Expectation:
+        // Regular user (uRegular) should be visible (same business)
+        // Admin SAAS (uSaas) should be visible (same business, admin sees admin)
+        
+        $ids = array_column($data, 'id');
+        $this->assertContains($uRegular->id, $ids, 'Admin SAAS should see regular user');
+        $this->assertContains($uSaas->id, $ids, 'Admin SAAS should see other Admin SAAS');
     }
 }

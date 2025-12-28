@@ -38,6 +38,10 @@ Esta pasta contém templates padrão (Markdown) para manter a consistência na d
 *   **[Regra de Negócio](07-business-rule.md)** (`07-business-rule.md`): Para documentar regras de negócio complexas, critérios de aceitação e exceções. Ideal para ser referenciado por tarefas e entidades.
 *   **[Teste Automatizado](09-automated-test.md)** (`09-automated-test.md`): Template para documentar arquivos de teste (Unit, Feature, E2E) e seus cenários.
 
+### 6. Socialização
+*   **[Identificação Pessoal](10-identification.md)** (`10-identification.md`): Para perfis pessoais de humanos e agentes de IA no projeto.
+*   **[Espaço Social](11-space.md)** (`11-space.md`): Para salas de conversa e colaboração informal.
+
 ## 🚀 Como Usar
 
 1.  Escolha o template adequado para o seu documento.

@@ -27,7 +27,6 @@ import { ref, computed }                from 'vue'
 import { useListUsers }                 from '../data/queries'
 import { useUsersCatalog }              from '../catalog/users.store'
 import { storeToRefs }                  from 'pinia'
-import { pinia }                        from '@/stores'
 import { watch }                        from 'vue'
 import { useFilteredPagedList }         from '@common/lists/useFilteredPagedList'
 import { userMatches, scopeByBusiness } from '../utils/filter'
@@ -58,7 +57,7 @@ const formatSubtitle = (u) => {
 
 const params = computed(() => ({ search: props.search, page: props.page, per_page: props.per_page, filters: props.filters }))
 const query = useListUsers(props.businessId, params)
-const store = useUsersCatalog(pinia)
+const store = useUsersCatalog()
 const { records } = storeToRefs(store)
 const { items } = useFilteredPagedList(records, {
   businessIdRef: computed(() => props.businessId),
