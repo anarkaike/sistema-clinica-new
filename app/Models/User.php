@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\SyncScopes;
+use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -17,6 +18,7 @@ class User extends Authenticatable
     use Notifiable;
     use SoftDeletes;
     use SyncScopes;
+    use TenantOwned;
 
     protected $table = 'users';
 
@@ -28,7 +30,7 @@ class User extends Authenticatable
 
     public $timestamps = true;
 
-    protected $fillable = ['name', 'email', 'email_verified_at', 'password', 'remember_token', 'full_name', 'cpf', 'phone', 'birth_date', 'avatar_url', 'last_login_at', 'is_active', 'force_clear_cache', 'created_by', 'updated_by', 'auth_user_id', 'deleted_by'];
+    protected $fillable = ['name', 'email', 'email_verified_at', 'password', 'remember_token', 'full_name', 'cpf', 'phone', 'birth_date', 'avatar_url', 'last_login_at', 'is_active', 'force_clear_cache', 'created_by', 'updated_by', 'auth_user_id', 'deleted_by', 'business_id'];
 
     protected $casts = ['email_verified_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'birth_date' => 'date', 'last_login_at' => 'datetime', 'is_active' => 'boolean', 'force_clear_cache' => 'boolean', 'deleted_at' => 'datetime'];
 

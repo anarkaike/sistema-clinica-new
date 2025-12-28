@@ -26,7 +26,7 @@ class RegistrationSecurityTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         // Deve aceitar o nome (sanitizado) ou rejeitar por validação
         // O importante é que não execute SQL
@@ -51,7 +51,7 @@ class RegistrationSecurityTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -77,7 +77,7 @@ class RegistrationSecurityTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         // Email inválido deve ser rejeitado pela validação
         $response->assertStatus(422)
@@ -99,7 +99,7 @@ class RegistrationSecurityTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['name']);
@@ -120,7 +120,7 @@ class RegistrationSecurityTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['email']);
@@ -150,7 +150,7 @@ class RegistrationSecurityTest extends TestCase
                 'business_id' => $business->business_id,
             ];
 
-            $response = $this->postJson('/v1/auth/register-user', $payload);
+            $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
             $response->assertStatus(422)
                 ->assertJsonValidationErrors(['email']);
@@ -172,7 +172,7 @@ class RegistrationSecurityTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['name', 'email']);
@@ -193,7 +193,7 @@ class RegistrationSecurityTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['name', 'email']);
@@ -214,7 +214,7 @@ class RegistrationSecurityTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['name', 'email']);
@@ -240,7 +240,7 @@ class RegistrationSecurityTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         // Deve aceitar (sanitizado) ou rejeitar
         $this->assertTrue(in_array($response->status(), [200, 422]));
@@ -269,14 +269,14 @@ class RegistrationSecurityTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
-        $response->assertStatus(200);
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors(['business.name']);
 
+        // Verificar que negócio com XSS NÃO foi criado
         $business = \App\Models\Business::where('name', '<script>alert("XSS")</script>')->first();
-        $this->assertNotNull($business);
-        // Verificar que script não está como código executável
-        $this->assertStringNotContainsString('<script>', $business->name);
+        $this->assertNull($business);
     }
 
     public function test_register_user_rate_limiting_prevents_abuse(): void
@@ -296,7 +296,7 @@ class RegistrationSecurityTest extends TestCase
                 'business_id' => $business->business_id,
             ];
 
-            $response = $this->postJson('/v1/auth/register-user', $payload);
+            $response = $this->postJson('/api/v1/auth/register-user', $payload);
             // Primeiros devem passar, depois pode ter rate limiting
             if ($response->status() === 429) {
                 $this->assertTrue(true); // Rate limiting funcionando
@@ -322,7 +322,7 @@ class RegistrationSecurityTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -355,7 +355,7 @@ class RegistrationSecurityTest extends TestCase
                 'business_id' => $business->business_id,
             ];
 
-            $response = $this->postJson('/v1/auth/register-user', $payload);
+            $response = $this->postJson('/api/v1/auth/register-user', $payload);
             $response->assertStatus(200);
 
             $data = $response->json();

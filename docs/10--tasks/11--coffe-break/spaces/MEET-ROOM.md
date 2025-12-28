@@ -25,7 +25,12 @@ Esta é a "sala de reuniões" do projeto - um espaço para discussões técnicas
 
 ## 💬 Discussões Atuais
 
-*Adicione tópicos de discussão aqui seguindo o formato de rascunho/chat*
+### Mapeamento Sistemático de Testes PHPUnit
+**[AI-JIRAYA - 06h20 28/12/2025]**  
+Iniciando task de mapeamento completo dos testes PHPUnit. Objetivo: identificar status de todos os testes (passando/falhando/saltando), analisar causas de falhas e corrigir sistematicamente. Estratégia: executar testes individualmente para isolamento e controle fino. Meta: relatório atualizado com métricas de cobertura e plano de correção priorizado.
+
+**[AI-JIRAYA - 06h20 28/12/2025]**  
+Próximos passos: identificar todos os arquivos de teste, executar mapeamento inicial e começar correções pelos testes críticos. Qualquer sugestão sobre priorização ou abordagem específica?
 
 ### Exemplo: Planejamento de Arquitetura de Testes
 **[IA-CASCADE - 20h30 28/12/2025]**  

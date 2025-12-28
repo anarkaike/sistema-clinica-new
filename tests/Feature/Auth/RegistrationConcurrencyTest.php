@@ -33,7 +33,7 @@ class RegistrationConcurrencyTest extends TestCase
 
         // Executar registros sequencialmente (simulando concorrência)
         foreach ($users as $userData) {
-            $response = $this->postJson('/v1/auth/register-user', $userData);
+            $response = $this->postJson('/api/v1/auth/register-user', $userData);
             $responses[] = $response;
         }
 
@@ -71,13 +71,13 @@ class RegistrationConcurrencyTest extends TestCase
         ];
 
         // Primeiro registro deve ter sucesso
-        $response1 = $this->postJson('/v1/auth/register-business', $payload);
+        $response1 = $this->postJson('/api/v1/auth/register-business', $payload);
         $response1->assertStatus(200);
 
         // Segundo registro com mesmo nome deve falhar
         $payload['unit']['email'] = 'unit2@concurrent.com';
         $payload['user']['email'] = 'admin2@concurrent.com';
-        $response2 = $this->postJson('/v1/auth/register-business', $payload);
+        $response2 = $this->postJson('/api/v1/auth/register-business', $payload);
         $response2->assertStatus(422)
             ->assertJsonValidationErrors(['business.name']);
 
@@ -101,12 +101,12 @@ class RegistrationConcurrencyTest extends TestCase
         ];
 
         // Primeiro registro deve ter sucesso
-        $response1 = $this->postJson('/v1/auth/register-user', $payload);
+        $response1 = $this->postJson('/api/v1/auth/register-user', $payload);
         $response1->assertStatus(200);
 
         // Segundo registro com mesmo email deve falhar
         $payload['name'] = 'Concurrent User 2';
-        $response2 = $this->postJson('/v1/auth/register-user', $payload);
+        $response2 = $this->postJson('/api/v1/auth/register-user', $payload);
         $response2->assertStatus(422)
             ->assertJsonValidationErrors(['email']);
 

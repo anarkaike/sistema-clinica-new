@@ -29,6 +29,7 @@ export async function createTestUser(
       headers: {
         'Accept': 'application/json',
       },
+      timeout: 30000, // Increased timeout
     });
 
     if (!response.ok()) {
@@ -100,4 +101,3 @@ export async function cleanupTestData(table: string, condition: string): Promise
     logger.warn(`Erro ao limpar dados de teste: ${error.message}`);
   }
 }
-

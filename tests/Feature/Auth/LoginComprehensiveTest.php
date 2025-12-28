@@ -38,7 +38,7 @@ class LoginComprehensiveTest extends TestCase
             'status' => 'active',
         ]);
 
-        $response = $this->postJson('/v1/auth/token', [
+        $response = $this->postJson('/api/v1/auth/token', [
             'email' => 'test@login.com',
             'password' => 'password123',
         ]);
@@ -61,7 +61,7 @@ class LoginComprehensiveTest extends TestCase
 
     public function test_login_with_invalid_email_returns_unauthorized(): void
     {
-        $response = $this->postJson('/v1/auth/token', [
+        $response = $this->postJson('/api/v1/auth/token', [
             'email' => 'nonexistent@test.com',
             'password' => 'password123',
         ]);
@@ -77,7 +77,7 @@ class LoginComprehensiveTest extends TestCase
             'password' => Hash::make('correctpassword'),
         ]);
 
-        $response = $this->postJson('/v1/auth/token', [
+        $response = $this->postJson('/api/v1/auth/token', [
             'email' => 'test@login.com',
             'password' => 'wrongpassword',
         ]);
@@ -88,7 +88,7 @@ class LoginComprehensiveTest extends TestCase
 
     public function test_login_requires_email_field(): void
     {
-        $response = $this->postJson('/v1/auth/token', [
+        $response = $this->postJson('/api/v1/auth/token', [
             'password' => 'password123',
         ]);
 
@@ -98,7 +98,7 @@ class LoginComprehensiveTest extends TestCase
 
     public function test_login_requires_password_field(): void
     {
-        $response = $this->postJson('/v1/auth/token', [
+        $response = $this->postJson('/api/v1/auth/token', [
             'email' => 'test@login.com',
         ]);
 
@@ -108,7 +108,7 @@ class LoginComprehensiveTest extends TestCase
 
     public function test_login_requires_valid_email_format(): void
     {
-        $response = $this->postJson('/v1/auth/token', [
+        $response = $this->postJson('/api/v1/auth/token', [
             'email' => 'invalid-email',
             'password' => 'password123',
         ]);
@@ -119,7 +119,7 @@ class LoginComprehensiveTest extends TestCase
 
     public function test_login_requires_minimum_password_length(): void
     {
-        $response = $this->postJson('/v1/auth/token', [
+        $response = $this->postJson('/api/v1/auth/token', [
             'email' => 'test@login.com',
             'password' => 'short',
         ]);
@@ -164,7 +164,7 @@ class LoginComprehensiveTest extends TestCase
             'status' => 'active',
         ]);
 
-        $response = $this->postJson('/v1/auth/token', [
+        $response = $this->postJson('/api/v1/auth/token', [
             'email' => 'multibusiness@test.com',
             'password' => 'password123',
         ], [
@@ -199,7 +199,7 @@ class LoginComprehensiveTest extends TestCase
             'status' => 'active',
         ]);
 
-        $response = $this->postJson('/v1/auth/token', [
+        $response = $this->postJson('/api/v1/auth/token', [
             'email' => 'token@test.com',
             'password' => 'password123',
         ]);
@@ -240,7 +240,7 @@ class LoginComprehensiveTest extends TestCase
             'status' => 'active',
         ]);
 
-        $response = $this->postJson('/v1/auth/token', [
+        $response = $this->postJson('/api/v1/auth/token', [
             'email' => 'expires@test.com',
             'password' => 'password123',
         ]);
@@ -285,7 +285,7 @@ class LoginComprehensiveTest extends TestCase
             'status' => 'active',
         ]);
 
-        $response = $this->postJson('/v1/auth/token', [
+        $response = $this->postJson('/api/v1/auth/token', [
             'email' => 'membership@test.com',
             'password' => 'password123',
         ]);
@@ -306,7 +306,7 @@ class LoginComprehensiveTest extends TestCase
             'password' => Hash::make('password123'),
         ]);
 
-        $response = $this->postJson('/v1/auth/token', [
+        $response = $this->postJson('/api/v1/auth/token', [
             'email' => 'nomembership@test.com',
             'password' => 'password123',
         ]);

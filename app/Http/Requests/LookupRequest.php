@@ -14,16 +14,35 @@ class LookupRequest extends Request
 
     public function storeRules(): array
     {
-        return ['type' => 'required|string|max:100|unique:lookups,type', 'value' => 'required|string|max:100|unique:lookups,value'];
+        $type = $this->input('type');
+
+        return [
+            'type' => 'required|string|max:100',
+            'value' => [
+                'required',
+                'string',
+                'max:100',
+                Rule::unique('lookups')
+                    ->where(fn ($query) => $query->where('type', $type ?? '')),
+            ],
+        ];
     }
 
     public function updateRules(): array
     {
         $lookupId = $this->route('lookup');
+        $type = $this->input('type');
 
         return [
-            'type' => [Rule::unique('lookups', 'type')->ignore($lookupId, 'lookup_id')],
-            'value' => [Rule::unique('lookups', 'value')->ignore($lookupId, 'lookup_id')],
+            'type' => 'required|string|max:100',
+            'value' => [
+                'required',
+                'string',
+                'max:100',
+                Rule::unique('lookups')
+                    ->where(fn ($query) => $query->where('type', $type ?? ''))
+                    ->ignore($lookupId, 'lookup_id'),
+            ],
         ];
     }
 }

@@ -58,7 +58,7 @@ O documento `docs/80--analyses-wip/O_QUE_FALTA.md` descreve uma série de lacuna
 ### Alta Prioridade
 - [x] **CONCLUÍDO**: Decidir estratégia de Repositories em Controllers Orion (remover injeções não utilizadas)
 - [x] **CONCLUÍDO**: Implementar em ServiceController e UserController como exemplos
-- [x] **CONCLUÍDO**: Refatorar SyncableController para usar SyncService (removido Model::query() direto)
+- [x] **CONCLUÍDO**: Refatorar SyncableController para usar SyncService (removido Model::query() direto) e mapear repos com teste `SyncServiceTest`
 - [x] **CONCLUÍDO**: Ambiente de testes E2E configurado e validado
 - [ ] Criar Service Layer completo (ServiceCategoryService, PatientService, etc.).
 - [ ] Refatorar Services para usar Repositories em vez de DB::table() diretamente.
@@ -141,11 +141,11 @@ O documento `docs/80--analyses-wip/O_QUE_FALTA.md` descreve uma série de lacuna
 
 ## 📝 Resumo Executivo
 
-**Status atual (28/12/2025):** ✅ **3 de 7** itens de alta prioridade concluídos
+**Status atual (28/12/2025):** ✅ **4 de 7** itens de alta prioridade concluídos
 
 **Progresso recente:**
 - ✅ Estratégia de Repositories definida e implementada
-- ✅ SyncService criado e integrado
+- ✅ SyncService criado, integrado e coberto pelo teste `SyncServiceTest`
 - ✅ Ambiente E2E funcionando
 
 **Próximos passos:** Focar no Service Layer e testes unitários para completar a arquitetura base.
