@@ -43,7 +43,7 @@ class PasswordResetComprehensiveTest extends TestCase
             'status' => 'active',
         ]);
 
-        $response = $this->postJson('/v1/auth/forgot-password', [
+        $response = $this->postJson('/api/v1/auth/forgot-password', [
             'email' => 'reset@test.com',
         ]);
 
@@ -60,7 +60,7 @@ class PasswordResetComprehensiveTest extends TestCase
 
     public function test_request_password_reset_with_nonexistent_email_returns_error(): void
     {
-        $response = $this->postJson('/v1/auth/forgot-password', [
+        $response = $this->postJson('/api/v1/auth/forgot-password', [
             'email' => 'nonexistent@test.com',
         ]);
 
@@ -70,7 +70,7 @@ class PasswordResetComprehensiveTest extends TestCase
 
     public function test_request_password_reset_requires_email_field(): void
     {
-        $response = $this->postJson('/v1/auth/forgot-password', []);
+        $response = $this->postJson('/api/v1/auth/forgot-password', []);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['email']);
@@ -78,7 +78,7 @@ class PasswordResetComprehensiveTest extends TestCase
 
     public function test_request_password_reset_requires_valid_email_format(): void
     {
-        $response = $this->postJson('/v1/auth/forgot-password', [
+        $response = $this->postJson('/api/v1/auth/forgot-password', [
             'email' => 'invalid-email',
         ]);
 
@@ -96,13 +96,13 @@ class PasswordResetComprehensiveTest extends TestCase
         ]);
 
         // Primeira requisição
-        $response1 = $this->postJson('/v1/auth/forgot-password', [
+        $response1 = $this->postJson('/api/v1/auth/forgot-password', [
             'email' => 'throttle@test.com',
         ]);
         $response1->assertStatus(200);
 
         // Segunda requisição dentro do throttle (60 segundos)
-        $response2 = $this->postJson('/v1/auth/forgot-password', [
+        $response2 = $this->postJson('/api/v1/auth/forgot-password', [
             'email' => 'throttle@test.com',
         ]);
         $response2->assertStatus(200)
@@ -142,7 +142,7 @@ class PasswordResetComprehensiveTest extends TestCase
             ['token' => hash('sha256', $rawToken), 'created_at' => now()]
         );
 
-        $response = $this->getJson('/v1/auth/forgot-password/verify?email='.urlencode('verify@test.com').'&token='.urlencode($rawToken));
+        $response = $this->getJson('/api/v1/auth/forgot-password/verify?email='.urlencode('verify@test.com').'&token='.urlencode($rawToken));
 
         $response->assertStatus(200)
             ->assertJson(['success' => true])
@@ -169,7 +169,7 @@ class PasswordResetComprehensiveTest extends TestCase
             ['token' => hash('sha256', $rawToken), 'created_at' => now()]
         );
 
-        $response = $this->getJson('/v1/auth/forgot-password/verify?email='.urlencode('invalid@test.com').'&token='.urlencode('wrongtoken'));
+        $response = $this->getJson('/api/v1/auth/forgot-password/verify?email='.urlencode('invalid@test.com').'&token='.urlencode('wrongtoken'));
 
         $response->assertStatus(422)
             ->assertJson(['success' => false]);
@@ -188,7 +188,7 @@ class PasswordResetComprehensiveTest extends TestCase
             ['token' => hash('sha256', $rawToken), 'created_at' => now()->subHours(2)]
         );
 
-        $response = $this->getJson('/v1/auth/forgot-password/verify?email='.urlencode('expired@test.com').'&token='.urlencode($rawToken));
+        $response = $this->getJson('/api/v1/auth/forgot-password/verify?email='.urlencode('expired@test.com').'&token='.urlencode($rawToken));
 
         $response->assertStatus(422)
             ->assertJson(['success' => false]);
@@ -196,7 +196,7 @@ class PasswordResetComprehensiveTest extends TestCase
 
     public function test_verify_password_reset_requires_email_and_token(): void
     {
-        $response = $this->getJson('/v1/auth/forgot-password/verify');
+        $response = $this->getJson('/api/v1/auth/forgot-password/verify');
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['email', 'token']);
@@ -215,7 +215,7 @@ class PasswordResetComprehensiveTest extends TestCase
             ['token' => hash('sha256', $rawToken), 'created_at' => now()]
         );
 
-        $response = $this->postJson('/v1/auth/forgot-password/reset', [
+        $response = $this->postJson('/api/v1/auth/forgot-password/reset', [
             'email' => 'resetpass@test.com',
             'token' => $rawToken,
             'password' => 'newpassword123',
@@ -253,7 +253,7 @@ class PasswordResetComprehensiveTest extends TestCase
             ['token' => hash('sha256', $rawToken), 'created_at' => now()]
         );
 
-        $response = $this->postJson('/v1/auth/forgot-password/reset', [
+        $response = $this->postJson('/api/v1/auth/forgot-password/reset', [
             'email' => 'invalidreset@test.com',
             'token' => 'wrongtoken',
             'password' => 'newpassword123',
@@ -277,7 +277,7 @@ class PasswordResetComprehensiveTest extends TestCase
             ['token' => hash('sha256', $rawToken), 'created_at' => now()->subHours(2)]
         );
 
-        $response = $this->postJson('/v1/auth/forgot-password/reset', [
+        $response = $this->postJson('/api/v1/auth/forgot-password/reset', [
             'email' => 'expiredreset@test.com',
             'token' => $rawToken,
             'password' => 'newpassword123',
@@ -301,7 +301,7 @@ class PasswordResetComprehensiveTest extends TestCase
             ['token' => hash('sha256', $rawToken), 'created_at' => now()]
         );
 
-        $response = $this->postJson('/v1/auth/forgot-password/reset', [
+        $response = $this->postJson('/api/v1/auth/forgot-password/reset', [
             'email' => 'confirm@test.com',
             'token' => $rawToken,
             'password' => 'newpassword123',
@@ -325,7 +325,7 @@ class PasswordResetComprehensiveTest extends TestCase
             ['token' => hash('sha256', $rawToken), 'created_at' => now()]
         );
 
-        $response = $this->postJson('/v1/auth/forgot-password/reset', [
+        $response = $this->postJson('/api/v1/auth/forgot-password/reset', [
             'email' => 'minlength@test.com',
             'token' => $rawToken,
             'password' => 'short',
@@ -349,7 +349,7 @@ class PasswordResetComprehensiveTest extends TestCase
             ['token' => hash('sha256', $rawToken), 'created_at' => now()]
         );
 
-        $response = $this->postJson('/v1/auth/forgot-password/reset', [
+        $response = $this->postJson('/api/v1/auth/forgot-password/reset', [
             'email' => 'token@reset.com',
             'token' => $rawToken,
             'password' => 'newpassword123',
@@ -381,7 +381,7 @@ class PasswordResetComprehensiveTest extends TestCase
             ['token' => hash('sha256', $rawToken), 'created_at' => now()]
         );
 
-        $response = $this->postJson('/v1/auth/forgot-password/cancel', [
+        $response = $this->postJson('/api/v1/auth/forgot-password/cancel', [
             'email' => 'cancel@test.com',
             'token' => $rawToken,
         ]);
@@ -394,7 +394,7 @@ class PasswordResetComprehensiveTest extends TestCase
 
     public function test_cancel_password_reset_with_invalid_token_still_returns_success(): void
     {
-        $response = $this->postJson('/v1/auth/forgot-password/cancel', [
+        $response = $this->postJson('/api/v1/auth/forgot-password/cancel', [
             'email' => 'nonexistent@test.com',
             'token' => 'invalidtoken',
         ]);
@@ -405,7 +405,7 @@ class PasswordResetComprehensiveTest extends TestCase
 
     public function test_cancel_password_reset_requires_email_and_token(): void
     {
-        $response = $this->postJson('/v1/auth/forgot-password/cancel', []);
+        $response = $this->postJson('/api/v1/auth/forgot-password/cancel', []);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['email', 'token']);

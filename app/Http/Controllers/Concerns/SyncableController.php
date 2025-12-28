@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers\Concerns;
 
-use App\Repositories\RepositoryContracts\RepositoryRepositoryInterface;
-use Illuminate\Repositories\Database\Eloquent\RepositoriesBuilder;
-use Illuminate\Repositories\Support\RepositoriesCarbon;
-use App\Repositories\Services\SyncService;
+use App\Services\SyncService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
+use App\Services\TenantContext;
 
 trait SyncableController
 {

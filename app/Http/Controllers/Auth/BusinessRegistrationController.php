@@ -14,7 +14,7 @@ class BusinessRegistrationController extends Controller
     public function store(Request $request, BusinessRegistrationService $service)
     {
         $validated = $request->validate([
-            'business.name' => 'required|string|max:255|unique:businesses,name',
+            'business.name' => 'required|string|max:255|unique:businesses,name|regex:/^[^<>&]*$/',
             'business.domain' => 'nullable|string|max:255|unique:businesses,domain',
             'business.slug' => 'nullable|string|max:255|unique:businesses,slug',
             'business.plan_id' => 'nullable|integer|exists:plans,plan_id',
@@ -24,6 +24,8 @@ class BusinessRegistrationController extends Controller
             'user.name' => 'required|string|max:255',
             'user.email' => 'required|email|max:255|unique:users,email',
             'user.password' => 'required|string|min:8|confirmed',
+        ], [
+            'business.name.regex' => 'O nome do negócio não pode conter caracteres especiais.',
         ]);
 
         $result = $service->register($validated);

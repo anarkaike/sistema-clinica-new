@@ -65,7 +65,7 @@ class PasswordResetController
             return response()->json(['success' => false, 'message' => __('passwords.token')], 422);
         }
         $expireMinutes = (int) config('auth.passwords.users.expire', 60);
-        if ($rec->created_at && Carbon::now()->diffInMinutes($rec->created_at) >= $expireMinutes) {
+        if ($rec->created_at && $rec->created_at->diffInMinutes(Carbon::now()) >= $expireMinutes) {
             return response()->json(['success' => false, 'message' => __('passwords.token')], 422);
         }
         $user = $this->userRepository->findByEmail($data['email']);
@@ -95,7 +95,7 @@ class PasswordResetController
             return response()->json(['success' => false, 'message' => __('passwords.token')], 422);
         }
         $expireMinutes = (int) config('auth.passwords.users.expire', 60);
-        if ($rec->created_at && Carbon::now()->diffInMinutes($rec->created_at) >= $expireMinutes) {
+        if ($rec->created_at && $rec->created_at->diffInMinutes(Carbon::now()) >= $expireMinutes) {
             return response()->json(['success' => false, 'message' => __('passwords.token')], 422);
         }
 

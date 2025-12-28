@@ -20,7 +20,7 @@ class UserRegistrationController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'email' => ['required', 'string', 'email:rfc,dns', 'max:255', 'unique:users'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'business_id' => ['nullable', 'integer', 'exists:businesses,business_id'],
             'business_slug' => ['nullable', 'string', 'exists:businesses,slug'],
