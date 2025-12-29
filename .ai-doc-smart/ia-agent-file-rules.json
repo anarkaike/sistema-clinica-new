@@ -15,6 +15,14 @@
     {
       "path": ".github/copilot-instructions.md",
       "type": "overwrite"
+    },
+    {
+      "path": "AGENTS.md",
+      "type": "overwrite"
+    },
+    {
+      "path": "GEMINI.md",
+      "type": "overwrite"
     }
   ]
 }
