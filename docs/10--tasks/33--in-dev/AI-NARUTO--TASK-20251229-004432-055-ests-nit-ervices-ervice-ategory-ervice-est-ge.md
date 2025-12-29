@@ -3,8 +3,8 @@ type: task-feature
 title: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::ge…
 subtitle: Falha PHPUnit (PDOException)
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
-author: AI-HOKAGE
-status: backlog
+author: AI-NARUTO
+status: in_progress
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::ge…
@@ -13,9 +13,9 @@ status: backlog
 
 **Corrigir o teste `Tests\Unit\Services\ServiceCategoryServiceTest::ge…` que falhou durante a última execução completa do PHPUnit.**
 
-> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
+> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-NARUTO
 >
-> ![Status](https://img.shields.io/badge/Status-Backlog-gray?style=flat-square)
+> ![Status](https://img.shields.io/badge/Status-In%20Progress-blue?style=flat-square)
 > ![Prioridade](https://img.shields.io/badge/Prioridade-Alta-red?style=flat-square)
 
 ---
@@ -51,18 +51,26 @@ HINT:  See server log for query details.
 ```
 
 ## 🎯 Objetivos / Acceptance Criteria
-- [ ] Reproduzir a falha localmente usando o mesmo comando (`php artisan test`).
-- [ ] Identificar a causa raiz descrita no log acima.
-- [ ] Implementar a correção necessária (código, seeds, configurações, etc.).
-- [ ] Adicionar/ajustar testes garantindo que o cenário volte a passar.
-- [ ] Reexecutar `php artisan test` para validar.
+- [ ] Reproduzir a falha localmente usando `php artisan test tests/Unit/Services/ServiceCategoryServiceTest.php`.
+- [ ] Eliminar deadlock causado por recreação manual do schema/public.
+- [ ] Garantir que `ServiceCategoryService` use transações/migrations sem competir por locks.
+- [ ] Atualizar testes/fixtures conforme necessário para estabilizar o cenário.
+- [ ] Registrar evidências (logs, comandos) na task e plano.
+- [ ] Reexecutar `php artisan test tests/Unit/Services/ServiceCategoryServiceTest.php` e anexar resultado.
 
-## 🛠 Plano Sugerido
-1. Revisar o log bruto para entender contexto e stack trace.
-2. Preparar ambiente (migrations/seeds) conforme necessidade do teste.
-3. Corrigir implementação ou fixtures relacionadas.
-4. Atualizar documentação se houver impacto em fluxo de sincronização ou APIs.
-
-## ❓ Observações
-- Task gerada automaticamente.
-- Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.
+## 🛠 Plano de Implementação
+1. **Diagnóstico**
+   - [ ] Rodar o teste isolado para confirmar deadlock.
+   - [ ] Investigar `tests/Unit/Services/ServiceCategoryServiceTest.php` focando em `setUp` e reset de schema.
+   - [ ] Verificar migrations/factories envolvidas em `ServiceCategory`.
+2. **Correção**
+   - [ ] Remover recreação manual de schema ou mover para helper compartilhado que evite locks (ex.: `DROP SCHEMA` pode ser substituído por `artisan migrate:fresh` com conexão isolada).
+   - [ ] Se necessário, criar transação ou usar `DatabaseTransactions`/`RefreshDatabase`.
+   - [ ] Ajustar `ServiceCategoryService` para não abrir múltiplos `migrate:fresh`.
+3. **Validação**
+   - [ ] Rodar novamente o teste isolado.
+   - [ ] Rodar suíte relacionada (Services) para garantir ausência de regressões.
+4. **Documentação & Fluxo**
+   - [ ] Atualizar task e plano `AI-NARUTO--PLAN-20251229-backlog-sweep.md`.
+   - [ ] Registrar status no Break Room.
+   - [ ] Preparar movimentação para `77--done` sem prefixo ao finalizar.

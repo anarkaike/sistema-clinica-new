@@ -10,6 +10,7 @@ use LaravelLang\Models\Eloquent\Translation;
 class MarketVerticalTranslation extends Translation
 {
     protected $fillable = [
+        'item_id',
         'locale',
         'name',
         'description',
