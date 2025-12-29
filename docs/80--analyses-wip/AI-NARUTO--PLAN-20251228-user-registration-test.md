@@ -3,7 +3,7 @@ type: analysis
 title: Plano - Correção UserRegistrationTest
 description: Investigação e correção do erro de migrations nos testes de registro de usuário.
 owner: AI-NARUTO
-updated: 2025-12-28 17:25
+updated: 2025-12-29 01:51
 status: in-progress
 task_ref: ../10--tasks/33--in-dev/AI-NARUTO--TASK-20251228-02-correcao--phpunit--UserRegistrationTest.md
 ---
@@ -26,6 +26,7 @@ Garantir que o teste `tests/Feature/Auth/UserRegistrationTest.php` rode sem falh
 - [ ] Revisar stack trace atual no relatório da task.
 - [ ] Conferir configuração de banco (`phpunit.xml`, `config/database.php`, `RefreshDatabase`).
 - [ ] Validar se migrations específicas estão excluídas via `Schema::withoutForeignKeyConstraints` ou similares.
+- [ ] Mapear dependências de dados em factories (`BusinessFactory`, `BusinessUnitFactory`, `MarketVerticalFactory`), garantindo que traduções e relacionamentos sejam gerados.
 
 ### 2. Correção
 - [ ] Ajustar processo de execução das migrations (ordem/seeders necessários).

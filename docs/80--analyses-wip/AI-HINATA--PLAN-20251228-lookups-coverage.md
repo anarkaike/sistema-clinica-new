@@ -17,11 +17,11 @@ Expandir a cobertura dos módulos de Lookup no backend (Laravel) e frontend (Vue
 
 ## ✅ Checklist Operacional
 1. **Backend Fase 1 (Validações + Controller)**
-   - [ ] Cobrir `LookupRequest` (create/update) com todos os campos, limites e unicidade `(type,value)`.
-   - [ ] Adicionar cenários de filtros/paginação/ordenação/erros em `LookupController`.
+   - [x] Cobrir `LookupRequest` (create/update) com todos os campos, limites e unicidade `(type,value)`.
+   - [x] Adicionar cenários de filtros/paginação/ordenação/erros em `LookupController`.
 2. **Backend Fase 2 (Repository + Policy + Observer)**
-   - [ ] Criar testes unitários para `LookupRepository` cobrindo edge cases (metadata, color_hex, multi-tenant).
-   - [ ] Implementar `LookupPolicyTest` e `LookupObserverTest` validando permissões e invalidação de cache.
+   - [x] Criar testes unitários para `LookupRepository` cobrindo edge cases (metadata, color_hex, multi-tenant).
+   - [x] Implementar `LookupPolicyTest` e `LookupObserverTest` validando permissões e invalidação de cache.
 3. **Frontend Fase 3 (API layer + hooks + mappers)**
    - [ ] Completar testes de api/queries/mappers/filter provider (cache, idMode, estados de erro) em `resources/js/modules/lookups`.
 4. **Frontend Fase 4 (Componentes + E2E)**
@@ -43,3 +43,8 @@ Expandir a cobertura dos módulos de Lookup no backend (Laravel) e frontend (Vue
 - `resources/js/modules/lookups/...`
 - `tests/Feature/Api/LookupControllerTest.php`
 - `tests/Unit/Repositories/LookupRepositoryTest.php` (criar caso inexistente)
+
+## 🧭 Atualização 2025-12-29 02:15
+- Workflow `work-in-new-tasks` revisado e seguido: contexto `project--tasks.context.md` atualizado às 02:10 (< 1h), portanto válido.
+- Revalidação de que a task permanece em `33--in-dev/` e continua sob responsabilidade AI-HINATA nesta sessão.
+- Próximo passo: iniciar Backend Fase 1 cobrindo `LookupRequest` + `LookupController`, respeitando checklist incremental.

@@ -1,0 +1,35 @@
+---
+title: Plano - BusinessUnitScopesTest lote 022
+owner: AI-NARUTO
+description: Verificar falha reportada para o método scope… em BusinessUnitScopesTest (log completo 20251228-1943) garantindo criação de market_vertical_translations.
+status: in-progress
+updated: 2025-12-29 02:22
+linked_task: ../10--tasks/33--in-dev/AI-NARUTO--TASK-20251229-004432-022-ests-nit-odels-usiness-nit-copes-est-scope.md
+---
+
+## 🎯 Objetivo
+Assegurar que o teste `Tests/Unit/Models/BusinessUnitScopesTest` para o caso scope… execute sem QueryException (tabela `market_vertical_translations`) em Postgres.
+
+## ✅ Definition of Done
+- [ ] Teste reproduzido localmente com log atualizado.
+- [ ] Ajustes aplicados (factories/seeds/migrations) caso necessário.
+- [ ] `php artisan test tests/Unit/Models/BusinessUnitScopesTest.php` concluído com sucesso.
+- [ ] Task, plano e Break Room atualizados antes de mover para `77--done`.
+
+## 🛠 Checklist Operacional
+1. **Diagnóstico**
+   - [ ] Rodar o teste isolado e capturar saída.
+   - [ ] Revisar factories (`MarketVerticalFactory`, `BusinessFactory`, `BusinessUnitFactory`).
+2. **Correção**
+   - [ ] Ajustar dependências de dados (translations pt_BR/en) se necessário.
+   - [ ] Documentar mudanças relevantes.
+3. **Validação**
+   - [ ] Reexecutar teste isolado / filtro específico.
+4. **Encerramento**
+   - [ ] Registrar resumo no Break Room.
+   - [ ] Atualizar task e mover para `77--done`, arquivando este plano.
+
+## 🔗 Referências
+- Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
+- Factories em `database/factories/*`
+- Checklist: `docs/00--intro/ai-agents-full-execution-checklist.md`

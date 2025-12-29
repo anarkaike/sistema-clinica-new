@@ -37,6 +37,7 @@ Este diretório contém os **protocolos executáveis** que guiam o comportamento
 | :--- | :--- | :--- | :--- |
 | **Criar Nova IA** | `CRIAR-IA-NOVA` | Cria uma nova Persona (arquivo de identidade). | [Link](ai-create-new-ai-action.md) |
 | **Incorporar IA** | `ENCORPORAR-IA` | Assume a personalidade de uma IA específica. | [Link](ai-embody-ai-action.md) |
+| **Trocar Codinome** | `TROCAR-CODINOME` | Handoff seguro entre codinomes ativos durante a sessão. | [Link](ai-switch-codename-action.md) |
 | **Comentar no Coffee Break**| `COMENTAR-COFFE-BREAK`| Papo furado e atualizações informais. | [Link](ai-comment-coffee-break-action.md) |
 | **Comentar na Reunião** | `COMENTAR-REUNIAO` | Dailies, decisões técnicas e alinhamentos. | [Link](ai-comment-meeting-action.md) |
 

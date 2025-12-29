@@ -15,7 +15,7 @@ Garantir que o novo protocolo de encerramento e identidade seja aplicado na **fo
 - Precisamos criar uma nova identidade (`AI-LUMINA`) com arquivo próprio em `docs/10--tasks/11--coffe-break/identifications/`.
 
 ## 📋 Checklist de Ações
-- [ ] Criar/atualizar task dedicada em `docs/10--tasks/33--in-dev/` e registrar identidade.
+- [x] Criar/atualizar task dedicada em `docs/10--tasks/33--in-dev/` e registrar identidade.
 - [ ] Atualizar a Seção 3 (Instruções Mestre) com o novo protocolo de encerramento e regras de identidade.
 - [ ] Replicar o bloco atualizado para `.windsurfrules`, `.cursor/rules/rules-agents.mdc`, `.trae/rules/project_rules.md`, `.github/copilot-instructions.md`, `AGENTS.md` e `GEMINI.md`.
 - [ ] Revisar e registrar no plano + identidade que a sincronização foi concluída.
