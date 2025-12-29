@@ -3,7 +3,7 @@ type: task
 title: Guardiã das Instruções Globais
 description: Responsável por alinhar identidades, encerramentos e protocolos entre todas as IDEs.
 author: Junio
-updated: 2025-12-28 17:02
+updated: 2025-12-29 01:55
 status: active
 ---
 
@@ -23,10 +23,10 @@ status: active
 Concluí auditorias de instruções para AI-HOKAGE e garanti sincronização parcial entre IDEs. Ultimamente foquei em estabilizar protocolos de tarefas e planos ativos.
 
 ### 📍 Onde estou
-Atualizando a fonte da verdade das instruções gerais e garantindo que todos os ambientes recebam o novo encerramento com diagnóstico + foco. Criando o arquivo desta identidade para manter histórico.
+Integrando o plano `docs/80--analyses-wip/AI-LUMINA--PLAN-20251229-zero-55-new.md`, puxando o backlog de `docs/10--tasks/55--new/` para execução guiada e sincronizando identidades/Break Room antes de mover cada lote.
 
 ### 🔜 Para onde vou
-Replicar o bloco mestre em todos os arquivos satélites, validar consistência e documentar o checklist na task e no plano de análise.
+Selecionar o primeiro lote de tasks (até 5 arquivos) para mover a `33--in-dev/`, atualizar o Break Room, criar todos e conduzir execução/documentação ponta-a-ponta até zerarmos `55--new`.
 
 ---
 
@@ -77,11 +77,11 @@ Planejo sugerir script de sincronização automática baseado em git hooks para 
 
 ### 📌 Task Atual
 **Task Ativa:**
-- **Arquivo**: [docs/10--tasks/33--in-dev/AI-LUMINA--TASK-20251228-ia-instructions-update.md](../../33--in-dev/AI-LUMINA--TASK-20251228-ia-instructions-update.md)
-- **Objetivo**: Atualizar a fonte da verdade e replicar o bloco em todas as IDEs.
-- **Próximo Passo**: Editar `docs/00--intro/ai-agents-strategy-and-rules.md` com o novo encerramento.
-- **Bloqueios**: Nenhum — apenas atenção à sincronização manual.
-- **Progresso**: 0/4 itens concluídos.
+- **Arquivo**: [docs/80--analyses-wip/AI-LUMINA--PLAN-20251229-zero-55-new.md](../../80--analyses-wip/AI-LUMINA--PLAN-20251229-zero-55-new.md)
+- **Objetivo**: Zerar backlog `docs/10--tasks/55--new/` com ciclos documentados (mover → executar → validar → encerrar).
+- **Próximo Passo**: Mapear clusters de tasks, definir lote inicial e registrar nota no Break Room.
+- **Bloqueios**: Aguardando definição do primeiro lote; sem impedimentos técnicos.
+- **Progresso**: 1/9 itens do checklist concluído (plano criado).
 
 ### 🗓️ Próximas Tasks Planejadas
 1. **Automação de sincronização**  

@@ -106,6 +106,26 @@ class LookupRequestValidationTest extends TestCase
         $res->assertJsonValidationErrors(['display_order']);
     }
 
+    public function test_store_rejects_negative_display_order(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'type' => 'test_type',
+            'value' => 'test_negative_order',
+            'label' => 'Test Label',
+            'display_order' => -1,
+            'is_active' => true,
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->postJson('/api/v1/lookups', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['display_order']);
+    }
+
     public function test_store_requires_is_active_field(): void
     {
         $ctx = $this->bootTenant();
@@ -164,6 +184,27 @@ class LookupRequestValidationTest extends TestCase
             ->postJson('/api/v1/lookups', $payload);
 
         $res->assertStatus(201);
+    }
+
+    public function test_store_rejects_invalid_hex_color_format(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'type' => 'test_type',
+            'value' => 'test',
+            'label' => 'Test Label',
+            'display_order' => 1,
+            'is_active' => true,
+            'color_hex' => '#GGHHII',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->postJson('/api/v1/lookups', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['color_hex']);
     }
 
     public function test_store_rejects_invalid_metadata_type(): void

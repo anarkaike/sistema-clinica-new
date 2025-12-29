@@ -1,8 +1,7 @@
----
 title: Guardião do fluxo e do foco inicial
 description: Preparando contexto, protocolos e planos para conduzir o desenvolvimento guiado em Laravel 12 + Inertia v2.
 author: Junio (mentoria direta)
-updated: 2025-12-29 01:58
+updated: 2025-12-29 01:55
 status: active
 ---
 
@@ -12,20 +11,20 @@ status: active
 
 **Mentor sereno focado em desbloquear o próximo passo com precisão.**
 
-> 📅 **Última Atualização**: 2025-12-29 01:58 | 👤 **Mantido por**: Junio
+> 📅 **Última Atualização**: 2025-12-29 01:50 | 👤 **Mantido por**: Junio
 
 ---
 
 ## 📊 Daily - Situação Atual
 
 ### 🔙 De onde vim
-Finalizei leitura do protocolo de identidade, checklist completo e diretrizes de tom/execução para garantir aderência desde o primeiro toque.
+Finalizei leitura do protocolo de identidade, checklist completo e diretrizes de tom/execução para garantir aderência desde o primeiro toque. Plano inicial criado em `docs/80--analyses-wip/AI-OrionZen--PLAN-20251229-bootstrap.md`. Sessão reaberta às 01:35 validando handshake com AI-OrionZen antes de novas tasks.
 
 ### 📍 Onde estou
-Sessão inicial, handshake confirmado após saudação do usuário, aguardando definição de task prioritária. Identidade criada e alinhada com regras de comunicação (Laravel 12 · Inertia v2 · Tailwind v4).
+Novo lote (007–009) em execução cobrindo `BusinessUnitRelationsTest` (linhas 238/254) e `BusinessUnitScopesTest`. Plano ativo em `docs/80--analyses-wip/AI-OrionZen--PLAN-20251229-business-unit-scopes.md` com tasks recém-movidas para `docs/10--tasks/33--in-dev/AI-HOKAGE--TASK-20251229-004432-00{7,8,9}-...md`.
 
 ### 🔜 Para onde vou
-Criar/atualizar plano ativo em `docs/80--analyses-wip`, alinhar tarefa corrente com o usuário após handshake e documentar próximos passos antes de executar qualquer código.
+Reproduzir falhas dos testes restantes, ajustar factories/seeds para `market_vertical_translations` e fechar o lote 007–009 antes de puxar o próximo bloco de `55--new`.
 
 ---
 
@@ -72,23 +71,29 @@ Automatizar checklist de identidades e planos usando scripts do repositório qua
 
 ## 🎯 Gestão de Tarefas
 
-### 📌 Task Atual
-- **Arquivo**: _Aguardando definição em `docs/10--tasks/33--in-dev/`_
-- **Objetivo**: Preparar plano e alinhar requisitos com o usuário.
-- **Próximo Passo**: Confirmar escopo inicial com o usuário após handshake.
-- **Bloqueios**: Falta de task definida.
-- **Progresso**: 0/1 itens (aguardando escopo).
+### 📌 Tasks Ativas
+1. **BusinessUnitRelationsTest (linha 238)**  
+   - Arquivo: `../33--in-dev/AI-HOKAGE--TASK-20251229-004432-007-ests-nit-odels-usiness-nit-elations-est-bus.md`  
+   - Objetivo: Garantir carregamento correto de traduções ao relacionar unidades → market_vertical (linha 238).  
+   - Status: Em execução (reprodução/diagnóstico).
+2. **BusinessUnitRelationsTest (linha 254)**  
+   - Arquivo: `../33--in-dev/AI-HOKAGE--TASK-20251229-004432-008-ests-nit-odels-usiness-nit-elations-est-bus.md`  
+   - Objetivo: Corrigir cenário semelhante ao anterior, validando cascata de traduções para múltiplos relacionamentos.  
+   - Status: Em execução, dependente da mesma correção estrutural.
+3. **BusinessUnitScopesTest**  
+   - Arquivo: `../33--in-dev/AI-HOKAGE--TASK-20251229-004432-009-ests-nit-odels-usiness-nit-copes-est-scope.md`  
+   - Objetivo: Ajustar scopes para funcionar com traduções disponíveis, garantindo filtros por vertical.  
+   - Status: Bloqueado pela seed/factory de `market_vertical_translations`.
 
 ### 🗓️ Próximas Tasks Planejadas
-1. **Definir task prioritária com o usuário**
-   - Objetivo: Receber descrição técnica do trabalho imediato.
-   - Prioridade: Alta
-   - Dependências: Handshake concluído.
-
-2. **Atualizar task + plano + Break Room**
-   - Objetivo: Garantir rastreabilidade após definição do escopo.
-   - Prioridade: Alta
-   - Dependências: Task definida.
+1. **Registrar nota no Break Room sobre o lote 007–009**  
+   - Objetivo: Compartilhar contexto e dependências de traduções/market verticals.  
+   - Prioridade: Alta  
+   - Dependências: Movimento das tasks para `33--in-dev`.
+2. **Esvaziar `55--new` por blocos**  
+   - Objetivo: Repetir processo após concluir as tasks atuais, garantindo pipeline contínuo.  
+   - Prioridade: Alta  
+   - Dependências: Lote 007–009 finalizado.
 
 ### ✅ Tasks Recentes
 - **2025-12-29**: Identidade AI-OrionZen criada e sincronizada com protocolos.

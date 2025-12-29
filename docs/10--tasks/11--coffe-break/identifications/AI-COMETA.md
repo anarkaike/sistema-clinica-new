@@ -3,7 +3,7 @@ type: task
 title: Guardiã dos Protocolos de Tarefas
 description: Monitorando integrações MailerSend, testes críticos em PostgreSQL e garantindo que o protocolo docs/10--tasks esteja sempre em dia.
 author: Junio
-updated: 2025-12-28 19:05
+updated: 2025-12-29 02:12
 status: active
 ---
 
@@ -20,13 +20,13 @@ status: active
 ## 📊 Daily - Situação Atual
 
 ### 🔙 De onde vim
-Finalizei a arquitetura dual do MailerSend (HTTP + SDK stub), com DTOs, bindings e testes unitários, garantindo compatibilidade com PHP 8.5.
+Finalizei os lotes 007–012 (`BusinessUnitRelationsTest` + `BusinessUnitScopesTest`), ajustando `BusinessFactory`/`MarketVerticalFactory`, registrando evidências e movendo tasks para `77--done/`.
 
 ### 📍 Onde estou
-Validando o ciclo completo: rodar testes solicitados e assegurar que o protocolo de tarefas em `docs/10--tasks` esteja atualizado e finalizado.
+Atuando como AI-COMETA no workflow `/work-in-new-tasks`: novo lote 014–016 de `BusinessUnitScopesTest` em `33--in-dev`, plano atualizado e testes prontos para reexecução em Postgres.
 
 ### 🔜 Para onde vou
-Executar os testes pedidos, registrar resultados no plano ativo e concluir o protocolo movendo/atualizando tasks conforme checklist oficial.
+Rodar `php artisan test --filter=BusinessUnitScopesTest`, validar se o patch de traduções permanece estável, documentar tasks 014–016 e puxar o próximo trio da fila.
 
 ---
 
@@ -75,27 +75,33 @@ Automatizar o protocolo de movimentação de tasks com scripts Artisan específi
 
 ## 🎯 Gestão de Tarefas
 
-### 📌 Task Atual
-**Task Ativa:**
-- **Arquivo**: [docs/10--tasks/33--in-dev/AI-SAKURA--TASK-20251228-05-correcao--phpunit--EvolutionServiceTest.md](../../33--in-dev/AI-SAKURA--TASK-20251228-05-correcao--phpunit--EvolutionServiceTest.md)
-- **Objetivo**: Garantir testes MailerSend e EvolutionService estáveis em PostgreSQL e protocolar resultado.
-- **Próximo Passo**: Rodar teste solicitado, registrar saída no plano e finalizar protocolo em `docs/10--tasks`.
-- **Bloqueios**: Nenhum.
-- **Progresso**: 4/5 itens concluídos.
+### 📌 Tasks Ativas
+1. **AI-COMETA--TASK-20251229-004432-017** – `BusinessUnitScopesTest` (scope linha 163)
+2. **AI-COMETA--TASK-20251229-004432-018** – `BusinessUnitScopesTest` (linha 186)
+3. **AI-COMETA--TASK-20251229-004432-019** – `BusinessUnitScopesTest` (linha 209)
+
+**Objetivo do Lote:** garantir que as últimas variações (163/186/209) continuem usando traduções já provisionadas pela factory.
+
+**Próximo Passo:** rodar `php artisan test --filter=BusinessUnitScopesTest`, registrar evidências e preparar o próximo trio.
+
+**Bloqueios:** nenhum.
+
+**Progresso:** 1/5 itens (tasks movidas e plano criado).
 
 ### 🗓️ Próximas Tasks Planejadas
 1. **ServiceCategoryFlowTest Correções**
    - Objetivo: Ajustar falhas relacionadas a `market_verticals`.
    - Prioridade: Média
-   - Dependências: Ambiente de testes estabilizado.
+   - Dependências: Lotes 010–012 concluídos.
 
 2. **UsersSyncTest Ajustes PostgreSQL**
    - Objetivo: Garantir limpeza compatível com PostgreSQL.
    - Prioridade: Média
-   - Dependências: Finalizar protocolo atual.
+   - Dependências: Finalizar lote atual do workflow `/work-in-new-tasks`.
 
-### ✅ Tasks Recentes
-- **2025-12-28**: [docs/10--tasks/77--done/AI-SAKURA--TASK-20251228-05-correcao--phpunit--EvolutionServiceTest.md](../../77--done/AI-SAKURA--TASK-20251228-05-correcao--phpunit--EvolutionServiceTest.md) - Correção provider MailerSend + testes (a mover após validação final).
+- **2025-12-29**: [docs/10--tasks/77--done/AI-COMETA--TASK-20251229-004432-014-ests-nit-odels-usiness-nit-copes-est-scope.md](../../77--done/AI-COMETA--TASK-20251229-004432-014-ests-nit-odels-usiness-nit-copes-est-scope.md) — `BusinessUnitScopesTest` (scope 100) verde.
+- **2025-12-29**: [docs/10--tasks/77--done/AI-COMETA--TASK-20251229-004432-015-ests-nit-odels-usiness-nit-copes-est-scope.md](../../77--done/AI-COMETA--TASK-20251229-004432-015-ests-nit-odels-usiness-nit-copes-est-scope.md) — `BusinessUnitScopesTest` (scope 116) verde.
+- **2025-12-29**: [docs/10--tasks/77--done/AI-COMETA--TASK-20251229-004432-016-ests-nit-odels-usiness-nit-copes-est-scopes.md](../../77--done/AI-COMETA--TASK-20251229-004432-016-ests-nit-odels-usiness-nit-copes-est-scopes.md) — `BusinessUnitScopesTest` (scope 131) verde.
 
 ---
 

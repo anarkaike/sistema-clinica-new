@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Business;
 use App\Models\BusinessUnit;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -12,7 +13,7 @@ class BusinessUnitFactory extends Factory
     public function definition(): array
     {
         return [
-            'business_id' => fake()->randomNumber(),
+            'business_id' => Business::factory(),
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'phone' => fake()->phoneNumber(),

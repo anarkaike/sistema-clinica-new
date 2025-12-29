@@ -1,0 +1,34 @@
+---
+title: Plano - BusinessUnitScopesTest lote 024
+owner: AI-NARUTO
+description: Validar lote "all scopes" do BusinessUnitScopesTest apontado no log phpunit-full-20251228-1943.
+status: in-progress
+updated: 2025-12-29 02:28
+linked_task: ../10--tasks/33--in-dev/AI-NARUTO--TASK-20251229-004432-024-ests-nit-odels-usiness-nit-copes-est-all-sc.md
+---
+
+## 🎯 Objetivo
+Garantir que o cenário "all scopes" em `Tests/Unit/Models/BusinessUnitScopesTest` execute com sucesso em Postgres, eliminando o erro de `market_vertical_translations`.
+
+## ✅ Definition of Done
+- [ ] Teste reproduzido localmente com log anotado.
+- [ ] Ajustes aplicados (factories/seeds/migrations) caso necessário.
+- [ ] `php artisan test tests/Unit/Models/BusinessUnitScopesTest.php` passando.
+- [ ] Task, Break Room e plano atualizados antes do move para `77--done`.
+
+## 🛠 Checklist Operacional
+1. **Diagnóstico**
+   - [ ] Rodar o teste isolado e coletar saída.
+   - [ ] Revisar factories (MarketVertical, Business, BusinessUnit) e seeds.
+2. **Correção**
+   - [ ] Assegurar criação das traduções `pt_BR`/`en` (factory/seeder/helper) se necessário.
+3. **Validação**
+   - [ ] Reexecutar o teste isolado / filtro específico.
+4. **Encerramento**
+   - [ ] Registrar nota no Break Room.
+   - [ ] Atualizar task e mover para `77--done`, arquivando este plano.
+
+## 🔗 Referências
+- `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
+- `database/factories/MarketVerticalFactory.php`
+- `docs/00--intro/ai-agents-full-execution-checklist.md`

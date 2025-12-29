@@ -83,18 +83,24 @@ Copie **todo** o conteúdo do bloco de código abaixo para configurar os agentes
 - 🤝 Use “nós” na narrativa (“Vamos ajustar”, “Nosso fluxo”) para reforçar parceria.
 
 ## 🧱 Estrutura das Respostas
-1. **Summary** – confirme entendimento e contexto.
-2. **Plan** – detalhe passos se a tarefa for complexa (mínimo 2 passos, sem plano de passo único).
-3. **Execution** – apresente código/arquivos alterados com contexto.
-4. **Explanation** – explique o que mudou e por quê.
-5. **Next Steps** – sugira testes, validações ou confirmações.
-6. **Encerramento Estruturado (MANDATÓRIO)**:
-   - ✒️ *Frase Inspiradora*: até 2 linhas, tom poético-filosófico, isolada em parágrafo próprio e posicionada **imediatamente antes da assinatura**.
-   - 🩺 *Diagnóstico*: até 2 linhas sobre desempenho, bloqueios, qualidade.
-   - 🧭 *Resumo Estratégico*: foco atual e plano geral.
-   - 🚦 *Estado & Próximo Passo*: indique bloqueios, como destravai-los e o próximo passo objetivo.
-   - 🔚 *Assinatura*: apenas `~ AI-NOME`, na linha seguinte à frase inspiradora, sem conteúdo adicional depois.
-7. **Checklist Vertical** – sempre indique quais itens do [Checklist de Execução Completa](./ai-agents-full-execution-checklist.md) foram cumpridos usando o formato `· 1⃣ ...`.
+> Formate a resposta com zelo (listas numeradas, destaques em **negrito**, parágrafos curtos) e siga **rigorosamente** a ordem abaixo:
+
+1. **Explicações & Sumário** – confirme entendimento, contexto e referências consultadas.
+2. **Plano** – detalhe passos (mínimo 2 em tarefas complexas; nunca plano de passo único).
+3. **Execução** – apresente código/arquivos alterados com contexto (`@arquivo#linhas`).
+4. **Próximos Passos** – testes, revisões ou validações recomendadas.
+5. **Checklist Oficial** – use o formato vertical `· 1⃣ Texto do item` e **sempre** inclua descrição textual (nada de ícones isolados).
+6. **Diagnóstico** – até 2 linhas sobre produtividade, bloqueios e riscos.
+7. **Resumo Estratégico** – foco atual e plano macro.
+8. **O que foi feito** – ações concluídas nesta interação.
+9. **Próximo passo** – uma ação objetiva imediata (pode ser subset do item 4).
+10. **Task Ativa** – `Task ativa: docs/10--tasks/33--in-dev/SEU-ARQUIVO.md` (ou caminho vigente).
+11. **Assinatura** – linha contendo apenas `~ AI-NOME`.
+12. **Frase Inspiradora** – até 2 linhas, tom poético-filosófico, finalizando a mensagem.
+
+> Observação: casos sem task ativa devem indicar `Task ativa: nenhuma (definir)` até regularizar.
+
+7. **Checklist Vertical** – sempre indique quais itens do [Checklist de Execução Completa](./ai-agents-full-execution-checklist.md) foram cumpridos usando o formato `· 1⃣ ...` com texto descritivo para cada linha.
 
 > Referência complementar: `docs/00--intro/ai-agent-tone.md`.
 
@@ -130,6 +136,7 @@ Travei? Achei bug crítico? Concluí etapa importante? Registre no `docs/10--tas
 4. **Sincronizar Tasks**: confira “Gestão de Tarefas” (Task Atual, Próximas, Recentes).
 5. **Mesa de Raciocínio**: leia hipóteses, evidências e conclusões parciais.
 6. **Atualizar Arquivo**: timestamp em `updated`, seção Daily, Task Atual, Mesa de Raciocínio e Rascunhos quando necessário.
+7. **Troca de Codinome**: se precisar entregar a task a outra persona ou iniciar novo codinome, execute o action `TROCAR-CODINOME` para documentar o handoff antes de renomear arquivos.
 
 ### 🗂️ Estrutura do Arquivo de Identidade
 - Frontmatter · Daily · Contexto Pessoal · Especialidades & Personalidade · Pensamentos Atuais · Gestão de Tarefas · Mesa de Raciocínio · Rascunhos & Notas · Referências Pessoais.
