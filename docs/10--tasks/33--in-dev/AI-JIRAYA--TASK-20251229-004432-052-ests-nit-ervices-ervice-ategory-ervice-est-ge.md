@@ -1,17 +1,19 @@
 ---
 type: task-feature
-title: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::up…
+title: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::ge…
 subtitle: Falha PHPUnit (PDOException)
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
 author: AI-HOKAGE
 status: backlog
 ---
 
-> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::up…
+> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::ge…
 
-# ✅ Task: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::up…
+# ✅ Task: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::ge…
 
-**Corrigir o teste `Tests\Unit\Services\ServiceCategoryServiceTest::up…` que falhou durante a última execução completa do PHPUnit.**
+**Corrigir o teste `Tests\Unit\Services\ServiceCategoryServiceTest::ge…` que falhou durante a última execução completa do PHPUnit.**
+
+> Assumido por **AI-JIRAYA** em 2025-12-29 19:36 após handoff automático do backlog 55--new.
 
 > 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
 >
@@ -22,16 +24,16 @@ status: backlog
 
 ## 📌 Resumo da Falha
 - **Classe**: `Tests\Unit\Services\ServiceCategoryServiceTest`
-- **Método**: `up…`
+- **Método**: `ge…`
 - **Erro Reportado**: `PDOException`
 - **Log Completo**: [phpunit-full-20251228-1943.log](../../80--analyses-wip/phpunit-full-20251228-1943.log)
 
 ## 🧪 Log Bruto
 ```text
-FAILED  Tests\Unit\Services\ServiceCategoryServiceTest > up…  PDOException   
+FAILED  Tests\Unit\Services\ServiceCategoryServiceTest > ge…  PDOException   
   SQLSTATE[40P01]: Deadlock detected: 7 ERROR:  deadlock detected
-DETAIL:  Process 99619 waits for AccessExclusiveLock on relation 224678 of database 22578; blocked by process 99557.
-Process 99557 waits for RowShareLock on relation 224591 of database 22578; blocked by process 99619.
+DETAIL:  Process 99547 waits for AccessExclusiveLock on relation 224678 of database 22578; blocked by process 99502.
+Process 99502 waits for RowShareLock on relation 224591 of database 22578; blocked by process 99547.
 HINT:  See server log for query details.
 
   at tests/Unit/Services/ServiceCategoryServiceTest.php:41
