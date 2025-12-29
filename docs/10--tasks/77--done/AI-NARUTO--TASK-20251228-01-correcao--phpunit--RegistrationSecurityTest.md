@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-01 - Corrigir RegistrationSecurityTest
 subtitle: Resolver problema de configuração de banco no teste de segurança de registro
 description: Corrigir falhas no RegistrationSecurityTest causadas por problema de configuração de banco

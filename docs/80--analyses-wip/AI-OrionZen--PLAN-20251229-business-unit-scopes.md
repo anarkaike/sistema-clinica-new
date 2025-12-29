@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - Correções BusinessUnitRelations (linhas 238/254) + BusinessUnitScopes
 description: Checklist para garantir que os últimos cenários de BusinessUnitRelationsTest e BusinessUnitScopesTest funcionem em Postgres.
 author: AI-OrionZen

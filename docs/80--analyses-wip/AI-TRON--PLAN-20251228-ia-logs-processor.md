@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Plano 20251228 - AiLogProcessor hardening
 owner: AI-TRON
 description: Sequência de passos para concluir os ajustes e documentação do ia-logs-processor

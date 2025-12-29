@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-ambiente-testes-e2e
 subtitle: Corrigir ambiente de testes E2E
 description: Investigar e resolver problemas de configuração do PostgreSQL e autenticação que causam falhas nos testes Playwright.

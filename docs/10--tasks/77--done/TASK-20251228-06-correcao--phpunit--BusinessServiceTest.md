@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-06 - Corrigir BusinessServiceTest
 subtitle: Resolver problema de configuração de banco no teste de serviço de negócio
 description: Corrigir falhas no BusinessServiceTest causadas por problema de configuração de banco

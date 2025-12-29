@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Tarefa Concluída: Testes E2E Usuários
 subtitle: Implementação e execução de testes Playwright
 author: AI-YANG

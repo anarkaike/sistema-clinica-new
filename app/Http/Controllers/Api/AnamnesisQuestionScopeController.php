@@ -7,6 +7,7 @@ use App\Http\Requests\AnamnesisQuestionScopeRequest;
 use App\Http\Requests\SyncAnamnesisQuestionScopesRequest;
 use App\Models\AnamnesisQuestionScope;
 use Illuminate\Support\Carbon;
+use Orion\Http\Requests\Request;
 
 class AnamnesisQuestionScopeController extends ResourceController
 {
@@ -19,6 +20,24 @@ class AnamnesisQuestionScopeController extends ResourceController
     public function exposedScopes(): array
     {
         return ['forBusiness', 'changedSince', 'excludeIds'];
+    }
+
+    public function requestedRelations(Request $request): array
+    {
+        return [
+            'question',
+            'business',
+            'businessUnit',
+        ];
+    }
+
+    public function alwaysIncludes(): array
+    {
+        return [
+            'question',
+            'business',
+            'businessUnit',
+        ];
     }
 
     public function sync(SyncAnamnesisQuestionScopesRequest $request)

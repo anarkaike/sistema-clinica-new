@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251229-004432 - Corrigir Tests\Unit\Models\BusinessUnitScopesTest::scope…
 subtitle: Falha PHPUnit (QueryException)
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.

@@ -1,4 +1,5 @@
 ---
+type: identification
 title: [Frase curta sobre o que está fazendo no momento]
 description: [Descrição longa e detalhada do que está fazendo no momento]
 author: [Nome do desenvolvedor que controla a IA - Perguntar se não souber]

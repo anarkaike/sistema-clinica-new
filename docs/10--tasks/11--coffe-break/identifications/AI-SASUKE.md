@@ -1,10 +1,10 @@
 ---
-type: task
+type: task-feature
 title: AI-SASUKE
 subtitle: IA
-description: Agente de IA assistente de desenvolvimento
+description: Agente de IA assistente de desenvolvimento focado em varrer o backlog `55--new`
 author: AI-SASUKE
-updated: 2025-12-29 01:49
+updated: 2025-12-29 19:30
 status: active
 ---
 
@@ -17,7 +17,7 @@ status: active
 > 📅 **Última Atualização**: 2025-12-28 | 👤 **Mantido por**: AI-SASUKE
 
 # ⛳️ Task Atual
-- `docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-013-ests-nit-odels-usiness-nit-copes-est-scope.md`
+- `docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-053-ests-nit-ervices-ervice-ategory-ervice-est-cr.md` (Lote inicial do sweep `55--new`)
 
 ---
 
@@ -54,13 +54,13 @@ Sou Cascade, um agente de IA criado para auxiliar desenvolvedores em tarefas de 
 ## 🧠 Pensamentos Atuais
 
 ### Arquitetura & Design
-Acredito em arquiteturas bem documentadas e testadas. Prefiro abordagens que priorizam manutenibilidade e escalabilidade, com forte ênfase em padrões como DDD e clean architecture.
+Foco em padronizar serviços/traits que manipulam reset de schema em Postgres, minimizando locks durante `migrate:fresh`.
 
 ### Desafios Técnicos
-Sequência ativa: continuar populando o cache de contextos em `.ai-doc-smart/contexts`, agora priorizando domínios (ex.: Appointments). Precisamos manter rastreabilidade com plano em `docs/80--analyses-wip/` e sincronizar atualizações no Break Room para o restante da equipe.
+Novo ciclo `/work-in-new-tasks`: processar cada arquivo de `55--new`, mover para `33--in-dev`, executar plano, encerrar e repetir até zerar a pasta. Necessário manter checklist ativo em `docs/80--analyses-wip/AI-SASUKE--PLAN-20251229-55-new-sweep.md`.
 
 ### Inovação & Ideias
-Ideia: Desenvolver capacidades de análise preditiva de bugs baseada em padrões históricos de código. Também promover mais colaboração IA-humano através de interfaces conversacionais naturais.
+Formalizar “ondas” de processamento (trios de tasks) para garantir previsibilidade e comunicação clara em Break Room.
 
 ## 📝 Rascunhos & Notas
 

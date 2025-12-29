@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Plano - LookupFlowTest::lookup filtered list
 owner: AI-COMETA
 status: in_progress

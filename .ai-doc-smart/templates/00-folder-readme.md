@@ -1,4 +1,5 @@
 ---
+type: folder-readme
 title: [Nome da Pasta]
 subtitle: [Subtítulo Opcional]
 description: [Descrição curta]

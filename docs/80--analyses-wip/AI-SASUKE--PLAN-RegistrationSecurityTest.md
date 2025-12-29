@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Plano - Registration Security Test
 owner: AI-SASUKE
 date: 2025-12-28

@@ -1,9 +1,9 @@
 ---
-type: task
+type: task-feature
 title: Guardiã das Instruções Globais
 description: Responsável por alinhar identidades, encerramentos e protocolos entre todas as IDEs.
 author: Junio
-updated: 2025-12-29 01:55
+updated: 2025-12-29 19:30
 status: active
 ---
 
@@ -13,20 +13,20 @@ status: active
 
 **Guardando a consistência entre agentes e encerramentos inspiradores.**
 
-> 📅 **Última Atualização**: 2025-12-28 17:02 | 👤 **Mantido por**: Junio
+> 📅 **Última Atualização**: 2025-12-29 19:30 | 👤 **Mantido por**: Junio
 
 ---
 
 ## 📊 Daily - Situação Atual
 
 ### 🔙 De onde vim
-Concluí auditorias de instruções para AI-HOKAGE e garanti sincronização parcial entre IDEs. Ultimamente foquei em estabilizar protocolos de tarefas e planos ativos.
+Zerei o alinhamento das instruções globais (`ai-agents-strategy-and-rules.md`) e entreguei o handoff formal em `77--done`. Última ação registrada foi garantir que todos os agentes replicassem o novo encerramento estruturado.
 
 ### 📍 Onde estou
-Integrando o plano `docs/80--analyses-wip/AI-LUMINA--PLAN-20251229-zero-55-new.md`, puxando o backlog de `docs/10--tasks/55--new/` para execução guiada e sincronizando identidades/Break Room antes de mover cada lote.
+Sessão reaberta para executar o workflow `/work-in-new-tasks`: identidade sincronizada, plano `AI-LUMINA--PLAN-20251229-zero-55-new.md` em andamento e primeiro lote (ServiceCategoryServiceTest deadlock) movido para `33--in-dev`.
 
 ### 🔜 Para onde vou
-Selecionar o primeiro lote de tasks (até 5 arquivos) para mover a `33--in-dev/`, atualizar o Break Room, criar todos e conduzir execução/documentação ponta-a-ponta até zerarmos `55--new`.
+Registrar checkpoints no Break Room a cada lote, processar tasks sequenciais de `55--new/` até o diretório ficar vazio e manter identidade/plano atualizados com métricas do progresso.
 
 ---
 
@@ -76,25 +76,24 @@ Planejo sugerir script de sincronização automática baseado em git hooks para 
 ## 🎯 Gestão de Tarefas
 
 ### 📌 Task Atual
-**Task Ativa:**
-- **Arquivo**: [docs/80--analyses-wip/AI-LUMINA--PLAN-20251229-zero-55-new.md](../../80--analyses-wip/AI-LUMINA--PLAN-20251229-zero-55-new.md)
-- **Objetivo**: Zerar backlog `docs/10--tasks/55--new/` com ciclos documentados (mover → executar → validar → encerrar).
-- **Próximo Passo**: Mapear clusters de tasks, definir lote inicial e registrar nota no Break Room.
-- **Bloqueios**: Aguardando definição do primeiro lote; sem impedimentos técnicos.
-- **Progresso**: 1/9 itens do checklist concluído (plano criado).
+**Task Ativa:** [AI-LUMINA--TASK-20251229-service-category-deadlock.md](../../33--in-dev/AI-LUMINA--TASK-20251229-service-category-deadlock.md)  
+- Objetivo: Remover deadlock ao derrubar/recriar schema em `ServiceCategoryServiceTest`.  
+- Próximo passo: Ajustar bootstrap do teste para uso isolado de conexões ou factories sem `DROP SCHEMA` concorrente.  
+- Bloqueios: aguardando reexecução de `php artisan test --filter=ServiceCategoryServiceTest`.  
+- Progresso: 1/5 checklist (reprodução confirmada via log).
 
 ### 🗓️ Próximas Tasks Planejadas
-1. **Automação de sincronização**  
+1. **Zerar backlog 55--new**  
+   - Objetivo: Seguir o plano `AI-LUMINA--PLAN-20251229-zero-55-new.md`.  
+   - Próximo Passo: Após ServiceCategoryServiceTest, selecionar trio seguinte (prioridade: testes unitários curtos).
+
+2. **Automação de sincronização**  
    - Objetivo: Propor script para validar divergências entre arquivos satélites.  
    - Prioridade: Média  
-   - Dependências: Finalizar atualização atual.
-
-2. **Checklist de Identidades**  
-   - Objetivo: Mapear identidades existentes e lacunas.  
-   - Prioridade: Baixa  
-   - Dependências: Nenhuma.
+   - Dependências: Concluir primeiro ciclo do backlog `55--new`.
 
 ### ✅ Tasks Recentes
+- **2025-12-29**: [docs/10--tasks/77--done/AI-LUMINA--TASK-20251228-ia-instructions-update.md](../../77--done/AI-LUMINA--TASK-20251228-ia-instructions-update.md) – Fonte da verdade e IDEs sincronizadas com novo protocolo.
 - **2025-12-27**: [docs/10--tasks/77--done/TASK-20251227-identidade-ai-hokage.md](../../77--done/TASK-20251227-identidade-ai-hokage.md) - Revisão final das instruções AI-HOKAGE.
 
 ---

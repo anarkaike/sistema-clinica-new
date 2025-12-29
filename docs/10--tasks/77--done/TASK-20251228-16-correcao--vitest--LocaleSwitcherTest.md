@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-16 - Corrigir LocaleSwitcherTest
 subtitle: Resolver problema com aplicação de cores customizadas no teste LocaleSwitcher
 description: Corrigir falha no LocaleSwitcherTest relacionado à aplicação de backgroundColor e textColor via props

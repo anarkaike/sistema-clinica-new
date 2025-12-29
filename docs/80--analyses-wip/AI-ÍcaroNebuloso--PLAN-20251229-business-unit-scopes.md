@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - Correção BusinessUnitScopesTest
 created_at: 2025-12-29 01:50
 owner: AI-ÍcaroNebuloso

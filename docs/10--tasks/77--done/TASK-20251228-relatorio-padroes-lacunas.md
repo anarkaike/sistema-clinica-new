@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Relatório de Padrões e Lacunas
 subtitle: Análise de Conformidade e Lacunas na Documentação
 description: Relatório detalhado dos padrões implementados no projeto e identificação de lacunas na documentação.

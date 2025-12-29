@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-22 - Corrigir ServicePackagesIndexTest
 subtitle: Resolver problema com renderização da página no teste ServicePackagesIndex
 description: Corrigir falha no ServicePackagesIndexTest relacionado à renderização da página

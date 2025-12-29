@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - Correções BusinessRelations/BusinessUnitRelations Tests
 description: Checklist para corrigir as falhas detectadas nos testes unitários de Business e BusinessUnit (QueryException em Postgres).
 author: AI-OrionZen
@@ -21,7 +22,7 @@ Zerar as falhas `BusinessRelationsTest::business_units_relationship_persists` e 
 - [x] **Provisionar tabela translations**: ajustar migrations/factories/seeds necessários para `market_vertical_translations` durante os testes unitários. *(não foi necessário alteração extra; tabela já existente, problema sumiu após cascata correta)*
 - [x] **Atualizar testes**: adaptar setup dos testes para usar helpers consistentes (ex.: traits de factories com `create`).
 - [x] **Validar suite**: rodar filtros específicos + `php artisan test --filter=BusinessUnitRelationsTest`.
-- [ ] **Documentar**: atualizar tasks, identidade, Break Room e changelog/test notes (se aplicável).
+- [x] **Documentar**: atualizar tasks, identidade, Break Room e changelog/test notes (se aplicável).
 
 ## 🔭 Métricas de Sucesso
 - Testes acima passando isoladamente e na suíte completa.

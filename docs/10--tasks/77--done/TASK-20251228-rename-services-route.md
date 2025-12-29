@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-rename-services-route
 subtitle: Renomear rota Services para Procedimentos
 description: Mudar o slug público de /services para /procedimentos e atualizar todas as referências associadas

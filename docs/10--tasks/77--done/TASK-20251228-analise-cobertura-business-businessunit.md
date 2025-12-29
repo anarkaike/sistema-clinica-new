@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Análise de Cobertura de Testes - Business e BusinessUnit
 subtitle: Business e BusinessUnit Services
 description: Análise detalhada da cobertura de testes para Business e BusinessUnit Services, identificando lacunas e propondo melhorias.

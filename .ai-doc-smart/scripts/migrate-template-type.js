@@ -8,8 +8,8 @@ const __dirname = path.dirname(__filename);
 const DOCS_ROOT = path.resolve(__dirname, '../../docs');
 
 const TYPE_MAPPING = {
-  '10--tasks': 'task',
-  '80--analyses-wip': 'analysis'
+  '10--tasks': 'task-feature',
+  '80--analyses-wip': 'analysis-rfc'
 };
 
 function parseFrontmatter(content) {
@@ -21,8 +21,9 @@ function parseFrontmatter(content) {
   };
 }
 
-function hasTypeField(frontmatterContent) {
-  return /^type:\s*|template:\s*/m.test(frontmatterContent);
+function getTypeFromFrontmatter(frontmatterContent) {
+  const match = frontmatterContent.match(/^(?:type|template):\s*(.+)$/m);
+  return match ? match[1].trim() : null;
 }
 
 function processFile(filePath, type) {
@@ -38,32 +39,58 @@ function processFile(filePath, type) {
     const fm = parseFrontmatter(content);
 
     if (!fm) {
-      console.log(`[SKIP] No frontmatter: ${path.basename(filePath)}`);
+      console.log(`[ADD] Adding frontmatter with type '${type}' to ${path.basename(filePath)}`);
+      const newContent = `---\ntype: ${type}\n---\n\n${content}`;
+      try {
+        fs.writeFileSync(filePath, newContent, 'utf8');
+      } catch (writeErr) {
+        if (writeErr.code === 'EACCES') {
+           console.log(`[WARN] EACCES on ${path.basename(filePath)}. Attempting delete-and-recreate...`);
+           try {
+             const stat = fs.statSync(filePath);
+             fs.unlinkSync(filePath);
+             fs.writeFileSync(filePath, newContent, { encoding: 'utf8', mode: stat.mode });
+             console.log(`[SUCCESS] (Recreated) Updated ${path.basename(filePath)}`);
+           } catch (recreateErr) {
+             console.error(`[ERROR] Failed to recreate ${path.basename(filePath)}:`, recreateErr.message);
+           }
+        } else {
+           throw writeErr;
+        }
+      }
       return;
     }
 
-    if (hasTypeField(fm.raw)) {
-      console.log(`[OK] Already has type: ${path.basename(filePath)}`);
+    const currentType = getTypeFromFrontmatter(fm.raw);
+
+    if (currentType === type) {
+      console.log(`[OK] Already has type '${type}': ${path.basename(filePath)}`);
       return;
     }
 
-    // Add type field
-    const newFrontmatterContent = `type: ${type}\n${fm.raw}`;
+    let newFrontmatterContent;
+    if (currentType) {
+      // Replace existing type
+      console.log(`[UPDATE] Changing type from '${currentType}' to '${type}' in ${path.basename(filePath)}`);
+      newFrontmatterContent = fm.raw.replace(/^(type|template):\s*.+$/m, `type: ${type}`);
+    } else {
+      // Add type field
+      console.log(`[ADD] Adding type '${type}' to ${path.basename(filePath)}`);
+      newFrontmatterContent = `type: ${type}\n${fm.raw}`;
+    }
+    
     const newContent = content.replace(fm.fullMatch, `---\n${newFrontmatterContent}\n---`);
 
     try {
       fs.writeFileSync(filePath, newContent, 'utf8');
-      console.log(`[UPDATED] Added type '${type}' to ${path.basename(filePath)}`);
     } catch (writeErr) {
       if (writeErr.code === 'EACCES') {
         console.log(`[WARN] EACCES on ${path.basename(filePath)}. Attempting delete-and-recreate...`);
         try {
-          // Preserve mode if possible, but we might not be able to read stat if not owner? 
-          // Actually stat usually works.
           const stat = fs.statSync(filePath);
           fs.unlinkSync(filePath);
           fs.writeFileSync(filePath, newContent, { encoding: 'utf8', mode: stat.mode });
-          console.log(`[UPDATED] (Recreated) Added type '${type}' to ${path.basename(filePath)}`);
+          console.log(`[SUCCESS] (Recreated) Updated ${path.basename(filePath)}`);
         } catch (recreateErr) {
           console.error(`[ERROR] Failed to recreate ${path.basename(filePath)}:`, recreateErr.message);
         }

@@ -1,9 +1,9 @@
 ---
-type: task
+type: task-feature
 title: Guardiã dos Protocolos de Tarefas
 description: Monitorando integrações MailerSend, testes críticos em PostgreSQL e garantindo que o protocolo docs/10--tasks esteja sempre em dia.
 author: Junio
-updated: 2025-12-29 02:12
+updated: 2025-12-29 19:45
 status: active
 ---
 
@@ -20,13 +20,13 @@ status: active
 ## 📊 Daily - Situação Atual
 
 ### 🔙 De onde vim
-Finalizei os lotes 007–012 (`BusinessUnitRelationsTest` + `BusinessUnitScopesTest`), ajustando `BusinessFactory`/`MarketVerticalFactory`, registrando evidências e movendo tasks para `77--done/`.
+Fechei os lotes 010–019 de `BusinessUnitScopesTest` e normalizei o protocolo `/work-in-new-tasks`, garantindo checklist completo em `33--in-dev` e updates no Break Room.
 
 ### 📍 Onde estou
-Atuando como AI-COMETA no workflow `/work-in-new-tasks`: novo lote 014–016 de `BusinessUnitScopesTest` em `33--in-dev`, plano atualizado e testes prontos para reexecução em Postgres.
+Assumindo oficialmente o backlog `docs/10--tasks/55--new/` após handoff do AI-OrionZen. Plano global em `docs/80--analyses-wip/AI-COMETA--PLAN-20251229-work-in-new-tasks.md` ativo; primeiro card em execução é o #052 (`ServiceCategoryServiceTest::get...`) já movido para `33--in-dev`.
 
 ### 🔜 Para onde vou
-Rodar `php artisan test --filter=BusinessUnitScopesTest`, validar se o patch de traduções permanece estável, documentar tasks 014–016 e puxar o próximo trio da fila.
+Rodar o ciclo completo 55 → 33 → execução → 77 até esvaziar a pasta `55--new`, registrando cada lote, atualizando checklist obrigatório e mantendo rastros no Break Room e nas tasks.
 
 ---
 
@@ -76,26 +76,23 @@ Automatizar o protocolo de movimentação de tasks com scripts Artisan específi
 ## 🎯 Gestão de Tarefas
 
 ### 📌 Tasks Ativas
-1. **AI-COMETA--TASK-20251229-004432-017** – `BusinessUnitScopesTest` (scope linha 163)
-2. **AI-COMETA--TASK-20251229-004432-018** – `BusinessUnitScopesTest` (linha 186)
-3. **AI-COMETA--TASK-20251229-004432-019** – `BusinessUnitScopesTest` (linha 209)
+1. **ServiceCategoryServiceTest (ID 052)** — `docs/10--tasks/33--in-dev/AI-COMETA--TASK-20251229-004432-052-...md`  
+   - Objetivo: eliminar deadlock ao recriar schema Postgres durante `migrate:fresh`.  
+   - Status: em execução (fase de diagnóstico).
+2. **Workflow `/work-in-new-tasks`** — Plano global `AI-COMETA--PLAN-20251229-work-in-new-tasks.md`  
+   - Objetivo: varrer toda a pasta `55--new`.  
+   - Status: iniciado, aguardando ciclo 052 → 054.
 
-**Objetivo do Lote:** garantir que as últimas variações (163/186/209) continuem usando traduções já provisionadas pela factory.
-
-**Próximo Passo:** rodar `php artisan test --filter=BusinessUnitScopesTest`, registrar evidências e preparar o próximo trio.
-
-**Bloqueios:** nenhum.
-
-**Progresso:** 1/5 itens (tasks movidas e plano criado).
+**Bloqueios:** nenhum no momento; precisamos apenas seguir o ciclo e atualizar logs.
 
 ### 🗓️ Próximas Tasks Planejadas
-1. **ServiceCategoryFlowTest Correções**
-   - Objetivo: Ajustar falhas relacionadas a `market_verticals`.
-   - Prioridade: Média
-   - Dependências: Lotes 010–012 concluídos.
+1. **ApiKeyPolicyTest (#032–034)**
+   - Objetivo: Ajustar factories/seeders para evitar FK `business_units_business_id_foreign`.
+   - Prioridade: Alta
+   - Dependências: Mover trio de `55--new` para `33--in-dev` e criar plano dedicado.
 
-2. **UsersSyncTest Ajustes PostgreSQL**
-   - Objetivo: Garantir limpeza compatível com PostgreSQL.
+2. **ServiceCategoryFlowTest Correções**
+   - Objetivo: Ajustar falhas relacionadas a `market_verticals`.
    - Prioridade: Média
    - Dependências: Finalizar lote atual do workflow `/work-in-new-tasks`.
 

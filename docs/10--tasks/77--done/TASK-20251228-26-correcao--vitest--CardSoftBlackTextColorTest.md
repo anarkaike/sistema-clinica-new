@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-26 - Corrigir CardSoftBlackTextColorTest
 subtitle: Resolver problema com cor do texto no modo claro no teste CardSoftBlackTextColor
 description: Corrigir falha no CardSoftBlackTextColorTest relacionado à cor do texto no modo claro

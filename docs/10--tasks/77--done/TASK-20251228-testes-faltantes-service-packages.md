@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Análise de Testes Faltantes - Service Packages
 subtitle: Lista detalhada de testes faltantes para Service Packages e Service Package Items.
 description: Análise detalhada de testes faltantes para Service Packages e Service Package Items, comparando com a cobertura de testes de entidades similares.

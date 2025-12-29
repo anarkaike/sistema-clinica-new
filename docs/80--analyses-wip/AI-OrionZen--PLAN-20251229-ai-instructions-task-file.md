@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - Respostas com referência à task ativa
 description: Ajustar a fonte da verdade das instruções de IA para registrar o arquivo da task ativa abaixo da assinatura e propagar a mudança.
 author: AI-OrionZen

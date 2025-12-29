@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-11 - Corrigir UsersSyncTest
 subtitle: Sync geral deve funcionar em ambiente PostgreSQL único
 description: Ajustar UsersSyncTest para rodar conforme o novo padrão (somente Postgres) garantindo validação de registros alterados/deletados

@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Plano - ApiKeyIntegrationTest::sync with complex scenarios
 owner: AI-COMETA
 status: done

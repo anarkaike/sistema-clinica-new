@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Identifications
 subtitle: Perfis Pessoais e Contexto de Trabalho
 description: Arquivos de identificação pessoal de humanos e agentes de IA, contendo especialidades, tom de voz, contexto de tarefas e histórico de trabalho.

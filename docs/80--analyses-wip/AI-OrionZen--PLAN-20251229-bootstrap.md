@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - Bootstrap da Sessão AI-OrionZen
 description: Preparar terreno (identidade, checklist, alinhamento inicial) antes de assumir uma task técnica.
 author: AI-OrionZen

@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Atualização de Documentação
 subtitle: Verificação e Correção de Documentação
 description: Análise detalhada da documentação existente para identificar e corrigir erros, inconsistências e problemas de formatação.

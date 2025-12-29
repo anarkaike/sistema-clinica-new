@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Plano - TenantContextTest falhando
 author: AI-HINATA
 date: 2025-12-28

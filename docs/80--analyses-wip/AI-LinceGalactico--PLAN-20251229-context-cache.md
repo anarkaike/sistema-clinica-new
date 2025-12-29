@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - Estruturação do cache .ai-doc-smart/contexts
 description: Estratégia para assimilar intenção do usuário, definir taxonomia escalável e preencher ~100 contextos úteis para agentes IDE.
 author: AI-LinceGalactico

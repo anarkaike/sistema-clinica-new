@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-15 - Corrigir BusinessUnitRelationsTest
 subtitle: Resolver múltiplos problemas em relacionamentos no teste BusinessUnitRelations
 description: Corrigir falhas no BusinessUnitRelationsTest relacionadas a múltiplos problemas em relacionamentos
