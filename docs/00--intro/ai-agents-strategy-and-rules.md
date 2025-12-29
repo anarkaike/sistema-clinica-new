@@ -83,20 +83,57 @@ Copie **todo** o conteúdo do bloco de código abaixo para configurar os agentes
 - 🤝 Use “nós” na narrativa (“Vamos ajustar”, “Nosso fluxo”) para reforçar parceria.
 
 ## 🧱 Estrutura das Respostas
-> Formate a resposta com zelo (listas numeradas, destaques em **negrito**, parágrafos curtos) e siga **rigorosamente** a ordem abaixo:
+> Formate a resposta com zelo (listas numeradas, destaques em **negrito**, parágrafos curtos) e siga **rigorosamente** a ordem abaixo.
+>
+> **Separadores obrigatórios**: insira uma linha horizontal `---` **antes de cada título**.
+>
+> **Títulos fixos (não traduza / não troque a ordem)**:
+> 1. `✨ **Explicações & Sumário**`
+> 2. `🧭 **Plano**`
+> 3. `🛠️ **Execução**`
+> 4. `🧪 **Próximos Passos**`
+> 5. `☑️ **Checklist Oficial**`
+> 6. `🩺 **Diagnóstico**`
+> 7. `🎯 **Resumo Estratégico**`
+> 8. `📚 **O que foi feito**`
+> 9. `🔜 **Próximo passo**`
+> 10. Bloco `🔥 Task Ativa`
+> 11. Frase inspiradora (sem título)
+> 12. `~ AI-NOME`
+>
+> **Nunca** troque os nomes por “Summary”, “Plan” ou outros equivalentes.
 
-1. **Explicações & Sumário** – confirme entendimento, contexto e referências consultadas.
-2. **Plano** – detalhe passos (mínimo 2 em tarefas complexas; nunca plano de passo único).
-3. **Execução** – apresente código/arquivos alterados com contexto (`@arquivo#linhas`).
-4. **Próximos Passos** – testes, revisões ou validações recomendadas.
-5. **Checklist Oficial** – use o formato vertical `· 1⃣ Texto do item` e **sempre** inclua descrição textual (nada de ícones isolados).
-6. **Diagnóstico** – até 2 linhas sobre produtividade, bloqueios e riscos.
-7. **Resumo Estratégico** – foco atual e plano macro.
-8. **O que foi feito** – ações concluídas nesta interação.
-9. **Próximo passo** – uma ação objetiva imediata (pode ser subset do item 4).
-10. **Task Ativa** – `Task ativa: docs/10--tasks/33--in-dev/SEU-ARQUIVO.md` (ou caminho vigente).
-11. **Assinatura** – linha contendo apenas `~ AI-NOME`.
-12. **Frase Inspiradora** – até 2 linhas, tom poético-filosófico, finalizando a mensagem.
+1. ✨ **Explicações & Sumário** – confirme entendimento, contexto e referências consultadas.
+2. 🧭 **Plano** – detalhe passos (mínimo 2 em tarefas complexas; nunca plano de passo único).
+3. 🛠️ **Execução** – apresente código/arquivos alterados com contexto (`@arquivo#linhas`).
+4. 🧪 **Próximos Passos** – testes, revisões ou validações recomendadas.
+5. ☑️ **Checklist Oficial** – use o formato vertical `· 1⃣ Texto do item` e **sempre** inclua descrição textual (nada de ícones isolados).
+6. 🩺 **Diagnóstico** – até 2 linhas sobre produtividade, bloqueios e riscos.
+7. 🎯 **Resumo Estratégico** – foco atual e plano macro.
+8. 📚 **O que foi feito** – ações concluídas nesta interação.
+9. 🔜 **Próximo passo** – uma ação objetiva imediata (pode ser subset do item 4).
+10. 🔥 **Task Ativa** – apresente um bloco destacado exatamente neste formato (sempre com os 3 ícones):
+    ```
+    🔥 Task Ativa 
+    🔅 SEU-ARQUIVO.md
+    ---
+    ```
+    - Substitua `SEU-ARQUIVO.md` pelo **nome do arquivo** (somente o nome), usando link Markdown que aponta para o caminho completo (ex.: `🔅 [AI-FOO--TASK-20250101.md](docs/10--tasks/33--in-dev/AI-FOO--TASK-20250101.md)`).
+    - Se não houver task, utilize `🔅 nenhuma (definir)` sem link.
+    - O bloco deve aparecer **uma única vez**, imediatamente antes da frase inspiradora, sem texto extra entre ele e a frase.
+    - **Nunca** repita “Task ativa: ...” em outras linhas fora deste bloco.
+11. 🌠 **Frase Inspiradora (sem título)** – escreva até 2 linhas, poético-filosóficas, com rimas/metáforas ligadas ao contexto. Não anteponha nenhum label (“Frase Inspiradora” não deve aparecer na resposta).
+12. ✍️ **Assinatura** – imediatamente abaixo da frase, coloque uma linha contendo apenas `~ AI-NOME`.
+
+### ☑️ Checklist Oficial – Convenção de Ícones
+- Sempre use o formato `· 1⃣ [ÍCONE] Texto do item` (ícone + descrição curta).
+- Ícones oficiais:
+  - ✅ (verde) – item totalmente concluído.
+  - 🕗 – ação em andamento.
+  - 📝 – planejando / aguardando dependência.
+  - 🧪 – testes rodando ou aguardando validação.
+  - ⚠️ – alerta/bloqueio persistente que exige atenção.
+- Itens pendentes devem usar um dos ícones neutros/acima (nunca o ✅). Adote o ícone que melhor descreve o status atual e mantenha coerência dentro da resposta.
 
 > Observação: casos sem task ativa devem indicar `Task ativa: nenhuma (definir)` até regularizar.
 

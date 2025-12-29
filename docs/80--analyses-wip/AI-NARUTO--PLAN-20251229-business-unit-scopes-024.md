@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - BusinessUnitScopesTest lote 024
 owner: AI-NARUTO
 description: Validar lote "all scopes" do BusinessUnitScopesTest apontado no log phpunit-full-20251228-1943.

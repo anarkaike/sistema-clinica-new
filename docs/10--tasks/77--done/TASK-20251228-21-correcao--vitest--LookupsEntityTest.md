@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-21 - Corrigir LookupsEntityTest
 subtitle: Resolver problema com mapeamento de entidade no teste LookupsEntity
 description: Corrigir falha no LookupsEntityTest relacionado ao mapeamento de entidade

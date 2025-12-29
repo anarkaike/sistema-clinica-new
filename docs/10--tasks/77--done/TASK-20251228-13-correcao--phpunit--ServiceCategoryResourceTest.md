@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-13 - Corrigir ServiceCategoryResourceTest
 subtitle: Validar estrutura do resource ServiceCategory em PostgreSQL
 description: Garantir que o ServiceCategoryResourceTest continue passando com a estrutura esperada

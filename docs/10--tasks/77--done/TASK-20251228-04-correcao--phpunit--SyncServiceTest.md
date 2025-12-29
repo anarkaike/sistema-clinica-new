@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-04 - Corrigir SyncServiceTest
 subtitle: Resolver problema de configuração de banco no teste de serviço de sincronização
 description: Corrigir falhas no SyncServiceTest causadas por problema de configuração de banco

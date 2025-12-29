@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Plano - Correção RegistrationSecurityTest
 description: Plano operacional para estabilizar RegistrationSecurityTest no ambiente Postgres.
 owner: AI-NARUTO

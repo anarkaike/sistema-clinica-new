@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-10 - Corrigir UsersSyncEdgeTest
 subtitle: Falha em filtros de deleted since devido à limpeza agressiva do SQLite
 description: Ajustar UsersSyncEdgeTest para que não tente alterar sqlite_master e valide corretamente as janelas de sincronização

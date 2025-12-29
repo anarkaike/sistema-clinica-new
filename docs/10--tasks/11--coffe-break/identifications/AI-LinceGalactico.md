@@ -1,4 +1,5 @@
 ---
+type: task-feature
 title: Cartografando contextos para IA
 description: Sessão dedicada a estruturar o cache .ia-doc-smart/contexts, desenhando taxonomias úteis e planos de evolução para agentes IDE.
 author: Junio

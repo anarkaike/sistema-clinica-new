@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-19 - Corrigir ListPatientsTest
 subtitle: Resolver problema com renderização de nome e subtítulo no teste ListPatients
 description: Corrigir falha no ListPatientsTest relacionado à renderização de nome e subtítulo

@@ -1,3 +1,7 @@
+---
+type: analysis-rfc
+---
+
 # 🕵️ Análise de Falhas de Autenticação - AI-SAKURA
 
 > **Data**: 2025-12-28

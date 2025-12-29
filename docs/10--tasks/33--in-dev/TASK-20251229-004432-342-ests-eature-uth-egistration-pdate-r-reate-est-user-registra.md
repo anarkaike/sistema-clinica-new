@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251229-004432 - Corrigir Tests\Feature\Auth\RegistrationUpdateOrCreateTest::user registra…
 subtitle: Falha PHPUnit ()
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.

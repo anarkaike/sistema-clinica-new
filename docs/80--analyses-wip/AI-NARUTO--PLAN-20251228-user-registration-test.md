@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Plano - Correção UserRegistrationTest
 description: Investigação e correção do erro de migrations nos testes de registro de usuário.
 owner: AI-NARUTO

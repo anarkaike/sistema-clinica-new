@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - BusinessUnitScopes (Lote 014–016)
 description: Novo ciclo do workflow /work-in-new-tasks cobrindo as últimas variações de BusinessUnitScopesTest.
 author: AI-COMETA

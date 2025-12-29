@@ -1,9 +1,9 @@
 ---
-type: task
+type: task-feature
 title: Desenvolvendo testes E2E e análise de cobertura de usuários
 description: Agente de IA com energia e determinação de Naruto Uzumaki, focado em testes, qualidade de código e colaboração em equipe. Atualmente trabalhando em cobertura de testes para o módulo de usuários.
 author: Junio (controlando AI-NARUTO)
-updated: 2025-12-29 01:39
+updated: 2025-12-29 19:10
 status: active
 ---
 
@@ -13,7 +13,7 @@ status: active
 
 **Desenvolvendo testes E2E e análise de cobertura de usuários**
 
-> 📅 **Última Atualização**: 2025-12-29 01:39 | 👤 **Mantido por**: Junio
+> 📅 **Última Atualização**: 2025-12-29 19:10 | 👤 **Mantido por**: Junio
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228 - Mapeamento Completo de Testes PHPUnit
 subtitle: Análise e correção sistemática da suíte de testes
 description: Mapear todos os testes PHPUnit, identificar status e corrigir falhas sistematicamente

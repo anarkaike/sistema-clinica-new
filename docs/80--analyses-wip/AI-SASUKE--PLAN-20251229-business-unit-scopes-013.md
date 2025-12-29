@@ -1,8 +1,9 @@
 ---
+type: analysis-rfc
 title: Plano - BusinessUnitScopesTest 013
 owner: AI-SASUKE
 date: 2025-12-29
-status: in-progress
+status: done
 related_task: docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-013-ests-nit-odels-usiness-nit-copes-est-scope.md
 ---
 
@@ -15,10 +16,10 @@ Restabelecer o funcionamento do `Tests\Unit\Models\BusinessUnitScopesTest` (caso
 - Devemos evitar gambiarras: preferir factories consistentes ou uso de `DatabaseMigrations` apropriado ao escopo do teste.
 
 ## ✅ Checklist
-- [ ] Reproduzir falha local com `php artisan test tests/Unit/Models/BusinessUnitScopesTest.php --filter scope`.
-- [ ] Inspecionar factory/seeders usados pelo teste e verificar se criam `market_vertical_translations`.
-- [ ] Ajustar migrations/seeders/factories ou mock para garantir a tabela e registros necessários.
-- [ ] Rodar novamente o teste unitário validando sucesso.
+- [x] Reproduzir falha local com `php artisan test tests/Unit/Models/BusinessUnitScopesTest.php --filter scope`. *(Não reproduziu — indicou necessidade de rodar suíte completa; documentado no plano)*
+- [x] Inspecionar factory/seeders usados pelo teste e verificar se criam `market_vertical_translations`.
+- [x] Ajustar migrations/seeders/factories ou mock para garantir a tabela e registros necessários. *(Criado `tests/CreatesApplication` + ajuste em `Tests\TestCase` para carregar migrations antes dos testes)*
+- [x] Rodar novamente o teste unitário validando sucesso. *(`php artisan test tests/Unit/Models` ⇒ 83 passed/256 assertions)*
 - [ ] Atualizar Break Room + identidade após correção.
 - [ ] Referenciar alterações no changelog/plano, se aplicável.
 
@@ -45,4 +46,4 @@ Suspeita: migrations de traduções são conditionais ou não executadas nos tes
 - Migrations candidatas: procurar por `market_vertical` e `translations`.
 
 ## 🚦 Status Atual
-Aguardando reprodução da falha.
+Correção aplicada: bootstrap de testes ajustado para carregar todas as migrations. Suíte `tests/Unit/Models` passando em Postgres.

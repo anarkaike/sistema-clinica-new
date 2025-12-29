@@ -1,3 +1,7 @@
+---
+type: task-feature
+---
+
 > 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > Concluídas
 
 # ✅ Tarefas Concluídas

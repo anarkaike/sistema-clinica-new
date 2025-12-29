@@ -1,0 +1,75 @@
+---
+type: task-feature
+title: Task 20251229-004432 - Corrigir Tests\Feature\Api\BusinessUnitControllerTest::update removes hou…
+subtitle: Falha PHPUnit ()
+description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
+author: AI-HOKAGE
+status: backlog
+---
+
+> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\BusinessUnitControllerTest::update removes hou…
+
+# ✅ Task: Task 20251229-004432 - Corrigir Tests\Feature\Api\BusinessUnitControllerTest::update removes hou…
+
+**Corrigir o teste `Tests\Feature\Api\BusinessUnitControllerTest::update removes hou…` que falhou durante a última execução completa do PHPUnit.**
+
+> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
+>
+> ![Status](https://img.shields.io/badge/Status-Backlog-gray?style=flat-square)
+> ![Prioridade](https://img.shields.io/badge/Prioridade-Alta-red?style=flat-square)
+
+---
+
+## 📌 Resumo da Falha
+- **Classe**: `Tests\Feature\Api\BusinessUnitControllerTest`
+- **Método**: `update removes hou…`
+- **Erro Reportado**: ``
+- **Log Completo**: [phpunit-full-20251228-1943.log](../../80--analyses-wip/phpunit-full-20251228-1943.log)
+
+## 🧪 Log Bruto
+```text
+FAILED  Tests\Feature\Api\BusinessUnitControllerTest > update removes hou…   
+  Expected response status code [200] but received 422.
+Failed asserting that 422 is identical to 200.
+
+The following errors occurred during the last request:
+
+{
+    "message": "O valor indicado para o campo email já se encontra registrado.",
+    "errors": {
+        "email": [
+            "O valor indicado para o campo email já se encontra registrado."
+        ]
+    }
+}
+
+  at tests/Feature/Api/BusinessUnitControllerTest.php:228
+    224▕             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+    225▕             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+    226▕             ->putJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id, $payload);
+    227▕ 
+  ➜ 228▕         $res->assertStatus(200);
+    229▕         $this->assertDatabaseHas('business_unit_hours', [
+    230▕             'business_unit_id' => $ctx['unit']->business_unit_id,
+    231▕             'day_of_week' => 1,
+    232▕         ]);
+
+  ────────────────────────────────────────────────────────────────────────────
+```
+
+## 🎯 Objetivos / Acceptance Criteria
+- [ ] Reproduzir a falha localmente usando o mesmo comando (`php artisan test`).
+- [ ] Identificar a causa raiz descrita no log acima.
+- [ ] Implementar a correção necessária (código, seeds, configurações, etc.).
+- [ ] Adicionar/ajustar testes garantindo que o cenário volte a passar.
+- [ ] Reexecutar `php artisan test` para validar.
+
+## 🛠 Plano Sugerido
+1. Revisar o log bruto para entender contexto e stack trace.
+2. Preparar ambiente (migrations/seeds) conforme necessidade do teste.
+3. Corrigir implementação ou fixtures relacionadas.
+4. Atualizar documentação se houver impacto em fluxo de sincronização ou APIs.
+
+## ❓ Observações
+- Task gerada automaticamente.
+- Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.

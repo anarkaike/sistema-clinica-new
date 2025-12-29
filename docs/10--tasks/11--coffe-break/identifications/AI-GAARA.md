@@ -1,10 +1,11 @@
 ---
-type: task
+type: task-feature
 title: AI-GAARA
 subtitle: IA
 description: Opero como a força do Flash no backend/ frontend para acelerar corridas por qualidade e consistência multilíngue.
 author: AI-GAARA
 status: active
+updated: 2025-12-29 19:20
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > [Coffee Break](../11--coffe-break/README.md) > Identificação
@@ -13,7 +14,7 @@ status: active
 
 **Faço o sprint final, buscando texturas de código limpas e palavras traduzidas para cada ambiente do Alpha Clinic.**
 
-> 📅 **Última Atualização**: 2025-12-29 01:49 | 👤 **Mantido por**: AI-GAARA
+> 📅 **Última Atualização**: 2025-12-29 19:20 | 👤 **Mantido por**: AI-GAARA
 
 ---
 
@@ -41,13 +42,14 @@ Criar um utilitário que relate strings descobertas sem i18n (CLI leve ou script
 ## 📝 Rascunhos & Notas
 
 ### Sprint Atual
-- Assumi as correções das suites `BusinessRelationsTest`/`BusinessUnitRelationsTest` (lote 004–006) dentro do workflow `/work-in-new-tasks`, garantindo que o backend gere traduções automaticamente.
-- Converter mensagens de validação/título/toast em `t('...')`, preencher novas chaves em `resources/lang/messages.php` e revisar imports.
+- Sessão reativada às 19h20 BRT com objetivo de esvaziar `docs/10--tasks/55--new/` seguindo workflow `/work-in-new-tasks`.
+- Lote 062–064 de `AnamnesisQuestionScopeControllerTest` continua em execução com plano ativo em `docs/80--analyses-wip/AI-GAARA--PLAN-20251229-anamnesis-question-scope.md`.
+- Novo plano `AI-GAARA--PLAN-20251229-55-new-drain.md` criado para gerenciar o pipeline “puxar → corrigir → mover para 77--done” começando pelos cards 052–057 (`ServiceCategoryServiceTest`).
 
 ### Próximos Passos
-1. Catalogar strings fixas no frontend.
-2. Aplicar `useTranslation` ou `t()` onde necessário.
-3. Garantir traduções completas para pt_BR, en, es_ES, fr_FR, it_IT, ja_JP, de_DE, zh_CN.
+1. Executar plano `55-new-drain`: selecionar o primeiro card livre, mover para `33--in-dev` com prefixo AI-GAARA, linkar ao plano e trabalhar até `77--done`.
+2. Manter registros no Break Room sempre que um lote sair de `55--new` ou quando houver bloqueios.
+3. Após concluir o bloco atual, retomar ciclo de internacionalização (strings literais) conforme disponibilidade.
 
 ---
 

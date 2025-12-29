@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 00043 - Cobertura de testes Lookup
 subtitle: Expandir testes backend e frontend do sistema de lookups
 description: Resolver lacunas de testes listadas na análise de cobertura para garantir robustez nos hooks, API layer e camada de backend.

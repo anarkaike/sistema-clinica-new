@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228 - Testes de Frontend (Users)
 subtitle: Sub-tarefa de Cobertura de Testes
 description: Garantir cobertura de Unit/Component Tests para componentes Vue de usuários.

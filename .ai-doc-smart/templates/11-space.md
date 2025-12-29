@@ -1,4 +1,5 @@
 ---
+type: space
 title: [Nome da Sala]
 subtitle: [Tipo - Break Room ou Meet Room]
 description: [Breve descrição do propósito da sala social]

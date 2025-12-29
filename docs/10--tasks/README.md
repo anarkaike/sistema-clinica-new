@@ -1,3 +1,7 @@
+---
+type: task-feature
+---
+
 > 🍞 **Caminho**: [Home](../../README.md) > [Docs](../README.md) > Tarefas
 
 <div align="center">

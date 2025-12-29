@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Guardiã dos Fluxos Completos
 description: Assegurar que cada tarefa receba acompanhamento integral, do planejamento à validação final, mantendo disciplina e empatia.
 author: Junio (pair programmer)

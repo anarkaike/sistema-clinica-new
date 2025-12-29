@@ -1,0 +1,64 @@
+---
+type: task-feature
+title: Task 20251229-004432 - Corrigir Tests\Feature\DocsAndPingTest::docs json endpoint serves file
+subtitle: Falha PHPUnit ()
+description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
+author: AI-HOKAGE
+status: backlog
+---
+
+> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\DocsAndPingTest::docs json endpoint serves file
+
+# ✅ Task: Task 20251229-004432 - Corrigir Tests\Feature\DocsAndPingTest::docs json endpoint serves file
+
+**Corrigir o teste `Tests\Feature\DocsAndPingTest::docs json endpoint serves file` que falhou durante a última execução completa do PHPUnit.**
+
+> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
+>
+> ![Status](https://img.shields.io/badge/Status-Backlog-gray?style=flat-square)
+> ![Prioridade](https://img.shields.io/badge/Prioridade-Alta-red?style=flat-square)
+
+---
+
+## 📌 Resumo da Falha
+- **Classe**: `Tests\Feature\DocsAndPingTest`
+- **Método**: `docs json endpoint serves file`
+- **Erro Reportado**: ``
+- **Log Completo**: [phpunit-full-20251228-1943.log](../../80--analyses-wip/phpunit-full-20251228-1943.log)
+
+## 🧪 Log Bruto
+```text
+FAILED  Tests\Feature\DocsAndPingTest > docs json endpoint serves file       
+  Expected response status code [200] but received 403.
+Failed asserting that 403 is identical to 200.
+
+  at tests/Feature/DocsAndPingTest.php:20
+     16▕ 
+     17▕     public function test_docs_json_endpoint_serves_file()
+     18▕     {
+     19▕         $resp = $this->get('/api/v1/docs');
+  ➜  20▕         $resp->assertStatus(200);
+     21▕     }
+     22▕ 
+     23▕     public function test_docs_ui_endpoint_serves_file()
+     24▕     {
+
+  ────────────────────────────────────────────────────────────────────────────
+```
+
+## 🎯 Objetivos / Acceptance Criteria
+- [ ] Reproduzir a falha localmente usando o mesmo comando (`php artisan test`).
+- [ ] Identificar a causa raiz descrita no log acima.
+- [ ] Implementar a correção necessária (código, seeds, configurações, etc.).
+- [ ] Adicionar/ajustar testes garantindo que o cenário volte a passar.
+- [ ] Reexecutar `php artisan test` para validar.
+
+## 🛠 Plano Sugerido
+1. Revisar o log bruto para entender contexto e stack trace.
+2. Preparar ambiente (migrations/seeds) conforme necessidade do teste.
+3. Corrigir implementação ou fixtures relacionadas.
+4. Atualizar documentação se houver impacto em fluxo de sincronização ou APIs.
+
+## ❓ Observações
+- Task gerada automaticamente.
+- Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.

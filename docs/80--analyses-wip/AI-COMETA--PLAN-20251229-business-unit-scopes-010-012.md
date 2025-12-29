@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - BusinessUnitScopes (Lote 010–012)
 description: Checklist para corrigir os três cenários restantes de BusinessUnitScopesTest em Postgres.
 author: AI-COMETA

@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Plano - Cobertura de Testes Lookup
 owner: AI-HINATA
 created_at: 2025-12-28 19:30

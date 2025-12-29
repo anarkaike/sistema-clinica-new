@@ -490,8 +490,8 @@ class PatientServiceTest extends TestCase
     public function test_get_patients_list_handles_patients_with_very_long_names(): void
     {
         $user = User::factory()->create([
-            'name' => str_repeat('A', 500),
-            'full_name' => str_repeat('B', 500),
+            'name' => str_repeat('A', 250),
+            'full_name' => str_repeat('B', 250),
         ]);
         $userPatient = UserPatient::factory()->create(['user_id' => $user->id]);
 

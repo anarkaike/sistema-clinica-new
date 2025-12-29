@@ -1,3 +1,7 @@
+---
+type: analysis-rfc
+---
+
 
   [37;44m INFO [39;49m---
 title: Análise - Output do composer test

@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-24 - Corrigir CardHeaderSoftTextDarkTest
 subtitle: Resolver problema com cor do texto no header no teste CardHeaderSoftTextDark
 description: Corrigir falha no CardHeaderSoftTextDarkTest relacionado à cor do texto no header

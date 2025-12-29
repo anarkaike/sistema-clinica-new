@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - AI-LUMINA - Zerar backlog de docs/10--tasks/55--new
 description: Coordenação documental e operacional para mover e executar todos os itens do backlog "new".
 author: AI-LUMINA
@@ -16,14 +17,20 @@ Garantir que o backlog `docs/10--tasks/55--new/` seja esvaziado de forma control
 
 ## 📋 Checklist Operacional
 - [ ] Mapear clusters por domínio (unit tests, feature tests, sync services, auth, etc.).
-- [ ] Selecionar o primeiro lote priorizado (até 5 arquivos) e justificar critérios.
-- [ ] Atualizar identidade + registrar nota no Break Room detalhando o lote.
-- [ ] Mover lote para `docs/10--tasks/33--in-dev/` com frontmatter/status ajustados.
+- [x] Selecionar o primeiro lote priorizado (até 5 arquivos) e justificar critérios.
+- [x] Atualizar identidade + registrar nota no Break Room detalhando o lote.
+- [x] Mover lote para `docs/10--tasks/33--in-dev/` com frontmatter/status ajustados.
 - [ ] Criar/atualizar todos (via `update_plan` ou checklist local) por task.
 - [ ] Executar correções/tests por task e citar evidências (phpunit, logs, etc.).
 - [ ] Documentar resultados nas tasks, plano e identidade (incluindo validações executadas).
 - [ ] Repetir para novos lotes até `55--new` ficar vazio.
 - [ ] Concluir com task → `77--done/`, plano → `done`, identidade atualizada.
+
+## 🔁 Lotes Ativos
+
+| Lote | Arquivo Original (`55--new`) | Status Atual | Observações |
+| --- | --- | --- | --- |
+| 01 | `TASK-20251229-004432-051-...ServiceCategoryServiceTest` | Em `33--in-dev` como `AI-LUMINA--TASK-20251229-service-category-deadlock.md` | Deadlock reproduzido; em correção para remover `DROP SCHEMA` concorrente. |
 
 ## 🗺️ Estratégia
 1. **Diagnóstico**: inspecionar nomes para descobrir dependências compartilhadas (ex.: factories quebradas).

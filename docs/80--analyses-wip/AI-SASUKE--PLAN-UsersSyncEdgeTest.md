@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Plano - UsersSyncEdgeTest
 owner: AI-SASUKE
 date: 2025-12-28

@@ -32,20 +32,27 @@ class NotificationSettingSyncTest extends TestCase
         return compact('mv', 'plan', 'business', 'businessUnit', 'user', 'role', 'token');
     }
 
+    protected function createNotificationSetting(array $ctx, array $attributes = []): NotificationSetting
+    {
+        if (! array_key_exists('business_unit_id', $attributes)) {
+            $businessUnit = BusinessUnit::factory()->create(['business_id' => $ctx['business']->business_id]);
+            $attributes['business_unit_id'] = $businessUnit->business_unit_id;
+        }
+
+        $defaults = [
+            'business_id' => $ctx['business']->business_id,
+            'user_id' => $ctx['user']->id,
+        ];
+
+        return NotificationSetting::factory()->create(array_merge($defaults, $attributes));
+    }
+
     public function test_sync_returns_all_settings_when_no_updated_since(): void
     {
         $ctx = $this->bootTenant();
 
-        $setting1 = NotificationSetting::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $ctx['user']->id,
-        ]);
-        $setting2 = NotificationSetting::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $ctx['user']->id,
-        ]);
+        $setting1 = $this->createNotificationSetting($ctx);
+        $setting2 = $this->createNotificationSetting($ctx);
 
         $response = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
@@ -67,16 +74,10 @@ class NotificationSettingSyncTest extends TestCase
     {
         $ctx = $this->bootTenant();
 
-        $setting1 = NotificationSetting::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $ctx['user']->id,
+        $setting1 = $this->createNotificationSetting($ctx, [
             'updated_at' => Carbon::now()->subMinutes(5),
         ]);
-        $setting2 = NotificationSetting::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $ctx['user']->id,
+        $setting2 = $this->createNotificationSetting($ctx, [
             'updated_at' => Carbon::now()->subMinutes(1),
         ]);
 
@@ -99,16 +100,8 @@ class NotificationSettingSyncTest extends TestCase
     {
         $ctx = $this->bootTenant();
 
-        $setting1 = NotificationSetting::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $ctx['user']->id,
-        ]);
-        $setting2 = NotificationSetting::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $ctx['user']->id,
-        ]);
+        $setting1 = $this->createNotificationSetting($ctx);
+        $setting2 = $this->createNotificationSetting($ctx);
 
         $response = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
@@ -127,16 +120,8 @@ class NotificationSettingSyncTest extends TestCase
     {
         $ctx = $this->bootTenant();
 
-        $setting1 = NotificationSetting::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $ctx['user']->id,
-        ]);
-        $setting2 = NotificationSetting::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $ctx['user']->id,
-        ]);
+        $setting1 = $this->createNotificationSetting($ctx);
+        $setting2 = $this->createNotificationSetting($ctx);
 
         $since = Carbon::now()->subMinutes(1)->toIso8601String();
         $setting2->delete();
@@ -159,18 +144,13 @@ class NotificationSettingSyncTest extends TestCase
     {
         $ctx = $this->bootTenant();
 
-        $setting1 = NotificationSetting::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $ctx['user']->id,
-        ]);
+        $setting1 = $this->createNotificationSetting($ctx);
 
         $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
         $businessUnit2 = BusinessUnit::factory()->create(['business_id' => $business2->business_id]);
-        $setting2 = NotificationSetting::factory()->create([
+        $setting2 = $this->createNotificationSetting($ctx, [
             'business_id' => $business2->business_id,
             'business_unit_id' => $businessUnit2->business_unit_id,
-            'user_id' => $ctx['user']->id,
         ]);
 
         $response = $this
@@ -242,22 +222,13 @@ class NotificationSettingSyncTest extends TestCase
     {
         $ctx = $this->bootTenant();
 
-        $setting1 = NotificationSetting::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $ctx['user']->id,
+        $setting1 = $this->createNotificationSetting($ctx, [
             'updated_at' => Carbon::now()->subMinutes(5),
         ]);
-        $setting2 = NotificationSetting::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $ctx['user']->id,
+        $setting2 = $this->createNotificationSetting($ctx, [
             'updated_at' => Carbon::now()->subMinutes(1),
         ]);
-        $setting3 = NotificationSetting::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $ctx['user']->id,
+        $setting3 = $this->createNotificationSetting($ctx, [
             'updated_at' => Carbon::now()->subMinutes(1),
         ]);
 

@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - Zerar backlog de docs/10--tasks/55--new
 description: Estratégia em lotes para mover, priorizar e executar todas as tasks atualmente estacionadas no backlog "new".
 author: AI-OrionZen

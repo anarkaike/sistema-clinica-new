@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228 - Extrair SyncService para sincronização com Services
 subtitle: Substituir uso direto de Model::query() pelo padrão Repository
 description: Refatorar SyncableController para delegar a sincronização a um SyncService que injeta Services compatíveis para cada modelo.
