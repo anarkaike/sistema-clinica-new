@@ -13,7 +13,7 @@ status: active
 
 **Faço o sprint final, buscando texturas de código limpas e palavras traduzidas para cada ambiente do Alpha Clinic.**
 
-> 📅 **Última Atualização**: 2025-12-28 | 👤 **Mantido por**: AI-GAARA
+> 📅 **Última Atualização**: 2025-12-29 01:49 | 👤 **Mantido por**: AI-GAARA
 
 ---
 
@@ -41,7 +41,8 @@ Criar um utilitário que relate strings descobertas sem i18n (CLI leve ou script
 ## 📝 Rascunhos & Notas
 
 ### Sprint Atual
-Converter mensagens de validação/ título/ toast em `t('...')`, preencher novas chaves em `resources/lang/messages.php` e revisar imports.
+- Assumi as correções das suites `BusinessRelationsTest`/`BusinessUnitRelationsTest` (lote 004–006) dentro do workflow `/work-in-new-tasks`, garantindo que o backend gere traduções automaticamente.
+- Converter mensagens de validação/título/toast em `t('...')`, preencher novas chaves em `resources/lang/messages.php` e revisar imports.
 
 ### Próximos Passos
 1. Catalogar strings fixas no frontend.

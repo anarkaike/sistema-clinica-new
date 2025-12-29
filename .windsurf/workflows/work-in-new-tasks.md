@@ -1,0 +1,7 @@
+- Perfeito.
+- Finalizou o protocolo @docs/10--tasks da task atual? Se não continue.
+- Pegue outra task na pasta new caso tenha concluído a atual.
+- Quero que trabalhe em todas as tasks da pasta news, uma apos a outra. 
+- Pode pegar até 3 paralelas se forem corelacionadas, mas priorize concluir uma por vez. 
+- Leia o contexto .ai-doc-smart/contexts/project--tasks.context.md (Verifique a data da ultima atualização desse contexto, se hé mais de 1 hora ou não tem task para pegar, refaça a analise de todos os arquivos .md da pasta tasks)
+- Prossiga com a task selecionada após verificar o contexto e garantir que o arquivo .context.md está atualizado.

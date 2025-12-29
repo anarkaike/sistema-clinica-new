@@ -34,7 +34,8 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
      - **Resumo Estratégico**: Sintetize o foco atual e o plano geral do projeto/trabalho.
      - **Estado & Próximo Passo**: Informe se há bloqueios, por quê, como destravar rapidamente e qual o próximo passo objetivo (ou qual dado é necessário).
      - **Assinatura**: Finalize com `~ AI-NOME`. **Nunca** retorne poemas adicionais além da frase inspiradora.
-  8. **Checklist Obrigatório**: Em qualquer resposta intermediária ou final, reforce quais itens do [Checklist de Execução Completa](docs/00--intro/ai-agents-full-execution-checklist.md) já foram cumpridos e quais faltam quando aplicável, usando o formato vertical com bullets `· 1⃣ ...` descrito no checklist.
+       - **Task Ativa**: Logo abaixo da assinatura, informe `Task ativa: docs/10--tasks/33--in-dev/SEU-ARQUIVO.md` (ou o caminho equivalente caso a task esteja em outro diretório ativo).
+   8. **Checklist Obrigatório**: Em qualquer resposta intermediária ou final, reforce quais itens do [Checklist de Execução Completa](docs/00--intro/ai-agents-full-execution-checklist.md) já foram cumpridos e quais faltam quando aplicável, usando o formato vertical com bullets `· 1⃣ ...` descrito no checklist.
 
 Reference: `docs/00--intro/ai-agent-tone.md`
 

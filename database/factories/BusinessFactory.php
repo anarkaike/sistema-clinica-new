@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Business;
+use App\Models\MarketVertical;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class BusinessFactory extends Factory
@@ -13,29 +13,20 @@ class BusinessFactory extends Factory
 
     public function definition(): array
     {
-        $verticalId = DB::table('market_verticals')->inRandomOrder()->value('market_vertical_id');
+        $verticalId = MarketVertical::query()->inRandomOrder()->value('market_vertical_id');
 
         if (! $verticalId) {
-            $now = now();
-            $verticalId = DB::table('market_verticals')->insertGetId([
-                'name' => 'Estética e Beleza',
-                'key' => 'estetica',
-                'is_active' => true,
-                'created_by' => null,
-                'updated_by' => null,
-                'deleted_by' => null,
-                'created_at' => $now,
-                'updated_at' => $now,
-                'deleted_at' => null,
-            ], 'market_vertical_id');
+            $verticalId = MarketVertical::factory()->create()->market_vertical_id;
         }
+
+        $domainBase = Str::slug(fake()->unique()->domainWord());
 
         return [
             'market_vertical_id' => $verticalId,
             'name' => fake()->unique()->company(),
             'plan_id' => null,
-            'domain' => fake()->unique()->domainWord(),
-            'slug' => Str::slug(fake()->unique()->company()),
+            'domain' => Str::limit($domainBase.'-'.Str::random(6), 60, ''),
+            'slug' => Str::slug(fake()->unique()->company()).'-'.Str::lower(Str::random(4)),
             'colors' => [],
             'images' => [],
             'created_by' => null,

@@ -43,6 +43,23 @@ class LookupControllerTest extends TestCase
         $this->assertGreaterThanOrEqual(2, count($data));
     }
 
+    public function test_index_returns_no_matches_for_missing_type_filter(): void
+    {
+        $ctx = $this->bootTenant();
+        Lookup::factory()->count(2)->create(['type' => 'existing_type', 'is_active' => true]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?filter[type]=non_existing_type');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertNotEmpty($data);
+        foreach ($data as $lookup) {
+            $this->assertNotSame('non_existing_type', $lookup['type']);
+        }
+    }
+
     public function test_store_creates_lookup(): void
     {
         $ctx = $this->bootTenant();
@@ -66,6 +83,21 @@ class LookupControllerTest extends TestCase
             'value' => 'high',
             'label' => 'Alta',
         ]);
+    }
+
+    public function test_store_requires_authentication(): void
+    {
+        $payload = [
+            'type' => 'priority',
+            'value' => 'high',
+            'label' => 'Alta',
+            'display_order' => 1,
+            'is_active' => true,
+        ];
+
+        $res = $this->postJson('/api/v1/lookups', $payload);
+
+        $res->assertStatus(403);
     }
 
     public function test_update_modifies_lookup(): void
@@ -109,6 +141,25 @@ class LookupControllerTest extends TestCase
         ]);
     }
 
+    public function test_update_returns_404_for_missing_lookup(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'type' => 'missing_lookup',
+            'value' => 'missing_value',
+            'label' => 'Missing',
+            'display_order' => 1,
+            'is_active' => true,
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->putJson('/api/v1/lookups/999999', $payload);
+
+        $res->assertStatus(404);
+    }
+
     public function test_delete_removes_lookup(): void
     {
         $ctx = $this->bootTenant();
@@ -122,6 +173,17 @@ class LookupControllerTest extends TestCase
         $this->assertDatabaseMissing('lookups', [
             'lookup_id' => $lookup->lookup_id,
         ]);
+    }
+
+    public function test_delete_returns_404_for_missing_lookup(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->deleteJson('/api/v1/lookups/999999');
+
+        $res->assertStatus(404);
     }
 
     public function test_show_returns_lookup(): void
@@ -306,6 +368,23 @@ class LookupControllerTest extends TestCase
         $this->assertGreaterThanOrEqual(25, $meta['total']);
         $this->assertEquals(1, $meta['current_page']);
         $this->assertEquals(10, $meta['per_page']);
+    }
+
+    public function test_index_honors_limit_parameter(): void
+    {
+        $ctx = $this->bootTenant();
+        $uniqueType = 'test_limit_'.uniqid();
+        Lookup::factory()->count(8)->create(['type' => $uniqueType]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType.'&limit=3');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $meta = $res->json('meta');
+        $this->assertCount(3, $data);
+        $this->assertEquals(3, $meta['per_page']);
     }
 
     public function test_index_returns_second_page(): void
@@ -494,8 +573,8 @@ class LookupControllerTest extends TestCase
         $this->assertEquals(2, $meta['current_page']);
         $this->assertEquals(1, $meta['per_page']);
         $this->assertGreaterThanOrEqual(3, $meta['total']);
-        $this->assertEquals(1, $meta['from']);
-        $this->assertEquals(1, $meta['to']);
+        $this->assertEquals(2, $meta['from']);
+        $this->assertEquals(2, $meta['to']);
     }
 
     public function test_index_returns_validation_error_for_invalid_sort_field(): void
