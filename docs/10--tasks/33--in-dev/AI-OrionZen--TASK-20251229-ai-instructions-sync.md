@@ -1,4 +1,5 @@
 ---
+type: task-feature
 title: Task AI-OrionZen--20251229 - Sincronizar instruções de IA com referência à task ativa
 subtitle: Incluir o arquivo da task ativa no encerramento das respostas e replicar regras
 description: Ajustar a estratégia principal e propagar para todos os arquivos satélites de instruções.

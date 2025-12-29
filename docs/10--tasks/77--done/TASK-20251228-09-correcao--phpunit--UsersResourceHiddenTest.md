@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-09 - Corrigir UsersResourceHiddenTest
 subtitle: Erro ao limpar schema SQLite durante o teste de resource
 description: Ajustar o UsersResourceHiddenTest para rodar em Postgres garantindo ocultação de campos sensíveis

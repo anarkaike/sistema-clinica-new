@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-25 - Corrigir FormFieldSelectSearchableTest
 subtitle: Resolver problema com propriedade searchable no teste FormFieldSelectSearchable
 description: Corrigir falha no FormFieldSelectSearchableTest relacionado à propriedade searchable

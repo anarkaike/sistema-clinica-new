@@ -127,8 +127,8 @@ function lintFile(filePath, defaultConfigRules) {
         type = fm.type || fm.template;
     } else {
         // Fallback logic for migration
-        if (filePath.includes('10--tasks')) type = 'task';
-        else if (filePath.includes('80--analyses-wip')) type = 'analysis';
+        if (filePath.includes('10--tasks')) type = 'task-feature';
+        else if (filePath.includes('80--analyses-wip')) type = 'analysis-rfc';
     }
 
     // Always check G001 (Template Definition)

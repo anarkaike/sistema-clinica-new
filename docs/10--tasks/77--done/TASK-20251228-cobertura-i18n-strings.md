@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 00042 - Cobertura i18n strings fixas
 subtitle: Normalização multilíngue concluída
 description: Todas as chaves de interface do fluxo de pacotes/procedimentos agora usam `t('...')` e possuem traduções em pt-BR, en-US, es-ES, fr-FR, it-IT, ja-JP, de-DE e zh-CN.

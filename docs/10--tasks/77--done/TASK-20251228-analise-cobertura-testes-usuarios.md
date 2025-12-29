@@ -1,3 +1,7 @@
+---
+type: task-feature
+---
+
 > 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > [Em Desenvolvimento](./README.md) > Análise de Cobertura de Testes
 
  # 📊 Análise de Cobertura de Testes - Fluxo de Usuários

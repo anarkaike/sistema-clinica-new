@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228 - Orion Controller Repos
 subtitle: Revisar dependências Repository/Service nos controllers Orion
 description: Garantir padrão consistente entre Orion Controllers e Repositories (uso real vs remoção) e validar hooks como beforeStore/beforeUpdate.

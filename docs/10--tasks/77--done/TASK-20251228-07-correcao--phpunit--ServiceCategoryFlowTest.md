@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-07 - Corrigir ServiceCategoryFlowTest
 subtitle: Resolver problema de configuração de banco no teste de fluxo de categorias de serviço
 description: Corrigir falhas no ServiceCategoryFlowTest causadas por problema de configuração de banco

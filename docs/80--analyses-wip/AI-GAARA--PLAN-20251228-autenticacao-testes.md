@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Plano - Autenticação Playwright
 subtitle: Diagnosticar timeouts e redirecionamentos /login
 description: Checklist incremental para estabilizar autenticação dos testes E2E

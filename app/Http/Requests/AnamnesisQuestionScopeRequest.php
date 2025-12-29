@@ -40,4 +40,18 @@ class AnamnesisQuestionScopeRequest extends Request
             'is_active' => 'sometimes|boolean',
         ];
     }
+
+    public function allowedIncludes(): array
+    {
+        return [
+            'question',
+            'business',
+            'businessUnit',
+        ];
+    }
+
+    public function alwaysIncludes(): array
+    {
+        return $this->allowedIncludes();
+    }
 }

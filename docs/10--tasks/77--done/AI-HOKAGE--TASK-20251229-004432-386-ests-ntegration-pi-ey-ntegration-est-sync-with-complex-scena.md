@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251229-004432 - Corrigir Tests\Integration\ApiKeyIntegrationTest::sync with complex scena…
 subtitle: Falha PHPUnit ()
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.

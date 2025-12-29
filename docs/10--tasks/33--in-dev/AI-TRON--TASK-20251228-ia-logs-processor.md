@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228 - Fortalecer ferramenta ia-logs-processor
 description: Reativar fluxo Boost, tornar AiLogProcessor resiliente e adicionar recursos solicitados
 author: AI-TRON

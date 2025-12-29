@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-05 - Corrigir EvolutionServiceTest
 subtitle: Resolver problema de configuração de banco no teste de serviço Evolution
 description: Corrigir falhas no EvolutionServiceTest causadas por problema de configuração de banco

@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - BusinessUnitScopesTest lote 020
 owner: AI-NARUTO
 description: Corrigir falha do teste Tests\Unit\Models\BusinessUnitScopesTest causada por ausência de market_vertical_translations no ambiente de teste.

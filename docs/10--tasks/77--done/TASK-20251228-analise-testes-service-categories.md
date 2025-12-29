@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Análise de Cobertura de Testes - Service Categories
 subtitle: Cobertura Service Categories
 description: Identificação de gaps de cobertura de testes e proposta de melhorias para Service Categories.

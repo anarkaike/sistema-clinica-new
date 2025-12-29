@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-02 - Corrigir UserRegistrationTest
 subtitle: Resolver problema de configuração de banco no teste de registro de usuário
 description: Corrigir falhas no UserRegistrationTest causadas por problema de configuração de banco

@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - BusinessUnitScopesTest lote 023
 owner: AI-NARUTO
 description: Investigar lote 023 de BusinessUnitScopesTest reportado no log phpunit-full-20251228-1943, garantindo presença de market_vertical_translations no ambiente de teste.

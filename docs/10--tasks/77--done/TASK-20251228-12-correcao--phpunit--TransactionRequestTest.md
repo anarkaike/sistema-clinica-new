@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-12 - Corrigir TransactionRequestTest
 subtitle: Resolver problemas de validação no teste TransactionRequest
 description: Corrigir falhas no TransactionRequestTest relacionadas a validações de transações

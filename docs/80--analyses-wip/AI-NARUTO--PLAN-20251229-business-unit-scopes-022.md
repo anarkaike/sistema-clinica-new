@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - BusinessUnitScopesTest lote 022
 owner: AI-NARUTO
 description: Verificar falha reportada para o método scope… em BusinessUnitScopesTest (log completo 20251228-1943) garantindo criação de market_vertical_translations.

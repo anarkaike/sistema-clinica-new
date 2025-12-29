@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-23 - Corrigir RolesIndexTest
 subtitle: Resolver problema com renderização da página no teste RolesIndex
 description: Corrigir falha no RolesIndexTest relacionado à renderização da página

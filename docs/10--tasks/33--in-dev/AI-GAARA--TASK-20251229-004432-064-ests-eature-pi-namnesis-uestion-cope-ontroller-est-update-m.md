@@ -1,10 +1,10 @@
 ---
-type: task
+type: task-feature
 title: Task 20251229-004432 - Corrigir Tests\Feature\Api\AnamnesisQuestionScopeControllerTest::update m…
 subtitle: Falha PHPUnit ()
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
-author: AI-HOKAGE
-status: backlog
+author: AI-GAARA
+status: in-progress
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\AnamnesisQuestionScopeControllerTest::update m…
@@ -13,7 +13,7 @@ status: backlog
 
 **Corrigir o teste `Tests\Feature\Api\AnamnesisQuestionScopeControllerTest::update m…` que falhou durante a última execução completa do PHPUnit.**
 
-> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
+> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-GAARA
 >
 > ![Status](https://img.shields.io/badge/Status-Backlog-gray?style=flat-square)
 > ![Prioridade](https://img.shields.io/badge/Prioridade-Alta-red?style=flat-square)
@@ -132,3 +132,15 @@ Call to a member function resolveStandardOperationKey() on null
 ## ❓ Observações
 - Task gerada automaticamente.
 - Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.
+
+## 🚧 Progresso
+- [x] Movida para `33--in-dev` e assumida por AI-GAARA (2025-12-29 04:50 BRT).
+- [x] Plano dedicado criado em [`AI-GAARA--PLAN-20251229-anamnesis-question-scope.md`](../../80--analyses-wip/AI-GAARA--PLAN-20251229-anamnesis-question-scope.md).
+- [ ] Atualizar logs no Break Room / identidade com o novo lote.
+- [ ] Reproduzir falha com `php artisan test --filter=AnamnesisQuestionScopeControllerTest`.
+- [ ] Diagnosticar causa raiz de `requestedRelations()`/`resolveStandardOperationKey()` nulos e aplicar correção.
+- [ ] Registrar evidências (logs, diffs, testes) e preparar movimento para `77--done`.
+
+## 📎 Evidências & Links
+- Plano ativo: [`AI-GAARA--PLAN-20251229-anamnesis-question-scope.md`](../../80--analyses-wip/AI-GAARA--PLAN-20251229-anamnesis-question-scope.md)
+- Checklist global: [`docs/00--intro/ai-agents-full-execution-checklist.md`](../../00--intro/ai-agents-full-execution-checklist.md)

@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-autenticacao-testes
 subtitle: Investigar falhas de autenticação em testes E2E
 description: Diagnosticar timeouts durante login e redirecionamentos inesperados

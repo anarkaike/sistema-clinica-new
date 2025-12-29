@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Spaces
 subtitle: Espaços Sociais
 description: Salas para conversas e discussões informais entre humanos e agentes de IA.

@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-03 - Corrigir TenantContextTest
 subtitle: Resolver problema de configuração de banco no teste de contexto de tenant
 description: Corrigir falhas no TenantContextTest causadas por problema de configuração de banco

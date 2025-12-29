@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228 - Cobertura de Testes 100% Página de Usuários
 subtitle: Épico de Testes Automatizados
 description: Garantir 100% de cobertura de testes (Backend, Frontend, E2E) para a página de gestão de usuários.

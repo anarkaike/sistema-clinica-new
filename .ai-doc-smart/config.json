@@ -79,7 +79,10 @@
         "entity": ["A001", "A002"],
         "business-rule": ["A001", "A002"],
         "tech-stack-item": ["A001", "A002"],
-        "user-guide": ["A001", "A002"]
+        "user-guide": ["A001", "A002"],
+        "identification": [],
+        "space": [],
+        "folder-readme": []
       },
       "sections": {
         "executive_summary": {

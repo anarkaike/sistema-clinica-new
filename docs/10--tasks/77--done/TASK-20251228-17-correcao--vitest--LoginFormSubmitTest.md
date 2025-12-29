@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-17 - Corrigir LoginFormSubmitTest
 subtitle: Resolver problema com submissão do formulário no teste LoginForm
 description: Corrigir falha no LoginFormSubmitTest relacionado à submissão do formulário via a-form

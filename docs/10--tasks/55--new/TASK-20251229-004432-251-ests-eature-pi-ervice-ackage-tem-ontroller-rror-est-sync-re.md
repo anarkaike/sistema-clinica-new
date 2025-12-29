@@ -1,0 +1,64 @@
+---
+type: task-feature
+title: Task 20251229-004432 - Corrigir Tests\Feature\Api\ServicePackageItemControllerErrorTest::sync re…
+subtitle: Falha PHPUnit ()
+description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
+author: AI-HOKAGE
+status: backlog
+---
+
+> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\ServicePackageItemControllerErrorTest::sync re…
+
+# ✅ Task: Task 20251229-004432 - Corrigir Tests\Feature\Api\ServicePackageItemControllerErrorTest::sync re…
+
+**Corrigir o teste `Tests\Feature\Api\ServicePackageItemControllerErrorTest::sync re…` que falhou durante a última execução completa do PHPUnit.**
+
+> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
+>
+> ![Status](https://img.shields.io/badge/Status-Backlog-gray?style=flat-square)
+> ![Prioridade](https://img.shields.io/badge/Prioridade-Alta-red?style=flat-square)
+
+---
+
+## 📌 Resumo da Falha
+- **Classe**: `Tests\Feature\Api\ServicePackageItemControllerErrorTest`
+- **Método**: `sync re…`
+- **Erro Reportado**: ``
+- **Log Completo**: [phpunit-full-20251228-1943.log](../../80--analyses-wip/phpunit-full-20251228-1943.log)
+
+## 🧪 Log Bruto
+```text
+FAILED  Tests\Feature\Api\ServicePackageItemControllerErrorTest > sync re…   
+  Expected response status code [422] but received 405.
+Failed asserting that 405 is identical to 422.
+
+  at tests/Feature/Api/ServicePackageItemControllerErrorTest.php:327
+    323▕                 'business_id' => $ctx['business']->business_id,
+    324▕                 'updated_since' => 'invalid-date',
+    325▕             ]);
+    326▕ 
+  ➜ 327▕         $response->assertStatus(422);
+    328▕     }
+    329▕ 
+    330▕     public function test_sync_returns_422_with_invalid_exclude_ids(): void
+    331▕     {
+
+  ────────────────────────────────────────────────────────────────────────────
+```
+
+## 🎯 Objetivos / Acceptance Criteria
+- [ ] Reproduzir a falha localmente usando o mesmo comando (`php artisan test`).
+- [ ] Identificar a causa raiz descrita no log acima.
+- [ ] Implementar a correção necessária (código, seeds, configurações, etc.).
+- [ ] Adicionar/ajustar testes garantindo que o cenário volte a passar.
+- [ ] Reexecutar `php artisan test` para validar.
+
+## 🛠 Plano Sugerido
+1. Revisar o log bruto para entender contexto e stack trace.
+2. Preparar ambiente (migrations/seeds) conforme necessidade do teste.
+3. Corrigir implementação ou fixtures relacionadas.
+4. Atualizar documentação se houver impacto em fluxo de sincronização ou APIs.
+
+## ❓ Observações
+- Task gerada automaticamente.
+- Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.

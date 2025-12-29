@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\SyncScopes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -28,5 +29,28 @@ class BusinessUnitHour extends Model
     public function businessUnit()
     {
         return $this->belongsTo(\App\Models\BusinessUnit::class, 'business_unit_id', 'business_unit_id');
+    }
+
+    protected function openingTime(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->formatTime($value),
+        );
+    }
+
+    protected function closingTime(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->formatTime($value),
+        );
+    }
+
+    private function formatTime(?string $value): ?string
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        return substr($value, 0, 5);
     }
 }

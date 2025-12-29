@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Analyses WIP
 subtitle: Análises em Andamento
 description: Espaço de trabalho para investigações técnicas, RFCs e rascunhos.

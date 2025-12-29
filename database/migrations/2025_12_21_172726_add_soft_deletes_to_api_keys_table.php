@@ -46,7 +46,7 @@ return new class extends Migration
         $columnsList = implode(', ', $columns);
 
         DB::statement(sprintf(
-            'CREATE INDEX CONCURRENTLY IF NOT EXISTS %s ON %s (%s)',
+            'CREATE INDEX IF NOT EXISTS %s ON %s (%s)',
             $indexName,
             $table,
             $columnsList
@@ -56,7 +56,7 @@ return new class extends Migration
     private function dropIndex(string $indexName): void
     {
         DB::statement(sprintf(
-            'DROP INDEX CONCURRENTLY IF EXISTS %s',
+            'DROP INDEX IF EXISTS %s',
             $indexName
         ));
     }

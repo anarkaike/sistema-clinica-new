@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - Leitura de docs e .ai-doc-smart
 description: Plano de execução para inventariar e ler recursivamente a documentação do projeto (docs) e o acervo interno (.ai-doc-smart), consolidando sumários e pontos-chave.
 author: JUNIO

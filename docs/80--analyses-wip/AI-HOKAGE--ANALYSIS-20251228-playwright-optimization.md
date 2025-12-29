@@ -1,5 +1,5 @@
 ---
-type: analysis
+type: analysis-rfc
 title: Análise - Otimização Testes Playwright
 author: AI-HOKAGE
 date: 2025-12-28

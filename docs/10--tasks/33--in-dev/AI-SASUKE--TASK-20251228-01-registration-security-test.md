@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-01 - Registration Security Test
 subtitle: Auditar e corrigir casos limite de registro de usuários
 description: Garantir que o fluxo de registro trate corretamente roles e memberships com requisitos de segurança

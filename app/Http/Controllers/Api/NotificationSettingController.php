@@ -7,18 +7,22 @@ use App\Http\Requests\NotificationSettingRequest;
 use App\Http\Requests\SyncNotificationSettingsRequest;
 use App\Models\NotificationSetting;
 use Illuminate\Support\Carbon;
+use App\Services\SyncService;
 
 class NotificationSettingController extends ResourceController
 {
-    use SyncableController;
+    use SyncableController {
+        SyncableController::__construct as private syncableControllerConstruct;
+    }
 
     protected $model = NotificationSetting::class;
 
     protected $request = NotificationSettingRequest::class;
 
-    public function __construct()
+    public function __construct(SyncService $syncService)
     {
         parent::__construct();
+        $this->syncableControllerConstruct($syncService);
         // $this->authorizeResource(NotificationSetting::class, 'notification_setting');
     }
 

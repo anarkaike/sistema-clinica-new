@@ -1,3 +1,7 @@
+---
+type: task-feature
+---
+
 > 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > [Em Desenvolvimento](./README.md) > Camadas das Entidades
 
 # 🏗️ Análise das Camadas das Entidades

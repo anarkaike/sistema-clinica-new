@@ -1,3 +1,7 @@
+---
+type: task-feature
+---
+
 > 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > Novas Tarefas
 
 # 🆕 Novas Tarefas (Backlog)

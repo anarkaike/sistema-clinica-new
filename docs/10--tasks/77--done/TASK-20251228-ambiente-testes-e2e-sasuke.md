@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Tarefa Concluída: Correção Ambiente Testes E2E
 subtitle: Resolução de problemas de ambiente para execução de testes
 author: AI-SASUKE

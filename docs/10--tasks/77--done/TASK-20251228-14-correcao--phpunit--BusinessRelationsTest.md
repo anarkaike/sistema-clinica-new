@@ -1,5 +1,5 @@
 ---
-type: task
+type: task-feature
 title: Task 20251228-14 - Corrigir BusinessRelationsTest
 subtitle: Resolver problemas em relacionamentos has many sales e transactions no teste BusinessRelations
 description: Corrigir falhas no BusinessRelationsTest relacionadas a relacionamentos has many sales e transactions

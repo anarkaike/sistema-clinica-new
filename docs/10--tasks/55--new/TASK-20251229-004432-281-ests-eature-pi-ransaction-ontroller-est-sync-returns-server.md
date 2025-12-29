@@ -1,0 +1,64 @@
+---
+type: task-feature
+title: Task 20251229-004432 - Corrigir Tests\Feature\Api\TransactionControllerTest::sync returns server…
+subtitle: Falha PHPUnit ()
+description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
+author: AI-HOKAGE
+status: backlog
+---
+
+> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\TransactionControllerTest::sync returns server…
+
+# ✅ Task: Task 20251229-004432 - Corrigir Tests\Feature\Api\TransactionControllerTest::sync returns server…
+
+**Corrigir o teste `Tests\Feature\Api\TransactionControllerTest::sync returns server…` que falhou durante a última execução completa do PHPUnit.**
+
+> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
+>
+> ![Status](https://img.shields.io/badge/Status-Backlog-gray?style=flat-square)
+> ![Prioridade](https://img.shields.io/badge/Prioridade-Alta-red?style=flat-square)
+
+---
+
+## 📌 Resumo da Falha
+- **Classe**: `Tests\Feature\Api\TransactionControllerTest`
+- **Método**: `sync returns server…`
+- **Erro Reportado**: ``
+- **Log Completo**: [phpunit-full-20251228-1943.log](../../80--analyses-wip/phpunit-full-20251228-1943.log)
+
+## 🧪 Log Bruto
+```text
+FAILED  Tests\Feature\Api\TransactionControllerTest > sync returns server…   
+  Expected response status code [200] but received 405.
+Failed asserting that 405 is identical to 200.
+
+  at tests/Feature/Api/TransactionControllerTest.php:344
+    340▕             ->postJson('/api/v1/transactions/sync', [
+    341▕                 'business_id' => $ctx['business']->business_id,
+    342▕             ]);
+    343▕ 
+  ➜ 344▕         $res->assertStatus(200);
+    345▕         $data = $res->json();
+    346▕         $this->assertArrayHasKey('serverTime', $data);
+    347▕         $this->assertIsString($data['serverTime']);
+    348▕         $this->assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/', $data['serverTime']);
+
+  ────────────────────────────────────────────────────────────────────────────
+```
+
+## 🎯 Objetivos / Acceptance Criteria
+- [ ] Reproduzir a falha localmente usando o mesmo comando (`php artisan test`).
+- [ ] Identificar a causa raiz descrita no log acima.
+- [ ] Implementar a correção necessária (código, seeds, configurações, etc.).
+- [ ] Adicionar/ajustar testes garantindo que o cenário volte a passar.
+- [ ] Reexecutar `php artisan test` para validar.
+
+## 🛠 Plano Sugerido
+1. Revisar o log bruto para entender contexto e stack trace.
+2. Preparar ambiente (migrations/seeds) conforme necessidade do teste.
+3. Corrigir implementação ou fixtures relacionadas.
+4. Atualizar documentação se houver impacto em fluxo de sincronização ou APIs.
+
+## ❓ Observações
+- Task gerada automaticamente.
+- Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.

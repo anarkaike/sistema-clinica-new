@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\MarketVertical;
 use App\Models\MarketVerticalTranslation;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Schema;
 
 class MarketVerticalFactory extends Factory
 {
@@ -25,8 +26,12 @@ class MarketVerticalFactory extends Factory
     public function configure(): static
     {
         return $this->afterCreating(function (MarketVertical $marketVertical): void {
+            if (! Schema::hasTable('market_vertical_translations')) {
+                return;
+            }
+
             foreach (['pt_BR', 'en'] as $locale) {
-                MarketVerticalTranslation::query()->updateOrCreate(
+                MarketVerticalTranslation::query()->firstOrCreate(
                     [
                         'item_id' => $marketVertical->market_vertical_id,
                         'locale' => $locale,

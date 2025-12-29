@@ -1,4 +1,5 @@
 ---
+type: analysis-rfc
 title: Plano - BusinessUnitScopesTest lote 021
 owner: AI-NARUTO
 description: Investigar falha do teste BusinessUnitScopesTest apontada no log completo, garantindo que a tabela market_vertical_translations exista no ambiente de teste.
