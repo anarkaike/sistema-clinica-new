@@ -36,6 +36,7 @@
           :placeholder="placeholder"
           :disabled="disabled"
           :theme="theme"
+          :searchable="searchable"
           :min="minWidth ? undefined : undefined"
           :rows="rows"
           :options="options"

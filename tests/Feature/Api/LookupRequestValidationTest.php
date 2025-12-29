@@ -8,12 +8,12 @@ use App\Models\Membership;
 use App\Models\Plan;
 use App\Models\Role;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
 
 class LookupRequestValidationTest extends TestCase
 {
-    use RefreshDatabase;
+    use DatabaseTransactions;
 
     protected function bootTenant(): array
     {
@@ -164,6 +164,27 @@ class LookupRequestValidationTest extends TestCase
             ->postJson('/api/v1/lookups', $payload);
 
         $res->assertStatus(201);
+    }
+
+    public function test_store_rejects_invalid_metadata_type(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $payload = [
+            'type' => 'test_type',
+            'value' => 'test_invalid_metadata',
+            'label' => 'Test Label',
+            'display_order' => 1,
+            'is_active' => true,
+            'metadata' => 'not-an-array',
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->postJson('/api/v1/lookups', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['metadata']);
     }
 
     public function test_store_rejects_value_exceeding_max_length(): void
@@ -438,10 +459,27 @@ class LookupRequestValidationTest extends TestCase
         ]);
     }
 
-    // NOTA: Este teste documenta um bug conhecido no LookupRequest
-    // A validação atual valida unique em type e value separadamente,
-    // mas deveria validar a combinação (type, value) conforme a constraint do banco.
-    // Quando corrigirmos o LookupRequest, este teste deve passar.
+    public function test_store_rejects_duplicate_type_value_combination(): void
+    {
+        $ctx = $this->bootTenant();
+        Lookup::factory()->create(['type' => 'status', 'value' => 'active']);
+
+        $payload = [
+            'type' => 'status',
+            'value' => 'active',
+            'label' => 'Ativo duplicado',
+            'display_order' => 5,
+            'is_active' => true,
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->postJson('/api/v1/lookups', $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['value']);
+    }
+
     public function test_update_allows_same_type_and_value_for_same_record(): void
     {
         $ctx = $this->bootTenant();
@@ -485,7 +523,7 @@ class LookupRequestValidationTest extends TestCase
         $res->assertStatus(200);
     }
 
-    public function test_update_rejects_duplicate_value_from_other_record(): void
+    public function test_update_allows_duplicate_value_when_type_differs(): void
     {
         $ctx = $this->bootTenant();
         $lookup1 = Lookup::factory()->create(['type' => 'type1', 'value' => 'existing_value']);
@@ -504,6 +542,33 @@ class LookupRequestValidationTest extends TestCase
             ->putJson('/api/v1/lookups/'.$lookup2->lookup_id, $payload);
 
         $res->assertStatus(200);
+        $this->assertDatabaseHas('lookups', [
+            'lookup_id' => $lookup2->lookup_id,
+            'type' => 'type2',
+            'value' => 'existing_value',
+        ]);
+    }
+
+    public function test_update_rejects_duplicate_type_value_combination(): void
+    {
+        $ctx = $this->bootTenant();
+        $lookup1 = Lookup::factory()->create(['type' => 'status', 'value' => 'active']);
+        $lookup2 = Lookup::factory()->create(['type' => 'status', 'value' => 'pending']);
+
+        $payload = [
+            'type' => 'status',
+            'value' => 'active',
+            'label' => 'Ativo duplicado',
+            'display_order' => 10,
+            'is_active' => true,
+        ];
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->putJson('/api/v1/lookups/'.$lookup2->lookup_id, $payload);
+
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['value']);
     }
 
     // Testes de metadata (JSON)

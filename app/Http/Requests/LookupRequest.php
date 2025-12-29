@@ -9,47 +9,44 @@ class LookupRequest extends Request
 {
     public function commonRules(): array
     {
-        return ['type' => 'required|string|max:100', 'value' => 'required|string|max:100', 'label' => 'required|string|max:255', 'display_order' => 'required|integer', 'is_active' => 'required|boolean', 'metadata' => '', 'color_hex' => 'string|max:9'];
+        return [
+            'type' => 'required|string|max:100',
+            'value' => 'required|string|max:100',
+            'label' => 'required|string|max:255',
+            'display_order' => 'required|integer|min:0',
+            'is_active' => 'required|boolean',
+            'metadata' => 'nullable|array',
+            'color_hex' => 'nullable|string|max:9|regex:/^#?[0-9a-fA-F]{3,8}$/',
+        ];
     }
 
     public function storeRules(): array
     {
-        $type = $this->input('type');
-
-        $valueRules = [
-            'required',
-            'string',
-            'max:100',
-        ];
-
-        if ($type) {
-            $valueRules[] = Rule::unique('lookups')->where(fn ($query) => $query->where('type', $type));
-        }
-        return [
-            'type' => 'required|string|max:100',
-            'value' => $valueRules,
-        ];
+        return $this->mergeValueRules();
     }
 
     public function updateRules(): array
     {
-        $lookupId = $this->route('lookup');
-        $type = $this->input('type');
+        return $this->mergeValueRules($this->route('lookup'));
+    }
 
-        $valueRules = [
-            'required',
-            'string',
-            'max:100',
-        ];
+    protected function mergeValueRules(?int $ignoreId = null): array
+    {
+        $rules = $this->commonRules();
+        $valueRules = ['required', 'string', 'max:100'];
 
-        if ($type) {
-            $valueRules[] = Rule::unique('lookups')
-                ->where(fn ($query) => $query->where('type', $type))
-                ->ignore($lookupId, 'lookup_id');
+        if ($type = $this->input('type')) {
+            $uniqueRule = Rule::unique('lookups')->where(fn ($query) => $query->where('type', $type));
+
+            if ($ignoreId) {
+                $uniqueRule->ignore($ignoreId, 'lookup_id');
+            }
+
+            $valueRules[] = $uniqueRule;
         }
-        return [
-            'type' => 'required|string|max:100',
-            'value' => $valueRules,
-        ];
+
+        $rules['value'] = $valueRules;
+
+        return $rules;
     }
 }

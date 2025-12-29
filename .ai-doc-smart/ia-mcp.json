@@ -1,0 +1,107 @@
+{
+  "mcpServers": {
+    "laravel-boost": {
+      "command": "/Applications/MAMP/bin/php/php8.3.0/bin/php",
+      "args": [
+        "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/artisan",
+        "boost:mcp"
+      ]
+    },
+    "vue-mcp": {
+      "name": "vue_mcp",
+      "type": "sse",
+      "url": "http://localhost:5173/__mcp/sse",
+      "disabled": false
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
+      "env": {
+        "DEFAULT_MINIMUM_TOKENS": "10000"
+      },
+      "fromGalleryId": "upstash.context7"
+    },
+    "Sequential Thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "env": {},
+      "fromGalleryId": "modelcontextprotocol.servers_sequentialthinking"
+    },
+    "Memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "env": {
+        "MEMORY_FILE_PATH": "memory.json"
+      },
+      "fromGalleryId": "modelcontextprotocol.servers_memory"
+    },
+    "Filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new"
+      ],
+      "env": {},
+      "fromGalleryId": "modelcontextprotocol.servers_filesystem",
+      "disabled": false
+    },
+    "browser-tools-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@agentdeskai/browser-tools-mcp@latest"
+      ],
+      "env": {}
+    },
+    "PostgreSQL": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://postgres:senha@host:6543/databasename"
+      ],
+      "env": {},
+      "fromGalleryId": "modelcontextprotocol.servers_postgres",
+      "disabled": true
+    },
+    "render-colectivia-app": {
+      "url": "https://mcp.render.com/mcp",
+      "headers": {
+        "Authorization": ""
+      },
+      "disabled": true
+    },
+    "Chrome DevTools MCP": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "env": {},
+      "fromGalleryId": "byted-mcp.chrome-devtools-mcp",
+      "disabled": true
+    },
+    "GitHub": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": ""
+      },
+      "fromGalleryId": "modelcontextprotocol.servers_github",
+      "disabled": true
+    }
+  }
+}

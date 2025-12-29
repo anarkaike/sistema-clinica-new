@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'mailersend' => [
+        'driver' => env('MAIL_PROVIDER_DRIVER', 'mailersend_http'),
+        'api_key' => env('MAILERSEND_API_KEY'),
+        'base_url' => env('MAILERSEND_BASE_URL', 'https://api.mailersend.com/v1/'),
+        'timeout' => (int) env('MAILERSEND_TIMEOUT', 10),
+    ],
+
 ];

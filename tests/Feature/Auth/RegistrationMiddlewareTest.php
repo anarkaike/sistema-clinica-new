@@ -28,7 +28,7 @@ class RegistrationMiddlewareTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -36,7 +36,7 @@ class RegistrationMiddlewareTest extends TestCase
         Log::shouldHaveReceived('info')
             ->with('[API] Request', \Mockery::on(function ($data) {
                 return isset($data['path']) &&
-                       $data['path'] === 'v1/auth/register-user' &&
+                       $data['path'] === 'api/v1/auth/register-user' &&
                        isset($data['body']['password']) &&
                        $data['body']['password'] === '[redacted]';
             }))
@@ -66,7 +66,7 @@ class RegistrationMiddlewareTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $this->postJson('/v1/auth/register-user', $payload);
+        $this->postJson('/api/v1/auth/register-user', $payload);
 
         // Verificar que senha foi mascarada
         Log::shouldHaveReceived('info')
@@ -96,7 +96,7 @@ class RegistrationMiddlewareTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $this->postJson('/v1/auth/register-user', $payload);
+        $this->postJson('/api/v1/auth/register-user', $payload);
 
         // Verificar que email foi mascarado (primeiros 2 caracteres visíveis)
         Log::shouldHaveReceived('info')
@@ -129,7 +129,7 @@ class RegistrationMiddlewareTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
         $this->assertNotEmpty($response->headers->get('X-Request-Id'));
@@ -157,7 +157,7 @@ class RegistrationMiddlewareTest extends TestCase
             ],
         ];
 
-        $this->postJson('/v1/auth/register-business', $payload);
+        $this->postJson('/api/v1/auth/register-business', $payload);
 
         // Verificar que senhas aninhadas foram mascaradas
         Log::shouldHaveReceived('info')
@@ -180,7 +180,7 @@ class RegistrationMiddlewareTest extends TestCase
             'password' => 'short',
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422);
 

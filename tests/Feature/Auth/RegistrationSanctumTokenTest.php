@@ -27,7 +27,7 @@ class RegistrationSanctumTokenTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
         $data = $response->json();
@@ -63,7 +63,7 @@ class RegistrationSanctumTokenTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
         $data = $response->json();
@@ -95,7 +95,7 @@ class RegistrationSanctumTokenTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 

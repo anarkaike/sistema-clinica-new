@@ -1,4 +1,5 @@
 ---
+type: task
 title: AI-JIRAYA
 subtitle: IA
 description: Agente de IA especializado em arquitetura e testes

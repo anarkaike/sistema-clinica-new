@@ -82,7 +82,13 @@ class AiLogProcessor extends Tool
         $allLogs = array_merge($allLogs, $frontendLogs);
         $processedSources['frontend'] = [
             'raw_logs' => $frontendLogs,
-            'ai_processed' => $this->processLogsWithAi($aiService, $frontendLogs, 'Resuma os seguintes logs do navegador: ', $aiAvailable),
+            'ai_processed' => $this->processLogsWithAi(
+                $aiService,
+                $frontendLogs,
+                'Resuma os seguintes logs do navegador: ',
+                $aiAvailable,
+                'frontend'
+            ),
         ];
 
         // Processar logs do Backend (Laravel)
@@ -91,7 +97,13 @@ class AiLogProcessor extends Tool
         $allLogs = array_merge($allLogs, $backendLogs);
         $processedSources['backend'] = [
             'raw_logs' => $backendLogs,
-            'ai_processed' => $this->processLogsWithAi($aiService, $backendLogs, 'Resuma os seguintes logs do backend Laravel: ', $aiAvailable),
+            'ai_processed' => $this->processLogsWithAi(
+                $aiService,
+                $backendLogs,
+                'Resuma os seguintes logs do backend Laravel: ',
+                $aiAvailable,
+                'backend'
+            ),
         ];
 
         // Processar logs do Database (PostgreSQL)
@@ -100,11 +112,23 @@ class AiLogProcessor extends Tool
         $allLogs = array_merge($allLogs, $databaseLogs);
         $processedSources['database'] = [
             'raw_logs' => $databaseLogs,
-            'ai_processed' => $this->processLogsWithAi($aiService, $databaseLogs, 'Analise detalhadamente os seguintes logs de queries do banco de dados, identificando padrões, problemas potenciais e eventos chave: ', $aiAvailable),
+            'ai_processed' => $this->processLogsWithAi(
+                $aiService,
+                $databaseLogs,
+                'Analise detalhadamente os seguintes logs de queries do banco de dados, identificando padrões, problemas potenciais e eventos chave: ',
+                $aiAvailable,
+                'database'
+            ),
         ];
 
         // Gerar resumo global
-        $globalAiSummary = $this->processLogsWithAi($aiService, $allLogs, 'Forneça uma análise consolidada dos logs de todas as fontes (frontend, backend, database).', $aiAvailable);
+        $globalAiSummary = $this->processLogsWithAi(
+            $aiService,
+            $allLogs,
+            'Forneça uma análise consolidada dos logs de todas as fontes (frontend, backend, database).',
+            $aiAvailable,
+            'global'
+        );
 
         $response = [
             'analysis' => $globalAiSummary['analysis'] ?? [],
@@ -121,23 +145,73 @@ class AiLogProcessor extends Tool
         return Response::json($response);
     }
 
-    protected function processLogsWithAi(AiService $aiService, array $logs, string $promptPrefix, bool $aiAvailable): array
+    protected function processLogsWithAi(
+        AiService $aiService,
+        array $logs,
+        string $promptPrefix,
+        bool $aiAvailable,
+        string $context = 'global'
+    ): array
     {
+        $meta = [
+            'context' => $context,
+            'input_logs' => count($logs),
+        ];
+
         if (empty($logs)) {
-            return ['analysis' => []];
+            $meta['reason'] = 'no_logs';
+
+            return [
+                'analysis' => [],
+                'status' => true,
+                'message' => 'Requisição ok, mas não há logs recentes para orientar a IA. Tente gerar eventos e repetir.',
+                'meta' => $meta,
+            ];
         }
 
         if (! $aiAvailable) {
+            $meta['reason'] = 'ai_disabled';
+
             return [
                 'analysis' => [],
                 'status' => 'skipped',
                 'message' => 'Processamento com IA desativado. Consulte os requisitos em meta.ai.guidance para habilitar.',
+                'meta' => $meta,
             ];
         }
 
         $logMessages = array_map(fn ($log) => $log['message'] ?? $log['raw'], $logs);
+        $duplicatesRemoved = 0;
+        $logMessages = $this->deduplicateLogMessages($logMessages, $duplicatesRemoved);
+        $meta['duplicates_removed'] = $duplicatesRemoved;
+        $meta['deduplicated'] = $duplicatesRemoved > 0;
+
+        if (empty($logMessages)) {
+            $meta['reason'] = 'deduplicated_all';
+
+            return [
+                'analysis' => [],
+                'status' => true,
+                'message' => 'Requisição ok, mas os logs disponíveis eram duplicados e não sobrou nada para a IA analisar.',
+                'meta' => $meta,
+            ];
+        }
+
         $maxChars = (int) config('ai.log_processor.max_chars', 12000);
         $logMessages = $this->truncateLogs($logMessages, $maxChars, $wasTruncated);
+        $meta['truncated'] = $wasTruncated;
+        $meta['logs_sent'] = count($logMessages);
+
+        if (empty($logMessages)) {
+            $meta['reason'] = 'truncated_all';
+
+            return [
+                'analysis' => [],
+                'status' => true,
+                'message' => 'Requisição ok, mas os logs excederam o limite configurado e foram totalmente truncados antes da IA.',
+                'meta' => $meta,
+            ];
+        }
 
         $systemPrompt = config('ai.log_processor.system_prompt', 'Você é um especialista em análise de logs.');
 
@@ -162,6 +236,16 @@ class AiLogProcessor extends Tool
 
         try {
             $aiResponse = $aiService->suggest($fullPrompt, ['logs' => $logMessages]);
+            if (empty($aiResponse)) {
+                $meta['reason'] = 'empty_ai_response';
+
+                return [
+                    'analysis' => [],
+                    'status' => 'failed',
+                    'message' => 'O serviço de IA não retornou conteúdo para os logs enviados.',
+                    'meta' => $meta,
+                ];
+            }
 
             // Tenta extrair JSON de blocos de código markdown
             if (preg_match('/```json\s*([\s\S]*?)\s*```/', $aiResponse, $matches)) {
@@ -173,9 +257,7 @@ class AiLogProcessor extends Tool
             $decodedResponse = json_decode($cleanedResponse, true);
 
             if (json_last_error() === JSON_ERROR_NONE && is_array($decodedResponse)) {
-                if ($wasTruncated) {
-                    $decodedResponse['meta']['truncated'] = true;
-                }
+                $decodedResponse['meta'] = array_merge($decodedResponse['meta'] ?? [], $meta);
 
                 return $decodedResponse;
             }
@@ -190,10 +272,21 @@ class AiLogProcessor extends Tool
                         'related_log_entries' => [],
                         'raw_ai_response' => $aiResponse
                     ]
-                ]
+                ],
+                'status' => 'invalid_json',
+                'message' => 'A IA retornou uma estrutura inválida para os logs enviados.',
+                'meta' => array_merge($meta, ['reason' => 'invalid_json']),
             ];
         } catch (\Throwable $e) {
-            return ['analysis' => []];
+            return [
+                'analysis' => [],
+                'status' => 'error',
+                'message' => 'Falha ao processar logs com IA.',
+                'meta' => array_merge($meta, [
+                    'reason' => 'exception',
+                    'exception' => $e->getMessage(),
+                ]),
+            ];
         }
     }
 
@@ -390,6 +483,26 @@ class AiLogProcessor extends Tool
         }
 
         return $collector;
+    }
+
+    protected function deduplicateLogMessages(array $messages, ?int &$duplicatesRemoved = 0): array
+    {
+        $duplicatesRemoved = 0;
+        $seen = [];
+        $deduplicated = [];
+
+        foreach ($messages as $message) {
+            $hash = md5((string) $message);
+            if (isset($seen[$hash])) {
+                $duplicatesRemoved++;
+                continue;
+            }
+
+            $seen[$hash] = true;
+            $deduplicated[] = $message;
+        }
+
+        return $deduplicated;
     }
 
     protected function cleanSourceLogs(string $source): void

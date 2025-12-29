@@ -15,10 +15,6 @@ class UsersSyncEdgeTest extends TestCase
 
     public function test_only_deleted_since_filters_correctly()
     {
-        config()->set('database.default', 'sqlite');
-        config()->set('database.connections.sqlite.database', ':memory:');
-        $this->artisan('migrate');
-
         $mv = \App\Models\MarketVertical::factory()->create();
         $plan = \App\Models\Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
@@ -41,9 +37,11 @@ class UsersSyncEdgeTest extends TestCase
 
         $actor = User::factory()->create();
         Membership::factory()->create(['user_id' => $actor->id, 'business_id' => $business->business_id, 'role_id' => $role->role_id]);
-        $this->actingAs($actor);
-
-        $resp = $this->getJson('/api/users/sync?business_id='.$business->business_id.'&updated_since='.urlencode($since->format('Y-m-d H:i:s')));
+        $resp = $this->withHeaders([
+            'X-Business-Id' => (string) $business->business_id,
+        ])->actingAs($actor)->getJson(
+            '/api/users/sync?business_id='.$business->business_id.'&updated_since='.urlencode($since->format('Y-m-d H:i:s'))
+        );
         $resp->assertStatus(200);
         $deletedIds = collect($resp->json('deleted'))->pluck('id')->all();
         $this->assertContains($uB->id, $deletedIds);

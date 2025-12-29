@@ -4,6 +4,7 @@ namespace Tests\Feature\Auth;
 
 use App\Models\Business;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\PersonalAccessToken;
 use Tests\TestCase;
 
 class RegistrationTokenValidationTest extends TestCase
@@ -27,15 +28,20 @@ class RegistrationTokenValidationTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
         $data = $response->json();
 
-        // Decodificar token
-        $decoded = base64_decode($data['token'], true);
-        $this->assertNotFalse($decoded);
-        $this->assertStringContainsString($userEmail, $decoded);
+        // Token Sanctum possui formato tokenId|plainTextToken
+        $tokenParts = explode('|', $data['token']);
+        $this->assertCount(2, $tokenParts);
+
+        $tokenId = (int) $tokenParts[0];
+        $tokenRecord = \Laravel\Sanctum\PersonalAccessToken::find($tokenId);
+
+        $this->assertNotNull($tokenRecord);
+        $this->assertEquals($userEmail, $tokenRecord->tokenable->email);
     }
 
     public function test_registration_token_contains_timestamp(): void
@@ -55,19 +61,21 @@ class RegistrationTokenValidationTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $afterTime = now()->timestamp;
 
         $response->assertStatus(200);
         $data = $response->json();
 
-        // Decodificar token e extrair timestamp
-        $decoded = base64_decode($data['token'], true);
-        $parts = explode('|', $decoded);
-        $this->assertCount(2, $parts);
+        $tokenParts = explode('|', $data['token']);
+        $this->assertCount(2, $tokenParts);
 
-        $tokenTimestamp = (int) $parts[1];
+        $tokenId = (int) $tokenParts[0];
+        $tokenRecord = \Laravel\Sanctum\PersonalAccessToken::find($tokenId);
+        $this->assertNotNull($tokenRecord);
+
+        $tokenTimestamp = $tokenRecord->created_at->timestamp;
         $this->assertGreaterThanOrEqual($beforeTime, $tokenTimestamp);
         $this->assertLessThanOrEqual($afterTime, $tokenTimestamp);
     }
@@ -94,7 +102,7 @@ class RegistrationTokenValidationTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(200);
         $data = $response->json();
@@ -124,7 +132,7 @@ class RegistrationTokenValidationTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
         $data = $response->json();
@@ -149,7 +157,7 @@ class RegistrationTokenValidationTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
         $data = $response->json();

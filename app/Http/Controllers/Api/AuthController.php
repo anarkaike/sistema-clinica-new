@@ -34,6 +34,15 @@ class AuthController
         ]);
 
         $user = $this->userRepository->findByEmail($request->input('email'));
+        
+        \Illuminate\Support\Facades\Log::info('AuthController: User lookup', [
+            'email' => $request->input('email'),
+            'found' => $user ? true : false,
+            'id' => $user?->id,
+            'password_hash' => $user?->password,
+            'input_password' => $request->input('password'),
+            'check' => $user ? Hash::check($request->input('password'), $user->password) : false
+        ]);
 
         if (! $user) {
             \Illuminate\Support\Facades\Log::warning('Login failed: user not found', ['email' => $request->input('email')]);

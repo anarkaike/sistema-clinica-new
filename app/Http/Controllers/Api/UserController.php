@@ -14,7 +14,7 @@ class UserController extends ResourceController
 {
     use SyncableController;
 
-    public function __construct()
+    public function __construct(protected UserService $userService)
     {
         $this->middleware('auth:sanctum');
         parent::__construct();

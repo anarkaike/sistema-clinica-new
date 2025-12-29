@@ -6,6 +6,7 @@ use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\ApiKeyRequest;
 use App\Http\Requests\SyncApiKeysRequest;
 use App\Models\ApiKey;
+use App\Services\SyncService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Crypt;
 
@@ -17,8 +18,9 @@ class ApiKeyController extends ResourceController
 
     protected $request = ApiKeyRequest::class;
 
-    public function __construct()
+    public function __construct(SyncService $syncService)
     {
+        $this->syncService = $syncService;
         parent::__construct();
     }
 

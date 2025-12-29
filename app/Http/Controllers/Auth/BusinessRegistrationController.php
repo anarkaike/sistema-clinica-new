@@ -33,20 +33,23 @@ class BusinessRegistrationController extends Controller
         $token = base64_encode($result['user']->email.'|'.now()->timestamp);
         $expiresAt = now()->addHours(8)->toIso8601String();
 
-        session([
-            'user' => [
-                'id' => $result['user']->getKey(),
-                'name' => $result['user']->name,
-                'email' => $result['user']->email,
-                'business_id' => $result['business']->getKey(),
-                'business_unit_id' => $result['unit']->getKey(),
-            ],
-            'token' => $token,
-            'expires_at' => $expiresAt,
-        ]);
+        $expectsJson = $request->expectsJson() || $request->wantsJson();
 
-        // Se for requisição web (não API), redirecionar
-        if ($request->expectsJson() || $request->wantsJson()) {
+        if (! $expectsJson) {
+            session([
+                'user' => [
+                    'id' => $result['user']->getKey(),
+                    'name' => $result['user']->name,
+                    'email' => $result['user']->email,
+                    'business_id' => $result['business']->getKey(),
+                    'business_unit_id' => $result['unit']->getKey(),
+                ],
+                'token' => $token,
+                'expires_at' => $expiresAt,
+            ]);
+        }
+
+        if ($expectsJson) {
             return response()->json([
                 'success' => true,
                 'message' => 'Business registered successfully',

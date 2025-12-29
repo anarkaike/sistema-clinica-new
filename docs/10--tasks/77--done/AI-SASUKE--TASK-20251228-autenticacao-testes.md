@@ -1,4 +1,5 @@
 ---
+type: task
 title: Tarefa Concluída: Investigação de Autenticação em Testes
 subtitle: Diagnóstico de falhas de autenticação em testes E2E
 author: AI-SASUKE

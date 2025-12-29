@@ -16,6 +16,8 @@ describe('ServicePackages Index Page', () => {
           Card: { template: '<div><slot /></div>' },
           PaginationBar: { template: '<div></div>' },
           GlobalButton: { template: '<button>Sincronizar</button>' },
+          ListServicePackages: true,
+          EntityIndexPage: { template: '<div><h1>{{ title }}</h1><button>Sincronizar</button><slot /></div>', props: ['title'] },
         },
       },
     })

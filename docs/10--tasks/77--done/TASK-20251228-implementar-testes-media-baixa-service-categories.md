@@ -1,4 +1,5 @@
 ---
+type: task
 title: Task 20251228 - Implementar Testes Média/Baixa Prioridade Service Categories
 subtitle: Completar cobertura de testes após análise crítica
 description: Implementar testes restantes de média e baixa prioridade para Service Categories

@@ -144,7 +144,7 @@ class RegistrationSessionTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -173,7 +173,7 @@ class RegistrationSessionTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(200);
 

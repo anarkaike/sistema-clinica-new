@@ -44,6 +44,16 @@ tests/playwright/
 
 ## 🚀 Início Rápido
 
+### Preparar Storage State
+
+Após `php artisan migrate:fresh` ou resseed do banco, gere um novo `storageState` antes de rodar qualquer suite:
+
+```bash
+npm run test:e2e:setup
+```
+
+Isso executa o projeto `setup` do Playwright e recria `tests/playwright/.auth/user.json`.
+
 ### Executar Todos os Testes
 
 ```bash

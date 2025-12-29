@@ -1,4 +1,5 @@
 ---
+type: task
 title: Task 20251228-rename-service-packages-route
 subtitle: Renomear a rota ServicePackages para Pacotes de Procedimentos
 description: Atualizar todas as referências da rota /service-packages para /pacotes-de-procedimentos

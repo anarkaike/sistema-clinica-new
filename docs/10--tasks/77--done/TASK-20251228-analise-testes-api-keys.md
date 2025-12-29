@@ -1,4 +1,5 @@
 ---
+type: task
 title: Análise de Cobertura de Testes - ApiKeys
 subtitle: Cobertura ApiKeys
 description: Análise de gaps na cobertura de testes do fluxo completo de api_keys.
