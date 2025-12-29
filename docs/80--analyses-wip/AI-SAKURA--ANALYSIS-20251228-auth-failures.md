@@ -5,9 +5,13 @@ type: analysis-rfc
 # 🕵️ Análise de Falhas de Autenticação - AI-SAKURA
 
 > **Data**: 2025-12-28
-> **Contexto**: Correção de testes E2E falhando devido a timeouts e redirecionamentos no login.
 
-## 📊 Status dos Testes
+## Contexto
+Correção de testes E2E falhando devido a timeouts e redirecionamentos no login.
+
+## Análise Profunda
+
+### 📊 Status dos Testes
 
 | Arquivo de Teste | Status | Erro Principal |
 |------------------|--------|----------------|

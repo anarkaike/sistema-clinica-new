@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2025-12-29 19:04:48
+> **Data:** 2025-12-29 19:29:13
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 595 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 596 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **531** | **530** | **595** | **470** |
+| **536** | **531** | **596** | **470** |
 
 
 ---
@@ -35,8 +35,8 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 1
-    "Com Violações" : 530
+    "Conforme" : 5
+    "Com Violações" : 531
 ```
 
 
@@ -118,20 +118,6 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
-<summary>🔴 <b>TASK-20251228-syncable-sync-service.md</b> [task-feature] (2 E, 1 A)</summary>
-
-*Local: `10--tasks/55--new/TASK-20251228-syncable-sync-service.md`*
-
-**Erros:**
-- [T001] **Metadado de Status**: Deve conter linha "Status: ..."
-- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
-
-**Avisos:**
-- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
-
-</details>
-
-<details>
 <summary>🔴 <b>00001---camadas-entidades.md</b> [task-feature] (2 E, 1 A)</summary>
 
 *Local: `10--tasks/77--done/00001---camadas-entidades.md`*
@@ -156,28 +142,6 @@ pie title Qualidade dos Docs
 
 **Avisos:**
 - [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
-
-</details>
-
-<details>
-<summary>🔴 <b>22--docs-update.md</b> [analysis-rfc] (2 E, 0 A)</summary>
-
-*Local: `80--analyses-wip/22--docs-update.md`*
-
-**Erros:**
-- [A001] **Seção de Contexto**: Deve explicar o cenário atual
-- [A002] **Análise Profunda**: Deve conter a análise técnica
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-AURORA--PLAN-20251228-agent-checklist.md</b> [analysis-rfc] (2 E, 0 A)</summary>
-
-*Local: `80--analyses-wip/AI-AURORA--PLAN-20251228-agent-checklist.md`*
-
-**Erros:**
-- [A001] **Seção de Contexto**: Deve explicar o cenário atual
-- [A002] **Análise Profunda**: Deve conter a análise técnica
 
 </details>
 
@@ -270,6 +234,17 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
+<summary>🔴 <b>AI-GAARA--PLAN-20251229-55-new-drain.md</b> [analysis-rfc] (2 E, 0 A)</summary>
+
+*Local: `80--analyses-wip/AI-GAARA--PLAN-20251229-55-new-drain.md`*
+
+**Erros:**
+- [A001] **Seção de Contexto**: Deve explicar o cenário atual
+- [A002] **Análise Profunda**: Deve conter a análise técnica
+
+</details>
+
+<details>
 <summary>🔴 <b>AI-GAARA--PLAN-20251229-anamnesis-question-scope.md</b> [analysis-rfc] (2 E, 0 A)</summary>
 
 *Local: `80--analyses-wip/AI-GAARA--PLAN-20251229-anamnesis-question-scope.md`*
@@ -291,8 +266,30 @@ pie title Qualidade dos Docs
 
 </details>
 
+<details>
+<summary>🔴 <b>AI-HINATA--PLAN-20251228-sync-service-test.md</b> [analysis-rfc] (2 E, 0 A)</summary>
 
-> *...e mais 510 arquivos com problemas menores.*
+*Local: `80--analyses-wip/AI-HINATA--PLAN-20251228-sync-service-test.md`*
+
+**Erros:**
+- [A001] **Seção de Contexto**: Deve explicar o cenário atual
+- [A002] **Análise Profunda**: Deve conter a análise técnica
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-HINATA--PLAN-20251228-tenant-context-test.md</b> [analysis-rfc] (2 E, 0 A)</summary>
+
+*Local: `80--analyses-wip/AI-HINATA--PLAN-20251228-tenant-context-test.md`*
+
+**Erros:**
+- [A001] **Seção de Contexto**: Deve explicar o cenário atual
+- [A002] **Análise Profunda**: Deve conter a análise técnica
+
+</details>
+
+
+> *...e mais 511 arquivos com problemas menores.*
 
 
 ---
@@ -305,7 +302,7 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 595,
+    "errorCount": 596,
     "warningCount": 470
   },
   "topViolations": [

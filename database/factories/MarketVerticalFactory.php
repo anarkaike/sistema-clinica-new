@@ -30,10 +30,21 @@ class MarketVerticalFactory extends Factory
                 return;
             }
 
+            $itemId = $marketVertical->getKey() ?? $marketVertical->market_vertical_id;
+
+            if (! $itemId) {
+                $marketVertical->refresh();
+                $itemId = $marketVertical->getKey() ?? $marketVertical->market_vertical_id;
+            }
+
+            if (! $itemId) {
+                return;
+            }
+
             foreach (['pt_BR', 'en'] as $locale) {
                 MarketVerticalTranslation::query()->firstOrCreate(
                     [
-                        'item_id' => $marketVertical->market_vertical_id,
+                        'item_id' => $itemId,
                         'locale' => $locale,
                     ],
                     [
