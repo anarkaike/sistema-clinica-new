@@ -15,10 +15,6 @@ class UsersSyncTest extends TestCase
 
     public function test_sync_returns_changed_and_deleted_users()
     {
-        config()->set('database.default', 'sqlite');
-        config()->set('database.connections.sqlite.database', ':memory:');
-        $this->artisan('migrate');
-
         $mv = \App\Models\MarketVertical::factory()->create();
         $plan = \App\Models\Plan::factory()->create();
         $business = Business::factory()->create([

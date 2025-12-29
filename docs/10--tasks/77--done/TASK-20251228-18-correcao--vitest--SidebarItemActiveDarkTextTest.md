@@ -1,4 +1,5 @@
 ---
+type: task
 title: Task 20251228-18 - Corrigir SidebarItemActiveDarkTextTest
 subtitle: Resolver problema com cor do texto no modo escuro no teste SidebarItem
 description: Corrigir falha no SidebarItemActiveDarkTextTest relacionado à cor do texto no modo escuro

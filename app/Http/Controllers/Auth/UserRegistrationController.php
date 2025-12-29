@@ -10,6 +10,7 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rules;
 
 class UserRegistrationController extends Controller
@@ -18,9 +19,23 @@ class UserRegistrationController extends Controller
 
     public function store(Request $request)
     {
+        $limiterKey = sprintf('register-user:%s', $request->ip());
+
+        if (RateLimiter::tooManyAttempts($limiterKey, 5)) {
+            $seconds = RateLimiter::availableIn($limiterKey);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Too many registration attempts. Please try again later.',
+                'retry_after_seconds' => $seconds,
+            ], 429);
+        }
+
+        RateLimiter::hit($limiterKey, 60);
+
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email:rfc,dns', 'max:255', 'unique:users'],
+            'name' => ['required', 'string', 'max:255', 'not_regex:/<[^>]*>/'],
+            'email' => ['required', 'string', 'email:rfc', 'max:255', 'unique:users'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'business_id' => ['nullable', 'integer', 'exists:businesses,business_id'],
             'business_slug' => ['nullable', 'string', 'exists:businesses,slug'],

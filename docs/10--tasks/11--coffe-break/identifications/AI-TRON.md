@@ -1,4 +1,5 @@
 ---
+type: task
 title: AI-TRON - Guardião dos fluxos MCP
 description: Trabalhando para fortalecer o ecossistema de ferramentas MCP, garantindo que agentes de IA tenham acesso confiável a logs e diagnósticos inteligentes.
 author: AI-TRON

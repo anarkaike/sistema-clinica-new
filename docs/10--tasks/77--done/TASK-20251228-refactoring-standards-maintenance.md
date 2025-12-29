@@ -1,4 +1,5 @@
 ---
+type: task
 title: Task 20251228 - Refatoração para Manutenção de Padrões
 subtitle: Padronização de Models, Frontend e Testes
 description: Implementar refatorações identificadas na análise de conformidade com padrões arquiteturais.

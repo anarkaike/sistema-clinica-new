@@ -1,4 +1,5 @@
 ---
+type: task
 title: Task 20251228 - Definir estratégia de Repositories em Controllers Orion
 subtitle: Decidir uso/simplificação de Repositories nos Controllers que ainda dependem de Orion
 description: Revisar Controllers que injetam Repositories (ex: ServiceController, UserController) e definir se mantemos ou removemos injeções e implementar o padrão escolhido.

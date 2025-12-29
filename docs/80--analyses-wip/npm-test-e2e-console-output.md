@@ -1,4 +1,5 @@
 ---
+type: analysis
 title: Análise - Output do npm run test:e2e
 subtitle: Captura da saída do comando npm run test:e2e
 description: Registro da saída do comando npm run test:e2e executado em 2025-12-28

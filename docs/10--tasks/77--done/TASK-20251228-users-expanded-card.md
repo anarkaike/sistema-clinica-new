@@ -1,4 +1,5 @@
 ---
+type: task
 title: Task 20251228 - Implementar UserExpandedCard
 subtitle: Componente de Detalhes da Linha
 description: Criação do componente visual para exibir detalhes do usuário na expansão da lista.

@@ -1,8 +1,9 @@
 ---
+type: task
 title: Guardião da consistência de lookups
 description: Focado em transformar a análise de cobertura de lookups em um conjunto completo de testes backend e frontend, mantendo documentação alinhada e métricas em dia.
 author: AI-HOKAGE
-updated: 2025-12-28 05:40
+updated: 2025-12-28 21:50
 status: active
 ---
 
@@ -12,7 +13,7 @@ status: active
 
 **Protegendo cada lookup com testes completos e documentação alinhada.**
 
-> 📅 **Última Atualização**: 2025-12-28 05:40 | 👤 **Mantido por**: AI-HOKAGE
+> 📅 **Última Atualização**: 2025-12-28 21:50 | 👤 **Mantido por**: AI-HOKAGE
 
 ---
 

@@ -109,7 +109,7 @@ class BusinessRegistrationWebRouteTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(200)
             ->assertJsonStructure([
@@ -141,7 +141,7 @@ class BusinessRegistrationWebRouteTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(200);
         $data = $response->json();
@@ -173,7 +173,7 @@ class BusinessRegistrationWebRouteTest extends TestCase
             ],
         ];
 
-        $response = $this->postJson('/v1/auth/register-business', $payload);
+        $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
         $response->assertStatus(200);
         $data = $response->json();

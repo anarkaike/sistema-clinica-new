@@ -35,7 +35,7 @@ class UserRegistrationEdgeCasesTest extends TestCase
             'role_id' => $customRole->role_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -69,7 +69,7 @@ class UserRegistrationEdgeCasesTest extends TestCase
             'role_slug' => 'custom-role-slug',
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -103,7 +103,7 @@ class UserRegistrationEdgeCasesTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -137,7 +137,7 @@ class UserRegistrationEdgeCasesTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -167,7 +167,7 @@ class UserRegistrationEdgeCasesTest extends TestCase
             'business_id' => $business->business_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -201,7 +201,7 @@ class UserRegistrationEdgeCasesTest extends TestCase
             'role_id' => 99999, // Role inexistente
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['role_id']);
@@ -223,7 +223,7 @@ class UserRegistrationEdgeCasesTest extends TestCase
             'role_slug' => 'non-existent-role',
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['role_slug']);
@@ -250,7 +250,7 @@ class UserRegistrationEdgeCasesTest extends TestCase
             'business_unit_id' => $businessUnit->business_unit_id,
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -287,7 +287,7 @@ class UserRegistrationEdgeCasesTest extends TestCase
             'business_unit_id' => $businessUnit->business_unit_id, // Unit de outro business
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 
@@ -317,7 +317,7 @@ class UserRegistrationEdgeCasesTest extends TestCase
             'business_unit_id' => 99999, // Unit inexistente
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['business_unit_id']);
@@ -350,7 +350,7 @@ class UserRegistrationEdgeCasesTest extends TestCase
             'role_slug' => 'role-by-slug', // Deve ser ignorado
         ];
 
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
         $response->assertStatus(200);
 

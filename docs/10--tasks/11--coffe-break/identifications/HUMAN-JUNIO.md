@@ -1,4 +1,5 @@
 ---
+type: task
 title: JUNIO
 subtitle: HUMANO
 description: Desenvolvedor do projeto Alpha Clinic

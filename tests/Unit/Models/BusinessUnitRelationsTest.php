@@ -93,12 +93,29 @@ class BusinessUnitRelationsTest extends TestCase
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
         $unit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
-        $user = \App\Models\User::factory()->create();
         $role = \App\Models\Role::factory()->create();
-        \App\Models\Membership::factory()->count(3)->create([
+        $user1 = \App\Models\User::factory()->create();
+        $user2 = \App\Models\User::factory()->create();
+        $user3 = \App\Models\User::factory()->create();
+
+        \App\Models\Membership::factory()->create([
             'business_id' => $business->business_id,
             'business_unit_id' => $unit->business_unit_id,
-            'user_id' => $user->id,
+            'user_id' => $user1->id,
+            'role_id' => $role->role_id,
+        ]);
+
+        \App\Models\Membership::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $unit->business_unit_id,
+            'user_id' => $user2->id,
+            'role_id' => $role->role_id,
+        ]);
+
+        \App\Models\Membership::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $unit->business_unit_id,
+            'user_id' => $user3->id,
             'role_id' => $role->role_id,
         ]);
 

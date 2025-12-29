@@ -5,13 +5,13 @@ namespace Tests\Unit\Services;
 use App\Models\Business;
 use App\Repositories\Contracts\BusinessRepositoryInterface;
 use App\Services\BusinessService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Mockery;
 use Tests\TestCase;
 
 class BusinessServiceTest extends TestCase
 {
-    use RefreshDatabase;
+    use DatabaseTransactions;
 
     protected BusinessRepositoryInterface $repository;
 

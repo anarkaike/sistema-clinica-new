@@ -13,7 +13,6 @@ use App\Services\SyncService;
 use Illuminate\Support\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 use Mockery;
 use Tests\TestCase;
 
@@ -27,7 +26,6 @@ class SyncServiceTest extends TestCase
     {
         parent::setUp();
         Schema::disableForeignKeyConstraints();
-        DB::statement('PRAGMA foreign_keys = OFF');
 
         $mockRepo = Mockery::mock(AppointmentRepositoryInterface::class);
         $mockRepo->shouldReceive('query')->andReturn(Appointment::query());

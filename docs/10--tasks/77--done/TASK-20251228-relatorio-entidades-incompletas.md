@@ -1,4 +1,5 @@
 ---
+type: task
 title: Relatório de Entidades Incompletas
 subtitle: Análise de Conformidade
 description: Relatório detalhado sobre a conformidade das entidades do sistema com os padrões de referência.

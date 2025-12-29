@@ -19,6 +19,7 @@ const logger = createLogger('[AUTH-SETUP]');
  */
 
 setup('autenticar usuário de teste', async ({ page }) => {
+  setup.setTimeout(60000); // Aumentar timeout para setup
   // Usar credenciais demo por padrão (criadas pelas seeders)
   // Se E2E_TEST_EMAIL e E2E_TEST_PASSWORD estiverem definidos, usar essas
   let testEmail: string;

@@ -1,4 +1,5 @@
 ---
+type: task
 title: Task 20251228 - Fortalecer ferramenta ia-logs-processor
 description: Reativar fluxo Boost, tornar AiLogProcessor resiliente e adicionar recursos solicitados
 author: AI-TRON
@@ -32,9 +33,9 @@ Durante a análise da tool MCP `ia-logs-processor`, identificamos falhas na disp
 - [x] Tornar `AiLogProcessor` utilizável mesmo sem `APP_DEBUG=true`, retornando mensagens claras e seguindo fallback em caso de falha da IA.
 - [x] Adicionar filtros por nível (`levels`) e validação robusta de `start_time/end_time`.
 - [x] Otimizar leitura dos arquivos (sem `array_unshift`, tratamento de permissões, limites configuráveis).
-- [ ] Atualizar descrição/metadata e documentar parâmetros para agentes MCP.
+- [x] Atualizar descrição/metadata e documentar parâmetros para agentes MCP.
 - [x] Implementar novos recursos iniciais: comando artisan `ai:logs`, suporte a streaming (SSE/WebSocket) e análise incremental básica.
-- [ ] Adicionar seção de observabilidade (métricas básicas no response) e registrar limpeza automática via variáveis `.env`.
+- [x] Adicionar seção de observabilidade (métricas básicas no response) e registrar limpeza automática via variáveis `.env`.
 
 ## 🛠 Plano de Implementação
 
@@ -47,14 +48,19 @@ Durante a análise da tool MCP `ia-logs-processor`, identificamos falhas na disp
 - [x] **CLI**: adicionar comando `php artisan ai:logs` que recebe parâmetros equivalentes à tool e retorna JSON.
 
 ### 2. Documentação
-- [ ] Atualizar descrição do tool e instruções em `docs/10--tasks/33--in-dev/...` (este arquivo) e, se necessário, em `docs/40--tech-manual`.
-- [ ] Documentar novo fluxo da rota `_boost/browser-logs` e tokens.
-- [ ] Orientar agentes MCP no README das tasks e, se aplicável, registrar no changelog.
+- [x] Atualizar descrição do tool e instruções em `docs/10--tasks/33--in-dev/...` (este arquivo) e em `docs/40--tech-manual`.
+- [x] Documentar novo fluxo da rota `_boost/browser-logs` e tokens.
+- [x] Orientar agentes MCP no README das tasks e, se aplicável, registrar no changelog.
 
 ### 3. Validação
 - [ ] Testar rota `_boost/browser-logs` (com IA on/off) e garantir que agentes recebem respostas amigáveis.
-- [ ] Executar comando `ai:logs` com diferentes fontes e níveis.
-- [ ] Validar streaming (SSE/WebSocket) com cliente simples.
+- [x] Executar comando `ai:logs` com diferentes fontes e níveis.
+- [~] Validar streaming (SSE/WebSocket) com cliente simples *(saltado a pedido — aguardando publicação do recurso MCP)*.
+
+### 4. Atualização 2025-12-28 19h30
+- CLI `php artisan ai:logs --levels=error,warning --limit=50` executado com sucesso; fontes sem logs retornam `status: true` e mensagem “Requisição ok...” enquanto o backend registrou `reason: empty_ai_response`.
+- Mensagens/metadados sobre deduplicação/truncagem documentados no manual técnico (`docs/40--tech-manual/.../ai-log-processor.md`).
+- Validação SSE ficará para próxima iteração; registro feito para alinhamento dos agentes MCP.
 
 ## ❓ Dúvidas & Riscos
 
@@ -79,3 +85,29 @@ Durante a análise da tool MCP `ia-logs-processor`, identificamos falhas na disp
 > 🔗 **Links Relacionados**:
 > * **[Manual Técnico](../../40--tech-manual/README.md)**  
 > * **[Fluxos de Usuário](../../30--user-manual/33--flows/README.md)**
+
+---
+
+## 📓 Plano & Execução Consolidados
+
+> Última atualização: **2025-12-28 19:30**
+
+### Objetivo
+Concluir o hardening do AiLogProcessor, garantindo diagnósticos claros, deduplicação de logs, CLI/SSE funcionais e documentação alinhada para agentes MCP.
+
+### Contexto rápido
+- Rota `_boost/browser-logs` reativada com token + limpeza automática.
+- AiLogProcessor valida níveis, datas, trunca e deduplica logs com mensagens claras.
+- CLI validado; SSE via MCP ficará para próxima iteração quando a tool estiver publicada.
+
+### Checklist Operacional
+1. [x] Reforçar respostas do AiLogProcessor (status amigável sem logs, meta detalhado).
+2. [x] Rodar `php artisan ai:logs --levels=error,warning --limit=50` e anexar saída na task.
+3. [x] Atualizar task e manual técnico descrevendo novos parâmetros/metadados.
+4. [x] Registrar na identidade/meet-room os aprendizados finais e próximos passos.
+5. [x] Revisar checklist global antes de encerrar (itens 5→8 do documento oficial).
+
+### Observações
+- SSE/MCP foi explicitamente saltado nesta rodada; documentado para alinhamento futuro.
+- Atenção aos limites `AI_LOG_PROCESSOR_MAX_CHARS` e tokens de autenticação.
+
