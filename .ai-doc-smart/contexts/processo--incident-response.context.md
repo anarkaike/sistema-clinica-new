@@ -1,0 +1,31 @@
+---
+title: Processos & Rituais – Incident Response
+tags: [processos, operacao, prioridade-media]
+updated: 2025-12-29
+sources: []
+status: draft
+---
+
+## ⚡ Essência (<=280 caracteres)
+Incident Response no pilar Processos & Rituais sustenta cadência operacional, governança e comunicação em Alpha Clinic.
+
+## 🧠 Contexto Ampliado
+Incident Response faz parte do pilar Processos & Rituais e reforça cadência operacional, governança e comunicação.
+Use este fragmento para alinhar times sobre limites, responsabilidades e integrações relacionadas a incident response.
+
+## 🎯 Quando Usar
+- Onboard de novas pessoas citando incident response.
+- Sincronizar expectativas de times sobre incident response.
+- Documentar melhorias contínuas em incident response.
+
+## 🧩 Prompt Seeds
+- `Qual é o fluxo de incident response?`
+- `Quais checkpoints existem em incident response?`
+- `Como registrar decisões ligadas a incident response?`
+
+## 🔗 Crosslinks
+- [Task Lifecycle](processo--task-lifecycle.context.md)
+- [Code Review](processo--code-review.context.md)
+
+## 📥 Fontes
+- (Adicionar referências específicas cuando usadas)

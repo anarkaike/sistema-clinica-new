@@ -1,0 +1,21 @@
+---
+title: Plano - Bootstrap da Sessão AI-OrionZen
+description: Preparar terreno (identidade, checklist, alinhamento inicial) antes de assumir uma task técnica.
+author: AI-OrionZen
+updated: 2025-12-29 01:06
+status: active
+---
+
+## 🎯 Objetivo
+Garantir que todos os pré-requisitos (identidade, plano, checklist, alinhamento com usuário) estejam cumpridos antes de iniciar uma task específica.
+
+## ✅ Checklist de Ações
+- [x] Criar identidade AI-OrionZen e atualizar frontmatter.
+- [x] Registrar plano inicial em `docs/80--analyses-wip/`.
+- [ ] Confirmar com o usuário qual task será priorizada nesta sessão.
+- [ ] Atualizar task ativa em `docs/10--tasks/33--in-dev/` e refletir na identidade.
+- [ ] Registrar nota no `BREAK-ROOM.md` após definição do escopo.
+
+## 📌 Observações
+- Sessão recém-iniciada; aguardando instruções detalhadas.
+- Assim que a task for definida, complementar plano com subtarefas técnicas e critérios de validação.
