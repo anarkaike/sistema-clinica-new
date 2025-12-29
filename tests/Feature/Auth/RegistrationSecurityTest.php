@@ -4,12 +4,12 @@ namespace Tests\Feature\Auth;
 
 use App\Models\Business;
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class RegistrationSecurityTest extends TestCase
 {
-    use DatabaseMigrations;
+    use RefreshDatabase;
 
     public function test_register_user_rejects_sql_injection_in_name(): void
     {
@@ -53,13 +53,10 @@ class RegistrationSecurityTest extends TestCase
 
         $response = $this->postJson('/api/v1/auth/register-user', $payload);
 
-        $response->assertStatus(200);
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors(['name']);
 
-        $user = User::where('email', 'test@example.com')->first();
-        // Nome deve ser sanitizado ou escapado
-        $this->assertNotNull($user);
-        // Verificar que script não está no banco como código executável
-        $this->assertStringNotContainsString('<script>', $user->name);
+        $this->assertDatabaseMissing('users', ['email' => 'test@example.com']);
     }
 
     public function test_register_user_rejects_sql_injection_in_email(): void
@@ -134,11 +131,11 @@ class RegistrationSecurityTest extends TestCase
         ]);
 
         $invalidEmails = [
-            'test@example',
-            '@example.com',
-            'test@',
-            'test example@example.com',
-            'test@example..com',
+            'testexample.com',          // sem @
+            '@example.com',             // sem usuário
+            'user@',                    // sem domínio
+            'user example@example.com', // espaço
+            'user@example..com',        // dois pontos
         ];
 
         foreach ($invalidEmails as $email) {

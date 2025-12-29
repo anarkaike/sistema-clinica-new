@@ -1,4 +1,5 @@
 ---
+type: task
 title: Task 20251228 - Consolidar "O Que Falta" em backlog acionável
 subtitle: Converter o documento de lacunas em uma task operacional
 description: Trazer todo o conteúdo de "O Que Falta" para uma task em andamento, preservando referências e marcando próximos passos

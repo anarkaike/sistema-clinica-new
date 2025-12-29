@@ -1,56 +1,52 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    public $withinTransaction = false;
+
     public function up(): void
     {
-        if (Schema::hasTable('service_category_translations')) {
-            Schema::table('service_category_translations', function (Blueprint $table) {
-                $table->index(['locale', 'name'], 'sct_locale_name_idx');
-            });
-        }
-        if (Schema::hasTable('service_translations')) {
-            Schema::table('service_translations', function (Blueprint $table) {
-                $table->index(['locale', 'name'], 'st_locale_name_idx');
-            });
-        }
-        if (Schema::hasTable('plan_translations')) {
-            Schema::table('plan_translations', function (Blueprint $table) {
-                $table->index(['locale', 'name'], 'pt_locale_name_idx');
-            });
-        }
-        if (Schema::hasTable('market_vertical_translations')) {
-            Schema::table('market_vertical_translations', function (Blueprint $table) {
-                $table->index(['locale', 'name'], 'mvt_locale_name_idx');
-            });
-        }
+        $this->createIndex('service_category_translations', 'sct_locale_name_idx');
+        $this->createIndex('service_translations', 'st_locale_name_idx');
+        $this->createIndex('plan_translations', 'pt_locale_name_idx');
+        $this->createIndex('market_vertical_translations', 'mvt_locale_name_idx');
     }
 
     public function down(): void
     {
-        if (Schema::hasTable('service_category_translations')) {
-            Schema::table('service_category_translations', function (Blueprint $table) {
-                $table->dropIndex('sct_locale_name_idx');
-            });
+        $this->dropIndex('service_category_translations', 'sct_locale_name_idx');
+        $this->dropIndex('service_translations', 'st_locale_name_idx');
+        $this->dropIndex('plan_translations', 'pt_locale_name_idx');
+        $this->dropIndex('market_vertical_translations', 'mvt_locale_name_idx');
+    }
+
+    private function createIndex(string $table, string $index): void
+    {
+        if (! Schema::hasTable($table)) {
+            return;
         }
-        if (Schema::hasTable('service_translations')) {
-            Schema::table('service_translations', function (Blueprint $table) {
-                $table->dropIndex('st_locale_name_idx');
-            });
+
+        DB::statement(sprintf(
+            'CREATE INDEX CONCURRENTLY IF NOT EXISTS %s ON %s (locale, name)',
+            $index,
+            $table
+        ));
+    }
+
+    private function dropIndex(string $table, string $index): void
+    {
+        if (! Schema::hasTable($table)) {
+            return;
         }
-        if (Schema::hasTable('plan_translations')) {
-            Schema::table('plan_translations', function (Blueprint $table) {
-                $table->dropIndex('pt_locale_name_idx');
-            });
-        }
-        if (Schema::hasTable('market_vertical_translations')) {
-            Schema::table('market_vertical_translations', function (Blueprint $table) {
-                $table->dropIndex('mvt_locale_name_idx');
-            });
-        }
+
+        DB::statement(sprintf(
+            'DROP INDEX CONCURRENTLY IF EXISTS %s',
+            $index
+        ));
     }
 };
+

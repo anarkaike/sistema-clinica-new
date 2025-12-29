@@ -1,8 +1,8 @@
 <template>
   <div v-bind="$attrs" :class="['rounded-[10px] shadow-[0_1px_1px_rgba(0,0,0,0.06)]', wrapperClass]" :style="wrapperStyle">
-    <div 
-      v-if="title || subtitle || actions" 
-      :class="['px-3 py-1.5 flex items-center justify-between bg-gradient-to-br rounded-t-[10px] overflow-hidden relative', 'border-b', headerClass, headerClickableClass]" 
+    <div
+      v-if="title || subtitle || actions"
+      :class="['px-3 py-1.5 flex items-center justify-between bg-gradient-to-br rounded-t-[10px] overflow-hidden relative', 'border-b', headerClass, headerClickableClass]"
       :style="headerStyle"
       data-testid="card-header"
       @click="onHeaderClick"
@@ -12,7 +12,7 @@
           <slot name="header-icon-left" />
         </div>
         <div class="flex flex-col justify-center">
-          <div class="text-sm font-bold gap-2">
+          <div :class="['text-sm font-bold gap-2', headerTitleClass]">
             <slot name="title">
               {{ title }}
             </slot>
@@ -26,12 +26,12 @@
       </div>
       <div class="flex items-stretch gap-2">
         <slot name="actions" />
-        <GlobalButton 
+        <GlobalButton
           v-if="collapsible" label="Alternar" onlyicon icon="ChevronDown" class="-mr-1"
           color="slate" appearance="ghost" :rotated="collapsed" data-role="card-toggle" @click="onToggleClick"
         />
-        <div 
-          v-if="headerIcon" :style="headerIconWrapStyle" 
+        <div
+          v-if="headerIcon" :style="headerIconWrapStyle"
           class="absolute inset-y-0 right-0 rounded-tr-[10px] flex items-center backdrop-blur-[5px] justify-center bg-neutral-100/60 dark:bg-neutral-800/40"
         >
           <Icon :name="headerIcon" class="w-4 h-4" :style="headerIconIconStyle" />
@@ -49,7 +49,7 @@ import Icon from './Icon.vue'
 import { hexToRgba, lightenHex, darkenHex, saturateHex, desaturateHex } from '@utils/color'
 import { useThemeStore } from '@stores/theme'
 import { getActivePinia } from 'pinia'
- 
+
 const props = defineProps({
   title: String,
   subtitle: String,
@@ -60,6 +60,7 @@ const props = defineProps({
   variant: { type: String, default: 'default' },
   variantStyle: { type: String, default: 'soft' },
   appearance: { type: String, default: '' },
+  headerAppearance: { type: String, default: null },
   headerIcon: { type: String, default: '' },
   headerIconBg: { type: Boolean, default: true },
   persistId: { type: String, default: '' },
@@ -137,7 +138,7 @@ const mapSolid = {
   zinc: 'bg-gradient-to-br from-white via-white to-zinc-50 border border-zinc-200',
   stone: 'bg-gradient-to-br from-white via-white to-stone-50 border border-stone-200',
   gray: 'bg-gradient-to-br from-white via-white to-gray-50 border border-gray-200',
-  black: 'bg-gradient-to-br from-neutral-600 to-neutral-900 border border-neutral-800 text-white'
+  black: 'bg-gradient-to-br from-neutral-600 to-neutral-900 border border-neutral-800'
 }
 const mapGradient = {
   default: mapSolid.default,
@@ -191,6 +192,7 @@ const mapSoft = {
 }
 
 const effectiveAppearance = computed(() => (props.appearance || props.variantStyle || 'soft'))
+const effectiveHeaderAppearance = computed(() => props.headerAppearance || effectiveAppearance.value)
 let theme = null
 const localIsDark = ref(false)
 onMounted(() => { localIsDark.value = typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false })
@@ -198,8 +200,8 @@ if (getActivePinia()) { theme = useThemeStore() }
 const isDark = computed(() => theme ? theme.isDark : localIsDark.value)
 const key = computed(() => (props.variant === 'purple') ? 'violet' : props.variant)
 const styles = computed(() => ({
-  default:{ 
-    text:'#525252', hover:'#1f2937', bright:'#9ca3af', base:'#f5f5f5', hoverEnd:'#e5e5e5', 
+  default:{
+    text:'#525252', hover:'#1f2937', bright:'#9ca3af', base:'#f5f5f5', hoverEnd:'#e5e5e5',
     "factors": {
       "dark": {
         "soft":   { "general": {"darken":0.70,"desaturate":0.65}, "start": {"darken":0.85,"desaturate":0.70}, "end": {"darken":0.85,"desaturate":0.70}, "border": {"darken":0.45}, "text": {} },
@@ -216,8 +218,8 @@ const styles = computed(() => ({
     }
   },
   green:  { text:'#16a34a', hover:'#15803d', bright:'#22c55e', base:'#dcfce7', hoverEnd:'#bbf7d0' },
-  blue:   { 
-    text:'#2563eb', hover:'#1d4ed8', bright:'#0a66fc', base:'#dbeafe', hoverEnd:'#bfdbfe', 
+  blue:   {
+    text:'#2563eb', hover:'#1d4ed8', bright:'#0a66fc', base:'#dbeafe', hoverEnd:'#bfdbfe',
     "factors": {
       "dark": {
         "soft":   { "general": {"darken":0.35,"desaturate":0.40}, "start": {"darken":0.45,"desaturate":0.45}, "end": {"darken":0.45,"desaturate":0.45}, "border": {"darken":0.20}, "text": {} },
@@ -233,8 +235,8 @@ const styles = computed(() => ({
       }
     }
   },
-  amber:  { 
-    text:'#f59e0b', hover:'#d97706', bright:'#f59e0b', base:'#fef3c7', hoverEnd:'#fde68a', 
+  amber:  {
+    text:'#f59e0b', hover:'#d97706', bright:'#f59e0b', base:'#fef3c7', hoverEnd:'#fde68a',
     "factors": {
       "dark": {
         "soft":   { "general": {"darken":0.40,"desaturate":0.50}, "start": {"darken":0.50,"desaturate":0.55}, "end": {"darken":0.50,"desaturate":0.55}, "border": {"darken":0.24}, "text": {} },
@@ -250,8 +252,8 @@ const styles = computed(() => ({
       }
     }
   },
-  orange: { 
-    text:'#ea580c', hover:'#c2410c', bright:'#f97316', base:'#ffedd5', hoverEnd:'#fed7aa', 
+  orange: {
+    text:'#ea580c', hover:'#c2410c', bright:'#f97316', base:'#ffedd5', hoverEnd:'#fed7aa',
     "factors": {
       "dark": {
         "soft":   { "general": {"darken":0.42,"desaturate":0.55}, "start": {"darken":0.52,"desaturate":0.60}, "end": {"darken":0.52,"desaturate":0.60}, "border": {"darken":0.24}, "text": {} },
@@ -267,8 +269,8 @@ const styles = computed(() => ({
       }
     }
   },
-  red:    { 
-    text:'#dc2626', hover:'#b91c1c', bright:'#ef4444', base:'#fee2e2', hoverEnd:'#fecaca', 
+  red:    {
+    text:'#dc2626', hover:'#b91c1c', bright:'#ef4444', base:'#fee2e2', hoverEnd:'#fecaca',
     "factors": {
       "dark": {
         "soft":   { "general": {"darken":0.42,"desaturate":0.55}, "start": {"darken":0.52,"desaturate":0.65}, "end": {"darken":0.52,"desaturate":0.65}, "border": {"darken":0.26}, "text": {} },
@@ -424,7 +426,7 @@ const wrapperStyle = computed(() => {
 })
 
 const headerStyle = computed(() => {
-  const appearance = effectiveAppearance.value
+  const appearance = effectiveHeaderAppearance.value
   const s = styles.value
   if (!s) return { backgroundImage: `linear-gradient(45deg, rgba(237, 240, 244, 0.5) 0%, rgba(234, 234, 234, 0.1) 100%)`, borderColor: isDark.value ? '#3f3f46' : '#e5e7eb' }
   if (appearance === 'soft') {
@@ -518,6 +520,14 @@ const headerIconIconStyle = computed(() => {
     return { color: '#000000' }
   }
   return { color }
+})
+
+const headerTitleClass = computed(() => {
+  const appearance = effectiveHeaderAppearance.value
+  if (appearance === 'soft' || appearance === 'outline' || appearance === 'ghost') {
+    return 'text-neutral-700 dark:text-neutral-100'
+  }
+  return 'text-white'
 })
 
 // headerStyle includes borderColor; keep class as 'border-b'

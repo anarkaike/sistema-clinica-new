@@ -2,7 +2,11 @@
 
 namespace App\Providers;
 
+use App\Domain\Integrations\Mail\MailerProviderContract;
+use App\Domain\Integrations\Mail\Providers\MailersendHttpProvider;
+use App\Domain\Integrations\Mail\Providers\MailersendSdkProvider;
 use App\Observers\ModelObserver;
+use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
@@ -19,6 +23,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->registerMailerProvider();
         // Registrar Repositories
         $this->app->bind(
             \App\Repositories\Contracts\BusinessRepositoryInterface::class,
@@ -248,5 +253,23 @@ class AppServiceProvider extends ServiceProvider
                     ]);
                 });
         }
+    }
+
+    private function registerMailerProvider(): void
+    {
+        $config = config('services.mailersend');
+        $driver = $config['driver'] ?? 'mailersend_http';
+
+        $this->app->bind(MailerProviderContract::class, function ($app) use ($driver, $config) {
+            return match ($driver) {
+                'mailersend_http' => new MailersendHttpProvider(
+                    http: $app->make(HttpFactory::class),
+                    apiKey: $config['api_key'] ?? '',
+                    baseUrl: $config['base_url'] ?? 'https://api.mailersend.com/v1/',
+                    timeoutSeconds: $config['timeout'] ?? 10,
+                ),
+                default => new MailersendSdkProvider(),
+            };
+        });
     }
 }

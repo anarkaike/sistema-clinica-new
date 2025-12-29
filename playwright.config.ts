@@ -8,6 +8,10 @@ const envWorkerCount = process.env.PLAYWRIGHT_WORKERS
   : undefined;
 const defaultWorkers = envWorkerCount
   || (isCI ? Math.max(1, Math.min(4, Math.floor(cpuCount / 2))) : Math.max(1, Math.floor(cpuCount * 0.75)));
+const serverHost = process.env.PLAYWRIGHT_SERVER_HOST || '127.0.0.1';
+const serverPort = Number.parseInt(process.env.PLAYWRIGHT_SERVER_PORT || '8000', 10);
+const serverUrl = `http://${serverHost}:${serverPort}`;
+const resolvedBaseURL = process.env.PLAYWRIGHT_BASE_URL || serverUrl;
 
 /**
  * Configuração do Playwright para testes E2E
@@ -50,7 +54,7 @@ export default defineConfig({
   // Configurações compartilhadas para todos os projetos
   use: {
     // URL base da aplicação
-    baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:8000',
+    baseURL: resolvedBaseURL,
 
     // Timeouts para ações e navegação
     actionTimeout: 10_000, // Timeout para ações (click, fill, etc)
@@ -106,8 +110,8 @@ export default defineConfig({
   // Servidor web para desenvolvimento (opcional)
   // Usa --env=testing para carregar .env.testing durante os testes E2E
   webServer: {
-    command: 'php artisan serve --host=127.0.0.1 --port=8000 --env=testing --no-interaction',
-    url: 'http://127.0.0.1:8000',
+    command: `php artisan serve --host=${serverHost} --port=${serverPort} --env=testing --no-interaction`,
+    url: serverUrl,
     reuseExistingServer: process.env.PLAYWRIGHT_REUSE_SERVER === 'true' || !isCI,
     timeout: 120 * 1000,
   },

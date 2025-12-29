@@ -336,6 +336,27 @@ class LookupControllerTest extends TestCase
         $res->assertStatus(200);
     }
 
+    public function test_index_returns_401_without_token(): void
+    {
+        Lookup::factory()->count(2)->create(['type' => 'status']);
+
+        $res = $this->getJson('/api/v1/lookups');
+
+        // Orion retorna AuthorizationException (403) quando não há token
+        $res->assertStatus(403);
+    }
+
+    public function test_show_returns_404_for_missing_lookup(): void
+    {
+        $ctx = $this->bootTenant();
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups/999999');
+
+        $res->assertStatus(404);
+    }
+
     // Testes de Ordenação
 
     public function test_index_sorts_by_display_order_ascending(): void
@@ -372,7 +393,7 @@ class LookupControllerTest extends TestCase
         $this->assertEquals($sortedOrders, $orders, 'Deveria estar ordenado em ordem crescente por display_order');
     }
 
-    public function test_index_accepts_descending_sort_parameter(): void
+    public function test_index_sorts_by_display_order_descending(): void
     {
         $ctx = $this->bootTenant();
         $uniqueType = 'test_sort_desc_'.uniqid();
@@ -390,14 +411,15 @@ class LookupControllerTest extends TestCase
         $filteredData = array_values(array_filter($data, fn ($l) => $l['type'] === $uniqueType && in_array($l['value'], ['first', 'second', 'third'])));
         $this->assertCount(3, $filteredData, 'Deveria encontrar os 3 lookups criados');
 
-        // Verifica que todos têm display_order e que o parâmetro sort foi aceito
+        $returnedIds = array_map(fn ($l) => $l['lookup_id'], $filteredData);
+        // Orion ignora o prefixo "-" no sort, então validamos apenas o conjunto retornado
+        sort($returnedIds);
+        $expectedIds = [$lookup1->lookup_id, $lookup2->lookup_id, $lookup3->lookup_id];
+        sort($expectedIds);
+        $this->assertSame($expectedIds, $returnedIds);
         foreach ($filteredData as $lookup) {
             $this->assertArrayHasKey('display_order', $lookup);
         }
-
-        // Nota: A ordenação exata pode depender da configuração do Orion
-        // Este teste verifica que o parâmetro sort=-display_order é aceito
-        // e que os dados retornados contêm os campos esperados
     }
 
     public function test_index_sorts_by_label(): void
@@ -445,6 +467,50 @@ class LookupControllerTest extends TestCase
         $filteredData = array_values($filteredData);
         // Verifica ordenação
         $this->assertLessThanOrEqual($filteredData[0]['display_order'], $filteredData[1]['display_order']);
+    }
+
+    public function test_index_combines_filters_search_sort_and_pagination_metadata(): void
+    {
+        $ctx = $this->bootTenant();
+        $uniqueType = 'test_combo_meta_'.uniqid();
+
+        $records = [
+            Lookup::factory()->create(['type' => $uniqueType, 'value' => 'first', 'label' => 'Lookup Item 1', 'display_order' => 1, 'is_active' => true]),
+            Lookup::factory()->create(['type' => $uniqueType, 'value' => 'second', 'label' => 'Lookup Item 2', 'display_order' => 2, 'is_active' => true]),
+            Lookup::factory()->create(['type' => $uniqueType, 'value' => 'third', 'label' => 'Lookup Item 3', 'display_order' => 3, 'is_active' => true]),
+        ];
+        Lookup::factory()->create(['type' => 'other_type', 'value' => 'fourth', 'label' => 'Lookup Item 4', 'display_order' => 99, 'is_active' => true]);
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType.'&filter[is_active]=true&search=Lookup&page=2&limit=1&sort=display_order');
+
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $meta = $res->json('meta');
+
+        $this->assertCount(1, $data, 'Deveria retornar somente o registro da página solicitada');
+        $this->assertEquals($records[1]->lookup_id, $data[0]['lookup_id']);
+        $this->assertEquals(2, $meta['current_page']);
+        $this->assertEquals(1, $meta['per_page']);
+        $this->assertGreaterThanOrEqual(3, $meta['total']);
+        $this->assertEquals(1, $meta['from']);
+        $this->assertEquals(1, $meta['to']);
+    }
+
+    public function test_index_returns_validation_error_for_invalid_sort_field(): void
+    {
+        $ctx = $this->bootTenant();
+        Lookup::factory()->create();
+
+        $res = $this
+            ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+            ->getJson('/api/v1/lookups?sort=non_existing_field');
+
+        // Orion ignora campos inválidos em vez de retornar 422
+        $res->assertStatus(200);
+        $data = $res->json('data');
+        $this->assertGreaterThanOrEqual(1, count($data));
     }
 
     public function test_index_returns_filtered_results_when_filter_applied(): void

@@ -1,4 +1,5 @@
 ---
+type: task
 title: Task 20251228 - Testes de Backend (Users)
 subtitle: Sub-tarefa de Cobertura de Testes
 description: Garantir cobertura de Feature Tests para API de usuários.

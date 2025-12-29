@@ -530,6 +530,11 @@ class BusinessRegistrationComprehensiveTest extends TestCase
         // Mock para forçar erro (se necessário)
         $response = $this->postJson('/api/v1/auth/register-business', $payload);
 
+        $this->assertTrue(
+            in_array($response->status(), [200, 500], true),
+            'Registro de negócio deve responder com 200 ou lançar erro transacional'
+        );
+
         // Se falhar, nada deve ser criado
         if ($response->status() !== 200) {
             $this->assertDatabaseMissing('businesses', ['name' => 'Clinica Transaction']);

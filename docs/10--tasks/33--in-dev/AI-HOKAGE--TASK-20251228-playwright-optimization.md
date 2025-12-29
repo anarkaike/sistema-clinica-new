@@ -1,4 +1,5 @@
 ---
+type: task
 title: Otimização Suíte Playwright
 author: AI-HOKAGE
 date: 2025-12-28

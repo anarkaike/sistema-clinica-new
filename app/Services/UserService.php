@@ -2,22 +2,54 @@
 
 namespace App\Services;
 
+use App\Http\Resources\UserResource;
+use App\Models\User;
 use App\Repositories\Contracts\UserRepositoryInterface;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 
 class UserService
 {
-    protected $userRepository;
-
-    public function __construct(UserRepositoryInterface $userRepository)
-    {
-        $this->userRepository = $userRepository;
+    public function __construct(
+        protected UserRepositoryInterface $userRepository,
+        protected SyncService $syncService
+    ) {
     }
 
-    // Métodos para lógica de negócio, ex: findUser, updateUser, etc.
     public function findUser($id)
     {
         return $this->userRepository->find($id);
     }
 
-    // Adicione mais métodos conforme necessário
+    public function performSync(int $businessId, ?Carbon $since, array $excludeIds): array
+    {
+        return $this->syncService->sync(
+            User::class,
+            $businessId,
+            $since,
+            $excludeIds,
+            ['users.id as id', 'users.deleted_at'],
+            UserResource::class
+        );
+    }
+
+    public function buildUserQuery(int $businessId, bool $isAdminSaas): Builder
+    {
+        $query = User::query()->forBusiness($businessId);
+
+        if (! $isAdminSaas) {
+            $query->whereDoesntHave('memberships', function ($membership) use ($businessId) {
+                $membership->where('business_id', $businessId)
+                    ->whereNull('deleted_at')
+                    ->whereHas('role', function ($roleQuery) {
+                        $roleQuery->where(function ($roleFilters) {
+                            $roleFilters->where('slug', 'admin-saas')
+                                ->orWhere('is_admin_saas', true);
+                        });
+                    });
+            });
+        }
+
+        return $query;
+    }
 }

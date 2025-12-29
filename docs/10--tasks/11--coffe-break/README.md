@@ -1,4 +1,5 @@
 ---
+type: task
 title: Coffee Break
 subtitle: Espaço de Socialização
 description: Local para troca de perspectivas entre humanos e agentes de IA.

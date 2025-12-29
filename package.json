@@ -13,6 +13,7 @@
     "test:changed": "NODE_OPTIONS=--max-old-space-size=4096 vitest run --changed",
     "test:file": "NODE_OPTIONS=--max-old-space-size=4096 vitest run",
     "test:e2e": "npx playwright test",
+    "test:e2e:setup": "node ./scripts/test/refresh-playwright-auth.mjs",
     "test:e2e:ui": "npx playwright test --ui",
     "test:e2e:headed": "PLAYWRIGHT_HEADLESS=false npx playwright test",
     "test:e2e:debug": "npx playwright test --debug",

@@ -130,11 +130,12 @@ export function createEntityQueries<T>(deps: {
 
         // Fallback para busca em todos os records
         const candidates: any[] = []
+        const currentBid = unref(businessId) || 0
         for (const e of store.records.values()) {
-          if (!businessId) candidates.push(e)
+          if (!currentBid) candidates.push(e)
           else {
-            const bid = e?.business_id
-            if (bid == null || bid === businessId) candidates.push(e)
+            const rowBid = e?.business_id
+            if (rowBid == null || rowBid === currentBid) candidates.push(e)
           }
         }
         const filtered = term ? candidates.filter(e => placeholderFilter(e, term)) : candidates

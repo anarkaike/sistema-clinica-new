@@ -1,0 +1,20 @@
+{
+  "rules": [
+    {
+      "path": ".windsurfrules",
+      "type": "overwrite"
+    },
+    {
+      "path": ".cursor/rules/rules-agents.mdc",
+      "type": "overwrite"
+    },
+    {
+      "path": ".trae/rules/project_rules.md",
+      "type": "overwrite"
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "type": "overwrite"
+    }
+  ]
+}

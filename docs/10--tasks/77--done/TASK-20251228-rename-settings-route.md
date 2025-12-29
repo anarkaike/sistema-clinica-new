@@ -1,4 +1,5 @@
 ---
+type: task
 title: Task 20251228 - Renomear rota Settings
 subtitle: Configurações em português
 description: Renomear o slug /settings para /configuracoes em rotas, frontend, testes e docs

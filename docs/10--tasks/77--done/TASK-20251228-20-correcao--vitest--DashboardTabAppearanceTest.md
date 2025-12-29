@@ -1,4 +1,5 @@
 ---
+type: task
 title: Task 20251228-20 - Corrigir DashboardTabAppearanceTest
 subtitle: Resolver problema com renderização de aparências no teste DashboardTab
 description: Corrigir falha no DashboardTabAppearanceTest relacionado à renderização de aparências

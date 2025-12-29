@@ -33,42 +33,47 @@ export function userMatches(u: User, term: string) {
 export function scopeByBusiness(users: User[], businessId: number | null | undefined): User[] {
   if (!businessId) return users
   
-  const auth = useAuthStore(pinia)
-  
-  // Verifica se o usuário logado é admin-saas
-  const userRole = auth.user?.role || auth.membership?.role || null
-  const isAdminSaas = userRole === 'admin-saas'
-  
-  return users.filter((u: User) => {
-    // Filtra por business_id via membership
-    let belongsToBusiness = false
-    if (u.membership?.business_id) {
-      belongsToBusiness = u.membership.business_id === businessId
-    } else {
-      // Se não tem membership data, assume que a API já filtrou corretamente
-      // (a API usa forBusiness scope que filtra via memberships)
-      belongsToBusiness = true
-    }
+  try {
+    const auth = useAuthStore(pinia)
     
-    if (!belongsToBusiness) return false
+    // Verifica se o usuário logado é admin-saas
+    const userRole = auth.user?.role || auth.membership?.role || null
+    const isAdminSaas = userRole === 'admin-saas'
     
-    // Filtra usuários admin-saas: usuários não admin-saas não veem outros admin-saas
-    if (!isAdminSaas) {
-      // Verifica se o usuário tem role admin-saas através da membership
-      const userMembershipRoleSlug = u.membership?.role?.slug
-      if (userMembershipRoleSlug === 'admin-saas') {
-        return false
+    return users.filter((u: User) => {
+      // Filtra por business_id via membership
+      let belongsToBusiness = false
+      if (u.membership?.business_id) {
+        belongsToBusiness = u.membership.business_id === businessId
+      } else {
+        // Se não tem membership data, assume que a API já filtrou corretamente
+        // (a API usa forBusiness scope que filtra via memberships)
+        belongsToBusiness = true
       }
       
-      // Também verifica se o role tem is_admin_saas = true
-      const roleIsAdminSaas = u.membership?.role?.is_admin_saas
-      if (roleIsAdminSaas === true) {
-        return false
+      if (!belongsToBusiness) return false
+      
+      // Filtra usuários admin-saas: usuários não admin-saas não veem outros usuários admin-saas
+      if (!isAdminSaas) {
+        // Verifica se o usuário tem role admin-saas através da membership
+        const userMembershipRoleSlug = u.membership?.role?.slug
+        if (userMembershipRoleSlug === 'admin-saas') {
+          return false
+        }
+        
+        // Também verifica se o role tem is_admin_saas = true
+        const roleIsAdminSaas = u.membership?.role?.is_admin_saas
+        if (roleIsAdminSaas === true) {
+          return false
+        }
       }
-    }
-    
-    return true
-  })
+      
+      return true
+    })
+  } catch (e) {
+    console.error('[scopeByBusiness] Error filtering users:', e)
+    return users
+  }
 }
 
 export function filterUsers(users: any[], term: any) {
