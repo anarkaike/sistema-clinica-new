@@ -33,7 +33,7 @@ Nossa metodologia de trabalho é única e altamente automatizada. Acesse o **[Ma
 Para os engenheiros de software de plantão, preparamos um **[manual técnico completo](40--tech-manual/README.md)**. Nele, dissecamos nossa **[arquitetura e padrões](40--tech-manual/20--project-architecture-patterns/README.md)**, explicamos como funciona o **[Backend Service Layer](40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)** e o **[Frontend Modular Monolith](40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**, e detalhamos nossa estratégia de **[Multi-Tenancy](40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**.
 
 ### 📅 O que tem pra fazer?
-Quer colocar a mão na massa? Nosso **[quadro de tarefas](10--tasks/README.md)** funciona como um Kanban. Você pode ver o que estamos **[desenvolvendo agora](10--tasks/33--in-dev/README.md)**, o que está na fila de **[novidades](10--tasks/55--new/README.md)** e o que já foi **[concluído](10--tasks/77--done/README.md)**.
+Quer colocar a mão na massa? Nosso **[quadro de tarefas](../.ai-doc/tasks/README.md)** funciona como um Kanban. Você pode ver o que estamos **[desenvolvendo agora](../.ai-doc/tasks/33--in-dev/README.md)**, o que está na fila de **[novidades](../.ai-doc/tasks/55--new/README.md)** e o que já foi **[concluído](../.ai-doc/tasks/77--done/README.md)**.
 
 ### 👥 Como o usuário usa isso?
 Às vezes a gente esquece, mas tem gente de verdade usando o sistema! O **[Manual do Usuário](30--user-manual/README.md)** explica as funcionalidades do ponto de vista de quem opera a clínica, cobrindo desde **[fluxos principais](30--user-manual/33--flows/README.md)** até detalhes de cada tela.
@@ -154,8 +154,8 @@ Focado em contextualizar rapidamente novas pessoas. Você encontrará o **[READM
 - [`ai-agents-ui-guide.md`](00--intro/ai-agents-ui-guide.md) — Guia rápido de UI/UX para manter consistência.
 - [`legacy-index.md`](00--intro/legacy-index.md) — Índice para navegar por artefatos históricos.
 
-### [`10--tasks`](10--tasks/) (Tarefas)
-Focado na gestão do projeto e fluxo de trabalho. O **[README de Tarefas](10--tasks/README.md)** explica como operamos. Você pode acompanhar as tarefas em **[Desenvolvimento (WIP)](10--tasks/33--in-dev/README.md)**, ver o **[Backlog e Novas Ideias](10--tasks/55--new/README.md)** e consultar o histórico de itens **[Entregues](10--tasks/77--done/README.md)**.
+### [`tasks`](../.ai-doc/tasks/) (Tarefas)
+Focado na gestão do projeto e fluxo de trabalho. O **[README de Tarefas](../.ai-doc/tasks/README.md)** explica como operamos. Você pode acompanhar as tarefas em **[Desenvolvimento (WIP)](../.ai-doc/tasks/33--in-dev/README.md)**, ver o **[Backlog e Novas Ideias](../.ai-doc/tasks/55--new/README.md)** e consultar o histórico de itens **[Entregues](../.ai-doc/tasks/77--done/README.md)**.
 
 ### [`20--changelog`](20--changelog/) (Mudanças)
 O registro histórico da evolução do sistema. O arquivo **[Changelog README](20--changelog/README.md)** centraliza as notas de versão, releases e atualizações importantes.
@@ -217,11 +217,11 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
         - [`ai-agents-mcp-recommendations.md`](00--intro/ai-agents-mcp-recommendations.md): Boas práticas para agentes operando via MCP (Model Context Protocol).
         - [`ai-agents-ui-guide.md`](00--intro/ai-agents-ui-guide.md): Guia de UI/UX e componentes visuais para desenvolvimento assistido.
         - [`legacy-index.md`](00--intro/legacy-index.md): Índice rápido para navegar por materiais históricos.
-    - **[`10--tasks/`](10--tasks/)** _(Gestão de Projetos e Kanban)_
-        - [`README.md`](10--tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
-        - **[`33--in-dev/`](10--tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).
-        - **[`55--new/`](10--tasks/55--new/)**: Backlog, novas solicitações e ideias futuras.
-        - **[`77--done/`](10--tasks/77--done/)**: Histórico de tarefas concluídas e entregues.
+    - **[`tasks/`](../.ai-doc/tasks/)** _(Gestão de Projetos e Kanban)_
+        - [`README.md`](../.ai-doc/tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
+        - **[`33--in-dev/`](../.ai-doc/tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).
+        - **[`55--new/`](../.ai-doc/tasks/55--new/)**: Backlog, novas solicitações e ideias futuras.
+        - **[`77--done/`](../.ai-doc/tasks/77--done/)**: Histórico de tarefas concluídas e entregues.
     - **[`20--changelog/`](20--changelog/)** _(Registro de Mudanças)_
         - [`README.md`](20--changelog/README.md): Histórico de versões, releases e atualizações do sistema.
     - **[`30--user-manual/`](30--user-manual/)** _(Documentação para Usuários Finais)_

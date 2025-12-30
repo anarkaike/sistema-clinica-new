@@ -9,7 +9,7 @@ if (! $logPath || ! file_exists($logPath)) {
     exit(1);
 }
 
-$tasksDir = __DIR__.'/../docs/10--tasks/55--new';
+$tasksDir = __DIR__.'/../.ai-doc/tasks/55--new';
 if (! is_dir($tasksDir)) {
     fwrite(STDERR, "Tasks directory not found: {$tasksDir}\n");
     exit(1);

@@ -42,7 +42,8 @@
     "ai:analyze": "node .ai-doc/scripts/reports/analyze-project.js",
     "ai:fix-warnings": "node .ai-doc/scripts/docs/fix-docs-warnings.js",
     "ai:gen-docs": "node .ai-doc/scripts/docs/generate-docs.js",
-    "ai:update-rules": "node .ai-doc/scripts/update-ai-rules.js",
+    "ai:update-rules": "node .ai-doc/scripts/update-ai-rules.cjs",
+    "ai:list-ids": "node .ai-doc/scripts/system/list-free-identities.cjs",
     "ai:health": "npm run ai:lint && npm run ai:dashboard && npm run ai:update-rules"
   },
   "devDependencies": {
