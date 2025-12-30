@@ -11,6 +11,12 @@ status: in_progress
 
 # ✅ Task: Corrigir `BusinessUnitControllerTest::index excludes deleted units`
 
+
+## 📝 Contexto
+
+Adicionado automaticamente para padronização.
+
+
 Falha reportada: `Expected response status code [200] but received 404` ao acessar `/api/v1/business-units` durante o teste `index excludes deleted units`.
 
 ## 🎯 Objetivos / Acceptance Criteria

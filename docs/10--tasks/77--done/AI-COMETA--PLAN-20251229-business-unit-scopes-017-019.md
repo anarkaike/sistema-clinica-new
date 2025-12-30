@@ -28,6 +28,12 @@ Reconfirmar que os cenários das linhas 163/186/209 de `BusinessUnitScopesTest` 
 - Novo trio preparado imediatamente após conclusão do lote 017–019.
 
 
+
+## 🛠 Plano de Implementação
+
+- [x] Tarefa concluída (Plano migrado ou não registrado originalmente).
+
+
 ## 📜 Histórico de Alterações
 
 | Data | Versão | Autor | Descrição |

@@ -29,6 +29,12 @@ Eliminar a `QueryException` causada por `business_units.business_id` sem corresp
 - Factories consistentes evitando FK inválida para `business_units`.
 - Task movida para `77--done` com documentação completa.
 
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
+
 ## 📜 Histórico de Alterações
 
 | Data | Versão | Autor | Descrição |

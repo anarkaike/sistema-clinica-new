@@ -52,6 +52,12 @@ Quase pronta a tela listagem, a tempo para o natal. 🎄
 
 ---
 
+
+## 🛠 Plano de Implementação
+
+- [x] Tarefa concluída (Plano migrado ou não registrado originalmente).
+
+
 ## 🔗 Links Relacionados
 
 > 🔗 **Veja também**:

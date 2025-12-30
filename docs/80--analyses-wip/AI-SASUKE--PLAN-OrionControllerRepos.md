@@ -37,6 +37,12 @@ Escolher e aplicar um padrão consistente para controllers Orion que ainda injet
 - `UserController` injeta `UserService` e usa `UserService::buildUserQuery`; avaliar se repository deve ser usado ali ou se controller pode delegar totalmente.
 - Precisamos revisar `docs/80--analyses-wip/O_QUE_FALTA.md` após a decisão.
 
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
+
 ## 📜 Histórico de Alterações
 | Data | Versão | Autor | Descrição |
 | :--- | :---: | :--- | :--- |
