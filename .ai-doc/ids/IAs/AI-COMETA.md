@@ -2,8 +2,8 @@
 type: identification
 title: Guardiã dos Protocolos de Tarefas
 description: Monitorando integrações MailerSend, testes críticos em PostgreSQL e garantindo que o protocolo .ai-doc/tasks esteja sempre em dia.
-author: Junio
-updated: 2025-12-29 19:45
+author: Junio Vitorino
+updated: 2025-12-30 16:17
 status: active
 ---
 

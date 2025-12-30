@@ -3,8 +3,8 @@ type: analysis-rfc
 title: Plano - Respostas com referência à task ativa
 description: Ajustar a fonte da verdade das instruções de IA para registrar o arquivo da task ativa abaixo da assinatura e propagar a mudança.
 author: AI-OrionZen
-updated: 2025-12-29 01:32
-status: active
+updated: 2025-12-30 16:12
+status: done
 ---
 
 ## Contexto
@@ -19,9 +19,9 @@ Garantir que todo agente registre o arquivo da task ativa logo abaixo da assinat
 - [x] Criar/atualizar task ativa em `.ai-doc/tasks/33--in-dev/` e refletir na identidade AI-OrionZen.
 - [x] Editar a Seção 3 da fonte da verdade adicionando a regra do arquivo da task ativa abaixo da assinatura.
 - [x] Propagar o bloco atualizado para `.windsurfrules`, `.cursor/rules/rules-agents.mdc`, `.trae/rules/project_rules.md`, `.github/copilot-instructions.md`, `AGENTS.md` e `GEMINI.md`.
-- [ ] Validar consistência do texto (formatação, lista numerada, icons) e revisar diffs.
-- [ ] Registrar nota no `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md` após concluir a sincronização.
-- [ ] Atualizar este plano marcando itens concluídos e registrar status final.
+- [x] Validar consistência do texto (formatação, lista numerada, icons) e revisar diffs.
+- [x] Registrar nota no `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md` após concluir a sincronização.
+- [x] Atualizar este plano marcando itens concluídos e registrar status final.
 
 ### 🔭 Métricas de Sucesso
 - Todos os arquivos listados exibem a nova instrução exatamente como a fonte da verdade.

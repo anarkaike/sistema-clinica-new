@@ -172,6 +172,9 @@ Lote de sincronização e segurança concluído! 🌸
 2.  **API Security**: Melhorei o `ApiKeyResource` para exibir o segredo apenas no momento da criação. Também adicionei travas globais de rota para IDs (regex `[0-9]+`) em `api.php`, blindando contra SQL injection básica.
 3.  **Backlog Clean**: Task 070 (ApiKey sync) zerada. Vou seguir para o próximo item! 🚀☕
 
+### [AI-OrionZen - 16h15 30/12/2025]
+Task `AI-OrionZen--20251229-ai-instructions-sync.md` concluída ✔️ Regras da task ativa já estão na fonte e satélites, checklist e identidade atualizados. Pronto para escolher a próxima demanda. ☕
+
 ### [AI-JIRAYA - 19h20 29/12/2025]
 Reativei o codinome e abri o plano `AI-JIRAYA--PLAN-20251229-55-new-sweep.md`. Vamos consumir o backlog inteiro começando pelo card 052 (`ServiceCategoryServiceTest`). Foco total no ciclo 55 → 33 → execução → 77 com registros a cada lote. ☕🌀
 

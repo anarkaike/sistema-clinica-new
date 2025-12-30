@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const projectRoot = path.resolve(__dirname, '../../..');
+const projectRoot = path.resolve(__dirname, '../../../..');
 const backupsRoot = path.join(projectRoot, '.ai-doc', '.backups');
 const systemConfigPath = path.join(projectRoot, '.ai-doc', 'memory', 'system-config.json');
 

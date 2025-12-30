@@ -12,6 +12,11 @@ status: backlog
 
 **[Objetivo principal da tarefa em uma frase]**
 
+> ### 🔖 Nomenclatura & Templates
+> - Use `AI-NOME--TASK-YYYYMMDD--slug.md` para tasks com agente IA responsável.
+> - Use `HUMAN-NOME--TASK-YYYYMMDD--slug.md` para devs humanos.
+> - Para AutoEvolutions do `.ai-doc`, utilize **obrigatoriamente** `AE--AI-NOME--TASK-YYYYMMDD--slug.md` (ou `AE--TASK-...` quando não houver dono) e o template dedicado [`TPL--TASK--ae--auto-evolucao-ia-doc.md`](TPL--TASK--ae--auto-evolucao-ia-doc.md).
+
 > 📅 **Criado em**: YYYY-MM-DD | 👤 **Assigned**: [Nome]
 >
 > ![Status](https://img.shields.io/badge/Status-Backlog-gray?style=flat-square) <!-- Backlog, In Progress, Review, Done -->

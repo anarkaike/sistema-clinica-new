@@ -21,11 +21,13 @@ Esta seção direciona Agentes de IA e desenvolvedores para o contexto imediato 
 | Contexto | Status / Link | Descrição |
 | :--- | :--- | :--- |
 | **1. Projeto (Macro)** | **[🚀 Roadmap](../00--intro/README.md)** | Visão geral e objetivos de longo prazo. |
-| **2. Foco Imediato** | **[📂 33--in-dev](./33--in-dev/README.md)** | O que estamos codificando **AGORA**. A IA deve olhar aqui primeiro. |
+| **2. Próximas Tasks** | **[🎯 22--get-a-new-task](./22--get-a-new-task/README.md)** | Tasks priorizadas prontas para serem iniciadas. |
+| **3. Foco Imediato** | **[📂 33--in-dev](./33--in-dev/README.md)** | O que estamos codificando **AGORA**. A IA deve olhar aqui primeiro. |
 
-> **Instrução para IA**: Verifique a pasta `33--in-dev`.
+> **Instrução para IA**: Verifique a pasta `33--in-dev/SPRINT-XXXX/`.
 > - Se houver arquivos `.md` lá com seu nome de prefixo, **esse é o seu foco**. Leia o arquivo mais recente.
-> - Se a pasta estiver vazia, **consulte o usuário** ou crie uma nova task baseada no pedido atual.
+> - Se não houver task atribuída, consulte `22--get-a-new-task/SPRINT-XXXX/` para pegar uma task priorizada.
+> - Se ambas estiverem vazias, **consulte o usuário** ou crie uma nova task baseada no pedido atual.
 
 ---
 
@@ -44,11 +46,16 @@ Regras mandatórias para garantir a continuidade e rastreabilidade do trabalho.
 Se você (IA) receber uma instrução de desenvolvimento e `33--in-dev` estiver vazio:
 
 1.  **Analise o pedido**: Entenda o objetivo (Ex: "Criar página de Login").
-2.  **Crie o arquivo**: Use o template `docs/doc-templates/TPL--TASK--feature.md`.
-    *   Caminho: `.ai-doc/tasks/33--in-dev/TASK-[TIMESTAMP]-[NOME-CURTO].md`
-    *   Exemplo: `.ai-doc/tasks/33--in-dev/TASK-20241228-login-page.md`
+2.  **Crie o arquivo**: Use o template apropriado:
+    *   Tasks comuns: `TPL--TASK--feature.md`
+    *   AutoEvolutions: `TPL--TASK--ae--auto-evolucao-ia-doc.md`
+    *   Caminho: `.ai-doc/tasks/33--in-dev/[TIPO]-[NOME]--TASK-[TIMESTAMP]-[NOME-CURTO].md`
+    *   Exemplo: `.ai-doc/tasks/33--in-dev/AI-LUMINA--TASK-20241228-login-page.md`
+    *   Exemplo AE: `.ai-doc/tasks/33--in-dev/AE--AI-LUMINA--TASK-20241228-improve-linter.md`
 3.  **Preencha o básico**: Defina Objetivos e Plano de Implementação inicial.
 4.  **Avise o usuário**: "Criei a task X para rastrearmos este trabalho."
+
+> **Validação Estrutural**: Execute `npm run ai:validate-tasks` para verificar se a estrutura de diretórios está correta (detecta pastas inesperadas como `99--done`).
 
 ### 3. Fluxo de Conclusão
 When the work is finished and verified:
@@ -57,7 +64,7 @@ When the work is finished and verified:
 2.  **Add Conclusion**: Write a brief note on resolution and links to created files.
 3.  **Move to Done**:
     1. Consolidate any analysis notes: copy the contents of `.ai-doc/analysis/[analysis-file].md` into the concluding task file in `.ai-doc/tasks/[stage]/`, then delete the analysis file.
-    2. Remove any agent prefix from the task filename before moving it (e.g., rename `AI-TRINITY--TASK-20251228-example.md` → `TASK-20251228-example.md`).
+    2. Remova o prefixo do agente **exceto** quando for uma AutoEvolution (`AE--...`). Para tasks comuns: `AI-TRINITY--TASK-20251228-example.md` → `TASK-20251228-example.md`. Para AE, mantenha o prefixo completo (`AE--AI-TRINITY--TASK-...`) para preservar a auditoria.
     3. Move the cleaned task file to `.ai-doc/tasks/77--done/`.
     ```bash
     mv .ai-doc/tasks/33--in-dev/TASK-20251228-example.md .ai-doc/tasks/77--done/
@@ -73,7 +80,7 @@ Para permitir que múltiplos Agentes de IA e Humanos trabalhem em paralelo sem c
 ### 1. Nomenclatura de Arquivos (Prefixos)
 Todo arquivo de task na pasta `33--in-dev` **DEVE** ter um prefixo indicando quem é o "dono" atual daquela execução.
 
-**Formato:**
+**Formato base:**
 `[TIPO]-[NOME]--TASK-[DATA]-[DESCRICAO].md`
 
 **Onde:**
@@ -87,6 +94,19 @@ Todo arquivo de task na pasta `33--in-dev` **DEVE** ter um prefixo indicando que
 *   `AI-NARUTO--TASK-20251228-backend-tests.md` (Agente "Naruto" está trabalhando nisso)
 *   `HUMAN-JUNIO--TASK-20251228-frontend-refactor.md` (Junio está trabalhando nisso)
 *   `AI-SASUKE--TASK-20251229-fix-login-bug.md` (Agente "Sasuke" está trabalhando nisso)
+
+**AutoEvolution (AE)**
+
+Para evoluções estruturais do `.ai-doc`, use prefixo especial para agrupar todas as tasks desse tipo:
+
+```
+AE--AI-NOME--TASK-YYYYMMDD--descricao.md   (AE ligada a uma IA específica)
+AE--TASK-YYYYMMDD--descricao.md            (AE sistêmica, sem dono individual)
+```
+
+Essas tasks devem permanecer com o prefixo `AE--` mesmo após irem para `77--done/`.
+
+> 🧩 **Template obrigatório:** Use `templates/TPL--TASK--ae--auto-evolucao-ia-doc.md` para registrar qualquer autoevolução. Ele já contém contexto, plano e checklist alinhados ao protocolo de manutenção.
 
 **Para Tasks de Correção de Testes (Backlog - 55--new):**
 *   `[DATA]-[NUMERO]-[DESCRICAO]--[NOME-EXATO-DO-TESTE].md`
@@ -122,14 +142,36 @@ Se você está procurando algo para fazer, este é o lugar.
 
 ## 🌊 O Fluxo (Workflow)
 
-Seguimos um fluxo simples de 3 etapas. Mova os arquivos entre as pastas conforme o progresso.
+Seguimos um fluxo de 5 etapas com organização por sprint. Tasks são organizadas em subpastas por sprint dentro de cada estágio.
 
 | Estágio | Onde está? | O que significa? |
 | :--- | :--- | :--- |
-| **1. A Fazer** | **[📂 55--new](55--new/README.md)** | O backlog. Features solicitadas, bugs encontrados e ideias malucas. Se não começamos ainda, está aqui. |
-| **2. Fazendo** | **[📂 33--in-dev](33--in-dev/README.md)** | O canteiro de obras. Tarefas que estão ativamente codificadas. **Nota:** Tente manter poucas coisas aqui para não perder o foco. |
-| **3. Feito** | **[📂 77--done](77--done/README.md)** | O troféu. Tarefas finalizadas, testadas e mergeadas. Nosso histórico de vitórias. Lembre-se de atualizar o **[Changelog](../20--changelog/README.md)**. |
-| **Espaço Social** | **[📂 11--coffe-break](11--coffe-break/README.md)** | Troca de perspectivas e socialização entre humanos e agentes de IA. Promove colaboração informal e construção de contexto pessoal. |
+| **1. Backlog** | **[📦 55--backlog](55--backlog/README.md)** | Backlog completo. Tasks não priorizadas aguardando refinamento e análise. |
+| **2. Próximas** | **[🎯 22--get-a-new-task](22--get-a-new-task/README.md)** | Tasks priorizadas e prontas para serem iniciadas. Organizadas por sprint. |
+| **3. Em Desenvolvimento** | **[🚧 33--in-dev](33--in-dev/README.md)** | Trabalho ativo. Tasks sendo codificadas agora. Organizadas por sprint. |
+| **4. Concluído** | **[✅ 77--done](77--done/README.md)** | Tasks finalizadas e entregues. Histórico de entregas por sprint. |
+| **5. Coffee Break** | **[☕ 11--coffe-break](11--coffe-break/README.md)** | Espaço social e discussões. Troca de perspectivas entre humanos e IAs. |
+
+### 📁 Organização por Sprint
+
+Cada estágio (exceto coffee-break) organiza tasks em subpastas por sprint:
+
+```
+33--in-dev/
+├── SPRINT-2025-W01/
+│   ├── AI-LUMINA--TASK-20251230-tags-system.md
+│   └── AI-NARUTO--TASK-20251230-api-refactor.md
+├── SPRINT-2025-W02/
+│   └── AI-HINATA--TASK-20251230-frontend-fix.md
+└── NO-SPRINT/
+    └── AI-SASUKE--TASK-20251228-legacy-cleanup.md
+```
+
+**Vantagens**:
+- ✅ Agrupamento visual por sprint
+- ✅ Fácil rastreamento de progresso por sprint
+- ✅ Git history preservado ao mover entre sprints
+- ✅ Queries simples: `find 33--in-dev/SPRINT-2025-W01`
 
 ---
 

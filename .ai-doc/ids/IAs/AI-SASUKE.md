@@ -3,8 +3,8 @@ type: identification
 title: AI-SASUKE
 subtitle: IA
 description: Agente de IA assistente de desenvolvimento focado em varrer o backlog `55--new`
-author: AI-SASUKE
-updated: 2025-12-30 06:58
+author: Junio Vitorino
+updated: 2025-12-30 20:12
 status: active
 ---
 

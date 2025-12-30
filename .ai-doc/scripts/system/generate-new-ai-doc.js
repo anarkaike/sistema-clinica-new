@@ -8,6 +8,23 @@ const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.resolve(__dirname, '../../../');
 const SOURCE_DIR = path.join(PROJECT_ROOT, '.ai-doc');
 const TARGET_DIR = path.join(PROJECT_ROOT, '.ai-doc--virgem');
+const INSTALL_REMINDER_FILENAME = 'INSTALL-ME-FIRST.md';
+const INSTALL_REMINDER_CONTENT = `# 🚀 Onboarding pendente
+
+Esta cópia é um **kernel virgem** do .ai-doc. Antes de usar em um novo projeto, conclua o ritual de instalação:
+
+1. Copie esta pasta para o projeto destino e renomeie-a para \`.ai-doc\`.
+2. No projeto novo, confirme com o usuário que vamos instalar a .ai-doc.
+3. Execute:
+   \`\`\`bash
+   node .ai-doc/scripts/system/install-system.js
+   \`\`\`
+4. Só depois prossiga com tasks/planos.
+
+> Referência rápida: \`.ai-doc/actions/ACTION--INIT--bootstrap-system.md\`
+
+Status: \`pending_installation\`
+`;
 
 // Configuração de Limpeza
 const CONFIG = {
@@ -187,6 +204,10 @@ async function generateNewAiDoc() {
         console.log('📝 Sanitizando READMEs...');
         sanitizeReadmes(TARGET_DIR);
 
+        // 8. Criar lembrete obrigatório de instalação
+        console.log('📣 Inserindo lembrete de instalação pendente...');
+        writeInstallReminder(TARGET_DIR);
+
         console.log(`\n✅ Sucesso! O kernel da IA foi exportado para: ${TARGET_DIR}`);
         console.log(`📦 Agora você pode copiar essa pasta para um novo projeto e renomeá-la para .ai-doc`);
 
@@ -210,21 +231,29 @@ function sanitizeReadmes(dir) {
             sanitizeReadmes(filePath);
         } else if (file === 'README.md') {
             let content = fs.readFileSync(filePath, 'utf8');
-            
+
             // Remove/Substitui seções específicas do projeto
             // Exemplo: Substituir nome do projeto, links hardcoded, etc.
             // Aqui estamos aplicando uma limpeza genérica
-            
+
             // 1. Remover seções de "Status do Projeto" muito específicas se houver padrão
             // (Neste caso, vamos manter simples e focar em limpar nomes de projeto se aparecerem)
-            
+
             // Se houver referências explícitas ao sistema atual, substituir
             content = content.replace(/sistema-clinica/g, 'NOVO-PROJETO');
             content = content.replace(/Sistema Clínica/g, 'NOVO PROJETO');
-            
+
             fs.writeFileSync(filePath, content);
         }
     });
+}
+
+/**
+ * Cria arquivo de lembrete para execução obrigatória do instalador no projeto destino
+ */
+function writeInstallReminder(dir) {
+    const targetFile = path.join(dir, INSTALL_REMINDER_FILENAME);
+    fs.writeFileSync(targetFile, INSTALL_REMINDER_CONTENT.trim() + '\n');
 }
 
 /**
@@ -267,7 +296,7 @@ function cleanDirectory(dirPath) {
         const stat = fs.statSync(fullPath);
 
         if (stat.isDirectory()) {
-            cleanDirectory(fullPath); 
+            cleanDirectory(fullPath);
         } else {
             // Manter README.md e .gitkeep
             if (!file.toLowerCase().includes('readme') && !file.startsWith('.')) {
@@ -302,7 +331,7 @@ function cleanIds(idsDir) {
             const filePath = path.join(playersDir, file);
             // Se for template, mantém
             if (file.includes('TPL--')) return;
-            
+
             // Se for arquivo de humano, deleta (para o usuário criar o dele limpo)
             // OU: Podemos criar um arquivo placeholder "HUMAN-EXAMPLE.md"
             fs.unlinkSync(filePath);
@@ -341,14 +370,14 @@ name: [Seu Nome Aqui]
  */
 function resetAgentFiles(dir) {
     if (!fs.existsSync(dir)) return;
-    
+
     const files = fs.readdirSync(dir);
     files.forEach(file => {
         if (!file.startsWith('AI-') || !file.endsWith('.md')) return;
 
         const filePath = path.join(dir, file);
         const agentName = file.replace('AI-', '').replace('.md', '');
-        
+
         // Conteúdo limpo/placeholder para o Agente
         const cleanContent = `---
 type: agent

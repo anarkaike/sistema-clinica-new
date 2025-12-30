@@ -12,56 +12,56 @@ const CONFIG_FILE = path.resolve(process.cwd(), '.ai-doc/memory/system-config.js
 // Regras de validação Base
 const BASE_RULES = {
     'task': [
-        { 
-            id: 'T001', 
-            name: 'Metadado de Status', 
-            desc: 'Deve conter linha "Status: ..."', 
-            check: content => /Status:\s*(\S+|\[.*?\])/i.test(content), 
-            level: 'error' 
+        {
+            id: 'T001',
+            name: 'Metadado de Status',
+            desc: 'Deve conter linha "Status: ..."',
+            check: content => /Status:\s*(\S+|\[.*?\])/i.test(content),
+            level: 'error'
         },
-        { 
-            id: 'T002', 
-            name: 'Seção de Contexto', 
-            desc: 'Deve ter seção "## Contexto" ou similar', 
-            check: content => /##.*(Contexto|Context|Cenário|Resumo|Descrição)/i.test(content), 
-            level: 'warning' 
+        {
+            id: 'T002',
+            name: 'Seção de Contexto',
+            desc: 'Deve ter seção "## Contexto" ou similar',
+            check: content => /##.*(Contexto|Context|Cenário|Resumo|Descrição)/i.test(content),
+            level: 'warning'
         },
-        { 
-            id: 'T003', 
-            name: 'Objetivo Definido', 
-            desc: 'Deve ter seção de Objetivo/Goal/Descrição', 
-            check: content => /##.*(Objetivo|Goal|Descrição|Propósito)/i.test(content), 
-            level: 'error' 
+        {
+            id: 'T003',
+            name: 'Objetivo Definido',
+            desc: 'Deve ter seção de Objetivo/Goal/Descrição',
+            check: content => /##.*(Objetivo|Goal|Descrição|Propósito)/i.test(content),
+            level: 'error'
         },
-        { 
-            id: 'T004', 
-            name: 'Plano de Implementação', 
-            desc: 'Deve ter seção de Plano/Plan/Implementação', 
-            check: content => /##.*(Plano|Plan|Implementação)/i.test(content), 
-            level: 'warning' 
+        {
+            id: 'T004',
+            name: 'Plano de Implementação',
+            desc: 'Deve ter seção de Plano/Plan/Implementação',
+            check: content => /##.*(Plano|Plan|Implementação)/i.test(content),
+            level: 'warning'
         }
     ],
     'analysis': [
-        { 
-            id: 'A001', 
-            name: 'Seção de Contexto', 
-            desc: 'Deve explicar o cenário atual', 
-            check: content => /##.*(Contexto|Context|Cenário)/i.test(content), 
-            level: 'error' 
+        {
+            id: 'A001',
+            name: 'Seção de Contexto',
+            desc: 'Deve explicar o cenário atual',
+            check: content => /##.*(Contexto|Context|Cenário)/i.test(content),
+            level: 'error'
         },
-        { 
-            id: 'A002', 
-            name: 'Análise Profunda', 
-            desc: 'Deve conter a análise técnica', 
-            check: content => /##.*(Análise|Analysis|Investigação)/i.test(content), 
-            level: 'error' 
+        {
+            id: 'A002',
+            name: 'Análise Profunda',
+            desc: 'Deve conter a análise técnica',
+            check: content => /##.*(Análise|Analysis|Investigação)/i.test(content),
+            level: 'error'
         },
-        { 
-            id: 'A003', 
-            name: 'Conclusão', 
-            desc: 'Deve conter conclusões ou recomendações', 
-            check: content => /##.*(Conclusão|Conclusion|Solução|Recomendação|Veredito)/i.test(content), 
-            level: 'warning' 
+        {
+            id: 'A003',
+            name: 'Conclusão',
+            desc: 'Deve conter conclusões ou recomendações',
+            check: content => /##.*(Conclusão|Conclusion|Solução|Recomendação|Veredito)/i.test(content),
+            level: 'warning'
         }
     ],
     'common': [
@@ -99,7 +99,7 @@ function getGitBranch() {
 function getFilesRecursively(dir) {
     let results = [];
     if (!fs.existsSync(dir)) return results;
-    
+
     const list = fs.readdirSync(dir);
     list.forEach(file => {
         const filePath = path.join(dir, file);
@@ -148,11 +148,11 @@ function lintFile(filePath, defaultConfigRules) {
         type = fm.type || fm.template;
     } else {
         // Fallback logic for migration
-    if (filePath.includes('/tasks/')) type = 'task-feature';
-    else if (filePath.includes('/analysis/')) type = 'analysis-rfc';
-    else if (filePath.includes('/contexts/')) type = 'context';
-    else if (filePath.includes('/actions/')) type = 'action';
-    else if (filePath.includes('/concepts/')) type = 'concept';
+        if (filePath.includes('/tasks/')) type = 'task-feature';
+        else if (filePath.includes('/analysis/')) type = 'analysis-rfc';
+        else if (filePath.includes('/contexts/')) type = 'context';
+        else if (filePath.includes('/actions/')) type = 'action';
+        else if (filePath.includes('/concepts/')) type = 'concept';
     }
 
     // Always check G001 (Template Definition)
@@ -170,7 +170,7 @@ function lintFile(filePath, defaultConfigRules) {
 
     // Get active rules for this type from config
     const templateRulesIds = defaultConfigRules.templates?.[type] || [];
-    
+
     // Map IDs to actual rule objects from BASE_RULES
     // We search in all categories because config just lists IDs
     const typeRules = [];
@@ -211,10 +211,21 @@ function generateLintReport() {
     console.log('🔍 Iniciando Linter de Documentação (Template-Aware)...');
     ensureDirectory(REPORTS_DIR);
 
+    // Run structural validation first
+    console.log('🏗️  Validando estrutura de tasks/...');
+    try {
+        execSync('node .ai-doc/scripts/docs/validate-tasks-structure.js', {
+            stdio: 'inherit',
+            cwd: process.cwd()
+        });
+    } catch (e) {
+        console.warn('⚠️  Validação estrutural falhou. Continuando com lint de conteúdo...\n');
+    }
+
     const config = loadConfig();
     const lintConfig = config.reports?.lint || {};
     const sections = lintConfig.sections || {};
-    
+
     // Scan all relevant directories
     const scanDirs = [
         path.join(DOCS_ROOT, 'tasks'),
@@ -279,18 +290,18 @@ function generateLintReport() {
             const relativePath = path.relative(DOCS_ROOT, res.filePath);
             const errors = res.violations.filter(v => v.level === 'error');
             const warnings = res.violations.filter(v => v.level === 'warning');
-            
+
             const icon = errors.length > 0 ? '🔴' : '🟡';
-            
+
             details += `<details>\n<summary>${icon} <b>${res.filename}</b> [${res.type}] (${errors.length} E, ${warnings.length} A)</summary>\n\n`;
             details += `*Local: \`${relativePath}\`*\n\n`;
-            
+
             if (errors.length > 0) {
                 details += `**Erros:**\n`;
                 errors.forEach(v => details += `- [${v.ruleId}] **${v.name}**: ${v.desc}\n`);
                 details += `\n`;
             }
-            
+
             if (warnings.length > 0) {
                 details += `**Avisos:**\n`;
                 warnings.forEach(v => details += `- [${v.ruleId}] **${v.name}**: ${v.desc}\n`);
@@ -331,7 +342,7 @@ function generateLintReport() {
             .replace('{{EXECUTIVE_SUMMARY}}', summary || '> *Seção desativada.*')
             .replace('{{MERMAID_CHARTS}}', charts || '> *Gráficos desativados.*')
             .replace('{{DETAILED_CONTENT}}', details || '> *Detalhamento desativado.*')
-            .replace('{{RAW_LOGS}}', JSON.stringify({ summary: { errorCount, warningCount }, topViolations: allResults.slice(0,5) }, null, 2));
+            .replace('{{RAW_LOGS}}', JSON.stringify({ summary: { errorCount, warningCount }, topViolations: allResults.slice(0, 5) }, null, 2));
 
         fs.writeFileSync(OUTPUT_FILE, report);
         console.log(`✅ Relatório de Lint gerado em: ${OUTPUT_FILE}`);

@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2025-12-30 14:21:24
+> **Data:** 2025-12-30 18:13:18
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 25 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 59 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **724** | **18** | **25** | **15** |
+| **736** | **30** | **59** | **27** |
 
 
 ---
@@ -36,7 +36,7 @@
 ```mermaid
 pie title Qualidade dos Docs
     "Conforme" : 706
-    "Com Violações" : 18
+    "Com Violações" : 30
 ```
 
 
@@ -46,6 +46,108 @@ pie title Qualidade dos Docs
 ## 📝 Detalhamento
 
 ### 🚨 Top 20 Arquivos Críticos
+
+<details>
+<summary>🔴 <b>AI-GAARA--TASK-20251229-004432-062-ests-eature-pi-namnesis-uestion-cope-ontroller-est-index-fi.md</b> [task-feature] (4 E, 2 A)</summary>
+
+*Local: `tasks/33--in-dev/AI-GAARA--TASK-20251229-004432-062-ests-eature-pi-namnesis-uestion-cope-ontroller-est-index-fi.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T001] **Metadado de Status**: Deve conter linha "Status: ..."
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-HINATA--TASK-20251229-004432-051-ests-nit-ervices-ervice-ategory-ervice-est-ge.md</b> [task-feature] (4 E, 2 A)</summary>
+
+*Local: `tasks/33--in-dev/AI-HINATA--TASK-20251229-004432-051-ests-nit-ervices-ervice-ategory-ervice-est-ge.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T001] **Metadado de Status**: Deve conter linha "Status: ..."
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-HOKAGE--TASK-20251229-004432-148-ests-eature-pi-otification-etting-ync-est-sync-returns-serv.md</b> [task-feature] (4 E, 2 A)</summary>
+
+*Local: `tasks/33--in-dev/AI-HOKAGE--TASK-20251229-004432-148-ests-eature-pi-otification-etting-ync-est-sync-returns-serv.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T001] **Metadado de Status**: Deve conter linha "Status: ..."
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-OrionZen--TASK-20251229-ai-instructions-sync.md</b> [task-feature] (4 E, 2 A)</summary>
+
+*Local: `tasks/33--in-dev/AI-OrionZen--TASK-20251229-ai-instructions-sync.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T001] **Metadado de Status**: Deve conter linha "Status: ..."
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-SAKURA--TASK-20251229-004432-072-ests-eature-pi-pi-ey-ontroller-est-sync-excludes-provided-i.md</b> [task-feature] (4 E, 2 A)</summary>
+
+*Local: `tasks/33--in-dev/AI-SAKURA--TASK-20251229-004432-072-ests-eature-pi-pi-ey-ontroller-est-sync-excludes-provided-i.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T001] **Metadado de Status**: Deve conter linha "Status: ..."
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-SAKURA--TASK-20251229-004432-074-ests-eature-pi-pi-ey-ontroller-est-sync-includes-deleted-ke.md</b> [task-feature] (4 E, 2 A)</summary>
+
+*Local: `tasks/33--in-dev/AI-SAKURA--TASK-20251229-004432-074-ests-eature-pi-pi-ey-ontroller-est-sync-includes-deleted-ke.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T001] **Metadado de Status**: Deve conter linha "Status: ..."
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
 
 <details>
 <summary>🔴 <b>AI-SASUKE--TASK-20251228-12-correcao--phpunit--TransactionRequestTest.md</b> [task-feature] (4 E, 2 A)</summary>
@@ -100,7 +202,7 @@ pie title Qualidade dos Docs
 <details>
 <summary>🔴 <b>AI-AURORA--TASK-20251230-doc-rpg.md</b> [task-feature] (3 E, 2 A)</summary>
 
-*Local: `tasks/99--done/AI-AURORA--TASK-20251230-doc-rpg.md`*
+*Local: `tasks/77--done/AI-AURORA--TASK-20251230-doc-rpg.md`*
 
 **Erros:**
 - [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
@@ -114,9 +216,31 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
-<summary>🔴 <b>TASK-20251230-implementacao-sistema-autoevolucao.md</b> [task-feature] (2 E, 0 A)</summary>
+<summary>🔴 <b>AE--AI-LUMINA--TASK-20251230-done-archival-dashboard.md</b> [task-feature] (2 E, 0 A)</summary>
 
-*Local: `tasks/77--done/TASK-20251230-implementacao-sistema-autoevolucao.md`*
+*Local: `tasks/77--done/AE--AI-LUMINA--TASK-20251230-done-archival-dashboard.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
+<summary>🔴 <b>AE--AI-LUMINA--TASK-20251230-tasks-lint-sync.md</b> [task-feature] (2 E, 0 A)</summary>
+
+*Local: `tasks/77--done/AE--AI-LUMINA--TASK-20251230-tasks-lint-sync.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
+<summary>🔴 <b>AE--AI-LUMINA--TASK-20251230-validate-export-cleanup.md</b> [task-feature] (2 E, 0 A)</summary>
+
+*Local: `tasks/77--done/AE--AI-LUMINA--TASK-20251230-validate-export-cleanup.md`*
 
 **Erros:**
 - [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
@@ -127,7 +251,18 @@ pie title Qualidade dos Docs
 <details>
 <summary>🔴 <b>AI-DOC-ARQUITETO--TASK-20251230-kernel-institucional.md</b> [task-feature] (2 E, 0 A)</summary>
 
-*Local: `tasks/99--done/AI-DOC-ARQUITETO--TASK-20251230-kernel-institucional.md`*
+*Local: `tasks/77--done/AI-DOC-ARQUITETO--TASK-20251230-kernel-institucional.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
+<summary>🔴 <b>TASK-20251230-implementacao-sistema-autoevolucao.md</b> [task-feature] (2 E, 0 A)</summary>
+
+*Local: `tasks/77--done/TASK-20251230-implementacao-sistema-autoevolucao.md`*
 
 **Erros:**
 - [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
@@ -158,6 +293,27 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
+<summary>🔴 <b>CONCEPT--SYSTEM--interaction-protocol.md</b> [concept] (2 E, 0 A)</summary>
+
+*Local: `concepts/CONCEPT--SYSTEM--interaction-protocol.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-HINATA--TASK-20251230-aguardando-escopo.md</b> [task-meta] (1 E, 0 A)</summary>
+
+*Local: `tasks/33--in-dev/AI-HINATA--TASK-20251230-aguardando-escopo.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
 <summary>🔴 <b>TASK-20251230-migracao-referencias-ai-doc-tasks.md</b> [task-feature] (1 E, 0 A)</summary>
 
 *Local: `tasks/77--done/TASK-20251230-migracao-referencias-ai-doc-tasks.md`*
@@ -167,96 +323,8 @@ pie title Qualidade dos Docs
 
 </details>
 
-<details>
-<summary>🔴 <b>AI-AURORA--PLAN-20251230-implementacao-sistema-autoevolucao-agentes.md</b> [analysis-plan] (1 E, 0 A)</summary>
 
-*Local: `analysis/AI-AURORA--PLAN-20251230-implementacao-sistema-autoevolucao-agentes.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-056-ests-nit-ervices-ervice-ategory-ervice-est-cr.md</b> [task-feature] (0 E, 1 A)</summary>
-
-*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-056-ests-nit-ervices-ervice-ategory-ervice-est-cr.md`*
-
-**Avisos:**
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
-
-</details>
-
-<details>
-<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-070-ests-eature-pi-pi-ey-ontroller-est-sync-returns-only-change.md</b> [task-feature] (0 E, 1 A)</summary>
-
-*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-070-ests-eature-pi-pi-ey-ontroller-est-sync-returns-only-change.md`*
-
-**Avisos:**
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
-
-</details>
-
-<details>
-<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-071-ests-eature-pi-pi-ey-ontroller-est-sync-returns-only-delete.md</b> [task-feature] (0 E, 1 A)</summary>
-
-*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-071-ests-eature-pi-pi-ey-ontroller-est-sync-returns-only-delete.md`*
-
-**Avisos:**
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
-
-</details>
-
-<details>
-<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-073-ests-eature-pi-pi-ey-ontroller-est-sync-works-with-null-upd.md</b> [task-feature] (0 E, 1 A)</summary>
-
-*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-073-ests-eature-pi-pi-ey-ontroller-est-sync-works-with-null-upd.md`*
-
-**Avisos:**
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
-
-</details>
-
-<details>
-<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-078-ests-eature-pi-ppointment-ntegration-ync-est-sync-filters-b.md</b> [task-feature] (0 E, 1 A)</summary>
-
-*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-078-ests-eature-pi-ppointment-ntegration-ync-est-sync-filters-b.md`*
-
-**Avisos:**
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
-
-</details>
-
-<details>
-<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-080-ests-eature-pi-ppointment-ntegration-ync-est-sync-handles-e.md</b> [task-feature] (0 E, 1 A)</summary>
-
-*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-080-ests-eature-pi-ppointment-ntegration-ync-est-sync-handles-e.md`*
-
-**Avisos:**
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
-
-</details>
-
-<details>
-<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-082-ests-eature-pi-ppointment-ync-est-sync-requires-authenticat.md</b> [task-feature] (0 E, 1 A)</summary>
-
-*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-082-ests-eature-pi-ppointment-ync-est-sync-requires-authenticat.md`*
-
-**Avisos:**
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
-
-</details>
-
-<details>
-<summary>🟡 <b>AI-NARUTO--PLAN-20251229-timestamps-utc-03.md</b> [analysis-rfc] (0 E, 1 A)</summary>
-
-*Local: `analysis/AI-NARUTO--PLAN-20251229-timestamps-utc-03.md`*
-
-**Avisos:**
-- [A003] **Conclusão**: Deve conter conclusões ou recomendações
-
-</details>
-
+> *...e mais 10 arquivos com problemas menores.*
 
 
 ---
@@ -269,13 +337,13 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 25,
-    "warningCount": 15
+    "errorCount": 59,
+    "warningCount": 27
   },
   "topViolations": [
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251228-12-correcao--phpunit--TransactionRequestTest.md",
-      "filename": "AI-SASUKE--TASK-20251228-12-correcao--phpunit--TransactionRequestTest.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/33--in-dev/AI-GAARA--TASK-20251229-004432-062-ests-eature-pi-namnesis-uestion-cope-ontroller-est-index-fi.md",
+      "filename": "AI-GAARA--TASK-20251229-004432-062-ests-eature-pi-namnesis-uestion-cope-ontroller-est-index-fi.md",
       "violations": [
         {
           "ruleId": "G001",
@@ -317,8 +385,8 @@ pie title Qualidade dos Docs
       "type": "task-feature"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-053-ests-nit-ervices-ervice-ategory-ervice-est-cr.md",
-      "filename": "AI-SASUKE--TASK-20251229-004432-053-ests-nit-ervices-ervice-ategory-ervice-est-cr.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/33--in-dev/AI-HINATA--TASK-20251229-004432-051-ests-nit-ervices-ervice-ategory-ervice-est-ge.md",
+      "filename": "AI-HINATA--TASK-20251229-004432-051-ests-nit-ervices-ervice-ategory-ervice-est-ge.md",
       "violations": [
         {
           "ruleId": "G001",
@@ -360,45 +428,8 @@ pie title Qualidade dos Docs
       "type": "task-feature"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/analysis/AI-DOC-ARQUITETO--ANALYSIS-20251230-multi-agent-sync.md",
-      "filename": "AI-DOC-ARQUITETO--ANALYSIS-20251230-multi-agent-sync.md",
-      "violations": [
-        {
-          "ruleId": "G001",
-          "name": "Definição de Template",
-          "level": "error",
-          "desc": "O arquivo deve definir o tipo de template usado (metadata \"type\" ou \"template\")"
-        },
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        },
-        {
-          "ruleId": "A001",
-          "name": "Seção de Contexto",
-          "level": "error",
-          "desc": "Deve explicar o cenário atual"
-        },
-        {
-          "ruleId": "A002",
-          "name": "Análise Profunda",
-          "level": "error",
-          "desc": "Deve conter a análise técnica"
-        },
-        {
-          "ruleId": "A003",
-          "name": "Conclusão",
-          "level": "warning",
-          "desc": "Deve conter conclusões ou recomendações"
-        }
-      ],
-      "type": "analysis-rfc"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/99--done/AI-AURORA--TASK-20251230-doc-rpg.md",
-      "filename": "AI-AURORA--TASK-20251230-doc-rpg.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/33--in-dev/AI-HOKAGE--TASK-20251229-004432-148-ests-eature-pi-otification-etting-ync-est-sync-returns-serv.md",
+      "filename": "AI-HOKAGE--TASK-20251229-004432-148-ests-eature-pi-otification-etting-ync-est-sync-returns-serv.md",
       "violations": [
         {
           "ruleId": "G001",
@@ -425,6 +456,12 @@ pie title Qualidade dos Docs
           "desc": "Deve ter seção \"## Contexto\" ou similar"
         },
         {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        },
+        {
           "ruleId": "T004",
           "name": "Plano de Implementação",
           "level": "warning",
@@ -434,8 +471,8 @@ pie title Qualidade dos Docs
       "type": "task-feature"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/77--done/TASK-20251230-implementacao-sistema-autoevolucao.md",
-      "filename": "TASK-20251230-implementacao-sistema-autoevolucao.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/33--in-dev/AI-OrionZen--TASK-20251229-ai-instructions-sync.md",
+      "filename": "AI-OrionZen--TASK-20251229-ai-instructions-sync.md",
       "violations": [
         {
           "ruleId": "G001",
@@ -448,6 +485,73 @@ pie title Qualidade dos Docs
           "name": "Histórico de Alterações",
           "level": "error",
           "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T001",
+          "name": "Metadado de Status",
+          "level": "error",
+          "desc": "Deve conter linha \"Status: ...\""
+        },
+        {
+          "ruleId": "T002",
+          "name": "Seção de Contexto",
+          "level": "warning",
+          "desc": "Deve ter seção \"## Contexto\" ou similar"
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        },
+        {
+          "ruleId": "T004",
+          "name": "Plano de Implementação",
+          "level": "warning",
+          "desc": "Deve ter seção de Plano/Plan/Implementação"
+        }
+      ],
+      "type": "task-feature"
+    },
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/33--in-dev/AI-SAKURA--TASK-20251229-004432-072-ests-eature-pi-pi-ey-ontroller-est-sync-excludes-provided-i.md",
+      "filename": "AI-SAKURA--TASK-20251229-004432-072-ests-eature-pi-pi-ey-ontroller-est-sync-excludes-provided-i.md",
+      "violations": [
+        {
+          "ruleId": "G001",
+          "name": "Definição de Template",
+          "level": "error",
+          "desc": "O arquivo deve definir o tipo de template usado (metadata \"type\" ou \"template\")"
+        },
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T001",
+          "name": "Metadado de Status",
+          "level": "error",
+          "desc": "Deve conter linha \"Status: ...\""
+        },
+        {
+          "ruleId": "T002",
+          "name": "Seção de Contexto",
+          "level": "warning",
+          "desc": "Deve ter seção \"## Contexto\" ou similar"
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        },
+        {
+          "ruleId": "T004",
+          "name": "Plano de Implementação",
+          "level": "warning",
+          "desc": "Deve ter seção de Plano/Plan/Implementação"
         }
       ],
       "type": "task-feature"

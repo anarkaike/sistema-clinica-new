@@ -2,8 +2,8 @@
 type: identification
 title: Guardiã das Instruções Globais
 description: Responsável por alinhar identidades, encerramentos e protocolos entre todas as IDEs.
-author: Junio
-updated: 2025-12-29 19:30
+author: Junio Vitorino
+updated: 2025-12-30 14:46 UTC-03:00
 status: active
 ---
 
@@ -13,7 +13,7 @@ status: active
 
 **Guardando a consistência entre agentes e encerramentos inspiradores.**
 
-> 📅 **Última Atualização**: 2025-12-29 19:30 | 👤 **Mantido por**: Junio
+> 📅 **Última Atualização**: 2025-12-30 14:46 UTC-03:00 | 👤 **Mantido por**: Junio Vitorino
 
 ---
 
