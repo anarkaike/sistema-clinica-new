@@ -1,22 +1,20 @@
 ---
 type: task-feature
+title: Análise das Camadas das Entidades
+status: done
 ---
 
-> 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > [Em Desenvolvimento](./README.md) > Camadas das Entidades
-
-# 🏗️ Análise das Camadas das Entidades
-
-**Mapeamento detalhado dos arquivos de backend e frontend para as entidades do sistema.**
-
-> 📅 **Última Atualização**: 2025-02-23 | 👤 **Responsável**: Arquitetura de Software
->
-> ![Status](https://img.shields.io/badge/Status-Em_Progresso-yellow?style=flat-square)
-> ![Tipo](https://img.shields.io/badge/Tipo-Análise_Técnica-blue?style=flat-square)
-
-## 📑 Conteúdo
-
-### 🎯 Objetivo
+## 🎯 Objetivo
 Este documento detalha a análise das camadas de backend e frontend para as entidades (ex: 'User', 'Service'), identificando os arquivos existentes e os que estão faltando, com base na estrutura do projeto e no [Guia de Adição de Entidades](../../40--tech-manual/40--entities/00--getting-started.md).
+
+## 📚 Contexto
+Mapeamento necessário para garantir consistência arquitetural entre backend e frontend.
+
+## ✅ Checklist de Ações
+- [x] Mapear entidade User
+- [x] Mapear entidade Services
+- [ ] Mapear demais entidades pendentes
+
 
 > 🔗 **Documentação Relacionada**: 
 > - [Guia de Adição de Entidades](../../40--tech-manual/40--entities/00--getting-started.md)
@@ -263,3 +261,11 @@ A análise das camadas de frontend para a entidade 'User' revelou os seguintes a
     *   `resources/js/modules/auth/data/api.ts`
     *   `resources/js/modules/auth/ui/ForgotPasswordForm.vue`
     *   `resources/js/modules/auth/ui/RegisterNewPasswordForm.vue`
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

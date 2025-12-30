@@ -56,6 +56,14 @@ Precisamos criar o componente real `UserExpandedCard.vue` que mostre informaçõ
 *   **Q**: Temos dados de "Último Acesso"?
     *   **A**: Ainda não no objeto User padrão. Exibir apenas "Criado em" por enquanto.
 
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

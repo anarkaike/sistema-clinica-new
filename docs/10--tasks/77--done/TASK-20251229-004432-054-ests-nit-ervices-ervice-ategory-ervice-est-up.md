@@ -1,19 +1,19 @@
 ---
 type: task-feature
-title: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::ge…
+title: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::up…
 subtitle: Falha PHPUnit (PDOException)
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
 author: AI-HOKAGE
-status: backlog
+status: done
 ---
 
-> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::ge…
+> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::up…
 
-# ✅ Task: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::ge…
+# 📌 Assumido por AI-GAARA em 2025-12-29 19:32 BRT como parte do plano `AI-GAARA--PLAN-20251229-55-new-drain.md`.
 
-**Corrigir o teste `Tests\Unit\Services\ServiceCategoryServiceTest::ge…` que falhou durante a última execução completa do PHPUnit.**
+# ✅ Task: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::up…
 
-> Assumido por **AI-JIRAYA** em 2025-12-29 19:36 após handoff automático do backlog 55--new.
+**Corrigir o teste `Tests\Unit\Services\ServiceCategoryServiceTest::up…` que falhou durante a última execução completa do PHPUnit.**
 
 > 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
 >
@@ -24,16 +24,16 @@ status: backlog
 
 ## 📌 Resumo da Falha
 - **Classe**: `Tests\Unit\Services\ServiceCategoryServiceTest`
-- **Método**: `ge…`
+- **Método**: `up…`
 - **Erro Reportado**: `PDOException`
 - **Log Completo**: [phpunit-full-20251228-1943.log](../../80--analyses-wip/phpunit-full-20251228-1943.log)
 
 ## 🧪 Log Bruto
 ```text
-FAILED  Tests\Unit\Services\ServiceCategoryServiceTest > ge…  PDOException   
+FAILED  Tests\Unit\Services\ServiceCategoryServiceTest > up…  PDOException   
   SQLSTATE[40P01]: Deadlock detected: 7 ERROR:  deadlock detected
-DETAIL:  Process 99547 waits for AccessExclusiveLock on relation 224678 of database 22578; blocked by process 99502.
-Process 99502 waits for RowShareLock on relation 224591 of database 22578; blocked by process 99547.
+DETAIL:  Process 99619 waits for AccessExclusiveLock on relation 224678 of database 22578; blocked by process 99557.
+Process 99557 waits for RowShareLock on relation 224591 of database 22578; blocked by process 99619.
 HINT:  See server log for query details.
 
   at tests/Unit/Services/ServiceCategoryServiceTest.php:41
@@ -68,3 +68,29 @@ HINT:  See server log for query details.
 ## ❓ Observações
 - Task gerada automaticamente.
 - Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.
+
+---
+
+## 🔍 Diagnóstico & Correções
+- Deadlock inicial vinha do uso concorrente de `RefreshDatabase` + `DROP SCHEMA`; migramos o setup para usar o trait `RefreshesPostgresDatabase` com `db:wipe`.
+- Factories (`BusinessFactory`, `ServiceCategoryFactory`) passaram a gerar `name/domain/slug` únicos usando `Str::uuid()`.
+- `ServiceCategoryServiceTest` agora trunca todas as tabelas relevantes (incluindo traduções) antes de cada método e garante seeds/migrations consistentes.
+- Seed `ModelTranslationsSeeder` foi condicionado para ignorar o ambiente `testing`, evitando categorias pré-existentes.
+- `ServiceCategoryService::getCategoriesWithServices()` retorna `collect()` quando não há categorias, garantindo coleção vazia.
+- O trait `RefreshesPostgresDatabase` passou a chamar `artisan migrate` logo após o `db:wipe`, recuperando colunas `image/color/icon`.
+
+## 🧪 Evidências
+```bash
+php artisan test --filter=ServiceCategoryServiceTest --stop-on-failure
+# Tests: 33 passed (71 assertions) — 66.73s
+```
+
+Todas asasserções relacionadas à criação/atualização/listagem de categorias estão verdes novamente.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

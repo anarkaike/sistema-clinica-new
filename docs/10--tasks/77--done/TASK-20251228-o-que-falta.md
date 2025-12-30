@@ -160,6 +160,14 @@ O documento `docs/80--analyses-wip/O_QUE_FALTA.md` descreve uma série de lacuna
 * `app/Services/ServiceCategoryService.php`
 * `app/Services/PatientService.php`
 
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

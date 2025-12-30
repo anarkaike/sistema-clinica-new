@@ -23,3 +23,11 @@ Testes E2E falham durante autenticação com erros de timeout e redirecionamento
 2. Verificar rotas de login no Laravel
 3. Adicionar logs detalhados durante autenticação
 4. Ajustar timeouts e políticas de espera
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

@@ -106,3 +106,11 @@ Garantir que o teste `Tests/Feature/Auth/RegistrationUpdateOrCreateTest` permane
 ## 🧾 Próximos Passos
 - Manter rotina de execução da suíte Auth.
 - Revisar backlog remanescente (ex.: demais tasks 004432-34x) seguindo o mesmo protocolo.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

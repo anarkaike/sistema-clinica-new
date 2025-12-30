@@ -145,3 +145,11 @@ Call to a member function requestedRelations() on null
 ## 📎 Evidências & Links
 - Plano ativo: [`AI-GAARA--PLAN-20251229-anamnesis-question-scope.md`](../../80--analyses-wip/AI-GAARA--PLAN-20251229-anamnesis-question-scope.md)
 - Checklist global: [`docs/00--intro/ai-agents-full-execution-checklist.md`](../../00--intro/ai-agents-full-execution-checklist.md)
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

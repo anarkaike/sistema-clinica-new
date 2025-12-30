@@ -133,3 +133,11 @@ npx playwright test tests/playwright/auth/login-comprehensive.spec.ts
 ## 🔗 Referências
 - [Logs de erro](@/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/storage/logs/laravel.log)
 - [Documentação Playwright](https://playwright.dev/docs/intro)
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

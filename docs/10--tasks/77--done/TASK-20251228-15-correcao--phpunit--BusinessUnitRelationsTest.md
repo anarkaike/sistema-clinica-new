@@ -109,6 +109,14 @@ php artisan test --filter=BusinessUnitRelationsTest
 
 * [Análise Output composer test](../80--analyses-wip/composer-test-console-output.md)
 
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

@@ -106,6 +106,14 @@ Garantir que o novo protocolo de encerramento e identidade seja aplicado na **fo
 *   [Fonte da Verdade](../../00--intro/ai-agents-strategy-and-rules.md)
 *   [Template Identidade](../../doc-templates/10-identification.md)
 
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

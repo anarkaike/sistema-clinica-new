@@ -50,6 +50,12 @@ status: active
 4.  **Estrutura**: [Como organizar: por tópicos, cronologicamente, etc.]
 5.  **Ação**: [Quando transformar em tarefa formal, etc.]
 
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| YYYY-MM-DD | 1.0.0 | [Nome] | Criação inicial. |
+
 ---
 
 ## 🔗 Links Relacionados

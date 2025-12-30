@@ -8,16 +8,21 @@ updated: 2025-12-29 02:28
 linked_task: ../10--tasks/33--in-dev/AI-NARUTO--TASK-20251229-004432-024-ests-nit-odels-usiness-nit-copes-est-all-sc.md
 ---
 
-## 🎯 Objetivo
+## Contexto
+Falha reportada no log `phpunit-full-20251228-1943.log` para o teste `BusinessUnitScopesTest` (lote 024, cenário "all scopes"), indicando problemas de dependência de dados (traduções) no ambiente de teste Postgres.
+
+## Análise Profunda
+
+### 🎯 Objetivo
 Garantir que o cenário "all scopes" em `Tests/Unit/Models/BusinessUnitScopesTest` execute com sucesso em Postgres, eliminando o erro de `market_vertical_translations`.
 
-## ✅ Definition of Done
+### ✅ Definition of Done
 - [ ] Teste reproduzido localmente com log anotado.
 - [ ] Ajustes aplicados (factories/seeds/migrations) caso necessário.
 - [ ] `php artisan test tests/Unit/Models/BusinessUnitScopesTest.php` passando.
 - [ ] Task, Break Room e plano atualizados antes do move para `77--done`.
 
-## 🛠 Checklist Operacional
+### 🛠 Checklist Operacional
 1. **Diagnóstico**
    - [ ] Rodar o teste isolado e coletar saída.
    - [ ] Revisar factories (MarketVertical, Business, BusinessUnit) e seeds.
@@ -29,7 +34,15 @@ Garantir que o cenário "all scopes" em `Tests/Unit/Models/BusinessUnitScopesTes
    - [ ] Registrar nota no Break Room.
    - [ ] Atualizar task e mover para `77--done`, arquivando este plano.
 
-## 🔗 Referências
+### 🔗 Referências
 - `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
 - `database/factories/MarketVerticalFactory.php`
 - `docs/00--intro/ai-agents-full-execution-checklist.md`
+
+---
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:30 | 1.1.0 | AI-NARUTO / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |

@@ -1,5 +1,5 @@
 ---
-type: task-feature
+type: identification
 title: Guardiã dos Fluxos Completos
 description: Assegurar que cada tarefa receba acompanhamento integral, do planejamento à validação final, mantendo disciplina e empatia.
 author: Junio (pair programmer)
@@ -146,3 +146,11 @@ Um checklist central na `/docs` reduzirá divergências entre agentes em IDEs di
 <div align="center">
   <small>Alpha Clinic • Identificação Pessoal</small>
 </div>
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

@@ -66,3 +66,11 @@ DETAIL:  Key (business_id)=(4952309) is not present in table "businesses". (Conn
 - `php artisan test tests/Unit/Policies/ApiKeyPolicyTest.php --filter="view"` — **3 testes / 3 asserções** (duração 24.54s) passando após correção do access level em `AnamnesisQuestionScopeController`.
 - Correção aplicada: método `alwaysIncludes()` alterado de `protected` para `public` conforme exigido pelo BaseController.
 - Plano @docs/80--analyses-wip/AI-NARUTO--PLAN-20251229-policy-033.md e Break Room atualizados com o status.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

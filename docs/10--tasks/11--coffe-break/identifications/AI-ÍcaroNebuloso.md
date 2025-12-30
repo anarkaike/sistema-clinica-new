@@ -1,5 +1,5 @@
 ---
-type: task-feature
+type: identification
 title: Leitura e mapeamento de documentação
 description: Sessão focada em inventariar e ler os arquivos de documentação do projeto (pasta docs) e o acervo interno de instruções (.ai-doc-smart), consolidando estrutura, pontos-chave e referências.
 author: JUNIO
@@ -132,3 +132,11 @@ Fazer inventário + leitura por lotes é o caminho mais seguro.
 <div align="center">
   <small>Alpha Clinic • Identificação Pessoal</small>
 </div>
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

@@ -100,8 +100,8 @@ erDiagram
 const { data, isLoading } = useEntityList('[recurso]', filters);
 ```
 
-## 🔗 Veja Também
+## 📜 Histórico de Alterações
 
-> 🔗 **Links Relacionados**:
-> *   **[Entidade Relacionada](./outra-entidade.md)**: Descrição da relação.
-> *   **[Regras de Negócio](../business-patterns/README.md)**: Regras que se aplicam aqui.
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| YYYY-MM-DD | 1.0.0 | [Nome] | Criação inicial. |

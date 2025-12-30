@@ -40,3 +40,11 @@ Error: Falha ao garantir autenticação (role: admin): Login não redirecionou. 
 ### Tentativa 1 (Após refatoração do auth.ts)
 - **Comando**: `npx playwright test tests/playwright/users/users-crud.spec.ts`
 - **Resultado**: *Pendente*
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

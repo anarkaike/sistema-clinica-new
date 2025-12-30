@@ -109,9 +109,9 @@ Route::prefix('v1')->middleware(['throttle:api'])->group(function () {
     Orion::resource('appointment-integrations', \App\Http\Controllers\Api\AppointmentIntegrationController::class);
     Orion::resource('appointments', \App\Http\Controllers\Api\AppointmentController::class);
     Orion::resource('business-unit-hours', \App\Http\Controllers\Api\BusinessUnitHourController::class);
-    // Orion::resource('business-units', \App\Http\Controllers\Api\BusinessUnitController::class);
-    
-            
+    Orion::resource('business-units', \App\Http\Controllers\Api\BusinessUnitController::class);
+
+
     Orion::resource('businesses', \App\Http\Controllers\Api\BusinessController::class);
     Orion::resource('cache', \App\Http\Controllers\Api\CacheController::class);
     Orion::resource('cache-locks', \App\Http\Controllers\Api\CacheLockController::class);

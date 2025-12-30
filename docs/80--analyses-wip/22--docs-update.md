@@ -39,3 +39,11 @@ Verificação da documentação existente e correção de problemas.
 
 - Atualizei o **README.md** principal para listar `ai-agents-strategy-and-rules.md`, `ai-agents-mcp-recommendations.md` e `legacy-index.md`, removendo os links quebrados.
 - Ajustei o **docs/README.md** para refletir os mesmos arquivos reais e manter o índice sincronizado com a estrutura atual.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

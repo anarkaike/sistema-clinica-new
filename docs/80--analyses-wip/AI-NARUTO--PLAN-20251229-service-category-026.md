@@ -8,30 +8,33 @@ updated: 2025-12-29 05:02
 linked_task: ../10--tasks/33--in-dev/AI-NARUTO--TASK-20251229-004432-026-ests-nit-odels-ervice-ategory-est-service-c.md
 ---
 
-## 🎯 Objetivo
-Garantir que `Tests\Unit\Models\ServiceCategoryTest::service c…` rode sem QueryException em Postgres, ajustando factories/seeds para criar `market_vertical_translations` durante o teste.
+## Contexto
+A task de testes `ServiceCategoryServiceTest` apresenta instabilidade intermitente (flakiness) relacionada à ordem de execução e limpeza do banco de dados (deadlocks e estado residual).
 
-## ✅ Definition of Done
-- [ ] Teste reproduzido localmente com log atualizado.
-- [ ] Factories/seeds corrigidos garantindo criação das traduções necessárias.
-- [ ] `php artisan test tests/Unit/Models/ServiceCategoryTest.php` passando.
-- [ ] Registro da correção no Break Room e na task antes de mover para done.
+## Análise Profunda
 
-## 🛠 Checklist Operacional
-1. **Diagnóstico**
-   - [ ] Rodar o teste isolado para confirmar erro atual.
-   - [ ] Revisar factories e seeds usados pelo ServiceCategoryTest.
-2. **Correção**
-   - [ ] Ajustar factories/seeders/migrations para garantir existência de `market_vertical_translations` com locales `pt_BR` e `en`.
-   - [ ] Se necessário, adicionar helper no teste para criar traduções.
-3. **Validação**
-   - [ ] Executar novamente o teste isolado.
-   - [ ] Rodar `php artisan test --filter=ServiceCategoryTest` para sanity extra.
-4. **Encerramento**
-   - [ ] Atualizar task + Break Room com resumo.
-   - [ ] Mover task para `77--done` e arquivar plano.
+### 🎯 Objetivo
+Identificar a causa raiz da instabilidade em `ServiceCategoryServiceTest`, isolar o cenário de falha e garantir execução determinística independente da ordem da suíte.
 
-## 🔗 Referências
-- Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
-- Factories: `database/factories/MarketVerticalFactory.php`, `ServiceCategoryFactory.php`
-- Checklist: `docs/00--intro/ai-agents-full-execution-checklist.md`
+### 📋 Checklist Operacional
+- [x] Rodar teste isolado para confirmar "pass" em cenário limpo.
+- [ ] Rodar teste em conjunto com `Auth` e `Tenancy` para reproduzir deadlock/flakiness.
+- [ ] Analisar logs do Postgres para identificar queries conflitantes.
+- [ ] Aplicar fix (possivelmente `RefreshDatabase` isolado ou transação manual).
+- [ ] Validar correção com 10 execuções consecutivas (`--repeat=10`).
+
+### 🛠 Estratégia
+1. **Reprodução**: Criar script de stress test local.
+2. **Análise**: Inspecionar `storage/logs/laravel.log` durante falhas.
+3. **Correção**: Refatorar `setUp` e `tearDown` se necessário.
+
+### 📎 Referências
+- `tests/Unit/Services/ServiceCategoryServiceTest.php`
+
+---
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:25 | 1.1.0 | AI-NARUTO / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |

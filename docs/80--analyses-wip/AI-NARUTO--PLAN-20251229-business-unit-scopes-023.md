@@ -8,16 +8,21 @@ updated: 2025-12-29 02:26
 linked_task: ../10--tasks/33--in-dev/AI-NARUTO--TASK-20251229-004432-023-ests-nit-odels-usiness-nit-copes-est-scope.md
 ---
 
-## 🎯 Objetivo
+## Contexto
+Falha reportada no log phpunit-full-20251228-1943 para BusinessUnitScopesTest, lote 023. Indícios de dependência de dados (traduções) ausentes.
+
+## Análise Profunda
+
+### 🎯 Objetivo
 Certificar que o cenário `scope…` de `Tests/Unit/Models/BusinessUnitScopesTest` roda sem QueryException relacionada a `market_vertical_translations`.
 
-## ✅ Definition of Done
+### ✅ Definition of Done
 - [x] Teste reproduzido localmente com saída registrada.
 - [x] Ajustes aplicados (factories, seeds ou migrations) se necessário. *(não houve necessidade; ambiente já consistente)*
 - [x] `php artisan test tests/Unit/Models/BusinessUnitScopesTest.php` passando.
 - [x] Task, Break Room e plano atualizados antes de mover para `77--done`.
 
-## 🛠 Checklist Operacional
+### 🛠 Checklist Operacional
 1. **Diagnóstico**
    - [x] Rodar teste isolado e anotar resultados.
    - [x] Revisar dependências de dados (MarketVerticalFactory, BusinessFactory, BusinessUnitFactory).
@@ -30,7 +35,15 @@ Certificar que o cenário `scope…` de `Tests/Unit/Models/BusinessUnitScopesTes
    - [x] Registrar nota no Break Room.
    - [x] Atualizar task e mover para `77--done`, arquivando este plano.
 
-## 🔗 Referências
+### 🔗 Referências
 - Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
 - Factories: `database/factories/MarketVerticalFactory.php`, `BusinessFactory.php`, `BusinessUnitFactory.php`
 - Checklist oficial: `docs/00--intro/ai-agents-full-execution-checklist.md`
+
+---
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:25 | 1.1.0 | AI-NARUTO / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |
