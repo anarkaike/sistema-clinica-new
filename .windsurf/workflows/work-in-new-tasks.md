@@ -1,5 +1,5 @@
 - Perfeito.
-- Finalizou o protocolo @docs/10--tasks da task atual? Se não continue.
+- Finalizou o protocolo @.ai-doc/tasks da task atual? Se não continue.
 - Pegue outra task na pasta new caso tenha concluído a atual.
 - Quero que trabalhe em todas as tasks da pasta news, uma apos a outra. 
 - Pode pegar até 3 paralelas se forem corelacionadas, mas priorize concluir uma por vez. 

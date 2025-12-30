@@ -1,13 +1,13 @@
 ---
 description: Criar task a partir de arquivo de análise
 ---
-- Mova o arquivo de análise para /docs/10--tasks/33--in-dev (deletando-o da origem de onde foi movido)
-- Renomeie o arquivo para seguir o padrão. Ler /docs/10--tasks
-- Atualize o seu arquivo identificador em /docs/10--tasks/11--coffe-break/identifications com as atualizações necessárias
-- Adicione um comentário em docs/10--tasks/11--coffe-break/spaces/BREAK-ROOM.md e docs/10--tasks/11--coffe-break/spaces/MEET-ROOM.md
+- Mova o arquivo de análise para .ai-doc/tasks/33--in-dev (deletando-o da origem de onde foi movido)
+- Renomeie o arquivo para seguir o padrão. Ler .ai-doc/tasks
+- Atualize o seu arquivo identificador em .ai-doc/tasks/11--coffe-break/identifications com as atualizações necessárias
+- Adicione um comentário em .ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md e .ai-doc/tasks/11--coffe-break/spaces/MEET-ROOM.md
 - Inicie a task até finaliza-la. 
-- Então mova o arquivo da task para /docs/10--tasks/77--done 
+- Então mova o arquivo da task para .ai-doc/tasks/77--done 
 - Remova o nome do prefixo do arquivo .md
 - Atulize todas as documentações relacionadas
 - Se for um bug/fix/erro, atualize docs/40--tech-manual/60--known-errors
-- Adicione um comentário em docs/10--tasks/11--coffe-break/spaces/BREAK-ROOM.md e docs/10--tasks/11--coffe-break/spaces/MEET-ROOM.md
+- Adicione um comentário em .ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md e .ai-doc/tasks/11--coffe-break/spaces/MEET-ROOM.md
