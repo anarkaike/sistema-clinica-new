@@ -1,17 +1,17 @@
 # Dashboard de Métricas do Projeto
 
-**Gerado em:** 2025-12-30 09:21:16
+**Gerado em:** 2025-12-30 09:32:29
 **Executor:** junio
 **Branch:** master
 **Ambiente:** darwin
-**Tasks em Progresso:** 45
+**Tasks em Progresso:** 46
 
 > Este painel é gerado automaticamente pelo script `scripts/generate-dashboard.js`.
 
 ---
 
 ## ⚠️ Alertas e Contexto
-> ⚠️ **ALERTA DE GARGALO**: Há 45 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
+> ⚠️ **ALERTA DE GARGALO**: Há 46 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
 
 
 
@@ -20,7 +20,7 @@
 ## 📊 Resumo Executivo
 | Total Tasks | ✅ Done | 🚧 In Progress | 📅 Backlog | ❓ Unknown |
 | :---: | :---: | :---: | :---: | :---: |
-| **464** | **105** | **45** | **311** | 0 |
+| **465** | **105** | **46** | **311** | 0 |
 
 
 ---
@@ -31,7 +31,7 @@
 ```mermaid
 pie title Status das Tasks
     "Backlog" : 311
-    "In Progress" : 45
+    "In Progress" : 46
     "Done" : 105
 ```
 
@@ -40,6 +40,7 @@ pie title Status das Tasks
 ```mermaid
 pie title Tasks por Persona
     "UNKNOWN" : 373
+    "AURORA" : 1
     "COMETA" : 11
     "GAARA" : 4
     "HINATA" : 4
@@ -89,12 +90,13 @@ RAW_LOGS:
 {
   "byStatus": {
     "Backlog": 311,
-    "In Progress": 45,
+    "In Progress": 46,
     "Done": 105,
     "Unknown": 0
   },
   "byPersona": {
     "UNKNOWN": 373,
+    "AURORA": 1,
     "COMETA": 11,
     "GAARA": 4,
     "HINATA": 4,

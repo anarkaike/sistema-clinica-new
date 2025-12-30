@@ -2086,6 +2086,7 @@ class ApiKeyControllerTest extends TestCase
     public function test_show_handles_non_existent_id_with_sql_injection(): void
     {
         $ctx = $this->bootTenant();
+        ApiKey::factory()->create(['business_id' => $ctx['business']->business_id]);
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])

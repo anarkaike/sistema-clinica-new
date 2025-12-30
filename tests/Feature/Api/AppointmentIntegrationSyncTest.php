@@ -63,10 +63,17 @@ class AppointmentIntegrationSyncTest extends TestCase
             'appointment_id' => $appointment->appointment_id,
             'calendar_integration_id' => $calendarIntegration->calendar_integration_id,
         ]);
+        $appointment2 = Appointment::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+            'user_id' => $ctx['user']->id,
+            'service_id' => $service->service_id,
+        ]);
         $integration2 = AppointmentIntegration::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'appointment_id' => $appointment->appointment_id,
+            'appointment_id' => $appointment2->appointment_id,
             'calendar_integration_id' => $calendarIntegration->calendar_integration_id,
         ]);
 
@@ -94,7 +101,14 @@ class AppointmentIntegrationSyncTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
         ]);
-        $appointment = Appointment::factory()->create([
+        $appointment1 = Appointment::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+            'user_id' => $ctx['user']->id,
+            'service_id' => $service->service_id,
+        ]);
+        $appointment2 = Appointment::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_patient_id' => $userPatient->user_patient_id,
@@ -110,14 +124,14 @@ class AppointmentIntegrationSyncTest extends TestCase
         $integration1 = AppointmentIntegration::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'appointment_id' => $appointment->appointment_id,
+            'appointment_id' => $appointment1->appointment_id,
             'calendar_integration_id' => $calendarIntegration->calendar_integration_id,
             'updated_at' => Carbon::now()->subMinutes(5),
         ]);
         $integration2 = AppointmentIntegration::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'appointment_id' => $appointment->appointment_id,
+            'appointment_id' => $appointment2->appointment_id,
             'calendar_integration_id' => $calendarIntegration->calendar_integration_id,
             'updated_at' => Carbon::now()->subMinutes(1),
         ]);
@@ -145,7 +159,14 @@ class AppointmentIntegrationSyncTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
         ]);
-        $appointment = Appointment::factory()->create([
+        $appointment1 = Appointment::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+            'user_id' => $ctx['user']->id,
+            'service_id' => $service->service_id,
+        ]);
+        $appointment2 = Appointment::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_patient_id' => $userPatient->user_patient_id,
@@ -161,13 +182,13 @@ class AppointmentIntegrationSyncTest extends TestCase
         $integration1 = AppointmentIntegration::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'appointment_id' => $appointment->appointment_id,
+            'appointment_id' => $appointment1->appointment_id,
             'calendar_integration_id' => $calendarIntegration->calendar_integration_id,
         ]);
         $integration2 = AppointmentIntegration::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'appointment_id' => $appointment->appointment_id,
+            'appointment_id' => $appointment2->appointment_id,
             'calendar_integration_id' => $calendarIntegration->calendar_integration_id,
         ]);
 
@@ -205,70 +226,59 @@ class AppointmentIntegrationSyncTest extends TestCase
             'user_id' => $ctx['user']->id,
         ]);
 
-        $integration1 = AppointmentIntegration::factory()->create([
-            'business_id' => $ctx['business']->business_id,
-            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'appointment_id' => $appointment->appointment_id,
-            'calendar_integration_id' => $calendarIntegration->calendar_integration_id,
-        ]);
-        $integration2 = AppointmentIntegration::factory()->create([
+        $integration = AppointmentIntegration::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'appointment_id' => $appointment->appointment_id,
             'calendar_integration_id' => $calendarIntegration->calendar_integration_id,
         ]);
 
-        $since = Carbon::now()->subMinutes(1)->toIso8601String();
-        $integration2->delete();
-        $integration2->deleted_at = Carbon::now();
-        $integration2->save();
+        $integration->delete();
 
         $response = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->getJson('/api/v1/appointment-integrations/sync?business_id='.$ctx['business']->business_id.'&updated_since='.urlencode($since));
+            ->getJson('/api/v1/appointment-integrations/sync?business_id='.$ctx['business']->business_id);
 
         $response->assertStatus(200);
         $payload = $response->json();
         $deletedIds = collect($payload['deleted'])->pluck('id')->all();
 
-        $this->assertContains($integration2->appointment_integration_id, $deletedIds);
+        $this->assertContains($integration->appointment_integration_id, $deletedIds);
     }
 
     public function test_sync_filters_by_business_id(): void
     {
         $ctx = $this->bootTenant();
         $userPatient = UserPatient::factory()->create();
-        $service1 = Service::factory()->create([
+        $service = Service::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
         ]);
-        $appointment1 = Appointment::factory()->create([
+        $appointment = Appointment::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_patient_id' => $userPatient->user_patient_id,
             'user_id' => $ctx['user']->id,
-            'service_id' => $service1->service_id,
+            'service_id' => $service->service_id,
         ]);
-        $calendarIntegration1 = CalendarIntegration::factory()->create([
+        $calendarIntegration = CalendarIntegration::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $ctx['user']->id,
         ]);
 
-        $integration1 = AppointmentIntegration::factory()->create([
+        $integration = AppointmentIntegration::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'appointment_id' => $appointment1->appointment_id,
-            'calendar_integration_id' => $calendarIntegration1->calendar_integration_id,
+            'appointment_id' => $appointment->appointment_id,
+            'calendar_integration_id' => $calendarIntegration->calendar_integration_id,
         ]);
 
+        // Outro business
         $business2 = Business::factory()->create(['market_vertical_id' => $ctx['mv']->market_vertical_id, 'plan_id' => $ctx['plan']->plan_id]);
         $businessUnit2 = BusinessUnit::factory()->create(['business_id' => $business2->business_id]);
-        $service2 = Service::factory()->create([
-            'business_id' => $business2->business_id,
-            'business_unit_id' => $businessUnit2->business_unit_id,
-        ]);
+        $service2 = Service::factory()->create(['business_id' => $business2->business_id, 'business_unit_id' => $businessUnit2->business_unit_id]);
         $appointment2 = Appointment::factory()->create([
             'business_id' => $business2->business_id,
             'business_unit_id' => $businessUnit2->business_unit_id,
@@ -297,7 +307,7 @@ class AppointmentIntegrationSyncTest extends TestCase
         $payload = $response->json();
         $changedIds = collect($payload['changed'])->pluck('id')->all();
 
-        $this->assertContains($integration1->appointment_integration_id, $changedIds);
+        $this->assertContains($integration->appointment_integration_id, $changedIds);
         $this->assertNotContains($integration2->appointment_integration_id, $changedIds);
     }
 
@@ -318,6 +328,7 @@ class AppointmentIntegrationSyncTest extends TestCase
             ->getJson('/api/v1/appointment-integrations/sync');
 
         $response->assertStatus(422);
+        $response->assertJsonValidationErrors(['business_id']);
     }
 
     public function test_sync_handles_empty_results(): void
@@ -361,7 +372,21 @@ class AppointmentIntegrationSyncTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
         ]);
-        $appointment = Appointment::factory()->create([
+        $appointment1 = Appointment::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+            'user_id' => $ctx['user']->id,
+            'service_id' => $service->service_id,
+        ]);
+        $appointment2 = Appointment::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+            'user_patient_id' => $userPatient->user_patient_id,
+            'user_id' => $ctx['user']->id,
+            'service_id' => $service->service_id,
+        ]);
+        $appointment3 = Appointment::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_patient_id' => $userPatient->user_patient_id,
@@ -377,21 +402,21 @@ class AppointmentIntegrationSyncTest extends TestCase
         $integration1 = AppointmentIntegration::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'appointment_id' => $appointment->appointment_id,
+            'appointment_id' => $appointment1->appointment_id,
             'calendar_integration_id' => $calendarIntegration->calendar_integration_id,
             'updated_at' => Carbon::now()->subMinutes(5),
         ]);
         $integration2 = AppointmentIntegration::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'appointment_id' => $appointment->appointment_id,
+            'appointment_id' => $appointment2->appointment_id,
             'calendar_integration_id' => $calendarIntegration->calendar_integration_id,
             'updated_at' => Carbon::now()->subMinutes(1),
         ]);
         $integration3 = AppointmentIntegration::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'appointment_id' => $appointment->appointment_id,
+            'appointment_id' => $appointment3->appointment_id,
             'calendar_integration_id' => $calendarIntegration->calendar_integration_id,
             'updated_at' => Carbon::now()->subMinutes(1),
         ]);

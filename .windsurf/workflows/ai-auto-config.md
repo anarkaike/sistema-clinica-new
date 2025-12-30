@@ -1,5 +1,5 @@
 ---
-description: Execute protocol
+description: 🔄 Action: Sincronização de Regras (Autoconfig & Health)
 ---
 # Execute Protocol: ai-auto-config
 
