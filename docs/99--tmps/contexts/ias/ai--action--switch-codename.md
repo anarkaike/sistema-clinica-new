@@ -54,4 +54,4 @@
 - `docs/00--intro/ai-agents-full-execution-checklist.md`
 - `docs/10--tasks/README.md`
 - `docs/10--tasks/11--coffe-break/identifications/README.md`
-- `.ia-doc/ai-instructions.md`
+- `.ai-doc/ai-instructions.md`

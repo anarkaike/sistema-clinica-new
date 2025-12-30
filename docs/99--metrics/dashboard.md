@@ -65,4 +65,4 @@ xychart-beta
 
 ---
 
-*Para atualizar este dashboard, execute:* `node .ia-doc/scripts/generate-dashboard.js`
+*Para atualizar este dashboard, execute:* `node .ai-doc/scripts/generate-dashboard.js`
