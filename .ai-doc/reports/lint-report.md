@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2025-12-30 09:20:36
+> **Data:** 2025-12-30 09:32:28
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 14 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 15 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **718** | **8** | **14** | **6** |
+| **719** | **9** | **15** | **6** |
 
 
 ---
@@ -36,7 +36,7 @@
 ```mermaid
 pie title Qualidade dos Docs
     "Conforme" : 710
-    "Com Violações" : 8
+    "Com Violações" : 9
 ```
 
 
@@ -104,6 +104,16 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
+<summary>🔴 <b>AI-AURORA--TASK-20251230-implementacao-sistema-autoevolucao.md</b> [task-feature] (1 E, 0 A)</summary>
+
+*Local: `tasks/33--in-dev/AI-AURORA--TASK-20251230-implementacao-sistema-autoevolucao.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+
+</details>
+
+<details>
 <summary>🔴 <b>TASK-20251230-migracao-referencias-ai-doc-tasks.md</b> [task-feature] (1 E, 0 A)</summary>
 
 *Local: `tasks/77--done/TASK-20251230-migracao-referencias-ai-doc-tasks.md`*
@@ -155,7 +165,7 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 14,
+    "errorCount": 15,
     "warningCount": 6
   },
   "topViolations": [
@@ -284,8 +294,8 @@ pie title Qualidade dos Docs
       "type": "action"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/77--done/TASK-20251230-migracao-referencias-ai-doc-tasks.md",
-      "filename": "TASK-20251230-migracao-referencias-ai-doc-tasks.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/33--in-dev/AI-AURORA--TASK-20251230-implementacao-sistema-autoevolucao.md",
+      "filename": "AI-AURORA--TASK-20251230-implementacao-sistema-autoevolucao.md",
       "violations": [
         {
           "ruleId": "G001",

@@ -27,9 +27,9 @@ Eliminar o backlog da pasta `.ai-doc/tasks/55--new/`, movendo cada task pelo flu
 3. Repetir ciclo até a pasta `55--new` ficar vazia ou até limite operacional acordado com o usuário.
 
 ## ✅ Checklist Operacional
-- [ ] Registrar handoff inicial no `BREAK-ROOM.md` informando início da varrida.
-- [ ] Selecionar primeira task de `55--new`, mover/renomear para `33--in-dev` e iniciar execução.
-- [ ] Concluir implementação/testes da task atual, atualizar documentação e mover para `77--done`.
+- [x] Registrar handoff inicial no `BREAK-ROOM.md` informando início da varrida.
+- [x] Selecionar primeira task de `55--new`, mover/renomear para `33--in-dev` e iniciar execução.
+- [x] Concluir implementação/testes da task atual, atualizar documentação e mover para `77--done`. (Tasks 070, 071, 073, 078, 080, 082 concluídas)
 - [ ] Repetir passos anteriores para todas as tasks restantes.
 - [ ] Atualizar o plano com conclusão parcial ou final.
 

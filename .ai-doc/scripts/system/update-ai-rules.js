@@ -12,7 +12,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Configuração de caminhos
-const projectRoot = path.resolve(__dirname, '../../');
+const projectRoot = path.resolve(__dirname, '../../../');
 const aiInstructionsPath = path.join(projectRoot, '.ai-doc/ai-instructions.md');
 const actionsDir = path.join(projectRoot, '.ai-doc/actions');
 const windsurfWorkflowsDir = path.join(projectRoot, '.windsurf/workflows');

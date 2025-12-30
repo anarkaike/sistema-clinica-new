@@ -203,6 +203,32 @@ If you encounter an error that contradicts the documentation or if you fix a bug
 2. Confirme que os arquivos foram atualizados (git diff, timestamps ou log do script).
 3. Comunique o time usando o modelo indicado na ação (`✨ Regras de IA Sincronizadas`).
 
+## 🧬 Autoevolution Policy (Sense → Decide → Act)
+
+Agentes de IA são incentivados a ser proativos na manutenção e evolução do ecossistema `.ai-doc`. Sempre que identificar uma oportunidade de melhoria, siga este protocolo:
+
+### 1. 📡 Sense (Identificação)
+Detecte inconsistências, lacunas ou redundâncias:
+- **Docs**: Caminhos quebrados, templates desatualizados, falta de README.
+- **Scripts**: Ausência de utilitários para tarefas repetitivas, bugs em automações.
+- **Processos**: Checklists ambíguos, falta de rastro em tasks.
+
+### 2. 🧠 Decide (Severidade & Thresholds)
+Antes de agir, classifique a alteração:
+- **🟢 Baixa (Cosmética/Fix)**: Correção de typos, links ou READMEs locais.
+  - *Ação*: Aplique imediatamente + Nota no log de autoevolução.
+- **🟡 Média (Melhoria/Ajuste)**: Novo template, ajuste em script existente, nova regra local.
+  - *Ação*: Crie um Plano de Análise (`PLAN--...`) + Comunique no BREAK-ROOM.
+- **🔴 Alta (Estrutural/Core)**: Mudança em `ai-instructions.md`, novos diretórios root, novos fluxos globais.
+  - *Ação*: Crie uma Task (`TASK--...`) + Peça aprovação do usuário antes de codar.
+
+### 3. ⚡ Act (Implementação)
+- Use o template `TPL--META--auto-evolution.md` para registrar o que foi feito.
+- Salve o relatório em `.ai-doc/reports/self-evolution/`.
+- Dispare `npm run ai:health` para garantir que a mudança não quebrou o sistema.
+
+> **Regra de Ouro**: A proatividade nunca deve comprometer a estabilidade. Na dúvida, abra uma análise.
+
 ## 🛡️ Coding Standards (The "Law")
 
 ### 1. 🧩 Frontend Components

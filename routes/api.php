@@ -6,6 +6,22 @@ use Orion\Facades\Orion;
 // Health check endpoint without tenant middleware
 Route::get('ping', fn () => response()->json(['ok' => true, 'timestamp' => now()->toISOString()]));
 
+// Restrições globais de parâmetros para evitar SQL injection em IDs
+Route::pattern('api_key', '[0-9]+');
+Route::pattern('business_unit', '[0-9]+');
+Route::pattern('business', '[0-9]+');
+Route::pattern('user', '[0-9]+');
+Route::pattern('patient', '[0-9]+');
+Route::pattern('service', '[0-9]+');
+Route::pattern('sale', '[0-9]+');
+Route::pattern('transaction', '[0-9]+');
+Route::pattern('appointment', '[0-9]+');
+Route::pattern('membership', '[0-9]+');
+Route::pattern('role', '[0-9]+');
+Route::pattern('permission', '[0-9]+');
+Route::pattern('doc', '[0-9]+');
+Route::pattern('lookup', '[0-9]+');
+
 // Rotas de teste E2E (apenas em ambiente local/testing)
 // Estas rotas não requerem autenticação e são apenas para testes
 if (app()->environment(['local', 'testing'])) {
@@ -78,7 +94,7 @@ Route::middleware(['api'])->group(function () {
 });
 
 // scaffolded resources
-Route::prefix('v1')->middleware(['throttle:api'])->group(function () {
+Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(function () {
     Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
     Route::get('api-keys/sync', [\App\Http\Controllers\Api\ApiKeyController::class, 'sync']);

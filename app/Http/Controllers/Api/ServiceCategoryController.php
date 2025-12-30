@@ -19,10 +19,8 @@ class ServiceCategoryController extends ResourceController
 
     public function __construct(
         protected ServiceCategoryRepositoryInterface $repository,
-        protected ServiceCategoryService $service,
-        SyncService $syncService
+        protected ServiceCategoryService $service
     ) {
-        $this->syncService = $syncService;
         parent::__construct();
     }
 
