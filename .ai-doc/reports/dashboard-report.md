@@ -1,19 +1,16 @@
-# 📊 Dashboard de Métricas do Projeto
+# Dashboard de Métricas do Projeto
 
-> **Gerado Automaticamente por:** `scripts/generate-dashboard.js`
-> **Data:** 2025-12-30 06:36:20
-> **Executor:** AI Agent
+**Gerado em:** 2025-12-30 06:54:27
+**Executor:** junio
+**Branch:** master
+**Ambiente:** darwin
+**Tasks em Progresso:** 45
+
+> Este painel é gerado automaticamente pelo script `scripts/generate-dashboard.js`.
 
 ---
 
-## 📋 Contexto de Execução
-
-| Metadado | Valor |
-| :--- | :--- |
-| **Branch Atual** | `master` |
-| **Tasks Ativas** | 45 |
-| **Ambiente** | win32 |
-
+## ⚠️ Alertas e Contexto
 > ⚠️ **ALERTA DE GARGALO**: Há 45 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
 
 > ⚠️ **ALERTA DE ORGANIZAÇÃO**: Há 3 tarefas em pastas desconhecidas ou fora de padrão.
@@ -22,8 +19,7 @@
 
 ---
 
-## 📈 Resumo Executivo
-
+## 📊 Resumo Executivo
 | Total Tasks | ✅ Done | 🚧 In Progress | 📅 Backlog | ❓ Unknown |
 | :---: | :---: | :---: | :---: | :---: |
 | **462** | **100** | **45** | **314** | 3 |
@@ -31,8 +27,7 @@
 
 ---
 
-## 📊 Visualização de Dados
-
+## 📈 Gráficos e Métricas
 ### 🍰 Distribuição de Status
 
 ```mermaid
@@ -68,38 +63,33 @@ xychart-beta
     title "Tasks Entregues (Done)"
     x-axis [12-24, 12-25, 12-26, 12-27, 12-28, 12-29, 12-30]
     y-axis "Tasks"
-    bar [0, 0, 0, 0, 0, 0, 100]
+    bar [0, 0, 0, 0, 0, 97, 3]
 ```
 
 
 ---
 
-## 📝 Detalhamento
-
+## 📝 Detalhamento das Entregas
 ### 🏆 Últimas 10 Entregas
 
 | Data | Persona | Tarefa |
 | :--- | :--- | :--- |
 | 30/12/2025 | **HINATA** | cobertura testes lookup |
 | 30/12/2025 | **HINATA** | 004432 051 ests nit ervices ervice ategory ervice est ge |
-| 30/12/2025 | **UNKNOWN** | 00001   camadas entidades |
-| 30/12/2025 | **COMETA** | AI COMETA  PLAN 20251229 business unit scopes 017 019 |
-| 30/12/2025 | **COMETA** | 004432 010 ests nit odels usiness nit copes est scope |
-| 30/12/2025 | **COMETA** | 004432 011 ests nit odels usiness nit copes est scope |
-| 30/12/2025 | **COMETA** | 004432 012 ests nit odels usiness nit copes est scope |
-| 30/12/2025 | **COMETA** | 004432 014 ests nit odels usiness nit copes est scope |
-| 30/12/2025 | **COMETA** | 004432 017 ests nit odels usiness nit copes est scope |
-| 30/12/2025 | **COMETA** | 004432 018 ests nit odels usiness nit copes est scope |
+| 30/12/2025 | **LUMINA** | ia instructions update |
+| 29/12/2025 | **UNKNOWN** | cobertura i18n strings |
+| 29/12/2025 | **UNKNOWN** | o que falta |
+| 29/12/2025 | **UNKNOWN** | relatorio padroes lacunas |
+| 29/12/2025 | **UNKNOWN** | testes faltantes service packages |
+| 29/12/2025 | **UNKNOWN** | 004432 034 ests nit olicies pi ey olicy est a user can |
+| 29/12/2025 | **UNKNOWN** | 00001   camadas entidades |
+| 29/12/2025 | **COMETA** | AI COMETA  PLAN 20251229 business unit scopes 017 019 |
 
 
 ---
 
-## 🔍 Informações Técnicas
-
-<details>
-<summary>Clique para ver logs brutos</summary>
-
-```json
+<!--
+RAW_LOGS:
 {
   "byStatus": {
     "Backlog": 314,
@@ -144,17 +134,12 @@ xychart-beta
     },
     {
       "date": "2025-12-29",
-      "count": 0
+      "count": 97
     },
     {
       "date": "2025-12-30",
-      "count": 100
+      "count": 3
     }
   ]
 }
-```
-
-</details>
-
----
-*Este relatório foi gerado para auxiliar na tomada de decisão. Verifique os dados antes de agir.*
+-->

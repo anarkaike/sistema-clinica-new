@@ -15,8 +15,8 @@ Executar a análise estatística de todas as tasks do projeto e compilar um rela
 1.  **Anunciar Início**
     *   Informe: *"Iniciando compilação de métricas e geração de gráficos..."*
 
-2.  **Executar Script**
-    *   Rode o comando: `node .ai-doc/scripts/generate-dashboard.js`
+2.18.  **Executar Script**
+19.    *   Rode o comando: `npm run ai:dashboard`
 
 3.  **Ler Resultado**
     *   Após a execução, leia o arquivo gerado: `docs/99--metrics/dashboard.md`
