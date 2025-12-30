@@ -2,8 +2,8 @@ import fs from 'fs';
 import path from 'path';
 
 const IDS_ROOT = path.join(process.cwd(), '.ai-doc/ids');
-const IDS_AGENTS_DIR = path.join(IDS_ROOT, 'agents');
-const IDS_DEVS_DIR = path.join(IDS_ROOT, 'players');
+const IDS_AGENTS_DIR = path.join(IDS_ROOT, 'IAs');
+const IDS_DEVS_DIR = path.join(IDS_ROOT, 'DEVs');
 const TASKS_DIR = path.join(process.cwd(), '.ai-doc/tasks/33--in-dev');
 
 const HEADING_IA = '1️⃣ Qual identidade a IA deve assumir?';
