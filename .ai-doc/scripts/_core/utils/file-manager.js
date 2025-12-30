@@ -1,5 +1,11 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const projectRoot = path.resolve(__dirname, '../../..');
+const backupsRoot = path.join(projectRoot, '.ai-doc', '.backups');
 
 /**
  * Gera um timestamp formatado para backups (YYYY-MM-DD--HH-MM-SS)
@@ -26,9 +32,18 @@ export function ensureDirectory(filePath) {
 export function createBackup(filePath) {
     if (fs.existsSync(filePath)) {
         const timestamp = getTimestamp();
-        const backupPath = `${filePath}--${timestamp}.bak`;
+        const absolutePath = path.resolve(filePath);
+        const relativePath = path.relative(projectRoot, absolutePath);
+        const sourceDir = path.dirname(relativePath);
+        const extension = path.extname(filePath) || '.txt';
+        const baseName = path.basename(filePath, extension) || 'backup';
+        const backupDir = path.join(backupsRoot, sourceDir);
+        ensureDirectory(path.join(backupDir, baseName));
+
+        const backupPath = path.join(backupDir, `${baseName}--${timestamp}${extension}`);
+        ensureDirectory(backupPath);
         fs.copyFileSync(filePath, backupPath);
-        console.log(`📦 Backup criado: ${path.basename(backupPath)}`);
+        console.log(`📦 Backup criado: ${path.relative(projectRoot, backupPath)}`);
     }
 }
 
@@ -61,7 +76,7 @@ export function safeWriteFile(filePath, content) {
  * Injeta ou substitui conteúdo entre marcadores em um arquivo.
  * Preserva todo conteúdo fora dos marcadores.
  * Suporta remoção de marcadores depreciados.
- * 
+ *
  * @param {string} filePath Caminho do arquivo
  * @param {string} contentToInject Conteúdo a ser inserido
  * @param {string} startMarker Marcador de início
@@ -72,7 +87,7 @@ export function updateFileWithMarkers(filePath, contentToInject, startMarker, en
     ensureDirectory(filePath);
 
     let fileContent = '';
-    
+
     // Se arquivo não existe, cria novo
     if (!fs.existsSync(filePath)) {
         console.log(`📄 Criando novo arquivo: ${filePath}`);
@@ -89,7 +104,7 @@ export function updateFileWithMarkers(filePath, contentToInject, startMarker, en
             if (oldRegex.test(fileContent)) {
                 console.log(`🧹 Removendo bloco depreciado em: ${path.basename(filePath)}`);
                 // Remove o bloco antigo (poderíamos substituir, mas vamos remover e deixar o novo ser inserido/atualizado pela lógica principal)
-                // Se quisermos substituir no lugar, teríamos que ter certeza que é isso que queremos. 
+                // Se quisermos substituir no lugar, teríamos que ter certeza que é isso que queremos.
                 // A lógica mais segura é: remove o velho, e deixa o script adicionar o novo no final ou onde o novo já estiver.
                 fileContent = fileContent.replace(oldRegex, '');
                 // Remove linhas em branco extras que podem ter sobrado

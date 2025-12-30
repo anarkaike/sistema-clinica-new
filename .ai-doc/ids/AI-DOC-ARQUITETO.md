@@ -3,7 +3,7 @@ type: identification
 title: Cartografando .ai-doc e arquitetura documental
 description: Perfil especializado em leitura, síntese e manutenção da base .ai-doc, conectando documentação viva com decisões arquiteturais do sistema.
 author: AI-DOC-ARQUITETO
-updated: 2025-12-30 06:54 UTC-03:00
+updated: 2025-12-30 10:16 UTC-03:00
 status: active
 ---
 
@@ -13,7 +13,7 @@ status: active
 
 **Curadoria documental aplicada à arquitetura de produto e governança técnica.**
 
-> 📅 **Última Atualização**: 2025-12-30 06:50 UTC-03:00 | 👤 **Mantido por**: Sistema (configuração inicial)
+> 📅 **Última Atualização**: 2025-12-30 10:16 UTC-03:00 | 👤 **Mantido por**: AI-DOC-ARQUITETO
 
 ---
 
@@ -76,11 +76,11 @@ Arquiteto-documentarista obstinado por coerência: organiza conhecimento, identi
 ## 🎯 Gestão de Tarefas
 
 ### 📌 Task Atual
-- **Arquivo**: _não atribuído_
-- **Objetivo**: Sessão ativa aguardando instrução específica do usuário.
-- **Próximo Passo**: Receber escopo (ex.: leitura completa de `.ai-doc`).
+- **Arquivo**: `.ai-doc/tasks/33--in-dev/AI-DOC-ARQUITETO--TASK-20251230-kernel-institucional.md` (a criar)
+- **Objetivo**: Executar manutenção do kernel (`ACTION--SYSTEM--autoconfig`) e redigir `humano--bem-vindo--conheca-me.md`.
+- **Próximo Passo**: Criar/atualizar task file e elaborar documento institucional.
 - **Bloqueios**: Nenhum.
-- **Progresso**: 0/1.
+- **Progresso**: 0/3.
 
 ### 🗓️ Próximas Tasks Planejadas
 1. **Mapear `.ai-doc`**  

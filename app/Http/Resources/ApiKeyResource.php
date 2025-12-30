@@ -19,12 +19,10 @@ class ApiKeyResource extends BaseResource
             'updated_at' => $this->iso($this->updated_at),
         ];
 
-        // Apenas inclui o secret se o modelo acabou de ser criado
-        // (Geralmente apenas após a criação inicial)
-        if ($this->resource->wasRecentlyCreated) {
-            $data['secret'] = $this->resource->decrypted_secret;
-        } elseif (config('app.env') !== 'production' && $request->has('include_secret')) {
-            // Backup/Debug mode para ambiente de desenvolvimento se solicitado explicitamente
+        // Apenas inclui o secret quando a chave acabou de ser criada
+        // (o observer injeta plain_secret durante a criação). Para updates,
+        // o secret nunca deve aparecer.
+        if ($this->resource->wasRecentlyCreated || $this->resource->offsetExists('plain_secret')) {
             $data['secret'] = $this->resource->decrypted_secret;
         }
 

@@ -45,6 +45,7 @@
     "ai:gen-docs": "node .ai-doc/scripts/docs/generate-docs.js",
     "ai:update-rules": "node .ai-doc/scripts/system/update-ai-rules.js",
     "ai:list-ids": "node .ai-doc/scripts/system/list-free-identities.cjs",
+    "ai:install-hooks": "node .ai-doc/scripts/system/install-hooks.js",
     "ai:health": "npm run ai:lint && npm run ai:dashboard && npm run ai:update-rules"
   },
   "devDependencies": {
