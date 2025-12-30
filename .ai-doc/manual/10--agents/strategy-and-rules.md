@@ -69,7 +69,7 @@ Por favor, leia o bloco de código markdown da seção "3. Instruções Mestre" 
 1.  Edite o arquivo `.ai-doc/ai-instructions.md` com as novas diretrizes.
 2.  Execute a Action de autoconfiguração:
     *   **Action**: `.ai-doc/actions/ACTION--SYSTEM--autoconfig.md`
-    *   **Comando**: `node .ai-doc/scripts/update-ai-rules.js`
+    *   **Comando**: `node .ai-doc/scripts/update-ai-rules.cjs`
 
 Isso garantirá que `.windsurfrules`, `.cursor/rules/rules-agents.mdc` e outros estejam sempre sincronizados.
 
