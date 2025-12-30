@@ -40,10 +40,10 @@
     "ai:lint": "node .ai-doc/scripts/docs/lint-docs.js",
     "ai:dashboard": "node .ai-doc/scripts/reports/generate-dashboard.js",
     "ai:analyze": "node .ai-doc/scripts/reports/analyze-project.js",
-    "ai:fix": "node .ai-doc/scripts/docs/auto-fix-docs.js",
+    "ai:auto-fix": "node .ai-doc/scripts/docs/auto-fix-docs.js",
     "ai:fix-warnings": "node .ai-doc/scripts/docs/fix-docs-warnings.js",
     "ai:gen-docs": "node .ai-doc/scripts/docs/generate-docs.js",
-    "ai:update-rules": "node .ai-doc/scripts/update-ai-rules.cjs",
+    "ai:update-rules": "node .ai-doc/scripts/system/update-ai-rules.js",
     "ai:list-ids": "node .ai-doc/scripts/system/list-free-identities.cjs",
     "ai:health": "npm run ai:lint && npm run ai:dashboard && npm run ai:update-rules"
   },
