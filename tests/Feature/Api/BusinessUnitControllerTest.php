@@ -608,6 +608,10 @@ class BusinessUnitControllerTest extends TestCase
             'closing_time' => '18:00',
             'is_closed' => false,
         ]);
+        \Log::info('test_update_without_hours unit before request', [
+            'unit_type' => get_debug_type($unit),
+            'unit_value' => $unit instanceof BusinessUnit ? $unit->business_unit_id : $unit,
+        ]);
 
         $payload = [
             'name' => 'Nome Atualizado',
