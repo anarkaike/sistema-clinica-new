@@ -1,5 +1,6 @@
 ---
 description: 🧬 Protocolo: Criar Nova IA
+auto_execution_mode: 1
 ---
 # Execute Protocol: ai-create-agent
 

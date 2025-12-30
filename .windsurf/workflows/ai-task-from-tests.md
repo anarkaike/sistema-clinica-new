@@ -1,5 +1,6 @@
 ---
 description: 🧪 Protocolo: Nova Task de Testes Falhos
+auto_execution_mode: 1
 ---
 # Execute Protocol: ai-task-from-tests
 

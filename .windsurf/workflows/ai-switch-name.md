@@ -1,5 +1,6 @@
 ---
 description: 🔄 Protocolo: Trocar Codinome / Sessão Ativa
+auto_execution_mode: 1
 ---
 # Execute Protocol: ai-switch-name
 

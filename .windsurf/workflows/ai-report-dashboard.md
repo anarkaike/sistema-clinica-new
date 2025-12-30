@@ -1,5 +1,6 @@
 ---
 description: 📊 PROTOCOLO: GERAÇÃO DE DASHBOARD DE MÉTRICAS
+auto_execution_mode: 1
 ---
 # Execute Protocol: ai-report-dashboard
 

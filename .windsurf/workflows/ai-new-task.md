@@ -1,5 +1,6 @@
 ---
 description: 📝 Protocolo: Criar Nova Task
+auto_execution_mode: 1
 ---
 # Execute Protocol: ai-new-task
 

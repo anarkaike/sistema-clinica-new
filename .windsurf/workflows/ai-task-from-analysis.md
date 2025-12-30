@@ -1,5 +1,6 @@
 ---
 description: 📊 Protocolo: Nova Task a partir de Análise
+auto_execution_mode: 1
 ---
 # Execute Protocol: ai-task-from-analysis
 

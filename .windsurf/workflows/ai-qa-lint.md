@@ -1,5 +1,6 @@
 ---
 description: 🚨 PROTOCOLO: LINTER DE DOCUMENTAÇÃO
+auto_execution_mode: 1
 ---
 # Execute Protocol: ai-qa-lint
 

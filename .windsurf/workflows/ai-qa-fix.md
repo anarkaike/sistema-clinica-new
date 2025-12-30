@@ -1,5 +1,6 @@
 ---
 description: 🛠 Action: Corrigir Avisos de Documentação
+auto_execution_mode: 1
 ---
 # Execute Protocol: ai-qa-fix
 
