@@ -1,7 +1,7 @@
 # 📊 Dashboard de Métricas do Projeto
 
 > **Gerado Automaticamente por:** `scripts/generate-dashboard.js`
-> **Data:** 2025-12-30 06:20:15
+> **Data:** 2025-12-30 06:24:55
 > **Executor:** AI Agent
 
 ---
@@ -11,10 +11,10 @@
 | Metadado | Valor |
 | :--- | :--- |
 | **Branch Atual** | `master` |
-| **Tasks Ativas** | 43 |
+| **Tasks Ativas** | 44 |
 | **Ambiente** | win32 |
 
-> ⚠️ **ALERTA DE GARGALO**: Há 43 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
+> ⚠️ **ALERTA DE GARGALO**: Há 44 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
 
 > ⚠️ **ALERTA DE ORGANIZAÇÃO**: Há 3 tarefas em pastas desconhecidas ou fora de padrão.
 
@@ -26,7 +26,7 @@
 
 | Total Tasks | ✅ Done | 🚧 In Progress | 📅 Backlog | ❓ Unknown |
 | :---: | :---: | :---: | :---: | :---: |
-| **460** | **100** | **43** | **314** | 3 |
+| **461** | **100** | **44** | **314** | 3 |
 
 
 ---
@@ -38,7 +38,7 @@
 ```mermaid
 pie title Status das Tasks
     "Backlog" : 314
-    "In Progress" : 43
+    "In Progress" : 44
     "Done" : 100
     "Unknown" : 3
 ```
@@ -48,6 +48,7 @@ pie title Status das Tasks
 ```mermaid
 pie title Tasks por Persona
     "UNKNOWN" : 375
+    "AURORA" : 1
     "COMETA" : 11
     "GAARA" : 4
     "HINATA" : 4
@@ -102,12 +103,13 @@ xychart-beta
 {
   "byStatus": {
     "Backlog": 314,
-    "In Progress": 43,
+    "In Progress": 44,
     "Done": 100,
     "Unknown": 3
   },
   "byPersona": {
     "UNKNOWN": 375,
+    "AURORA": 1,
     "COMETA": 11,
     "GAARA": 4,
     "HINATA": 4,
