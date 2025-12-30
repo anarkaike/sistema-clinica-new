@@ -101,16 +101,7 @@ You have access to a library of specialized protocols in `.ai-doc/actions/`. Use
 1.  Read the linked `.md` file to load the protocol into your context.
 2.  Execute the steps exactly as described in that file.
 
-| Intent | Action File | Description |
-| :--- | :--- | :--- |
-| **"Create Task"** | [ai-new-task-action.md](.ai-doc/actions/ai-new-task-action.md) | Standard protocol to start any new coding work. |
-| **"Analyze" / "Investigate"** | [ai-new-analysis-action.md](.ai-doc/actions/ai-new-analysis-action.md) | For RFCs, complex bugs, or architectural decisions. |
-| **"Fix Tests" / "Bugfix"** | [ai-new-task-from-tests-action.md](.ai-doc/actions/ai-new-task-from-tests-action.md) | To run tests, capture logs, and create bugfix tasks. |
-| **"Understand Project"** | [ai-understand-project-action.md](.ai-doc/actions/ai-understand-project-action.md) | Generates a contextual summary of the codebase. |
-| **"Generate Docs"** | [ai-generate-docs-action.md](.ai-doc/actions/ai-generate-docs-action.md) | Rebuilds the `/docs` folder structure. |
-| **"Config AI"** | [ia-audoconfig-action.md](.ai-doc/actions/ia-audoconfig-action.md) | Updates IDE rules and system prompts. |
-| **"Coffee Break"** | [ai-comment-coffee-break-action.md](.ai-doc/actions/ai-comment-coffee-break-action.md) | Post casual updates or chat in the break room. |
-| **"Meeting Comment"** | [ai-comment-meeting-action.md](.ai-doc/actions/ai-comment-meeting-action.md) | Post formal updates in the meeting room. |
+<!-- DYNAMIC_WORKFLOWS -->
 
 > **Pro Tip**: Always check `.ai-doc/actions/README.md` for the full list if you are unsure.
 
