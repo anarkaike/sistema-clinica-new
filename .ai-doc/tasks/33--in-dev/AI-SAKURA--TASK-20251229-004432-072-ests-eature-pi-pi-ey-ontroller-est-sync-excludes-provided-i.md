@@ -3,8 +3,8 @@ type: task-feature
 title: Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync excludes provided i…
 subtitle: Falha PHPUnit ()
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
-author: AI-HOKAGE
-status: backlog
+author: AI-SAKURA
+status: in_progress
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync excludes provided i…
@@ -134,6 +134,22 @@ Typed property App\Http\Controllers\Api\ApiKeyController::$syncService must not 
 - Task gerada automaticamente.
 - Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.
 
+---
+
+## ✅ Execução — 2025-12-30
+
+1. **Reprodução**: `php artisan test --filter ApiKeyControllerTest --testsuite=Feature --stop-on-failure`.  
+2. **Resultado**: ✅ Suite passou com **89 testes / 301 asserts** em **39.96 s**.  
+3. **Diagnóstico**: o erro apontado no log histórico já não se aplica; `SyncableController` resolve `SyncService` via container (`getSyncService()`), removendo a necessidade de propriedade tipada `$syncService`. Não há regressões ativas.  
+4. **Ação**: Nenhum patch necessário. Registrado que o cenário permanece verde e seguimos monitorando.
+
+### 🧪 Evidência
+- Comando e saída registrados acima; sem falhas.
+
+### 🔭 Próximos passos
+- Atualizar plano/checklist e seguir para o próximo card (`TASK-20251229-004432-074`).
+
+---
 
 ## 📜 Histórico de Alterações
 
