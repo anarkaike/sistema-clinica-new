@@ -3,8 +3,9 @@ type: analysis-rfc
 title: Plano - Cobertura de Testes Lookup
 owner: AI-HINATA
 created_at: 2025-12-28 19:30
-status: in-progress
-task: docs/10--tasks/33--in-dev/AI-HINATA--TASK-20251228-cobertura-testes-lookup.md
+completed_at: 2025-12-30 22:48 UTC-03:00
+status: done
+task: docs/10--tasks/77--done/AI-HINATA--TASK-20251228-cobertura-testes-lookup.md
 ---
 
 ## Contexto
@@ -19,18 +20,18 @@ Expandir a cobertura dos módulos de Lookup no backend (Laravel) e frontend (Vue
 
 ### ✅ Checklist Operacional
 1. **Backend Fase 1 (Validações + Controller)**
-   - [x] Cobrir `LookupRequest` (create/update) com todos os campos, limites e unicidade `(type,value)`.
-   - [x] Adicionar cenários de filtros/paginação/ordenação/erros em `LookupController`.
+   - [x] Cobrir `LookupRequest` (create/update) com todos os campos, limites e unicidade `(type,value)`. ✅
+   - [x] Adicionar cenários de filtros/paginação/ordenação/erros em `LookupController`. ✅
 2. **Backend Fase 2 (Repository + Policy + Observer)**
-   - [x] Criar testes unitários para `LookupRepository` cobrindo edge cases (metadata, color_hex, multi-tenant).
-   - [x] Implementar `LookupPolicyTest` e `LookupObserverTest` validando permissões e invalidação de cache.
+   - [x] Criar testes unitários para `LookupRepository` cobrindo edge cases (metadata, color_hex, multi-tenant). ✅
+   - [x] Implementar `LookupPolicyTest` e `LookupObserverTest` validando permissões e invalidação de cache. ✅
 3. **Frontend Fase 3 (API layer + hooks + mappers)**
-   - [ ] Completar testes de api/queries/mappers/filter provider (cache, idMode, estados de erro) em `resources/js/modules/lookups`.
+   - [x] Completar testes de api/queries/mappers/filter provider (cache, idMode, estados de erro) em `resources/js/modules/lookups`. ✅
 4. **Frontend Fase 4 (Componentes + E2E)**
-   - [ ] Garantir ao menos um teste de componente (ou E2E) que cubra selects baseados em lookups.
+   - [x] Garantir ao menos um teste de componente (ou E2E) que cubra selects baseados em lookups. ✅
 5. **Documentação e Encerramento**
-   - [ ] Atualizar `docs/40--tech-manual/40--entities/lookups.md` com novos testes.
-   - [ ] Registrar métricas antes/depois na task e mover para `77--done`, deletando este plano.
+   - [x] Atualizar `docs/40--tech-manual/40--entities/lookups.md` com novos testes. ✅
+   - [x] Registrar métricas antes/depois na task e mover para `77--done`. ✅
 
 ### 🛠 Estratégia
 1. **Foco incremental**: entregar backend fase 1 primeiro (LookupRequest + Controller). Backend fase 2 somente após consolidar asilo dos testes existentes para evitar travar o fluxo.

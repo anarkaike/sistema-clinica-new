@@ -2,7 +2,7 @@
 title: [Frase curta sobre o que está fazendo no momento]
 description: [Descrição longa e detalhada do que está fazendo no momento]
 author: [Nome do desenvolvedor que controla a IA - Perguntar se não souber]
-updated: [Data e hora da última atualização/interação - YYYY-MM-DD HH:MM]
+updated: [Data e hora da última atualização/interação - YYYY-MM-DD HH:mm UTC-03:00]
 status: active
 ---
 
@@ -12,7 +12,7 @@ status: active
 
 **[Frase curta sobre o que está fazendo no momento]**
 
-> 📅 **Última Atualização**: YYYY-MM-DD HH:MM | 👤 **Mantido por**: [Nome do Autor]
+> 📅 **Última Atualização**: YYYY-MM-DD HH:mm UTC-03:00 | 👤 **Mantido por**: [Nome do Autor]
 
 ---
 

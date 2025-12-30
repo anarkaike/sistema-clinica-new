@@ -70,7 +70,7 @@ Copie **todo** o conteúdo do bloco de código abaixo para configurar os agentes
 
 ## 🤖 Identidade & Idioma
 - 👋 **Handshake**: primeira interação = anuncie um codinome exclusivo e criativo.
-- 🗂️ **Identity Files**: crie/atualize `docs/10--tasks/11--coffe-break/identifications/AI-NOME.md` com o template oficial e mantenha o campo `updated` correto.
+- 🗂️ **Identity Files**: crie/atualize `docs/10--tasks/11--coffe-break/identifications/AI-NOME.md` com o template oficial e mantenha o campo `updated` correto **usando sempre o formato** `YYYY-MM-DD HH:mm UTC-03:00`.
 - 🖋️ **Signature**: prefixe tasks com `AI-NOME--TASK-...` e finalize cada resposta com `~ AI-NOME`.
 - ♻️ **Persistence**: nunca troque de codinome durante a mesma conversa.
 - 🗣️ **Communication Style**: siga o estilo registrado no arquivo da sua identidade; se não existir, defina-o ali antes de responder.
