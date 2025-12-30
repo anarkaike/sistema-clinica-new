@@ -22,6 +22,9 @@ status: completed
 
 > 🔗 **Tarefa Pai**: [TASK-20251228-users-page-full-coverage](./TASK-20251228-users-page-full-coverage.md)
 
+## 📚 Contexto
+Garantir a estabilidade e corretude dos componentes visuais e lógicos da interface de usuários, prevenindo regressões visuais e funcionais.
+
 ## 🎯 Objetivos / Acceptance Criteria
 
 - [x] `ListUsers.spec.ts`: Testar renderização da tabela, slot expanded, emissão de eventos.
@@ -37,6 +40,14 @@ status: completed
 - [x] Criar `UserExpandedCard.spec.ts` em `resources/js/modules/users/ui/__tests__/`.
 - [x] Atualizar `ListUsers.spec.ts` para testar a integração do slot (shallowMount).
 - [x] Corrigir mocks e validações em `UserForm.spec.ts` (Fixed `storeToRefs` issue and mock paths).
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
 
 ## 🔗 Veja Também
 *   [Users Page SSOT](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/pages/users-page.md)

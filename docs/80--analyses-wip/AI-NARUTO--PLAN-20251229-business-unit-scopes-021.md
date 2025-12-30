@@ -8,16 +8,21 @@ updated: 2025-12-29 02:20
 linked_task: ../10--tasks/33--in-dev/AI-NARUTO--TASK-20251229-004432-021-ests-nit-odels-usiness-nit-copes-est-scope.md
 ---
 
-## 🎯 Objetivo
+## Contexto
+Falha reportada no método `scope…` em `Tests/Unit/Models/BusinessUnitScopesTest` indicando erro SQL `relation "market_vertical_translations" does not exist`.
+
+## Análise Profunda
+
+### 🎯 Objetivo
 Reproduzir e sanar o erro `SQLSTATE[42P01]: relation "market_vertical_translations" does not exist` reportado para o método `scope…` em `Tests/Unit/Models/BusinessUnitScopesTest`.
 
-## ✅ Definition of Done
+### ✅ Definition of Done
 - [x] Falha reproduzida localmente e anotada neste plano.
 - [x] Ajustes aplicados (factories, seeds ou migrations) garantindo presença das traduções. *(não necessário; ambiente já consistente)* 
 - [x] `php artisan test tests/Unit/Models/BusinessUnitScopesTest.php` executado com sucesso.
 - [x] Task, Break Room e plano atualizados antes de mover para `77--done`.
 
-## 🛠 Checklist Operacional
+### 🛠 Checklist Operacional
 1. **Diagnóstico**
    - [x] Rodar o teste isolado e coletar log atualizado.
    - [x] Revisar dependências (MarketVerticalFactory, BusinessFactory, BusinessUnitFactory) e seeds.
@@ -31,9 +36,23 @@ Reproduzir e sanar o erro `SQLSTATE[42P01]: relation "market_vertical_translatio
    - [x] Registrar nota no Break Room.
    - [x] Atualizar task e mover para `77--done`, arquivando o plano.
 
-## 🔗 Referências
+### 🔗 Referências
 - Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
 - `database/factories/MarketVerticalFactory.php`
 - `database/factories/BusinessFactory.php`
 - `database/factories/BusinessUnitFactory.php`
 - `docs/00--intro/ai-agents-full-execution-checklist.md`
+
+---
+
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:25 | 1.1.0 | AI-NARUTO / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |

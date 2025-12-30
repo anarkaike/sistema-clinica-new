@@ -16,3 +16,9 @@ Descreva brevemente o que este conjunto de testes valida.
 
 ## Observações
 - Notas sobre mocks, dependências ou particularidades do teste.
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| YYYY-MM-DD | 1.0.0 | [Nome] | Criação inicial. |

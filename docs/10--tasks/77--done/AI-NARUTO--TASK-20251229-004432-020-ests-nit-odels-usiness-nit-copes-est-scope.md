@@ -70,3 +70,11 @@ LINE 1: select * from "market_vertical_translations" where "locale" ...
 
 ## 📦 Plano Vinculado
 - Ver @docs/80--analyses-wip/AI-NARUTO--PLAN-20251229-business-unit-scopes-020.md para checklist completo, execuções e evidências.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

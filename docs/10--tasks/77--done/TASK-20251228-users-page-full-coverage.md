@@ -66,3 +66,11 @@ A página de usuários é crítica para o sistema. Precisamos garantir que futur
 ## 🔗 Referências
 
 *   [Documentação Oficial de Testes](../../40--tech-manual/20--project-architecture-patterns/tests-patterns/tests/README.md)
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

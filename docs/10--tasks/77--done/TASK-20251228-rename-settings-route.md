@@ -86,6 +86,14 @@ Precisamos renomear com segurança, garantindo que o slug antigo continue funcio
 *   [Rotas Web](../../routes/web.php)
 *   [AppShell Menu](../../resources/js/Layouts/AppShell.vue)
 
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

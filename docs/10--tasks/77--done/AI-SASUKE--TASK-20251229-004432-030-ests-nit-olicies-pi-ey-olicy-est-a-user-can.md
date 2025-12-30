@@ -66,3 +66,11 @@ DETAIL:  Key (business_id)=(89599) is not present in table "businesses". (Connec
 - Task gerada automaticamente.
 - Correção efetiva veio da padronização do bootstrap (Task 013). Nenhum novo patch específico para ApiKeyPolicy foi necessário além de validar e documentar.
 - `php artisan test` completo ainda falha por suites externas; registrar novas tasks quando chegarem ao topo do backlog.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

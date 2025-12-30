@@ -3,12 +3,17 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 
 class ModelTranslationsSeeder extends Seeder
 {
     public function run(): void
     {
+        if (App::environment('testing')) {
+            return;
+        }
+
         $this->seedCategories();
         $this->seedServices();
         $this->seedPlans();

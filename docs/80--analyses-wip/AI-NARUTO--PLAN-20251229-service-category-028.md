@@ -8,16 +8,21 @@ updated: 2025-12-29 05:04
 linked_task: ../10--tasks/33--in-dev/AI-NARUTO--TASK-20251229-004432-028-ests-nit-odels-ervice-ategory-est-service-c.md
 ---
 
-## 🎯 Objetivo
+## Contexto
+O teste `ServiceCategoryTest` falhou devido a `QueryException` relacionada à ausência de `market_vertical_translations` no Postgres. O framework Orion depende dessas traduções para o correto funcionamento das categorias de serviço.
+
+## Análise Profunda
+
+### 🎯 Objetivo
 Garantir que `Tests\Unit\Models\ServiceCategoryTest::service c…` rode sem QueryException em Postgres, ajustando factories/seeds para criar `market_vertical_translations` durante o teste.
 
-## ✅ Definition of Done
+### ✅ Definition of Done
 - [ ] Teste reproduzido localmente com log atualizado.
 - [ ] Factories/seeds corrigidos garantindo criação das traduções necessárias.
 - [ ] `php artisan test tests/Unit/Models/ServiceCategoryTest.php` passando.
 - [ ] Registro da correção no Break Room e na task antes de mover para done.
 
-## 🛠 Checklist Operacional
+### 🛠 Checklist Operacional
 1. **Diagnóstico**
    - [ ] Rodar o teste isolado para confirmar erro atual.
    - [ ] Revisar factories e seeds usados pelo ServiceCategoryTest.
@@ -31,7 +36,20 @@ Garantir que `Tests\Unit\Models\ServiceCategoryTest::service c…` rode sem Quer
    - [ ] Atualizar task + Break Room com resumo.
    - [ ] Mover task para `77--done` e arquivar plano.
 
-## 🔗 Referências
+### 🔗 Referências
 - Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
 - Factories: `database/factories/MarketVerticalFactory.php`, `ServiceCategoryFactory.php`
 - Checklist: `docs/00--intro/ai-agents-full-execution-checklist.md`
+
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:45 | 1.1.0 | AI-NARUTO / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |
+

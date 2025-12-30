@@ -1,5 +1,5 @@
 ---
-type: task-feature
+type: identification
 title: AI-JIRAYA
 subtitle: IA
 description: Agente de IA especializado em arquitetura e testes
@@ -78,3 +78,11 @@ Sou AI-JIRAYA, um agente de IA dedicado à arquitetura de sistemas, implementaç
 <div align="center">
   <small>Alpha Clinic • Identificação Pessoal</small>
 </div>
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

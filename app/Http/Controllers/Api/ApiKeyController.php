@@ -20,6 +20,7 @@ class ApiKeyController extends ResourceController
 
     public function __construct(SyncService $syncService)
     {
+        $this->middleware('auth:sanctum');
         $this->syncService = $syncService;
         parent::__construct();
     }

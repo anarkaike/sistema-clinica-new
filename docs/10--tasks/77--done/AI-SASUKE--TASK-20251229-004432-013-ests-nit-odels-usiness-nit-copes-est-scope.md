@@ -67,3 +67,11 @@ LINE 1: select * from "market_vertical_translations" where "locale" ...
 - Correção registrada no plano `AI-SASUKE--PLAN-20251229-business-unit-scopes-013.md` (status done).
 - Suíte `tests/Unit/Models` usada como validação principal (Postgres).
 - Atualizações complementares pendentes: Break Room / changelog (conforme processo geral).
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

@@ -8,16 +8,21 @@ updated: 2025-12-29 05:08
 linked_task: ../10--tasks/33--in-dev/AI-NARUTO--TASK-20251229-004432-033-ests-nit-olicies-pi-ey-olicy-est-a-user-can.md
 ---
 
-## 🎯 Objetivo
+## Contexto
+O teste `ApiKeyPolicyTest` (lote 033) apresentou falha similar ao lote 032, com `QueryException` por falta de `market_vertical_translations` no ambiente Postgres.
+
+## Análise Profunda
+
+### 🎯 Objetivo
 Garantir que `Tests\Unit\Policies\ApiKeyPolicyTest::a user can…` rode sem QueryException em Postgres, ajustando factories/seeds para criar `market_vertical_translations` durante o teste.
 
-## ✅ Definition of Done
+### ✅ Definition of Done
 - [ ] Teste reproduzido localmente com log atualizado.
 - [ ] Factories/seeds corrigidos garantindo criação das traduções necessárias.
 - [ ] `php artisan test tests/Unit/Policies/ApiKeyPolicyTest.php` passando.
 - [ ] Registro da correção no Break Room e na task antes de mover para done.
 
-## 🛠 Checklist Operacional
+### 🛠 Checklist Operacional
 1. **Diagnóstico**
    - [ ] Rodar o teste isolado para confirmar erro atual.
    - [ ] Revisar factories e seeds usados pelo ApiKeyPolicyTest.
@@ -31,7 +36,21 @@ Garantir que `Tests\Unit\Policies\ApiKeyPolicyTest::a user can…` rode sem Quer
    - [ ] Atualizar task + Break Room com resumo.
    - [ ] Mover task para `77--done` e arquivar plano.
 
-## 🔗 Referências
+### 🔗 Referências
 - Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
 - Factories: `database/factories/MarketVerticalFactory.php`, `ApiKeyFactory.php`
 - Checklist: `docs/00--intro/ai-agents-full-execution-checklist.md`
+
+---
+
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:30 | 1.1.0 | AI-NARUTO / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |

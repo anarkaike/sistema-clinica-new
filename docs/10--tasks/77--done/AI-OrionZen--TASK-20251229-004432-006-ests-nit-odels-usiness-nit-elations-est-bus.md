@@ -109,3 +109,11 @@ Garantir que `BusinessUnitRelationsTest` (linhas 238/254) e `BusinessUnitScopesT
 - Testes citados passam isoladamente e na suíte completa.
 - Factories garantem dados multilíngues consistentes para `market_verticals`.
 - Tasks 007–009 movidas para `77--done` com resultados rastreáveis.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

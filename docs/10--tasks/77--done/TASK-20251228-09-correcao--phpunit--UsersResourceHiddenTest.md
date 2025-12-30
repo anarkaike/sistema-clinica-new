@@ -71,6 +71,14 @@ O controller `UserController` espera um método `buildUserQuery` para filtrar us
 * [RefreshDatabase - Docs Laravel](https://laravel.com/docs/testing#resetting-the-database-after-each-test)
 * Log da falha do UsersResourceHiddenTest
 
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

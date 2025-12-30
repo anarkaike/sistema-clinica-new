@@ -19,6 +19,12 @@ related_tasks:
 - Já existe histórico de múltiplas personas atuando em lotes; retomamos como AI-SASUKE após handoff do AI-OrionZen.
 - Primeiro item atual: `ServiceCategoryServiceTest::cr…` (lote 053) com deadlock ao resetar schema.
 
+## 🕵️ Análise Profunda
+### 📊 Estratégia de Sweep
+- A abordagem em "ondas" (batches de 3 tasks) permite foco sustentado sem sobrecarregar o contexto da IA.
+- O gargalo principal identificado é a inconsistência de ambiente (SQLite vs Postgres) e deadlocks em testes que manipulam schema.
+- A padronização da documentação (este plano) é crítica para manter o rastro auditável à medida que dezenas de tasks são processadas.
+
 ## ✅ Checklist Global
 - [ ] Manter identidade AI-SASUKE com task ativa atualizada.
 - [ ] Registrar cada onda no Break Room (início/conclusão e bloqueios).
@@ -52,6 +58,18 @@ related_tasks:
 - `docs/00--intro/ai-agents-full-execution-checklist.md`
 - `docs/10--tasks/55--new/README.md`
 - `docs/00--intro/ai-agents-strategy-and-rules.md`
+
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
+
+## 📜 Histórico de Alterações
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 21:00 | 1.1.0 | AI-SASUKE / Junio | Adição de Análise Profunda e Histórico. |
+| 2025-12-29 00:00 | 1.0.0 | AI-SASUKE | Criação inicial. |
 
 ## 🗒️ Notas Rápidas
 - Evitar recriar schema/public manualmente nos testes (`DROP SCHEMA`) sem wraps que liberem locks.

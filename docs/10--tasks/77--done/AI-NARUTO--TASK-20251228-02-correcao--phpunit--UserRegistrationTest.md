@@ -103,3 +103,11 @@ Garantir que o teste `tests/Feature/Auth/UserRegistrationTest.php` rode sem falh
    - [x] Registrar logs/saídas relevantes (Break Room e checklist).
 
 > Plano original emitido em `docs/80--analyses-wip/AI-NARUTO--PLAN-20251228-user-registration-test.md` e incorporado aqui antes do arquivamento.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
