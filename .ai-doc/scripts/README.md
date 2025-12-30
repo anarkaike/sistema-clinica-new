@@ -35,4 +35,13 @@ A organização segue a lógica de **Functional Grouping** (Agrupamento por Fun�
 
 ## 🚀 Scripts Disponíveis
 
-Consulte o `package.json` para os comandos de execução rápida (`npm run ai:*`) e o `ai-manifest.json` para o registro completo.
+| Propósito | Comando | Descrição |
+| :--- | :--- | :--- |
+| Sincronizar regras das IDEs | `node .ai-doc/scripts/update-ai-rules.js` | Injeta `ai-instructions.md` em Windsurf, Cursor, Trae e Copilot e regenera workflows. |
+| Lint de Documentação | `node .ai-doc/scripts/docs/lint-docs.js` | Valida templates/formatos dos `.md`. |
+| Corrigir avisos do lint | `node .ai-doc/scripts/docs/fix-docs-warnings.js` | Aplica correções automáticas (quando possível). |
+| Gerar documentação (scaffold) | `node .ai-doc/scripts/docs/generate-docs.js` | Reconstrói `/docs` a partir de templates. |
+| Gerar dashboard | `node .ai-doc/scripts/reports/generate-dashboard.js` | Atualiza `docs/index.html` com métricas. |
+| Ler memória do sistema | `node .ai-doc/scripts/system/read-memory.js` | Exibe dados persistidos para diagnósticos. |
+
+> 📌 Dica: adicione aliases no `package.json` (ex.: `npm run ai:health`) para facilitar execuções recorrentes.

@@ -46,7 +46,8 @@ Este diretório contém os **protocolos executáveis** que guiam o comportamento
 | Ação | ID / Gatilho | Descrição | Arquivo |
 | :--- | :--- | :--- | :--- |
 | **Gerar Documentação** | `GERAR-DOCS` | Reconstrói a estrutura `/docs` a partir do modelo. | [Link](ACTION--SYSTEM--generate-docs-structure.md) |
-| **Configurar IA** | `CONFIG-IA` | Atualiza as regras globais das IAs (Trae/Windsurf/etc). | [Link](ai-config-action.md) |
+| **Configurar IA** | `CONFIG-IA` | Atualiza as regras globais das IAs (Trae/Windsurf/etc). | [Link](ACTION--SYSTEM--update-ide-rules.md) |
+| **Self Check** | `SELF-CHECK` | Verificação rápida de identidade, tasks e regras. | [Link](ACTION--SYSTEM--self-check.md) |
 
 ### 📊 Métricas e Qualidade
 
@@ -54,6 +55,7 @@ Este diretório contém os **protocolos executáveis** que guiam o comportamento
 | :--- | :--- | :--- | :--- |
 | **Gerar Dashboard** | `GERAR-DASHBOARD` | Cria gráficos de velocidade e burn-down. | [Link](ACTION--REPORT--generate-dashboard.md) |
 | **Lint de Docs** | `LINT-DOCS` | Verifica conformidade dos arquivos .md. | [Link](ACTION--QA--lint-docs.md) |
+| **Diagnóstico de Saúde** | `HEALTH-CHECK` | Roda checklist completo (lint, dashboard, update rules). | [Link](ACTION--QA--health-check.md) |
 
 ---
 
