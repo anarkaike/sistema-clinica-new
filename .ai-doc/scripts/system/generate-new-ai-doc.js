@@ -109,9 +109,9 @@ async function generateNewAiDoc() {
             }
         });
 
-        // 6. Sanitizar IDs (Remover Humanos Específicos)
-        console.log('bust Limpando identidades humanas...');
-        cleanHumanIds(path.join(TARGET_DIR, 'ids'));
+        // 6. Sanitizar IDs
+        console.log('bust Limpando e resetando identidades...');
+        cleanIds(path.join(TARGET_DIR, 'ids'));
 
         console.log(`\n✅ Sucesso! O kernel da IA foi exportado para: ${TARGET_DIR}`);
         console.log(`📦 Agora você pode copiar essa pasta para um novo projeto e renomeá-la para .ai-doc`);
@@ -151,6 +151,7 @@ function copyRecursiveSync(src, dest) {
 
 /**
  * Limpa diretório mantendo apenas README.md e subpastas estruturais
+ * Para a pasta '77--done', garante que arquivos .md soltos sejam removidos e README exista
  */
 function cleanDirectory(dirPath) {
     if (!fs.existsSync(dirPath)) return;
@@ -161,34 +162,67 @@ function cleanDirectory(dirPath) {
         const stat = fs.statSync(fullPath);
 
         if (stat.isDirectory()) {
-            // Recursivamente limpar subdiretórios se necessário, ou apenas pular
-            // Neste caso, vamos limpar arquivos dentro de subpastas conhecidas de tasks
             cleanDirectory(fullPath); 
         } else {
-            // Manter README.md e .gitkeep, deletar resto
+            // Manter README.md e .gitkeep
             if (!file.toLowerCase().includes('readme') && !file.startsWith('.')) {
                 fs.unlinkSync(fullPath);
             }
         }
     });
+
+    // Se for 77--done e não tiver README, criar um
+    if (dirPath.includes('77--done') && !fs.existsSync(path.join(dirPath, 'README.md'))) {
+         fs.writeFileSync(path.join(dirPath, 'README.md'), '# 🏁 Tasks Concluídas\n\nTodas as tarefas finalizadas são arquivadas aqui.\n');
+    }
 }
 
 /**
- * Remove IDs de humanos, mantém Agentes e Templates
+ * Limpa e reseta IDs de Agentes e Humanos
  */
-function cleanHumanIds(idsDir) {
-    // Limpar pasta players (Humanos)
+function cleanIds(idsDir) {
+    // 1. Limpar e resetar Agentes (AI-*.md)
+    const agentsDir = path.join(idsDir, 'agents');
+    if (fs.existsSync(agentsDir)) {
+         resetAgentFiles(agentsDir);
+    }
+    // Também verificar na raiz de ids/ para retrocompatibilidade
+    resetAgentFiles(idsDir);
+
+    // 2. Limpar Humanos (players)
     const playersDir = path.join(idsDir, 'players');
     if (fs.existsSync(playersDir)) {
         const files = fs.readdirSync(playersDir);
         files.forEach(file => {
-            if (!file.toLowerCase().includes('readme') && !file.includes('TPL--')) {
-                fs.unlinkSync(path.join(playersDir, file));
-            }
+            const filePath = path.join(playersDir, file);
+            // Se for template, mantém
+            if (file.includes('TPL--')) return;
+            
+            // Se for arquivo de humano, deleta (para o usuário criar o dele limpo)
+            // OU: Podemos criar um arquivo placeholder "HUMAN-EXAMPLE.md"
+            fs.unlinkSync(filePath);
         });
+
+        // Criar um placeholder para humano
+        const placeholderContent = `---
+type: player
+id: HUMAN-EXAMPLE
+role: owner
+name: [Seu Nome Aqui]
+---
+
+# 👤 [Seu Nome]
+
+> **Role**: Owner / Tech Lead
+> **Estilo**: [Descreva seu estilo de trabalho]
+
+## 🎯 Foco Atual
+- Configuração inicial do projeto.
+`;
+        fs.writeFileSync(path.join(playersDir, 'HUMAN-EXAMPLE.md'), placeholderContent);
     }
 
-    // Remover arquivos HUMAN-*.md na raiz de ids/ se houver (legado)
+    // Remover arquivos HUMAN-*.md soltos na raiz ids/
     const files = fs.readdirSync(idsDir);
     files.forEach(file => {
         if (file.startsWith('HUMAN-') && file.endsWith('.md')) {
@@ -196,6 +230,39 @@ function cleanHumanIds(idsDir) {
         }
     });
 }
+
+/**
+ * Reseta o conteúdo dos arquivos de Agentes para o padrão limpo
+ */
+function resetAgentFiles(dir) {
+    if (!fs.existsSync(dir)) return;
+    
+    const files = fs.readdirSync(dir);
+    files.forEach(file => {
+        if (!file.startsWith('AI-') || !file.endsWith('.md')) return;
+
+        const filePath = path.join(dir, file);
+        const agentName = file.replace('AI-', '').replace('.md', '');
+        
+        // Conteúdo limpo/placeholder para o Agente
+        const cleanContent = `---
+type: agent
+id: AI-${agentName}
+role: [Role do Agente]
+---
+
+# 🤖 ${agentName}
+
+> **Core**: [Descrição da Personalidade/Função]
+> **Especialidade**: [Áreas de foco]
+
+## 🧠 Memória
+- (Vazio)
+`;
+        fs.writeFileSync(filePath, cleanContent);
+    });
+}
+
 
 // Executar
 generateNewAiDoc();

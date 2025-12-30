@@ -48,3 +48,5 @@ docs-to-mv
 .bak
 */**/.bak
 .ai-doc/.backups/
+
+.ai-doc--virgem/

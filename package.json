@@ -48,6 +48,8 @@
     "ai:list-ids": "node .ai-doc/scripts/system/list-recent-ids.js",
     "ai:install-hooks": "node .ai-doc/scripts/system/install-hooks.js",
     "ai:clean-backups": "node .ai-doc/scripts/system/clean-backups.js",
+    "ai:export-kernel": "node .ai-doc/scripts/system/generate-new-ai-doc.js",
+    "ai:clean": "node .ai-doc/scripts/system/clean-backups.js",
     "ai:health": "npm run ai:lint && npm run ai:dashboard && npm run ai:update-rules"
   },
   "devDependencies": {
