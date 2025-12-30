@@ -66,6 +66,6 @@
     "migrate_types": "migrations/migrate-template-type.js",
     "read_memory": "system/read-memory.js",
     "setup_windsurf": "system/setup-windsurf.js",
-    "update_rules": "docs/update-ai-rules.js"
+    "update_rules": "update-ai-rules.js"
   }
 }

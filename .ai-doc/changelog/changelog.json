@@ -1,6 +1,67 @@
 {
-  "current_version": "1.4.0",
+  "current_version": "1.5.0",
   "versions": [
+    {
+      "version": "1.5.0",
+      "type": "documentation",
+      "name": "Kernel IA-Doc Refresh",
+      "description": "<p>Atualização completa do kernel .ai-doc com novos playbooks, action spaces e rotinas de governança.</p><h3>Principais melhorias:</h3><ul><li><strong>Playbooks:</strong> Adição dos protocolos Self Check e Health Check</li><li><strong>Action Spaces:</strong> Scaffold, Quality e Knowledge receberam checklists e ferramentas</li><li><strong>Governança:</strong> Nova rotina de arquivamento em analyses e comandos oficiais para scripts</li></ul>",
+      "date": "2025-12-30T08:00:00Z",
+      "modules": [
+        {
+          "name": "AI Doc Kernel",
+          "files": [
+            {
+              "name": "ACTION--SPACE--scaffold.md",
+              "description": "Checklist operacional para criação de tasks/análises",
+              "path": ".ai-doc/ACTION--SPACE--scaffold.md"
+            },
+            {
+              "name": "ACTION--SPACE--quality.md",
+              "description": "Fluxo de QA com lint, dashboard e playbooks",
+              "path": ".ai-doc/ACTION--SPACE--quality.md"
+            },
+            {
+              "name": "ACTION--SPACE--knowledge.md",
+              "description": "Mapa de navegação da base de conhecimento",
+              "path": ".ai-doc/ACTION--SPACE--knowledge.md"
+            },
+            {
+              "name": "ACTION--SYSTEM--self-check.md",
+              "description": "Playbook de verificação rápida",
+              "path": ".ai-doc/actions/ACTION--SYSTEM--self-check.md"
+            },
+            {
+              "name": "ACTION--QA--health-check.md",
+              "description": "Diagnóstico completo de saúde",
+              "path": ".ai-doc/actions/ACTION--QA--health-check.md"
+            },
+            {
+              "name": "analysis/README.md",
+              "description": "Checklist de arquivamento de análises",
+              "path": ".ai-doc/analysis/README.md"
+            },
+            {
+              "name": "scripts/README.md",
+              "description": "Tabela de comandos oficiais dos scripts",
+              "path": ".ai-doc/scripts/README.md"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "AI-AURORA",
+          "role": "AI Assistant",
+          "email": "ai-aurora@alpha-clinic.dev"
+        },
+        {
+          "name": "Junio de Almeida Vitorino",
+          "role": "Maintainer",
+          "email": "junio@gmail.com"
+        }
+      ]
+    },
     {
       "version": "1.4.0",
       "type": "production",
