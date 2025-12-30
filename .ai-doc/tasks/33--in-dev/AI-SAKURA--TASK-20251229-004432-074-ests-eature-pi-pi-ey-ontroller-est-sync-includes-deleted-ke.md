@@ -1,17 +1,17 @@
 ---
 type: task-feature
-title: Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync excludes provided i…
+title: Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync includes deleted ke…
 subtitle: Falha PHPUnit ()
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
 author: AI-SAKURA
 status: in_progress
 ---
 
-> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync excludes provided i…
+> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync includes deleted ke…
 
-# ✅ Task: Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync excludes provided i…
+# ✅ Task: Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync includes deleted ke…
 
-**Corrigir o teste `Tests\Feature\Api\ApiKeyControllerTest::sync excludes provided i…` que falhou durante a última execução completa do PHPUnit.**
+**Corrigir o teste `Tests\Feature\Api\ApiKeyControllerTest::sync includes deleted ke…` que falhou durante a última execução completa do PHPUnit.**
 
 > 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
 >
@@ -22,13 +22,13 @@ status: in_progress
 
 ## 📌 Resumo da Falha
 - **Classe**: `Tests\Feature\Api\ApiKeyControllerTest`
-- **Método**: `sync excludes provided i…`
+- **Método**: `sync includes deleted ke…`
 - **Erro Reportado**: ``
 - **Log Completo**: [phpunit-full-20251228-1943.log](../../80--analyses-wip/phpunit-full-20251228-1943.log)
 
 ## 🧪 Log Bruto
 ```text
-FAILED  Tests\Feature\Api\ApiKeyControllerTest > sync excludes provided i…   
+FAILED  Tests\Feature\Api\ApiKeyControllerTest > sync includes deleted ke…   
   Expected response status code [200] but received 500.
 Failed asserting that 500 is identical to 200.
 
@@ -36,7 +36,7 @@ The following exception occurred during the last request:
 
 Error: Typed property App\Http\Controllers\Api\ApiKeyController::$syncService must not be accessed before initialization in /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/app/Http/Controllers/Concerns/SyncableController.php:21
 Stack trace:
-#0 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/app/Http/Controllers/Api/ApiKeyController.php(48): App\Http\Controllers\Api\ApiKeyController->performSync('App\\Models\\ApiK...', 1340, NULL, Array, Array, 'App\\Http\\Resour...')
+#0 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/app/Http/Controllers/Api/ApiKeyController.php(48): App\Http\Controllers\Api\ApiKeyController->performSync('App\\Models\\ApiK...', 1350, NULL, Array, Array, 'App\\Http\\Resour...')
 #1 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Routing/Controller.php(54): App\Http\Controllers\Api\ApiKeyController->sync(Object(App\Http\Requests\SyncApiKeysRequest))
 #2 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php(43): Illuminate\Routing\Controller->callAction('sync', Array)
 #3 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Routing/Route.php(265): Illuminate\Routing\ControllerDispatcher->dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Api\ApiKeyController), 'sync')
@@ -86,8 +86,8 @@ Stack trace:
 #47 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
 #48 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(573): Illuminate\Foundation\Testing\TestCase->call('GET', '/api/v1/api-key...', Array, Array, Array, Array, '[]')
 #49 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(381): Illuminate\Foundation\Testing\TestCase->json('GET', '/api/v1/api-key...', Array, Array, 0)
-#50 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/tests/Feature/Api/ApiKeyControllerTest.php(800): Illuminate\Foundation\Testing\TestCase->getJson('/api/v1/api-key...')
-#51 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/phpunit/phpunit/src/Framework/TestCase.php(1657): Tests\Feature\Api\ApiKeyControllerTest->test_sync_excludes_provided_ids()
+#50 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/tests/Feature/Api/ApiKeyControllerTest.php(946): Illuminate\Foundation\Testing\TestCase->getJson('/api/v1/api-key...')
+#51 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/phpunit/phpunit/src/Framework/TestCase.php(1657): Tests\Feature\Api\ApiKeyControllerTest->test_sync_includes_deleted_keys_in_deleted_array()
 #52 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/phpunit/phpunit/src/Framework/TestCase.php(515): PHPUnit\Framework\TestCase->runTest()
 #53 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(87): PHPUnit\Framework\TestCase->runBare()
 #54 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/phpunit/phpunit/src/Framework/TestCase.php(361): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\Api\ApiKeyControllerTest))
@@ -103,16 +103,16 @@ Stack trace:
 
 Typed property App\Http\Controllers\Api\ApiKeyController::$syncService must not be accessed before initialization
 
-  at tests/Feature/Api/ApiKeyControllerTest.php:802
-    798▕             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
-    799▕             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-    800▕             ->getJson('/api/v1/api-keys/sync?business_id='.$ctx['business']->business_id.'&exclude_ids[]='.$apiKey1->api_key_id.'&exclude_ids[]='.$apiKey2->api_key_id);
-    801▕ 
-  ➜ 802▕         $res->assertStatus(200);
-    803▕         $data = $res->json('changed');
-    804▕         $ids = collect($data)->pluck('id')->all();
-    805▕ 
-    806▕         // Deve excluir apiKey1 e apiKey2
+  at tests/Feature/Api/ApiKeyControllerTest.php:948
+    944▕             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+    945▕             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+    946▕             ->getJson('/api/v1/api-keys/sync?business_id='.$ctx['business']->business_id);
+    947▕ 
+  ➜ 948▕         $res->assertStatus(200);
+    949▕         $deleted = $res->json('deleted');
+    950▕         $ids = collect($deleted)->pluck('id')->all();
+    951▕ 
+    952▕         // Deve incluir chaves deletadas no array deleted
 
   ────────────────────────────────────────────────────────────────────────────
 ```
@@ -138,22 +138,19 @@ Typed property App\Http\Controllers\Api\ApiKeyController::$syncService must not 
 
 ## ✅ Execução — 2025-12-30
 
-1. **Reprodução**: `php artisan test --filter ApiKeyControllerTest --testsuite=Feature --stop-on-failure`.  
-2. **Resultado**: ✅ Suite passou com **89 testes / 301 asserts** em **39.96 s**.  
-3. **Diagnóstico**: o erro apontado no log histórico já não se aplica; `SyncableController` resolve `SyncService` via container (`getSyncService()`), removendo a necessidade de propriedade tipada `$syncService`. Não há regressões ativas.  
-4. **Ação**: Nenhum patch necessário. Registrado que o cenário permanece verde e seguimos monitorando.
+1. **Reprodução**: `php artisan test --filter ApiKeyControllerTest --testsuite=Feature --stop-on-failure`  
+2. **Resultado**: ✅ 89 testes aprovados (301 assertions) em 105.28 s, incluindo o cenário “includes deleted keys”.  
+3. **Diagnóstico**: Bug histórico de `$syncService` não-inicializado permanece resolvido; `SyncableController::getSyncService()` injeta via container e o controller não declara mais a propriedade tipada.  
+4. **Ação**: Nenhuma mudança de código necessária; evidência registrada e card liberado para próxima etapa.
 
 ### 🧪 Evidência
-- Comando e saída registrados acima; sem falhas.
-
-### 🔭 Próximos passos
-- Atualizar plano/checklist e seguir para o próximo card (`TASK-20251229-004432-074`).
+- Comando: `php artisan test --filter ApiKeyControllerTest --testsuite=Feature --stop-on-failure`  
+- Saída: 89 passed / 301 assertions / 105.28 s.
 
 ---
-
 ## 📜 Histórico de Alterações
 
 | Data | Versão | Autor | Descrição |
 | :--- | :---: | :--- | :--- |
 | 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
-
+| 2025-12-30 | 1.1.0 | AI Agent | Adição de execução e evidência de teste. |

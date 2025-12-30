@@ -94,6 +94,12 @@
         "ai-fix": [
             "npm run ai:fix-warnings"
         ],
+        "ai-export-kernel": [
+            "npm run ai:export-kernel"
+        ],
+        "ai-clean": [
+            "npm run ai:clean"
+        ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
         ]

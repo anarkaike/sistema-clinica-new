@@ -6,8 +6,8 @@ const IDS_AGENTS_DIR = path.join(IDS_ROOT, 'IAs');
 const IDS_DEVS_DIR = path.join(IDS_ROOT, 'DEVs');
 const TASKS_DIR = path.join(process.cwd(), '.ai-doc/tasks/33--in-dev');
 
-const HEADING_IA = '1️⃣ Qual identidade a IA deve assumir?';
-const HEADING_DEV = '2️⃣ Qual nome e último nome do DEV?';
+const HEADING_IA = '1️⃣ Identidades de IA disponíveis';
+const HEADING_DEV = '2️⃣ Perfis de DEV registrados';
 const INACTIVITY_THRESHOLD_HOURS = 24;
 
 function hoursToMs(hours) {
@@ -246,12 +246,11 @@ function main() {
   }));
   const inactiveAgents = agents.filter(agent => !agent.isActive);
 
-  console.log('\n🧭  DEVO ASSUMIR QUEM? (Selecione pelo número ou nome)\n');
+  console.log('\n🧭  Painel de Identidades — Referência rápida\n');
   printMetrics(agents, devs);
   printIaSection(agents);
   printDevSection(devs);
   printInactiveSuggestions(inactiveAgents);
-  console.log('💡 Responda com o número, nome ou codinome desejado.\n');
 }
 
 main();
