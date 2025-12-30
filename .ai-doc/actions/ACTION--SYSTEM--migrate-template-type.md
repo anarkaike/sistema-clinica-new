@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🏷️ Action: Migrar Tipos de Template
 > **ID**: `ACTION--SYSTEM--migrate-template-type.md`
 > **Contexto**: Padronização de Metadados.
@@ -25,3 +29,11 @@ node .ai-doc/scripts/migrate-template-type.js
 
 ## 🔗 Referências
 *   [Script de Migração](../scripts/migrate-template-type.js)
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

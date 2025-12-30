@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 📦 Action: Migrar Referências (Rename)
 > **ID**: `ACTION--SYSTEM--migrate-references.md`
 > **Contexto**: Evolução do Sistema (System Upgrade).
@@ -28,3 +32,11 @@ Este script varre `docs/`, `actions/` e `templates/`. Ele tenta substituir strin
 
 ## 🔗 Referências
 *   [Script de Migração](../scripts/migrate-references.js)
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

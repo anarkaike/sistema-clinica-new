@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🧪 Protocolo: Nova Task de Testes Falhos
 
 > **ID**: `NOVA-TASK-TESTES`
@@ -41,3 +45,11 @@
 
 Pergunte ao usuário:
 *"As tasks foram criadas. Posso apagar o arquivo de log temporário `TEMP-TEST-LOG.md`?"*
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

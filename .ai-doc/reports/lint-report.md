@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2025-12-30 04:02:50
+> **Data:** 2025-12-30 06:00:35
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> ✅ **SUCESSO**: A documentação está impecável!
+> 🟡 **ATENÇÃO**: Existem 1 avisos de melhoria.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **0** | **0** | **0** | **0** |
+| **711** | **1** | **0** | **1** |
 
 
 ---
@@ -35,8 +35,8 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 0
-    "Com Violações" : 0
+    "Conforme" : 710
+    "Com Violações" : 1
 ```
 
 
@@ -46,6 +46,16 @@ pie title Qualidade dos Docs
 ## 📝 Detalhamento
 
 ### 🚨 Top 20 Arquivos Críticos
+
+<details>
+<summary>🟡 <b>AI-NARUTO--PLAN-20251229-timestamps-utc-03.md</b> [analysis-rfc] (0 E, 1 A)</summary>
+
+*Local: `analysis/AI-NARUTO--PLAN-20251229-timestamps-utc-03.md`*
+
+**Avisos:**
+- [A003] **Conclusão**: Deve conter conclusões ou recomendações
+
+</details>
 
 
 
@@ -60,9 +70,23 @@ pie title Qualidade dos Docs
 {
   "summary": {
     "errorCount": 0,
-    "warningCount": 0
+    "warningCount": 1
   },
-  "topViolations": []
+  "topViolations": [
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/analysis/AI-NARUTO--PLAN-20251229-timestamps-utc-03.md",
+      "filename": "AI-NARUTO--PLAN-20251229-timestamps-utc-03.md",
+      "violations": [
+        {
+          "ruleId": "A003",
+          "name": "Conclusão",
+          "level": "warning",
+          "desc": "Deve conter conclusões ou recomendações"
+        }
+      ],
+      "type": "analysis-rfc"
+    }
+  ]
 }
 ```
 

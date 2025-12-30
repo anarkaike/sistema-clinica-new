@@ -15,6 +15,7 @@ tags:
 tokens_est: 560
 last_updated: 2025-12-29 02:04
 status: draft
+type: context
 ---
 
 ## 🧭 Snapshot Rápido
@@ -78,3 +79,11 @@ class NotifyInvoiceChanged
 - [ ] Eventos carregam request/tenant/user IDs para rastreabilidade?
 - [ ] Listeners são leves e delegam trabalho a Jobs?
 - [ ] Jobs fazem logs estruturados (+ hooks futuros) sem bloquear a request?
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

@@ -148,8 +148,11 @@ function lintFile(filePath, defaultConfigRules) {
         type = fm.type || fm.template;
     } else {
         // Fallback logic for migration
-        if (filePath.includes('/tasks/')) type = 'task-feature';
-        else if (filePath.includes('/analysis/')) type = 'analysis-rfc';
+    if (filePath.includes('/tasks/')) type = 'task-feature';
+    else if (filePath.includes('/analysis/')) type = 'analysis-rfc';
+    else if (filePath.includes('/contexts/')) type = 'context';
+    else if (filePath.includes('/actions/')) type = 'action';
+    else if (filePath.includes('/concepts/')) type = 'concept';
     }
 
     // Always check G001 (Template Definition)
@@ -214,8 +217,11 @@ function generateLintReport() {
     
     // Scan all relevant directories
     const scanDirs = [
-        path.join(DOCS_ROOT, '10--tasks'),
-        path.join(DOCS_ROOT, '80--analyses-wip')
+        path.join(DOCS_ROOT, 'tasks'),
+        path.join(DOCS_ROOT, 'analysis'),
+        path.join(DOCS_ROOT, 'contexts'),
+        path.join(DOCS_ROOT, 'actions'),
+        path.join(DOCS_ROOT, 'concepts')
     ];
 
     let allResults = [];

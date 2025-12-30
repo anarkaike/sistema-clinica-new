@@ -14,6 +14,7 @@ tags:
 tokens_est: 560
 last_updated: 2025-12-29 02:10
 status: draft
+type: context
 ---
 
 ## 🧭 Snapshot Rápido
@@ -54,3 +55,11 @@ Cenário: usuário pede correção em teste.
 - [ ] Plano correspondente em 80--analyses-wip atualizado e vinculado à task?
 - [ ] Execução registrada (todos/checklist) + validação (tests/logs) completadas?
 - [ ] Task movida para 77--done e changelog/Break Room atualizados após o handoff?
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

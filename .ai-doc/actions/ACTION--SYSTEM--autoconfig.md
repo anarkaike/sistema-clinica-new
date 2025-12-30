@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 *   Action: Sincronização de Regras de Agentes (Autoconfig)
 *   Descrição: Atualiza as regras de IA (.windsurfrules, .cursor/rules, etc.) a partir da fonte da verdade.
 *   Trigger: Manual (via chat) ou sempre que `.ai-doc/ai-instructions.md` for alterado.
@@ -41,3 +45,11 @@ Responda ao usuário com o seguinte bloco:
 
 Os agentes agora estão operando com a versão mais recente das diretrizes.
 ```
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

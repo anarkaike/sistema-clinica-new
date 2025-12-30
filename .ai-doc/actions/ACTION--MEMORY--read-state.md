@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # ACTION: Read Memory State
 
 ## Contexto
@@ -20,3 +24,11 @@ A memória é composta por arquivos JSON em `.ai-doc/memory`:
 - `project-state.json`: Estado do projeto, sprint atual, tarefa ativa.
 - `tech-stack.json`: Tecnologias, versões e padrões.
 - `user-preferences.json`: Preferências do usuário e configuração da IA.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+
