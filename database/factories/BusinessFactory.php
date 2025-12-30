@@ -19,14 +19,16 @@ class BusinessFactory extends Factory
             $verticalId = MarketVertical::factory()->create()->market_vertical_id;
         }
 
-        $domainBase = Str::slug(fake()->unique()->domainWord());
+        $uniqueToken = Str::uuid()->toString();
+        $name = fake()->company().' '.$uniqueToken;
+        $domainBase = Str::slug($name);
 
         return [
             'market_vertical_id' => $verticalId,
-            'name' => fake()->unique()->company(),
+            'name' => $name,
             'plan_id' => null,
-            'domain' => Str::limit($domainBase.'-'.Str::random(6), 60, ''),
-            'slug' => Str::slug(fake()->unique()->company()).'-'.Str::lower(Str::random(4)),
+            'domain' => Str::limit($domainBase.'-'.Str::lower(Str::random(6)), 60, ''),
+            'slug' => Str::limit($domainBase.'-'.Str::lower(Str::random(6)), 100, ''),
             'colors' => [],
             'images' => [],
             'created_by' => null,

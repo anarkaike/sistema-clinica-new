@@ -7,21 +7,46 @@ status: in-progress
 description: Diagnóstico contínuo de performance da suíte Playwright e ações corretivas.
 ---
 
-## 🎯 Objetivo
-Mapear gargalos de execução dos testes Playwright (setup, autenticação, timeouts e paralelização) e definir passos concretos para reduzir o tempo total de `npm run test:e2e`.
+## Contexto
+- A suíte de testes Playwright (`login.spec.ts`) está apresentando falhas intermitentes relacionadas a timeouts em seletores e navegação.
+- O tempo de execução total da suíte está alto, indicando ineficiências na reutilização de estados de autenticação.
+- Relatórios recentes mostram inconsistência na limpeza de banco/estado entre testes.
 
-## ✅ Contexto Relevante
-- Configuração atual em `playwright.config.ts` usa timeout fixo de 60s e workers=1 no CI.
-- `ensureAuthenticated` aguarda `waitForTimeout` (2s + 3s) após o login, impactando cada spec.
-- Algumas specs (ex.: `lookups/lookup-components.spec.ts`) ainda dependem de `page.waitForTimeout`.
-- Execução CI foi cancelada por demora (ver `docs/80--analyses-wip/npm-test-e2e-console-output.md`).
+## Análise Profunda
 
-## 📋 Checklist de Ações
-- [x] Ajustar configuração (timeouts/workers/reuseExistingServer) no `playwright.config.ts`.
-- [x] Refatorar `ensureAuthenticated` para usar esperas condicionais (URL/Inertia) eliminando `waitForTimeout` fixo.
-- [ ] Padronizar specs restantes para usar helpers (sem sleeps), incluindo helper genérico de dropdown.
-- [ ] Documentar scripts/estratégia de sharding e smoke suites no README Playwright e tarefa correspondente.
-- [ ] Validar execução local (`npx playwright test --list` + smoke) e atualizar registros de análise.
+### 🎯 Objetivo
+Reduzir a flakiness (intermitência) dos testes E2E e otimizar o tempo de execução da suíte de autenticação para < 30s.
 
-### Execuções Registradas
-- `2025-12-28 16:12 BRT` — `npx playwright test --list` ✅ (195 testes listados em 13 arquivos). Ainda falta rodar smoke/full para medir tempos.
+### ✅ Checklist Operacional
+1. **Diagnóstico**
+   - [ ] Analisar logs de falha do Playwright (`playwright-report/`).
+   - [ ] Identificar seletores frágeis (ex: baseados em texto variável ou classes dinâmicas).
+   - [ ] Medir tempo de cold-start do servidor de testes.
+2. **Otimização**
+   - [ ] Implementar `global-setup.ts` para autenticação única (reuso de `storageState`).
+   - [ ] Substituir `waitForTimeout` por `waitForSelector` ou `waitForResponse`.
+   - [ ] Configurar retries automáticos no `playwright.config.ts`.
+3. **Refatoração**
+   - [ ] Extrair Page Objects para Login e Dashboard.
+   - [ ] Padronizar data-test-ids nos componentes Vue.
+4. **Validação**
+   - [ ] Executar suíte 10x consecutivas sem falhas.
+   - [ ] Comparar métricas de tempo antes vs depois.
+
+### 🛠 Estratégia
+- Priorizar a estabilidade sobre a velocidade inicialmente.
+- Usar traces do Playwright para debug visual.
+- Garantir que o ambiente de teste esteja isolado (DB limpo).
+
+### 📎 Referências
+- `tests/playwright/auth/login.spec.ts`
+- `playwright.config.ts`
+- `docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/e2e.md`
+
+---
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:05 | 1.1.0 | AI-HOKAGE / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |

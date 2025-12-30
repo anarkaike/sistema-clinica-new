@@ -81,9 +81,14 @@ SELECT * FROM huge_table WHERE non_indexed_col = 'X';
 - [ ] Monitorar performance por 24h.
 - [ ] Atualizar documentação de padrões de banco.
 
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| YYYY-MM-DD | 1.0.0 | [Nome] | Criação inicial. |
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:
 > *   **[Tarefas](../10--tasks/README.md)**: Acompanhe o progresso.
 > *   **[Manual Técnico](../40--tech-manual/README.md)**: Padrões afetados.
-

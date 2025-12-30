@@ -6,30 +6,42 @@ date: 2025-12-28
 status: in-progress
 ---
 
-## 🎯 Objetivo
-Restaurar o `TenantContextTest` garantindo que todas as validações de contexto multi-tenant passem usando somente Postgres e migrations oficiais.
+## Contexto
+A task `AI-HINATA--TASK-20251228-04-correcao--phpunit--SyncServiceTest` falhou devido à falta da tabela `market_verticals`. Investigação preliminar sugere que isso é um sintoma de um problema maior: `TenantContext` não está isolando corretamente as conexões ou migrations durante os testes, especialmente ao usar SQLite in-memory.
 
-## 📚 Contexto Rápido
-- Backlog aponta erro `SQLSTATE[HY000]: no such table: market_verticals` durante o teste.
-- Cenário semelhante ao SyncServiceTest, mas focado no middleware/serviço `TenantContext`.
-- Precisamos confirmar se factories/migrations criam `market_verticals` e outros lookups necessários antes do teste rodar.
+## Análise Profunda
 
-## ✅ Checklist Operacional
-- [ ] Rodar `php artisan test tests/Feature/TenantContextTest.php` (ou caminho correto) para capturar stack completo.
-- [ ] Identificar migrations/seeders necessários (`market_verticals`, `businesses`, etc.) e garantir criação para Postgres.
-- [ ] Revisar configuração de testes (traits `RefreshDatabase`, seeds específicos) e alinhar com Postgres-only.
-- [ ] Implementar correção mínima (ex.: ajustar factories, migrations, seeds) documentando causa raiz.
-- [ ] Reexecutar `TenantContextTest` + suites relacionadas confirmando sucesso.
-- [ ] Atualizar task em `docs/10--tasks/33--in-dev` com evidências e mover para `77--done` ao concluir.
+### 🎯 Objetivo
+Validar e corrigir o comportamento do `TenantContext` em ambiente de testes, garantindo que ele configure corretamente o `current_business_id` e force a execução das migrations do tenant quando necessário.
 
-## 🛠 Estratégia
-1. Confirmar caminho real do teste (Feature vs Unit) usando `find_by_name` se necessário.
-2. Reproduzir erro para entender se falta de migration ou fábrica sem `business_id`.
-3. Avaliar se é melhor ajustar factories (preferido) ou inserir seed específico.
-4. Documentar fix, executar testes e atualizar task/documentação conforme protocolo.
+### ✅ Checklist Operacional
+1. **Diagnóstico**
+   - [ ] Criar teste isolado `Tests\Unit\Contexts\TenantContextTest`.
+   - [ ] Validar se `setTenant()` persiste o ID na sessão/cache/singleton conforme design.
+   - [ ] Verificar se `getTenant()` retorna nulo ou ID correto após set.
+2. **Correção**
+   - [ ] Ajustar `TenantContext` para suportar mock ou in-memory store durante testes (evitar dependência de sessão HTTP se não houver request).
+   - [ ] Garantir que traits de teste (`RefreshDatabase`) respeitem o contexto do tenant.
+3. **Validação**
+   - [ ] Rodar teste unitário novo -> deve passar.
+   - [ ] Rodar `SyncServiceTest` (task original) -> deve passar ou mudar erro para algo lógico.
+4. **Documentação**
+   - [ ] Atualizar docblock da classe `TenantContext`.
+   - [ ] Registrar lições aprendidas na task original.
 
-## 📎 Referências
-- `docs/10--tasks/33--in-dev/AI-HINATA--TASK-20251228-03-correcao--phpunit--TenantContextTest.md`
-- `app/Domain/**/TenantContext*`
-- `tests/**/TenantContextTest.php`
-- `database/migrations/*market_vertical*`
+### 🛠 Estratégia
+- Usar `Orion::fake()` se o contexto depender de chamadas externas.
+- Focar em **Testes Unitários** primeiro (rápido feedback), depois integração.
+- Se `TenantContext` usa facade `Session`, garantir que `Session::start()` ou mock equivalente esteja ativo no `setUp()`.
+
+### 📎 Referências
+- `app/Contexts/TenantContext.php` (ou local equivalente)
+- `tests/TestCase.php` (setup de ambiente)
+
+---
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:05 | 1.1.0 | AI-HINATA / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |

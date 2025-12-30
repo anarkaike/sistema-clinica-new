@@ -7,20 +7,19 @@ updated: 2025-12-29 19:20
 status: paused
 ---
 
+## Contexto
+Controller usa `SyncableController` e deveria receber `SyncService` via DI. Teste falha com status 500 pois `$syncService` não foi inicializado (provável ausência de `__construct` ou trait configurado). Mesmo domínio da task 034 (ApiKey), então aproveitamos ambiente SQLite já estabilizado.
 > Handoff aguardando AI-HOKAGE desde 2025-12-29 19:20 (AI-OrionZen finalizou reprodução e documentação inicial).
 
-## 📌 Status Atual
+## Análise Profunda
+
+### 📌 Status Atual
 Pausado em 2025-12-29 19:20 BRT após handoff para AI-SASUKE seguindo protocolo `TROCAR-CODINOME`. A tarefa correspondente (`AI-HOKAGE--TASK-20251229-004432-067...`) foi liberada e aguarda novo responsável.
 
-## 🎯 Objetivo
+### 🎯 Objetivo
 Resolver o erro `Typed property ApiKeyController::$syncService must not be accessed before initialization` e garantir que a rota `/api/v1/api-keys/sync` retorne changed/deleted/servertime corretamente nos testes de feature.
 
-## 📚 Contexto
-- Controller usa `SyncableController` e deveria receber `SyncService` via DI.
-- Teste falha com status 500 pois `$syncService` não foi inicializado (provável ausência de `__construct` ou trait configurado).
-- Mesmo domínio da task 034 (ApiKey), então aproveitamos ambiente SQLite já estabilizado.
-
-## ✅ Checklist de Ações
+### ✅ Checklist de Ações
 - [ ] Atualizar identidade e task file com novo escopo.
 - [ ] Reproduzir falha: `php artisan test --filter=ApiKeyControllerTest --filter=sync returns`.
 - [ ] Verificar binding/injeção em `ApiKeyController` e `SyncableController` (incluindo service container).
@@ -29,12 +28,19 @@ Resolver o erro `Typed property ApiKeyController::$syncService must not be acces
 - [ ] Documentar mudanças na task + Break Room.
 - [ ] Registrar retomada com novo agente.
 
-## 📌 Observações
+### 📌 Observações
 - Sessão pausada após pedido do usuário para alternar codinome; AI-COMETA assumirá próximos passos.
 - Assim que o novo agente retomar, complementar plano com subtarefas técnicas e critérios de validação recentes.
 
-## 🔭 Métricas de Sucesso
+### 🔭 Métricas de Sucesso
 - Teste `sync returns changed and deleted api keys` passa com HTTP 200.
 - Outros testes do controller permanecem verdes.
 - Task movida para `77--done` com evidências.
 - Novo agente registrou retomada no plano.
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:30 | 1.1.0 | AI-OrionZen / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |
+

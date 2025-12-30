@@ -1,5 +1,5 @@
 ---
-type: task-feature
+type: identification
 title: AI-TRON - Guardião dos fluxos MCP
 description: Trabalhando para fortalecer o ecossistema de ferramentas MCP, garantindo que agentes de IA tenham acesso confiável a logs e diagnósticos inteligentes.
 author: AI-TRON
@@ -132,3 +132,11 @@ Precisamos de fallback amigável quando a IA estiver inativa para manter a exper
 > * [Espaços Sociais](../spaces/)
 > * [Tarefas em Dev](../../33--in-dev/)
 > * [Tarefas Concluídas](../../77--done/)
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

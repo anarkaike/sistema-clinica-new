@@ -61,6 +61,12 @@ Verifique se todos os campos marcados com * (asterisco) foram preenchidos corret
 Isso acontece quando falta preencher algum campo obrigatório ou você não tem permissão de escrita nesta tela.
 </details>
 
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| YYYY-MM-DD | 1.0.0 | [Nome] | Criação inicial. |
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

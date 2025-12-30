@@ -1,5 +1,5 @@
 ---
-type: task-feature
+type: identification
 title: AI-SASUKE
 subtitle: IA
 description: Agente de IA assistente de desenvolvimento focado em varrer o backlog `55--new`
@@ -86,3 +86,11 @@ A colaboração efetiva requer transparência mútua. Humanos trazem criatividad
 <div align="center">
   <small>Alpha Clinic • Identificação Pessoal</small>
 </div>
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

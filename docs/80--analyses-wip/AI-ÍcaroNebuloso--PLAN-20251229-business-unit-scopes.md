@@ -9,6 +9,16 @@ status: in_progress
 ## 🎯 Objetivo
 Corrigir a falha `QueryException` no teste `Tests\Unit\Models\BusinessUnitScopesTest::scope…`, garantindo que as tabelas/fixtures necessárias (especialmente `market_vertical_translations`) existam e que todos os cenários da suite voltem a passar (`php artisan test`).
 
+## 📚 Contexto
+- Falha recorrente em testes unitários que envolvem `BusinessUnit` e seus escopos.
+- Erro específico aponta para falta de tabela de traduções, indicando problema de migration ou factory state.
+
+## 🕵️ Análise Profunda
+### 🔍 Diagnóstico Inicial
+- Falha aponta ausência da tabela `market_vertical_translations`.
+- `MarketVerticalFactory` cria traduções via `MarketVerticalTranslation` model; migrations recentes precisam ser executadas.
+- Possível necessidade de garantir migração nas suites (RefreshDatabase x schema dumps) ou ajustar factory/test para criar dependências.
+
 ## ✅ Checklist Macro
 1. [ ] Reproduzir falha localmente (`php artisan test --filter=BusinessUnitScopesTest`)
 2. [ ] Investigar causa raiz (migrations, factories, seeds, scopes)
@@ -17,10 +27,11 @@ Corrigir a falha `QueryException` no teste `Tests\Unit\Models\BusinessUnitScopes
 5. [ ] Executar `php artisan test` completo ou focado e validar
 6. [ ] Registrar notas (Break Room + task) e mover task no fluxo
 
-## 🔍 Diagnóstico Inicial
-- Falha aponta ausência da tabela `market_vertical_translations`.
-- `MarketVerticalFactory` cria traduções via `MarketVerticalTranslation` model; migrations recentes precisam ser executadas.
-- Possível necessidade de garantir migração nas suites (RefreshDatabase x schema dumps) ou ajustar factory/test para criar dependências.
+## 📜 Histórico de Alterações
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:45 | 1.1.0 | AI-ÍcaroNebuloso / Junio | Adição de Contexto e Análise Profunda. |
+| 2025-12-29 01:50 | 1.0.0 | AI-ÍcaroNebuloso | Criação inicial. |
 
 ## 🛠 Plano Detalhado
 | Passo | Descrição | Status |

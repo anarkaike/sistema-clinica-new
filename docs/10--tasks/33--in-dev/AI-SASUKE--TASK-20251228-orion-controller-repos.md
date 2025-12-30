@@ -13,6 +13,9 @@ status: in_progress
 ## 🎯 Objetivo
 Eliminar injeções de repositories/services que não são usados pelos controllers Orion ou, quando fizer sentido, mover a lógica para Services que encapsulem o repository. Precisamos garantir que hooks (`beforeStore`, `beforeUpdate`, `sync`) continuem íntegros e que a documentação reflita a decisão arquitetural.
 
+## 📚 Contexto
+Atualmente, há uma inconsistência no uso de repositories e services injetados nos controllers Orion. Alguns são injetados mas não utilizados, enquanto outros são críticos. Esta análise visa limpar e padronizar essa arquitetura.
+
 ## 🔍 Inventário Inicial dos Controllers Orion
 
 | Controller | Dependência injetada | Uso atual | Status | Ação preliminar |
@@ -49,3 +52,11 @@ Eliminar injeções de repositories/services que não são usados pelos controll
 - `app/Http/Controllers/Api/*Controller.php`
 - `app/Http/Controllers/Concerns/SyncableController.php`
 - `docs/80--analyses-wip/AI-SASUKE--PLAN-OrionControllerRepos.md`
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

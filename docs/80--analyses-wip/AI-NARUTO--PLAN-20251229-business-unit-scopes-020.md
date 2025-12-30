@@ -8,16 +8,21 @@ updated: 2025-12-29 02:16
 linked_task: ../10--tasks/33--in-dev/AI-NARUTO--TASK-20251229-004432-020-ests-nit-odels-usiness-nit-copes-est-scope.md
 ---
 
-## 🎯 Objetivo
+## Contexto
+O teste `BusinessUnitScopesTest` falhou devido à ausência da tabela `market_vertical_translations` no ambiente de teste Postgres, gerando `QueryException`.
+
+## Análise Profunda
+
+### 🎯 Objetivo
 Garantir que `Tests/Unit/Models/BusinessUnitScopesTest::scope...` rode sem QueryException em Postgres ajustando migrations/factories para criar `market_vertical_translations` durante o teste.
 
-## ✅ Definition of Done
+### ✅ Definition of Done
 - [x] Teste reproduzido e log atualizado no plano.
 - [x] Factories/seeds corrigidos garantindo criação das traduções necessárias.
 - [x] `php artisan test tests/Unit/Models/BusinessUnitScopesTest.php` passando.
 - [x] Registro da correção no Break Room e na task antes de mover para done.
 
-## 🛠 Checklist Operacional
+### 🛠 Checklist Operacional
 1. **Diagnóstico**
    - [x] Rodar o teste isolado para confirmar erro atual.
    - [x] Revisar factories (`MarketVerticalFactory`, `BusinessFactory`, `BusinessUnitFactory`) e seeds usados.
@@ -31,7 +36,15 @@ Garantir que `Tests/Unit/Models/BusinessUnitScopesTest::scope...` rode sem Query
    - [x] Atualizar task + Break Room com resumo.
    - [x] Mover task para `77--done` e arquivar plano.
 
-## 🔗 Referências
+### 🔗 Referências
 - Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
 - Factories: `database/factories/MarketVerticalFactory.php`, `BusinessFactory.php`, `BusinessUnitFactory.php`
 - Checklist: `docs/00--intro/ai-agents-full-execution-checklist.md`
+
+---
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:25 | 1.1.0 | AI-NARUTO / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |

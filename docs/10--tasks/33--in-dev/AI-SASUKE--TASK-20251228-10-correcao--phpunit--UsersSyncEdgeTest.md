@@ -71,6 +71,14 @@ Ou seja, existe uma rotina comum que tenta apagar todas as tabelas diretamente n
 * Logs do artisan test (UsersSyncEdgeTest)
 * [Tests Patterns - Sync](../../40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md)
 
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

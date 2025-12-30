@@ -59,3 +59,11 @@ php artisan test --filter=UserRegistrationEdgeCasesTest
 ## 🧠 Contexto Inicial (registro)
 
 Os testes de feature `tests/Feature/Auth/UserRegistrationEdgeCasesTest.php` foram auditados para garantir consistência pós-migração para PostgreSQL. Nenhum patch adicional foi necessário, apenas confirmação de que as dependências ajustadas anteriormente permanecem funcionais.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

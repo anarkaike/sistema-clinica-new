@@ -80,6 +80,14 @@ Durante a análise da tool MCP `ia-logs-processor`, identificamos falhas na disp
 - @config/ai.php  
 - Documentação Laravel Boost (Context7)
 
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

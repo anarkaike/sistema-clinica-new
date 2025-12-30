@@ -1,5 +1,5 @@
 ---
-type: task-feature
+type: identification
 title: Cartografando contextos para IA
 description: Sessão dedicada a estruturar o cache .ia-doc-smart/contexts, desenhando taxonomias úteis e planos de evolução para agentes IDE.
 author: Junio
@@ -146,3 +146,11 @@ Precisamos de seções previsíveis: `Essência`, `Aplicações`, `Crosslinks`, 
 <div align="center">
   <small>Alpha Clinic • Identificação Pessoal</small>
 </div>
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

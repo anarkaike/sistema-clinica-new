@@ -82,3 +82,11 @@ LINE 1: select * from "market_vertical_translations" where "locale" ...
 ## 📎 Evidências
 - `php artisan test --filter=BusinessUnitRelationsTest` → ✅ 14 passed / 55 assertions (2025-12-29 05:01 BRT).
 - `php artisan test` (suíte completa) → ❌ falhas remanescentes em módulos não relacionados; ver log do terminal (Anamnesis Question Scope, Schedule Override, ServicePackage aggregates, Lookup concurrency).
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

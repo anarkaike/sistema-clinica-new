@@ -23,15 +23,22 @@ const BASE_RULES = {
             id: 'T002', 
             name: 'Seção de Contexto', 
             desc: 'Deve ter seção "## Contexto" ou similar', 
-            check: content => /##\s*(Contexto|Context|Cenário)/i.test(content), 
+            check: content => /##.*(Contexto|Context|Cenário|Resumo|Descrição)/i.test(content), 
             level: 'warning' 
         },
         { 
             id: 'T003', 
             name: 'Objetivo Definido', 
             desc: 'Deve ter seção de Objetivo/Goal/Descrição', 
-            check: content => /##\s*(Objetivo|Goal|Descrição|Propósito)/i.test(content), 
+            check: content => /##.*(Objetivo|Goal|Descrição|Propósito)/i.test(content), 
             level: 'error' 
+        },
+        { 
+            id: 'T004', 
+            name: 'Plano de Implementação', 
+            desc: 'Deve ter seção de Plano/Plan/Implementação', 
+            check: content => /##.*(Plano|Plan|Implementação)/i.test(content), 
+            level: 'warning' 
         }
     ],
     'analysis': [
@@ -39,15 +46,22 @@ const BASE_RULES = {
             id: 'A001', 
             name: 'Seção de Contexto', 
             desc: 'Deve explicar o cenário atual', 
-            check: content => /##\s*(Contexto|Context|Cenário)/i.test(content), 
+            check: content => /##.*(Contexto|Context|Cenário)/i.test(content), 
             level: 'error' 
         },
         { 
             id: 'A002', 
             name: 'Análise Profunda', 
             desc: 'Deve conter a análise técnica', 
-            check: content => /##\s*(Análise|Analysis|Investigação)/i.test(content), 
+            check: content => /##.*(Análise|Analysis|Investigação)/i.test(content), 
             level: 'error' 
+        },
+        { 
+            id: 'A003', 
+            name: 'Conclusão', 
+            desc: 'Deve conter conclusões ou recomendações', 
+            check: content => /##.*(Conclusão|Conclusion|Solução|Recomendação|Veredito)/i.test(content), 
+            level: 'warning' 
         }
     ],
     'common': [
@@ -56,6 +70,13 @@ const BASE_RULES = {
             name: 'Definição de Template',
             desc: 'O arquivo deve definir o tipo de template usado (metadata "type" ou "template")',
             check: (content, fm) => fm && (fm.type || fm.template),
+            level: 'error'
+        },
+        {
+            id: 'G002',
+            name: 'Histórico de Alterações',
+            desc: 'Deve conter seção "## 📜 Histórico de Alterações"',
+            check: content => /##\s*📜\s*Histórico de Alterações/i.test(content),
             level: 'error'
         }
     ]

@@ -139,3 +139,11 @@ Typed property App\Http\Controllers\Api\ApiKeyController::$syncService must not 
 ## ❓ Observações
 - Task gerada automaticamente; documentação concluída conforme protocolo.
 - Referência cruzada: plano dedicado em `docs/80--analyses-wip/AI-COMETA--PLAN-20251229-api-key-integration-sync.md`.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

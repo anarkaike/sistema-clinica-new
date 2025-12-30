@@ -1,5 +1,5 @@
 ---
-type: task-feature
+type: identification
 title: Guardião da consistência de lookups
 description: Focado em transformar a análise de cobertura de lookups em um conjunto completo de testes backend e frontend, mantendo documentação alinhada e métricas em dia.
 author: AI-HOKAGE
@@ -141,3 +141,11 @@ Backend precisará de novos testes de Policy/Observer, e frontend deve validar c
 <div align="center">
   <small>Alpha Clinic • Identificação Pessoal</small>
 </div>
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

@@ -66,9 +66,14 @@ path/to/folder/
 *   [Documentação Oficial](https://...)
 *   [Repositório GitHub](https://...)
 
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| YYYY-MM-DD | 1.0.0 | [Nome] | Criação inicial. |
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:
 > *   **[Tech Stack](../55--tech-stack/README.md)**: Visão geral.
 > *   **[Manual Técnico](../40--tech-manual/README.md)**: Como implementar.
-

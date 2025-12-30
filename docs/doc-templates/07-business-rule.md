@@ -86,9 +86,14 @@ graph TD
     RN001 -->|Impacta| Flow01[Fluxo de Checkout]
 ```
 
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| YYYY-MM-DD | 1.0.0 | [Nome] | Criação inicial. |
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:
 > *   **[Entidades](../40--tech-manual/40--entities/README.md)**: Dados envolvidos.
 > *   **[Fluxos](../30--user-manual/33--flows/README.md)**: Onde a regra é aplicada.
-

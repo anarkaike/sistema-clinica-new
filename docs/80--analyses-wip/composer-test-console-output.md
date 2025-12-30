@@ -17,6 +17,16 @@ status: cancelled
 
 **Data de execução:** 2025-12-28
 
+## 📚 Contexto
+- Registro bruto da execução da suíte de testes unitários via `composer test`.
+- O objetivo é capturar o estado atual da suíte para identificar regressões e testes falhos prioritários.
+
+## 🕵️ Análise Profunda
+### 🔴 Falhas Identificadas
+1. **Tests\Unit\Http\Requests\TransactionRequestTest**: Falhas múltiplas em validações de regras de negócio (status lookup, external id, valores negativos). Indica descompasso entre regras do Request e lógica de teste.
+2. **Tests\Unit\EvolutionServiceClientTest**: Testes pulados (WARN) por falta de dependência `spatie/laravel-data`.
+3. **Tests\Unit\Http\Resources\ServiceCategoryResourceTest**: Falha fatal (não detalhada neste snippet, mas presente no log completo).
+
 ## 📋 **Resultado da Execução**
 
 **Status:** ❌ **CANCELADO** (Execução interrompida)
@@ -519,3 +529,11 @@ O comando `composer test` foi cancelado antes de completar a execução. A parti
   ⨯ max total price                                                      4.27s  
   ⨯ min total price                                                      2.46s  
   ⨯ group by service package id                                          1.26s  
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
