@@ -37,12 +37,12 @@
     "postbuild": "npm run i18n:sync",
     "db:fresh": "php artisan migrate:fresh --seed",
     "db:fresh-env": "bash scripts/fresh-env.sh",
-    "ai:lint": "node .ia-doc/scripts/lint-docs.js",
-    "ai:dashboard": "node .ia-doc/scripts/generate-dashboard.js",
-    "ai:analyze": "node .ia-doc/scripts/analyze-project.js",
-    "ai:fix-warnings": "node .ia-doc/scripts/fix-docs-warnings.js",
-    "ai:gen-docs": "node .ia-doc/scripts/generate-docs.js",
-    "ai:update-rules": "node .ia-doc/scripts/update-ai-rules.js"
+    "ai:lint": "node .ai-doc/scripts/docs/lint-docs.js",
+    "ai:dashboard": "node .ai-doc/scripts/reports/generate-dashboard.js",
+    "ai:analyze": "node .ai-doc/scripts/reports/analyze-project.js",
+    "ai:fix-warnings": "node .ai-doc/scripts/docs/fix-docs-warnings.js",
+    "ai:gen-docs": "node .ai-doc/scripts/docs/generate-docs.js",
+    "ai:update-rules": "node .ai-doc/scripts/docs/update-ai-rules.js"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",

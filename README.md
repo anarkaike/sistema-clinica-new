@@ -37,7 +37,7 @@ O propósito central do projeto é servir como uma **Implementação de Referên
 
 ## 🤖 Instruções para Agentes de IA e Humanos
 
-**⚠️ LEITURA OBRIGATÓRIA**: Antes de começar, leia o **[Manual do Operador (.ia-doc/manual)](.ia-doc/manual/README.md)**. Ele explica nossa filosofia "Docs First", o uso de Personas e os scripts de automação.
+**⚠️ LEITURA OBRIGATÓRIA**: Antes de começar, leia o **[Manual do Operador (.ai-doc/manual)](.ai-doc/manual/README.md)**. Ele explica nossa filosofia "Docs First", o uso de Personas e os scripts de automação.
 
 Sempre que ler este README.md da raiz, procure por um arquivo de identificação pessoal em `docs/10--tasks/11--coffe-break/identifications/` usando o mesmo identificador utilizado nos prefixos das tarefas (ex: `HUMAN-JUNIO.md` ou `AI-CASCADE.md`). Este arquivo contém pensamentos, rascunhos e contexto pessoal sobre o trabalho no projeto.
 
@@ -691,17 +691,17 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
     - **[`99--tmps/`](docs/99--tmps/)** _(Temporários)_
         - [`README.md`](docs/99--tmps/README.md): Área de arquivos temporários e descartáveis.
         - [`theme.json`](docs/99--tmps/theme.json): Configuração de tema temporária.
-    - **[`.ia-doc/templates/`](.ia-doc/templates/)** _(Modelos de Documentação)_
-        - [`README.md`](.ia-doc/templates/README.md): Guia de uso dos templates.
-        - [`TPL--DOC--folder-readme.md`](.ia-doc/templates/TPL--DOC--folder-readme.md): Template para README de diretório.
-        - [`TPL--DOC--entity.md`](.ia-doc/templates/TPL--DOC--entity.md): Template para documentação de Entidade.
-        - [`TPL--DOC--tech-pattern.md`](.ia-doc/templates/TPL--DOC--tech-pattern.md): Template para Padrão Técnico.
-        - [`TPL--TASK--feature.md`](.ia-doc/templates/TPL--TASK--feature.md): Template para Tarefa ou Feature.
-        - [`TPL--DOC--analysis-rfc.md`](.ia-doc/templates/TPL--DOC--analysis-rfc.md): Template para RFC ou Análise Técnica.
-        - [`TPL--DOC--user-guide.md`](.ia-doc/templates/TPL--DOC--user-guide.md): Template para Guia do Usuário.
-        - [`TPL--TASK--bug-fix.md`](.ia-doc/templates/TPL--TASK--bug-fix.md): Template para Relatório de Bug/Erro.
-        - [`TPL--DOC--business-rule.md`](.ia-doc/templates/TPL--DOC--business-rule.md): Template para Regra de Negócio.
-        - [`TPL--DOC--tech-stack.md`](.ia-doc/templates/TPL--DOC--tech-stack.md): Template para Item de Stack Tecnológica.
+    - **[`.ai-doc/templates/`](.ai-doc/templates/)** _(Modelos de Documentação)_
+        - [`README.md`](.ai-doc/templates/README.md): Guia de uso dos templates.
+        - [`TPL--DOC--folder-readme.md`](.ai-doc/templates/TPL--DOC--folder-readme.md): Template para README de diretório.
+        - [`TPL--DOC--entity.md`](.ai-doc/templates/TPL--DOC--entity.md): Template para documentação de Entidade.
+        - [`TPL--DOC--tech-pattern.md`](.ai-doc/templates/TPL--DOC--tech-pattern.md): Template para Padrão Técnico.
+        - [`TPL--TASK--feature.md`](.ai-doc/templates/TPL--TASK--feature.md): Template para Tarefa ou Feature.
+        - [`TPL--DOC--analysis-rfc.md`](.ai-doc/templates/TPL--DOC--analysis-rfc.md): Template para RFC ou Análise Técnica.
+        - [`TPL--DOC--user-guide.md`](.ai-doc/templates/TPL--DOC--user-guide.md): Template para Guia do Usuário.
+        - [`TPL--TASK--bug-fix.md`](.ai-doc/templates/TPL--TASK--bug-fix.md): Template para Relatório de Bug/Erro.
+        - [`TPL--DOC--business-rule.md`](.ai-doc/templates/TPL--DOC--business-rule.md): Template para Regra de Negócio.
+        - [`TPL--DOC--tech-stack.md`](.ai-doc/templates/TPL--DOC--tech-stack.md): Template para Item de Stack Tecnológica.
 
 ---
 

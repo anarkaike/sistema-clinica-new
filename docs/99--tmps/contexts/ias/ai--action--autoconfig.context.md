@@ -8,7 +8,7 @@ Siga rigorosamente este roteiro para executar esta ação:
 
 ### 1. 📖 Leitura da Fonte
 Confirme que você tem acesso à fonte da verdade:
-*   Arquivo: `.ia-doc/ai-instructions.md`
+*   Arquivo: `.ai-doc/ai-instructions.md`
 *   Ação: Leia o arquivo para garantir que não está vazio.
 
 ### 2. ⚙️ Execução de Script
@@ -16,7 +16,7 @@ Confirme que você tem acesso à fonte da verdade:
 Execute o script de sincronização:
 
 ```bash
-node .ia-doc/scripts/update-ai-rules.js
+node .ai-doc/scripts/update-ai-rules.js
 ```
 
 ### 3. 🔍 Verificação de Impacto
@@ -33,7 +33,7 @@ Informe ao usuário:
 
 > **✨ Regras de IA Sincronizadas**
 >
-> Todas as IDEs agora estão operando com a versão mais recente das instruções definidas em `.ia-doc/ai-instructions.md`.
+> Todas as IDEs agora estão operando com a versão mais recente das instruções definidas em `.ai-doc/ai-instructions.md`.
 >
 > **Arquivos Atualizados:**
 > *   [x] Trae (`.trae/rules/project_rules.md`)
