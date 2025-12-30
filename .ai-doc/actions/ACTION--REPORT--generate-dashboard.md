@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 📊 PROTOCOLO: GERAÇÃO DE DASHBOARD DE MÉTRICAS
 
 **ID:** `GERAR-DASHBOARD`
@@ -25,3 +29,11 @@ Executar a análise estatística de todas as tasks do projeto e compilar um rela
 *   Script roda sem erros.
 *   Arquivo `docs/99--metrics/dashboard.md` é atualizado.
 *   Usuário recebe insights acionáveis (ex: "Estamos acumulando muito backlog").
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

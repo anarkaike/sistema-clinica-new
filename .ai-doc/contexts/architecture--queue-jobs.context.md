@@ -12,6 +12,7 @@ tags:
 tokens_est: 560
 last_updated: 2025-12-29 02:08
 status: draft
+type: context
 ---
 
 ## 🧭 Snapshot Rápido
@@ -72,3 +73,11 @@ class NotifyUserJob implements ShouldQueue
 - [ ] Job recebe `tenant_id`/`request_id` e loga antes de executar?
 - [ ] `handle()` é idempotente e tolerante a registros inexistentes?
 - [ ] Filas estão monitoradas (Horizon/logs) e nomeadas corretamente?
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

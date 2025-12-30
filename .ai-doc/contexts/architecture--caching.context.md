@@ -12,6 +12,7 @@ tags:
 tokens_est: 520
 last_updated: 2025-12-29 02:00
 status: draft
+type: context
 ---
 
 ## 🧭 Snapshot Rápido
@@ -58,3 +59,11 @@ protected function invalidateLookupCache(?string $type): void
 - [ ] Toda leitura cacheada tem chave padronizada + TTL definido?
 - [ ] Há Observer/Event responsável por invalidar o cache nas mutações?
 - [ ] Testes cobrem cenários com cache vencido/invalidação?
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

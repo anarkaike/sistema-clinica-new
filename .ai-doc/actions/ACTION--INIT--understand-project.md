@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🔍 Action: Entender Projeto
 
 > **Objetivo**: Fornecer ao Agente de IA uma visão contextual profunda e atualizada do estado do projeto, permitindo que ele responda perguntas ou inicie tasks com precisão.
@@ -45,3 +49,11 @@ Apresente a resposta ao usuário no seguinte formato:
 
 ---
 **Nota**: Não mostre o conteúdo bruto do `.txt` a menos que solicitado. Interprete os dados.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

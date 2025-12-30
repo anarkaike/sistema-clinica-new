@@ -1,3 +1,7 @@
+---
+type: concept
+---
+
 # 🏷️ Concept: Protocolo de Nomenclatura Semântica (Dot-State)
 
 > **ID**: `CONCEPT--SYSTEM--naming-protocol.md`
@@ -76,3 +80,11 @@ Mudanças aqui representam evolução de estado. O Agente deve ser capaz de lida
 1.  **Links Internos**: Ao linkar para um arquivo que muda de estado, prefira linkar para o **Diretório** ou usar uma busca fuzzy se suportado.
     *   *Ideal*: O sistema de Actions deve atualizar os links ou o Agente deve ser inteligente o suficiente para buscar `TASK--BACKEND--optimize-query.*`.
 2.  **Duplicidade**: Nunca devem existir dois arquivos com o mesmo `TYPE--CONTEXT--NAME`, mesmo que os metadados sejam diferentes.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

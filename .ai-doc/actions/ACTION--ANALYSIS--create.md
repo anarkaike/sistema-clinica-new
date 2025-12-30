@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🔎 Protocolo: Nova Análise
 
 > **ID**: `NOVA-ANALISE`
@@ -76,3 +80,11 @@ Crie (ou atualize) o arquivo na pasta `docs/10--tasks/33--in-dev/` (como uma tas
 
 Entregue o link do documento gerado e pergunte:
 *"Gostaria de transformar a 'Recomendação' em uma Task agora? (Posso usar o fluxo NOVA-TASK-ANALISE)"*
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

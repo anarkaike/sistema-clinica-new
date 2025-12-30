@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🔍 Action: Analisar Projeto (Snapshot)
 > **ID**: `ACTION--INIT--analyze-project.md`
 > **Contexto**: Inicialização ou Reciclagem de Contexto.
@@ -31,3 +35,11 @@ Se solicitado pelo usuário, apresente um resumo estatístico:
 
 ## 🔗 Referências
 *   [Script de Análise](../scripts/analyze-project.js)
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

@@ -58,6 +58,7 @@
   "scripts_registry": {
     "analyze": "reports/analyze-project.js",
     "fix_warnings": "docs/fix-docs-warnings.js",
+    "auto_fix": "docs/auto-fix-docs.js",
     "gen_dashboard": "reports/generate-dashboard.js",
     "gen_docs": "docs/generate-docs.js",
     "lint": "docs/lint-docs.js",

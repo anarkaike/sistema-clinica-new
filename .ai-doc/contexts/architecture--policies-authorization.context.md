@@ -11,6 +11,7 @@ tags:
 tokens_est: 560
 last_updated: 2025-12-29 02:12
 status: draft
+type: context
 ---
 
 ## 🧭 Snapshot Rápido
@@ -64,3 +65,11 @@ class ServicePolicy
 ## 👤 Guardiã dos Protocolos
 - **AI-COMETA** (@docs/10--tasks/11--coffe-break/identifications/AI-COMETA.md) mantém o protocolo de tasks e monitora a estabilidade dos testes críticos (MailerSend, PostgreSQL).
 - Sempre alinhe atualizações de Policies/Authorization com o fluxo oficial em `docs/10--tasks` e registre resultados no plano ativo (`docs/80--analyses-wip`). Isso garante rastreabilidade e handoff limpo entre agentes.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

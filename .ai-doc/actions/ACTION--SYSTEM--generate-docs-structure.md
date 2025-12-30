@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🏗️ Action: Gerar Documentação
 
 > **Objetivo**: Construir ou reconstruir a estrutura de documentação do projeto, garantindo que ela reflita a "Single Source of Truth" definida no Engine.
@@ -53,3 +57,11 @@ Para adicionar uma nova pasta ou arquivo padrão à documentação de todos:
 3.  Pronto! Na próxima execução do script, essa nova estrutura será replicada.
 
 > **Nota**: O script **não sobrescreve** arquivos existentes no destino, apenas cria o que estiver faltando. Isso garante que o trabalho manual não seja perdido.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+
