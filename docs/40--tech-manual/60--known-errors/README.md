@@ -21,7 +21,7 @@ author: Sistema Clínica Team
 Base de conhecimento para erros que já foram diagnosticados e resolvidos, ou limitações conhecidas do sistema.
 
 ## 🐛 Como reportar
-Use o template `06-bug-error.md` na pasta `10--tasks/55--new` para novos bugs. Quando resolvidos e documentados, mova para cá se for um conhecimento útil de longo prazo.
+Use o template `TPL--TASK--bug-fix.md` na pasta `10--tasks/55--new` para novos bugs. Quando resolvidos e documentados, mova para cá se for um conhecimento útil de longo prazo.
 
 ## 📚 Catálogo de Erros
 
@@ -36,5 +36,5 @@ Use o template `06-bug-error.md` na pasta `10--tasks/55--new` para novos bugs. Q
 *   **Solução**: Passar `business_id` no construtor do Job e carregar manualmente (Veja **[Multi-Tenancy](../20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**).
 
 ## 🔗 Links Relacionados
-*   [Template de Bug Report](../../doc-templates/06-bug-error.md)
+*   [Template de Bug Report](../../doc-templates/TPL--TASK--bug-fix.md)
 

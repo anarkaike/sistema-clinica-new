@@ -23,7 +23,7 @@ Analise o documento fonte e extraia:
 
 ### 3. 📝 Criação da Task
 
-Execute o protocolo **[NOVA-TASK](ai-new-task-action.md)**, mas **preenchendo automaticamente** os campos com base na análise:
+Execute o protocolo **[NOVA-TASK](ACTION--TASK--create-new.md)**, mas **preenchendo automaticamente** os campos com base na análise:
 
 *   **Título**: Derivado do título da análise.
 *   **Contexto**: Resumo da análise + Link para o arquivo original (Rastreabilidade).

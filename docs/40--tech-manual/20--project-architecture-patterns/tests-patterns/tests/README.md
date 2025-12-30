@@ -15,7 +15,7 @@ Exemplo: `phpunit-UserControllerCreateTest.md` documenta o arquivo `tests/Featur
 
 ## Template
 
-Utilize o template oficial **[Teste Automatizado](../../../../../doc-templates/09-automated-test.md)** (`09-automated-test.md`) como base para criar novas documentações.
+Utilize o template oficial **[Teste Automatizado](../../../../../doc-templates/TPL--DOC--test-case.md)** (`TPL--DOC--test-case.md`) como base para criar novas documentações.
 
 ## Como Contribuir
 

@@ -52,7 +52,7 @@ Cada contexto deve seguir este layout (use/ajuste o template em `docs/doc-templa
 5. **Filhos & Dependências** – tabela ou lista com `link -> descrição`.
 6. **Logs / Exemplos** (opcional) – como aplicar, snippets de resposta.
 
-## 🔗 Integração com `.ai-doc-smart/actions`
+## 🔗 Integração com `.ia-doc/actions`
 
 - As actions atuais podem **referenciar contextos** citando caminhos absolutos:  
   `Use o contexto [Project Bootstrap](docs/99--tmps/contexts/project/bootstrap/README.md)`.
@@ -65,4 +65,4 @@ Cada contexto deve seguir este layout (use/ajuste o template em `docs/doc-templa
 2. **Inventariar** os contextos existentes em `ias/`, `project/`, `reports/`, `tasks/` para garantir que cada um segue este guia.
 3. **Documentar** futuramente tipos especiais (checklists/playbooks) se surgirem.
 
-> Qualquer novo contexto deve ser registrado aqui e citado pelas ações relevantes em `.ai-doc-smart/actions` para manter consistência entre agentes.
+> Qualquer novo contexto deve ser registrado aqui e citado pelas ações relevantes em `.ia-doc/actions` para manter consistência entre agentes.

@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "system": {
+    "name": "AI-Smart-Doc",
+    "codename": "AI-OS",
+    "root": ".ia-doc"
+  },
+  "paths": {
+    "concepts": ".ia-doc/concepts",
+    "templates": ".ia-doc/templates",
+    "actions": ".ia-doc/actions",
+    "contexts": ".ia-doc/contexts",
+    "reports": ".ia-doc/reports",
+    "manual": ".ia-doc/manual",
+    "tasks": ".ia-doc/tasks",
+    "changelog": ".ia-doc/changelog",
+    "analysis": ".ia-doc/analysis",
+    "memory": ".ia-doc/memory",
+    "ai_scripts": ".ia-doc/scripts",
+    "src": "src"
+  },
+  "naming_convention": {
+    "pattern": "TYPE--CONTEXT--NAME.status.variant.ext",
+    "separators": {
+      "segment": "--",
+      "metadata": "."
+    },
+    "types": [
+      "ACTION",
+      "CONCEPT",
+      "TASK",
+      "TPL",
+      "DOC",
+      "SPACE"
+    ],
+    "contexts": [
+      "SYSTEM",
+      "BACKEND",
+      "FRONTEND",
+      "USER",
+      "INIT",
+      "SPACE"
+    ]
+  },
+  "aliases": {
+    "@root": ".",
+    "@smart": ".ia-doc",
+    "@docs": ".ia-doc",
+    "@src": "src"
+  },
+  "action_spaces": {
+    "root": "ACTION--SPACE--root.md",
+    "scaffold": "ACTION--SPACE--scaffold.md",
+    "quality": "ACTION--SPACE--quality.md",
+    "knowledge": "ACTION--SPACE--knowledge.md"
+  },
+  "scripts_registry": {
+    "analyze": "analyze-project.js",
+    "fix_warnings": "fix-docs-warnings.js",
+    "gen_dashboard": "generate-dashboard.js",
+    "gen_docs": "generate-docs.js",
+    "lint": "lint-docs.js",
+    "migrate_refs": "migrate-references.js",
+    "migrate_types": "migrate-template-type.js",
+    "read_memory": "read-memory.js",
+    "setup_windsurf": "setup-windsurf.js",
+    "update_rules": "update-ai-rules.js"
+  }
+}
