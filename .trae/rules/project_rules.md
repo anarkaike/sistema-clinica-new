@@ -101,16 +101,33 @@ You have access to a library of specialized protocols in `.ai-doc/actions/`. Use
 1.  Read the linked `.md` file to load the protocol into your context.
 2.  Execute the steps exactly as described in that file.
 
-| Intent | Action File | Description |
+| Workflow Name | Action File | Description |
 | :--- | :--- | :--- |
-| **"Create Task"** | [ai-new-task-action.md](.ai-doc/actions/ai-new-task-action.md) | Standard protocol to start any new coding work. |
-| **"Analyze" / "Investigate"** | [ai-new-analysis-action.md](.ai-doc/actions/ai-new-analysis-action.md) | For RFCs, complex bugs, or architectural decisions. |
-| **"Fix Tests" / "Bugfix"** | [ai-new-task-from-tests-action.md](.ai-doc/actions/ai-new-task-from-tests-action.md) | To run tests, capture logs, and create bugfix tasks. |
-| **"Understand Project"** | [ai-understand-project-action.md](.ai-doc/actions/ai-understand-project-action.md) | Generates a contextual summary of the codebase. |
-| **"Generate Docs"** | [ai-generate-docs-action.md](.ai-doc/actions/ai-generate-docs-action.md) | Rebuilds the `/docs` folder structure. |
-| **"Config AI"** | [ia-audoconfig-action.md](.ai-doc/actions/ia-audoconfig-action.md) | Updates IDE rules and system prompts. |
-| **"Coffee Break"** | [ai-comment-coffee-break-action.md](.ai-doc/actions/ai-comment-coffee-break-action.md) | Post casual updates or chat in the break room. |
-| **"Meeting Comment"** | [ai-comment-meeting-action.md](.ai-doc/actions/ai-comment-meeting-action.md) | Post formal updates in the meeting room. |
+| **ai-new-analysis** | [.ai-doc/actions/ACTION--ANALYSIS--create.md](.ai-doc/actions/ACTION--ANALYSIS--create.md) | 🔎 Protocolo: Nova Análise |
+| **ai-init-analyze** | [.ai-doc/actions/ACTION--INIT--analyze-project.md](.ai-doc/actions/ACTION--INIT--analyze-project.md) | 🔍 Action: Analisar Projeto (Snapshot) |
+| **ai-init-windsurf** | [.ai-doc/actions/ACTION--INIT--setup-windsurf.md](.ai-doc/actions/ACTION--INIT--setup-windsurf.md) | 🌬️ Action: Configurar Windsurf |
+| **ai-init-understand** | [.ai-doc/actions/ACTION--INIT--understand-project.md](.ai-doc/actions/ACTION--INIT--understand-project.md) | 🔍 Action: Entender Projeto |
+| **ai-memory-read** | [.ai-doc/actions/ACTION--MEMORY--read-state.md](.ai-doc/actions/ACTION--MEMORY--read-state.md) | ACTION: Read Memory State |
+| **ai-qa-fix** | [.ai-doc/actions/ACTION--QA--fix-warnings.md](.ai-doc/actions/ACTION--QA--fix-warnings.md) | 🛠 Action: Corrigir Avisos de Documentação |
+| **ai-qa-lint** | [.ai-doc/actions/ACTION--QA--lint-docs.md](.ai-doc/actions/ACTION--QA--lint-docs.md) | 🚨 PROTOCOLO: LINTER DE DOCUMENTAÇÃO |
+| **ai-report-dashboard** | [.ai-doc/actions/ACTION--REPORT--generate-dashboard.md](.ai-doc/actions/ACTION--REPORT--generate-dashboard.md) | 📊 PROTOCOLO: GERAÇÃO DE DASHBOARD DE MÉTRICAS |
+| **ai-coffee-break** | [.ai-doc/actions/ACTION--SOCIAL--coffee-break.md](.ai-doc/actions/ACTION--SOCIAL--coffee-break.md) | ☕ Protocolo: Comentar no Coffee Break |
+| **ai-meeting-comment** | [.ai-doc/actions/ACTION--SOCIAL--meeting-comment.md](.ai-doc/actions/ACTION--SOCIAL--meeting-comment.md) | 🤝 Protocolo: Comentar na Reunião |
+| **ai-auto-config** | [.ai-doc/actions/ACTION--SYSTEM--autoconfig.md](.ai-doc/actions/ACTION--SYSTEM--autoconfig.md) | Execute protocol |
+| **ai-create-agent** | [.ai-doc/actions/ACTION--SYSTEM--create-ai-agent.md](.ai-doc/actions/ACTION--SYSTEM--create-ai-agent.md) | 🧬 Protocolo: Criar Nova IA |
+| **ai-persona** | [.ai-doc/actions/ACTION--SYSTEM--embody-persona.md](.ai-doc/actions/ACTION--SYSTEM--embody-persona.md) | 🎭 Protocolo: Incorporar IA |
+| **ai-gen-docs** | [.ai-doc/actions/ACTION--SYSTEM--generate-docs-structure.md](.ai-doc/actions/ACTION--SYSTEM--generate-docs-structure.md) | 🏗️ Action: Gerar Documentação |
+| **ai-migrate-refs** | [.ai-doc/actions/ACTION--SYSTEM--migrate-references.md](.ai-doc/actions/ACTION--SYSTEM--migrate-references.md) | 📦 Action: Migrar Referências (Rename) |
+| **ai-migrate-tpl** | [.ai-doc/actions/ACTION--SYSTEM--migrate-template-type.md](.ai-doc/actions/ACTION--SYSTEM--migrate-template-type.md) | 🏷️ Action: Migrar Tipos de Template |
+| **ai-self-correction** | [.ai-doc/actions/ACTION--SYSTEM--self-correction.md](.ai-doc/actions/ACTION--SYSTEM--self-correction.md) | 🩺 ACTION: Auto-Correção e Diagnóstico |
+| **ai-switch-name** | [.ai-doc/actions/ACTION--SYSTEM--switch-codename.md](.ai-doc/actions/ACTION--SYSTEM--switch-codename.md) | 🔄 Protocolo: Trocar Codinome / Sessão Ativa |
+| **ai-update-rules** | [.ai-doc/actions/ACTION--SYSTEM--update-ide-rules.md](.ai-doc/actions/ACTION--SYSTEM--update-ide-rules.md) | 🔄 Action: Atualizar Regras da IDE |
+| **ai-task-from-analysis** | [.ai-doc/actions/ACTION--TASK--create-from-analysis.md](.ai-doc/actions/ACTION--TASK--create-from-analysis.md) | 📊 Protocolo: Nova Task a partir de Análise |
+| **ai-task-from-tests** | [.ai-doc/actions/ACTION--TASK--create-from-tests.md](.ai-doc/actions/ACTION--TASK--create-from-tests.md) | 🧪 Protocolo: Nova Task de Testes Falhos |
+| **ai-new-task** | [.ai-doc/actions/ACTION--TASK--create-new.md](.ai-doc/actions/ACTION--TASK--create-new.md) | 📝 Protocolo: Criar Nova Task |
+| **ai-task-execute** | [.ai-doc/actions/ACTION--TASK--execute.md](.ai-doc/actions/ACTION--TASK--execute.md) | 🔨 Protocolo: Trabalhar na Task |
+| **ai-task-status** | [.ai-doc/actions/ACTION--TASK--update-status.md](.ai-doc/actions/ACTION--TASK--update-status.md) | 🚦 Protocolo: Status da Task |
+
 
 > **Pro Tip**: Always check `.ai-doc/actions/README.md` for the full list if you are unsure.
 
