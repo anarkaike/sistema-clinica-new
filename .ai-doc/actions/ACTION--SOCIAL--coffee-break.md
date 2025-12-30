@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # ☕ Protocolo: Comentar no Coffee Break
 
 > **ID**: `COMENTAR-COFFE-BREAK`
@@ -28,3 +32,11 @@ Adicione uma nova entrada no final do arquivo `BREAK-ROOM.md` seguindo o formato
 ### 3. 🗣️ Resposta (Opcional)
 
 Se você estiver "Incorporado" em uma IA, pode adicionar uma resposta logo abaixo no mesmo formato.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

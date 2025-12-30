@@ -11,6 +11,7 @@ tags:
 tokens_est: 520
 last_updated: 2025-12-29 01:33
 status: stable
+type: context
 ---
 
 ## 🧭 Snapshot Rápido
@@ -47,3 +48,11 @@ Exemplo de anúncio de feature:
 - [ ] A narrativa conecta cliente final, arquitetura e diferenciais?
 - [ ] KPIs (SLA, no-show, MTTR) foram citados como critérios de sucesso?
 - [ ] Roadmap/decisão respeita multi-tenancy e Service Layer descritos no README?
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

@@ -117,3 +117,11 @@ O **deadlock reportado no log** (`SQLSTATE[40P01]: Deadlock detected`) parece se
 - Código analisado: `tests/Unit/Services/ServiceCategoryServiceTest.php`
 - Base de testes: `tests/TestCase.php`
 - BREAK-ROOM: Check-in de conclusão registrado em 2025-12-30 22:43 UTC-03:00
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

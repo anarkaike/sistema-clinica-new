@@ -10,6 +10,7 @@ tags:
 tokens_est: 580
 last_updated: 2025-12-29 01:52
 status: draft
+type: context
 ---
 
 ## 🧭 Snapshot Rápido
@@ -64,3 +65,11 @@ public function updateWithMerge(Business $business, array $data): Business
 - [ ] A lógica envolve múltiplos Models/integrações ou transações?
 - [ ] Existe teste unitário/feature cobrindo o Service?
 - [ ] Reporting Services foram documentados e têm queries otimizadas?
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

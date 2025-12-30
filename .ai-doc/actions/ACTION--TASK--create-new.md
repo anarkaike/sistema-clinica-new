@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 📝 Protocolo: Criar Nova Task
 
 > **ID**: `NOVA-TASK`
@@ -103,3 +107,11 @@ start_date: {YYYY-MM-DD}
 Após criar o arquivo:
 1.  Confirme a criação para o usuário com o link do arquivo.
 2.  Pergunte: *"Deseja que eu comece a executar o primeiro item do checklist agora?"*
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

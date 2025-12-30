@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🔄 Action: Atualizar Regras da IDE
 > **ID**: `ACTION--SYSTEM--update-ide-rules.md`
 > **Contexto**: Sincronização de regras do AI-Smart-Doc com o contexto da IDE (Cursor, Windsurf, Trae).
@@ -35,3 +39,11 @@ Se possível, solicite ao usuário para reiniciar a janela ou recarregar o conte
 ## 🔗 Referências
 *   [Script de Atualização](../scripts/update-ai-rules.js)
 *   [Prompt Mestre](../ai-instructions.md)
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

@@ -1,3 +1,7 @@
+---
+type: concept
+---
+
 # 🧠 RFC: AI-Smart-Doc System Architecture (v3)
 
 > **Status**: Ativo / Evolução
@@ -111,3 +115,11 @@ A pasta `concepts/` serve como a "Memória de Longo Prazo" do sistema. Actions c
 3.  [ ] **Kernel Core**: Criar `ai-manifest.json` e `ACTION--SPACE--root.md`.
 4.  [ ] **Migration**: Renomear templates e actions antigas para o novo padrão.
 5.  [ ] **Tooling**: Atualizar scripts JS para ler o novo padrão de nomes.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

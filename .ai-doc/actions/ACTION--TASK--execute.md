@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🔨 Protocolo: Trabalhar na Task
 
 > **ID**: `TRABALHAR-TASK`
@@ -30,3 +34,11 @@
 ### 4. 🔄 Continuidade
 
 Pergunte: *"Item concluído. Deseja ir para o próximo passo?"*
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

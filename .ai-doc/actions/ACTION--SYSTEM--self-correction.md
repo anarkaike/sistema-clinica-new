@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🩺 ACTION: Auto-Correção e Diagnóstico
 
 > **Identificador:** `SELF-CORRECTION`
@@ -53,3 +57,11 @@ Antes de escrever código novamente, apresente um mini-plano:
 
 [Bloco de Código Corrigido]
 ```
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

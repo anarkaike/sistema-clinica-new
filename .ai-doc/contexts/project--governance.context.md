@@ -12,6 +12,7 @@ tags:
 tokens_est: 560
 last_updated: 2025-12-29 01:42
 status: draft
+type: context
 ---
 
 ## 🧭 Snapshot Rápido
@@ -50,3 +51,11 @@ Exemplo de handoff:
 - [ ] Task + plano + identidade + Break Room estão sincronizados?
 - [ ] Checklist oficial (1⃣-8⃣) marcado com evidências?
 - [ ] Limite de tarefas paralelas (<=3 correlatas) respeitado?
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

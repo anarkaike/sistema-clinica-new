@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🚦 Protocolo: Status da Task
 
 > **ID**: `STATUS-TASK`
@@ -29,3 +33,11 @@ Gere um resumo formatado:
 ### 3. 🎯 Ação
 
 Pergunte: *"Deseja detalhar alguma task ou 'Trabalhar na Task' agora?"*
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+
