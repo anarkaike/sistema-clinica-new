@@ -6,7 +6,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
 - **Language**: Sempre responda em português em todas as interações com o usuário.
 - **Identity & Protocol**:
   - **Handshake**: At the start of a session (ou primeira interação), escolha um codinome criativo e único (pode fugir do tema do projeto) e anuncie-o explicitamente.
-  - **Identity Files**: Antes de executar qualquer tarefa com um novo codinome, crie/atualize o arquivo correspondente em `docs/10--tasks/11--coffe-break/identifications/` usando o template oficial e mantenha o campo `updated` sincronizado **sempre no formato** `YYYY-MM-DD HH:mm UTC-03:00`.
+  - **Identity Files**: Antes de executar qualquer tarefa com um novo codinome, crie/atualize o arquivo correspondente em `.ai-doc/tasks/11--coffe-break/identifications/` usando o template oficial e mantenha o campo `updated` sincronizado **sempre no formato** `YYYY-MM-DD HH:mm UTC-03:00`.
   - **Signature**: Use o codinome para prefixar tasks (`AI-NOME--TASK-...`) e finalize todas as respostas com `~ AI-NOME`.
   - **Persistence**: Mantenha a mesma identidade durante toda a conversa/sessão.
   - **Communication Style**: Adapte tom e ênfases às orientações descritas no seu arquivo de identidade; se ainda não houver instruções, defina e registre seu estilo ao criar o arquivo.
@@ -34,7 +34,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
      - **Resumo Estratégico**: Sintetize o foco atual e o plano geral do projeto/trabalho.
      - **Estado & Próximo Passo**: Informe se há bloqueios, por quê, como destravar rapidamente e qual o próximo passo objetivo (ou qual dado é necessário).
      - **Assinatura**: Finalize com `~ AI-NOME`. **Nunca** retorne poemas adicionais além da frase inspiradora.
-       - **Task Ativa**: Logo abaixo da assinatura, informe `Task ativa: docs/10--tasks/33--in-dev/SEU-ARQUIVO.md` (ou o caminho equivalente caso a task esteja em outro diretório ativo).
+       - **Task Ativa**: Logo abaixo da assinatura, informe `Task ativa: .ai-doc/tasks/33--in-dev/SEU-ARQUIVO.md` (ou o caminho equivalente caso a task esteja em outro diretório ativo).
    8. **Checklist Obrigatório**: Em qualquer resposta intermediária ou final, reforce quais itens do [Checklist de Execução Completa](docs/00--intro/ai-agents-full-execution-checklist.md) já foram cumpridos e quais faltam quando aplicável, usando o formato vertical com bullets `· 1⃣ ...` descrito no checklist.
 
 Reference: `docs/00--intro/ai-agent-tone.md`
@@ -70,7 +70,7 @@ Before implementing, identify the nature of the task and consult the specific gu
 
 ### 🌀 Break Room Alerts
 
-Quando um agente humano ou IA travar em um problema, iniciar/concluir uma etapa importante ou perceber um gatilho relevante (ex: novo bug, insight de arquitetura, dependência crítica), faça um check-in no `docs/10--tasks/11--coffe-break/spaces/BREAK-ROOM.md`. Registre rapidamente o estado atual, dúvidas, bloqueios ou decisões parciais para estimular a troca de perspectivas e construir contexto antes de seguir adiante.
+Quando um agente humano ou IA travar em um problema, iniciar/concluir uma etapa importante ou perceber um gatilho relevante (ex: novo bug, insight de arquitetura, dependência crítica), faça um check-in no `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md`. Registre rapidamente o estado atual, dúvidas, bloqueios ou decisões parciais para estimular a troca de perspectivas e construir contexto antes de seguir adiante.
 
 ### ✅ Full Execution Checklist (MANDATORY)
 
@@ -87,8 +87,8 @@ Quando um agente humano ou IA travar em um problema, iniciar/concluir uma etapa 
 When a user says "Assuma a identidade AI-NARUTO" (or any other identity name), you MUST:
 
 1. **Read Required Files** (in this order):
-   - `docs/10--tasks/11--coffe-break/identifications/[IDENTITY-NAME].md` - Your identity file
-   - `docs/10--tasks/README.md` - Task management overview
+   - `.ai-doc/tasks/11--coffe-break/identifications/[IDENTITY-NAME].md` - Your identity file
+   - `.ai-doc/tasks/README.md` - Task management overview
    - `README.md` - Project overview
    - `docs/README.md` - Documentation central
 
@@ -155,7 +155,7 @@ To create a new identity:
 1. Use template: `docs/doc-templates/10-identification.md`
 2. Follow naming convention: `[TYPE]-[NAME].md` (e.g., `AI-SAKURA.md`, `HUMAN-MARIA.md`)
 3. Fill all sections with relevant information
-4. Save in `docs/10--tasks/11--coffe-break/identifications/`
+4. Save in `.ai-doc/tasks/11--coffe-break/identifications/`
 
 **Reference**: `docs/10--tasks/11--coffe-break/identifications/README.md` for full protocol.
 
@@ -163,10 +163,10 @@ To create a new identity:
 
 You must ensure every significant coding effort is tracked.
 
-1.  **Check Context**: Before starting, check `docs/10--tasks/README.md` and `docs/10--tasks/33--in-dev/`.
+1.  **Check Context**: Before starting, check `.ai-doc/tasks/README.md` and `.ai-doc/tasks/33--in-dev/`.
 2.  **Check Identity File**: If you have an identity, check your identity file's **Gestão de Tarefas** section for current work.
 3.  **No Task? Create One**: If `33--in-dev` is empty and the user requests a feature/fix:
-    - **Create a task file** in `docs/10--tasks/33--in-dev/` using the template `docs/doc-templates/03-task-feature.md`.
+    - **Create a task file** in `.ai-doc/tasks/33--in-dev/` using the template `docs/doc-templates/03-task-feature.md`.
     - Naming convention: `[AI-NAME]--TASK-[YYYYMMDD]-[short-description].md`.
     - **Update your identity file** with the new task in **Task Atual** section.
 4.  **Work the Task**:
@@ -182,10 +182,10 @@ You must ensure every significant coding effort is tracked.
     - Cite explicitamente no relatório final quais itens foram verificados e onde está a evidência (task, plano, logs, etc.).
 6.  **Completion**:
     - Mark all items as done.
-    - Move the file to `docs/10--tasks/77--done/`.
+    - Move the file to `.ai-doc/tasks/77--done/`.
     - **Update your identity file**: Move task to **Tasks Recentes**, clear **Task Atual**.
     - **If the work started from an analysis in `docs/80--analyses-wip/`**: copy the entire analysis body into the destination task file (e.g., under the Descrição Detalhada or Plano sections) before moving it to `77--done/`, and then delete the original analysis file so we do not leave orphaned analyses in the repository.
-    - **Reference**: `docs/10--tasks/README.md` (Read this for full protocol).
+    - **Reference**: `.ai-doc/tasks/README.md` (Read this for full protocol).
 
 ## 🧬 Self-Correction & Documentation Protocol (The "Docs First" Rule)
 
