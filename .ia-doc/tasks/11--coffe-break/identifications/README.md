@@ -13,7 +13,7 @@ status: active
 
 **Arquivos pessoais de identificação contendo pensamentos, rascunhos e contexto individual sobre o trabalho no projeto.**
 
-> 📅 **Última Atualização**: 2025-12-28 | 👤 **Responsável**: Equipe de Desenvolvimento
+> 📅 **Última Atualização**: 2025-12-29 22:18 UTC-03:00 | 👤 **Responsável**: Equipe de Desenvolvimento
 
 ---
 
@@ -58,7 +58,7 @@ Regras específicas para arquivos nesta pasta:
     - **Daily**: Atualizar no início de cada sessão de trabalho
     - **Task Atual**: Atualizar sempre que mudar de tarefa
     - **Mesa de Raciocínio**: Atualizar durante investigações complexas
-    - **Metadados (frontmatter)**: Atualizar `updated` em toda modificação
+    - **Metadados (frontmatter)**: Atualizar `updated` em toda modificação, usando sempre o formato `YYYY-MM-DD HH:mm UTC-03:00`
 4.  **Conteúdo Pessoal**: Mantenha o tom profissional mas pessoal. Inclua pensamentos sobre arquitetura, desafios técnicos e ideias inovadoras.
 5.  **Privacidade**: Compartilhe apenas informações apropriadas para o contexto profissional.
 
