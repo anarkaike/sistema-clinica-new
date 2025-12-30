@@ -7,17 +7,19 @@ updated: 2025-12-28 18:46
 status: in_progress
 ---
 
-## 🎯 Objetivo
+## Contexto
+- Após correção do `RegistrationSecurityTest`, a suíte completa ainda retorna 35 falhas.
+- Principais erros: 422 inesperado ao salvar unidade com campos opcionais, respostas JSON divergentes no fluxo web e uso da rota `/v1/auth/register-user` que não existe.
+
+## Análise Profunda
+
+### 🎯 Objetivo
 Fechar o ciclo de falhas nos testes `tests/Feature/Auth`, priorizando:
 1. `BusinessRegistrationServiceTest`
 2. `BusinessRegistrationWebRouteTest`
 3. `UserRegistrationEdgeCasesTest`
 
-## 🧭 Contexto
-- Após correção do `RegistrationSecurityTest`, a suíte completa ainda retorna 35 falhas.
-- Principais erros: 422 inesperado ao salvar unidade com campos opcionais, respostas JSON divergentes no fluxo web e uso da rota `/v1/auth/register-user` que não existe.
-
-## ✅ Checklist de Ação
+### ✅ Checklist Operacional
 1. [x] Mapear requisitos dos testes pendentes e validar rota/endpoint esperados.
 2. [x] Ajustar `UserRegistrationEdgeCasesTest` (rota correta + asserts coerentes com validação atual).
 3. [x] Revisar `BusinessRegistrationService` para aceitar campos opcionais conforme payload completo.
@@ -30,10 +32,24 @@ Fechar o ciclo de falhas nos testes `tests/Feature/Auth`, priorizando:
 10. [ ] Corrigir `RegistrationUpdateOrCreateTest` (membership via `updateOrCreate`).
 11. [ ] Rodar `php artisan test tests/Feature/Auth/RegistrationUpdateOrCreateTest.php`.
 
-## 🚧 Riscos & Dependências
+### 🚧 Riscos & Dependências
 - Diferentes rotas (`/api/v1` vs `/v1`) podem exigir alias em `routes/api.php`.
 - Ajustes no serviço podem afetar registros reais; manter coverage e rodar migrações.
 
-## 📝 Notas
+### 📝 Notas
 - Atualizar este plano a cada etapa concluída.
 - Registrar insights críticos no `BREAK-ROOM` se surgir novo bloqueio.
+
+---
+
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:05 | 1.1.0 | AI-HOKAGE / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |

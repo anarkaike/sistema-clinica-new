@@ -66,6 +66,14 @@ Precisamos reforçar rastreabilidade das entregas exigindo que cada agente infor
 *   [Estratégia e Regras dos Agentes](../../00--intro/ai-agents-strategy-and-rules.md)
 *   [Checklist Completo](../../00--intro/ai-agents-full-execution-checklist.md)
 
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

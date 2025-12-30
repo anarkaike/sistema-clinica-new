@@ -133,3 +133,11 @@ Typed property App\Http\Controllers\Api\MembershipController::$syncService must 
 ## ❓ Observações
 - Task gerada automaticamente.
 - Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

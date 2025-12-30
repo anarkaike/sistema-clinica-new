@@ -15,6 +15,12 @@ Garantir que `BusinessUnitRelationsTest` (linhas 238/254) e `BusinessUnitScopesT
 - Lote anterior (001–003) já ajustou `BusinessUnitFactory` → `Business::factory()`; precisamos confirmar se ainda falta seed/relacionamento em `MarketVertical` para esses cenários.
 - Tasks ativas: IDs 007, 008 (BusinessUnitRelations) e 009 (BusinessUnitScopes).
 
+## 🕵️ Análise Profunda
+### 🏗️ Estrutura e Dependências
+- **Classes Afetadas**: `BusinessUnitRelationsTest`, `BusinessUnitScopesTest`.
+- **Causa Raiz**: O setup dos testes cria `BusinessUnit` que depende de `MarketVertical`. O factory de `MarketVertical` pode não estar criando a tradução associada (`market_vertical_translations`), ou o teste espera que ela exista implicitamente.
+- **Solução Proposta**: Garantir que o `MarketVerticalFactory` use `afterCreating` ou estados para popular a tabela de traduções, essencial para ambientes estritos como Postgres.
+
 ## ✅ Checklist de Ações
 - [x] Reproduzir falhas: `php artisan test --filter=BusinessUnitRelationsTest` (linhas 238/254) e `--filter=BusinessUnitScopesTest`.
 - [x] Auditar migrations/factories de `market_verticals` e `market_vertical_translations` (incluir seed mínimo via factory ou seeder dedicado).
@@ -27,3 +33,15 @@ Garantir que `BusinessUnitRelationsTest` (linhas 238/254) e `BusinessUnitScopesT
 - Testes citados passam isoladamente e na suíte completa.
 - Factories garantem dados multilíngues consistentes para `market_verticals`.
 - Tasks 007–009 movidas para `77--done` com resultados rastreáveis.
+
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
+
+## 📜 Histórico de Alterações
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:30 | 1.1.0 | AI-OrionZen / Junio | Adição de Análise Profunda e padronização. |
+| 2025-12-29 01:47 | 1.0.0 | AI-OrionZen | Criação inicial. |

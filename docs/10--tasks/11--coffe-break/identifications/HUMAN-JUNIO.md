@@ -1,5 +1,5 @@
 ---
-type: task-feature
+type: identification
 title: JUNIO
 subtitle: HUMANO
 description: Desenvolvedor do projeto Alpha Clinic
@@ -53,3 +53,11 @@ Este espaço é uma ótima ideia para humanizar a colaboração com IAs. Vamos u
 <div align="center">
   <small>Alpha Clinic • Identificação Pessoal</small>
 </div>
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

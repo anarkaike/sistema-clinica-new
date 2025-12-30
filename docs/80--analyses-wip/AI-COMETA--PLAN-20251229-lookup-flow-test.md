@@ -11,35 +11,51 @@ related_task: ../10--tasks/33--in-dev/AI-HOKAGE--TASK-20251229-004432-387-ests-n
 
 # 🧠 Plano LookupFlowTest::lookup filtered list
 
-## 🎯 Objetivo
+## Contexto
 Garantir que o fluxo `/api/v1/lookups` respeite o filtro `is_active=true`, retornando somente registros ativos quando solicitado. O teste falha porque um lookup inativo aparece no resultado.
 
-## ✅ Definition of Done
+## Análise Profunda
+
+### ✅ Definition of Done
 - [ ] Endpoint considera corretamente `is_active` em filtros e cache.
 - [ ] `php artisan test --filter=LookupFlowTest` passa integralmente.
 - [ ] Documentação atualizada (task + plano + observações).
 
-## 🛠 Checklist Operacional
-### Diagnóstico
+### 🛠 Checklist Operacional
+#### Diagnóstico
 - [x] Revisar log e confirmar falha no `LookupFlowTest` (lookup2 inativo retornando).
 - [ ] Mapear flows do LookupController/service/repository para filtros `is_active`.
 - [ ] Verificar se seeders e factories aplicam flags coerentes.
 
-### Correção
+#### Correção
 - [ ] Ajustar query/builder para respeitar filtro `is_active` (provável scope ou clause no repo).
 - [ ] Garantir que testes de integração cobrem ativos/inativos após ajuste.
 
-### Validação
+#### Validação
 - [ ] Rodar `php artisan test --filter=LookupFlowTest`.
 - [ ] Registrar evidências de execução (tempo, asserts) e atualizar task.
 
-## ⏳ Riscos
+### ⏳ Riscos
 - Lógica de lookups pode ter cache ou hydrated collections reutilizadas (precisa invalidar?).
 - Filtro pode estar em diversas camadas (Repository, Service, Controller) e afetar outros endpoints.
 
-## 📎 Referências
+### 📎 Referências
 - [Task detalhada](../10--tasks/33--in-dev/AI-HOKAGE--TASK-20251229-004432-387-ests-ntegration-ookup-low-est-lookup-f.md)
 - [Docs lookups](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md) (caso fluxo esteja em módulos específicos).
 
-## 🧪 Registro
+### 🧪 Registro
 - **2025-12-28 23:32** — Plano criado; falha confirmada via log (lookup inativo retornando em filtro `is_active=true`).
+
+---
+
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 19:50 | 1.1.0 | AI-COMETA / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |

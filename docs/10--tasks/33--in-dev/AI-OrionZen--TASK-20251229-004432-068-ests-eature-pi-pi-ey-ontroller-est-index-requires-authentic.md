@@ -1,17 +1,17 @@
 ---
 type: task-feature
-title: Task 20251229-004432 - Corrigir Tests\Unit\Services\SyncServiceTest::sync uses repository mappin…
+title: Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::index requires authentic…
 subtitle: Falha PHPUnit ()
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
 author: AI-HOKAGE
 status: backlog
 ---
 
-> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Unit\Services\SyncServiceTest::sync uses repository mappin…
+> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::index requires authentic…
 
-# ✅ Task: Task 20251229-004432 - Corrigir Tests\Unit\Services\SyncServiceTest::sync uses repository mappin…
+# ✅ Task: Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::index requires authentic…
 
-**Corrigir o teste `Tests\Unit\Services\SyncServiceTest::sync uses repository mappin…` que falhou durante a última execução completa do PHPUnit.**
+**Corrigir o teste `Tests\Feature\Api\ApiKeyControllerTest::index requires authentic…` que falhou durante a última execução completa do PHPUnit.**
 
 > 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
 >
@@ -21,28 +21,27 @@ status: backlog
 ---
 
 ## 📌 Resumo da Falha
-- **Classe**: `Tests\Unit\Services\SyncServiceTest`
-- **Método**: `sync uses repository mappin…`
+- **Classe**: `Tests\Feature\Api\ApiKeyControllerTest`
+- **Método**: `index requires authentic…`
 - **Erro Reportado**: ``
 - **Log Completo**: [phpunit-full-20251228-1943.log](../../80--analyses-wip/phpunit-full-20251228-1943.log)
 
 ## 🧪 Log Bruto
 ```text
-FAILED  Tests\Unit\Services\SyncServiceTest > sync uses repository mappin…   
-  Failed asserting that actual size 0 matches expected size 1.
+FAILED  Tests\Feature\Api\ApiKeyControllerTest > index requires authentic…   
+  Expected response status code [401] but received 403.
+Failed asserting that 403 is identical to 401.
 
-  at tests/Unit/Services/SyncServiceTest.php:72
-     68▕             ['appointments.appointment_id as id', 'appointments.deleted_at'],
-     69▕             null
-     70▕         );
-     71▕ 
-  ➜  72▕         $this->assertCount(1, $result['changed']);
-     73▕         $this->assertEquals($included->appointment_id, $result['changed'][0]->appointment_id);
-     74▕ 
-     75▕         $this->assertCount(1, $result['deleted']);
-     76▕         $this->assertEquals($deleted->appointment_id, $result['deleted'][0]->id);
-
-  1   tests/Unit/Services/SyncServiceTest.php:72
+  at tests/Feature/Api/ApiKeyControllerTest.php:323
+    319▕     public function test_index_requires_authentication(): void
+    320▕     {
+    321▕         $res = $this->getJson('/api/v1/api-keys');
+    322▕ 
+  ➜ 323▕         $res->assertStatus(401);
+    324▕     }
+    325▕ 
+    326▕     public function test_index_filters_by_authenticated_user_business(): void
+    327▕     {
 
   ────────────────────────────────────────────────────────────────────────────
 ```
@@ -63,3 +62,11 @@ FAILED  Tests\Unit\Services\SyncServiceTest > sync uses repository mappin…
 ## ❓ Observações
 - Task gerada automaticamente.
 - Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

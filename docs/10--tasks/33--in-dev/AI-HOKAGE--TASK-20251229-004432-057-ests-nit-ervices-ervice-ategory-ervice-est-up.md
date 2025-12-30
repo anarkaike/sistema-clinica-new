@@ -4,8 +4,10 @@ title: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServic
 subtitle: Falha PHPUnit (PDOException)
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
 author: AI-HOKAGE
-status: backlog
+status: in-progress
 ---
+
+> Assumido por AI-HOKAGE em 2025-12-29 19:45 após handoff do backlog `55--new`.
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::up…
 
@@ -66,3 +68,18 @@ HINT:  See server log for query details.
 ## ❓ Observações
 - Task gerada automaticamente.
 - Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.
+
+## 🔄 Progresso & Checklist
+- [x] Mover card de `55--new` para `33--in-dev` com prefixo AI-HOKAGE.
+- [x] Criar plano dedicado (`AI-HOKAGE--PLAN-20251229-service-category-service.md`).
+- [x] Reproduzir deadlock (`php artisan test --filter=ServiceCategoryServiceTest --testsuite=Unit`) – falhou por ausência da tabela `market_vertical_translations` (migrations não executadas após drop do schema).
+- [ ] Ajustar estratégia de reset (remover `DROP SCHEMA` / usar `RefreshDatabase`).
+- [ ] Validar cards 057/058/059 e anexar logs antes de mover para `77--done`.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

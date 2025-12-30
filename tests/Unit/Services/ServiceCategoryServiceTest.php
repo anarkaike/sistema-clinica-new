@@ -9,17 +9,16 @@ use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
 use App\Services\ServiceCategoryService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Mockery;
 use Tests\TestCase;
 
 class ServiceCategoryServiceTest extends TestCase
 {
-    use RefreshDatabase;
-
     protected ServiceCategoryRepositoryInterface $repository;
 
     protected ServiceCategoryService $service;
@@ -53,6 +52,7 @@ class ServiceCategoryServiceTest extends TestCase
         return Business::factory()->create([
             'market_vertical_id' => $mv->market_vertical_id,
             'plan_id' => $plan->plan_id,
+            'name' => 'Service Category Biz '.$counter.'-'.Str::uuid(),
         ]);
     }
 
@@ -312,9 +312,14 @@ class ServiceCategoryServiceTest extends TestCase
 
     public function test_get_categories_with_services_returns_empty_when_no_categories(): void
     {
+        ServiceCategory::query()->delete();
+
         $result = $this->service->getCategoriesWithServices();
 
-        $this->assertEmpty($result);
+        $this->assertTrue(
+            $result->isEmpty(),
+            'Expected collection to be empty when no categories exist'
+        );
         $this->assertInstanceOf(\Illuminate\Support\Collection::class, $result);
     }
 
@@ -388,6 +393,22 @@ class ServiceCategoryServiceTest extends TestCase
         $service = $found['items']->first();
         $this->assertIsFloat($service['price']);
         $this->assertEquals(100.50, $service['price']);
+    }
+
+    protected function resetTables(): void
+    {
+        DB::statement('TRUNCATE TABLE services RESTART IDENTITY CASCADE');
+        DB::statement('TRUNCATE TABLE service_translations RESTART IDENTITY CASCADE');
+        DB::statement('TRUNCATE TABLE service_categories RESTART IDENTITY CASCADE');
+        DB::statement('TRUNCATE TABLE service_category_translations RESTART IDENTITY CASCADE');
+        DB::statement('TRUNCATE TABLE business_units RESTART IDENTITY CASCADE');
+        DB::statement('TRUNCATE TABLE businesses RESTART IDENTITY CASCADE');
+        DB::statement('TRUNCATE TABLE market_verticals RESTART IDENTITY CASCADE');
+        DB::statement('TRUNCATE TABLE market_vertical_translations RESTART IDENTITY CASCADE');
+        DB::statement('TRUNCATE TABLE plans RESTART IDENTITY CASCADE');
+        DB::statement('TRUNCATE TABLE plan_translations RESTART IDENTITY CASCADE');
+        DB::statement('TRUNCATE TABLE business_unit_translations RESTART IDENTITY CASCADE');
+        DB::statement('TRUNCATE TABLE business_translations RESTART IDENTITY CASCADE');
     }
 
     public function test_get_categories_with_services_uses_specific_locale(): void

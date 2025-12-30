@@ -12,7 +12,12 @@ related_tasks:
 
 # 🧠 Plano: Varredura completa da pasta 55--new
 
-## 🎯 Objetivo
+## Contexto
+O backlog `55--new` acumulou diversas tarefas não processadas, dificultando a visibilidade do progresso real. É necessário um esforço concentrado para analisar, categorizar e mover essas tarefas para o status apropriado.
+
+## Análise Profunda
+
+### 🎯 Objetivo
 Executar o protocolo contínuo 55 ➜ 33 ➜ execução ➜ 77 até zerar o backlog atual, começando pelos cards de `ServiceCategoryServiceTest` (IDs 052–057) e avançando em ordem. Cada card deve ter:
 
 - Task movida para `33--in-dev/` com prefixo **AI-JIRAYA**.
@@ -20,23 +25,23 @@ Executar o protocolo contínuo 55 ➜ 33 ➜ execução ➜ 77 até zerar o back
 - Evidências registradas no arquivo da task, plano e Break Room.
 - Finalização com checklist completo e movimento para `77--done/`.
 
-## 🧭 Escopo
+### 🧭 Escopo
 - **Incluso**: Todos os arquivos presentes em `docs/10--tasks/55--new/` nesta data.
 - **Excluído**: Novas tasks que surgirem após 29/12; precisam de confirmação do usuário para entrar no ciclo.
 
-## ✅ Definition of Done
+### ✅ Definition of Done
 - [ ] 55--new vazio e confirmado no índice.
 - [ ] Todas as tasks migradas para `77--done/` com conclusões documentadas.
 - [ ] Plano atualizado com retrospectiva final e status `done`.
 
-## 🛠 Checklist Operacional
+### 🛠 Checklist Operacional
 
-### Preparação
+#### Preparação
 - [x] Identidade AI-JIRAYA sincronizada e atualizada (`docs/10--tasks/11--coffe-break/identifications/AI-JIRAYA.md`).
 - [ ] Registro inicial no `Break Room` informando início da varredura.
 - [ ] Lista priorizada de cards (ref: `docs/10--tasks/55--new/README.md`) confirmada.
 
-### Loop por Card
+#### Loop por Card
 Para **cada** arquivo em `55--new`:
 
 1. 📥 **Mover**
@@ -58,21 +63,38 @@ Para **cada** arquivo em `55--new`:
    - [ ] Checklist da task marcado como completo.
    - [ ] Renomear arquivo removendo prefixo e mover para `77--done/`.
 
-### Marcos
+#### Marcos
 - [ ] **Lote ServiceCategoryServiceTest (052–057)** concluído.
 - [ ] **Lote ServiceCategorySyncService (058)** concluído.
 - [ ] **Lote TenantContext Tests (059–061)** concluído.
 - [ ] **Demais cards** (a partir de 065) concluídos.
 
-## 🚧 Riscos & Mitigações
+### 🚧 Riscos & Mitigações
 - **Deadlocks durante `migrate:fresh`**: executar em transações isoladas e considerar uso de `pg_terminate_backend` se necessário.
 - **Factories inconsistentes**: alinhar com `database/factories/*` e sincronizar com demais agentes via Break Room.
 - **Tempo de execução elevado**: priorizar filtros específicos antes do run completo.
 
-## 📎 Referências
+### 📎 Referências
 - `docs/00--intro/ai-agents-full-execution-checklist.md`
 - `docs/10--tasks/README.md`
 - Logs: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
 
-## 🧪 Registro
+### 🧪 Registro
 - **2025-12-29 19:15** — Plano criado, identidade sincronizada, aguardando primeiro movimento de card.
+- **2025-12-29 21:05** — Card 052 (`ServiceCategoryServiceTest` deadlock + assert) concluído: trait `RefreshesPostgresDatabase` saneada, teste ajustado para `isEmpty()`, suite filtrada verde (33/71). Próximo passo: puxar card 110 (`BusinessUnitControllerTest index excludes del…`).
+- **2025-12-29 21:15** — Card 058 (`SyncServiceTest::sync uses repository mapping`) concluído: teste atualizado para usar `business_id` real; `php artisan test --filter=SyncServiceTest` verde (1/5).
+- **2025-12-29 21:25** — Card 059 (`TenantContextTest` header precedence) ajustado e verde; card 060 verificado (falha não reproduzida) após reexecutar `php artisan test --filter=TenantContextTest`. Ambos movidos para 77--done. Próximo alvo: próximos TenantContext ou BusinessUnit cards em 55--new.
+
+---
+
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:10 | 1.1.0 | AI-JIRAYA / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |

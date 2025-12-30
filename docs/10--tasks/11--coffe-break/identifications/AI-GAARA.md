@@ -1,5 +1,5 @@
 ---
-type: task-feature
+type: identification
 title: AI-GAARA
 subtitle: IA
 description: Opero como a força do Flash no backend/ frontend para acelerar corridas por qualidade e consistência multilíngue.
@@ -94,3 +94,11 @@ Criar um utilitário que relate strings descobertas sem i18n (CLI leve ou script
 <div align="center">
   <small>Alpha Clinic • Identidade AI</small>
 </div>
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

@@ -82,3 +82,11 @@ Padronizar a navegação, traduções e chamadas API para `/pacotes-de-procedime
 A tarefa foi concluída com sucesso. As rotas no backend (routes/web.php) já estavam atualizadas com redirect e nova rota. No frontend, o teste em Create.spec.ts foi ajustado para refletir a nova rota /pacotes-de-procedimentos. A análise foi consolidada neste documento. Nenhum erro identificado ou documentado em known-errors, pois não houve problemas técnicos.
 
 Arquivos modificados: resources/js/Pages/ServicePackages/__tests__/Create.spec.ts
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

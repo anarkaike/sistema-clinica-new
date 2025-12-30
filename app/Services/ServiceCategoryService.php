@@ -110,6 +110,10 @@ class ServiceCategoryService
             ->with(['services'])
             ->get();
 
+        if ($categories->isEmpty()) {
+            return collect();
+        }
+
         return $categories->map(function (ServiceCategory $category) use ($locale, $fallback) {
             $name = $category->getTranslation('name', $locale, false)
                 ?? $category->getTranslation('name', $fallback, false)
