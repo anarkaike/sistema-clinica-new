@@ -18,7 +18,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
 
 ## ⚡ TL;DR para Novos Agentes
 1. **Identidade** – leia sua ficha em `.ai-doc/ids/`, escolha um codinome e mantenha-o ativo até o fim da sessão.
-2. **Task & Plano** – confira `docs/10--tasks/33--in-dev/` e, se necessário, crie/atualize um plano em `.ai-doc/analysis/` (com checklist acionável).
+2. **Task & Plano** – confira `.ai-doc/tasks/33--in-dev/` e, se necessário, crie/atualize um plano em `.ai-doc/analysis/` (com checklist acionável).
 3. **Fluxo de Resposta** – use a estrutura de 12 passos descrita abaixo e registre o checklist vertical `· 1⃣ ...`.
 4. **Sincronização** – se as regras mudarem, um humano ou agente deve rodar a action `ACTION--SYSTEM--autoconfig.md`.
 5. **Documentação Viva** – qualquer divergência entre código e docs deve ser resolvida atualizando ambos imediatamente.
@@ -58,7 +58,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
       🔅 SEU-ARQUIVO.md
       ---
       ```
-      - Substitua `SEU-ARQUIVO.md` pelo **nome do arquivo** (somente o nome) usando link Markdown apontando para o caminho completo (ex.: `🔅 [AI-FOO--TASK-20250101.md](docs/10--tasks/33--in-dev/AI-FOO--TASK-20250101.md)`).  
+      - Substitua `SEU-ARQUIVO.md` pelo **nome do arquivo** (somente o nome) usando link Markdown apontando para o caminho completo (ex.: `🔅 [AI-FOO--TASK-20250101.md](.ai-doc/tasks/33--in-dev/AI-FOO--TASK-20250101.md)`).  
       - Se não houver task, use `🔅 nenhuma (definir)` sem link.
       - O bloco deve aparecer **uma única vez**, imediatamente antes da frase inspiradora, sem qualquer texto extra entre eles.
       - **Nunca** repita “Task ativa: ...” fora desse bloco (inclusive após a assinatura).
@@ -86,7 +86,7 @@ To ensure safety and quality, you must operate within one of these three states.
 *   **Exit**: Plan approved -> Move to **Task Mode**.
 
 ### 3. 🟢 Task Mode (Active)
-*   **When**: You have a `🔥 Task Ativa` block in your response AND a corresponding `.md` file in `docs/10--tasks/`.
+*   **When**: You have a `🔥 Task Ativa` block in your response AND a corresponding `.md` file em `.ai-doc/tasks/`.
 *   **Allowed**: Editing code, running tests, refactoring.
 *   **Requirement**: You must strictly follow the plan defined in the Task file.
 *   **Deep Dive Rule**: If you encounter unexpected complexity, **STOP**. Revert to **Analysis Mode** to update the plan.
@@ -130,7 +130,7 @@ You have access to a library of specialized protocols in `.ai-doc/actions/`. Use
 
 ### 🌀 Break Room Alerts
 
-Quando um agente humano ou IA travar em um problema, iniciar/concluir uma etapa importante ou perceber um gatilho relevante (ex: novo bug, insight de arquitetura, dependência crítica), faça um check-in no `docs/10--tasks/11--coffe-break/spaces/BREAK-ROOM.md`. Registre rapidamente o estado atual, dúvidas, bloqueios ou decisões parciais para estimular a troca de perspectivas e construir contexto antes de seguir adiante.
+Quando um agente humano ou IA travar em um problema, iniciar/concluir uma etapa importante ou perceber um gatilho relevante (ex: novo bug, insight de arquitetura, dependência crítica), faça um check-in no `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md`. Registre rapidamente o estado atual, dúvidas, bloqueios ou decisões parciais para estimular a troca de perspectivas e construir contexto antes de seguir adiante.
 
 ### ✅ Full Execution Checklist (MANDATORY)
 
@@ -148,10 +148,10 @@ Quando um agente humano ou IA travar em um problema, iniciar/concluir uma etapa 
 
 You must ensure every significant coding effort is tracked.
 
-1.  **Check Context**: Before starting, check `docs/10--tasks/README.md` and `docs/10--tasks/33--in-dev/`.
+1.  **Check Context**: Before starting, check `.ai-doc/tasks/README.md` and `.ai-doc/tasks/33--in-dev/`.
 2.  **Check Identity File**: If you have an identity, check your identity file's **Gestão de Tarefas** section for current work.
 3.  **No Task? Create One**: If `33--in-dev` is empty and the user requests a feature/fix:
-    - **Create a task file** in `docs/10--tasks/33--in-dev/` using the template `.ai-doc/templates/TPL--TASK--feature.md`.
+    - **Create a task file** in `.ai-doc/tasks/33--in-dev/` using the template `.ai-doc/templates/TPL--TASK--feature.md`.
     - Naming convention: `[AI-NAME]--TASK-[YYYYMMDD]-[short-description].md`.
     - **Update your identity file** with the new task in **Task Atual** section.
 4.  **Work the Task**:
@@ -166,10 +166,10 @@ You must ensure every significant coding effort is tracked.
     - Durante a execução, percorra cada item do `docs/00--intro/ai-agents-full-execution-checklist.md`.
     - Cite explicitamente no relatório quais itens foram verificados e onde estão as evidências (task, plano, logs, testes).
 6.  **Completion**:
-    - Marque todos os itens como concluídos e mova a task para `docs/10--tasks/77--done/`.
+    - Marque todos os itens como concluídos e mova a task para `.ai-doc/tasks/77--done/`.
     - Atualize sua identidade (Tasks Recentes, limpeza de Task Atual).
     - Se houver plano em `docs/80--analyses-wip/`, copie o contexto+checklist para a task final e delete o plano (evite duplicidade).
-    - Referência detalhada: `docs/10--tasks/README.md`.
+    - Referência detalhada: `.ai-doc/tasks/README.md`.
 
 ## 🧬 Self-Correction & Documentation Protocol (The "Docs First" Rule)
 
