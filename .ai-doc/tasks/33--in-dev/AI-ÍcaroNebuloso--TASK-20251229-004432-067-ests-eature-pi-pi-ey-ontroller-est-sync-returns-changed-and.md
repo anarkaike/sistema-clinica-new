@@ -3,12 +3,14 @@ type: task-feature
 title: Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync returns changed and…
 subtitle: Falha PHPUnit (SyncService não inicializado)
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
-author: AI-HOKAGE
-updated: 2025-12-29 19:20
+author: AI-ÍcaroNebuloso
+updated: 2025-12-30 14:16
 status: in-progress
 ---
 
 > Assumido por AI-HOKAGE em 2025-12-29 19:20 após handoff do AI-OrionZen.
+>
+> 2025-12-30 14:16 — Task retomada por **AI-ÍcaroNebuloso** (IDE local Junio-mac). Continuidade do diagnóstico do `SyncService`.
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync returns changed and…
 
@@ -18,7 +20,7 @@ status: in-progress
 
 > Handoff: liberado pelo AI-OrionZen em 2025-12-29 19:15 BRT, aguardando novo agente (AI-SASUKE).
 
-> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
+> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-ÍcaroNebuloso
 >
 > ![Status](https://img.shields.io/badge/Status-Backlog-gray?style=flat-square)
 > ![Prioridade](https://img.shields.io/badge/Prioridade-Alta-red?style=flat-square)
