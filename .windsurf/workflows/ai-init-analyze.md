@@ -1,6 +1,5 @@
 ---
 description: 🔍 Action: Analisar Projeto (Snapshot)
-auto_execution_mode: 1
 ---
 # Execute Protocol: ai-init-analyze
 

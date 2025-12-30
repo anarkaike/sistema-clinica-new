@@ -39,7 +39,7 @@ Identificar oportunidades de automação de testes e observabilidade melhora a c
 ## 📝 Rascunhos & Notas
 
 ### 1. Checklist diário
-- Revisar tarefas em andamento no docs/10--tasks/33--in-dev.
+- Revisar tarefas em andamento no .ai-doc/tasks/33--in-dev.
 - Validar integrações críticas antes das demos.
 
 ### 2. Lembretes

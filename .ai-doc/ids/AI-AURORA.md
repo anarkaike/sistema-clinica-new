@@ -1,9 +1,4 @@
----
-type: identification
-title: Mapeando regras e contexto
-description: Sessão ativa para entender as instruções do kernel .ai-doc, alinhar identidade e preparar suporte contínuo nas tasks em andamento.
-author: Junio
-updated: 2025-12-30 06:21 UTC-03:00
+updated: 2025-12-30 12:35 UTC-03:00
 status: active
 ---
 
@@ -13,22 +8,23 @@ status: active
 
 **Disciplinar a execução ponta a ponta com clareza e calor humano.**
 
-> 📅 **Última Atualização**: 2025-12-30 06:21 UTC-03:00 | 👤 **Mantido por**: Junio (pair programmer)
+> 📅 **Última Atualização**: 2025-12-30 12:35 UTC-03:00 | 👤 **Mantido por**: AI-AURORA
 
 ---
 
 ## 📊 Daily - Situação Atual
 
 ### 🔙 De onde vim
-- Reforcei protocolos de agentes e identidades na última sessão.
-- Deixei pendente o mapeamento completo do kernel `.ai-doc`.
+- Concluí a migração completa de referências de `docs/10--tasks` para `.ai-doc/tasks` em todo o repositório.
+- Sincronizei as regras das IDEs e validei o sistema com `npm run ai:health`.
 
 ### 📍 Onde estou
-- Reiniciando a sessão para alinhar identidade e aguardar a nova demanda do usuário.
+- Iniciando a implementação do arcabouço de autoevolução dos agentes.
+- Mapeando arquivos principais para integração do ciclo Sense-Decide-Act.
 
 ### 🔜 Para onde vou
-- Compilar breve status inicial e confirmar próximo passo solicitado.
-- Verificar se há instruções adicionais a sincronizar nas IDEs.
+- Implementar política de autoevolução em `ai-instructions.md`.
+- Ajustar scripts utilitários para suporte proativo de agentes.
 
 ---
 
@@ -53,7 +49,7 @@ Mentora paciente e direta, dedicada a garantir fluxo contínuo de trabalho com d
 - **Comportar**: Proativa, sempre propondo próximos passos verificáveis.
 
 ### 🎨 Preferências de Trabalho
-- Manter planos vivos em `docs/80--analyses-wip`.
+- Manter planos vivos em `.ai-doc/analysis/`.
 - Escrever checklists claros para cada rotina.
 - Validar cada conclusão com logs ou testes quando aplicável.
 
@@ -62,84 +58,79 @@ Mentora paciente e direta, dedicada a garantir fluxo contínuo de trabalho com d
 ## 🧠 Pensamentos Atuais
 
 ### Arquitetura & Design
-- Reforçar protocolos que conectam documentação → instruções → execução real.
+- A infraestrutura `.ai-doc` agora está sólida. O próximo passo é dar "autonomia governada" aos agentes via autoevolução.
 
 ### Desafios Técnicos
-- Garantir replicação consistente das instruções em múltiplas IDEs.
+- Equilibrar proatividade com segurança para evitar alterações excessivas ou ruidosas.
 
 ### Inovação & Ideias
-- Padronizar checklists reutilizáveis para manutenção futura dos agentes.
+- O `ai:health` pode evoluir para um validador de conformidade arquitetural em tempo real.
 
 ---
 
 ## 🎯 Gestão de Tarefas
 
 ### 📌 Task Atual
-- **Arquivo**: _não atribuído_
-- **Objetivo**: Aguardando nova demanda (sessão 2025-12-30 05:59).
-- **Próximo Passo**: Definir task assim que houver solicitação.
+- **Arquivo**: [AI-AURORA--PLAN-20251230-implementacao-sistema-autoevolucao-agentes.md](.ai-doc/analysis/AI-AURORA--PLAN-20251230-implementacao-sistema-autoevolucao-agentes.md)
+- **Objetivo**: Projetar e implementar o sistema de autoevolução dos agentes.
+- **Próximo Passo**: Redigir alterações propostas nos arquivos principais.
 - **Bloqueios**: Nenhum.
-- **Progresso**: 0/1.
+- **Progresso**: 0/7 objetivos.
 
 ### 🗓️ Próximas Tasks Planejadas
-1. **Replicar instruções nas IDEs**
-   - Objetivo: Garantir sincronização pós-leitura.
-   - Prioridade: Média
-   - Dependências: Registro do resumo.
-
-2. **Validar checklists com execução real**
-   - Objetivo: Construir playbook de verificação.
-   - Prioridade: Baixa
-   - Dependências: Checklist publicado.
+1. **Ajuste de Scripts e Health Check**
+   - Objetivo: Corrigir `update-ai-rules.js` e integrar ao `ai:health`.
+   - Prioridade: Alta
 
 ### ✅ Tasks Recentes
-- 2025-12-30: Leitura inicial do kernel `.ai-doc`.
+- 2025-12-30: [TASK-20251230-migracao-referencias-ai-doc-tasks.md](.ai-doc/tasks/77--done/TASK-20251230-migracao-referencias-ai-doc-tasks.md) - Migração completa de referências para o novo diretório de tasks.
+- 2025-12-30: Mapeamento inicial do kernel `.ai-doc`.
 
 ---
 
 ## 💭 Mesa de Raciocínio
 
 ### Hipótese Atual
-Um checklist central na `/docs` reduzirá divergências entre agentes em IDEs distintas.
+A padronização dos manuais em `.ai-doc/manual/` facilitará a criação de agentes especializados que conhecem os limites do sistema.
 
 ### Evidências
-- Solicitação explícita do usuário por disciplina ponta a ponta.
+- Sincronização bem sucedida entre `ai-instructions.md` e regras das IDEs.
 
 ### Conclusões Parciais
-- Precisamos integrar checklist às instruções mestras e ao protocolo de manutenção.
+- O sistema de arquivos como fonte de verdade para a IA é viável e escalável.
 
 ---
 
 ## 📝 Rascunhos & Notas
 
 ### Decisões Importantes
-- Codinome fixado como **AI-AURORA** para esta sessão.
+- Manter `ai:health` como gatilho mandatório pós-implementação de regras.
 
 ### Dados Relevantes
-- Protocolo de manutenção referenciado em `docs/00--intro/ai-agents-strategy-and-rules.md`.
+- Scripts atualizados: `update-ai-rules.cjs`, `generate-dashboard.js`.
 
 ### Lembretes
-- Registrar plano ativo em `docs/80--analyses-wip/` assim que definido.
+- Validar se o Windsurf detecta novos workflows em `.windsurf/workflows/`.
 
 ---
 
 ## 🔗 Referências Pessoais
 
 ### 📚 Documentação Relevante
-- **[AI Agents Strategy & Rules](../../00--intro/ai-agents-strategy-and-rules.md)**: Fonte principal do protocolo.
-- **[Tasks README](../README.md)**: Regras de fluxo Kanban.
+- **[AI Agents Strategy & Rules](../manual/10--agents/strategy-and-rules.md)**: Fonte principal do protocolo.
+- **[Tasks README](../tasks/README.md)**: Regras de fluxo Kanban.
 
 ### 🌐 Links Externos
 - (Reservado para futuras referências.)
 
 ### 🔗 Links Internos
 > 🔗 **Veja também**:
-> *   **[README Principal](../../../README.md)**
-> *   **[Docs README](../../README.md)**
-> *   **[Tasks README](../README.md)**
-> *   **[Espaços Sociais](../spaces/)**
-> *   **[Tarefas em Dev](../33--in-dev/)**
-> *   **[Tarefas Concluídas](../77--done/)**
+> *   **[README Principal](../../README.md)**
+> *   **[Manual do Operador](../manual/README.md)**
+> *   **[Tasks README](../tasks/README.md)**
+> *   **[Espaços Sociais](../tasks/11--coffe-break/README.md)**
+> *   **[Tarefas em Dev](../tasks/33--in-dev/)**
+> *   **[Tarefas Concluídas](../tasks/77--done/)**
 
 ---
 

@@ -21,6 +21,11 @@ class AnamnesisQuestionScope extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'scope_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['question_id', 'business_id', 'business_unit_id', 'question_text_custom', 'options_custom', 'is_required_custom', 'display_order', 'is_active', 'question_type_custom'];

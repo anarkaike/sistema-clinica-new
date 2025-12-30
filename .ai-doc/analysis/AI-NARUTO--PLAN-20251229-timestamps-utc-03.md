@@ -34,7 +34,7 @@ Aplicar nos locais pertinentes:
 # 🧭 Checklist de Execução
 
 ## 1) Fonte da Verdade (Agentes)
-- [ ] Atualizar `docs/00--intro/ai-agents-strategy-and-rules.md` para explicitar o padrão de timestamp com fuso.
+- [ ] Atualizar `.ai-doc/manual/10--agents/strategy-and-rules.md` para explicitar o padrão de timestamp com fuso.
 - [ ] Garantir que os arquivos satélites listados na Seção 2 recebam a mesma regra (sincronização).
 
 ## 2) Templates
@@ -42,7 +42,7 @@ Aplicar nos locais pertinentes:
 - [ ] Verificar templates adicionais que contenham timestamps e ajustar (se aplicável).
 
 ## 3) Docs de Identificação / Coffee Break
-- [ ] Atualizar `docs/10--tasks/11--coffe-break/identifications/README.md` para mencionar o formato com fuso.
+- [ ] Atualizar `.ai-doc/tasks/11--coffe-break/identifications/README.md` para mencionar o formato com fuso.
 - [ ] Atualizar identidades existentes que usam `updated` sem fuso (prioridade: identidades ativas).
 
 ## 4) Ajustes pontuais em docs
@@ -50,7 +50,7 @@ Aplicar nos locais pertinentes:
 - [ ] Corrigir ocorrências de `updated: YYYY-MM-DD HH:MM` para `updated: YYYY-MM-DD HH:mm UTC-03:00` onde fizer sentido.
 
 ## 5) Comunicação / Registro
-- [ ] Registrar decisão no `docs/10--tasks/11--coffe-break/spaces/BREAK-ROOM.md` com o novo padrão.
+- [ ] Registrar decisão no `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md` com o novo padrão.
 
 ---
 

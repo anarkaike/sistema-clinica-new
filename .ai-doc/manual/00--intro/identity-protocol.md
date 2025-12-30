@@ -24,7 +24,7 @@ Não interagimos com "o computador". Interagimos com especialistas digitais que 
 ## 3. Arquivos de Identidade
 
 Cada persona possui um "Cérebro Externo" armazenado em:
-`docs/10--tasks/11--coffe-break/identifications/[NOME].md` (Legacy) -> `.ai-doc/ids/[NOME].md` (Atual)
+`.ai-doc/ids/[NOME].md` (Legacy) -> `.ai-doc/ids/[NOME].md` (Atual)
 
 ## 🗃️ Onde Guardar sua Memória?
 

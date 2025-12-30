@@ -2,7 +2,7 @@
 title: Roadmap Macro do Alpha Clinic
 description: Conecta visão estratégica às entregas em andamento, guiando a navegação entre roadmap macro e tasks vivas.
 source_docs:
-  - docs/10--tasks/README.md#18-26
+  - .ai-doc/tasks/README.md#18-26
   - README.md#25-70
 tags:
   - project
@@ -16,13 +16,13 @@ type: context
 
 ## 🧭 Snapshot Rápido
 - Quando usar: planejamento de sprints, priorização de bugs/features, handoffs entre squads ou agentes.
-- Inputs principais: visão SaaS multi-tenant descrita no README e ponte para `docs/10--tasks/33--in-dev/`.
+- Inputs principais: visão SaaS multi-tenant descrita no README e ponte para `.ai-doc/tasks/33--in-dev/`.
 - Saídas/resultados: decisão objetiva sobre o que construir agora, com rastro no roadmap e na pasta de tasks.
 
 ## 📚 Contexto Essencial
 O README raiz define o propósito do Alpha Clinic como referência de arquitetura Laravel multi-tenant, enfatizando pilares como Service Layer, modularidade frontend e operações orientadas a KPIs (SLA, no-show, MTTR).@README.md#25-70 Esse panorama fornece o “porquê” das iniciativas.
 
-O documento `docs/10--tasks/README.md` atua como ponte entre a visão macro e a execução diária: ele aponta o Roadmap macro (linkado ao índice `00--intro/README.md`) e instrui agentes a priorizarem `33--in-dev` sempre que iniciarem uma sessão.@docs/10--tasks/README.md#18-26 Assim, o ciclo correto é: **Visão (README) → Roadmap (00--intro) → Tasks (33--in-dev)**.
+O documento `.ai-doc/tasks/README.md` atua como ponte entre a visão macro e a execução diária: ele aponta o Roadmap macro (linkado ao índice `00--intro/README.md`) e instrui agentes a priorizarem `33--in-dev` sempre que iniciarem uma sessão.@.ai-doc/tasks/README.md#18-26 Assim, o ciclo correto é: **Visão (README) → Roadmap (00--intro) → Tasks (33--in-dev)**.
 
 No roadmap, cada módulo deve responder como acelera a visão SaaS (isolamento multi-tenant, modularidade Vue/Inertia, automação IA). Sempre que abrimos uma nova task ou plano, devemos relacioná-la explícita e textualmente ao objetivo macro e registrar o progresso no Break Room para manter o time sincronizado.
 
@@ -42,7 +42,7 @@ Exemplo de criação de task alinhada ao roadmap:
 
 ## 🔗 Referências
 - @README.md#25-70 — Objetivo macro e diferenciais técnicos.
-- @docs/10--tasks/README.md#18-26 — Fluxo Roadmap → 33--in-dev e instrução para agentes.
+- @.ai-doc/tasks/README.md#18-26 — Fluxo Roadmap → 33--in-dev e instrução para agentes.
 
 ## ✅ Checklist Rápido
 - [ ] A iniciativa está claramente vinculada a um KPI ou pilar do README?

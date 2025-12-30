@@ -1,6 +1,5 @@
 ---
 description: 🔍 Action: Self Check (Curto)
-auto_execution_mode: 1
 ---
 # Execute Protocol: ai-system-self-check
 

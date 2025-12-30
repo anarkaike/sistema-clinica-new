@@ -73,17 +73,65 @@
     },
     "lint": {
       "templates": {
-        "task": ["T001", "T002", "T003", "T004"],
-        "task-feature": ["T001", "T002", "T003", "T004"],
-        "bug-error": ["T001", "T002", "T003", "T004"],
-        "automated-test": ["T001", "T002", "T003", "T004"],
-        "analysis": ["A001", "A002", "A003"],
-        "analysis-rfc": ["A001", "A002", "A003"],
-        "tech-pattern": ["A001", "A002", "A003"],
-        "entity": ["A001", "A002", "A003"],
-        "business-rule": ["A001", "A002", "A003"],
-        "tech-stack-item": ["A001", "A002", "A003"],
-        "user-guide": ["A001", "A002", "A003"],
+        "task": [
+          "T001",
+          "T002",
+          "T003",
+          "T004"
+        ],
+        "task-feature": [
+          "T001",
+          "T002",
+          "T003",
+          "T004"
+        ],
+        "bug-error": [
+          "T001",
+          "T002",
+          "T003",
+          "T004"
+        ],
+        "automated-test": [
+          "T001",
+          "T002",
+          "T003",
+          "T004"
+        ],
+        "analysis": [
+          "A001",
+          "A002",
+          "A003"
+        ],
+        "analysis-rfc": [
+          "A001",
+          "A002",
+          "A003"
+        ],
+        "tech-pattern": [
+          "A001",
+          "A002",
+          "A003"
+        ],
+        "entity": [
+          "A001",
+          "A002",
+          "A003"
+        ],
+        "business-rule": [
+          "A001",
+          "A002",
+          "A003"
+        ],
+        "tech-stack-item": [
+          "A001",
+          "A002",
+          "A003"
+        ],
+        "user-guide": [
+          "A001",
+          "A002",
+          "A003"
+        ],
         "identification": [],
         "space": [],
         "folder-readme": []
@@ -138,5 +186,17 @@
         }
       }
     }
+  },
+  "project_state": {
+    "frameworks": {
+      "laravel": "^12.0",
+      "vue": "^3.5.24",
+      "vite": "^7.0.7"
+    },
+    "languages": {
+      "php": "^8.2",
+      "node": "v22.14.0"
+    },
+    "last_analysis": "2025-12-30T12:24:57.234Z"
   }
 }

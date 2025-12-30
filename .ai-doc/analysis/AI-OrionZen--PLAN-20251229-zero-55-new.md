@@ -1,6 +1,6 @@
 ---
 type: analysis-rfc
-title: Plano - Zerar backlog de docs/10--tasks/55--new
+title: Plano - Zerar backlog de .ai-doc/tasks/55--new
 description: Estratégia em lotes para mover, priorizar e executar todas as tasks atualmente estacionadas no backlog "new".
 author: AI-OrionZen
 updated: 2025-12-29 02:05
@@ -8,7 +8,7 @@ status: in-progress
 ---
 
 ## 🎯 Objetivo
-Eliminar o backlog da pasta `docs/10--tasks/55--new/`, movendo os itens para `33--in-dev/` em lotes tratáveis, executando-os (ou escalando), e mantendo documentação/identidade sincronizadas.
+Eliminar o backlog da pasta `.ai-doc/tasks/55--new/`, movendo os itens para `33--in-dev/` em lotes tratáveis, executando-os (ou escalando), e mantendo documentação/identidade sincronizadas.
 
 ## 📚 Contexto
 - **Backlog Acumulado**: Grande volume de tasks na pasta `55--new` (IDs 007 a 385+).
@@ -28,7 +28,7 @@ Eliminar o backlog da pasta `docs/10--tasks/55--new/`, movendo os itens para `33
 - [ ] Levantar clusters de tasks (tipologia: unit tests, feature tests, sync services, auth, etc.).
 - [ ] Definir ordem do primeiro lote (até 5 arquivos) com critérios (impacto, dependências, duração).
 - [ ] Atualizar identidade e Break Room com o plano de ataque.
-- [ ] Mover lote selecionado para `docs/10--tasks/33--in-dev/` e ajustar frontmatter/status.
+- [ ] Mover lote selecionado para `.ai-doc/tasks/33--in-dev/` e ajustar frontmatter/status.
 - [ ] Criar todos (todos CLI ou update_plan) para cada task movida.
 - [ ] Executar/diagnosticar lote, registrando progresso (commits, testes, logs).
 - [ ] Validar resultados (phpunit/playwright/etc.) e citar evidências.
@@ -45,12 +45,12 @@ Eliminar o backlog da pasta `docs/10--tasks/55--new/`, movendo os itens para `33
 3. **Ritmo**: trabalhar em lotes de 3–5 tasks, garantindo passagem pelo Break Room ao abrir/fechar cada lote.
 
 ## ⏱️ Métricas de Sucesso
-- `docs/10--tasks/55--new` vazio ou contendo apenas tasks novíssimas (pós-plano).
+- `.ai-doc/tasks/55--new` vazio ou contendo apenas tasks novíssimas (pós-plano).
 - Identidade e Break Room com histórico coerente.
 - Plano marcado como `done` com checklist 100% concluída.
 
 ## 📎 Referências
-- `docs/00--intro/ai-agents-full-execution-checklist.md`
+- `.ai-doc/manual/10--agents/execution-checklist.md`
 - `docs/00--intro/ai-agent-tone.md`
 - Templates em `docs/doc-templates/`
 

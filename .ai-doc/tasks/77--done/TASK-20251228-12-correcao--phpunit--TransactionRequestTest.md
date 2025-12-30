@@ -72,7 +72,7 @@ Este teste valida as regras de validação para transações, incluindo campos o
 - [x] Verificar que todas as asserções passam (19 verdes)
 - [x] Executar `php artisan test --testsuite=Feature` (ainda falhando por pendências de outros módulos, documentado no plano)
 
-## 📋 Plano Consolidado (anteriormente em `docs/80--analyses-wip/AI-SASUKE--PLAN-TransactionRequestTest.md`)
+## 📋 Plano Consolidado (anteriormente em `.ai-doc/analysis/AI-SASUKE--PLAN-TransactionRequestTest.md`)
 
 ### 🎯 Objetivo
 Restaurar a cobertura do `TransactionRequestTest`, garantindo que todas as validações de transação estejam alinhadas às regras atuais de negócios e compatíveis com o ambiente de testes (SQLite).

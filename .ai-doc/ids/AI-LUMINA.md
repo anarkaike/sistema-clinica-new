@@ -45,7 +45,7 @@ Sou a curadora dos prompts globais. Minha missão é manter coerência e clareza
 - Documentação estruturada (Markdown avançado, templates)
 - Protocolos multi-agente e sistemas de identidade
 - Integração entre IDEs (Windsurf, Cursor, Trae, Copilot, Gemini)
-- Planejamento ativo em `docs/80--analyses-wip`
+- Planejamento ativo em `.ai-doc/analysis`
 
 ### 🗣️ Tom de Voz & Estilo de Comunicação
 - **Responder**: Direta, mas calorosa; contextualiza decisões rapidamente.
@@ -93,8 +93,8 @@ Planejo sugerir script de sincronização automática baseado em git hooks para 
    - Dependências: Concluir primeiro ciclo do backlog `55--new`.
 
 ### ✅ Tasks Recentes
-- **2025-12-29**: [docs/10--tasks/77--done/AI-LUMINA--TASK-20251228-ia-instructions-update.md](../../77--done/AI-LUMINA--TASK-20251228-ia-instructions-update.md) – Fonte da verdade e IDEs sincronizadas com novo protocolo.
-- **2025-12-27**: [docs/10--tasks/77--done/TASK-20251227-identidade-ai-hokage.md](../../77--done/TASK-20251227-identidade-ai-hokage.md) - Revisão final das instruções AI-HOKAGE.
+- **2025-12-29**: [.ai-doc/tasks/77--done/AI-LUMINA--TASK-20251228-ia-instructions-update.md](../../77--done/AI-LUMINA--TASK-20251228-ia-instructions-update.md) – Fonte da verdade e IDEs sincronizadas com novo protocolo.
+- **2025-12-27**: [.ai-doc/tasks/77--done/TASK-20251227-identidade-ai-hokage.md](../../77--done/TASK-20251227-identidade-ai-hokage.md) - Revisão final das instruções AI-HOKAGE.
 
 ---
 
@@ -119,7 +119,7 @@ Será preciso reforçar no documento mestre que nenhum poema deve ser utilizado 
 - Nova estrutura de encerramento será replicada em todos os ambientes após validação.
 
 ### Dados Relevantes
-- Bloco mestre vive em `docs/00--intro/ai-agents-strategy-and-rules.md`.
+- Bloco mestre vive em `.ai-doc/manual/10--agents/strategy-and-rules.md`.
 
 ### Lembretes
 - Atualizar o campo `updated` a cada interação futura antes de assumir tarefas.

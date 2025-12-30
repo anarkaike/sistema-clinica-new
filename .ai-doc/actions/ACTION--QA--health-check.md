@@ -25,7 +25,7 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 ## ✅ Checklist Passo a Passo
 1. **Status Geral**
    - Ler `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md` para alertas.
-   - Revisar `docs/80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md`.
+   - Revisar `.ai-doc/analysis/RELATORIO-PADROES-E-LACUNAS.md`.
 2. **Lint da Documentação**
    - Rodar `node .ai-doc/scripts/docs/lint-docs.js`.
    - Corrigir cada arquivo apontado usando o template adequado.

@@ -37,7 +37,7 @@
 3. **Precisa de contexto técnico?**  
    - Abra `docs/40--tech-manual/README.md` e navegue pelas seções do domínio.
 4. **Não encontrou?**  
-   - Use `docs/80--analyses-wip/` para ver investigações em andamento.
+   - Use `.ai-doc/analysis/` para ver investigações em andamento.
 
 ---
 

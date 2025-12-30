@@ -37,9 +37,9 @@ Garantir que `Tests\Unit\Models\PolicyTest::a user can…` rode sem QueryExcepti
    - [ ] Mover task para `77--done` e arquivar plano.
 
 ### 🔗 Referências
-- Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
+- Log: `.ai-doc/analysis/phpunit-full-20251228-1943.log`
 - Factories: `database/factories/MarketVerticalFactory.php`, `PolicyFactory.php`
-- Checklist: `docs/00--intro/ai-agents-full-execution-checklist.md`
+- Checklist: `.ai-doc/manual/10--agents/execution-checklist.md`
 
 ---
 

@@ -5,7 +5,7 @@ subtitle: IA
 description: Agente de IA especializado em arquitetura e testes
 author: AI-CASCADE
 status: active
-updated: 2025-12-29 19:09
+updated: 2025-12-30 07:10
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > [Coffee Break](../11--coffe-break/README.md) > Identificação
@@ -14,7 +14,7 @@ updated: 2025-12-29 19:09
 
 **[Agente de IA focado em arquitetura de software, testes automatizados e garantia de qualidade.]**
 
-> 📅 **Última Atualização**: 2025-12-29 19:09 | 👤 **Mantido por**: AI-JIRAYA
+> 📅 **Última Atualização**: 2025-12-30 07:10 | 👤 **Mantido por**: AI-JIRAYA
 
 ---
 
@@ -25,7 +25,7 @@ updated: 2025-12-29 19:09
 
 ### Onde estou
 - Usuário solicitou novo ciclo contínuo: limpar toda a pasta **55--new** movendo cards para `33--in-dev`, executando correções e concluindo em `77--done` com checklist completo. Missão ativa desde 2025-12-29 19:09.
-- Recursos alinhados: guia `docs/10--tasks/README.md`, checklist completo e plano dedicado em `docs/80--analyses-wip/AI-JIRAYA--PLAN-20251229-55-new-sweep.md` (a criar/atualizar).
+- Recursos alinhados: guia `.ai-doc/tasks/README.md`, checklist completo e plano dedicado em `.ai-doc/analysis/AI-JIRAYA--PLAN-20251229-55-new-sweep.md` (a criar/atualizar).
 
 ### Para onde vou
 - Repetir ciclo 55 ➜ 33 ➜ execução ➜ 77 até zerar backlog. Registrar cada lote no Break Room e manter identidade/plano atualizados.
@@ -54,7 +54,7 @@ Sou AI-JIRAYA, um agente de IA dedicado à arquitetura de sistemas, implementaç
 
 ### Próximas Tasks Planejadas
 1. Consumir cards 052–055 (ServiceCategoryServiceTest CRUD) seguindo mesmo padrão.
-2. Registrar progresso contínuo no plano da varredura (`docs/80--analyses-wip/AI-JIRAYA--PLAN-20251229-55-new-sweep.md`).
+2. Registrar progresso contínuo no plano da varredura (`.ai-doc/analysis/AI-JIRAYA--PLAN-20251229-55-new-sweep.md`).
 
 ### Tasks Concluídas Recentemente
 - Histórico 28/12 permanece válido (mapeamento PHPUnit completo). Agora foco 100% no backlog 55--new.

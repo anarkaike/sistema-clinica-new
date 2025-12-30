@@ -71,7 +71,7 @@ Regras específicas para arquivos nesta pasta:
 > **Status de Implementação**: Este protocolo foi definido mas ainda **NÃO está ativo** nas configurações das IDEs.
 > 
 > **Para Ativar**:
-> 1. Execute o protocolo de manutenção descrito em `docs/00--intro/ai-agents-strategy-and-rules.md` (Seção 2)
+> 1. Execute o protocolo de manutenção descrito em `.ai-doc/manual/10--agents/strategy-and-rules.md` (Seção 2)
 > 2. Replique as instruções para todos os arquivos de configuração das IDEs
 > 3. Reinicie a IDE para aplicar as mudanças
 >
@@ -83,7 +83,7 @@ Quando um usuário disser "Assuma a identidade AI-NARUTO" (ou qualquer outro nom
 
 1. **Ler Completamente**:
    - Ler o arquivo de identificação correspondente
-   - Ler `docs/10--tasks/README.md`
+   - Ler `.ai-doc/tasks/README.md`
    - Ler `README.md` do projeto
    - Ler `docs/README.md`
 
@@ -130,7 +130,7 @@ Vou continuar exatamente de onde parei. Posso prosseguir?"
 
 #### Workaround Temporário (Enquanto Não Estiver Ativo)
 ```markdown
-Usuário: "Leia o arquivo docs/10--tasks/11--coffe-break/identifications/AI-NARUTO.md e siga todas as instruções de personalidade, especialidades e contexto. Adote o tom de voz especificado e continue o trabalho de onde parou."
+Usuário: "Leia o arquivo .ai-doc/tasks/11--coffe-break/identifications/AI-NARUTO.md e siga todas as instruções de personalidade, especialidades e contexto. Adote o tom de voz especificado e continue o trabalho de onde parou."
 
 Agente: [Lê o arquivo manualmente e segue as instruções]
 ```
@@ -141,7 +141,7 @@ Agente: [Lê o arquivo manualmente e segue as instruções]
 
 ### Passo 1: Executar Protocolo de Manutenção
 
-O protocolo completo está definido em `docs/00--intro/ai-agents-strategy-and-rules.md` (Seção 2).
+O protocolo completo está definido em `.ai-doc/manual/10--agents/strategy-and-rules.md` (Seção 2).
 
 Você precisa replicar o conteúdo da seção "3. Instruções Mestre" para os seguintes arquivos:
 

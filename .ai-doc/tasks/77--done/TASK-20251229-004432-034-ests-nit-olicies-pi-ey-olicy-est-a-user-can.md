@@ -70,7 +70,7 @@ DETAIL:  Key (business_id)=(7408) is not present in table "businesses". (Connect
 
 ## 🔁 Próximos Passos
 - Registrar nota no Break Room sobre as mudanças de ambiente/factory.
-- Puxar o próximo card correlato em `docs/10--tasks/55--new` (mesma suíte) e repetir o protocolo `/work-in-new-tasks`.
+- Puxar o próximo card correlato em `.ai-doc/tasks/55--new` (mesma suíte) e repetir o protocolo `/work-in-new-tasks`.
 
 
 ## 🛠 Plano de Implementação

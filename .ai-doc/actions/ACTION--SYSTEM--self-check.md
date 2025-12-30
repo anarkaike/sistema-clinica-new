@@ -17,7 +17,7 @@ Confirmar rapidamente se identidade, tasks, planos e instruções estão sincron
 
 ## ⚙️ Pré-Requisitos
 1. Acesso à pasta `.ai-doc/ids/` para ler/atualizar a identidade ativa.  
-2. Visão dos diretórios `.ai-doc/tasks/` e `docs/80--analyses-wip/`.  
+2. Visão dos diretórios `.ai-doc/tasks/` e `.ai-doc/analysis/`.  
 3. Ambiente com permissão de leitura nos arquivos de configuração das IDEs.
 
 ---

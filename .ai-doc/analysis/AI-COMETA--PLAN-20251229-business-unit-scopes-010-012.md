@@ -23,7 +23,7 @@ Garantir que todos os cenários de `BusinessUnitScopesTest` (tasks 010–012) pa
 - [ ] Ajustar dados necessários para sempre existir `market_vertical_translations` e IDs consistentes.
 - [ ] Reexecutar o teste e validar saída (incluindo assertions/tempo).
 - [ ] Atualizar tasks 010–012 com resultados + evidências, sincronizar identidade e Break Room.
-- [ ] Mover lote para `docs/10--tasks/77--done/` e preparar próximo trio.
+- [ ] Mover lote para `.ai-doc/tasks/77--done/` e preparar próximo trio.
 
 ## 🔭 Métricas de Sucesso
 - `BusinessUnitScopesTest` passa isolado e na suíte completa.

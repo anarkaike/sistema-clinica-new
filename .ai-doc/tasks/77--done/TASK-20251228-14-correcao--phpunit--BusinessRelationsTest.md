@@ -49,7 +49,7 @@ Este teste valida os relacionamentos do modelo Business com Sales e Transactions
 
 ## 🛠 Plano, Execução e Diário Técnico
 
-> Conteúdo migrado do plano `docs/80--analyses-wip/AI-SASUKE--PLAN-BusinessRelationsTest.md`.
+> Conteúdo migrado do plano `.ai-doc/analysis/AI-SASUKE--PLAN-BusinessRelationsTest.md`.
 
 ### 🎯 Objetivo
 Garantir que o `BusinessRelationsTest` valide corretamente os relacionamentos `hasMany` (sales, transactions e correlatos) do modelo `Business`, rodando com PostgreSQL e evitando violações de FK/soft delete.

@@ -1,6 +1,5 @@
 ---
 description: 🩺 Action: Diagnóstico de Saúde (Health Check)
-auto_execution_mode: 1
 ---
 # Execute Protocol: ai-qa-health-check
 

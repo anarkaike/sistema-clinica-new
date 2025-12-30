@@ -40,7 +40,7 @@ Garantir que `tests/Feature/Auth/RegistrationSecurityTest.php` execute sem erros
 #### Validação
 - [x] Rodar teste isolado (`RegistrationSecurityTest`).
 - [ ] Rodar subset relevante (`php artisan test tests/Feature/Auth`).
-- [x] Adicionar logs em `docs/80--analyses-wip` se necessário.
+- [x] Adicionar logs em `.ai-doc/analysis` se necessário.
 
 ### ⏳ Riscos
 - Deadlocks similares a outros testes de Auth.

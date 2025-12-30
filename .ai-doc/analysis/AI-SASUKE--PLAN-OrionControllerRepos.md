@@ -4,7 +4,7 @@ title: Plano - Orion Controller Repos
 owner: AI-SASUKE
 date: 2025-12-28
 status: in-progress
-related_task: docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251228-orion-controller-repos.md
+related_task: .ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251228-orion-controller-repos.md
 ---
 
 ## 🎯 Objetivo
@@ -35,7 +35,7 @@ Escolher e aplicar um padrão consistente para controllers Orion que ainda injet
 - Controllers que extendem `ResourceController` já têm query base própria; repositories só fazem sentido se houver métodos específicos.
 - `ServiceController` injeta `ServiceService`, mas o ServiceService atual só chama `ServiceRepositoryInterface` de forma superficial.
 - `UserController` injeta `UserService` e usa `UserService::buildUserQuery`; avaliar se repository deve ser usado ali ou se controller pode delegar totalmente.
-- Precisamos revisar `docs/80--analyses-wip/O_QUE_FALTA.md` após a decisão.
+- Precisamos revisar `.ai-doc/analysis/O_QUE_FALTA.md` após a decisão.
 
 
 ## 💡 Conclusões & Solução Recomendada

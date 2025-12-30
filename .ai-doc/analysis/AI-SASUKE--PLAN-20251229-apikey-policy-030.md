@@ -4,7 +4,7 @@ title: Plano - ApiKeyPolicyTest 030
 owner: AI-SASUKE
 date: 2025-12-29
 status: done
-related_task: docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-030-ests-nit-olicies-pi-ey-olicy-est-a-user-can.md
+related_task: .ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-030-ests-nit-olicies-pi-ey-olicy-est-a-user-can.md
 ---
 
 ## 🎯 Objetivo
@@ -31,8 +31,8 @@ Corrigir a bateria de testes `Tests\Unit\Policies\ApiKeyPolicyTest` (Task 030), 
 5. Aplicar correção mínima e documentar no plano.
 
 ## 🗒 Notas / Links
-- Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log` (linhas 2991+).
-- Task: `docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-030-...`
+- Log: `.ai-doc/analysis/phpunit-full-20251228-1943.log` (linhas 2991+).
+- Task: `.ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-030-...`
 - Factories relevantes: `BusinessFactory`, `ApiKeyFactory`, `MarketVerticalFactory`.
 
 ## 🚦 Status Atual

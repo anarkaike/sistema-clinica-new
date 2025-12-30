@@ -25,7 +25,7 @@ status: in-progress
 
 ## 📌 Descrição Detalhada
 
-Precisamos reforçar rastreabilidade das entregas exigindo que cada agente informe explicitamente o arquivo da task ativa logo após a assinatura. A mudança deve nascer na **fonte da verdade** (`docs/00--intro/ai-agents-strategy-and-rules.md`) e ser replicada em todos os arquivos satélites listados no protocolo (Windsurf, Cursor, Trae, Copilot, AGENTS.md e GEMINI.md). Também devemos atualizar identidade, plano e Break Room para registrar o andamento.
+Precisamos reforçar rastreabilidade das entregas exigindo que cada agente informe explicitamente o arquivo da task ativa logo após a assinatura. A mudança deve nascer na **fonte da verdade** (`.ai-doc/manual/10--agents/strategy-and-rules.md`) e ser replicada em todos os arquivos satélites listados no protocolo (Windsurf, Cursor, Trae, Copilot, AGENTS.md e GEMINI.md). Também devemos atualizar identidade, plano e Break Room para registrar o andamento.
 
 > [!TIP]
 > **Contexto de Negócio**: Facilita auditoria de respostas e cruzamento com tasks ativas, garantindo conformidade com o fluxo docs → task → plano → execução.
@@ -41,7 +41,7 @@ Precisamos reforçar rastreabilidade das entregas exigindo que cada agente infor
 
 ### 1. Documentação Principal
 - [ ] Registrar task ativa neste arquivo e atualizar identidade AI-OrionZen.
-- [ ] Atualizar `docs/00--intro/ai-agents-strategy-and-rules.md` (Seção 3) com a nova instrução.
+- [ ] Atualizar `.ai-doc/manual/10--agents/strategy-and-rules.md` (Seção 3) com a nova instrução.
 
 ### 2. Sincronização
 - [ ] Copiar o bloco atualizado para `.windsurfrules` e `.cursor/rules/rules-agents.mdc`.

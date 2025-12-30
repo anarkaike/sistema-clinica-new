@@ -37,9 +37,9 @@ Garantir que `Tests\Unit\Models\ServiceCategoryTest::service c…` rode sem Quer
    - [ ] Mover task para `77--done` e arquivar plano.
 
 ### 🔗 Referências
-- Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
+- Log: `.ai-doc/analysis/phpunit-full-20251228-1943.log`
 - Factories: `database/factories/MarketVerticalFactory.php`, `ServiceCategoryFactory.php`
-- Checklist: `docs/00--intro/ai-agents-full-execution-checklist.md`
+- Checklist: `.ai-doc/manual/10--agents/execution-checklist.md`
 
 ---
 

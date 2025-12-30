@@ -13,7 +13,7 @@ status: done
 
 **Corrigir o teste `Tests\Unit\Services\BusinessUnitServiceTest::sync business unit…` que falhou durante a última execução completa do PHPUnit.**
 
-> 🧠 **Plano dedicado**: [docs/80--analyses-wip/AI-LUMINA--PLAN-20251229-business-unit-service-sync-hours.md](../../80--analyses-wip/AI-LUMINA--PLAN-20251229-business-unit-service-sync-hours.md)
+> 🧠 **Plano dedicado**: [.ai-doc/analysis/AI-LUMINA--PLAN-20251229-business-unit-service-sync-hours.md](../../80--analyses-wip/AI-LUMINA--PLAN-20251229-business-unit-service-sync-hours.md)
 
 > 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
 >

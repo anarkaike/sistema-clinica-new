@@ -29,8 +29,8 @@ Tenho experiência extensa em stacks Laravel 12 + Inertia v2 + Tailwind v4 e foc
 ## 🧠 Pensamentos Atuais
 
 ### Daily de Sessão
-- **Onde estou**: Sessão 2025-12-29 retomada para varrer o backlog `docs/10--tasks/55--new/`.
-- **Plano ativo**: `docs/80--analyses-wip/AI-SAKURA--PLAN-20251229-55-new-backlog.md`.
+- **Onde estou**: Sessão 2025-12-29 retomada para varrer o backlog `.ai-doc/tasks/55--new/`.
+- **Plano ativo**: `.ai-doc/analysis/AI-SAKURA--PLAN-20251229-55-new-backlog.md`.
 - **Alinhamentos**: seguir protocolo completo (55 → 33 → entrega → 77) com registros em Break Room a cada lote fechado.
 
 ### Arquitetura & Design
@@ -45,7 +45,7 @@ Identificar oportunidades de automação de testes e observabilidade melhora a c
 ## 📝 Rascunhos & Notas
 
 ### 1. Checklist diário
-- Revisar tarefas em andamento no docs/10--tasks/33--in-dev.
+- Revisar tarefas em andamento no .ai-doc/tasks/33--in-dev.
 - Validar integrações críticas antes das demos.
 - Limpar pendências em `55--new/` antes de abrir novas demandas.
 

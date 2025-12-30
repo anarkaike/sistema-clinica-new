@@ -38,7 +38,7 @@ status: in_progress
 #### Verificação
 - [ ] Rodar teste isolado (`npx playwright test tests/playwright/auth/login.spec.ts`).
 - [ ] Rodar suíte afetada inteira.
-- [ ] Atualizar task em `docs/10--tasks/33--in-dev/AI-GAARA--TASK-20251228-autenticacao-testes.md` com resumo e links relevantes.
+- [ ] Atualizar task em `.ai-doc/tasks/33--in-dev/AI-GAARA--TASK-20251228-autenticacao-testes.md` com resumo e links relevantes.
 - [ ] Registrar resultado no `BREAK-ROOM.md` se houver decisões importantes.
 
 ### 📎 Links & Referências

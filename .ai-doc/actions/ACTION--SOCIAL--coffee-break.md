@@ -14,7 +14,7 @@ type: action
 
 ### 1. 📍 Localização
 
-O arquivo alvo é: `docs/10--tasks/11--coffe-break/spaces/BREAK-ROOM.md`
+O arquivo alvo é: `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md`
 
 ### 2. 📝 Registro
 

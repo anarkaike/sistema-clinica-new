@@ -28,8 +28,8 @@ Analise o erro seguindo este checklist mental:
 
 ### 3. 📚 RE-ALINHAMENTO (READ)
 Leia obrigatoriamente os seguintes arquivos para recalibrar:
-1.  `docs/00--intro/ai-agents-strategy-and-rules.md` (Regras Globais)
-2.  A Task atual em `docs/10--tasks/33--in-dev/`
+1.  `.ai-doc/manual/10--agents/strategy-and-rules.md` (Regras Globais)
+2.  A Task atual em `.ai-doc/tasks/33--in-dev/`
 3.  O arquivo de código que gerou o erro (leia-o novamente).
 
 ### 4. 📝 PLANO DE RECUPERAÇÃO

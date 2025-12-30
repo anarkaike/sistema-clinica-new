@@ -31,7 +31,7 @@ Garantir que o `SyncServiceTest` execute com sucesso diagnosticando e corrigindo
 4. Validar execução local e preparar instruções para pipeline.
 
 ### 📎 Referências
-- `docs/10--tasks/33--in-dev/AI-HINATA--TASK-20251228-04-correcao--phpunit--SyncServiceTest.md`
+- `.ai-doc/tasks/33--in-dev/AI-HINATA--TASK-20251228-04-correcao--phpunit--SyncServiceTest.md`
 - `database/migrations/*market_vertical*`
 - `tests/Feature/Services/Sync/SyncServiceTest.php`
 

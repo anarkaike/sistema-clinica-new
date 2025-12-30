@@ -11,7 +11,7 @@ status: completed
 
 # ✅ Task: 20251228 - Consolidar "O Que Falta" em backlog acionável
 
-**Migra o inventário de lacunas técnicas do documento em `docs/80--analyses-wip/O_QUE_FALTA.md` para esta tarefa e lista ações concretas com responsáveis.**
+**Migra o inventário de lacunas técnicas do documento em `.ai-doc/analysis/O_QUE_FALTA.md` para esta tarefa e lista ações concretas com responsáveis.**
 
 > 📅 **Criado em**: 2025-12-28 | 👤 **Assigned**: AI-JIRAYA
 >
@@ -26,7 +26,7 @@ status: completed
 
 ## 📌 Descrição Detalhada
 
-O documento `docs/80--analyses-wip/O_QUE_FALTA.md` descreve uma série de lacunas e oportunidades técnicas relacionadas a Repositories, Services e sincronização. Este arquivo agora centraliza as mesmas informações, mas em formato de task com metas e próximos passos claros. As seções a seguir foram importadas na íntegra e reorganizadas para facilitar execução imediata.
+O documento `.ai-doc/analysis/O_QUE_FALTA.md` descreve uma série de lacunas e oportunidades técnicas relacionadas a Repositories, Services e sincronização. Este arquivo agora centraliza as mesmas informações, mas em formato de task com metas e próximos passos claros. As seções a seguir foram importadas na íntegra e reorganizadas para facilitar execução imediata.
 
 ## 🧩 Problemas Identificados
 
@@ -161,7 +161,7 @@ O documento `docs/80--analyses-wip/O_QUE_FALTA.md` descreve uma série de lacuna
 
 ## 🔗 Referências
 
-* `docs/80--analyses-wip/O_QUE_FALTA.md` (original migrado)
+* `.ai-doc/analysis/O_QUE_FALTA.md` (original migrado)
 * `app/Http/Controllers/Concerns/SyncableController.php`
 * `app/Services/ServiceCategoryService.php`
 * `app/Services/PatientService.php`

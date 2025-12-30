@@ -37,11 +37,11 @@ Reproduzir e sanar o erro `SQLSTATE[42P01]: relation "market_vertical_translatio
    - [x] Atualizar task e mover para `77--done`, arquivando o plano.
 
 ### 🔗 Referências
-- Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
+- Log: `.ai-doc/analysis/phpunit-full-20251228-1943.log`
 - `database/factories/MarketVerticalFactory.php`
 - `database/factories/BusinessFactory.php`
 - `database/factories/BusinessUnitFactory.php`
-- `docs/00--intro/ai-agents-full-execution-checklist.md`
+- `.ai-doc/manual/10--agents/execution-checklist.md`
 
 ---
 

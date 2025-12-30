@@ -60,7 +60,7 @@ Failed asserting that 404 is identical to 200.
 
 ---
 
-## 🗺️ Plano Copiado de `docs/80--analyses-wip/AI-HOKAGE--PLAN-20251229-registration-update-or-create.md`
+## 🗺️ Plano Copiado de `.ai-doc/analysis/AI-HOKAGE--PLAN-20251229-registration-update-or-create.md`
 
 ### 🎯 Objetivo
 Garantir que o teste `Tests/Feature/Auth/RegistrationUpdateOrCreateTest` permaneça estável após o ajuste de rotas e memberships, verificando regressões futuras e documentando dependências.
@@ -74,8 +74,8 @@ Garantir que o teste `Tests/Feature/Auth/RegistrationUpdateOrCreateTest` permane
 1. [x] Registrar lições aprendidas do ajuste de rota/token.
 2. [x] Verificar se há outros testes herdando `/v1` nas features Auth.
 3. [x] Documentar recomendação de executar `php artisan test tests/Feature/Auth/RegistrationUpdateOrCreateTest.php` diariamente (cron).
-4. [x] Atualizar task correspondente em `docs/10--tasks/33--in-dev` com plano/resumo.
-5. [x] Ao concluir, mover task para `docs/10--tasks/77--done/` sem prefixo AI e registrar no changelog se necessário.
+4. [x] Atualizar task correspondente em `.ai-doc/tasks/33--in-dev` com plano/resumo.
+5. [x] Ao concluir, mover task para `.ai-doc/tasks/77--done/` sem prefixo AI e registrar no changelog se necessário.
 
 ### 🚧 Riscos & Dependências
 - Rotas antigas em outras classes podem reintroduzir 404.

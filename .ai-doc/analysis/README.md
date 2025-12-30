@@ -63,11 +63,11 @@ Aqui você encontrará documentos que ainda não são "verdade absoluta" ou padr
    - **Virou padrão?** Mova o arquivo para `docs/40--tech-manual/...` mantendo histórico no changelog.
    - **Virou legado?** Mova para `docs/90--legacy/`.
 3. **Atualizar Tasks**
-   - Copie o checklist final para a task vinculada em `docs/10--tasks/33--in-dev/`.
+   - Copie o checklist final para a task vinculada em `.ai-doc/tasks/33--in-dev/`.
    - Referencie o novo caminho do documento na task.
 4. **Limpar a Pasta**
    - Após mover, deixe um stub `README` ou remova o arquivo antigo.
-   - Registre o movimento em `docs/10--tasks/11--coffe-break/spaces/BREAK-ROOM.md`.
+   - Registre o movimento em `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md`.
 5. **Sincronizar**
    - Rode `node .ai-doc/scripts/update-ai-rules.js` se o conteúdo impactar instruções globais.
 

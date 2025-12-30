@@ -25,7 +25,7 @@ status: backlog
 
 ## 📌 Descrição Detalhada
 
-Com base na análise detalhada em `docs/80--analyses-wip/22--analysis-and-refactoring-for-standards-maintenance.md`, implementar as refatorações necessárias para garantir que o projeto mantenha consistência com os padrões arquiteturais definidos (ResourceController, TenantOwned/SyncScopes, estrutura modular frontend, cobertura de testes).
+Com base na análise detalhada em `.ai-doc/analysis/22--analysis-and-refactoring-for-standards-maintenance.md`, implementar as refatorações necessárias para garantir que o projeto mantenha consistência com os padrões arquiteturais definidos (ResourceController, TenantOwned/SyncScopes, estrutura modular frontend, cobertura de testes).
 
 As principais áreas de foco são:
 - Adicionar traits faltantes em models

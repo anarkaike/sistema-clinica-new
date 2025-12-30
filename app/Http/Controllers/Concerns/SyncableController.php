@@ -9,15 +9,16 @@ use App\Services\TenantContext;
 
 trait SyncableController
 {
-    protected SyncService $syncService;
-
-    public function __construct(SyncService $syncService)
+    /**
+     * @return SyncService
+     */
+    protected function getSyncService(): SyncService
     {
-        $this->syncService = $syncService;
+        return app(SyncService::class);
     }
 
     protected function performSync(string $modelClass, int $businessId, $since, array $excludeIds, array $deletedSelect, ?string $resourceClass = null)
     {
-        return $this->syncService->performSync($modelClass, $businessId, $since, $excludeIds, $deletedSelect, $resourceClass);
+        return $this->getSyncService()->performSync($modelClass, $businessId, $since, $excludeIds, $deletedSelect, $resourceClass);
     }
 }

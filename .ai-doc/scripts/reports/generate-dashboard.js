@@ -16,6 +16,7 @@ const STATUS_DIRS = {
     'Backlog': ['55--new', '55-new'],
     'In Progress': ['33--in-dev'],
     'Done': ['77--done'],
+    'Discussion': ['11--coffe-break'],
     'Blocked': ['blocked', 'impediments']
 };
 

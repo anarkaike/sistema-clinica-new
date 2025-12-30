@@ -10,7 +10,7 @@ status: in-progress
 > 🍞 **Caminho**: [Home](../../README.md) > [Docs](../README.md) > [Analyses WIP](./README.md) > Plano - Workflow /work-in-new-tasks (Backlog 55--new)
 
 ## Contexto
-Manter o fluxo contínuo de correção das tasks em `docs/10--tasks/55--new/`, sempre movendo um card por vez para `33--in-dev`, executando o protocolo completo e arquivando em `77--done` com evidências de testes.
+Manter o fluxo contínuo de correção das tasks em `.ai-doc/tasks/55--new/`, sempre movendo um card por vez para `33--in-dev`, executando o protocolo completo e arquivando em `77--done` com evidências de testes.
 
 ## Análise Profunda
 
@@ -21,7 +21,7 @@ Manter o fluxo contínuo de correção das tasks em `docs/10--tasks/55--new/`, s
 
 ### ✅ Checklist Operacional
 1. [x] Identidade AI-COMETA atualizada com foco no workflow (`11--coffe-break/identifications`).
-2. [x] Registrar este plano em `docs/80--analyses-wip/` e linkar na identidade/task.
+2. [x] Registrar este plano em `.ai-doc/analysis/` e linkar na identidade/task.
 3. [ ] Para cada card:
    - [ ] Mover de `55--new` → `33--in-dev` com prefixo **AI-COMETA**.
    - [ ] Reproduzir falha (comando anotado na task).
@@ -29,7 +29,7 @@ Manter o fluxo contínuo de correção das tasks em `docs/10--tasks/55--new/`, s
    - [ ] Reexecutar testes e anexar saída resumida.
    - [ ] Atualizar Break Room com status do lote.
    - [ ] Consolidar notas e mover task para `77--done` (sem prefixo).
-4. [ ] Atualizar `docs/10--tasks/README.md` ou `20--changelog` se houver impacto relevante.
+4. [ ] Atualizar `.ai-doc/tasks/README.md` ou `20--changelog` se houver impacto relevante.
 
 ### 🔄 Backlog Atual
 | ID | Teste | Status | Observações |

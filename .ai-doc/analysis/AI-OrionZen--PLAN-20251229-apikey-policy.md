@@ -21,7 +21,7 @@ Eliminar a `QueryException` causada por `business_units.business_id` sem corresp
 - [x] Ajustar factory para sempre associar `BusinessUnit` a `Business::factory()` válido.
 - [x] Verificar se outros testes dependem do comportamento antigo (grep por `BusinessUnit::factory()`).
 - [x] Reexecutar `php artisan test --filter=ApiKeyPolicyTest` e, se necessário, suíte relacionada.
-- [ ] Atualizar task em `docs/10--tasks/33--in-dev/...034...md` com diagnóstico e correções.
+- [ ] Atualizar task em `.ai-doc/tasks/33--in-dev/...034...md` com diagnóstico e correções.
 - [ ] Registrar nota no Break Room sobre alteração de factories (impacto global).
 
 ### 🔭 Métricas de Sucesso

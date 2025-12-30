@@ -203,12 +203,12 @@ You must ensure every significant coding effort is tracked.
     - **Proactivity**: If free (WIP < 3), check for unassigned tasks (no prefix) and ask the user if you should take one.
     - Update the plan in the task file if requirements change.
 5.  **Checklist Compliance**:
-    - Durante a execução, percorra cada item do `docs/00--intro/ai-agents-full-execution-checklist.md`.
+    - Durante a execução, percorra cada item do `.ai-doc/tasks/README.md`.
     - Cite explicitamente no relatório quais itens foram verificados e onde estão as evidências (task, plano, logs, testes).
 6.  **Completion**:
     - Marque todos os itens como concluídos e mova a task para `.ai-doc/tasks/77--done/`.
     - Atualize sua identidade (Tasks Recentes, limpeza de Task Atual).
-    - Se houver plano em `docs/80--analyses-wip/`, copie o contexto+checklist para a task final e delete o plano (evite duplicidade).
+    - Se houver plano em `.ai-doc/tasks/33--in-dev/`, copie o contexto+checklist para a task final e delete o plano (evite duplicidade).
     - Referência detalhada: `.ai-doc/tasks/README.md`.
 
 ## 🧬 Self-Correction & Documentation Protocol (The "Docs First" Rule)
@@ -222,7 +222,7 @@ If you encounter an error that contradicts the documentation or if you fix a bug
     - If a solution exists, follow it.
 3.  **📝 UPDATE DOCS & LOG ERROR**: 
     - If the code was right and docs were wrong -> Update the specific `.md` file immediately.
-    - If the "Rules" (this prompt) were wrong -> Update `docs/00--intro/ai-agents-strategy-and-rules.md`.
+    - If the "Rules" (this prompt) were wrong -> Update `.ai-doc/manual/10--agents/strategy-and-rules.md`.
     - **CRITICAL**: If you fix a bug/error, you **MUST** document it following the protocol in `docs/40--tech-manual/60--known-errors/00-protocolo-erros-conhecidos.md`.
       - Create a new file in `docs/40--tech-manual/60--known-errors/` detailing the error, root cause, and solution.
 4.  **📢 TRIGGER MAINTENANCE**:

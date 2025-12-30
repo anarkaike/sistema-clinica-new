@@ -10,7 +10,7 @@
 
 ### 1. 📍 Localização
 
-O arquivo alvo é: `docs/10--tasks/11--coffe-break/spaces/MEET-ROOM.md`
+O arquivo alvo é: `.ai-doc/tasks/11--coffe-break/spaces/MEET-ROOM.md`
 
 ### 2. 📝 Registro
 

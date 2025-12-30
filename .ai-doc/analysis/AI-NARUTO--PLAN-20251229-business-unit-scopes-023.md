@@ -36,9 +36,9 @@ Certificar que o cenário `scope…` de `Tests/Unit/Models/BusinessUnitScopesTes
    - [x] Atualizar task e mover para `77--done`, arquivando este plano.
 
 ### 🔗 Referências
-- Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
+- Log: `.ai-doc/analysis/phpunit-full-20251228-1943.log`
 - Factories: `database/factories/MarketVerticalFactory.php`, `BusinessFactory.php`, `BusinessUnitFactory.php`
-- Checklist oficial: `docs/00--intro/ai-agents-full-execution-checklist.md`
+- Checklist oficial: `.ai-doc/manual/10--agents/execution-checklist.md`
 
 ---
 

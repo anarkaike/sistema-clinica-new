@@ -50,7 +50,7 @@ Corrigir a falha `QueryException` no teste `Tests\Unit\Models\BusinessUnitScopes
 | 6 | Atualizar task (`33--in-dev`/Break Room) e checklist | ☐ |
 
 ## 🗂 Artefatos Relevantes
-- Task: `docs/10--tasks/55--new/AI-HOKAGE--TASK-20251229-004432-010-...`
+- Task: `.ai-doc/tasks/55--new/AI-HOKAGE--TASK-20251229-004432-010-...`
 - Teste: `tests/Unit/Models/BusinessUnitScopesTest.php`
 - Factories: `database/factories/MarketVerticalFactory.php`, `BusinessUnitFactory.php`
 - Migração: `database/migrations/2025_12_10_094231_create_market_vertical_translations_table.php`

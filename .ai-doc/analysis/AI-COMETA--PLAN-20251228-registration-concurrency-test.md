@@ -22,7 +22,7 @@ Validar e estabilizar `tests/Feature/Auth/RegistrationConcurrencyTest.php`, gara
 - [x] Diagnosticar falhas (deadlocks, validação, contagem de registros) e identificar necessidade de locks/transactions (nenhuma anomalia encontrada).
 - [x] Aplicar correções no controller ou testes (não necessárias; comportamento já consistente).
 - [x] Reexecutar teste isolado e registrar resultado.
-- [x] Atualizar documentação/tarefa correspondente em `docs/10--tasks`.
+- [x] Atualizar documentação/tarefa correspondente em `.ai-doc/tasks`.
 
 ## 🔍 Observações
 - Embora o teste simule concorrência, ele executa sequencialmente; precisamos garantir consistência idempotente.

@@ -101,7 +101,7 @@ Este é um problema sistemático que afeta múltiplos testes, onde as migrations
 - **Testes executados**:
   - `php artisan test tests/Unit/Services/SyncServiceTest.php` _(passou com 5 assertions em ~1s)_.
 
-## 🧾 Histórico do Trabalho (copiado do plano em docs/80--analyses-wip/AI-HINATA--PLAN-20251228-sync-service-test.md)
+## 🧾 Histórico do Trabalho (copiado do plano em .ai-doc/analysis/AI-HINATA--PLAN-20251228-sync-service-test.md)
 
 ---
 title: Plano - SyncServiceTest failing migrations

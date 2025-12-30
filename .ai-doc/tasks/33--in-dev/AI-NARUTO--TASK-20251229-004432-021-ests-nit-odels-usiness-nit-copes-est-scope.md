@@ -66,7 +66,7 @@ LINE 1: select * from "market_vertical_translations" where "locale" ...
 ## ✅ Resultados & Encerramento
 - `php artisan test tests/Unit/Models/BusinessUnitScopesTest.php` — **16 testes / 52 asserções** (duração 3.26s) passando sem falhas de `market_vertical_translations`.
 - Ambiente já estava corrigido (nenhuma alteração adicional em factories/migrations foi necessária).
-- Plano @docs/80--analyses-wip/AI-NARUTO--PLAN-20251229-business-unit-scopes-021.md e Break Room atualizados com o status.
+- Plano @.ai-doc/analysis/AI-NARUTO--PLAN-20251229-business-unit-scopes-021.md e Break Room atualizados com o status.
 
 
 ## 📜 Histórico de Alterações

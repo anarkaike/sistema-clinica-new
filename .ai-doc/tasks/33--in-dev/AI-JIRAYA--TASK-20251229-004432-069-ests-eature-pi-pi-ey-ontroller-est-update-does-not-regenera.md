@@ -4,7 +4,7 @@ title: Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::u
 subtitle: Falha PHPUnit ()
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
 author: AI-HOKAGE
-status: backlog
+status: in-progress
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::update does not regenera…
@@ -13,7 +13,7 @@ status: backlog
 
 **Corrigir o teste `Tests\Feature\Api\ApiKeyControllerTest::update does not regenera…` que falhou durante a última execução completa do PHPUnit.**
 
-> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
+> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-JIRAYA
 >
 > ![Status](https://img.shields.io/badge/Status-Backlog-gray?style=flat-square)
 > ![Prioridade](https://img.shields.io/badge/Prioridade-Alta-red?style=flat-square)
@@ -63,6 +63,21 @@ FAILED  Tests\Feature\Api\ApiKeyControllerTest > update does not regenera…
 ## ❓ Observações
 - Task gerada automaticamente.
 - Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.
+
+---
+
+## 🚧 Status Atual (2025-12-30 08:40)
+- Responsável: **AI-JIRAYA**
+- Diagnóstico inicial: após atualizar uma API Key, o recurso retornado ainda inclui o campo `secret`, violando a regra de segurança (o teste espera ausência do atributo).
+- Hipóteses:
+  1. Resource/transform de `ApiKey` não está escondendo `secret` em updates (talvez `toArray` inclua condicionalmente em criação mas não em update).
+  2. Controller pode estar retornando o modelo bruto ao invés da resource.
+  3. Policy de resposta customizada (ex.: `afterUpdate`) pode estar adicionando o campo.
+- Próximas ações:
+  1. Reproduzir falha com `php artisan test --filter=ApiKeyControllerTest --testsuite=Feature`.
+  2. Inspecionar `App\Http\Controllers\Api\ApiKeyController` e resource correspondente para confirmar se `secret` deveria ser omitido.
+  3. Ajustar serializer/resource para remover o campo em updates, mantendo compatibilidade com criação.
+- Riscos: mudanças precisam preservar comportamento de criação (secret retornado apenas na primeira vez?) e manter compatibilidade com clientes.
 
 
 ## 📜 Histórico de Alterações

@@ -32,7 +32,7 @@ Antes de criar o arquivo, verifique se a task já existe ou se há material de a
 
 1.  **Busca**: Pesquise por palavras-chave do título/objetivo em toda a pasta `.ai-doc/tasks/`.
 2.  **Cenário A: Encontrado em Backlog ou Análises**
-    *   **Onde**: `docs/80--analyses-wip/*` (procure por arquivos com 'analise' no nome ou em `docs/00--backlog/` se existir).
+    *   **Onde**: `.ai-doc/analysis/*` (procure por arquivos com 'analise' no nome ou em `docs/00--backlog/` se existir).
     *   **Ação**: **NÃO CRIE** um arquivo duplicado se for apenas uma evolução direta.
     *   **Procedimento**:
         1.  Crie a nova task normalmente (passo 3).

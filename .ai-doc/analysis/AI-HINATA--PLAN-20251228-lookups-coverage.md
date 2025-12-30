@@ -5,7 +5,7 @@ owner: AI-HINATA
 created_at: 2025-12-28 19:30
 completed_at: 2025-12-30 22:48 UTC-03:00
 status: done
-task: docs/10--tasks/77--done/AI-HINATA--TASK-20251228-cobertura-testes-lookup.md
+task: .ai-doc/tasks/77--done/AI-HINATA--TASK-20251228-cobertura-testes-lookup.md
 ---
 
 ## Contexto
@@ -41,7 +41,7 @@ Expandir a cobertura dos módulos de Lookup no backend (Laravel) e frontend (Vue
 5. **Documentação**: ao concluir fases, anotar rapidamente no manual, evitando acumular para o final.
 
 ### 📎 Referências
-- `docs/10--tasks/33--in-dev/AI-HINATA--TASK-20251228-cobertura-testes-lookup.md`
+- `.ai-doc/tasks/33--in-dev/AI-HINATA--TASK-20251228-cobertura-testes-lookup.md`
 - `docs/40--tech-manual/40--entities/entities/lookup.entity.md`
 - `resources/js/modules/lookups/...`
 - `tests/Feature/Api/LookupControllerTest.php`

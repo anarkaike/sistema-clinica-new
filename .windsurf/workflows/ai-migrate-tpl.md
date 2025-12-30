@@ -1,6 +1,5 @@
 ---
 description: 🏷️ Action: Migrar Tipos de Template
-auto_execution_mode: 1
 ---
 # Execute Protocol: ai-migrate-tpl
 

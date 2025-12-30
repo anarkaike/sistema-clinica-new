@@ -58,9 +58,9 @@ Eliminar o backlog da pasta **55--new** seguindo o protocolo completo de tarefas
 
 ### 📎 Referências
 
-- docs/10--tasks/README.md
-- docs/00--intro/ai-agents-full-execution-checklist.md
-- docs/10--tasks/11--coffe-break/spaces/BREAK-ROOM.md
+- .ai-doc/tasks/README.md
+- .ai-doc/manual/10--agents/execution-checklist.md
+- .ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md
 
 ## 📜 Histórico de Alterações
 

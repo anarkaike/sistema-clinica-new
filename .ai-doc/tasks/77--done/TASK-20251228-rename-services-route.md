@@ -66,7 +66,7 @@ Padronizar a navegação, traduções e chamadas API para `/procedimentos`, gara
 
 ### 3. Testes & Documentação
 - [x] Atualizar referências dentro dos arquivos de testes, inclusive Playwright se existirem, para usar `/procedimentos`.
-- [x] Registrar a mudança no plano de análise (`docs/80--analyses-wip/AI-HINATA--procedimentos-route-plan.md` ou outro documento relevante).
+- [x] Registrar a mudança no plano de análise (`.ai-doc/analysis/AI-HINATA--procedimentos-route-plan.md` ou outro documento relevante).
 - [x] Verificar se há menções diretas ao slug antigo em documentação (README, etc.) e atualize as que fazem sentido.
 
 ## ❓ Dúvidas & Riscos
@@ -76,7 +76,7 @@ Padronizar a navegação, traduções e chamadas API para `/procedimentos`, gara
 
 ## 🔗 Referências
 
-- [docs/80--analyses-wip/AI-HINATA--procedimentos-route-plan.md](./AI-HINATA--procedimentos-route-plan.md)
+- [.ai-doc/analysis/AI-HINATA--procedimentos-route-plan.md](./AI-HINATA--procedimentos-route-plan.md)
 
 ## Conclusão
 

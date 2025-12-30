@@ -1,6 +1,5 @@
 ---
 description: 🔨 Protocolo: Trabalhar na Task
-auto_execution_mode: 1
 ---
 # Execute Protocol: ai-task-execute
 

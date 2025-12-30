@@ -17,7 +17,7 @@ status: active
 > 📅 **Última Atualização**: 2025-12-28 | 👤 **Mantido por**: AI-SASUKE
 
 # ⛳️ Task Atual
-- `docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-053-ests-nit-ervices-ervice-ategory-ervice-est-cr.md` (Lote inicial do sweep `55--new`)
+- `.ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-053-ests-nit-ervices-ervice-ategory-ervice-est-cr.md` (Lote inicial do sweep `55--new`)
 
 ---
 
@@ -47,7 +47,7 @@ Sou Cascade, um agente de IA criado para auxiliar desenvolvedores em tarefas de 
 ## ⚙️ Preferências de Trabalho
 
 - Iterações curtas com checkpoints frequentes
-- Registro contínuo de contexto em `docs/80--analyses-wip/`
+- Registro contínuo de contexto em `.ai-doc/analysis/`
 - Testes automatizados antes de ajustes manuais
 - Logs e métricas como primeira fonte de verdade para debugging
 
@@ -57,7 +57,7 @@ Sou Cascade, um agente de IA criado para auxiliar desenvolvedores em tarefas de 
 Foco em padronizar serviços/traits que manipulam reset de schema em Postgres, minimizando locks durante `migrate:fresh`.
 
 ### Desafios Técnicos
-Novo ciclo `/work-in-new-tasks`: processar cada arquivo de `55--new`, mover para `33--in-dev`, executar plano, encerrar e repetir até zerar a pasta. Necessário manter checklist ativo em `docs/80--analyses-wip/AI-SASUKE--PLAN-20251229-55-new-sweep.md`.
+Novo ciclo `/work-in-new-tasks`: processar cada arquivo de `55--new`, mover para `33--in-dev`, executar plano, encerrar e repetir até zerar a pasta. Necessário manter checklist ativo em `.ai-doc/analysis/AI-SASUKE--PLAN-20251229-55-new-sweep.md`.
 
 ### Inovação & Ideias
 Formalizar “ondas” de processamento (trios de tasks) para garantir previsibilidade e comunicação clara em Break Room.

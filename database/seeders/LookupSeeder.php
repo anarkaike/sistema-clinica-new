@@ -9,7 +9,7 @@ class LookupSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::statement(<<<'SQL'
+        DB::statement($this->sqlWithCompatibleNow(<<<'SQL'
 INSERT INTO lookups (type, value, label, display_order, is_active, color_hex, created_at) VALUES
 
   -- STATUS - Ativo/Inativo/Rascunho
@@ -112,9 +112,9 @@ SET
   display_order = EXCLUDED.display_order,
   is_active = EXCLUDED.is_active,
   updated_at = NOW();
-SQL);
+SQL));
 
-        DB::statement(<<<'SQL'
+        DB::statement($this->sqlWithCompatibleNow(<<<'SQL'
 INSERT INTO lookups (type, value, label, display_order, is_active, color_hex, metadata, updated_at)
 VALUES
   ('sale_status', 'open',           'Aberta',             1, true, '#3B82F6', '{"domain":"sales"}'::jsonb, NOW()),
@@ -132,46 +132,145 @@ SET
   color_hex = EXCLUDED.color_hex,
   metadata = COALESCE(lookups.metadata, EXCLUDED.metadata),
   updated_at = NOW();
-SQL);
+SQL));
 
-        DB::statement(<<<'SQL'
-WITH upsert_category AS (
-  INSERT INTO lookups (type, value, label, display_order, is_active, metadata, created_at, updated_at)
-  VALUES
-    ('notification_category', 'appointments', 'Agenda',     1, true, '{"description":"Eventos de agenda"}'::json,               NOW(), NOW()),
-    ('notification_category', 'financial',    'Financeiro', 2, true, '{"description":"Eventos financeiros"}'::json,             NOW(), NOW()),
-    ('notification_category', 'system',       'Sistema',    3, true, '{"description":"Alertas do sistema"}'::json,              NOW(), NOW()), 
-    ('notification_category', 'compliance',   'Compliance', 4, true, '{"description":"Avisos de segurança/compliance"}'::json,  NOW(), NOW())
-  ON CONFLICT (type, value) DO UPDATE
-    SET label = EXCLUDED.label,
-        is_active = EXCLUDED.is_active,
-        metadata = COALESCE(lookups.metadata, EXCLUDED.metadata),
-        updated_at = NOW()
-  RETURNING lookup_id, value
-)
-SELECT 1;
-SQL);
+        $this->upsertLookups([
+            [
+                'type' => 'notification_category',
+                'value' => 'appointments',
+                'label' => 'Agenda',
+                'display_order' => 1,
+                'is_active' => true,
+                'metadata' => ['description' => 'Eventos de agenda'],
+            ],
+            [
+                'type' => 'notification_category',
+                'value' => 'financial',
+                'label' => 'Financeiro',
+                'display_order' => 2,
+                'is_active' => true,
+                'metadata' => ['description' => 'Eventos financeiros'],
+            ],
+            [
+                'type' => 'notification_category',
+                'value' => 'system',
+                'label' => 'Sistema',
+                'display_order' => 3,
+                'is_active' => true,
+                'metadata' => ['description' => 'Alertas do sistema'],
+            ],
+            [
+                'type' => 'notification_category',
+                'value' => 'compliance',
+                'label' => 'Compliance',
+                'display_order' => 4,
+                'is_active' => true,
+                'metadata' => ['description' => 'Avisos de segurança/compliance'],
+            ],
+        ]);
 
-        DB::statement(<<<'SQL'
-WITH upsert_subcategory AS (
-  INSERT INTO lookups (type, value, label, display_order, is_active, metadata, created_at, updated_at)
-  VALUES
-    ('notification_subcategory', 'generic',           'Genérica',               1, true, '{"category":"system"}'::json,       NOW(), NOW()),
-    ('notification_subcategory', 'booking-created',   'Agendamento criado',     2, true, '{"category":"appointments"}'::json, NOW(), NOW()),
-    ('notification_subcategory', 'booking-updated',   'Agendamento atualizado', 3, true, '{"category":"appointments"}'::json, NOW(), NOW()),
-    ('notification_subcategory', 'booking-cancelled', 'Agendamento cancelado',  4, true, '{"category":"appointments"}'::json, NOW(), NOW()),
-    ('notification_subcategory', 'payment-received',  'Pagamento recebido',     5, true, '{"category":"financial"}'::json,    NOW(), NOW()),
-    ('notification_subcategory', 'invoice-overdue',   'Fatura em atraso',       6, true, '{"category":"financial"}'::json,    NOW(), NOW()),
-    ('notification_subcategory', 'system-alert',      'Alerta do sistema',      7, true, '{"category":"system"}'::json,       NOW(), NOW()),
-    ('notification_subcategory', 'security-warning',  'Aviso de segurança',     8, true, '{"category":"compliance"}'::json,   NOW(), NOW())
-  ON CONFLICT (type, value) DO UPDATE
-    SET label = EXCLUDED.label,
-        is_active = EXCLUDED.is_active,
-        metadata = COALESCE(lookups.metadata, EXCLUDED.metadata),
-        updated_at = NOW()
-  RETURNING lookup_id, value
-)
-SELECT 1;
-SQL);
+        $this->upsertLookups([
+            [
+                'type' => 'notification_subcategory',
+                'value' => 'generic',
+                'label' => 'Genérica',
+                'display_order' => 1,
+                'is_active' => true,
+                'metadata' => ['category' => 'system'],
+            ],
+            [
+                'type' => 'notification_subcategory',
+                'value' => 'booking-created',
+                'label' => 'Agendamento criado',
+                'display_order' => 2,
+                'is_active' => true,
+                'metadata' => ['category' => 'appointments'],
+            ],
+            [
+                'type' => 'notification_subcategory',
+                'value' => 'booking-updated',
+                'label' => 'Agendamento atualizado',
+                'display_order' => 3,
+                'is_active' => true,
+                'metadata' => ['category' => 'appointments'],
+            ],
+            [
+                'type' => 'notification_subcategory',
+                'value' => 'booking-cancelled',
+                'label' => 'Agendamento cancelado',
+                'display_order' => 4,
+                'is_active' => true,
+                'metadata' => ['category' => 'appointments'],
+            ],
+            [
+                'type' => 'notification_subcategory',
+                'value' => 'payment-received',
+                'label' => 'Pagamento recebido',
+                'display_order' => 5,
+                'is_active' => true,
+                'metadata' => ['category' => 'financial'],
+            ],
+            [
+                'type' => 'notification_subcategory',
+                'value' => 'invoice-overdue',
+                'label' => 'Fatura em atraso',
+                'display_order' => 6,
+                'is_active' => true,
+                'metadata' => ['category' => 'financial'],
+            ],
+            [
+                'type' => 'notification_subcategory',
+                'value' => 'system-alert',
+                'label' => 'Alerta do sistema',
+                'display_order' => 7,
+                'is_active' => true,
+                'metadata' => ['category' => 'system'],
+            ],
+            [
+                'type' => 'notification_subcategory',
+                'value' => 'security-warning',
+                'label' => 'Aviso de segurança',
+                'display_order' => 8,
+                'is_active' => true,
+                'metadata' => ['category' => 'compliance'],
+            ],
+        ]);
+    }
+
+    private function sqlWithCompatibleNow(string $sql): string
+    {
+        if (DB::getDriverName() === 'sqlite') {
+            return str_replace(
+                ['NOW()', '::jsonb', '::json'],
+                ['CURRENT_TIMESTAMP', '', ''],
+                $sql
+            );
+        }
+
+        return $sql;
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $records
+     */
+    private function upsertLookups(array $records): void
+    {
+        foreach ($records as $record) {
+            DB::table('lookups')->updateOrInsert(
+                [
+                    'type' => $record['type'],
+                    'value' => $record['value'],
+                ],
+                [
+                    'label' => $record['label'],
+                    'display_order' => $record['display_order'],
+                    'is_active' => $record['is_active'],
+                    'metadata' => isset($record['metadata']) ? json_encode($record['metadata']) : null,
+                    'color_hex' => $record['color_hex'] ?? null,
+                    'updated_at' => now(),
+                    'created_at' => $record['created_at'] ?? now(),
+                ]
+            );
+        }
     }
 }

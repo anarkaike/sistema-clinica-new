@@ -10,7 +10,7 @@
 
 ### 1. 📊 Coleta
 
-Varra a pasta `docs/10--tasks/33--in-dev/`.
+Varra a pasta `.ai-doc/tasks/33--in-dev/`.
 
 ### 2. 📋 Relatório
 

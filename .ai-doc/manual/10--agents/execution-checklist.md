@@ -18,15 +18,15 @@ Este checklist garante que todo agente (humano ou IA) siga **todos os passos** d
 ## 📋 Checklist Padrão
 
 · 1⃣ **Identidade & Handshake** ✔️  
-&nbsp;&nbsp;• O que fazer: Confirmar/atualizar codinome e arquivo em `docs/10--tasks/11--coffe-break/identifications/`.  
+&nbsp;&nbsp;• O que fazer: Confirmar/atualizar codinome e arquivo em `.ai-doc/tasks/11--coffe-break/identifications/`.  
 &nbsp;&nbsp;• Evidência: Frontmatter `updated` + notas no arquivo de identidade.
 
 · 2⃣ **Contexto & Task** ✔️  
-&nbsp;&nbsp;• O que fazer: Ler `docs/10--tasks/README.md`, garantir task ativa em `33--in-dev/` (criar se faltar via `03-task-feature.md`).  
+&nbsp;&nbsp;• O que fazer: Ler `.ai-doc/tasks/README.md`, garantir task ativa em `33--in-dev/` (criar se faltar via `03-task-feature.md`).  
 &nbsp;&nbsp;• Evidência: Task registrada e linkada na identidade.
 
 · 3⃣ **Plano Ativo** ✔️  
-&nbsp;&nbsp;• O que fazer: Criar/atualizar plano em `docs/80--analyses-wip/` com checklist próprio.  
+&nbsp;&nbsp;• O que fazer: Criar/atualizar plano em `.ai-doc/analysis/` com checklist próprio.  
 &nbsp;&nbsp;• Evidência: Plano com status `in-progress` e itens marcados.
 
 · 4⃣ **Execução Controlada** ✔️  
@@ -46,7 +46,7 @@ Este checklist garante que todo agente (humano ou IA) siga **todos os passos** d
 &nbsp;&nbsp;• Evidência: Resposta final obedecendo o protocolo.
 
 · 8⃣ **Task & Plano Finalizados** ✔️  
-&nbsp;&nbsp;• O que fazer: Marcar checklist/plano como concluído e mover task para `docs/10--tasks/77--done/` quando aplicável.  
+&nbsp;&nbsp;• O que fazer: Marcar checklist/plano como concluído e mover task para `.ai-doc/tasks/77--done/` quando aplicável.  
 &nbsp;&nbsp;• Evidência: Task movida e plano com status `done`.
 
 ## 🔁 Dicas de Uso Diário
@@ -57,7 +57,7 @@ Este checklist garante que todo agente (humano ou IA) siga **todos os passos** d
 ## 📌 Referências Relacionadas
 - **[ai-agents-strategy-and-rules.md](./ai-agents-strategy-and-rules.md)**: Fonte da verdade para regras e protocolos.
 - **[ai-agent-tone.md](./ai-agent-tone.md)**: Guia detalhado de tom e persona.
-- **[docs/10--tasks/README.md](../10--tasks/README.md)**: Gestão completa de tasks.
+- **[.ai-doc/tasks/README.md](../10--tasks/README.md)**: Gestão completa de tasks.
 - **[Template de Task](../doc-templates/03-task-feature.md)**
 - **[Template de Plano/Análise](../doc-templates/04-analysis-rfc.md)**
 

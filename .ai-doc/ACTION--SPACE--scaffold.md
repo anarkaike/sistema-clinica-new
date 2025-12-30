@@ -7,13 +7,13 @@
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `docs/80--analyses-wip/` ou task aberta em `docs/10--tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/analysis/` ou task aberta em `.ai-doc/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `ACTION--TASK--create-new.md`
     *   *Uso*: Iniciar uma nova feature ou correção do zero.
 *   **Criar Task via Análise**: `ACTION--TASK--create-from-analysis.md`
-    *   *Uso*: Quando já existe um plano aprovado em `docs/80--analyses-wip/`.
+    *   *Uso*: Quando já existe um plano aprovado em `.ai-doc/analysis/`.
 *   **Criar Task de Correção (Bug)**: `ACTION--TASK--create-from-tests.md`
     *   *Uso*: Quando testes falham e é preciso criar uma task de correção.
 
@@ -31,7 +31,7 @@
 
 ## 🧭 Checklist Operacional
 1. **Levantar contexto**  
-   - Leia `docs/10--tasks/README.md` e verifique WIP atual.  
+   - Leia `.ai-doc/tasks/README.md` e verifique WIP atual.  
    - Consulte identidades em `.ai-doc/ids/`.
 2. **Escolher template**  
    - Tasks: `.ai-doc/templates/TPL--TASK--feature.md` ou `TPL--TASK--bug-fix.md`.  
@@ -39,7 +39,7 @@
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `docs/10--tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie checklist da análise e mova para `.ai-doc/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 

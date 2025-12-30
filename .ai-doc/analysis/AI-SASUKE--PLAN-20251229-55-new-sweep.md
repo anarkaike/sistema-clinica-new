@@ -5,10 +5,10 @@ owner: AI-SASUKE
 date: 2025-12-29
 status: in-progress
 related_tasks:
-  - docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-053-ests-nit-ervices-ervice-ategory-ervice-est-cr.md
+  - .ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-053-ests-nit-ervices-ervice-ategory-ervice-est-cr.md
 ---
 
-> 📌 **Missão**: esvaziar `docs/10--tasks/55--new/` seguindo o workflow `/work-in-new-tasks`, sempre mantendo o ciclo **planejar → executar → validar → documentar**.
+> 📌 **Missão**: esvaziar `.ai-doc/tasks/55--new/` seguindo o workflow `/work-in-new-tasks`, sempre mantendo o ciclo **planejar → executar → validar → documentar**.
 
 ## 🎯 Objetivo
 - Zerar a pasta `55--new` processando cada arquivo em ordem, movendo-o para `33--in-dev`, aplicando correções/tests e finalizando em `77--done`.
@@ -55,9 +55,9 @@ related_tasks:
    - Enviar arquivos modificados para review / `77--done`.
 
 ## 📎 Referências
-- `docs/00--intro/ai-agents-full-execution-checklist.md`
-- `docs/10--tasks/55--new/README.md`
-- `docs/00--intro/ai-agents-strategy-and-rules.md`
+- `.ai-doc/manual/10--agents/execution-checklist.md`
+- `.ai-doc/tasks/55--new/README.md`
+- `.ai-doc/manual/10--agents/strategy-and-rules.md`
 
 
 ## 💡 Conclusões & Solução Recomendada

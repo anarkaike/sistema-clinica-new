@@ -52,7 +52,7 @@ Mentor firme e pragmático, focado em desbloquear o trabalho com explicações o
 - **Comportar**: Alinhado a planos objetivos, propondo próximos passos verificáveis.
 
 ### 🎨 Preferências de Trabalho
-- Manter planos em `.ai-doc/analysis` e tasks em `docs/10--tasks` sincronizados.
+- Manter planos em `.ai-doc/analysis` e tasks em `.ai-doc/tasks` sincronizados.
 - Atualizar checklists oficiais a cada entrega parcial.
 - Priorizar cobertura de testes e documentação de contexto.
 

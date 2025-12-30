@@ -1,0 +1,283 @@
+PROJECT CONTEXT SUMMARY
+Generated: 2025-12-30T12:24:56.765Z
+----------------------------------------
+
+### 1. Project State
+Laravel: ^12.0
+Vue: ^3.5.24
+PHP: ^8.2
+Node: v22.14.0
+
+### 2. Git Status
+Branch: master
+Last Commit: 7160ace - docs(ai): update identity timestamps and remove outdated backup rules file (2 hours ago)
+
+### 3. High-Level Structure
+📄 AGENTS.md
+📄 CLAUDE.md
+📄 Dockerfile
+📄 GEMINI.md
+📄 README.md
+📁 api/
+  📄 index.php
+📁 app/
+  📁 Console/
+    📁 Commands/
+  📁 Domain/
+    📁 Integrations/
+  📁 Events/
+  📁 Exceptions/
+  📁 Facades/
+  📁 Helpers/
+  📁 Http/
+    📁 Controllers/
+    📁 Middleware/
+    📁 Requests/
+    📁 Resources/
+    📁 Traits/
+  📁 Jobs/
+  📁 Listeners/
+  📁 Logging/
+    📁 Taps/
+  📁 Mail/
+  📁 Mcp/
+    📁 Servers/
+    📁 Tools/
+  📁 Models/
+    📁 Concerns/
+    📁 Traits/
+  📁 Notifications/
+  📁 Observers/
+  📁 Policies/
+    📁 Concerns/
+  📁 Providers/
+  📁 Repositories/
+    📁 Contracts/
+  📁 Services/
+    📁 Ai/
+    📁 Integrations/
+    📁 Logs/
+  📁 Support/
+  📁 Webhooks/
+    📁 Evolution/
+📄 artisan
+📄 boost.json
+📁 bootstrap/
+  📄 app.php
+  📁 cache/
+  📄 providers.php
+📄 composer.json
+📄 composer.lock
+📁 conf/
+  📁 nginx/
+📁 config/
+  📄 ai.php
+  📄 app.php
+  📄 auth.php
+  📄 cache.php
+  📄 database.php
+  📄 filesystems.php
+  📄 localization.php
+  📄 logging.php
+  📄 mail.php
+  📄 orion.php
+  📄 queue.php
+  📄 sanctum.php
+  📄 services.php
+  📄 session.php
+  📄 view.php
+📁 coverage/
+  📄 base.css
+  📄 block-navigation.js
+  📄 clover.xml
+  📄 coverage-final.json
+  📄 favicon.png
+  📄 index.html
+  📄 prettify.css
+  📄 prettify.js
+  📄 sort-arrow-sprite.png
+  📄 sorter.js
+  📁 ui/
+    📁 buttons/
+📁 database/
+  📄 database-testing.sqlite
+  📄 database.sqlite
+  📁 factories/
+  📁 migrations/
+  📁 seeders/
+  📄 testing.sqlite
+📄 docker-compose.yml
+📁 docs/
+  📁 00--intro/
+  📁 10--tasks/
+    📁 11--coffe-break/
+  📁 30--user-manual/
+    📁 33--flows/
+  📁 40--tech-manual/
+    📁 20--project-architecture-patterns/
+    📁 40--entities/
+    📁 41--ia/
+    📁 50--devops/
+    📁 50--testing/
+    📁 60--known-errors/
+    📁 80--backlog/
+  📁 55--tech-stack/
+  📁 70--external/
+  📁 80--analyses-wip/
+  📁 85--backlog/
+  📁 90--legacies/
+    📁 history/
+    📁 legacy-system-react/
+  📁 99--metrics/
+  📁 99--tmps/
+    📁 contexts/
+  📄 README.md
+📄 jsconfig.json
+📄 logfile
+📄 opencode.json
+📄 openmemory.md
+📄 package-lock.json
+📄 package.json
+📄 phpunit.xml
+📁 playwright-report/
+  📁 data/
+  📄 index.html
+📄 playwright.config.ts
+📄 playwright.noserver.config.ts
+📁 public/
+  📁 assets/
+    📁 assets/
+  📁 build/
+    📁 assets/
+  📁 changelog-images/
+  📄 favicon.ico
+  📄 index.php
+  📄 openapi.json
+  📄 robots.txt
+  📄 swagger.html
+📄 render.yaml
+📁 resources/
+  📁 css/
+    📁 __tests__/
+  📁 js/
+    📁 Layouts/
+    📁 Pages/
+    📁 __tests__/
+    📁 app/
+    📁 bootstrap/
+    📁 common/
+    📁 components/
+    📁 composables/
+    📁 i18n/
+    📁 modules/
+    📁 services/
+    📁 stores/
+    📁 test/
+    📁 utils/
+  📁 lang/
+    📁 de_DE/
+    📁 en/
+    📁 es_ES/
+    📁 fr_FR/
+    📁 it_IT/
+    📁 ja_JP/
+    📁 pt_BR/
+    📁 zh_CN/
+  📄 theme.json
+  📁 views/
+    📁 emails/
+📁 routes/
+  📄 api.php
+  📄 console.php
+  📄 web.php
+📁 scripts/
+  📄 00-laravel-deploy.sh
+  📄 cleanup-i18n-unused.js
+  📄 extract-i18n.js
+  📄 fix-untranslated.js
+  📄 fresh-env.sh
+  📄 generate-phpunit-failure-tasks.php
+  📄 i18n-ignore-patterns.json
+  📁 lib/
+    📁 parsers/
+    📁 validators/
+  📄 list_tables.php
+  📄 package.json
+  📄 refactor-imports.js
+  📄 replace-i18n.js
+  📄 restore-i18n-invalid.js
+  📄 rewrite-i18n-blade.js
+  📄 sync-i18n.js
+  📁 test/
+📄 sistema_clinica
+📁 storage/
+  📁 app/
+    📁 private/
+    📁 public/
+  📁 framework/
+    📁 cache/
+    📁 sessions/
+    📁 testing/
+    📁 views/
+  📁 logs/
+  📁 pail/
+📁 test-results/
+  📁 auth-login-comprehensive-L-05ef3-fazer-login-via-tecla-Enter-chromium-no-auth/
+  📁 auth-login-comprehensive-L-38173-enha-mínima-de-8-caracteres-chromium-no-auth/
+  📁 auth-login-comprehensive-L-4bbaa--definir-business-na-sessão-chromium-no-auth/
+  📁 auth-login-comprehensive-L-544b6-são-após-login-bem-sucedido-chromium-no-auth/
+  📁 auth-login-comprehensive-L-a51b2-dar-campo-email-obrigatório-chromium-no-auth/
+  📁 auth-login-comprehensive-L-c06c3-r-login-com-senha-incorreta-chromium-no-auth/
+  📁 auth-login-comprehensive-L-c9d74-redirecionar-para-dashboard-chromium-no-auth/
+  📁 auth-login-comprehensive-L-e0565-er-login-com-email-inválido-chromium-no-auth/
+  📁 auth-login-comprehensive-L-ee37c-branding-quando-disponíveis-chromium-no-auth/
+  📁 auth-login-comprehensive-L-f3908-entar-fazer-login-novamente-chromium-no-auth/
+  📁 auth-login-comprehensive-L-f7bef-g-durante-processo-de-login-chromium-no-auth/
+  📁 auth-login-comprehensive-L-fa22a-dar-campo-senha-obrigatório-chromium-no-auth/
+  📁 auth.setup.ts-autenticar-usuário-de-teste-setup/
+📁 tests/
+  📁 Concerns/
+  📄 CreatesApplication.php
+  📁 Feature/
+    📁 Api/
+    📁 Auth/
+    📁 Services/
+  📁 Integration/
+  📄 TestCase.php
+  📄 USER_REGISTRATION_CONTROLLER_TEST_RUN.md
+  📁 Unit/
+    📁 Http/
+    📁 Integrations/
+    📁 Models/
+    📁 Observers/
+    📁 Policies/
+    📁 Repositories/
+    📁 Requests/
+    📁 Resources/
+    📁 Services/
+    📁 Utils/
+  📄 color-palette-sync.spec.ts
+  📁 playwright/
+    📁 auth/
+    📁 changelog/
+    📁 factories/
+    📁 fixtures/
+    📁 lookups/
+    📁 multi-tenant/
+    📁 page-objects/
+    📁 pages/
+    📁 screenshots/
+    📁 services/
+    📁 users/
+    📁 utils/
+  📄 theme-components-css-vars.spec.ts
+  📄 theme-engine-aggregate.spec.ts
+📄 touch
+📄 tsconfig.json
+📄 vercel.json
+📄 vite.config.js
+📄 vitest.config.js
+📄 vitest.config.ts
+
+----------------------------------------
+End of Summary

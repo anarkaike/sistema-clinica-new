@@ -104,7 +104,7 @@ Este é um problema sistemático que afeta múltiplos testes, onde as migrations
 - **Testes executados**:
   - `php artisan test tests/Unit/TenantContextTest.php` _(4 testes, 4 asserts em ~1.1s)_.
 
-## 🧾 Histórico do Trabalho (copiado do plano `docs/80--analyses-wip/AI-HINATA--PLAN-20251228-tenant-context-test.md`)
+## 🧾 Histórico do Trabalho (copiado do plano `.ai-doc/analysis/AI-HINATA--PLAN-20251228-tenant-context-test.md`)
 
 ---
 title: Plano - TenantContextTest falhando

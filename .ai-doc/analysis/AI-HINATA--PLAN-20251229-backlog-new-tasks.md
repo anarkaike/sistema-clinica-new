@@ -4,11 +4,11 @@ title: Plano - Varredura backlog 55--new
 owner: AI-HINATA
 created_at: 2025-12-29 19:07
 status: in-progress
-task_pool: docs/10--tasks/55--new
+task_pool: .ai-doc/tasks/55--new
 ---
 
 ## Contexto
-O diretório `docs/10--tasks/55--new/` acumulou diversas tasks não processadas. O workflow define que novas tasks devem ser analisadas, movidas para `33--in-dev` e executadas sequencialmente. O gargalo atual impede a visibilidade do progresso real.
+O diretório `.ai-doc/tasks/55--new/` acumulou diversas tasks não processadas. O workflow define que novas tasks devem ser analisadas, movidas para `33--in-dev` e executadas sequencialmente. O gargalo atual impede a visibilidade do progresso real.
 
 ## Análise Profunda
 
@@ -17,11 +17,11 @@ Limpar o backlog de `55--new`, movendo tasks para `33--in-dev` (após análise r
 
 ### ✅ Checklist Operacional
 1. **Triagem Inicial**
-   - [ ] Listar todos os arquivos em `docs/10--tasks/55--new/`.
+   - [ ] Listar todos os arquivos em `.ai-doc/tasks/55--new/`.
    - [ ] Classificar por prioridade: Crítico (Bug/Blocker) vs Melhoria (Feature/Refactor).
 2. **Processamento em Lote**
    - [ ] Para cada item crítico:
-     - [ ] Criar arquivo de plano em `docs/80--analyses-wip/` (ex: `AI-HINATA--PLAN-YYYYMMDD-task-name.md`).
+     - [ ] Criar arquivo de plano em `.ai-doc/analysis/` (ex: `AI-HINATA--PLAN-YYYYMMDD-task-name.md`).
      - [ ] Mover task para `33--in-dev/` renomeando com prefixo do agente responsável.
      - [ ] Linkar plano na task.
    - [ ] Para itens não urgentes:
@@ -29,7 +29,7 @@ Limpar o backlog de `55--new`, movendo tasks para `33--in-dev` (após análise r
 3. **Execução Piloto**
    - [ ] Pegar a primeira task crítica (ex: relacionada a testes falhando) e executar ciclo completo.
 4. **Relatório**
-   - [ ] Atualizar `docs/00--intro/ai-agents-full-execution-checklist.md` com status do backlog.
+   - [ ] Atualizar `.ai-doc/manual/10--agents/execution-checklist.md` com status do backlog.
 
 ### 🛠 Estratégia
 - Não tentar resolver as tasks agora; apenas **organizar e planejar**.
@@ -37,8 +37,8 @@ Limpar o backlog de `55--new`, movendo tasks para `33--in-dev` (após análise r
 - Se houver tasks duplicadas, consolidar em uma só e deletar a redundante.
 
 ### 📎 Referências
-- `docs/10--tasks/55--new/`
-- `docs/10--tasks/README.md` (Workflow)
+- `.ai-doc/tasks/55--new/`
+- `.ai-doc/tasks/README.md` (Workflow)
 
 ---
 

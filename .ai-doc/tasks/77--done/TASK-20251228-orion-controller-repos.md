@@ -39,7 +39,7 @@ A decisão deve ser documentada para orientar futuras refatorações e evitar re
 - [x] Identificar todos os Controllers Orion que injetam Repositories mas não os utilizam.
 - [x] Documentar decisão arquitetural (usar Repository real ou eliminar a injeção). 
 - [x] Implementar ajustes em pelo menos 2 Controllers exemplares (ajustar `ServiceController` e `UserController`).
-- [ ] Registrar as mudanças no `docs/80--analyses-wip/O_QUE_FALTA.md` para mostrar alinhamento.
+- [ ] Registrar as mudanças no `.ai-doc/analysis/O_QUE_FALTA.md` para mostrar alinhamento.
 
 ## Plano de Implementação
 
@@ -49,7 +49,7 @@ A decisão deve ser documentada para orientar futuras refatorações e evitar re
 - [ ] Se optar por remover injeções, eliminar binding e atualizar ServiceProviders ou doc de arquitetura.
 
 ### 2. Documentação/Guia
-- [ ] Atualizar `docs/80--analyses-wip/O_QUE_FALTA.md` com a decisão e justificar (padrão adotado).
+- [ ] Atualizar `.ai-doc/analysis/O_QUE_FALTA.md` com a decisão e justificar (padrão adotado).
 - [ ] Comunicar time via README ou notas no task do backlog.
 
 ### 3. Validação Final
@@ -67,7 +67,7 @@ A decisão deve ser documentada para orientar futuras refatorações e evitar re
 
 ## Referências
 
-* `docs/80--analyses-wip/O_QUE_FALTA.md` (seção Repositories não usados)
+* `.ai-doc/analysis/O_QUE_FALTA.md` (seção Repositories não usados)
 * Exemplos de Controllers no `app/Http/Controllers`.
 
 ## Veja Também

@@ -22,7 +22,7 @@ Revalidar os cenários 014–016 de `BusinessUnitScopesTest`, garantindo que o a
 - [ ] Rodar `php artisan test --filter=BusinessUnitScopesTest` e registrar log.
 - [ ] Confirmar se factories continuam populando traduções sem duplicidade.
 - [ ] Preencher tasks 014–016 com resultados e evidências.
-- [ ] Mover tasks para `docs/10--tasks/77--done/`.
+- [ ] Mover tasks para `.ai-doc/tasks/77--done/`.
 - [ ] Selecionar próximo trio em `55--new` e repetir fluxo.
 
 ## 🔭 Métricas de Sucesso

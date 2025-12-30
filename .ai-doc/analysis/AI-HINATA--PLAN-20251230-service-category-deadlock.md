@@ -5,7 +5,7 @@ owner: AI-HINATA
 created_at: 2025-12-30 22:26
 completed_at: 2025-12-30 22:43 UTC-03:00
 status: done
-task: docs/10--tasks/77--done/AI-HINATA--TASK-20251229-004432-051-ests-nit-ervices-ervice-ategory-ervice-est-ge.md
+task: .ai-doc/tasks/77--done/AI-HINATA--TASK-20251229-004432-051-ests-nit-ervices-ervice-ategory-ervice-est-ge.md
 ---
 
 ## 🎯 Objetivo
@@ -35,7 +35,7 @@ Eliminar a falha intermitente/recorrente de `PDOException (deadlock detected)` n
 5. **Documentação & Encerramento**
    - [x] Atualizar a task com causa raiz + solução. ✅ **Diagnóstico completo adicionado à task**
    - [ ] Registrar no BREAK-ROOM o aprendizado/decisão.
-   - [ ] Mover task para `docs/10--tasks/77--done/` e marcar plano como `done`.
+   - [ ] Mover task para `.ai-doc/tasks/77--done/` e marcar plano como `done`.
 
 ## 🎯 Conclusão Final (2025-12-30 22:42 UTC-03:00)
 
