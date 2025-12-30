@@ -113,6 +113,10 @@ async function generateNewAiDoc() {
         console.log('bust Limpando e resetando identidades...');
         cleanIds(path.join(TARGET_DIR, 'ids'));
 
+        // 7. Sanitizar READMEs
+        console.log('📝 Sanitizando READMEs...');
+        sanitizeReadmes(TARGET_DIR);
+
         console.log(`\n✅ Sucesso! O kernel da IA foi exportado para: ${TARGET_DIR}`);
         console.log(`📦 Agora você pode copiar essa pasta para um novo projeto e renomeá-la para .ai-doc`);
 
@@ -120,6 +124,37 @@ async function generateNewAiDoc() {
         console.error('❌ Erro durante a geração:', error);
         process.exit(1);
     }
+}
+
+/**
+ * Sanitiza recursivamente arquivos README.md removendo referências ao projeto atual
+ */
+function sanitizeReadmes(dir) {
+    const files = fs.readdirSync(dir);
+
+    files.forEach(file => {
+        const filePath = path.join(dir, file);
+        const stat = fs.statSync(filePath);
+
+        if (stat.isDirectory()) {
+            sanitizeReadmes(filePath);
+        } else if (file === 'README.md') {
+            let content = fs.readFileSync(filePath, 'utf8');
+            
+            // Remove/Substitui seções específicas do projeto
+            // Exemplo: Substituir nome do projeto, links hardcoded, etc.
+            // Aqui estamos aplicando uma limpeza genérica
+            
+            // 1. Remover seções de "Status do Projeto" muito específicas se houver padrão
+            // (Neste caso, vamos manter simples e focar em limpar nomes de projeto se aparecerem)
+            
+            // Se houver referências explícitas ao sistema atual, substituir
+            content = content.replace(/sistema-clinica/g, 'NOVO-PROJETO');
+            content = content.replace(/Sistema Clínica/g, 'NOVO PROJETO');
+            
+            fs.writeFileSync(filePath, content);
+        }
+    });
 }
 
 /**

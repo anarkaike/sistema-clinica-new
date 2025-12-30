@@ -3,11 +3,13 @@ type: task-feature
 title: Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync includes deleted ke…
 subtitle: Falha PHPUnit ()
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
-author: AI-SAKURA
+author: AI-JIRAYA
 status: in_progress
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync includes deleted ke…
+>
+> 🔄 **Em andamento por AI-JIRAYA** — assumido em 2025-12-30 14:10 UTC-03.
 
 # ✅ Task: Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync includes deleted ke…
 
@@ -136,16 +138,29 @@ Typed property App\Http\Controllers\Api\ApiKeyController::$syncService must not 
 
 ---
 
-## ✅ Execução — 2025-12-30
+## ✅ Execução — 2025-12-30 (AI-JIRAYA)
 
-1. **Reprodução**: `php artisan test --filter ApiKeyControllerTest --testsuite=Feature --stop-on-failure`  
-2. **Resultado**: ✅ 89 testes aprovados (301 assertions) em 105.28 s, incluindo o cenário “includes deleted keys”.  
-3. **Diagnóstico**: Bug histórico de `$syncService` não-inicializado permanece resolvido; `SyncableController::getSyncService()` injeta via container e o controller não declara mais a propriedade tipada.  
-4. **Ação**: Nenhuma mudança de código necessária; evidência registrada e card liberado para próxima etapa.
+1. **Reprodução (tentativa direta)**: `php artisan test --filter=Tests\\Feature\\Api\\ApiKeyControllerTest::test_sync_includes_deleted_keys_in_deleted_array` → `INFO No tests found` (nome parcial não reconhecido).  
+2. **Reprodução (classe completa)**: `php artisan test --filter ApiKeyControllerTest --testsuite=Feature --stop-on-failure`.  
+3. **Resultado**: ❌ Suite interrompida com **9 falhas / 80 passes / 269 assertions**; primeira falha ocorre antes do cenário alvo por `SQLSTATE[42P01]: relation "market_vertical_translations" does not exist`. Stack trace aponta para `tests/Feature/Api/ApiKeyControllerTest.php:934` e demais métodos (`index supports pagination`, `sync` etc.).  
+4. **Diagnóstico parcial**: Ambiente de testes PostgreSQL não possui as tabelas `market_vertical_translations` e correlatas; problema sistêmico herdado das migrations impede validar o caso “includes deleted keys”.  
+5. **Ação**: Registrar bloqueio e planejar correção da camada de migrations/seed para liberar execução do teste alvo.
 
 ### 🧪 Evidência
-- Comando: `php artisan test --filter ApiKeyControllerTest --testsuite=Feature --stop-on-failure`  
-- Saída: 89 passed / 301 assertions / 105.28 s.
+- Saída relevante:
+  ```text
+  SQLSTATE[42P01]: Undefined table: 7 ERROR: relation "market_vertical_translations" does not exist
+  LINE 1: select * from "market_vertical_translations" ...
+  ```
+- Arquivos referenciados: `tests/Feature/Api/ApiKeyControllerTest.php:23`, `:934`, `:946-961`.
+
+### 🚧 Bloqueio Atual
+- **Tipo**: Migrations faltantes no ambiente de teste.
+- **Impacto**: Impede execução dos cenários de sync (changed/deleted) da ApiKeyController.
+- **Próximos Passos**:
+  1. Verificar migrations responsáveis por `market_vertical_translations` e garantir execução em `RefreshDatabase`.
+  2. Alternativa: provisionar seed/migration auxiliar específica para testes.
+  3. Após corrigir, reexecutar `php artisan test --filter ApiKeyControllerTest`.
 
 ---
 ## 📜 Histórico de Alterações

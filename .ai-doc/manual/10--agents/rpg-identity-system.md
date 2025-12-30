@@ -8,8 +8,8 @@ O **Sistema de Identidade RPG** transforma a interação entre Devs e IAs em um 
 
 ## 🗺️ Estrutura de Pastas
 
-*   **Agentes (IAs)**: `.ai-doc/ids/agents/` (ex: `AI-AURORA.md`)
-*   **Jogadores (Devs)**: `.ai-doc/ids/players/` (ex: `DEV-JUNIO.md`)
+*   **Agentes (IAs)**: `.ai-doc/ids/IAs/` (ex: `AI-AURORA.md`)
+*   **Jogadores (DEVs)**: `.ai-doc/ids/DEVs/` (ex: `DEV-JUNIO-VITORINO.md`)
 *   **Definições**: `.ai-doc/rpg/definitions/` (Tabelas de XP, Skills).
 
 ## 🧩 Elementos da Ficha

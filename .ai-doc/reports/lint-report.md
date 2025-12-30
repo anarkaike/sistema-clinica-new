@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2025-12-30 13:13:34
+> **Data:** 2025-12-30 14:21:24
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 21 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 25 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **721** | **17** | **21** | **14** |
+| **724** | **18** | **25** | **15** |
 
 
 ---
@@ -35,8 +35,8 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 704
-    "Com Violações" : 17
+    "Conforme" : 706
+    "Com Violações" : 18
 ```
 
 
@@ -78,6 +78,22 @@ pie title Qualidade dos Docs
 **Avisos:**
 - [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
 - [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-DOC-ARQUITETO--ANALYSIS-20251230-multi-agent-sync.md</b> [analysis-rfc] (4 E, 1 A)</summary>
+
+*Local: `analysis/AI-DOC-ARQUITETO--ANALYSIS-20251230-multi-agent-sync.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [A001] **Seção de Contexto**: Deve explicar o cenário atual
+- [A002] **Análise Profunda**: Deve conter a análise técnica
+
+**Avisos:**
+- [A003] **Conclusão**: Deve conter conclusões ou recomendações
 
 </details>
 
@@ -253,8 +269,8 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 21,
-    "warningCount": 14
+    "errorCount": 25,
+    "warningCount": 15
   },
   "topViolations": [
     {
@@ -344,6 +360,43 @@ pie title Qualidade dos Docs
       "type": "task-feature"
     },
     {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/analysis/AI-DOC-ARQUITETO--ANALYSIS-20251230-multi-agent-sync.md",
+      "filename": "AI-DOC-ARQUITETO--ANALYSIS-20251230-multi-agent-sync.md",
+      "violations": [
+        {
+          "ruleId": "G001",
+          "name": "Definição de Template",
+          "level": "error",
+          "desc": "O arquivo deve definir o tipo de template usado (metadata \"type\" ou \"template\")"
+        },
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "A001",
+          "name": "Seção de Contexto",
+          "level": "error",
+          "desc": "Deve explicar o cenário atual"
+        },
+        {
+          "ruleId": "A002",
+          "name": "Análise Profunda",
+          "level": "error",
+          "desc": "Deve conter a análise técnica"
+        },
+        {
+          "ruleId": "A003",
+          "name": "Conclusão",
+          "level": "warning",
+          "desc": "Deve conter conclusões ou recomendações"
+        }
+      ],
+      "type": "analysis-rfc"
+    },
+    {
       "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/99--done/AI-AURORA--TASK-20251230-doc-rpg.md",
       "filename": "AI-AURORA--TASK-20251230-doc-rpg.md",
       "violations": [
@@ -383,25 +436,6 @@ pie title Qualidade dos Docs
     {
       "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/77--done/TASK-20251230-implementacao-sistema-autoevolucao.md",
       "filename": "TASK-20251230-implementacao-sistema-autoevolucao.md",
-      "violations": [
-        {
-          "ruleId": "G001",
-          "name": "Definição de Template",
-          "level": "error",
-          "desc": "O arquivo deve definir o tipo de template usado (metadata \"type\" ou \"template\")"
-        },
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        }
-      ],
-      "type": "task-feature"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/99--done/AI-DOC-ARQUITETO--TASK-20251230-kernel-institucional.md",
-      "filename": "AI-DOC-ARQUITETO--TASK-20251230-kernel-institucional.md",
       "violations": [
         {
           "ruleId": "G001",
