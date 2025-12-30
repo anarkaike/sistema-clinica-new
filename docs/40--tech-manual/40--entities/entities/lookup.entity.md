@@ -38,3 +38,38 @@ erDiagram
 
 ## 4. Implementação Frontend
 - Helper `useLookup('appointment_status')` retorna array filtrado e ordenado para uso em `<Select>`.
+
+## 5. Cobertura de Testes
+
+### 5.1. Backend (Laravel/PHPUnit)
+**Feature Tests:**
+- `tests/Feature/Api/LookupRequestValidationTest.php` - Validações de request (create/update)
+- `tests/Feature/Api/LookupValidationExtendedTest.php` - Validações estendidas e unicidade
+- `tests/Feature/Api/LookupControllerTest.php` - CRUD, filtros, paginação, ordenação, busca
+- `tests/Feature/Api/LookupEdgeCasesTest.php` - Edge cases (metadata, color_hex, multi-tenant)
+- `tests/Feature/Api/LookupConcurrencyTest.php` - Testes de concorrência
+- `tests/Feature/Api/LookupPerformanceTest.php` - Testes de performance
+- `tests/Feature/Api/LookupSecurityTest.php` - Testes de segurança
+
+**Unit Tests:**
+- `tests/Unit/Repositories/LookupRepositoryTest.php` - Repository (CRUD, edge cases)
+- `tests/Unit/Policies/LookupPolicyTest.php` - Políticas de autorização
+- `tests/Unit/Observers/LookupObserverTest.php` - Observers (invalidação de cache)
+
+### 5.2. Frontend (Vue.js + TanStack Query/Vitest)
+**API Layer:**
+- `resources/js/modules/lookups/data/__tests__/api.spec.ts` - Funções de API (getLookupsByType, listLookups, listLookupsNoCache)
+
+**Queries & Hooks:**
+- `resources/js/modules/lookups/data/__tests__/queries.complete.spec.ts` - Queries completas (cache, idMode, sorting)
+- `resources/js/modules/lookups/data/__tests__/queries.enabled.spec.ts` - Queries com enabled/disabled
+- `resources/js/modules/lookups/data/__tests__/entityQueries.spec.ts` - Entity queries
+
+**Mappers & Entity:**
+- `resources/js/modules/lookups/__tests__/mappers.spec.ts` - Mappers (transformações de dados)
+- `resources/js/modules/lookups/__tests__/entity.spec.ts` - Entity
+
+### 5.3. E2E (Playwright)
+- `tests/playwright/lookups/lookup-components.spec.ts` - Testes E2E de componentes que consomem lookups (filtros, selects)
+
+**Cobertura Total:** ✅ Completa (Backend + Frontend + E2E)
