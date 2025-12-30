@@ -4,9 +4,11 @@ import dayjs from 'dayjs';
 import { execSync } from 'child_process';
 
 const TASKS_ROOT = path.resolve(process.cwd(), '.ai-doc/tasks');
-const TEMPLATE_FILE = path.resolve(process.cwd(), '.ai-doc/templates/TPL--REPORT--generic.md');
+const TEMPLATE_FILE = path.resolve(process.cwd(), '.ai-doc/templates/TPL--REPORT--dashboard.md');
 const OUTPUT_FILE = path.resolve(process.cwd(), '.ai-doc/reports/dashboard-report.md');
+const PUBLIC_OUTPUT_FILE = path.resolve(process.cwd(), 'docs/99--metrics/dashboard.md');
 const REPORTS_DIR = path.dirname(OUTPUT_FILE);
+const PUBLIC_REPORTS_DIR = path.dirname(PUBLIC_OUTPUT_FILE);
 const CONFIG_FILE = path.resolve(process.cwd(), '.ai-doc/memory/system-config.json');
 
 // Configuração de pastas de status
@@ -107,6 +109,7 @@ function loadConfig() {
 function generateDashboard() {
     console.log('📊 Iniciando geração de Dashboard com Template Rico...');
     ensureDirectory(REPORTS_DIR);
+    ensureDirectory(PUBLIC_REPORTS_DIR);
 
     const config = loadConfig();
     const dashConfig = config.reports?.dashboard || {};
@@ -116,6 +119,7 @@ function generateDashboard() {
 
     if (!fs.existsSync(TEMPLATE_FILE)) {
         console.error('❌ Template não encontrado:', TEMPLATE_FILE);
+        // Fallback or create default template could be here, but let's fail gracefully or check before calling
     }
 
     const allFiles = getFilesRecursively(TASKS_ROOT);
@@ -224,23 +228,29 @@ function generateDashboard() {
     }
 
     // Read and Fill Template
-    let report = fs.readFileSync(TEMPLATE_FILE, 'utf8');
-    report = report
-        .replace('{{REPORT_TITLE}}', 'Dashboard de Métricas do Projeto')
-        .replace('{{GENERATOR_SCRIPT}}', 'scripts/generate-dashboard.js')
-        .replace('{{DATE_TIME}}', dayjs().format('YYYY-MM-DD HH:mm:ss'))
-        .replace('{{EXECUTOR}}', process.env.USER || 'AI Agent')
-        .replace('{{CURRENT_BRANCH}}', getGitBranch())
-        .replace('{{ACTIVE_TASKS_COUNT}}', byStatus['In Progress'])
-        .replace('{{ENVIRONMENT_INFO}}', process.platform)
-        .replace('{{CONTEXT_ALERTS}}', alerts || '> *Nenhum alerta ativo no momento.*')
-        .replace('{{EXECUTIVE_SUMMARY}}', summary || '> *Seção desativada na configuração.*')
-        .replace('{{MERMAID_CHARTS}}', charts || '> *Gráficos desativados na configuração.*')
-        .replace('{{DETAILED_CONTENT}}', details || '> *Detalhamento desativado na configuração.*')
-        .replace('{{RAW_LOGS}}', JSON.stringify({ byStatus, byPersona, velocity: velocityData }, null, 2));
+    if (fs.existsSync(TEMPLATE_FILE)) {
+        let report = fs.readFileSync(TEMPLATE_FILE, 'utf8');
+        report = report
+            .replace('{{REPORT_TITLE}}', 'Dashboard de Métricas do Projeto')
+            .replace('{{GENERATOR_SCRIPT}}', 'scripts/generate-dashboard.js')
+            .replace('{{DATE_TIME}}', dayjs().format('YYYY-MM-DD HH:mm:ss'))
+            .replace('{{EXECUTOR}}', process.env.USER || 'AI Agent')
+            .replace('{{CURRENT_BRANCH}}', getGitBranch())
+            .replace('{{ACTIVE_TASKS_COUNT}}', byStatus['In Progress'])
+            .replace('{{ENVIRONMENT_INFO}}', process.platform)
+            .replace('{{CONTEXT_ALERTS}}', alerts || '> *Nenhum alerta ativo no momento.*')
+            .replace('{{EXECUTIVE_SUMMARY}}', summary || '> *Seção desativada na configuração.*')
+            .replace('{{MERMAID_CHARTS}}', charts || '> *Gráficos desativados na configuração.*')
+            .replace('{{DETAILED_CONTENT}}', details || '> *Detalhamento desativado na configuração.*')
+            .replace('{{RAW_LOGS}}', JSON.stringify({ byStatus, byPersona, velocity: velocityData }, null, 2));
 
-    fs.writeFileSync(OUTPUT_FILE, report);
-    console.log(`✅ Dashboard gerado com sucesso em: ${OUTPUT_FILE}`);
+        fs.writeFileSync(OUTPUT_FILE, report);
+        fs.writeFileSync(PUBLIC_OUTPUT_FILE, report);
+        console.log(`✅ Dashboard gerado com sucesso em: ${OUTPUT_FILE}`);
+        console.log(`✅ Cópia pública gerada em: ${PUBLIC_OUTPUT_FILE}`);
+    } else {
+         console.error('❌ Não foi possível gerar o dashboard pois o template não existe.');
+    }
 }
 
 generateDashboard();
