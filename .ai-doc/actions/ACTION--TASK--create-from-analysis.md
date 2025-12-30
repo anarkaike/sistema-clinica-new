@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 📊 Protocolo: Nova Task a partir de Análise
 
 > **ID**: `NOVA-TASK-ANALISE`
@@ -40,3 +44,11 @@ Pergunte ao usuário:
 ### 5. ✅ Finalização
 
 Apresente a task gerada e peça aprovação do checklist antes de iniciar.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🛠 Action: Corrigir Avisos de Documentação
 > **ID**: `ACTION--QA--fix-warnings.md`
 > **Contexto**: Manutenção e Padronização Automática.
@@ -29,3 +33,11 @@ Após a execução, recomenda-se rodar novamente o Linter para confirmar que os 
 ## 🔗 Referências
 *   [Script de Correção](../scripts/fix-docs-warnings.js)
 *   [Action de Lint](../actions/ACTION--QA--lint-docs.md)
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

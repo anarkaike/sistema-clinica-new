@@ -11,6 +11,7 @@ tags:
 tokens_est: 560
 last_updated: 2025-12-29 01:48
 status: draft
+type: context
 ---
 
 ## 🧭 Snapshot Rápido
@@ -54,3 +55,11 @@ Fluxo de cadastro de clínica:
 - [ ] Controller está sem regras complexas (delegando ao Service)?
 - [ ] Service opera sobre Models/Value Objects e evita chamadas diretas de UI?
 - [ ] Integrações externas estão encapsuladas em adapters/Infrastructure?
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🚨 PROTOCOLO: LINTER DE DOCUMENTAÇÃO
 
 **ID:** `LINT-DOCS`
@@ -26,3 +30,11 @@ Auditar a base de documentação (`.md`) procurando por violações de padrão (
 *   Todas as violações são detectadas.
 *   Relatório é gerado em `docs/99--metrics/lint-report.md`.
 *   IA propõe proativamente correções para os erros encontrados.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

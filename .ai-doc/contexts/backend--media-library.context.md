@@ -4,6 +4,7 @@ tags: [backend, laravel12, prioridade-alta]
 updated: 2025-12-29
 sources: []
 status: draft
+type: context
 ---
 
 ## ⚡ Essência (<=280 caracteres)
@@ -29,3 +30,11 @@ Use este fragmento para alinhar times sobre limites, responsabilidades e integra
 
 ## 📥 Fontes
 - (Adicionar referências específicas cuando usadas)
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+

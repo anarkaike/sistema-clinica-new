@@ -1,3 +1,7 @@
+---
+type: action
+---
+
 # 🌬️ Action: Configurar Windsurf
 > **ID**: `ACTION--INIT--setup-windsurf.md`
 > **Contexto**: Configuração de IDE.
@@ -25,3 +29,11 @@ node .ai-doc/scripts/setup-windsurf.js
 
 ## 🔗 Referências
 *   [Script de Setup](../scripts/setup-windsurf.js)
+
+
+## 📜 Histórico de Alterações
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+
