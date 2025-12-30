@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2025-12-30 09:32:28
+> **Data:** 2025-12-30 10:39:23
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 15 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 16 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **719** | **9** | **15** | **6** |
+| **719** | **15** | **16** | **12** |
 
 
 ---
@@ -35,8 +35,8 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 710
-    "Com Violações" : 9
+    "Conforme" : 704
+    "Com Violações" : 15
 ```
 
 
@@ -82,6 +82,17 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
+<summary>🔴 <b>TASK-20251230-implementacao-sistema-autoevolucao.md</b> [task-feature] (2 E, 0 A)</summary>
+
+*Local: `tasks/77--done/TASK-20251230-implementacao-sistema-autoevolucao.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
 <summary>🔴 <b>ACTION--QA--health-check.md</b> [action] (2 E, 0 A)</summary>
 
 *Local: `actions/ACTION--QA--health-check.md`*
@@ -100,16 +111,6 @@ pie title Qualidade dos Docs
 **Erros:**
 - [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-AURORA--TASK-20251230-implementacao-sistema-autoevolucao.md</b> [task-feature] (1 E, 0 A)</summary>
-
-*Local: `tasks/33--in-dev/AI-AURORA--TASK-20251230-implementacao-sistema-autoevolucao.md`*
-
-**Erros:**
-- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
 
 </details>
 
@@ -144,6 +145,66 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
+<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-070-ests-eature-pi-pi-ey-ontroller-est-sync-returns-only-change.md</b> [task-feature] (0 E, 1 A)</summary>
+
+*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-070-ests-eature-pi-pi-ey-ontroller-est-sync-returns-only-change.md`*
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-071-ests-eature-pi-pi-ey-ontroller-est-sync-returns-only-delete.md</b> [task-feature] (0 E, 1 A)</summary>
+
+*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-071-ests-eature-pi-pi-ey-ontroller-est-sync-returns-only-delete.md`*
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-073-ests-eature-pi-pi-ey-ontroller-est-sync-works-with-null-upd.md</b> [task-feature] (0 E, 1 A)</summary>
+
+*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-073-ests-eature-pi-pi-ey-ontroller-est-sync-works-with-null-upd.md`*
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-078-ests-eature-pi-ppointment-ntegration-ync-est-sync-filters-b.md</b> [task-feature] (0 E, 1 A)</summary>
+
+*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-078-ests-eature-pi-ppointment-ntegration-ync-est-sync-filters-b.md`*
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-080-ests-eature-pi-ppointment-ntegration-ync-est-sync-handles-e.md</b> [task-feature] (0 E, 1 A)</summary>
+
+*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-080-ests-eature-pi-ppointment-ntegration-ync-est-sync-handles-e.md`*
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-082-ests-eature-pi-ppointment-ync-est-sync-requires-authenticat.md</b> [task-feature] (0 E, 1 A)</summary>
+
+*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-082-ests-eature-pi-ppointment-ync-est-sync-requires-authenticat.md`*
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
 <summary>🟡 <b>AI-NARUTO--PLAN-20251229-timestamps-utc-03.md</b> [analysis-rfc] (0 E, 1 A)</summary>
 
 *Local: `analysis/AI-NARUTO--PLAN-20251229-timestamps-utc-03.md`*
@@ -165,8 +226,8 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 15,
-    "warningCount": 6
+    "errorCount": 16,
+    "warningCount": 12
   },
   "topViolations": [
     {
@@ -256,6 +317,25 @@ pie title Qualidade dos Docs
       "type": "task-feature"
     },
     {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/77--done/TASK-20251230-implementacao-sistema-autoevolucao.md",
+      "filename": "TASK-20251230-implementacao-sistema-autoevolucao.md",
+      "violations": [
+        {
+          "ruleId": "G001",
+          "name": "Definição de Template",
+          "level": "error",
+          "desc": "O arquivo deve definir o tipo de template usado (metadata \"type\" ou \"template\")"
+        },
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        }
+      ],
+      "type": "task-feature"
+    },
+    {
       "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/actions/ACTION--QA--health-check.md",
       "filename": "ACTION--QA--health-check.md",
       "violations": [
@@ -292,19 +372,6 @@ pie title Qualidade dos Docs
         }
       ],
       "type": "action"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/33--in-dev/AI-AURORA--TASK-20251230-implementacao-sistema-autoevolucao.md",
-      "filename": "AI-AURORA--TASK-20251230-implementacao-sistema-autoevolucao.md",
-      "violations": [
-        {
-          "ruleId": "G001",
-          "name": "Definição de Template",
-          "level": "error",
-          "desc": "O arquivo deve definir o tipo de template usado (metadata \"type\" ou \"template\")"
-        }
-      ],
-      "type": "task-feature"
     }
   ]
 }
