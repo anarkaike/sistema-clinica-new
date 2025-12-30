@@ -35,18 +35,18 @@
 - `/AGENTS.md`
 - `/GEMINI.md`
 
-### 🤖 Prompt pronto para IAs executarem a sincronização
+### 🤖 Prompt pronto para IAs executarem a sincronização (Manual)
+Caso não possa rodar o script, use este prompt para atualizar manualmente:
+
 ```text
 Estou atualizando as regras globais dos agentes de IA deste projeto.
-A "Fonte da Verdade" atualizada está em: .ai-doc/manual/10--agents/strategy-and-rules.md (Seção 3).
+A "Fonte da Verdade" (Payload) está em: .ai-doc/ai-instructions.md
 
-Por favor, leia o bloco de código markdown da seção "3. Instruções Mestre" e replique-o (respeitando metadados específicos de cada arquivo, se houver e adicionando ou atualizando o trecho sem afetar o que já está lá) para:
+Por favor, leia o conteúdo do arquivo `.ai-doc/ai-instructions.md` e replique-o integralmente (respeitando metadados específicos de cada arquivo, se houver) para:
 1. .windsurfrules
 2. .cursor/rules/rules-agents.mdc
 3. .trae/rules/project_rules.md
 4. .github/copilot-instructions.md
-5. AGENTS.md
-6. GEMINI.md
 ```
 
 ### ✅ Checklist pré-commit
@@ -68,12 +68,11 @@ Por favor, leia o bloco de código markdown da seção "3. Instruções Mestre" 
 
 1.  Edite o arquivo `.ai-doc/ai-instructions.md` com as novas diretrizes.
 2.  Execute a Action de autoconfiguração:
-    *   **Action**: `.ai-doc/actions/ACTION--SYSTEM--autoconfig.md`
-    *   **Comando**: `node .ai-doc/scripts/update-ai-rules.cjs`
+    *   **Action**: Leia e siga os passos em `.ai-doc/actions/ACTION--SYSTEM--autoconfig.md`
 
 Isso garantirá que `.windsurfrules`, `.cursor/rules/rules-agents.mdc` e outros estejam sempre sincronizados.
 
----
+---P
 
 <laravel-boost-guidelines>
 === foundation rules ===
