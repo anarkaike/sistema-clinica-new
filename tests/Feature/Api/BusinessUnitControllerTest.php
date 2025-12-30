@@ -40,6 +40,7 @@ class BusinessUnitControllerTest extends TestCase
     protected function ctxUnit(array $ctx): BusinessUnit
     {
         $unit = $ctx['unit'] ?? null;
+        \Log::info('ctxUnit debug', ['unit_type' => get_debug_type($unit), 'unit_value' => $unit]);
 
         if ($unit instanceof BusinessUnit) {
             return $unit;
@@ -53,7 +54,11 @@ class BusinessUnitControllerTest extends TestCase
             return BusinessUnit::findOrFail($unit['business_unit_id']);
         }
 
-        return BusinessUnit::findOrFail($unit);
+        if (is_numeric($unit)) {
+            return BusinessUnit::findOrFail((int) $unit);
+        }
+
+        throw new \InvalidArgumentException('Invalid business unit context provided.');
     }
 
     public function test_index_returns_business_units(): void
@@ -591,6 +596,10 @@ class BusinessUnitControllerTest extends TestCase
     {
         $ctx = $this->bootTenant();
         $unit = $this->ctxUnit($ctx);
+        \Log::info('test_update_without_hours unit after ctxUnit', [
+            'unit_type' => get_debug_type($unit),
+            'unit_value' => $unit instanceof BusinessUnit ? $unit->business_unit_id : $unit,
+        ]);
 
         BusinessUnitHour::factory()->create([
             'business_unit_id' => $unit->business_unit_id,
