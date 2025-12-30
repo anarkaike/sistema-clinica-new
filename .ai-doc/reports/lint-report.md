@@ -1,8 +1,8 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2025-12-30 04:02:50
-> **Executor:** junio
+> **Data:** 2025-12-30 06:20:14
+> **Executor:** AI Agent
 
 ---
 
@@ -12,7 +12,7 @@
 | :--- | :--- |
 | **Branch Atual** | `master` |
 | **Tasks Ativas** | N/A |
-| **Ambiente** | darwin |
+| **Ambiente** | win32 |
 
 > ✅ **SUCESSO**: A documentação está impecável!
 

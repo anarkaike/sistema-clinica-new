@@ -7,22 +7,49 @@
 
 ## 🧠 Base de Conhecimento (Knowledge Base)
 
+> Use este espaço para localizar rapidamente a “fonte da verdade” antes de responder ao usuário. Se algo não estiver claro, pare e leia o documento correspondente.
+
 ### 📜 Protocolos & Regras
-*   **Protocolo de Nomes**: `../concepts/CONCEPT--SYSTEM--naming-protocol.md`
-    *   *Info*: Regras para nomear arquivos (TYPE--CONTEXT--NAME).
-*   **Evolução do Sistema (RFC)**: `../concepts/00-rfc-system-evolution.md`
-    *   *Info*: Roadmap e arquitetura do AI-Smart-Doc.
+1. **Protocolo de Identidade** → `../manual/00--intro/identity-protocol.md`
+2. **Estratégia e Regras de IA** → `../manual/10--agents/strategy-and-rules.md`
+3. **Checklist de Execução** → `../manual/10--agents/execution-checklist.md`
+4. **Protocolo de Nomes** → `../concepts/CONCEPT--SYSTEM--naming-protocol.md`
 
-### 📘 Manuais & Guias
-*   **Entender o Projeto**: `ACTION--INIT--understand-project.md`
-    *   *Uso*: Ação para ler e resumir o estado atual do projeto.
-*   **Manual do Usuário**: `../manual/README.md` (Em breve)
+### 📘 Manuais & Guias Essenciais
+- **Manual do Sistema de IA** → `../manual/README.md`
+- **Manifesto Docs First** → `../manual/00--intro/manifesto-docs-first.md`
+- **Arquitetura Geral do .ai-doc** → `../manual/00--intro/architecture-overview.md`
+- **Guia de UI/Frontend** → `../docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/ai-ui-guidelines.md`
+- **Service Layer & Backend Patterns** → `../docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md`
 
-### 🧩 Conceitos Fundamentais
-*   **Templates**: `../templates/README.md`
-    *   *Info*: Lista de templates disponíveis para uso.
-*   **Actions**: `../actions/README.md`
-    *   *Info*: Lista de fluxos automatizados.
+### 🧩 Templates & Actions
+- **Templates Disponíveis** → `../templates/README.md`
+- **Catálogo de Ações** → `../actions/README.md`
+- **Scripts e Automação** → `../scripts/README.md`
+
+---
+
+## 🧭 Fluxo para Encontrar Informações
+1. **Precisa responder algo?**  
+   - Leia `ai-instructions.md` e sua identidade em `.ai-doc/ids/`.
+2. **Vai alterar código ou docs?**  
+   - Consulte o template correspondente em `.ai-doc/templates/`.
+3. **Precisa de contexto técnico?**  
+   - Abra `docs/40--tech-manual/README.md` e navegue pelas seções do domínio.
+4. **Não encontrou?**  
+   - Use `docs/80--analyses-wip/` para ver investigações em andamento.
+
+---
+
+## 🛠️ Ferramentas de Consulta
+- `ACTION--INIT--understand-project.md` → gera resumo rápido do projeto.
+- `.ai-doc/scripts/system/read-memory.js` → audita memória compartilhada.
+- `ACTION--MEMORY--read-state.md` → protocolo para ler estado atual do sistema.
+
+---
+
+## 🔙 Navegação
+*   [🏠 Voltar ao Menu Principal](ACTION--SPACE--root.md)
 
 ---
 
