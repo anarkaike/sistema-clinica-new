@@ -1,17 +1,17 @@
 # Dashboard de Métricas do Projeto
 
-**Gerado em:** 2025-12-30 13:13:35
+**Gerado em:** 2025-12-30 14:21:27
 **Executor:** junio
 **Branch:** master
 **Ambiente:** darwin
-**Tasks em Progresso:** 44
+**Tasks em Progresso:** 46
 
 > Este painel é gerado automaticamente pelo script `scripts/generate-dashboard.js`.
 
 ---
 
 ## ⚠️ Alertas e Contexto
-> ⚠️ **ALERTA DE GARGALO**: Há 44 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
+> ⚠️ **ALERTA DE GARGALO**: Há 46 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
 
 > ⚠️ **ALERTA DE ORGANIZAÇÃO**: Há 2 tarefas em pastas desconhecidas ou fora de padrão.
 
@@ -22,7 +22,7 @@
 ## 📊 Resumo Executivo
 | Total Tasks | ✅ Done | 🚧 In Progress | 📅 Backlog | ❓ Unknown |
 | :---: | :---: | :---: | :---: | :---: |
-| **467** | **112** | **44** | **306** | 2 |
+| **468** | **114** | **46** | **303** | 2 |
 
 
 ---
@@ -32,9 +32,9 @@
 
 ```mermaid
 pie title Status das Tasks
-    "Backlog" : 306
-    "In Progress" : 44
-    "Done" : 112
+    "Backlog" : 303
+    "In Progress" : 46
+    "Done" : 114
     "Unknown" : 2
 ```
 
@@ -42,17 +42,17 @@ pie title Status das Tasks
 
 ```mermaid
 pie title Tasks por Persona
-    "UNKNOWN" : 370
+    "UNKNOWN" : 369
     "COMETA" : 11
     "GAARA" : 4
     "HINATA" : 4
-    "HOKAGE" : 14
-    "JIRAYA" : 5
-    "LUMINA" : 3
+    "HOKAGE" : 13
+    "JIRAYA" : 6
     "NARUTO" : 33
+    "SAKURA" : 10
     "SASUKE" : 13
     "TRON" : 1
-    "SAKURA" : 8
+    "LUMINA" : 3
     "AURORA" : 1
 ```
 
@@ -63,7 +63,7 @@ xychart-beta
     title "Tasks Entregues (Done)"
     x-axis [12-24, 12-25, 12-26, 12-27, 12-28, 12-29, 12-30]
     y-axis "Tasks"
-    bar [0, 0, 0, 0, 0, 0, 112]
+    bar [0, 0, 0, 0, 0, 0, 114]
 ```
 
 
@@ -74,6 +74,8 @@ xychart-beta
 
 | Data | Persona | Tarefa |
 | :--- | :--- | :--- |
+| 30/12/2025 | **SAKURA** | 004432 072 ests eature pi pi ey ontroller est sync excludes provided i |
+| 30/12/2025 | **LUMINA** | service category deadlock |
 | 30/12/2025 | **UNKNOWN** | implementacao sistema autoevolucao |
 | 30/12/2025 | **SAKURA** | 004432 082 ests eature pi ppointment ync est sync requires authenticat |
 | 30/12/2025 | **SAKURA** | 004432 080 ests eature pi ppointment ntegration ync est sync handles e |
@@ -82,8 +84,6 @@ xychart-beta
 | 30/12/2025 | **SAKURA** | 004432 071 ests eature pi pi ey ontroller est sync returns only delete |
 | 30/12/2025 | **SAKURA** | 004432 070 ests eature pi pi ey ontroller est sync returns only change |
 | 30/12/2025 | **UNKNOWN** | migracao referencias ai doc tasks |
-| 30/12/2025 | **SAKURA** | 004432 056 ests nit ervices ervice ategory ervice est cr |
-| 30/12/2025 | **UNKNOWN** | 00001   camadas entidades |
 
 
 ---
@@ -92,23 +92,23 @@ xychart-beta
 RAW_LOGS:
 {
   "byStatus": {
-    "Backlog": 306,
-    "In Progress": 44,
-    "Done": 112,
+    "Backlog": 303,
+    "In Progress": 46,
+    "Done": 114,
     "Unknown": 2
   },
   "byPersona": {
-    "UNKNOWN": 370,
+    "UNKNOWN": 369,
     "COMETA": 11,
     "GAARA": 4,
     "HINATA": 4,
-    "HOKAGE": 14,
-    "JIRAYA": 5,
-    "LUMINA": 3,
+    "HOKAGE": 13,
+    "JIRAYA": 6,
     "NARUTO": 33,
+    "SAKURA": 10,
     "SASUKE": 13,
     "TRON": 1,
-    "SAKURA": 8,
+    "LUMINA": 3,
     "AURORA": 1
   },
   "velocity": [
@@ -138,7 +138,7 @@ RAW_LOGS:
     },
     {
       "date": "2025-12-30",
-      "count": 112
+      "count": 114
     }
   ]
 }
