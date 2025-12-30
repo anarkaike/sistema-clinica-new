@@ -39,3 +39,11 @@ Eliminar gargalos atuais da suíte Playwright (timeouts elevados, setup de auten
 - [ ] Specs migradas para helpers (lookups, pacientes, etc.) + helper dropdown criado.
 - [ ] Documentação e análise atualizadas com novos comandos e medições.
 - [ ] Execução smoke/full registrada como comprovação.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

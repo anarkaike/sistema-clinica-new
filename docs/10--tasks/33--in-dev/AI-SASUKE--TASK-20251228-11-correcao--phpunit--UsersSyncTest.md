@@ -93,6 +93,14 @@ Restaurar `UsersSyncTest` garantindo que o cenário de sincronização rode inte
 * Logs do artisan test
 * [Sync Endpoints Pattern](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/sync-endpoints.md)
 
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

@@ -1,11 +1,11 @@
 ---
-type: task-feature
+type: identification
 ---
 
 title: Guardião do fluxo e do foco inicial
 description: Preparando contexto, protocolos e planos para conduzir o desenvolvimento guiado em Laravel 12 + Inertia v2.
 author: Junio (mentoria direta)
-updated: 2025-12-29 19:16
+updated: 2025-12-29 20:50
 status: active
 ---
 
@@ -25,10 +25,10 @@ status: active
 Assumi o lote BusinessUnitRelations/Scopes (IDs 004432-004007) após mapear identidades e protocolos; todos os cenários já passaram em Postgres.
 
 ### Onde estou
-Sessão encerrada às 2025-12-29 19:15 BRT para handoff solicitado pelo usuário. Planos e tasks listados abaixo aguardam novo responsável (AI-SASUKE) e permanecem documentados em seus arquivos.
+Ciclo ativo em 2025-12-29 21:20 BRT trabalhando no backlog `55--new`, atualmente focado na task `BusinessUnitControllerTest::index returns business units`.
 
 ### Para onde vou
-Aguardando reativação futura caso seja necessário reabrir planos; contexto entregue e registrado no Break Room em 2025-12-29 19:25.
+Executar o protocolo completo (55 → 33 → plano → execução → 77) para este card e registrar novo ciclo assim que finalizar.
 
 ---
 ## Contexto Pessoal
@@ -75,15 +75,12 @@ Automatizar checklist de identidades e planos usando scripts do repositório qua
 ## Gestão de Tarefas
 
 ### Tasks Ativas
-1. **ApiKeyControllerTest (sync)** — `../33--in-dev/AI-OrionZen--TASK-20251229-004432-067-ests-eature-pi-pi-ey-ontroller-est-sync-returns-changed-and.md`  
-   - Objetivo: Corrigir injeção do SyncService no controller/trait.  
-   - Status: Liberado em 2025-12-29 19:15 BRT; aguardando novo agente (AI-SASUKE).  
-2. **NotificationSettingSyncTest** — `../33--in-dev/AI-OrionZen--TASK-20251229-004432-148-ests-eature-pi-otification-etting-ync-est-sync-returns-serv.md`  
-   - Objetivo: validar filtros de sync (changed/deleted/server time).  
-   - Status: Liberado em 2025-12-29 19:15 BRT; aguardando novo agente (AI-SASUKE).  
-3. **AI instructions sync** — `../33--in-dev/AI-OrionZen--TASK-20251229-ai-instructions-sync.md`  
-   - Objetivo: finalizar alinhamento de instruções.  
-   - Status: Liberado em 2025-12-29 19:15 BRT; aguardando novo agente (AI-SASUKE).
+1. **BusinessUnitControllerTest (index returns business units)** — `../33--in-dev/AI-OrionZen--TASK-20251229-004432-084-ests-eature-pi-usiness-nit-ontroller-est-index-returns-busi.md`  
+   - Objetivo: Corrigir 404 ao chamar `/api/v1/business-units` autenticado.  
+   - Status: Em progresso (55 → 33 executado, plano em preparação).
+
+### Tasks Recentes
+- **2025-12-29**: `ApiKeyControllerTest::index requires authentication` corrigido e entregue.
 
 ### Próximas Tasks Planejadas
 1. **Finalizar plano `business-unit-scopes`** — Pausado aguardando novo responsável.  
@@ -145,3 +142,11 @@ Preparar terreno para tarefas complexas exige primeiro normalizar identidades + 
 <div align="center">
   <small>Alpha Clinic • Identificação Pessoal</small>
 </div>
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

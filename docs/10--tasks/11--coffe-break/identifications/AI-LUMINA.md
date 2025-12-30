@@ -1,5 +1,5 @@
 ---
-type: task-feature
+type: identification
 title: Guardiã das Instruções Globais
 description: Responsável por alinhar identidades, encerramentos e protocolos entre todas as IDEs.
 author: Junio
@@ -149,3 +149,11 @@ Será preciso reforçar no documento mestre que nenhum poema deve ser utilizado 
 <div align="center">
   <small>Alpha Clinic • Identificação Pessoal</small>
 </div>
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

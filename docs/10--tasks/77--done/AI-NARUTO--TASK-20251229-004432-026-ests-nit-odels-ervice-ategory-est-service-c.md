@@ -67,3 +67,11 @@ LINE 1: select * from "market_vertical_translations" where "locale" ...
 - `php artisan test tests/Unit/Models/ServiceCategoryTest.php` — **12 testes / 35 asserções** (duração 3.60s) passando sem falhas de `market_vertical_translations`.
 - Nenhuma alteração adicional em factories/migrations foi necessária; ambiente já cria traduções corretamente.
 - Plano @docs/80--analyses-wip/AI-NARUTO--PLAN-20251229-service-category-026.md e Break Room atualizados com o status.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

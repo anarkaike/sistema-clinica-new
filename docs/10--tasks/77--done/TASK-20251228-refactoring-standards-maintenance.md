@@ -123,6 +123,14 @@ Baseado em inspeção dos schemas das tabelas no banco de dados:
 *   [RELATORIO-PADROES-E-LACUNAS](../../80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md)
 *   [RELATORIO-ENTIDADES-INCOMPLETAS](../../80--analyses-wip/RELATORIO-ENTIDADES-INCOMPLETAS.md)
 
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

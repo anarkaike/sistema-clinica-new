@@ -74,3 +74,11 @@ FAILED  Tests\Unit\Services\BusinessUnitServiceTest > sync business unit…
 ## ❓ Observações
 - Task gerada automaticamente pelo sweep de `phpunit-full-20251228-1943.log`.
 - Foco em manter consistência de horas (strings sem segundos) para todo o fluxo de sincronização.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

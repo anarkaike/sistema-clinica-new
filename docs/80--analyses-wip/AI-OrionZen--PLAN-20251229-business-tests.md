@@ -7,15 +7,15 @@ updated: 2025-12-29 01:38
 status: in-progress
 ---
 
-## 🎯 Objetivo
+## Contexto
+Falhas detectadas na suíte completa (`phpunit-full-20251228-1943.log`). Erros: violação de FK em `business_units.business_id` e ausência da tabela `market_vertical_translations` durante os relacionamentos de BusinessUnit. Tasks movidas para `docs/10--tasks/33--in-dev/` (IDs 001–003).
+
+## Análise Profunda
+
+### 🎯 Objetivo
 Zerar as falhas `BusinessRelationsTest::business_units_relationship_persists` e `BusinessUnitRelationsTest` (dois cenários) garantindo que as factories/migrations respeitem as FKs e tabelas auxiliares.
 
-## 📚 Contexto
-- Falhas detectadas na suíte completa (`phpunit-full-20251228-1943.log`).
-- Erros: violação de FK em `business_units.business_id` e ausência da tabela `market_vertical_translations` durante os relacionamentos de BusinessUnit.
-- Tasks movidas para `docs/10--tasks/33--in-dev/` (IDs 001–003).
-
-## ✅ Checklist de Ações
+### ✅ Checklist de Ações
 - [x] **Reproduzir**: rodar `php artisan test --filter=BusinessRelationsTest` e `--filter=BusinessUnitRelationsTest` confirmando logs.
 - [x] **Analisar factories**: revisar `BusinessFactory`, `BusinessUnitFactory`, seeds e `MarketVertical` fixtures.
 - [x] **Corrigir FK**: garantir criação prévia de `business` ao criar `business_unit` nos testes/factories.
@@ -24,7 +24,20 @@ Zerar as falhas `BusinessRelationsTest::business_units_relationship_persists` e 
 - [x] **Validar suite**: rodar filtros específicos + `php artisan test --filter=BusinessUnitRelationsTest`.
 - [x] **Documentar**: atualizar tasks, identidade, Break Room e changelog/test notes (se aplicável).
 
-## 🔭 Métricas de Sucesso
+### 🔭 Métricas de Sucesso
 - Testes acima passando isoladamente e na suíte completa.
 - Nenhuma dependência oculta em SQLite; tudo compatível com Postgres.
 - Documentação sincronizada (task status, plano checkboxes, Break Room).
+
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:30 | 1.1.0 | AI-OrionZen / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |
+

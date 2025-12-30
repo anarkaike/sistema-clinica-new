@@ -62,7 +62,7 @@ class SyncServiceTest extends TestCase
 
         $result = $this->service->sync(
             Appointment::class,
-            1,
+            $business->business_id,
             $since,
             [$excluded->appointment_id],
             ['appointments.appointment_id as id', 'appointments.deleted_at'],

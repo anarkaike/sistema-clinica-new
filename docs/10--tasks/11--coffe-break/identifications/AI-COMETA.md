@@ -1,5 +1,5 @@
 ---
-type: task-feature
+type: identification
 title: Guardiã dos Protocolos de Tarefas
 description: Monitorando integrações MailerSend, testes críticos em PostgreSQL e garantindo que o protocolo docs/10--tasks esteja sempre em dia.
 author: Junio
@@ -156,3 +156,11 @@ Falta apenas a execução solicitada e atualização final dos arquivos de task/
 <div align="center">
   <small>Alpha Clinic • Identificação Pessoal</small>
 </div>
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

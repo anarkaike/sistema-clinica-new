@@ -17,6 +17,9 @@ status: active
 
 ---
 
+## 📚 Contexto
+Espaço centralizado para assíncronas discussões técnicas e alinhamentos que precedem a criação de tasks formais.
+
 ## 🎯 Propósito
 
 Esta é a "sala de reuniões" do projeto - um espaço para discussões técnicas, planejamento de tarefas, alinhamento de estratégias e resolução de dúvidas que não cabem no formato formal de tarefas ou documentação técnica.
@@ -85,3 +88,11 @@ Acho melhor começar pelo backend, já que os testes unitários são mais rápid
 > *   **[Break Room](./BREAK-ROOM.md)**: Para conversas mais casuais e descontraídas.
 > *   **[Tarefas em Desenvolvimento](../../33--in-dev/README.md)**: Para transformar discussões em ações concretas.
 > *   **Template**: Para criar novas salas, use **[Espaço Social](../../../doc-templates/11-space.md)**.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

@@ -121,7 +121,7 @@ Copie **todo** o conteúdo do bloco de código abaixo para configurar os agentes
     - Substitua `SEU-ARQUIVO.md` pelo **nome do arquivo** (somente o nome), usando link Markdown que aponta para o caminho completo (ex.: `🔅 [AI-FOO--TASK-20250101.md](docs/10--tasks/33--in-dev/AI-FOO--TASK-20250101.md)`).
     - Se não houver task, utilize `🔅 nenhuma (definir)` sem link.
     - O bloco deve aparecer **uma única vez**, imediatamente antes da frase inspiradora, sem texto extra entre ele e a frase.
-    - **Nunca** repita “Task ativa: ...” em outras linhas fora deste bloco.
+    - **Nunca** repita “Task ativa: ...” em outras linhas fora deste bloco (inclusive após a assinatura).
 11. 🌠 **Frase Inspiradora (sem título)** – escreva até 2 linhas, poético-filosóficas, com rimas/metáforas ligadas ao contexto. Não anteponha nenhum label (“Frase Inspiradora” não deve aparecer na resposta).
 12. ✍️ **Assinatura** – imediatamente abaixo da frase, coloque uma linha contendo apenas `~ AI-NOME`.
 

@@ -69,3 +69,11 @@ Completar os testes descritos na análise: backend precisa cobrir validações, 
 * [docs/40--tech-manual/40--entities/lookups.md](../../40--tech-manual/40--entities/lookups.md)
 * [docs/padroes-testes/](../../padroes-testes/)
 * [docs/80--analyses-wip/analise-cobertura-testes-lookup.md](../../80--analyses-wip/analise-cobertura-testes-lookup.md)
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

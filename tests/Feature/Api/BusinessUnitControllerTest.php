@@ -37,6 +37,25 @@ class BusinessUnitControllerTest extends TestCase
         return compact('mv', 'plan', 'business', 'unit', 'user', 'role', 'token');
     }
 
+    protected function ctxUnit(array $ctx): BusinessUnit
+    {
+        $unit = $ctx['unit'] ?? null;
+
+        if ($unit instanceof BusinessUnit) {
+            return $unit;
+        }
+
+        if (is_object($unit) && isset($unit->business_unit_id)) {
+            return BusinessUnit::findOrFail($unit->business_unit_id);
+        }
+
+        if (is_array($unit) && isset($unit['business_unit_id'])) {
+            return BusinessUnit::findOrFail($unit['business_unit_id']);
+        }
+
+        return BusinessUnit::findOrFail($unit);
+    }
+
     public function test_index_returns_business_units(): void
     {
         $ctx = $this->bootTenant();
@@ -105,24 +124,26 @@ class BusinessUnitControllerTest extends TestCase
     public function test_show_returns_business_unit(): void
     {
         $ctx = $this->bootTenant();
+        $unit = $this->ctxUnit($ctx);
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->getJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id);
+            ->getJson('/api/v1/business-units/'.$unit->business_unit_id);
 
         $res->assertStatus(200);
-        $res->assertJsonPath('data.id', $ctx['unit']->business_unit_id);
-        $res->assertJsonPath('data.name', $ctx['unit']->name);
+        $res->assertJsonPath('data.id', $unit->business_unit_id);
+        $res->assertJsonPath('data.name', $unit->name);
     }
 
     public function test_update_modifies_business_unit(): void
     {
         $ctx = $this->bootTenant();
+        $unit = $this->ctxUnit($ctx);
 
         $payload = [
             'name' => 'Nome Atualizado',
-            'email' => $ctx['unit']->email,
+            'email' => $unit->email,
             'timezone' => 'America/Sao_Paulo',
             'currency' => 'BRL',
         ];
@@ -130,11 +151,11 @@ class BusinessUnitControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->putJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id, $payload);
+            ->putJson('/api/v1/business-units/'.$unit->business_unit_id, $payload);
 
         $res->assertStatus(200);
         $this->assertDatabaseHas('business_units', [
-            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'business_unit_id' => $unit->business_unit_id,
             'name' => 'Nome Atualizado',
         ]);
     }
@@ -142,10 +163,11 @@ class BusinessUnitControllerTest extends TestCase
     public function test_update_syncs_business_unit_hours(): void
     {
         $ctx = $this->bootTenant();
+        $unit = $this->ctxUnit($ctx);
 
         $payload = [
-            'name' => $ctx['unit']->name,
-            'email' => $ctx['unit']->email,
+            'name' => $unit->name,
+            'email' => $unit->email,
             'timezone' => 'America/Sao_Paulo',
             'currency' => 'BRL',
             'hours' => [
@@ -167,11 +189,11 @@ class BusinessUnitControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->putJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id, $payload);
+            ->putJson('/api/v1/business-units/'.$unit->business_unit_id, $payload);
 
         $res->assertStatus(200);
         $this->assertDatabaseHas('business_unit_hours', [
-            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'business_unit_id' => $unit->business_unit_id,
             'day_of_week' => 1,
             'opening_time' => '09:00',
             'closing_time' => '18:00',
@@ -179,7 +201,7 @@ class BusinessUnitControllerTest extends TestCase
         ]);
 
         $this->assertDatabaseHas('business_unit_hours', [
-            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'business_unit_id' => $unit->business_unit_id,
             'day_of_week' => 0,
             'is_closed' => true,
         ]);
@@ -188,9 +210,10 @@ class BusinessUnitControllerTest extends TestCase
     public function test_update_removes_hours_not_in_request(): void
     {
         $ctx = $this->bootTenant();
+        $unit = $this->ctxUnit($ctx);
 
         BusinessUnitHour::factory()->create([
-            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'business_unit_id' => $unit->business_unit_id,
             'day_of_week' => 1,
             'opening_time' => '09:00',
             'closing_time' => '18:00',
@@ -198,7 +221,7 @@ class BusinessUnitControllerTest extends TestCase
         ]);
 
         BusinessUnitHour::factory()->create([
-            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'business_unit_id' => $unit->business_unit_id,
             'day_of_week' => 2,
             'opening_time' => '10:00',
             'closing_time' => '19:00',
@@ -206,8 +229,8 @@ class BusinessUnitControllerTest extends TestCase
         ]);
 
         $payload = [
-            'name' => $ctx['unit']->name,
-            'email' => $ctx['unit']->email,
+            'name' => $unit->name,
+            'email' => $unit->email,
             'timezone' => 'America/Sao_Paulo',
             'currency' => 'BRL',
             'hours' => [
@@ -223,16 +246,16 @@ class BusinessUnitControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->putJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id, $payload);
+            ->putJson('/api/v1/business-units/'.$unit->business_unit_id, $payload);
 
         $res->assertStatus(200);
         $this->assertDatabaseHas('business_unit_hours', [
-            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'business_unit_id' => $unit->business_unit_id,
             'day_of_week' => 1,
         ]);
 
         $this->assertDatabaseMissing('business_unit_hours', [
-            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'business_unit_id' => $unit->business_unit_id,
             'day_of_week' => 2,
         ]);
     }
@@ -240,15 +263,16 @@ class BusinessUnitControllerTest extends TestCase
     public function test_delete_removes_business_unit(): void
     {
         $ctx = $this->bootTenant();
+        $unit = $this->ctxUnit($ctx);
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->deleteJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id);
+            ->deleteJson('/api/v1/business-units/'.$unit->business_unit_id);
 
         $res->assertStatus(200);
         $this->assertSoftDeleted('business_units', [
-            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'business_unit_id' => $unit->business_unit_id,
         ]);
     }
 
@@ -452,9 +476,10 @@ class BusinessUnitControllerTest extends TestCase
     public function test_includes_business_unit_hours_when_requested(): void
     {
         $ctx = $this->bootTenant();
+        $unit = $this->ctxUnit($ctx);
 
         BusinessUnitHour::factory()->create([
-            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'business_unit_id' => $unit->business_unit_id,
             'day_of_week' => 1,
             'opening_time' => '09:00',
             'closing_time' => '18:00',
@@ -464,7 +489,7 @@ class BusinessUnitControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->getJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id.'?include=businessUnitHours');
+            ->getJson('/api/v1/business-units/'.$unit->business_unit_id.'?include=businessUnitHours');
 
         $res->assertStatus(200);
         $data = $res->json('data');
@@ -565,9 +590,10 @@ class BusinessUnitControllerTest extends TestCase
     public function test_update_without_hours_preserves_existing_hours(): void
     {
         $ctx = $this->bootTenant();
+        $unit = $this->ctxUnit($ctx);
 
         BusinessUnitHour::factory()->create([
-            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'business_unit_id' => $unit->business_unit_id,
             'day_of_week' => 1,
             'opening_time' => '09:00',
             'closing_time' => '18:00',
@@ -576,7 +602,7 @@ class BusinessUnitControllerTest extends TestCase
 
         $payload = [
             'name' => 'Nome Atualizado',
-            'email' => $ctx['unit']->email,
+            'email' => $unit->email,
             'timezone' => 'America/Sao_Paulo',
             'currency' => 'BRL',
         ];
@@ -584,11 +610,11 @@ class BusinessUnitControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->putJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id, $payload);
+            ->putJson('/api/v1/business-units/'.$unit->business_unit_id, $payload);
 
         $res->assertStatus(200);
         $this->assertDatabaseHas('business_unit_hours', [
-            'business_unit_id' => $ctx['unit']->business_unit_id,
+            'business_unit_id' => $unit->business_unit_id,
             'day_of_week' => 1,
         ]);
     }
@@ -596,6 +622,7 @@ class BusinessUnitControllerTest extends TestCase
     public function test_validation_rejects_invalid_email_format(): void
     {
         $ctx = $this->bootTenant();
+        $unit = $this->ctxUnit($ctx);
 
         $payload = [
             'business_id' => $ctx['business']->business_id,
@@ -617,6 +644,7 @@ class BusinessUnitControllerTest extends TestCase
     public function test_validation_accepts_any_timezone_string(): void
     {
         $ctx = $this->bootTenant();
+        $unit = $this->ctxUnit($ctx);
 
         $payload = [
             'business_id' => $ctx['business']->business_id,
@@ -641,6 +669,7 @@ class BusinessUnitControllerTest extends TestCase
     public function test_validation_accepts_any_currency_string(): void
     {
         $ctx = $this->bootTenant();
+        $unit = $this->ctxUnit($ctx);
 
         $payload = [
             'business_id' => $ctx['business']->business_id,
@@ -665,6 +694,7 @@ class BusinessUnitControllerTest extends TestCase
     public function test_update_validation_rejects_invalid_email_format_when_provided(): void
     {
         $ctx = $this->bootTenant();
+        $unit = $this->ctxUnit($ctx);
 
         $payload = [
             'name' => 'Nome Atualizado',
@@ -676,7 +706,7 @@ class BusinessUnitControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->putJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id, $payload);
+            ->putJson('/api/v1/business-units/'.$unit->business_unit_id, $payload);
 
         if ($res->status() === 422) {
             $res->assertJsonValidationErrors(['email']);
@@ -688,12 +718,13 @@ class BusinessUnitControllerTest extends TestCase
     public function test_cannot_access_deleted_unit(): void
     {
         $ctx = $this->bootTenant();
-        $ctx['unit']->delete();
+        $unit = $this->ctxUnit($ctx);
+        $unit->delete();
 
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->getJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id);
+            ->getJson('/api/v1/business-units/'.$unit->business_unit_id);
 
         $res->assertStatus(404);
     }
@@ -718,10 +749,11 @@ class BusinessUnitControllerTest extends TestCase
     public function test_update_hours_with_invalid_day_of_week(): void
     {
         $ctx = $this->bootTenant();
+        $unit = $this->ctxUnit($ctx);
 
         $payload = [
-            'name' => $ctx['unit']->name,
-            'email' => $ctx['unit']->email,
+            'name' => $unit->name,
+            'email' => $unit->email,
             'timezone' => 'America/Sao_Paulo',
             'currency' => 'BRL',
             'hours' => [
@@ -737,7 +769,7 @@ class BusinessUnitControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->putJson('/api/v1/business-units/'.$ctx['unit']->business_unit_id, $payload);
+            ->putJson('/api/v1/business-units/'.$unit->business_unit_id, $payload);
 
         $res->assertStatus(422);
         $res->assertJsonValidationErrors(['hours.0.day_of_week']);
