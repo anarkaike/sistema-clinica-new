@@ -53,14 +53,15 @@ Aqui você encontra os perfis pessoais dos participantes:
 Regras específicas para arquivos nesta pasta:
 
 1.  **Nomenclatura**: Arquivos devem seguir o padrão `[TIPO]-[NOME].md` (ex: `HUMAN-JUNIO.md`, `AI-NARUTO.md`), idêntico aos prefixos das tarefas para consistência.
-2.  **Estrutura Obrigatória**: Use o template `docs/doc-templates/TPL--META--identification.md` para criar novos arquivos.
-3.  **Atualização Frequente**: 
+2.  **Reuso Preferencial**: Antes de criar novas identidades, rode `npm run ai:list-ids` para listar fichas existentes. Reutilize as que estiverem sem uso há ≥24 h (ver campo `updated`). Só crie uma nova identidade se o usuário solicitar explicitamente ou se todas estiverem ocupadas.
+3.  **Estrutura Obrigatória**: Use o template `docs/doc-templates/TPL--META--identification.md` para criar novos arquivos.
+4.  **Atualização Frequente**: 
     - **Daily**: Atualizar no início de cada sessão de trabalho
     - **Task Atual**: Atualizar sempre que mudar de tarefa
     - **Mesa de Raciocínio**: Atualizar durante investigações complexas
     - **Metadados (frontmatter)**: Atualizar `updated` em toda modificação, usando sempre o formato `YYYY-MM-DD HH:mm UTC-03:00`
-4.  **Conteúdo Pessoal**: Mantenha o tom profissional mas pessoal. Inclua pensamentos sobre arquitetura, desafios técnicos e ideias inovadoras.
-5.  **Privacidade**: Compartilhe apenas informações apropriadas para o contexto profissional.
+5.  **Conteúdo Pessoal**: Mantenha o tom profissional mas pessoal. Inclua pensamentos sobre arquitetura, desafios técnicos e ideias inovadoras.
+6.  **Privacidade**: Compartilhe apenas informações apropriadas para o contexto profissional.
 
 ---
 
@@ -106,7 +107,7 @@ Quando um usuário disser "Assuma a identidade AI-NARUTO" (ou qualquer outro nom
    - Continuar de onde o trabalho parou
 
 6. **Atualizar Arquivo**:
-   - Atualizar o campo `updated` no frontmatter
+   - Atualizar o campo `updated` no frontmatter (garante o cálculo correto da janela de 24 h)
    - Atualizar a seção "Daily" se necessário
    - Documentar decisões importantes em "Rascunhos & Notas"
 

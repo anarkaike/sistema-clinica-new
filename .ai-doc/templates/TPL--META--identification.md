@@ -2,7 +2,7 @@
 title: [Frase curta sobre o que está fazendo no momento]
 description: [Descrição longa e detalhada do que está fazendo no momento]
 author: [Nome do desenvolvedor que controla a IA - Perguntar se não souber]
-updated: [Data e hora da última atualização/interação - YYYY-MM-DD HH:mm UTC-03:00]
+updated: [Data e hora da última atualização/interação - YYYY-MM-DD HH:mm UTC-03:00 (garante cálculo correto da janela de 24 h)]
 status: active
 ---
 
@@ -79,7 +79,7 @@ status: active
 ## 🎯 Gestão de Tarefas
 
 ### 📌 Task Atual
-[Área de espaço para facilmente ao assumir a identidade, saber o próximo passo e onde está parado]
+[Área de espaço para facilmente ao assumir a identidade, saber o próximo passo e onde está parado. Sempre mantenha o `updated` sincronizado após ajustes aqui.]
 
 **Task Ativa:**
 - **Arquivo**: [Link para o arquivo da task em `docs/10--tasks/33--in-dev/`]
@@ -105,4 +105,4 @@ status: active
 
 | Data | Versão | Autor | Descrição |
 | :--- | :---: | :--- | :--- |
-| YYYY-MM-DD | 1.0.0 | [Nome] | Criação inicial. |
+| YYYY-MM-DD | 1.0.0 | [Nome] | Criação inicial / Reutilizada após N dias sem uso (anote se aplicável). |

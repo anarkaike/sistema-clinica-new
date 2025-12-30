@@ -16,7 +16,7 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 ---
 
 ## ⚙️ Pré-Requisitos
-1. Task ativa registrada em `docs/10--tasks/33--in-dev/`.  
+1. Task ativa registrada em `.ai-doc/tasks/33--in-dev/`.  
 2. Planos/análises atualizados em `.ai-doc/analysis/`.  
 3. Ambiente com Node.js disponível para rodar os scripts.
 
@@ -24,7 +24,7 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 
 ## ✅ Checklist Passo a Passo
 1. **Status Geral**
-   - Ler `docs/10--tasks/11--coffe-break/spaces/BREAK-ROOM.md` para alertas.
+   - Ler `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md` para alertas.
    - Revisar `docs/80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md`.
 2. **Lint da Documentação**
    - Rodar `node .ai-doc/scripts/docs/lint-docs.js`.
