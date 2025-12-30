@@ -113,7 +113,7 @@ O **deadlock reportado no log** (`SQLSTATE[40P01]: Deadlock detected`) parece se
 5. **`run-test.php`** - Script PHP nativo para execução sem dependências externas
 
 ## 📚 Referências
-- Plano: `docs/80--analyses-wip/AI-HINATA--PLAN-20251230-service-category-deadlock.md`
+- Plano: `.ai-doc/analysis/AI-HINATA--PLAN-20251230-service-category-deadlock.md`
 - Código analisado: `tests/Unit/Services/ServiceCategoryServiceTest.php`
 - Base de testes: `tests/TestCase.php`
 - BREAK-ROOM: Check-in de conclusão registrado em 2025-12-30 22:43 UTC-03:00

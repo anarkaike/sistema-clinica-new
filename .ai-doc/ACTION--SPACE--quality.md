@@ -31,8 +31,8 @@
 
 ## 🧭 Checklist Operacional
 1. **Conferir estado atual**
-   - Leia `docs/10--tasks/11--coffe-break/spaces/BREAK-ROOM.md` para capturar alertas.
-   - Consulte `docs/80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md` para histórico.
+   - Leia `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md` para capturar alertas.
+   - Consulte `.ai-doc/analysis/RELATORIO-PADROES-E-LACUNAS.md` para histórico.
 2. **Executar lint**
    - `node .ai-doc/scripts/docs/lint-docs.js`
    - Corrija arquivos reportados usando os templates correspondentes.

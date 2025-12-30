@@ -11,8 +11,8 @@ type: action
 ---
 
 ## 🧭 Pré-Requisitos
-1. **Checklist ativo**: confirme quais itens do `docs/00--intro/ai-agents-full-execution-checklist.md` já foram cumpridos com o codinome atual.
-2. **Task & Plano**: identifique todas as tasks/plans associados ao codinome corrente (arquivos em `.ai-doc/tasks/33--in-dev/` + `docs/80--analyses-wip/`).
+1. **Checklist ativo**: confirme quais itens do `.ai-doc/manual/10--agents/execution-checklist.md` já foram cumpridos com o codinome atual.
+2. **Task & Plano**: identifique todas as tasks/plans associados ao codinome corrente (arquivos em `.ai-doc/tasks/33--in-dev/` + `.ai-doc/analysis/`).
 3. **Identidade**: abra o arquivo `.ai-doc/tasks/11--coffe-break/identifications/AI-ATUAL.md`.
 
 ---
@@ -25,7 +25,7 @@ type: action
    - Registrar nas **Tasks** qual item permanece ativo e que será assumido por outro codinome.
 2. No arquivo da task em progresso, adicione nota no topo:  
    `> Handoff: liberado pelo AI-ATUAL em YYYY-MM-DD HH:MM, aguardando novo agente.`
-3. Caso um plano em `docs/80--analyses-wip/` esteja ativo, acrescente nota semelhante na seção de status (ex.: `Handoff aguardando novo responsável`).
+3. Caso um plano em `.ai-doc/analysis/` esteja ativo, acrescente nota semelhante na seção de status (ex.: `Handoff aguardando novo responsável`).
 4. Faça um registro rápido no `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md` explicando:
    - Motivo da troca (ex.: usuário solicitou AI-HOKAGE).
    - Tasks/planos impactados.
@@ -37,7 +37,7 @@ type: action
 3. Movimente as tasks que assumirá:
    - Renomeie arquivos em `.ai-doc/tasks/33--in-dev/` para o novo prefixo (`mv AI-ANTIGO--TASK... AI-NOVO--TASK...`).
    - Dentro da task, registre: `Assumido por AI-NOVO em YYYY-MM-DD HH:MM após handoff do AI-ANTIGO`.
-4. Ajuste planos relacionados em `docs/80--analyses-wip/` (atualizar autor/status se o novo agente continuar o mesmo plano).
+4. Ajuste planos relacionados em `.ai-doc/analysis/` (atualizar autor/status se o novo agente continuar o mesmo plano).
 
 ### 3. ✅ Confirmar Consistência
 1. Checklist obrigatório: marque no relatório ao usuário quais itens já estavam prontos e quais retomará.
@@ -54,8 +54,8 @@ type: action
 ---
 
 ## 📂 Referências
-- `docs/00--intro/ai-agents-strategy-and-rules.md`
-- `docs/00--intro/ai-agents-full-execution-checklist.md`
+- `.ai-doc/manual/10--agents/strategy-and-rules.md`
+- `.ai-doc/manual/10--agents/execution-checklist.md`
 - `.ai-doc/tasks/README.md`
 - `.ai-doc/tasks/11--coffe-break/identifications/README.md`
 - `.ai-doc/ai-instructions.md`

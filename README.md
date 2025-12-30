@@ -421,7 +421,7 @@ O sistema é dividido em módulos funcionais isolados, cobrindo 100% das operaç
 
 > 🔗 **Veja também**:
 > *   **[Catálogo de Entidades](docs/40--tech-manual/40--entities/README.md)**: Detalhes de banco de dados.
-> *   **[Estrutura de Pastas](docs/00--intro/README.md)**: Onde encontrar cada coisa.
+> *   **[Estrutura de Pastas](.ai-doc/manual/00--intro/architecture-overview.md)**: Onde encontrar cada coisa.
 
 ---
 
@@ -570,13 +570,13 @@ Use as credenciais abaixo para explorar os diferentes perfis:
 Abaixo, a estrutura completa em árvore da nossa documentação:
 
 - **[`docs/`](docs/)**
-    - **[`00--intro/`](docs/00--intro/)** _(Introdução e Guias Básicos)_
-        - [`README.md`](docs/00--intro/README.md): Visão geral, boas-vindas e primeiros passos na documentação.
-        - [`ai-agent-tone.md`](docs/00--intro/ai-agent-tone.md): Diretrizes de personalidade e tom para Agentes de IA.
-        - [`ai-agents-strategy-and-rules.md`](docs/00--intro/ai-agents-strategy-and-rules.md): Protocolos de manutenção, atualização e governança da documentação.
-        - [`ai-agents-mcp-recommendations.md`](docs/00--intro/ai-agents-mcp-recommendations.md): Boas práticas para agentes operando via MCP (Model Context Protocol).
-        - [`ai-agents-ui-guide.md`](docs/00--intro/ai-agents-ui-guide.md): Guia de UI/UX e componentes visuais para desenvolvimento assistido.
-        - [`legacy-index.md`](docs/00--intro/legacy-index.md): Índice rápido para navegar por materiais históricos.
+    - **[`.ai-doc/`](.ai-doc/)** _(Kernel Cognitivo)_
+        - [`architecture-overview.md`](.ai-doc/manual/00--intro/architecture-overview.md): Visão geral, boas-vindas e primeiros passos na documentação.
+        - [`tone-and-persona.md`](.ai-doc/manual/10--agents/tone-and-persona.md): Diretrizes de personalidade e tom para Agentes de IA.
+        - [`strategy-and-rules.md`](.ai-doc/manual/10--agents/strategy-and-rules.md): Protocolos de manutenção, atualização e governança da documentação.
+        - [`mcp-tools.md`](.ai-doc/manual/20--tools/mcp-tools.md): Boas práticas para agentes operando via MCP (Model Context Protocol).
+        - [`ai-ui-guidelines.md`](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/ai-ui-guidelines.md): Guia de UI/UX e componentes visuais para desenvolvimento assistido.
+        - [`legacy-index.md`](.ai-doc/manual/99--legacy/legacy-index.md): Índice rápido para navegar por materiais históricos.
     - **[`tasks/`](.ai-doc/tasks/)** _(Gestão de Projetos e Kanban)_
         - [`README.md`](.ai-doc/tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
         - **[`33--in-dev/`](.ai-doc/tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).
@@ -660,20 +660,20 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
     - **[`70--external/`](docs/70--external/)** _(Recursos Externos)_
         - [`README.md`](docs/70--external/README.md): Links e referências externas.
         - [`EvolutionAPI.postman_collection.json`](docs/70--external/EvolutionAPI.postman_collection.json): Collection Postman da API de Mensagens.
-    - **[`80--analyses-wip/`](docs/80--analyses-wip/)** _(Análises em Progresso)_
-        - [`README.md`](docs/80--analyses-wip/README.md): Índice de análises e rascunhos.
-        - [`MELHORIAS-README.md`](docs/80--analyses-wip/MELHORIAS-README.md): Propostas de melhoria para documentação.
-        - [`O_QUE_FALTA.md`](docs/80--analyses-wip/O_QUE_FALTA.md): Lista de pendências identificadas.
-        - [`PLANO-ACAO-MELHORIAS.md`](docs/80--analyses-wip/PLANO-ACAO-MELHORIAS.md): Plano de ação para refatoração.
-        - [`PLANO-ACAO-RESUMO.md`](docs/80--analyses-wip/PLANO-ACAO-RESUMO.md): Resumo executivo de melhorias.
-        - [`RELATORIO-ENTIDADES-INCOMPLETAS.md`](docs/80--analyses-wip/RELATORIO-ENTIDADES-INCOMPLETAS.md): Relatório de cobertura de docs.
-        - [`RELATORIO-PADROES-E-LACUNAS.md`](docs/80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md): Análise de conformidade com padrões.
-        - [`TESTES-FALTANTES-SERVICE-PACKAGES.md`](docs/80--analyses-wip/TESTES-FALTANTES-SERVICE-PACKAGES.md): Lacunas de teste em pacotes.
-        - [`analise-cobertura-business-businessunit.md`](docs/80--analyses-wip/analise-cobertura-business-businessunit.md): Análise de cobertura de testes.
-        - [`analise-cobertura-testes-lookup.md`](docs/80--analyses-wip/analise-cobertura-testes-lookup.md): Análise de testes de lookup.
-        - [`analise-testes-api-keys.md`](docs/80--analyses-wip/analise-testes-api-keys.md): Análise de segurança de API Keys.
-        - [`analise-testes-service-categories.md`](docs/80--analyses-wip/analise-testes-service-categories.md): Análise de categorias de serviço.
-        - [`relatorio-cobertura-service-categories.md`](docs/80--analyses-wip/relatorio-cobertura-service-categories.md): Relatório final de cobertura.
+    - **[`80--analyses-wip/`](.ai-doc/analysis/)** _(Análises em Progresso)_
+        - [`README.md`](.ai-doc/analysis/README.md): Índice de análises e rascunhos.
+        - [`MELHORIAS-README.md`](.ai-doc/analysis/MELHORIAS-README.md): Propostas de melhoria para documentação.
+        - [`O_QUE_FALTA.md`](.ai-doc/analysis/O_QUE_FALTA.md): Lista de pendências identificadas.
+        - [`PLANO-ACAO-MELHORIAS.md`](.ai-doc/analysis/PLANO-ACAO-MELHORIAS.md): Plano de ação para refatoração.
+        - [`PLANO-ACAO-RESUMO.md`](.ai-doc/analysis/PLANO-ACAO-RESUMO.md): Resumo executivo de melhorias.
+        - [`RELATORIO-ENTIDADES-INCOMPLETAS.md`](.ai-doc/analysis/RELATORIO-ENTIDADES-INCOMPLETAS.md): Relatório de cobertura de docs.
+        - [`RELATORIO-PADROES-E-LACUNAS.md`](.ai-doc/analysis/RELATORIO-PADROES-E-LACUNAS.md): Análise de conformidade com padrões.
+        - [`TESTES-FALTANTES-SERVICE-PACKAGES.md`](.ai-doc/analysis/TESTES-FALTANTES-SERVICE-PACKAGES.md): Lacunas de teste em pacotes.
+        - [`analise-cobertura-business-businessunit.md`](.ai-doc/analysis/analise-cobertura-business-businessunit.md): Análise de cobertura de testes.
+        - [`analise-cobertura-testes-lookup.md`](.ai-doc/analysis/analise-cobertura-testes-lookup.md): Análise de testes de lookup.
+        - [`analise-testes-api-keys.md`](.ai-doc/analysis/analise-testes-api-keys.md): Análise de segurança de API Keys.
+        - [`analise-testes-service-categories.md`](.ai-doc/analysis/analise-testes-service-categories.md): Análise de categorias de serviço.
+        - [`relatorio-cobertura-service-categories.md`](.ai-doc/analysis/relatorio-cobertura-service-categories.md): Relatório final de cobertura.
     - **[`90--legacies/`](docs/90--legacies/)** _(Legado)_
         - [`README.md`](docs/90--legacies/README.md): Documentação de sistemas e códigos legados.
         - **[`history/`](docs/90--legacies/history/)**: Histórico de banco de dados e decisões.

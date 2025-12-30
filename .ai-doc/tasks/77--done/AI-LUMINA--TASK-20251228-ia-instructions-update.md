@@ -24,7 +24,7 @@ status: done
 
 ## 📌 Descrição Detalhada
 
-Solicitação do usuário para atualizar o texto final obrigatório dos agentes: remover o poema, adicionar frase inspiradora + diagnóstico + foco atual + próximo passo + assinatura controlada. Precisamos alterar a fonte da verdade (`docs/00--intro/ai-agents-strategy-and-rules.md`) e replicar o bloco completo para todos os arquivos satélites listados no Protocolo de Manutenção. Também é necessário registrar a nova identidade AI-LUMINA no diretório de identificações.
+Solicitação do usuário para atualizar o texto final obrigatório dos agentes: remover o poema, adicionar frase inspiradora + diagnóstico + foco atual + próximo passo + assinatura controlada. Precisamos alterar a fonte da verdade (`.ai-doc/manual/10--agents/strategy-and-rules.md`) e replicar o bloco completo para todos os arquivos satélites listados no Protocolo de Manutenção. Também é necessário registrar a nova identidade AI-LUMINA no diretório de identificações.
 
 > [!TIP]
 > **Contexto de Negócio**: A consistência das respostas das IAs impacta diretamente a coordenação da equipe e a rastreabilidade das decisões.
@@ -33,8 +33,8 @@ Solicitação do usuário para atualizar o texto final obrigatório dos agentes:
 
 - [x] Seção 3 da fonte da verdade atualizada com o novo protocolo de encerramento e assinatura.
 - [x] Bloco replicado sem divergências para `.windsurfrules`, `.cursor/rules/rules-agents.mdc`, `.trae/rules/project_rules.md`, `.github/copilot-instructions.md`, `AGENTS.md` e `GEMINI.md`.
-- [x] Identidade AI-LUMINA registrada em `docs/10--tasks/11--coffe-break/identifications/`.
-- [x] Plano em `docs/80--analyses-wip/AI-LUMINA--PLAN-20251228-ia-instructions-update.md` atualizado com checklist concluída.
+- [x] Identidade AI-LUMINA registrada em `.ai-doc/tasks/11--coffe-break/identifications/`.
+- [x] Plano em `.ai-doc/analysis/AI-LUMINA--PLAN-20251228-ia-instructions-update.md` atualizado com checklist concluída.
 
 ## 🛠 Plano de Implementação
 
@@ -51,13 +51,13 @@ Solicitação do usuário para atualizar o texto final obrigatório dos agentes:
 - [x] Repetir para `GEMINI.md`.
 
 ### 3. Identidade & Finalização
-- [x] Criar arquivo `AI-LUMINA.md` em `docs/10--tasks/11--coffe-break/identifications/`.
-- [x] Atualizar plano em `docs/80--analyses-wip` e registrar sincronização concluída.
+- [x] Criar arquivo `AI-LUMINA.md` em `.ai-doc/tasks/11--coffe-break/identifications/`.
+- [x] Atualizar plano em `.ai-doc/analysis` e registrar sincronização concluída.
 - [ ] Registrar checklist final aqui e informar usuário.
 
 ## ✅ Resultados e Evidências
 - Script `node .ai-doc/scripts/update-ai-rules.js` executado às 05:05, criando backups automáticos e atualizando `.windsurfrules`, `.cursor/rules/rules-agents.mdc`, `.trae/rules/project_rules.md`, `.github/copilot-instructions.md`.
-- Fonte da verdade (`docs/00--intro/ai-agents-strategy-and-rules.md`) agora traz a estrutura de 12 passos, ícones padronizados e bloco “Task Ativa” exigido.
+- Fonte da verdade (`.ai-doc/manual/10--agents/strategy-and-rules.md`) agora traz a estrutura de 12 passos, ícones padronizados e bloco “Task Ativa” exigido.
 - Plano `AI-LUMINA--PLAN-20251228-ia-instructions-update.md` atualizado com checklist (itens 1–3 marcados) e pronto para incorporação nesta task (ver seção abaixo).
 
 ## 🗂️ Plano Copiado (Histórico)
@@ -73,11 +73,11 @@ Garantir que o novo protocolo de encerramento e identidade seja aplicado na **fo
 
 ## 📚 Contexto Rápido
 - Solicitado em 2025-12-28 — foco em remover o poema final e substituir por um encerramento estruturado com diagnóstico, foco atual e assinatura controlada.
-- Qualquer mudança em `docs/00--intro/ai-agents-strategy-and-rules.md` exige replicação imediata nos arquivos satélites listados na seção 2 do mesmo doc.
-- Precisamos criar uma nova identidade (`AI-LUMINA`) com arquivo próprio em `docs/10--tasks/11--coffe-break/identifications/`.
+- Qualquer mudança em `.ai-doc/manual/10--agents/strategy-and-rules.md` exige replicação imediata nos arquivos satélites listados na seção 2 do mesmo doc.
+- Precisamos criar uma nova identidade (`AI-LUMINA`) com arquivo próprio em `.ai-doc/tasks/11--coffe-break/identifications/`.
 
 ## 📋 Checklist de Ações
-- [x] Criar/atualizar task dedicada em `docs/10--tasks/33--in-dev/` e registrar identidade.
+- [x] Criar/atualizar task dedicada em `.ai-doc/tasks/33--in-dev/` e registrar identidade.
 - [x] Atualizar a Seção 3 (Instruções Mestre) com o novo protocolo de encerramento e regras de identidade.
 - [x] Replicar o bloco atualizado para `.windsurfrules`, `.cursor/rules/rules-agents.mdc`, `.trae/rules/project_rules.md`, `.github/copilot-instructions.md`, `AGENTS.md` e `GEMINI.md`.
 - [ ] Revisar e registrar no plano + identidade que a sincronização foi concluída.

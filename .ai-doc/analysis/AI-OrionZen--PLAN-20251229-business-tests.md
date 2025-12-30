@@ -8,7 +8,7 @@ status: in-progress
 ---
 
 ## Contexto
-Falhas detectadas na suíte completa (`phpunit-full-20251228-1943.log`). Erros: violação de FK em `business_units.business_id` e ausência da tabela `market_vertical_translations` durante os relacionamentos de BusinessUnit. Tasks movidas para `docs/10--tasks/33--in-dev/` (IDs 001–003).
+Falhas detectadas na suíte completa (`phpunit-full-20251228-1943.log`). Erros: violação de FK em `business_units.business_id` e ausência da tabela `market_vertical_translations` durante os relacionamentos de BusinessUnit. Tasks movidas para `.ai-doc/tasks/33--in-dev/` (IDs 001–003).
 
 ## Análise Profunda
 

@@ -3,7 +3,7 @@ title: Visão do Projeto Alpha Clinic
 description: Declara a ambição macro do SaaS multi-tenant e os pilares estratégicos que guiam decisões técnicas e de produto.
 source_docs:
   - README.md#25-100
-  - docs/80--analyses-wip/AI-LinceGalactico--PLAN-20251229-context-cache.md#80-85
+  - .ai-doc/analysis/AI-LinceGalactico--PLAN-20251229-context-cache.md#80-85
 tags:
   - project
   - strategy
@@ -24,12 +24,12 @@ O Alpha Clinic é um SaaS multi-tenant voltado a clínicas que compartilham a me
 
 O propósito explícito é oferecer escalabilidade horizontal e demonstrar boas práticas em padrões como controllers magros, DTOs tipados, integrações com Orion API e suporte nativo a storage em nuvem, e-mails transacionais e recursos offline-first. Tudo isso garante resiliência, reduz acoplamento e cria base para evolução acelerada.@README.md#44-70
 
-O roadmap macro contempla governança forte (documentação, tasks, changelog) e uso intensivo de agentes IA para manter consistência. KPIs norteadores: SLA médico, taxa de no-show e MTTR, garantindo equilíbrio entre experiência clínica e estabilidade técnica.@docs/80--analyses-wip/AI-LinceGalactico--PLAN-20251229-context-cache.md#80-85
+O roadmap macro contempla governança forte (documentação, tasks, changelog) e uso intensivo de agentes IA para manter consistência. KPIs norteadores: SLA médico, taxa de no-show e MTTR, garantindo equilíbrio entre experiência clínica e estabilidade técnica.@.ai-doc/analysis/AI-LinceGalactico--PLAN-20251229-context-cache.md#80-85
 
 ## 🔐 Regras & Convenções
 - Preservar arquitetura de três camadas (Domain → Application → Infra) e multi-tenancy via escopos/TenantContext ao desenhar novas features.@README.md#25-55
 - Toda decisão deve sustentar os diferenciais listados (controllers magros, Service Layer, modularidade frontend, pipelines de testes).@README.md#44-67
-- Roadmap comunica sempre KPIs priorizados; qualquer iniciativa que não impacte SLA, no-show ou MTTR precisa de justificativa explícita.@docs/80--analyses-wip/AI-LinceGalactico--PLAN-20251229-context-cache.md#80-85
+- Roadmap comunica sempre KPIs priorizados; qualquer iniciativa que não impacte SLA, no-show ou MTTR precisa de justificativa explícita.@.ai-doc/analysis/AI-LinceGalactico--PLAN-20251229-context-cache.md#80-85
 
 ## 🧪 Casos & Exemplos
 ```text
@@ -42,7 +42,7 @@ Exemplo de anúncio de feature:
 
 ## 🔗 Referências
 - README do repositório (visão, propósito, arquitetura).@README.md#25-100
-- Plano do cache de contextos (KPIs e agrupamentos iniciais).@docs/80--analyses-wip/AI-LinceGalactico--PLAN-20251229-context-cache.md#80-85
+- Plano do cache de contextos (KPIs e agrupamentos iniciais).@.ai-doc/analysis/AI-LinceGalactico--PLAN-20251229-context-cache.md#80-85
 
 ## ✅ Checklist Rápido
 - [ ] A narrativa conecta cliente final, arquitetura e diferenciais?

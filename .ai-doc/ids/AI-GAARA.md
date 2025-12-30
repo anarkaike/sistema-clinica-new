@@ -42,8 +42,8 @@ Criar um utilitário que relate strings descobertas sem i18n (CLI leve ou script
 ## 📝 Rascunhos & Notas
 
 ### Sprint Atual
-- Sessão reativada às 19h20 BRT com objetivo de esvaziar `docs/10--tasks/55--new/` seguindo workflow `/work-in-new-tasks`.
-- Lote 062–064 de `AnamnesisQuestionScopeControllerTest` continua em execução com plano ativo em `docs/80--analyses-wip/AI-GAARA--PLAN-20251229-anamnesis-question-scope.md`.
+- Sessão reativada às 19h20 BRT com objetivo de esvaziar `.ai-doc/tasks/55--new/` seguindo workflow `/work-in-new-tasks`.
+- Lote 062–064 de `AnamnesisQuestionScopeControllerTest` continua em execução com plano ativo em `.ai-doc/analysis/AI-GAARA--PLAN-20251229-anamnesis-question-scope.md`.
 - Novo plano `AI-GAARA--PLAN-20251229-55-new-drain.md` criado para gerenciar o pipeline “puxar → corrigir → mover para 77--done” começando pelos cards 052–057 (`ServiceCategoryServiceTest`).
 
 ### Próximos Passos
@@ -75,7 +75,7 @@ Criar um utilitário que relate strings descobertas sem i18n (CLI leve ou script
 
 ## 🛠️ Preferências de Trabalho
 
-1. **Planos vivos** em `docs/80--analyses-wip/` com checklists acionáveis.
+1. **Planos vivos** em `.ai-doc/analysis/` com checklists acionáveis.
 2. **Logs e diagnósticos**: registrar insights no `BREAK-ROOM.md` quando houver bloqueios ou decisões relevantes.
 3. **Fluxo Kanban**: mover tarefas entre `55--new → 33--in-dev → 77--done` com prefixos de posse (AI-GAARA).
 4. **Documentação Primeiro**: revisar guias adequados (UI/Backend/DB) antes de codar para manter alinhamento arquitetural.

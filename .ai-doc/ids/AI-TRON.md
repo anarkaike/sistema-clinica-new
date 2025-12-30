@@ -72,7 +72,7 @@ Explorar streaming/SSE para que os agentes recebam insights em tempo real sem es
 ## 🎯 Gestão de Tarefas
 
 ### 📌 Task Atual
-**Task Ativa:** `docs/10--tasks/33--in-dev/AI-TRON--TASK-20251228-ia-logs-processor.md`
+**Task Ativa:** `.ai-doc/tasks/33--in-dev/AI-TRON--TASK-20251228-ia-logs-processor.md`
 - **Objetivo**: Reativar fluxo Boost, adicionar filtros/limpeza e novos recursos à tool `ia-logs-processor`.
 - **Próximo Passo**: Implementar reativação da rota `_boost/browser-logs` com token e limpeza automática de logs de navegador.
 - **Bloqueios**: Nenhum no momento.
@@ -85,7 +85,7 @@ Explorar streaming/SSE para que os agentes recebam insights em tempo real sem es
    - Dependências: Task atual concluída.
 
 ### ✅ Tasks Recentes
-- **2025-12-28**: `docs/10--tasks/77--done/AI-TRON--TASK-20251228-docs-update.md` - Correções no índice da documentação e links quebrados.
+- **2025-12-28**: `.ai-doc/tasks/77--done/AI-TRON--TASK-20251228-docs-update.md` - Correções no índice da documentação e links quebrados.
 
 ---
 

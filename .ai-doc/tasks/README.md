@@ -46,8 +46,8 @@ Se você (IA) receber uma instrução de desenvolvimento e `33--in-dev` estiver 
 
 1.  **Analise o pedido**: Entenda o objetivo (Ex: "Criar página de Login").
 2.  **Crie o arquivo**: Use o template `docs/doc-templates/TPL--TASK--feature.md`.
-    *   Caminho: `docs/10--tasks/33--in-dev/TASK-[TIMESTAMP]-[NOME-CURTO].md`
-    *   Exemplo: `docs/10--tasks/33--in-dev/TASK-20241228-login-page.md`
+    *   Caminho: `.ai-doc/tasks/33--in-dev/TASK-[TIMESTAMP]-[NOME-CURTO].md`
+    *   Exemplo: `.ai-doc/tasks/33--in-dev/TASK-20241228-login-page.md`
 3.  **Preencha o básico**: Defina Objetivos e Plano de Implementação inicial.
 4.  **Avise o usuário**: "Criei a task X para rastrearmos este trabalho."
 
@@ -57,11 +57,11 @@ When the work is finished and verified:
 1.  **Update Task**: Mark checkboxes as done `[x]`.
 2.  **Add Conclusion**: Write a brief note on resolution and links to created files.
 3.  **Move to Done**:
-    1. Consolidate any analysis notes: copy the contents of `docs/80--analyses-wip/[analysis-file].md` into the concluding task file in `docs/10--tasks/[stage]/`, then delete the analysis file.
+    1. Consolidate any analysis notes: copy the contents of `.ai-doc/analysis/[analysis-file].md` into the concluding task file in `.ai-doc/tasks/[stage]/`, then delete the analysis file.
     2. Remove any agent prefix from the task filename before moving it (e.g., rename `AI-TRINITY--TASK-20251228-example.md` → `TASK-20251228-example.md`).
-    3. Move the cleaned task file to `docs/10--tasks/77--done/`.
+    3. Move the cleaned task file to `.ai-doc/tasks/77--done/`.
     ```bash
-    mv docs/10--tasks/33--in-dev/TASK-20251228-example.md docs/10--tasks/77--done/
+    mv .ai-doc/tasks/33--in-dev/TASK-20251228-example.md .ai-doc/tasks/77--done/
     ```
 4.  **Update Changelog**: If relevant, add entry in `docs/20--changelog/README.md`.
 

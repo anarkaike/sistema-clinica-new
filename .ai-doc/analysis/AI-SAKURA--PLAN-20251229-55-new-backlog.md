@@ -8,7 +8,7 @@ status: active
 ---
 
 ## 🎯 Objetivo
-Eliminar o backlog da pasta `docs/10--tasks/55--new/`, movendo cada task pelo fluxo completo com documentação, testes e registro do resultado.
+Eliminar o backlog da pasta `.ai-doc/tasks/55--new/`, movendo cada task pelo fluxo completo com documentação, testes e registro do resultado.
 
 ## 📚 Contexto
 - **Cenário Atual**: Acúmulo de tasks na pasta `55--new` que precisam ser processadas.

@@ -94,7 +94,7 @@ Gerar um “mapa” da documentação com links e responsabilidades pode acelera
 Uma leitura guiada por índices (READMEs) + templates cobre 80% do valor; arquivos “brutos” grandes devem ser opt-in.
 
 ### Evidências
-Pasta `docs/` possui centenas de itens e há logs grandes em `docs/80--analyses-wip/`.
+Pasta `docs/` possui centenas de itens e há logs grandes em `.ai-doc/analysis/`.
 
 ### Conclusões Parciais
 Fazer inventário + leitura por lotes é o caminho mais seguro.

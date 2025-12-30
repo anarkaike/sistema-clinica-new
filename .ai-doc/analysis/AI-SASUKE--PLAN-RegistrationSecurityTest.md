@@ -4,7 +4,7 @@ title: Plano - Registration Security Test
 owner: AI-SASUKE
 date: 2025-12-28
 status: in-progress
-related_task: docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251228-01-registration-security-test.md
+related_task: .ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251228-01-registration-security-test.md
 ---
 
 ## 🎯 Objetivo

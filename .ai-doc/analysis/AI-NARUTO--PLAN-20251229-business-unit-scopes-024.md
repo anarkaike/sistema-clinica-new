@@ -35,9 +35,9 @@ Garantir que o cenário "all scopes" em `Tests/Unit/Models/BusinessUnitScopesTes
    - [ ] Atualizar task e mover para `77--done`, arquivando este plano.
 
 ### 🔗 Referências
-- `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
+- `.ai-doc/analysis/phpunit-full-20251228-1943.log`
 - `database/factories/MarketVerticalFactory.php`
-- `docs/00--intro/ai-agents-full-execution-checklist.md`
+- `.ai-doc/manual/10--agents/execution-checklist.md`
 
 ---
 

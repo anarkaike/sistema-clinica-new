@@ -1,6 +1,5 @@
 ---
 description: 🚦 Protocolo: Status da Task
-auto_execution_mode: 1
 ---
 # Execute Protocol: ai-task-status
 

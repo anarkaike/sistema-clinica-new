@@ -4,7 +4,7 @@ title: Plano - UsersSyncEdgeTest
 owner: AI-SASUKE
 date: 2025-12-28
 status: in-progress
-related_task: docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251228-10-correcao--phpunit--UsersSyncEdgeTest.md
+related_task: .ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251228-10-correcao--phpunit--UsersSyncEdgeTest.md
 ---
 
 ## 🎯 Objetivo

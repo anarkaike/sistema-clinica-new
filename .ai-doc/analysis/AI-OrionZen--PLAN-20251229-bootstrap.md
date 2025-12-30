@@ -17,9 +17,9 @@ Garantir que todos os pré-requisitos (identidade, plano, checklist, alinhamento
 
 ### ✅ Checklist de Ações
 - [x] Criar identidade AI-OrionZen e atualizar frontmatter.
-- [x] Registrar plano inicial em `docs/80--analyses-wip/`.
+- [x] Registrar plano inicial em `.ai-doc/analysis/`.
 - [x] Confirmar com o usuário qual task será priorizada nesta sessão (lote BusinessRelationsTest + BusinessUnitRelationsTest).
-- [x] Atualizar task ativa em `docs/10--tasks/33--in-dev/` e refletir na identidade.
+- [x] Atualizar task ativa em `.ai-doc/tasks/33--in-dev/` e refletir na identidade.
 - [x] Registrar nota no `BREAK-ROOM.md` após definição do escopo.
 
 ### 📌 Observações

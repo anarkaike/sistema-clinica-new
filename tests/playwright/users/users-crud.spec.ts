@@ -14,15 +14,18 @@ test.describe('Usuários - cobertura E2E completa', () => {
     page.on('console', msg => console.log(`[BROWSER]: ${msg.text()}`));
     page.on('pageerror', err => console.error(`[BROWSER ERROR]: ${err.message}`));
     page.on('response', response => {
-        if (response.status() >= 400) {
-            console.log(`[NETWORK ERROR]: ${response.status()} ${response.url()}`);
-        }
+      if (response.status() >= 400) {
+        console.log(`[NETWORK ERROR]: ${response.status()} ${response.url()}`);
+      }
     });
 
     cleanup = createTestCleanup();
   });
 
   test.afterEach(async ({ request }) => {
+    if (!cleanup) {
+      return;
+    }
     await cleanup.cleanup(request);
   });
 
@@ -51,16 +54,16 @@ test.describe('Usuários - cobertura E2E completa', () => {
     await page.fill('[data-cy="user-form-email"] input', user.email);
     await page.fill('[data-cy="user-form-password"] input', user.password);
     await page.fill('[data-cy="user-form-password-confirmation"] input', user.password);
-    
+
     // Select role (assuming select input or similar)
     // The form has a role select. We might need to click it and select an option.
-    // For now let's try to submit without role if it's optional or default, 
+    // For now let's try to submit without role if it's optional or default,
     // but looking at UserForm.vue, role is required? No, nullable in model but let's see validation.
     // Let's try to select 'admin' or 'receptionist' if possible.
     // Using fill might not work for Ant Design select.
-    // Let's assume for now the user creation works as is from previous code, 
+    // Let's assume for now the user creation works as is from previous code,
     // but I'll add role selection if it fails.
-    
+
     await page.click('[data-cy="modal-save"]');
 
     await usersPage.search(user.email);
@@ -100,7 +103,7 @@ test.describe('Usuários - cobertura E2E completa', () => {
     await usersPage.goto();
 
     await usersPage.search(email);
-    
+
     // Click delete button (trash icon)
     const row = page.locator('.ant-card').filter({ hasText: email }).first();
     await row.getByRole('button', { name: /excluir|delete/i }).click();

@@ -85,7 +85,7 @@ Garantir que o teste `tests/Feature/Auth/UserRegistrationTest.php` rode sem falh
 - [x] Ambiente de testes cria todas as tabelas necessárias (market_verticals incluída).
 - [x] `php artisan test tests/Feature/Auth/UserRegistrationTest.php` passa 100%.
 - [x] Execução completa da suíte de Auth não apresenta falhas relacionadas ao banco.
-- [x] Task em `docs/10--tasks/33--in-dev` atualizada com resultados e próximo passo.
+- [x] Task em `.ai-doc/tasks/33--in-dev` atualizada com resultados e próximo passo.
 
 ### Checklist Operacional
 1. **Diagnóstico**
@@ -102,7 +102,7 @@ Garantir que o teste `tests/Feature/Auth/UserRegistrationTest.php` rode sem falh
    - [x] Rodar grupo relacionado (`php artisan test --group=auth` ou pasta equivalente).
    - [x] Registrar logs/saídas relevantes (Break Room e checklist).
 
-> Plano original emitido em `docs/80--analyses-wip/AI-NARUTO--PLAN-20251228-user-registration-test.md` e incorporado aqui antes do arquivamento.
+> Plano original emitido em `.ai-doc/analysis/AI-NARUTO--PLAN-20251228-user-registration-test.md` e incorporado aqui antes do arquivamento.
 
 
 ## 📜 Histórico de Alterações

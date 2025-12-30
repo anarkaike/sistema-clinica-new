@@ -25,7 +25,7 @@ Esta pasta mantém o registro histórico de todas as mudanças significativas no
 
 ## 📝 Como Registrar Mudanças
 
-Ao concluir uma tarefa em `docs/10--tasks`, adicione uma entrada no changelog seguindo o formato:
+Ao concluir uma tarefa em `.ai-doc/tasks`, adicione uma entrada no changelog seguindo o formato:
 
 ### Tipos de Mudança
 *   `Added`: para novas funcionalidades.

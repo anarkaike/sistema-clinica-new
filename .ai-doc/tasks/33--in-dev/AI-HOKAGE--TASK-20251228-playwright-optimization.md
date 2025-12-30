@@ -14,7 +14,7 @@ Eliminar gargalos atuais da suíte Playwright (timeouts elevados, setup de auten
 - `playwright.config.ts` define timeout fixo de 60s e `workers=1` no CI, alongando execuções.
 - `ensureAuthenticated` usa `waitForTimeout(2000/3000)` após login, somando ~5s extras por spec.
 - Algumas specs (lookups, pacientes) ainda dependem de `page.waitForTimeout` ao invés dos helpers.
-- Execução registrada em `docs/80--analyses-wip/npm-test-e2e-console-output.md` foi cancelada por demora.
+- Execução registrada em `.ai-doc/analysis/npm-test-e2e-console-output.md` foi cancelada por demora.
 
 ## ✅ Acceptance Criteria
 - Configuração ajustada com timeouts/parallelismo adequados por ambiente e servidor reutilizado.

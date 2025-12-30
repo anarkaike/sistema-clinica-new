@@ -1,6 +1,5 @@
 ---
 description: 🤝 Protocolo: Comentar na Reunião
-auto_execution_mode: 1
 ---
 # Execute Protocol: ai-meeting-comment
 

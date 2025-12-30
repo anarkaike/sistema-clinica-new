@@ -8,7 +8,7 @@ status: active
 ---
 
 ## Contexto
-O usuário solicitou ajuste no protocolo de respostas para reforçar rastreabilidade. O arquivo `docs/00--intro/ai-agents-strategy-and-rules.md` é a fonte da verdade e precisa ser atualizado primeiro. Após a alteração, devemos sincronizar todos os arquivos satélites listados no protocolo e registrar o andamento em identidade, task e Break Room.
+O usuário solicitou ajuste no protocolo de respostas para reforçar rastreabilidade. O arquivo `.ai-doc/manual/10--agents/strategy-and-rules.md` é a fonte da verdade e precisa ser atualizado primeiro. Após a alteração, devemos sincronizar todos os arquivos satélites listados no protocolo e registrar o andamento em identidade, task e Break Room.
 
 ## Análise Profunda
 
@@ -16,11 +16,11 @@ O usuário solicitou ajuste no protocolo de respostas para reforçar rastreabili
 Garantir que todo agente registre o arquivo da task ativa logo abaixo da assinatura, mantendo documentação e arquivos satélites sincronizados.
 
 ### ✅ Checklist de Ações
-- [x] Criar/atualizar task ativa em `docs/10--tasks/33--in-dev/` e refletir na identidade AI-OrionZen.
+- [x] Criar/atualizar task ativa em `.ai-doc/tasks/33--in-dev/` e refletir na identidade AI-OrionZen.
 - [x] Editar a Seção 3 da fonte da verdade adicionando a regra do arquivo da task ativa abaixo da assinatura.
 - [x] Propagar o bloco atualizado para `.windsurfrules`, `.cursor/rules/rules-agents.mdc`, `.trae/rules/project_rules.md`, `.github/copilot-instructions.md`, `AGENTS.md` e `GEMINI.md`.
 - [ ] Validar consistência do texto (formatação, lista numerada, icons) e revisar diffs.
-- [ ] Registrar nota no `docs/10--tasks/11--coffe-break/spaces/BREAK-ROOM.md` após concluir a sincronização.
+- [ ] Registrar nota no `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md` após concluir a sincronização.
 - [ ] Atualizar este plano marcando itens concluídos e registrar status final.
 
 ### 🔭 Métricas de Sucesso

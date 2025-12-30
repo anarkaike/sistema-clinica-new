@@ -48,7 +48,7 @@ Durante a análise da tool MCP `ia-logs-processor`, identificamos falhas na disp
 - [x] **CLI**: adicionar comando `php artisan ai:logs` que recebe parâmetros equivalentes à tool e retorna JSON.
 
 ### 2. Documentação
-- [x] Atualizar descrição do tool e instruções em `docs/10--tasks/33--in-dev/...` (este arquivo) e em `docs/40--tech-manual`.
+- [x] Atualizar descrição do tool e instruções em `.ai-doc/tasks/33--in-dev/...` (este arquivo) e em `docs/40--tech-manual`.
 - [x] Documentar novo fluxo da rota `_boost/browser-logs` e tokens.
 - [x] Orientar agentes MCP no README das tasks e, se aplicável, registrar no changelog.
 

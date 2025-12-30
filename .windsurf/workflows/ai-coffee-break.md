@@ -1,6 +1,5 @@
 ---
 description: ☕ Protocolo: Comentar no Coffee Break
-auto_execution_mode: 1
 ---
 # Execute Protocol: ai-coffee-break
 

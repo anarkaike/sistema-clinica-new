@@ -37,7 +37,7 @@
     *   **Tipo (`{TIPO-TASK}`)**: Use obrigatoriamente `test`.
     *   **Título**: Descritivo da falha (ex: `Corrigir Falha em UserTest`).
     *   **Contexto**: Injete o trecho do log de erro correspondente no corpo da task.
-    *   **Padrão de Nome**: Siga rigorosamente a definição de caminho do [ACTION--TASK--create-new.md](ACTION--TASK--create-new.md) (geralmente `docs/10--tasks/33--in-dev/`).### 5. 🧹 Limpeza
+    *   **Padrão de Nome**: Siga rigorosamente a definição de caminho do [ACTION--TASK--create-new.md](ACTION--TASK--create-new.md) (geralmente `.ai-doc/tasks/33--in-dev/`).### 5. 🧹 Limpeza
 
 Pergunte ao usuário:
 *"As tasks foram criadas. Posso apagar o arquivo de log temporário `TEMP-TEST-LOG.md`?"*

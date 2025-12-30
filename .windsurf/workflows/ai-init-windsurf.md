@@ -1,6 +1,5 @@
 ---
 description: 🌬️ Action: Configurar Windsurf
-auto_execution_mode: 1
 ---
 # Execute Protocol: ai-init-windsurf
 

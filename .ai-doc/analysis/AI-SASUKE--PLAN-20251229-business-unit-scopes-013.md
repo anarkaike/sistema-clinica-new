@@ -4,7 +4,7 @@ title: Plano - BusinessUnitScopesTest 013
 owner: AI-SASUKE
 date: 2025-12-29
 status: done
-related_task: docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-013-ests-nit-odels-usiness-nit-copes-est-scope.md
+related_task: .ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-013-ests-nit-odels-usiness-nit-copes-est-scope.md
 ---
 
 ## 🎯 Objetivo
@@ -41,7 +41,7 @@ Suspeita: migrations de traduções são conditionais ou não executadas nos tes
 5. Documentar decisão no plano e aplicar fix.
 
 ## 🗒 Notas / Links Úteis
-- Log completo: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`.
+- Log completo: `.ai-doc/analysis/phpunit-full-20251228-1943.log`.
 - Factories alvo: `database/factories/BusinessUnitFactory.php`, `MarketVerticalFactory`, `MarketVerticalTranslationFactory` (verificar existência).
 - Migrations candidatas: procurar por `market_vertical` e `translations`.
 

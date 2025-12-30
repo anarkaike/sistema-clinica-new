@@ -36,9 +36,9 @@ Assegurar que o teste `Tests/Unit/Models/BusinessUnitScopesTest` para o caso sco
    - [ ] Atualizar task e mover para `77--done`, arquivando este plano.
 
 ### 🔗 Referências
-- Log: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
+- Log: `.ai-doc/analysis/phpunit-full-20251228-1943.log`
 - Factories em `database/factories/*`
-- Checklist: `docs/00--intro/ai-agents-full-execution-checklist.md`
+- Checklist: `.ai-doc/manual/10--agents/execution-checklist.md`
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: analysis-rfc
-title: Plano - AI-LUMINA - Zerar backlog de docs/10--tasks/55--new
+title: Plano - AI-LUMINA - Zerar backlog de .ai-doc/tasks/55--new
 description: Coordenação documental e operacional para mover e executar todos os itens do backlog "new".
 author: AI-LUMINA
 updated: 2025-12-29 01:51
@@ -8,17 +8,17 @@ status: in-progress
 ---
 
 ## Contexto
-O diretório `docs/10--tasks/55--new/` acumulou diversas tasks não processadas, gerando gargalo na visibilidade do progresso real. O workflow define que novas tasks devem ser analisadas, movidas para `33--in-dev` e executadas sequencialmente.
+O diretório `.ai-doc/tasks/55--new/` acumulou diversas tasks não processadas, gerando gargalo na visibilidade do progresso real. O workflow define que novas tasks devem ser analisadas, movidas para `33--in-dev` e executadas sequencialmente.
 
 ## Análise Profunda
 
 ### Contexto
-O backlog `docs/10--tasks/55--new/` contém tasks acumuladas que precisam ser processadas. A falta de um processo estruturado para limpar esse backlog gera incerteza sobre o progresso real do projeto.
+O backlog `.ai-doc/tasks/55--new/` contém tasks acumuladas que precisam ser processadas. A falta de um processo estruturado para limpar esse backlog gera incerteza sobre o progresso real do projeto.
 
 ## Análise Profunda
 
 ### 🎯 Objetivo
-Garantir que o backlog `docs/10--tasks/55--new/` seja esvaziado de forma controlada, com identidades, planos e encerramentos sincronizados em todos os registros.
+Garantir que o backlog `.ai-doc/tasks/55--new/` seja esvaziado de forma controlada, com identidades, planos e encerramentos sincronizados em todos os registros.
 
 ### 🧱 Escopo
 - Tasks `AI-HOKAGE--TASK-20251229-004432-***` atualmente em `55--new`.
@@ -31,7 +31,7 @@ Garantir que o backlog `docs/10--tasks/55--new/` seja esvaziado de forma control
    - [x] Selecionar o primeiro lote priorizado (até 5 arquivos) e justificar critérios.
    - [x] Atualizar identidade + registrar nota no Break Room detalhando o lote.
 2. **Execução de Lotes**
-   - [x] Mover lote para `docs/10--tasks/33--in-dev/` com frontmatter/status ajustados.
+   - [x] Mover lote para `.ai-doc/tasks/33--in-dev/` com frontmatter/status ajustados.
    - [ ] Criar/atualizar todos (via `update_plan` ou checklist local) por task.
    - [ ] Executar correções/tests por task e citar evidências (phpunit, logs, etc.).
    - [ ] Documentar resultados nas tasks, plano e identidade (incluindo validações executadas).
@@ -51,14 +51,14 @@ Garantir que o backlog `docs/10--tasks/55--new/` seja esvaziado de forma control
 3. **Ciclo**: planejar → mover → executar → validar → documentar, registrando checkpoints no Break Room.
 
 ### ⏱️ Métricas de Sucesso
-- Zero arquivos pendentes em `docs/10--tasks/55--new/` (ou apenas recém-criados pós-plano).
+- Zero arquivos pendentes em `.ai-doc/tasks/55--new/` (ou apenas recém-criados pós-plano).
 - Identidade, plano e Break Room contendo histórico coerente.
 - Checklist acima 100% concluída.
 
 ### 📎 Referências
-- `docs/00--intro/ai-agents-full-execution-checklist.md`
-- `docs/00--intro/ai-agents-strategy-and-rules.md`
-- `docs/10--tasks/README.md`
+- `.ai-doc/manual/10--agents/execution-checklist.md`
+- `.ai-doc/manual/10--agents/strategy-and-rules.md`
+- `.ai-doc/tasks/README.md`
 
 ---
 

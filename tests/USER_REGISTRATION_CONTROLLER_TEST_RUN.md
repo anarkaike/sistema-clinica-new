@@ -11,5 +11,5 @@
   - Essa execução deve ser revalidada sempre que o `UserRegistrationController` ou os testes de autenticação mudarem.
 
 ## Referências
-- Documento de análise principal: `docs/10--tasks/33--in-dev/AI-NARUTO--TASK-20251228-analise-cobertura-testes-usuarios.md`
+- Documento de análise principal: `.ai-doc/tasks/33--in-dev/AI-NARUTO--TASK-20251228-analise-cobertura-testes-usuarios.md`
 - Controller afetado: `app/Http/Controllers/Auth/UserRegistrationController.php`

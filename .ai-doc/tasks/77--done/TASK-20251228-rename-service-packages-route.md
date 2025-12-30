@@ -65,7 +65,7 @@ Padronizar a navegação, traduções e chamadas API para `/pacotes-de-procedime
 
 ### 3. Testes & Documentação
 - [x] Atualizar testes Feature/Integration/Playwright que chamam a rota antiga.
-- [x] Registrar a mudança no plano de análise (`docs/80--analyses-wip/AI-HINATA--service-packages-route-plan.md`).
+- [x] Registrar a mudança no plano de análise (`.ai-doc/analysis/AI-HINATA--service-packages-route-plan.md`).
 - [x] Executar testes relacionados para garantir não regressões.
 
 ## ❓ Dúvidas & Riscos
@@ -75,7 +75,7 @@ Padronizar a navegação, traduções e chamadas API para `/pacotes-de-procedime
 
 ## 🔗 Referências
 
-- [docs/80--analyses-wip/AI-HINATA--service-packages-route-plan.md](./AI-HINATA--service-packages-route-plan.md)
+- [.ai-doc/analysis/AI-HINATA--service-packages-route-plan.md](./AI-HINATA--service-packages-route-plan.md)
 
 ## Conclusão
 

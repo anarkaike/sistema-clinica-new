@@ -24,7 +24,7 @@ Garantir que o teste `tests/Feature/Auth/UserRegistrationTest.php` rode sem falh
 - [ ] Ambiente de testes cria todas as tabelas necessárias (market_verticals incluída).
 - [ ] `php artisan test tests/Feature/Auth/UserRegistrationTest.php` passa 100%.
 - [ ] Execução completa da suíte de Auth não apresenta falhas relacionadas ao banco.
-- [ ] Task em `docs/10--tasks/33--in-dev` atualizada com resultados e próximo passo.
+- [ ] Task em `.ai-doc/tasks/33--in-dev` atualizada com resultados e próximo passo.
 
 ### 🛠 Checklist Operacional
 
@@ -42,7 +42,7 @@ Garantir que o teste `tests/Feature/Auth/UserRegistrationTest.php` rode sem falh
 #### 3. Validação
 - [ ] Rodar teste isolado (`php artisan test tests/Feature/Auth/UserRegistrationTest.php`).
 - [ ] Rodar grupo relacionado (`php artisan test --group=auth` ou pasta equivalente).
-- [ ] Registrar logs/saídas relevantes em `docs/80--analyses-wip/npm-test-console-output.md` se necessário.
+- [ ] Registrar logs/saídas relevantes em `.ai-doc/analysis/npm-test-console-output.md` se necessário.
 
 ### ⏳ Riscos & Dependências
 - Execução total das migrations pode aumentar tempo dos testes → avaliar uso de SQLite file-based.

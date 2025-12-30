@@ -104,7 +104,7 @@ Este é um problema sistemático que afeta múltiplos testes, onde as migrations
   - `database/factories/BusinessFactory.php`
   - `tests/Unit/Services/BusinessServiceTest.php`
 
-## 🧾 Histórico do Trabalho (Plano @docs/80--analyses-wip/AI-HINATA--PLAN-20251228-business-service-test.md)
+## 🧾 Histórico do Trabalho (Plano @.ai-doc/analysis/AI-HINATA--PLAN-20251228-business-service-test.md)
 
 ---
 title: Plano - BusinessServiceTest sem migrations sqlite

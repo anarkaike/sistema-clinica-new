@@ -20,7 +20,7 @@ status: done
 
 ---
 
-> **Relacionados**: [docs/80--analyses-wip/AI-NARUTO--PLAN-20251229-backlog-sweep.md](../../80--analyses-wip/AI-NARUTO--PLAN-20251229-backlog-sweep.md)
+> **Relacionados**: [.ai-doc/analysis/AI-NARUTO--PLAN-20251229-backlog-sweep.md](../../80--analyses-wip/AI-NARUTO--PLAN-20251229-backlog-sweep.md)
 
 ## **Descrição Detalhada**
 
@@ -57,7 +57,7 @@ O trait `SyncableController` estava consultando modelos diretamente (`Model::que
 - `app/Services/SyncService.php` e `App\Http\Controllers\Concerns\SyncableController` confirmados com arquitetura desejada (injeção + delegação).
 - `php artisan test tests/Unit/Services/SyncServiceTest.php` — **1 teste / 5 asserções / 4.54s** ✅.
 - Check-ins registrados no Break Room e no plano `AI-NARUTO--PLAN-20251229-backlog-sweep.md`.
-- Task pronta para ser movida a `docs/10--tasks/77--done/TASK-20251228-syncable-sync-service.md`.
+- Task pronta para ser movida a `.ai-doc/tasks/77--done/TASK-20251228-syncable-sync-service.md`.
 
 
 ## 📜 Histórico de Alterações

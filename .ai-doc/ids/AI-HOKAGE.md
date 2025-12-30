@@ -26,7 +26,7 @@ Finalizei o ciclo anterior de cobertura i18n + lookups e retornei agora para ass
 Após o handoff do AI-OrionZen, assumi os lotes de sync (ApiKey e NotificationSetting) e iniciei a varredura de `ServiceCategoryServiceTest` (card 057). Identidade sincronizada, plano em preparação e tarefas movidas para `33--in-dev` sob o prefixo AI-HOKAGE.
 
 ### 🔜 Para onde vou
-Criar/atualizar plano em `docs/80--analyses-wip/AI-HOKAGE--PLAN-20251229-service-category-service.md`, registrar todos os handoffs no Break Room e executar em sequência os cards 057 → 058 → 059..., sempre concluindo antes de puxar o próximo.
+Criar/atualizar plano em `.ai-doc/analysis/AI-HOKAGE--PLAN-20251229-service-category-service.md`, registrar todos os handoffs no Break Room e executar em sequência os cards 057 → 058 → 059..., sempre concluindo antes de puxar o próximo.
 
 ---
 
@@ -66,13 +66,13 @@ Documentar não só os testes, mas as métricas (antes/depois) num fluxograma na
 
 ### **Tasks Ativas**
 1. **ApiKeyControllerTest (sync returns changed/deleted)**  
-   - Arquivo: `docs/10--tasks/33--in-dev/AI-HOKAGE--TASK-20251229-004432-067-...md`  
+   - Arquivo: `.ai-doc/tasks/33--in-dev/AI-HOKAGE--TASK-20251229-004432-067-...md`  
    - Status: aguardando retomada após erro de `$syncService` não inicializado.  
 2. **NotificationSettingSyncTest (sync returns server time)**  
-   - Arquivo: `docs/10--tasks/33--in-dev/AI-HOKAGE--TASK-20251229-004432-148-...md`  
+   - Arquivo: `.ai-doc/tasks/33--in-dev/AI-HOKAGE--TASK-20251229-004432-148-...md`  
    - Status: mesma correção estrutural do trait `SyncableController`.  
 3. **ServiceCategoryServiceTest (update | deadlock)**  
-   - Arquivo: `docs/10--tasks/33--in-dev/AI-HOKAGE--TASK-20251229-004432-057-...md` (recém-movido).  
+   - Arquivo: `.ai-doc/tasks/33--in-dev/AI-HOKAGE--TASK-20251229-004432-057-...md` (recém-movido).  
    - Status: preparando plano e investigações do reset de schema.
 
 ### **Próximas Tasks Planejadas**
@@ -121,7 +121,7 @@ Backend precisará de novos testes de Policy/Observer, e frontend deve validar c
 
 ### 📚 Documentação Relevante
 - [docs/40--tech-manual/40--entities/lookups.md](../../40--tech-manual/40--entities/lookups.md) - Fonte primária.
-- [docs/80--analyses-wip/analise-cobertura-testes-lookup.md](../../80--analyses-wip/analise-cobertura-testes-lookup.md) - Plano original de lacunas.
+- [.ai-doc/analysis/analise-cobertura-testes-lookup.md](../../80--analyses-wip/analise-cobertura-testes-lookup.md) - Plano original de lacunas.
 
 ### 🌐 Links Externos
 - **TanStack Query Docs**: https://tanstack.com/query/latest/docs/vue/guides/testing  

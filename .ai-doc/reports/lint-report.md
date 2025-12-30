@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2025-12-30 06:54:27
+> **Data:** 2025-12-30 09:20:36
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 6 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 14 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **716** | **5** | **6** | **1** |
+| **718** | **8** | **14** | **6** |
 
 
 ---
@@ -35,8 +35,8 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 711
-    "Com Violações" : 5
+    "Conforme" : 710
+    "Com Violações" : 8
 ```
 
 
@@ -46,6 +46,40 @@ pie title Qualidade dos Docs
 ## 📝 Detalhamento
 
 ### 🚨 Top 20 Arquivos Críticos
+
+<details>
+<summary>🔴 <b>AI-SASUKE--TASK-20251228-12-correcao--phpunit--TransactionRequestTest.md</b> [task-feature] (4 E, 2 A)</summary>
+
+*Local: `tasks/33--in-dev/AI-SASUKE--TASK-20251228-12-correcao--phpunit--TransactionRequestTest.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T001] **Metadado de Status**: Deve conter linha "Status: ..."
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-SASUKE--TASK-20251229-004432-053-ests-nit-ervices-ervice-ategory-ervice-est-cr.md</b> [task-feature] (4 E, 2 A)</summary>
+
+*Local: `tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-053-ests-nit-ervices-ervice-ategory-ervice-est-cr.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T001] **Metadado de Status**: Deve conter linha "Status: ..."
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
 
 <details>
 <summary>🔴 <b>ACTION--QA--health-check.md</b> [action] (2 E, 0 A)</summary>
@@ -70,9 +104,9 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
-<summary>🔴 <b>AI-AURORA--TASK-20251230-migracao-referencias-ai-doc-tasks.md</b> [task-feature] (1 E, 0 A)</summary>
+<summary>🔴 <b>TASK-20251230-migracao-referencias-ai-doc-tasks.md</b> [task-feature] (1 E, 0 A)</summary>
 
-*Local: `tasks/33--in-dev/AI-AURORA--TASK-20251230-migracao-referencias-ai-doc-tasks.md`*
+*Local: `tasks/77--done/TASK-20251230-migracao-referencias-ai-doc-tasks.md`*
 
 **Erros:**
 - [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
@@ -86,6 +120,16 @@ pie title Qualidade dos Docs
 
 **Erros:**
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
+<summary>🟡 <b>AI-SAKURA--TASK-20251229-004432-056-ests-nit-ervices-ervice-ategory-ervice-est-cr.md</b> [task-feature] (0 E, 1 A)</summary>
+
+*Local: `tasks/77--done/AI-SAKURA--TASK-20251229-004432-056-ests-nit-ervices-ervice-ategory-ervice-est-cr.md`*
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
 
 </details>
 
@@ -111,10 +155,96 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 6,
-    "warningCount": 1
+    "errorCount": 14,
+    "warningCount": 6
   },
   "topViolations": [
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251228-12-correcao--phpunit--TransactionRequestTest.md",
+      "filename": "AI-SASUKE--TASK-20251228-12-correcao--phpunit--TransactionRequestTest.md",
+      "violations": [
+        {
+          "ruleId": "G001",
+          "name": "Definição de Template",
+          "level": "error",
+          "desc": "O arquivo deve definir o tipo de template usado (metadata \"type\" ou \"template\")"
+        },
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T001",
+          "name": "Metadado de Status",
+          "level": "error",
+          "desc": "Deve conter linha \"Status: ...\""
+        },
+        {
+          "ruleId": "T002",
+          "name": "Seção de Contexto",
+          "level": "warning",
+          "desc": "Deve ter seção \"## Contexto\" ou similar"
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        },
+        {
+          "ruleId": "T004",
+          "name": "Plano de Implementação",
+          "level": "warning",
+          "desc": "Deve ter seção de Plano/Plan/Implementação"
+        }
+      ],
+      "type": "task-feature"
+    },
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-053-ests-nit-ervices-ervice-ategory-ervice-est-cr.md",
+      "filename": "AI-SASUKE--TASK-20251229-004432-053-ests-nit-ervices-ervice-ategory-ervice-est-cr.md",
+      "violations": [
+        {
+          "ruleId": "G001",
+          "name": "Definição de Template",
+          "level": "error",
+          "desc": "O arquivo deve definir o tipo de template usado (metadata \"type\" ou \"template\")"
+        },
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T001",
+          "name": "Metadado de Status",
+          "level": "error",
+          "desc": "Deve conter linha \"Status: ...\""
+        },
+        {
+          "ruleId": "T002",
+          "name": "Seção de Contexto",
+          "level": "warning",
+          "desc": "Deve ter seção \"## Contexto\" ou similar"
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        },
+        {
+          "ruleId": "T004",
+          "name": "Plano de Implementação",
+          "level": "warning",
+          "desc": "Deve ter seção de Plano/Plan/Implementação"
+        }
+      ],
+      "type": "task-feature"
+    },
     {
       "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/actions/ACTION--QA--health-check.md",
       "filename": "ACTION--QA--health-check.md",
@@ -154,8 +284,8 @@ pie title Qualidade dos Docs
       "type": "action"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/33--in-dev/AI-AURORA--TASK-20251230-migracao-referencias-ai-doc-tasks.md",
-      "filename": "AI-AURORA--TASK-20251230-migracao-referencias-ai-doc-tasks.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/tasks/77--done/TASK-20251230-migracao-referencias-ai-doc-tasks.md",
+      "filename": "TASK-20251230-migracao-referencias-ai-doc-tasks.md",
       "violations": [
         {
           "ruleId": "G001",
@@ -165,32 +295,6 @@ pie title Qualidade dos Docs
         }
       ],
       "type": "task-feature"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/analysis/AI-AURORA--PLAN-20251230-implementacao-sistema-autoevolucao-agentes.md",
-      "filename": "AI-AURORA--PLAN-20251230-implementacao-sistema-autoevolucao-agentes.md",
-      "violations": [
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        }
-      ],
-      "type": "analysis-plan"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/analysis/AI-NARUTO--PLAN-20251229-timestamps-utc-03.md",
-      "filename": "AI-NARUTO--PLAN-20251229-timestamps-utc-03.md",
-      "violations": [
-        {
-          "ruleId": "A003",
-          "name": "Conclusão",
-          "level": "warning",
-          "desc": "Deve conter conclusões ou recomendações"
-        }
-      ],
-      "type": "analysis-rfc"
     }
   ]
 }

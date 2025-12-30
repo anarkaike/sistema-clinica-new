@@ -58,7 +58,7 @@ O teste `Tests\\Feature\\UsersSyncTest` força `config()->set('database.default'
 - [x] Rodar `php artisan test --filter=UsersSyncTest`.
 - [x] Rodar `php artisan test --filter=UsersSyncEdgeTest`.
 
-## 📋 Plano Consolidado (anteriormente em `docs/80--analyses-wip/AI-SASUKE--PLAN-UsersSyncTest.md`)
+## 📋 Plano Consolidado (anteriormente em `.ai-doc/analysis/AI-SASUKE--PLAN-UsersSyncTest.md`)
 
 ### 🎯 Objetivo
 Restaurar `UsersSyncTest` garantindo que o cenário de sincronização rode integralmente usando PostgreSQL (único driver em todos os ambientes) e mantenha a verificação de registros alterados/deletados.

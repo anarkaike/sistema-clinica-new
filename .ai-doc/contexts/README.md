@@ -78,7 +78,7 @@ status: stable|draft|deprecated
 | **Referências** | Cite arquivos reais (`@path#L1-L20`) ou PRs. |
 
 ## 📚 Backlog Prioritário (100 arquivos)
-Consulte a listagem completa em `docs/80--analyses-wip/AI-LinceGalactico--PLAN-20251229-context-cache.md`. Ela cobre 10 macro-grupos (Projeto, Arquitetura, Domínios, Backend, Frontend, Infra, Dados, QA, Operações, Docs) com slugs prontos.
+Consulte a listagem completa em `.ai-doc/analysis/AI-LinceGalactico--PLAN-20251229-context-cache.md`. Ela cobre 10 macro-grupos (Projeto, Arquitetura, Domínios, Backend, Frontend, Infra, Dados, QA, Operações, Docs) com slugs prontos.
 
 ### Atalhos por Grupo
 - **Project**: visão, roadmap, governança, métricas.

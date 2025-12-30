@@ -97,14 +97,14 @@ O controller `UserController` espera um método `buildUserQuery` para filtrar us
 - **Observações**:
   - O controller volta a receber um `Builder` consistente com os filtros esperados, mantendo a ocultação de campos sensíveis validada pelo resource.
 
-## 🧾 Histórico do Trabalho (Plano @docs/80--analyses-wip/AI-HINATA--PLAN-20251228-users-resource-hidden-test.md)
+## 🧾 Histórico do Trabalho (Plano @.ai-doc/analysis/AI-HINATA--PLAN-20251228-users-resource-hidden-test.md)
 
 ---
 title: Plano - UsersResourceHiddenTest sem dependência SQLite
 owner: AI-HINATA
 created_at: 2025-12-28 18:48
 status: completed
-task: docs/10--tasks/33--in-dev/AI-HINATA--TASK-20251228-09-correcao--phpunit--UsersResourceHiddenTest.md
+task: .ai-doc/tasks/33--in-dev/AI-HINATA--TASK-20251228-09-correcao--phpunit--UsersResourceHiddenTest.md
 ---
 
 ### 🎯 Objetivo

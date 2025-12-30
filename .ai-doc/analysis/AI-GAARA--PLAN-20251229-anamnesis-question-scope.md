@@ -7,7 +7,7 @@ updated: 2025-12-29 04:55 BRT
 ---
 
 ## Contexto
-Contexto associado às tasks `AI-GAARA--TASK-20251229-004432-062/063/064` em `docs/10--tasks/33--in-dev/`.
+Contexto associado às tasks `AI-GAARA--TASK-20251229-004432-062/063/064` em `.ai-doc/tasks/33--in-dev/`.
 
 ## Análise Profunda
 
@@ -31,9 +31,9 @@ Corrigir as falhas da suíte `Tests\Feature\Api\AnamnesisQuestionScopeController
 - [ ] Atualizar tasks/identidade/Break Room com resultados e mover para `77--done` quando concluído.
 
 ### 🔗 Referências Rápidas
-- Tasks: `docs/10--tasks/33--in-dev/AI-GAARA--TASK-20251229-004432-06{2,3,4}-...md`
+- Tasks: `.ai-doc/tasks/33--in-dev/AI-GAARA--TASK-20251229-004432-06{2,3,4}-...md`
 - Plano atual: este arquivo.
-- Checklist oficial: `docs/00--intro/ai-agents-full-execution-checklist.md`.
+- Checklist oficial: `.ai-doc/manual/10--agents/execution-checklist.md`.
 
 ---
 

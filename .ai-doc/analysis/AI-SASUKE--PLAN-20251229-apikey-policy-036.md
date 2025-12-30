@@ -4,7 +4,7 @@ title: Plano - ApiKeyPolicyTest 036
 owner: AI-SASUKE
 date: 2025-12-29
 status: in-progress
-related_task: docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-036-ests-nit-olicies-pi-ey-olicy-est-a-user-can.md
+related_task: .ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251229-004432-036-ests-nit-olicies-pi-ey-olicy-est-a-user-can.md
 ---
 
 ## 🎯 Objetivo
@@ -30,7 +30,7 @@ Garantir que o cenário `Tests\Unit\Policies\ApiKeyPolicyTest` (lote 036) execut
 4. Se nenhuma falha surgir, documentar no plano/task que o lote já está coberto pelo bootstrap e concluir a task.
 
 ## 🗒 Notas
-- Log de referência: `docs/80--analyses-wip/phpunit-full-20251228-1943.log` linhas 2991+.
+- Log de referência: `.ai-doc/analysis/phpunit-full-20251228-1943.log` linhas 2991+.
 - Task 036 segue o mesmo fluxo do lote 030; registrar qualquer divergência para evitar regressões.
 
 ## 🚦 Status Atual

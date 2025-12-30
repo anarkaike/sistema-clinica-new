@@ -10,7 +10,7 @@
 
 ### 1. 🔍 Seleção da Task
 
-1.  Liste as tasks em andamento na pasta `docs/10--tasks/33--in-dev/`.
+1.  Liste as tasks em andamento na pasta `.ai-doc/tasks/33--in-dev/`.
 2.  Peça para o usuário selecionar qual task será trabalhada.
 
 ### 2. 📥 Contextualização

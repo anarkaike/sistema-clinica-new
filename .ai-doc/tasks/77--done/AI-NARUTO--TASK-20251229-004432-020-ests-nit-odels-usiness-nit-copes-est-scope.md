@@ -66,10 +66,10 @@ LINE 1: select * from "market_vertical_translations" where "locale" ...
 ## ✅ Resultados & Encerramento
 - `php artisan test tests/Unit/Models/BusinessUnitScopesTest.php` — **16 testes / 52 asserções** (duração 4.50s) passando em Postgres, sem mais QueryException.
 - Nenhuma alteração adicional em factories/migrations foi necessária; ambiente já cria `market_vertical_translations` corretamente.
-- Log e nota registrados em plano (`docs/80--analyses-wip/AI-NARUTO--PLAN-20251229-business-unit-scopes-020.md`) e Break Room.
+- Log e nota registrados em plano (`.ai-doc/analysis/AI-NARUTO--PLAN-20251229-business-unit-scopes-020.md`) e Break Room.
 
 ## 📦 Plano Vinculado
-- Ver @docs/80--analyses-wip/AI-NARUTO--PLAN-20251229-business-unit-scopes-020.md para checklist completo, execuções e evidências.
+- Ver @.ai-doc/analysis/AI-NARUTO--PLAN-20251229-business-unit-scopes-020.md para checklist completo, execuções e evidências.
 
 
 ## 📜 Histórico de Alterações

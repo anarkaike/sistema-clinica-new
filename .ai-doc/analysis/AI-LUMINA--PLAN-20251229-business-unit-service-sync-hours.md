@@ -29,14 +29,14 @@ Garantir que `BusinessUnitService::syncBusinessUnitHours` persista os horários 
    - [x] Validar através dos testes relevantes e revisar se outros usos dependem do formato com segundos.
 4. **Documentação**
    - [x] Atualizar documentação (task + identidade + este plano) com causa raiz e validações.
-   - [x] Documentar evidências e preparar encerramento do protocolo em `docs/10--tasks`.
+   - [x] Documentar evidências e preparar encerramento do protocolo em `.ai-doc/tasks`.
 
 ### 🛠 Estratégia
 1. Rodar o teste isolado para confirmar cenário atual e capturar dados.
 2. Conferir `BusinessUnitHour` (casts/accessors) e `BusinessUnitService` para decidir melhor ponto de formatação.
 3. Implementar accessor formatador (`H:i`) para `opening_time`/`closing_time`, evitando alterar flows futuros.
 4. Validar através dos testes relevantes e revisar se outros usos dependem do formato com segundos.
-5. Documentar evidências e preparar encerramento do protocolo em `docs/10--tasks`.
+5. Documentar evidências e preparar encerramento do protocolo em `.ai-doc/tasks`.
 
 ### 📎 Referências
 - `tests/Unit/Services/BusinessUnitServiceTest.php`

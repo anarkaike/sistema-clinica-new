@@ -10,7 +10,7 @@ status: done
 Garantir que todos os agentes de IA executem tarefas ponta a ponta seguindo um checklist oficial armazenado em `/docs` e referenciado nas instruções globais.
 
 ## Contexto
-- Usuário solicitou reforço nas instruções do arquivo `docs/00--intro/ai-agents-strategy-and-rules.md`.
+- Usuário solicitou reforço nas instruções do arquivo `.ai-doc/manual/10--agents/strategy-and-rules.md`.
 - Deve existir um checklist dedicado na documentação e citado diretamente no bloco de instruções mestre.
 - Após ajustes, é necessário rodar o protocolo de manutenção (replicar instruções nos arquivos satélites listados na Seção 2).
 
@@ -23,7 +23,7 @@ Garantir que todos os agentes de IA executem tarefas ponta a ponta seguindo um c
 - [x] Replicar o bloco atualizado para `.windsurfrules`, `.cursor/rules/rules-agents.mdc`, `.trae/rules/project_rules.md`, `.github/copilot-instructions.md`, `AGENTS.md` e `GEMINI.md`.
 - [x] Registrar nesta página que a sincronização foi concluída e marcar status como `done`.
 
-> ✅ **Resumo**: Checklist publicado em `docs/00--intro/ai-agents-full-execution-checklist.md`, instruções mestras atualizadas e replicadas conforme protocolo de manutenção.
+> ✅ **Resumo**: Checklist publicado em `.ai-doc/manual/10--agents/execution-checklist.md`, instruções mestras atualizadas e replicadas conforme protocolo de manutenção.
 
 ## 🛠 Estratégia
 1. Trabalhar no documento principal, adicionando referências claras ao novo checklist.

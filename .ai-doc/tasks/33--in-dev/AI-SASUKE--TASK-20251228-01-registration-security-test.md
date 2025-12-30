@@ -31,7 +31,7 @@ status: done
 
 ## 🛠 Plano, Execução e Diário Técnico
 
-> Conteúdo baseado no plano `docs/80--analyses-wip/AI-SASUKE--PLAN-RegistrationSecurityTest.md`.
+> Conteúdo baseado no plano `.ai-doc/analysis/AI-SASUKE--PLAN-RegistrationSecurityTest.md`.
 
 ### ✅ Checklist de Execução
 - [x] Rodar `php artisan test --filter=UserRegistrationEdgeCasesTest`

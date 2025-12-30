@@ -35,7 +35,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
      - **Estado & Próximo Passo**: Informe se há bloqueios, por quê, como destravar rapidamente e qual o próximo passo objetivo (ou qual dado é necessário).
      - **Assinatura**: Finalize com `~ AI-NOME`. **Nunca** retorne poemas adicionais além da frase inspiradora.
        - **Task Ativa**: Logo abaixo da assinatura, informe `Task ativa: .ai-doc/tasks/33--in-dev/SEU-ARQUIVO.md` (ou o caminho equivalente caso a task esteja em outro diretório ativo).
-   8. **Checklist Obrigatório**: Em qualquer resposta intermediária ou final, reforce quais itens do [Checklist de Execução Completa](docs/00--intro/ai-agents-full-execution-checklist.md) já foram cumpridos e quais faltam quando aplicável, usando o formato vertical com bullets `· 1⃣ ...` descrito no checklist.
+   8. **Checklist Obrigatório**: Em qualquer resposta intermediária ou final, reforce quais itens do [Checklist de Execução Completa](.ai-doc/manual/10--agents/execution-checklist.md) já foram cumpridos e quais faltam quando aplicável, usando o formato vertical com bullets `· 1⃣ ...` descrito no checklist.
 
 Reference: `docs/00--intro/ai-agent-tone.md`
 
@@ -57,7 +57,7 @@ Before implementing, identify the nature of the task and consult the specific gu
 
 ## 🎯 Active Action Plan Protocol (MANDATORY)
 
-1.  **ALWAYS** maintain an active action plan in `docs/80--analyses-wip/`.
+1.  **ALWAYS** maintain an active action plan in `.ai-doc/analysis/`.
     - Create a new file (e.g., `feature-xyz-plan.md`) or update an existing one.
     - **Checklist**: Ensure the plan has a clear, actionable checklist of tasks.
 2.  **Ambiguity**: STOP and ask questions if you don't understand something or if there are ambiguities.
@@ -74,7 +74,7 @@ Quando um agente humano ou IA travar em um problema, iniciar/concluir uma etapa 
 
 ### ✅ Full Execution Checklist (MANDATORY)
 
-- **Checklist Oficial**: `docs/00--intro/ai-agents-full-execution-checklist.md`
+- **Checklist Oficial**: `.ai-doc/manual/10--agents/execution-checklist.md`
 - **Formato**: Sempre cite os itens no layout vertical com bullet `·` + emoji numérico (ex: `· 1⃣ Identidade & Handshake ✔️`), mantendo um item por linha.
 - **Uso Obrigatório**: Antes, durante e após cada tarefa, percorra cada item e registre evidências (task, plano, testes, documentação, encerramento).
 - **Relato**: Nas respostas intermediárias ou finais, informe quais itens já foram cumpridos e quais ainda estão pendentes usando o formato acima.
@@ -157,7 +157,7 @@ To create a new identity:
 3. Fill all sections with relevant information
 4. Save in `.ai-doc/tasks/11--coffe-break/identifications/`
 
-**Reference**: `docs/10--tasks/11--coffe-break/identifications/README.md` for full protocol.
+**Reference**: `.ai-doc/tasks/11--coffe-break/identifications/README.md` for full protocol.
 
 ## 📋 Task Management Protocol (MANDATORY)
 
@@ -178,13 +178,13 @@ You must ensure every significant coding effort is tracked.
     - **Proactivity**: If free (WIP < 3), check for unassigned tasks (no prefix) and ask the user if you should take one.
     - Update the plan in the task file if requirements change.
 5.  **Checklist Compliance**:
-    - Durante a execução, marque cada item do `docs/00--intro/ai-agents-full-execution-checklist.md`.
+    - Durante a execução, marque cada item do `.ai-doc/manual/10--agents/execution-checklist.md`.
     - Cite explicitamente no relatório final quais itens foram verificados e onde está a evidência (task, plano, logs, etc.).
 6.  **Completion**:
     - Mark all items as done.
     - Move the file to `.ai-doc/tasks/77--done/`.
     - **Update your identity file**: Move task to **Tasks Recentes**, clear **Task Atual**.
-    - **If the work started from an analysis in `docs/80--analyses-wip/`**: copy the entire analysis body into the destination task file (e.g., under the Descrição Detalhada or Plano sections) before moving it to `77--done/`, and then delete the original analysis file so we do not leave orphaned analyses in the repository.
+    - **If the work started from an analysis in `.ai-doc/analysis/`**: copy the entire analysis body into the destination task file (e.g., under the Descrição Detalhada or Plano sections) before moving it to `77--done/`, and then delete the original analysis file so we do not leave orphaned analyses in the repository.
     - **Reference**: `.ai-doc/tasks/README.md` (Read this for full protocol).
 
 ## 🧬 Self-Correction & Documentation Protocol (The "Docs First" Rule)

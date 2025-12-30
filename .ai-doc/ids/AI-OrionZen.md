@@ -111,7 +111,7 @@ Preparar terreno para tarefas complexas exige primeiro normalizar identidades + 
 - Adotar codinome AI-OrionZen nesta sessão e manter até encerramento.
 
 ### Dados Relevantes
-- Checklist obrigatório: `docs/00--intro/ai-agents-full-execution-checklist.md`.
+- Checklist obrigatório: `.ai-doc/manual/10--agents/execution-checklist.md`.
 - Guia de tom: `docs/00--intro/ai-agent-tone.md`.
 
 ### Lembretes

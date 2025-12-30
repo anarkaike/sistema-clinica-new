@@ -7,7 +7,7 @@ updated: 2025-12-29 19:25 BRT
 ---
 
 ## Contexto
-Plano mestre para esvaziar `docs/10--tasks/55--new/` seguindo o workflow `/work-in-new-tasks`.
+Plano mestre para esvaziar `.ai-doc/tasks/55--new/` seguindo o workflow `/work-in-new-tasks`.
 
 ## Análise Profunda
 
@@ -17,7 +17,7 @@ Executar o ciclo completo (puxar → mover → corrigir → documentar → final
 ### 🧱 Escopo & Dependências
 - Tasks numeradas `004432-05x` (ServiceCategoryServiceTest) como lote inicial.
 - Demais arquivos em `55--new` (Features ApiKey, Appointment, etc.) processados sequencialmente após conclusão do lote corrente.
-- Referências: `docs/00--intro/ai-agents-full-execution-checklist.md`, `docs/10--tasks/README.md`, `docs/00--intro/ai-agents-ui-guide.md` (quando envolver frontend).
+- Referências: `.ai-doc/manual/10--agents/execution-checklist.md`, `.ai-doc/tasks/README.md`, `docs/00--intro/ai-agents-ui-guide.md` (quando envolver frontend).
 
 ### ✅ Checklist Operacional
 - [ ] Registrar handoff no Break Room ao assumir o plano (feito 19h15 BRT).
@@ -40,10 +40,10 @@ Executar o ciclo completo (puxar → mover → corrigir → documentar → final
 - Manter limite de WIP = 1 para garantir foco e evitar filas paralelas.
 
 ### 🔗 Referências Rápidas
-- Tasks source: `docs/10--tasks/55--new/`
-- Destino WIP: `docs/10--tasks/33--in-dev/`
-- Done: `docs/10--tasks/77--done/`
-- Logs recentes: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
+- Tasks source: `.ai-doc/tasks/55--new/`
+- Destino WIP: `.ai-doc/tasks/33--in-dev/`
+- Done: `.ai-doc/tasks/77--done/`
+- Logs recentes: `.ai-doc/analysis/phpunit-full-20251228-1943.log`
 
 ---
 

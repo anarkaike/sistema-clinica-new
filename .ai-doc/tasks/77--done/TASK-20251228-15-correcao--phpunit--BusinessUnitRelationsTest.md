@@ -59,7 +59,7 @@ Este teste valida os relacionamentos do modelo BusinessUnit com várias entidade
 
 ## 🛠 Plano, Execução e Diário Técnico
 
-> Conteúdo migrado e expandido com base no plano `docs/80--analyses-wip/AI-SASUKE--PLAN-BusinessUnitRelationsTest.md`.
+> Conteúdo migrado e expandido com base no plano `.ai-doc/analysis/AI-SASUKE--PLAN-BusinessUnitRelationsTest.md`.
 
 ### 🎯 Objetivo
 Rodar e estabilizar o `BusinessUnitRelationsTest` em PostgreSQL, garantindo que todos os relacionamentos `hasMany`, eager loading, soft deletes e contagens funcionem sem depender de hacks para SQLite.

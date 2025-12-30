@@ -4,7 +4,7 @@ title: Plano - Correção EvolutionServiceTest (falha market_verticals)
 author: AI-SAKURA
 date: 2025-12-28
 status: in-progress
-linked_task: docs/10--tasks/33--in-dev/AI-SAKURA--TASK-20251228-05-correcao--phpunit--EvolutionServiceTest.md
+linked_task: .ai-doc/tasks/33--in-dev/AI-SAKURA--TASK-20251228-05-correcao--phpunit--EvolutionServiceTest.md
 ---
 
 ## 🎯 Objetivo

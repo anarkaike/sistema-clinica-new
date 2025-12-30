@@ -8,7 +8,7 @@ status: in_progress
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251228-orion-controller-repos  
-> 📋 **Plano vivo**: [docs/80--analyses-wip/AI-SASUKE--PLAN-OrionControllerRepos.md](../../80--analyses-wip/AI-SASUKE--PLAN-OrionControllerRepos.md)
+> 📋 **Plano vivo**: [.ai-doc/analysis/AI-SASUKE--PLAN-OrionControllerRepos.md](../../80--analyses-wip/AI-SASUKE--PLAN-OrionControllerRepos.md)
 
 ## 🎯 Objetivo
 Eliminar injeções de repositories/services que não são usados pelos controllers Orion ou, quando fizer sentido, mover a lógica para Services que encapsulem o repository. Precisamos garantir que hooks (`beforeStore`, `beforeUpdate`, `sync`) continuem íntegros e que a documentação reflita a decisão arquitetural.
@@ -34,7 +34,7 @@ Atualmente, há uma inconsistência no uso de repositories e services injetados 
 > ℹ️ Lista completa dos controllers `extends ResourceController` obtida via `grep`. Outros itens (ex.: `RoleController`, `PatientController`, `BusinessController`) ainda serão categorizados na próxima rodada.
 
 ## ✅ Progresso até agora
-1. Plano criado em `docs/80--analyses-wip/AI-SASUKE--PLAN-OrionControllerRepos.md` com checklist oficial.
+1. Plano criado em `.ai-doc/analysis/AI-SASUKE--PLAN-OrionControllerRepos.md` com checklist oficial.
 2. Controllers principais revisados manualmente para confirmar uso real das dependências.
 3. Inventário inicial acima estabelece base para decisões (`ServiceController`/`UserController` serão os primeiros alvos de refatoração).
 
@@ -51,7 +51,7 @@ Atualmente, há uma inconsistência no uso de repositories e services injetados 
 ## 🧾 Referências
 - `app/Http/Controllers/Api/*Controller.php`
 - `app/Http/Controllers/Concerns/SyncableController.php`
-- `docs/80--analyses-wip/AI-SASUKE--PLAN-OrionControllerRepos.md`
+- `.ai-doc/analysis/AI-SASUKE--PLAN-OrionControllerRepos.md`
 
 
 

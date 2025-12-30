@@ -1,6 +1,5 @@
 ---
 description: 🎭 Protocolo: Incorporar IA
-auto_execution_mode: 1
 ---
 # Execute Protocol: ai-persona
 

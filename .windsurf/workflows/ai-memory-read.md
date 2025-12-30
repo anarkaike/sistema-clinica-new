@@ -1,6 +1,5 @@
 ---
 description: ACTION: Read Memory State
-auto_execution_mode: 1
 ---
 # Execute Protocol: ai-memory-read
 

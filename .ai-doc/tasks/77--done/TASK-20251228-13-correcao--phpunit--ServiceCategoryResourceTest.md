@@ -44,7 +44,7 @@ Este teste valida a estrutura retornada pelo ServiceCategoryResource, incluindo 
 - [x] Todos os campos obrigatórios são incluídos
 - [x] Formatos de dados (timestamps ISO, booleanos) estão corretos
 
-## 🛠 Plano Consolidado (anteriormente em `docs/80--analyses-wip/AI-SASUKE--PLAN-ServiceCategoryResourceTest.md`)
+## 🛠 Plano Consolidado (anteriormente em `.ai-doc/analysis/AI-SASUKE--PLAN-ServiceCategoryResourceTest.md`)
 
 ### 🎯 Objetivo
 Corrigir o `ServiceCategoryResourceTest` garantindo que o resource exponha exatamente a estrutura esperada (campos, tipos e formatações) sem regressões na API.

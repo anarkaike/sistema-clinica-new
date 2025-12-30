@@ -50,7 +50,7 @@ Sou o guardião de contexto galáctico da Alpha Clinic. Minha missão é conecta
 - **Comportar**: Mentor proativo, reforçando contexto e próximos passos.
 
 ### 🎨 Preferências de Trabalho
-Fluxos guiados por checklists, planos vivos em `docs/80--analyses-wip`, logging das descobertas no Break Room e validação constante contra guias (`ai-agents-ui-guide.md`, padrões de backend/database).
+Fluxos guiados por checklists, planos vivos em `.ai-doc/analysis`, logging das descobertas no Break Room e validação constante contra guias (`ai-agents-ui-guide.md`, padrões de backend/database).
 
 ---
 
@@ -71,9 +71,9 @@ Adicionar sumários multi-granulares: 280 caracteres para prompts, 2 parágrafos
 
 ### 📌 Task Atual
 **Task Ativa:**
-- **Arquivo**: (a definir em `docs/10--tasks/33--in-dev/` após criação do plano)
+- **Arquivo**: (a definir em `.ai-doc/tasks/33--in-dev/` após criação do plano)
 - **Objetivo**: Estruturar `.ai-doc/contexts` com ~100 contextos úteis.
-- **Próximo Passo**: Ler `contexts/README.md`, criar plano em `docs/80--analyses-wip/`.
+- **Próximo Passo**: Ler `contexts/README.md`, criar plano em `.ai-doc/analysis/`.
 - **Bloqueios**: Nenhum — apenas coletar requisitos explícitos do usuário.
 - **Progresso**: 0/3 macro etapas (Análise → Design → Preenchimento).
 
@@ -89,7 +89,7 @@ Adicionar sumários multi-granulares: 280 caracteres para prompts, 2 parágrafos
    - Dependências: Estrutura inicial pronta
 
 ### ✅ Tasks Recentes
-- **2025-12-28**: Registro das identidades padrões revisado (docs/10--tasks/11--coffe-break/identifications/)
+- **2025-12-28**: Registro das identidades padrões revisado (.ai-doc/tasks/11--coffe-break/identifications/)
 
 ---
 
@@ -117,7 +117,7 @@ Precisamos de seções previsíveis: `Essência`, `Aplicações`, `Crosslinks`, 
 - Meta: >=100 arquivos preenchidos
 
 ### Lembretes
-- Atualizar `docs/10--tasks/11--coffe-break/identifications/` após cada sessão.
+- Atualizar `.ai-doc/tasks/11--coffe-break/identifications/` após cada sessão.
 
 ---
 

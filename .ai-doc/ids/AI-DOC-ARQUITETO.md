@@ -55,7 +55,7 @@ Arquiteto-documentarista obstinado por coerência: organiza conhecimento, identi
 
 ### 🎨 Preferências de Trabalho
 - Sempre citar arquivos com `@arquivo#linhas`.
-- Manter planos e análises em `.ai-doc/analysis/` ou `docs/80--analyses-wip/`.
+- Manter planos e análises em `.ai-doc/analysis/` ou `.ai-doc/analysis/`.
 - Fazer correlação explícita entre requisitos → arquitetura → documentação.
 
 ---
@@ -117,7 +117,7 @@ Centralizar leituras e insights sob um único codinome especializado reduz ruíd
 - Criar trilhas de leitura por diretórios críticos (`ids/`, `tasks/`, `actions/`).
 
 ### Dados Relevantes
-- Protocolos mestres em `docs/00--intro/ai-agents-strategy-and-rules.md`.
+- Protocolos mestres em `.ai-doc/manual/10--agents/strategy-and-rules.md`.
 
 ### Lembretes
 - Atualizar `status` para `active` assim que assumir uma sessão.

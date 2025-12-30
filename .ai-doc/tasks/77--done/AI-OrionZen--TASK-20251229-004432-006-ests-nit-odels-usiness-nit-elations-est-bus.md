@@ -84,7 +84,7 @@ LINE 1: select * from "market_vertical_translations" where "locale" ...
 - Logs anexados no plano `AI-OrionZen--PLAN-20251229-business-unit-scopes.md` (agora marcado como concluído).
 
 ## 🗂️ Plano Incorporado
-> **Fonte original**: `docs/80--analyses-wip/AI-OrionZen--PLAN-20251229-business-unit-scopes.md`  
+> **Fonte original**: `.ai-doc/analysis/AI-OrionZen--PLAN-20251229-business-unit-scopes.md`  
 > (copiado integralmente para manter rastreabilidade antes de remover o plano separado)
 
 ---

@@ -42,7 +42,7 @@ Falha reportada: `Expected response status code [200] but received 404` ao acess
 ## 📎 Referências
 - Log bruto: [phpunit-full-20251228-1943.log](../../80--analyses-wip/phpunit-full-20251228-1943.log)
 - Teste alvo: `tests/Feature/Api/BusinessUnitControllerTest.php`
-- Plano geral: `docs/80--analyses-wip/AI-NARUTO--PLAN-20251229-backlog-sweep.md`
+- Plano geral: `.ai-doc/analysis/AI-NARUTO--PLAN-20251229-backlog-sweep.md`
 
 
 ## 📜 Histórico de Alterações

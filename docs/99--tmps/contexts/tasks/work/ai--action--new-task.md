@@ -17,7 +17,7 @@ Pergunte ao usuário as seguintes informações (uma pergunta por vez ou em bloc
 1.  **Título da Task**: Um nome curto e descritivo (ex: "Implementar Login Social").
 2.  **Objetivo Principal**: O que deve ser alcançado?
 3.  **Persona (Opcional)**: Qual IA deve assumir a task?
-    *   *Instrução*: Leia a pasta `docs/10--tasks/11--coffe-break/identifications/` e liste as opções disponíveis enumeradas uma abaixo da outra (ex: 1. Naruto, 2. Sasuke...).
+    *   *Instrução*: Leia a pasta `.ai-doc/tasks/11--coffe-break/identifications/` e liste as opções disponíveis enumeradas uma abaixo da outra (ex: 1. Naruto, 2. Sasuke...).
     *   *Opção Extra*: Adicione uma última opção "Criar Nova IA" (Se escolhida, sugira executar a action `CRIAR IA NOVA`).
     *   *Sugestão*: Se não informado, sugira com base no tipo da task (ex: Sasuke para Backend/Segurança).
 4.  **Tipo de Task**: Feature, Bugfix, Refactor, Test, Docs?
@@ -26,9 +26,9 @@ Pergunte ao usuário as seguintes informações (uma pergunta por vez ou em bloc
 
 Antes de criar o arquivo, verifique se a task já existe ou se há material de análise prévio:
 
-1.  **Busca**: Pesquise por palavras-chave do título/objetivo em toda a pasta `docs/10--tasks/`.
+1.  **Busca**: Pesquise por palavras-chave do título/objetivo em toda a pasta `.ai-doc/tasks/`.
 2.  **Cenário A: Encontrado em Backlog ou Análises**
-    *   **Onde**: `docs/80--analyses-wip/*` (procure por arquivos com 'analise' no nome ou em `docs/00--backlog/` se existir).
+    *   **Onde**: `.ai-doc/analysis/*` (procure por arquivos com 'analise' no nome ou em `docs/00--backlog/` se existir).
     *   **Ação**: **NÃO CRIE** um arquivo duplicado se for apenas uma evolução direta.
     *   **Procedimento**:
         1.  Crie a nova task normalmente (passo 3).
@@ -72,10 +72,10 @@ Durante a criação da task, você **DEVE** buscar conexões em todo o projeto e
 
 Se a task não existir (ou for criada a partir de backlog/análise), defina o nome do arquivo:
 
-*   **Padrão**: `docs/10--tasks/33--in-dev/AI-{PERSONA}--TASK-{YYYYMMDD}--{TIPO-TASK}--{TITULO-SLUG}.md`
-*   **Exemplo**: `docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251228--feature--implementar-login-social.md`
-*   **Exemplo**: `docs/10--tasks/33--in-dev/AI-SAKURA--TASK-20251228--bugfix--corrigir-bug-login.md`
-*   **Exemplo**: `docs/10--tasks/33--in-dev/AI-JIRAYA--TASK-20251228--test--corrigir-teste-de-login.md`
+*   **Padrão**: `.ai-doc/tasks/33--in-dev/AI-{PERSONA}--TASK-{YYYYMMDD}--{TIPO-TASK}--{TITULO-SLUG}.md`
+*   **Exemplo**: `.ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251228--feature--implementar-login-social.md`
+*   **Exemplo**: `.ai-doc/tasks/33--in-dev/AI-SAKURA--TASK-20251228--bugfix--corrigir-bug-login.md`
+*   **Exemplo**: `.ai-doc/tasks/33--in-dev/AI-JIRAYA--TASK-20251228--test--corrigir-teste-de-login.md`
 
 ### 5. 📄 Geração do Arquivo
 

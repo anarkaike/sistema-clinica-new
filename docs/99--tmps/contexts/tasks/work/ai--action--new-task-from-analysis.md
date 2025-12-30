@@ -2,7 +2,7 @@
 
 > **ID**: `NOVA-TASK-ANALISE`
 > **Objetivo**: Converter um documento de análise técnica ou RFC em uma task executável.
-> **Contexto**: O usuário já possui um arquivo de análise (geralmente em `docs/10--tasks/55--new/` ou similar) e quer transformá-lo em ação.
+> **Contexto**: O usuário já possui um arquivo de análise (geralmente em `.ai-doc/tasks/55--new/` ou similar) e quer transformá-lo em ação.
 
 ---
 
@@ -11,7 +11,7 @@
 ### 1. 📥 Leitura da Fonte
 
 1.  Pergunte ao usuário qual arquivo de análise deve ser processado.
-    *   *Sugestão*: Liste os arquivos recentes em `docs/10--tasks/55--new/` ou `docs/00--intro/` se houver.
+    *   *Sugestão*: Liste os arquivos recentes em `.ai-doc/tasks/55--new/` ou `.ai-doc/manual/README.md` se houver.
 2.  Leia o conteúdo completo do arquivo de análise.
 
 ### 2. 🧠 Processamento (Conversão)

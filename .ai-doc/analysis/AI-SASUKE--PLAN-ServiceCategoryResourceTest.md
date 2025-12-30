@@ -4,7 +4,7 @@ title: Plano - ServiceCategoryResourceTest
 owner: AI-SASUKE
 date: 2025-12-28
 status: in-progress
-related_task: docs/10--tasks/33--in-dev/AI-SASUKE--TASK-20251228-13-correcao--phpunit--ServiceCategoryResourceTest.md
+related_task: .ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251228-13-correcao--phpunit--ServiceCategoryResourceTest.md
 ---
 
 ## 🎯 Objetivo

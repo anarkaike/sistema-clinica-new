@@ -23,7 +23,7 @@ Pergunte ao usuário:
 
 Antes de criar qualquer arquivo, faça uma varredura profunda:
 
-1.  **Busca de Antecedentes**: Pesquise palavras-chave do tópico em `docs/80--analyses-wip/*` (especialmente arquivos com 'analise' no nome).
+1.  **Busca de Antecedentes**: Pesquise palavras-chave do tópico em `.ai-doc/analysis/*` (especialmente arquivos com 'analise' no nome).
 2.  **Cenário A: Análise Já Existente (Mesmo Tópico)**
     *   **Ação**: NÃO crie novo arquivo.
     *   **Procedimento**:
@@ -65,9 +65,9 @@ Durante a investigação, você **DEVE** buscar conexões em todo o projeto e ad
 
 ### 5. 📄 Geração do Documento
 
-Crie (ou atualize) o arquivo na pasta `docs/10--tasks/33--in-dev/` (como uma task de análise).
+Crie (ou atualize) o arquivo na pasta `.ai-doc/tasks/33--in-dev/` (como uma task de análise).
 
-**Nome Sugerido**: `docs/10--tasks/33--in-dev/{PERSONA}--ANALISE-{YYYYMMDD}--{TOPICO}.md`
+**Nome Sugerido**: `.ai-doc/tasks/33--in-dev/{PERSONA}--ANALISE-{YYYYMMDD}--{TOPICO}.md`
 
 **Estrutura do Documento (Use template `TPL--DOC--analysis-rfc.md`):**
 1.  **Problema/Contexto**: O que motivou a análise.

@@ -1,6 +1,5 @@
 ---
 description: 🏗️ Action: Gerar Documentação
-auto_execution_mode: 1
 ---
 # Execute Protocol: ai-gen-docs
 

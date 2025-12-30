@@ -21,7 +21,7 @@ Pergunte ao usuário:
 
 ### 2. 📄 Geração do Arquivo de Identidade
 
-Crie o arquivo na pasta: `docs/10--tasks/11--coffe-break/identifications/`
+Crie o arquivo na pasta: `.ai-doc/tasks/11--coffe-break/identifications/`
 
 **Nome do Arquivo**: `AI-{NOME_MAIUSCULO}.md`
 

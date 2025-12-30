@@ -1,6 +1,6 @@
 # Dashboard de Métricas do Projeto
 
-**Gerado em:** 2025-12-30 06:54:27
+**Gerado em:** 2025-12-30 09:21:16
 **Executor:** junio
 **Branch:** master
 **Ambiente:** darwin
@@ -13,8 +13,6 @@
 ## ⚠️ Alertas e Contexto
 > ⚠️ **ALERTA DE GARGALO**: Há 45 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
 
-> ⚠️ **ALERTA DE ORGANIZAÇÃO**: Há 3 tarefas em pastas desconhecidas ou fora de padrão.
-
 
 
 ---
@@ -22,7 +20,7 @@
 ## 📊 Resumo Executivo
 | Total Tasks | ✅ Done | 🚧 In Progress | 📅 Backlog | ❓ Unknown |
 | :---: | :---: | :---: | :---: | :---: |
-| **462** | **100** | **45** | **314** | 3 |
+| **464** | **105** | **45** | **311** | 0 |
 
 
 ---
@@ -32,27 +30,25 @@
 
 ```mermaid
 pie title Status das Tasks
-    "Backlog" : 314
+    "Backlog" : 311
     "In Progress" : 45
-    "Done" : 100
-    "Unknown" : 3
+    "Done" : 105
 ```
 
 ### 🤖 Workload por Persona
 
 ```mermaid
 pie title Tasks por Persona
-    "UNKNOWN" : 375
-    "AURORA" : 1
+    "UNKNOWN" : 373
     "COMETA" : 11
     "GAARA" : 4
     "HINATA" : 4
     "HOKAGE" : 14
-    "JIRAYA" : 3
+    "JIRAYA" : 5
     "LUMINA" : 3
     "NARUTO" : 33
-    "SAKURA" : 2
-    "SASUKE" : 11
+    "SAKURA" : 3
+    "SASUKE" : 13
     "TRON" : 1
 ```
 
@@ -63,7 +59,7 @@ xychart-beta
     title "Tasks Entregues (Done)"
     x-axis [12-24, 12-25, 12-26, 12-27, 12-28, 12-29, 12-30]
     y-axis "Tasks"
-    bar [0, 0, 0, 0, 0, 97, 3]
+    bar [0, 0, 0, 0, 0, 0, 105]
 ```
 
 
@@ -74,16 +70,16 @@ xychart-beta
 
 | Data | Persona | Tarefa |
 | :--- | :--- | :--- |
-| 30/12/2025 | **HINATA** | cobertura testes lookup |
-| 30/12/2025 | **HINATA** | 004432 051 ests nit ervices ervice ategory ervice est ge |
-| 30/12/2025 | **LUMINA** | ia instructions update |
-| 29/12/2025 | **UNKNOWN** | cobertura i18n strings |
-| 29/12/2025 | **UNKNOWN** | o que falta |
-| 29/12/2025 | **UNKNOWN** | relatorio padroes lacunas |
-| 29/12/2025 | **UNKNOWN** | testes faltantes service packages |
-| 29/12/2025 | **UNKNOWN** | 004432 034 ests nit olicies pi ey olicy est a user can |
-| 29/12/2025 | **UNKNOWN** | 00001   camadas entidades |
-| 29/12/2025 | **COMETA** | AI COMETA  PLAN 20251229 business unit scopes 017 019 |
+| 30/12/2025 | **UNKNOWN** | migracao referencias ai doc tasks |
+| 30/12/2025 | **SAKURA** | 004432 056 ests nit ervices ervice ategory ervice est cr |
+| 30/12/2025 | **UNKNOWN** | 00001   camadas entidades |
+| 30/12/2025 | **COMETA** | 004432 014 ests nit odels usiness nit copes est scope |
+| 30/12/2025 | **COMETA** | 004432 018 ests nit odels usiness nit copes est scope |
+| 30/12/2025 | **COMETA** | 004432 019 ests nit odels usiness nit copes est scope |
+| 30/12/2025 | **HOKAGE** | 004432 001 ests nit odels usiness elations est busines |
+| 30/12/2025 | **NARUTO** | 01 correcao  phpunit  RegistrationSecurityTest |
+| 30/12/2025 | **NARUTO** | 004432 026 ests nit odels ervice ategory est service c |
+| 30/12/2025 | **NARUTO** | 004432 035 ests nit olicies pi ey olicy est a user can |
 
 
 ---
@@ -92,23 +88,22 @@ xychart-beta
 RAW_LOGS:
 {
   "byStatus": {
-    "Backlog": 314,
+    "Backlog": 311,
     "In Progress": 45,
-    "Done": 100,
-    "Unknown": 3
+    "Done": 105,
+    "Unknown": 0
   },
   "byPersona": {
-    "UNKNOWN": 375,
-    "AURORA": 1,
+    "UNKNOWN": 373,
     "COMETA": 11,
     "GAARA": 4,
     "HINATA": 4,
     "HOKAGE": 14,
-    "JIRAYA": 3,
+    "JIRAYA": 5,
     "LUMINA": 3,
     "NARUTO": 33,
-    "SAKURA": 2,
-    "SASUKE": 11,
+    "SAKURA": 3,
+    "SASUKE": 13,
     "TRON": 1
   },
   "velocity": [
@@ -134,11 +129,11 @@ RAW_LOGS:
     },
     {
       "date": "2025-12-29",
-      "count": 97
+      "count": 0
     },
     {
       "date": "2025-12-30",
-      "count": 3
+      "count": 105
     }
   ]
 }

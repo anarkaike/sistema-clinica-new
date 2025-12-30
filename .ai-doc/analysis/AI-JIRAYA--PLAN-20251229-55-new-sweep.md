@@ -26,7 +26,7 @@ Executar o protocolo contínuo 55 ➜ 33 ➜ execução ➜ 77 até zerar o back
 - Finalização com checklist completo e movimento para `77--done/`.
 
 ### 🧭 Escopo
-- **Incluso**: Todos os arquivos presentes em `docs/10--tasks/55--new/` nesta data.
+- **Incluso**: Todos os arquivos presentes em `.ai-doc/tasks/55--new/` nesta data.
 - **Excluído**: Novas tasks que surgirem após 29/12; precisam de confirmação do usuário para entrar no ciclo.
 
 ### ✅ Definition of Done
@@ -37,9 +37,9 @@ Executar o protocolo contínuo 55 ➜ 33 ➜ execução ➜ 77 até zerar o back
 ### 🛠 Checklist Operacional
 
 #### Preparação
-- [x] Identidade AI-JIRAYA sincronizada e atualizada (`docs/10--tasks/11--coffe-break/identifications/AI-JIRAYA.md`).
+- [x] Identidade AI-JIRAYA sincronizada e atualizada (`.ai-doc/tasks/11--coffe-break/identifications/AI-JIRAYA.md`).
 - [ ] Registro inicial no `Break Room` informando início da varredura.
-- [ ] Lista priorizada de cards (ref: `docs/10--tasks/55--new/README.md`) confirmada.
+- [ ] Lista priorizada de cards (ref: `.ai-doc/tasks/55--new/README.md`) confirmada.
 
 #### Loop por Card
 Para **cada** arquivo em `55--new`:
@@ -47,7 +47,7 @@ Para **cada** arquivo em `55--new`:
 1. 📥 **Mover**
    - [ ] Renomear com prefixo `AI-JIRAYA--` e mover para `33--in-dev/`.
 2. 🧪 **Diagnóstico**
-   - [ ] Ler log associado (`docs/80--analyses-wip/phpunit-full-20251228-1943.log` ou equivalente).
+   - [ ] Ler log associado (`.ai-doc/analysis/phpunit-full-20251228-1943.log` ou equivalente).
    - [ ] Reproduzir falha com `php artisan test --filter=<TestName>`.
 3. 🔧 **Correção**
    - [ ] Implementar ajustes mínimos necessários (código, seeds, factories, config).
@@ -75,9 +75,9 @@ Para **cada** arquivo em `55--new`:
 - **Tempo de execução elevado**: priorizar filtros específicos antes do run completo.
 
 ### 📎 Referências
-- `docs/00--intro/ai-agents-full-execution-checklist.md`
-- `docs/10--tasks/README.md`
-- Logs: `docs/80--analyses-wip/phpunit-full-20251228-1943.log`
+- `.ai-doc/manual/10--agents/execution-checklist.md`
+- `.ai-doc/tasks/README.md`
+- Logs: `.ai-doc/analysis/phpunit-full-20251228-1943.log`
 
 ### 🧪 Registro
 - **2025-12-29 19:15** — Plano criado, identidade sincronizada, aguardando primeiro movimento de card.

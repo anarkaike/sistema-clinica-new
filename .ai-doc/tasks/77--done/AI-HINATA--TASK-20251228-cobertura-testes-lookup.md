@@ -106,8 +106,8 @@ Completar os testes descritos na análise: backend precisa cobrir validações, 
 
 * [docs/40--tech-manual/40--entities/entities/lookup.entity.md](../../40--tech-manual/40--entities/entities/lookup.entity.md) - Documentação atualizada com seção de testes
 * [docs/padroes-testes/](../../padroes-testes/)
-* [docs/80--analyses-wip/analise-cobertura-testes-lookup.md](../../80--analyses-wip/analise-cobertura-testes-lookup.md)
-* Plano: [docs/80--analyses-wip/AI-HINATA--PLAN-20251228-lookups-coverage.md](../../80--analyses-wip/AI-HINATA--PLAN-20251228-lookups-coverage.md)
+* [.ai-doc/analysis/analise-cobertura-testes-lookup.md](../../80--analyses-wip/analise-cobertura-testes-lookup.md)
+* Plano: [.ai-doc/analysis/AI-HINATA--PLAN-20251228-lookups-coverage.md](../../80--analyses-wip/AI-HINATA--PLAN-20251228-lookups-coverage.md)
 
 
 ## 📜 Histórico de Alterações

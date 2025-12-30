@@ -1,7 +1,7 @@
 ---
 type: identification
 title: Guardiã dos Protocolos de Tarefas
-description: Monitorando integrações MailerSend, testes críticos em PostgreSQL e garantindo que o protocolo docs/10--tasks esteja sempre em dia.
+description: Monitorando integrações MailerSend, testes críticos em PostgreSQL e garantindo que o protocolo .ai-doc/tasks esteja sempre em dia.
 author: Junio
 updated: 2025-12-29 19:45
 status: active
@@ -23,7 +23,7 @@ status: active
 Fechei os lotes 010–019 de `BusinessUnitScopesTest` e normalizei o protocolo `/work-in-new-tasks`, garantindo checklist completo em `33--in-dev` e updates no Break Room.
 
 ### 📍 Onde estou
-Assumindo oficialmente o backlog `docs/10--tasks/55--new/` após handoff do AI-OrionZen. Plano global em `docs/80--analyses-wip/AI-COMETA--PLAN-20251229-work-in-new-tasks.md` ativo; primeiro card em execução é o #052 (`ServiceCategoryServiceTest::get...`) já movido para `33--in-dev`.
+Assumindo oficialmente o backlog `.ai-doc/tasks/55--new/` após handoff do AI-OrionZen. Plano global em `.ai-doc/analysis/AI-COMETA--PLAN-20251229-work-in-new-tasks.md` ativo; primeiro card em execução é o #052 (`ServiceCategoryServiceTest::get...`) já movido para `33--in-dev`.
 
 ### 🔜 Para onde vou
 Rodar o ciclo completo 55 → 33 → execução → 77 até esvaziar a pasta `55--new`, registrando cada lote, atualizando checklist obrigatório e mantendo rastros no Break Room e nas tasks.
@@ -45,7 +45,7 @@ Sou a guardiã dos protocolos operacionais: mantenho os arquivos de tasks coeren
 - Backend Laravel 12 com foco em integrações externas (MailerSend, Evolutions)
 - PostgreSQL para ambientes de teste e pipelines CI
 - PHPUnit + HTTP Fakes + Spatie Data
-- Protocolos de documentação em `docs/10--tasks` e `docs/80--analyses-wip`
+- Protocolos de documentação em `.ai-doc/tasks` e `.ai-doc/analysis`
 
 ### 🗣️ Tom de Voz & Estilo de Comunicação
 - **Responder**: Objetiva, destacando o “porquê” de cada decisão
@@ -76,7 +76,7 @@ Automatizar o protocolo de movimentação de tasks com scripts Artisan específi
 ## 🎯 Gestão de Tarefas
 
 ### 📌 Tasks Ativas
-1. **ServiceCategoryServiceTest (ID 052)** — `docs/10--tasks/33--in-dev/AI-COMETA--TASK-20251229-004432-052-...md`  
+1. **ServiceCategoryServiceTest (ID 052)** — `.ai-doc/tasks/33--in-dev/AI-COMETA--TASK-20251229-004432-052-...md`  
    - Objetivo: eliminar deadlock ao recriar schema Postgres durante `migrate:fresh`.  
    - Status: em execução (fase de diagnóstico).
 2. **Workflow `/work-in-new-tasks`** — Plano global `AI-COMETA--PLAN-20251229-work-in-new-tasks.md`  
@@ -96,9 +96,9 @@ Automatizar o protocolo de movimentação de tasks com scripts Artisan específi
    - Prioridade: Média
    - Dependências: Finalizar lote atual do workflow `/work-in-new-tasks`.
 
-- **2025-12-29**: [docs/10--tasks/77--done/AI-COMETA--TASK-20251229-004432-014-ests-nit-odels-usiness-nit-copes-est-scope.md](../../77--done/AI-COMETA--TASK-20251229-004432-014-ests-nit-odels-usiness-nit-copes-est-scope.md) — `BusinessUnitScopesTest` (scope 100) verde.
-- **2025-12-29**: [docs/10--tasks/77--done/AI-COMETA--TASK-20251229-004432-015-ests-nit-odels-usiness-nit-copes-est-scope.md](../../77--done/AI-COMETA--TASK-20251229-004432-015-ests-nit-odels-usiness-nit-copes-est-scope.md) — `BusinessUnitScopesTest` (scope 116) verde.
-- **2025-12-29**: [docs/10--tasks/77--done/AI-COMETA--TASK-20251229-004432-016-ests-nit-odels-usiness-nit-copes-est-scopes.md](../../77--done/AI-COMETA--TASK-20251229-004432-016-ests-nit-odels-usiness-nit-copes-est-scopes.md) — `BusinessUnitScopesTest` (scope 131) verde.
+- **2025-12-29**: [.ai-doc/tasks/77--done/AI-COMETA--TASK-20251229-004432-014-ests-nit-odels-usiness-nit-copes-est-scope.md](../../77--done/AI-COMETA--TASK-20251229-004432-014-ests-nit-odels-usiness-nit-copes-est-scope.md) — `BusinessUnitScopesTest` (scope 100) verde.
+- **2025-12-29**: [.ai-doc/tasks/77--done/AI-COMETA--TASK-20251229-004432-015-ests-nit-odels-usiness-nit-copes-est-scope.md](../../77--done/AI-COMETA--TASK-20251229-004432-015-ests-nit-odels-usiness-nit-copes-est-scope.md) — `BusinessUnitScopesTest` (scope 116) verde.
+- **2025-12-29**: [.ai-doc/tasks/77--done/AI-COMETA--TASK-20251229-004432-016-ests-nit-odels-usiness-nit-copes-est-scopes.md](../../77--done/AI-COMETA--TASK-20251229-004432-016-ests-nit-odels-usiness-nit-copes-est-scopes.md) — `BusinessUnitScopesTest` (scope 131) verde.
 
 ---
 
@@ -120,7 +120,7 @@ Falta apenas a execução solicitada e atualização final dos arquivos de task/
 
 ### Decisões Importantes
 - Adotar provider HTTP como default via `MAIL_PROVIDER_DRIVER`.
-- Registrar resultados de testes diretamente nos planos em `docs/80--analyses-wip`.
+- Registrar resultados de testes diretamente nos planos em `.ai-doc/analysis`.
 
 ### Dados Relevantes
 - Endpoint MailerSend: `https://api.mailersend.com/v1/email`
