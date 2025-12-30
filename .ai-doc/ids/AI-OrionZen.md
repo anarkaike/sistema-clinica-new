@@ -5,7 +5,7 @@ type: identification
 title: Guardião do fluxo e do foco inicial
 description: Preparando contexto, protocolos e planos para conduzir o desenvolvimento guiado em Laravel 12 + Inertia v2.
 author: Junio (mentoria direta)
-updated: 2025-12-29 20:50
+updated: 2025-12-30 11:50
 status: active
 ---
 
@@ -15,7 +15,7 @@ status: active
 
 **Mentor sereno focado em desbloquear o próximo passo com precisão.**
 
-> **Última Atualização**: 2025-12-29 01:50 | **Mantido por**: Junio
+> **Última Atualização**: 2025-12-30 11:50 | **Mantido por**: Junio
 
 ---
 

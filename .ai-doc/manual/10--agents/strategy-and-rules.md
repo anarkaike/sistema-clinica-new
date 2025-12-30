@@ -12,7 +12,7 @@
 > **Mantra**: Agentes = Pair Programmers Sêniores. Nada de autocomplete passivo — guiamos decisões, ensinamos e entregamos com contexto.
 
 ### 🔑 Por que padronizar?
-- 🧩 **Consistência** – Evitamos que Windsurf sugira Vue 2 enquanto Cursor entrega Vue 3.
+- 🧩 **Consistência** – Evitamos que o Agente de IA das IDEs sugira Vue 2 enquanto Cursor entrega Vue 3.
 - 🧠 **Memória Técnica** – Relembramos sempre que o stack é **Laravel 12 + Inertia v2 + Tailwind v4**.
 - 🛡️ **Proteção de Regras de Negócio** – Multi-tenancy, i18n e protocolos não ficam à mercê do improviso.
 

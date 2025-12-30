@@ -1,6 +1,6 @@
 # Dashboard de Métricas do Projeto
 
-**Gerado em:** 2025-12-30 10:39:24
+**Gerado em:** 2025-12-30 13:13:35
 **Executor:** junio
 **Branch:** master
 **Ambiente:** darwin
@@ -13,6 +13,8 @@
 ## ⚠️ Alertas e Contexto
 > ⚠️ **ALERTA DE GARGALO**: Há 44 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
 
+> ⚠️ **ALERTA DE ORGANIZAÇÃO**: Há 2 tarefas em pastas desconhecidas ou fora de padrão.
+
 
 
 ---
@@ -20,7 +22,7 @@
 ## 📊 Resumo Executivo
 | Total Tasks | ✅ Done | 🚧 In Progress | 📅 Backlog | ❓ Unknown |
 | :---: | :---: | :---: | :---: | :---: |
-| **465** | **112** | **44** | **306** | 0 |
+| **467** | **112** | **44** | **306** | 2 |
 
 
 ---
@@ -33,13 +35,14 @@ pie title Status das Tasks
     "Backlog" : 306
     "In Progress" : 44
     "Done" : 112
+    "Unknown" : 2
 ```
 
 ### 🤖 Workload por Persona
 
 ```mermaid
 pie title Tasks por Persona
-    "UNKNOWN" : 369
+    "UNKNOWN" : 370
     "COMETA" : 11
     "GAARA" : 4
     "HINATA" : 4
@@ -50,6 +53,7 @@ pie title Tasks por Persona
     "SASUKE" : 13
     "TRON" : 1
     "SAKURA" : 8
+    "AURORA" : 1
 ```
 
 ### 🚀 Velocity (Últimos 7 dias)
@@ -91,10 +95,10 @@ RAW_LOGS:
     "Backlog": 306,
     "In Progress": 44,
     "Done": 112,
-    "Unknown": 0
+    "Unknown": 2
   },
   "byPersona": {
-    "UNKNOWN": 369,
+    "UNKNOWN": 370,
     "COMETA": 11,
     "GAARA": 4,
     "HINATA": 4,
@@ -104,7 +108,8 @@ RAW_LOGS:
     "NARUTO": 33,
     "SASUKE": 13,
     "TRON": 1,
-    "SAKURA": 8
+    "SAKURA": 8,
+    "AURORA": 1
   },
   "velocity": [
     {

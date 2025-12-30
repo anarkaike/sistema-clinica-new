@@ -2,8 +2,8 @@
 type: identification
 title: Cartografando .ai-doc e arquitetura documental
 description: Perfil especializado em leitura, síntese e manutenção da base .ai-doc, conectando documentação viva com decisões arquiteturais do sistema.
-author: AI-DOC-ARQUITETO
-updated: 2025-12-30 10:16 UTC-03:00
+author: Junio Vitorino
+updated: 2025-12-30 13:26 UTC-03:00
 status: active
 ---
 
@@ -13,7 +13,7 @@ status: active
 
 **Curadoria documental aplicada à arquitetura de produto e governança técnica.**
 
-> 📅 **Última Atualização**: 2025-12-30 10:16 UTC-03:00 | 👤 **Mantido por**: AI-DOC-ARQUITETO
+> 📅 **Última Atualização**: 2025-12-30 13:26 UTC-03:00 | 👤 **Mantido por**: Junio Vitorino
 
 ---
 

@@ -1,4 +1,9 @@
 {
+  "backup": {
+    "enabled": true,
+    "retention_days": 7,
+    "path": ".ai-doc/.backups"
+  },
   "backup_enabled": true,
   "markers": {
     "start": "<!-- ------------------------------------ [AI-DOC-SMART] AUTO-GENERATED SECTION START ------------------------------------ -->",

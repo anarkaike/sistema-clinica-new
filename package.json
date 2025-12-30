@@ -44,8 +44,10 @@
     "ai:fix-warnings": "node .ai-doc/scripts/docs/fix-docs-warnings.js",
     "ai:gen-docs": "node .ai-doc/scripts/docs/generate-docs.js",
     "ai:update-rules": "node .ai-doc/scripts/system/update-ai-rules.js",
-    "ai:list-ids": "node .ai-doc/scripts/system/list-free-identities.cjs",
+    "ai:validate-identities": "node .ai-doc/scripts/system/validate-identities.js",
+    "ai:list-ids": "node .ai-doc/scripts/system/list-recent-ids.js",
     "ai:install-hooks": "node .ai-doc/scripts/system/install-hooks.js",
+    "ai:clean-backups": "node .ai-doc/scripts/system/clean-backups.js",
     "ai:health": "npm run ai:lint && npm run ai:dashboard && npm run ai:update-rules"
   },
   "devDependencies": {

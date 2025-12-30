@@ -47,3 +47,4 @@ docs-to-mv
 *.bak
 .bak
 */**/.bak
+.ai-doc/.backups/

@@ -6,6 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '../../..');
 const backupsRoot = path.join(projectRoot, '.ai-doc', '.backups');
+const systemConfigPath = path.join(projectRoot, '.ai-doc', 'memory', 'system-config.json');
 
 /**
  * Gera um timestamp formatado para backups (YYYY-MM-DD--HH-MM-SS)
@@ -35,16 +36,73 @@ export function createBackup(filePath) {
         const absolutePath = path.resolve(filePath);
         const relativePath = path.relative(projectRoot, absolutePath);
         const sourceDir = path.dirname(relativePath);
-        const extension = path.extname(filePath) || '.txt';
+        const extension = path.extname(filePath);
         const baseName = path.basename(filePath, extension) || 'backup';
         const backupDir = path.join(backupsRoot, sourceDir);
-        ensureDirectory(path.join(backupDir, baseName));
+        ensureDirectory(path.join(backupDir, `${baseName}.tmp`));
 
         const backupPath = path.join(backupDir, `${baseName}--${timestamp}${extension}`);
         ensureDirectory(backupPath);
         fs.copyFileSync(filePath, backupPath);
         console.log(`📦 Backup criado: ${path.relative(projectRoot, backupPath)}`);
     }
+}
+
+function readSystemConfig() {
+    if (!fs.existsSync(systemConfigPath)) {
+        return {};
+    }
+
+    try {
+        const raw = fs.readFileSync(systemConfigPath, 'utf8');
+        return JSON.parse(raw);
+    } catch {
+        return {};
+    }
+}
+
+export function getBackupRetentionDays() {
+    const config = readSystemConfig();
+    if (config?.backup?.retention_days && Number.isInteger(config.backup.retention_days)) {
+        return config.backup.retention_days;
+    }
+
+    return 7;
+}
+
+export function cleanOldBackups(retentionDays = getBackupRetentionDays()) {
+    if (!fs.existsSync(backupsRoot)) return { removed: 0, retentionDays };
+
+    const threshold = Date.now() - retentionDays * 24 * 60 * 60 * 1000;
+    let removed = 0;
+
+    const walk = (dir) => {
+        if (!fs.existsSync(dir)) return;
+
+        const entries = fs.readdirSync(dir, { withFileTypes: true });
+
+        entries.forEach((entry) => {
+            const fullPath = path.join(dir, entry.name);
+
+            if (entry.isDirectory()) {
+                walk(fullPath);
+                const remaining = fs.existsSync(fullPath) ? fs.readdirSync(fullPath) : [];
+                if (remaining.length === 0) {
+                    fs.rmdirSync(fullPath);
+                }
+                return;
+            }
+
+            const stats = fs.statSync(fullPath);
+            if (stats.mtimeMs < threshold) {
+                fs.unlinkSync(fullPath);
+                removed += 1;
+            }
+        });
+    };
+
+    walk(backupsRoot);
+    return { removed, retentionDays };
 }
 
 /**

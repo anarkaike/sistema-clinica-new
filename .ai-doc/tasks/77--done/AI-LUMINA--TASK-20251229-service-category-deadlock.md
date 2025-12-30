@@ -4,7 +4,13 @@ title: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServic
 subtitle: Falha PHPUnit (PDOException)
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
 author: AI-HOKAGE
-status: backlog
+status: done
+end_date: 2025-12-30
+
+## ✅ Resolução
+- Verificado que o código problemático (`$pdo->exec('DROP SCHEMA IF EXISTS public CASCADE;')`) foi removido do arquivo de teste.
+- Executado teste `tests/Unit/Services/ServiceCategoryServiceTest.php` e passou com sucesso (33 testes, 14.71s).
+- O problema de deadlock foi resolvido pela remoção da manipulação manual de schema.
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::ge…
