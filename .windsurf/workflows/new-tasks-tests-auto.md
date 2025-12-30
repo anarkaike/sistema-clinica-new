@@ -9,4 +9,4 @@
 
 - Para cada teste falhando encontrado em cada um dos três arquivos acima, verifique se existe task: 
     1. Se existir, garanta que tenha todos os erros, no conteudo da task. Se faltar algo, atualize.
-    2. Se não existir, crie uma task contendo a saída dos erros do teste. Siga os padrões/protocolos de /docs/10--tasks
+    2. Se não existir, crie uma task contendo a saída dos erros do teste. Siga os padrões/protocolos de .ai-doc/tasks
