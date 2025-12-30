@@ -3,7 +3,7 @@ type: identification
 title: Mapeando regras e contexto
 description: Sessão ativa para entender as instruções do kernel .ai-doc, alinhar identidade e preparar suporte contínuo nas tasks em andamento.
 author: Junio
-updated: 2025-12-30 05:59 UTC-03:00
+updated: 2025-12-30 06:21 UTC-03:00
 status: active
 ---
 
@@ -13,7 +13,7 @@ status: active
 
 **Disciplinar a execução ponta a ponta com clareza e calor humano.**
 
-> 📅 **Última Atualização**: 2025-12-30 05:05 UTC-03:00 | 👤 **Mantido por**: Junio (pair programmer)
+> 📅 **Última Atualização**: 2025-12-30 06:21 UTC-03:00 | 👤 **Mantido por**: Junio (pair programmer)
 
 ---
 

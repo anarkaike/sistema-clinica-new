@@ -30,7 +30,7 @@ O propósito central do projeto é servir como uma **Implementação de Referên
 
 > 🔗 **Veja também**:
 > *   **[Manual do Usuário](docs/30--user-manual/README.md)**: Visão funcional do sistema para quem opera.
-> *   **[Tarefas e Backlog](docs/10--tasks/README.md)**: O que estamos construindo e o que já foi entregue.
+> *   **[Tarefas e Backlog](.ai-doc/tasks/README.md)**: O que estamos construindo e o que já foi entregue.
 > *   **[Manual Técnico](docs/40--tech-manual/README.md)**: Documentação profunda para desenvolvedores.
 
 ---
@@ -39,7 +39,7 @@ O propósito central do projeto é servir como uma **Implementação de Referên
 
 **⚠️ LEITURA OBRIGATÓRIA**: Antes de começar, leia o **[Manual do Operador (.ai-doc/manual)](.ai-doc/manual/README.md)**. Ele explica nossa filosofia "Docs First", o uso de Personas e os scripts de automação.
 
-Sempre que ler este README.md da raiz, procure por um arquivo de identificação pessoal em `docs/10--tasks/11--coffe-break/identifications/` usando o mesmo identificador utilizado nos prefixos das tarefas (ex: `HUMAN-JUNIO.md` ou `AI-CASCADE.md`). Este arquivo contém pensamentos, rascunhos e contexto pessoal sobre o trabalho no projeto.
+Sempre que ler este README.md da raiz, procure por um arquivo de identificação pessoal em `.ai-doc/tasks/11--coffe-break/identifications/` usando o mesmo identificador utilizado nos prefixos das tarefas (ex: `HUMAN-JUNIO.md` ou `AI-CASCADE.md`). Este arquivo contém pensamentos, rascunhos e contexto pessoal sobre o trabalho no projeto.
 
 ---
 
@@ -577,11 +577,11 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
         - [`ai-agents-mcp-recommendations.md`](docs/00--intro/ai-agents-mcp-recommendations.md): Boas práticas para agentes operando via MCP (Model Context Protocol).
         - [`ai-agents-ui-guide.md`](docs/00--intro/ai-agents-ui-guide.md): Guia de UI/UX e componentes visuais para desenvolvimento assistido.
         - [`legacy-index.md`](docs/00--intro/legacy-index.md): Índice rápido para navegar por materiais históricos.
-    - **[`10--tasks/`](docs/10--tasks/)** _(Gestão de Projetos e Kanban)_
-        - [`README.md`](docs/10--tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
-        - **[`33--in-dev/`](docs/10--tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).
-        - **[`55--new/`](docs/10--tasks/55--new/)**: Backlog, novas solicitações e ideias futuras.
-        - **[`77--done/`](docs/10--tasks/77--done/)**: Histórico de tarefas concluídas e entregues.
+    - **[`tasks/`](.ai-doc/tasks/)** _(Gestão de Projetos e Kanban)_
+        - [`README.md`](.ai-doc/tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
+        - **[`33--in-dev/`](.ai-doc/tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).
+        - **[`55--new/`](.ai-doc/tasks/55--new/)**: Backlog, novas solicitações e ideias futuras.
+        - **[`77--done/`](.ai-doc/tasks/77--done/)**: Histórico de tarefas concluídas e entregues.
     - **[`20--changelog/`](docs/20--changelog/)** _(Registro de Mudanças)_
         - [`README.md`](docs/20--changelog/README.md): Histórico de versões, releases e atualizações do sistema.
     - **[`30--user-manual/`](docs/30--user-manual/)** _(Documentação para Usuários Finais)_

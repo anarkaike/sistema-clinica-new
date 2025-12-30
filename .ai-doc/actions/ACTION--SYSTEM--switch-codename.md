@@ -12,8 +12,8 @@ type: action
 
 ## 🧭 Pré-Requisitos
 1. **Checklist ativo**: confirme quais itens do `docs/00--intro/ai-agents-full-execution-checklist.md` já foram cumpridos com o codinome atual.
-2. **Task & Plano**: identifique todas as tasks/plans associados ao codinome corrente (arquivos em `docs/10--tasks/33--in-dev/` + `docs/80--analyses-wip/`).
-3. **Identidade**: abra o arquivo `docs/10--tasks/11--coffe-break/identifications/AI-ATUAL.md`.
+2. **Task & Plano**: identifique todas as tasks/plans associados ao codinome corrente (arquivos em `.ai-doc/tasks/33--in-dev/` + `docs/80--analyses-wip/`).
+3. **Identidade**: abra o arquivo `.ai-doc/tasks/11--coffe-break/identifications/AI-ATUAL.md`.
 
 ---
 
@@ -26,16 +26,16 @@ type: action
 2. No arquivo da task em progresso, adicione nota no topo:  
    `> Handoff: liberado pelo AI-ATUAL em YYYY-MM-DD HH:MM, aguardando novo agente.`
 3. Caso um plano em `docs/80--analyses-wip/` esteja ativo, acrescente nota semelhante na seção de status (ex.: `Handoff aguardando novo responsável`).
-4. Faça um registro rápido no `docs/10--tasks/11--coffe-break/spaces/BREAK-ROOM.md` explicando:
+4. Faça um registro rápido no `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md` explicando:
    - Motivo da troca (ex.: usuário solicitou AI-HOKAGE).
    - Tasks/planos impactados.
    - Próximos passos esperados.
 
 ### 2. 🆕 Ativar Novo Codinome
-1. Leia `docs/10--tasks/11--coffe-break/identifications/AI-NOVO.md` (ou crie caso não exista).
+1. Leia `.ai-doc/tasks/11--coffe-break/identifications/AI-NOVO.md` (ou crie caso não exista).
 2. Atualize o frontmatter (`updated`) e seções “De onde vim / Onde estou / Para onde vou” refletindo o novo contexto recebido.
 3. Movimente as tasks que assumirá:
-   - Renomeie arquivos em `docs/10--tasks/33--in-dev/` para o novo prefixo (`mv AI-ANTIGO--TASK... AI-NOVO--TASK...`).
+   - Renomeie arquivos em `.ai-doc/tasks/33--in-dev/` para o novo prefixo (`mv AI-ANTIGO--TASK... AI-NOVO--TASK...`).
    - Dentro da task, registre: `Assumido por AI-NOVO em YYYY-MM-DD HH:MM após handoff do AI-ANTIGO`.
 4. Ajuste planos relacionados em `docs/80--analyses-wip/` (atualizar autor/status se o novo agente continuar o mesmo plano).
 
@@ -56,8 +56,8 @@ type: action
 ## 📂 Referências
 - `docs/00--intro/ai-agents-strategy-and-rules.md`
 - `docs/00--intro/ai-agents-full-execution-checklist.md`
-- `docs/10--tasks/README.md`
-- `docs/10--tasks/11--coffe-break/identifications/README.md`
+- `.ai-doc/tasks/README.md`
+- `.ai-doc/tasks/11--coffe-break/identifications/README.md`
 - `.ai-doc/ai-instructions.md`
 
 
