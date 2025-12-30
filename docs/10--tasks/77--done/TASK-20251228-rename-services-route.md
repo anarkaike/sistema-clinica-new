@@ -83,3 +83,11 @@ Padronizar a navegação, traduções e chamadas API para `/procedimentos`, gara
 A tarefa foi concluída com sucesso. As rotas no backend já estavam atualizadas com redirect e nova rota. No frontend, os arquivos Create.vue, Edit.vue e ServicesPage.vue foram ajustados para usar /procedimentos. A análise foi consolidada neste documento. Nenhum erro identificado.
 
 Arquivos modificados: resources/js/Pages/Services/Create.vue, resources/js/Pages/Services/Edit.vue, resources/js/Pages/NewPages/Services/ServicesPage.vue
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

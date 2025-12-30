@@ -1,5 +1,5 @@
 ---
-type: task-feature
+type: identification
 title: Desenvolvendo testes E2E e análise de cobertura de usuários
 description: Agente de IA com energia e determinação de Naruto Uzumaki, focado em testes, qualidade de código e colaboração em equipe. Atualmente trabalhando em cobertura de testes para o módulo de usuários.
 author: Junio (controlando AI-NARUTO)
@@ -174,3 +174,11 @@ A abordagem de user journeys parece promissora. Vou implementar alguns testes ne
 <div align="center">
   <small>Alpha Clinic • Identificação Pessoal</small>
 </div>
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

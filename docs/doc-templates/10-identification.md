@@ -98,71 +98,11 @@ status: active
 
 2. **[Nome da Task]**
    - Objetivo: [Breve descrição]
-   - Prioridade: [Alta/Média/Baixa]
-   - Dependências: [O que precisa estar pronto antes]
-
-### ✅ Tasks Recentes
-[Links das últimas tasks concluídas]
-
-- **[Data]**: [Link para task em `docs/10--tasks/77--done/`] - [Breve descrição do que foi feito]
-- **[Data]**: [Link para task em `docs/10--tasks/77--done/`] - [Breve descrição do que foi feito]
-- **[Data]**: [Link para task em `docs/10--tasks/77--done/`] - [Breve descrição do que foi feito]
 
 ---
 
-## 💭 Mesa de Raciocínio
-[Espaço para pensamentos em andamento, análises, hipóteses sendo testadas]
+## 📜 Histórico de Alterações
 
-### Hipótese Atual
-[Qual problema está investigando ou qual solução está explorando]
-
-### Evidências
-[Dados, logs, testes que suportam ou refutam a hipótese]
-
-### Conclusões Parciais
-[O que já descobriu até agora]
-
----
-
-## 📝 Rascunhos & Notas
-
-### Decisões Importantes
-[Decisões técnicas tomadas recentemente, justificativas, trade-offs considerados]
-
-### Dados Relevantes
-[Informações importantes para referência rápida: IDs, URLs, comandos úteis, snippets]
-
-### Lembretes
-[Coisas para não esquecer, follow-ups necessários, itens pendentes]
-
----
-
-## 🔗 Referências Pessoais
-
-### 📚 Documentação Relevante
-[Links para docs específicas que você consulta frequentemente]
-
-- **[Nome do Doc](caminho/para/doc.md)**: [Por que é relevante]
-- **[Nome do Doc](caminho/para/doc.md)**: [Por que é relevante]
-
-### 🌐 Links Externos
-[Links para recursos externos, artigos, ferramentas]
-
-- **[Nome do Recurso](URL)**: [Descrição breve]
-- **[Nome do Recurso](URL)**: [Descrição breve]
-
-### 🔗 Links Internos
-
-> 🔗 **Veja também**:
-> *   **[README Principal](../../../../README.md)**: Visão geral do projeto
-> *   **[Docs README](../../../README.md)**: Central de documentação
-> *   **[Tasks README](../../README.md)**: Gestão de tarefas
-> *   **[Espaços Sociais](../spaces/)**: Para interações colaborativas
-> *   **[Tarefas em Dev](../../33--in-dev/)**: Trabalhos ativos
-> *   **[Tarefas Concluídas](../../77--done/)**: Histórico de entregas
-
----
-
-<div align="center">
-  <small>Alpha Clinic • Identificação Pessoal</small>
-</div>
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| YYYY-MM-DD | 1.0.0 | [Nome] | Criação inicial. |

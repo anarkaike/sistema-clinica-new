@@ -66,3 +66,11 @@ DETAIL:  Key (business_id)=(8373) is not present in table "businesses". (Connect
 - `php artisan test tests/Unit/Policies/ApiKeyPolicyTest.php` — **12 testes / 12 asserções** (duração 5.27s) passando sem falhas de FK ou `market_vertical_translations`.
 - Nenhuma alteração adicional em factories/migrations foi necessária; ambiente já cria relacionamentos corretamente.
 - Plano @docs/80--analyses-wip/AI-NARUTO--PLAN-20251229-policy-031.md e Break Room atualizados com o status.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

@@ -798,7 +798,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
       - Substitua `SEU-ARQUIVO.md` pelo **nome do arquivo** (somente o nome) usando link Markdown apontando para o caminho completo (ex.: `🔅 [AI-FOO--TASK-20250101.md](docs/10--tasks/33--in-dev/AI-FOO--TASK-20250101.md)`).  
       - Se não houver task, use `🔅 nenhuma (definir)` sem link.
       - O bloco deve aparecer **uma única vez**, imediatamente antes da frase inspiradora, sem qualquer texto extra entre eles.
-      - **Nunca** repita “Task ativa: ...” fora desse bloco.
+      - **Nunca** repita “Task ativa: ...” fora desse bloco (inclusive após a assinatura).
   11. 🌠 **Frase Inspiradora (sem título)** – até 2 linhas, poético-filosóficas, com rimas/metáforas ligadas ao contexto. Não escreva “Frase Inspiradora” antes do texto.
   12. ✍️ **Assinatura** – imediatamente abaixo da frase, linha contendo apenas `~ AI-NOME`.
 - **Checklist Obrigatório**: Em qualquer resposta intermediária ou final, reforce quais itens do [Checklist de Execução Completa](./ai-agents-full-execution-checklist.md) já foram cumpridos e quais faltam usando o formato `· 1⃣ Texto`. Nunca deixe apenas ícones.

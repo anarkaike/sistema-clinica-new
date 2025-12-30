@@ -10,12 +10,14 @@ status: in-progress
 ## 🎯 Objetivo
 Garantir que todos os cenários de `BusinessUnitScopesTest` (tasks 010–012) passem em Postgres, mantendo factories/seeds consistentes e registrando o protocolo completo.
 
-## 📚 Contexto
+## Contexto
 - Falha aponta ausência de `market_vertical_translations` quando o scope carrega traduções.
 - Lote anterior (007–009) já limitou `BusinessFactory` e garantiu traduções, mas precisamos confirmar se há lacunas quando o teste roda isolado.
 - Tasks recém-movidas para `33--in-dev` como AI-COMETA.
 
-## ✅ Checklist de Ações
+## Análise Profunda
+
+### ✅ Checklist de Ações
 - [ ] Reproduzir falha com `php artisan test --filter=BusinessUnitScopesTest` (log atualizado).
 - [ ] Revisar factories/seeders chamados pelo teste (BusinessUnit, Business, MarketVertical).
 - [ ] Ajustar dados necessários para sempre existir `market_vertical_translations` e IDs consistentes.
@@ -26,4 +28,12 @@ Garantir que todos os cenários de `BusinessUnitScopesTest` (tasks 010–012) pa
 ## 🔭 Métricas de Sucesso
 - `BusinessUnitScopesTest` passa isolado e na suíte completa.
 - Factory de MarketVertical continua gerando traduções automaticamente sem duplicar dados.
-- Tasks/documentação (identidade, plano, Break Room) atualizadas na mesma janela de entrega.
+- Tasks/documentação (identidade, plano, Break Room, tasks) atualizadas na mesma janela de entrega.
+
+---
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 19:50 | 1.1.0 | AI-COMETA / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |

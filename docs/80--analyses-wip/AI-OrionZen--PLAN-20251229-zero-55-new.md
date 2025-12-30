@@ -10,10 +10,19 @@ status: in-progress
 ## 🎯 Objetivo
 Eliminar o backlog da pasta `docs/10--tasks/55--new/`, movendo os itens para `33--in-dev/` em lotes tratáveis, executando-os (ou escalando), e mantendo documentação/identidade sincronizadas.
 
-## 🧱 Escopo
-- Tasks numéricas `AI-HOKAGE--TASK-20251229-004432-***` (007–385+).
-- Tasks auxiliares recém-criadas (ex.: `TASK-20251228-syncable-sync-service.md`).
-- Alinhamento com identidade (`identifications/AI-OrionZen.md`) e Break Room.
+## 📚 Contexto
+- **Backlog Acumulado**: Grande volume de tasks na pasta `55--new` (IDs 007 a 385+).
+- **Necessidade**: Processar essas tasks de forma organizada para não perder rastreabilidade e manter o fluxo de desenvolvimento constante.
+- **Restrição**: Limite de WIP (Work In Progress) baixo para garantir foco e qualidade.
+
+## 🕵️ Análise Profunda
+### 🧩 Estratégia de Batching
+- **Problema**: Processar 300+ tasks uma a uma é ineficiente e propenso a erro humano/IA.
+- **Solução**: Agrupar tasks por afinidade (clusters) e processá-las em "lotes" (batches) de 3 a 5 itens.
+- **Benefícios**:
+    - Menor overhead de troca de contexto.
+    - Testes de regressão podem ser rodados para o grupo.
+    - Atualização de documentação em bloco.
 
 ## 📋 Checklist Operacional
 - [ ] Levantar clusters de tasks (tipologia: unit tests, feature tests, sync services, auth, etc.).
@@ -44,3 +53,9 @@ Eliminar o backlog da pasta `docs/10--tasks/55--new/`, movendo os itens para `33
 - `docs/00--intro/ai-agents-full-execution-checklist.md`
 - `docs/00--intro/ai-agent-tone.md`
 - Templates em `docs/doc-templates/`
+
+## 📜 Histórico de Alterações
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:30 | 1.1.0 | AI-OrionZen / Junio | Adição de Análise Profunda e padronização. |
+| 2025-12-29 02:05 | 1.0.0 | AI-OrionZen | Criação inicial. |

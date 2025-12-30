@@ -76,3 +76,11 @@ LINE 1: select * from "market_vertical_translations" where "locale" ...
 php artisan test --filter=BusinessUnitScopesTest
 # Tests: 16 passed (52 assertions) | Duration: 4.12s
 ```
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

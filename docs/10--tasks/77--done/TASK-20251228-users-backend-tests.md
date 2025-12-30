@@ -22,6 +22,9 @@ status: done
 
 > 🔗 **Tarefa Pai**: [TASK-20251228-users-page-full-coverage](./TASK-20251228-users-page-full-coverage.md)
 
+## 📚 Contexto
+Necessidade de assegurar a robustez da API de usuários através de testes automatizados, cobrindo cenários de sucesso, erro e casos de borda.
+
 ## 🎯 Objetivos / Acceptance Criteria
 
 - [x] `UsersListTest.php`: Cobrir filtros, busca, ordenação e paginação.
@@ -38,6 +41,14 @@ status: done
 ### 2. Implementação
 - [x] Adicionar casos de teste para filtros avançados em `UsersListTest.php`.
 - [x] Adicionar verificação de payload JSON exato onde crítico.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
 
 ## 🔗 Veja Também
 *   [Users Page SSOT](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/pages/users-page.md)

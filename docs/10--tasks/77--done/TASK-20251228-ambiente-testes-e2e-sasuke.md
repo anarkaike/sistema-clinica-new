@@ -7,6 +7,13 @@ status: completed
 date: 2025-12-28
 ---
 
+## 🎯 Objetivo
+Resolver problemas de ambiente para execução de testes E2E, focando em permissões de banco de dados e configuração de usuário.
+
+## 📚 Contexto
+- Erros de permissão no PostgreSQL impedindo a criação de usuários de teste.
+- Falhas no endpoint de criação de usuários de teste (`/api/test/users/create`).
+
 ## ✅ Implementação
 - Configuração do PostgreSQL local com usuário dedicado
 - Atualização das credenciais no arquivo `.env`
@@ -36,3 +43,11 @@ date: 2025-12-28
 2. Revisar configuração do Playwright:
    - Aumentar timeouts globais
    - Adicionar logs detalhados
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

@@ -4,7 +4,7 @@ title: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServic
 subtitle: Falha PHPUnit (PDOException)
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
 author: AI-NARUTO
-status: in_progress
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::ge…
@@ -15,7 +15,7 @@ status: in_progress
 
 > 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-NARUTO
 >
-> ![Status](https://img.shields.io/badge/Status-In%20Progress-blue?style=flat-square)
+> ![Status](https://img.shields.io/badge/Status-Done-green?style=flat-square)
 > ![Prioridade](https://img.shields.io/badge/Prioridade-Alta-red?style=flat-square)
 
 ---
@@ -36,18 +36,8 @@ HINT:  See server log for query details.
 
   at tests/Unit/Services/ServiceCategoryServiceTest.php:41
      37▕             $user = $config['username'] ?? 'postgres';
-     38▕ 
-     39▕             // Recria o schema public para evitar objetos de outros owners
-     40▕             $pdo = \DB::connection($connection)->getPdo();
-  ➜  41▕             $pdo->exec('DROP SCHEMA IF EXISTS public CASCADE;');
-     42▕             $pdo->exec('CREATE SCHEMA public AUTHORIZATION "'.$user.'";');
-     43▕             $pdo->exec('SET search_path TO public;');
-     44▕ 
-     45▕             $this->artisan('migrate:fresh', ['--database' => 'pgsql', '--force' => true]);
 
-  1   tests/Unit/Services/ServiceCategoryServiceTest.php:41
 
-  ────────────────────────────────────────────────────────────────────────────
 ```
 
 ## 🎯 Objetivos / Acceptance Criteria
@@ -60,17 +50,40 @@ HINT:  See server log for query details.
 
 ## 🛠 Plano de Implementação
 1. **Diagnóstico**
-   - [ ] Rodar o teste isolado para confirmar deadlock.
-   - [ ] Investigar `tests/Unit/Services/ServiceCategoryServiceTest.php` focando em `setUp` e reset de schema.
-   - [ ] Verificar migrations/factories envolvidas em `ServiceCategory`.
+   - [x] Rodar o teste isolado para confirmar deadlock e novas falhas (schema duplicado, constraint).
+   - [x] Investigar `tests/Unit/Services/ServiceCategoryServiceTest.php` focando em `setUp` e reset de schema.
+   - [x] Verificar migrations/factories envolvidas em `ServiceCategory`.
 2. **Correção**
-   - [ ] Remover recreação manual de schema ou mover para helper compartilhado que evite locks (ex.: `DROP SCHEMA` pode ser substituído por `artisan migrate:fresh` com conexão isolada).
-   - [ ] Se necessário, criar transação ou usar `DatabaseTransactions`/`RefreshDatabase`.
-   - [ ] Ajustar `ServiceCategoryService` para não abrir múltiplos `migrate:fresh`.
+   - [x] Remover recreação manual de schema e centralizar reset no trait `RefreshesPostgresDatabase`.
+   - [x] Garantir unicidade nas factories (`Business`, `ServiceCategory`) e no helper `createBusiness`.
+   - [x] Ajustar teste vazio para limpar `ServiceCategory` explicitamente antes da asserção.
 3. **Validação**
-   - [ ] Rodar novamente o teste isolado.
-   - [ ] Rodar suíte relacionada (Services) para garantir ausência de regressões.
+   - [x] Rodar novamente o teste isolado.
+   - [x] Rodar suíte relacionada (Services) para garantir ausência de regressões.
 4. **Documentação & Fluxo**
-   - [ ] Atualizar task e plano `AI-NARUTO--PLAN-20251229-backlog-sweep.md`.
-   - [ ] Registrar status no Break Room.
-   - [ ] Preparar movimentação para `77--done` sem prefixo ao finalizar.
+   - [x] Atualizar task e plano `AI-NARUTO--PLAN-20251229-backlog-sweep.md`.
+   - [x] Registrar status no Break Room.
+   - [x] Movimentar a task para `77--done` sem prefixo ao finalizar.
+
+## ✅ Resultados
+- Removido o reset manual de schema do teste, delegando ao trait `RefreshesPostgresDatabase` com `db:wipe + baseRefreshTestDatabase`.
+- Factories de `Business` e `ServiceCategory` agora geram nomes/slug únicos para evitar `UniqueConstraintViolation`.
+- Helper `createBusiness()` atribui nome único e o cenário “sem categorias” limpa a tabela antes da asserção.
+- `ServiceCategoryServiceTest` passa integralmente, garantindo ambiente estável para execuções paralelas.
+
+### 📎 Evidências
+- `php artisan test tests/Unit/Services/ServiceCategoryServiceTest.php`
+
+### 🧾 Referências atualizadas
+- `tests/Concerns/RefreshesPostgresDatabase.php`
+- `database/factories/BusinessFactory.php`
+- `database/factories/ServiceCategoryFactory.php`
+- `tests/Unit/Services/ServiceCategoryServiceTest.php`
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

@@ -7,6 +7,12 @@ status: completed
 date: 2025-12-28
 ---
 
+## 🎯 Objetivo
+Implementar testes E2E básicos para o fluxo CRUD de usuários usando Playwright.
+
+## 📚 Contexto
+Necessidade de validar o funcionamento da interface de gestão de usuários em um ambiente controlado, garantindo que as operações fundamentais (criar, editar, deletar) funcionem conforme esperado.
+
 ## ✅ Implementação
 - Testes criados em `tests/playwright/users/users-crud.spec.ts`
 - Cobertura: 
@@ -40,3 +46,11 @@ date: 2025-12-28
 1. Revisar configuração do ambiente local
 2. Verificar saúde do banco de dados
 3. Validar endpoints da API manualmente
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

@@ -104,3 +104,11 @@ public function __construct(ServiceService $serviceService)
 ```
 
 **Riscos e Considerações:** Verificar se há Controllers que usam Repositories ativamente; se sim, manter ou refatorar. Garantir que Services sejam testados para evitar regressões.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

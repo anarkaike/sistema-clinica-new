@@ -87,6 +87,12 @@ export class Example implements Pattern {
 *   [Link para Documentação Oficial](https://...)
 *   [Artigo ou Livro de Referência](https://...)
 
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| YYYY-MM-DD | 1.0.0 | [Nome] | Criação inicial. |
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:

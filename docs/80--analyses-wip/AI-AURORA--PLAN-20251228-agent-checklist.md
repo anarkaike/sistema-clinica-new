@@ -30,3 +30,11 @@ Garantir que todos os agentes de IA executem tarefas ponta a ponta seguindo um c
 2. Criar arquivo dedicado ao checklist em `docs/00--intro/` para manter proximidade com as demais regras.
 3. Após validação, usar protocolo de manutenção para replicar o bloco de instruções sem alterar metadados específicos de cada arquivo satélite.
 4. Atualizar este plano e a identidade com o andamento (checklist e status).
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

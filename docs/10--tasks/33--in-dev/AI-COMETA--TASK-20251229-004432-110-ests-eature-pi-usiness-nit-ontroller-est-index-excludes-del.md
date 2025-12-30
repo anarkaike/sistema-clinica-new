@@ -1,17 +1,17 @@
 ---
 type: task-feature
-title: Task 20251229-004432 - Corrigir Tests\Feature\Api\BusinessUnitControllerTest::index returns busi…
+title: Task 20251229-004432 - Corrigir Tests\Feature\Api\BusinessUnitControllerTest::index excludes del…
 subtitle: Falha PHPUnit ()
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
 author: AI-HOKAGE
 status: backlog
 ---
 
-> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\BusinessUnitControllerTest::index returns busi…
+> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\BusinessUnitControllerTest::index excludes del…
 
-# ✅ Task: Task 20251229-004432 - Corrigir Tests\Feature\Api\BusinessUnitControllerTest::index returns busi…
+# ✅ Task: Task 20251229-004432 - Corrigir Tests\Feature\Api\BusinessUnitControllerTest::index excludes del…
 
-**Corrigir o teste `Tests\Feature\Api\BusinessUnitControllerTest::index returns busi…` que falhou durante a última execução completa do PHPUnit.**
+**Corrigir o teste `Tests\Feature\Api\BusinessUnitControllerTest::index excludes del…` que falhou durante a última execução completa do PHPUnit.**
 
 > 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
 >
@@ -22,26 +22,26 @@ status: backlog
 
 ## 📌 Resumo da Falha
 - **Classe**: `Tests\Feature\Api\BusinessUnitControllerTest`
-- **Método**: `index returns busi…`
+- **Método**: `index excludes del…`
 - **Erro Reportado**: ``
 - **Log Completo**: [phpunit-full-20251228-1943.log](../../80--analyses-wip/phpunit-full-20251228-1943.log)
 
 ## 🧪 Log Bruto
 ```text
-FAILED  Tests\Feature\Api\BusinessUnitControllerTest > index returns busi…   
+FAILED  Tests\Feature\Api\BusinessUnitControllerTest > index excludes del…   
   Expected response status code [200] but received 404.
 Failed asserting that 404 is identical to 200.
 
-  at tests/Feature/Api/BusinessUnitControllerTest.php:50
-     46▕             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
-     47▕             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-     48▕             ->getJson('/api/v1/business-units');
-     49▕ 
-  ➜  50▕         $res->assertStatus(200);
-     51▕         $data = $res->json('data');
-     52▕         $this->assertGreaterThanOrEqual(2, count($data));
-     53▕     }
-     54▕
+  at tests/Feature/Api/BusinessUnitControllerTest.php:712
+    708▕             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+    709▕             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+    710▕             ->getJson('/api/v1/business-units');
+    711▕ 
+  ➜ 712▕         $res->assertStatus(200);
+    713▕         $data = $res->json('data');
+    714▕         $ids = array_column($data, 'id');
+    715▕         $this->assertNotContains($deletedUnit->business_unit_id, $ids);
+    716▕     }
 
   ────────────────────────────────────────────────────────────────────────────
 ```
@@ -62,3 +62,11 @@ Failed asserting that 404 is identical to 200.
 ## ❓ Observações
 - Task gerada automaticamente.
 - Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

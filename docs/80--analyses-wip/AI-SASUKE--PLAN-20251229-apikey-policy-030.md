@@ -37,3 +37,11 @@ Corrigir a bateria de testes `Tests\Unit\Policies\ApiKeyPolicyTest` (Task 030), 
 
 ## 🚦 Status Atual
 ApiKeyPolicy confirmada como estável (suites específicas e geral executadas). Falhas remanescentes pertencem a outras suites (BaseSyncRequest, Evolution*, FactoriesGenerated). Task 030 pronta para encerramento; registrar Break Room/changelog antes de mover para `77--done`.
+
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+

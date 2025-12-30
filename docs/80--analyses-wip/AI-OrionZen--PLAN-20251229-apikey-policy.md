@@ -7,15 +7,15 @@ updated: 2025-12-29 05:15
 status: in-progress
 ---
 
-## 🎯 Objetivo
+## Contexto
+Falha ocorre ao usar `BusinessUnitFactory` que cria `business_id` randômico sem garantir Business existente. Teste é unitário de policy, mas envolve criação de `BusinessUnit` ligado à `Business`. Precisamos ajustar factories/fixtures para sempre ter `business_id` válido (Eloquent relationship ou helper).
+
+## Análise Profunda
+
+### 🎯 Objetivo
 Eliminar a `QueryException` causada por `business_units.business_id` sem correspondente em `businesses` durante `ApiKeyPolicyTest`.
 
-## 📚 Contexto
-- Falha ocorre ao usar `BusinessUnitFactory` que cria `business_id` randômico sem garantir Business existente.
-- Teste é unitário de policy, mas envolve criação de `BusinessUnit` ligado à `Business`.
-- Precisamos ajustar factories/fixtures para sempre ter `business_id` válido (Eloquent relationship ou helper).
-
-## ✅ Checklist de Ações
+### ✅ Checklist de Ações
 - [x] Reproduzir: `php artisan test --filter=ApiKeyPolicyTest`.
 - [x] Inspecionar factories (`BusinessUnitFactory`, `BusinessFactory`) e seeds usados pelos testes.
 - [x] Ajustar factory para sempre associar `BusinessUnit` a `Business::factory()` válido.
@@ -24,7 +24,14 @@ Eliminar a `QueryException` causada por `business_units.business_id` sem corresp
 - [ ] Atualizar task em `docs/10--tasks/33--in-dev/...034...md` com diagnóstico e correções.
 - [ ] Registrar nota no Break Room sobre alteração de factories (impacto global).
 
-## 🔭 Métricas de Sucesso
+### 🔭 Métricas de Sucesso
 - `Tests\Unit\Policies\ApiKeyPolicyTest` passa sem exceções.
 - Factories consistentes evitando FK inválida para `business_units`.
 - Task movida para `77--done` com documentação completa.
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 20:30 | 1.1.0 | AI-OrionZen / Junio | Padronização da estrutura (Contexto/Análise Profunda) e adição de histórico. |
+

@@ -61,14 +61,14 @@ class TenantContextTest extends TestCase
         $business2 = Business::factory()->create();
         $user = User::factory()->create();
         $role = Role::factory()->create();
-        
+
         Membership::factory()->create([
             'user_id' => $user->id,
             'business_id' => $business1->business_id,
             'role_id' => $role->role_id,
             'created_at' => now()->subDay(),
         ]);
-        
+
         Membership::factory()->create([
             'user_id' => $user->id,
             'business_id' => $business2->business_id,
@@ -121,23 +121,30 @@ class TenantContextTest extends TestCase
 
     public function test_header_takes_precedence_over_membership(): void
     {
-        $business = Business::factory()->create();
+        $fallbackBusiness = Business::factory()->create();
+        $headerBusiness = Business::factory()->create();
         $user = User::factory()->create();
         $role = Role::factory()->create();
         Membership::factory()->create([
             'user_id' => $user->id,
-            'business_id' => $business->business_id,
+            'business_id' => $fallbackBusiness->business_id,
+            'role_id' => $role->role_id,
+        ]);
+
+        Membership::factory()->create([
+            'user_id' => $user->id,
+            'business_id' => $headerBusiness->business_id,
             'role_id' => $role->role_id,
         ]);
 
         $request = Request::create('/test', 'GET');
-        $request->headers->set('X-Business-Id', '999');
+        $request->headers->set('X-Business-Id', (string) $headerBusiness->business_id);
         $request->setUserResolver(function () use ($user) {
             return $user;
         });
 
         $context = TenantContext::fromRequest($request);
 
-        $this->assertEquals(999, $context->businessId());
+        $this->assertEquals($headerBusiness->business_id, $context->businessId());
     }
 }

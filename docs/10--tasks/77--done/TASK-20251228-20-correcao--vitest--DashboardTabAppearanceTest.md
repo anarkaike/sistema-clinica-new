@@ -74,6 +74,14 @@ Este teste valida a correta renderização das diferentes aparências do compone
 
 * [Análise Output npm test](../80--analyses-wip/npm-test-console-output.md)
 
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
+
+
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:
