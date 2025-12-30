@@ -1,7 +1,7 @@
 # 📊 Dashboard de Métricas do Projeto
 
 > **Gerado Automaticamente por:** `scripts/generate-dashboard.js`
-> **Data:** 2025-12-30 06:20:15
+> **Data:** 2025-12-30 06:36:20
 > **Executor:** AI Agent
 
 ---
@@ -11,10 +11,10 @@
 | Metadado | Valor |
 | :--- | :--- |
 | **Branch Atual** | `master` |
-| **Tasks Ativas** | 43 |
+| **Tasks Ativas** | 45 |
 | **Ambiente** | win32 |
 
-> ⚠️ **ALERTA DE GARGALO**: Há 43 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
+> ⚠️ **ALERTA DE GARGALO**: Há 45 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
 
 > ⚠️ **ALERTA DE ORGANIZAÇÃO**: Há 3 tarefas em pastas desconhecidas ou fora de padrão.
 
@@ -26,7 +26,7 @@
 
 | Total Tasks | ✅ Done | 🚧 In Progress | 📅 Backlog | ❓ Unknown |
 | :---: | :---: | :---: | :---: | :---: |
-| **460** | **100** | **43** | **314** | 3 |
+| **462** | **100** | **45** | **314** | 3 |
 
 
 ---
@@ -38,7 +38,7 @@
 ```mermaid
 pie title Status das Tasks
     "Backlog" : 314
-    "In Progress" : 43
+    "In Progress" : 45
     "Done" : 100
     "Unknown" : 3
 ```
@@ -48,13 +48,14 @@ pie title Status das Tasks
 ```mermaid
 pie title Tasks por Persona
     "UNKNOWN" : 375
+    "AURORA" : 1
     "COMETA" : 11
     "GAARA" : 4
     "HINATA" : 4
     "HOKAGE" : 14
     "JIRAYA" : 3
     "LUMINA" : 3
-    "NARUTO" : 32
+    "NARUTO" : 33
     "SAKURA" : 2
     "SASUKE" : 11
     "TRON" : 1
@@ -79,6 +80,8 @@ xychart-beta
 
 | Data | Persona | Tarefa |
 | :--- | :--- | :--- |
+| 30/12/2025 | **HINATA** | cobertura testes lookup |
+| 30/12/2025 | **HINATA** | 004432 051 ests nit ervices ervice ategory ervice est ge |
 | 30/12/2025 | **UNKNOWN** | 00001   camadas entidades |
 | 30/12/2025 | **COMETA** | AI COMETA  PLAN 20251229 business unit scopes 017 019 |
 | 30/12/2025 | **COMETA** | 004432 010 ests nit odels usiness nit copes est scope |
@@ -87,8 +90,6 @@ xychart-beta
 | 30/12/2025 | **COMETA** | 004432 014 ests nit odels usiness nit copes est scope |
 | 30/12/2025 | **COMETA** | 004432 017 ests nit odels usiness nit copes est scope |
 | 30/12/2025 | **COMETA** | 004432 018 ests nit odels usiness nit copes est scope |
-| 30/12/2025 | **COMETA** | 004432 019 ests nit odels usiness nit copes est scope |
-| 30/12/2025 | **HINATA** | cobertura testes lookup |
 
 
 ---
@@ -102,19 +103,20 @@ xychart-beta
 {
   "byStatus": {
     "Backlog": 314,
-    "In Progress": 43,
+    "In Progress": 45,
     "Done": 100,
     "Unknown": 3
   },
   "byPersona": {
     "UNKNOWN": 375,
+    "AURORA": 1,
     "COMETA": 11,
     "GAARA": 4,
     "HINATA": 4,
     "HOKAGE": 14,
     "JIRAYA": 3,
     "LUMINA": 3,
-    "NARUTO": 32,
+    "NARUTO": 33,
     "SAKURA": 2,
     "SASUKE": 11,
     "TRON": 1
