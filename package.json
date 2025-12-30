@@ -40,6 +40,7 @@
     "ai:lint": "node .ai-doc/scripts/docs/lint-docs.js",
     "ai:dashboard": "node .ai-doc/scripts/reports/generate-dashboard.js",
     "ai:analyze": "node .ai-doc/scripts/reports/analyze-project.js",
+    "ai:fix": "node .ai-doc/scripts/docs/auto-fix-docs.js",
     "ai:fix-warnings": "node .ai-doc/scripts/docs/fix-docs-warnings.js",
     "ai:gen-docs": "node .ai-doc/scripts/docs/generate-docs.js",
     "ai:update-rules": "node .ai-doc/scripts/update-ai-rules.cjs",

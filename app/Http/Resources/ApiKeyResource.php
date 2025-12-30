@@ -19,12 +19,13 @@ class ApiKeyResource extends BaseResource
             'updated_at' => $this->iso($this->updated_at),
         ];
 
-        // Sempre tenta descriptografar secret_hash para exibir a chave na UI
-        // Funciona para todas as novas chaves criptografadas
-        // Chaves antigas com bcrypt retornarão null e não serão incluídas
-        $decrypted = $this->resource->decrypted_secret;
-        if ($decrypted && is_string($decrypted) && strlen($decrypted) > 0) {
-            $data['secret'] = $decrypted;
+        // Apenas inclui o secret se ele estiver disponível em texto plano no modelo
+        // (Geralmente apenas após a criação inicial)
+        if ($this->resource->offsetExists('plain_secret')) {
+            $data['secret'] = $this->resource->offsetGet('plain_secret');
+        } elseif ($this->resource->decrypted_secret && config('app.env') !== 'production' && $request->has('include_secret')) {
+            // Backup/Debug mode para ambiente de desenvolvimento se solicitado explicitamente
+            $data['secret'] = $this->resource->decrypted_secret;
         }
 
         return $data;

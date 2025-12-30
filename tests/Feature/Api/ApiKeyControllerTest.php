@@ -1713,7 +1713,7 @@ class ApiKeyControllerTest extends TestCase
     public function test_exposed_scopes_returns_correct_array(): void
     {
         $ctx = $this->bootTenant();
-        $controller = new \App\Http\Controllers\Api\ApiKeyController;
+        $controller = app(\App\Http\Controllers\Api\ApiKeyController::class);
 
         $exposedScopes = $controller->exposedScopes();
 
@@ -1725,7 +1725,7 @@ class ApiKeyControllerTest extends TestCase
     public function test_searchable_by_returns_name_field(): void
     {
         $ctx = $this->bootTenant();
-        $controller = new \App\Http\Controllers\Api\ApiKeyController;
+        $controller = app(\App\Http\Controllers\Api\ApiKeyController::class);
 
         $searchable = $controller->searchableBy();
 
@@ -1736,7 +1736,7 @@ class ApiKeyControllerTest extends TestCase
     public function test_filterable_by_returns_correct_fields(): void
     {
         $ctx = $this->bootTenant();
-        $controller = new \App\Http\Controllers\Api\ApiKeyController;
+        $controller = app(\App\Http\Controllers\Api\ApiKeyController::class);
 
         $filterable = $controller->filterableBy();
 
@@ -1751,7 +1751,7 @@ class ApiKeyControllerTest extends TestCase
     public function test_get_default_admin_scopes_returns_complete_list(): void
     {
         $ctx = $this->bootTenant();
-        $controller = new \App\Http\Controllers\Api\ApiKeyController;
+        $controller = app(\App\Http\Controllers\Api\ApiKeyController::class);
 
         // Usar reflection para acessar método protegido
         $reflection = new \ReflectionClass($controller);

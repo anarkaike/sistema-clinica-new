@@ -11,18 +11,15 @@ use App\Services\SyncService;
 
 class NotificationSettingController extends ResourceController
 {
-    use SyncableController {
-        SyncableController::__construct as private syncableControllerConstruct;
-    }
+    use SyncableController;
 
     protected $model = NotificationSetting::class;
 
     protected $request = NotificationSettingRequest::class;
 
-    public function __construct(SyncService $syncService)
+    public function __construct()
     {
         parent::__construct();
-        $this->syncableControllerConstruct($syncService);
         // $this->authorizeResource(NotificationSetting::class, 'notification_setting');
     }
 

@@ -15,8 +15,10 @@ export async function login(
 ): Promise<void> {
   // Navegar para a página de login
   const loginUrl = slug ? `/${slug}/login` : '/login';
-  await page.goto(loginUrl);
-  await page.waitForLoadState('domcontentloaded');
+  await page.goto(loginUrl, { waitUntil: 'domcontentloaded' });
+  await page.waitForLoadState('networkidle', { timeout: 45000 }).catch(() => {
+    console.warn('[AUTH] networkidle load event did not fire within 45s, continuing with hydration fallback');
+  });
 
   // Aguardar o formulário de login aparecer usando data-cy
   await page.waitForSelector('[data-cy="login-email"]', { state: 'visible', timeout: 15000 });
@@ -38,8 +40,8 @@ export async function login(
     response => response.url().includes('/login') && response.request().method() === 'POST',
     { timeout: 30000 }
   ).catch((e) => {
-      console.log('⚠️ Timeout ou erro aguardando POST /login (createWebSession):', e.message);
-      return null;
+    console.log('⚠️ Timeout ou erro aguardando POST /login (createWebSession):', e.message);
+    return null;
   });
 
   // Promise para capturar a resposta da API de token
@@ -47,8 +49,8 @@ export async function login(
     response => response.url().includes('/v1/auth/token') && response.request().method() === 'POST',
     { timeout: 30000 }
   ).catch((e) => {
-      console.log('⚠️ Timeout ou erro aguardando POST /v1/auth/token:', e.message);
-      return null;
+    console.log('⚠️ Timeout ou erro aguardando POST /v1/auth/token:', e.message);
+    return null;
   });
 
   // Monitorar console do navegador para debug
@@ -66,7 +68,7 @@ export async function login(
       try {
         const postData = apiResponse.request().postData();
         console.log(`[AUTH] Dados enviados na falha: ${postData}`);
-      } catch (e) {}
+      } catch (e) { }
       throw new Error(`Falha na API de login (/v1/auth/token): ${apiResponse.status()}`);
     }
   } else {
@@ -76,11 +78,11 @@ export async function login(
   // Aguardar resposta do backend Web OU Redirecionamento para Dashboard
   // Usamos race para não bloquear se o redirecionamento acontecer antes de capturarmos a resposta
   const dashboardPromise = page.waitForURL(/\/dashboard/, { timeout: 45000 }).catch(() => 'dashboard_timeout');
-  
+
   // Esperamos explicitamente pelo webLoginPromise também, se ele ocorrer
   const webLoginResponse = await webLoginPromise;
   if (webLoginResponse) {
-      console.log(`[AUTH] Web Login status: ${webLoginResponse.status()}`);
+    console.log(`[AUTH] Web Login status: ${webLoginResponse.status()}`);
   }
 
   const navResult = await dashboardPromise;
@@ -91,7 +93,7 @@ export async function login(
     // Verifica se houve erro visual
     const errorMessage = page.locator('text=/falhou|inválido|incorreto|failed|invalid|essas credenciais/i').first();
     if (await errorMessage.isVisible({ timeout: 2000 }).catch(() => false)) {
-        throw new Error(`Login falhou com mensagem na tela: ${await errorMessage.textContent()}`);
+      throw new Error(`Login falhou com mensagem na tela: ${await errorMessage.textContent()}`);
     }
     throw new Error('Login não redirecionou para dashboard (Timeout). Verifique se createWebSession falhou.');
   }
@@ -130,7 +132,7 @@ export async function logout(page: Page): Promise<void> {
 
 /**
  * Garante que o usuário está deslogado
- * 
+ *
  * Esta função limpa a sessão e navega para a página de login.
  * Útil para testes que precisam começar sem autenticação.
  */

@@ -24,7 +24,7 @@ abstract class BaseSyncRequest extends FormRequest
             'business_id' => $businessRules,
             'updated_since' => ['nullable', 'date'],
             'exclude_ids' => ['nullable', 'array'],
-            'exclude_ids.*' => ['integer'],
+            'exclude_ids.*' => ['nullable', 'integer'],
         ];
     }
 }

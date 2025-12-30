@@ -18,10 +18,9 @@ class ApiKeyController extends ResourceController
 
     protected $request = ApiKeyRequest::class;
 
-    public function __construct(SyncService $syncService)
+    public function __construct()
     {
         $this->middleware('auth:sanctum');
-        $this->syncService = $syncService;
         parent::__construct();
     }
 
