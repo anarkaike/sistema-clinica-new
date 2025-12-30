@@ -1,0 +1,33 @@
+# 🔍 Action: Analisar Projeto (Snapshot)
+> **ID**: `ACTION--INIT--analyze-project.md`
+> **Contexto**: Inicialização ou Reciclagem de Contexto.
+> **Tipo**: `ACTION` (Análise)
+
+---
+
+## 🎯 Objetivo
+Gerar um "snapshot" atualizado do estado do projeto, varrendo a estrutura de pastas, identificando tecnologias e listando o trabalho em andamento.
+
+## 🤖 Instruções de Execução
+
+### 1. ⚙️ Executar Script
+Execute o script de análise:
+
+```bash
+node .ai-doc-smart/scripts/analyze-project.js
+```
+
+### 2. 📥 Ingestão de Contexto
+O script gerará um arquivo de resumo (geralmente `project-context-summary.txt` ou similar na raiz).
+Leia este arquivo para atualizar sua "memória" de curto prazo sobre o projeto.
+
+### 3. 📊 Relatório (Opcional)
+Se solicitado pelo usuário, apresente um resumo estatístico:
+*   Linguagens predominantes.
+*   Número de Tasks ativas.
+*   Cobertura de testes (se disponível).
+
+---
+
+## 🔗 Referências
+*   [Script de Análise](../scripts/analyze-project.js)

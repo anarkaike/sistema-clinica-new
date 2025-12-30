@@ -82,6 +82,18 @@
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
             "@php artisan migrate --graceful --ansi"
         ],
+        "ai-lint": [
+            "npm run ai:lint"
+        ],
+        "ai-dashboard": [
+            "npm run ai:dashboard"
+        ],
+        "ai-analyze": [
+            "npm run ai:analyze"
+        ],
+        "ai-fix": [
+            "npm run ai:fix-warnings"
+        ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
         ]

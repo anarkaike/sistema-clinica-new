@@ -33,11 +33,11 @@
 
 1.  Leia o arquivo `storage/logs/ai-test-output.log`.
 2.  Identifique cada falha única.
-3.  Para cada falha (ou grupo de falhas relacionadas), execute o protocolo **[NOVA-TASK](ai-new-task-action.md)** com as seguintes definições:
+3.  Para cada falha (ou grupo de falhas relacionadas), execute o protocolo **[NOVA-TASK](ACTION--TASK--create-new.md)** com as seguintes definições:
     *   **Tipo (`{TIPO-TASK}`)**: Use obrigatoriamente `test`.
     *   **Título**: Descritivo da falha (ex: `Corrigir Falha em UserTest`).
     *   **Contexto**: Injete o trecho do log de erro correspondente no corpo da task.
-    *   **Padrão de Nome**: Siga rigorosamente a definição de caminho do [ai-new-task-action.md](ai-new-task-action.md) (geralmente `docs/10--tasks/33--in-dev/`).### 5. 🧹 Limpeza
+    *   **Padrão de Nome**: Siga rigorosamente a definição de caminho do [ACTION--TASK--create-new.md](ACTION--TASK--create-new.md) (geralmente `docs/10--tasks/33--in-dev/`).### 5. 🧹 Limpeza
 
 Pergunte ao usuário:
 *"As tasks foram criadas. Posso apagar o arquivo de log temporário `TEMP-TEST-LOG.md`?"*

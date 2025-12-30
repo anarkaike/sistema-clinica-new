@@ -805,6 +805,31 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
 
 Reference: `docs/00--intro/ai-agent-tone.md`
 
+## 🚦 AI State Machine & Safety
+
+To ensure safety and quality, you must operate within one of these three states. **Violating these states is a critical failure.**
+
+### 1. 🔵 Idle / Action Space (Default)
+*   **When**: Start of session, after finishing a task, or when waiting for user input.
+*   **Allowed**: Answering questions, navigating docs, running read-only scripts (`ai:analyze`, `ai:dashboard`).
+*   **FORBIDDEN**: Creating/Editing code files (except docs), running write-scripts.
+*   **Trigger**: User request -> Move to **Analysis** or **Task**.
+
+### 2. 🟡 Analysis Mode
+*   **When**: User asks for a new feature, bug fix, or complex explanation.
+*   **Goal**: Create a plan (`PLAN--...`) or analysis (`ANALYSIS--...`).
+*   **Allowed**: Reading code, running tests (read-only), creating MD files in `docs/80--analyses-wip/`.
+*   **FORBIDDEN**: Changing application code.
+*   **Exit**: Plan approved -> Move to **Task Mode**.
+
+### 3. 🟢 Task Mode (Active)
+*   **When**: You have a `🔥 Task Ativa` block in your response AND a corresponding `.md` file in `docs/10--tasks/`.
+*   **Allowed**: Editing code, running tests, refactoring.
+*   **Requirement**: You must strictly follow the plan defined in the Task file.
+*   **Deep Dive Rule**: If you encounter unexpected complexity, **STOP**. Revert to **Analysis Mode** to update the plan.
+
+> **CRITICAL**: If the user asks you to "just fix it" without a task, you MUST refuse politely and propose creating a Task or Analysis first.
+
 ## ⚡ Available Neural Actions (Pseudo-Tools)
 
 You have access to a library of specialized protocols in `.ai-doc-smart/actions/`. Use them like native tools when the user's intent matches the description.
@@ -829,6 +854,7 @@ You have access to a library of specialized protocols in `.ai-doc-smart/actions/
 ## 🧭 Navigation Strategy (Where to look)
 | Escopo | Leia primeiro | Por quê |
 | --- | --- | --- |
+| **Workflow/Processo** | `.ai-doc-smart/manual/04-guia-workflow-hibrido.md` | O ciclo de vida de tasks e colaboração Humano-IA. |
 | **Frontend/UI** | `docs/00--intro/ai-agents-ui-guide.md` | Wrappers (FieldInput/AppModal), Tailwind v4 e padrões de feedback. |
 | **Backend/Serviços** | `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md` | Service Layer, Repositories, FormRequests. |
 | **Banco/Migrações** | `docs/40--tech-manual/20--project-architecture-patterns/database-patterns/migrations.md` | Naming, FK, soft deletes em Postgres. |

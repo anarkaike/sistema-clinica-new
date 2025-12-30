@@ -12,7 +12,7 @@ Auditar a base de documentação (`.md`) procurando por violações de padrão (
     *   Informe: *"Iniciando auditoria de qualidade da documentação..."*
 
 2.  **Executar Script**
-    *   Rode o comando: `node .ai-doc-smart/scripts/lint-docs.js`
+    *   Rode o comando: `node .ia-doc/scripts/lint-docs.js`
 
 3.  **Ler Relatório**
     *   Leia o arquivo gerado: `docs/99--metrics/lint-report.md`

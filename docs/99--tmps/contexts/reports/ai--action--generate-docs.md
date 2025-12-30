@@ -17,16 +17,18 @@ Antes de rodar qualquer script, pergunte ao usuário:
 Execute o script de geração (Builder):
 
 ```bash
-node .ai-doc-smart/scripts/generate-docs.js
+node .ia-doc/scripts/generate-docs.js
 ```
 
 ### 3. ✅ Validação Pós-Execução
+
 Após o script finalizar:
 
 1.  Liste o conteúdo da pasta gerada (ex: `ls -R docs-new | head -n 20`).
 2.  Verifique se a pasta `doc-templates` foi populada corretamente.
 
 ### 4. 📤 Entrega Final
+
 Informe ao usuário:
 
 > **✅ Documentação Gerada com Sucesso**
@@ -36,19 +38,20 @@ Informe ao usuário:
 > *   **Próximo Passo**: "Por favor, revise o conteúdo gerado. Se estiver correto, você pode substituir a pasta `/docs` antiga."
 
 ---
+
 ## Como Funciona
 
 O script `generate-docs.js` não usa mais um JSON de mapeamento. Ele utiliza uma abordagem **"Model Based"** (Baseada em Modelo).
 
-1.  **Pasta Modelo**: Existe uma pasta física em `.ai-doc-smart/structure-model` que contém exatamente a estrutura de pastas e arquivos vazios (ou com conteúdo padrão) que desejamos.
+1.  **Pasta Modelo**: Existe uma pasta física em `.ia-doc/structure-model` que contém exatamente a estrutura de pastas e arquivos vazios (ou com conteúdo padrão) que desejamos.
 2.  **Clonagem**: O script percorre essa pasta modelo e replica a mesma estrutura para o destino (`/docs-new` por padrão).
-3.  **Templates**: Se houver templates globais definidos em `.ai-doc-smart/templates`, eles são copiados para a pasta `doc-templates` no destino.
+3.  **Templates**: Se houver templates globais definidos em `.ia-doc/templates`, eles são copiados para a pasta `doc-templates` no destino.
 
 ## Como Alterar a Estrutura da Documentação
 
 Para adicionar uma nova pasta ou arquivo padrão à documentação de todos:
 
-1.  Navegue até `.ai-doc-smart/structure-model`.
+1.  Navegue até `.ia-doc/structure-model`.
 2.  Crie a pasta ou arquivo desejado exatamente onde ele deve aparecer na estrutura final.
 3.  Pronto! Na próxima execução do script, essa nova estrutura será replicada.
 
