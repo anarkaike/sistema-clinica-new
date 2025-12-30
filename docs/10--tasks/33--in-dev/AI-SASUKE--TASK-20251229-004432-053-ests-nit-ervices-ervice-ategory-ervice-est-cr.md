@@ -3,8 +3,8 @@ type: task-feature
 title: Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::cr…
 subtitle: Falha PHPUnit (PDOException)
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
-author: AI-HOKAGE
-status: backlog
+author: AI-SASUKE
+status: in-progress
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Unit\Services\ServiceCategoryServiceTest::cr…
@@ -13,9 +13,9 @@ status: backlog
 
 **Corrigir o teste `Tests\Unit\Services\ServiceCategoryServiceTest::cr…` que falhou durante a última execução completa do PHPUnit.**
 
-> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-HOKAGE
+> 📅 **Criado em**: 2025-12-29 | 👤 **Assigned**: AI-SASUKE
 >
-> ![Status](https://img.shields.io/badge/Status-Backlog-gray?style=flat-square)
+> ![Status](https://img.shields.io/badge/Status-In%20Progress-yellow?style=flat-square)
 > ![Prioridade](https://img.shields.io/badge/Prioridade-Alta-red?style=flat-square)
 
 ---
