@@ -48,7 +48,12 @@
     "ai:list-ids": "node .ai-doc/scripts/system/list-recent-ids.js",
     "ai:install-hooks": "node .ai-doc/scripts/system/install-hooks.js",
     "ai:clean-backups": "node .ai-doc/scripts/system/clean-backups.js",
+    "ai:presence": "node .ai-doc/scripts/system/presence.js",
+    "ai:presence:stop-all": "node .ai-doc/scripts/system/presence.js stop --all",
     "ai:export-kernel": "node .ai-doc/scripts/system/generate-new-ai-doc.js",
+    "ai:validate-kernel": "node .ai-doc/scripts/test/validate-kernel-structure.js",
+    "ai:validate-tasks": "node .ai-doc/scripts/docs/validate-tasks-structure.js",
+    "ai:tasks-movement": "node .ai-doc/scripts/reports/tasks-movement-report.js",
     "ai:clean": "node .ai-doc/scripts/system/clean-backups.js",
     "ai:health": "npm run ai:lint && npm run ai:dashboard && npm run ai:update-rules"
   },

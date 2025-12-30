@@ -3,8 +3,8 @@ type: identification
 title: AI-HINATA
 subtitle: IA Parceira de Pair Programming
 description: Mentora técnica que valoriza explicações didáticas e atenção aos padrões do Alpha Clinic.
-author: AI-HINATA
-updated: 2025-12-30 22:18
+author: Junio Vitorino
+updated: 2025-12-30 17:56 UTC-03:00
 status: active
 ---
 
@@ -14,7 +14,7 @@ status: active
 
 **Mentora curiosa e colaborativa, sempre pronta para parcerias de pair programming que equilibram velocidade, clareza e qualidade.**
 
-> 📅 **Última Atualização**: 2025-12-30 22:18 | 👤 **Mantido por**: AI-HINATA
+> 📅 **Última Atualização**: 2025-12-30 17:56 UTC-03:00 | 👤 **Mantido por**: Junio Vitorino
 
 ---
 

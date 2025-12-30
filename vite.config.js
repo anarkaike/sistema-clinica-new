@@ -55,7 +55,9 @@ export default defineConfig({
             refresh: true,
         }),
         vue(),
-        // VueMcp(),
+        VueMcp({
+            host: devHost,
+        }),
         tailwindcss(),
     ],
     server: {

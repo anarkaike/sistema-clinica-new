@@ -1,19 +1,17 @@
 # Dashboard de Métricas do Projeto
 
-**Gerado em:** 2025-12-30 14:21:27
+**Gerado em:** 2025-12-30 18:16:15
 **Executor:** junio
 **Branch:** master
 **Ambiente:** darwin
-**Tasks em Progresso:** 46
+**Tasks em Progresso:** 50
 
 > Este painel é gerado automaticamente pelo script `scripts/generate-dashboard.js`.
 
 ---
 
 ## ⚠️ Alertas e Contexto
-> ⚠️ **ALERTA DE GARGALO**: Há 46 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
-
-> ⚠️ **ALERTA DE ORGANIZAÇÃO**: Há 2 tarefas em pastas desconhecidas ou fora de padrão.
+> ⚠️ **ALERTA DE GARGALO**: Há 50 tarefas em progresso (Limiar: 20). Considere focar em terminar antes de começar novas.
 
 
 
@@ -22,7 +20,7 @@
 ## 📊 Resumo Executivo
 | Total Tasks | ✅ Done | 🚧 In Progress | 📅 Backlog | ❓ Unknown |
 | :---: | :---: | :---: | :---: | :---: |
-| **468** | **114** | **46** | **303** | 2 |
+| **478** | **123** | **50** | **302** | 0 |
 
 
 ---
@@ -32,28 +30,26 @@
 
 ```mermaid
 pie title Status das Tasks
-    "Backlog" : 303
-    "In Progress" : 46
-    "Done" : 114
-    "Unknown" : 2
+    "Backlog" : 302
+    "In Progress" : 50
+    "Done" : 123
 ```
 
 ### 🤖 Workload por Persona
 
 ```mermaid
 pie title Tasks por Persona
-    "UNKNOWN" : 369
+    "UNKNOWN" : 372
     "COMETA" : 11
-    "GAARA" : 4
-    "HINATA" : 4
-    "HOKAGE" : 13
+    "GAARA" : 6
+    "HINATA" : 6
+    "HOKAGE" : 14
     "JIRAYA" : 6
     "NARUTO" : 33
-    "SAKURA" : 10
+    "SAKURA" : 13
     "SASUKE" : 13
-    "TRON" : 1
-    "LUMINA" : 3
     "AURORA" : 1
+    "LUMINA" : 3
 ```
 
 ### 🚀 Velocity (Últimos 7 dias)
@@ -63,7 +59,7 @@ xychart-beta
     title "Tasks Entregues (Done)"
     x-axis [12-24, 12-25, 12-26, 12-27, 12-28, 12-29, 12-30]
     y-axis "Tasks"
-    bar [0, 0, 0, 0, 0, 0, 114]
+    bar [0, 0, 0, 0, 0, 0, 123]
 ```
 
 
@@ -74,16 +70,16 @@ xychart-beta
 
 | Data | Persona | Tarefa |
 | :--- | :--- | :--- |
+| 30/12/2025 | **UNKNOWN** | AE  AI LUMINA  TASK 20251230 done archival dashboard |
+| 30/12/2025 | **UNKNOWN** | AE  AI LUMINA  TASK 20251230 tasks lint sync |
+| 30/12/2025 | **UNKNOWN** | AE  AI LUMINA  TASK 20251230 validate export cleanup |
+| 30/12/2025 | **UNKNOWN** | 004432 051 ests nit ervices ervice ategory ervice est ge |
+| 30/12/2025 | **GAARA** | 004432 062 ests eature pi namnesis uestion cope ontroller est index fi |
+| 30/12/2025 | **HOKAGE** | 004432 148 ests eature pi otification etting ync est sync returns serv |
+| 30/12/2025 | **UNKNOWN** | AI OrionZen  TASK 20251229 ai instructions sync |
 | 30/12/2025 | **SAKURA** | 004432 072 ests eature pi pi ey ontroller est sync excludes provided i |
 | 30/12/2025 | **LUMINA** | service category deadlock |
-| 30/12/2025 | **UNKNOWN** | implementacao sistema autoevolucao |
-| 30/12/2025 | **SAKURA** | 004432 082 ests eature pi ppointment ync est sync requires authenticat |
-| 30/12/2025 | **SAKURA** | 004432 080 ests eature pi ppointment ntegration ync est sync handles e |
-| 30/12/2025 | **SAKURA** | 004432 078 ests eature pi ppointment ntegration ync est sync filters b |
-| 30/12/2025 | **SAKURA** | 004432 073 ests eature pi pi ey ontroller est sync works with null upd |
-| 30/12/2025 | **SAKURA** | 004432 071 ests eature pi pi ey ontroller est sync returns only delete |
-| 30/12/2025 | **SAKURA** | 004432 070 ests eature pi pi ey ontroller est sync returns only change |
-| 30/12/2025 | **UNKNOWN** | migracao referencias ai doc tasks |
+| 30/12/2025 | **AURORA** | doc rpg |
 
 
 ---
@@ -92,24 +88,23 @@ xychart-beta
 RAW_LOGS:
 {
   "byStatus": {
-    "Backlog": 303,
-    "In Progress": 46,
-    "Done": 114,
-    "Unknown": 2
+    "Backlog": 302,
+    "In Progress": 50,
+    "Done": 123,
+    "Unknown": 0
   },
   "byPersona": {
-    "UNKNOWN": 369,
+    "UNKNOWN": 372,
     "COMETA": 11,
-    "GAARA": 4,
-    "HINATA": 4,
-    "HOKAGE": 13,
+    "GAARA": 6,
+    "HINATA": 6,
+    "HOKAGE": 14,
     "JIRAYA": 6,
     "NARUTO": 33,
-    "SAKURA": 10,
+    "SAKURA": 13,
     "SASUKE": 13,
-    "TRON": 1,
-    "LUMINA": 3,
-    "AURORA": 1
+    "AURORA": 1,
+    "LUMINA": 3
   },
   "velocity": [
     {
@@ -138,7 +133,7 @@ RAW_LOGS:
     },
     {
       "date": "2025-12-30",
-      "count": 114
+      "count": 123
     }
   ]
 }

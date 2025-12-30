@@ -13,7 +13,8 @@ const CONFIG_FILE = path.resolve(process.cwd(), '.ai-doc/memory/system-config.js
 
 // Configuração de pastas de status
 const STATUS_DIRS = {
-    'Backlog': ['55--new', '55-new'],
+    'Backlog': ['55--backlog', '55--new', '55-new'],
+    'Get New Task': ['22--get-a-new-task'],
     'In Progress': ['33--in-dev'],
     'Done': ['77--done'],
     'Discussion': ['11--coffe-break'],
@@ -37,7 +38,7 @@ function getGitBranch() {
 function getFilesRecursively(dir) {
     let results = [];
     if (!fs.existsSync(dir)) return results;
-    
+
     const list = fs.readdirSync(dir);
     list.forEach(file => {
         const filePath = path.join(dir, file);
@@ -57,7 +58,7 @@ function parseTaskFile(filePath) {
     const filename = path.basename(filePath);
     const content = fs.readFileSync(filePath, 'utf8');
     const stat = fs.statSync(filePath);
-    
+
     let persona = 'UNKNOWN';
     let dateStr = null;
 
@@ -78,7 +79,7 @@ function parseTaskFile(filePath) {
 
     const parentDir = path.basename(path.dirname(filePath));
     const grandParentDir = path.basename(path.dirname(path.dirname(filePath)));
-    
+
     let status = 'Unknown';
     const checkDir = (dirName) => {
         for (const [key, dirs] of Object.entries(STATUS_DIRS)) {
@@ -200,7 +201,7 @@ function generateDashboard() {
     if (sections.detailed_content?.active) {
         details = `### 🏆 Últimas 10 Entregas\n\n`;
         const lastDone = doneTasks.sort((a, b) => b.updatedDate.unix() - a.updatedDate.unix()).slice(0, 10);
-        
+
         if (lastDone.length > 0) {
             details += `| Data | Persona | Tarefa |\n`;
             details += `| :--- | :--- | :--- |\n`;
@@ -250,7 +251,7 @@ function generateDashboard() {
         console.log(`✅ Dashboard gerado com sucesso em: ${OUTPUT_FILE}`);
         console.log(`✅ Cópia pública gerada em: ${PUBLIC_OUTPUT_FILE}`);
     } else {
-         console.error('❌ Não foi possível gerar o dashboard pois o template não existe.');
+        console.error('❌ Não foi possível gerar o dashboard pois o template não existe.');
     }
 }
 

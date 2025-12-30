@@ -12,6 +12,11 @@ status: open
 
 **[Resumo do impacto do erro para o usuário]**
 
+> ### 🔖 Nomenclatura & Templates
+> - Use `AI-NOME--TASK-YYYYMMDD--slug.md` para bugs tratados por uma IA específica.
+> - Use `HUMAN-NOME--TASK-YYYYMMDD--slug.md` quando o responsável for um DEV humano.
+> - Para AutoEvolutions que também corrigem fluxos do `.ai-doc`, utilize `AE--AI-NOME--TASK-YYYYMMDD--slug.md` (ou `AE--TASK-...` sem dono) e siga o template dedicado [`TPL--TASK--ae--auto-evolucao-ia-doc.md`](TPL--TASK--ae--auto-evolucao-ia-doc.md).
+
 > 📅 **Reportado em**: YYYY-MM-DD | 👤 **Reporter**: [Nome]
 >
 > ![ID](https://img.shields.io/badge/ID-BUG--123-gray?style=flat-square)

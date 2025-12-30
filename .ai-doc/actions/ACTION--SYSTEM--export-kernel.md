@@ -29,10 +29,19 @@ node .ai-doc/scripts/system/generate-new-ai-doc.js
 
 ### 3. 🕵️ Validação do Resultado
 
-Após a execução, verifique se a pasta de destino foi criada corretamente:
+Após a execução, execute o validador automático de estrutura:
 
-1.  Liste o conteúdo de `.ai-doc--virgem/memory/project-state.json` para confirmar que está resetado.
-2.  Verifique se a pasta `.ai-doc--virgem/tasks/33--in-dev` está vazia (apenas README).
+```bash
+npm run ai:validate-kernel
+```
+
+O validador irá:
+1.  Verificar se todos os diretórios obrigatórios existem (`11/33/55/77`, `actions/`, `templates/`, etc.).
+2.  Detectar diretórios proibidos (ex.: `99--done`, `node_modules`).
+3.  Validar que arquivos fundamentais estão presentes (`ai-manifest.json`, `INSTALL-ME-FIRST.md`, READMEs).
+4.  Confirmar que pastas de tasks estão limpas (apenas READMEs).
+
+Se a validação falhar, corrija os problemas antes de distribuir o kernel.
 
 ### 4. 🏁 Finalização
 

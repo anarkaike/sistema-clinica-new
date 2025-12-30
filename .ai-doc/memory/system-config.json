@@ -1,10 +1,10 @@
 {
   "backup": {
     "enabled": true,
+    "path": ".ai-doc/.backups",
     "retention_days": 7,
-    "path": ".ai-doc/.backups"
+    "notes": "Backups são mantidos localmente em .ai-doc/.backups e ignorados por IA/CI."
   },
-  "backup_enabled": true,
   "markers": {
     "start": "<!-- ------------------------------------ [AI-DOC-SMART] AUTO-GENERATED SECTION START ------------------------------------ -->",
     "end": "<!-- ------------------------------------ [AI-DOC-SMART] AUTO-GENERATED SECTION END ------------------------------------ -->"
