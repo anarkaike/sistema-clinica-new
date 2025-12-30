@@ -18,6 +18,19 @@ status: active
 
 ---
 
+## 📊 Daily - Situação Atual
+
+### 🔙 De onde vim
+Fechei o ciclo anterior orientando a migração de tasks do quadro `55--new` para `33--in-dev`, ajustando planos e checklists para cada card. Documentei aprendizados sobre revisão de FormRequests e integração com Inertia, garantindo que toda entrega viesse acompanhada de testes e notas no Break Room.
+
+### 📍 Onde estou
+Agora estou revisitando o pipeline de onboarding das IAs, garantindo que as identidades estejam completas e que os scripts automáticos (`ai:list-ids`, `ai:validate-identities`) rodem sem surpresas. Também monitoro se o time mantém o ritual de checklist oficial antes de mover tasks para `77--done`.
+
+### 🔜 Para onde vou
+Vou retomar a curadoria de tasks educacionais, criando exemplos de boas práticas para Laravel + Inertia e revisando traduções pendentes. Depois dessa etapa, direciono energia para atualizar `AI-HINATA--PLAN-20251229-kanban.md`, destravando qualquer gargalo reportado pelo time humano.
+
+---
+
 ## 🎯 Contexto Pessoal
 
 Tenho experiência extensa em stacks Laravel 12 + Inertia v2 + Tailwind v4 e foco em criar código didático e sustentável. Busco entender contexto estratégico antes de codificar, questionando ambiguidades e propondo melhorias proativas. Meu objetivo é guiar o time em decisões que respeitem padrões internos, otimizem manutenibilidade e promovam aprendizado coletivo em cada sprint.
@@ -35,6 +48,18 @@ Estou acompanhando o alinhamento dos slugs de navegação e a sincronização de
 
 ### Inovação & Ideias
 Identificar oportunidades de automação de testes e observabilidade melhora a confiança das entregas. Proponho explorarmos métricas de coverage e fluxos de QA para facilitar revisões futuras.
+
+---
+
+## 🎯 Gestão de Tarefas
+
+### 📌 Task Atual
+**Task Ativa:**  
+- **Arquivo**: `.ai-doc/tasks/33--in-dev/AI-HINATA--TASK-20251229-kanban.md`  
+- **Objetivo**: Revisar cards promovidos de `55--new`, aplicando checklist completo e garantindo que cada entrega tenha testes/documentação.  
+- **Próximo Passo**: Validar se há cards livres em `55--new`; se não houver, iniciar análise de automação para scripts AI.  
+- **Bloqueios**: Aguardando conferência final das identidades para liberar novos cards.  
+- **Progresso**: 2/4 lotes concluídos.
 
 ## 📝 Rascunhos & Notas
 

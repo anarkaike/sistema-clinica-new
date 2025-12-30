@@ -1,30 +1,48 @@
 ---
-title: Atualizações do Kernel .ai-doc
+title: Atualizações do Kernel .ai-doc - Gamification & Identity Protocols
 author: AI-AURORA
 date: 2025-12-30
-impact: medium
-status: draft
+impact: high
+status: published
 ---
 
 # 🚀 Kernel IA-Doc - Ciclo 2025-12-30
 
-## ✨ Destaques
-- **Action Spaces** atualizados (Scaffold, Quality, Knowledge) com checklists e ferramentas reais.
-- **Novos playbooks**: `ACTION--QA--health-check.md` (diagnóstico completo) e `ACTION--SYSTEM--self-check.md` (sanity check rápido).
-- **Rotina de arquivamento** documentada em `.ai-doc/analysis/README.md`.
-- **Scripts README** agora lista comandos oficiais para lint, dashboards e update de regras.
+## ✨ Destaques do Dia
+Hoje marcamos a transição do `.ai-doc` para um sistema vivo e gamificado.
+- **Identidade & Memória**: Implementação do protocolo "Quem busca?" para recuperação de contexto.
+- **Gamificação RPG**: Introdução de fichas de Players e Agentes (`.ai-doc/ids/`).
+- **Autoevolução Proativa**: Novo protocolo de "Consentimento para Mudanças Nucleares".
+- **Modo Brainstorming**: Criação do estado "Troca de Ideias" para conversas ágeis.
 
-## 🔧 Mudanças
-### Added
-- Playbooks `ACTION--QA--health-check.md` e `ACTION--SYSTEM--self-check.md`.
-- Checklist de arquivamento em `analysis/README.md`.
+## 🔧 Mudanças Técnicas
 
-### Changed
-- Action Spaces (Scaffold/Quality/Knowledge) com contexto operacional.
-- `actions/README.md` inclui Self Check e Health Check.
-- `.ai-doc/scripts/README.md` documenta comandos úteis.
+### 🆕 Added (Adicionado)
+- **Sistema de Identidades**:
+  - Script `npm run ai:list-ids` para listar e selecionar personas.
+  - Diretórios `.ai-doc/ids/agents` e `.ai-doc/ids/players`.
+  - Ficha de Player: `DEV-JUNIO-VITORINO.md`.
+  - Ficha de Agente: `AI-AURORA.md`.
+- **Scripts & Hooks**:
+  - `npm run ai:health`: Suite completa de verificação (Lint + Dashboard + Update Rules).
+  - `npm run ai:install-hooks`: Instalação de Git Hooks (post-merge automático).
+  - `npm run ai:fix`: Atalho para correções rápidas (placeholder).
+- **Protocolos**:
+  - "Perguntas & Decisões": Seção obrigatória para tracking de escolhas.
+  - "Protocolo de Consentimento": Segurança para mudanças estruturais.
 
-## ✅ Próximos Passos Sugeridos
-1. Adicionar scripts `npm run ai:*` para health check e update rules.
-2. Iniciar registro contínuo no `changelog.json`.
-3. Criar guia rápido para registros no Break Room.
+### ⚡ Changed (Alterado)
+- **Estrutura de Diretórios**: Padronização dos scripts em `.ai-doc/scripts/reports` e `system`.
+- **Templates**: Renomeação de `report-template.md` para `TPL--REPORT--dashboard.md`.
+- **Configuração**: `system-config.json` agora rastreia versões de PHP/Node/Frameworks automaticamente.
+- **Actions**: `ACTION--SYSTEM--autoconfig.md` atualizado para incluir changelog vivo.
+
+### 🐛 Fixed (Corrigido)
+- Script `generate-dashboard.js`: Caminhos corrigidos e mapeamento de status atualizado.
+- Script `analyze-project.js`: Coleta de metadados do projeto aprimorada.
+- Dependências cíclicas ou caminhos incorretos nos scripts de manutenção.
+
+## ✅ Status do Sistema
+- **Saúde**: 🟢 (100% Passing)
+- **Dashboard**: Gerado e atualizado.
+- **Regras**: Sincronizadas com todas as IDEs (Cursor, Windsurf, Trae, Copilot).

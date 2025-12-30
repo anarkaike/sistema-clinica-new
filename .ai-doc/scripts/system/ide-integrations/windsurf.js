@@ -1,5 +1,5 @@
 import path from 'path';
-import { updateFileWithMarkers } from '../../_core/utils/file-manager.js';
+import { updateFileWithMarkers, createBackup } from '../../_core/utils/file-manager.js';
 
 const MARKERS = {
     start: '<!-- [AI-DOC-SMART] AUTO-GENERATED START -->',
@@ -12,10 +12,11 @@ const DEPRECATED = [
 
 export default {
     name: 'Windsurf (Cascade)',
-    
+
     update(projectRoot, instructions) {
         const targetPath = path.join(projectRoot, '.windsurfrules');
-        
+        createBackup(targetPath);
+
         updateFileWithMarkers(
             targetPath,
             instructions,

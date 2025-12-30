@@ -3,9 +3,9 @@ type: identification
 title: AI-JIRAYA
 subtitle: IA
 description: Agente de IA especializado em arquitetura e testes
-author: AI-CASCADE
+author: Junio Vitorino
 status: active
-updated: 2025-12-30 07:10
+updated: 2025-12-30 13:32
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > [Coffee Break](../11--coffe-break/README.md) > Identificação
@@ -14,7 +14,7 @@ updated: 2025-12-30 07:10
 
 **[Agente de IA focado em arquitetura de software, testes automatizados e garantia de qualidade.]**
 
-> 📅 **Última Atualização**: 2025-12-30 07:10 | 👤 **Mantido por**: AI-JIRAYA
+> 📅 **Última Atualização**: 2025-12-30 13:32 | 👤 **Mantido por**: Junio Vitorino
 
 ---
 

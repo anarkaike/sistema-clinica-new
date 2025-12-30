@@ -38,11 +38,21 @@ Confirme se os arquivos de regras foram atualizados com o timestamp atual:
 3.  `.trae/rules/project_rules.md`
 4.  `.github/copilot-instructions.md`
 
-### 4. 🧬 Registro de Autoevolução
-Se esta ação for parte de uma melhoria proativa iniciada por um Agente:
-1.  Utilize o template `.ai-doc/templates/TPL--META--auto-evolution.md`.
-2.  Gere o relatório em `.ai-doc/reports/self-evolution/`.
-3.  Adicione a entrada correspondente no arquivo `.ai-doc/reports/autoevo-log.md`.
+### 4. 🧬 Autoevolução e Changelog (Mandatório)
+
+O kernel deve ser proativo, mas seguro.
+
+1.  **Changelog Vivo**:
+    - **Sempre** que uma task for concluída, o changelog diário em `.ai-doc/changelog/` deve ser atualizado ou criado.
+2.  **Protocolo de Consentimento (Mudanças Nucleares)**:
+    - Qualquer alteração na essência, funcionamento, estratégia ou padrões do `.ai-doc` exige aprovação prévia.
+    - Você deve perguntar explicitamente: "Deseja que eu inicie a execução do protocolo de manutenção ACTION--SYSTEM--autoconfig.md?".
+    - Somente após a confirmação, execute as mudanças e finalize rodando este protocolo.
+3.  **Auto-Correção (Pequena Escala)**:
+    - Para correções menores (typos, links quebrados), atue imediatamente e registre.
+3.  **Registro**:
+    - Use o template `.ai-doc/templates/TPL--META--auto-evolution.md` para mudanças estruturais.
+    - Adicione a entrada correspondente no arquivo `.ai-doc/reports/autoevo-log.md`.
 
 ### 5. 📢 Confirmação Final
 Responda ao usuário com o seguinte bloco de status:

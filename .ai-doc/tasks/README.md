@@ -4,7 +4,6 @@ type: task-feature
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Docs](../README.md) > Tarefas
 
-<div align="center">
 
 # 📋 Gestão de Tarefas (Kanban)
 
@@ -25,7 +24,7 @@ Esta seção direciona Agentes de IA e desenvolvedores para o contexto imediato 
 | **2. Foco Imediato** | **[📂 33--in-dev](./33--in-dev/README.md)** | O que estamos codificando **AGORA**. A IA deve olhar aqui primeiro. |
 
 > **Instrução para IA**: Verifique a pasta `33--in-dev`.
-> - Se houver arquivos `.md` lá, **esse é o seu foco**. Leia o arquivo mais recente.
+> - Se houver arquivos `.md` lá com seu nome de prefixo, **esse é o seu foco**. Leia o arquivo mais recente.
 > - Se a pasta estiver vazia, **consulte o usuário** ou crie uma nova task baseada no pedido atual.
 
 ---

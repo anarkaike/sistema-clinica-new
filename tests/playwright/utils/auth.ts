@@ -1,4 +1,5 @@
 import { Page, expect } from '@playwright/test';
+import { promises as fs } from 'fs';
 
 /**
  * Helpers para autenticação nos testes E2E
@@ -15,13 +16,23 @@ export async function login(
 ): Promise<void> {
   // Navegar para a página de login
   const loginUrl = slug ? `/${slug}/login` : '/login';
-  await page.goto(loginUrl, { waitUntil: 'domcontentloaded' });
+  try {
+    await page.goto(loginUrl, { waitUntil: 'domcontentloaded' });
+  } catch (gotoError) {
+    await captureLoginArtifacts(page, 'goto-failure');
+    throw gotoError;
+  }
   await page.waitForLoadState('networkidle', { timeout: 45000 }).catch(() => {
     console.warn('[AUTH] networkidle load event did not fire within 45s, continuing with hydration fallback');
   });
 
   // Aguardar o formulário de login aparecer usando data-cy
-  await page.waitForSelector('[data-cy="login-email"]', { state: 'visible', timeout: 15000 });
+  try {
+    await page.waitForSelector('[data-cy="login-email"]', { state: 'visible', timeout: 15000 });
+  } catch (error) {
+    await captureLoginArtifacts(page, 'selector-timeout');
+    throw error;
+  }
 
   // Preencher email usando data-cy
   const emailField = page.locator('[data-cy="login-email"] input');
@@ -77,7 +88,7 @@ export async function login(
 
   // Aguardar resposta do backend Web OU Redirecionamento para Dashboard
   // Usamos race para não bloquear se o redirecionamento acontecer antes de capturarmos a resposta
-  const dashboardPromise = page.waitForURL(/\/dashboard/, { timeout: 45000 }).catch(() => 'dashboard_timeout');
+  const dashboardPromise = await page.waitForURL(/\/dashboard/, { timeout: 45000 }).catch(() => 'dashboard_timeout');
 
   // Esperamos explicitamente pelo webLoginPromise também, se ele ocorrer
   const webLoginResponse = await webLoginPromise;
@@ -99,6 +110,26 @@ export async function login(
   }
 
   console.log('[AUTH] Redirecionamento para dashboard detectado com sucesso');
+}
+
+async function captureLoginArtifacts(page: Page, reason: string) {
+  try {
+    const artifactsDir = 'tests/playwright/.artifacts';
+    await fs.mkdir(artifactsDir, { recursive: true });
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    const basePath = `${artifactsDir}/login-${reason}-${timestamp}`;
+    const screenshotPath = `${basePath}.png`;
+    await page.screenshot({ path: screenshotPath, fullPage: true }).catch(() => { });
+    const html = await page.content().catch(() => '');
+    console.error(`[AUTH] Captura (${reason}). Screenshot: ${screenshotPath}`);
+    if (html) {
+      const htmlPath = `${basePath}.html`;
+      await fs.writeFile(htmlPath, html);
+      console.error('[AUTH] HTML salvo em:', htmlPath);
+    }
+  } catch (captureError) {
+    console.error('[AUTH] Erro ao capturar evidências do login:', captureError);
+  }
 }
 
 /**
