@@ -6,8 +6,8 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PROJECT_ROOT = path.join(__dirname, '../../');
-const OUTPUT_FILE = path.join(PROJECT_ROOT, 'project-context-summary.txt');
+const PROJECT_ROOT = path.resolve(__dirname, '../../../');
+const OUTPUT_FILE = path.join(PROJECT_ROOT, '.ai-doc/reports/project-context-summary.txt');
 
 function getGitSummary() {
     try {
