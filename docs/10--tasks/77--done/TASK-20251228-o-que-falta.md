@@ -153,6 +153,12 @@ O documento `docs/80--analyses-wip/O_QUE_FALTA.md` descreve uma série de lacuna
 
 **Meta para janeiro:** Todos os itens de alta prioridade concluídos, arquitetura sólida estabelecida.
 
+
+## 🛠 Plano de Implementação
+
+- [x] Tarefa concluída (Plano migrado ou não registrado originalmente).
+
+
 ## 🔗 Referências
 
 * `docs/80--analyses-wip/O_QUE_FALTA.md` (original migrado)

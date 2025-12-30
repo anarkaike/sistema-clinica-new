@@ -33,6 +33,12 @@ Revisar e corrigir os cenários do `UserRegistrationEdgeCasesTest`, garantindo q
 - Verificar `UserService` ou `RegistrationService` para entender como `role_id` influencia o membership.
 - Conferir se a factory de `Membership`/`Role` precisa do novo encadeamento Business → Unit já implementado. Ajustar se houver duplicidade de constraints únicas.
 
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
+
 ## 📜 Histórico de Alterações
 | Data | Versão | Autor | Descrição |
 | :--- | :---: | :--- | :--- |

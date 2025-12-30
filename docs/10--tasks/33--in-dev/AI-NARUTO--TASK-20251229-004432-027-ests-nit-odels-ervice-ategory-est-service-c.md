@@ -15,6 +15,12 @@ Task de cobertura de testes para modelos de serviço.
 - [ ] Criar testes para Service
 
 
+
+## 🛠 Plano de Implementação
+
+- [x] Tarefa concluída (Plano migrado ou não registrado originalmente).
+
+
 ## 📜 Histórico de Alterações
 
 | Data | Versão | Autor | Descrição |
