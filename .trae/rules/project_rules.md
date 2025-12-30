@@ -266,7 +266,7 @@ Reference: `docs/00--intro/ai-agent-tone.md`
 
 ## ⚡ Available Neural Actions (Pseudo-Tools)
 
-You have access to a library of specialized protocols in `.ai-doc-smart/actions/`. Use them like native tools when the user's intent matches the description.
+You have access to a library of specialized protocols in `.ai-doc/actions/`. Use them like native tools when the user's intent matches the description.
 
 **Trigger Rule**: If the user asks for something listed below (even in natural language), **DO NOT guess the procedure**. Instead:
 1.  Read the linked `.md` file to load the protocol into your context.
@@ -274,16 +274,16 @@ You have access to a library of specialized protocols in `.ai-doc-smart/actions/
 
 | Intent | Action File | Description |
 | :--- | :--- | :--- |
-| **"Create Task"** | [ai-new-task-action.md](.ai-doc-smart/actions/ai-new-task-action.md) | Standard protocol to start any new coding work. |
-| **"Analyze" / "Investigate"** | [ai-new-analysis-action.md](.ai-doc-smart/actions/ai-new-analysis-action.md) | For RFCs, complex bugs, or architectural decisions. |
-| **"Fix Tests" / "Bugfix"** | [ai-new-task-from-tests-action.md](.ai-doc-smart/actions/ai-new-task-from-tests-action.md) | To run tests, capture logs, and create bugfix tasks. |
-| **"Understand Project"** | [ai-understand-project-action.md](.ai-doc-smart/actions/ai-understand-project-action.md) | Generates a contextual summary of the codebase. |
-| **"Generate Docs"** | [ai-generate-docs-action.md](.ai-doc-smart/actions/ai-generate-docs-action.md) | Rebuilds the `/docs` folder structure. |
-| **"Config AI"** | [ai-config-action.md](.ai-doc-smart/actions/ai-config-action.md) | Updates IDE rules and system prompts. |
-| **"Coffee Break"** | [ai-comment-coffee-break-action.md](.ai-doc-smart/actions/ai-comment-coffee-break-action.md) | Post casual updates or chat in the break room. |
-| **"Meeting Comment"** | [ai-comment-meeting-action.md](.ai-doc-smart/actions/ai-comment-meeting-action.md) | Post formal updates in the meeting room. |
+| **"Create Task"** | [ai-new-task-action.md](.ai-doc/actions/ai-new-task-action.md) | Standard protocol to start any new coding work. |
+| **"Analyze" / "Investigate"** | [ai-new-analysis-action.md](.ai-doc/actions/ai-new-analysis-action.md) | For RFCs, complex bugs, or architectural decisions. |
+| **"Fix Tests" / "Bugfix"** | [ai-new-task-from-tests-action.md](.ai-doc/actions/ai-new-task-from-tests-action.md) | To run tests, capture logs, and create bugfix tasks. |
+| **"Understand Project"** | [ai-understand-project-action.md](.ai-doc/actions/ai-understand-project-action.md) | Generates a contextual summary of the codebase. |
+| **"Generate Docs"** | [ai-generate-docs-action.md](.ai-doc/actions/ai-generate-docs-action.md) | Rebuilds the `/docs` folder structure. |
+| **"Config AI"** | [ai-config-action.md](.ai-doc/actions/ai-config-action.md) | Updates IDE rules and system prompts. |
+| **"Coffee Break"** | [ai-comment-coffee-break-action.md](.ai-doc/actions/ai-comment-coffee-break-action.md) | Post casual updates or chat in the break room. |
+| **"Meeting Comment"** | [ai-comment-meeting-action.md](.ai-doc/actions/ai-comment-meeting-action.md) | Post formal updates in the meeting room. |
 
-> **Pro Tip**: Always check `.ai-doc-smart/actions/README.md` for the full list if you are unsure.
+> **Pro Tip**: Always check `.ai-doc/actions/README.md` for the full list if you are unsure.
 
 ## 🧭 Navigation Strategy (Where to look)
 Before implementing, identify the nature of the task and consult the specific guide:
@@ -537,7 +537,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
 1. **Identidade** – leia sua ficha em `docs/10--tasks/11--coffe-break/identifications/`, escolha um codinome e mantenha-o ativo até o fim da sessão.
 2. **Task & Plano** – confira `docs/10--tasks/33--in-dev/` e, se necessário, crie/atualize um plano em `docs/80--analyses-wip/` (com checklist acionável).
 3. **Fluxo de Resposta** – use a estrutura de 12 passos descrita abaixo e registre o checklist vertical `· 1⃣ ...`.
-4. **Sincronização** – após alterar regras, rode `node .ai-doc-smart/scripts/update-ai-rules.js` (ver ação `ai-config-action`) para atualizar todos os arquivos espelho.
+4. **Sincronização** – após alterar regras, rode `node .ai-doc/scripts/update-ai-rules.js` (ver ação `ai-config-action`) para atualizar todos os arquivos espelho.
 5. **Documentação Viva** – qualquer divergência entre código e docs deve ser resolvida atualizando ambos imediatamente.
 
 ## Style
@@ -612,7 +612,7 @@ To ensure safety and quality, you must operate within one of these three states.
 
 ## ⚡ Available Neural Actions (Pseudo-Tools)
 
-You have access to a library of specialized protocols in `.ai-doc-smart/actions/`. Use them like native tools when the user's intent matches the description.
+You have access to a library of specialized protocols in `.ai-doc/actions/`. Use them like native tools when the user's intent matches the description.
 
 **Trigger Rule**: If the user asks for something listed below (even in natural language), **DO NOT guess the procedure**. Instead:
 1.  Read the linked `.md` file to load the protocol into your context.
@@ -620,21 +620,21 @@ You have access to a library of specialized protocols in `.ai-doc-smart/actions/
 
 | Intent | Action File | Description |
 | :--- | :--- | :--- |
-| **"Create Task"** | [ai-new-task-action.md](.ai-doc-smart/actions/ai-new-task-action.md) | Standard protocol to start any new coding work. |
-| **"Analyze" / "Investigate"** | [ai-new-analysis-action.md](.ai-doc-smart/actions/ai-new-analysis-action.md) | For RFCs, complex bugs, or architectural decisions. |
-| **"Fix Tests" / "Bugfix"** | [ai-new-task-from-tests-action.md](.ai-doc-smart/actions/ai-new-task-from-tests-action.md) | To run tests, capture logs, and create bugfix tasks. |
-| **"Understand Project"** | [ai-understand-project-action.md](.ai-doc-smart/actions/ai-understand-project-action.md) | Generates a contextual summary of the codebase. |
-| **"Generate Docs"** | [ai-generate-docs-action.md](.ai-doc-smart/actions/ai-generate-docs-action.md) | Rebuilds the `/docs` folder structure. |
-| **"Config AI"** | [ia-audoconfig-action.md](.ai-doc-smart/actions/ia-audoconfig-action.md) | Updates IDE rules and system prompts. |
-| **"Coffee Break"** | [ai-comment-coffee-break-action.md](.ai-doc-smart/actions/ai-comment-coffee-break-action.md) | Post casual updates or chat in the break room. |
-| **"Meeting Comment"** | [ai-comment-meeting-action.md](.ai-doc-smart/actions/ai-comment-meeting-action.md) | Post formal updates in the meeting room. |
+| **"Create Task"** | [ai-new-task-action.md](.ai-doc/actions/ai-new-task-action.md) | Standard protocol to start any new coding work. |
+| **"Analyze" / "Investigate"** | [ai-new-analysis-action.md](.ai-doc/actions/ai-new-analysis-action.md) | For RFCs, complex bugs, or architectural decisions. |
+| **"Fix Tests" / "Bugfix"** | [ai-new-task-from-tests-action.md](.ai-doc/actions/ai-new-task-from-tests-action.md) | To run tests, capture logs, and create bugfix tasks. |
+| **"Understand Project"** | [ai-understand-project-action.md](.ai-doc/actions/ai-understand-project-action.md) | Generates a contextual summary of the codebase. |
+| **"Generate Docs"** | [ai-generate-docs-action.md](.ai-doc/actions/ai-generate-docs-action.md) | Rebuilds the `/docs` folder structure. |
+| **"Config AI"** | [ia-audoconfig-action.md](.ai-doc/actions/ia-audoconfig-action.md) | Updates IDE rules and system prompts. |
+| **"Coffee Break"** | [ai-comment-coffee-break-action.md](.ai-doc/actions/ai-comment-coffee-break-action.md) | Post casual updates or chat in the break room. |
+| **"Meeting Comment"** | [ai-comment-meeting-action.md](.ai-doc/actions/ai-comment-meeting-action.md) | Post formal updates in the meeting room. |
 
-> **Pro Tip**: Always check `.ai-doc-smart/actions/README.md` for the full list if you are unsure.
+> **Pro Tip**: Always check `.ai-doc/actions/README.md` for the full list if you are unsure.
 
 ## 🧭 Navigation Strategy (Where to look)
 | Escopo | Leia primeiro | Por quê |
 | --- | --- | --- |
-| **Workflow/Processo** | `.ai-doc-smart/manual/04-guia-workflow-hibrido.md` | O ciclo de vida de tasks e colaboração Humano-IA. |
+| **Workflow/Processo** | `.ai-doc/manual/04-guia-workflow-hibrido.md` | O ciclo de vida de tasks e colaboração Humano-IA. |
 | **Frontend/UI** | `docs/00--intro/ai-agents-ui-guide.md` | Wrappers (FieldInput/AppModal), Tailwind v4 e padrões de feedback. |
 | **Backend/Serviços** | `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md` | Service Layer, Repositories, FormRequests. |
 | **Banco/Migrações** | `docs/40--tech-manual/20--project-architecture-patterns/database-patterns/migrations.md` | Naming, FK, soft deletes em Postgres. |
@@ -718,7 +718,7 @@ If you encounter an error that contradicts the documentation or if you fix a bug
 >- **Golden Rule**: The documentation is not a static archive; it is a living part of the codebase. A fix is not complete until the docs reflect it.
 
 ## 🔁 Manutenção & Sincronização
-1. Após qualquer ajuste neste arquivo, execute `node .ai-doc-smart/scripts/update-ai-rules.js` (ver [ai-config-action](.ai-doc-smart/actions/ai-config-action.md)) para propagar para `.windsurfrules`, `.cursor/rules/rules-agents.mdc`, `.trae/rules/project_rules.md` e `.github/copilot-instructions.md`.
+1. Após qualquer ajuste neste arquivo, execute `node .ai-doc/scripts/update-ai-rules.js` (ver [ai-config-action](.ai-doc/actions/ai-config-action.md)) para propagar para `.windsurfrules`, `.cursor/rules/rules-agents.mdc`, `.trae/rules/project_rules.md` e `.github/copilot-instructions.md`.
 2. Confirme que os arquivos foram atualizados (git diff, timestamps ou log do script).
 3. Comunique o time usando o modelo indicado na ação (`✨ Regras de IA Sincronizadas`).
 

@@ -45,3 +45,5 @@ AGENTS.md
 docs-to-mv
 .prints
 *.bak
+.bak
+*/**/.bak

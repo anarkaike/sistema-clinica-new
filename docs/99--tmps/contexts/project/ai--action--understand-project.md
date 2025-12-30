@@ -10,7 +10,7 @@ Siga rigorosamente este roteiro para executar esta ação:
 Execute o script de análise que varre o sistema de arquivos e o git:
 
 ```bash
-node .ia-doc/scripts/analyze-project.js
+node .ai-doc/scripts/analyze-project.js
 ```
 
 ### 2. 📥 Leitura de Dados
@@ -22,7 +22,7 @@ Após a execução, leia o conteúdo do arquivo gerado na raiz do projeto:
 
 ### 3. 🧠 Processamento e Síntese
 
-Com os dados em "memória", combine-os com seu conhecimento dos conceitos centrais (`.ia-doc/concepts/`) e elabore um resumo executivo contendo:
+Com os dados em "memória", combine-os com seu conhecimento dos conceitos centrais (`.ai-doc/concepts/`) e elabore um resumo executivo contendo:
 
 1.  **Estado do Código**: Quais linguagens dominam? Qual o volume de testes?
 2.  **Estado do Trabalho**: O que está sendo feito agora? (Baseado nas tasks "In Dev").
