@@ -10,13 +10,13 @@
 Confirme que você tem acesso aos arquivos de configuração:
 *   **Fonte de Estratégia**: `.ai-doc/manual/10--agents/strategy-and-rules.md`
 *   **Payload de Conteúdo**: `.ai-doc/ai-instructions.md`
-*   **Script de Sincronização**: `.ai-doc/scripts/update-ai-rules.js`
+*   **Script de Sincronização**: `.ai-doc/scripts/update-ai-rules.cjs`
 
 ### 2. 🚀 Execução do Script
 Execute o comando abaixo para propagar as regras:
 
 ```bash
-node .ai-doc/scripts/update-ai-rules.js
+node .ai-doc/scripts/update-ai-rules.cjs
 ```
 
 ### 3. 🔍 Verificação
