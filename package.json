@@ -36,7 +36,13 @@
     "i18n:restore-invalid": "node ./scripts/restore-i18n-invalid.js",
     "postbuild": "npm run i18n:sync",
     "db:fresh": "php artisan migrate:fresh --seed",
-    "db:fresh-env": "bash scripts/fresh-env.sh"
+    "db:fresh-env": "bash scripts/fresh-env.sh",
+    "ai:lint": "node .ia-doc/scripts/lint-docs.js",
+    "ai:dashboard": "node .ia-doc/scripts/generate-dashboard.js",
+    "ai:analyze": "node .ia-doc/scripts/analyze-project.js",
+    "ai:fix-warnings": "node .ia-doc/scripts/fix-docs-warnings.js",
+    "ai:gen-docs": "node .ia-doc/scripts/generate-docs.js",
+    "ai:update-rules": "node .ia-doc/scripts/update-ai-rules.js"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",

@@ -65,7 +65,7 @@ Crie (ou atualize) o arquivo na pasta `docs/10--tasks/33--in-dev/` (como uma tas
 
 **Nome Sugerido**: `docs/10--tasks/33--in-dev/{PERSONA}--ANALISE-{YYYYMMDD}--{TOPICO}.md`
 
-**Estrutura do Documento (Use template `04-analysis-rfc.md`):**
+**Estrutura do Documento (Use template `TPL--DOC--analysis-rfc.md`):**
 1.  **Problema/Contexto**: O que motivou a análise.
 2.  **Estado Atual**: Como o sistema funciona hoje.
 3.  **Opções de Solução**: Liste alternativas (Prós e Contras).

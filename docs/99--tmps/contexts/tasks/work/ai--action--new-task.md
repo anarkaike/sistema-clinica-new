@@ -79,7 +79,7 @@ Se a task não existir (ou for criada a partir de backlog/análise), defina o no
 
 ### 5. 📄 Geração do Arquivo
 
-Crie o arquivo usando o template padrão de tasks (`.ai-doc-smart/templates/03-task-feature.md` ou equivalente).
+Crie o arquivo usando o template padrão de tasks (`.ia-doc/templates/TPL--TASK--feature.md` ou equivalente).
 
 **Conteúdo Obrigatório no Frontmatter:**
 ```yaml

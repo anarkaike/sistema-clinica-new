@@ -26,6 +26,9 @@ A documentação é vasta, então aqui vai um roteiro sugerido dependendo do seu
 ### 🚀 Sou novo aqui!
 Se você acabou de chegar, o ideal é começar entendendo o **[básico e a visão geral](00--intro/README.md)** do projeto. Lá explicamos as regras da casa e como interagir com o código. Depois, dê uma olhada no nosso **[guia de primeiros passos](30--user-manual/00--getting-started.md)** para ver o sistema rodando.
 
+### 🤖 Manual do Operador (IA + Humano)
+Nossa metodologia de trabalho é única e altamente automatizada. Acesse o **[Manual do Operador](../.ia-doc/manual/README.md)** para entender como colaborar com nossas IAs, usar os scripts de automação (Linter, Dashboard) e seguir a filosofia "Docs First".
+
 ### 🏗️ Quero entender a Arquitetura
 Para os engenheiros de software de plantão, preparamos um **[manual técnico completo](40--tech-manual/README.md)**. Nele, dissecamos nossa **[arquitetura e padrões](40--tech-manual/20--project-architecture-patterns/README.md)**, explicamos como funciona o **[Backend Service Layer](40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)** e o **[Frontend Modular Monolith](40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**, e detalhamos nossa estratégia de **[Multi-Tenancy](40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**.
 
@@ -58,7 +61,7 @@ Nossa documentação segue uma **Filosofia de "Docs as Code"**, onde a documenta
 #### 📄 Detalhamento dos Templates
 Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicação de seus blocos internos.
 
-##### 1. Folder README ([`00-folder-readme.md`](doc-templates/00-folder-readme.md))
+##### 1. Folder README ([`TPL--DOC--folder-readme.md`](doc-templates/TPL--DOC--folder-readme.md))
 *   **Propósito**: Atuar como o "Index" ou "Capa" de cada diretório. Nenhum diretório deve existir sem um README explicativo.
 *   **Visão**: Quem entra na pasta deve entender em 5 segundos: O que tem aqui? Quem cuida disso? O que é importante?
 *   **Estrutura Interna**:
@@ -66,7 +69,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `📑 Conteúdo`: Lista curada dos arquivos mais importantes (não liste tudo, apenas o vital).
     *   `🤝 Convenções Locais`: Regras que só valem ali (ex: "Aqui usamos Snake Case").
 
-##### 2. Entidade de Dados ([`01-entity.md`](doc-templates/01-entity.md))
+##### 2. Entidade de Dados ([`TPL--DOC--entity.md`](doc-templates/TPL--DOC--entity.md))
 *   **Propósito**: Documentar um "Objeto de Negócio" (Model) de ponta a ponta (Banco -> Backend -> Frontend).
 *   **Visão**: Eliminar a necessidade de abrir o banco de dados para entender uma tabela.
 *   **Estrutura Interna**:
@@ -75,7 +78,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🔒 Regras & Policies`: Quem pode criar, editar, ver? (Authorization).
     *   `💻 Implementação`: Rotas da API, Observers, e onde estão os arquivos Vue relacionados.
 
-##### 3. Padrão Técnico ([`02-tech-pattern.md`](doc-templates/02-tech-pattern.md))
+##### 3. Padrão Técnico ([`TPL--DOC--tech-pattern.md`](doc-templates/TPL--DOC--tech-pattern.md))
 *   **Propósito**: Registrar decisões de arquitetura e padrões de código (ADRs - Architecture Decision Records).
 *   **Visão**: Evitar "re-inventar a roda" e debates circulares. Se decidimos um padrão, ele vira lei.
 *   **Estrutura Interna**:
@@ -84,7 +87,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🛠 Implementação`: Como fazer na prática (Snippets de código, estrutura de pastas).
     *   `⚠️ Anti-Patterns`: O que **NÃO** fazer. Vacinas contra erros comuns.
 
-##### 4. Tarefa / Feature ([`03-task-feature.md`](doc-templates/03-task-feature.md))
+##### 4. Tarefa / Feature ([`TPL--TASK--feature.md`](doc-templates/TPL--TASK--feature.md))
 *   **Propósito**: Especificação técnica de uma demanda antes de escrever código (Tech Spec).
 *   **Visão**: "Pensar antes de codar". Reduzir retrabalho alinhando expectativas técnicas e de negócio.
 *   **Estrutura Interna**:
@@ -92,7 +95,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🛠 Plano de Implementação`: Checklist técnico dividido em Backend, Frontend e Validação.
     *   `❓ Dúvidas & Riscos`: Mapeamento prévio de bloqueios (ex: dependência de API externa).
 
-##### 5. Análise / RFC ([`04-analysis-rfc.md`](doc-templates/04-analysis-rfc.md))
+##### 5. Análise / RFC ([`TPL--DOC--analysis-rfc.md`](doc-templates/TPL--DOC--analysis-rfc.md))
 *   **Propósito**: Investigação profunda de problemas complexos ou propostas de grandes mudanças (Request for Comments).
 *   **Visão**: Debugar com método científico (Hipótese -> Teste -> Conclusão).
 *   **Estrutura Interna**:
@@ -101,7 +104,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🔍 Processo`: Diário de bordo da investigação (Logs, Queries, Tentativas).
     *   `💡 Conclusão`: Veredito final e recomendação de correção.
 
-##### 6. Guia do Usuário ([`05-user-guide.md`](doc-templates/05-user-guide.md))
+##### 6. Guia do Usuário ([`TPL--DOC--user-guide.md`](doc-templates/TPL--DOC--user-guide.md))
 *   **Propósito**: Ensinar o usuário final a realizar uma tarefa no sistema.
 *   **Visão**: Empatia total. Linguagem simples, sem "technobabble" (jargão técnico).
 *   **Estrutura Interna**:
@@ -109,7 +112,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `📸 Screenshots`: Imagens ilustrativas (obrigatório).
     *   `❓ FAQ / Troubleshooting`: "Se der erro, faça isso". Antecipar frustrações.
 
-##### 7. Bug Report ([`06-bug-error.md`](doc-templates/06-bug-error.md))
+##### 7. Bug Report ([`TPL--TASK--bug-fix.md`](doc-templates/TPL--TASK--bug-fix.md))
 *   **Propósito**: Padronizar o relato de erros para facilitar a reprodução e correção.
 *   **Visão**: Um bug mal relatado é um bug não corrigido. Fatos > Opiniões.
 *   **Estrutura Interna**:
@@ -117,7 +120,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `📸 Evidências`: Prints, Logs do Backend, Logs do Console (obrigatório).
     *   `🕵️‍♂️ Análise Técnica`: Espaço para o dev documentar a causa raiz (Root Cause Analysis).
 
-##### 8. Regra de Negócio ([`07-business-rule.md`](doc-templates/07-business-rule.md))
+##### 8. Regra de Negócio ([`TPL--DOC--business-rule.md`](doc-templates/TPL--DOC--business-rule.md))
 *   **Propósito**: Isolar e documentar uma lógica de negócio complexa e reutilizável.
 *   **Visão**: Regras de negócio não devem ficar escondidas em `if/else` no código. Devem ser explícitas.
 *   **Estrutura Interna**:
@@ -125,7 +128,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🧪 Cenários (Gherkin)`: "Dado que... Quando... Então...". Testes de aceitação legíveis.
     *   `💻 Implementação`: Onde essa regra vive no código (Service/Class) e snippet.
 
-##### 9. Item de Tech Stack ([`08-tech-stack-item.md`](doc-templates/08-tech-stack-item.md))
+##### 9. Item de Tech Stack ([`TPL--DOC--tech-stack.md`](doc-templates/TPL--DOC--tech-stack.md))
 *   **Propósito**: Justificar e explicar o uso de uma tecnologia específica no projeto.
 *   **Visão**: Cada dependência é um compromisso. Precisamos saber por que "casamos" com ela.
 *   **Estrutura Interna**:
@@ -197,8 +200,8 @@ Acervo histórico do projeto. **[README Legado](90--legacies/README.md)**.
 Arquivos temporários e descartáveis. **[README Temp](99--tmps/README.md)** e configurações efêmeras.
 
 ### [`doc-templates`](doc-templates/) (Modelos)
-Templates padronizados para manter a consistência da documentação. **[README Templates](doc-templates/README.md)**.
-Modelos disponíveis: **[Readme de Pasta](doc-templates/00-folder-readme.md)**, **[Entidade](doc-templates/01-entity.md)**, **[Padrão Técnico](doc-templates/02-tech-pattern.md)**, **[Tarefa/Feature](doc-templates/03-task-feature.md)**, **[RFC/Análise](doc-templates/04-analysis-rfc.md)**, **[Guia do Usuário](doc-templates/05-user-guide.md)**, **[Bug/Erro](doc-templates/06-bug-error.md)**.
+Templates padronizados para manter a consistência da documentação. **[README Templates](../.ia-doc/templates/README.md)**.
+Modelos disponíveis: **[Readme de Pasta](../.ia-doc/templates/TPL--DOC--folder-readme.md)**, **[Entidade](../.ia-doc/templates/TPL--DOC--entity.md)**, **[Padrão Técnico](../.ia-doc/templates/TPL--DOC--tech-pattern.md)**, **[Tarefa/Feature](../.ia-doc/templates/TPL--TASK--feature.md)**, **[RFC/Análise](../.ia-doc/templates/TPL--DOC--analysis-rfc.md)**, **[Guia do Usuário](../.ia-doc/templates/TPL--DOC--user-guide.md)**, **[Bug/Erro](../.ia-doc/templates/TPL--TASK--bug-fix.md)**.
 
 ---
 
@@ -328,17 +331,17 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
     - **[`99--tmps/`](99--tmps/)** _(Temporários)_
         - [`README.md`](99--tmps/README.md): Área de arquivos temporários e descartáveis.
         - [`theme.json`](99--tmps/theme.json): Configuração de tema temporária.
-    - **[`doc-templates/`](doc-templates/)** _(Modelos de Documentação)_
-        - [`README.md`](doc-templates/README.md): Guia de uso dos templates.
-        - [`00-folder-readme.md`](doc-templates/00-folder-readme.md): Template para README de diretório.
-        - [`01-entity.md`](doc-templates/01-entity.md): Template para documentação de Entidade.
-        - [`02-tech-pattern.md`](doc-templates/02-tech-pattern.md): Template para Padrão Técnico.
-        - [`03-task-feature.md`](doc-templates/03-task-feature.md): Template para Tarefa ou Feature.
-        - [`04-analysis-rfc.md`](doc-templates/04-analysis-rfc.md): Template para RFC ou Análise Técnica.
-        - [`05-user-guide.md`](doc-templates/05-user-guide.md): Template para Guia do Usuário.
-        - [`06-bug-error.md`](doc-templates/06-bug-error.md): Template para Relatório de Bug/Erro.
-        - [`07-business-rule.md`](doc-templates/07-business-rule.md): Template para Regra de Negócio.
-        - [`08-tech-stack-item.md`](doc-templates/08-tech-stack-item.md): Template para Item de Stack Tecnológica.
+    - **[`.ia-doc/templates/`](../.ia-doc/templates/)** _(Templates)_
+        - [`README.md`](../.ia-doc/templates/README.md): Guia de uso dos templates.
+        - [`TPL--DOC--folder-readme.md`](../.ia-doc/templates/TPL--DOC--folder-readme.md): Template para README de diretório.
+        - [`TPL--DOC--entity.md`](../.ia-doc/templates/TPL--DOC--entity.md): Template para documentação de Entidade.
+        - [`TPL--DOC--tech-pattern.md`](../.ia-doc/templates/TPL--DOC--tech-pattern.md): Template para Padrão Técnico.
+        - [`TPL--TASK--feature.md`](../.ia-doc/templates/TPL--TASK--feature.md): Template para Tarefa ou Feature.
+        - [`TPL--DOC--analysis-rfc.md`](../.ia-doc/templates/TPL--DOC--analysis-rfc.md): Template para RFC ou Análise Técnica.
+        - [`TPL--DOC--user-guide.md`](../.ia-doc/templates/TPL--DOC--user-guide.md): Template para Guia do Usuário.
+        - [`TPL--TASK--bug-fix.md`](../.ia-doc/templates/TPL--TASK--bug-fix.md): Template para Relatório de Bug/Erro.
+        - [`TPL--DOC--business-rule.md`](../.ia-doc/templates/TPL--DOC--business-rule.md): Template para Regra de Negócio.
+        - [`TPL--DOC--tech-stack.md`](../.ia-doc/templates/TPL--DOC--tech-stack.md): Template para Item de Stack Tecnológica.
 ---
 
 <div align="center">
