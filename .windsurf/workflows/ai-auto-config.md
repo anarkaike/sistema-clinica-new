@@ -1,5 +1,6 @@
 ---
-description: Execute protocol
+description: Protocolo: Manutenção nas instruções dos Agentes de IAs das IDEs (Windsurf, TRAE, Cursor, etc)
+auto_execution_mode: 1
 ---
 # Execute Protocol: ai-auto-config
 
