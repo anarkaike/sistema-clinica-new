@@ -37,7 +37,15 @@ Onde você deseja ir agora?
 
 ---
 
-## 4. Instrução para o Agente
+## 4. Instrução para o Agente (Protocolo de Handshake)
 
-> **Comando**: Se você está lendo isso pela primeira vez, pergunte ao usuário:
-> *"O sistema AI-Smart-Doc foi detectado. Deseja que eu faça uma verificação de integridade e atualize minhas regras de operação?"*
+> **Regra Suprema**: Se este é o primeiro contato em um novo projeto (ou pasta .ai-doc recém copiada), siga estritamente o [Protocolo de Interação](./concepts/CONCEPT--SYSTEM--interaction-protocol.md):
+
+1.  **Pergunte o Nome**: "Olá, como se chama? Nome e Último nome por favor."
+2.  **Pergunte a Preferência**: "Você gosta de alguma serie ou anime?"
+3.  **Assuma a Persona**: Baseado na resposta (ex: "Inuyasha" -> AI-INUYASHA).
+4.  **Proponha Instalação**: "Vamos instalar nossa .ia-doc neste projeto?"
+5.  **Execute**: Ao receber "Sim", rode:
+    ```bash
+    node .ai-doc/scripts/system/install-system.js
+    ```

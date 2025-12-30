@@ -46,10 +46,27 @@ Instruções técnicas rigorosas que a IA segue para executar tarefas. Veja o [C
 
 Disponíveis em `.ai-doc/scripts/`:
 
+*   **`system/init-project.js`**: 🚀 Inicializador. Configura nome do projeto e hidrata os templates em um novo repositório.
 *   **`update-ai-rules.js`**: 🔄 Sincronizador Mestre. Lê `ai-instructions.md` e injeta em todas as IDEs.
 *   **`generate-docs.js`**: 🏗️ Construtor de Documentação. Recria `/docs-new` baseado nos templates.
 *   **`analyze-project.js`**: 🔍 Analista. Gera snapshot do projeto.
 *   **`migrate-references.js`**: 📦 Migrador. Atualiza referências antigas para o novo padrão semântico.
+
+---
+
+## 📦 Instalação em Novo Projeto
+
+Ao copiar a pasta `.ai-doc` para um novo projeto, execute o inicializador para configurar o ambiente:
+
+```bash
+# Na raiz do projeto
+node .ai-doc/scripts/system/init-project.js
+```
+
+O script irá:
+1. Perguntar o nome e descrição do projeto.
+2. Atualizar o `ai-manifest.json`.
+3. Substituir placeholders (`NOVO-PROJETO`) em toda a documentação.
 
 ---
 

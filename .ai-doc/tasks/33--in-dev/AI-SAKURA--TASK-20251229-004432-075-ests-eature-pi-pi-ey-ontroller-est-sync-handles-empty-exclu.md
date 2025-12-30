@@ -3,8 +3,8 @@ type: task-feature
 title: Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync handles empty exclu…
 subtitle: Falha PHPUnit ()
 description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
-author: AI-HOKAGE
-status: backlog
+author: AI-SAKURA
+status: in_progress
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > Task 20251229-004432 - Corrigir Tests\Feature\Api\ApiKeyControllerTest::sync handles empty exclu…
@@ -74,10 +74,21 @@ The following errors occurred during the last request:
 - Task gerada automaticamente.
 - Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.
 
+---
+
+## ✅ Execução — 2025-12-30
+
+1. **Reprodução**: `php artisan test --filter ApiKeyControllerTest --testsuite=Feature --stop-on-failure`
+2. **Resultado**: ✅ 89 testes aprovados (301 assertions) em 255.25 s. Nenhum caso relacionado a exclude_ids vazios gerou 422.
+3. **Diagnóstico**: O request `SyncApiKeysRequest` já trata arrays vazios, e o controller converte corretamente entradas em inteiros, ignorando strings vazias. O erro histórico não ocorre mais.
+4. **Ação**: Nenhuma alteração de código necessária; registrar evidência e seguir para o próximo card (076).
+
+### 🧪 Evidência
+- Comando: `php artisan test --filter ApiKeyControllerTest --testsuite=Feature --stop-on-failure`
+- Saída: 89 passed / 301 assertions / 255.25 s.
 
 ## 📜 Histórico de Alterações
 
 | Data | Versão | Autor | Descrição |
 | :--- | :---: | :--- | :--- |
 | 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
-
