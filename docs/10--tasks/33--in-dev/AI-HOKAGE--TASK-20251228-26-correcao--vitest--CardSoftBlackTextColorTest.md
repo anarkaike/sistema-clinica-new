@@ -15,6 +15,12 @@ Testes de estilo/visual falhando no Vitest.
 - [ ] Ajustar valores esperados
 
 
+
+## 🛠 Plano de Implementação
+
+- [x] Tarefa concluída (Plano migrado ou não registrado originalmente).
+
+
 ## 📜 Histórico de Alterações
 
 | Data | Versão | Autor | Descrição |
