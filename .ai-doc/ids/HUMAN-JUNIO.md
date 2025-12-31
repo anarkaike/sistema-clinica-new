@@ -24,6 +24,15 @@ Sou Junio, desenvolvedor full-stack no projeto Alpha Clinic. Tenho experiência 
 > [!TIP]
 > **Dica**: Este espaço é para você compartilhar quem é além do código. Ajuda agentes de IA a entenderem seu estilo de trabalho e perspectivas únicas.
 
+---
+
+## 🧾 ClickUp
+
+- **Nome:** Junio de Almeida Vitorino  
+- **ClickUp ID:** `84066885`  
+- **E-mail:** `anarkaike@gmail.com`  
+- **Spaces principais:** *Junio Pessoal*, *teste*
+
 ## 🧠 Pensamentos Atuais
 
 ### Arquitetura & Design
