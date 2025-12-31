@@ -49,6 +49,7 @@
     "ai:install-hooks": "node .ai-doc/scripts/system/install-hooks.js",
     "ai:clean-backups": "node .ai-doc/scripts/system/clean-backups.js",
     "ai:presence": "node .ai-doc/scripts/system/presence.js",
+    "ai:clickup-merge": "node .ai-doc/scripts/system/clickup-merge.js",
     "ai:presence:stop-all": "node .ai-doc/scripts/system/presence.js stop --all",
     "ai:export-kernel": "node .ai-doc/scripts/system/generate-new-ai-doc.js",
     "ai:validate-kernel": "node .ai-doc/scripts/test/validate-kernel-structure.js",

@@ -38,6 +38,16 @@ status: active
 
 ---
 
+## 🧾 Dados do ClickUp
+
+- **Nome completo:** [Nome listado no ClickUp]
+- **ID da conta:** `[ID numérico]`
+- **Email cadastrado:** [e-mail usado para login]
+- **Spaces principais:** [Lista de espaços relevantes]
+- **Observações:** [Qualquer outra informação útil, como teams, cargos ou tags]
+
+---
+
 ## 🎭 Especialidades & Personalidade
 
 ### 🎯 Especialidades Técnicas

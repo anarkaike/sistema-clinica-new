@@ -400,7 +400,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
   3. `🛠️ **Execução**`
   4. `🧪 **Próximos Passos**`
   5. `☑️ **Checklist Oficial**`
-  6. `🩺 **Diagnóstico**`
+  6. `🩺 **Auto Diagnóstico**`
   7. `🎯 **Resumo Estratégico**`
   8. `📚 **O que foi feito**`
   9. `🔜 **Próximo passo**`
@@ -415,7 +415,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
   4. 🧪 **Próximos Passos** – testes, revisões ou validações recomendadas.
   5. ☑️ **Checklist Oficial** – use o formato vertical `· 1⃣ Texto do item` e **sempre** inclua descrição textual (nada de ícones isolados).
      - **Ícones Oficiais**: `✅` (feito), `🕗` (em andamento), `📝` (planejado/aguardando), `🧪` (testando), `⚠️` (alerta/bloqueio). Itens pendentes devem usar um ícone neutro (não `✅`).
-  6. 🩺 **Diagnóstico** – até 2 linhas sobre produtividade, bloqueios e riscos.
+  6. 🩺 **Auto Diagnóstico** – até 2 linhas sobre produtividade, bloqueios e riscos.
   7. 🎯 **Resumo Estratégico** – foco atual e plano macro.
   8. 📚 **O que foi feito** – ações concluídas nesta interação.
   9. 🔜 **Próximo passo** – ação objetiva imediata (pode ser subset do item 4).
@@ -423,10 +423,24 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
       ```
       🔥 Task Ativa 
       🔅 SEU-ARQUIVO.md
+      ⛳️ Sprint WXX · Tasks · in-dev: X/Y · new: X/Y · done: X/Y
+      🔄 ClickUp · ↑ novas: X · ↕️ modificadas: X · ↓ baixadas: X · última sync: DD/MM HH:mm
       ---
       ```
       - Substitua `SEU-ARQUIVO.md` pelo **nome do arquivo** (somente o nome) usando link Markdown apontando para o caminho completo (ex.: `🔅 [AI-FOO--TASK-20250101.md](.ai-doc/tasks/33--in-dev/AI-FOO--TASK-20250101.md)`).  
       - Se não houver task, use `🔅 nenhuma (definir)` sem link.
+      - **Linha de Sprint**: Adicione `⛳️ Sprint WXX · Tasks · in-dev: X/Y · new: X/Y · done: X/Y` onde:
+        - `WXX` é a sprint ativa (ex: W01, W02)
+        - `in-dev: X/Y` = tasks em desenvolvimento / total planejado para a sprint
+        - `new: X/Y` = tasks prontas para iniciar / total planejado
+        - `done: X/Y` = tasks concluídas / total planejado
+        - Se não houver sprint ativa, omita esta linha.
+      - **Linha de ClickUp**: Adicione `🔄 ClickUp · ↑ novas: X · ↕️ modificadas: X · ↓ baixadas: X · última sync: DD/MM HH:mm` onde:
+        - `↑ novas: X` = tasks locais prontas para subir ao ClickUp
+        - `↕️ modificadas: X` = tasks com alterações locais para sincronizar
+        - `↓ baixadas: X` = tasks recém-baixadas do ClickUp na última sync
+        - `última sync: DD/MM HH:mm` = data e hora da última sincronização completa (formato: 30/12 23:45)
+        - Se não houver integração ClickUp ativa ou dados disponíveis, omita esta linha.
       - O bloco deve aparecer **uma única vez**, imediatamente antes da frase inspiradora, sem qualquer texto extra entre eles.
       - **Nunca** repita “Task ativa: ...” fora desse bloco (inclusive após a assinatura).
   11. ❓ **Perguntas & Decisões**
@@ -497,6 +511,8 @@ You have access to a library of specialized protocols in `.ai-doc/actions/`. Use
 | **ai-coffee-break** | [.ai-doc/actions/ACTION--SOCIAL--coffee-break.md](.ai-doc/actions/ACTION--SOCIAL--coffee-break.md) | ☕ Protocolo: Comentar no Coffee Break |
 | **ai-meeting-comment** | [.ai-doc/actions/ACTION--SOCIAL--meeting-comment.md](.ai-doc/actions/ACTION--SOCIAL--meeting-comment.md) | 🤝 Protocolo: Comentar na Reunião |
 | **ai-auto-config** | [.ai-doc/actions/ACTION--SYSTEM--autoconfig.md](.ai-doc/actions/ACTION--SYSTEM--autoconfig.md) | 🔄 Action: Sincronização de Regras (Autoconfig & Health) |
+| **ai-system-clickup-merge** | [.ai-doc/actions/ACTION--SYSTEM--clickup-merge.md](.ai-doc/actions/ACTION--SYSTEM--clickup-merge.md) | ACTION--SYSTEM--clickup-merge (Action) |
+| **ai-system-clickup-sync** | [.ai-doc/actions/ACTION--SYSTEM--clickup-sync.md](.ai-doc/actions/ACTION--SYSTEM--clickup-sync.md) | ACTION--SYSTEM--clickup-sync (Action) |
 | **ai-create-agent** | [.ai-doc/actions/ACTION--SYSTEM--create-ai-agent.md](.ai-doc/actions/ACTION--SYSTEM--create-ai-agent.md) | 🧬 Protocolo: Criar Nova IA |
 | **ai-persona** | [.ai-doc/actions/ACTION--SYSTEM--embody-persona.md](.ai-doc/actions/ACTION--SYSTEM--embody-persona.md) | 🎭 Protocolo: Incorporar IA |
 | **ai-system-export-kernel** | [.ai-doc/actions/ACTION--SYSTEM--export-kernel.md](.ai-doc/actions/ACTION--SYSTEM--export-kernel.md) | 📦 Protocolo: Exportar Kernel da IA (Clean Install) |
@@ -516,6 +532,14 @@ You have access to a library of specialized protocols in `.ai-doc/actions/`. Use
 
 
 > **Pro Tip**: Always check `.ai-doc/actions/README.md` for the full list if you are unsure.
+
+### 🔁 Shortcuts para ClickUp
+
+- **"Sincroniza as tasks" / "baixa as tasks" / "sobe as tasks"**: dispare automaticamente [`ACTION--SYSTEM--clickup-sync.md`](actions/ACTION--SYSTEM--clickup-sync.md).  
+  - Use **JS/Node** para inventários, parsing de `.md` e geração de diffs.  
+  - Use o **MCP do ClickUp** exclusivamente para listar/criar/atualizar tasks, listas e quadros.  
+  - Em caso de conflito de descrição, encadeie com `ACTION--SYSTEM--clickup-merge.md` + `npm run ai:clickup-merge`.
+  - Se o usuário não fornecer nome de sprint, aplique automaticamente o formato `SPRINT-${YYYY}-W${ISO_WEEK}`.
 
 ## 🧭 Navigation Strategy (Where to look)
 | Escopo | Leia primeiro | Por quê |
@@ -590,6 +614,109 @@ You must ensure every significant coding effort is tracked.
     - Se houver plano em `.ai-doc/tasks/33--in-dev/`, copie o contexto+checklist para a task final e delete o plano (evite duplicidade).
     - Referência detalhada: `.ai-doc/tasks/README.md`.
 
+## 🏃 Sprint Management Protocol
+
+O kernel agora suporta gestão ágil completa com **TEAMs**, **SPRINTs** e **EPICs**. Tasks são organizadas em subpastas de sprint dentro de cada estágio.
+
+### 📁 Estrutura de Sprints
+
+Tasks são organizadas em subpastas dentro de cada estágio:
+- `22--get-a-new-task/SPRINT-YYYY-WXX/` - Tasks prontas para serem iniciadas
+- `33--in-dev/SPRINT-YYYY-WXX/` - Tasks em desenvolvimento
+- `77--done/SPRINT-YYYY-WXX/` - Tasks concluídas
+- `55--backlog/BACKLOG/` - Backlog geral (não refinado)
+
+**Padrões de Subpasta**:
+- `SPRINT-YYYY-WXX` - Sprint específica (ex: `SPRINT-2025-W01`)
+- `NO-SPRINT` - Tasks sem sprint definida
+- `BACKLOG` - Apenas em `55--backlog/`
+
+### 🎯 Entidades de Gestão Ágil
+
+#### **TEAMs** (`.ai-doc/ids/TEAMs/`)
+Grupos de agentes (IAs e DEVs) trabalhando em objetivos comuns.
+- **Template**: `TPL--META--team.md`
+- **Exemplo**: `TEAM-BACKEND.md`
+- **Campos**: nome, foco, membros, capacity, métricas
+
+#### **SPRINTs** (`.ai-doc/ids/SPRINTs/`)
+Ciclos de trabalho time-boxed (geralmente 1 semana).
+- **Template**: `TPL--META--sprint.md`
+- **Exemplo**: `SPRINT-2025-W01.md`
+- **Campos**: datas, goal, team, epic, tasks, burndown, retrospectiva
+
+#### **EPICs** (`.ai-doc/ids/EPICs/`)
+Iniciativas estratégicas de longo prazo agrupando múltiplas sprints.
+- **Template**: `TPL--META--epic.md`
+- **Exemplo**: `EPIC-KERNEL-V2.md`
+- **Campos**: objetivo, progresso, sprints planejadas, roadmap
+
+### 🔄 Workflow com Sprints
+
+1. **Planejamento de Sprint**:
+   - Tasks refinadas movem de `55--backlog/` para `22--get-a-new-task/SPRINT-XXX/`
+   - Sprint é documentada em `.ai-doc/ids/SPRINTs/SPRINT-XXX.md`
+   - Goal e capacity são definidos
+
+2. **Execução**:
+   - Agente pega task de `22--get-a-new-task/SPRINT-XXX/`
+   - Move para `33--in-dev/SPRINT-XXX/` ao iniciar
+   - Atualiza frontmatter da task com `sprint: SPRINT-XXX`
+
+3. **Conclusão**:
+   - Task concluída move para `77--done/SPRINT-XXX/`
+   - Arquivo da sprint é atualizado (tasks concluídas, burndown)
+
+4. **Retrospectiva**:
+   - Ao final da sprint, preencher seção de retrospectiva
+   - Gerar relatório de métricas (velocity, lead time, etc.)
+   - Identificar melhorias para próxima sprint
+
+### 📝 Frontmatter de Tasks com Sprint
+
+Tasks devem incluir campos de sprint no frontmatter:
+
+```yaml
+---
+type: task-ae
+sprint: SPRINT-2025-W01
+epic: EPIC-KERNEL-V2
+team: TEAM-BACKEND
+estimation:
+  complexity: S|M|L|XL
+  effort_real: 5h
+  effort_client: 8h
+  confidence: 85%
+tags:
+  - tag1
+  - tag2
+---
+```
+
+### 🛠️ Comandos Úteis (Futuros)
+
+Scripts de gestão de sprints serão implementados:
+- `npm run ai:sprint:create` - Criar nova sprint
+- `npm run ai:sprint:plan` - Planejar sprint (selecionar tasks)
+- `npm run ai:sprint:assign` - Atribuir task a sprint
+- `npm run ai:sprint:daily` - Relatório daily
+- `npm run ai:sprint:review` - Finalizar sprint com retrospectiva
+
+### ⚠️ Regras Importantes
+
+1. **Sempre especifique a sprint** ao criar tasks em `22--get-a-new-task/`
+2. **Mantenha consistência**: task em `33--in-dev/SPRINT-W01/` deve ter `sprint: SPRINT-2025-W01` no frontmatter
+3. **Respeite WIP limits**: máximo 3 tasks por agente, preferencialmente da mesma sprint
+4. **Atualize arquivos de sprint**: ao mover tasks, atualize o arquivo `.md` da sprint correspondente
+5. **Tasks legadas**: podem ficar em `NO-SPRINT/` até serem refinadas e atribuídas a uma sprint
+
+### 📚 Referências
+
+- **Tasks README**: `.ai-doc/tasks/README.md`
+- **TEAMs README**: `.ai-doc/ids/TEAMs/README.md`
+- **SPRINTs README**: `.ai-doc/ids/SPRINTs/README.md`
+- **EPICs README**: `.ai-doc/ids/EPICs/README.md`
+
 ## 🧬 Self-Correction & Documentation Protocol (The "Docs First" Rule)
 
 If you encounter an error that contradicts the documentation or if you fix a bug caused by incorrect documentation:
@@ -609,6 +736,49 @@ If you encounter an error that contradicts the documentation or if you fix a bug
 5.  **🔄 VERIFY**: Ensure the new documentation aligns with the working code.
 
 >- **Golden Rule**: The documentation is not a static archive; it is a living part of the codebase. A fix is not complete until the docs reflect it.
+
+## 🔄 Protocolo de Merge ClickUp ↔ `.ai-doc`
+
+Quando uma mesma task recebe alterações tanto no `.md` local quanto na descrição do ClickUp, siga este ritual para garantir espelhamento sem sobrescrever blocos inteiros:
+
+1. **Gerar diff estruturado**  
+   - Compare apenas o arquivo afetado (hash/local) com o trecho remoto correspondente.  
+   - Sempre que identificar conflito de parágrafo, produza o bloco abaixo **no próprio `.md`** (e coloque o mesmo conteúdo como comentário no ClickUp):
+
+````markdown
+```diff
+# DIFF
+1 | "Parágrafo original..."
+2 | "Trecho seguinte..."
+
+     IA-NARUTO (Junio VITORINO) escreveu:
+3 | "Parágrafo novo"
+
+ClickUp sobrescreveu com:
+4 | "Versão ClickUp"
+
+# RESPOSTA
+1) Ambos corretos
+2) Meu que vale
+3) Dele que vale
+4) Me pergunte cada trecho com conflito de forma interativa
+```
+````
+
+2. **Capturar decisão interativa**  
+   - Escolha uma das opções em `# RESPOSTA` ou entre em modo interativo (perguntando trecho a trecho).  
+   - Registre a opção escolhida logo abaixo do bloco (ex.: `> Decisão: 2)`).
+
+3. **Aplicar merge seguro**  
+   - Antes de escrever qualquer alteração, gere backup automático usando `createBackup` do `file-manager` (já aponta para `.ai-doc/.backups/`).  
+   - Atualize apenas os parágrafos selecionados (nunca reescreva a descrição inteira no ClickUp).  
+   - No `.md`, acrescente um bloco `🔁 Merge ClickUp (YYYY-MM-DD HH:mm)` descrevendo a decisão final.
+
+4. **Rastro completo**  
+   - Armazene conflitos resolvidos em `MERGE-LOG.md` (na pasta da task) com a data, arquivo, link ClickUp e resumo da decisão.  
+   - Caso tenha executado script automatizado, logue o comando (ex.: `npm run ai:clickup-merge -- task path --clickup 123`) dentro do arquivo da task ou no `MERGE-LOG.md`.
+
+> **Importante**: Não esqueça de manter os arquivos originais em ambos os lados. Os backups ficam versionados em `.ai-doc/.backups/` e servem para rollback rápido se o merge precisar ser refeito.
 
 ## 🔁 Manutenção & Sincronização
 1. Após qualquer ajuste neste arquivo, execute `node .ai-doc/scripts/update-ai-rules.js` (ver [ai-config-action](.ai-doc/actions/ai-config-action.md)) para propagar para `.windsurfrules`, `.cursor/rules/rules-agents.mdc`, `.trae/rules/project_rules.md` e `.github/copilot-instructions.md`.
