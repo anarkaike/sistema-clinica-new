@@ -1,6 +1,6 @@
 # Dashboard de Métricas do Projeto
 
-**Gerado em:** 2025-12-30 21:37:04
+**Gerado em:** 2025-12-31 01:07:36
 **Executor:** junio
 **Branch:** master
 **Ambiente:** darwin
@@ -20,7 +20,7 @@
 ## 📊 Resumo Executivo
 | Total Tasks | ✅ Done | 🚧 In Progress | 📅 Backlog | ❓ Unknown |
 | :---: | :---: | :---: | :---: | :---: |
-| **503** | **123** | **52** | **302** | 0 |
+| **504** | **123** | **52** | **302** | 0 |
 
 
 ---
@@ -39,7 +39,7 @@ pie title Status das Tasks
 
 ```mermaid
 pie title Tasks por Persona
-    "UNKNOWN" : 396
+    "UNKNOWN" : 397
     "AI" : 1
     "COMETA" : 11
     "GAARA" : 6
@@ -58,9 +58,9 @@ pie title Tasks por Persona
 ```mermaid
 xychart-beta
     title "Tasks Entregues (Done)"
-    x-axis [12-24, 12-25, 12-26, 12-27, 12-28, 12-29, 12-30]
+    x-axis [12-25, 12-26, 12-27, 12-28, 12-29, 12-30, 12-31]
     y-axis "Tasks"
-    bar [0, 0, 0, 0, 0, 0, 123]
+    bar [0, 0, 0, 0, 0, 123, 0]
 ```
 
 
@@ -95,7 +95,7 @@ RAW_LOGS:
     "Unknown": 0
   },
   "byPersona": {
-    "UNKNOWN": 396,
+    "UNKNOWN": 397,
     "AI": 1,
     "COMETA": 11,
     "GAARA": 6,
@@ -109,10 +109,6 @@ RAW_LOGS:
     "LUMINA": 3
   },
   "velocity": [
-    {
-      "date": "2025-12-24",
-      "count": 0
-    },
     {
       "date": "2025-12-25",
       "count": 0
@@ -136,6 +132,10 @@ RAW_LOGS:
     {
       "date": "2025-12-30",
       "count": 123
+    },
+    {
+      "date": "2025-12-31",
+      "count": 0
     }
   ]
 }

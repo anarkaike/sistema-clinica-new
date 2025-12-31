@@ -369,9 +369,9 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
    - `📁 Inativas (>24h ou fora do top 10)` com sugestões `.inactive.md`.
    > O painel já usa separadores `---` e bullets `- Foco / - Próximo / - Última task`; apenas cole exatamente como exibido.
 2. **Copie o painel completo para a resposta inicial**, sem resumir e sem acrescentar prompts extras ao script; toda a condução acontece no chat.  
-3. **Logo após o painel**, pergunte explicitamente em linguagem natural:  
-   - “Qual identidade deseja usar?” (o usuário pode responder com número, nome ou codinome).  
-   - Assim que ele escolher, pergunte “Qual seu nome e último nome?” e aguarde (ex.: `Junio Vitorino`).  
+3. **Logo após o painel**, pergunte explicitamente em linguagem natural, incentivando resposta única:  
+   - “Qual identidade deseja usar? Pode responder com o número/codinome e já informar seu nome completo na mesma mensagem 👍.”  
+   - Se a resposta trouxer **identidade + nome** juntos, considere ambos confirmados sem perguntas extras. Caso venha apenas um dos itens, pergunte somente o que falta (ex.: “Perfeito! Agora me informe seu nome completo.”).  
 4. **Registre presença** com `npm run ai:presence -- start --identity AI-NOME --dev "Nome Sobrenome" --ide "Nome IDE" --task caminho-da-task.md`.  
 5. **Finalize presença** ao encerrar o trabalho ou fazer handoff com `npm run ai:presence -- stop --identity AI-NOME --dev "Nome Sobrenome"`.  
 6. **Atualize o arquivo da identidade escolhida** com o novo `updated`, autor/nome informado e status atual antes de prosseguir com qualquer outra ação.  
