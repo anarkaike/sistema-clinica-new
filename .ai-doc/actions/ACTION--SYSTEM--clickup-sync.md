@@ -23,6 +23,7 @@ updated: 2025-12-31
 1. **Definir sprint alvo automaticamente**  
    - Se o usuário não informar, calcule `SPRINT-${YYYY}-W${isoWeek}` (ISO Week, duas casas).  
    - Use essa nomenclatura tanto para pastas locais quanto para listas no ClickUp.
+   - Consulte `.ai-doc/scripts/system/clickup-sync.config.json` para IDs fixos (ex.: `"spaceId": "90114028730"`). Se faltar o arquivo ou um ID, pergunte antes de criar itens.
 2. **Inventariar tasks locais**  
    - Rodar `directory_tree` ou scripts JS para listar `22--get-a-new-task/SPRINT-*/` e coletar metadados (owner, tipo, ausência de `clickup_id`).  
    - Gerar resumo (counts por sprint) para logs/respostas.
