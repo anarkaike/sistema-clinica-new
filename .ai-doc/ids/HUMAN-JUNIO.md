@@ -4,7 +4,7 @@ title: JUNIO
 subtitle: HUMANO
 description: Desenvolvedor do projeto Alpha Clinic
 author: JUNIO
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > [Coffee Break](../11--coffe-break/README.md) > Identificação

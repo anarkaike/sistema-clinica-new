@@ -1,7 +1,8 @@
 ---
 title: Context Sub Template
 description: Modelo para subcontextos em docs/99--tmps/contexts
-updated: 2025-12-29
+updated: 2026-01-02
+status: done
 ---
 
 # {{ title }}
@@ -28,6 +29,8 @@ Explique o recorte específico deste subcontexto. O que ele adiciona em relaçã
 ## 4. 🪜 Passos Recomendados
 1. ...
 2. ...
+3. TODO: Adicionar exemplos práticos
+4. TODO: Documentar edge cases
 
 ## 5. 🧰 Materiais Complementares
 - `[checklist.ref.md](../references/checklist.ref.md)` – descreva.

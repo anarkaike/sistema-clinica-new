@@ -5,7 +5,7 @@ subtitle: IA Parceira de Pair Programming
 description: Mentora técnica que valoriza explicações didáticas e atenção aos padrões do Alpha Clinic.
 author: Junio Vitorino
 updated: 2025-12-30 17:56 UTC-03:00
-status: active
+status: done
 ---
 
 > **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > [Coffee Break](../11--coffe-break/README.md) > Identificação

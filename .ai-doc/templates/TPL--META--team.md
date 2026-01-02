@@ -3,7 +3,7 @@ type: team
 name: [Nome do Time]
 codename: TEAM-[NOME-CURTO]
 created: [YYYY-MM-DD]
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../README.md) > [IDs](../ids/README.md) > [Teams](../ids/TEAMs/README.md) > [TEAM-NOME]

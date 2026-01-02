@@ -3,7 +3,7 @@ title: Flysystem S3
 subtitle: Versão 3.0
 description: Abstração de sistema de arquivos para armazenamento em nuvem.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Flysystem S3]

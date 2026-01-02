@@ -3,7 +3,7 @@ title: AI Services
 subtitle: Sistema de Inteligência Artificial e Sugestões
 description: Documentação do sistema de IA para sugestões de correção de erros e integração com Gemini/OpenAI.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > AI Services
@@ -223,7 +223,7 @@ O sistema implementa fallback automático entre provedores:
 
 1. **Ordem de tentativa**: Definida em `AI_FALLBACK_PROVIDERS` (padrão: `gemini,openai`)
 2. **Tentativa sequencial**: Tenta cada provedor em ordem até obter sucesso
-3. **Fallback final**: Se todos falharem, usa `NullProvider` (retorna `null` sem erro)
+3. **Fallback final**: Se todos falharem, usa `NullProvider` (retorna `null` sem erro) - implementado
 
 **Exemplo de fluxo:**
 
@@ -409,7 +409,7 @@ O sistema envia apenas:
 **Causas possíveis:**
 1. `AI_ENABLED=false` no `.env`
 2. `APP_DEBUG=false` no `.env`
-3. Nenhum provedor configurado ou todos falhando
+3. Nenhum provedor configurado ou todos falhando - verificar configuração
 4. Exceção não está sendo reportada (verificar `dontReport` no Handler)
 
 **Solução:**
@@ -440,7 +440,7 @@ php artisan tinker
 **Causas possíveis:**
 1. `AI_FALLBACK_ENABLED=false`
 2. Ordem incorreta em `AI_FALLBACK_PROVIDERS`
-3. Todos os provedores falhando
+3. Todos os provedores falhando - verificar status dos serviços
 
 **Solução:**
 - Verificar configuração de fallback

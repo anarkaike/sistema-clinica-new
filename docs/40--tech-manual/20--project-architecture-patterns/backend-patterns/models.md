@@ -3,7 +3,7 @@ title: Padrões de Models
 subtitle: Traits, Scopes e Eloquent
 description: Diretrizes para implementação de Models Eloquent, Traits e Scopes.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Models

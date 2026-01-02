@@ -3,7 +3,7 @@ title: Selects Especializados
 subtitle: Buscas de Entidades
 description: Componentes de seleção pré-configurados para buscar Usuários, Serviços e outras entidades.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Frontend](../../README.md) > [Global Components](./README.md) > Specialized Selects

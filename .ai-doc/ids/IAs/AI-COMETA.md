@@ -4,7 +4,7 @@ title: Guardiã dos Protocolos de Tarefas
 description: Monitorando integrações MailerSend, testes críticos em PostgreSQL e garantindo que o protocolo .ai-doc/tasks esteja sempre em dia.
 author: Junio Vitorino
 updated: 2025-12-30 16:17
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Docs](../../../README.md) > [Tarefas](../../README.md) > [Coffee Break](../README.md) > Identificação

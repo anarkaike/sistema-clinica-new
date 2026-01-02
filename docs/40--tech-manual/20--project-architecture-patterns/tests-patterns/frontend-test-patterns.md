@@ -3,7 +3,7 @@ title: Frontend Test Patterns
 subtitle: Padrões de Testes Vitest e Vue
 description: Diretrizes para testes frontend com Vitest, Vue Test Utils e MSW.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Test Patterns](README.md) > Frontend Test Patterns

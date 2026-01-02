@@ -3,7 +3,7 @@ title: Padrões de Frontend
 subtitle: Arquitetura e Diretrizes do Vue.js + Inertia
 description: Diretrizes completas para desenvolvimento frontend com Vue 3, Inertia, Pinia e TanStack Query.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > Frontend Patterns

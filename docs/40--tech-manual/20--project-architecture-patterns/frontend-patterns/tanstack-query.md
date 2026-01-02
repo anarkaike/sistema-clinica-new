@@ -3,7 +3,7 @@ title: TanStack Query
 subtitle: Server State Management
 description: Estratégias de cache, sincronização e gerenciamento de estado do servidor.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > TanStack Query

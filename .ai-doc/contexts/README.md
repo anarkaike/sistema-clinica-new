@@ -2,7 +2,7 @@
 title: Cache de Contextos para Agentes IDE
 description: Guia para criação, manutenção e automação dos fragmentos em `.ai-doc/contexts/`.
 updated: 2025-12-29 01:30
-status: active
+status: done
 ---
 
 # 📚 Context Cache

@@ -4,7 +4,7 @@ title: Analyses WIP
 subtitle: Análises em Andamento
 description: Espaço de trabalho para investigações técnicas, RFCs e rascunhos.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > Analyses WIP

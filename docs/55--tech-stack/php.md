@@ -3,7 +3,7 @@ title: PHP
 subtitle: Versão 8.2
 description: Linguagem de script de propósito geral popular que é especialmente adequada para desenvolvimento web.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [PHP]

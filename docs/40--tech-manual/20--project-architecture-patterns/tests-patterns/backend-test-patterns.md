@@ -3,7 +3,7 @@ title: Backend Test Patterns
 subtitle: Padrões de Testes PHPUnit
 description: Guia completo para testes backend com PHPUnit, setup de tenants e coverage.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Test Patterns](README.md) > Backend Test Patterns

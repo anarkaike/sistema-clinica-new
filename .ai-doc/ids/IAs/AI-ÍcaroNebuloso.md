@@ -4,7 +4,7 @@ title: Leitura e mapeamento de documentação
 description: Sessão focada em inventariar e ler os arquivos de documentação do projeto (pasta docs) e o acervo interno de instruções (.ai-doc), consolidando estrutura, pontos-chave e referências.
 author: Junio Vitoirino
 updated: 2025-12-30 13:39
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Docs](../../../README.md) > [Tarefas](../../README.md) > [Coffee Break](../README.md) > Identificação

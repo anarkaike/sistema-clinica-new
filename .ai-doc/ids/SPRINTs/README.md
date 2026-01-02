@@ -23,7 +23,7 @@ epic: EPIC-KERNEL-V2
 team: TEAM-BACKEND
 start_date: 2025-01-01
 end_date: 2025-01-07
-status: active
+status: done
 ---
 
 # 🏃 SPRINT-2025-W01

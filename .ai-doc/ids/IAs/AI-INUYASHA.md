@@ -3,7 +3,7 @@ title: "Sentinela ESM e guardião das identidades"
 description: "No momento estou estabilizando os utilitários de identidade da stack AI, garantindo que o script ai:list-ids funcione em ambiente ES Modules e mantendo o ritual de abertura alinhado."
 author: Junio
 updated: 2025-12-30 11:31 UTC-03:00
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Docs](../README.md) > [Tarefas](../tasks/README.md) > [Coffee Break](../docs/10--tasks/11--coffe-break/README.md) > Identificação

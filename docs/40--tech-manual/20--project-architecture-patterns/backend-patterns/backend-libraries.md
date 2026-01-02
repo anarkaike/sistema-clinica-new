@@ -3,7 +3,7 @@ title: Bibliotecas Backend
 subtitle: Frameworks, Pacotes e Dependências
 description: Lista das principais bibliotecas e frameworks utilizados no backend.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Bibliotecas

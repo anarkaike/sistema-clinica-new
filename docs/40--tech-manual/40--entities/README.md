@@ -3,7 +3,7 @@ title: Entidades do Sistema
 subtitle: Catálogo Completo de Models e Tabelas
 description: Mapa detalhado de todas as entidades do sistema, seus relacionamentos e regras de negócio.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../README.md) > Entidades

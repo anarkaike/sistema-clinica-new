@@ -10,7 +10,7 @@
 
 ### 1. 🔍 Definição de Escopo
 
-1.  **Pergunta Inicial**: *"Deseja executar TODOS os tipos de testes?"* (Default sugerido: Sim).
+1.  **Pergunta Inicial**: *"Deseja executar TODOS os tipos de testes?"* (Padrão sugerido: Sim).
 2.  Se a resposta for "Não" ou o usuário especificar algo diferente, ofereça as opções:
     *   `Unitários (PHPUnit)`
     *   `Feature (PHPUnit)`

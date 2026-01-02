@@ -3,7 +3,7 @@ title: Componentes de Gráfico
 subtitle: Visualização de Dados
 description: Guia de uso dos wrappers de gráficos (ApexCharts) para dashboards.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Frontend](../../README.md) > [Global Components](./README.md) > Charts

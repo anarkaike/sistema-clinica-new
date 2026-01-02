@@ -3,7 +3,7 @@ title: Templates de Página
 subtitle: Estruturas padrão para CRUD
 description: Componentes de alto nível que padronizam páginas de Listagem e Formulário.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Frontend](../../README.md) > [Global Components](./README.md) > Page Templates

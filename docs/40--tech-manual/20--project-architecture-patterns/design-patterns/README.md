@@ -3,7 +3,7 @@ title: Design Patterns
 subtitle: Padrões de Projeto (GoF) e Arquiteturais
 description: Catálogo dos padrões de design (Factory, Adapter, Observer, etc.) aplicados na arquitetura do sistema.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > Design Patterns

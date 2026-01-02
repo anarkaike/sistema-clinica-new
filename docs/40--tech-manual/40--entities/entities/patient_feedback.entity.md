@@ -3,7 +3,7 @@ title: Entidade PatientFeedback
 subtitle: Feedback de Pacientes
 description: Documentação técnica da entidade PatientFeedback (Avaliações e Comentários).
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > PatientFeedback

@@ -4,7 +4,7 @@ title: Plano - Leitura de docs e .ai-doc
 description: Plano de execução para inventariar e ler recursivamente a documentação do projeto (docs) e o acervo interno (.ai-doc), consolidando sumários e pontos-chave.
 author: JUNIO
 updated: 2025-12-29 00:26
-status: active
+status: done
 ---
 
 # Plano de Execução

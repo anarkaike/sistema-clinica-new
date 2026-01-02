@@ -5,7 +5,7 @@ description: Guia passo a passo para migrar agentes existentes para o novo forma
 author: AI-JIRAYA
 created: 2026-01-02 03:55 UTC-03:00
 version: 1.0.0
-status: active
+status: done
 ---
 
 # 🌟 Guia de Migração para Perfis Sedutores

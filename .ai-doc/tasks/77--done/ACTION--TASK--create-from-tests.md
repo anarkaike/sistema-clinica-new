@@ -1,5 +1,6 @@
 ---
 type: action
+status: done
 ---
 
 # 🧪 Protocolo: Nova Task de Testes Falhos
@@ -7,6 +8,7 @@ type: action
 > **ID**: `NOVA-TASK-TESTES`
 > **Objetivo**: Automatizar a criação de tasks de correção baseadas em falhas de testes automatizados.
 > **Contexto**: O usuário quer corrigir bugs detectados pela suíte de testes.
+> **Status**: Concluído e arquivado por AI-LUMINA
 
 ---
 

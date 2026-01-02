@@ -3,7 +3,7 @@ title: Checklist de Execução Completa dos Agentes de IA
 description: Sequência obrigatória para garantir que toda task seja conduzida ponta a ponta, do contexto inicial ao encerramento documentado.
 author: Alpha Clinic Docs
 updated: 2025-12-28
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../README.md) > [Introdução](./README.md) > Checklist de Execução dos Agentes

@@ -3,7 +3,7 @@ title: Factories e Seeders
 subtitle: Dados de Teste e População Inicial
 description: Padrões para criação de factories e seeders para testes e desenvolvimento.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Database Patterns](README.md) > Factories e Seeders

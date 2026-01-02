@@ -3,7 +3,7 @@ title: Multi-Tenancy
 subtitle: Isolamento de Dados e Contexto de Negócio
 description: Estratégia de isolamento por tenant, TenantContext, TenantOwned e segurança.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Multi-Tenancy

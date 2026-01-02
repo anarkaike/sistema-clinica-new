@@ -3,7 +3,7 @@ title: Observers
 subtitle: Eventos de Modelo e Side Effects
 description: Padrões para uso de Observers, eventos de modelo e boas práticas.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Observers

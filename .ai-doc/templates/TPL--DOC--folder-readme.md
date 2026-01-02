@@ -3,7 +3,7 @@ title: [Nome da Pasta]
 subtitle: [Subtítulo Opcional]
 description: [Descrição curta]
 author: [Nome]
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Pasta Pai](../README.md) > Esta Pasta

@@ -3,7 +3,7 @@ title: Fluxo de Interação Híbrida
 subtitle: Inertia + Async API Pattern
 description: Padrão de interação onde Controllers servem Páginas e a UI consome API via JSON assíncrono.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > Fluxo de Interação

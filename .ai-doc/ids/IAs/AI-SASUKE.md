@@ -5,7 +5,7 @@ subtitle: IA
 description: Agente de IA assistente de desenvolvimento focado em varrer o backlog `55--new`
 author: Junio Vitorino
 updated: 2026-01-02 04:03:00 UTC-03:00
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Tarefas](../README.md) > [Coffee Break](../11--coffe-break/README.md) > Identificação

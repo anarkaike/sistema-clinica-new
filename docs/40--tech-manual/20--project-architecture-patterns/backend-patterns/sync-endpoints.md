@@ -3,7 +3,7 @@ title: Sync Endpoints
 subtitle: Sincronização Incremental e Delta Sync
 description: Protocolo de sincronização incremental para clientes offline-first.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Sync Endpoints

@@ -3,7 +3,7 @@ title: Repositories
 subtitle: Camada de Acesso a Dados e Abstração
 description: Padrão Repository, abstração de queries e contratos de interface.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Repositories

@@ -3,7 +3,7 @@ title: Botões Especializados
 subtitle: Variações de GlobalButton
 description: Botões pré-configurados para ações comuns como Filtros, Datas e CRUD.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Frontend](../../README.md) > [Global Components](./README.md) > Specialized Buttons

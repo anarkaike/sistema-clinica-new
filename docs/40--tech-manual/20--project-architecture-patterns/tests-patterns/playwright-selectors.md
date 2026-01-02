@@ -3,7 +3,7 @@ title: Playwright Selectors
 subtitle: Catálogo de Seletores Data-CY
 description: Lista de seletores estáveis (`data-cy`) para automação de testes E2E.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Test Patterns](README.md) > Playwright Selectors

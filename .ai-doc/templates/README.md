@@ -3,7 +3,7 @@ title: Templates de Documentação
 subtitle: Guia de Estilo e Modelos
 description: Templates padrão para manter a consistência, clareza e padronização visual em toda a documentação do projeto.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../docs/README.md) > [AI Smart Docs](../README.md) > Templates

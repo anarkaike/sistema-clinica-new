@@ -3,7 +3,7 @@ title: TypeScript
 subtitle: Versão 5.6
 description: Superset tipado de JavaScript que compila para JavaScript limpo.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [TypeScript]

@@ -3,7 +3,7 @@ title: HTTP Client
 subtitle: Axios, Interceptors e Cache
 description: Padrões para requisições HTTP, tratamento de erros e cache no frontend.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > HTTP Client

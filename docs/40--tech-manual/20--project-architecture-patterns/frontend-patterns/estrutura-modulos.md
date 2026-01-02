@@ -3,7 +3,7 @@ title: Estrutura de Módulos
 subtitle: Organização de Arquivos e Pastas
 description: Padrão de organização de módulos frontend por entidade (Domain-Driven).
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > Estrutura de Módulos

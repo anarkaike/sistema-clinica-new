@@ -3,7 +3,7 @@ title: Regra de Negócio - [Nome da Regra]
 subtitle: [Subtítulo Opcional]
 description: [Descrição curta]
 author: [Nome]
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Regras de Negócio](../README.md) > [ID Regra]

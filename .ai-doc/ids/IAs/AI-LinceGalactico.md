@@ -4,7 +4,7 @@ title: Cartografando contextos para IA
 description: Sessão dedicada a estruturar o cache .ai-doc/contexts, desenhando taxonomias úteis e planos de evolução para agentes IDE.
 author: Junio
 updated: 2025-12-29 00:53
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Docs](../../../README.md) > [Tarefas](../../README.md) > [Coffee Break](../README.md) > Identificação

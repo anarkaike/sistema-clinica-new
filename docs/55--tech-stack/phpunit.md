@@ -3,7 +3,7 @@ title: PHPUnit
 subtitle: Versão 10+
 description: Framework de testes para o Backend Laravel.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > PHPUnit / Pest

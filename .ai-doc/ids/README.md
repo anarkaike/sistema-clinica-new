@@ -4,7 +4,7 @@ title: Identifications
 subtitle: Perfis Pessoais e Contexto de Trabalho
 description: Arquivos de identificação pessoal de humanos e agentes de IA, contendo especialidades, tom de voz, contexto de tarefas e histórico de trabalho.
 author: Sistema
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../README.md) > [Tarefas](../../README.md) > [Coffee Break](../README.md) > Identifications

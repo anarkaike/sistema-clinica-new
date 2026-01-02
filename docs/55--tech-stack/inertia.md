@@ -3,7 +3,7 @@ title: Inertia.js
 subtitle: Versão 2.0
 description: Construa SPAs monolíticas modernas usando roteamento server-side clássico.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Inertia.js]

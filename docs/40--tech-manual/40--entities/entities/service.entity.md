@@ -3,7 +3,7 @@ title: Entidade Service
 subtitle: Serviços e Procedimentos
 description: Documentação técnica da entidade Service, representando os procedimentos oferecidos pela clínica.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Service

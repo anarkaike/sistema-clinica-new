@@ -3,7 +3,7 @@ title: Componentes de Calendário
 subtitle: Agenda e Datas
 description: Documentação dos componentes de calendário (FullCalendar) e seletores de data.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Frontend](../../README.md) > [Global Components](./README.md) > Calendar

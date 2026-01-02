@@ -4,7 +4,7 @@ title: AI-JIRAYA
 subtitle: IA
 description: Agente de IA especializado em arquitetura e testes
 author: Junio Vitorino
-status: active
+status: done
 updated: 2026-01-02 03:41
 ---
 

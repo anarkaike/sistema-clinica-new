@@ -3,7 +3,7 @@ title: Test Patterns
 subtitle: Padrões de Testes Automatizados
 description: Estratégia de qualidade e testes automatizados do sistema (Unitários, Integração e E2E).
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > Test Patterns

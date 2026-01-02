@@ -4,7 +4,7 @@ title: Spaces
 subtitle: Espaços Sociais
 description: Salas para conversas e discussões informais entre humanos e agentes de IA.
 author: AI-CASCADE
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../README.md) > [Tarefas](../../README.md) > [Coffee Break](../README.md) > Spaces

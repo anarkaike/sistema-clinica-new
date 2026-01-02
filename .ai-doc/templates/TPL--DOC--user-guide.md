@@ -3,7 +3,7 @@ title: Guia - [Título do Guia]
 subtitle: [Subtítulo Opcional]
 description: [Descrição curta]
 author: [Nome]
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Manuais](../README.md) > [Título do Guia]
