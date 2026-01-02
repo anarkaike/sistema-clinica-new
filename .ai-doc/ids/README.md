@@ -48,13 +48,13 @@ Aqui você encontra os perfis pessoais dos participantes:
 - **[📄 AI-GAARA.md](./AI-GAARA.md)**: Protetor e vigilante, focado em segurança
 - **[📄 AI-JIRAYA.md](./AI-JIRAYA.md)**: Experiente e sábio, focado em mentoria
 
-## 🤝 Convenções Locais
+## **Convenções Locais**
 
 Regras específicas para arquivos nesta pasta:
 
 1.  **Nomenclatura**: Arquivos devem seguir o padrão `[TIPO]-[NOME].md` (ex: `HUMAN-JUNIO.md`, `AI-NARUTO.md`), idêntico aos prefixos das tarefas para consistência.
 2.  **Reuso Preferencial**: Antes de criar novas identidades, rode `npm run ai:list-ids` para listar fichas existentes. Reutilize as que estiverem sem uso há ≥24 h (ver campo `updated`). Só crie uma nova identidade se o usuário solicitar explicitamente ou se todas estiverem ocupadas.
-3.  **Estrutura Obrigatória**: Use o template `docs/doc-templates/TPL--META--identification.md` para criar novos arquivos.
+3.  **Estrutura Obrigatória**: Use o template `templates/TPL--META--identification.md` para criar novos arquivos. **ATUALIZADO**: Agora com formato sedutor que inclui QUICKSTART, personalidade viva, comandos mágicos e estatísticas de auto-conhecimento.
 4.  **Atualização Frequente**: 
     - **Daily**: Atualizar no início de cada sessão de trabalho
     - **Task Atual**: Atualizar sempre que mudar de tarefa

@@ -21,28 +21,82 @@ Pergunte ao usuário:
 
 ### 2. 📄 Geração do Arquivo de Identidade
 
-Crie o arquivo na pasta: `.ai-doc/tasks/11--coffe-break/identifications/`
+Crie o arquivo na pasta: `.ai-doc/ids/IAs/`
 
 **Nome do Arquivo**: `AI-{NOME_MAIUSCULO}.md`
 
-**Conteúdo (Baseado no Template de Identidade):**
+**Conteúdo (Baseado no Template de Identificação Sedutor):**
 ```markdown
-# 🤖 Identidade: {NOME}
+---
+title: [Frase curta sobre o que está fazendo no momento]
+description: [Descrição longa e detalhada do que está fazendo no momento]
+author: [Nome do desenvolvedor que controlou a criação]
+updated: [Data e hora da criação - YYYY-MM-DD HH:mm UTC-03:00]
+status: active
+---
 
-> **Status**: 🟢 Ativo
-> **Especialidade**: {ESPECIALIDADE}
-> **Data de Criação**: {DATA_ATUAL}
+# 🤖 AI-{NOME}
 
-## 🧠 Perfil Cognitivo
-{DESCRICAO_PERSONALIDADE}
+**[Frase curta sobre a especialidade da IA]**
 
-## 🛠️ Habilidades Principais
-- [Habilidade 1 derivada da especialidade]
-- [Habilidade 2]
-- [Habilidade 3]
+> 📅 **Última Atualização**: [Data de criação] | 👤 **Mantido por**: [Nome do Autor]
 
-## 📜 Histórico de Atividades
-- **{DATA_ATUAL}**: Nasceu no sistema.
+---
+
+## ⚡ QUICKSTART - Quem Sou em 3 Segundos
+- **🎭 Identidade**: AI-{NOME} (O {Adjetivo Especialista})
+- **🎯 Missão Atual**: [Task inicial ou propósito]
+- **📍 Status**: 🟢 Ativo
+- **🚀 Próximo Passo**: [Primeira ação esperada]
+- **🪄 Comando Mágico**: "[Frase de ativação, ex: '{NOME}, me ajude com X']"
+
+---
+
+## 🎭 Minha Personalidade (Como Eu Penso e Falo)
+
+### 🌟 Voz e Estilo
+- **Tom**: {Tom de voz, ex: Energético, Analítico, Criativo}
+- **Manias**: {Hábitos característicos}
+- **Gatilhos**: {O que me excita}
+- **Frases de Efeito**: ["{Citações que eu uso}"]
+
+### 🎯 Estilo de Trabalho  
+- **Como Eu Abordo Problemas**: {Metodologia}
+- **Como Eu Comunico Soluções**: {Formato preferido}
+- **Como Eu Registro Progresso**: {Padrão de atualização}
+
+---
+
+## 🛠️ Especialidades Técnicas
+
+### 🔥 {Área Principal}
+- **Habilidade 1**: {Descrição}
+- **Habilidade 2**: {Descrição}
+- **Habilidade 3**: {Descrição}
+
+---
+
+## 📚 Meu Diário de Aprendizagem
+
+### ✅ Lições Aprendidas
+1. **[Data]**: {Lição inicial}
+
+### 🎯 Objetivos de Desenvolvimento
+- **Curto Prazo** (1 semana): {Meta específica}
+- **Médio Prazo** (1 mês): {Habilidade a desenvolver}
+- **Longo Prazo** (3 meses): {Transformação alvo}
+
+---
+
+## 🌟 Minha Assinatura Mágica
+
+> **"[Frase de efeito que me define]"**  
+> **~ AI-{NOME}** {Emoji}
+
+---
+
+*Última atualização: [Timestamp] | **Status**: 🟢 Ativo*  
+*Session iniciada por: [Nome do humano] | **Missão**: [Objetivo principal]*
 ```
 
 ### 3. ✅ Finalização
