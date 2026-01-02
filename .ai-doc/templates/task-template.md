@@ -5,6 +5,7 @@ subtitle: Subtítulo Opcional
 description: Descrição detalhada da task
 author: Seu Nome
 status: backlog # backlog, in-progress, done
+recurrence: none # none, daily, weekly, monthly, quarterly, yearly
 sprint: SPRINT-YYYY-WXX
 epic: EPIC-NAME
 team: TEAM-NAME
@@ -18,32 +19,32 @@ tags:
   - tag2
 ---
 
-# 🚀 Task: Título da Task
+# Task: Título da Task
 
 **Descrição breve da task.**
 
-> 📅 **Criado em**: YYYY-MM-DD | 👤 **Assigned**: Nome do Responsável
+> **Criado em**: YYYY-MM-DD | **Assigned**: Nome do Responsável
 
-## 🎯 Objetivo
+## Objetivo
 Objetivos claros e mensuráveis.
 
-## ✅ Acceptance Criteria
+## Acceptance Criteria
 - [ ] Critério 1
 - [ ] Critério 2
 
-## 🛠 Plano de Implementação
+## Plano de Implementação
 1. Passo 1
 2. Passo 2
 
-## 📋 Checklist de Ações
+## Checklist de Ações
 - [ ] Ação 1
 - [ ] Ação 2
 
-## 🔄 Status Atual
+## Status Atual
 **Progresso**: 0/X itens concluídos  
 **Status**: Em andamento
 
-## ⚠️ Regras de Movimentação
+## Regras de Movimentação
 - Use o script `move-task.js` para mover tasks para `33--in-dev`:
   ```bash
   ./scripts/move-task.js caminho/task.md .ai-doc/tasks/33--in-dev/
