@@ -1,7 +1,8 @@
 ---
 title: Context Action Template
 description: Modelo para arquivos *.action.md que disparam contextos
-updated: 2025-12-29
+updated: 2026-01-02
+status: done
 ---
 
 # {{ title }} (Action)
@@ -26,6 +27,9 @@ updated: 2025-12-29
 
 ## 5. 📝 Observações
 Notas rápidas, TODOs, dúvidas.
+
+- TODO: Adicionar exemplos de actions reais
+- TODO: Documentar melhores práticas
 
 > **Dicas**:
 > - Actions devem ser simples e imperativas.

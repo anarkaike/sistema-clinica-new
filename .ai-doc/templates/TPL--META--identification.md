@@ -3,7 +3,7 @@ title: [Frase curta sobre o que está fazendo no momento]
 description: [Descrição longa e detalhada do que está fazendo no momento]
 author: [Nome do desenvolvedor que controla a IA - Perguntar se não souber]
 updated: [Data e hora da última atualização/interação - YYYY-MM-DD HH:mm UTC-03:00 (garante cálculo correto da janela de 24 h)]
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Docs](../../../README.md) > [Tarefas](../../README.md) > [Coffee Break](../README.md) > Identificação

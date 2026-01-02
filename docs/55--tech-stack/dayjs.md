@@ -3,7 +3,7 @@ title: Day.js
 subtitle: Versão 1.11
 description: Alternativa minimalista de 2kB ao Moment.js.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Day.js]

@@ -3,7 +3,7 @@ title: Business Patterns
 subtitle: Regras de Negócio e Processos
 description: Documentação dos padrões e regras de negócio fundamentais do sistema.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > Business Patterns

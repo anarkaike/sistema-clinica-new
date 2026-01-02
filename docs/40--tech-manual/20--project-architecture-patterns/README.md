@@ -3,7 +3,7 @@ title: Padrões de Arquitetura
 subtitle: Estrutura MVC, Multitenancy, Sincronização e Serviços
 description: Visão geral e catálogo dos padrões arquiteturais do sistema (Backend, Frontend, Database, etc.).
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../README.md) > Arquitetura

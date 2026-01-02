@@ -3,7 +3,7 @@ title: Memberships
 subtitle: Relacionamento Users ↔ Business
 description: Arquitetura de relacionamento N:N entre usuários e businesses.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Database Patterns](README.md) > Memberships

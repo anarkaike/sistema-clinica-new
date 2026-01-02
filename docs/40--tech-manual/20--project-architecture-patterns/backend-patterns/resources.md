@@ -3,7 +3,7 @@ title: API Resources
 subtitle: Serialização e Transformação de Dados
 description: Padrões de API Resources, normalização de dados e performance.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > API Resources

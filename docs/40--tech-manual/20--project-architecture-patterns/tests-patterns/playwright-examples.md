@@ -3,7 +3,7 @@ title: Playwright Examples
 subtitle: Exemplos Práticos de Testes E2E
 description: Receitas e casos de uso comuns para testes E2E com Playwright.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Test Patterns](README.md) > Playwright Examples

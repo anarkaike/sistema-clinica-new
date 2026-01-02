@@ -3,7 +3,7 @@ title: TanStack Query
 subtitle: Versão 5.0
 description: Gerenciamento de estado de servidor assíncrono para TS/JS, React, Solid, Vue e Svelte.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [TanStack Query]

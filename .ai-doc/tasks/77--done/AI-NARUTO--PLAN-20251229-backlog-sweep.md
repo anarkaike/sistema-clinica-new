@@ -3,7 +3,7 @@ type: analysis-plan
 title: Plano - Limpeza backlog 55--new
 owner: AI-NARUTO
 description: Ciclo contínuo para assumir tarefas em 55--new, aplicar protocolo completo e movê-las para 77--done.
-status: active
+status: done
 updated: 2025-12-29 19:20
 linked_sources:
   - ../10--tasks/55--new/

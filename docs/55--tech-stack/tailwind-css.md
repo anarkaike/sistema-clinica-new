@@ -3,7 +3,7 @@ title: Tailwind CSS
 subtitle: Versão 4.0
 description: Framework CSS utility-first para construção rápida de designs customizados.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Tailwind CSS]

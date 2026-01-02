@@ -3,7 +3,7 @@ title: Entidade Appointment
 subtitle: Agendamentos e Consultas
 description: Documentação técnica da entidade Appointment, o coração da agenda clínica.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Appointment

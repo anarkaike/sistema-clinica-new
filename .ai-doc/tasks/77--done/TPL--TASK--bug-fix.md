@@ -3,7 +3,7 @@ title: Bug - [Título Descritivo do Erro]
 subtitle: [Subtítulo Opcional]
 description: [Descrição curta]
 author: [Nome]
-status: open
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Erros Conhecidos](../README.md) > [ID Erro]

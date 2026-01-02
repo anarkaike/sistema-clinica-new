@@ -3,7 +3,7 @@ title: Bibliotecas Frontend
 subtitle: Stack Tecnológico e Dependências
 description: Visão geral das principais bibliotecas e frameworks utilizados no frontend.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > Bibliotecas

@@ -3,7 +3,7 @@ title: ApexCharts
 subtitle: Versão 3.0
 description: Gráficos modernos, interativos e responsivos.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [ApexCharts]

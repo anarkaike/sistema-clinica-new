@@ -3,7 +3,7 @@ title: MailerSend
 subtitle: Versão 2.12
 description: Gateway transacional de e-mails focado em entregabilidade.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [MailerSend]

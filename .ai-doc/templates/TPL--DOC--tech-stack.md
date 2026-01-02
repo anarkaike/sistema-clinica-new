@@ -3,7 +3,7 @@ title: [Nome da Tecnologia]
 subtitle: [Versão X.Y]
 description: [Descrição curta]
 author: [Nome]
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Nome da Tecnologia]

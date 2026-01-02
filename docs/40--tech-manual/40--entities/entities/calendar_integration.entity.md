@@ -3,7 +3,7 @@ title: Entidade CalendarIntegration
 subtitle: Integração de Calendários
 description: Documentação técnica da entidade CalendarIntegration (Google Calendar, Outlook, etc).
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > CalendarIntegration

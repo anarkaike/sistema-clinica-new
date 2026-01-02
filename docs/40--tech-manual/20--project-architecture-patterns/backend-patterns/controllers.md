@@ -3,7 +3,7 @@ title: Padrões de Controllers
 subtitle: ResourceController, Orion e API REST
 description: Documentação detalhada sobre a implementação de controllers usando Laravel Orion e padrões REST.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](./README.md) > Controllers

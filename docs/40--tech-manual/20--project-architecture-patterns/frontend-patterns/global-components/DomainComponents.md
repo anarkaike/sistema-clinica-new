@@ -3,7 +3,7 @@ title: Componentes de Domínio e Ferramentas
 subtitle: Docs, Patients, ThemeBuilder e Changelog
 description: Componentes reutilizáveis mas acoplados a domínios específicos ou ferramentas de desenvolvimento.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Frontend](../../README.md) > [Global Components](./README.md) > Domain Components

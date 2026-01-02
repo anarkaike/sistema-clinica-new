@@ -4,7 +4,7 @@ title: Guardiã das Instruções Globais
 description: Responsável por alinhar identidades, encerramentos e protocolos entre todas as IDEs.
 author: Junio Vitorino
 updated: 2025-12-30 14:46 UTC-03:00
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Docs](../../../README.md) > [Tarefas](../../README.md) > [Coffee Break](../README.md) > Identificação

@@ -3,7 +3,7 @@ title: Redis
 subtitle: Versão 7+
 description: Armazenamento de estrutura de dados em memória (Cache, Sessão, Filas).
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > Redis

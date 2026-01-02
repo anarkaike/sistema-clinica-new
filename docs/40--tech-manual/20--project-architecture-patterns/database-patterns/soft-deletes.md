@@ -3,7 +3,7 @@ title: Soft Deletes
 subtitle: Exclusão Lógica e Sincronização
 description: Implementação de Soft Deletes para suporte a sincronização e recuperação de dados.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Database Patterns](README.md) > Soft Deletes

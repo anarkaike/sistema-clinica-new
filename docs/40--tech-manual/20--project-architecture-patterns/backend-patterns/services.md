@@ -3,7 +3,7 @@ title: Services
 subtitle: Regras de Negócio e Integrações
 description: Camada de serviço para lógica de negócio complexa e integrações.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Services

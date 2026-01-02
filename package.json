@@ -55,8 +55,9 @@
     "ai:validate-kernel": "node .ai-doc/scripts/test/validate-kernel-structure.js",
     "ai:validate-tasks": "node .ai-doc/scripts/docs/validate-tasks-structure.js",
     "ai:tasks-movement": "node .ai-doc/scripts/reports/tasks-movement-report.js",
-    "ai:clean": "node .ai-doc/scripts/system/clean-backups.js",
-    "ai:health": "npm run ai:lint && npm run ai:dashboard && npm run ai:update-rules"
+    "ai:build-search-index": "node scripts/build-search-index.js",
+    "ai:search": "node scripts/search.js",
+    "ai:cli": "node scripts/cli.js"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",
@@ -66,7 +67,9 @@
     "@vitest/coverage-v8": "^0.34.6",
     "@vue/test-utils": "^2.4.6",
     "axios": "^1.11.0",
+    "chalk": "^4.1.2",
     "concurrently": "^9.0.1",
+    "fuse.js": "^7.1.0",
     "happy-dom": "^20.0.11",
     "jsdom": "^27.2.0",
     "laravel-vite-plugin": "^2.0.0",
@@ -101,8 +104,10 @@
     "dayjs": "^1.11.19",
     "flowbite": "^4.0.1",
     "idb-keyval": "^6.2.1",
+    "inquirer": "^13.1.0",
     "lucide-vue-next": "^0.554.0",
     "msw": "^2.6.7",
+    "ora": "^9.0.0",
     "pinia": "^3.0.4",
     "vee-validate": "^4.15.1",
     "vue": "^3.5.24",

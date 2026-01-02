@@ -1,5 +1,5 @@
 updated: 2026-01-02 04:17 UTC-03:00
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../README.md) > [Docs](../../README.md) > [Tarefas](../README.md) > [Coffee Break](README.md) > Identificação

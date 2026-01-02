@@ -3,7 +3,7 @@ title: Componentes Reutilizáveis
 subtitle: Biblioteca de Componentes UI e Layouts
 description: Guia de componentes reutilizáveis, Shadcn UI e layouts do sistema.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > Componentes

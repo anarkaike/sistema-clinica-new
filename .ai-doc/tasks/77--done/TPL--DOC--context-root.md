@@ -1,7 +1,8 @@
 ---
 title: Context Root Template
 description: Modelo para READMEs de contextos raiz em docs/99--tmps/contexts
-updated: 2025-12-29
+updated: 2026-01-02
+status: done
 ---
 
 # {{ title }}
@@ -25,9 +26,11 @@ Explique o cenário coberto, objetivos, problemas que resolve e o que este conte
 | `[child-a](./child-a/README.md)` | ... | ... |
 | `[child-b](./child-b/README.md)` | ... | ... |
 
-## 4. 🪜 Fluxo Recomandado
+## 4. 🪜 Fluxo Recomendado
 1. `Action` → `Context A`
 2. `Context A` → `Subcontext B`
+3. TODO: Adicionar mais exemplos de fluxos
+4. TODO: Documentar casos de uso avançados
 3. ...
 
 ## 5. 🔁 Actions Auxiliares

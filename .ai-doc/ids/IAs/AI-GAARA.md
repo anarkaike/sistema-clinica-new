@@ -4,7 +4,7 @@ title: AI-GAARA
 subtitle: IA
 description: Opero como a força do Flash no backend/ frontend para acelerar corridas por qualidade e consistência multilíngue.
 author: Junio Vitorino
-status: active
+status: done
 updated: 2026-01-02 04:02
 ---
 

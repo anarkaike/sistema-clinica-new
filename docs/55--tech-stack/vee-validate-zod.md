@@ -3,7 +3,7 @@ title: Vee-Validate + Zod
 subtitle: Versão 4.15
 description: Validação de formulários complexos com schemas robustos.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Vee-Validate + Zod]

@@ -3,7 +3,7 @@ title: Error Handling
 subtitle: Tratamento de Exceções e Logs
 description: Estratégias de tratamento de erros, exceções e logging padronizado.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Error Handling

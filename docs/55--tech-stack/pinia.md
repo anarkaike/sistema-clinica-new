@@ -3,7 +3,7 @@ title: Pinia
 subtitle: Versão 3.0
 description: O Store oficial do Vue.js. Intuitivo, seguro e leve.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Pinia]

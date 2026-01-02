@@ -3,7 +3,7 @@ title: Migração de Banco de Dados
 subtitle: Estratégias e padrões para evolução do esquema de dados
 last_update: 2025-12-27
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 [⬅️ Voltar para Manual Técnico](README.md)

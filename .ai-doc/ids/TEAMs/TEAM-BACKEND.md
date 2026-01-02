@@ -3,7 +3,7 @@ type: team
 name: Backend Squad
 codename: TEAM-BACKEND
 created: 2025-12-30
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [IDs](../README.md) > [Teams](./README.md) > TEAM-BACKEND

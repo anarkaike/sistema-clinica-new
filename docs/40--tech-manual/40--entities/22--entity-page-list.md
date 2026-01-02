@@ -3,7 +3,7 @@ title: Telas de Listagem de Entidade
 subtitle: Padrão EntityIndexPage
 description: Padrões, fluxos e regras para telas de listagem de entidades (EntityIndexPage).
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../../README.md) > [Entidades](README.md) > Entity Index Page

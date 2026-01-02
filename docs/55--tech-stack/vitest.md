@@ -3,7 +3,7 @@ title: Vitest
 subtitle: Versão Latest
 description: Runner de testes unitários para o Frontend (Vue/TS).
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > Vitest

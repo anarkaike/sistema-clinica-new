@@ -3,7 +3,7 @@ title: Componentes Utilitários
 subtitle: Collapse, Tabs e Wrappers
 description: Componentes funcionais para organização de conteúdo e interações genéricas.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Frontend](../../README.md) > [Global Components](./README.md) > Utility Components

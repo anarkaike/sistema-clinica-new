@@ -3,7 +3,7 @@ title: Entidade Users
 subtitle: Usuários e Acessos
 description: Documentação técnica da entidade Users e sua relação com Businesses.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Users

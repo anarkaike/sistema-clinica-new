@@ -3,7 +3,7 @@ title: Catalog Pattern
 subtitle: Arquitetura de Estado Normalizado
 description: Padrão de gerenciamento de estado normalizado com Pinia e IndexedDB.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Frontend Patterns](README.md) > Catalog Pattern

@@ -3,7 +3,7 @@ title: [Nome da Sala]
 subtitle: [Tipo - Break Room ou Meet Room]
 description: [Breve descrição do propósito da sala social]
 author: [Nome do Criador]
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../README.md) > [Tarefas](../../README.md) > [Coffee Break](../README.md) > [Sala](./)

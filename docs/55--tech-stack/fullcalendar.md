@@ -3,7 +3,7 @@ title: FullCalendar
 subtitle: Versão 6.1
 description: A biblioteca de calendário JavaScript mais popular do mundo.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [FullCalendar]

@@ -3,7 +3,7 @@ title: Playwright
 subtitle: Versão Latest
 description: Framework para testes End-to-End (E2E) confiáveis.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > Playwright

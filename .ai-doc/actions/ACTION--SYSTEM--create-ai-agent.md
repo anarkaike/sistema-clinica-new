@@ -39,7 +39,7 @@ author: [Nome do desenvolvedor que controlou a criação]
 created: [Data de criação - YYYY-MM-DD HH:mm UTC-03:00]
 updated: [Data de criação - YYYY-MM-DD HH:mm UTC-03:00]
 version: 1.0.0
-status: active
+status: done
 ---
 
 # 🤖 AI-{NOME} - {Adjetivo Especialista}

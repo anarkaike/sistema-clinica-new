@@ -3,7 +3,7 @@ title: Página de Gestão de Usuários
 subtitle: /users
 description: Documentação técnica, arquitetural e histórico de decisões da tela de Gestão de Usuários.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Arquitetura](../../README.md) > [Frontend Patterns](../README.md) > [Pages](README.md) > Users Page
