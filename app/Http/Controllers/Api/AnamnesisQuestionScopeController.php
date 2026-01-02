@@ -28,6 +28,11 @@ class AnamnesisQuestionScopeController extends ResourceController
         return parent::buildFetchQueryBase($request, $requestedRelations);
     }
 
+    public function resolveStandardOperationKey(\Orion\Http\Requests\Request $request): string
+    {
+        return parent::resolveStandardOperationKey($request);
+    }
+
     public function requestedRelations(Request $request): array
     {
         return [

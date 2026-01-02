@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ---
 type: task-feature
 title: Task 20251228-autenticacao-testes
@@ -63,3 +64,5 @@ npx playwright test --config=playwright.noserver.config.ts tests/playwright/auth
 | :--- | :---: | :--- | :--- |
 | 2025-12-29 | 1.0.0 | AI Agent | Adição automática de Histórico de Alterações. |
 
+=======
+>>>>>>> c90809f4a0f11ee54139191f04bb23ae2a2f2571
