@@ -31,9 +31,9 @@ class BusinessFactory extends Factory
             'slug' => Str::limit($domainBase.'-'.Str::lower(Str::random(6)), 100, ''),
             'colors' => [],
             'images' => [],
-            'created_by' => null,
-            'updated_by' => null,
-            'deleted_by' => null,
+            'created_by' => fake()->randomNumber(),
+            'updated_by' => fake()->randomNumber(),
+            'deleted_by' => fake()->randomNumber(),
         ];
     }
 }

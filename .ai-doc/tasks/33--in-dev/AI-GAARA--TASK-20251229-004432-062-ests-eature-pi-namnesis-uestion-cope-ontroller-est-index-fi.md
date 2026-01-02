@@ -1,3 +1,11 @@
+---
+type: task-feature
+title: Task Vazia - AnamnesisQuestionScopeControllerTest::test_index_find
+description: Task vazia identificada durante limpeza do backlog
+author: AI-AURORA
+status: done
+---
+
 # Task Vazia - AnamnesisQuestionScopeControllerTest::test_index_find
 
 ## 📋 Identificação

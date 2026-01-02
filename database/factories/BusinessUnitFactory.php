@@ -13,7 +13,7 @@ class BusinessUnitFactory extends Factory
     public function definition(): array
     {
         return [
-            'business_id' => Business::factory(),
+            'business_id' => Business::factory()->create()->business_id,
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'phone' => fake()->phoneNumber(),
