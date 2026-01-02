@@ -23,6 +23,7 @@ Esta seção direciona Agentes de IA e desenvolvedores para o contexto imediato 
 | **1. Projeto (Macro)** | **[🚀 Roadmap](../00--intro/README.md)** | Visão geral e objetivos de longo prazo. |
 | **2. Próximas Tasks** | **[🎯 22--get-a-new-task](./22--get-a-new-task/README.md)** | Tasks priorizadas prontas para serem iniciadas. |
 | **3. Foco Imediato** | **[📂 33--in-dev](./33--in-dev/README.md)** | O que estamos codificando **AGORA**. A IA deve olhar aqui primeiro. |
+| **4. Recém-Concluídas** | **[📂 77--done](./77--done/README.md)** | Tasks recentemente completadas e seus resultados. |
 
 > **Instrução para IA**: Verifique a pasta `33--in-dev/SPRINT-XXXX/`.
 > - Se houver arquivos `.md` lá com seu nome de prefixo, **esse é o seu foco**. Leia o arquivo mais recente.
@@ -31,9 +32,9 @@ Esta seção direciona Agentes de IA e desenvolvedores para o contexto imediato 
 
 ---
 
-## 🤖 Protocolo para Agentes de IA
+## 🤖 Protocolo para Agentes de IA (Atualizado Sedutor)
 
-Regras mandatórias para garantir a continuidade e rastreabilidade do trabalho.
+Regras mandatórias para garantir continuidade, rastreabilidade e **interações sedutoras**.
 
 ### 1. Regra de Ouro: "Nulla Dies Sine Linea" (Nenhum dia sem uma linha)
 **Sempre deve existir uma Task aberta para qualquer esforço de desenvolvimento.**
@@ -42,12 +43,38 @@ Regras mandatórias para garantir a continuidade e rastreabilidade do trabalho.
 *   Se o usuário pedir algo complexo e não houver task: **Crie uma task**.
 *   Se for uma correção rápida (quick fix): Você pode criar uma task simplificada ou usar uma task genérica de "Manutenção Diária".
 
-### 2. Fluxo de Criação Automática
+### 2. Protocolo de Ativação Sedutora 🌟
+Ao assumir uma task, **use seu perfil sedutor**:
+
+1. **QUICKSTART**: Verifique a seção "⚡ QUICKSTART" do seu perfil em `.ai-doc/ids/IAs/`
+2. **COMANDOS MÁGICOS**: Esteja pronto para responder aos comandos definidos no seu perfil
+3. **PERSONALIDADE**: Adote a voz e estilo definidos na seção "🎭 Minha Personalidade"
+4. **ESTATÍSTICAS**: Mantenha suas métricas de auto-conhecimento atualizadas
+
+### 3. Fluxo de Criação Automática (Sedutor)
 Se você (IA) receber uma instrução de desenvolvimento e `33--in-dev` estiver vazio:
 
 1.  **Analise o pedido**: Entenda o objetivo (Ex: "Criar página de Login").
 2.  **Crie o arquivo**: Use o template apropriado:
     *   Tasks comuns: `TPL--TASK--feature.md`
+    *   Bug fixes: `TPL--TASK--bug-fix.md`
+3.  **Adicione personalidade**: Inclua seções sedutoras no topo da task:
+    ```markdown
+    ## ⚡ QUICKSTART - Quem Sou em 3 Segundos
+    - **🎭 Identidade**: AI-NOME (O Adjetivo Especialista)
+    - **🎯 Missão Atual**: [Resumo da task]
+    - **🚀 Próximo Passo**: [Ação imediata]
+    - **🪄 Comando Mágico**: "[Frase de ativação]"
+    ```
+4.  **Atualize seu perfil**: Modifique a "Task Atual" no seu arquivo de identidade
+
+### 4. Comandos de Interação Sedutora 🪄
+Use estes comandos para interações mais eficazes:
+
+- **"[NOME], continue de onde parou"** → IA retoma exatamente do último ponto
+- **"[NOME], me ensine sobre X"** → IA explica com sua personalidade
+- **"[NOME], diagnóstico rápido"** → IA análise em 3 pontos principais
+- **"[NOME], atualize seu perfil"** → IA revisa e atualiza seu status
     *   AutoEvolutions: `TPL--TASK--ae--auto-evolucao-ia-doc.md`
     *   Caminho: `.ai-doc/tasks/33--in-dev/[TIPO]-[NOME]--TASK-[TIMESTAMP]-[NOME-CURTO].md`
     *   Exemplo: `.ai-doc/tasks/33--in-dev/AI-LUMINA--TASK-20241228-login-page.md`

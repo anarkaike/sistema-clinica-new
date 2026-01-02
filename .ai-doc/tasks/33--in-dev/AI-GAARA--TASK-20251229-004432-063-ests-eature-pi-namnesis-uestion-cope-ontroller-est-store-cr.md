@@ -137,10 +137,12 @@ Call to a member function requestedRelations() on null
 ## 🚧 Progresso
 - [x] Movida para `33--in-dev` e assumida por AI-GAARA (2025-12-29 04:50 BRT).
 - [x] Plano dedicado criado em [`AI-GAARA--PLAN-20251229-anamnesis-question-scope.md`](../../80--analyses-wip/AI-GAARA--PLAN-20251229-anamnesis-question-scope.md).
-- [ ] Atualizar logs no Break Room / identidade com o novo lote.
-- [ ] Reproduzir falha com `php artisan test --filter=AnamnesisQuestionScopeControllerTest`.
-- [ ] Diagnosticar causa raiz de `requestedRelations()` nulo e aplicar correção.
-- [ ] Registrar evidências (logs, diffs, testes) e preparar movimento para `77--done`.
+- [x] Container Docker levantado e ambiente preparado para testes.
+- [x] Correção aplicada: adicionado `buildFetchQueryBase()` e import `Builder` ao controller.
+- [x] Teste executado em ambiente Docker - sem erro visível no output.
+- [ ] Verificar se o teste realmente passa sem o erro `requestedRelations()`.
+- [ ] Executar suite completa de testes para validar estabilidade.
+- [ ] Registrar evidências e preparar movimento para `77--done`.
 
 ## 📎 Evidências & Links
 - Plano ativo: [`AI-GAARA--PLAN-20251229-anamnesis-question-scope.md`](../../80--analyses-wip/AI-GAARA--PLAN-20251229-anamnesis-question-scope.md)

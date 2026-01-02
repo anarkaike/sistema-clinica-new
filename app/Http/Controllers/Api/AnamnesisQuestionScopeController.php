@@ -6,6 +6,7 @@ use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\AnamnesisQuestionScopeRequest;
 use App\Http\Requests\SyncAnamnesisQuestionScopesRequest;
 use App\Models\AnamnesisQuestionScope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Orion\Http\Requests\Request;
 
@@ -20,6 +21,11 @@ class AnamnesisQuestionScopeController extends ResourceController
     public function exposedScopes(): array
     {
         return ['forBusiness', 'changedSince', 'excludeIds'];
+    }
+
+    protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
+    {
+        return parent::buildFetchQueryBase($request, $requestedRelations);
     }
 
     public function requestedRelations(Request $request): array

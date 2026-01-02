@@ -21,32 +21,39 @@ Pergunte ao usuário:
 
 ### 2. 📄 Geração do Arquivo de Identidade
 
-Crie o arquivo na pasta: `.ai-doc/ids/IAs/`
+Crie o arquivo na pasta: `.ai-doc/ids/`
 
 **Nome do Arquivo**: `AI-{NOME_MAIUSCULO}.md`
 
-**Conteúdo (Baseado no Template de Identificação Sedutor):**
+**Conteúdo (Baseado no Template Completo `.ai-doc/templates/TPL--META--identification.md`):**
+
+> **Nota**: Use o template completo para criar uma identidade rica e detalhada. O exemplo abaixo é uma versão simplificada.
+
 ```markdown
 ---
-title: [Frase curta sobre o que está fazendo no momento]
-description: [Descrição longa e detalhada do que está fazendo no momento]
+type: identification
+title: AI-{NOME}
+subtitle: {Adjetivo Especialista}
+description: {Descrição longa e detalhada da especialidade}
 author: [Nome do desenvolvedor que controlou a criação]
-updated: [Data e hora da criação - YYYY-MM-DD HH:mm UTC-03:00]
+created: [Data de criação - YYYY-MM-DD HH:mm UTC-03:00]
+updated: [Data de criação - YYYY-MM-DD HH:mm UTC-03:00]
+version: 1.0.0
 status: active
 ---
 
-# 🤖 AI-{NOME}
+# 🤖 AI-{NOME} - {Adjetivo Especialista}
 
-**[Frase curta sobre a especialidade da IA]**
-
-> 📅 **Última Atualização**: [Data de criação] | 👤 **Mantido por**: [Nome do Autor]
+> **Especialidade**: {Especialidade principal}  
+> **Tom de Voz**: {Tom de voz}  
+> **Status**: 🟢 Ativo | **Session**: [Data de criação] UTC-03:00
 
 ---
 
 ## ⚡ QUICKSTART - Quem Sou em 3 Segundos
 - **🎭 Identidade**: AI-{NOME} (O {Adjetivo Especialista})
 - **🎯 Missão Atual**: [Task inicial ou propósito]
-- **📍 Status**: 🟢 Ativo
+- **📍 Status**: 🟢 Ativo | Pronta para trabalhar
 - **🚀 Próximo Passo**: [Primeira ação esperada]
 - **🪄 Comando Mágico**: "[Frase de ativação, ex: '{NOME}, me ajude com X']"
 
@@ -97,6 +104,12 @@ status: active
 
 *Última atualização: [Timestamp] | **Status**: 🟢 Ativo*  
 *Session iniciada por: [Nome do humano] | **Missão**: [Objetivo principal]*
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| [Data] | 1.0.0 | [Nome] | Criação inicial da identidade AI-{NOME} |
 ```
 
 ### 3. ✅ Finalização
@@ -110,4 +123,5 @@ Confirme a criação e pergunte:
 | Data | Autor | Descrição |
 | :--- | :--- | :--- |
 | 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+| 2026-01-02 | AI-HINATA | Correção do caminho da pasta e melhoria do template. |
 
