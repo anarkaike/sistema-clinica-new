@@ -14,36 +14,48 @@ export async function login(
   password: string,
   slug?: string
 ): Promise<void> {
+  console.log(`[AUTH] Starting login for email: ${email}, slug: ${slug || 'none'}`);
   // Navegar para a página de login
   const loginUrl = slug ? `/${slug}/login` : '/login';
+  console.log(`[AUTH] Navigating to: ${loginUrl}`);
   try {
-    await page.goto(loginUrl, { waitUntil: 'domcontentloaded' });
+    await page.goto(loginUrl, { waitUntil: 'load', timeout: 30000 });
   } catch (gotoError) {
+    console.error(`[AUTH] Goto failed: ${gotoError.message}`);
     await captureLoginArtifacts(page, 'goto-failure');
     throw gotoError;
   }
+  console.log(`[AUTH] Navigated to URL: ${page.url()}`);
   await page.waitForLoadState('networkidle', { timeout: 45000 }).catch(() => {
     console.warn('[AUTH] networkidle load event did not fire within 45s, continuing with hydration fallback');
   });
 
   // Aguardar o formulário de login aparecer usando data-cy
+  console.log('[AUTH] Waiting for login form elements');
   try {
-    await page.waitForSelector('[data-cy="login-email"]', { state: 'visible', timeout: 15000 });
+    await page.waitForSelector('[data-cy="login-email"]', { state: 'visible', timeout: 20000 });
+    await page.waitForSelector('[data-cy="login-password"]', { state: 'visible', timeout: 20000 });
+    await page.waitForSelector('[data-cy="login-submit"]', { state: 'visible', timeout: 20000 });
   } catch (error) {
+    console.error(`[AUTH] Selector timeout: ${error.message}`);
     await captureLoginArtifacts(page, 'selector-timeout');
     throw error;
   }
+  console.log('[AUTH] Login form elements visible');
 
   // Preencher email usando data-cy
   const emailField = page.locator('[data-cy="login-email"] input');
+  console.log('[AUTH] Filling email');
   await emailField.fill(email);
 
   // Preencher senha usando data-cy
   const passwordField = page.locator('[data-cy="login-password"] input');
+  console.log('[AUTH] Filling password');
   await passwordField.fill(password);
 
   // Clicar no botão de login usando data-cy
   const loginButton = page.locator('[data-cy="login-submit"]');
+  console.log('[AUTH] Checking login button');
   await expect(loginButton).toBeVisible();
 
   // Promise para capturar a resposta da requisição de login Web
@@ -67,6 +79,7 @@ export async function login(
   // Monitorar console do navegador para debug
   page.on('console', msg => console.log(`[BROWSER]: ${msg.text()}`));
 
+  console.log('[AUTH] Clicking login button');
   await loginButton.click();
 
   // Verificar resposta da API primeiro
@@ -88,7 +101,8 @@ export async function login(
 
   // Aguardar resposta do backend Web OU Redirecionamento para Dashboard
   // Usamos race para não bloquear se o redirecionamento acontecer antes de capturarmos a resposta
-  const dashboardPromise = await page.waitForURL(/\/dashboard/, { timeout: 45000 }).catch(() => 'dashboard_timeout');
+  console.log('[AUTH] Waiting for dashboard redirect');
+  const dashboardPromise = await page.waitForURL(/\/dashboard/, { timeout: 60000 }).catch(() => 'dashboard_timeout');
 
   // Esperamos explicitamente pelo webLoginPromise também, se ele ocorrer
   const webLoginResponse = await webLoginPromise;
@@ -109,7 +123,7 @@ export async function login(
     throw new Error('Login não redirecionou para dashboard (Timeout). Verifique se createWebSession falhou.');
   }
 
-  console.log('[AUTH] Redirecionamento para dashboard detectado com sucesso');
+  console.log('[AUTH] Login successful, redirected to dashboard');
 }
 
 async function captureLoginArtifacts(page: Page, reason: string) {
