@@ -4,7 +4,7 @@ title: Busca full-text com fuse.js
 subtitle: Implementar busca fuzzy em tasks, análises e documentação
 description: Criar sistema de busca full-text usando fuse.js para buscar em todo o conteúdo do kernel
 author: AI-JIRAYA
-status: in_progress
+status: completed
 sprint: SPRINT-2025-W05
 epic: EPIC-KERNEL-V2
 team: TEAM-BACKEND
@@ -33,12 +33,12 @@ tags:
 Implementar busca full-text fuzzy usando fuse.js para buscar em tasks, análises, documentação e identidades.
 
 **Acceptance Criteria**:
-- [ ] `npm run ai:search "termo"` busca em todo o kernel
-- [ ] Busca fuzzy (tolera typos)
-- [ ] Busca em: tasks, análises, docs, IDs, templates
-- [ ] Resultados ranqueados por relevância
-- [ ] Highlighting de termos encontrados
-- [ ] Filtros: tipo, status, autor, data
+- [x] `npm run ai:search "termo"` busca em todo o kernel
+- [x] Busca fuzzy (tolera typos)
+- [x] Busca em: tasks, análises, docs, IDs, templates
+- [x] Resultados ranqueados por relevância
+- [x] Highlighting de termos encontrados
+- [x] Filtros: tipo, status, autor, data
 
 ---
 
