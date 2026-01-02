@@ -18,7 +18,7 @@ test.describe('Login - Testes E2E Completos', () => {
   })
 
   test('deve fazer login com credenciais válidas e redirecionar para dashboard', async ({ page, request }) => {
-    const { email, password, userId } = await TestDataFactory.createUserWithCleanup(request, cleanup)
+    const { email, password, userId } = await TestDataFactory.createBusinessWithAdmin(request, cleanup)
 
     const loginPage = new LoginPage(page)
     await loginPage.goto()
@@ -115,7 +115,7 @@ test.describe('Login - Testes E2E Completos', () => {
   })
 
   test('deve manter sessão após login bem-sucedido', async ({ page, request }) => {
-    const { email, password } = await TestDataFactory.createUserWithCleanup(request, cleanup)
+    const { email, password } = await TestDataFactory.createBusinessWithAdmin(request, cleanup)
 
     const loginPage = new LoginPage(page)
     await loginPage.goto()
@@ -129,7 +129,7 @@ test.describe('Login - Testes E2E Completos', () => {
   })
 
   test('deve exibir loading durante processo de login', async ({ page, request }) => {
-    const { email, password } = await TestDataFactory.createUserWithCleanup(request, cleanup)
+    const { email, password } = await TestDataFactory.createBusinessWithAdmin(request, cleanup)
 
     const loginPage = new LoginPage(page)
     await loginPage.goto()
@@ -172,7 +172,7 @@ test.describe('Login - Testes E2E Completos', () => {
   })
 
   test('deve fazer login via tecla Enter', async ({ page, request }) => {
-    const { email, password } = await TestDataFactory.createUserWithCleanup(request, cleanup)
+    const { email, password } = await TestDataFactory.createBusinessWithAdmin(request, cleanup)
 
     const loginPage = new LoginPage(page)
     await loginPage.goto()
