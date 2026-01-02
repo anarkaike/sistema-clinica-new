@@ -1,13 +1,15 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import matter from 'gray-matter';
-import Fuse from 'fuse.js';
+import { createRequire } from 'module';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const repoRoot = path.resolve(__dirname, '..', '..', '..');
+const requireFromRepo = createRequire(path.join(repoRoot, 'package.json'));
+const matter = requireFromRepo('gray-matter');
+const Fuse = requireFromRepo('fuse.js');
 const aiDocRoot = path.join(repoRoot, '.ai-doc');
 const outputDir = path.join(aiDocRoot, 'search');
 const outputFile = path.join(outputDir, 'search-index.json');
@@ -33,6 +35,7 @@ const fuseOptions = {
 };
 
 async function ensureDirectory(dirPath) {
+  console.log('📦 Garantindo diretório:', dirPath);
   await fs.mkdir(dirPath, { recursive: true });
 }
 
@@ -99,6 +102,9 @@ async function buildIndex() {
   const documents = await collectMarkdownFiles(aiDocRoot);
 
   console.log(`📦 Total de documentos indexados: ${documents.length}`);
+  if (documents.length === 0) {
+    console.warn('⚠️ Nenhum documento encontrado. Verifique o caminho do .ai-doc.');
+  }
 
   const fuse = new Fuse(documents, fuseOptions);
   const index = fuse.getIndex().toJSON();

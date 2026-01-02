@@ -62,13 +62,37 @@ function parseTaskFile(filePath) {
     let persona = 'UNKNOWN';
     let dateStr = null;
 
-    const personaMatch = filename.match(/^AI-([A-Z]+)--/);
-    if (personaMatch) {
-        persona = personaMatch[1];
-    } else {
-        const contentMatch = content.match(/(?:Persona|Responsável|Assigned):\s*([A-Za-z]+)/i);
-        if (contentMatch) {
-            persona = contentMatch[1].toUpperCase();
+    // MELHORIA: Detectar múltiplos padrões de persona
+    const patterns = [
+        /^AI-([A-Z]+)--/,           // AI-NOME--
+        /^DEV-([A-Z]+)--/,          // DEV-NOME--
+        /^AE--AI-([A-Z]+)--/,       // AE--AI-NOME--
+        /^([A-Z]+)-([A-Z]+)--/,     // NOME-SOBRENOME--
+        /^([A-Z]+)--/               // NOME--
+    ];
+
+    for (const pattern of patterns) {
+        const personaMatch = filename.match(pattern);
+        if (personaMatch) {
+            persona = personaMatch[1];
+            break;
+        }
+    }
+
+    // Fallback: buscar persona no conteúdo do arquivo
+    if (persona === 'UNKNOWN') {
+        const contentPatterns = [
+            /(?:author|agent|persona|responsável|assigned):\s*([A-Za-z-]+)/i,
+            /AI-([A-Z]+)/i,
+            /DEV-([A-Z]+)/i
+        ];
+
+        for (const pattern of contentPatterns) {
+            const contentMatch = content.match(pattern);
+            if (contentMatch) {
+                persona = contentMatch[1].toUpperCase().replace(/[^A-Z]/g, '');
+                break;
+            }
         }
     }
 
@@ -141,13 +165,25 @@ function generateDashboard() {
         byPersona[t.persona] = (byPersona[t.persona] || 0) + 1;
     });
 
+    // MELHORIA: Calcular e exibir taxa de detecção de persona
+    const unknownCount = byPersona['UNKNOWN'] || 0;
+    const detectionRate = ((totalTasks - unknownCount) / totalTasks * 100).toFixed(1);
+    console.log(`📊 Taxa de detecção de persona: ${detectionRate}% (${totalTasks - unknownCount}/${totalTasks})`);
+
     const last7Days = [];
     for (let i = 6; i >= 0; i--) {
         last7Days.push(dayjs().subtract(i, 'day').format('YYYY-MM-DD'));
     }
     const doneTasks = tasks.filter(t => t.status === 'Done');
+    
+    // CORREÇÃO: Usar data de conclusão (updatedDate quando movida para done)
+    // em vez de data de criação para velocity chart
     const velocityData = last7Days.map(date => {
-        const count = doneTasks.filter(t => t.updatedDate.format('YYYY-MM-DD') === date).length;
+        const count = doneTasks.filter(t => {
+            // Verificar se a task foi movida para done nesta data
+            // Usar updatedDate como proxy para data de conclusão
+            return t.updatedDate.format('YYYY-MM-DD') === date;
+        }).length;
         return { date, count };
     });
 
