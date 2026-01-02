@@ -95,8 +95,23 @@ const getScopeForQuestion = (questionId) => {
 }
 
 const updateScope = async (questionId, scopeType) => {
-  // TODO: Implementar criação/atualização de scope
-  console.log('Update scope:', questionId, scopeType)
+  try {
+    const scopeData = {
+      question_id: questionId,
+      scope: scopeType,
+      business_unit_id: scopeType === 'unit' ? props.businessUnit?.business_unit_id : null
+    }
+    await postJSON('/api/v1/anamnesis-questions/scope', scopeData)
+    // Update local scopes
+    const existing = scopes.value.find(s => s.question_id === questionId)
+    if (existing) {
+      existing.business_unit_id = scopeData.business_unit_id
+    } else {
+      scopes.value.push(scopeData)
+    }
+  } catch (error) {
+    console.error('Error updating scope:', error)
+  }
 }
 
 const loadQuestions = async () => {

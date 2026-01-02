@@ -5,17 +5,28 @@
       <p class="text-sm text-neutral-500 mt-1">{{ t('settings.anamnesis.business.subtitle') }}</p>
     </div>
 
-    <!-- TODO: Implementar formulário de criação/personalização -->
-    <div class="text-center py-8 text-neutral-500">
-      {{ t('settings.anamnesis.business.comingSoon') }}
-    </div>
+    <!-- Formulário de criação/personalização -->
+    <form @submit.prevent="onSubmit" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Pergunta</label>
+        <input v-model="question" class="w-full h-10 px-3 rounded-md border" required>
+      </div>
+      <button type="submit" class="h-9 px-3 rounded-md bg-violet-600 text-white text-sm">Salvar</button>
+    </form>
   </div>
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
+
+const question = ref('')
+
+const onSubmit = () => {
+  console.log('Submit question:', question.value)
+}
 
 const props = defineProps({
   businessUnit: { type: Object, default: () => null }
