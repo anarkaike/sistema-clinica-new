@@ -16,7 +16,8 @@ const DIRS_TO_INDEX = [
   'analysis',
   'manual',
   'concepts',
-  'templates'
+  'templates',
+  'ids'
 ];
 
 function readMarkdownFiles(dir) {
