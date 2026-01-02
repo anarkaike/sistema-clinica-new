@@ -352,8 +352,16 @@ const handleEditService = (service: Service) => {
 }
 
 const handleDeleteService = (service: Service) => {
-  // TODO: Implementar lógica de exclusão
-  console.log('Delete service:', service)
+  if (confirm('Tem certeza que deseja excluir este serviço?')) {
+    Inertia.delete(route('services.destroy', service.id), {
+      onSuccess: () => {
+        services.value = services.value.filter(s => s.id !== service.id)
+      },
+      onError: () => {
+        alert('Erro ao excluir serviço')
+      }
+    })
+  }
 }
 
 // 9. Estado de sincronização
