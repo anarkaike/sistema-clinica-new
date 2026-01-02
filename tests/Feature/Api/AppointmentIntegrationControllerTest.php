@@ -14,12 +14,19 @@ use App\Models\Role;
 use App\Models\Service;
 use App\Models\User;
 use App\Models\UserPatient;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Config;
 use Tests\TestCase;
 
 class AppointmentIntegrationControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    // use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Config::set('database.default', 'sqlite');
+    }
 
     protected function bootTenant(): array
     {

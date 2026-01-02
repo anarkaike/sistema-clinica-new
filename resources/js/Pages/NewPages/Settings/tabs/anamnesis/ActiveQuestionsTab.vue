@@ -105,7 +105,18 @@ const onDrop = (event, targetIndex) => {
   questions.value.splice(targetIndex, 0, item)
 
   draggedIndex.value = null
-  // TODO: Salvar nova ordem no backend
+
+  // Salvar nova ordem no backend
+  const orderData = questions.value.map((q, index) => ({ id: q.id, order: index + 1 }))
+  try {
+    await fetch('/api/v1/anamnesis-questions/reorder', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ questions: orderData })
+    })
+  } catch (error) {
+    console.error('Error saving order:', error)
+  }
 }
 
 const loadQuestions = async () => {

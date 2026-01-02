@@ -164,7 +164,16 @@ const submit = async () => {
       
       // Remove itens existentes primeiro (se estiver editando)
       if (editingEntity.value) {
-        // TODO: Implementar remoção de itens antigos se necessário
+        const { useDeleteServicePackageItem, useListServicePackageItems } = await import('@modules/service_package_items/data/queries')
+        const listQuery = useListServicePackageItems(savedPackageId)
+        const currentItems = await listQuery.refetch?.()
+        const currentIds = currentItems?.data?.map((i: any) => i.id) || []
+        const newIds = packageItems.value.map((i: any) => i.id).filter((id: any) => id > 0)
+        const toDelete = currentIds.filter((id: any) => !newIds.includes(id))
+        const deleteMutation = useDeleteServicePackageItem()
+        for (const id of toDelete) {
+          await deleteMutation.mutateAsync(id)
+        }
       }
 
       // Cria novos itens
