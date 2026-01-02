@@ -313,7 +313,10 @@ class AppointmentIntegrationSyncTest extends TestCase
 
     public function test_sync_requires_authentication(): void
     {
-        $response = $this->getJson('/api/v1/appointment-integrations/sync?business_id=1');
+        // Criar um business válido para passar na validação antes da autenticação
+        $business = \App\Models\Business::factory()->create();
+        
+        $response = $this->getJson('/api/v1/appointment-integrations/sync?business_id='.$business->business_id);
 
         $response->assertStatus(401);
     }
