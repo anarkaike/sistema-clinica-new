@@ -18,11 +18,11 @@
         "laravel/tinker": "^2.10.1",
         "league/flysystem-aws-s3-v3": "^3.0",
         "mailersend/laravel-driver": "^2.12",
-        "tailflow/laravel-orion": "^2.23"
+        "tailflow/laravel-orion": "^2.23",
+        "laravel-lang/lang": "^15.26"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
-        "laravel-lang/lang": "^15.26",
         "laravel/boost": "^1.8",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.24",
