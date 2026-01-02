@@ -1,5 +1,5 @@
 <template>
-  <a-form class="ctn-service-form space-y-3" :form="form">
+  <a-form class="ctn-service-form space-y-3" :form="form" ref="formRef">
     <Collapse v-model:activeKey="activeFormTab" :panels="panels" v-model="form" />
   </a-form>
 </template>
