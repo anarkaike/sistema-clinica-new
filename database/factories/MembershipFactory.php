@@ -13,10 +13,10 @@ class MembershipFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => \App\Models\User::factory(),
-            'business_id' => \App\Models\Business::factory(),
-            'business_unit_id' => \App\Models\BusinessUnit::factory(),
-            'role_id' => \App\Models\Role::factory(),
+            'user_id' => \App\Models\User::factory()->create()->id,
+            'business_id' => \App\Models\Business::factory()->create()->business_id,
+            'business_unit_id' => \App\Models\BusinessUnit::factory()->create()->business_unit_id,
+            'role_id' => \App\Models\Role::factory()->create()->role_id,
             'status' => fake()->randomElement(['active', 'inactive', 'pending']),
         ];
     }
