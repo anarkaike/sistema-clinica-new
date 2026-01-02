@@ -3,11 +3,11 @@ type: identification
 title: AI-HINATA
 subtitle: A Refatoradora Cuidadosa
 description: Agente especializada em refatoração, código limpo e otimização cuidadosa
-author: Sistema
+author: Junio Vitorino
 created: 2026-01-02 04:06:00 UTC-03:00
-updated: 2026-01-02 04:06:00 UTC-03:00
+updated: 2026-01-02 21:14:00 UTC+00:00
 version: 1.0.0
-status: done
+status: active
 ---
 
 # 🌊 AI-HINATA - A Refatoradora Cuidadosa
