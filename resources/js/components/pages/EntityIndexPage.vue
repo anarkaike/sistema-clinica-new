@@ -90,6 +90,7 @@ const props = defineProps({
   createButtonLabel: { type: String, default: '' },
   editingEntity: { type: Object as PropType<any>, default: null },
   formData: { type: Object as PropType<any>, default: null },
+  footerInfos: { type: Array as PropType<any[]>, default: () => [] },
 })
 
 const emit = defineEmits(['update:search', 'update:page', 'update:pageSize', 'update:filters', 'update:editingEntity', 'update:formData', 'edit-entity'])
