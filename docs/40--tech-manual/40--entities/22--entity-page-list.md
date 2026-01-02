@@ -283,6 +283,7 @@ import { resyncStaleServices } from '../../../modules/services/data/queries'
 import { useFilterCounts } from '@/composables/useFilterCounts'
 import { FilterCategoryFactory } from '../../../common/filters/factory/FilterCategoryFactory'
 import type { Service } from '../../../modules/services/domain/model'
+import { useEditingEntity } from '@/composables/useEditingEntity'
 
 const { t } = useI18n()
 
@@ -291,7 +292,7 @@ const search = ref('')
 const page = ref(1)
 const pageSize = ref(5)
 const filters = ref({})
-const editingEntity = ref<Service | null>(null)
+const { editingEntity, setEditingEntity } = useEditingEntity()
 const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null)
 
 // 2. Business ID
@@ -347,7 +348,7 @@ const { filterCounts } = useFilterCounts({
 
 // 8. Handlers de ações
 const handleEditService = (service: Service) => {
-  editingEntity.value = service
+  setEditingEntity(service)
   entityIndexPageRef.value?.openEditModal(service)
 }
 
