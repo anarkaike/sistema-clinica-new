@@ -2,7 +2,7 @@
   <div class="text-xs/4 mt-[3px] flex justify-between items-center pr-2" v-bind="$attrs">
     <div class="flex-auto">{{$t('Commons.text.profissionais')}}</div>
     <div class="flex-auto flex justify-end text-right -mb-[5px] -mt-[5px] mr-[10px] !hidden md:!block">
-       Dra Priscila, Dra. Joana e Dra. Ana
+       {{ localForm.professionals?.map(p => p.name).join(', ') || $t('Commons.text.no_professionals') }}
     </div>
   </div>
 </template>
