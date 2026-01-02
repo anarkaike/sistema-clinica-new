@@ -1,4 +1,63 @@
 {
-  "cookies": [],
-  "origins": []
+  "cookies": [
+    {
+      "name": "XSRF-TOKEN",
+      "value": "eyJpdiI6ImNlSlBNTGF6d0ZpK0NLYlZ5b0RVSHc9PSIsInZhbHVlIjoiRFRXNjlRWEVHdnN3UTBQdEJqR1lqWE81WGRadHJEYXM4VUlkUXdmTEdybmdZSk9rRXhCKzVLS0p6ejdQdHN4V2RhNkxTTWY5MXQyVTUwaWJmb3loN3phRWkvZVcrVW9MbDFibjJIMU9qd1Bvek1TKzRNUUNPQWtKSTZuTzR5ckMiLCJtYWMiOiI4N2EwNTA2NjE4N2U1OGIxM2ViODNmMjdmMTUzOWEwOTA5YmI3N2U4ODk0NWRhNmZlNWNmNGFlOWYzYTU0OTJjIiwidGFnIjoiIn0%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1767399100.247775,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "sistema-clinica-session",
+      "value": "eyJpdiI6ImZ4TGI3aDB6ZE4vc2oxTmh1QjdGbnc9PSIsInZhbHVlIjoiN2FOZENCalFhRUZRRXlwK0RmZk14dS9SWkQveWplR3AvMmtDb0VtTTZKbDRIL1hFN29RTEdMU1I5ZVpxRTdPVjBmTzE3QThsK2lZeUJrc3Z0OUxaeGRPZFQzUzROSzZQRlRGLzhyVmJZdGlVRVB6bDUvMUVzZWZRSTIwTVQ2WVoiLCJtYWMiOiI4NDNmZTViNmFlNjQzOWVjMDRkNTBkNzE3ZmNhMjNiOTRlZDczMzQzYTc4M2I5NjlhZmE1ODJkN2RjM2M0YzJlIiwidGFnIjoiIn0%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1767399100.249996,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "http://localhost:8080",
+      "localStorage": [
+        {
+          "name": "auth:session",
+          "value": "{\"token\":\"10|s2aIiL1ZxnxvuiMgoAVmHTTMaRlzGXdbalzicNqR0d2064c2\",\"refreshToken\":null,\"user\":{\"id\":2,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":2,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":2,\"name\":\"Rivera e Jimenes S.A. b79dcc58-1c7c-4c0a-ac50-89a69760cd83\"},\"businessUnit\":null,\"expiresAt\":1767420697,\"membership\":{\"membership_id\":12,\"business_id\":2,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"}}"
+        },
+        {
+          "name": "users",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "services",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "market_verticals",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "ui:submenu:dashboard",
+          "value": "true"
+        },
+        {
+          "name": "business_units",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "businesses",
+          "value": "{\"records\":[{\"id\":2,\"business_id\":2,\"name\":\"Rivera e Jimenes S.A. b79dcc58-1c7c-4c0a-ac50-89a69760cd83\",\"domain\":\"rivera-e-jimenes-sa-b79dcc58-1c7c-4c0a-ac50-89a69760cd83-qey\",\"slug\":\"rivera-e-jimenes-sa-b79dcc58-1c7c-4c0a-ac50-89a69760cd83-ppyvnq\",\"colors\":[],\"images\":[]}],\"order\":[2],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "userLocale",
+          "value": "pt-BR"
+        }
+      ]
+    }
+  ]
 }
