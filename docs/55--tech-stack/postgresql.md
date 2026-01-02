@@ -3,7 +3,7 @@ title: PostgreSQL
 subtitle: Versão 15+
 description: Banco de dados relacional principal da aplicação.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > PostgreSQL

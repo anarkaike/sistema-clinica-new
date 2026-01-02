@@ -3,7 +3,7 @@ title: Authorization
 subtitle: Policies, Gates e Controle de Acesso
 description: Padrões de autorização, policies e controle de acesso multi-tenant.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Authorization

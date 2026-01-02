@@ -3,7 +3,7 @@ title: Scripts & Tooling
 subtitle: Ferramentas de desenvolvimento e automação
 description: Documentação dos scripts utilitários do projeto (setup, deploy, i18n).
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > Scripts & Tooling

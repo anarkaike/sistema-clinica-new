@@ -3,7 +3,7 @@ title: Ant Design Vue
 subtitle: Versão 4.2
 description: Biblioteca de componentes UI de nível empresarial.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Ant Design Vue]

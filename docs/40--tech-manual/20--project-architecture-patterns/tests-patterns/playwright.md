@@ -3,7 +3,7 @@ title: Playwright E2E
 subtitle: Padrões de Testes End-to-End
 description: Guia completo de testes End-to-End com Playwright, Page Objects e Helpers.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Test Patterns](README.md) > Playwright E2E

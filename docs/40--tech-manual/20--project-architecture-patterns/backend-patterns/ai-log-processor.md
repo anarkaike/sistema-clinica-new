@@ -3,7 +3,7 @@ title: AI Log Processor
 subtitle: Observabilidade guiada por IA
 description: Guia para usar o MCP `ia-logs-processor`, seus endpoints, parâmetros e ajustes via CLI/SSE.
 author: AI-TRON
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../README.md) > [Backend Patterns](README.md) > AI Log Processor

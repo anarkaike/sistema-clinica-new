@@ -3,7 +3,7 @@ title: UI Avançada
 subtitle: Componentes de Interface Específicos
 description: Componentes de UI especializados como AvatarMenu, SearchBar e CountryFlag.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Frontend](../../README.md) > [Global Components](./README.md) > Advanced UI

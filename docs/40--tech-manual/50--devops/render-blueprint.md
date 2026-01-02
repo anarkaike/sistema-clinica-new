@@ -3,7 +3,7 @@ title: Deploy com Render
 subtitle: Blueprint de Infraestrutura
 description: Guia para deploy automatizado no Render usando Blueprint.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../README.md) > [DevOps](README.md) > Render Blueprint

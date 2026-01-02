@@ -3,7 +3,7 @@ title: DevOps & Infraestrutura
 subtitle: Deploy, Docker e Manutenção
 description: Guia para implantação, monitoramento e manutenção da infraestrutura do sistema.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../README.md) > DevOps

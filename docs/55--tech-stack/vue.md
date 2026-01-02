@@ -3,7 +3,7 @@ title: Vue.js
 subtitle: Versão 3.5
 description: Framework JavaScript progressivo para construção de interfaces de usuário.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Vue.js]

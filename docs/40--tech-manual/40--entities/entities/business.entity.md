@@ -3,7 +3,7 @@ title: Entidade Business
 subtitle: Clínica ou Empresa (Tenant)
 description: A entidade raiz do sistema multi-tenant.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Business

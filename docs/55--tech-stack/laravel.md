@@ -3,7 +3,7 @@ title: Laravel
 subtitle: Versão 12.0
 description: O Framework PHP para Artesãos da Web.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Laravel]

@@ -3,7 +3,7 @@ title: Componentes de Feedback
 subtitle: Alertas, Badges e Estados Vazios
 description: Elementos visuais para comunicar status e feedback ao usuário.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Frontend](../../README.md) > [Global Components](./README.md) > Feedback Components

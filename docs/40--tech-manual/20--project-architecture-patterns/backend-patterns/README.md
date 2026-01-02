@@ -3,7 +3,7 @@ title: Padrões de Backend
 subtitle: Diretrizes para desenvolvimento Laravel, API e Serviços
 description: Guia completo de padrões de backend (Controllers, Services, Resources, etc.).
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > Backend Patterns

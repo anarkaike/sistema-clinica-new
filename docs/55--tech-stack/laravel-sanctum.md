@@ -3,7 +3,7 @@ title: Laravel Sanctum
 subtitle: Versão 4.2
 description: Sistema de autenticação leve para SPAs e APIs simples.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Laravel Sanctum]

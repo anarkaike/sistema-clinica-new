@@ -3,7 +3,7 @@ title: Services Coverage Summary
 subtitle: Resumo de Cobertura de Testes
 description: Status atual da cobertura de testes dos Services.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Test Patterns](README.md) > Services Coverage Summary

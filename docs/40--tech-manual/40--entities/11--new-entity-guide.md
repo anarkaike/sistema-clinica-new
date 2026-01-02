@@ -3,7 +3,7 @@ title: Guia de Nova Entidade
 subtitle: Adicionando Novas Tabelas e Models
 description: Guia completo para adicionar novas entidades/tabelas ao sistema.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../README.md) > [Tech Manual](../../README.md) > [Entidades](README.md) > Getting Started

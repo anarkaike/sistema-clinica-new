@@ -3,7 +3,7 @@ title: Entidade Patient (UserPatient)
 subtitle: Pacientes da Clínica
 description: Documentação técnica da entidade UserPatient, que representa o vínculo de um User como Paciente de uma Clínica.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Patient

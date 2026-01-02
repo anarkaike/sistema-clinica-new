@@ -3,7 +3,7 @@ title: Laravel Orion
 subtitle: Versão 2.23
 description: APIs RESTful rápidas e padronizadas baseadas em Eloquent.
 author: Time Alpha Clinic
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Laravel Orion]

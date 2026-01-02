@@ -3,7 +3,7 @@ title: Migrations
 subtitle: Estrutura e Padrões de Banco de Dados
 description: Padrões para criação de migrations, convenções de nomenclatura e multi-tenancy.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Database Patterns](README.md) > Migrations

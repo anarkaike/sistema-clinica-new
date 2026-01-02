@@ -3,7 +3,7 @@ title: Services Coverage Plan
 subtitle: Plano de Implementação de Testes
 description: Estratégia e metas de cobertura de testes para a camada de Services.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Test Patterns](README.md) > Services Coverage Plan

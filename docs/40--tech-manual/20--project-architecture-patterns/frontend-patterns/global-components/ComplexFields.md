@@ -3,7 +3,7 @@ title: Inputs Complexos
 subtitle: Campos Avançados de Formulário
 description: Componentes de input para dados ricos como Rich Text, Pickers, Transfer e Imagens.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Frontend](../../README.md) > [Global Components](./README.md) > Complex Fields

@@ -3,7 +3,7 @@ title: Database Patterns
 subtitle: Padrões de Banco de Dados e Modelagem
 description: Diretrizes para modelagem de dados, migrations, seeders e soft deletes.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > Database Patterns

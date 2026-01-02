@@ -3,7 +3,7 @@ title: Entidade Sale
 subtitle: Vendas e Financeiro
 description: Documentação técnica da entidade Sale, representando transações financeiras e faturamento.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > Sale

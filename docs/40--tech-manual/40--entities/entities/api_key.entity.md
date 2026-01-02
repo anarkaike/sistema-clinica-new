@@ -3,7 +3,7 @@ title: Entidade ApiKey
 subtitle: Chaves de API
 description: Documentação técnica da entidade ApiKey, responsável pelo acesso programático à API.
 author: Sistema Clínica Team
-status: active
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Entidades](../README.md) > ApiKey
