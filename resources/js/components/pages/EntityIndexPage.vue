@@ -91,6 +91,7 @@ const props = defineProps({
   editingEntity: { type: Object as PropType<any>, default: null },
   formData: { type: Object as PropType<any>, default: null },
   footerInfos: { type: Array as PropType<any[]>, default: () => [] },
+  headerActions: { type: Array as PropType<any[]>, default: () => [] },
 })
 
 const emit = defineEmits(['update:search', 'update:page', 'update:pageSize', 'update:filters', 'update:editingEntity', 'update:formData', 'edit-entity'])
@@ -119,18 +120,11 @@ const openFormModal = (entity: any = null) => {
     placement: props.formModalPlacement,
     icon: props.formModalIcon,
     size: props.formModalSize,
-    headerActions: [
+    headerActions: props.headerActions.length > 0 ? props.headerActions : [
       {
         component: ModalHeaderActionsDropdown,
       }
     ],
-
-    // left: 80px;
-    // top: 103px;
-    // transform-origin: 374px -4px;
-    // z-index: 999;
-
-    // Implementar a possibilidade de customizar os botões extras no modal ao lado esquerdo dos botões padrões
     buttons: [
       {
         component: GlobalButton,

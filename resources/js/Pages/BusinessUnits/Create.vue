@@ -87,8 +87,8 @@ async function onSubmit() {
   error.value = ''
   saving.value = true
   try {
-    // TODO: Implement API call
-    console.log('Creating business unit:', form)
+    // Implement API call
+    await router.post('/business-units', form)
     success.value = 'Business unit created successfully'
     setTimeout(() => {
       router.visit('/business-units')
