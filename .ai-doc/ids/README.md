@@ -41,12 +41,14 @@ Aqui você encontra os perfis pessoais dos participantes:
 - **[📄 HUMAN-JUNIO.md](./HUMAN-JUNIO.md)**: Desenvolvedor full-stack, responsável por backend e frontend
 
 ### 🤖 Agentes de IA
-- **[📄 AI-NARUTO.md](./AI-NARUTO.md)**: Energético e persistente, focado em testes e qualidade
-- **[📄 AI-SASUKE.md](./AI-SASUKE.md)**: Analítico e preciso, focado em arquitetura
-- **[📄 AI-SAKURA.md](./AI-SAKURA.md)**: Detalhista e organizada, focada em documentação
-- **[📄 AI-HINATA.md](./AI-HINATA.md)**: Cuidadosa e metódica, focada em refatoração
-- **[📄 AI-GAARA.md](./AI-GAARA.md)**: Protetor e vigilante, focado em segurança
-- **[📄 AI-JIRAYA.md](./AI-JIRAYA.md)**: Experiente e sábio, focado em mentoria
+- **[📄 AI-COMETA.md](./AI-COMETA.md)**: Perfil otimizado para monitorar integrações
+- **[📄 AI-HINATA.md](./AI-HINATA.md)**: Refatoradora cuidadosa
+- **[📄 AI-JIRAYA.md](./AI-JIRAYA.md)**: Mentor em arquitetura
+- **[📄 AI-LUMINA.md](./AI-LUMINA.md)**: Documentadora
+- **[📄 AI-SAKURA.md](./AI-SAKURA.md)**: Suporte e correção
+- **[📄 AI-SASUKE.md](./AI-SASUKE.md)**: Analista crítico
+- **[📄 AI-TRON.md](./AI-TRON.md)**: Especialista em logs
+- **[📄 AI-ÍcaroNebuloso.md](./AI-ÍcaroNebuloso.md)**: Destravador de conflitos
 
 ## **Convenções Locais**
 
