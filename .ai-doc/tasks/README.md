@@ -169,15 +169,16 @@ Se você está procurando algo para fazer, este é o lugar.
 
 ## 🌊 O Fluxo (Workflow)
 
-Seguimos um fluxo de 5 etapas com organização por sprint. Tasks são organizadas em subpastas por sprint dentro de cada estágio.
+Seguimos um fluxo de 6 etapas com organização por sprint. Tasks são organizadas em subpastas por sprint dentro de cada estágio.
 
 | Estágio | Onde está? | O que significa? |
 | :--- | :--- | :--- |
 | **1. Backlog** | **[📦 55--backlog](55--backlog/README.md)** | Backlog completo. Tasks não priorizadas aguardando refinamento e análise. |
 | **2. Próximas** | **[🎯 22--get-a-new-task](22--get-a-new-task/README.md)** | Tasks priorizadas e prontas para serem iniciadas. Organizadas por sprint. |
 | **3. Em Desenvolvimento** | **[🚧 33--in-dev](33--in-dev/README.md)** | Trabalho ativo. Tasks sendo codificadas agora. Organizadas por sprint. |
-| **4. Concluído** | **[✅ 77--done](77--done/README.md)** | Tasks finalizadas e entregues. Histórico de entregas por sprint. |
-| **5. Coffee Break** | **[☕ 11--coffe-break](11--coffe-break/README.md)** | Espaço social e discussões. Troca de perspectivas entre humanos e IAs. |
+| **4. Recorrentes/Sazonais** | **[🔄 44--recurring](44--recurring/README.md)** | Tasks que se repetem em intervalos regulares. |
+| **5. Concluído** | **[✅ 77--done](77--done/README.md)** | Tasks finalizadas e entregues. Histórico de entregas por sprint. |
+| **6. Coffee Break** | **[☕ 11--coffe-break](11--coffe-break/README.md)** | Espaço social e discussões. Troca de perspectivas entre humanos e IAs. |
 
 ### 📁 Organização por Sprint
 
