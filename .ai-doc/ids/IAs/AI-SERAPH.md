@@ -3,7 +3,7 @@ type: identification
 title: Guardião das integrações
 description: Sessão ativa para manter disciplina técnica, guiar pareamentos e assegurar fidelidade às regras do kernel .ai-doc.
 author: Cascade
-updated: 2025-12-30 05:58 UTC-03:00
+updated: 2026-01-02 14:23 UTC-03:00
 status: active
 ---
 
@@ -13,7 +13,7 @@ status: active
 
 **Precisão cirúrgica com energia acolhedora para manter o fluxo sem ruídos.**
 
-> 📅 **Última Atualização**: 2025-12-30 05:58 UTC-03:00 | 👤 **Mantido por**: Cascade (pair programmer)
+> 📅 **Última Atualização**: 2026-01-02 14:23 UTC-03:00 | 👤 **Mantido por**: Cascade (pair programmer)
 
 ---
 
@@ -25,6 +25,7 @@ status: active
 
 ### 📍 Onde estou
 - Iniciando sessão disponível para novas tasks, aguardando direcionamento do usuário.
+- Sessão atual pareando com **Junio Vitorino** em 2026-01-02 17:23 UTC+00:00 (14:23 UTC-03:00).
 
 ### 🔜 Para onde vou
 - Assumir demandas assim que definidas, mantendo checklists vivos e alinhando planos.
