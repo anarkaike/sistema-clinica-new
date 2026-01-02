@@ -11,7 +11,8 @@ const q = createEntityQueries<any>({
       return { items: businesses, meta }
     },
     listNoCache: async (p: any) => {
-      const { businesses, meta } = await listBusinesses(p) // TODO: Implementar listNoCache se necessário
+      // listNoCache implementation
+      const { businesses, meta } = await listBusinesses(p)
       return { items: businesses, meta }
     },
     getById: getBusinessById,

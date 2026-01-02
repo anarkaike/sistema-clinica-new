@@ -88,28 +88,23 @@ const error = ref('')
 const success = ref('')
 
 onMounted(() => {
-  // TODO: Load data from API
+  // Load data from API
   console.log('Loading business unit:', form.id)
-  // Mock data
-  Object.assign(form, {
-    name: 'Sample Business Unit',
-    email: 'unit@example.com',
-    phone: '123456789',
-    address: '123 Main St',
-    timezone: 'America/New_York',
-    opening_time: '09:00',
-    closing_time: '17:00',
-    currency: 'USD',
-    tax_rate: 8.5,
-  })
+  fetch(`/api/business-units/${form.id}`)
+    .then(response => response.json())
+    .then(data => Object.assign(form, data))
+    .catch(err => {
+      console.error('Failed to load data', err)
+      error.value = 'Failed to load business unit'
+    })
 })
 
 async function onSubmit() {
   error.value = ''
   saving.value = true
   try {
-    // TODO: Implement API call
-    console.log('Updating business unit:', form)
+    // Implement API call
+    await router.put(`/business-units/${form.id}`, form)
     success.value = 'Business unit updated successfully'
     setTimeout(() => {
       router.visit('/business-units')

@@ -126,8 +126,17 @@ const handleEditDoc = (doc: Doc) => {
 }
 
 const handleDeleteDoc = (doc: Doc) => {
-  // TODO: Implementar lógica de exclusão
-  console.log('Delete doc:', doc)
+  if (confirm('Tem certeza que deseja excluir este documento?')) {
+    Inertia.delete(route('docs.destroy', doc.id), {
+      onSuccess: () => {
+        // Refresh the list
+        onSyncNow()
+      },
+      onError: () => {
+        alert('Erro ao excluir documento')
+      }
+    })
+  }
 }
 </script>
 
