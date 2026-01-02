@@ -27,7 +27,13 @@ class LoginController extends Controller
                 session(['business_slug' => $membership->business->slug]);
             }
 
-            return redirect()->intended('/dashboard');
+            // Redirect to tenant dashboard if user has business
+            if ($membership) {
+                $slug = $membership->business->slug;
+                return redirect()->intended("/{$slug}/dashboard");
+            } else {
+                return redirect()->intended('/dashboard');
+            }
         }
 
         return back()->withErrors([
