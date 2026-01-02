@@ -19,6 +19,14 @@ class TransactionControllerTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected $connection = 'sqlite';
+
+    protected function setUp(): void
+    {
+        \Illuminate\Support\Facades\Config::set('database.default', 'sqlite');
+        parent::setUp();
+    }
+
     protected function bootTenant(): array
     {
         $mv = MarketVertical::factory()->create();
