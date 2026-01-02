@@ -8,6 +8,7 @@ Route::get('ping', fn () => response()->json(['ok' => true, 'timestamp' => now()
 
 // Restrições globais de parâmetros para evitar SQL injection em IDs
 Route::pattern('api_key', '[0-9]+');
+Route::pattern('api_key_id', '[0-9]+');
 Route::pattern('business_unit', '[0-9]+');
 Route::pattern('business', '[0-9]+');
 Route::pattern('user', '[0-9]+');

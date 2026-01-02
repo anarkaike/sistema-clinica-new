@@ -68,6 +68,15 @@ Apenas me diga o que precisa.
 *   *"Gere o dashboard..."*
 *   *"Como se sente?"*
 
+### 🌅 Ritual de Início de Sessão (Obrigatório)
+
+1. **Listar identidades**: Rode `npm run ai:list-ids` para ver o painel completo com DEVs e IAs disponíveis.
+2. **Escolher identidade**: Selecione uma IA do painel (ex: AI-AURORA, AI-HOKAGE, etc.).
+3. **Informar seu nome**: A IA perguntará "Seu nome?" - responda com seu nome completo.
+4. **Registrar sessão**: A IA atualizará automaticamente seu perfil e estará pronta para trabalhar.
+
+> **Importante**: Este ritual garante que cada sessão tenha contexto claro e evita conflitos entre agentes.
+
 ### 🛰️ Presença em tempo real (Humano + IA)
 
 1. **Listar identidades**: Rode `npm run ai:list-ids -- --mode=dev` para ver o painel completo com métricas, inatividade e quem já está presente em cada IDE.
