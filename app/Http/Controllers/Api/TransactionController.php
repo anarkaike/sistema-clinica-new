@@ -24,6 +24,10 @@ class TransactionController extends ResourceController
 
     protected $request = TransactionRequest::class;
 
+    protected $resource = \App\Http\Resources\TransactionResource::class;
+
+    protected $collection = \App\Http\Resources\TransactionResource::class;
+
     public function searchableBy(): array
     {
         return ['payment_method'];
@@ -37,6 +41,13 @@ class TransactionController extends ResourceController
     public function exposedScopes(): array
     {
         return ['forBusiness', 'changedSince', 'excludeIds', 'onlyDeleted'];
+    }
+
+    public function index(\Orion\Http\Requests\Request $request)
+    {
+        $query = $this->buildFetchQuery($request, []);
+        $paginated = $query->paginate($request->input('per_page', 15));
+        return $this->resourceCollectionClass()::make($paginated);
     }
 
     public function sync(SyncTransactionsRequest $request)
