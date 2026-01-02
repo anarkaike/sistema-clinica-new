@@ -1,5 +1,6 @@
 FROM node:20-alpine AS node-build
 WORKDIR /app
+ENV NPM_CONFIG_LEGACY_PEER_DEPS=true
 COPY package.json package-lock.json* ./
 RUN [ -f package-lock.json ] && npm ci || npm install
 COPY resources ./resources
@@ -17,7 +18,7 @@ COPY bootstrap ./bootstrap
 COPY routes ./routes
 COPY database ./database
 COPY resources/lang ./resources/lang
-RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --no-scripts --ignore-platform-req=ext-bcmath --ignore-platform-req=php
+RUN composer install --prefer-dist --no-interaction --optimize-autoloader --no-scripts --ignore-platform-req=ext-bcmath --ignore-platform-req=php
 
 FROM richarvey/nginx-php-fpm:3.1.6
 ENV WEBROOT /var/www/html/public
@@ -31,6 +32,10 @@ RUN apk add --no-cache postgresql-dev \
  && docker-php-ext-install bcmath
 WORKDIR /var/www/html
 COPY . .
+COPY .env .
+RUN rm -f bootstrap/cache/config.php \
+    bootstrap/cache/packages.php \
+    bootstrap/cache/services.php
 COPY --from=node-build /app/public/build ./public/build
 COPY --from=php-build /app/vendor ./vendor
 

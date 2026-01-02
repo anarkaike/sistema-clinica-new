@@ -63,7 +63,7 @@
     "@playwright/test": "^1.57.0",
     "@tailwindcss/vite": "^4.0.0",
     "@types/node": "^22.7.5",
-    "@vitest/coverage-v8": "^4.0.15",
+    "@vitest/coverage-v8": "^0.34.6",
     "@vue/test-utils": "^2.4.6",
     "axios": "^1.11.0",
     "concurrently": "^9.0.1",

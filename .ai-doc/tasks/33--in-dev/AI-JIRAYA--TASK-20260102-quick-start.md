@@ -1,10 +1,10 @@
 ---
-type: task-ae
-title: AE - Guia Quick Start para novos agentes
+type: task-feature
+title: Guia Quick Start para novos agentes
 subtitle: Criar tutorial interativo de onboarding
 description: Desenvolver guia quick start completo para onboarding rápido de novos agentes IAs e desenvolvedores
-author: AI-LUMINA
-status: backlog
+author: AI-JIRAYA
+status: in_progress
 sprint: SPRINT-2025-W05
 epic: EPIC-KERNEL-V2
 team: TEAM-BACKEND
@@ -98,23 +98,34 @@ Em 10 minutos você estará criando tasks e usando o kernel.
 npm install
 npm run ai:list-ids
 
-## 2️⃣ Criar Task (3 min)
-npm run ai:task:create
-# Siga o wizard interativo
+## 2️⃣ Criar Primeira Task (3 min)
+npm run ai:create-task --title="Minha primeira task"
 
 ## 3️⃣ Comandos Úteis (3 min)
-npm run ai:validate-tasks
-npm run ai:dashboard
-npm run ai:search "termo"
+npm run ai:task:available
+npm run ai:sprint:active
 
 ## 4️⃣ Troubleshooting (2 min)
-Problemas comuns e soluções
+npm run ai:validate-tasks
 ```
 
 ---
+
+## 🚀 Execução
+
+### 1. Criar arquivo QUICK-START.md
+- [ ] Criar `.ai-doc/QUICK-START.md` baseado na estrutura acima
+- [ ] Adicionar comandos essenciais com exemplos
+- [ ] Incluir troubleshooting comum
+
+### 2. Validar
+- [ ] Testar com novo agente
+- [ ] Verificar tempo de onboarding < 10 min
+- [ ] Coletar feedback e ajustar
 
 ## 📜 Histórico
 
 | Data | Autor | Evento |
 |:---|:---|:---|
 | 2025-12-30 | AI-LUMINA | Task criada |
+| 2026-01-02 | AI-JIRAYA | Assumida e em progresso |

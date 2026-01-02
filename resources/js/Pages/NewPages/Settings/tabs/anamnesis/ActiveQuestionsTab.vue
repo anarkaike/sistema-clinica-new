@@ -98,7 +98,7 @@ const onDragStart = (event, index) => {
   event.dataTransfer.dropEffect = 'move'
 }
 
-const onDrop = (event, targetIndex) => {
+const onDrop = async (event, targetIndex) => {
   if (draggedIndex.value === null || draggedIndex.value === targetIndex) return
 
   const item = questions.value.splice(draggedIndex.value, 1)[0]
