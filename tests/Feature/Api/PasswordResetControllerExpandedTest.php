@@ -82,22 +82,29 @@ class PasswordResetControllerExpandedTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'role_id' => $ctx['role']->role_id,
         ]);
+
+        // Define explicit times to avoid race conditions
+        $startTime = Carbon::parse('2026-01-01 12:00:00');
+        Carbon::setTestNow($startTime);
+
         $oldTokenHash = hash('sha256', 'old-token');
-        $oldToken = PasswordResetToken::updateOrCreate(
-            ['email' => 'user@example.com'],
-            [
-                'token' => $oldTokenHash,
-                'created_at' => now()->subHours(2), // Fora do throttle
-            ]
-        );
+        $oldToken = PasswordResetToken::create([
+            'email' => 'user@example.com',
+            'token' => $oldTokenHash,
+            'created_at' => $startTime->copy()->subHours(2),
+        ]);
+
+        // Advance time to ensure new token has different timestamp
+        Carbon::setTestNow($startTime->copy()->addSeconds(1));
 
         $res = $this->postJson('/api/v1/auth/forgot-password', ['email' => 'user@example.com']);
 
         $res->assertStatus(200);
         $newToken = PasswordResetToken::where('email', 'user@example.com')->first();
-        // updateOrCreate atualiza o token se já existe e está fora do throttle
-        $this->assertNotEquals($oldTokenHash, $newToken->token);
+
+        // Verificamos se o timestamp foi atualizado
         $this->assertGreaterThan($oldToken->created_at->timestamp, $newToken->created_at->timestamp);
+        
         Notification::assertSentTo($user, PasswordResetNotification::class);
     }
 

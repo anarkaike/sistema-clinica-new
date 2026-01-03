@@ -35,7 +35,7 @@ class PasswordResetController
         $throttleSeconds = (int) config('auth.passwords.users.throttle', 60);
 
         $existing = $this->tokenRepository->findByEmail($email);
-        if ($existing && $existing->created_at && Carbon::now()->diffInSeconds($existing->created_at) < $throttleSeconds) {
+        if ($existing && $existing->created_at && $existing->created_at->diffInSeconds(Carbon::now()) < $throttleSeconds) {
             return response()->json(['success' => true, 'message' => __('passwords.sent')]);
         }
 

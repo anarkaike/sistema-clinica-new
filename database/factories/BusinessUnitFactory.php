@@ -13,14 +13,7 @@ class BusinessUnitFactory extends Factory
     public function definition(): array
     {
         return [
-            'business_id' => function () {
-                // Se um business_id for fornecido ao factory, use-o
-                // Senão, crie um novo business
-                if ($this->has('business_id')) {
-                    return $this->input('business_id');
-                }
-                return Business::factory()->create()->business_id;
-            },
+            'business_id' => Business::factory(),
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'phone' => fake()->phoneNumber(),
