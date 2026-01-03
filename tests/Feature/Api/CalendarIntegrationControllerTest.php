@@ -11,6 +11,7 @@ use App\Models\Plan;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
 class CalendarIntegrationControllerTest extends TestCase
@@ -102,12 +103,11 @@ class CalendarIntegrationControllerTest extends TestCase
     public function test_update_modifies_calendar_integration(): void
     {
         $ctx = $this->bootTenant();
-        $professional = User::factory()->create();
-        Membership::factory()->create(['user_id' => $professional->id, 'business_id' => $ctx['business']->business_id, 'role_id' => $ctx['role']->role_id]);
+        $user = $ctx['user'];
         $integration = CalendarIntegration::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $professional->id,
+            'user_id' => $user->id,
             'provider' => 'google',
             'is_active' => true,
         ]);
@@ -115,7 +115,7 @@ class CalendarIntegrationControllerTest extends TestCase
         $payload = [
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
-            'user_id' => $professional->id,
+            'user_id' => $user->id,
             'integration_type' => 'calendar',
             'provider' => 'outlook',
             'access_token' => 'token456',
@@ -125,11 +125,24 @@ class CalendarIntegrationControllerTest extends TestCase
             'is_active' => false,
         ];
 
-        $professionalToken = $professional->createToken('test')->plainTextToken;
-        \Laravel\Sanctum\Sanctum::actingAs($professional);
+        Log::info('CalendarIntegrationTest::before acting', [
+            'token_user_id' => $user->id,
+            'membership_business_ids' => $user->memberships()->pluck('business_id')->all(),
+        ]);
+
+        $token = $user->createToken('test')->plainTextToken;
+        \Laravel\Sanctum\Sanctum::actingAs($user);
+
+        Log::info('CalendarIntegrationTest::before request', [
+            'business_id_header' => $ctx['business']->business_id,
+            'business_slug' => $ctx['business']->slug,
+            'integration_business_id' => $integration->business_id,
+            'token_user_id' => $user->id,
+            'membership_business_ids' => $user->memberships()->pluck('business_id')->all(),
+        ]);
 
         $res = $this
-            ->withHeader('Authorization', 'Bearer '.$professionalToken)
+            ->withHeader('Authorization', 'Bearer '.$token)
             ->withHeader('X-Business-Slug', $ctx['business']->slug)
             ->withHeader('X-Business-Id', (string) $integration->business_id)
             ->putJson('/api/v1/calendar-integrations/'.$integration->calendar_integration_id, $payload);
