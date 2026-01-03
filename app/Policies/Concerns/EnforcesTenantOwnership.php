@@ -9,33 +9,51 @@ use Illuminate\Support\Facades\Log;
 
 trait EnforcesTenantOwnership
 {
-    protected function userBusinessId(User $user): ?int
+    public function userBusinessId(User $user): ?int
     {
         try {
             $request = request();
-            $ctx = TenantContext::fromRequest($request);
-            $id = $ctx->businessId();
+            if ($request) {
+                $path = $request->path();
+                if ($path && str_contains($path, 'calendar-integrations')) {
+                    Log::info('EnforcesTenantOwnership::userBusinessId - calendar-integrations', [
+                        'path' => $path,
+                        'x_business_id_header' => $request->header('X-Business-Id'),
+                        'x_business_slug_header' => $request->header('X-Business-Slug'),
+                        'session_business_id' => $request->hasSession() ? $request->session()->get('business_id') : null,
+                        'user_memberships' => $user->memberships()->pluck('business_id')->all(),
+                    ]);
+                }
 
-            Log::info('EnforcesTenantOwnership::userBusinessId', [
-                'user_id' => $user->id,
-                'context_business_id' => $id,
-                'x_business_id_header' => $request?->header('X-Business-Id'),
-            ]);
+                $tenantContext = TenantContext::fromRequest($request);
+                $businessId = $tenantContext->businessId();
 
-            if ($id) {
-                // Verificar se o usuário tem membership no business do header
-                $hasMembership = $user->memberships()
-                    ->where('business_id', $id)
-                    ->exists();
+                if ($businessId !== null) {
+                    Log::info('EnforcesTenantOwnership::userBusinessId', [
+                        'user_id' => $user->id,
+                        'context_business_id' => $businessId,
+                        'x_business_id_header' => $request->header('X-Business-Id'),
+                    ]);
 
-                Log::info('EnforcesTenantOwnership::userBusinessId - Membership check', [
-                    'user_id' => $user->id,
-                    'business_id' => $id,
-                    'has_membership' => $hasMembership,
-                ]);
+                    return $businessId;
+                }
 
-                if ($hasMembership) {
-                    return (int) $id;
+                $id = (int) $request->header('X-Business-Id');
+                if ($id) {
+                    // Verificar se o usuário tem membership no business do header
+                    $hasMembership = $user->memberships()
+                        ->where('business_id', $id)
+                        ->exists();
+
+                    Log::info('EnforcesTenantOwnership::userBusinessId - Membership check', [
+                        'user_id' => $user->id,
+                        'business_id' => $id,
+                        'has_membership' => $hasMembership,
+                    ]);
+
+                    if ($hasMembership) {
+                        return (int) $id;
+                    }
                 }
             }
         } catch (\Throwable $e) {
@@ -157,7 +175,13 @@ trait EnforcesTenantOwnership
 
         if (! $result) {
             // Sempre logar falhas com INFO para garantir visibilidade em testes
-            // dump('EnforcesTenantOwnership::owns - Authorization DENIED', array_merge($logContext, [
+            dump('EnforcesTenantOwnership::owns - Authorization DENIED', array_merge($logContext, [
+                'reason' => $userBiz === null ? 'user_has_no_business' : 'business_mismatch',
+                'user_business_id' => $userBiz,
+                'model_business_id' => $modelBiz,
+                'request_headers' => request()?->headers->all() ?? [],
+                'x_business_id_header' => request()?->header('X-Business-Id'),
+            ]));
             Log::info('EnforcesTenantOwnership::owns - Authorization DENIED', array_merge($logContext, [
                 'reason' => $userBiz === null ? 'user_has_no_business' : 'business_mismatch',
                 'user_business_id' => $userBiz,

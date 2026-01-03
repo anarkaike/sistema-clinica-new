@@ -198,7 +198,7 @@ class PatientFeedbackControllerTest extends TestCase
             ->getJson('/api/v1/patient-feedbacks/'.$feedback->patient_feedback_id);
 
         $res->assertStatus(200);
-        $res->assertJsonPath('data.patient_feedback_id', $feedback->patient_feedback_id);
+        $res->assertJsonPath('data.id', $feedback->patient_feedback_id);
         $res->assertJsonPath('data.rating', 4);
     }
 }
