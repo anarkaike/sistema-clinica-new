@@ -5,12 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-// use LaravelLang\Models\HasTranslations;
+use LaravelLang\Models\HasTranslations;
 
 class MarketVertical extends Model
 {
     use HasFactory;
-    // use HasTranslations;
+    use HasTranslations;
     use SoftDeletes;
 
     protected $table = 'market_verticals';

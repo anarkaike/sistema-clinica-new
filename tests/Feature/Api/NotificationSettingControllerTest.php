@@ -163,7 +163,7 @@ class NotificationSettingControllerTest extends TestCase
             ->getJson('/api/v1/notification-settings/'.$setting->notification_setting_id);
 
         $res->assertStatus(200);
-        $res->assertJsonPath('data.notification_setting_id', $setting->notification_setting_id);
+        $res->assertJsonPath('data.id', $setting->notification_setting_id);
         $res->assertJsonPath('data.email_alerts', true);
     }
 }

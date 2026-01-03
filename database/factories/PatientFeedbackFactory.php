@@ -12,10 +12,10 @@ class PatientFeedbackFactory extends Factory
     public function definition(): array
     {
         return [
-            'business_id' => fake()->randomNumber(),
-            'business_unit_id' => fake()->randomNumber(),
+            'business_id' => \App\Models\Business::factory(),
+            'business_unit_id' => \App\Models\BusinessUnit::factory(),
             'appointment_id' => null,
-            'user_patient_id' => fake()->randomNumber(),
+            'user_patient_id' => \App\Models\UserPatient::factory(),
             'rating' => fake()->randomNumber(),
             'comment' => fake()->word(),
             'created_by' => fake()->randomNumber(),
