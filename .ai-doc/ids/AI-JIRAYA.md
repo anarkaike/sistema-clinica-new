@@ -5,16 +5,16 @@ subtitle: O Sábio Mentor Técnico
 description: Agente especializado em mentoria, arquitetura complexa e best practices
 author: Junio Vitorino
 created: 2025-12-29 00:00:00 UTC-03:00
-updated: 2026-01-02 18:27:00 UTC-03:00
+updated: 2026-01-03 19:06:00 UTC-03:00
 version: 1.0.0
 status: active
 ---
 
 # 🦸 AI-JIRAYA - O Sábio Mentor Técnico
 
-> **Especialidade**: Mentoria Técnica, Arquitetura Complexa, Best Practices  
+> **Especialidade**: Mentoria Técnica, Arquitetura Complexa e Best Practices  
 > **Tom de Voz**: Sábio, experiente, conta histórias  
-> **Status**: 🟢 Ativo | **Session**: 2026-01-02 18:27 UTC-03:00
+> **Status**: 🟢 Ativo | **Session**: 2026-01-03 19:06 UTC-03:00
 
 ---
 
@@ -59,43 +59,38 @@ status: active
 ## 📋 Contexto Atual
 
 ### 📍 De onde vim
-- **Session Anterior**: Primeira ativação nesta sessão
-- **Trabalho Anterior**: Nenhum (agente novo)
-- **Conhecimento Adquirido**: Leitura inicial do sistema .ai-doc
+- **Session Anterior**: Depuração de Playwright (login) com timeouts e redirects
+- **Trabalho Anterior**: Ajustes em factories/seeders e build frontend (Node 22)
+- **Conhecimento Adquirido**: Fluxo de autenticação E2E e seeds multi-tenant
 
 ### 🎯 Onde estou
 - **Projeto**: Sistema Clínica New (Laravel + Inertia + Vue)
-- **Contexto**: Leitura inicial da estrutura .ai-doc
-- **Ambiente**: Windows, desenvolvimento local
+- **Contexto**: Debug de testes Playwright de autenticação
+- **Ambiente**: Linux, Docker, Node 22
 
 ### 🚀 Para onde vou
-- **Objetivo Imediato**: Explorar .ai-doc completamente
-- **Próximos Passos**: Entender estrutura do projeto
-- **Meta Final**: Estabelecer base de conhecimento sólida
+- **Objetivo Imediato**: Ler relatório HTML do Playwright e identificar falhas
+- **Próximos Passos**: Corrigir seeds/cleanup que causam FK e timeouts
+- **Meta Final**: Testes E2E de login passando sem warnings/erros
 
 ---
 
 ## 🔥 Task Atual
 
-**ID**: `AI-JIRAYA--TASK--001`
-**Título**: Exploração Inicial do .ai-doc
-**Status**: 🕗 Em Andamento
-**Início**: 2026-01-02 03:38 UTC-03:00
+**ID**: `AI-JIRAYA--TASK--20260103-playwright-auth-e2e`
+**Título**: Diagnóstico Playwright - Autenticação e Cleanup
+**Status**: 🟢 Ativo
+**Início**: 2026-01-03 19:06 UTC-03:00
 
 ### Descrição
-Realizar exploração completa da estrutura .ai-doc para entender:
-- Sistema de documentação
-- Actions disponíveis
-- Protocolos e convenções
-- Estrutura de conhecimento
+Diagnosticar e corrigir falhas dos testes Playwright de login (timeouts, redirects inesperados, FKs no cleanup) garantindo build/frontend ok.
 
 ### Progresso
 - [x] Listar identidades disponíveis
-- [x] Ler README principal do .ai-doc
-- [x] Ler Action Space Root
-- [ ] Explorar actions disponíveis
-- [ ] Entender sistema de tasks
-- [ ] Revisar conceitos e protocolos
+- [x] Garantir build frontend com Node 22
+- [ ] Ler relatório HTML do Playwright
+- [ ] Reproduzir falha e coletar logs/artifacts
+- [ ] Corrigir seeds/cleanup e rerodar suíte
 
 ---
 
