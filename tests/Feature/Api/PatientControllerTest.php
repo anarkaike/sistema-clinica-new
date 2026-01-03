@@ -182,7 +182,7 @@ class PatientControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->getJson('/api/v1/patients/sync?updated_since='.$since->toIso8601String() . '&business_id=' . $ctx['business']->business_id);
+            ->getJson('/api/v1/patients/sync?updated_since='.urlencode($since->toIso8601String()) . '&business_id=' . $ctx['business']->business_id);
 
         $res->assertStatus(200);
         $data = $res->json();
