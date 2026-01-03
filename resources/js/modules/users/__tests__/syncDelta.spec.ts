@@ -4,14 +4,15 @@ import { setupServer } from 'msw/node'
 import { http, HttpResponse } from 'msw'
 import * as api from '../data/api'
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
-import { createApp, defineComponent } from 'vue'
+import { createApp, defineComponent, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import { useUsersCatalog } from '../catalog/users.store'
 import { useSyncDelta } from '../data/queries'
 
 const server = setupServer(
-  http.get('/api/v1/users/sync', () => {
+  http.get('/v1/users/sync', () => {
     return HttpResponse.json({
+      changedIds: [1],
       changed: [
         // ⚠️ NOTA: API retorna membership data, não business_id diretamente
         { id: 1, name: 'A', email: 'a@a.com', membership: { membership_id: 1, business_id: 1, role_id: 1 } }
@@ -32,6 +33,12 @@ describe('users sync delta', () => {
   })
 
   it('aplica changed e deleted no catálogo', async () => {
+    vi.spyOn(api, 'syncDelta').mockResolvedValue({
+      changedIds: [1],
+      changed: [ { id: 1, name: 'A', email: 'a@a.com', membership: { membership_id: 1, business_id: 1, role_id: 1 } } ],
+      deleted: [ { id: 2, deleted_at: '2024-01-01T00:00:00Z' } ],
+      serverTime: '2025-01-01T00:00:00Z'
+    } as any)
     const Comp = defineComponent({
       setup() {
         const q = useSyncDelta(1, { updated_since: '2024-12-31T00:00:00Z', params: {} })
@@ -42,6 +49,9 @@ describe('users sync delta', () => {
     const pinia = createPinia()
     setActivePinia(pinia)
     const wrapper = mount(Comp, { global: { plugins: [[VueQueryPlugin, { queryClient: client }], pinia] } })
+
+    await wrapper.vm.q.refetch()
+    await nextTick()
 
     await Promise.resolve()
     await new Promise(r => setTimeout(r, 200))

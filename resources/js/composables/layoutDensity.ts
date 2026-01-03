@@ -30,7 +30,7 @@ export function useDensityClasses(densityRef: { value: Density }) {
   })
   const chartSecondary = computed(() => {
     return densityRef.value === 'compact'
-      ? 'col-span-12 md:col-span-6 lg:col-span-8'
+      ? 'col-span-12 md:col-span-6 lg:col-span-4'
       : 'col-span-12 md:col-span-12 lg:col-span-12'
   })
   const chartTertiary = computed(() => {
