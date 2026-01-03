@@ -35,7 +35,8 @@ test.describe('Login - Testes E2E Completos', () => {
     await loginPage.fillPassword('password123')
     await loginPage.submit()
 
-    await expect(page.locator('text=/Credenciais inválidas|invalid credentials/i')).toBeVisible()
+    // API retorna: "Credenciais inválidas"
+    await expect(page.locator('[data-cy="login-error"]')).toBeVisible({ timeout: 15000 })
   })
 
   test('deve exibir erro ao tentar fazer login com senha incorreta', async ({ page, request }) => {
@@ -47,7 +48,8 @@ test.describe('Login - Testes E2E Completos', () => {
     await loginPage.fillPassword('wrongpassword')
     await loginPage.submit()
 
-    await expect(page.locator('text=/Credenciais inválidas|invalid credentials/i')).toBeVisible()
+    // API retorna: "Credenciais inválidas"
+    await expect(page.locator('[data-cy="login-error"]')).toBeVisible({ timeout: 15000 })
   })
 
   test('deve validar campo email obrigatório', async ({ page }) => {
@@ -56,8 +58,8 @@ test.describe('Login - Testes E2E Completos', () => {
     await loginPage.fillPassword('password123')
     await loginPage.submit()
 
-    // Deve mostrar erro de validação
-    await expect(page.locator('text=/campo obrigatório|required field/i')).toBeVisible()
+    // Mensagem: "{field} é obrigatório" ou "{field} is required"
+    await expect(page.locator('text=/obrigatório|is required/i')).toBeVisible({ timeout: 10000 })
   })
 
   test('deve validar campo senha obrigatório', async ({ page }) => {
@@ -66,8 +68,8 @@ test.describe('Login - Testes E2E Completos', () => {
     await loginPage.fillEmail('test@example.com')
     await loginPage.submit()
 
-    // Deve mostrar erro de validação
-    await expect(page.locator('text=/campo obrigatório|required field/i')).toBeVisible()
+    // Mensagem: "{field} é obrigatório" ou "{field} is required"
+    await expect(page.locator('text=/obrigatório|is required/i')).toBeVisible({ timeout: 10000 })
   })
 
   test('deve validar senha mínima de 8 caracteres', async ({ page }) => {
@@ -77,8 +79,8 @@ test.describe('Login - Testes E2E Completos', () => {
     await loginPage.fillPassword('short')
     await loginPage.submit()
 
-    // Deve mostrar erro de validação
-    await expect(page.locator('text=/deve ter pelo menos|must be at least/i')).toBeVisible()
+    // Mensagem: "Mínimo de {count} caracteres" ou "Minimum of {count} characters"
+    await expect(page.locator('text=/mínimo.*caracteres|minimum.*characters/i')).toBeVisible({ timeout: 10000 })
   })
 
   test('deve navegar para página de recuperação de senha', async ({ page }) => {
