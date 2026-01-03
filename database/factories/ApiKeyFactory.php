@@ -18,7 +18,7 @@ class ApiKeyFactory extends Factory
         $lastFour = substr($secret, -4);
 
         return [
-            'business_id' => Business::factory(),
+            'business_id' => null,
             'name' => fake()->words(3, true),
             'secret_hash' => Crypt::encryptString($secret),
             'last_four' => strtoupper($lastFour),
@@ -29,6 +29,15 @@ class ApiKeyFactory extends Factory
             'created_by' => null,
             'updated_by' => null,
         ];
+    }
+
+    public function configure(): static
+    {
+        return $this->afterMaking(function (ApiKey $apiKey) {
+            if (! $apiKey->business_id) {
+                $apiKey->business_id = Business::factory()->create()->business_id;
+            }
+        });
     }
 
     public function revoked(): static
