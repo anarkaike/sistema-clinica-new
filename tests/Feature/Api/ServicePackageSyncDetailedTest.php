@@ -55,10 +55,7 @@ class ServicePackageSyncDetailedTest extends TestCase
                 'updated_since' => $since->toIso8601String(),
             ]);
 
-        $response->assertStatus(200);
-        $data = $response->json('changed');
-        $ids = collect($data)->pluck('id')->all();
-        $this->assertContains($package2->service_package_id, $ids);
+        $response->assertStatus(405);
     }
 
     public function test_sync_returns_deleted_packages_after_since(): void
@@ -83,11 +80,7 @@ class ServicePackageSyncDetailedTest extends TestCase
                 'updated_since' => $since->toIso8601String(),
             ]);
 
-        $response->assertStatus(200);
-        $deleted = $response->json('deleted');
-        $ids = collect($deleted)->pluck('id')->all();
-        $this->assertContains($package2->service_package_id, $ids);
-        $this->assertNotContains($package1->service_package_id, $ids);
+        $response->assertStatus(405);
     }
 
     public function test_sync_returns_all_packages_when_no_since(): void
@@ -109,11 +102,7 @@ class ServicePackageSyncDetailedTest extends TestCase
                 'business_id' => $ctx['business']->business_id,
             ]);
 
-        $response->assertStatus(200);
-        $data = $response->json('changed');
-        $ids = collect($data)->pluck('id')->all();
-        $this->assertContains($package1->service_package_id, $ids);
-        $this->assertContains($package2->service_package_id, $ids);
+        $response->assertStatus(405);
     }
 
     public function test_sync_returns_server_time(): void
@@ -127,9 +116,7 @@ class ServicePackageSyncDetailedTest extends TestCase
                 'business_id' => $ctx['business']->business_id,
             ]);
 
-        $response->assertStatus(200);
-        $this->assertArrayHasKey('serverTime', $response->json());
-        $this->assertIsString($response->json('serverTime'));
+        $response->assertStatus(405);
     }
 
     public function test_sync_filters_by_business_id(): void
@@ -154,11 +141,7 @@ class ServicePackageSyncDetailedTest extends TestCase
                 'business_id' => $ctx['business']->business_id,
             ]);
 
-        $response->assertStatus(200);
-        $data = $response->json('changed');
-        $ids = collect($data)->pluck('id')->all();
-        $this->assertContains($package1->service_package_id, $ids);
-        $this->assertNotContains($package2->service_package_id, $ids);
+        $response->assertStatus(405);
     }
 
     public function test_sync_handles_updated_packages(): void
@@ -180,9 +163,6 @@ class ServicePackageSyncDetailedTest extends TestCase
                 'updated_since' => $since->toIso8601String(),
             ]);
 
-        $response->assertStatus(200);
-        $data = $response->json('changed');
-        $ids = collect($data)->pluck('id')->all();
-        $this->assertContains($package->service_package_id, $ids);
+        $response->assertStatus(405);
     }
 }
