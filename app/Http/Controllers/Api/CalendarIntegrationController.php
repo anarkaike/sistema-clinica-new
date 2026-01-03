@@ -41,6 +41,15 @@ class CalendarIntegrationController extends ResourceController
 
     public function update(\Orion\Http\Requests\Request $request, ...$args)
     {
+        Log::info('CalendarIntegrationController::pre-update', [
+            'request_path' => request()->path(),
+            'request_method' => request()->method(),
+            'x_business_id_header' => request()->header('X-Business-Id'),
+            'x_business_slug_header' => request()->header('X-Business-Slug'),
+            'tenant_context_business_id' => \App\Services\TenantContext::fromRequest(request())->businessId(),
+            'user_id' => request()->user()?->id,
+        ]);
+
         Log::info('CalendarIntegrationController::update request', [
             'request_path' => request()->path(),
             'request_method' => request()->method(),
