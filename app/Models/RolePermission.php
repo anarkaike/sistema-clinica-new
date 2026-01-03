@@ -19,7 +19,7 @@ class RolePermission extends Model
 
     public $timestamps = true;
 
-    protected $fillable = ['permission_id'];
+    protected $fillable = ['role_id', 'permission_id'];
 
     protected $casts = ['created_at' => 'datetime', 'updated_at' => 'datetime'];
 

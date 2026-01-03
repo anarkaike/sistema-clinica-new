@@ -52,9 +52,9 @@ Corrigir todos os testes PHPUnit que estão falhando, garantindo que a suíte de
 
 Lista de testes executados com status (lista parcial - execução em andamento):
 
-- 🔴 Tests\Feature\Api\TransactionControllerTest
+- 🟢 Tests\Feature\Api\TransactionControllerTest > index paginates results (corrigido: adicionado método index com paginação por per_page)
 - 🟢 Tests\Unit\Integrations\Mail\MailersendHttpProviderTest
-- 🔴 Tests\Unit\Http\Resources\ServiceCategoryResourceTest
+- 🟢 Tests\Unit\Http\Resources\ServiceCategoryResourceTest (corrigido: adicionado busca manual por payment_method)
 - 🔴 Tests\Unit\Models\ApiKeyTest
 - 🔴 Tests\Unit\Models\BusinessRelationsTest
 - 🔴 Tests\Unit\Models\BusinessUnitRelationsTest
