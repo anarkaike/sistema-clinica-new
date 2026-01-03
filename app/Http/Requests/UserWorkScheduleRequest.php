@@ -14,11 +14,36 @@ class UserWorkScheduleRequest extends Request
 
     public function storeRules(): array
     {
-        return ['business_id' => 'required|integer|exists:businesses,business_id|unique:user_work_schedules,business_id', 'business_unit_id' => 'required|integer|exists:business_units,business_unit_id|unique:user_work_schedules,business_unit_id', 'user_id' => 'required|integer|exists:users,id|unique:user_work_schedules,user_id', 'day_of_week' => 'required|integer|unique:user_work_schedules,day_of_week', 'period_type' => 'required|string|max:20|unique:user_work_schedules,period_type'];
+        return [
+            'business_id' => [
+                'required',
+                'integer',
+                'exists:businesses,business_id',
+                Rule::unique('user_work_schedules')->where(function ($query) {
+                    return $query->where('business_unit_id', $this->business_unit_id)
+                        ->where('user_id', $this->user_id)
+                        ->where('day_of_week', $this->day_of_week)
+                        ->where('period_type', $this->period_type);
+                }),
+            ],
+            'business_unit_id' => 'required|integer|exists:business_units,business_unit_id',
+            'user_id' => 'required|integer|exists:users,id',
+            'day_of_week' => 'required|integer',
+            'period_type' => 'required|string|max:20',
+        ];
     }
 
     public function updateRules(): array
     {
-        return ['business_id' => [Rule::unique('user_work_schedules', 'business_id')->ignore($this->route('id'))], 'business_unit_id' => [Rule::unique('user_work_schedules', 'business_unit_id')->ignore($this->route('id'))], 'user_id' => [Rule::unique('user_work_schedules', 'user_id')->ignore($this->route('id'))], 'day_of_week' => [Rule::unique('user_work_schedules', 'day_of_week')->ignore($this->route('id'))], 'period_type' => [Rule::unique('user_work_schedules', 'period_type')->ignore($this->route('id'))]];
+        return [
+            'business_id' => [
+                Rule::unique('user_work_schedules')->where(function ($query) {
+                    return $query->where('business_unit_id', $this->business_unit_id)
+                        ->where('user_id', $this->user_id)
+                        ->where('day_of_week', $this->day_of_week)
+                        ->where('period_type', $this->period_type);
+                })->ignore($this->route('user_work_schedule'), 'user_work_schedule_id'),
+            ],
+        ];
     }
 }
