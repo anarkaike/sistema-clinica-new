@@ -26,11 +26,14 @@ class TestBusinessController extends Controller
             'market_vertical_id' => ['nullable', 'integer'],
         ]);
 
-        $business = Business::factory()->create([
+        // Ensure a MarketVertical exists
+        $mv = \App\Models\MarketVertical::first() ?? \App\Models\MarketVertical::factory()->create();
+
+        $business = \App\Models\Business::factory()->create([
             'name' => $validated['name'] ?? null,
             'slug' => $validated['slug'] ?? null,
             'domain' => $validated['domain'] ?? null,
-            'market_vertical_id' => $validated['market_vertical_id'] ?? null,
+            'market_vertical_id' => $validated['market_vertical_id'] ?? $mv->market_vertical_id,
         ]);
 
         return response()->json([
