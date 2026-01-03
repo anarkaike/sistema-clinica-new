@@ -68,8 +68,8 @@ class ServiceCategoryConcurrencyTest extends TestCase
             $response->assertStatus(201);
         }
 
-        // Verificar que todas as categorias foram criadas
-        $this->assertDatabaseCount('service_categories', 5);
+        // Verificar que todas as categorias foram criadas apenas para este business
+        $this->assertEquals(5, ServiceCategory::where('business_id', $ctx['business']->business_id)->count());
         foreach ($categories as $categoryData) {
             $this->assertDatabaseHas('service_categories', [
                 'name' => $categoryData['name'],

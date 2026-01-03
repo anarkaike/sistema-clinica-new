@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import IndexPage from '../Index.vue'
+import IndexPage from '../SettingsPage.vue'
 
 describe('Settings Index tabs responsive', () => {
   it('exibe seletor apenas no mobile e abas no desktop', async () => {

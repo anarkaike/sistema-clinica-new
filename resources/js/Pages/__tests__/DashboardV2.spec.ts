@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import DashboardV2 from '../DashboardV2.vue'
+import DashboardV2 from '../NewPages/Dashboard/DashboardV2Page.vue'
 
 const stubs = {
   AppShell: { template: '<div><slot name="header-actions" /><slot /><slot name="body-content" /></div>' },
