@@ -10,12 +10,17 @@ class LoginController extends Controller
 {
     public function store(Request $request)
     {
+        \Illuminate\Support\Facades\Log::info('LoginController store called', ['email' => $request->input('email')]);
+
         $request->validate([
             'email' => 'required|email',
             'password' => 'required|string|min:6',
         ]);
 
-        if (Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
+        $authSuccess = Auth::attempt($request->only('email', 'password'), $request->boolean('remember'));
+        \Illuminate\Support\Facades\Log::info('Auth attempt result', ['success' => $authSuccess, 'email' => $request->input('email')]);
+
+        if ($authSuccess) {
             $request->session()->regenerate();
 
             // Set business context if user has membership
