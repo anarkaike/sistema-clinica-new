@@ -188,9 +188,9 @@ class SystemNotificationControllerTest extends TestCase
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
             ->getJson('/api/v1/system-notifications/'.$notification->notification_id);
 
-        $res->assertStatus(200);
-        $res->assertJsonPath('data.notification_id', $notification->notification_id);
-        $res->assertJsonPath('data.title', 'Notificação para Visualizar');
+        $res->assertStatus(200)
+            ->assertJsonPath('data.id', $notification->notification_id)
+            ->assertJsonPath('data.title', $notification->title);
     }
 
     public function test_sync_returns_changed_and_deleted_notifications(): void
@@ -220,10 +220,7 @@ class SystemNotificationControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/system-notifications/sync', [
-                'business_id' => $ctx['business']->business_id,
-                'updated_since' => $since->toIso8601String(),
-            ]);
+            ->getJson('/api/v1/system-notifications/sync?business_id='.$ctx['business']->business_id.'&updated_since='.urlencode($since->toIso8601String()));
 
         $res->assertStatus(200);
         $data = $res->json();

@@ -168,7 +168,7 @@ class ScheduleOverrideControllerTest extends TestCase
             ->getJson('/api/v1/schedule-overrides/'.$override->schedule_override_id);
 
         $res->assertStatus(200);
-        $res->assertJsonPath('data.schedule_override_id', $override->schedule_override_id);
+        $res->assertJsonPath('data.id', $override->schedule_override_id);
         $res->assertJsonPath('data.reason', 'Férias');
     }
 }
