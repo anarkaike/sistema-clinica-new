@@ -40,11 +40,13 @@ class UserWorkScheduleSyncTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $ctx['user']->id,
+            'day_of_week' => 1,
         ]);
         $schedule2 = UserWorkSchedule::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $ctx['user']->id,
+            'day_of_week' => 2,
         ]);
 
         $response = $this
@@ -72,12 +74,14 @@ class UserWorkScheduleSyncTest extends TestCase
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $ctx['user']->id,
             'updated_at' => Carbon::now()->subMinutes(5),
+            'day_of_week' => 1,
         ]);
         $schedule2 = UserWorkSchedule::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $ctx['user']->id,
             'updated_at' => Carbon::now()->subMinutes(1),
+            'day_of_week' => 2,
         ]);
 
         $since = Carbon::now()->subMinutes(3)->toIso8601String();
@@ -103,11 +107,13 @@ class UserWorkScheduleSyncTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $ctx['user']->id,
+            'day_of_week' => 1,
         ]);
         $schedule2 = UserWorkSchedule::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $ctx['user']->id,
+            'day_of_week' => 2,
         ]);
 
         $response = $this
@@ -131,11 +137,13 @@ class UserWorkScheduleSyncTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $ctx['user']->id,
+            'day_of_week' => 1,
         ]);
         $schedule2 = UserWorkSchedule::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $ctx['user']->id,
+            'day_of_week' => 2,
         ]);
 
         $since = Carbon::now()->subMinutes(1)->toIso8601String();

@@ -12,8 +12,8 @@ class ModuleFactory extends Factory
     public function definition(): array
     {
         return [
-            'module_name' => fake()->word(),
-            'module_key' => fake()->word(),
+            'module_name' => fake()->unique()->word() . '_' . fake()->randomNumber(),
+            'module_key' => fake()->unique()->word() . '_' . fake()->randomNumber(),
             'description' => fake()->word(),
             'created_by' => fake()->randomNumber(),
             'updated_by' => fake()->randomNumber(),
