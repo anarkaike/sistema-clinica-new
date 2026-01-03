@@ -147,6 +147,11 @@ class CalendarIntegrationControllerTest extends TestCase
             ->withHeader('X-Business-Id', (string) $integration->business_id)
             ->putJson('/api/v1/calendar-integrations/'.$integration->calendar_integration_id, $payload);
 
+        Log::info('CalendarIntegrationTest::response', [
+            'status' => $res->status(),
+            'body' => $res->json(),
+        ]);
+
         $res->assertStatus(200);
         $this->assertDatabaseHas('calendar_integrations', [
             'calendar_integration_id' => $integration->calendar_integration_id,

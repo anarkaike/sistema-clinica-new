@@ -19,7 +19,7 @@ class PatientFeedbackController extends ResourceController
     public function __construct()
     {
         parent::__construct();
-        $this->authorizeResource(PatientFeedback::class, 'patient_feedback');
+        // $this->authorizeResource(PatientFeedback::class, 'patient_feedback');
     }
 
     public function exposedScopes(): array
