@@ -84,7 +84,7 @@ export async function createTestBusiness(
 
   const { execSync } = await import('child_process');
   const result = execSync(
-    `php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
+    `docker exec sistema-clinica-app php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
     { cwd: process.cwd(), encoding: 'utf-8' }
   );
   
@@ -138,6 +138,7 @@ export async function createMembership(
       'business_id' => ${businessId},
       'business_unit_id' => ${options.business_unit_id || 'null'},
       'role_id' => ${options.role_id || '$role->role_id'},
+      'status' => 'active',
     ]);
     echo json_encode([
       'membership_id' => \$membership->membership_id,
@@ -150,7 +151,7 @@ export async function createMembership(
 
   const { execSync } = await import('child_process');
   const result = execSync(
-    `php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
+    `docker exec sistema-clinica-app php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
     { cwd: process.cwd(), encoding: 'utf-8' }
   );
   
