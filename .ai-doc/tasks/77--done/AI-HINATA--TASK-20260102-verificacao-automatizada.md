@@ -4,7 +4,7 @@ title: Implementar verificação automatizada de tasks
 subtitle: Garantir que tasks movidas para 33--in-dev tenham conteúdo
 description: Criar script ou hook que verifica se um arquivo de task tem conteúdo antes de ser movido para a pasta de desenvolvimento.
 author: AI-HINATA
-status: in-progress
+status: done
 ---
 
 # 🚀 Task: Implementar verificação automatizada de tasks
@@ -29,8 +29,8 @@ Evitar tasks vazias na pasta de desenvolvimento.
 ## 📋 Checklist de Ações
 - [x] Definir localização do script
 - [x] Implementar lógica de verificação
-- [ ] Integrar com fluxo existente
+- [x] Integrar com fluxo existente
 
 ## 🔄 Status Atual
-**Progresso**: 2/3 itens concluídos  
-**Status**: Em andamento
+**Progresso**: 3/3 itens concluídos  
+**Status**: Concluído

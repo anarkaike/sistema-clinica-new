@@ -9,9 +9,12 @@ export default defineConfig({
     globals: true,
     setupFiles: ['resources/js/test/setup.ts'],
 
+    // Excluir testes playwright que necessitam servidor
+    exclude: ['**/node_modules/**', '**/playwright/**'],
+
     // Otimizações de desempenho
     threads: true, // Execução em paralelo
-    isolate: false, // Desativa isolamento para ganho de performance (cuidado com efeitos colaterais)
+    isolate: true, // Isolamento para evitar conflitos com mocks
     cache: {
       dir: 'node_modules/.vitest',
     },
