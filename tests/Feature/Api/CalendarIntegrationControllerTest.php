@@ -125,9 +125,12 @@ class CalendarIntegrationControllerTest extends TestCase
             'is_active' => false,
         ];
 
-        \Laravel\Sanctum\Sanctum::actingAs($ctx['user']);
+        $professionalToken = $professional->createToken('test')->plainTextToken;
+        \Laravel\Sanctum\Sanctum::actingAs($professional);
 
         $res = $this
+            ->withHeader('Authorization', 'Bearer '.$professionalToken)
+            ->withHeader('X-Business-Slug', $ctx['business']->slug)
             ->withHeader('X-Business-Id', (string) $integration->business_id)
             ->putJson('/api/v1/calendar-integrations/'.$integration->calendar_integration_id, $payload);
 
