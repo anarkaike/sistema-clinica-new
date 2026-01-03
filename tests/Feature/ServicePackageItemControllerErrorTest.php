@@ -16,7 +16,7 @@ class ServicePackageItemControllerErrorTest extends TestCase
         $user = User::factory()->create();
         $this->actingAs($user);
 
-        $response = $this->get('/api/service-package-items/999');
+        $response = $this->get('/api/v1/service-package-items/999999');
 
         $response->assertStatus(404);
     }
@@ -38,8 +38,14 @@ class ServicePackageItemControllerErrorTest extends TestCase
 
         $this->actingAs($user);
 
-        $response = $this->put("/api/service-package-items/{$item->service_package_item_id}", [
+        $this->assertEquals($business->business_id, $item->servicePackage->business_id, "Item business mismatch");
+        $this->assertEquals($business->business_id, $user->business_id, "User business mismatch");
+        $this->assertTrue($user->memberships()->where('business_id', $business->business_id)->exists(), "Membership missing");
+
+        $response = $this->put("/api/v1/service-package-items/{$item->service_package_item_id}", [
             'quantity' => 'invalid'
+        ], [
+            'X-Business-Id' => $business->business_id
         ]);
 
         $response->assertStatus(422);
@@ -50,7 +56,7 @@ class ServicePackageItemControllerErrorTest extends TestCase
         $user = User::factory()->create();
         $this->actingAs($user);
 
-        $response = $this->delete('/api/service-package-items/999');
+        $response = $this->delete('/api/v1/service-package-items/999999');
 
         $response->assertStatus(404);
     }
