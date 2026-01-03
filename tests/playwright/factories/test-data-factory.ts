@@ -275,9 +275,15 @@ export async function createBusinessWithAdmin(
   );
 
   // Criar membership com role admin (role_id 1 geralmente é admin)
-  await createMembership(request, userId, business.business_id, {
-    role_id: 1, // Assumindo que role_id 1 é admin
-  });
+  await createMembership(
+    request,
+    userId,
+    business.business_id,
+    {
+      role_id: 1, // Assumindo que role_id 1 é admin
+    },
+    cleanup
+  );
 
   return {
     business,
