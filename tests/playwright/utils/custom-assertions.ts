@@ -152,10 +152,20 @@ export async function expectURL(
   page: Page,
   urlPattern: string | RegExp
 ): Promise<void> {
+  // Aguarda a URL atender ao padrão antes de validar, para evitar flakiness
+  const pattern =
+    typeof urlPattern === 'string'
+      ? new RegExp(urlPattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      : urlPattern;
+
+  await page.waitForURL(pattern, { timeout: 60_000 }).catch(() => {
+    // se não trocar a tempo, ainda validamos estado atual para capturar contexto
+  });
+
   if (typeof urlPattern === 'string') {
     expect(page.url()).toContain(urlPattern);
   } else {
-    expect(page.url()).toContain('/dashboard');
+    expect(page.url()).toMatch(urlPattern);
   }
 }
 
