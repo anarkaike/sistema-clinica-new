@@ -20,7 +20,7 @@ class BusinessFactory extends Factory
         $domainBase = Str::slug($name);
 
         return [
-            'market_vertical_id' => null,
+            'market_vertical_id' => MarketVertical::factory(),
             'name' => $name,
             'plan_id' => null,
             'domain' => Str::limit($domainBase.'-'.Str::lower(Str::random(6)), 60, ''),

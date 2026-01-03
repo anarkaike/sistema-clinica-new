@@ -262,7 +262,7 @@ class ServicePackageItemControllerErrorTest extends TestCase
         $response->assertStatus(401);
     }
 
-    public function test_store_returns_422_without_business_id_header(): void
+    public function test_store_succeeds_without_business_id_header_if_inferred(): void
     {
         $ctx = $this->bootTenant();
         $service = Service::factory()->create(['business_id' => $ctx['business']->business_id]);
@@ -283,19 +283,21 @@ class ServicePackageItemControllerErrorTest extends TestCase
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->postJson('/api/v1/service-package-items', $payload);
 
-        $response->assertStatus(422);
+        $response->assertStatus(201);
     }
 
     public function test_sync_returns_422_with_invalid_business_id(): void
     {
         $ctx = $this->bootTenant();
 
+        $params = http_build_query([
+            'business_id' => 'invalid',
+        ]);
+
         $response = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/service-package-items/sync', [
-                'business_id' => 'invalid',
-            ]);
+            ->getJson('/api/v1/service-package-items/sync?'.$params);
 
         $response->assertStatus(422);
     }
@@ -307,7 +309,7 @@ class ServicePackageItemControllerErrorTest extends TestCase
         $response = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/service-package-items/sync', []);
+            ->getJson('/api/v1/service-package-items/sync');
 
         $response->assertStatus(422);
     }
@@ -316,13 +318,15 @@ class ServicePackageItemControllerErrorTest extends TestCase
     {
         $ctx = $this->bootTenant();
 
+        $params = http_build_query([
+            'business_id' => $ctx['business']->business_id,
+            'updated_since' => 'invalid-date',
+        ]);
+
         $response = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/service-package-items/sync', [
-                'business_id' => $ctx['business']->business_id,
-                'updated_since' => 'invalid-date',
-            ]);
+            ->getJson('/api/v1/service-package-items/sync?'.$params);
 
         $response->assertStatus(422);
     }
@@ -331,13 +335,15 @@ class ServicePackageItemControllerErrorTest extends TestCase
     {
         $ctx = $this->bootTenant();
 
+        $params = http_build_query([
+            'business_id' => $ctx['business']->business_id,
+            'exclude_ids' => 'not-an-array',
+        ]);
+
         $response = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/service-package-items/sync', [
-                'business_id' => $ctx['business']->business_id,
-                'exclude_ids' => 'not-an-array',
-            ]);
+            ->getJson('/api/v1/service-package-items/sync?'.$params);
 
         $response->assertStatus(422);
     }

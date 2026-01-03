@@ -19,7 +19,7 @@ class ProfessionalService extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['service_id', 'created_by'];
+    protected $fillable = ['user_id', 'service_id', 'created_by'];
 
     protected $casts = ['created_at' => 'datetime'];
 
