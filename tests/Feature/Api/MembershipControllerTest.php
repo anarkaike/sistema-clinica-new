@@ -96,7 +96,10 @@ class MembershipControllerTest extends TestCase
 
         // Test updated event
         Event::fake([ModelChanged::class]);
-        $membership->update(['status' => 'inactive']);
+        
+        // Garantir que o status seja diferente para disparar o evento updated
+        $newStatus = $membership->status === 'active' ? 'inactive' : 'active';
+        $membership->update(['status' => $newStatus]);
 
         Event::assertDispatched(ModelChanged::class, function ($event) use ($membership) {
             return $event->modelClass === Membership::class
