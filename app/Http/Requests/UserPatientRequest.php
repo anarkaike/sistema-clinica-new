@@ -19,6 +19,13 @@ class UserPatientRequest extends Request
 
     public function updateRules(): array
     {
-        return ['user_id' => [Rule::unique('user_patients', 'user_id')->ignore($this->route('id'))]];
+        return [
+            'user_id' => [
+                'required',
+                'integer',
+                'exists:users,id',
+                Rule::unique('user_patients', 'user_id')->ignore($this->route('user_patient'), 'user_patient_id'),
+            ],
+        ];
     }
 }

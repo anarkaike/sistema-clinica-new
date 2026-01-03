@@ -25,7 +25,13 @@ class UserWorkScheduleControllerTest extends TestCase
         $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
         $user = User::factory()->create();
         $role = Role::factory()->create();
-        Membership::factory()->create(['user_id' => $user->id, 'business_id' => $business->business_id, 'role_id' => $role->role_id, 'business_unit_id' => $businessUnit->business_unit_id]);
+        Membership::factory()->create([
+            'user_id' => $user->id,
+            'business_id' => $business->business_id,
+            'role_id' => $role->role_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'status' => 'active'
+        ]);
         $token = $user->createToken('test')->plainTextToken;
 
         return compact('mv', 'plan', 'business', 'businessUnit', 'user', 'role', 'token');
@@ -157,6 +163,14 @@ class UserWorkScheduleControllerTest extends TestCase
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $professional->id,
             'day_of_week' => 1,
+        ]);
+
+        // Debug info
+        dump([
+            'user_id' => $ctx['user']->id,
+            'business_id' => $ctx['business']->business_id,
+            'has_membership' => $ctx['user']->memberships()->where('business_id', $ctx['business']->business_id)->exists(),
+            'schedule_business_id' => $schedule->business_id,
         ]);
 
         $res = $this
