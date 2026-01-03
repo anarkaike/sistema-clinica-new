@@ -35,7 +35,7 @@ test.describe('Login - Testes E2E Completos', () => {
     await loginPage.fillPassword('password123')
     await loginPage.submit()
 
-    await expect(page.locator('text=/credenciais inválidas|invalid credentials/i')).toBeVisible()
+    await expect(page.locator('text=/Credenciais inválidas|invalid credentials/i')).toBeVisible()
   })
 
   test('deve exibir erro ao tentar fazer login com senha incorreta', async ({ page, request }) => {
@@ -47,7 +47,7 @@ test.describe('Login - Testes E2E Completos', () => {
     await loginPage.fillPassword('wrongpassword')
     await loginPage.submit()
 
-    await expect(page.locator('text=/credenciais inválidas|invalid credentials/i')).toBeVisible()
+    await expect(page.locator('text=/Credenciais inválidas|invalid credentials/i')).toBeVisible()
   })
 
   test('deve validar campo email obrigatório', async ({ page }) => {
@@ -78,7 +78,7 @@ test.describe('Login - Testes E2E Completos', () => {
     await loginPage.submit()
 
     // Deve mostrar erro de validação
-    await expect(page.locator('text=/mínimo 8|minimum 8/i')).toBeVisible()
+    await expect(page.locator('text=/deve ter pelo menos|must be at least/i')).toBeVisible()
   })
 
   test('deve navegar para página de recuperação de senha', async ({ page }) => {
@@ -160,7 +160,7 @@ test.describe('Login - Testes E2E Completos', () => {
     await loginPage.fillPassword('wrongpassword')
     await loginPage.submit()
 
-    await expect(page.locator('text=/credenciais inválidas|invalid credentials/i')).toBeVisible()
+    await expect(page.locator('text=/Credenciais inválidas|invalid credentials/i')).toBeVisible()
 
     // Segunda tentativa - erro deve ser limpo
     await loginPage.fillEmail('another@test.com')
