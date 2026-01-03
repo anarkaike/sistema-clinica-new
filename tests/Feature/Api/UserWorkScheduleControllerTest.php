@@ -163,14 +163,7 @@ class UserWorkScheduleControllerTest extends TestCase
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $professional->id,
             'day_of_week' => 1,
-        ]);
-
-        // Debug info
-        dump([
-            'user_id' => $ctx['user']->id,
-            'business_id' => $ctx['business']->business_id,
-            'has_membership' => $ctx['user']->memberships()->where('business_id', $ctx['business']->business_id)->exists(),
-            'schedule_business_id' => $schedule->business_id,
+            'period_type' => 'work',
         ]);
 
         $res = $this
@@ -179,7 +172,7 @@ class UserWorkScheduleControllerTest extends TestCase
             ->getJson('/api/v1/user-work-schedules/'.$schedule->user_work_schedule_id);
 
         $res->assertStatus(200);
-        $res->assertJsonPath('data.user_work_schedule_id', $schedule->user_work_schedule_id);
+        $res->assertJsonPath('data.id', $schedule->user_work_schedule_id);
         $res->assertJsonPath('data.day_of_week', 1);
     }
 }
