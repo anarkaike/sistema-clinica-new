@@ -11,7 +11,7 @@ class ProfessionalService extends Model
 
     protected $table = 'professional_services';
 
-    protected $primaryKey = 'user_id';
+    protected $primaryKey = 'id';
 
     public $incrementing = true;
 
