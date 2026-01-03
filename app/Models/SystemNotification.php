@@ -25,7 +25,7 @@ class SystemNotification extends Model
 
     public $timestamps = true;
 
-    protected $fillable = ['business_id', 'business_unit_id', 'user_id', 'title', 'message', 'type', 'status_lookup_id', 'category_lookup_id', 'subcategory_lookup_id', 'read_at', 'related_entity_type', 'related_entity_id'];
+    protected $fillable = ['business_id', 'business_unit_id', 'user_id', 'title', 'message', 'type', 'status', 'status_lookup_id', 'category_lookup_id', 'subcategory_lookup_id', 'read_at', 'related_entity_type', 'related_entity_id'];
 
     protected $casts = ['read_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
