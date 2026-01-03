@@ -14,17 +14,13 @@ class ModelTranslationsTest extends TestCase
 
     public function test_plan_translations_respect_locale_and_fallback()
     {
-        DB::table('plans')->insert([
-            'plan_id' => 1,
+        $plan = Plan::factory()->create([
             'name' => 'Base',
             'description' => 'Base plan',
             'price' => 0,
             'billing_cycle' => 'monthly',
             'is_active' => 1,
-            'created_at' => now(),
-            'updated_at' => now(),
         ]);
-        $plan = Plan::find(1);
 
         $plan->setTranslation('name', 'Name EN', 'en');
         $plan->setTranslation('name', 'Nome PT', 'pt_BR');

@@ -126,6 +126,8 @@ Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(functio
     Orion::resource('appointment-integrations', \App\Http\Controllers\Api\AppointmentIntegrationController::class);
     Orion::resource('appointments', \App\Http\Controllers\Api\AppointmentController::class);
     Orion::resource('business-unit-hours', \App\Http\Controllers\Api\BusinessUnitHourController::class);
+    
+    Route::get('business-units/sync', [\App\Http\Controllers\Api\BusinessUnitController::class, 'sync']);
     Orion::resource('business-units', \App\Http\Controllers\Api\BusinessUnitController::class);
 
 
@@ -133,7 +135,6 @@ Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(functio
     Orion::resource('cache', \App\Http\Controllers\Api\CacheController::class);
     Orion::resource('cache-locks', \App\Http\Controllers\Api\CacheLockController::class);
 
-    Route::get('business-units/sync', [\App\Http\Controllers\Api\BusinessUnitController::class, 'sync']);
     Orion::resource('calendar-integrations', \App\Http\Controllers\Api\CalendarIntegrationController::class);
     Orion::resource('failed-jobs', \App\Http\Controllers\Api\FailedJobController::class);
     Orion::resource('job-batches', \App\Http\Controllers\Api\JobBatchController::class);
@@ -158,16 +159,21 @@ Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(functio
     Orion::resource('schedule-overrides', \App\Http\Controllers\Api\ScheduleOverrideController::class);
     Route::get('service-categories/sync', [\App\Http\Controllers\Api\ServiceCategoryController::class, 'sync']);
     Orion::resource('service-categories', \App\Http\Controllers\Api\ServiceCategoryController::class);
-    Orion::resource('service-package-items', \App\Http\Controllers\Api\ServicePackageItemController::class);
+
     Route::get('service-package-items/sync', [\App\Http\Controllers\Api\ServicePackageItemController::class, 'sync']);
-    Orion::resource('service-packages', \App\Http\Controllers\Api\ServicePackageController::class);
+    Orion::resource('service-package-items', \App\Http\Controllers\Api\ServicePackageItemController::class);
+
     Route::get('service-packages/sync', [\App\Http\Controllers\Api\ServicePackageController::class, 'sync']);
+    Orion::resource('service-packages', \App\Http\Controllers\Api\ServicePackageController::class);
+
     Orion::resource('services', \App\Http\Controllers\Api\ServiceController::class);
     Orion::resource('users', \App\Http\Controllers\Api\UserController::class);
-    Orion::resource('roles', \App\Http\Controllers\Api\RoleController::class);
+    
     Route::get('roles/sync', [\App\Http\Controllers\Api\RoleController::class, 'sync']);
-    Orion::resource('patients', \App\Http\Controllers\Api\PatientController::class);
+    Orion::resource('roles', \App\Http\Controllers\Api\RoleController::class);
+    
     Route::get('patients/sync', [\App\Http\Controllers\Api\PatientController::class, 'sync']);
+    Orion::resource('patients', \App\Http\Controllers\Api\PatientController::class);
     Orion::resource('sessions', \App\Http\Controllers\Api\SessionController::class);
     Orion::resource('system-notifications', \App\Http\Controllers\Api\SystemNotificationController::class);
     Route::put('business-units/{businessUnit:business_unit_id}', [\App\Http\Controllers\Api\BusinessUnitController::class, 'update']);

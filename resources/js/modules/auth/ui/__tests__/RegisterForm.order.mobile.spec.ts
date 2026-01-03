@@ -3,7 +3,7 @@ import RegisterForm from '../RegisterForm.vue'
 import { VueQueryPlugin } from '@tanstack/vue-query'
 import { queryClient } from '@/app/bootstrap/queryClient'
 import { pinia } from '@/stores'
-import { i18n } from '@/i18n''
+import { i18n } from '@/i18n'
 import { vi } from 'vitest'
 
 vi.mock('@inertiajs/vue3', () => ({

@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Services\BusinessRegistrationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class BusinessRegistrationServiceTest extends TestCase
@@ -766,9 +767,12 @@ class BusinessRegistrationServiceTest extends TestCase
         $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
         $timezones = ['America/Sao_Paulo', 'America/New_York', 'Europe/London', 'Asia/Tokyo', 'Australia/Sydney'];
 
-        foreach ($timezones as $timezone) {
+        foreach ($timezones as $index => $timezone) {
             $payload = $this->getPayload();
             $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
+            $payload['business']['name'] = 'Test Business '.$timezone;
+            $payload['business']['slug'] = Str::slug($payload['business']['name']).'-'.$index;
+            $payload['business']['domain'] = 'test-'.$index.'-'.$timezone;
             $payload['unit']['email'] = "test-{$timezone}@test.com";
             $payload['user']['email'] = "user-{$timezone}@test.com";
             $payload['unit']['timezone'] = $timezone;

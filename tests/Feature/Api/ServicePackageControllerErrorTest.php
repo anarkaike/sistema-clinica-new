@@ -177,12 +177,14 @@ class ServicePackageControllerErrorTest extends TestCase
     {
         $ctx = $this->bootTenant();
 
+        $params = http_build_query([
+            'business_id' => 'invalid',
+        ]);
+
         $response = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/service-packages/sync', [
-                'business_id' => 'invalid',
-            ]);
+            ->getJson('/api/v1/service-packages/sync?'.$params);
 
         $response->assertStatus(422);
     }
@@ -194,7 +196,7 @@ class ServicePackageControllerErrorTest extends TestCase
         $response = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/service-packages/sync', []);
+            ->getJson('/api/v1/service-packages/sync');
 
         $response->assertStatus(422);
     }
@@ -203,13 +205,15 @@ class ServicePackageControllerErrorTest extends TestCase
     {
         $ctx = $this->bootTenant();
 
+        $params = http_build_query([
+            'business_id' => $ctx['business']->business_id,
+            'updated_since' => 'invalid-date',
+        ]);
+
         $response = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/service-packages/sync', [
-                'business_id' => $ctx['business']->business_id,
-                'updated_since' => 'invalid-date',
-            ]);
+            ->getJson('/api/v1/service-packages/sync?'.$params);
 
         $response->assertStatus(422);
     }
@@ -218,13 +222,15 @@ class ServicePackageControllerErrorTest extends TestCase
     {
         $ctx = $this->bootTenant();
 
+        $params = http_build_query([
+            'business_id' => $ctx['business']->business_id,
+            'exclude_ids' => 'not-an-array',
+        ]);
+
         $response = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/service-packages/sync', [
-                'business_id' => $ctx['business']->business_id,
-                'exclude_ids' => 'not-an-array',
-            ]);
+            ->getJson('/api/v1/service-packages/sync?'.$params);
 
         $response->assertStatus(422);
     }
