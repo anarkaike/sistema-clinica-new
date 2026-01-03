@@ -126,6 +126,9 @@ class ApiKeyIntegrationTest extends TestCase
         $res1->assertStatus(201);
         $apiKey1Id = $res1->json('data.id');
 
+        // Force reset auth
+        $this->app['auth']->forgetGuards();
+
         $res2 = $this
             ->withHeader('Authorization', 'Bearer '.$token2)
             ->withHeader('X-Business-Id', (string) $business2->business_id)
@@ -137,6 +140,9 @@ class ApiKeyIntegrationTest extends TestCase
         $res2->assertStatus(201);
         $apiKey2Id = $res2->json('data.id');
 
+        // Force reset auth
+        $this->app['auth']->forgetGuards();
+
         // Verificar isolamento: user1 não vê chave de business2
         $indexRes1 = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
@@ -147,6 +153,9 @@ class ApiKeyIntegrationTest extends TestCase
         $ids1 = collect($indexRes1->json('data'))->pluck('id')->all();
         $this->assertContains($apiKey1Id, $ids1);
         $this->assertNotContains($apiKey2Id, $ids1);
+
+        // Force reset auth
+        $this->app['auth']->forgetGuards();
 
         // Verificar isolamento: user2 não vê chave de business1
         $indexRes2 = $this
@@ -251,7 +260,16 @@ class ApiKeyIntegrationTest extends TestCase
         $attributes = $apiKey->getAttributes();
         $this->assertArrayNotHasKey('plain_secret', $attributes);
 
-        // Verifica que Resource pode descriptografar e retornar secret
+        // Verifica que o modelo pode descriptografar o secret
+        $this->assertEquals($secret, $apiKey->decrypted_secret);
+
+        // Verifica que Resource NÃO retorna secret para modelos existentes (segurança)
+        $resource = new \App\Http\Resources\ApiKeyResource($apiKey);
+        $resourceData = $resource->toArray(request());
+        $this->assertArrayNotHasKey('secret', $resourceData);
+
+        // Simula recém criado para verificar que Resource retorna secret neste caso
+        $apiKey->wasRecentlyCreated = true;
         $resource = new \App\Http\Resources\ApiKeyResource($apiKey);
         $resourceData = $resource->toArray(request());
         $this->assertArrayHasKey('secret', $resourceData);
@@ -668,6 +686,9 @@ class ApiKeyIntegrationTest extends TestCase
         $this->assertContains($apiKey3->api_key_id, $ids1);
         $this->assertNotContains($apiKey2->api_key_id, $ids1);
         $this->assertNotContains($apiKey4->api_key_id, $ids1);
+
+        // Force reset auth
+        $this->app['auth']->forgetGuards();
 
         // User2 deve ver apenas chaves do business2
         $res2 = $this
