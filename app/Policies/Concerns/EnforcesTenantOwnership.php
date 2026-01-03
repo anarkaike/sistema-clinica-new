@@ -175,13 +175,6 @@ trait EnforcesTenantOwnership
 
         if (! $result) {
             // Sempre logar falhas com INFO para garantir visibilidade em testes
-            dump('EnforcesTenantOwnership::owns - Authorization DENIED', array_merge($logContext, [
-                'reason' => $userBiz === null ? 'user_has_no_business' : 'business_mismatch',
-                'user_business_id' => $userBiz,
-                'model_business_id' => $modelBiz,
-                'request_headers' => request()?->headers->all() ?? [],
-                'x_business_id_header' => request()?->header('X-Business-Id'),
-            ]));
             Log::info('EnforcesTenantOwnership::owns - Authorization DENIED', array_merge($logContext, [
                 'reason' => $userBiz === null ? 'user_has_no_business' : 'business_mismatch',
                 'user_business_id' => $userBiz,
