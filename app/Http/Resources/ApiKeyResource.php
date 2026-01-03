@@ -23,7 +23,10 @@ class ApiKeyResource extends BaseResource
         // (o observer injeta plain_secret durante a criação). Para updates,
         // o secret nunca deve aparecer.
         if ($this->resource->wasRecentlyCreated || $this->resource->offsetExists('plain_secret')) {
-            $data['secret'] = $this->resource->decrypted_secret;
+            $secret = $this->resource->decrypted_secret;
+            if ($secret !== null) {
+                $data['secret'] = $secret;
+            }
         }
 
         return $data;
