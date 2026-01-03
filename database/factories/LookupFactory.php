@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class LookupFactory extends Factory
 {
+    private static $lookupNameSequence = 0;
+
     protected $model = Lookup::class;
 
     public function definition(): array
