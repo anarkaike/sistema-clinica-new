@@ -105,6 +105,12 @@ trait EnforcesTenantOwnership
         $userBiz = $this->userBusinessId($user);
         $modelBiz = $this->modelTenantId($model);
 
+        // Debug output
+        $caller = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 2)[1]['function'] ?? 'unknown';
+        if (app()->runningInConsole()) {
+             echo "\nPolicy: $caller | UserBiz: " . ($userBiz ?? 'null') . " | ModelBiz: " . ($modelBiz ?? 'null') . " | Result: " . (($userBiz !== null && $userBiz === $modelBiz) ? 'True' : 'False') . "\n";
+        }
+
         // Log detalhado para diagnóstico
         $logContext = [
             'policy' => static::class,

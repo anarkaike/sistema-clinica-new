@@ -12,6 +12,11 @@ class ServicePackageItemRepository implements ServicePackageItemRepositoryInterf
         return ServicePackageItem::query()->paginate();
     }
 
+    public function query()
+    {
+        return ServicePackageItem::query();
+    }
+
     public function find($id): ?ServicePackageItem
     {
         return ServicePackageItem::query()->find($id);
