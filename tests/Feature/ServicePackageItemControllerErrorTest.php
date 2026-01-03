@@ -23,10 +23,13 @@ class ServicePackageItemControllerErrorTest extends TestCase
 
     public function test_update_returns_422_for_invalid_data()
     {
-        $user = User::factory()->create();
-        $this->actingAs($user);
-
         $item = ServicePackageItem::factory()->create();
+        $business = $item->servicePackage->business;
+
+        $user = User::factory()->create([
+            'business_id' => $business->business_id
+        ]);
+        $this->actingAs($user);
 
         $response = $this->put("/api/service-package-items/{$item->service_package_item_id}", [
             'quantity' => 'invalid'

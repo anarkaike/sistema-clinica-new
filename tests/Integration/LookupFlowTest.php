@@ -349,7 +349,7 @@ class LookupFlowTest extends TestCase
         // Teste 2: Filtrar por type + is_active
         $filterByTypeAndActive = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
-            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType.'&filter[is_active]=true');
+            ->getJson('/api/v1/lookups?filter[type]='.$uniqueType.'&filter[is_active]=1');
 
         $filterByTypeAndActive->assertStatus(200);
         $activeData = $filterByTypeAndActive->json('data');
