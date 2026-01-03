@@ -2,8 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\Business;
+use App\Models\BusinessUnit;
+use App\Models\Service;
+use App\Models\ServiceCategory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class ServiceCategoriesControllerTest extends TestCase
@@ -13,77 +16,57 @@ class ServiceCategoriesControllerTest extends TestCase
     public function test_returns_translated_names_for_category_and_services()
     {
         $this->withoutMiddleware(\App\Http\Middleware\EnsureAuthenticated::class);
-        DB::table('market_verticals')->insert([
-            'market_vertical_id' => 99,
-            'name' => 'Vertical',
-            'key' => 'vertical',
-            'is_active' => 1,
-            'created_at' => now(),
-            'updated_at' => now(),
+
+        $business = Business::factory()->create();
+        $businessUnit = BusinessUnit::factory()->create([
+            'business_id' => $business->business_id,
         ]);
-        DB::table('businesses')->insert([
-            'business_id' => 1,
-            'market_vertical_id' => 99,
-            'name' => 'Clinic',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-        DB::table('service_categories')->insert([
-            'service_categorie_id' => 1,
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'market_vertical_id' => $business->market_vertical_id,
             'name' => 'Categoria Base',
-            'is_active' => 1,
-            'created_at' => now(),
-            'updated_at' => now(),
+            'is_active' => true,
         ]);
-        DB::table('services')->insert([
-            'service_id' => 10,
-            'business_id' => 1,
-            'service_categorie_id' => 1,
+        $category->setTranslation('name', 'Category EN', 'en');
+        $category->save();
+
+        $service = Service::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'service_categorie_id' => $category->service_categorie_id,
             'name' => 'Serviço Base',
             'duration_minutes' => 60,
             'price' => 100,
-            'created_at' => now(),
-            'updated_at' => now(),
         ]);
-        DB::table('service_category_translations')->insert([
-            'item_id' => 1,
-            'locale' => 'en',
-            'name' => 'Category EN',
-        ]);
-        DB::table('service_translations')->insert([
-            'item_id' => 10,
-            'locale' => 'en',
-            'name' => 'Service EN',
-        ]);
+        $service->setTranslation('name', 'Service EN', 'en');
+        $service->save();
 
         $locale = 'en';
-        $cats = DB::table('service_categories as sc')
-            ->leftJoin('service_category_translations as sct', function ($join) use ($locale) {
-                $join->on('sct.item_id', '=', 'sc.service_categorie_id')
-                    ->where('sct.locale', '=', $locale);
-            })
-            ->leftJoin('services as s', 's.service_categorie_id', '=', 'sc.service_categorie_id')
-            ->select(
-                'sc.service_categorie_id as id',
-                DB::raw('COALESCE(sct.name, sc.name) as name'),
-                'sc.is_active',
-                DB::raw('COUNT(s.service_id) as count')
-            )
-            ->groupBy('sc.service_categorie_id', 'sct.name', 'sc.name', 'sc.is_active')
-            ->get();
-
-        $services = DB::table('services as sv')
-            ->leftJoin('service_translations as svt', function ($join) use ($locale) {
-                $join->on('svt.item_id', '=', 'sv.service_id')
-                    ->where('svt.locale', '=', $locale);
-            })
-            ->select('sv.service_categorie_id as category_id', 'sv.service_id as id', DB::raw('COALESCE(svt.name, sv.name) as name'), DB::raw('COALESCE(sv.price,0) as price'))
+        $cats = ServiceCategory::query()
+            ->select('service_categorie_id as id', 'is_active')
+            ->withCount('services')
             ->get()
-            ->groupBy('category_id');
+            ->map(function ($cat) use ($locale) {
+                return (object) [
+                    'id' => $cat->id,
+                    'name' => $cat->getTranslation('name', $locale) ?? $cat->name,
+                    'is_active' => $cat->is_active,
+                    'count' => $cat->services_count,
+                ];
+            });
 
-        $payload = $cats->map(function ($c) use ($services) {
-            $items = collect($services->get($c->id, []))->map(function ($s) {
-                return ['id' => $s->id, 'name' => $s->name, 'price' => (float) $s->price];
+        $services = Service::query()
+            ->get()
+            ->groupBy('service_categorie_id');
+
+        $payload = $cats->map(function ($c) use ($services, $locale) {
+            $items = collect($services->get($c->id, []))->map(function ($s) use ($locale) {
+                return [
+                    'id' => $s->service_id,
+                    'name' => $s->getTranslation('name', $locale) ?? $s->name,
+                    'price' => (float) $s->price,
+                ];
             });
 
             return [

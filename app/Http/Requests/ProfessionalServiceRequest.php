@@ -13,7 +13,10 @@ class ProfessionalServiceRequest extends Request
 
     public function storeRules(): array
     {
-        return [];
+        return [
+            'user_id' => 'required|integer|exists:users,id',
+            'service_id' => 'required|integer|exists:services,service_id',
+        ];
     }
 
     public function updateRules(): array

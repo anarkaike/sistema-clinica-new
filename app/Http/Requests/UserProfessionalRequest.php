@@ -19,6 +19,6 @@ class UserProfessionalRequest extends Request
 
     public function updateRules(): array
     {
-        return ['user_id' => [Rule::unique('user_professionals', 'user_id')->ignore($this->route('id'))]];
+        return ['user_id' => [Rule::unique('user_professionals', 'user_id')->ignore($this->route('user_professional'), 'user_professional_id')]];
     }
 }
