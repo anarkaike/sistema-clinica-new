@@ -15,8 +15,7 @@
       <GlobalButton data-cy="login-forgot-password" @click.stop="emit('click-forgot-password')" :label="t('auth.forgotPassword')" icon="KeyRound" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 hover:!text-white" />
       <GlobalButton data-cy="login-register-link" @click.stop="emit('click-register')" :label="t('auth.register')" icon="UserPlus" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 hover:!text-white" />
     </div>
-    <p v-if="localErrors" class="text-red-400 text-xs mt-2">{{ t('auth.loginFailed') }}</p>
-    <p v-if="error" class="text-red-400 text-xs mt-2">{{ error }}</p>
+    <p v-if="error" class="text-red-400 text-xs mt-2" data-cy="login-error">{{ error }}</p>
   </a-form>
 </template>
 
@@ -49,6 +48,7 @@ const formRef     = ref()
 const form        = reactive({ email: '', password: '' })
 const localErrors = ref({})
 const loading     = ref(false)
+const error       = ref('')
 const rules       = computed(() => ({
   email: [
     { required: true, message: t('validation.requiredField', { field: t('entities.user.email.label') }), trigger: ['change','blur'] },
@@ -96,7 +96,20 @@ async function submit()   {
   loading.value   = true
   try {
     try { await (formRef.value as any)?.validate() } catch { return }
-    const session   = await login({ username: form.email, password: form.password })
+    let session: any
+    try {
+      session = await login({ username: form.email, password: form.password })
+    } catch (loginErr: any) {
+      // Captura erros da API (401, 422, etc)
+      const msg = loginErr?.response?.data?.message || loginErr?.response?.data?.error || loginErr?.message
+      error.value = msg || (t('auth.loginFailed') as string)
+      return
+    }
+    // Verifica se a API retornou success: false (sem lançar exceção)
+    if ((session as any)?.success === false) {
+      error.value = (session as any)?.message || (t('auth.loginFailed') as string)
+      return
+    }
     if ((session as any)?.token) {
       store.setSession(session as any)
       try {
