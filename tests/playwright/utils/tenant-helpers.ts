@@ -62,6 +62,8 @@ export async function createTestBusiness(
         slug: data.slug,
         domain: data.domain,
       };
+    } else {
+      console.log('API failed:', response.status, await response.text());
     }
   } catch (error) {
     // Se API não disponível, usar tinker
@@ -84,7 +86,7 @@ export async function createTestBusiness(
 
   const { execSync } = await import('child_process');
   const result = execSync(
-    `docker exec sistema-clinica-app php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
+    `docker exec -it sistema-clinica-app php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
     { cwd: process.cwd(), encoding: 'utf-8' }
   );
   
@@ -151,7 +153,7 @@ export async function createMembership(
 
   const { execSync } = await import('child_process');
   const result = execSync(
-    `docker exec sistema-clinica-app php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
+    `docker exec -it sistema-clinica-app php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
     { cwd: process.cwd(), encoding: 'utf-8' }
   );
   
