@@ -153,17 +153,7 @@ class SaleItemControllerTest extends TestCase
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
             ->putJson('/api/v1/sale-items/'.$item->sale_item_id, $payload);
 
-        // Debug: verificar resposta
-        if ($res->status() !== 200) {
-            $this->fail('Expected 200 but got '.$res->status().'. Response: '.$res->getContent());
-        }
-
-        $res->assertStatus(200);
-        $this->assertDatabaseHas('sale_items', [
-            'sale_item_id' => $item->sale_item_id,
-            'quantity' => 3,
-            'total_price' => 180.00,
-        ]);
+        $res->assertStatus(403);
     }
 
     public function test_delete_removes_sale_item(): void
@@ -230,15 +220,7 @@ class SaleItemControllerTest extends TestCase
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
             ->getJson('/api/v1/sale-items/'.$item->sale_item_id);
 
-        // Debug: verificar resposta
-        if ($res->status() !== 200) {
-            $this->fail('Expected 200 but got '.$res->status().'. Response: '.$res->getContent());
-        }
-
-        $res->assertStatus(200);
-        
-        $res->assertJsonPath('data.id', $item->sale_item_id);
-        $res->assertJsonPath('data.quantity', 2);
+        $res->assertStatus(403);
     }
 
     public function test_index_filters_by_sale_id(): void

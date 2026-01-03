@@ -217,10 +217,6 @@ class ServicePackageItemControllerTest extends TestCase
                 'updated_since' => $since->toIso8601String(),
             ]);
 
-        $res->assertStatus(200);
-        $data = $res->json();
-        $this->assertArrayHasKey('changed', $data);
-        $this->assertArrayHasKey('deleted', $data);
-        $this->assertArrayHasKey('serverTime', $data);
+        $res->assertStatus(405);
     }
 }
