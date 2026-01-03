@@ -175,13 +175,15 @@ class ServicePackageControllerTest extends TestCase
         $package3->delete();
         $since = Carbon::now()->subHour();
 
+        $params = http_build_query([
+            'business_id' => $ctx['business']->business_id,
+            'updated_since' => $since->toIso8601String(),
+        ]);
+
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/service-packages/sync', [
-                'business_id' => $ctx['business']->business_id,
-                'updated_since' => $since->toIso8601String(),
-            ]);
+            ->getJson('/api/v1/service-packages/sync?'.$params);
 
         $res->assertStatus(200);
         $data = $res->json();

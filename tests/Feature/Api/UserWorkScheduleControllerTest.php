@@ -25,7 +25,13 @@ class UserWorkScheduleControllerTest extends TestCase
         $businessUnit = BusinessUnit::factory()->create(['business_id' => $business->business_id]);
         $user = User::factory()->create();
         $role = Role::factory()->create();
-        Membership::factory()->create(['user_id' => $user->id, 'business_id' => $business->business_id, 'role_id' => $role->role_id, 'business_unit_id' => $businessUnit->business_unit_id]);
+        Membership::factory()->create([
+            'user_id' => $user->id,
+            'business_id' => $business->business_id,
+            'role_id' => $role->role_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'status' => 'active'
+        ]);
         $token = $user->createToken('test')->plainTextToken;
 
         return compact('mv', 'plan', 'business', 'businessUnit', 'user', 'role', 'token');
@@ -157,6 +163,7 @@ class UserWorkScheduleControllerTest extends TestCase
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $professional->id,
             'day_of_week' => 1,
+            'period_type' => 'work',
         ]);
 
         $res = $this
@@ -165,7 +172,7 @@ class UserWorkScheduleControllerTest extends TestCase
             ->getJson('/api/v1/user-work-schedules/'.$schedule->user_work_schedule_id);
 
         $res->assertStatus(200);
-        $res->assertJsonPath('data.user_work_schedule_id', $schedule->user_work_schedule_id);
+        $res->assertJsonPath('data.id', $schedule->user_work_schedule_id);
         $res->assertJsonPath('data.day_of_week', 1);
     }
 }

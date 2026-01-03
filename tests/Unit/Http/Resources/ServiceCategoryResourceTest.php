@@ -91,9 +91,11 @@ class ServiceCategoryResourceTest extends TestCase
             'image' => null,
             'color' => null,
             'icon' => null,
+        ]);
+        $category->forceFill([
             'business_unit_id' => null,
             'market_vertical_id' => null,
-        ]);
+        ])->save();
 
         $resource = new ServiceCategoryResource($category);
         $array = $resource->toArray(request());
