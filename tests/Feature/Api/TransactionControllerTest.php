@@ -477,9 +477,8 @@ class TransactionControllerTest extends TestCase
             ]);
 
         // Deve retornar 422 se validar formato
-        if ($res->status() === 422) {
-            $res->assertJsonValidationErrors(['updated_since']);
-        }
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['updated_since']);
     }
 
     public function test_sync_handles_empty_exclude_ids_array(): void
