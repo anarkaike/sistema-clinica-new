@@ -105,7 +105,7 @@ class ProfessionalServiceControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->putJson('/api/v1/professional-services/'.$professionalService->user_id, $payload);
+            ->putJson('/api/v1/professional-services/'.$professionalService->id, $payload);
 
         $res->assertStatus(200);
         $this->assertDatabaseHas('professional_services', [
@@ -128,7 +128,7 @@ class ProfessionalServiceControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->deleteJson('/api/v1/professional-services/'.$professionalService->user_id);
+            ->deleteJson('/api/v1/professional-services/'.$professionalService->id);
 
         $res->assertStatus(200);
         $this->assertDatabaseMissing('professional_services', [
@@ -151,7 +151,7 @@ class ProfessionalServiceControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->getJson('/api/v1/professional-services/'.$professionalService->user_id);
+            ->getJson('/api/v1/professional-services/'.$professionalService->id);
 
         $res->assertStatus(200);
         $res->assertJsonPath('data.user_id', $professional->id);

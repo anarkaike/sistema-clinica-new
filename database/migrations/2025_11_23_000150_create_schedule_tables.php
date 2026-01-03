@@ -34,11 +34,12 @@ return new class extends Migration
 
         if (! Schema::hasTable('professional_services')) {
             Schema::create('professional_services', function (Blueprint $table) {
+                $table->bigIncrements('id');
                 $table->unsignedBigInteger('user_id');
                 $table->unsignedBigInteger('service_id');
                 $table->timestamp('created_at')->useCurrent();
                 $table->unsignedBigInteger('created_by')->nullable();
-                $table->primary(['user_id', 'service_id']);
+                $table->unique(['user_id', 'service_id']);
                 $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
                 $table->foreign('service_id')->references('service_id')->on('services')->onDelete('cascade');
             });
