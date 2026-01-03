@@ -17,7 +17,7 @@ class ResourceController extends Controller
 
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
     {
-        $query = $this->queryBuilder->buildQuery($this->newModelQuery(), $request);
+        $query = $this->queryBuilder->buildQuery($this->newModelQuery(), $request);   
         if (! $this->businessFilterEnabled()) {
             return $query;
         }
