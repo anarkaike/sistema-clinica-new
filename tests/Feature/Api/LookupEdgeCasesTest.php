@@ -267,7 +267,7 @@ class LookupEdgeCasesTest extends TestCase
         $this->assertEquals(0, $data['display_order']);
     }
 
-    public function test_display_order_can_be_negative(): void
+    public function test_display_order_cannot_be_negative(): void
     {
         $ctx = $this->bootTenant();
         $payload = [
@@ -282,9 +282,8 @@ class LookupEdgeCasesTest extends TestCase
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->postJson('/api/v1/lookups', $payload);
 
-        $res->assertStatus(201);
-        $data = $res->json('data');
-        $this->assertEquals(-1, $data['display_order']);
+        $res->assertStatus(422);
+        $res->assertJsonValidationErrors(['display_order']);
     }
 
     public function test_combined_filters_with_search(): void

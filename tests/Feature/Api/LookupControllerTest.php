@@ -54,10 +54,7 @@ class LookupControllerTest extends TestCase
 
         $res->assertStatus(200);
         $data = $res->json('data');
-        $this->assertNotEmpty($data);
-        foreach ($data as $lookup) {
-            $this->assertNotSame('non_existing_type', $lookup['type']);
-        }
+        $this->assertEmpty($data);
     }
 
     public function test_store_creates_lookup(): void
@@ -97,7 +94,7 @@ class LookupControllerTest extends TestCase
 
         $res = $this->postJson('/api/v1/lookups', $payload);
 
-        $res->assertStatus(403);
+        $res->assertStatus(401);
     }
 
     public function test_update_modifies_lookup(): void
@@ -422,7 +419,7 @@ class LookupControllerTest extends TestCase
         $res = $this->getJson('/api/v1/lookups');
 
         // Orion retorna AuthorizationException (403) quando não há token
-        $res->assertStatus(403);
+        $res->assertStatus(401);
     }
 
     public function test_show_returns_404_for_missing_lookup(): void

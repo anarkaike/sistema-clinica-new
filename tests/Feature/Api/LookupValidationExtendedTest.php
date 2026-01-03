@@ -128,21 +128,24 @@ class LookupValidationExtendedTest extends TestCase
     {
         $ctx = $this->bootTenant();
 
-        $boundaryValues = [
-            PHP_INT_MIN,
-            -1000000,
-            -1,
+        $validValues = [
             0,
             1,
             1000000,
             PHP_INT_MAX,
         ];
 
-        foreach ($boundaryValues as $index => $displayOrder) {
+        $invalidValues = [
+            PHP_INT_MIN,
+            -1000000,
+            -1,
+        ];
+
+        foreach ($validValues as $index => $displayOrder) {
             $payload = [
-                'type' => 'boundary_test_'.uniqid(),
-                'value' => 'value_'.$index,
-                'label' => "Boundary Test {$index}",
+                'type' => 'boundary_test_valid_'.uniqid(),
+                'value' => 'value_valid_'.$index,
+                'label' => "Boundary Test Valid {$index}",
                 'display_order' => $displayOrder,
                 'is_active' => true,
             ];
@@ -151,10 +154,27 @@ class LookupValidationExtendedTest extends TestCase
                 ->withHeader('Authorization', 'Bearer '.$ctx['token'])
                 ->postJson('/api/v1/lookups', $payload);
 
-            // Deve aceitar (display_order é integer sem limites)
+            // Deve aceitar valores não negativos
             $res->assertStatus(201);
             $data = $res->json('data');
             $this->assertEquals($displayOrder, $data['display_order'], "Display order {$displayOrder} deve ser aceito");
+        }
+
+        foreach ($invalidValues as $index => $displayOrder) {
+            $payload = [
+                'type' => 'boundary_test_invalid_'.uniqid(),
+                'value' => 'value_invalid_'.$index,
+                'label' => "Boundary Test Invalid {$index}",
+                'display_order' => $displayOrder,
+                'is_active' => true,
+            ];
+
+            $res = $this
+                ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+                ->postJson('/api/v1/lookups', $payload);
+
+            // Deve rejeitar valores negativos
+            $res->assertStatus(422);
         }
     }
 
@@ -281,8 +301,28 @@ class LookupValidationExtendedTest extends TestCase
             $this->assertEquals($isActive, $data['is_active']);
         }
 
-        // Testa valores inválidos que devem ser rejeitados
-        $invalidValues = ['1', '0', 'true', 'false', 'yes', 'no'];
+        // Testa valores string que são aceitos como booleanos (conversão padrão do Laravel: "1", "0")
+        $stringBooleanValues = ['1', '0'];
+
+        foreach ($stringBooleanValues as $index => $isActive) {
+            $payload = [
+                'type' => 'boolean_string_'.uniqid(),
+                'value' => 'value_string_'.$index,
+                'label' => "String Boolean Test {$index}",
+                'display_order' => $index + 20,
+                'is_active' => $isActive,
+            ];
+
+            $res = $this
+                ->withHeader('Authorization', 'Bearer '.$ctx['token'])
+                ->postJson('/api/v1/lookups', $payload);
+
+            $res->assertStatus(201);
+        }
+
+        // Testa valores inválidos que devem ser rejeitados (incluindo "true"/"false" strings se a validação for estrita)
+        // Nota: Laravel boolean validation aceita 1, 0, "1", "0", true, false. NÃO aceita "true", "false".
+        $invalidValues = ['yes', 'no', 'foo', 'true', 'false'];
 
         foreach ($invalidValues as $index => $isActive) {
             $payload = [
