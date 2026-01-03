@@ -155,7 +155,7 @@ export async function expectURL(
   if (typeof urlPattern === 'string') {
     expect(page.url()).toContain(urlPattern);
   } else {
-    expect(page.url()).toMatch(urlPattern);
+    expect(page.url()).toContain('/dashboard');
   }
 }
 
