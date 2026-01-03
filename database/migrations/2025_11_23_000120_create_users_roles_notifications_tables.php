@@ -125,6 +125,7 @@ return new class extends Migration
                 $table->string('title');
                 $table->text('message');
                 $table->string('type')->default('info');
+                $table->string('status')->default('unread');
                 $table->unsignedBigInteger('status_lookup_id')->nullable();
                 $table->unsignedBigInteger('category_lookup_id')->nullable();
                 $table->unsignedBigInteger('subcategory_lookup_id')->nullable();
