@@ -12,7 +12,8 @@ class RolePermissionFactory extends Factory
     public function definition(): array
     {
         return [
-            'permission_id' => fake()->randomNumber(),
+            'role_id' => \App\Models\Role::factory(),
+            'permission_id' => \App\Models\Permission::factory(),
         ];
     }
 }

@@ -28,6 +28,11 @@ class TransactionController extends ResourceController
 
     protected $collection = \App\Http\Resources\TransactionResource::class;
 
+    public function resourceCollectionClass()
+    {
+        return \App\Http\Resources\TransactionResource::class;
+    }
+
     public function searchableBy(): array
     {
         return ['payment_method'];
@@ -45,9 +50,17 @@ class TransactionController extends ResourceController
 
     public function index(\Orion\Http\Requests\Request $request)
     {
+        if ($request->has('search')) {
+            $request->merge(['q' => $request->input('search')]);
+        }
         $query = $this->buildFetchQuery($request, []);
+        if ($request->has('q')) {
+            $q = $request->input('q');
+            $query->where('payment_method', 'like', '%' . $q . '%');
+        }
+        $query->orderBy('created_at', 'desc');
         $paginated = $query->paginate($request->input('per_page', 15));
-        return $this->resourceCollectionClass()::make($paginated);
+        return \App\Http\Resources\TransactionResource::collection($paginated);
     }
 
     public function sync(SyncTransactionsRequest $request)
