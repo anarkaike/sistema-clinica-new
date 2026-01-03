@@ -13,18 +13,14 @@ class BusinessFactory extends Factory
 
     public function definition(): array
     {
-        $verticalId = MarketVertical::query()->inRandomOrder()->value('market_vertical_id');
-
-        if (! $verticalId) {
-            $verticalId = MarketVertical::factory()->create()->market_vertical_id;
-        }
+        // $verticalId = MarketVertical::factory()->create()->market_vertical_id;
 
         $uniqueToken = Str::uuid()->toString();
-        $name = fake()->company().' '.$uniqueToken;
+        $name = fake()->unique()->company().' '.$uniqueToken;
         $domainBase = Str::slug($name);
 
         return [
-            'market_vertical_id' => $verticalId,
+            'market_vertical_id' => null,
             'name' => $name,
             'plan_id' => null,
             'domain' => Str::limit($domainBase.'-'.Str::lower(Str::random(6)), 60, ''),

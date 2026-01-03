@@ -2,20 +2,20 @@
   "cookies": [
     {
       "name": "XSRF-TOKEN",
-      "value": "eyJpdiI6ImQ4KzE5QjZ4T1RyZHY4K0s3NUgyS3c9PSIsInZhbHVlIjoidG55V2prRHp2TWFZSkloSStueUNTZlFxL1ArUlRvV2FyeGVZNVh5V0ZqRFkxVmpQTUFFYjdlajRGcE05Z05aQnNyQ2lJKzhmdmQvRHdPVkRNYVliSmRpaWhCRDl0SUdteks0bUJPTXE0WTdEdzl4VE5NNEpvemZTeHBoU29KOXAiLCJtYWMiOiI3Y2I2YzRkNGYxMGVjMDc4NzYzMGFkYzgxYmVkMzI4YTEyMWM2OGYwYmE0NGZiN2Q1ZTRkYmMxNDYzNjI0MDNiIiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6Ik41dy9OZFJTblVnTWl2ck1MWWhOZFE9PSIsInZhbHVlIjoiclYwYkl3YXZnTlIrZDBydS80dkhTV3BiOTgydnBGV1NYRzk1aUdsUUFGTmx3RlRXYzN6N3htVjZlN1VlU2oxVkhnTCtKQXVOZE9XY0tuTmo4SUdjTWJJWkQ5WWZLNGJaUnZwNGhHdDR0SDZKZkhVdHdYUU1Ha1lZODNzS1JuVWUiLCJtYWMiOiI0ODdlZDdlOTMyMzBjMmZlODZmNGE4MmE3YWIyOGU0NzE2MDUxYjFmMWU0ODdhNDNiZGJkYzYxMjBlNTRhNDE4IiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1767404195.966506,
+      "expires": 1767463421.908754,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "sistema-clinica-session",
-      "value": "eyJpdiI6InVhUGt4aW41OFB1Rnc4SmZ6eHRWaFE9PSIsInZhbHVlIjoiVmsxSUlLYWNBdGxyRmdQYWtQK0JpQnRTdXd1N3JrK25SRTVMN3FnZzFzc01VMnp6c21rOG5lYWhsc1pkNkFkOVdJRVQyTzczWlZmbEI1N2E1aUorWXFFT2tMSEhRS013TGZIdDZobzd1Tkp1SXdST0RSQWZSNVhJRStLTGhLK0kiLCJtYWMiOiIzNzU1MjVkZjk4ZDAyNTUwOTU0ZWQ0ZDU2MTRiOWZjNTBkNjQ1ZmFiZjc0ODM0MWVmZGZlZjAyZDU3NGEwOWZjIiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6IlBlc0dIN1RxbStSMlNwd1JzaUJyeVE9PSIsInZhbHVlIjoieGVyNmt5eXp1U2tSWDJ3RVZId3VBMmRRSHZmb0ttaW84RGRocXZKV0IzWTh2UU02WjN1cVIreXdGWjZmeGxkbTQvUGlPZUduWnFUNTlVVndWcmtJVkZSV3BOejUwSHBWVDJrYWFKN1k0eFZxZ0plOGMyT2w0NjhMdllPVVcyckIiLCJtYWMiOiJlZmI2YTk0ZmFmNDczNGQzMGMxMzE5NzE0YjU4NDZhMzIzN2NkNGY0YjhjMTdlOGJhMDVkNzYyMzU4YzFkOGZmIiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1767404195.96665,
+      "expires": 1767463421.908983,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
@@ -27,7 +27,7 @@
       "localStorage": [
         {
           "name": "auth:session",
-          "value": "{\"token\":\"18|z0WSQCkyQ1ORujaCPb23Rihh9uJ219Nz28NNNlmZ992f4c92\",\"refreshToken\":null,\"user\":{\"id\":2,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":2,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":2,\"name\":\"Rivera e Jimenes S.A. b79dcc58-1c7c-4c0a-ac50-89a69760cd83\"},\"businessUnit\":null,\"expiresAt\":1767425791,\"membership\":{\"membership_id\":12,\"business_id\":2,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"}}"
+          "value": "{\"token\":\"25|sbE3QeIwdepbNmpgdr7mDRskd6hkuC3a9H4yfITL244fb85d\",\"refreshToken\":null,\"user\":{\"id\":2,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":2,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":2,\"name\":\"Rivera e Jimenes S.A. b79dcc58-1c7c-4c0a-ac50-89a69760cd83\"},\"businessUnit\":null,\"expiresAt\":1767485018,\"membership\":{\"membership_id\":12,\"business_id\":2,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"}}"
         },
         {
           "name": "users",
