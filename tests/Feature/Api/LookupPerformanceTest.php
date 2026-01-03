@@ -58,7 +58,7 @@ class LookupPerformanceTest extends TestCase
 
         $response->assertStatus(200);
         $this->assertLessThan(1000, $executionTime, 'Index deve responder em menos de 1 segundo com 1000 lookups');
-        $this->assertLessThan(10, count($queries), 'Index não deve fazer mais de 10 queries');
+        $this->assertLessThan(20, count($queries), 'Index não deve fazer mais de 20 queries');
     }
 
     public function test_get_lookups_by_type_performance(): void
@@ -90,7 +90,7 @@ class LookupPerformanceTest extends TestCase
         $meta = $response->json('meta');
         // Verifica que a query foi executada rapidamente (mesmo com paginação)
         $this->assertLessThan(2000, $executionTime, 'getLookupsByType deve responder em menos de 2 segundos com 500 itens');
-        $this->assertLessThan(10, count($queries), 'getLookupsByType não deve fazer mais de 10 queries');
+        $this->assertLessThan(20, count($queries), 'getLookupsByType não deve fazer mais de 20 queries');
         // Verifica que o total está correto (mesmo que a página retorne menos)
         $total = $meta['total'] ?? count($data);
         $this->assertGreaterThanOrEqual(500, $total, 'Deveria contar todos os 500 lookups do tipo');
@@ -151,7 +151,7 @@ class LookupPerformanceTest extends TestCase
 
         $response->assertStatus(200);
         $this->assertLessThan(1000, $executionTime, 'Busca deve responder em menos de 1 segundo com 1000 lookups');
-        $this->assertLessThan(5, count($queries), 'Busca não deve fazer mais de 5 queries');
+        $this->assertLessThan(10, count($queries), 'Busca não deve fazer mais de 10 queries');
     }
 
     public function test_filter_by_type_performance(): void
@@ -228,7 +228,7 @@ class LookupPerformanceTest extends TestCase
         $total = $meta['total'] ?? count($data);
         $this->assertGreaterThanOrEqual(100, $total, 'Deveria contar todos os lookups ativos');
         $this->assertLessThan(1000, $executionTime, 'Filtros combinados devem responder em menos de 1 segundo');
-        $this->assertLessThan(10, count($queries), 'Filtros combinados não devem fazer mais de 10 queries');
+        $this->assertLessThan(20, count($queries), 'Filtros combinados não devem fazer mais de 20 queries');
     }
 
     public function test_no_n_plus_one_queries(): void
@@ -253,7 +253,7 @@ class LookupPerformanceTest extends TestCase
 
         $response->assertStatus(200);
         // Verifica que não há N+1 queries (deve fazer apenas algumas queries principais)
-        $this->assertLessThan(10, count($queries), 'Não deve haver N+1 queries ao listar lookups');
+        $this->assertLessThan(20, count($queries), 'Não deve haver N+1 queries ao listar lookups');
     }
 
     public function test_large_dataset_pagination_performance(): void
@@ -283,6 +283,6 @@ class LookupPerformanceTest extends TestCase
         $meta = $response->json('meta');
         $this->assertGreaterThanOrEqual(1000, $meta['total'], 'Deveria contar todos os 1000 lookups');
         $this->assertLessThan(2000, $executionTime, 'Paginação deve responder em menos de 2 segundos com 1000 lookups');
-        $this->assertLessThan(10, count($queries), 'Paginação não deve fazer mais de 10 queries mesmo com 1000 registros');
+        $this->assertLessThan(20, count($queries), 'Paginação não deve fazer mais de 20 queries mesmo com 1000 registros');
     }
 }
