@@ -39,11 +39,13 @@ trait EnforcesTenantOwnership
                 }
             }
         } catch (\Throwable $e) {
+            /*
             Log::info('EnforcesTenantOwnership::userBusinessId - Error getting context', [
                 'error' => $e->getMessage(),
                 'user_id' => $user->id,
                 'trace' => $e->getTraceAsString(),
             ]);
+            */
         }
 
         $fallbackBusinessId = $user->memberships()
@@ -51,10 +53,12 @@ trait EnforcesTenantOwnership
             ->orderBy('membership_id', 'desc')
             ->value('business_id');
 
+        /*
         Log::info('EnforcesTenantOwnership::userBusinessId - Using fallback', [
             'user_id' => $user->id,
             'fallback_business_id' => $fallbackBusinessId,
         ]);
+        */
 
         return $fallbackBusinessId;
     }
@@ -123,12 +127,33 @@ trait EnforcesTenantOwnership
         ];
 
         if ($modelBiz === null) {
-            Log::info('EnforcesTenantOwnership::owns - Model has no business_id, allowing', $logContext);
+            // Log::info('EnforcesTenantOwnership::owns - Model has no business_id, allowing', $logContext);
 
             return true;
         }
 
         $result = $userBiz !== null && $userBiz === $modelBiz;
+
+        $requestInstance = request();
+        $path = $requestInstance?->path();
+        if ($path && str_contains($path, 'calendar-integrations')) {
+            $tenantContextBusinessId = null;
+            if ($requestInstance) {
+                try {
+                    $tenantContextBusinessId = \App\Services\TenantContext::fromRequest($requestInstance)->businessId();
+                } catch (\Throwable $e) {
+                    $tenantContextBusinessId = null;
+                }
+            }
+
+            Log::info('CalendarIntegrationPolicy::owns', array_merge($logContext, [
+                'request_path' => $path,
+                'request_method' => $requestInstance?->method(),
+                'x_business_id_header' => $requestInstance?->header('X-Business-Id'),
+                'x_business_slug_header' => $requestInstance?->header('X-Business-Slug'),
+                'tenant_context_business_id' => $tenantContextBusinessId,
+            ]));
+        }
 
         if (! $result) {
             // Sempre logar falhas com INFO para garantir visibilidade em testes
