@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Test;
 use App\Http\Controllers\Controller;
 use App\Models\Business;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Controller para operações de teste E2E (business)
@@ -19,6 +20,8 @@ class TestBusinessController extends Controller
             abort(404);
         }
 
+        Log::error('Test log error');
+
         $validated = $request->validate([
             'name' => ['nullable', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255'],
@@ -26,15 +29,30 @@ class TestBusinessController extends Controller
             'market_vertical_id' => ['nullable', 'integer'],
         ]);
 
-        // Ensure a MarketVertical exists
-        $mv = \App\Models\MarketVertical::first() ?? \App\Models\MarketVertical::factory()->create();
+        Log::info('TestBusinessController createBusiness called', ['data' => $validated]);
 
-        $business = \App\Models\Business::factory()->create([
-            'name' => $validated['name'] ?? null,
-            'slug' => $validated['slug'] ?? null,
-            'domain' => $validated['domain'] ?? null,
-            'market_vertical_id' => $validated['market_vertical_id'] ?? $mv->market_vertical_id,
-        ]);
+        // Ensure a MarketVertical exists
+        try {
+            $mv = \App\Models\MarketVertical::first() ?? \App\Models\MarketVertical::factory()->create();
+            Log::info('MarketVertical ensured', ['market_vertical_id' => $mv->market_vertical_id]);
+        } catch (\Exception $e) {
+            Log::error('MarketVertical factory failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
+
+        try {
+            $business = \App\Models\Business::factory()->create([
+                'name' => $validated['name'] ?? null,
+                'slug' => $validated['slug'] ?? null,
+                'domain' => $validated['domain'] ?? null,
+                'market_vertical_id' => $validated['market_vertical_id'] ?? $mv->market_vertical_id,
+            ]);
+
+            Log::info('Business created', ['business_id' => $business->business_id]);
+        } catch (\Exception $e) {
+            Log::error('Business factory failed', ['error' => $e->getMessage()]);
+            throw $e;
+        }
 
         return response()->json([
             'business_id' => $business->business_id,

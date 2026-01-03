@@ -45,7 +45,7 @@ describe('users api', () => {
       membership: { membership_id: 1, business_id: 1, role_id: 1 }
     } as any)
     vi.spyOn(httpMod, 'deleteJSON').mockResolvedValueOnce({ ok: true } as any)
-    const created = await api.createUser({ business_id: 1, name: 'C', email: 'c@c.com' })
+    const created = await api.createUser({ business_id: 1, name: 'C', email: 'c@c.com', password: 'password123', password_confirmation: 'password123' })
     expect(created).toMatchObject({ id: 3, name: 'C' })
     const updated = await api.updateUser(1, { name: 'A2' })
     expect(updated).toMatchObject({ id: 1, name: 'A2' })
