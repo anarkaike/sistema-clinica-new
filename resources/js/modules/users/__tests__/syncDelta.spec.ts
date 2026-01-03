@@ -50,8 +50,7 @@ describe('users sync delta', () => {
     setActivePinia(pinia)
     const wrapper = mount(Comp, { global: { plugins: [[VueQueryPlugin, { queryClient: client }], pinia] } })
 
-    await wrapper.vm.q.refetch()
-    await nextTick()
+    await wrapper.vm.q.mutate()
 
     await Promise.resolve()
     await new Promise(r => setTimeout(r, 200))
