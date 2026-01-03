@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('market_vertical_translations', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignIdFor(MarketVertical::class, 'item_id')
-                ->constrained('market_verticals')
+            $table->foreignId('item_id')
+                ->constrained('market_verticals', 'market_vertical_id')
                 ->cascadeOnDelete();
 
             $table->string('locale');
