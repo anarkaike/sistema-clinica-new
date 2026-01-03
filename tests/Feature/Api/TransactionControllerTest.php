@@ -457,11 +457,11 @@ class TransactionControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/transactions/sync', [
-                'business_id' => 99999,
-            ]);
+            ->getJson('/api/v1/transactions/sync?business_id=99999');
 
-        $this->assertContains($res->status(), [405]);
+        // Se business_id for inválido, deve retornar erro de validação (422) ou proibido (403)
+        // Como o request valida business_id exists, deve ser 422
+        $res->assertStatus(422);
     }
 
     public function test_sync_handles_invalid_updated_since_format(): void
@@ -471,10 +471,7 @@ class TransactionControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/transactions/sync', [
-                'business_id' => $ctx['business']->business_id,
-                'updated_since' => 'invalid-date',
-            ]);
+            ->getJson('/api/v1/transactions/sync?business_id='.$ctx['business']->business_id.'&updated_since=invalid-date');
 
         // Deve retornar 422 se validar formato
         $res->assertStatus(422);
@@ -500,12 +497,9 @@ class TransactionControllerTest extends TestCase
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
-            ->postJson('/api/v1/transactions/sync', [
-                'business_id' => $ctx['business']->business_id,
-                'exclude_ids' => [],
-            ]);
+            ->getJson('/api/v1/transactions/sync?business_id='.$ctx['business']->business_id);
 
-        $res->assertStatus(405);
+        $res->assertStatus(200);
     }
 
     public function test_index_filters_by_payment_method(): void
