@@ -1,5 +1,6 @@
 import { APIRequestContext } from '@playwright/test';
 import { createLogger } from './logger';
+import { TestCleanup } from './test-cleanup';
 
 const logger = createLogger('[TENANT]');
 
@@ -108,7 +109,8 @@ export async function createMembership(
   options: {
     business_unit_id?: number;
     role_id?: number;
-  } = {}
+  } = {},
+  cleanup?: TestCleanup
 ): Promise<TestMembership> {
   try {
     const response = await request.post(`${API_BASE_URL}/test/memberships/create`, {
@@ -124,7 +126,11 @@ export async function createMembership(
     });
 
     if (response.ok()) {
-      return await response.json();
+      const membership = await response.json();
+      if (cleanup && membership?.membership_id) {
+        cleanup.register('memberships', membership.membership_id);
+      }
+      return membership;
     }
   } catch (error) {
     // Fallback: usar tinker
@@ -157,7 +163,11 @@ export async function createMembership(
     { cwd: process.cwd(), encoding: 'utf-8' }
   );
   
-  return JSON.parse(result.trim());
+  const membership = JSON.parse(result.trim());
+  if (cleanup && membership?.membership_id) {
+    cleanup.register('memberships', membership.membership_id);
+  }
+  return membership;
 }
 
 /**
