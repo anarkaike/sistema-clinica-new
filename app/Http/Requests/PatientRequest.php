@@ -40,7 +40,7 @@ class PatientRequest extends Request
                 'sometimes',
                 'integer',
                 'exists:users,id',
-                Rule::unique('user_patients', 'user_id')->ignore($this->route('id'), 'user_patient_id'),
+                Rule::unique('user_patients', 'user_id')->ignore($this->route('patient'), 'user_patient_id'),
             ],
         ];
     }
