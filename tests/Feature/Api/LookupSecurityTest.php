@@ -239,6 +239,9 @@ class LookupSecurityTest extends TestCase
     public function test_sql_injection_in_sort_parameter(): void
     {
         $ctx = $this->bootTenant();
+        // Cria um lookup para verificar que a tabela funciona
+        $testLookup = Lookup::factory()->create(['type' => 'status']);
+
         $maliciousSort = 'display_order; DROP TABLE lookups; --';
 
         $res = $this
@@ -248,7 +251,7 @@ class LookupSecurityTest extends TestCase
         // Deve retornar 200 ou 422, não executar SQL
         $this->assertContains($res->status(), [200, 422]);
         // Verifica que a tabela ainda existe
-        $this->assertDatabaseHas('lookups', ['type' => 'status'] ?? []);
+        $this->assertDatabaseHas('lookups', ['lookup_id' => $testLookup->lookup_id]);
     }
 
     public function test_metadata_with_malicious_json(): void
