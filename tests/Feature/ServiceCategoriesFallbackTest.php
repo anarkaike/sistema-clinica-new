@@ -2,6 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\Business;
+use App\Models\BusinessUnit;
+use App\Models\Service;
+use App\Models\ServiceCategory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -14,48 +18,30 @@ class ServiceCategoriesFallbackTest extends TestCase
     {
         config(['app.fallback_locale' => 'pt_BR']);
 
-        DB::table('service_categories')->insert([
-            'service_categorie_id' => 2,
+        $business = Business::factory()->create();
+        $businessUnit = BusinessUnit::factory()->create([
+            'business_id' => $business->business_id,
+        ]);
+        $category = ServiceCategory::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'market_vertical_id' => $business->market_vertical_id,
             'name' => 'Categoria Base',
-            'is_active' => 1,
-            'created_at' => now(),
-            'updated_at' => now(),
+            'is_active' => true,
         ]);
-        DB::table('service_category_translations')->insert([
-            'item_id' => 2,
-            'locale' => 'pt_BR',
-            'name' => 'Categoria PT',
-        ]);
-        DB::table('market_verticals')->insert([
-            'market_vertical_id' => 1,
-            'name' => 'Vertical',
-            'key' => 'vertical',
-            'is_active' => 1,
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-        DB::table('businesses')->insert([
-            'business_id' => 1,
-            'market_vertical_id' => 1,
-            'name' => 'Clinic',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-        DB::table('services')->insert([
-            'service_id' => 20,
-            'business_id' => 1,
-            'service_categorie_id' => 2,
+        $category->setTranslation('name', 'Categoria PT', 'pt_BR');
+        $category->save();
+
+        $service = Service::factory()->create([
+            'business_id' => $business->business_id,
+            'business_unit_id' => $businessUnit->business_unit_id,
+            'service_categorie_id' => $category->service_categorie_id,
             'name' => 'Serviço Base',
             'duration_minutes' => 30,
             'price' => 50,
-            'created_at' => now(),
-            'updated_at' => now(),
         ]);
-        DB::table('service_translations')->insert([
-            'item_id' => 20,
-            'locale' => 'pt_BR',
-            'name' => 'Serviço PT',
-        ]);
+        $service->setTranslation('name', 'Serviço PT', 'pt_BR');
+        $service->save();
 
         $locale = 'en';
         $cats = DB::table('service_categories as sc')
