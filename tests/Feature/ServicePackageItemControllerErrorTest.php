@@ -29,6 +29,13 @@ class ServicePackageItemControllerErrorTest extends TestCase
         $user = User::factory()->create([
             'business_id' => $business->business_id
         ]);
+
+        \App\Models\Membership::factory()->create([
+            'user_id' => $user->id,
+            'business_id' => $business->business_id,
+            'status' => 'active'
+        ]);
+
         $this->actingAs($user);
 
         $response = $this->put("/api/service-package-items/{$item->service_package_item_id}", [
