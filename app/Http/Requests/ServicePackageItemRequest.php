@@ -13,7 +13,7 @@ class ServicePackageItemRequest extends Request
             'service_id' => 'required|integer|exists:services,service_id',
             'quantity' => 'required|integer|min:1',
             'unit_price' => 'required|numeric|min:0',
-            'discount_amount' => 'nullable|numeric|min:0',
+            'discount_amount' => 'nullable|numeric|min:0|lte:total_price',
             'total_price' => 'required|numeric|min:0',
             'created_by' => 'nullable|integer',
             'updated_by' => 'integer',
