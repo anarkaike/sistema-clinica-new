@@ -12,9 +12,9 @@ class PermissionFactory extends Factory
     public function definition(): array
     {
         return [
-            'permission_name' => fake()->word(),
-            'slug' => fake()->word(),
-            'description' => fake()->word(),
+            'permission_name' => fake()->unique()->word() . '-' . fake()->randomNumber(),
+            'slug' => fake()->unique()->slug(),
+            'description' => fake()->sentence(),
         ];
     }
 }
