@@ -3,6 +3,7 @@ import { ensureAuthenticated } from '../utils/auth-session';
 import { getDefaultDemoRole, DemoRole } from '../utils/demo-credentials';
 import { ChangelogModalPage, type SwitchType } from '../page-objects/ChangelogModalPage';
 import { navigateTo, waitForInertiaNavigation, waitForElementTransition, smallDelay, waitForStateChange, DEFAULT_TIMEOUTS, createLogger } from '../utils';
+import { resetChangelogViews } from '../utils/test-api';
 import * as os from 'os';
 import * as path from 'path';
 
@@ -136,6 +137,12 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
   const userDataDir = getChromeUserDataDir();
 
   test.setTimeout(120000);
+
+  test.beforeEach(async ({ request }) => {
+    await resetChangelogViews(request).catch((error) => {
+      logger.warn('Falha ao resetar status do changelog antes do teste:', error.message);
+    });
+  });
 
   test.beforeAll(async () => {
     // Usar contexto persistente do Chrome para reutilizar sessão
