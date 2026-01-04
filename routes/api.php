@@ -33,6 +33,7 @@ if (app()->environment(['local', 'testing'])) {
     Route::delete('test/businesses/{id}', [\App\Http\Controllers\Test\TestBusinessController::class, 'deleteBusinessById']);
     Route::post('test/memberships/create', [\App\Http\Controllers\Test\TestMembershipController::class, 'createMembership']);
     Route::delete('test/memberships/{id}', [\App\Http\Controllers\Test\TestMembershipController::class, 'deleteMembershipById']);
+    Route::post('test/changelog/reset', [\App\Http\Controllers\Test\TestChangelogController::class, 'resetViews']);
 }
 
 // Endpoints públicos de docs fora do middleware para evitar 403 em testes
