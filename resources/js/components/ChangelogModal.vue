@@ -86,6 +86,9 @@
             <div class="flex items-center gap-2" @click.stop>
               <span class="text-xs text-neutral-600 dark:text-neutral-400">Lido</span>
               <ToggleSwitch
+                data-cy="changelog-switch"
+                data-switch="Lido"
+                :data-version="version.version"
                 :key="`readed-${version.version}-${versionStatus[version.version]?.is_readed ?? false}`"
                 :modelValue="getVersionStatusIsReaded(version.version).value"
                 :loading="getVersionStatusSaving(version.version).value.is_readed ?? false"
@@ -98,6 +101,9 @@
             <div class="flex items-center gap-2" @click.stop>
               <span class="text-xs text-neutral-600 dark:text-neutral-400">Testado</span>
               <ToggleSwitch
+                data-cy="changelog-switch"
+                data-switch="Testado"
+                :data-version="version.version"
                 :key="`tested-${version.version}-${versionStatus[version.version]?.is_tested ?? false}`"
                 :modelValue="getVersionStatusIsTested(version.version).value"
                 :loading="getVersionStatusSaving(version.version).value.is_tested ?? false"
