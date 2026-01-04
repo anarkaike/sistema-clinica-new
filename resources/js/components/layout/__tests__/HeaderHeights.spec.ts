@@ -1,7 +1,14 @@
 import { mount } from '@vue/test-utils'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import Sidebar from '../Sidebar.vue'
 import HeaderBar from '../HeaderBar.vue'
+
+vi.mock('@components/ui/Icon.vue', () => ({
+  default: {
+    props: ['name'],
+    template: '<span class="icon-mock">{{ name || "mock-icon" }}</span>'
+  }
+}))
 
 function extractHeightClass(classes: string[]) {
   const h = classes.find(c => c.startsWith('h-'))
