@@ -15,6 +15,11 @@ trait RefreshesPostgresDatabase
 
     protected function refreshTestDatabase(): void
     {
+        if (config('database.default') === 'sqlite') {
+            $this->baseRefreshTestDatabase();
+            return;
+        }
+
         $this->ensurePostgresConnection();
 
         Artisan::call('db:wipe', [
