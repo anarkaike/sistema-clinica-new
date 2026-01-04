@@ -212,19 +212,11 @@ Route::get('/theme-builder', fn () => Inertia::render('ThemeBuilder/Index'))->mi
 
 Route::post('/logout', function () {
     // Capturar o business_id antes de fazer flush
-    $businessId = session('user.business_id') ?? session('business_id');
-    $slug = null;
-
-    if ($businessId) {
-        $business = \App\Models\Business::find($businessId);
-        $slug = $business?->slug;
-    }
-
+    $businessId = session('business_id');
+    auth()->logout();
     session()->flush();
-
-    // Redirecionar para login com slug se disponível
-    if ($slug) {
-        return redirect()->route('login.tenant', ['slugOrDomain' => $slug]);
+    if ($businessId) {
+        session(['business_id' => $businessId]);
     }
 
     return redirect()->route('login');
