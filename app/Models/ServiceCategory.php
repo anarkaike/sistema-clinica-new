@@ -31,7 +31,12 @@ class ServiceCategory extends Model
 
     protected $casts = ['is_active' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
-    protected array $translatable = ['name'];
+    public $translatable = ['name', 'description'];
+
+    public function translations()
+    {
+        return $this->hasMany(\App\Models\ServiceCategoryTranslation::class, 'service_categorie_id', 'service_categorie_id');
+    }
 
     public function marketVertical()
     {
