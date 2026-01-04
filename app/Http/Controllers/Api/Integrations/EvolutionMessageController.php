@@ -75,6 +75,9 @@ class EvolutionMessageController extends Controller
 
     protected function persistMessage(int $businessId, string $provider, string $channel, string $direction, string $externalId, ?string $to, ?string $from, array $content, string $status, string $idempotencyKey, array $raw)
     {
+        // TODO: Implement persistence
+    }
+
     public function sendAudio(SendAudioRequest $request)
     {
         return $this->dispatchRawResponse(fn () => $this->evolutionMessageService->sendAudio($request->validated()));
