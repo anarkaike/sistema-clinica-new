@@ -44,7 +44,7 @@ class ServiceCategoriesControllerTest extends TestCase
 
         $locale = 'en';
         $cats = ServiceCategory::query()
-            ->select('service_categorie_id as id', 'is_active')
+            ->select('service_categorie_id', 'service_categorie_id as id', 'is_active', 'name')
             ->withCount('services')
             ->get()
             ->map(function ($cat) use ($locale) {

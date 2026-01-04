@@ -34,7 +34,7 @@ class RegistrationUpdateOrCreateTest extends TestCase
         ];
 
         // Primeiro registro
-        $response1 = $this->postJson('/v1/auth/register-user', $payload);
+        $response1 = $this->postJson('/api/v1/auth/register-user', $payload);
         $response1->assertStatus(200);
 
         $user = User::where('email', 'updateorcreate@test.com')->first();
@@ -97,7 +97,7 @@ class RegistrationUpdateOrCreateTest extends TestCase
         ];
 
         // Deve falhar porque email já existe
-        $response = $this->postJson('/v1/auth/register-user', $payload);
+        $response = $this->postJson('/api/v1/auth/register-user', $payload);
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['email']);
 
