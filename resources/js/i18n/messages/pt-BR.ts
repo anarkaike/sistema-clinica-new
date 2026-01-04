@@ -2,6 +2,18 @@ export default {
   validation: {
     minChars: 'Mínimo de {count} caracteres'
   },
+  pagination: {
+    page: 'Página',
+    of: 'de',
+    itemsPerPage: 'Itens por página'
+  },
+  Components: {
+    CardAppearanceMatrix: {
+      text: {
+        conteudo_de_exemplo: 'Conteúdo de exemplo'
+      }
+    }
+  },
   roles: {
     title: 'Perfis',
     subtitle: 'Gerencie perfis e permissões',
