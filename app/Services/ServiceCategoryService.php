@@ -108,7 +108,10 @@ class ServiceCategoryService
         $locale = $locale ?? app()->getLocale();
         $fallback = config('app.fallback_locale');
 
-        $query = $this->repository->query()->with(['services']);
+        $query = $this->repository->query()
+            ->with(['services'])
+            ->orderBy('service_categorie_id')
+            ->limit(20);
 
         if ($businessId = $this->resolveBusinessId()) {
             $query->forBusiness($businessId);
