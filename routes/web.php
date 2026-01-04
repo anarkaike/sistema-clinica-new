@@ -224,6 +224,12 @@ Route::post('/logout', function () {
 
 Route::post('/register/business', [\App\Http\Controllers\Auth\BusinessRegistrationController::class, 'store'])->name('register.business');
 
+// Aliases públicos para testes (sem prefixo /api)
+Route::post('/v1/auth/register-business', [\App\Http\Controllers\Auth\BusinessRegistrationController::class, 'store'])
+    ->withoutMiddleware([\App\Http\Middleware\VerifyCsrfToken::class]);
+Route::post('/v1/auth/register-user', [\App\Http\Controllers\Auth\UserRegistrationController::class, 'store'])
+    ->withoutMiddleware([\App\Http\Middleware\VerifyCsrfToken::class]);
+
 // Rota para seleção de tenant (redireciona para login se não autenticado)
 Route::get('/select-tenant', function () {
     if (session()->has('token')) {
