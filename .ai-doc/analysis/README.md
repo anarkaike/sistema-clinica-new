@@ -34,5 +34,5 @@
 
 ## 🔗 Referências
 - Templates: `.ai-doc/ai-modules/___templates/assets/`
-- Action Space Scaffold: `.ai-doc/ACTION--SPACE--scaffold.md`
+- Space Scaffold: `.ai-doc/ai-modules/___core/tools/tool--space-scaffold.md`
 - Guia do Changelog: `.ai-doc/data/changelog/changelog-guide.md`

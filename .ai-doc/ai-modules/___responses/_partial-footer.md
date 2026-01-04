@@ -17,8 +17,6 @@
 ---
 🌐 **Contexto Global:** {{GLOBAL_CONTEXT}}
 🧭 **Situação do Chat:** {{CHAT_SITUATION}}
-🕒 **Data/Hora:** {{DATE_BR}} · {{TIMEZONE}}
-🪪 **Persona:** {{ACTIVE_PERSONA}}
-👤 **Dev:** {{DEV_NAME}}
+🪪 **Persona:** {{ACTIVE_PERSONA}}    |    👤 **Dev:** {{DEV_NAME}}    |    🕒 **Data/Hora:** {{DATE_BR}} {{TIME_BR}} · {{TIMEZONE}}
 
 > ✍️ **Assinado por:** {{AI_AGENT_NAME}}
