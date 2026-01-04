@@ -31,6 +31,13 @@ class Service extends Model
 
     protected $casts = ['price' => 'decimal:2', 'price_promotional' => 'decimal:2', 'is_active' => 'boolean', 'is_package_only' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    public $translatable = ['name', 'description'];
+
+    public function translations()
+    {
+        return $this->hasMany(\App\Models\ServiceTranslation::class, 'service_id', 'service_id');
+    }
+
     public function business()
     {
         return $this->belongsTo(\App\Models\Business::class, 'business_id', 'business_id');
