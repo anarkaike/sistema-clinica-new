@@ -15,11 +15,11 @@ class MarketVerticalFactory extends Factory
     {
         return [
             'name' => fake()->unique()->name(),
-            'key' => substr(fake()->unique()->slug(), 0, 50),
+            'key' => mb_substr(fake()->unique()->slug(), 0, 50),
             'is_active' => fake()->boolean(),
-            'created_by' => fake()->randomNumber(),
-            'updated_by' => fake()->randomNumber(),
-            'deleted_by' => fake()->randomNumber(),
+            'created_by' => null,
+            'updated_by' => null,
+            'deleted_by' => null,
         ];
     }
 
