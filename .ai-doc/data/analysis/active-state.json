@@ -1,0 +1,33 @@
+{
+  "project_name": "Sistema Clínica",
+  "last_updated": "2026-01-04",
+  "tech_stack": {
+    "backend": "Laravel 12.0",
+    "frontend": "Vue 3.5 (Inertia 2.0)",
+    "database": "PostgreSQL 16",
+    "language": "PHP 8.2 / TypeScript 5.6",
+    "infra": ["Docker", "Nginx", "Postgres"]
+  },
+  "architecture": {
+    "pattern": "Monolithic (Inertia.js)",
+    "style": "Hybrid (Server-side Routing + Client-side Interactivity)",
+    "modules": ["Auth", "Dashboard", "System"]
+  },
+  "dependencies": {
+    "core": ["laravel/framework", "inertiajs/inertia-laravel", "vue", "tailwindcss"],
+    "state": ["pinia", "@tanstack/vue-query"],
+    "ui": ["ant-design-vue", "flowbite", "headlessui", "lucide"],
+    "testing": ["pest", "vitest", "playwright"]
+  },
+  "health_score": {
+    "documentation": 50,
+    "tests": 60,
+    "complexity": "Medium"
+  },
+  "key_directories": {
+    "models": "app/Models",
+    "controllers": "app/Http/Controllers",
+    "views": "resources/js/Pages",
+    "routes": "routes/web.php"
+  }
+}

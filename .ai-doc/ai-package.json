@@ -1,0 +1,24 @@
+{
+  "system_version": "4.1.0",
+  "kernel_mode": "compiled",
+  "modules": [
+    "___core",
+    "___identity",
+    "___memory",
+    "___scrum",
+    "___tasks",
+    "___analysis",
+    "___changelog",
+    "___reports",
+    "___responses",
+    "___queue",
+    "___templates",
+    "___mcp"
+  ],
+  "ide_integrations": [
+    "___windsurf",
+    "___trae",
+    "___cursor",
+    "___copilot"
+  ]
+}
