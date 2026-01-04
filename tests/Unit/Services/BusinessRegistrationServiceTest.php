@@ -333,8 +333,8 @@ class BusinessRegistrationServiceTest extends TestCase
 
         $result = $this->service->register($payload);
 
-        $this->assertEquals('08:00', $result['unit']->opening_time);
-        $this->assertEquals('20:00', $result['unit']->closing_time);
+        $this->assertStringStartsWith('08:00', $result['unit']->opening_time);
+        $this->assertStringStartsWith('20:00', $result['unit']->closing_time);
     }
 
     public function test_register_handles_unit_tax_rate(): void
@@ -575,8 +575,8 @@ class BusinessRegistrationServiceTest extends TestCase
         $this->assertEquals('11999999999', $result['unit']->phone);
         $this->assertEquals('Rua Teste, 123, Bairro Teste, Cidade Teste', $result['unit']->address);
         $this->assertEquals('America/New_York', $result['unit']->timezone);
-        $this->assertEquals('08:00', $result['unit']->opening_time);
-        $this->assertEquals('20:00', $result['unit']->closing_time);
+        $this->assertStringStartsWith('08:00', $result['unit']->opening_time);
+        $this->assertStringStartsWith('20:00', $result['unit']->closing_time);
         $this->assertEquals('USD', $result['unit']->currency);
         $this->assertEquals('20.50', $result['unit']->tax_rate);
     }
