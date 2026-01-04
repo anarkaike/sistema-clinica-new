@@ -20,7 +20,15 @@ class ServicePackagePolicy
 
     public function create(\App\Models\User $user): bool
     {
-        return $this->userBusinessId($user) !== null;
+        $businessId = $this->userBusinessId($user);
+
+        if ($businessId === null) {
+            return false;
+        }
+
+        return $user->memberships()
+            ->where('business_id', $businessId)
+            ->exists();
     }
 
     public function update(\App\Models\User $user, \Illuminate\Database\Eloquent\Model $model): bool

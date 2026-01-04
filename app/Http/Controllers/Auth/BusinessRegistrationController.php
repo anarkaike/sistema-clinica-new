@@ -28,6 +28,16 @@ class BusinessRegistrationController extends Controller
             'business.name.regex' => 'O nome do negócio não pode conter caracteres especiais.',
         ]);
 
+        // Validação defensiva extra para evitar duplicação em concorrência
+        if (\App\Models\Business::where('name', $validated['business']['name'])->exists()) {
+            return response()->json([
+                'message' => 'The given data was invalid.',
+                'errors' => [
+                    'business.name' => ['The business name has already been taken.'],
+                ],
+            ], 422);
+        }
+
         $result = $service->register($validated);
 
         $token = base64_encode($result['user']->email.'|'.now()->timestamp);
