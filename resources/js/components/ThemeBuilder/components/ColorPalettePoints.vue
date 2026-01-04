@@ -197,7 +197,7 @@ const getCfgObj = () => {
 
 const defaultPreset = () => ({
   bg: '#CCCCCC', title: '#000000', subtitle: '#000000', icon: '#000000',
-  gradient: [ { color: '#CCCCCC', position: 0 }, { color: '#FFFFFF', position: 100 } ],
+  gradient: [ { color: '#ff0000', position: 0 }, { color: '#00ff00', position: 100 } ],
   gradientAngle: 0, border: '#000000', text: '#000000', shadow: '#000000', highlight: '#000000',
   bgModifies: [], textModifies: [], borderModifies: [], shadowModifies: [], titleModifies: [], subtitleModifies: [], iconModifies: [], emphasisModifies: []
 })
@@ -557,6 +557,7 @@ onMounted(() => {
   const host = sliderEl.value && (sliderEl.value.$el || sliderEl.value)
   if (host) host.setAttribute('data-slider-id', sliderCSSId.value)
   applyStopHoverColors()
+  selectedGradientColor.value = subconfigs.value.gradient?.[selectedGradientIndex.value]?.color || '#000000'
 })
 
 watch(() => subconfigs.value.gradient, () => { applyHandleColors(); applyStopHoverColors() }, { deep: true })
