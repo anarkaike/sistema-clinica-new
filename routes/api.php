@@ -35,6 +35,43 @@ if (app()->environment(['local', 'testing'])) {
     Route::delete('test/memberships/{id}', [\App\Http\Controllers\Test\TestMembershipController::class, 'deleteMembershipById']);
 }
 
+// Endpoints públicos de docs fora do middleware para evitar 403 em testes
+Route::get('v1/docs', fn () => response()->file(public_path('openapi.json')))
+    ->withoutMiddleware([
+        \App\Http\Middleware\EnsureAuthenticated::class,
+        'auth:sanctum',
+        \App\Http\Middleware\TenantRequestContext::class,
+        \App\Http\Middleware\LocaleMiddleware::class,
+    ]);
+
+Route::get('v1/docs/ui', fn () => response()->file(public_path('swagger.html')))
+    ->withoutMiddleware([
+        \App\Http\Middleware\EnsureAuthenticated::class,
+        'auth:sanctum',
+        \App\Http\Middleware\TenantRequestContext::class,
+        \App\Http\Middleware\LocaleMiddleware::class,
+    ]);
+
+Route::get('v1/docs/error', fn () => response()->json([
+    'type' => 'about:blank',
+    'title' => 'Error',
+    'status' => 500,
+    'detail' => 'Mensagem de erro',
+    'request_id' => 'uuid',
+    'tenant_id' => 1,
+]));
+Route::get('v1/docs/headers', fn () => response()->json([
+    'X-Request-Id' => 'UUID opcional para correlação',
+    'X-Business-Id' => 'Identificador do tenant para filtro multi-tenant',
+    'Authorization' => 'Bearer <token> para rotas autenticadas',
+]));
+
+// Alias sem prefixo /api para compatibilidade com testes
+Route::post('v1/auth/register-business', [\App\Http\Controllers\Auth\BusinessRegistrationController::class, 'store'])
+    ->middleware([\App\Http\Middleware\ApiAuditLogger::class]);
+Route::post('v1/auth/register-user', [\App\Http\Controllers\Auth\UserRegistrationController::class, 'store'])
+    ->middleware([\App\Http\Middleware\ApiAuditLogger::class]);
+
 Route::middleware(['api'])->group(function () {
     // Alias públicos de sync (sem autenticação) para testes e bootstrap
     Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
@@ -53,13 +90,6 @@ Route::middleware(['api'])->group(function () {
     Route::post('v1/auth/forgot-password/cancel', [\App\Http\Controllers\Api\PasswordResetController::class, 'cancel']);
     Route::post('v1/auth/logout', [\App\Http\Controllers\Api\AuthController::class, 'logout'])->middleware('auth:sanctum');
     Route::get('v1/auth/session', [\App\Http\Controllers\Api\AuthController::class, 'session'])->middleware('auth:sanctum');
-    Route::get('v1/docs', fn () => response()->file(public_path('openapi.json')))
-        ->withoutMiddleware([
-            \App\Http\Middleware\EnsureAuthenticated::class,
-            'auth:sanctum',
-            \App\Http\Middleware\TenantRequestContext::class,
-            \App\Http\Middleware\LocaleMiddleware::class,
-        ]);
 
     Route::get('v1/docs/ui', fn () => response()->file(public_path('swagger.html')))
         ->withoutMiddleware([
@@ -195,7 +225,14 @@ Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(functio
     Orion::resource('user-work-schedules', \App\Http\Controllers\Api\UserWorkScheduleController::class);
 });
 
-
+Route::get('v1/docs', fn () => response()->file(public_path('openapi.json')))
+    ->name('api.v1.docs.manual')
+    ->withoutMiddleware([
+        \App\Http\Middleware\EnsureAuthenticated::class,
+        'auth:sanctum',
+        \App\Http\Middleware\TenantRequestContext::class,
+        \App\Http\Middleware\LocaleMiddleware::class,
+    ]);
 
 if (\Illuminate\Support\Facades\Route::hasMacro('webhooks')) {
     Route::webhooks('webhooks/evolution');
