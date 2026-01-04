@@ -1,0 +1,304 @@
+{
+  "current_version": "1.5.0",
+  "versions": [
+    {
+      "version": "1.5.0",
+      "type": "documentation",
+      "name": "Kernel IA-Doc Refresh",
+      "description": "<p>Atualização completa do kernel .ai-doc com novos playbooks, action spaces e rotinas de governança.</p><h3>Principais melhorias:</h3><ul><li><strong>Playbooks:</strong> Adição dos protocolos Self Check e Health Check</li><li><strong>Action Spaces:</strong> Scaffold, Quality e Knowledge receberam checklists e ferramentas</li><li><strong>Governança:</strong> Nova rotina de arquivamento em analyses e comandos oficiais para scripts</li></ul>",
+      "date": "2025-12-30T08:00:00Z",
+      "modules": [
+        {
+          "name": "AI Doc Kernel",
+          "files": [
+            {
+              "name": "ACTION--SPACE--scaffold.md",
+              "description": "Checklist operacional para criação de tasks/análises",
+              "path": ".ai-doc/ACTION--SPACE--scaffold.md"
+            },
+            {
+              "name": "ACTION--SPACE--quality.md",
+              "description": "Fluxo de QA com lint, dashboard e playbooks",
+              "path": ".ai-doc/ACTION--SPACE--quality.md"
+            },
+            {
+              "name": "ACTION--SPACE--knowledge.md",
+              "description": "Mapa de navegação da base de conhecimento",
+              "path": ".ai-doc/ACTION--SPACE--knowledge.md"
+            },
+            {
+              "name": "ACTION--SYSTEM--self-check.md",
+              "description": "Playbook de verificação rápida",
+              "path": ".ai-doc/actions/ACTION--SYSTEM--self-check.md"
+            },
+            {
+              "name": "ACTION--QA--health-check.md",
+              "description": "Diagnóstico completo de saúde",
+              "path": ".ai-doc/actions/ACTION--QA--health-check.md"
+            },
+            {
+              "name": "analysis/README.md",
+              "description": "Checklist de arquivamento de análises",
+              "path": ".ai-doc/analysis/README.md"
+            },
+            {
+              "name": "scripts/README.md",
+              "description": "Tabela de comandos oficiais dos scripts",
+              "path": ".ai-doc/scripts/README.md"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "AI-AURORA",
+          "role": "AI Assistant",
+          "email": "ai-aurora@alpha-clinic.dev"
+        },
+        {
+          "name": "Junio de Almeida Vitorino",
+          "role": "Maintainer",
+          "email": "junio@gmail.com"
+        }
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "type": "production",
+      "name": "Integração com Serviços de IA e Melhorias no Tratamento de Exceções",
+      "description": "<p>Esta versão introduz uma integração completa com serviços de IA para melhorar o tratamento de exceções e fornecer sugestões inteligentes durante o desenvolvimento.</p><h3>Principais melhorias:</h3><ul><li><strong>Serviço de IA:</strong> Integração com OpenAI e Gemini para análise de erros</li><li><strong>Sugestões de IA:</strong> O sistema agora gera sugestões automáticas quando exceções ocorrem</li><li><strong>Gerenciamento de Changelog:</strong> Campos adicionais para rastreamento de versões (is_readed, is_opened)</li><li><strong>Logging aprimorado:</strong> Sistema de logs mais robusto com integração de IA</li></ul><p>Essas melhorias tornam o sistema mais inteligente e facilitam a identificação e resolução de problemas.</p>",
+      "date": "2025-12-22T18:00:00Z",
+      "modules": [
+        {
+          "name": "AI Services",
+          "files": [
+            {
+              "name": "AiService.php",
+              "description": "Serviço principal de integração com IA",
+              "path": "app/Services/Ai/AiService.php"
+            },
+            {
+              "name": "AiServiceManager.php",
+              "description": "Gerenciador de provedores de IA",
+              "path": "app/Services/Ai/AiServiceManager.php"
+            },
+            {
+              "name": "Handler.php",
+              "description": "Tratamento de exceções com sugestões de IA",
+              "path": "app/Exceptions/Handler.php"
+            }
+          ]
+        },
+        {
+          "name": "Changelog",
+          "files": [
+            {
+              "name": "ChangelogController.php",
+              "description": "Controller com novos campos de rastreamento",
+              "path": "app/Http/Controllers/Api/ChangelogController.php"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "Junio de Almeida Vitorino",
+          "role": "Developer",
+          "email": "junio@gmail.com"
+        }
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "type": "production",
+      "name": "Melhorias no Gerenciamento de Anamnese e Filtros Avançados",
+      "description": "<p>Esta versão traz melhorias significativas no sistema de gerenciamento de questões de anamnese, com novos recursos de filtragem e organização.</p><h3>Principais melhorias:</h3><ul><li><strong>Filtros avançados:</strong> Novo sistema de filtragem e ordenação para questões de anamnese</li><li><strong>Questões globais e ativas:</strong> Separação entre questões globais, de negócio e de unidade</li><li><strong>Interface aprimorada:</strong> Novas abas para melhor organização das questões</li><li><strong>Validação melhorada:</strong> Regras de validação mais robustas para questões</li></ul><p>Essas melhorias facilitam o gerenciamento de questões de anamnese em diferentes contextos.</p>",
+      "date": "2025-12-21T18:50:00Z",
+      "modules": [
+        {
+          "name": "Anamnese",
+          "files": [
+            {
+              "name": "AnamnesisQuestionController.php",
+              "description": "Controller com novos métodos de filtragem",
+              "path": "app/Http/Controllers/Api/AnamnesisQuestionController.php"
+            },
+            {
+              "name": "ActiveQuestionsTab.vue",
+              "description": "Nova aba para questões ativas",
+              "path": "resources/js/Pages/NewPages/Settings/tabs/anamnesis/ActiveQuestionsTab.vue"
+            },
+            {
+              "name": "GlobalQuestionsTab.vue",
+              "description": "Nova aba para questões globais",
+              "path": "resources/js/Pages/NewPages/Settings/tabs/anamnesis/GlobalQuestionsTab.vue"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "Junio de Almeida Vitorino",
+          "role": "Developer",
+          "email": "junio@gmail.com"
+        }
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "type": "production",
+      "name": "Gerenciamento Completo de API Keys com Criptografia",
+      "description": "<p>Esta versão implementa um sistema completo e seguro para gerenciamento de chaves de API.</p><h3>Principais melhorias:</h3><ul><li><strong>Criptografia de secrets:</strong> Secrets agora são criptografados antes de serem armazenados</li><li><strong>Geração automática:</strong> Sistema gera automaticamente secrets seguros para novas chaves</li><li><strong>Scopes padrão:</strong> Scopes administrativos são definidos automaticamente quando não especificados</li><li><strong>Animações de exclusão:</strong> Feedback visual melhorado ao excluir chaves de API</li><li><strong>Interface aprimorada:</strong> Melhor experiência ao copiar e visualizar secrets</li></ul><p>Essas melhorias tornam o gerenciamento de API keys mais seguro e intuitivo.</p>",
+      "date": "2025-12-21T17:30:00Z",
+      "modules": [
+        {
+          "name": "API Keys",
+          "files": [
+            {
+              "name": "ApiKeyController.php",
+              "description": "Controller com gerenciamento completo de chaves",
+              "path": "app/Http/Controllers/Api/ApiKeyController.php"
+            },
+            {
+              "name": "ApiKey.php",
+              "description": "Model com criptografia de secrets",
+              "path": "app/Models/ApiKey.php"
+            },
+            {
+              "name": "ApiKeysSettingsTab.vue",
+              "description": "Interface de gerenciamento de chaves",
+              "path": "resources/js/Pages/NewPages/Settings/tabs/ApiKeysSettingsTab.vue"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "Junio de Almeida Vitorino",
+          "role": "Developer",
+          "email": "junio@gmail.com"
+        }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "type": "production",
+      "name": "Testes End-to-End com Playwright e Melhorias em Serviços",
+      "description": "<p>Esta versão introduz testes automatizados end-to-end usando Playwright e melhora significativamente a qualidade e confiabilidade do sistema.</p><h3>Principais melhorias:</h3><ul><li><strong>Testes E2E:</strong> Configuração completa de testes Playwright para validação de fluxos críticos</li><li><strong>Page Objects:</strong> Padrão Page Object para melhor organização dos testes</li><li><strong>Testes de isolamento:</strong> Validação de isolamento de componentes (ex: switches do changelog)</li><li><strong>Melhorias em formulários:</strong> Aprimoramentos no formulário de criação de serviços</li><li><strong>Autenticação em testes:</strong> Sistema robusto de autenticação para testes automatizados</li></ul><p>Essas melhorias garantem maior confiabilidade e facilitam a detecção de regressões.</p>",
+      "date": "2025-12-22T12:00:00Z",
+      "modules": [
+        {
+          "name": "Testes",
+          "files": [
+            {
+              "name": "playwright.config.ts",
+              "description": "Configuração do Playwright",
+              "path": "playwright.config.ts"
+            },
+            {
+              "name": "changelog-switches-isolation.spec.ts",
+              "description": "Testes de isolamento de switches",
+              "path": "tests/playwright/changelog/changelog-switches-isolation.spec.ts"
+            },
+            {
+              "name": "service-create-modal.spec.ts",
+              "description": "Testes do modal de criação de serviços",
+              "path": "tests/playwright/services/service-create-modal.spec.ts"
+            }
+          ]
+        },
+        {
+          "name": "Serviços",
+          "files": [
+            {
+              "name": "ServiceForm.vue",
+              "description": "Formulário de serviços aprimorado",
+              "path": "resources/js/modules/services/ui/ServiceForm.vue"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "Junio de Almeida Vitorino",
+          "role": "Developer",
+          "email": "junio@gmail.com"
+        },
+        {
+          "name": "Cursor Agent",
+          "role": "AI Assistant",
+          "email": "cursor@example.com"
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "type": "production",
+      "name": "Sistema de Changelog e Melhorias em Componentes",
+      "description": "<p>Esta é a versão inicial do sistema de changelog que permite aos usuários acompanhar todas as novidades e melhorias do sistema.</p><h3>Principais funcionalidades:</h3><ul><li><strong>Sistema de Changelog:</strong> Novo sistema completo para exibir e gerenciar changelogs</li><li><strong>Rastreamento de versões:</strong> Sistema rastreia quais versões cada usuário visualizou, testou e leu</li><li><strong>Feedback de usuários:</strong> Usuários podem fornecer feedback sobre cada versão</li><li><strong>Componentes melhorados:</strong> Melhorias em FieldInput, FieldToggle e outros componentes de formulário</li><li><strong>Editor de texto rico:</strong> Integração com VueQuill para edição de texto formatado</li><li><strong>Categorias de serviços:</strong> Novos campos para imagens, cores e ícones em categorias</li></ul><p>Este sistema garante que os usuários estejam sempre informados sobre as melhorias do sistema.</p>",
+      "image": "/changelog-images/print-tela-dashboard.png",
+      "images": [
+        {
+          "name": "Dashboard",
+          "description": "Dashboard principal do sistema",
+          "image": "/changelog-images/print-tela-dashboard.png"
+        }
+      ],
+      "date": "2025-12-21T23:00:00Z",
+      "modules": [
+        {
+          "name": "Changelog",
+          "files": [
+            {
+              "name": "ChangelogController.php",
+              "description": "Controller principal do sistema de changelog",
+              "path": "app/Http/Controllers/Api/ChangelogController.php"
+            },
+            {
+              "name": "ChangelogModal.vue",
+              "description": "Componente modal de exibição do changelog",
+              "path": "resources/js/components/ChangelogModal.vue"
+            },
+            {
+              "name": "changelog.json",
+              "description": "Arquivo de dados do changelog",
+              "path": "docs/changelog.json"
+            }
+          ]
+        },
+        {
+          "name": "Componentes",
+          "files": [
+            {
+              "name": "FieldInput.vue",
+              "description": "Componente de input com suporte a labels",
+              "path": "resources/js/components/forms/FieldInput.vue"
+            },
+            {
+              "name": "FieldTextEditor.vue",
+              "description": "Editor de texto rico com VueQuill",
+              "path": "resources/js/components/forms/FieldTextEditor.vue"
+            }
+          ]
+        },
+        {
+          "name": "Serviços",
+          "files": [
+            {
+              "name": "ServiceCategory.php",
+              "description": "Model com novos campos de imagem, cor e ícone",
+              "path": "app/Models/ServiceCategory.php"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "Junio de Almeida Vitorino",
+          "role": "Developer",
+          "email": "junio@gmail.com"
+        }
+      ]
+    }
+  ]
+}
