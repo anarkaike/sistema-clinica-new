@@ -1,0 +1,175 @@
+
+   PASS  Tests\Feature\Api\AnamnesisQuestionScopeControllerTest
+  ✓ index filters by business id                                         2.95s  
+  ✓ store creates anamnesis question scope                               2.16s  
+  ✓ update modifies anamnesis question scope                             1.34s  
+  ✓ delete removes anamnesis question scope                              0.70s  
+  ✓ show returns anamnesis question scope                                0.94s  
+
+   PASS  Tests\Feature\Api\ApiKeyControllerTest
+  ✓ index filters by business id                                         0.93s  
+  ✓ index supports search                                                0.42s  
+  ✓ store creates api key                                                0.44s  
+  ✓ update modifies api key                                              0.50s  
+  ✓ delete removes api key                                               0.33s  
+  ✓ show returns api key                                                 0.27s  
+  ✓ sync returns changed and deleted api keys                            0.36s  
+  ✓ store rejects without name                                           0.58s  
+  ✓ store rejects name too long                                          0.45s  
+  ✓ store rejects invalid business id                                    0.32s  
+  ✓ store rejects invalid scopes                                         0.29s  
+  ✓ update rejects invalid expires at                                    0.59s  
+  ✓ update rejects invalid revoked at                                    0.79s  
+  ✓ update rejects nonexistent business id                               0.74s  
+  ✓ index requires authentication                                        0.37s  
+  ✓ index filters by authenticated user business                         0.69s  
+  ✓ show blocks access to other business api key                         0.64s  
+  ✓ store blocks creation without membership                             0.59s  
+  ✓ update blocks update of other business api key                       0.37s  
+  ✓ delete blocks deletion of other business api key                     0.34s  
+  ✓ user without membership cannot access api keys                       0.36s  
+  ✓ store generates secret automatically when not provided               0.32s  
+  ✓ store generates last four correctly                                  0.30s  
+  ✓ store sets default scopes when not provided                          0.31s  
+  ✓ store uses provided scopes when present                              0.30s  
+  ✓ store encrypts secret before saving                                  0.27s  
+  ✓ store returns plain text secret in response                          0.28s  
+  ✓ update does not regenerate secret                                    0.27s  
+  ✓ show returns 404 for nonexistent api key                             0.27s  
+  ✓ show returns 404 for other business api key                          0.27s  
+  ✓ update returns 404 for nonexistent api key                           0.25s  
+  ✓ delete returns 404 for nonexistent api key                           0.25s  
+  ✓ sync returns only changed since timestamp                            1.48s  
+  ✓ sync returns only deleted since timestamp                            1.59s  
+  ✓ sync excludes provided ids                                           0.89s  
+  ✓ sync works with null updated since                                   2.90s  
+  ✓ delete performs soft delete                                          1.02s  
+  ✓ index does not return deleted keys by default                        0.59s  
+  ✓ index returns deleted keys with only deleted scope                   0.61s  
+  ✓ sync includes deleted keys in deleted array                          0.35s  
+  ✓ index supports pagination                                            0.31s  
+  ✓ index supports ordering                                              0.33s  
+  ✓ index supports multiple filters                                      0.44s  
+  ✓ index handles empty results                                          1.10s  
+  ✓ store handles special characters in name                             0.79s  
+  ✓ store handles unicode in name                                        0.70s  
+  ✓ store handles max length name                                        0.82s  
+  ✓ update handles partial updates                                       0.53s  
+  ✓ update handles revoking key                                          0.73s  
+  ✓ update handles unrevoking key                                        0.61s  
+  ✓ update handles setting expiration                                    0.84s  
+  ✓ update handles removing expiration                                   0.95s  
+  ✓ index filters by created at range                                    1.27s  
+  ✓ index filters by name exact match                                    0.85s  
+  ✓ store rejects empty name string                                      0.75s  
+  ✓ store rejects name with only whitespace                              0.75s  
+  ✓ update rejects empty name string                                     0.77s  
+  ✓ store handles large scopes array                                     0.63s  
+  ✓ update handles large scopes array                                    1.52s  
+  ✓ store handles future expiration date                                 0.49s  
+  ✓ store handles past expiration date                                   0.99s  
+  ✓ sync handles empty exclude ids                                       0.64s  
+  ✓ sync handles large exclude ids array                                 0.33s  
+  ✓ index returns correct meta information                               0.37s  
+  ✓ show returns complete resource structure                             0.42s  
+  ✓ delete returns correct response structure                            0.30s  
+  ✓ store creates with all optional fields                               0.30s  
+  ✓ update handles all fields simultaneously                             0.29s  
+  ✓ index handles search with no results                                 0.30s  
+  ✓ index handles case insensitive search                                0.29s  
+  ✓ exposed scopes returns correct array                                 0.28s  
+  ✓ searchable by returns name field                                     0.31s  
+  ✓ filterable by returns correct fields                                 0.26s  
+  ✓ get default admin scopes returns complete list                       0.29s  
+  ✓ get default admin scopes are used when no scopes provided            0.44s  
+  ✓ searchable by allows searching by name                               0.33s  
+  ✓ filterable by allows filtering by business id                        0.28s  
+  ✓ filterable by allows filtering by created at                         0.36s  
+  ✓ store handles sql injection attempt in name                          0.30s  
+  ✓ store handles xss attempt in name                                    0.42s  
+  ✓ update handles null scopes explicitly                                0.47s  
+  ✓ store handles negative business id                                   0.49s  
+  ✓ store handles zero business id                                       0.46s  
+  ✓ store handles invalid date format for expires at                     0.50s  
+  ✓ store handles far future date                                        0.36s  
+  ✓ store handles far past date                                          0.39s  
+  ✓ index handles very large page number                                 0.58s  
+  ✓ index handles negative page number                                   2.49s  
+  ✓ show handles non existent id with sql injection                      0.88s  
+
+   PASS  Tests\Feature\Api\AppointmentIntegrationControllerTest
+  ✓ index filters by business id                                         1.56s  
+  ✓ store creates appointment integration                                0.78s  
+  ✓ update modifies appointment integration                              0.89s  
+  ✓ delete removes appointment integration                               1.03s  
+  ✓ show returns appointment integration                                 1.08s  
+
+   PASS  Tests\Feature\Api\AppointmentIntegrationSyncTest
+  ✓ sync returns all integrations when no updated since                  0.93s  
+  ✓ sync returns only changed integrations after updated since           0.92s  
+  ✓ sync excludes specified ids                                          0.84s  
+  ✓ sync returns deleted integrations                                    0.55s  
+  ✓ sync filters by business id                                          3.38s  
+  ✓ sync requires authentication                                         0.44s  
+  ✓ sync requires business id                                            0.57s  
+  ✓ sync handles empty results                                           0.68s  
+  ✓ sync returns server time                                             0.76s  
+  ✓ sync combines updated since and exclude ids                          1.32s  
+
+   PASS  Tests\Feature\Api\AppointmentSyncTest
+  ✓ sync returns all appointments when no updated since                  1.08s  
+  ✓ sync returns only changed appointments after updated since           0.98s  
+  ✓ sync excludes specified ids                                          0.85s  
+  ✓ sync returns deleted appointments                                    0.93s  
+  ✓ sync filters by business id                                          1.16s  
+  ✓ sync requires authentication                                         0.29s  
+  ✓ sync requires business id                                            0.71s  
+  ✓ sync handles empty results                                           0.71s  
+  ✓ sync returns server time                                             0.59s  
+  ✓ sync combines updated since and exclude ids                          0.65s  
+
+   PASS  Tests\Feature\Api\AuthControllerExpandedTest
+  ✓ token returns membership data with business and unit                 0.68s  
+  ✓ token with x business id header selects specific membership          0.64s  
+  ✓ token without x business id uses most recent membership              2.31s  
+  ✓ token returns null business when user has no membership              0.81s  
+  ✓ token validates email format                                         0.45s  
+  ✓ token validates password min length                                  0.51s  
+  ✓ token validates required fields                                      0.36s  
+  ✓ token returns 401 for nonexistent user                               0.36s  
+  ✓ token returns 401 for wrong password                                 0.70s  
+  ✓ token returns expires at timestamp                                   0.74s  
+  ✓ logout revokes current token                                         0.47s  
+  ✓ logout requires authentication                                       0.21s  
+  ✓ logout does not affect other tokens                                  0.29s  
+  ✓ session returns 401 when unauthenticated                             0.14s  
+  ✓ session returns context with x business id header                    0.34s  
+  ✓ session returns most recent membership without header                0.32s  
+  ✓ session returns null when user has no membership                     0.37s  
+  ✓ session includes all membership relationships                        0.39s  
+
+   PASS  Tests\Feature\Api\BusinessControllerTest
+  ✓ index returns businesses                                             0.40s  
+  ✓ store creates business                                               0.27s  
+  ✓ update merges colors associatively                                   0.25s  
+  ✓ update replaces sequential arrays in colors                          0.25s  
+  ✓ update merges images associatively                                   0.26s  
+  ✓ update without colors or images preserves existing                   0.25s  
+  ✓ show returns business                                                0.25s  
+  ✓ delete removes business                                              0.24s  
+  ✓ validation requires name on create                                   0.27s  
+  ✓ search filters by name                                               0.33s  
+  ✓ cross tenant returns 404 not 403                                     0.28s  
+  ✓ update handles empty colors update                                   0.23s  
+  ✓ update handles empty images update                                   0.25s  
+  ✓ update handles deeply nested colors                                  0.25s  
+  ✓ update handles complex images structure                              0.33s  
+  ✓ validation requires market vertical id on create                     0.42s  
+  ✓ validation requires plan id to be integer when provided              0.41s  
+  ✓ validation accepts omitted plan id                                   0.46s  
+  ✓ search filters by slug                                               0.36s  
+  ✓ cannot access deleted business                                       0.37s  
+  ✓ index excludes deleted businesses                                    0.34s  
+  ✓ update preserves existing colors when not provided                   0.33s  
+  ✓ update preserves existing images when not provided                   1.02s  
+  ✓ update with only name does not use service                           1.10s  

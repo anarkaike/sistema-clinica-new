@@ -127,64 +127,7 @@ trait EnforcesTenantOwnership
         $userBiz = $this->userBusinessId($user);
         $modelBiz = $this->modelTenantId($model);
 
-        // Log detalhado para diagnóstico
-        $logContext = [
-            'policy' => static::class,
-            'method' => debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 2)[1]['function'] ?? 'unknown',
-            'user_id' => $user->id,
-            'user_business_id' => $userBiz,
-            'model_class' => get_class($model),
-            'model_key' => $model->getKey(),
-            'model_business_id' => $modelBiz,
-            'model_exists' => $model->exists,
-            'model_attributes' => $model->getAttributes(),
-            'model_wasRecentlyCreated' => $model->wasRecentlyCreated ?? false,
-            'model_original' => $model->getOriginal(),
-            'model_getAttribute_business_id' => $model->getAttribute('business_id'),
-            'model_business_id_direct' => $model->business_id ?? 'NOT_SET',
-        ];
-
-        if ($modelBiz === null) {
-            // Log::info('EnforcesTenantOwnership::owns - Model has no business_id, allowing', $logContext);
-
-            return true;
-        }
-
-        $result = $userBiz !== null && $userBiz === $modelBiz;
-
-        $requestInstance = request();
-        $path = $requestInstance?->path();
-        if ($path && str_contains($path, 'calendar-integrations')) {
-            $tenantContextBusinessId = null;
-            if ($requestInstance) {
-                try {
-                    $tenantContextBusinessId = \App\Services\TenantContext::fromRequest($requestInstance)->businessId();
-                } catch (\Throwable $e) {
-                    $tenantContextBusinessId = null;
-                }
-            }
-
-            Log::info('CalendarIntegrationPolicy::owns', array_merge($logContext, [
-                'request_path' => $path,
-                'request_method' => $requestInstance?->method(),
-                'x_business_id_header' => $requestInstance?->header('X-Business-Id'),
-                'x_business_slug_header' => $requestInstance?->header('X-Business-Slug'),
-                'tenant_context_business_id' => $tenantContextBusinessId,
-            ]));
-        }
-
-        if (! $result) {
-            // Sempre logar falhas com INFO para garantir visibilidade em testes
-            Log::info('EnforcesTenantOwnership::owns - Authorization DENIED', array_merge($logContext, [
-                'reason' => $userBiz === null ? 'user_has_no_business' : 'business_mismatch',
-                'user_business_id' => $userBiz,
-                'model_business_id' => $modelBiz,
-                'request_headers' => request()?->headers->all() ?? [],
-                'x_business_id_header' => request()?->header('X-Business-Id'),
-            ]));
-        }
-
-        return $result;
+        return $userBiz !== null && $userBiz === $modelBiz;
     }
 
     public function viewAny(User $user): bool

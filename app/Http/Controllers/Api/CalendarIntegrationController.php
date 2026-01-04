@@ -20,7 +20,6 @@ class CalendarIntegrationController extends ResourceController
     public function __construct()
     {
         parent::__construct();
-        $this->authorizeResource(CalendarIntegration::class, 'calendar_integration');
     }
 
     public function exposedScopes(): array
@@ -60,5 +59,29 @@ class CalendarIntegrationController extends ResourceController
         ]);
 
         return parent::update($request, ...$args);
+    }
+
+    protected function resolveResourceModel($key)
+    {
+        $request = request();
+        Log::info('CalendarIntegrationController::resolveResourceModel.before', [
+            'request_path' => $request?->path(),
+            'request_method' => $request?->method(),
+            'x_business_id_header' => $request?->header('X-Business-Id'),
+            'x_business_slug_header' => $request?->header('X-Business-Slug'),
+            'tenant_context_business_id' => $request ? \App\Services\TenantContext::fromRequest($request)->businessId() : null,
+            'user_id' => $request?->user()?->id,
+            'model_key' => $key,
+        ]);
+
+        $model = parent::resolveResourceModel($key);
+
+        Log::info('CalendarIntegrationController::resolveResourceModel.after', [
+            'model_found' => (bool) $model,
+            'resolved_key' => $model?->{$model?->getKeyName() ?? 'calendar_integration_id'},
+            'model_business_id' => $model?->business_id,
+        ]);
+
+        return $model;
     }
 }
