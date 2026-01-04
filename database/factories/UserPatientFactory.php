@@ -12,8 +12,8 @@ class UserPatientFactory extends Factory
 
     public function definition(): array
     {
-        $digitsOnly = static fn (string $value, int $limit) => substr(preg_replace('/\D/', '', $value), 0, $limit);
-        $limited = static fn (string $value, int $limit) => substr($value, 0, $limit);
+        $digitsOnly = static fn (string $value, int $limit) => mb_substr(preg_replace('/\D/', '', $value), 0, $limit);
+        $limited = static fn (string $value, int $limit) => mb_substr($value, 0, $limit);
 
         return [
             'user_id' => User::factory(),

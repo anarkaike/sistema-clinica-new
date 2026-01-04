@@ -15,7 +15,7 @@ class ApiKeyFactory extends Factory
     public function definition(): array
     {
         $secret = Str::random(40);
-        $lastFour = substr($secret, -4);
+        $lastFour = mb_substr($secret, -4);
 
         return [
             'business_id' => null,
