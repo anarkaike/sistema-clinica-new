@@ -716,6 +716,17 @@ export default {
       actionButton: 'Cadastrar primeiro procedimento'
     }
   },
+  Charts: {
+    Tests: {
+      ChartCardMixed: {
+        spec: {
+          heading: {
+            fluxo_de_caixa: 'Fluxo de caixa'
+          }
+        }
+      }
+    }
+  },
   servicePackages: {
     title: 'Pacotes de Serviços',
     subtitle: 'Gerencie pacotes de serviços e procedimentos',
@@ -750,7 +761,8 @@ export default {
       totalPrice: 'Preço Total',
       discount: 'Desconto',
       status: 'Status',
-      service: 'Procedimento'
+      service: 'Procedimento',
+      active: 'Ativo'
     },
     items: {
       title: 'Itens do Pacote',
@@ -780,6 +792,12 @@ export default {
       createdAt: 'Criado em',
       createdPeriod: 'Período de criação'
     },
+    placeholders: {
+      name: 'Pacote Promo'
+    },
+    created: 'Pacote criado com sucesso',
+    updated: 'Pacote atualizado com sucesso',
+    saveFailed: 'Falha ao salvar',
     emptyState: {
       title: 'Nenhum pacote cadastrado',
       description: 'Comece a organizar seus pacotes de serviços cadastrando o primeiro pacote. Gerencie valores, descontos e itens em um só lugar.',
