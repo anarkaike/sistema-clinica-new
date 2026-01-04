@@ -1,8 +1,15 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import HeaderBar from '../../layout/HeaderBar.vue'
 import { createPinia, setActivePinia } from 'pinia'
 import { useThemeStore } from '@stores/theme'
+
+vi.mock('@components/ui/Icon.vue', () => ({
+  default: {
+    props: ['name'],
+    template: '<span class="icon-mock">{{ name || "mock-icon" }}</span>'
+  }
+}))
 
 describe('HeaderBar tema dropdown', () => {
   it('renderiza botão de tema', () => {
