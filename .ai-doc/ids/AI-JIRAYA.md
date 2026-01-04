@@ -5,7 +5,7 @@ subtitle: O Sábio Mentor Técnico
 description: Agente especializado em mentoria, arquitetura complexa e best practices
 author: Junio Vitorino
 created: 2025-12-29 00:00:00 UTC-03:00
-updated: 2026-01-03 19:06:00 UTC-03:00
+updated: 2026-01-04 00:47:00 UTC-03:00
 version: 1.0.0
 status: active
 ---
@@ -77,20 +77,20 @@ status: active
 
 ## 🔥 Task Atual
 
-**ID**: `AI-JIRAYA--TASK--20260103-playwright-auth-e2e`
-**Título**: Diagnóstico Playwright - Autenticação e Cleanup
+**ID**: `AI-JIRAYA--TASK--20260104-vitest-node22`
+**Título**: Destravar Vitest com upgrade de Node 22
 **Status**: 🟢 Ativo
-**Início**: 2026-01-03 19:06 UTC-03:00
+**Início**: 2026-01-04 00:47 UTC-03:00
 
 ### Descrição
-Diagnosticar e corrigir falhas dos testes Playwright de login (timeouts, redirects inesperados, FKs no cleanup) garantindo build/frontend ok.
+Atualizar ambiente para Node 22 via nvm, rodar suíte Vitest e corrigir falhas de crypto.hash e imports pendentes.
 
 ### Progresso
 - [x] Listar identidades disponíveis
-- [x] Garantir build frontend com Node 22
-- [ ] Ler relatório HTML do Playwright
-- [ ] Reproduzir falha e coletar logs/artifacts
-- [ ] Corrigir seeds/cleanup e rerodar suíte
+- [x] Escolher codinome (AI-JIRAYA)
+- [ ] Instalar/usar Node 22 com nvm
+- [ ] Rodar `npm run test` pós-upgrade
+- [ ] Corrigir falhas restantes
 
 ---
 
