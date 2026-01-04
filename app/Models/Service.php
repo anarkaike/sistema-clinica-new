@@ -35,7 +35,7 @@ class Service extends Model
 
     public function translations()
     {
-        return $this->hasMany(\App\Models\ServiceTranslation::class, 'service_id', 'service_id');
+        return $this->hasMany(\App\Models\ServiceTranslation::class, 'item_id', 'service_id');
     }
 
     public function business()
