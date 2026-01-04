@@ -254,18 +254,24 @@ class UserWorkScheduleSyncTest extends TestCase
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $ctx['user']->id,
+            'day_of_week' => 1,
+            'period_type' => 'morning',
             'updated_at' => Carbon::now()->subMinutes(5),
         ]);
         $schedule2 = UserWorkSchedule::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $ctx['user']->id,
+            'day_of_week' => 2,
+            'period_type' => 'morning',
             'updated_at' => Carbon::now()->subMinutes(1),
         ]);
         $schedule3 = UserWorkSchedule::factory()->create([
             'business_id' => $ctx['business']->business_id,
             'business_unit_id' => $ctx['businessUnit']->business_unit_id,
             'user_id' => $ctx['user']->id,
+            'day_of_week' => 3,
+            'period_type' => 'morning',
             'updated_at' => Carbon::now()->subMinutes(1),
         ]);
 
