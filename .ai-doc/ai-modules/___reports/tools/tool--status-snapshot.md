@@ -13,8 +13,8 @@ Gerar um resumo textual ~3-5 pontos usando os dados da fila única `.ai-doc/data
 ## PASSO A PASSO
 
 1. **Sincronizar contexto**
-   - Certifique-se de que a fila está atualizada (tasks abertas no git e no ClickUp estão alinhadas).
-   - Rode `npm run ai:build` se houver dúvidas sobre o cache de templates.
+   - Verifique se a fila única (.ai-doc/data/tasks) reflete o estado atual.
+   - Opcional: rode `npm run ai:dashboard` se precisar de dados complementares.
 
 2. **Extrair dados**
    - Liste os arquivos em `.ai-doc/data/tasks/` (ignorando `README.md`).
@@ -23,7 +23,7 @@ Gerar um resumo textual ~3-5 pontos usando os dados da fila única `.ai-doc/data
      - Anote últimos updates em `## Passo a Passo` e estado atual.
 
 3. **Montar snapshot**
-   - Estruture em bullets:
+   - Estruture em bullets (Markdown simples):
      1. Quantidade total + distribuição por status (Done/In Progress/Waiting/Blocked).
      2. Principais itens ativos (máx. 3) com objetivo e próximo passo.
      3. Bloqueios/gargalos (se houver).
