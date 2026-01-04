@@ -25,8 +25,8 @@ class ServiceCategoryFactory extends Factory
             'business_unit_id' => null,
             'name' => fake()->unique()->words(3, true).' '.Str::uuid(),
             'is_active' => fake()->boolean(),
-            'created_by' => fake()->randomNumber(),
-            'updated_by' => fake()->randomNumber(),
+            'created_by' => null,
+            'updated_by' => null,
             'deleted_by' => null,
         ];
     }
