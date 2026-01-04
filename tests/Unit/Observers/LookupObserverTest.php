@@ -22,7 +22,9 @@ class LookupObserverTest extends TestCase
 
     public function test_created_calls_invalidate_lookup_cache(): void
     {
-        Cache::shouldReceive('forget')->never(); // Cache não está implementado ainda
+        // Cache::forget é chamado pelo LookupCacheService quando lookup é criado
+        Cache::shouldReceive('getStore')->andReturnSelf();
+        Cache::shouldReceive('forget')->once()->with('lookups_type_test_type');
 
         $lookup = Lookup::factory()->create(['type' => 'test_type', 'value' => 'test_value']);
 
