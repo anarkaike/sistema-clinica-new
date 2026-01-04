@@ -1,4 +1,38 @@
 export default {
+  validation: {
+    minChars: 'Mínimo de {count} caracteres'
+  },
+  roles: {
+    title: 'Perfis',
+    subtitle: 'Gerencie perfis e permissões',
+    createTitle: 'Criar Perfil',
+    createSubtitle: 'Cadastrar um novo perfil',
+    editTitle: 'Editar Perfil',
+    editSubtitle: 'Atualizar perfil',
+    roleName: 'Nome do Perfil',
+    slug: 'Slug',
+    description: 'Descrição',
+    placeholders: {
+      roleName: 'Admin',
+      slug: 'admin',
+      description: 'Descrição do perfil'
+    }
+  },
+  sales: {
+    title: 'Vendas',
+    subtitle: 'Gerencie vendas e recibos',
+    createTitle: 'Registrar Venda',
+    createSubtitle: 'Cadastrar uma nova venda',
+    editTitle: 'Editar Venda',
+    editSubtitle: 'Atualizar dados da venda',
+    fields: {
+      total: 'Total',
+      discount: 'Desconto',
+      final: 'Valor Final',
+      status: 'Status',
+      notes: 'Observações'
+    }
+  },
   entities: {
     business: {
       name: {
@@ -203,7 +237,7 @@ export default {
     }
   },
   report: { label: 'Relatório' },
-  validation: {
+  navigation: {
     required: 'Campo obrigatório',
     required_fields: 'Preencha os campos obrigatórios',
     invalid: 'Valor inválido',
@@ -1127,6 +1161,58 @@ export default {
     lastYear: 'Ano passado',
     customRange: 'Período personalizado',
     monthsShort: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+    stat: {
+      vsPrevMonth: 'vs mês anterior',
+      noChange: 'Sem variação',
+      improved: 'Melhorou'
+    },
+    dashboardV2: {
+      emptyTitle: 'Sem dados por enquanto',
+      emptyDesc: 'Conecte suas fontes de dados para ver os indicadores do dashboard.',
+      currentBalance: 'Saldo atual',
+      income: 'Receitas',
+      expenses: 'Despesas',
+      perPatient: 'Por paciente',
+      lastAppointments: 'Últimos atendimentos',
+      lastAppointmentsSubtitle: 'Veja rapidamente os atendimentos mais recentes',
+      lineTitle: 'Evolução diária',
+      lineSubtitle: 'Indicadores diários',
+      nextBirthdays: 'Próximos aniversários',
+      nextBirthdaysSubtitle: 'Pacientes que fazem aniversário em breve',
+      financeBalance: 'Balanço financeiro',
+      financeBalanceSubtitle: 'Entradas e saídas consolidadas',
+      cashflowTitle: 'Fluxo de caixa',
+      cashflowSubtitle: 'Receitas e despesas',
+      donutTitle: 'Distribuição',
+      donutSubtitle: 'Composição por categoria'
+    },
+    dashboard: {
+      mobile: {
+        normal: 'Normal'
+      },
+      upTo: 'Até',
+      forecast: 'Previsão',
+      points: 'Pontos',
+      barTitle: 'Resumo mensal',
+      barSubtitle: 'Indicadores por mês',
+      cards: {
+        confirmed: 'Confirmados',
+        pending: 'Pendentes',
+        cancelled: 'Cancelados',
+        rescheduled: 'Reagendados',
+        monthlyRevenue: 'Faturamento mensal',
+        appointments: 'Atendimentos',
+        nps: 'NPS',
+        noShow: 'No-show',
+        conversionRate: 'Taxa de conversão',
+        newPatients: 'Novos pacientes'
+      }
+    },
+    finance: {
+      income: 'Entradas',
+      expenses: 'Saídas',
+      balance: 'Saldo'
+    },
     weekdaysShort: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
     weekdaysFull: {
       monday: 'Segunda-feira',
@@ -1143,11 +1229,6 @@ export default {
       pending: 'Pendentes',
       cancelled: 'Cancelados',
       rescheduled: 'Reagendados'
-    },
-    finance: {
-      income: 'Entradas',
-      expenses: 'Saídas',
-      balance: 'Saldo'
     },
     procedures: {
       botox: 'Botox',
