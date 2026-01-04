@@ -35,32 +35,29 @@ class ServiceCategoryFactory extends Factory
     {
         return $this->afterMaking(function (ServiceCategory $category) {
             if (! $category->market_vertical_id) {
-                if (! static::$defaultMarketVertical) {
-                    static::$defaultMarketVertical = MarketVertical::factory()->create([
+                if ($category->business && $category->business->market_vertical_id) {
+                    $category->market_vertical_id = $category->business->market_vertical_id;
+                } else {
+                    $category->market_vertical_id = MarketVertical::factory()->create([
                         'key' => 'test-'.Str::uuid(),
-                    ]);
+                    ])->market_vertical_id;
                 }
-                $category->market_vertical_id = static::$defaultMarketVertical->market_vertical_id;
             }
 
             if (! $category->business_id) {
-                if (! static::$defaultBusiness) {
-                    $plan = Plan::factory()->create();
-                    static::$defaultBusiness = Business::factory()->create([
-                        'market_vertical_id' => $category->market_vertical_id,
-                        'plan_id' => $plan->plan_id,
-                    ]);
-                }
-                $category->business_id = static::$defaultBusiness->business_id;
+                $plan = Plan::factory()->create();
+                $business = Business::factory()->create([
+                    'market_vertical_id' => $category->market_vertical_id,
+                    'plan_id' => $plan->plan_id,
+                ]);
+                $category->business_id = $business->business_id;
             }
 
             if (! $category->business_unit_id) {
-                if (! static::$defaultBusinessUnit || static::$defaultBusinessUnit->business_id !== $category->business_id) {
-                    static::$defaultBusinessUnit = BusinessUnit::factory()->create([
-                        'business_id' => $category->business_id,
-                    ]);
-                }
-                $category->business_unit_id = static::$defaultBusinessUnit->business_unit_id;
+                $businessUnit = BusinessUnit::factory()->create([
+                    'business_id' => $category->business_id,
+                ]);
+                $category->business_unit_id = $businessUnit->business_unit_id;
             }
         });
     }
