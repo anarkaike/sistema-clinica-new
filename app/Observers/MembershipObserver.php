@@ -4,8 +4,8 @@ namespace App\Observers;
 
 use App\Events\ModelChanged;
 use App\Models\Membership;
+use App\Services\Cache\PermissionCacheService;
 use App\Services\TenantContext;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class MembershipObserver
@@ -51,8 +51,7 @@ class MembershipObserver
      */
     protected function invalidateUserPermissionsCache(int $userId): void
     {
-        // TODO: Implementar invalidação de cache de permissões
-        // Cache::forget("user_permissions_{$userId}");
+        app(PermissionCacheService::class)->forgetUserPermissions($userId);
     }
 
     /**
