@@ -7,4 +7,9 @@ use App\Policies\Concerns\EnforcesTenantOwnership;
 class ProfessionalServicePolicy
 {
     use EnforcesTenantOwnership;
+
+    protected function modelTenantId(\Illuminate\Database\Eloquent\Model $model): ?int
+    {
+        return $model->service->business_id ?? null;
+    }
 }

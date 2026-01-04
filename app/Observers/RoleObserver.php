@@ -3,7 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Role;
-use Illuminate\Support\Facades\Cache;
+use App\Services\Cache\PermissionCacheService;
 
 class RoleObserver
 {
@@ -36,7 +36,6 @@ class RoleObserver
      */
     protected function invalidatePermissionsCache(): void
     {
-        // TODO: Implementar invalidação de cache de permissões
-        // Cache::tags(['roles', 'permissions'])->flush();
+        app(PermissionCacheService::class)->forgetAllRoles();
     }
 }

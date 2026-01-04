@@ -3,23 +3,21 @@
 namespace App\Observers;
 
 use App\Models\Appointment;
-use App\Models\SystemNotification;
+use App\Services\NotificationService;
+use Illuminate\Support\Facades\Log;
 
 class AppointmentObserver
 {
+    public function __construct(
+        protected NotificationService $notificationService
+    ) {}
+
     /**
      * Handle the Appointment "created" event.
      */
     public function created(Appointment $appointment): void
     {
-        // Criar notificação ao criar agendamento
-        // TODO: Implementar criação de notificação se necessário
-        // SystemNotification::create([
-        //     'user_id' => $appointment->user_id,
-        //     'category_lookup_id' => ...,
-        //     'title' => 'Novo agendamento criado',
-        //     'message' => "Agendamento para {$appointment->start_time}",
-        // ]);
+        $this->createAppointmentNotification($appointment, 'created');
     }
 
     /**
@@ -27,8 +25,10 @@ class AppointmentObserver
      */
     public function updated(Appointment $appointment): void
     {
-        // Criar notificação ao atualizar agendamento se necessário
-        // TODO: Implementar criação de notificação se necessário
+        // Notificar apenas se houve mudança significativa (status, horário)
+        if ($appointment->wasChanged(['start_time', 'end_time', 'status_lookup_id'])) {
+            $this->createAppointmentNotification($appointment, 'updated');
+        }
     }
 
     /**
@@ -36,6 +36,44 @@ class AppointmentObserver
      */
     public function deleted(Appointment $appointment): void
     {
-        // Lógica adicional após exclusão se necessário
+        $this->createAppointmentNotification($appointment, 'cancelled');
+    }
+
+    /**
+     * Cria notificação de agendamento.
+     */
+    protected function createAppointmentNotification(Appointment $appointment, string $action): void
+    {
+        if (!$appointment->user_id || !$appointment->business_id) {
+            Log::debug("[AppointmentObserver] Skipping notification: missing user_id or business_id");
+            return;
+        }
+
+        $appointmentTime = $appointment->start_time?->format('d/m/Y H:i') ?? 'data não definida';
+
+        match ($action) {
+            'created' => $this->notificationService->notifyAppointmentCreated(
+                businessId: $appointment->business_id,
+                businessUnitId: $appointment->business_unit_id,
+                userId: $appointment->user_id,
+                appointmentTime: $appointmentTime,
+                relatedEntityId: $appointment->appointment_id
+            ),
+            'updated' => $this->notificationService->notifyAppointmentUpdated(
+                businessId: $appointment->business_id,
+                businessUnitId: $appointment->business_unit_id,
+                userId: $appointment->user_id,
+                appointmentTime: $appointmentTime,
+                relatedEntityId: $appointment->appointment_id
+            ),
+            'cancelled' => $this->notificationService->notifyAppointmentCancelled(
+                businessId: $appointment->business_id,
+                businessUnitId: $appointment->business_unit_id,
+                userId: $appointment->user_id,
+                appointmentTime: $appointmentTime,
+                relatedEntityId: $appointment->appointment_id
+            ),
+            default => null,
+        };
     }
 }
