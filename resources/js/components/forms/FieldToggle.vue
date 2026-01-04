@@ -1,6 +1,12 @@
 <template>
   <span v-if="isSwitch && label" class="switch-with-label" style="display: inline-flex !important; flex-direction: row !important; align-items: center !important; gap: 0.5rem !important; white-space: nowrap !important;">
-    <label v-if="labelPosition === 'left' || labelPosition === 'top'" :for="inputId" :class="labelClass" style="display: inline-block !important;">{{ label }}</label>
+    <label
+      v-if="labelPosition === 'left' || labelPosition === 'top'"
+      :for="inputId"
+      :class="labelClass"
+      style="display: inline-block !important;"
+      @click.prevent="toggleFromLabel"
+    >{{ label }}</label>
     <a-switch
       :id="inputId"
       v-model:checked="model"
@@ -8,7 +14,13 @@
       :class="switchClass"
       style="flex-shrink: 0 !important;"
     />
-    <label v-if="labelPosition === 'right' || labelPosition === 'bottom' || !labelPosition" :for="inputId" :class="labelClass" style="display: inline-block !important;">{{ label }}</label>
+    <label
+      v-if="labelPosition === 'right' || labelPosition === 'bottom' || !labelPosition"
+      :for="inputId"
+      :class="labelClass"
+      style="display: inline-block !important;"
+      @click.prevent="toggleFromLabel"
+    >{{ label }}</label>
   </span>
   <component
     v-else
@@ -47,6 +59,10 @@ const model = computed({
   get(){ return props.value },
   set(v){ emit('update:value', v); emit('change', v) }
 })
+const toggleFromLabel = () => {
+  if (props.disabled) return
+  model.value = !model.value
+}
 const switchClass = computed(() => {
   return isSwitch.value ? 'field-switch-normal' : ''
 })

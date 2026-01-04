@@ -55,6 +55,12 @@ const buttonStyleComputed = computed(() => {
   const end = props.overrideEnd || 'var(--btn-grad-end, var(--btn-base, #CCCCCC))'
   const angle = props.overrideAngle !== undefined ? `${props.overrideAngle}deg` : 'var(--btn-grad-angle, 0deg)'
   const styleBase: any = {
+    '--btn-base': 'var(--btn-base)',
+    '--btn-text': 'var(--btn-text)',
+    '--btn-border': 'var(--btn-border)',
+    '--btn-grad-start': 'var(--btn-grad-start)',
+    '--btn-grad-end': 'var(--btn-grad-end)',
+    '--btn-grad-angle': 'var(--btn-grad-angle)',
     color: text,
     borderColor: border,
     backgroundColor: base,
