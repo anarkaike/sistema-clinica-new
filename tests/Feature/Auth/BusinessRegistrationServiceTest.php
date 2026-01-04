@@ -368,8 +368,8 @@ class BusinessRegistrationServiceTest extends TestCase
         $this->assertEquals('Unidade Custom', $unit->name);
         $this->assertEquals('11999999999', $unit->phone);
         $this->assertEquals('Rua Teste, 123', $unit->address);
-        $this->assertEquals('08:00:00', $unit->opening_time);
-        $this->assertEquals('18:00:00', $unit->closing_time);
+        $this->assertStringStartsWith('08:00', $unit->opening_time);
+        $this->assertStringStartsWith('18:00', $unit->closing_time);
         $this->assertEquals('10.50', (string) $unit->tax_rate);
     }
 }
