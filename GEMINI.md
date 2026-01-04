@@ -163,11 +163,11 @@ To create a new identity:
 
 You must ensure every significant coding effort is tracked.
 
-1.  **Check Context**: Before starting, check `.ai-doc/tasks/README.md` and `.ai-doc/tasks/33--in-dev/`.
+1.  **Check Context**: Antes de começar, leia `.ai-doc/data/tasks/README.md` e verifique a fila viva em `.ai-doc/data/tasks/`.
 2.  **Check Identity File**: If you have an identity, check your identity file's **Gestão de Tarefas** section for current work.
-3.  **No Task? Create One**: If `33--in-dev` is empty and the user requests a feature/fix:
-    - **Create a task file** in `.ai-doc/tasks/33--in-dev/` using the template `docs/doc-templates/03-task-feature.md`.
-    - Naming convention: `[AI-NAME]--TASK-[YYYYMMDD]-[short-description].md`.
+3.  **No Task? Create One**: Se não houver task ativa com seu prefixo quando o usuário pedir algo novo:
+    - **Crie o arquivo** diretamente em `.ai-doc/data/tasks/` usando o template atualizado (`.ai-doc/ai-modules/___tasks/template.md`).
+    - Convenção: `AI-{PERSONA}--TASK-{YYYYMMDD}-{slug}.md` (ou `DEV-`, `AE--` conforme o caso).
     - **Update your identity file** with the new task in **Task Atual** section.
 4.  **Work the Task**:
     - Use the task file to track progress (check off items).
@@ -182,7 +182,7 @@ You must ensure every significant coding effort is tracked.
     - Cite explicitamente no relatório final quais itens foram verificados e onde está a evidência (task, plano, logs, etc.).
 6.  **Completion**:
     - Mark all items as done.
-    - Move the file to `.ai-doc/tasks/77--done/`.
+    - Remova o arquivo de `.ai-doc/data/tasks/` após registrar entregas/laudos nas docs/ClickUp (ou mova para `tasks/archive/` se for necessário histórico temporário).
     - **Update your identity file**: Move task to **Tasks Recentes**, clear **Task Atual**.
     - **If the work started from an analysis in `.ai-doc/analysis/`**: copy the entire analysis body into the destination task file (e.g., under the Descrição Detalhada or Plano sections) before moving it to `77--done/`, and then delete the original analysis file so we do not leave orphaned analyses in the repository.
     - **Reference**: `.ai-doc/tasks/README.md` (Read this for full protocol).

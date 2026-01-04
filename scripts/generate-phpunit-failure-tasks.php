@@ -3,13 +3,14 @@
 declare(strict_types=1);
 
 $logPath = $argv[1] ?? null;
+$typeLabel = $argv[2] ?? 'phpunit';
 
 if (! $logPath || ! file_exists($logPath)) {
-    fwrite(STDERR, "Usage: php scripts/generate-phpunit-failure-tasks.php <log_path>\n");
+    fwrite(STDERR, "Usage: php scripts/generate-phpunit-failure-tasks.php <log_path> [type-label]\n");
     exit(1);
 }
 
-$tasksDir = __DIR__.'/../.ai-doc/tasks/55--new';
+$tasksDir = __DIR__.'/../.ai-doc/data/tasks';
 if (! is_dir($tasksDir)) {
     fwrite(STDERR, "Tasks directory not found: {$tasksDir}\n");
     exit(1);
@@ -77,6 +78,8 @@ if (empty($failures)) {
 
 $dateStamp = date('Ymd-His');
 $counter = 1;
+$sanitizedType = strtolower(preg_replace('/[^a-z0-9]+/', '-', $typeLabel));
+$sanitizedType = trim($sanitizedType, '-') ?: 'phpunit';
 
 foreach ($failures as $failure) {
     $baseSlug = strtolower(preg_replace('/[^a-z0-9]+/', '-', $failure['class'].'-'.$failure['method']));
@@ -85,7 +88,7 @@ foreach ($failures as $failure) {
         $baseSlug = 'phpunit-failure';
     }
 
-    $filename = sprintf('AI-HOKAGE--TASK-%s-%03d-%s.md', $dateStamp, $counter, $baseSlug);
+    $filename = sprintf('AI-HOKAGE--TASK-%s-%s-%03d-%s.md', date('Ymd'), $sanitizedType, $counter, $baseSlug);
     $filepath = $tasksDir.'/'.$filename;
 
     $title = sprintf('Task %s - Corrigir %s::%s', $dateStamp, $failure['class'], $failure['method']);
@@ -94,16 +97,26 @@ foreach ($failures as $failure) {
     $rawLog = $failure['raw_text'] ?? '';
     $rawLog = str_replace('```', '`` `', $rawLog); // evitar fechamento acidental
 
+    $relativeLog = ltrim(str_replace(getcwd().'/', '', realpath($logPath) ?: $logPath), '/');
+
     $content = <<<MD
 ---
+type: task-test
 title: {$title}
-subtitle: Falha PHPUnit ({$failure['error']})
-description: Corrigir falha detectada automaticamente no suite completa do PHPUnit.
-author: AI-HOKAGE
-status: backlog
+subtitle: Falha {$typeLabel} ({$failure['error']})
+description: Corrigir falha detectada automaticamente na suíte completa de testes.
+owner: AI-HOKAGE
+status: in_progress
+priority: high
+start_date: {$createdAt}
+tags:
+  - auto-generated
+  - {$sanitizedType}
+  - phpunit
+links:
+  - label: Log {$typeLabel}
+    url: {$relativeLog}
 ---
-
-> 🍞 **Caminho**: [Home](../../README.md) > [Tasks](../README.md) > {$title}
 
 # ✅ Task: {$title}
 
@@ -120,7 +133,7 @@ status: backlog
 - **Classe**: `{$failure['class']}`
 - **Método**: `{$failure['method']}`
 - **Erro Reportado**: `{$failure['error']}`
-- **Log Completo**: [phpunit-full-20251228-1943.log](../../80--analyses-wip/phpunit-full-20251228-1943.log)
+- **Log Completo**: `{$relativeLog}`
 
 ## 🧪 Log Bruto
 ```text
@@ -141,8 +154,8 @@ status: backlog
 4. Atualizar documentação se houver impacto em fluxo de sincronização ou APIs.
 
 ## ❓ Observações
-- Task gerada automaticamente.
-- Manter anotação de troubleshooting e solução ao mover para `33--in-dev`.
+- Task gerada automaticamente (tipo: {$sanitizedType}).
+- Manter anotação de troubleshooting e solução ao avançar na fila única.
 
 MD;
 

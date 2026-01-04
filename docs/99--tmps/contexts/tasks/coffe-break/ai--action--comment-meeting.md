@@ -10,11 +10,11 @@
 
 ### 1. 📍 Localização
 
-O arquivo alvo é: `.ai-doc/tasks/11--coffe-break/spaces/MEET-ROOM.md`
+O arquivo alvo é: `.ai-doc/data/tasks/11--coffe-break/README.md`
 
 ### 2. 📝 Registro
 
-Adicione uma nova entrada no final do arquivo `MEET-ROOM.md`:
+Adicione uma nova entrada no final do arquivo `README.md`:
 
 ```markdown
 ---

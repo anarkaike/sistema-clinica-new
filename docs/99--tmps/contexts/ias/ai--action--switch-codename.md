@@ -7,33 +7,33 @@
 ---
 
 ## 🧭 Pré-Requisitos
-1. **Checklist ativo**: confirme quais itens do `.ai-doc/manual/10--agents/execution-checklist.md` já foram cumpridos com o codinome atual.
-2. **Task & Plano**: identifique todas as tasks/plans associados ao codinome corrente (arquivos em `.ai-doc/tasks/33--in-dev/` + `.ai-doc/analysis/`).
-3. **Identidade**: abra o arquivo `.ai-doc/tasks/11--coffe-break/identifications/AI-ATUAL.md`.
+1. **Checklist ativo**: confirme quais itens do Kernel compilado (`.ai-doc/ai-instructions.md`) já foram cumpridos com o codinome atual.
+2. **Task & Plano**: identifique todas as tasks/plans associados ao codinome corrente (arquivos em `.ai-doc/data/tasks/33--in-dev/` + `.ai-doc/data/analysis/findings/`).
+3. **Identidade**: consulte a identidade ativa em `.ai-doc/data/identity/identities.json`.
 
 ---
 
 ## 🧩 Passo a Passo
 ### 1. 🔚 Encerrar Persona Atual
-1. Atualize o arquivo de identidade do codinome atual (`AI-ATUAL.md`):
+1. Atualize o registro de identidade ativa em `.ai-doc/data/identity/identities.json`:
    - `updated`: timestamp agora.
    - Seção **Daily** (“Onde estou/Para onde vou”) indicando que a sessão será pausada ou transferida.
    - Registrar nas **Tasks** qual item permanece ativo e que será assumido por outro codinome.
 2. No arquivo da task em progresso, adicione nota no topo:  
    `> Handoff: liberado pelo AI-ATUAL em YYYY-MM-DD HH:MM, aguardando novo agente.`
-3. Caso um plano em `.ai-doc/analysis/` esteja ativo, acrescente nota semelhante na seção de status (ex.: `Handoff aguardando novo responsável`).
-4. Faça um registro rápido no `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md` explicando:
+3. Caso um plano em `.ai-doc/data/analysis/findings/` esteja ativo, acrescente nota semelhante na seção de status (ex.: `Handoff aguardando novo responsável`).
+4. Faça um registro rápido no `.ai-doc/data/tasks/11--coffe-break/README.md` explicando:
    - Motivo da troca (ex.: usuário solicitou AI-HOKAGE).
    - Tasks/planos impactados.
    - Próximos passos esperados.
 
 ### 2. 🆕 Ativar Novo Codinome
-1. Leia `.ai-doc/tasks/11--coffe-break/identifications/AI-NOVO.md` (ou crie caso não exista).
+1. Atualize a identidade ativa em `.ai-doc/data/identity/identities.json` para refletir o novo codinome.
 2. Atualize o frontmatter (`updated`) e seções “De onde vim / Onde estou / Para onde vou” refletindo o novo contexto recebido.
 3. Movimente as tasks que assumirá:
-   - Renomeie arquivos em `.ai-doc/tasks/33--in-dev/` para o novo prefixo (`mv AI-ANTIGO--TASK... AI-NOVO--TASK...`).
+   - Renomeie arquivos em `.ai-doc/data/tasks/33--in-dev/` para o novo prefixo (`mv AI-ANTIGO--TASK... AI-NOVO--TASK...`).
    - Dentro da task, registre: `Assumido por AI-NOVO em YYYY-MM-DD HH:MM após handoff do AI-ANTIGO`.
-4. Ajuste planos relacionados em `.ai-doc/analysis/` (atualizar autor/status se o novo agente continuar o mesmo plano).
+4. Ajuste planos relacionados em `.ai-doc/data/analysis/findings/` (atualizar autor/status se o novo agente continuar o mesmo plano).
 
 ### 3. ✅ Confirmar Consistência
 1. Checklist obrigatório: marque no relatório ao usuário quais itens já estavam prontos e quais retomará.
@@ -50,8 +50,7 @@
 ---
 
 ## 📂 Referências
-- `.ai-doc/manual/10--agents/strategy-and-rules.md`
-- `.ai-doc/manual/10--agents/execution-checklist.md`
-- `.ai-doc/tasks/README.md`
-- `.ai-doc/tasks/11--coffe-break/identifications/README.md`
+- `.ai-doc/ai-instructions.md`
+- `.ai-doc/data/tasks/README.md`
+- `.ai-doc/data/identity/identities.json`
 - `.ai-doc/ai-instructions.md`

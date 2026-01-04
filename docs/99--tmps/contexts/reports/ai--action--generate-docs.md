@@ -17,7 +17,7 @@ Antes de rodar qualquer script, pergunte ao usuário:
 Execute o script de geração (Builder):
 
 ```bash
-node .ai-doc/scripts/generate-docs.js
+node .ai-doc/kernel/scripts/docs/generate-docs.js
 ```
 
 ### 3. ✅ Validação Pós-Execução
@@ -45,7 +45,7 @@ O script `generate-docs.js` não usa mais um JSON de mapeamento. Ele utiliza uma
 
 1.  **Pasta Modelo**: Existe uma pasta física em `.ai-doc/structure-model` que contém exatamente a estrutura de pastas e arquivos vazios (ou com conteúdo padrão) que desejamos.
 2.  **Clonagem**: O script percorre essa pasta modelo e replica a mesma estrutura para o destino (`/docs-new` por padrão).
-3.  **Templates**: Se houver templates globais definidos em `.ai-doc/templates`, eles são copiados para a pasta `doc-templates` no destino.
+3.  **Templates**: Se houver templates globais definidos em `.ai-doc/ai-modules/___templates/assets`, eles são copiados para a pasta `doc-templates` no destino.
 
 ## Como Alterar a Estrutura da Documentação
 

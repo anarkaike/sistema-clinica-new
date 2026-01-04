@@ -2,7 +2,7 @@
 
 > **ID**: `NOVA-TASK-ANALISE`
 > **Objetivo**: Converter um documento de análise técnica ou RFC em uma task executável.
-> **Contexto**: O usuário já possui um arquivo de análise (geralmente em `.ai-doc/tasks/55--new/` ou similar) e quer transformá-lo em ação.
+> **Contexto**: O usuário já possui um arquivo de análise (geralmente em `.ai-doc/data/analysis/findings/`) e quer transformá-lo em ação.
 
 ---
 
@@ -11,7 +11,7 @@
 ### 1. 📥 Leitura da Fonte
 
 1.  Pergunte ao usuário qual arquivo de análise deve ser processado.
-    *   *Sugestão*: Liste os arquivos recentes em `.ai-doc/tasks/55--new/` ou `.ai-doc/manual/README.md` se houver.
+    *   *Sugestão*: Liste os arquivos recentes em `.ai-doc/data/analysis/findings/`.
 2.  Leia o conteúdo completo do arquivo de análise.
 
 ### 2. 🧠 Processamento (Conversão)
@@ -23,11 +23,11 @@ Analise o documento fonte e extraia:
 
 ### 3. 📝 Criação da Task
 
-Execute o protocolo **[NOVA-TASK](ACTION--TASK--create-new.md)**, mas **preenchendo automaticamente** os campos com base na análise:
+Execute o protocolo **[NOVA-TASK](./ai--action--new-task.md)**, mas **preenchendo automaticamente** os campos com base na análise:
 
 *   **Título**: Derivado do título da análise.
-*   **Contexto**: Resumo da análise + Link para o arquivo original (Rastreabilidade).
-    *   *Exemplo*: "Esta task implementa a solução desenhada na análise: [Link para Análise](../33--in-dev/ANALISE-XYZ.md)"
+*   **Contexto**: Resumo da análise + Link para o arquivo original (rastreabilidade).
+    *   *Exemplo*: "Esta task implementa a solução desenhada na análise: [Link para Análise](../../analysis/findings/ANALISE-XYZ.md)"
 *   **Checklist**: Converta as recomendações técnicas da análise em passos executáveis.
 *   **Mapa de Contexto**: Copie (e enriqueça se necessário) o Mapa de Contexto já existente na análise.
 
@@ -35,7 +35,7 @@ Execute o protocolo **[NOVA-TASK](ACTION--TASK--create-new.md)**, mas **preenche
 ### 4. 🔄 Movimentação (Opcional)
 
 Pergunte ao usuário:
-*"Devo mover o arquivo de análise original para a pasta da task ou mantê-lo onde está?"*
+*"Devo anexar o arquivo de análise no corpo da task (seção `📚 Contexto Herdado`) ou mantê-lo apenas em `.ai-doc/data/analysis/findings/`?"*
 
 ### 5. ✅ Finalização
 

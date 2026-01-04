@@ -10,8 +10,8 @@
 
 ### 1. 🔍 Seleção da Task
 
-1.  Liste as tasks em andamento na pasta `.ai-doc/tasks/33--in-dev/`.
-2.  Peça para o usuário selecionar qual task será trabalhada.
+1. Liste as tasks ativas diretamente em `.ai-doc/data/tasks/` (ignorar `README.md`).
+2. Mostre o `title`, `status` e `owner` (frontmatter) para o usuário escolher rapidamente.
 
 ### 2. 📥 Contextualização
 
@@ -24,9 +24,10 @@
 1.  **Planeje**: Diga o que vai fazer com base no item do checklist.
 2.  **Execute**: Edite código, rode comandos, crie arquivos.
 3.  **Verifique**: Rode testes ou validações.
-4.  **Atualize**: Marque o item como concluído `[x]` no arquivo da task `.md`.
-5.  **Registre**: Adicione uma nota de progresso na seção "Diário de Bordo" (se existir) ou no final do arquivo da task.
+4. **Atualize**: Marque o item como concluído `[x]` e atualize o frontmatter `status` se necessário.
+5. **Registre**: Adicione nota de progresso em um bloco `## Diário de Bordo` ou `## Passo a Passo` (indicar data/hora).
 
 ### 4. 🔄 Continuidade
 
-Pergunte: *"Item concluído. Deseja ir para o próximo passo?"*
+1. Pergunte: *"Item concluído. Deseja que eu avance para o próximo passo ou prefira encerrar por aqui?"*
+2. Se for trocar de agente, registre no arquivo e (opcional) poste no Coffee Break citando o handover.
