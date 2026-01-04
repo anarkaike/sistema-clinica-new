@@ -73,7 +73,14 @@ class AnamnesisQuestionController extends ResourceController
     }
 
     /**
-     * Lista perguntas ativas consolidadas para um business/unit
+     * Lista perguntas ativas consolidadas para um business/unit.
+     *
+     * Consolidação segue a hierarquia:
+     * 1. Perguntas criadas diretamente pela unit (se businessUnitId fornecido)
+     * 2. Perguntas criadas diretamente pelo business
+     * 3. Perguntas globais ativadas via AnamnesisQuestionScope para o business/unit
+     *
+     * Perguntas com scope podem ter customizações (texto, opções, obrigatoriedade).
      */
     public function active(Request $request): JsonResponse
     {
@@ -83,27 +90,139 @@ class AnamnesisQuestionController extends ResourceController
             ? (int) $request->header('X-Business-Unit-Id')
             : null;
 
-        // TODO: Implementar lógica de consolidação considerando scopes e heranças
-        // Por enquanto retorna apenas perguntas criadas diretamente
-        $query = AnamnesisQuestion::query()
-            ->where(function (Builder $q) use ($businessId, $businessUnitId) {
-                // Globais ativadas via scopes (será implementado depois)
-                // Por enquanto, retorna perguntas criadas pelo business/unit
-                if ($businessUnitId) {
-                    $q->where('created_by_business_unit_id', $businessUnitId);
-                } elseif ($businessId) {
-                    $q->where('created_by_business_id', $businessId)
-                        ->whereNull('created_by_business_unit_id');
-                }
-            })
-            ->where('is_active', true)
-            ->orderBy('display_order');
-
-        $questions = $query->get();
+        $consolidatedQuestions = $this->getConsolidatedQuestions($businessId, $businessUnitId);
 
         return response()->json([
-            'data' => AnamnesisQuestionResource::collection($questions),
+            'data' => $consolidatedQuestions,
         ]);
+    }
+
+    /**
+     * Obtém perguntas consolidadas considerando herança e scopes.
+     */
+    protected function getConsolidatedQuestions(?int $businessId, ?int $businessUnitId): array
+    {
+        $questions = collect();
+        $addedQuestionIds = [];
+
+        // 1. Perguntas criadas diretamente pela unit (prioridade máxima)
+        if ($businessUnitId) {
+            $unitQuestions = AnamnesisQuestion::query()
+                ->where('created_by_business_unit_id', $businessUnitId)
+                ->where('is_active', true)
+                ->orderBy('display_order')
+                ->get();
+
+            foreach ($unitQuestions as $q) {
+                $questions->push($this->formatQuestion($q));
+                $addedQuestionIds[] = $q->anamnesis_question_id;
+            }
+        }
+
+        // 2. Perguntas criadas diretamente pelo business (não duplicar se já adicionadas)
+        if ($businessId) {
+            $businessQuestions = AnamnesisQuestion::query()
+                ->where('created_by_business_id', $businessId)
+                ->whereNull('created_by_business_unit_id')
+                ->where('is_active', true)
+                ->whereNotIn('anamnesis_question_id', $addedQuestionIds)
+                ->orderBy('display_order')
+                ->get();
+
+            foreach ($businessQuestions as $q) {
+                $questions->push($this->formatQuestion($q));
+                $addedQuestionIds[] = $q->anamnesis_question_id;
+            }
+        }
+
+        // 3. Perguntas globais ativadas via scope para este business/unit
+        $scopeQuery = \App\Models\AnamnesisQuestionScope::query()
+            ->with('question')
+            ->where('is_active', true)
+            ->whereNotIn('question_id', $addedQuestionIds);
+
+        if ($businessUnitId) {
+            // Scopes específicos da unit têm prioridade sobre scopes do business
+            $scopeQuery->where(function (Builder $q) use ($businessId, $businessUnitId) {
+                $q->where('business_unit_id', $businessUnitId)
+                    ->orWhere(function (Builder $q2) use ($businessId) {
+                        $q2->where('business_id', $businessId)
+                            ->whereNull('business_unit_id');
+                    });
+            });
+        } elseif ($businessId) {
+            $scopeQuery->where('business_id', $businessId)
+                ->whereNull('business_unit_id');
+        }
+
+        $scopes = $scopeQuery->orderBy('display_order')->get();
+
+        // Agrupar scopes por question_id para priorizar unit sobre business
+        $scopesByQuestion = $scopes->groupBy('question_id');
+
+        foreach ($scopesByQuestion as $questionId => $questionScopes) {
+            if (in_array($questionId, $addedQuestionIds)) {
+                continue;
+            }
+
+            // Priorizar scope da unit sobre scope do business
+            $scope = $questionScopes->first(fn ($s) => $s->business_unit_id === $businessUnitId)
+                ?? $questionScopes->first();
+
+            if ($scope && $scope->question && $scope->question->is_active) {
+                $questions->push($this->formatQuestionWithScope($scope->question, $scope));
+                $addedQuestionIds[] = $questionId;
+            }
+        }
+
+        // Ordenar por display_order
+        return $questions->sortBy('display_order')->values()->toArray();
+    }
+
+    /**
+     * Formata uma pergunta para resposta da API.
+     */
+    protected function formatQuestion(AnamnesisQuestion $question): array
+    {
+        return [
+            'id' => $question->anamnesis_question_id,
+            'market_vertical_id' => $question->market_vertical_id,
+            'created_by_business_id' => $question->created_by_business_id,
+            'created_by_business_unit_id' => $question->created_by_business_unit_id,
+            'question_text' => $question->question_text,
+            'question_type' => $question->question_type,
+            'options' => $question->options,
+            'display_order' => $question->display_order,
+            'is_required' => (bool) $question->is_required,
+            'is_active' => (bool) $question->is_active,
+            'is_global' => false,
+            'scope_id' => null,
+            'created_at' => $question->created_at?->toIso8601String(),
+            'updated_at' => $question->updated_at?->toIso8601String(),
+        ];
+    }
+
+    /**
+     * Formata uma pergunta global com customizações do scope.
+     */
+    protected function formatQuestionWithScope(AnamnesisQuestion $question, \App\Models\AnamnesisQuestionScope $scope): array
+    {
+        return [
+            'id' => $question->anamnesis_question_id,
+            'market_vertical_id' => $question->market_vertical_id,
+            'created_by_business_id' => $question->created_by_business_id,
+            'created_by_business_unit_id' => $question->created_by_business_unit_id,
+            'question_text' => $scope->question_text_custom ?? $question->question_text,
+            'question_type' => $scope->question_type_custom ?? $question->question_type,
+            'options' => $scope->options_custom ?? $question->options,
+            'display_order' => $scope->display_order ?? $question->display_order,
+            'is_required' => $scope->is_required_custom ?? (bool) $question->is_required,
+            'is_active' => (bool) $scope->is_active,
+            'is_global' => true,
+            'scope_id' => $scope->scope_id,
+            'created_at' => $question->created_at?->toIso8601String(),
+            'updated_at' => $question->updated_at?->toIso8601String(),
+        ];
     }
 
     protected function buildFetchQueryBase(Request $request, array $requestedRelations): Builder

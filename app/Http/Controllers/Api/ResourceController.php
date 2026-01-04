@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Traits\ApiResponseTrait;
 use App\Services\TenantContext;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent.Model;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Orion\Http\Controllers\Controller;
@@ -61,6 +61,70 @@ class ResourceController extends Controller
         $model = parent::runFetchQuery($request, $query, $key);
 
         Log::info('ResourceController::runFetchQuery.after', [
+            'controller' => static::class,
+            'resolved_key' => $model?->{$model?->getKeyName() ?? 'id'},
+            'model_class' => get_class($model),
+            'model_business_id' => $model->business_id ?? null,
+        ]);
+
+        return $model;
+    }
+
+    public function update(\Orion\Http\Requests\Request $request, ...$args)
+    {
+        $key = $this->keyResolver->resolveStandardOperationKey($request, $args);
+
+        Log::info('ResourceController::update.before', [
+            'controller' => static::class,
+            'request_path' => $request->path(),
+            'request_method' => $request->method(),
+            'x_business_id_header' => $request->header('X-Business-Id'),
+            'x_business_slug_header' => $request->header('X-Business-Slug'),
+            'tenant_context_business_id' => \App\Services\TenantContext::fromRequest($request)->businessId(),
+            'resolved_key' => $key,
+        ]);
+
+        $response = parent::update($request, ...$args);
+
+        Log::info('ResourceController::update.after', [
+            'controller' => static::class,
+            'resolved_key' => $key,
+            'response_status' => method_exists($response, 'getStatusCode') ? $response->getStatusCode() : null,
+        ]);
+
+        return $response;
+    }
+
+    protected function beforeShow(\Orion\Http\Requests\Request $request, $key)
+    {
+        Log::info('ResourceController::beforeShow', [
+            'controller' => static::class,
+            'request_path' => $request->path(),
+            'request_method' => $request->method(),
+            'x_business_id_header' => $request->header('X-Business-Id'),
+            'x_business_slug_header' => $request->header('X-Business-Slug'),
+            'tenant_context_business_id' => \App\Services\TenantContext::fromRequest($request)->businessId(),
+            'resolved_key' => $key,
+        ]);
+
+        return parent::beforeShow($request, $key);
+    }
+
+    protected function runShowFetchQuery(\Orion\Http\Requests\Request $request, Builder $query, $key): Model
+    {
+        Log::info('ResourceController::runShowFetchQuery.before', [
+            'controller' => static::class,
+            'request_path' => $request->path(),
+            'request_method' => $request->method(),
+            'x_business_id_header' => $request->header('X-Business-Id'),
+            'x_business_slug_header' => $request->header('X-Business-Slug'),
+            'tenant_context_business_id' => \App\Services\TenantContext::fromRequest($request)->businessId(),
+            'resolved_key' => $key,
+        ]);
+
+        $model = parent::runShowFetchQuery($request, $query, $key);
+
+        Log::info('ResourceController::runShowFetchQuery.after', [
             'controller' => static::class,
             'resolved_key' => $model?->{$model?->getKeyName() ?? 'id'},
             'model_class' => get_class($model),

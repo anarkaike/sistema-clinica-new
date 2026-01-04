@@ -3,7 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Lookup;
-use Illuminate\Support\Facades\Cache;
+use App\Services\Cache\LookupCacheService;
 
 class LookupObserver
 {
@@ -40,7 +40,6 @@ class LookupObserver
             return;
         }
 
-        // TODO: Implementar invalidação de cache de lookups
-        // Cache::forget("lookups_type_{$type}");
+        app(LookupCacheService::class)->forgetByType($type);
     }
 }
