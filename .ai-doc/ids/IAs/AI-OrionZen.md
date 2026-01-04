@@ -2,8 +2,8 @@
 title: Checklist inicial para retomar tarefas críticas
 description: Estou alinhando identidade, rituais e contexto antes de mergulhar nas tasks prioritárias da Alpha Clinic.
 author: Junio Vitorino
-updated: 2025-12-30 20:38 UTC-03:00
-status: done
+updated: 2026-01-03 20:42 UTC-03:00
+status: active
 ---
 
 > 🍞 **Caminho**: [Home](../../../README.md) > [AI Docs](../../README.md) > [Identificações](../README.md) > AI-OrionZen
