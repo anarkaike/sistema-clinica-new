@@ -108,16 +108,18 @@ class BusinessRegistrationService
         });
     }
 
-    protected function normalizeTime(?string $value): ?string
+    protected function normalizeTime(?string $time): ?string
     {
-        if (empty($value)) {
+        if (! $time) {
             return null;
         }
 
         try {
-            return Carbon::parse($value)->format('H:i:s');
-        } catch (\Throwable) {
-            return $value;
+            return Carbon::parse($time)->format('H:i');
+        } catch (\Throwable $e) {
+            Log::warning('Failed to normalize time', ['time' => $time, 'exception' => $e->getMessage()]);
+
+            return $time;
         }
     }
 }
