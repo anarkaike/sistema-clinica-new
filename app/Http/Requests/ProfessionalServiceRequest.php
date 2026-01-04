@@ -6,6 +6,11 @@ use Orion\Http\Requests\Request;
 
 class ProfessionalServiceRequest extends Request
 {
+    public function authorize(): bool
+    {
+        return true;
+    }
+
     public function commonRules(): array
     {
         return ['service_id' => 'required|integer|exists:services,service_id', 'created_by' => 'integer'];

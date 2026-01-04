@@ -6,6 +6,7 @@ use App\Domain\Integrations\Mail\MailerProviderContract;
 use App\Domain\Integrations\Mail\Providers\MailersendHttpProvider;
 use App\Domain\Integrations\Mail\Providers\MailersendSdkProvider;
 use App\Observers\ModelObserver;
+use App\Support\LoggingKeyResolver;
 use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Facades\Config;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Mcp\Request as McpRequest;
+use Orion\Contracts\KeyResolver;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -77,6 +79,8 @@ class AppServiceProvider extends ServiceProvider
             \App\Repositories\Contracts\TransactionRepositoryInterface::class,
             \App\Repositories\TransactionRepository::class
         );
+
+        $this->app->bind(KeyResolver::class, LoggingKeyResolver::class);
     }
 
     /**
