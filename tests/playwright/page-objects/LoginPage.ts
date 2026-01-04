@@ -23,9 +23,10 @@ export class LoginPage {
 
   /**
    * Navega para a página de login
+   * @param path - Caminho customizado (default: '/login')
    */
-  async goto(): Promise<void> {
-    await navigateTo(this.page, '/login');
+  async goto(path: string = '/login'): Promise<void> {
+    await navigateTo(this.page, path);
   }
 
   /**
