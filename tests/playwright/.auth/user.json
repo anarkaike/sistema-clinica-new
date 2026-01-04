@@ -1,8 +1,4 @@
 {
-<<<<<<< HEAD
-  "cookies": [],
-  "origins": []
-=======
   "cookies": [
     {
       "name": "XSRF-TOKEN",
@@ -64,7 +60,4 @@
       ]
     }
   ]
->>>>>>> cfd2710025368118d7c9acabcc59ddaffdb430ab
-  "cookies": [],
-  "origins": []
 }
