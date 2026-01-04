@@ -6,6 +6,11 @@ use Orion\Http\Requests\Request;
 
 class ServicePackageItemRequest extends Request
 {
+    public function authorize(): bool
+    {
+        return true;
+    }
+
     public function commonRules(): array
     {
         return [

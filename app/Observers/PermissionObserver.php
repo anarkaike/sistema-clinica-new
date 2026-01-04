@@ -3,7 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Permission;
-use Illuminate\Support\Facades\Cache;
+use App\Services\Cache\PermissionCacheService;
 
 class PermissionObserver
 {
@@ -36,7 +36,6 @@ class PermissionObserver
      */
     protected function invalidatePermissionsCache(): void
     {
-        // TODO: Implementar invalidação de cache de permissões
-        // Cache::tags(['permissions'])->flush();
+        app(PermissionCacheService::class)->forgetAllPermissions();
     }
 }

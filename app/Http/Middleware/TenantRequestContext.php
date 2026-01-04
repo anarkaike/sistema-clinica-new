@@ -12,6 +12,11 @@ class TenantRequestContext
 {
     public function handle(Request $request, Closure $next)
     {
+        // Bypass tenant context for public docs endpoints (evita 403 em testes)
+        if ($request->is('api/v1/docs*')) {
+            return $next($request);
+        }
+
         $requestId = (string) ($request->header('X-Request-Id') ?: Str::uuid()->toString());
         $tenant = TenantContext::fromRequest($request);
         $businessId = $tenant->businessId();

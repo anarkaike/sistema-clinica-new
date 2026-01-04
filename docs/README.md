@@ -188,8 +188,7 @@ Explicação detalhada de cada ferramenta da nossa stack. Veja o **[Tech Stack R
 Recursos e referências externas ao projeto. Contém o **[README Externo](70--external/README.md)** e arquivos auxiliares como a collection do Postman.
 
 ### [`80--analyses-wip`](80--analyses-wip/) (Análises em Progresso)
-Área de trabalho para análises técnicas e planejamentos. Comece pelo **[README de Análises](80--analyses-wip/README.md)**.
-Inclui planos de melhoria (**[Melhorias README](80--analyses-wip/MELHORIAS-README.md)**, **[Plano de Ação](80--analyses-wip/PLANO-ACAO-MELHORIAS.md)**) e relatórios de lacunas (**[O Que Falta](80--analyses-wip/O_QUE_FALTA.md)**, **[Entidades Incompletas](80--analyses-wip/RELATORIO-ENTIDADES-INCOMPLETAS.md)**).
+Espaço reservado para estudos temporários. Neste momento o diretório contém apenas o plano **[`AI-COMETA--PLAN-20251229-work-in-new-tasks.md`](80--analyses-wip/AI-COMETA--PLAN-20251229-work-in-new-tasks.md)**. Documentos de análise são efêmeros: quando um estudo é concluído, o arquivo correspondente é movido para a task relacionada ou arquivado, portanto nem sempre existirão todos os relatórios citados em versões anteriores.
 
 ### [`90--legacies`](90--legacies/) (Legado)
 Acervo histórico do projeto. **[README Legado](90--legacies/README.md)**.
@@ -301,19 +300,8 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
         - [`README.md`](70--external/README.md): Links e referências externas.
         - [`EvolutionAPI.postman_collection.json`](70--external/EvolutionAPI.postman_collection.json): Collection Postman da API de Mensagens.
     - **[`80--analyses-wip/`](80--analyses-wip/)** _(Análises em Progresso)_
-        - [`README.md`](80--analyses-wip/README.md): Índice de análises e rascunhos.
-        - [`MELHORIAS-README.md`](80--analyses-wip/MELHORIAS-README.md): Propostas de melhoria para documentação.
-        - [`O_QUE_FALTA.md`](80--analyses-wip/O_QUE_FALTA.md): Lista de pendências identificadas.
-        - [`PLANO-ACAO-MELHORIAS.md`](80--analyses-wip/PLANO-ACAO-MELHORIAS.md): Plano de ação para refatoração.
-        - [`PLANO-ACAO-RESUMO.md`](80--analyses-wip/PLANO-ACAO-RESUMO.md): Resumo executivo de melhorias.
-        - [`RELATORIO-ENTIDADES-INCOMPLETAS.md`](80--analyses-wip/RELATORIO-ENTIDADES-INCOMPLETAS.md): Relatório de cobertura de docs.
-        - [`RELATORIO-PADROES-E-LACUNAS.md`](80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md): Análise de conformidade com padrões.
-        - [`TESTES-FALTANTES-SERVICE-PACKAGES.md`](80--analyses-wip/TESTES-FALTANTES-SERVICE-PACKAGES.md): Lacunas de teste em pacotes.
-        - [`analise-cobertura-business-businessunit.md`](80--analyses-wip/analise-cobertura-business-businessunit.md): Análise de cobertura de testes.
-        - [`analise-cobertura-testes-lookup.md`](80--analyses-wip/analise-cobertura-testes-lookup.md): Análise de testes de lookup.
-        - [`analise-testes-api-keys.md`](80--analyses-wip/analise-testes-api-keys.md): Análise de segurança de API Keys.
-        - [`analise-testes-service-categories.md`](80--analyses-wip/analise-testes-service-categories.md): Análise de categorias de serviço.
-        - [`relatorio-cobertura-service-categories.md`](80--analyses-wip/relatorio-cobertura-service-categories.md): Relatório final de cobertura.
+        - [`AI-COMETA--PLAN-20251229-work-in-new-tasks.md`](80--analyses-wip/AI-COMETA--PLAN-20251229-work-in-new-tasks.md): plano de referência atualizado.
+        - > ℹ️ Demais relatórios mencionados em versões antigas foram concluídos ou arquivados junto das tasks correspondentes.
     - **[`90--legacies/`](90--legacies/)** _(Legado)_
         - [`README.md`](90--legacies/README.md): Documentação de sistemas e códigos antigos.
         - **[`history/`](90--legacies/history/)**: Histórico de banco de dados e decisões.
