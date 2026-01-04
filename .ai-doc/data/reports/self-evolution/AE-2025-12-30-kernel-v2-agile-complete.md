@@ -36,7 +36,7 @@ Implementação completa do sistema de gestão ágil no kernel `.ai-doc`, inclui
 - [x] Documentação principal atualizada com novo fluxo de 5 estágios
 
 ### 2. ✅ Sistema de Gestão Ágil
-- [x] Estrutura de pastas: `.ai-doc/ids/TEAMs/`, `SPRINTs/`, `EPICs/`
+- [x] Estrutura de pastas: `.ai-doc/data/tasks/` (stages + sprints) e `.ai-doc/data/identity/` (identidades)
 - [x] Templates completos: `TPL--META--team.md`, `TPL--META--sprint.md`, `TPL--META--epic.md`
 - [x] READMEs documentando cada entidade
 - [x] Instâncias iniciais criadas:
@@ -112,7 +112,7 @@ Implementação completa do sistema de gestão ágil no kernel `.ai-doc`, inclui
 │   │   └── SPRINT-2025-W05/ (5 tasks)
 │   ├── 55--backlog/ (README atualizado)
 │   └── README.md (atualizado)
-├── templates/
+├── ai-modules/___templates/assets/
 │   ├── TPL--META--team.md
 │   ├── TPL--META--sprint.md
 │   └── TPL--META--epic.md
@@ -125,7 +125,7 @@ Implementação completa do sistema de gestão ágil no kernel `.ai-doc`, inclui
 
 ### Antes
 ```
-.ai-doc/tasks/
+.ai-doc/data/tasks/
 ├── 11--coffe-break/
 ├── 33--in-dev/
 ├── 55--new/
@@ -134,7 +134,7 @@ Implementação completa do sistema de gestão ágil no kernel `.ai-doc`, inclui
 
 ### Depois
 ```
-.ai-doc/tasks/
+.ai-doc/data/tasks/
 ├── 11--coffe-break/
 ├── 22--get-a-new-task/
 │   ├── SPRINT-YYYY-WXX/
@@ -227,24 +227,18 @@ Implementação completa do sistema de gestão ágil no kernel `.ai-doc`, inclui
 ## 🔗 Referências
 
 ### Arquivos Criados
-- `.ai-doc/ids/TEAMs/README.md`
-- `.ai-doc/ids/TEAMs/TEAM-BACKEND.md`
-- `.ai-doc/ids/SPRINTs/README.md`
-- `.ai-doc/ids/SPRINTs/SPRINT-2025-W01.md`
-- `.ai-doc/ids/EPICs/README.md`
-- `.ai-doc/ids/EPICs/EPIC-KERNEL-V2.md`
-- `.ai-doc/templates/TPL--META--team.md`
-- `.ai-doc/templates/TPL--META--sprint.md`
-- `.ai-doc/templates/TPL--META--epic.md`
-- `.ai-doc/tasks/22--get-a-new-task/README.md`
-- `.ai-doc/tasks/55--backlog/README.md`
-- 23 tasks AE em `.ai-doc/tasks/22--get-a-new-task/SPRINT-*/`
+- `.ai-doc/data/tasks/22--get-a-new-task/README.md`
+- `.ai-doc/data/tasks/55--backlog/README.md`
+- `.ai-doc/ai-modules/___templates/assets/TPL--META--team.md`
+- `.ai-doc/ai-modules/___templates/assets/TPL--META--sprint.md`
+- `.ai-doc/ai-modules/___templates/assets/TPL--META--epic.md`
+- 23 tasks AE em `.ai-doc/data/tasks/22--get-a-new-task/SPRINT-*/`
 
 ### Arquivos Modificados
-- `.ai-doc/scripts/docs/validate-tasks-structure.js`
-- `.ai-doc/scripts/reports/generate-dashboard.js`
-- `.ai-doc/scripts/reports/tasks-movement-report.js`
-- `.ai-doc/tasks/README.md`
+- `.ai-doc/kernel/scripts/docs/validate-tasks-structure.js`
+- `.ai-doc/kernel/scripts/reports/generate-dashboard.js`
+- `.ai-doc/kernel/scripts/reports/tasks-movement-report.js`
+- `.ai-doc/data/tasks/README.md`
 - `.ai-doc/ai-instructions.md`
 
 ### Comandos Úteis
@@ -259,7 +253,7 @@ npm run ai:dashboard
 npm run ai:list-ids
 
 # Relatório de movimentações
-npm run ai:tasks:movement-report
+npm run ai:tasks-movement
 ```
 
 ---

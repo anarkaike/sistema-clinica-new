@@ -29,19 +29,29 @@ async function initProject() {
     console.log('\n🔄 Aplicando configurações...');
 
     try {
-        // 3. Atualizar ai-manifest.json
-        const manifestPath = path.join(AI_DOC_ROOT, 'ai-manifest.json');
-        if (fs.existsSync(manifestPath)) {
-            const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-            
-            manifest.project_name = projectName;
-            manifest.description = projectDesc;
-            manifest.updated_at = new Date().toISOString();
+        // 3. Atualizar project-state.json (fonte de verdade do estado do projeto)
+        const projectStatePath = path.join(AI_DOC_ROOT, 'data/memory/project-state.json');
+        if (fs.existsSync(projectStatePath)) {
+            const projectState = JSON.parse(fs.readFileSync(projectStatePath, 'utf8'));
 
-            fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
-            console.log('✅ ai-manifest.json atualizado.');
+            projectState.project_name = projectName;
+            projectState.description = projectDesc;
+            projectState.last_updated = new Date().toISOString().split('T')[0];
+
+            fs.writeFileSync(projectStatePath, JSON.stringify(projectState, null, 2));
+            console.log('✅ project-state.json atualizado.');
         } else {
-            console.warn('⚠️ ai-manifest.json não encontrado.');
+            console.warn('⚠️ project-state.json não encontrado.');
+        }
+
+        // 3.1 Atualizar active-state.json (cache de contexto) se existir
+        const activeStatePath = path.join(AI_DOC_ROOT, 'data/analysis/active-state.json');
+        if (fs.existsSync(activeStatePath)) {
+            const activeState = JSON.parse(fs.readFileSync(activeStatePath, 'utf8'));
+            activeState.project_name = projectName;
+            activeState.last_updated = new Date().toISOString().split('T')[0];
+            fs.writeFileSync(activeStatePath, JSON.stringify(activeState, null, 2));
+            console.log('✅ active-state.json atualizado.');
         }
 
         // 4. Substituir placeholders em READMEs e outros arquivos
@@ -50,7 +60,7 @@ async function initProject() {
 
         console.log('\n✨ Inicialização concluída com sucesso!');
         console.log(`📂 Projeto: ${projectName}`);
-        
+
     } catch (error) {
         console.error('❌ Erro durante a inicialização:', error);
     } finally {
@@ -70,8 +80,8 @@ function updatePlaceholders(dir, projectName) {
                 updatePlaceholders(filePath, projectName);
             }
         } else if (file.endsWith('.md') || file.endsWith('.json')) {
-            // Ignora o próprio manifest para evitar loop ou reescrita desnecessária (já foi tratado)
-            if (file === 'ai-manifest.json') return;
+            // Ignora arquivos de estado para evitar loop ou reescrita desnecessária
+            if (file === 'project-state.json' || file === 'active-state.json') return;
 
             let content = fs.readFileSync(filePath, 'utf8');
             let updated = false;

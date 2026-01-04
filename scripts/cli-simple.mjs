@@ -2,7 +2,7 @@
 
 /**
  * AI-Doc CLI - Interface interativa com modo conversacional
- * 
+ *
  * Uso: npm run ai:cli
  */
 
@@ -23,7 +23,7 @@ class SimpleSpinner {
     this.index = 0;
     this.interval = null;
   }
-  
+
   start() {
     process.stdout.write('\x1B[?25l'); // Hide cursor
     this.interval = setInterval(() => {
@@ -31,17 +31,17 @@ class SimpleSpinner {
       this.index = (this.index + 1) % this.chars.length;
     }, 100);
   }
-  
+
   succeed(text) {
     this.stop();
     process.stdout.write(`\r✓ ${text || this.text}\n`);
   }
-  
+
   fail(text) {
     this.stop();
     process.stdout.write(`\r✗ ${text || this.text}\n`);
   }
-  
+
   stop() {
     if (this.interval) {
       clearInterval(this.interval);
@@ -53,21 +53,19 @@ class SimpleSpinner {
 
 // Configuração
 const CONFIG = {
-  tasksDir: path.join(process.cwd(), '.ai-doc/tasks'),
-  sprintActive: null,
+  tasksDir: path.join(process.cwd(), '.ai-doc/data/tasks'),
 };
 
 // Helper functions
 function listTasks() {
-  const tasksDir = path.join(process.cwd(), '.ai-doc/tasks/33--in-dev');
-  if (!fs.existsSync(tasksDir)) {
+  if (!fs.existsSync(CONFIG.tasksDir)) {
     return [];
   }
-  
-  return fs.readdirSync(tasksDir)
-    .filter(file => file.endsWith('.md'))
+
+  return fs.readdirSync(CONFIG.tasksDir)
+    .filter(file => file.endsWith('.md') && file.toLowerCase() !== 'readme.md')
     .map(file => {
-      const content = fs.readFileSync(path.join(tasksDir, file), 'utf8');
+      const content = fs.readFileSync(path.join(CONFIG.tasksDir, file), 'utf8');
       const title = content.match(/title:\s*(.+)/)?.[1] || file;
       const status = content.match(/status:\s*(.+)/)?.[1] || 'unknown';
       return { file, title, status };
@@ -76,7 +74,7 @@ function listTasks() {
 
 async function createTask() {
   console.log(chalk.blue('\n🚀 Criar nova task\n'));
-  
+
   const answers = await inquirer.prompt([
     {
       type: 'input',
@@ -111,11 +109,11 @@ async function createTask() {
       message: 'Descrição (opcional):'
     }
   ]);
-  
+
   const timestamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   const filename = `AI-JIRAYA--TASK-${timestamp}-${answers.title.toLowerCase().replace(/\s+/g, '-')}.md`;
-  const filepath = path.join(CONFIG.tasksDir, '33--in-dev', filename);
-  
+  const filepath = path.join(CONFIG.tasksDir, filename);
+
   const template = `---
 type: task-${answers.type}
 title: ${answers.title}
@@ -178,10 +176,10 @@ async function searchContent() {
       validate: input => input.trim() !== '' || 'Termo de busca é obrigatório'
     }
   ]);
-  
+
   const spinner = new SimpleSpinner('Buscando conteúdo...');
   spinner.start();
-  
+
   // Simulação de busca (implementação real usaria fuse.js)
   setTimeout(() => {
     spinner.succeed('Busca concluída');
@@ -215,18 +213,18 @@ Digite comandos em linguagem natural como:
 function validateStructure() {
   const spinner = new SimpleSpinner('Validando estrutura...');
   spinner.start();
-  
+
   // Validações básicas
   const checks = [
     { name: 'Diretório .ai-doc', check: fs.existsSync('.ai-doc') },
-    { name: 'Diretório tasks', check: fs.existsSync('.ai-doc/tasks') },
-    { name: 'Diretório ids', check: fs.existsSync('.ai-doc/ids') },
+    { name: 'Diretório data/tasks', check: fs.existsSync('.ai-doc/data/tasks') },
+    { name: 'Diretório data/identity', check: fs.existsSync('.ai-doc/data/identity') },
     { name: 'Package.json', check: fs.existsSync('package.json') }
   ];
-  
+
   setTimeout(() => {
     const allValid = checks.every(c => c.check);
-    
+
     if (allValid) {
       spinner.succeed('Estrutura válida!');
     } else {
@@ -235,14 +233,14 @@ function validateStructure() {
         console.log(chalk.red(`  ✗ ${c.name}`));
       });
     }
-    
+
     main();
   }, 1000);
 }
 
 async function mainMenu() {
   console.log(chalk.cyan('\n🤖 AI-Doc CLI v2.0\n'));
-  
+
   const { action } = await inquirer.prompt([
     {
       type: 'list',
@@ -258,7 +256,7 @@ async function mainMenu() {
       ]
     }
   ]);
-  
+
   switch (action) {
     case 'create-task':
       await createTask();
@@ -283,21 +281,21 @@ async function mainMenu() {
 
 function listTasksMenu() {
   const tasks = listTasks();
-  
+
   if (tasks.length === 0) {
     console.log(chalk.yellow('\nNenhuma task em progresso encontrada.\n'));
     main();
     return;
   }
-  
+
   console.log(chalk.blue(`\n📋 Tasks em Progresso (${tasks.length}):\n`));
-  
+
   tasks.forEach((task, index) => {
-    const statusColor = task.status === 'done' ? chalk.green : 
-                      task.status === 'in_progress' ? chalk.yellow : chalk.gray;
+    const statusColor = task.status === 'done' ? chalk.green :
+      task.status === 'in_progress' ? chalk.yellow : chalk.gray;
     console.log(`${index + 1}. ${statusColor(task.title)} (${chalk.gray(task.file)})`);
   });
-  
+
   console.log();
   main();
 }

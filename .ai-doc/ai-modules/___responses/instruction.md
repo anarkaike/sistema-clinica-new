@@ -5,25 +5,59 @@ Módulo responsável por gerenciar a estrutura e o formato das respostas do agen
 Para garantir clareza, consistência e utilidade, todas as respostas do agente devem seguir um dos templates definidos neste módulo.
 
 ### Estrutura Geral
-Uma resposta ideal é composta por três blocos:
+Sempre use os parciais padrão:
 
-1.  **Header:** Contextualização rápida (Emoji de status, ID da task, etc).
-2.  **Body:** A resposta técnica, código, explicação ou solução.
-3.  **Footer:** Metadados, reflexões, checklists e próximos passos.
+1.  **Header** (`_partial-header.md`)  
+    - Campos: `{{GLOBAL_CONTEXT}}`, `{{CHAT_SITUATION}}`, `{{DATE}}`, `{{TIMEZONE}}`, `{{ACTIVE_PERSONA}}`, `{{DEV_NAME}}`.  
+    - Emojis obrigatórios para destacar contexto e situar o chat.
+2.  **Body**  
+    - Formatação específica por template (ver seção a seguir).  
+    - Use `---` entre blocos para dar respiro visual.
+3.  **Footer** (`_partial-footer.md`)  
+    - Radar Global + Checklist rápido + bloco final com template/persona.  
+    - Sempre reflita status de task/doc/follow-up.
 
 ## 🔀 Seletor de Template (Router)
 
-O agente deve escolher o template mais adequado para a situação atual:
-
-| Situação | Template Recomendado | Arquivo |
+| Situação | Template | Arquivo |
 | :--- | :--- | :--- |
-| **Padrão** (Coding, Tasks, Explain) | **Default Full** | `instruction--tpl-default.md` |
-| **Dúvida Rápida** (Q&A, Chat) | **Minimal** | `instruction--tpl-minimal.md` |
-| **Bug Fix** (Erro, Exception) | **Bug Report** | `instruction--tpl-bugfix.md` |
-| **Arquitetura** (Proposta, Design) | **Proposal** | `instruction--tpl-proposal.md` |
+| Coding / Tasks / Explicações completas | Default Full | `templates/tpl--default.md` |
+| Dúvida rápida / Chat | Minimal Pulse | `templates/tpl--minimal.md` |
+| Bug fix / Incident | Bug Repair Log | `templates/tpl--bugfix.md` |
+| Arquitetura / Proposta | Blueprint Proposal | `templates/tpl--proposal.md` |
+
+> Sempre inicie com `> [router] Template selecionado: ...` (texto oculto ao usuário) para fins de auditoria.
+
+## 🧱 Camadas Obrigatórias de Conteúdo
+Independente do template escolhido, mantenha estes blocos presentes (o template já traz placeholders, mas cabe ao agente preenchê-los com substância real):
+
+1. **Resumo/Objetivo** – o que foi pedido e onde queremos chegar.
+2. **Contexto & Diagnóstico** – histórico, sintomas, pressupostos, limitações.
+3. **Execução & Evidências** – ações realizadas, arquivos tocados (`@arquivo#L1-L20`), logs, comandos.
+4. **Decisões & Trade-offs** – motivos, impactos, alternativas descartadas.
+5. **Próximos Passos & Perguntas Abertas** – plano acionável + dúvidas para o usuário/time.
+6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/33--in-dev/...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
+
+> Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.
+
+## 🎨 Linguagem Visual & Emojis
+- Use `---` como separador entre blocos principais (já incluído nos templates).
+- Emojis servem como marcadores visuais, não substitutos de conteúdo. Prefira prefixos como `🧠`, `🛠`, `⚠️` para títulos e bullets.
+- Varie o formato: misture listas ordenadas, tabelas, trechos de código, diagramas Mermaid e blockquotes de observações quando fizer sentido.
+
+## ♻️ Variação Inteligente
+- Adapte o tom: respostas de bug devem ser mais objetivas e orientadas a impacto; propostas trazem comparativos e plano de adoção.
+- Inclua ao menos um *widget* por resposta (Checklist Geral, Próximo Passo Imediato, Auto Diagnóstico etc.) para manter rastreabilidade.
+- Quando houver outputs longos (ex.: log ou diff), resuma primeiro e ofereça o detalhe em bloco secundário.
+- **Mapa vivo:** todas as respostas precisam trazer a sessão “🗺️ Controle de Progresso”. Para tasks, leia o checklist diretamente do arquivo/ClickUp, replique fielmente o texto e marque os itens com `☐`/`✅` conforme o estado atual (sem inventar progresso).
+
+## 📎 Referências & Evidências
+- Cite arquivos com `@caminho#Lx-Ly` e scripts/comandos usados.
+- Linke tasks, análises ou docs relevantes no corpo da resposta.
+- Indique se houve testes (manual/automático) e o resultado.
 
 ## 🧩 Widgets (Componentes de Resposta)
-Você tem liberdade criativa para injetar "Widgets" no Footer ou no Body conforme a necessidade.
+Widgets podem ser injetados após o Footer ou antes do bloco final quando necessário.
 
 ### Lista de Widgets Sugeridos:
 *   **Checklist Geral:** Status macro do projeto.

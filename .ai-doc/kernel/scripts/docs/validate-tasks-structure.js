@@ -1,50 +1,42 @@
 import fs from 'fs';
 import path from 'path';
+import matter from 'gray-matter';
 
 /**
- * Validador de estrutura de diretórios em .ai-doc/tasks
+ * Novo validador para o modelo "single folder" em .ai-doc/data/tasks
  *
- * Detecta diretórios inesperados, ausência de pastas obrigatórias
- * e inconsistências estruturais no sistema Kanban de tasks.
+ * Regras:
+ *  - Apenas arquivos Markdown (tasks) + README.md na raiz.
+ *  - Cada task representa um trabalho in-dev (não concluído ainda).
+ *  - Frontmatter deve conter campos mínimos para rastreabilidade.
  */
 
-const TASKS_ROOT = path.resolve(process.cwd(), '.ai-doc/tasks');
+const TASKS_ROOT = path.resolve(process.cwd(), '.ai-doc/data/tasks');
 
-// Diretórios obrigatórios (whitelist)
-const REQUIRED_DIRS = [
-    '11--coffe-break',
-    '22--get-a-new-task',
-    '33--in-dev',
-    '55--backlog',
-    '77--done'
+const REQUIRED_FILES = ['README.md'];
+
+const ALLOWED_FILENAME_PATTERNS = [
+    /^AI-[A-Z][A-Za-z0-9]+--TASK-\d{8}-.+\.md$/,     // AI-NARUTO--TASK-20260104-nova-feature.md
+    /^DEV-[A-Z][A-Za-z0-9]+--TASK-\d{8}-.+\.md$/,    // DEV-JUNIO--TASK-20260104-fix.md
+    /^AE--AI-[A-Z][A-Za-z0-9]+--TASK-\d{8}-.+\.md$/, // AE--AI-TRINITY--TASK-20260104-auto-evo.md
+    /^AE--TASK-\d{8}-.+\.md$/,                      // AE global
+    /^TASK-\d{8}-.+\.md$/                           // Legado
 ];
 
-// Padrões de subpastas permitidas (sprints ou NO-SPRINT)
-const ALLOWED_SUBFOLDER_PATTERNS = [
-    /^SPRINT-\d{4}-W\d{2}$/,  // SPRINT-2025-W01
-    /^NO-SPRINT$/,              // Tasks sem sprint
-    /^BACKLOG$/                 // Backlog (apenas em 55--backlog)
-];
-
-// Arquivos obrigatórios na raiz de tasks/
-const REQUIRED_FILES = [
-    'README.md'
-];
-
-// Padrões de nomenclatura permitidos para arquivos .md
-const ALLOWED_TASK_PATTERNS = [
-    /^AI-[A-Z][A-Za-z0-9]+-TASK-\d{8}-.+\.md$/,           // AI-NOME-TASK-YYYYMMDD-slug.md
-    /^AE--AI-[A-Z][A-Za-z0-9]+-TASK-\d{8}-.+\.md$/,       // AE--AI-NOME-TASK-YYYYMMDD-slug.md
-    /^DEV-[A-Z][A-Za-z0-9]+-TASK-\d{8}-.+\.md$/,          // DEV-NOME-TASK-YYYYMMDD-slug.md
-    /^TASK-\d{8}-.+\.md$/,                                 // TASK-YYYYMMDD-slug.md (legado)
-    /^README\.md$/                                         // README.md permitido
-];
+const REQUIRED_FRONTMATTER_FIELDS = ['type', 'status', 'owner', 'start_date'];
+const STATUS_ALLOWLIST = ['in_progress', 'blocked', 'review', 'waiting', 'done'];
 
 class StructureReport {
     constructor() {
         this.errors = [];
         this.warnings = [];
         this.info = [];
+        this.stats = {
+            total: 0,
+            byStatus: {},
+            missingOwner: 0,
+            missingChecklist: 0
+        };
     }
 
     addError(message) {
@@ -60,7 +52,7 @@ class StructureReport {
     }
 
     print() {
-        console.log('\n🔍 Validação Estrutural de .ai-doc/tasks\n');
+        console.log('\n🔍 Validação Estrutural (.ai-doc/data/tasks)\n');
         console.log(`📂 Raiz: ${TASKS_ROOT}\n`);
 
         if (this.errors.length > 0) {
@@ -80,6 +72,14 @@ class StructureReport {
             this.info.forEach(info => console.log(`  ${info}`));
             console.log('');
         }
+
+        console.log('📊 Estatísticas:\n');
+        console.log(`  • Tasks ativas: ${this.stats.total}`);
+        Object.entries(this.stats.byStatus).forEach(([status, count]) => {
+            console.log(`    - ${status}: ${count}`);
+        });
+        console.log(`  • Tasks sem owner: ${this.stats.missingOwner}`);
+        console.log(`  • Tasks sem checklist detectado: ${this.stats.missingChecklist}\n`);
 
         if (this.errors.length === 0 && this.warnings.length === 0) {
             console.log('✅ Estrutura de tasks validada com sucesso!\n');
@@ -103,28 +103,11 @@ class StructureReport {
 function validateTasksStructure() {
     const report = new StructureReport();
 
-    // 1. Verificar se tasks/ existe
     if (!fs.existsSync(TASKS_ROOT)) {
         report.addError(`Diretório tasks/ não encontrado: ${TASKS_ROOT}`);
         return report;
     }
 
-    // 2. Validar diretórios obrigatórios
-    report.addInfo('Validando diretórios obrigatórios...');
-    REQUIRED_DIRS.forEach(dir => {
-        const fullPath = path.join(TASKS_ROOT, dir);
-        if (!fs.existsSync(fullPath)) {
-            report.addError(`Diretório obrigatório ausente: tasks/${dir}`);
-        } else {
-            // Verificar se tem README.md
-            const readmePath = path.join(fullPath, 'README.md');
-            if (!fs.existsSync(readmePath)) {
-                report.addWarning(`README.md ausente em: tasks/${dir}`);
-            }
-        }
-    });
-
-    // 3. Validar arquivos obrigatórios na raiz
     report.addInfo('Validando arquivos obrigatórios...');
     REQUIRED_FILES.forEach(file => {
         const fullPath = path.join(TASKS_ROOT, file);
@@ -133,104 +116,63 @@ function validateTasksStructure() {
         }
     });
 
-    // 4. Detectar diretórios inesperados
-    report.addInfo('Detectando diretórios inesperados...');
     const entries = fs.readdirSync(TASKS_ROOT, { withFileTypes: true });
 
     entries.forEach(entry => {
+        if (entry.name.startsWith('.')) return; // ignorar artefatos ocultos
+
+        const entryPath = path.join(TASKS_ROOT, entry.name);
+
         if (entry.isDirectory()) {
-            if (!REQUIRED_DIRS.includes(entry.name)) {
-                report.addError(`Diretório inesperado encontrado: tasks/${entry.name}`);
-                report.addInfo(`  → Diretórios permitidos: ${REQUIRED_DIRS.join(', ')}`);
-            }
+            report.addError(`Diretório inesperado encontrado: tasks/${entry.name} (modelo atual permite apenas arquivos).`);
+            return;
         }
-    });
 
-    // 5. Validar subpastas e nomenclatura de arquivos .md
-    report.addInfo('Validando estrutura de sprints e nomenclatura de tasks...');
-    REQUIRED_DIRS.forEach(dir => {
-        const fullPath = path.join(TASKS_ROOT, dir);
-        if (!fs.existsSync(fullPath)) return;
+        if (entry.name === 'README.md') return;
 
-        const entries = fs.readdirSync(fullPath, { withFileTypes: true });
-        
-        entries.forEach(entry => {
-            if (entry.isDirectory()) {
-                // Validar nome da subpasta
-                const isValidSubfolder = ALLOWED_SUBFOLDER_PATTERNS.some(pattern => pattern.test(entry.name));
-                if (!isValidSubfolder) {
-                    report.addWarning(`Subpasta não-padrão em tasks/${dir}/${entry.name}`);
-                    report.addInfo(`  → Padrões aceitos: SPRINT-YYYY-WXX, NO-SPRINT, BACKLOG`);
-                }
-                
-                // Validar tasks dentro da subpasta
-                const subfolderPath = path.join(fullPath, entry.name);
-                const files = fs.readdirSync(subfolderPath).filter(f => f.endsWith('.md'));
-                
-                files.forEach(file => {
-                    const isValid = ALLOWED_TASK_PATTERNS.some(pattern => pattern.test(file));
-                    if (!isValid) {
-                        report.addWarning(`Nomenclatura não-padrão em tasks/${dir}/${entry.name}/${file}`);
-                        report.addInfo(`  → Padrões aceitos: AI-NOME-TASK-YYYYMMDD-slug.md, AE--AI-NOME-TASK-YYYYMMDD-slug.md, etc.`);
-                    }
-                });
-            } else if (entry.name.endsWith('.md') && entry.name !== 'README.md') {
-                // Tasks na raiz (legado - permitido temporariamente)
-                const isValid = ALLOWED_TASK_PATTERNS.some(pattern => pattern.test(entry.name));
-                if (!isValid) {
-                    report.addWarning(`Nomenclatura não-padrão em tasks/${dir}/${entry.name}`);
-                    report.addInfo(`  → Padrões aceitos: AI-NOME-TASK-YYYYMMDD-slug.md, AE--AI-NOME-TASK-YYYYMMDD-slug.md, etc.`);
-                }
-                report.addInfo(`  → Task na raiz (legado): tasks/${dir}/${entry.name} - considere mover para subpasta de sprint`);
+        if (!entry.name.endsWith('.md')) {
+            report.addWarning(`Arquivo não suportado ignorado: tasks/${entry.name}`);
+            return;
+        }
+
+        const isValidName = ALLOWED_FILENAME_PATTERNS.some(pattern => pattern.test(entry.name));
+        if (!isValidName) {
+            report.addWarning(`Nomenclatura não padrão: ${entry.name}`);
+        }
+
+        const content = fs.readFileSync(entryPath, 'utf8');
+        let frontmatter = {};
+
+        try {
+            const parsed = matter(content);
+            frontmatter = parsed.data || {};
+        } catch (error) {
+            report.addError(`Frontmatter inválido em ${entry.name}: ${error.message}`);
+            return;
+        }
+
+        REQUIRED_FRONTMATTER_FIELDS.forEach(field => {
+            if (!frontmatter[field]) {
+                report.addWarning(`Campo obrigatório ausente (${field}) em ${entry.name}`);
             }
         });
+
+        if (frontmatter.status && !STATUS_ALLOWLIST.includes(frontmatter.status)) {
+            report.addWarning(`Status inválido (${frontmatter.status}) em ${entry.name}`);
+        }
+
+        if (!frontmatter.owner) {
+            report.stats.missingOwner += 1;
+        }
+
+        if (!content.includes('## Passo a Passo') && !content.includes('## Plano de Implementação')) {
+            report.stats.missingChecklist += 1;
+        }
+
+        report.stats.total += 1;
+        const statusKey = frontmatter.status || 'unknown';
+        report.stats.byStatus[statusKey] = (report.stats.byStatus[statusKey] || 0) + 1;
     });
-
-    // 6. Estatísticas (recursivo para incluir subpastas)
-    report.addInfo('Gerando estatísticas...');
-    const stats = {
-        coffeeBreak: 0,
-        getNewTask: 0,
-        inDev: 0,
-        backlog: 0,
-        done: 0
-    };
-
-    function countTasksRecursive(dirPath) {
-        let count = 0;
-        const entries = fs.readdirSync(dirPath, { withFileTypes: true });
-        
-        entries.forEach(entry => {
-            if (entry.isDirectory()) {
-                count += countTasksRecursive(path.join(dirPath, entry.name));
-            } else if (entry.name.endsWith('.md') && entry.name !== 'README.md') {
-                count++;
-            }
-        });
-        
-        return count;
-    }
-
-    REQUIRED_DIRS.forEach(dir => {
-        const fullPath = path.join(TASKS_ROOT, dir);
-        if (!fs.existsSync(fullPath)) return;
-
-        const count = countTasksRecursive(fullPath);
-
-        if (dir === '11--coffe-break') stats.coffeeBreak = count;
-        if (dir === '22--get-a-new-task') stats.getNewTask = count;
-        if (dir === '33--in-dev') stats.inDev = count;
-        if (dir === '55--backlog') stats.backlog = count;
-        if (dir === '77--done') stats.done = count;
-    });
-
-    console.log('\n📊 Estatísticas de Tasks:\n');
-    console.log(`  🍞 Coffee Break: ${stats.coffeeBreak} tasks`);
-    console.log(`  🎯 Get New Task: ${stats.getNewTask} tasks`);
-    console.log(`  🚧 In Dev: ${stats.inDev} tasks`);
-    console.log(`  📦 Backlog: ${stats.backlog} tasks`);
-    console.log(`  ✅ Done: ${stats.done} tasks`);
-    console.log('');
 
     return report;
 }

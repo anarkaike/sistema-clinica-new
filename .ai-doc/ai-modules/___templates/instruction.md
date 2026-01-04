@@ -2,7 +2,7 @@
 Central de modelos padronizados.
 
 ## 📂 Localização
-Os templates estão em `.ai-doc/modules/___templates/assets/`.
+Os templates estão em `.ai-doc/ai-modules/___templates/assets/`.
 
 ## 🚀 Como Usar
 1.  Identifique o tipo de arquivo necessário (Doc, Task, Script).

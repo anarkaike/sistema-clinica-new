@@ -7,5 +7,5 @@ description: 🌅 Ritual para novos chats sem contexto local
 2. Copie **integramente** o painel impresso no terminal para a resposta inicial (sem resumos, sem prompts extras).
 3. Pergunte explicitamente: "Qual identidade deseja usar?" (o usuário pode responder com número, nome ou codinome).
 4. Assim que o usuário escolher, pergunte: "Seu nome?" e aguarde a resposta (ex.: Junio).
-5. Abra o arquivo correspondente em `.ai-doc/ids/`, atualize `author`, `updated` e o bloco **Task Atual** com o novo contexto.
+5. Atualize a identidade ativa em `.ai-doc/data/identity/identities.json`.
 6. Só então prossiga com planos/tasks conforme o protocolo padrão (`ai:new-task`, `ai:new-analysis`, etc.).

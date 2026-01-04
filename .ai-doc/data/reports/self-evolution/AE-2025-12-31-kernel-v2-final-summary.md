@@ -208,20 +208,15 @@ CLI conversacional, busca full-text, documentação interativa, quick start
 ## 🔗 Referências Importantes
 
 ### Documentação
-- **Tasks README**: `.ai-doc/tasks/README.md`
-- **TEAMs README**: `.ai-doc/ids/TEAMs/README.md`
-- **SPRINTs README**: `.ai-doc/ids/SPRINTs/README.md`
-- **EPICs README**: `.ai-doc/ids/EPICs/README.md`
+- **Tasks README**: `.ai-doc/data/tasks/README.md`
 - **AI Instructions**: `.ai-doc/ai-instructions.md`
 
 ### Instâncias
-- **EPIC**: `.ai-doc/ids/EPICs/EPIC-KERNEL-V2.md`
-- **TEAM**: `.ai-doc/ids/TEAMs/TEAM-BACKEND.md`
-- **SPRINT**: `.ai-doc/ids/SPRINTs/SPRINT-2025-W01.md`
+- **Identidades (SSoT)**: `.ai-doc/data/identity/identities.json`
 
 ### Relatórios
-- **Relatório Completo**: `.ai-doc/reports/self-evolution/AE-2025-12-30-kernel-v2-agile-complete.md`
-- **Resumo Final**: `.ai-doc/reports/self-evolution/AE-2025-12-31-kernel-v2-final-summary.md`
+- **Relatório Completo**: `.ai-doc/data/reports/self-evolution/AE-2025-12-30-kernel-v2-agile-complete.md`
+- **Resumo Final**: `.ai-doc/data/reports/self-evolution/AE-2025-12-31-kernel-v2-final-summary.md`
 
 ---
 
@@ -242,7 +237,7 @@ Implementamos sistema completo de gestão ágil no kernel `.ai-doc`:
 
 **Próximo Passo**: Iniciar Sprint W01 (4 tasks, 20h)
 
-📚 Documentação completa em `.ai-doc/reports/self-evolution/`
+📚 Documentação completa em `.ai-doc/data/reports/self-evolution/`
 ```
 
 ---

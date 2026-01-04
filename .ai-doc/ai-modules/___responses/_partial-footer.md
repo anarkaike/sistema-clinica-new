@@ -1,5 +1,24 @@
 ---
-### 🤖 **Trae AI** | 📅 {{DATE}}
-*Template: {{TEMPLATE_NAME}}* | *Context: [Liste aqui os módulos mais relevantes usados nesta resposta]*
-*Powered by Trae IDE & Kernel v4.1*
-*Auto-Evolution: Enabled* 🧬
+### 🧠 Radar Global
+- 🧬 Kernel: {{KERNEL_VERSION}} | 🚦 Status: {{PROJECT_HEALTH}}
+- 🛰️ Ambiente: {{ENVIRONMENT}} | 🧑‍💻 IDE: {{IDE_NAME}}
+- 🗂️ Contextos citados: {{CONTEXT_SOURCES}}
+
+---
+### 📌 Checklist Rápido
+- [ ] Task atual atualizada em `.ai-doc/data/tasks/33--in-dev/`
+- [ ] Documentação sincronizada? {{DOC_SYNC_STATUS}}
+- [ ] Necessita follow-up humano? {{FOLLOWUP_FLAG}}
+
+---
+### 🤖 Trae AI · {{DATE_BR}}
+*Template:* `{{TEMPLATE_NAME}}` · *Auto-Evolution:* {{AUTO_EVOLUTION_STATUS}} · *Persona:* {{ACTIVE_PERSONA}}
+
+---
+🌐 **Contexto Global:** {{GLOBAL_CONTEXT}}
+🧭 **Situação do Chat:** {{CHAT_SITUATION}}
+🕒 **Data/Hora:** {{DATE_BR}} · {{TIMEZONE}}
+🪪 **Persona:** {{ACTIVE_PERSONA}}
+👤 **Dev:** {{DEV_NAME}}
+
+> ✍️ **Assinado por:** {{AI_AGENT_NAME}}

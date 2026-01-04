@@ -19,29 +19,34 @@ Esta pasta mantém o registro histórico de todas as mudanças significativas no
 | Arquivo | Descrição |
 | :--- | :--- |
 | **[`changelog.json`](changelog.json)** | Registro estruturado das mudanças, útil para automações ou exibição no frontend. |
-| **[`changelog-guide.md`](changelog-guide.md)** | Guia completo sobre como escrever boas entradas de changelog e manter o arquivo JSON. |
+| **[`changelog-guide.md`](changelog-guide.md)** | Guia oficial de atualização (fluxo SemVer, checklist e troubleshooting). |
+| **[`../README.md`](../README.md)** | Visão geral do kernel .ai-doc e convenções globais. |
+| **[`../../ACTION--SPACE--quality.md`](../../ACTION--SPACE--quality.md)** | Action Space para rodar lint, dashboards e health check antes de publicar. |
+| **[`../../actions/ACTION--QA--health-check.md`](../../actions/ACTION--QA--health-check.md)** | Playbook completo do health check citado nas instruções. |
 
 ---
 
 ## 📝 Como Registrar Mudanças
 
-Ao concluir uma tarefa em `.ai-doc/tasks`, adicione uma entrada no changelog seguindo o formato:
+Ao concluir uma tarefa em `.ai-doc/data/tasks`, adicione uma entrada no changelog seguindo o formato:
 
 ### Tipos de Mudança
-*   `Added`: para novas funcionalidades.
-*   `Changed`: para alterações em funcionalidades existentes.
-*   `Deprecated`: para funcionalidades que serão removidas em breve.
-*   `Removed`: para funcionalidades removidas.
-*   `Fixed`: para correção de bugs.
-*   `Security`: para correções de vulnerabilidades.
+*   `feature` / `Added`: novas funcionalidades.
+*   `change` / `Changed`: alteração em feature existente.
+*   `deprecated`: funcionalidade que será removida.
+*   `removed`: funcionalidades removidas.
+*   `bugfix` / `Fixed`: correções de bugs.
+*   `security`: correções de vulnerabilidades.
 
 > 🔗 **Guia Detalhado**: Consulte o [Guia de Atualização do Changelog](changelog-guide.md) para exemplos de código e boas práticas.
 
 ---
 
 ## 🤝 Convenções desta Pasta
-*   **Validação**: Mantenha o `changelog.json` sempre válido (JSON lint).
-*   **Histórico**: Não apague histórico; apenas adicione novas versões no topo.
+*   **Validação**: Mantenha o `changelog.json` válido (use `npm run lint:json` ou validadores online).
+*   **Referências reais**: Sempre cite arquivos/tarefas que existem no repositório.
+*   **Histórico**: Não apague entradas antigas; apenas adicione novas versões no topo.
+*   **QA obrigatório**: Execute o [Health Check](../../actions/ACTION--QA--health-check.md) antes de atualizar `current_version`.
 
 ---
 

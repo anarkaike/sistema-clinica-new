@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '../../../..');
 const backupsRoot = path.join(projectRoot, '.ai-doc', '.backups');
-const systemConfigPath = path.join(projectRoot, '.ai-doc', 'memory', 'system-config.json');
+const systemConfigPath = path.join(projectRoot, '.ai-doc', 'data', 'memory', 'system-config.json');
 
 /**
  * Gera um timestamp formatado para backups (YYYY-MM-DD--HH-MM-SS)
@@ -31,6 +31,11 @@ export function ensureDirectory(filePath) {
  * Cria um backup do arquivo se ele existir
  */
 export function createBackup(filePath) {
+    const config = readSystemConfig();
+    if (config?.backup?.enabled === false) {
+        return;
+    }
+
     if (fs.existsSync(filePath)) {
         const timestamp = getTimestamp();
         const absolutePath = path.resolve(filePath);

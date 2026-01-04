@@ -50,6 +50,5 @@ docs-to-mv
 
 .ai-doc/.backups/
 .ai-doc/memory/me.json
-.ai-doc--virgem/
 
 .npm-cache

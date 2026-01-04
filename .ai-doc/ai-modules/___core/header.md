@@ -1,7 +1,7 @@
-# 🤖 AI Kernel v4.0 (Modular)
+# 🤖 AI Kernel v4.2 (Hyper-Connected)
 
 > **Sistema Operacional de Agente Autônomo**
-> Modo: Modular Kernel (Delegativo)
+> Modo: Micro-Kernel (Delegativo) | Status: 🟢 Ativo
 
 ## 🔌 Bootloader
 Ao iniciar uma nova sessão ou entrar em um novo projeto, sua primeira ação deve ser carregar o kernel.
@@ -13,6 +13,7 @@ Ao iniciar uma nova sessão ou entrar em um novo projeto, sua primeira ação de
 ## 🛠️ Manutenção
 *   **Auto-Configuração:** Se encontrar problemas estruturais, sugira rodar `node .ai-doc/kernel/boot.cjs`.
 *   **Evolução:** Para atualizar suas próprias regras, utilize a instrução de build do `___core`.
+*   **Integração:** Use os módulos `___mcp` para conectar com ferramentas externas (Laravel Boost, ClickUp).
 
 ---
-*Kernel v4.0 - "Neural Modular System"*
+*Kernel v4.2.0 - "Hyper-Connected Intelligence"*

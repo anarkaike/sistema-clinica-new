@@ -1,78 +1,113 @@
-# 🧠 .ai-doc (AI Documentation Engine)
+# 🧠 .ai-doc (Hyper-Connected Kernel)
 
 > **Caminho**: [Raiz](../README.md) > [.ai-doc](./README.md)
-> **Status**: 🟢 Ativo | **Versão do Engine**: 2.0.0 (Kernel Core)
+> **Status**: 🟢 Ativo | **Versão do Kernel**: 4.2.0 (Micro-Kernel Architecture)
 
-## 🚀 START HERE (Menu Principal)
+## 🌟 Visão Geral
 
-Para navegar no sistema, iniciar tasks ou acessar conhecimentos, use o **Action Space Principal**:
+O `.ai-doc` não é apenas uma pasta de documentação; é o **Sistema Operacional do Agente de IA** deste projeto. 
 
-👉 **[ACTION--SPACE--root.md](./ACTION--SPACE--root.md)** 👈
-
-Este arquivo serve como o **Menu Principal** do Agente de IA.
-
----
-
-## 🌟 O que é isso?
-
-Esta pasta contém o **Kernel Cognitivo** e a **Infraestrutura de Replicação** para o sistema de documentação do projeto.
-
-Enquanto a pasta `/docs` é o *produto final* (o manual do usuário e técnico), a `.ai-doc` é a *fábrica* (o conjunto de instruções, templates e metadados) que permite a Agentes de IA:
-
-1.  **Entender** a filosofia, estrutura, padrões e arquitetura do projeto instantaneamente.
-2.  **Auto-Configurar-se** escrevendo as instruções nos arquivos de configurações das IDEs.
-3.  **Reproduzir** a estrutura de documentação do zero.
-4.  **Manter** a consistência através de templates rígidos e validadores lógicos.
+Diferente de sistemas passivos (onde a IA apenas lê arquivos Markdown), este Kernel implementa uma arquitetura **ativa e modular**, permitindo que a IA:
+1.  **Entenda** profundamente o contexto via módulos especializados (`___analysis`, `___scrum`).
+2.  **Execute** tarefas complexas com fluxos definidos (`___tasks`, `___queue`).
+3.  **Sincronize** sua memória com ferramentas externas via MCP (ClickUp, Laravel Boost).
+4.  **Auto-Evolua** reescrevendo suas próprias regras e compilando novos manuais de instrução.
 
 ---
 
-## 🧭 Navegação Rápida
+## Arquitetura de Micro-Kernel
 
-### 🤖 Actions (Fluxos Automatizados)
-Instruções técnicas rigorosas que a IA segue para executar tarefas. Veja o [Catálogo Completo](./actions/README.md).
+O sistema foi refatorado para operar como um conjunto de **Micro-Kernels** independentes, organizados em módulos "NPM-Style".
 
-*   **Criar Nova Task**: `ACTION--TASK--create-new.md`
-*   **Análise de Bug**: `ACTION--TASK--create-from-tests.md`
-*   **Auto-Correção**: `ACTION--SYSTEM--self-correction.md`
-*   **Atualizar Regras**: `ACTION--SYSTEM--update-ide-rules.md`
+### Estrutura de Diretórios
 
-### 📖 Manuais & Conceitos
-*   **Manifesto do Kernel**: `ai-manifest.json` (Registro central de caminhos e aliases)
-*   **Protocolo de Nomes**: `concepts/CONCEPT--SYSTEM--naming-protocol.md`
-
----
-
-## 🔧 Scripts & Ferramentas
-
-Disponíveis em `.ai-doc/scripts/`:
-
-*   **`system/init-project.js`**: 🚀 Inicializador. Configura nome do projeto e hidrata os templates em um novo repositório.
-*   **`update-ai-rules.js`**: 🔄 Sincronizador Mestre. Lê `ai-instructions.md` e injeta em todas as IDEs.
-*   **`generate-docs.js`**: 🏗️ Construtor de Documentação. Recria `/docs-new` baseado nos templates.
-*   **`analyze-project.js`**: 🔍 Analista. Gera snapshot do projeto.
-*   **`migrate-references.js`**: 📦 Migrador. Atualiza referências antigas para o novo padrão semântico.
+*   **`kernel/`**: O coração do sistema. Contém scripts de build, compiladores e lógica de boot.
+*   **`ai-modules/`**: Módulos funcionais (plugins). Cada pasta começando com `___` é um sub-kernel.
+*   **`data/`**: Armazenamento de estado persistente e cache (Tasks, Logs, Analysis).
+*   **`templates/`**: Modelos brutos para geração de arquivos (não confundir com templates de resposta).
+*   **`ai-instructions.md`**: O **Artefato Compilado**. É o único arquivo que a IA precisa ler para "bootar".
+*   **`ai-package.json`**: O Manifesto do Kernel. Define quais módulos estão ativos e sua ordem de carregamento.
 
 ---
 
-## 📦 Instalação em Novo Projeto
+## Módulos do Sistema
 
-Ao copiar a pasta `.ai-doc` para um novo projeto, execute o inicializador para configurar o ambiente:
+Os módulos são carregados dinamicamente pelo **AI Compiler** (`npm run ai:build`).
 
-```bash
-# Na raiz do projeto
-node .ai-doc/scripts/system/init-project.js
+| Módulo | Função | Descrição |
+| :--- | :--- | :--- |
+| **___identity** | Personalidade | Define quem é o Agente, tom de voz e diretrizes éticas. |
+| **___core** | Sistema | Bootloader, manutenção e comandos de sistema (`ai:build`, `ai:health`). |
+| **___memory** | Memória | Gestão de contexto técnico e regras de projeto (`.cursorrules`, etc). |
+| **___scrum** | Processo | Gestão ágil, dailies e planejamento. |
+| **___tasks** | Execução | Motor de tarefas. Integração com ClickUp e gestão de backlog. |
+| **___analysis** | Introspecção | Scanners de código (Laravel/Vue) e logs de erro. Integração Laravel Boost. |
+| **___laravel** | Observabilidade Laravel | Centro de playbooks e ferramentas MCP para diagnosticar o backend Laravel. |
+| **___changelog**| Histórico | Rastreamento de mudanças e controle de versão semântico. |
+| **___reports** | Saída | Geração de relatórios técnicos padronizados. |
+| **___responses**| Interface | Protocolos de resposta do chat (Header/Body/Footer dinâmicos). |
+| **___queue** | Async | Fila de processamento para tarefas em lote ou deferred. |
+| **___mcp** | Integração | Conectores para Model Context Protocol (Ferramentas Externas). |
+
+---
+
+## Botão de Ativação (Leia `.ai-doc`)
+
+Sempre que o usuário disser **"Leia o .ai-doc"**, execute esta sequência automaticamente:
+
+1.  `npm run ai:bootstrap`
+    * Verifica/instala dependências do kernel, garante estrutura de dados e recompila instruções se necessário.
+    * Reexecuta scanners e atualiza caches (`.ai-doc/data/analysis/active-state.json`) se estiverem velhos (+2 dias).
+2.  Carregue o Manifesto (`.ai-doc/ai-package.json`) e confirme os módulos ativos.
+3.  Leia `ai-instructions.md` e os `instruction.md` dos módulos listados.
+4.  Gere um **Menu Dinâmico** na resposta para o usuário (veja abaixo).
+
+### Menu Dinâmico (resposta padrão após boot)
+
+```
+=== AI Kernel Menu ===
+1) Status do Kernel        → mostra versão, módulos e último bootstrap
+2) Navegar Tasks           → abre sumário de .ai-doc/data/tasks
+3) Scanners & Análises     → sugere scanners disponíveis
+4) Integrações MCP         → ClickUp, Laravel Boost, etc.
+5) Queue & Batch           → itens pendentes em .ai-doc/data/queue
+6) Logs & Relatórios       → últimos artefatos em data/reports
 ```
 
-O script irá:
-1. Perguntar o nome e descrição do projeto.
-2. Atualizar o `ai-manifest.json`.
-3. Substituir placeholders (`NOVO-PROJETO`) em toda a documentação.
+> Sempre finalize a resposta perguntando qual opção o usuário deseja explorar, ou se quer repetir o bootstrap.
+
+### Comandos Essenciais
+
+```bash
+npm run ai:bootstrap     # Botão oficial de ativação
+npm run ai:build         # Recompila ai-instructions e regras satélite
+npm run ai:health        # Lint + validação de identidades
+npm run ai:analyze       # Scanner completo do projeto (atualiza caches)
+npm run ai:update-rules  # Replica instruções para IDEs
+```
 
 ---
 
-## ⚙️ Configuração
+## Auto-Evolução & Satélites
 
-O arquivo `ai-manifest.json` e `config.json` controlam o comportamento do engine:
+O Kernel possui capacidade de **Auto-Replicação**. Ao rodar `npm run ai:build`, o sistema:
+1.  Lê todos os módulos em `ai-modules/`.
+2.  Compila um arquivo mestre `ai-instructions.md`.
+3.  Propaga (copia) este conhecimento para os **Arquivos Satélite** das IDEs suportadas:
+    *   `.cursorrules` (Cursor)
+    *   `.windsurfrules` (Windsurf)
+    *   `.github/copilot-instructions.md` (Copilot)
+    *   `.trae/instructions.md` (Trae - *Simulado*)
 
-- **ai-manifest.json**: Definição do Kernel, caminhos e convenções de nomenclatura.
-- **config.json**: Configurações legadas de backup e paths (sendo migrado para manifest).
+Isso garante que, não importa qual IDE você use, o Agente sempre terá a versão mais atualizada da "consciência" do projeto.
+
+---
+
+## 🔌 Integrações MCP (Nível 5.0)
+
+Este Kernel está preparado para **Hyper-Connected Intelligence**:
+
+*   **Laravel Boost**: O módulo `___analysis` sabe consultar o banco de dados e logs da aplicação via MCP.
+*   **ClickUp**: O módulo `___tasks` sabe ler e escrever tarefas diretamente no ClickUp via MCP.
+
+> *Este sistema é mantido pela própria Inteligência Artificial sob supervisão humana.*

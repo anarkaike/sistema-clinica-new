@@ -12,13 +12,13 @@ Workflow principal para navegação e execução do ciclo completo de tasks do s
 ### 1. 🎯 Verificar Status Atual
 ```bash
 # Verificar tasks em desenvolvimento
-find .ai-doc/tasks/33--in-dev/ -name "*.md" | wc -l
+find .ai-doc/data/tasks/33--in-dev/ -name "*.md" | wc -l
 
 # Verificar tasks no backlog
-find .ai-doc/tasks/55--backlog/ -name "*.md" | wc -l
+find .ai-doc/data/tasks/55--backlog/ -name "*.md" | wc -l
 
 # Verificar tasks concluídas
-find .ai-doc/tasks/77--done/ -name "*.md" | wc -l
+find .ai-doc/data/tasks/77--done/ -name "*.md" | wc -l
 ```
 
 ### 2. 📋 Pegar Próxima Task

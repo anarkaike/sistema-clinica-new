@@ -17,13 +17,13 @@ Ao receber uma solicitação de análise ou ao iniciar um novo contexto:
     *   Isso define quais outros scanners devem ser ativados.
 
 2.  **Execução de Scanners Específicos:**
-    *   Se Laravel detectado -> Execute `scanner--laravel.md`.
+    *   Se Laravel detectado -> Execute `scanner--laravel.md` e consulte os playbooks do módulo `___laravel` para usar o MCP (Laravel Boost).
     *   Se Vue detectado -> Execute `scanner--vue.md`.
     *   Se Infra detectada -> Execute `scanner--infra.md`.
 
 3.  **Consolidação (Output):**
-    *   **Para Estado Perene:** Atualize o arquivo `.ai-doc/analysis/active-state.json` usando o template `tech-profile.json`.
-    *   **Para Relatório Pontual:** Crie um arquivo em `.ai-doc/analysis/findings/` com o padrão `analysis--[topico]--[data].md`.
+    *   **Para Estado Perene:** Atualize o arquivo `.ai-doc/data/analysis/active-state.json` usando o template `tech-profile.json`. Se o arquivo não existir, copie o template da pasta `templates/` antes de preencher.
+    *   **Para Relatório Pontual:** Crie um arquivo em `.ai-doc/data/analysis/findings/` com o padrão `analysis--[topico]--[data].md`.
 
 ---
 
@@ -35,6 +35,7 @@ Ao receber uma solicitação de análise ou ao iniciar um novo contexto:
 | `scanner--laravel.md` | `composer.json` tem `laravel/framework` | Estrutura de Pastas, Models, Rotas, Pacotes. |
 | `scanner--vue.md` | `package.json` tem `vue` | Components, Stores, Router, Build Tool. |
 | `scanner--docs.md` | Sob demanda | Comparar código existente vs documentação em `.ai-doc/`. |
+| *Templates* (`templates/`) | Sempre | Use `tmp--analytics--scanner.md` e `tech-profile.json` como base ao criar novos scanners/cache. |
 
 ---
 
@@ -51,4 +52,13 @@ Ao receber uma solicitação de análise ou ao iniciar um novo contexto:
 
 ## 🧩 Active State (DNA do Projeto)
 O arquivo `active-state.json` na raiz deste módulo deve refletir a **realidade atual** do código.
+Se não existir, inicialize a partir de `templates/tech-profile.json`.
 Ele serve como "Cache de Contexto" para não precisarmos reler todo o código a cada prompt.
+
+---
+
+## 📁 Estrutura do Módulo
+- `scanners/`: scanners padronizados (use o template `tmp--analytics--scanner.md` para novos).
+- `tools/`: playbooks de ações (QA Lint, Health Check, etc.).
+- `templates/`: modelos de scanners e do `tech-profile`.
+- `scripts/`: reservado para utilitários internos (registre README se adicionar scripts).

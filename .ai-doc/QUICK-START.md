@@ -1,6 +1,6 @@
 # Quick Start - AI-Doc Kernel
 
-> 🍞 **Caminho**: [Home](../README.md) > [Docs](docs/README.md) > Quick Start
+> 🍞 **Caminho**: [Home](../README.md) > [Docs](../docs/README.md) > Quick Start
 
 ## 🎯 Objetivo
 Em 10 minutos você estará criando tasks e usando o kernel como um agente IA ou desenvolvedor humano.
@@ -58,7 +58,7 @@ npm run ai:sprint:active
 
 ### Validar estrutura
 ```bash
-npm run ai:validate-tasks
+npm run ai:lint
 ```
 
 ### Buscar conteúdo
@@ -84,7 +84,7 @@ sg docker -c "docker compose up -d"
 ### Problema: Task não aparece
 ```bash
 # Verifique se está na pasta correta
-ls .ai-doc/tasks/33--in-dev/
+ls .ai-doc/data/tasks/33--in-dev/
 
 # Valide estrutura
 npm run ai:validate-tasks
@@ -111,20 +111,21 @@ Você agora está pronto para:
 
 ### Próximos Passos
 1. Explore a documentação em `docs/`
-2. Verifique tasks em `22--get-a-new-task/`
+2. Verifique tasks em `.ai-doc/data/tasks/`
 3. Comece a desenvolver!
 
 ---
 
-## 📚 Recursos Adicionais
+## Recursos Adicionais
 
-- [Manual do Operador](../.ai-doc/manual/README.md) – Para entender a metodologia
-- [Gestão de Tasks](../.ai-doc/tasks/README.md) – Fluxo completo
-- [Templates](../.ai-doc/templates/README.md) – Modelos para acelerar
+- [Kernel (.ai-doc)](../.ai-doc/README.md) – Visão geral e comandos do kernel
+- [Gestão de Tasks](../.ai-doc/data/tasks/README.md) – Fluxo completo
+- [Templates](../.ai-doc/ai-modules/___templates/assets/README.md) – Modelos padronizados (SSoT)
+- [QA Lint](../.ai-doc/ai-modules/___analysis/tools/tool--qa-lint.md) – Como rodar e interpretar o relatório em `.ai-doc/data/reports/lint-report.md`
 
 ---
 
-## 🤝 Precisa de Ajuda?
+## Precisa de Ajuda?
 
 Use o comando de busca:
 ```bash

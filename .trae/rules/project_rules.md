@@ -515,7 +515,6 @@ You have access to a library of specialized protocols in `.ai-doc/actions/`. Use
 | **ai-system-clickup-sync** | [.ai-doc/actions/ACTION--SYSTEM--clickup-sync.md](.ai-doc/actions/ACTION--SYSTEM--clickup-sync.md) | ACTION--SYSTEM--clickup-sync (Action) |
 | **ai-create-agent** | [.ai-doc/actions/ACTION--SYSTEM--create-ai-agent.md](.ai-doc/actions/ACTION--SYSTEM--create-ai-agent.md) | 🧬 Protocolo: Criar Nova IA |
 | **ai-persona** | [.ai-doc/actions/ACTION--SYSTEM--embody-persona.md](.ai-doc/actions/ACTION--SYSTEM--embody-persona.md) | 🎭 Protocolo: Incorporar IA |
-| **ai-system-export-kernel** | [.ai-doc/actions/ACTION--SYSTEM--export-kernel.md](.ai-doc/actions/ACTION--SYSTEM--export-kernel.md) | 📦 Protocolo: Exportar Kernel da IA (Clean Install) |
 | **ai-gen-docs** | [.ai-doc/actions/ACTION--SYSTEM--generate-docs-structure.md](.ai-doc/actions/ACTION--SYSTEM--generate-docs-structure.md) | 🏗️ Action: Gerar Documentação |
 | **ai-migrate-refs** | [.ai-doc/actions/ACTION--SYSTEM--migrate-references.md](.ai-doc/actions/ACTION--SYSTEM--migrate-references.md) | 📦 Action: Migrar Referências (Rename) |
 | **ai-migrate-tpl** | [.ai-doc/actions/ACTION--SYSTEM--migrate-template-type.md](.ai-doc/actions/ACTION--SYSTEM--migrate-template-type.md) | 🏷️ Action: Migrar Tipos de Template |

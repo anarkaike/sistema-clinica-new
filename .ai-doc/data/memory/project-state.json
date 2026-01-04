@@ -1,12 +1,16 @@
 {
-  "project_name": "Alpha Clínica",
-  "current_phase": "Development",
+  "project_name": "Sistema Clínica",
+  "current_phase": "Wave 1 - AI-GAARA",
   "sprint": {
-    "number": 1,
-    "goal": "Estabelecer a base do sistema e a arquitetura de IA",
-    "start_date": "2025-01-01",
-    "end_date": "2025-01-14"
+    "number": 5,
+    "goal": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria",
+    "start_date": "2026-01-04",
+    "end_date": "2026-01-18"
   },
-  "active_task": null,
-  "last_updated": "2025-12-30"
+  "active_task": "wave-1-ai-gaara",
+  "active_epics": [
+    "EPIC-2026-WAVE-1-AI-GAARA"
+  ],
+  "last_updated": "2026-01-04",
+  "last_boot": "2026-01-04T22:10:00Z"
 }

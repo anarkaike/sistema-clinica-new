@@ -6,9 +6,9 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PROJECT_ROOT = path.resolve(__dirname, '../../../');
-const OUTPUT_FILE = path.join(PROJECT_ROOT, '.ai-doc/reports/project-context-summary.txt');
-const CONFIG_FILE = path.join(PROJECT_ROOT, '.ai-doc/memory/system-config.json');
+const PROJECT_ROOT = path.resolve(__dirname, '../../../../');
+const OUTPUT_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/reports/project-context-summary.txt');
+const CONFIG_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/memory/system-config.json');
 
 function getGitSummary() {
     try {
@@ -51,17 +51,17 @@ function getDirectoryStructure(dir, depth = 0, maxDepth = 2) {
     if (depth > maxDepth) return '';
     let output = '';
     const prefix = '  '.repeat(depth);
-    
+
     try {
         const items = fs.readdirSync(dir, { withFileTypes: true });
         for (const item of items) {
             if (item.name.startsWith('.') || item.name === 'node_modules' || item.name === 'vendor') continue;
-            
+
             if (item.isDirectory()) {
                 output += `${prefix}📁 ${item.name}/\n`;
                 output += getDirectoryStructure(path.join(dir, item.name), depth + 1, maxDepth);
             } else {
-                if (depth <= 1) { 
+                if (depth <= 1) {
                     output += `${prefix}📄 ${item.name}\n`;
                 }
             }
@@ -74,7 +74,7 @@ function getDirectoryStructure(dir, depth = 0, maxDepth = 2) {
 
 function main() {
     console.log('🔍 Analyzing Project Structure...');
-    
+
     const packageJson = path.join(PROJECT_ROOT, 'package.json');
     const composerJson = path.join(PROJECT_ROOT, 'composer.json');
 
@@ -110,7 +110,7 @@ function main() {
 
     fs.writeFileSync(OUTPUT_FILE, summary);
     console.log(`✅ Summary generated at: ${OUTPUT_FILE}`);
-    
+
     updateSystemConfig(state);
 }
 
