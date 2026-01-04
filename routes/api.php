@@ -53,9 +53,21 @@ Route::middleware(['api'])->group(function () {
     Route::post('v1/auth/forgot-password/cancel', [\App\Http\Controllers\Api\PasswordResetController::class, 'cancel']);
     Route::post('v1/auth/logout', [\App\Http\Controllers\Api\AuthController::class, 'logout'])->middleware('auth:sanctum');
     Route::get('v1/auth/session', [\App\Http\Controllers\Api\AuthController::class, 'session'])->middleware('auth:sanctum');
-    Route::get('v1/docs', fn () => response()->file(public_path('openapi.json')));
+    Route::get('v1/docs', fn () => response()->file(public_path('openapi.json')))
+        ->withoutMiddleware([
+            \App\Http\Middleware\EnsureAuthenticated::class,
+            'auth:sanctum',
+            \App\Http\Middleware\TenantRequestContext::class,
+            \App\Http\Middleware\LocaleMiddleware::class,
+        ]);
 
-    Route::get('v1/docs/ui', fn () => response()->file(public_path('swagger.html')));
+    Route::get('v1/docs/ui', fn () => response()->file(public_path('swagger.html')))
+        ->withoutMiddleware([
+            \App\Http\Middleware\EnsureAuthenticated::class,
+            'auth:sanctum',
+            \App\Http\Middleware\TenantRequestContext::class,
+            \App\Http\Middleware\LocaleMiddleware::class,
+        ]);
 
     Route::get('v1/docs/error', fn () => response()->json([
         'type' => 'about:blank',
