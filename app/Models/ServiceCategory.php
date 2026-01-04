@@ -31,6 +31,8 @@ class ServiceCategory extends Model
 
     protected $casts = ['is_active' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
+    protected array $translatable = ['name'];
+
     public function marketVertical()
     {
         return $this->belongsTo(\App\Models\MarketVertical::class, 'market_vertical_id', 'market_vertical_id');
