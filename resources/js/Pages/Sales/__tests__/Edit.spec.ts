@@ -6,6 +6,13 @@ vi.mock('@components/ui/LocaleSwitcher.vue', () => ({ default: { template: '<div
 vi.mock('@components/layout/AppShell.vue', () => ({ default: { template: '<div><slot /></div>' } }))
 vi.mock('@/stores/locale', () => ({ useLocaleStore: () => ({ current: 'pt-BR', set: () => {} }) }))
 vi.mock('@inertiajs/vue3', () => ({ router: { visit: vi.fn() }, usePage: () => ({ props: { id: 7 } }) }))
+vi.mock('@services/http', () => ({
+  getJSON: vi.fn().mockResolvedValue({ data: {}, meta: {} }),
+  getJSONNoCache: vi.fn().mockResolvedValue({ data: {}, meta: {} }),
+  postJSON: vi.fn().mockResolvedValue({ data: {} }),
+  putJSON: vi.fn().mockResolvedValue({ data: {} }),
+  deleteJSON: vi.fn().mockResolvedValue({})
+}))
 vi.mock('../../modules/sales/data/queries', () => ({ useSaleById: () => ({ refetch: vi.fn().mockResolvedValue({ data: { value: { id: 7, total_amount: 120, discount_amount: 20, final_amount: 100, status: 'paid', notes: 'PIX' } } }) }), useUpdateSale: () => ({ mutateAsync: vi.fn().mockResolvedValue({}) }) }))
 import Edit from '../Edit.vue'
 
