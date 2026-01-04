@@ -45,6 +45,12 @@ const wrapperStyle = computed(() => {
   const end = props.overrideEnd || 'var(--card-grad-end, var(--card-base, #FFFFFF))'
   const angle = props.overrideAngle !== undefined ? `${props.overrideAngle}deg` : 'var(--card-grad-angle, 0deg)'
   const styleBase: any = {
+    '--card-base': 'var(--card-base)',
+    '--card-text': 'var(--card-text)',
+    '--card-border': 'var(--card-border)',
+    '--card-grad-start': 'var(--card-grad-start)',
+    '--card-grad-end': 'var(--card-grad-end)',
+    '--card-grad-angle': 'var(--card-grad-angle)',
     borderColor: border,
     color: text,
     backgroundColor: base,
@@ -62,6 +68,12 @@ const headerStyle = computed(() => {
   const end = props.overrideHeaderEnd || 'var(--card-header-grad-end, var(--card-header-base, var(--card-base, #FFFFFF)))'
   const angle = props.overrideHeaderAngle !== undefined ? `${props.overrideHeaderAngle}deg` : 'var(--card-header-grad-angle, 0deg)'
   const styleBase: any = {
+    '--card-header-base': 'var(--card-header-base)',
+    '--card-header-text': 'var(--card-header-text)',
+    '--card-header-border': 'var(--card-header-border)',
+    '--card-header-grad-start': 'var(--card-header-grad-start)',
+    '--card-header-grad-end': 'var(--card-header-grad-end)',
+    '--card-header-grad-angle': 'var(--card-header-grad-angle)',
     borderColor: border,
     color: text,
     backgroundColor: base,
