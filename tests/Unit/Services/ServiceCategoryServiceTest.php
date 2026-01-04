@@ -16,9 +16,12 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Mockery;
 use Tests\TestCase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class ServiceCategoryServiceTest extends TestCase
 {
+    use RefreshDatabase;
+
     protected ServiceCategoryRepositoryInterface $repository;
 
     protected ServiceCategoryService $service;
