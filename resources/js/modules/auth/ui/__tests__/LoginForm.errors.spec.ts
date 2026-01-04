@@ -4,7 +4,9 @@ import Antd from 'ant-design-vue'
 import { i18n } from '@/i18n'
 
 vi.mock('../../data/api', () => ({
-  login: vi.fn(async () => null)
+  login: vi.fn().mockImplementation(async () => {
+    throw { response: { data: { message: 'Credenciais inválidas' } } }
+  })
 }))
 vi.mock('@/stores/auth.js', () => ({
   useAuthStore: () => ({ setSession: vi.fn(), clearSession: vi.fn() })
@@ -18,6 +20,11 @@ describe('LoginForm errors', () => {
     await w.find('#email').setValue('a@a.com')
     await w.find('#password').setValue('12345678')
     await (w.vm as any).submit()
-    expect(w.text()).toContain(i18n.global.t('auth.loginFailed') as string)
+    // Espera o DOM atualizar
+    await w.vm.$nextTick()
+    await w.vm.$nextTick()
+    await w.vm.$nextTick()
+    
+    expect(w.text()).toContain('Credenciais inválidas')
   })
 })
