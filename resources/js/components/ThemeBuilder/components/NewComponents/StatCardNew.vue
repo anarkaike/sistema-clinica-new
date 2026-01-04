@@ -116,6 +116,8 @@ const badgeTint = computed(() => {
 const badgeClass = computed(() => `inline-flex items-center px-2 py-[2px] rounded-full text-xs font-medium ${badgeTint.value.bg} ${badgeTint.value.fg}`)
 
 const badgeStyle = computed(() => ({
+  '--badge-bg': 'var(--badge-bg)',
+  '--badge-fg': 'var(--badge-fg)',
   backgroundColor: 'var(--badge-bg, transparent)',
   color: 'var(--badge-fg, inherit)'
 }))
