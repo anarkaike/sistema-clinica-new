@@ -5,7 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Traits\ApiResponseTrait;
 use App\Services\TenantContext;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent.Model;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Orion\Http\Controllers\Controller;
 
@@ -17,7 +18,7 @@ class ResourceController extends Controller
 
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
     {
-        $query = $this->queryBuilder->buildQuery($this->newModelQuery(), $request);   
+        $query = $this->queryBuilder->buildQuery($this->newModelQuery(), $request);
         if (! $this->businessFilterEnabled()) {
             return $query;
         }
@@ -43,6 +44,30 @@ class ResourceController extends Controller
         }
 
         return $query;
+    }
+
+    protected function runFetchQuery(\Orion\Http\Requests\Request $request, Builder $query, $key): Model
+    {
+        Log::info('ResourceController::runFetchQuery.before', [
+            'controller' => static::class,
+            'request_path' => $request->path(),
+            'request_method' => $request->method(),
+            'x_business_id_header' => $request->header('X-Business-Id'),
+            'x_business_slug_header' => $request->header('X-Business-Slug'),
+            'tenant_context_business_id' => \App\Services\TenantContext::fromRequest($request)->businessId(),
+            'resolved_key' => $key,
+        ]);
+
+        $model = parent::runFetchQuery($request, $query, $key);
+
+        Log::info('ResourceController::runFetchQuery.after', [
+            'controller' => static::class,
+            'resolved_key' => $model?->{$model?->getKeyName() ?? 'id'},
+            'model_class' => get_class($model),
+            'model_business_id' => $model->business_id ?? null,
+        ]);
+
+        return $model;
     }
 
     protected function businessFilterEnabled(): bool
