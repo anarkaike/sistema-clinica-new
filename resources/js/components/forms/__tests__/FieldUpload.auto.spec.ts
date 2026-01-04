@@ -24,7 +24,8 @@ describe('FieldUpload auto mode', () => {
       }
     })
     const vm: any = wrapper.vm
-    const fakeFile: any = { name: 'img.png', uid: 'u1', size: 10, type: 'image/png' }
+    const fakeBlob = new Blob(['data'], { type: 'image/png' })
+    const fakeFile: any = Object.assign(fakeBlob, { name: 'img.png', uid: 'u1', size: fakeBlob.size, type: 'image/png' })
     await vm.beforeUploadToApi(fakeFile)
     const { http } = await import('@/services/http')
     expect(http.post).toHaveBeenCalledTimes(1)
