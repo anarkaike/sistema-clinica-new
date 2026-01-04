@@ -35,7 +35,7 @@ class ServiceCategory extends Model
 
     public function translations()
     {
-        return $this->hasMany(\App\Models\ServiceCategoryTranslation::class, 'service_categorie_id', 'service_categorie_id');
+        return $this->hasMany(\App\Models\ServiceCategoryTranslation::class, 'item_id', 'service_categorie_id');
     }
 
     public function marketVertical()

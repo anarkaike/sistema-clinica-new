@@ -21,6 +21,7 @@ class ServiceCategoryPerformanceTest extends TestCase
 
     protected function bootTenant(): array
     {
+        ServiceCategory::query()->delete();
         $mv = MarketVertical::factory()->create([
             'key' => 'test-'.time().'-'.uniqid(),
         ]);
