@@ -3,7 +3,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import matter from 'gray-matter';
 
-const PROJECT_ROOT = path.resolve(process.cwd(), '..', '..', '..');
+const PROJECT_ROOT = process.cwd();
 const TASKS_ROOT = path.join(PROJECT_ROOT, '.ai-doc/data/tasks');
 const TEMPLATE_FILE = path.join(PROJECT_ROOT, '.ai-doc/ai-modules/___reports/templates/tmp--reports--dashboard.md');
 const OUTPUT_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/reports/dashboard-report.md');
