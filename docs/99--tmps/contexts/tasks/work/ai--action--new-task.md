@@ -17,35 +17,27 @@ Pergunte ao usuário as seguintes informações (uma pergunta por vez ou em bloc
 1.  **Título da Task**: Um nome curto e descritivo (ex: "Implementar Login Social").
 2.  **Objetivo Principal**: O que deve ser alcançado?
 3.  **Persona (Opcional)**: Qual IA deve assumir a task?
-    *   *Instrução*: Leia a pasta `.ai-doc/tasks/11--coffe-break/identifications/` e liste as opções disponíveis enumeradas uma abaixo da outra (ex: 1. Naruto, 2. Sasuke...).
+    *   *Instrução*: Liste as opções via `npm run ai:list-ids` (SSoT: `.ai-doc/data/identity/identities.json`).
     *   *Opção Extra*: Adicione uma última opção "Criar Nova IA" (Se escolhida, sugira executar a action `CRIAR IA NOVA`).
     *   *Sugestão*: Se não informado, sugira com base no tipo da task (ex: Sasuke para Backend/Segurança).
 4.  **Tipo de Task**: Feature, Bugfix, Refactor, Test, Docs?
 
 ### 2. 🕵️ Verificação de Duplicidade e Contexto
 
-Antes de criar o arquivo, verifique se a task já existe ou se há material de análise prévio:
-
-1.  **Busca**: Pesquise por palavras-chave do título/objetivo em toda a pasta `.ai-doc/tasks/`.
-2.  **Cenário A: Encontrado em Backlog ou Análises**
-    *   **Onde**: `.ai-doc/analysis/*` (procure por arquivos com 'analise' no nome ou em `docs/00--backlog/` se existir).
-    *   **Ação**: **NÃO CRIE** um arquivo duplicado se for apenas uma evolução direta.
-    *   **Procedimento**:
-        1.  Crie a nova task normalmente (passo 3).
-        2.  **Copie** todo o conteúdo útil do arquivo de análise/backlog encontrado.
-        3.  Insira esse conteúdo em uma nova seção na nova task chamada `## 📚 Contexto Herdado (Análise/Backlog)`.
-        4.  (Opcional) Marque o arquivo original como "Migrado para [Link da Nova Task]" ou mova-o para uma pasta de arquivo se apropriado.
-        5.  Delete o arquivo de origem (se for um arquivo temporário ou obsoleto).
-
-3.  **Cenário B: Encontrado em New, In-Dev ou Done**
-    *   *Onde*: `55--new`, `33--in-dev`, `77--done`.
-    *   *Ação*: **NÃO CRIE** um novo arquivo.
-    *   *Procedimento*:
-        1.  Leia o arquivo existente.
-        2.  Compare o objetivo da nova solicitação com o conteúdo atual.
-        3.  **Se for o mesmo escopo**: Atualize o arquivo existente (adicione novas instruções, checklists ou atualize o status).
-        4.  **Se for uma extensão**: Adicione uma nova seção `## 🔄 Atualização {DATA}` com os novos requisitos.
-        5.  **Se o arquivo existente estiver "Done" mas a tarefa voltou**: Mova-o de volta para `33--in-dev` (ou `55--new`), atualize o status no Frontmatter e adicione as novas pendências.
+1. **Busca**: Pesquise por palavras-chave do título/objetivo na fila ativa (`.ai-doc/data/tasks/`).
+2. **Cenário A: Encontrado em análises/backlog histórico**
+   - **Onde**: `.ai-doc/data/analysis/findings/` ou `docs/99--tmps/contexts/...`.
+   - **Procedimento**:
+     1. Crie o novo arquivo (passo 3) apenas se for uma evolução real.
+     2. Copie o conteúdo útil para a seção `## 📚 Contexto Herdado`.
+     3. Referencie a origem nos links e arquive o arquivo antigo, se aplicável.
+3. **Cenário B: Já existe task ativa igual**
+   - *Onde*: na própria fila `.ai-doc/data/tasks/`.
+   - *Ação*: **não crie duplicado**.
+   - *Procedimento*:
+     1. Abra o arquivo existente.
+     2. Se for o mesmo escopo, atualize frontmatter/checklist e registre a nova iteração com `## 🔄 Atualização {DATA}`.
+     3. Se estava `done` mas voltou, apenas reabra (status `in_progress`) mantendo o mesmo arquivo.
 
 ### 3. �️ Mapeamento de Contexto (Obrigatório)
 
@@ -68,27 +60,33 @@ Durante a criação da task, você **DEVE** buscar conexões em todo o projeto e
 - [Nome do Arquivo](caminho) - *O que é?*
 ```
 
-### 4. � Definição de Caminho
+### 4. 🗂️ Definição de Caminho
 
-Se a task não existir (ou for criada a partir de backlog/análise), defina o nome do arquivo:
+Fila única ⇒ o arquivo fica diretamente em `.ai-doc/data/tasks/`.
 
-*   **Padrão**: `.ai-doc/tasks/33--in-dev/AI-{PERSONA}--TASK-{YYYYMMDD}--{TIPO-TASK}--{TITULO-SLUG}.md`
-*   **Exemplo**: `.ai-doc/tasks/33--in-dev/AI-SASUKE--TASK-20251228--feature--implementar-login-social.md`
-*   **Exemplo**: `.ai-doc/tasks/33--in-dev/AI-SAKURA--TASK-20251228--bugfix--corrigir-bug-login.md`
-*   **Exemplo**: `.ai-doc/tasks/33--in-dev/AI-JIRAYA--TASK-20251228--test--corrigir-teste-de-login.md`
+* **Padrão**: `.ai-doc/data/tasks/AI-{PERSONA}--TASK-{YYYYMMDD}-{slug}.md`
+* **Slug**: derive do título em minúsculas com `-` (sem `--tipo--`).
+* **Exemplos**:
+  * `.ai-doc/data/tasks/AI-SASUKE--TASK-20260104-login-social.md`
+  * `.ai-doc/data/tasks/AI-SAKURA--TASK-20260104-bug-login.md`
+  * Para desenvolvedor humano: `DEV-JUNIO--TASK-20260104-ajuste-relatorio.md`
 
 ### 5. 📄 Geração do Arquivo
 
-Crie o arquivo usando o template padrão de tasks (`.ai-doc/templates/TPL--TASK--feature.md` ou equivalente).
+Use o template `.ai-doc/ai-modules/___tasks/template.md` com os campos exigidos pela fila única:
 
-**Conteúdo Obrigatório no Frontmatter:**
 ```yaml
 ---
-type: task
+type: task-{feature|bug|analysis|ae}
+title: {Título descritivo}
+description: {Resumo curto}
+owner: AI-{PERSONA}
 status: in_progress
 priority: medium
-owner: AI-{PERSONA} ({USER_NAME})
 start_date: {YYYY-MM-DD}
+links:
+  - label: ClickUp
+    url: https://app.clickup.com/...
 ---
 ```
 
@@ -101,5 +99,6 @@ start_date: {YYYY-MM-DD}
 ### 6. 🚀 Próximos Passos
 
 Após criar o arquivo:
-1.  Confirme a criação para o usuário com o link do arquivo.
-2.  Pergunte: *"Deseja que eu comece a executar o primeiro item do checklist agora?"*
+1. Confirme a criação com o caminho completo e link relevante.
+2. Pergunte: *"Deseja que eu assuma esta task agora ou deixo livre na fila?"*
+3. Registre no Coffee Break, se fizer sentido, quem pegou a task e qual o foco inicial.

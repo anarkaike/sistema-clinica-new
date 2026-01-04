@@ -13,37 +13,37 @@
           "files": [
             {
               "name": "ACTION--SPACE--scaffold.md",
-              "description": "Checklist operacional para criação de tasks/análises",
+              "description": "Hub operacional para criação de tasks/análises",
               "path": ".ai-doc/ACTION--SPACE--scaffold.md"
             },
             {
               "name": "ACTION--SPACE--quality.md",
-              "description": "Fluxo de QA com lint, dashboard e playbooks",
+              "description": "Centro de QA para lint, health-check e dashboards",
               "path": ".ai-doc/ACTION--SPACE--quality.md"
             },
             {
               "name": "ACTION--SPACE--knowledge.md",
-              "description": "Mapa de navegação da base de conhecimento",
+              "description": "Mapa rápido da base de conhecimento",
               "path": ".ai-doc/ACTION--SPACE--knowledge.md"
             },
             {
               "name": "ACTION--SYSTEM--self-check.md",
-              "description": "Playbook de verificação rápida",
+              "description": "Checklist de verificação rápida",
               "path": ".ai-doc/actions/ACTION--SYSTEM--self-check.md"
             },
             {
               "name": "ACTION--QA--health-check.md",
-              "description": "Diagnóstico completo de saúde",
+              "description": "Playbook completo de health check",
               "path": ".ai-doc/actions/ACTION--QA--health-check.md"
             },
             {
               "name": "analysis/README.md",
-              "description": "Checklist de arquivamento de análises",
+              "description": "Governança das análises (arquivamento e fluxo)",
               "path": ".ai-doc/analysis/README.md"
             },
             {
               "name": "scripts/README.md",
-              "description": "Tabela de comandos oficiais dos scripts",
+              "description": "Índice dos scripts oficiais do kernel",
               "path": ".ai-doc/scripts/README.md"
             }
           ]

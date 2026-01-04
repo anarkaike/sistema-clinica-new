@@ -1,198 +1,179 @@
 import fs from 'fs';
 import path from 'path';
+import matter from 'gray-matter';
 
 /**
- * Analisador de Distribuição de Tasks
- * 
- * Gera relatório completo sobre distribuição de tasks no sistema
- * Identifica gargalos, inconsistências e oportunidades de otimização
+ * Analisador de Distribuição de Tasks (Single Queue)
+ *
+ * Lê todos os arquivos ativos em `.ai-doc/data/tasks/` e gera métricas
+ * para monitorar saúde da fila única (status, agentes, qualidade, WIP).
  */
 
-const TASKS_ROOT = path.resolve(process.cwd(), '.ai-doc/tasks');
+const TASKS_ROOT = path.resolve(process.cwd(), '.ai-doc/data/tasks');
+const REQUIRED_SECTIONS = ['## Contexto', '## Passo a Passo', '## DoD'];
+const STATUS_ALLOWLIST = ['in_progress', 'blocked', 'waiting', 'review', 'done'];
 
 class TaskAnalyzer {
     constructor() {
         this.stats = {
             total: 0,
-            byFolder: {},
-            byAgent: {},
             byStatus: {},
+            byAgent: {},
+            missingOwner: 0,
+            missingSections: 0,
+            missingLinks: 0,
             emptyFiles: 0,
             largeFiles: 0,
-            inconsistent: 0
+            staleTasks: 0,
+            doneInsideQueue: 0
         };
+        this.now = new Date();
     }
 
     analyze() {
-        console.log('🔍 Analisando distribuição de tasks...\n');
-        
-        this.analyzeFolders();
-        this.analyzeFiles();
+        console.log('🔍 Analisando fila única de tasks...\n');
+
+        const files = this.listTaskFiles();
+        if (files.length === 0) {
+            console.log('ℹ️  Nenhum arquivo ativo em .ai-doc/data/tasks/. Nada para analisar.');
+            return;
+        }
+
+        files.forEach(file => this.inspectFile(file));
         this.generateReport();
         this.generateRecommendations();
     }
 
-    analyzeFolders() {
-        const folders = ['11--coffe-break', '22--get-a-new-task', '33--in-dev', '55--backlog', '77--done'];
-        
-        folders.forEach(folder => {
-            const folderPath = path.join(TASKS_ROOT, folder);
-            if (fs.existsSync(folderPath)) {
-                const files = fs.readdirSync(folderPath).filter(f => f.endsWith('.md'));
-                this.stats.byFolder[folder] = files.length;
-                this.stats.total += files.length;
-            }
-        });
+    listTaskFiles() {
+        if (!fs.existsSync(TASKS_ROOT)) {
+            console.error(`❌ Diretório de tasks não encontrado: ${TASKS_ROOT}`);
+            return [];
+        }
+
+        return fs.readdirSync(TASKS_ROOT)
+            .filter(name => name.endsWith('.md') && name.toLowerCase() !== 'readme.md')
+            .map(name => ({
+                name,
+                fullPath: path.join(TASKS_ROOT, name),
+                stats: fs.statSync(path.join(TASKS_ROOT, name))
+            }));
     }
 
-    analyzeFiles() {
-        const allFolders = ['11--coffe-break', '22--get-a-new-task', '33--in-dev', '55--backlog', '77--done'];
-        
-        allFolders.forEach(folder => {
-            const folderPath = path.join(TASKS_ROOT, folder);
-            if (!fs.existsSync(folderPath)) return;
-            
-            const files = fs.readdirSync(folderPath).filter(f => f.endsWith('.md'));
-            
-            files.forEach(file => {
-                const filePath = path.join(folderPath, file);
-                const content = fs.readFileSync(filePath, 'utf8');
-                const stats = fs.statSync(filePath);
-                
-                // Análise de conteúdo
-                if (content.trim().length === 0) {
-                    this.stats.emptyFiles++;
-                }
-                
-                if (stats.size > 50000) { // 50KB+
-                    this.stats.largeFiles++;
-                }
-                
-                // Análise de agente
-                const agentMatch = file.match(/^(AI-[A-Z-]+)/);
-                if (agentMatch) {
-                    const agent = agentMatch[1];
-                    this.stats.byAgent[agent] = (this.stats.byAgent[agent] || 0) + 1;
-                } else {
-                    this.stats.inconsistent++;
-                }
-                
-                // Análise de status
-                if (content.includes('status: active')) {
-                    this.stats.byStatus.active = (this.stats.byStatus.active || 0) + 1;
-                } else if (content.includes('status: done')) {
-                    this.stats.byStatus.done = (this.stats.byStatus.done || 0) + 1;
-                }
-            });
-        });
+    inspectFile(file) {
+        const content = fs.readFileSync(file.fullPath, 'utf8');
+        const { data: frontmatter } = matter(content);
+
+        this.stats.total += 1;
+
+        // Conteúdo
+        if (!content.trim()) {
+            this.stats.emptyFiles += 1;
+        }
+        if (file.stats.size > 50 * 1024) {
+            this.stats.largeFiles += 1;
+        }
+
+        // Agente via filename
+        const agentMatch = file.name.match(/^(AI-[A-Z0-9-]+|DEV-[A-Z0-9-]+|AE--AI-[A-Z0-9-]+|AE--)/);
+        const agent = agentMatch ? agentMatch[1] : 'UNKNOWN';
+        this.stats.byAgent[agent] = (this.stats.byAgent[agent] || 0) + 1;
+
+        if (agent === 'UNKNOWN') {
+            this.stats.missingOwner += 1;
+        } else if (!frontmatter.owner) {
+            this.stats.missingOwner += 1;
+        }
+
+        // Status
+        const status = frontmatter.status && STATUS_ALLOWLIST.includes(frontmatter.status)
+            ? frontmatter.status
+            : 'unknown';
+        this.stats.byStatus[status] = (this.stats.byStatus[status] || 0) + 1;
+
+        if (status === 'done') {
+            this.stats.doneInsideQueue += 1;
+        }
+
+        // Seções obrigatórias
+        const hasSections = REQUIRED_SECTIONS.every(section => content.includes(section));
+        if (!hasSections) {
+            this.stats.missingSections += 1;
+        }
+
+        if (!content.includes('## Entregas') && !content.includes('## Entregas & Links')) {
+            this.stats.missingLinks += 1;
+        }
+
+        // Task parada (7 dias sem update e não done)
+        const updatedAt = file.stats.mtime;
+        const diffDays = (this.now - updatedAt) / (1000 * 60 * 60 * 24);
+        if (diffDays >= 7 && status !== 'done') {
+            this.stats.staleTasks += 1;
+        }
     }
 
     generateReport() {
-        console.log('📊 RELATÓRIO DE DISTRIBUIÇÃO DE TASKS\n');
-        console.log(`📁 Total Geral: ${this.stats.total} arquivos\n`);
-        
-        // Distribuição por pasta
-        console.log('📂 Distribuição por Pasta:');
-        Object.entries(this.stats.byFolder).forEach(([folder, count]) => {
-            const percentage = ((count / this.stats.total) * 100).toFixed(1);
-            const status = this.getFolderStatus(folder, percentage);
-            console.log(`  ${folder}: ${count} arquivos (${percentage}%) ${status}`);
-        });
-        
-        console.log('\n🤖 Distribuição por Agente:');
+        console.log('📊 RELATÓRIO – FILA ÚNICA DE TASKS\n');
+        console.log(`📁 Total de arquivos ativos: ${this.stats.total}\n`);
+
+        console.log('🎯 Distribuição por Status:');
+        Object.entries(this.stats.byStatus)
+            .sort(([, a], [, b]) => b - a)
+            .forEach(([status, count]) => {
+                const percentage = ((count / this.stats.total) * 100).toFixed(1);
+                console.log(`  • ${status.padEnd(11)} ${count} (${percentage}%)`);
+            });
+
+        console.log('\n🤖 Top Agentes na fila:');
         Object.entries(this.stats.byAgent)
-            .sort(([,a], [,b]) => b - a)
+            .sort(([, a], [, b]) => b - a)
             .slice(0, 10)
             .forEach(([agent, count]) => {
-                console.log(`  ${agent}: ${count} tasks`);
+                console.log(`  • ${agent}: ${count} tasks`);
             });
-        
-        if (this.stats.inconsistent > 0) {
-            console.log(`\n⚠️  Tasks sem agente identificado: ${this.stats.inconsistent}`);
-        }
-        
-        // Métricas de qualidade
-        console.log('\n📈 Métricas de Qualidade:');
-        console.log(`  📄 Arquivos vazios: ${this.stats.emptyFiles}`);
-        console.log(`  📦 Arquivos grandes (>50KB): ${this.stats.largeFiles}`);
-        console.log(`  🔄 Inconsistências: ${this.stats.inconsistent}`);
-        
-        // Status das tasks
-        if (Object.keys(this.stats.byStatus).length > 0) {
-            console.log('\n🎯 Status das Tasks:');
-            Object.entries(this.stats.byStatus).forEach(([status, count]) => {
-                console.log(`  ${status}: ${count}`);
-            });
-        }
-    }
 
-    getFolderStatus(folder, percentage) {
-        if (folder === '55--backlog' && percentage > 50) return '🔴 CRÍTICO';
-        if (folder === '33--in-dev' && percentage > 20) return '🟡 ATENÇÃO';
-        if (percentage < 5) return '🟢 OK';
-        return '⚪ NORMAL';
+        console.log('\n📈 Métricas de Qualidade:');
+        console.log(`  • Arquivos vazios: ${this.stats.emptyFiles}`);
+        console.log(`  • Arquivos grandes (>50KB): ${this.stats.largeFiles}`);
+        console.log(`  • Sem owner claro: ${this.stats.missingOwner}`);
+        console.log(`  • Sem seções obrigatórias: ${this.stats.missingSections}`);
+        console.log(`  • Sem bloco de entregas/links: ${this.stats.missingLinks}`);
+        console.log(`  • Stale (≥7d sem update): ${this.stats.staleTasks}`);
+        console.log(`  • Status 'done' ainda na fila: ${this.stats.doneInsideQueue}`);
     }
 
     generateRecommendations() {
-        console.log('\n💡 RECOMENDAÇÕES ESTRATÉGICAS\n');
-        
-        // Backlog analysis
-        const backlogCount = this.stats.byFolder['55--backlog'] || 0;
-        const backlogPercentage = ((backlogCount / this.stats.total) * 100);
-        
-        if (backlogPercentage > 50) {
-            console.log('🚨 BACKLOG CRÍTICO:');
-            console.log(`  • ${backlogCount} tasks paradas (${backlogPercentage.toFixed(1)}% do total)`);
-            console.log('  • Recomendação: Priorizar redistribuição imediata');
-            console.log('  • Ação: Mover tasks críticas para 33--in-dev');
+        console.log('\n💡 RECOMENDAÇÕES\n');
+
+        if (this.stats.doneInsideQueue > 0) {
+            console.log('✅  Remover tasks com status `done` da fila e mover entregas para ClickUp/doc apropriada.');
         }
-        
-        // Inconsistências
-        if (this.stats.inconsistent > 0) {
-            console.log('\n🔧 INCONSISTÊNCIAS:');
-            console.log(`  • ${this.stats.inconsistent} tasks sem prefixo AI-`);
-            console.log('  • Recomendação: Padronizar nomenclatura');
-            console.log('  • Ação: Adicionar prefixos adequados');
+
+        if (this.stats.staleTasks > 0) {
+            console.log(`⌛  ${this.stats.staleTasks} task(s) estagnadas há 7+ dias. Reavaliar prioridade ou desbloqueio.`);
         }
-        
-        // Balanceamento
-        const inDevCount = this.stats.byFolder['33--in-dev'] || 0;
-        if (inDevCount < 10 && backlogCount > 50) {
-            console.log('\n⚖️ BALANCEAMENTO:');
-            console.log('  • Poucas tasks em desenvolvimento vs. muitas no backlog');
-            console.log('  • Recomendação: Distribuir workload entre agentes');
-            console.log('  • Ação: Mover 20-30 tasks do backlog para in-dev');
+
+        if (this.stats.missingOwner > 0) {
+            console.log('👤  Existem tasks sem owner registrado (frontmatter ou prefixo). Padronize para manter rastreabilidade.');
         }
-        
-        // Agentes sobrecarregados
-        const agentEntries = Object.entries(this.stats.byAgent);
-        if (agentEntries.length > 0) {
-            const maxTasks = Math.max(...agentEntries.map(([, count]) => count));
-            const overloadedAgents = agentEntries.filter(([, count]) => count > maxTasks * 0.8);
-            
-            if (overloadedAgents.length > 0) {
-                console.log('\n👥 AGENTES SOBRECARREGADOS:');
-                overloadedAgents.forEach(([agent, count]) => {
-                    console.log(`  • ${agent}: ${count} tasks`);
-                });
-                console.log('  • Recomendação: Redistribuir workload');
-            }
+
+        if (this.stats.missingSections > 0) {
+            console.log('📝  Alguns arquivos não possuem as seções mínimas (Contexto / Passo a Passo / DoD). Atualize o template.');
         }
-        
-        // Qualidade dos arquivos
+
+        if (this.stats.missingLinks > 0) {
+            console.log('🔗  Adicione bloco “Entregas & Links” para facilitar integrações com ClickUp/PRs.');
+        }
+
         if (this.stats.emptyFiles > 0) {
-            console.log('\n📝 QUALIDADE DOS ARQUIVOS:');
-            console.log(`  • ${this.stats.emptyFiles} arquivos vazios encontrados`);
-            console.log('  • Recomendação: Remover ou preencher arquivos vazios');
+            console.log('⚠️  Há arquivos vazios na fila. Exclua ou preencha antes de continuar o trabalho.');
         }
-        
+
         if (this.stats.largeFiles > 0) {
-            console.log(`  • ${this.stats.largeFiles} arquivos muito grandes`);
-            console.log('  • Recomendação: Dividir tasks grandes ou otimizar conteúdo');
+            console.log('📦  Tasks enormes (>50KB) podem indicar necessidade de fatiar entregas.');
         }
     }
 }
 
-// Executar análise
 const analyzer = new TaskAnalyzer();
 analyzer.analyze();

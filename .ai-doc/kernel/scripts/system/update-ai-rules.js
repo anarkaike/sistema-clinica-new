@@ -14,7 +14,7 @@ const __dirname = path.dirname(__filename);
 // Configuração de caminhos
 const projectRoot = path.resolve(__dirname, '../../../');
 const aiInstructionsPath = path.join(projectRoot, '.ai-doc/ai-instructions.md');
-const actionsDir = path.join(projectRoot, '.ai-doc/instructions');
+const actionsDir = path.join(projectRoot, '.ai-doc/actions');
 const windsurfWorkflowsDir = path.join(projectRoot, '.windsurf/workflows');
 
 // Lista de integrações ativas
@@ -29,20 +29,14 @@ console.log('🤖 Syncing AI Agent Rules (Modular System)...');
 
 function getWorkflowName(filename) {
     const base = filename.replace('.md', '');
+    const normalized = base
+        .replace(/^ACTION--/i, '')
+        .split('--')
+        .map(part => part.trim().toLowerCase())
+        .filter(Boolean)
+        .join('-');
 
-    // Mapeamento dinâmico simples
-    // instruction--create-task -> ai-create-task
-    if (base.startsWith('instruction--')) {
-        return 'ai-' + base.replace('instruction--', '');
-    }
-    
-    // Fallback para legado
-    const parts = base.split('--');
-    if (parts.length >= 2) {
-        return `ai-${parts[parts.length-1].toLowerCase()}`;
-    }
-
-    return `ai-${base.toLowerCase()}`;
+    return `ai-${normalized || 'workflow'}`;
 }
 
 function generateWorkflowsSection() {
@@ -67,7 +61,7 @@ function generateWorkflowsSection() {
             console.error(`Error reading description for ${file}:`, error);
         }
 
-        section += `| **${name}** | [.ai-doc/instructions/${file}](.ai-doc/instructions/${file}) | ${desc} |\n`;
+        section += `| **${name}** | [.ai-doc/actions/${file}](.ai-doc/actions/${file}) | ${desc} |\n`;
     });
 
     return section;

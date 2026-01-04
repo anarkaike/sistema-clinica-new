@@ -15,46 +15,25 @@ status: completed
 
 ## 📋 Sumário Executivo
 
-Implementação de três AutoEvolutions (AE) para fortalecer a robustez e auditabilidade do sistema `.ai-doc`. As melhorias focaram em validação estrutural do kernel exportado, detecção de inconsistências em `tasks/` e rastreamento de movimentações para análise de produtividade.
+Implementação de AutoEvolutions (AE) para fortalecer a robustez e auditabilidade do sistema `.ai-doc`. As melhorias focaram em detecção de inconsistências em `tasks/` e rastreamento de movimentações para análise de produtividade.
 
-**Resultado**: Três scripts de validação/auditoria implementados, testados e integrados ao fluxo npm com documentação completa.
+**Resultado**: Scripts de validação/auditoria implementados, testados e integrados ao fluxo npm com documentação completa.
 
 ---
 
 ## 🎯 AutoEvolutions Implementadas
 
-### 1. AE--validate-export-cleanup
-
-**Objetivo**: Validar estrutura do kernel após `npm run ai:export-kernel`
-
-**Problema identificado**: O comando `ai:export-kernel` criava diretórios duplicados (ex.: `99--done`) no kernel virgem, causando inconsistências em novos projetos.
-
-**Solução implementada**:
-- Script: `.ai-doc/scripts/test/validate-kernel-structure.js`
-- Comando: `npm run ai:validate-kernel`
-- Protocolo atualizado: `ACTION--SYSTEM--export-kernel.md`
-
-**Validações**:
-- ✅ Diretórios obrigatórios (11/33/55/77, actions, templates, ids, etc.)
-- ✅ Detecção de diretórios proibidos (99--done, node_modules, .git)
-- ✅ Arquivos fundamentais (manifests, READMEs, INSTALL-ME-FIRST.md)
-- ✅ Limpeza de pastas de tasks (apenas READMEs)
-
-**Impacto**: Previne regressões estruturais no kernel exportado.
-
----
-
-### 2. AE--tasks-lint-sync
+### 1. AE--tasks-lint-sync
 
 **Objetivo**: Expandir linter para validar estrutura de diretórios em `tasks/`
 
 **Problema identificado**: Diretórios ilegítimos (como `99--done`) passavam despercebidos até impactar o sistema.
 
 **Solução implementada**:
-- Script: `.ai-doc/scripts/docs/validate-tasks-structure.js`
+- Script: `.ai-doc/kernel/scripts/docs/validate-tasks-structure.js`
 - Comando: `npm run ai:validate-tasks`
 - Integração: `lint-docs.js` executa validação estrutural antes do lint de conteúdo
-- Documentação: `tasks/README.md` atualizado
+- Documentação: `.ai-doc/data/tasks/README.md` atualizado
 
 **Validações**:
 - ✅ Diretórios obrigatórios (11/33/55/77)
@@ -69,16 +48,16 @@ Implementação de três AutoEvolutions (AE) para fortalecer a robustez e audita
 
 ---
 
-### 3. AE--done-archival-dashboard
+### 2. AE--done-archival-dashboard
 
 **Objetivo**: Gerar relatório de movimentações de tasks para auditoria
 
 **Problema identificado**: Falta de visibilidade sobre quando tasks foram criadas, movidas ou concluídas.
 
 **Solução implementada**:
-- Script: `.ai-doc/scripts/reports/tasks-movement-report.js`
+- Script: `.ai-doc/kernel/scripts/reports/tasks-movement-report.js`
 - Comando: `npm run ai:tasks-movement`
-- Relatório: `.ai-doc/reports/tasks-movement-report.md`
+- Relatório: `.ai-doc/data/reports/tasks-movement-report.md`
 
 **Funcionalidades**:
 - ✅ Rastreamento via git log + filesystem timestamps
@@ -99,8 +78,8 @@ Implementação de três AutoEvolutions (AE) para fortalecer a robustez e audita
 
 | Métrica | Valor |
 | :--- | ---: |
-| **Scripts criados** | 3 |
-| **Comandos npm adicionados** | 3 |
+| **Scripts criados** | 2 |
+| **Comandos npm adicionados** | 2 |
 | **Arquivos documentados** | 5 |
 | **Linhas de código** | ~700 |
 | **Tempo de implementação** | 1 sessão |
@@ -111,26 +90,18 @@ Implementação de três AutoEvolutions (AE) para fortalecer a robustez e audita
 ## 🔧 Arquivos Criados/Modificados
 
 ### Novos arquivos:
-1. `.ai-doc/scripts/test/validate-kernel-structure.js` (190 linhas)
-2. `.ai-doc/scripts/docs/validate-tasks-structure.js` (200 linhas)
-3. `.ai-doc/scripts/reports/tasks-movement-report.js` (310 linhas)
+1. `.ai-doc/kernel/scripts/docs/validate-tasks-structure.js` (200 linhas)
+2. `.ai-doc/kernel/scripts/reports/tasks-movement-report.js` (310 linhas)
 
 ### Arquivos modificados:
 1. `package.json` - 3 novos comandos npm
-2. `.ai-doc/scripts/docs/lint-docs.js` - integração de validação estrutural
-3. `.ai-doc/actions/ACTION--SYSTEM--export-kernel.md` - protocolo atualizado
-4. `.ai-doc/tasks/README.md` - referência ao validador
+2. `.ai-doc/kernel/scripts/docs/lint-docs.js` - integração de validação estrutural
+3. `.ai-doc/data/tasks/README.md` - referência ao validador
 5. `~/.zshrc` - PATH do node/npm configurado
 
 ---
 
 ## 🧪 Testes Realizados
-
-### Validador de Kernel
-```bash
-npm run ai:validate-kernel
-```
-**Status**: ⏳ Aguardando próximo export para teste completo
 
 ### Validador de Tasks
 ```bash
@@ -146,7 +117,7 @@ npm run ai:validate-tasks
 npm run ai:tasks-movement
 ```
 **Status**: ✅ Executado com sucesso
-- Relatório gerado em `.ai-doc/reports/tasks-movement-report.md`
+- Relatório gerado em `.ai-doc/data/reports/tasks-movement-report.md`
 - 475 tasks analisadas com histórico git
 
 ---
@@ -187,13 +158,11 @@ npm run ai:tasks-movement
   - `AE--AI-LUMINA--TASK-20251230-done-archival-dashboard.md`
 
 - Scripts implementados:
-  - `.ai-doc/scripts/test/validate-kernel-structure.js`
-  - `.ai-doc/scripts/docs/validate-tasks-structure.js`
-  - `.ai-doc/scripts/reports/tasks-movement-report.js`
+  - `.ai-doc/kernel/scripts/docs/validate-tasks-structure.js`
+  - `.ai-doc/kernel/scripts/reports/tasks-movement-report.js`
 
 - Documentação atualizada:
-  - `.ai-doc/actions/ACTION--SYSTEM--export-kernel.md`
-  - `.ai-doc/tasks/README.md`
+  - `.ai-doc/data/tasks/README.md`
 
 ---
 

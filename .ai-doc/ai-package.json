@@ -1,16 +1,19 @@
 {
-  "system_version": "4.1.0",
+  "system_version": "4.2.0",
   "kernel_mode": "compiled",
   "modules": [
-    "___core",
     "___identity",
+    "___core",
     "___memory",
+    "___epics",
     "___scrum",
     "___tasks",
     "___analysis",
+    "___laravel",
     "___changelog",
     "___reports",
     "___responses",
+    "___coffee-break",
     "___queue",
     "___templates",
     "___mcp"

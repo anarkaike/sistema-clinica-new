@@ -1,38 +1,70 @@
 import fs from 'fs';
 import path from 'path';
+import matter from 'gray-matter';
 
-const TASKS_ROOT = path.resolve('.ai-doc/tasks');
+const TASKS_ROOT = path.resolve(process.cwd(), '.ai-doc/data/tasks');
+const STATUS_ALLOWLIST = ['in_progress', 'blocked', 'waiting', 'review', 'done'];
+const STALE_THRESHOLD_DAYS = 3;
 
-console.log('🔍 Analisando distribuição de tasks...\n');
+console.log('🔍 Snapshot rápido da fila única de tasks...\n');
 
-const folders = ['11--coffe-break', '22--get-a-new-task', '33--in-dev', '55--backlog', '77--done'];
-let total = 0;
+if (!fs.existsSync(TASKS_ROOT)) {
+    console.log(`❌ Diretório não encontrado: ${TASKS_ROOT}`);
+    process.exit(1);
+}
 
-console.log('📂 Distribuição por Pasta:');
-folders.forEach(folder => {
-    const folderPath = path.join(TASKS_ROOT, folder);
-    if (fs.existsSync(folderPath)) {
-        const files = fs.readdirSync(folderPath).filter(f => f.endsWith('.md'));
-        const count = files.length;
-        total += count;
-        const percentage = total > 0 ? ((count / total) * 100).toFixed(1) : '0.0';
-        const status = folder === '55--backlog' && count > 100 ? '🔴 CRÍTICO' : '🟢 OK';
-        console.log(`  ${folder}: ${count} arquivos (${percentage}%) ${status}`);
+const files = fs.readdirSync(TASKS_ROOT)
+    .filter(name => name.endsWith('.md') && name.toLowerCase() !== 'readme.md');
+
+if (files.length === 0) {
+    console.log('ℹ️  Nenhuma task ativa registrada no momento.');
+    process.exit(0);
+}
+
+const stats = {
+    total: 0,
+    byStatus: {},
+    stale: 0,
+    doneInsideQueue: 0
+};
+
+const now = Date.now();
+
+files.forEach(filename => {
+    const fullPath = path.join(TASKS_ROOT, filename);
+    const content = fs.readFileSync(fullPath, 'utf8');
+    const { data: frontmatter } = matter(content);
+
+    stats.total += 1;
+
+    const status = frontmatter.status && STATUS_ALLOWLIST.includes(frontmatter.status)
+        ? frontmatter.status
+        : 'unknown';
+    stats.byStatus[status] = (stats.byStatus[status] || 0) + 1;
+
+    if (status === 'done') {
+        stats.doneInsideQueue += 1;
+    }
+
+    const lastUpdate = fs.statSync(fullPath).mtime.getTime();
+    const diffDays = (now - lastUpdate) / (1000 * 60 * 60 * 24);
+    if (diffDays >= STALE_THRESHOLD_DAYS && status !== 'done') {
+        stats.stale += 1;
     }
 });
 
-console.log(`\n📊 Total Geral: ${total} arquivos`);
+console.log(`📊 Total de tasks ativas: ${stats.total}\n`);
 
-if (total > 0) {
-    const backlogCount = folders.includes('55--backlog') ? 
-        fs.readdirSync(path.join(TASKS_ROOT, '55--backlog')).filter(f => f.endsWith('.md')).length : 0;
-    const backlogPercentage = ((backlogCount / total) * 100).toFixed(1);
-    
-    if (backlogPercentage > 50) {
-        console.log('\n🚨 BACKLOG CRÍTICO:');
-        console.log(`  • ${backlogCount} tasks paradas (${backlogPercentage}% do total)`);
-        console.log('  • Recomendação: Priorizar redistribuição imediata');
-    }
-}
+console.log('🎯 Status atuais:');
+Object.entries(stats.byStatus)
+    .sort(([, a], [, b]) => b - a)
+    .forEach(([status, count]) => {
+        const percentage = ((count / stats.total) * 100).toFixed(1);
+        console.log(`  • ${status.padEnd(11)} ${count} (${percentage}%)`);
+    });
+
+console.log('\n⏱️  Saúde da fila:');
+console.log(`  • Tasks estagnadas (≥${STALE_THRESHOLD_DAYS}d): ${stats.stale}`);
+console.log(`  • Tasks com status done ainda na pasta: ${stats.doneInsideQueue}`);
 
 console.log('\n✅ Análise concluída!');

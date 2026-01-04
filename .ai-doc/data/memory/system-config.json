@@ -1,6 +1,6 @@
 {
   "backup": {
-    "enabled": true,
+    "enabled": false,
     "path": ".ai-doc/.backups",
     "retention_days": 7,
     "notes": "Backups são mantidos localmente em .ai-doc/.backups e ignorados por IA/CI."
@@ -11,15 +11,17 @@
   },
   "paths": {
     "doc": ".ai-doc",
-    "tasks": ".ai-doc/tasks",
-    "manual": ".ai-doc/manual",
-    "analysis": ".ai-doc/analysis",
-    "changelog": ".ai-doc/changelog",
-    "sandbox": "docs-sandbox",
-    "structure_model": ".ai-doc/structure-model",
-    "templates": ".ai-doc/templates",
+    "modules": ".ai-doc/ai-modules",
+    "data": ".ai-doc/data",
+    "tasks": ".ai-doc/data/tasks",
+    "analysis": ".ai-doc/data/analysis",
+    "scrum": ".ai-doc/data/scrum",
+    "changelog": ".ai-doc/data/changelog",
+    "reports": ".ai-doc/data/reports",
+    "memory": ".ai-doc/data/memory",
+    "templates": ".ai-doc/ai-modules/___templates/assets",
     "instructions": ".ai-doc/ai-instructions.md",
-    "file_rules": ".ai-doc/ia-agent-file-rules.json"
+    "sandbox": "docs-sandbox"
   },
   "reports": {
     "dashboard": {
@@ -202,6 +204,6 @@
       "php": "^8.2",
       "node": "v22.14.0"
     },
-    "last_analysis": "2025-12-30T12:24:57.234Z"
+    "last_analysis": "2026-01-04T21:35:48.308Z"
   }
 }

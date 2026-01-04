@@ -27,13 +27,13 @@ A documentação é vasta, então aqui vai um roteiro sugerido dependendo do seu
 Se você acabou de chegar, o ideal é começar entendendo o **[básico e a visão geral](00--intro/README.md)** do projeto. Lá explicamos as regras da casa e como interagir com o código. Depois, dê uma olhada no nosso **[guia de primeiros passos](30--user-manual/00--getting-started.md)** para ver o sistema rodando.
 
 ### 🤖 Manual do Operador (IA + Humano)
-Nossa metodologia de trabalho é única e altamente automatizada. Acesse o **[Manual do Operador](../.ai-doc/manual/README.md)** para entender como colaborar com nossas IAs, usar os scripts de automação (Linter, Dashboard) e seguir a filosofia "Docs First".
+Nossa metodologia de trabalho é única e altamente automatizada. Acesse o **[Kernel do Agente (.ai-doc)](../.ai-doc/README.md)** para entender como colaborar com nossas IAs, usar os scripts de automação (Linter, Dashboard) e seguir a filosofia "Docs First".
 
 ### 🏗️ Quero entender a Arquitetura
 Para os engenheiros de software de plantão, preparamos um **[manual técnico completo](40--tech-manual/README.md)**. Nele, dissecamos nossa **[arquitetura e padrões](40--tech-manual/20--project-architecture-patterns/README.md)**, explicamos como funciona o **[Backend Service Layer](40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)** e o **[Frontend Modular Monolith](40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**, e detalhamos nossa estratégia de **[Multi-Tenancy](40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**.
 
 ### 📅 O que tem pra fazer?
-Quer colocar a mão na massa? Nosso **[quadro de tarefas](../.ai-doc/tasks/README.md)** funciona como um Kanban. Você pode ver o que estamos **[desenvolvendo agora](../.ai-doc/tasks/33--in-dev/README.md)**, o que está na fila de **[novidades](../.ai-doc/tasks/55--new/README.md)** e o que já foi **[concluído](../.ai-doc/tasks/77--done/README.md)**.
+Quer colocar a mão na massa? Nosso **[quadro de tarefas](../.ai-doc/data/tasks/README.md)** funciona como um Kanban. Você pode ver o que estamos **[desenvolvendo agora](../.ai-doc/data/tasks/33--in-dev/README.md)**, o que está na fila de **[backlog](../.ai-doc/data/tasks/55--backlog/README.md)** e o que já foi **[concluído](../.ai-doc/data/tasks/77--done/README.md)**.
 
 ### 👥 Como o usuário usa isso?
 Às vezes a gente esquece, mas tem gente de verdade usando o sistema! O **[Manual do Usuário](30--user-manual/README.md)** explica as funcionalidades do ponto de vista de quem opera a clínica, cobrindo desde **[fluxos principais](30--user-manual/33--flows/README.md)** até detalhes de cada tela.
@@ -154,8 +154,8 @@ Focado em contextualizar rapidamente novas pessoas. Você encontrará o **[READM
 - [`ai-agents-ui-guide.md`](00--intro/ai-agents-ui-guide.md) — Guia rápido de UI/UX para manter consistência.
 - [`legacy-index.md`](00--intro/legacy-index.md) — Índice para navegar por artefatos históricos.
 
-### [`tasks`](../.ai-doc/tasks/) (Tarefas)
-Focado na gestão do projeto e fluxo de trabalho. O **[README de Tarefas](../.ai-doc/tasks/README.md)** explica como operamos. Você pode acompanhar as tarefas em **[Desenvolvimento (WIP)](../.ai-doc/tasks/33--in-dev/README.md)**, ver o **[Backlog e Novas Ideias](../.ai-doc/tasks/55--new/README.md)** e consultar o histórico de itens **[Entregues](../.ai-doc/tasks/77--done/README.md)**.
+### [`tasks`](../.ai-doc/data/tasks/) (Tarefas)
+Focado na gestão do projeto e fluxo de trabalho. O **[README de Tarefas](../.ai-doc/data/tasks/README.md)** explica como operamos. Você pode acompanhar as tarefas em **[Desenvolvimento (WIP)](../.ai-doc/data/tasks/33--in-dev/README.md)**, ver o **[Backlog](../.ai-doc/data/tasks/55--backlog/README.md)** e consultar o histórico de itens **[Entregues](../.ai-doc/data/tasks/77--done/README.md)**.
 
 ### [`20--changelog`](20--changelog/) (Mudanças)
 O registro histórico da evolução do sistema. O arquivo **[Changelog README](20--changelog/README.md)** centraliza as notas de versão, releases e atualizações importantes.
@@ -199,8 +199,8 @@ Acervo histórico do projeto. **[README Legado](90--legacies/README.md)**.
 Arquivos temporários e descartáveis. **[README Temp](99--tmps/README.md)** e configurações efêmeras.
 
 ### [`doc-templates`](doc-templates/) (Modelos)
-Templates padronizados para manter a consistência da documentação. **[README Templates](../.ai-doc/templates/README.md)**.
-Modelos disponíveis: **[Readme de Pasta](../.ai-doc/templates/TPL--DOC--folder-readme.md)**, **[Entidade](../.ai-doc/templates/TPL--DOC--entity.md)**, **[Padrão Técnico](../.ai-doc/templates/TPL--DOC--tech-pattern.md)**, **[Tarefa/Feature](../.ai-doc/templates/TPL--TASK--feature.md)**, **[RFC/Análise](../.ai-doc/templates/TPL--DOC--analysis-rfc.md)**, **[Guia do Usuário](../.ai-doc/templates/TPL--DOC--user-guide.md)**, **[Bug/Erro](../.ai-doc/templates/TPL--TASK--bug-fix.md)**.
+Templates padronizados para manter a consistência da documentação. **[README Templates](../.ai-doc/ai-modules/___templates/assets/README.md)**.
+Modelos disponíveis: **[Readme de Pasta](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md)**, **[Entidade](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md)**, **[Padrão Técnico](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md)**, **[Tarefa/Feature](../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md)**, **[RFC/Análise](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md)**, **[Guia do Usuário](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md)**, **[Bug/Erro](../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md)**.
 
 ---
 
@@ -216,11 +216,11 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
         - [`ai-agents-mcp-recommendations.md`](00--intro/ai-agents-mcp-recommendations.md): Boas práticas para agentes operando via MCP (Model Context Protocol).
         - [`ai-agents-ui-guide.md`](00--intro/ai-agents-ui-guide.md): Guia de UI/UX e componentes visuais para desenvolvimento assistido.
         - [`legacy-index.md`](00--intro/legacy-index.md): Índice rápido para navegar por materiais históricos.
-    - **[`tasks/`](../.ai-doc/tasks/)** _(Gestão de Projetos e Kanban)_
-        - [`README.md`](../.ai-doc/tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
-        - **[`33--in-dev/`](../.ai-doc/tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).
-        - **[`55--new/`](../.ai-doc/tasks/55--new/)**: Backlog, novas solicitações e ideias futuras.
-        - **[`77--done/`](../.ai-doc/tasks/77--done/)**: Histórico de tarefas concluídas e entregues.
+    - **[`tasks/`](../.ai-doc/data/tasks/)** _(Gestão de Projetos e Kanban)_
+        - [`README.md`](../.ai-doc/data/tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
+        - **[`33--in-dev/`](../.ai-doc/data/tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).
+        - **[`55--backlog/`](../.ai-doc/data/tasks/55--backlog/)**: Backlog e novas solicitações.
+        - **[`77--done/`](../.ai-doc/data/tasks/77--done/)**: Histórico de tarefas concluídas e entregues.
     - **[`20--changelog/`](20--changelog/)** _(Registro de Mudanças)_
         - [`README.md`](20--changelog/README.md): Histórico de versões, releases e atualizações do sistema.
     - **[`30--user-manual/`](30--user-manual/)** _(Documentação para Usuários Finais)_
@@ -319,17 +319,17 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
     - **[`99--tmps/`](99--tmps/)** _(Temporários)_
         - [`README.md`](99--tmps/README.md): Área de arquivos temporários e descartáveis.
         - [`theme.json`](99--tmps/theme.json): Configuração de tema temporária.
-    - **[`.ai-doc/templates/`](../.ai-doc/templates/)** _(Templates)_
-        - [`README.md`](../.ai-doc/templates/README.md): Guia de uso dos templates.
-        - [`TPL--DOC--folder-readme.md`](../.ai-doc/templates/TPL--DOC--folder-readme.md): Template para README de diretório.
-        - [`TPL--DOC--entity.md`](../.ai-doc/templates/TPL--DOC--entity.md): Template para documentação de Entidade.
-        - [`TPL--DOC--tech-pattern.md`](../.ai-doc/templates/TPL--DOC--tech-pattern.md): Template para Padrão Técnico.
-        - [`TPL--TASK--feature.md`](../.ai-doc/templates/TPL--TASK--feature.md): Template para Tarefa ou Feature.
-        - [`TPL--DOC--analysis-rfc.md`](../.ai-doc/templates/TPL--DOC--analysis-rfc.md): Template para RFC ou Análise Técnica.
-        - [`TPL--DOC--user-guide.md`](../.ai-doc/templates/TPL--DOC--user-guide.md): Template para Guia do Usuário.
-        - [`TPL--TASK--bug-fix.md`](../.ai-doc/templates/TPL--TASK--bug-fix.md): Template para Relatório de Bug/Erro.
-        - [`TPL--DOC--business-rule.md`](../.ai-doc/templates/TPL--DOC--business-rule.md): Template para Regra de Negócio.
-        - [`TPL--DOC--tech-stack.md`](../.ai-doc/templates/TPL--DOC--tech-stack.md): Template para Item de Stack Tecnológica.
+    - **[`.ai-doc/ai-modules/___templates/assets/`](../.ai-doc/ai-modules/___templates/assets/)** _(Templates)_
+        - [`README.md`](../.ai-doc/ai-modules/___templates/assets/README.md): Guia de uso dos templates.
+        - [`TPL--DOC--folder-readme.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md): Template para README de diretório.
+        - [`TPL--DOC--entity.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md): Template para documentação de Entidade.
+        - [`TPL--DOC--tech-pattern.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md): Template para Padrão Técnico.
+        - [`TPL--TASK--feature.md`](../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md): Template para Tarefa ou Feature.
+        - [`TPL--DOC--analysis-rfc.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md): Template para RFC ou Análise Técnica.
+        - [`TPL--DOC--user-guide.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md): Template para Guia do Usuário.
+        - [`TPL--TASK--bug-fix.md`](../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md): Template para Relatório de Bug/Erro.
+        - [`TPL--DOC--business-rule.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md): Template para Regra de Negócio.
+        - [`TPL--DOC--tech-stack.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md): Template para Item de Stack Tecnológica.
 ---
 
 <div align="center">

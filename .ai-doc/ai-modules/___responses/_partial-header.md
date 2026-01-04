@@ -1,3 +1,2 @@
-> **Contexto:** {{CONTEXT_MODE}}
-> **Data:** {{DATE}}
+> ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
 ---

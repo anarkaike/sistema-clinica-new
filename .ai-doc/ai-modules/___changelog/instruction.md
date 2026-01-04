@@ -1,27 +1,33 @@
 # 📜 Changelog System (Micro-Kernel)
 
 Este sub-kernel gerencia o versionamento e histórico do projeto.
-A Fonte da Verdade dos dados é: `.ai-doc/changelog/changelog.json`.
+A Fonte da Verdade dos dados é: `.ai-doc/data/changelog/changelog.json`.
 
 ## 🔄 Fluxo de Atualização
 
 Sempre que uma tarefa for concluída ou uma versão fechada:
 
-1.  **Leia o estado atual:**
-    *   Verifique `.ai-doc/changelog/changelog.json`.
-    *   Identifique a última versão (ex: 1.5.0).
+1. **Leia o estado atual**
+   - Verifique `.ai-doc/data/changelog/changelog.json`.
+   - Identifique a última versão (ex.: 1.5.0).
+   - Consulte o [Guia Oficial](../../data/changelog/changelog-guide.md) para dúvidas.
 
-2.  **Determine a nova versão (SemVer):**
-    *   `MAJOR` (2.0.0): Mudanças que quebram compatibilidade.
-    *   `MINOR` (1.6.0): Novas features compatíveis.
-    *   `PATCH` (1.5.1): Correções de bugs.
+2. **Determine a nova versão (SemVer)**
+   - `MAJOR` (2.0.0): Mudanças que quebram compatibilidade.
+   - `MINOR` (1.6.0): Novas features compatíveis.
+   - `PATCH` (1.5.1): Correções de bugs.
 
-3.  **Atualize o JSON:**
-    *   Adicione a nova entrada no topo do array `versions`.
-    *   Preencha: `version`, `type` (feature, bugfix, docs), `name` (Nome criativo da release), `description` (Resumo HTML), `date`.
+3. **Atualize o JSON**
+   - Adicione a nova entrada no topo do array `versions`.
+   - Preencha: `version`, `type` (feature, bugfix, docs), `name`, `description` (HTML), `date`.
+   - Referencie arquivos reais (usar paths relativos existentes).
 
-4.  **Sincronize Markdown (Opcional):**
-    *   Se houver um arquivo `.md` de changelog humano (ex: `CHANGELOG.md`), atualize-o com os dados do JSON.
+4. **Rodar QA**
+   - Execute `.ai-doc/actions/ACTION--QA--health-check.md` para garantir sincronização.
+   - Gere dashboard e lint report antes de publicar.
+
+5. **Sincronize Docs (Opcional)**
+   - Se houver arquivo Markdown público, replique o conteúdo gerado pelo JSON.
 
 ## 📝 Template do JSON
 ```json

@@ -21,18 +21,19 @@ Pergunte ao usuário as seguintes informações (uma pergunta por vez ou em bloc
 1.  **Título da Task**: Um nome curto e descritivo (ex: "Implementar Login Social").
 2.  **Objetivo Principal**: O que deve ser alcançado?
 3.  **Persona (Opcional)**: Qual IA deve assumir a task?
-    *   *Instrução*: Leia a pasta `.ai-doc/tasks/11--coffe-break/identifications/` e liste as opções disponíveis enumeradas uma abaixo da outra (ex: 1. Naruto, 2. Sasuke...).
+    *   *Instrução*: Liste as opções via `npm run ai:list-ids` (SSoT: `.ai-doc/data/identity/identities.json`).
     *   *Opção Extra*: Adicione uma última opção "Criar Nova IA" (Se escolhida, sugira executar a action `CRIAR IA NOVA`).
     *   *Sugestão*: Se não informado, sugira com base no tipo da task (ex: Sasuke para Backend/Segurança).
 4.  **Tipo de Task**: Feature, Bugfix, Refactor, Test, Docs?
+5.  **Epic Relacionado (Opcional)**: Se fizer parte de um epic ativo, registrar `epic_id` ou link para o arquivo em `.ai-doc/data/epics/`.
 
 ### 2. 🕵️ Verificação de Duplicidade e Contexto
 
 Antes de criar o arquivo, verifique se a task já existe ou se há material de análise prévio:
 
-1.  **Busca**: Pesquise por palavras-chave do título/objetivo na pasta raiz `.ai-doc/tasks/`.
+1.  **Busca**: Pesquise por palavras-chave do título/objetivo na pasta raiz `.ai-doc/data/tasks/`.
 2.  **Cenário A: Encontrado em Backlog ou Análises**
-    *   **Onde**: `.ai-doc/analysis/findings/` (procure por arquivos recentes)
+    *   **Onde**: `.ai-doc/data/analysis/findings/` (procure por arquivos recentes)
     *   **Ação**: **NÃO CRIE** um arquivo duplicado se for apenas uma evolução direta.
     *   **Procedimento**:
         1.  Crie a nova task normalmente (passo 3).
@@ -41,7 +42,7 @@ Antes de criar o arquivo, verifique se a task já existe ou se há material de a
         4.  Adicione link reverso na Análise: "Migrado para [Link da Nova Task]".
 
 3.  **Cenário B: Encontrado Task Ativa**
-    *   *Onde*: `.ai-doc/tasks/` (arquivos soltos).
+    *   *Onde*: `.ai-doc/data/tasks/` (arquivos soltos).
     *   *Ação**: **NÃO CRIE** um novo arquivo.
     *   *Procedimento*:
         1.  Leia o arquivo existente.
@@ -49,7 +50,7 @@ Antes de criar o arquivo, verifique se a task já existe ou se há material de a
         3.  **Se for o mesmo escopo**: Atualize o arquivo existente.
         4.  **Se for uma extensão**: Adicione uma nova seção `## 🔄 Atualização {DATA}`.
 
-### 3. �️ Mapeamento de Contexto (Obrigatório)
+### 3. 🗺️ Mapeamento de Contexto (Obrigatório)
 
 Durante a criação da task, você **DEVE** buscar conexões em todo o projeto e adicionar as seguintes seções ao corpo do arquivo:
 
@@ -72,14 +73,14 @@ Durante a criação da task, você **DEVE** buscar conexões em todo o projeto e
 
 ### 4.  Definição de Caminho
 
-Se a task não existir (ou for criada a partir de backlog/análise), defina o nome do arquivo na raiz de `.ai-doc/tasks/`:
+Se a task não existir (ou for criada a partir de backlog/análise), defina o nome do arquivo na raiz de `.ai-doc/data/tasks/`:
 
-*   **Padrão**: `.ai-doc/tasks/AI-{PERSONA}--TASK-{YYYYMMDD}--{TITULO-SLUG}.md`
-*   **Exemplo**: `.ai-doc/tasks/AI-SASUKE--TASK-20251228--implementar-login-social.md`
+*   **Padrão**: `.ai-doc/data/tasks/AI-{PERSONA}--TASK-{YYYYMMDD}--{TITULO-SLUG}.md`
+*   **Exemplo**: `.ai-doc/data/tasks/AI-SASUKE--TASK-20251228--implementar-login-social.md`
 
 ### 5. 📄 Geração do Arquivo
 
-Crie o arquivo usando o template padrão: `.ai-doc/tasks/___tasks/template.md`.
+Crie o arquivo usando o template padrão: `.ai-doc/ai-modules/___tasks/template.md`.
 
 **Conteúdo Obrigatório no Frontmatter:**
 ```yaml
@@ -89,6 +90,7 @@ status: in_progress
 priority: medium
 owner: AI-{PERSONA} ({USER_NAME})
 start_date: {YYYY-MM-DD}
+epic_id: EPIC-slug # opcional, mas recomendado quando aplicável
 ---
 ```
 

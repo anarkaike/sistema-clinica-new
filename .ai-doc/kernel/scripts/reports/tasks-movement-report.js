@@ -1,31 +1,24 @@
 import fs from 'fs';
 import path from 'path';
 import dayjs from 'dayjs';
+import matter from 'gray-matter';
 import { execSync } from 'child_process';
 
 /**
  * Relatório de Movimentações de Tasks
  *
  * Rastreia criação, movimentação e conclusão de tasks para auditoria
- * e análise de produtividade do sistema Kanban.
+ * dentro do modelo de fila única (.ai-doc/data/tasks/).
  */
 
-const TASKS_ROOT = path.resolve(process.cwd(), '.ai-doc/tasks');
-const OUTPUT_FILE = path.resolve(process.cwd(), '.ai-doc/reports/tasks-movement-report.md');
+const TASKS_ROOT = path.resolve(process.cwd(), '.ai-doc/data/tasks');
+const OUTPUT_FILE = path.resolve(process.cwd(), '.ai-doc/data/reports/tasks-movement-report.md');
 const REPORTS_DIR = path.dirname(OUTPUT_FILE);
 
-// Diretórios do Kanban
-const KANBAN_DIRS = {
-    'backlog': '55--backlog',
-    'getNewTask': '22--get-a-new-task',
-    'inDev': '33--in-dev',
-    'done': '77--done',
-    'coffeeBreak': '11--coffe-break'
-};
-
-// Configurações
-const DEFAULT_LIMIT = 30; // Últimas N movimentações
-const DAYS_TO_ANALYZE = 30; // Período de análise
+const DEFAULT_LIMIT = 30;
+const DAYS_TO_ANALYZE = 30;
+const STALE_THRESHOLD_DAYS = 5;
+const STATUS_ALLOWLIST = ['in_progress', 'blocked', 'waiting', 'review', 'done'];
 
 function ensureDirectory(dir) {
     if (!fs.existsSync(dir)) {
@@ -36,15 +29,14 @@ function ensureDirectory(dir) {
 function getGitBranch() {
     try {
         return execSync('git branch --show-current').toString().trim();
-    } catch (e) {
+    } catch {
         return 'Unknown';
     }
 }
 
 function parseTaskFilename(filename) {
-    // Extrai informações do nome do arquivo
     const patterns = {
-        agent: /^(AI-[A-Z][A-Za-z0-9]+|DEV-[A-Z][A-Za-z0-9]+|AE--AI-[A-Z][A-Za-z0-9]+)/,
+        agent: /^(AI-[A-Z0-9-]+|DEV-[A-Z0-9-]+|AE--AI-[A-Z0-9-]+|AE--)/,
         date: /TASK-(\d{8})-/,
         slug: /TASK-\d{8}-(.+)\.md$/
     };
@@ -55,76 +47,86 @@ function parseTaskFilename(filename) {
 
     return {
         agent: agentMatch ? agentMatch[1] : 'UNKNOWN',
-        date: dateMatch ? dateMatch[1] : null,
+        date: dateMatch ? dayjs(dateMatch[1], 'YYYYMMDD') : null,
         slug: slugMatch ? slugMatch[1].replace(/-/g, ' ') : filename.replace('.md', ''),
         isAE: filename.startsWith('AE--')
     };
 }
 
+function getTaskFiles() {
+    if (!fs.existsSync(TASKS_ROOT)) return [];
+
+    return fs.readdirSync(TASKS_ROOT)
+        .filter(name => name.endsWith('.md') && name.toLowerCase() !== 'readme.md')
+        .map(name => {
+            const fullPath = path.join(TASKS_ROOT, name);
+            return {
+                name,
+                fullPath,
+                stats: fs.statSync(fullPath)
+            };
+        });
+}
+
 function getTaskMovements() {
+    const files = getTaskFiles();
     const movements = [];
 
-    // Coletar tasks de cada diretório
-    Object.entries(KANBAN_DIRS).forEach(([stage, dirName]) => {
-        const dirPath = path.join(TASKS_ROOT, dirName);
-        if (!fs.existsSync(dirPath)) return;
+    files.forEach(file => {
+        const content = fs.readFileSync(file.fullPath, 'utf8');
+        const { data: frontmatter } = matter(content);
+        const parsed = parseTaskFilename(file.name);
+        const status = frontmatter.status && STATUS_ALLOWLIST.includes(frontmatter.status)
+            ? frontmatter.status
+            : 'unknown';
 
-        const files = fs.readdirSync(dirPath).filter(f => f.endsWith('.md') && f !== 'README.md');
+        let gitHistory = [];
+        try {
+            const gitLog = execSync(
+                `git log --follow --format="%H|%ai|%s" --name-status -- "${file.fullPath}"`,
+                { encoding: 'utf8', cwd: process.cwd() }
+            ).trim();
 
-        files.forEach(file => {
-            const filePath = path.join(dirPath, file);
-            const stats = fs.statSync(filePath);
-            const parsed = parseTaskFilename(file);
+            if (gitLog) {
+                const lines = gitLog.split('\n');
+                let currentCommit = null;
 
-            // Usar git log para rastrear movimentações
-            let gitHistory = [];
-            try {
-                const gitLog = execSync(
-                    `git log --follow --format="%H|%ai|%s" --name-status -- "${filePath}"`,
-                    { encoding: 'utf8', cwd: process.cwd() }
-                ).trim();
-
-                if (gitLog) {
-                    const lines = gitLog.split('\n');
-                    let currentCommit = null;
-
-                    lines.forEach(line => {
-                        if (line.includes('|')) {
-                            const [hash, date, message] = line.split('|');
-                            currentCommit = { hash, date: dayjs(date), message };
-                        } else if (line.startsWith('A\t') || line.startsWith('M\t') || line.startsWith('R')) {
-                            if (currentCommit) {
-                                gitHistory.push({
-                                    ...currentCommit,
-                                    action: line.charAt(0),
-                                    path: line.substring(2)
-                                });
-                            }
+                lines.forEach(line => {
+                    if (line.includes('|')) {
+                        const [hash, date, message] = line.split('|');
+                        currentCommit = { hash, date: dayjs(date), message };
+                    } else if (/^[AMR]/.test(line)) {
+                        if (currentCommit) {
+                            gitHistory.push({
+                                ...currentCommit,
+                                action: line.charAt(0),
+                                path: line.substring(2)
+                            });
                         }
-                    });
-                }
-            } catch (e) {
-                // Arquivo não rastreado no git ainda
+                    }
+                });
             }
+        } catch {
+            // arquivo ainda não versionado
+        }
 
-            movements.push({
-                filename: file,
-                currentStage: stage,
-                currentPath: filePath,
-                agent: parsed.agent,
-                taskDate: parsed.date ? dayjs(parsed.date, 'YYYYMMDD') : null,
-                slug: parsed.slug,
-                isAE: parsed.isAE,
-                created: dayjs(stats.birthtime),
-                modified: dayjs(stats.mtime),
-                gitHistory
-            });
+        movements.push({
+            filename: file.name,
+            fullPath: file.fullPath,
+            currentStatus: status,
+            agent: parsed.agent,
+            taskDate: parsed.date,
+            slug: parsed.slug,
+            isAE: parsed.isAE,
+            created: dayjs(file.stats.birthtime),
+            modified: dayjs(file.stats.mtime),
+            gitHistory,
+            owner: frontmatter.owner || null,
+            priority: frontmatter.priority || null
         });
     });
 
-    // Ordenar por data de modificação (mais recente primeiro)
     movements.sort((a, b) => b.modified.valueOf() - a.modified.valueOf());
-
     return movements;
 }
 
@@ -137,19 +139,43 @@ function analyzeMovements(movements) {
     const stats = {
         total: movements.length,
         recent: recentMovements.length,
-        byStage: {},
+        byStatus: {},
         byAgent: {},
         aeCount: movements.filter(m => m.isAE).length,
-        avgTimeInDev: 0
+        doneInsideQueue: movements.filter(m => m.currentStatus === 'done').length,
+        stale: movements.filter(m => m.currentStatus !== 'done' && now.diff(m.modified, 'day') >= STALE_THRESHOLD_DAYS).length
     };
 
-    // Contar por estágio
     movements.forEach(m => {
-        stats.byStage[m.currentStage] = (stats.byStage[m.currentStage] || 0) + 1;
+        stats.byStatus[m.currentStatus] = (stats.byStatus[m.currentStatus] || 0) + 1;
         stats.byAgent[m.agent] = (stats.byAgent[m.agent] || 0) + 1;
     });
 
     return stats;
+}
+
+function statusLabel(status) {
+    const map = {
+        done: 'Done',
+        in_progress: 'In Progress',
+        blocked: 'Blocked',
+        waiting: 'Waiting',
+        review: 'Review',
+        unknown: 'Unknown'
+    };
+    return map[status] || status;
+}
+
+function statusEmoji(status) {
+    const map = {
+        done: '✅',
+        in_progress: '🚧',
+        blocked: '⛔',
+        waiting: '🕒',
+        review: '📝',
+        unknown: '❓'
+    };
+    return map[status] || '❓';
 }
 
 function generateReport(movements, stats) {
@@ -160,7 +186,7 @@ type: report
 generated: ${now.format('YYYY-MM-DD HH:mm:ss')}
 ---
 
-# 📊 Relatório de Movimentações de Tasks
+# 📊 Relatório de Movimentações da Fila Única
 
 > **Gerado em**: ${now.format('DD/MM/YYYY HH:mm')}
 > **Branch**: ${getGitBranch()}
@@ -172,25 +198,28 @@ generated: ${now.format('YYYY-MM-DD HH:mm:ss')}
 
 | Métrica | Valor |
 | :--- | ---: |
-| **Total de Tasks** | ${stats.total} |
-| **Movimentações Recentes** | ${stats.recent} |
-| **Tasks Done** | ${stats.byStage.done || 0} |
-| **Tasks In Dev** | ${stats.byStage.inDev || 0} |
-| **Tasks New** | ${stats.byStage.new || 0} |
-| **AutoEvolutions (AE)** | ${stats.aeCount} |
+| **Tasks ativas** | ${stats.total} |
+| **Movimentações recentes** | ${stats.recent} |
+| **Tasks 'done' ainda na fila** | ${stats.doneInsideQueue} |
+| **Tasks estagnadas (≥${STALE_THRESHOLD_DAYS}d)** | ${stats.stale} |
+| **Auto-Evolutions (AE)** | ${stats.aeCount} |
 
 ---
 
-## 🎯 Distribuição por Estágio
+## 🎯 Distribuição por Status
 
-\`\`\`mermaid
-pie title Tasks por Estágio
-    "Done" : ${stats.byStage.done || 0}
-    "In Dev" : ${stats.byStage.inDev || 0}
-    "New" : ${stats.byStage.new || 0}
-    "Coffee Break" : ${stats.byStage.coffeeBreak || 0}
-\`\`\`
+| Status | Qtde | % |
+| :--- | ---: | ---: |
+`;
 
+    Object.entries(stats.byStatus)
+        .sort(([, a], [, b]) => b - a)
+        .forEach(([status, count]) => {
+            const percentage = ((count / stats.total) * 100 || 0).toFixed(1);
+            report += `| ${statusLabel(status)} | ${count} | ${percentage}% |\n`;
+        });
+
+    report += `
 ---
 
 ## 👥 Distribuição por Agente
@@ -205,67 +234,64 @@ pie title Tasks por Estágio
             report += `| **${agent}** | ${count} |\n`;
         });
 
-    report += `\n---
+    report += `
+---
 
-## 🔄 Últimas ${Math.min(DEFAULT_LIMIT, movements.length)} Movimentações
+## 🔄 Últimas ${Math.min(DEFAULT_LIMIT, movements.length)} atualizações
 
 `;
 
     movements.slice(0, DEFAULT_LIMIT).forEach((m, idx) => {
-        const stageEmoji = {
-            done: '✅',
-            inDev: '🚧',
-            new: '📝',
-            coffeeBreak: '🍞'
-        }[m.currentStage] || '❓';
-
+        const emoji = statusEmoji(m.currentStatus);
         const aeTag = m.isAE ? ' `[AE]`' : '';
         const daysAgo = now.diff(m.modified, 'day');
         const timeAgo = daysAgo === 0 ? 'hoje' : daysAgo === 1 ? 'ontem' : `${daysAgo}d atrás`;
 
-        report += `### ${idx + 1}. ${stageEmoji} ${m.slug}${aeTag}
+        report += `### ${idx + 1}. ${emoji} ${m.slug}${aeTag}
 
 - **Agente**: ${m.agent}
-- **Estágio**: ${m.currentStage}
+- **Owner (frontmatter)**: ${m.owner || 'N/A'}
+- **Status**: ${statusLabel(m.currentStatus)}
 - **Última modificação**: ${m.modified.format('DD/MM/YYYY HH:mm')} (${timeAgo})
 - **Criado em**: ${m.created.format('DD/MM/YYYY HH:mm')}
 - **Arquivo**: \`${m.filename}\`
-
-`;
+${m.priority ? `- **Prioridade**: ${m.priority}\n` : ''}`;
 
         if (m.gitHistory.length > 0) {
             report += `<details>\n<summary>📜 Histórico Git (${m.gitHistory.length} commits)</summary>\n\n`;
             m.gitHistory.slice(0, 5).forEach(h => {
-                const action = h.action === 'A' ? '➕ Criado' : h.action === 'M' ? '✏️ Modificado' : '🔀 Movido';
-                report += `- ${action} em ${h.date.format('DD/MM HH:mm')}: ${h.message.substring(0, 60)}...\n`;
+                const action = h.action === 'A' ? '➕ Criado'
+                    : h.action === 'M' ? '✏️ Modificado'
+                        : '🔀 Movido';
+                report += `- ${action} em ${h.date.format('DD/MM HH:mm')}: ${h.message.substring(0, 80)}\n`;
             });
             if (m.gitHistory.length > 5) {
                 report += `\n*...e mais ${m.gitHistory.length - 5} commits*\n`;
             }
-            report += `\n</details>\n\n`;
+            report += `\n</details>\n`;
         }
 
-        report += `---\n\n`;
+        report += `\n---\n\n`;
     });
 
     report += `
 ## 📝 Notas
 
-- Este relatório rastreia movimentações de tasks através do sistema Kanban.
-- Movimentações são detectadas via timestamps de arquivos e histórico git.
-- Para análise mais profunda, consulte o dashboard principal.
+- Este relatório usa timestamps do arquivo + histórico git para detectar atividade.
+- Tasks com status \`done\` devem ser removidas da fila após registrar entregas no ClickUp/docs.
+- Recomenda-se rodar \`npm run ai:validate-tasks\` para garantir consistência estrutural.
 
 ---
 
 ## 🔗 Referências
 
-- [Dashboard Principal](./dashboard-report.md)
 - [Tasks README](../tasks/README.md)
 - [Lint Report](./lint-report.md)
+- [Analyze Tasks Distribution](./tasks-distribution.md)
 
 ---
 
-*Relatório gerado automaticamente por \`scripts/reports/tasks-movement-report.js\`*
+*Gerado por \`scripts/reports/tasks-movement-report.js\`*
 `;
 
     return report;
@@ -287,12 +313,10 @@ function main() {
     fs.writeFileSync(OUTPUT_FILE, report);
     console.log(`✅ Relatório gerado em: ${OUTPUT_FILE}\n`);
 
-    // Exibir resumo no console
     console.log('📊 Resumo:');
-    console.log(`   Done: ${stats.byStage.done || 0}`);
-    console.log(`   In Dev: ${stats.byStage.inDev || 0}`);
-    console.log(`   New: ${stats.byStage.new || 0}`);
-    console.log(`   AE: ${stats.aeCount}\n`);
+    Object.entries(stats.byStatus).forEach(([status, count]) => {
+        console.log(`   ${statusLabel(status)}: ${count}`);
+    });
 }
 
 main();

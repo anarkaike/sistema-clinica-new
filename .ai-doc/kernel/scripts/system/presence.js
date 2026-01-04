@@ -4,9 +4,8 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
-const PRESENCE_DIR = path.join(process.cwd(), '.ai-doc/contexts/presence');
-const IA_PREFIX = 'IA';
-const DEV_PREFIX = 'DEV';
+const LIVE_STATE_DIR = path.join(process.cwd(), '.ai-doc/data/live-state');
+const PRESENCE_FILE = path.join(LIVE_STATE_DIR, 'presence.json');
 const DEFAULT_MAX_AGE_HOURS = 24;
 
 main();
@@ -34,8 +33,8 @@ function main() {
 }
 
 function ensurePresenceDir() {
-    if (!fs.existsSync(PRESENCE_DIR)) {
-        fs.mkdirSync(PRESENCE_DIR, { recursive: true });
+    if (!fs.existsSync(LIVE_STATE_DIR)) {
+        fs.mkdirSync(LIVE_STATE_DIR, { recursive: true });
     }
 }
 
@@ -83,38 +82,23 @@ function handleStart(options) {
     const status = options.status || 'focused';
     const nowIso = new Date().toISOString();
 
-    upsertPresence({
-        prefix: IA_PREFIX,
-        name: identity,
-        payload: {
-            type: 'IA',
-            identity,
-            dev,
-            ide,
-            hostname,
-            task,
-            status,
-            started_at: nowIso,
-            updated_at: nowIso
-        }
-    });
+    const existing = readPresenceFile() || {};
+    const sessionStartedAt = existing.session_started_at || nowIso;
 
-    upsertPresence({
-        prefix: DEV_PREFIX,
-        name: dev,
-        payload: {
-            type: 'DEV',
-            dev,
-            identity,
-            ide,
-            hostname,
-            task,
-            status,
-            started_at: nowIso,
-            updated_at: nowIso
-        }
-    });
+    const payload = {
+        current_identity: identity,
+        current_dev: dev,
+        session_started_at: sessionStartedAt,
+        active_tasks: task ? [task] : [],
+        last_command: 'start',
+        ide,
+        hostname,
+        status,
+        started_at: sessionStartedAt,
+        updated_at: nowIso
+    };
 
+    fs.writeFileSync(PRESENCE_FILE, JSON.stringify(payload, null, 2));
     console.log(`✅ Presença registrada para ${identity} e ${dev} em ${ide}.`);
 }
 
@@ -128,132 +112,83 @@ function handleStop(options) {
         return;
     }
 
-    let updated = false;
-
-    if (identity) {
-        updated = markOffline(IA_PREFIX, identity, nowIso) || updated;
+    const existing = readPresenceFile();
+    if (!existing) {
+        console.log('Nenhum registro de presença encontrado para encerrar.');
+        return;
     }
 
-    if (dev) {
-        updated = markOffline(DEV_PREFIX, dev, nowIso) || updated;
+    if (identity && existing.current_identity && existing.current_identity !== identity) {
+        console.log('Nenhum registro de presença foi atualizado. Informe `--identity`, `--dev` ou ambos.');
+        return;
     }
 
-    if (!updated) {
-        console.log('Nenhum arquivo de presença foi atualizado. Informe `--identity`, `--dev` ou ambos.');
+    if (dev && existing.current_dev && existing.current_dev !== dev) {
+        console.log('Nenhum registro de presença foi atualizado. Informe `--identity`, `--dev` ou ambos.');
+        return;
     }
+
+    const payload = {
+        ...existing,
+        status: 'offline',
+        ended_at: nowIso,
+        updated_at: nowIso,
+        last_command: 'stop'
+    };
+
+    fs.writeFileSync(PRESENCE_FILE, JSON.stringify(payload, null, 2));
+    console.log('🛑 Presença finalizada.');
 }
 
 function handleClean(options) {
     const maxAgeHours = Number(options.maxAgeHours || options.maxAge) || DEFAULT_MAX_AGE_HOURS;
     const maxAgeMs = maxAgeHours * 60 * 60 * 1000;
     const now = Date.now();
-    let removed = 0;
 
-    fs.readdirSync(PRESENCE_DIR).forEach(file => {
-        if (!file.endsWith('.json')) return;
-        const filePath = path.join(PRESENCE_DIR, file);
-        const data = readPresence(filePath);
-        const updatedAt = data?.updated_at ? new Date(data.updated_at).getTime() : fs.statSync(filePath).mtimeMs;
+    const existing = readPresenceFile();
+    if (!existing) {
+        console.log('🧹 Limpeza concluída. Arquivos removidos: 0');
+        return;
+    }
 
-        if (now - updatedAt > maxAgeMs) {
-            fs.unlinkSync(filePath);
-            removed += 1;
-        }
-    });
+    const updatedAt = existing.updated_at ? new Date(existing.updated_at).getTime() : fs.statSync(PRESENCE_FILE).mtimeMs;
+    if (now - updatedAt > maxAgeMs) {
+        fs.unlinkSync(PRESENCE_FILE);
+        console.log('🧹 Limpeza concluída. Arquivos removidos: 1');
+        return;
+    }
 
-    console.log(`🧹 Limpeza concluída. Arquivos removidos: ${removed}`);
+    console.log('🧹 Limpeza concluída. Arquivos removidos: 0');
 }
 
 function stopAllPresence(timestampIso) {
-    if (!fs.existsSync(PRESENCE_DIR)) {
+    if (!fs.existsSync(PRESENCE_FILE)) {
         console.log('Nenhum registro de presença encontrado para encerrar.');
         return;
     }
 
-    const files = fs.readdirSync(PRESENCE_DIR).filter(file => file.endsWith('.json'));
-    if (!files.length) {
-        console.log('Nenhum registro de presença encontrado para encerrar.');
-        return;
-    }
-
-    let updated = 0;
-
-    files.forEach(file => {
-        const filePath = path.join(PRESENCE_DIR, file);
-        const existing = readPresence(filePath) || {};
-        const payload = {
-            ...existing,
-            status: 'offline',
-            ended_at: timestampIso,
-            updated_at: timestampIso
-        };
-        fs.writeFileSync(filePath, JSON.stringify(payload, null, 2));
-        updated += 1;
-    });
-
-    console.log(`🛑 Presenças finalizadas em massa: ${updated}`);
-}
-
-function upsertPresence({ prefix, name, payload }) {
-    const filePath = getPresencePath(prefix, name);
-    const existing = readPresence(filePath);
-    const startedAt = existing?.started_at || payload.started_at;
-
-    const nextPayload = {
-        ...existing,
-        ...payload,
-        started_at: startedAt,
-        updated_at: payload.updated_at
-    };
-
-    fs.writeFileSync(filePath, JSON.stringify(nextPayload, null, 2));
-}
-
-function markOffline(prefix, name, timestampIso) {
-    const filePath = getPresencePath(prefix, name);
-    const existing = readPresence(filePath);
-
-    if (!existing) {
-        console.warn(`⚠️ Arquivo de presença não encontrado para ${prefix}-${name}.`);
-        return false;
-    }
-
+    const existing = readPresenceFile() || {};
     const payload = {
         ...existing,
         status: 'offline',
         ended_at: timestampIso,
-        updated_at: timestampIso
+        updated_at: timestampIso,
+        last_command: 'stop-all'
     };
 
-    fs.writeFileSync(filePath, JSON.stringify(payload, null, 2));
-    console.log(`🛑 Presença finalizada para ${prefix}-${name}.`);
-    return true;
+    fs.writeFileSync(PRESENCE_FILE, JSON.stringify(payload, null, 2));
+    console.log('🛑 Presenças finalizadas em massa: 1');
 }
 
-function getPresencePath(prefix, name) {
-    const slug = slugify(name);
-    const normalizedSlug =
-        prefix === 'IA' && slug.startsWith('AI-') ? slug.slice(3) : slug;
-    return path.join(PRESENCE_DIR, `${prefix}-${normalizedSlug}.json`);
-}
-
-function slugify(value) {
-    return value
-        .trim()
-        .replace(/\s+/g, '-')
-        .replace(/[^A-Za-z0-9-_]/g, '-')
-        .toUpperCase();
-}
-
-function readPresence(filePath) {
-    if (!fs.existsSync(filePath)) {
+function readPresenceFile() {
+    if (!fs.existsSync(PRESENCE_FILE)) {
         return null;
     }
 
     try {
-        return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        return JSON.parse(fs.readFileSync(PRESENCE_FILE, 'utf-8'));
     } catch (error) {
-        console.warn(`⚠️ Não foi possível ler ${filePath}: ${error.message}`);
+        console.warn(`⚠️ Não foi possível ler ${PRESENCE_FILE}: ${error.message}`);
         return null;
     }
 }

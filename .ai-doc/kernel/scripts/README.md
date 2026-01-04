@@ -30,18 +30,18 @@ A organização segue a lógica de **Functional Grouping** (Agrupamento por Fun�
     *   Ex: `import { ... } from '../../_core/utils/file-manager.js'`
 
 3.  **Registro no Manifesto**:
-    *   Todo script "público" deve ser registrado em `.ai-doc/ai-manifest.json` com seu caminho relativo.
+    *   Todo script "público" deve ser registrado em `.ai-doc/ai-package.json` com seu caminho relativo.
     *   Ex: `"lint": "docs/lint-docs.js"`
 
 ## 🚀 Scripts Disponíveis
 
 | Propósito | Comando | Descrição |
 | :--- | :--- | :--- |
-| Sincronizar regras das IDEs | `node .ai-doc/scripts/update-ai-rules.js` | Injeta `ai-instructions.md` em Windsurf, Cursor, Trae e Copilot e regenera workflows. |
-| Lint de Documentação | `node .ai-doc/scripts/docs/lint-docs.js` | Valida templates/formatos dos `.md`. |
-| Corrigir avisos do lint | `node .ai-doc/scripts/docs/fix-docs-warnings.js` | Aplica correções automáticas (quando possível). |
-| Gerar documentação (scaffold) | `node .ai-doc/scripts/docs/generate-docs.js` | Reconstrói `/docs` a partir de templates. |
-| Gerar dashboard | `node .ai-doc/scripts/reports/generate-dashboard.js` | Atualiza `docs/index.html` com métricas. |
-| Ler memória do sistema | `node .ai-doc/scripts/system/read-memory.js` | Exibe dados persistidos para diagnósticos. |
+| **Build & Sync** | `node .ai-doc/kernel/build.cjs` | Compila o kernel e sincroniza regras das IDEs. (Antigo `update-ai-rules.js`) |
+| Lint de Documentação | `node .ai-doc/kernel/scripts/docs/lint-docs.js` | Valida templates/formatos dos `.md`. |
+| Corrigir avisos do lint | `node .ai-doc/kernel/scripts/docs/fix-docs-warnings.js` | Aplica correções automáticas (quando possível). |
+| Gerar documentação (scaffold) | `node .ai-doc/kernel/scripts/docs/generate-docs.js` | Reconstrói `/docs` a partir de templates. |
+| Gerar dashboard | `node .ai-doc/kernel/scripts/reports/generate-dashboard.js` | Atualiza `docs/index.html` com métricas. |
+| Ler memória do sistema | `node .ai-doc/kernel/scripts/system/read-memory.js` | Exibe dados persistidos para diagnósticos. |
 
 > 📌 Dica: adicione aliases no `package.json` (ex.: `npm run ai:health`) para facilitar execuções recorrentes.

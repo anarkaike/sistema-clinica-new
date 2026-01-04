@@ -6,7 +6,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Adjust path to point to memory directory
-const memoryDir = path.resolve(__dirname, '../memory');
+const projectRoot = path.resolve(__dirname, '../../../');
+const memoryDir = path.join(projectRoot, '.ai-doc/data/memory');
 
 function readMemory() {
     if (!fs.existsSync(memoryDir)) {

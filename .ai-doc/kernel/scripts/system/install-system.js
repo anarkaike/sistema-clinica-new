@@ -6,8 +6,9 @@ import readline from 'readline';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const PROJECT_ROOT = path.resolve(__dirname, '../../../');
-const SCRIPTS_DIR = path.join(PROJECT_ROOT, '.ai-doc/scripts');
+const PROJECT_ROOT = path.resolve(__dirname, '../../../../');
+const SCRIPTS_DIR = path.join(PROJECT_ROOT, '.ai-doc/kernel/scripts');
+const KERNEL_DIR = path.join(PROJECT_ROOT, '.ai-doc/kernel');
 
 const rl = readline.createInterface({
     input: process.stdin,
@@ -37,7 +38,8 @@ async function runInstallation() {
 
         console.log('\n--- ETAPA 3: Sincronização de Regras de IA ---');
         console.log('Injetando regras nas configurações da IDE (.cursor, .vscode, .trae)...');
-        execSync(`node "${path.join(SCRIPTS_DIR, 'system/update-ai-rules.js')}"`, { stdio: 'inherit' });
+        // Usar o novo build system
+        execSync(`node "${path.join(KERNEL_DIR, 'build.cjs')}"`, { stdio: 'inherit' });
 
         console.log('\n--- ETAPA 4: Validação de Identidades ---');
         execSync(`node "${path.join(SCRIPTS_DIR, 'system/validate-identities.js')}"`, { stdio: 'inherit' });
