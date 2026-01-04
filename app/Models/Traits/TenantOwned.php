@@ -33,12 +33,6 @@ trait TenantOwned
      */
     public function resolveRouteBinding($value, $field = null)
     {
-        \Illuminate\Support\Facades\Log::info('TenantOwned::resolveRouteBinding', [
-            'model' => static::class,
-            'value' => $value,
-            'field' => $field,
-        ]);
-
         $column = $field ?: $this->getRouteKeyName();
         $query = $this->where($column, $value);
 
