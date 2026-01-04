@@ -6,6 +6,9 @@ import { TestDataFactory } from '../factories'
 import { expectURL } from '../utils/custom-assertions'
 import { expectOnDashboard } from '../utils/common-helpers'
 
+// Testes de login devem rodar apenas no projeto sem autenticação prévia
+test.use({ storageState: { cookies: [], origins: [] } })
+
 test.describe('Login - Testes E2E Completos', () => {
   let cleanup: ReturnType<typeof createTestCleanup>
 
