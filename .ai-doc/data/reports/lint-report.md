@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-04 19:36:52
+> **Data:** 2026-01-04 20:44:12
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> ✅ **SUCESSO**: A documentação está impecável!
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 1 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **1** | **0** | **0** | **0** |
+| **2** | **1** | **1** | **0** |
 
 
 ---
@@ -36,7 +36,7 @@
 ```mermaid
 pie title Qualidade dos Docs
     "Conforme" : 1
-    "Com Violações" : 0
+    "Com Violações" : 1
 ```
 
 
@@ -46,6 +46,16 @@ pie title Qualidade dos Docs
 ## 📝 Detalhamento
 
 ### 🚨 Top 20 Arquivos Críticos
+
+<details>
+<summary>🔴 <b>AI-INUYASHA--TASK-20260104-dependency-audit-followup.md</b> [task-analysis] (1 E, 0 A)</summary>
+
+*Local: `data/tasks/AI-INUYASHA--TASK-20260104-dependency-audit-followup.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
 
 
 
@@ -59,10 +69,24 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 0,
+    "errorCount": 1,
     "warningCount": 0
   },
-  "topViolations": []
+  "topViolations": [
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260104-dependency-audit-followup.md",
+      "filename": "AI-INUYASHA--TASK-20260104-dependency-audit-followup.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        }
+      ],
+      "type": "task-analysis"
+    }
+  ]
 }
 ```
 

@@ -284,7 +284,7 @@ Antes de agir, classifique a alteração:
 
 ### 3. ⚡ Act (Implementação)
 - Use o template `TPL--META--auto-evolution.md` para registrar o que foi feito.
-- Salve o relatório em `.ai-doc/reports/self-evolution/`.
+- Salve o relatório em `.ai-doc/data/reports/self-evolution/`.
 - Dispare `npm run ai:health` para garantir que a mudança não quebrou o sistema.
 
 > **Regra de Ouro**: A proatividade nunca deve comprometer a estabilidade. Na dúvida, abra uma análise.
@@ -658,7 +658,7 @@ Antes de agir, classifique a alteração:
 - Execute a melhoria e mantenha a task como centro do rastro (identidade, presença, logbook).
 - Ao concluir:
   1. Movimente a task para `77--done/` mantendo o prefixo `AE--...` para facilitar auditoria.
-  2. Gere o relatório definitivo usando `TPL--META--auto-evolution.md` e salve em `.ai-doc/reports/self-evolution/AE-YYYYMMDD-XX--slug.md`.
+  2. Gere o relatório definitivo usando `TPL--META--auto-evolution.md` e salve em `.ai-doc/data/reports/self-evolution/AE-YYYYMMDD-XX--slug.md`.
   3. Vincule o relatório na task e no logbook/break room, se aplicável.
 - Dispare `npm run ai:health` para garantir que a mudança não quebrou o sistema.
 

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const PROJECT_ROOT = path.resolve(process.cwd(), '..', '..', '..');
+const PROJECT_ROOT = process.cwd();
 const REPORTS_DIR = path.join(PROJECT_ROOT, '.ai-doc/data/reports');
 const ARCHIVE_DIR = path.join(REPORTS_DIR, 'archive');
 const DAYS_THRESHOLD = Number(process.env.AI_REPORTS_ARCHIVE_DAYS || 14);

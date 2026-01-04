@@ -11,7 +11,7 @@ Orquestra geração e publicação de relatórios (dashboards, snapshots e métr
 - Tasks ativas: `.ai-doc/data/tasks/*.md` (fila única).
 - Configurações: `.ai-doc/data/memory/system-config.json` → `reports.dashboard`.
 - Template cache: `.ai-doc/data/cache/templates-index.json`.
-- Scripts auxiliares: `scripts/generate-dashboard.js`.
+- Scripts auxiliares: `.ai-doc/kernel/scripts/reports/{generate-dashboard,tasks-movement-report,publish-lint-report,clean-reports}.js`.
 
 ## 📤 Saídas
 - `.ai-doc/data/reports/dashboard-report.md` (fonte oficial).
@@ -30,13 +30,16 @@ Orquestra geração e publicação de relatórios (dashboards, snapshots e métr
 
 ## ✅ Checklist Operacional
 1. Verifique se o template cache está atualizado (`npm run ai:build` antes de gerar relatórios).
-2. Execute a ferramenta desejada (dashboard ou snapshot).
-3. Publique o resultado:  
-   - Atualize tasks ou ClickUp com o link do relatório.  
+2. Execute o comando apropriado:
+   - `npm run ai:dashboard` → dashboard completo.
+   - `npm run ai:publish-lint` após `npm run ai:lint` para espelho público.
+   - `npm run ai:clean-reports` para housekeeping.
+3. Publique o resultado:
+   - Atualize tasks ou ClickUp com o link do relatório.
    - Registre evidências no Coffee Break quando relevante.
 4. Anexe o relatório mais recente à task ativa ou ao changelog, se aplicável.
 
 ## 🔁 Manutenção
 - Se alterar templates/scripts, rode `npm run ai:build`.
-- Limpe relatórios antigos ou arquivados em `.ai-doc/data/reports/archive/` (quando implementado).
+- Limpe relatórios antigos executando `npm run ai:clean-reports` (arquiva em `.ai-doc/data/reports/archive/`).
 - Garanta que o script leia o layout atual da fila única; ajuste sempre que a convenção de tasks mudar.
