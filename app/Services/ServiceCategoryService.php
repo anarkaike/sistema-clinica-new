@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Models\ServiceCategory;
 use App\Models\Service;
 use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
+use App\Services\TenantContext;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -106,9 +108,13 @@ class ServiceCategoryService
         $locale = $locale ?? app()->getLocale();
         $fallback = config('app.fallback_locale');
 
-        $categories = $this->repository->query()
-            ->with(['services'])
-            ->get();
+        $query = $this->repository->query()->with(['services']);
+
+        if ($businessId = $this->resolveBusinessId()) {
+            $query->forBusiness($businessId);
+        }
+
+        $categories = $query->get();
 
         if ($categories->isEmpty()) {
             return collect();
@@ -139,5 +145,18 @@ class ServiceCategoryService
                 'items' => $items,
             ];
         });
+    }
+
+    protected function resolveBusinessId(): ?int
+    {
+        $request = app(Request::class);
+
+        if (! $request) {
+            return null;
+        }
+
+        $tenantContext = TenantContext::fromRequest($request);
+
+        return $tenantContext->businessId();
     }
 }

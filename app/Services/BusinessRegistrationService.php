@@ -7,6 +7,7 @@ use App\Models\BusinessUnit;
 use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -59,8 +60,8 @@ class BusinessRegistrationService
                 'phone' => $payload['unit']['phone'] ?? null,
                 'address' => $payload['unit']['address'] ?? null,
                 'timezone' => $payload['unit']['timezone'] ?? 'America/Sao_Paulo',
-                'opening_time' => $payload['unit']['opening_time'] ?? null,
-                'closing_time' => $payload['unit']['closing_time'] ?? null,
+                'opening_time' => $this->normalizeTime($payload['unit']['opening_time'] ?? null),
+                'closing_time' => $this->normalizeTime($payload['unit']['closing_time'] ?? null),
                 'currency' => $payload['unit']['currency'] ?? 'BRL',
                 'tax_rate' => $payload['unit']['tax_rate'] ?? null,
             ]);
@@ -105,5 +106,18 @@ class BusinessRegistrationService
                 'role' => $adminRole,
             ];
         });
+    }
+
+    protected function normalizeTime(?string $value): ?string
+    {
+        if (empty($value)) {
+            return null;
+        }
+
+        try {
+            return Carbon::parse($value)->format('H:i:s');
+        } catch (\Throwable) {
+            return $value;
+        }
     }
 }
