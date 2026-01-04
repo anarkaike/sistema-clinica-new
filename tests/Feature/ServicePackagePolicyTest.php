@@ -96,6 +96,7 @@ class ServicePackagePolicyTest extends TestCase
         $user2 = User::factory()->create();
 
         $this->actingAs($user2);
+        request()->setUserResolver(fn () => $user2);
         request()->headers->set('X-Business-Id', (string) $ctx['business']->business_id);
 
         $policy = new ServicePackagePolicy;
