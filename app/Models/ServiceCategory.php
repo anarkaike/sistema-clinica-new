@@ -31,7 +31,9 @@ class ServiceCategory extends Model
 
     protected $casts = ['is_active' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
-    public $translatable = ['name', 'description'];
+    protected $with = ['translations'];
+
+    public array $translatable = ['name', 'description'];
 
     public function translations()
     {
