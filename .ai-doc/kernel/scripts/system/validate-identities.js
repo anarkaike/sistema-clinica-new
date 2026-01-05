@@ -5,11 +5,11 @@ const PROJECT_ROOT = process.cwd();
 const IDENTITIES_DB = path.join(PROJECT_ROOT, '.ai-doc/data/identity/identities.json');
 const PRESENCE_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/live-state/presence.json');
 const WINDOWS_DIR = path.join(PROJECT_ROOT, '.ai-doc/data/live-state/windows');
-const DOC_IDENTIFICATIONS_DIR = path.join(
+const IDENTIFICATIONS_DIR = path.join(PROJECT_ROOT, '.ai-doc/data/identity/identifications');
+const LEGACY_IDENTIFICATIONS_DIR = path.join(
     PROJECT_ROOT,
     '.ai-doc/docs/10--tasks/11--coffe-break/identifications'
 );
-const LEGACY_IDENTIFICATIONS_DIR = path.join(PROJECT_ROOT, '.ai-doc/data/identity/identifications');
 
 const COLORS = {
     red: str => `\u001b[31m${str}\u001b[0m`,
@@ -81,8 +81,8 @@ function validateWindowBackrefs(active, windows) {
 }
 
 function resolveIdentificationsDir() {
-    if (existsSync(DOC_IDENTIFICATIONS_DIR)) {
-        return DOC_IDENTIFICATIONS_DIR;
+    if (existsSync(IDENTIFICATIONS_DIR)) {
+        return IDENTIFICATIONS_DIR;
     }
     if (existsSync(LEGACY_IDENTIFICATIONS_DIR)) {
         return LEGACY_IDENTIFICATIONS_DIR;
@@ -91,7 +91,7 @@ function resolveIdentificationsDir() {
 }
 
 function main() {
-    const IDENTIFICATIONS_DIR = resolveIdentificationsDir();
+    const identificationsDir = resolveIdentificationsDir();
 
     if (!existsSync(IDENTITIES_DB)) {
         console.log(COLORS.red('⚠️  Base de identidades não encontrada.'));
@@ -166,14 +166,14 @@ function main() {
 
     active.forEach(entry => {
         if (!entry.persona) return;
-        if (!IDENTIFICATIONS_DIR) {
+        if (!identificationsDir) {
             report.push({
                 persona: entry.persona,
                 errors: ['Diretório oficial de identifications não encontrado.']
             });
             return;
         }
-        const expected = path.join(IDENTIFICATIONS_DIR, `${entry.persona}.md`);
+        const expected = path.join(identificationsDir, `${entry.persona}.md`);
         if (!existsSync(expected)) {
             report.push({ persona: entry.persona, errors: [`Arquivo de identificação ausente: ${expected}`] });
         }

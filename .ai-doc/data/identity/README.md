@@ -24,7 +24,7 @@
    }
    ```
 2. **Criar ficha pública**
-   - Copie um template de identificação para `docs/10--tasks/11--coffe-break/identifications/AI-NOME.md`.
+   - Copie um template de identificação para `.ai-doc/data/identity/identifications/AI-NOME.md`.
 3. **Atualizar presence**
    - Ajuste `.ai-doc/data/live-state/presence.json` ou execute o workflow de greeting.
 4. **Rodar validação**

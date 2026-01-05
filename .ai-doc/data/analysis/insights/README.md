@@ -44,7 +44,16 @@ Eventos podem ser únicos (objeto) ou arrays no arquivo JSON. O watcher normaliz
 ## 🧰 Ferramentas auxiliares
 - `node .ai-doc/kernel/scripts/analysis/insights-add-event.mjs --source ci --type tests --severity high --message "Playwright falhou" --metadata '{"suite":"dashboard"}'` → Registra evento (arquivo determinado por data + fonte).
 - `node .ai-doc/kernel/scripts/analysis/insights-watcher.mjs` → Consolida eventos e gera `insights.json`.
+- `node .ai-doc/kernel/scripts/analysis/insights-recommend.mjs [--format=json]` → Lê `insights.json`, extrai alertas críticos e imprime plano de ação sugerido (Markdown por padrão).
 - GitHub Actions (exemplo em `.github/workflows/insights.yml`) executa `ai:insights:add-event` e `ai:insights:watch` automaticamente a cada run (manual ou agendada) e publica `insights.json` como artifact.
+
+### Recomendações proativas
+- Execute `npm run ai:insights:recommend` após o watcher para gerar um sumário rápido com:
+  - Overall risk e timestamp da última consolidação.
+  - Alertas de severidade `high`/`critical`.
+  - Ações automatizadas (ex.: abrir task de incident response, desbloquear tasks bloqueadas).
+- Use `--format=json` para integrar com outros scripts (ex.: publicar no BREAK-ROOM ou acionar criação automática de tasks).
+- Integração futura sugerida: adicionar um passo em `.github/workflows/insights.yml` para publicar o output como comentário ou artefato.
 
 ## 📌 Próximos passos sugeridos
 1. Criar coletores automáticos (scripts ou MCP) para popular `events/` a partir das fontes mapeadas.

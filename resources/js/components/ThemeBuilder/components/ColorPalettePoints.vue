@@ -79,7 +79,7 @@
           </div>
         </div>
         <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 -mt-5 w-[calc(100%-15px)]">
-          <div :style="{ backgroundImage: backgroundStyleString }" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" data-testid="gradient-preview">
+          <div :style="gradientPreviewStyle" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" data-testid="gradient-preview">
             <div ref="angleSliderEl" class="w-[calc(100%-9px)]" :style="{ opacity: angleSliderFocused ? 1 : 0.3 }" data-testid="angle-slider-wrapper"></div>
           </div>
           <div class="w-[70px] h-full items-center flex text-xs font-bold justify-end gap-2 ml-[5px]">
@@ -369,9 +369,13 @@ const buildGradientPositionsSnapshot = (stops) => {
 
 const latestGradientPositions = ref(buildGradientPositionsSnapshot(FALLBACK_GRADIENT))
 
-watch(normalizedGradientStops, (stops) => {
-  latestGradientPositions.value = buildGradientPositionsSnapshot(stops)
-}, { immediate: true })
+watch(
+  normalizedGradientStops,
+  (stops) => {
+    latestGradientPositions.value = buildGradientPositionsSnapshot(stops)
+  },
+  { immediate: true, flush: 'sync' }
+)
 
 const gradientPositions = computed({
   get() {
@@ -400,21 +404,20 @@ const labelPositions = computed(() => {
 })
 
 
-const gradientAngle = ref(subconfigs.value.gradientAngle || 0)
 const normalizeAngle = (value) => {
   if (Number.isNaN(value)) return 0
   let a = value % 360
   if (a < 0) a += 360
-  if (a <= 0) a = 1
   return a
 }
-const setGradientAngleValue = (nextAngle) => {
-  const normalized = normalizeAngle(nextAngle)
-  if (subconfigs.value.gradientAngle !== normalized) subconfigs.value.gradientAngle = normalized
-  if (gradientAngle.value !== normalized) gradientAngle.value = normalized
-}
-watch(gradientAngle, (v) => { subconfigs.value.gradientAngle = v }, { flush: 'sync' })
-watch(() => subconfigs.value.gradientAngle, (v) => { gradientAngle.value = v }, { flush: 'sync' })
+const gradientAngle = computed({
+  get() {
+    return subconfigs.value.gradientAngle ?? 0
+  },
+  set(value) {
+    subconfigs.value.gradientAngle = normalizeAngle(value ?? 0)
+  }
+})
 
 function labelBgForColor(hex) {
   return `rgba(${parseInt(hex.slice(1,3),16)}, ${parseInt(hex.slice(3,5),16)}, ${parseInt(hex.slice(5,7),16)}, 0.15)`
@@ -507,13 +510,13 @@ function startAngleDrag(ev) {
   const dx0 = ev.clientX - centerX
   const dy0 = ev.clientY - centerY
   const a0 = Math.round((Math.atan2(dy0, dx0) * 180) / Math.PI)
-  setGradientAngleValue(a0 < 0 ? a0 + 360 : a0)
+  gradientAngle.value = a0 < 0 ? a0 + 360 : a0
   const move = (e) => {
     const dx = e.clientX - centerX
     const dy = e.clientY - centerY
     const angle = Math.round((Math.atan2(dy, dx) * 180) / Math.PI)
     let a = (angle < 0 ? angle + 360 : angle)
-    setGradientAngleValue(a)
+    gradientAngle.value = a
   }
   const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up) }
   window.addEventListener('pointermove', move)
@@ -536,11 +539,9 @@ const backgroundStyleString = computed(() => {
   return `linear-gradient(${angle}deg, ${parts.join(', ')})`
 })
 
-watchEffect(() => {
-  if (process.env.NODE_ENV === 'test') {
-    console.log('[ColorPalettePoints] backgroundStyleString =', backgroundStyleString.value)
-  }
-})
+const gradientPreviewStyle = computed(() => ({
+  backgroundImage: backgroundStyleString.value
+}))
 
 const sliderCSSId = ref('gpp-' + Math.random().toString(36).slice(2))
 let sliderStyleEl = null
