@@ -32,10 +32,45 @@ O que falta para fechar a task?
 ### 💜 Meus Passos
 {{#if RECENT_FILES.length}}
 {{#each RECENT_FILES}}
-1. {{this}}
+- **{{#if this.file}}{{this.file}}{{else}}{{this}}{{/if}}**
+  - {{#if this.note}}{{this.note}}{{else}}Contexto registrado automaticamente.{{/if}}
 {{/each}}
 {{else}}
 *Nenhum arquivo recente registrado nesta sessão.*
+{{/if}}
+
+### 🧪 Auto Diagnóstico
+{{#if AUTO_DIAG_DISCOVERIES.length}}
+{{#each AUTO_DIAG_DISCOVERIES}}
+- {{this}}
+{{/each}}
+{{else}}
+*Sem descobertas adicionais nesta iteração.*
+{{/if}}
+
+### 🧠 Auto Consciência
+{{#if SELF_AWARENESS_LESSONS.length}}
+{{#each SELF_AWARENESS_LESSONS}}
+- {{this}}
+{{/each}}
+{{else}}
+*Nenhuma reflexão registrada além do plano atual.*
+{{/if}}
+
+### 🔮 Próximos passos sugeridos
+{{#if SUGGESTED_STEPS.length}}
+{{#each SUGGESTED_STEPS}}
+- {{this}}
+{{/each}}
+{{else}}
+*Sem próximos passos adicionais listados.*
+{{/if}}
+
+### ⏭️ Próximo passo imediato
+{{#if NEXT_IMMEDIATE_ACTION}}
+- {{NEXT_IMMEDIATE_ACTION}}
+{{else}}
+- *Não há ação automática definida; aguardo instruções.*
 {{/if}}
 
 ---
@@ -2877,6 +2912,14 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 
 ---
 *Módulo de Respostas v1.0*
+
+---
+{{#if TASK_ACTIVE}}
+🔥 Task 🔥 {{TASK_ACTIVE.TITLE}}{{#if TASK_ACTIVE.BADGE}} · {{TASK_ACTIVE.BADGE}}{{/if}}
+{{else}}
+🔥 Task 🔥 Sem task ativa registrada
+{{/if}}
+🤖 {{ACTIVE_PERSONA}} • 🕹 {{DEV_NAME}}
 
 <!-- END MODULE: ___responses -->
 

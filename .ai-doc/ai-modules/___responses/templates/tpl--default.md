@@ -27,6 +27,7 @@ description: Resposta completa para coding/tasks explicativas.
 - ✅ **Obrigatórios:** {{QUALITY_SENSORS_REQUIRED}}
 - 💡 **Recomendados:** {{QUALITY_SENSORS_OPTIONAL}}
 - 📍 **Tipo de entrega:** {{QUALITY_DELIVERY_TYPE}}
+- 📝 **Notas:** {{QUALITY_SENSORS_NOTES}}
 
 ---
 
@@ -36,6 +37,7 @@ description: Resposta completa para coding/tasks explicativas.
 ---
 
 ## 🔗 **Contexto Cruzado & Recomendações**
+_Bloco preenchido automaticamente a partir de `.ai-doc/data/context/context-graph.json` (rode `npm run ai:context:sync` antes de responder). Acrescente observações extras abaixo se necessário._
 {{CONTEXT_BLOCK}}
 
 ---
