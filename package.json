@@ -41,6 +41,8 @@
     "ai:dashboard": "node .ai-doc/kernel/scripts/reports/generate-dashboard.js",
     "ai:analyze": "node .ai-doc/kernel/scripts/reports/analyze-project.js",
     "ai:auto-fix": "node .ai-doc/kernel/scripts/docs/auto-fix-docs.js",
+    "ai:docs:migrate": "node .ai-doc/kernel/scripts/docs/migrate-paths.js",
+    "ai:docs:health": "node .ai-doc/kernel/scripts/docs/scan-health.js",
     "ai:fix-warnings": "node .ai-doc/ai-modules/___analysis/scripts/docs/fix-docs-warnings.js",
     "ai:gen-docs": "node .ai-doc/kernel/scripts/docs/generate-docs.js",
     "ai:build": "node .ai-doc/kernel/build.cjs",

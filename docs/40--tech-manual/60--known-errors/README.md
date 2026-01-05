@@ -36,5 +36,5 @@ Use o template `TPL--TASK--bug-fix.md` na pasta `10--tasks/55--new` para novos b
 *   **Solução**: Passar `business_id` no construtor do Job e carregar manualmente (Veja **[Multi-Tenancy](../20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**).
 
 ## 🔗 Links Relacionados
-*   [Template de Bug Report](../../doc-templates/TPL--TASK--bug-fix.md)
+*   [Template de Bug Report](../../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md)
 
