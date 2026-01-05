@@ -38,3 +38,8 @@ O usuário pediu para levar o kernel `.ai-doc` até o estado “start pronto”,
 - [ ] Dashboard DocOps e playbook publicados em `.ai-doc/data/...` e espelhados em `/docs` quando aplicável.
 - [ ] Scripts/queue revisados e READMEs correspondentes atualizados.
 - [ ] `ai:health` e `ai:build` executados, regras sincronizadas, registro no autoevo-log/changelog.
+
+## 📜 Histórico de Alterações
+| Data | Autor | Alteração |
+| --- | --- | --- |
+| 2026-01-05 | AI-OrionZen | Adiciona seção de histórico conforme lint DocOps. |

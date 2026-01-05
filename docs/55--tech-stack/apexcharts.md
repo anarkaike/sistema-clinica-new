@@ -64,4 +64,4 @@ resources/js/Components/Charts/
 *   [Documentação Oficial](https://apexcharts.com/docs/vue-charts/)
 
 ### 📘 Documentação Interna Relacionada
-*   [Guia de UI](../../00--intro/ai-agents-ui-guide.md)
+*   [Guia de UI](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/ai-ui-guidelines.md)

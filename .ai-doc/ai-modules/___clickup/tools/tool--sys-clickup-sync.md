@@ -23,24 +23,23 @@ updated: 2025-12-31
    - Se o usuário não informar, calcule `SPRINT-${YYYY}-W${isoWeek}` (ISO Week, duas casas).  
    - Use essa nomenclatura tanto para pastas locais quanto para listas no ClickUp.
    - Consulte `.ai-doc/kernel/scripts/system/clickup-sync.config.json` para IDs fixos (ex.: `"spaceId": "90114028730"`). Se faltar o arquivo ou um ID, pergunte antes de criar itens.
-2. **Inventariar tasks locais**  
-   - Rodar `directory_tree` ou scripts JS para listar `22--get-a-new-task/SPRINT-*/` e coletar metadados (owner, tipo, ausência de `clickup_id`).  
-   - Gerar resumo (counts por sprint) para logs/respostas.
-3. **Preparar estrutura no ClickUp (via MCP)**  
-   - Verificar se existe List/Board para a sprint. Se não houver, criar (`mcp2_clickup_create_list`).  
-   - Opcional: criar board view/whiteboard associada se o espaço suportar.
-4. **Sobe as tasks (lado local → remoto)**  
-   - Para cada `.md` sem `clickup_id`, criar task via MCP (`mcp2_clickup_create_task`) copiando título, descrição e links.  
-   - Registrar o ID retornado no frontmatter (`clickup_id: <id>`).  
-   - Para tasks com ID, use `mcp2_clickup_update_task` para atualizar descrição/resumo e em seguida `npm run ai:clickup-merge -- diff/apply` para alinhar conteúdo.
-5. **Baixa as tasks (lado remoto → local)**  
-   - Listar tasks da sprint no ClickUp (`mcp2_clickup_get_list` + `mcp2_clickup_get_task`).  
-   - Para cada item sem `.md` correspondente, criar arquivo em `22--get-a-new-task/SPRINT-.../` usando o template adequado.  
-   - Preencher frontmatter com `clickup_id`, status e links.
-6. **Sincroniza / Merge**  
-   - Executar `npm run ai:clickup-merge -- scan|diff|apply` nos arquivos alterados para garantir paridade de descrição.  
-   - Registrar resultados no `MERGE-LOG.md` de cada task.  
-   - Atualizar métricas (↑ novas / ↕️ modificadas / ↓ baixadas / última sync) para reportar no bloco “🔥 Task Ativa”.
+2. **Inventariar tasks locais (SSoT)**  
+   - Listar `.ai-doc/data/tasks/*.md` e registrar status, owner e se existe `clickup_id`.  
+   - Gere um resumo (↑ criadas / ↕️ atualizadas / ↓ baixadas, última sync) para relatar ao final.
+3. **Preparar sprint no ClickUp (via MCP)**  
+   - Validar/gerar a List da sprint (`mcp2_clickup_create_list`).  
+   - Limpar tarefas obsoletas: arquivar/mover manualmente quando a API não permitir exclusão (registre limitações na resposta).  
+4. **Sobe as tasks (local → remoto)**  
+   - `.md` sem `clickup_id`: `mcp2_clickup_create_task` copiando título, contexto, checklist e links → salvar ID retornado no frontmatter.  
+   - `.md` com `clickup_id`: `mcp2_clickup_update_task` e, em seguida, `npm run ai:clickup-merge -- diff/apply` para unificar descrições.  
+   - Cada merge gera backup automático e comentário no ClickUp (script já faz isso).  
+5. **Baixa as tasks (remoto → local)**  
+   - `mcp2_clickup_get_list` + `mcp2_clickup_get_task` para listar tudo da sprint.  
+   - Se faltar `.md`, criar usando o template oficial e preencher `clickup_id`, status, links e checklist base.  
+6. **Sincroniza / Atualiza caches**  
+   - Rodar `ai:clickup-merge -- scan|diff|apply` nos arquivos alterados e registrar em `MERGE-LOG.md`.  
+   - Atualizar `.ai-doc/data/clickup/tasks.json` (e derivados) com snapshot filtrado.  
+   - Registrar diffs em `memory-log`/task (citar ↑/↕️/↓/última sync e limitações encontradas).  
 
 ## 3. 🔀 Roteiros Alternativos
 - **Modo rápido:** Se o usuário pedir apenas “sobe” ou “baixa”, pule as etapas que não se aplicam.  

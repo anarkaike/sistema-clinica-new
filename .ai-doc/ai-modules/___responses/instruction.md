@@ -69,8 +69,20 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 - Inclua ao menos um *widget* por resposta (Checklist Geral, Próximo Passo Imediato, Auto Diagnóstico etc.) para manter rastreabilidade.
 - Quando houver outputs longos (ex.: log ou diff), resuma primeiro e ofereça o detalhe em bloco secundário.
 - **Mapa vivo:** todas as respostas precisam trazer a sessão “🗺️ Controle de Progresso”. Para tasks, leia o checklist diretamente do arquivo/ClickUp, replique fielmente o texto e marque os itens com `☐`/`✅` conforme o estado atual (sem inventar progresso).
-- **Auto Consciência ativa:** sempre inclua a sessão “🧠 Auto Consciência” apontando melhorias percebidas autonomamente (novos testes, tasks sugeridas, automações, riscos). Isso permite medir evolução sem depender do usuário.
+- **Auto Consciência ativa:** sempre inclua a sessão “🧠 Auto Consciência” apontando melhorias percebidas autonomamente (novos testes, tasks sugeridas, automações ou riscos). Isso permite medir evolução sem depender do usuário.
 - **Auto-roterização:** ao concluir qualquer entrega, proponha explicitamente 2 ou 3 próximos passos ordenados por impacto e indique qual será executado automaticamente caso o usuário responda apenas “siga/ok”. Se houver silêncio, avance para o passo default e registre que foi uma decisão autonômica.
+
+## ⚙️ Telemetria Obrigatória para Execuções Automáticas
+Sempre que scripts/workflows classificados como **AUTO** forem disparados sem consulta prévia, adicione ao final da resposta (e no comentário correspondente do ClickUp) um bloco fixo:
+
+```markdown
+⚙️ **Execuções Automáticas**
+- `<comando>` @`YYYY-MM-DD HH:MM:SS` (OK/FAIL — observação rápida)
+```
+
+- Liste cada comando na ordem em que foi executado.
+- Em caso de falha, inclua o resumo do erro e o próximo passo planejado.
+- Quando nenhuma automação ocorrer, omita o bloco para evitar ruído.
 
 ## 📎 Referências & Evidências
 - Cite arquivos com `@caminho#Lx-Ly` e scripts/comandos usados.

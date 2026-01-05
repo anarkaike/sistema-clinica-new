@@ -1,5 +1,5 @@
 PROJECT CONTEXT SUMMARY
-Generated: 2026-01-05T02:20:33.501Z
+Generated: 2026-01-05T05:51:38.991Z
 ----------------------------------------
 
 ### 1. Project State
@@ -9,8 +9,8 @@ PHP: ^8.2
 Node: v22.14.0
 
 ### 2. Git Status
-Branch: feature/poc-vitest4
-Last Commit: 942ff2e - ``` docs(ai-doc): fix incorrect path references across backup and config files (55 minutes ago)
+Branch: master
+Last Commit: 7e40bdb - ``` chore(ai-doc): remove legacy queue and analysis directories (50 minutes ago)
 
 ### 3. High-Level Structure
 📄 AGENTS.md
@@ -108,6 +108,7 @@ Last Commit: 942ff2e - ``` docs(ai-doc): fix incorrect path references across ba
   📁 seeders/
 📄 docker-compose.yml
 📁 docs/
+  📁 00--intro/
   📁 30--user-manual/
     📁 33--flows/
   📁 40--tech-manual/
@@ -129,9 +130,6 @@ Last Commit: 942ff2e - ``` docs(ai-doc): fix incorrect path references across ba
   📁 99--tmps/
   📄 README.md
   📄 changelog.json
-📁 docs-sandbox/
-  📁 legacy-contexts-20260104/
-    📁 contexts/
 📁 exemplos/
   📄 task-valida.md
 📄 files_to_keep.txt

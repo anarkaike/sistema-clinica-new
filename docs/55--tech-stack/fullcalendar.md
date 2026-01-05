@@ -64,4 +64,4 @@ resources/js/Modules/Agendamento/Components/
 *   [Documentação Oficial](https://fullcalendar.io/docs/vue)
 
 ### 📘 Documentação Interna Relacionada
-*   [Módulo de Agendamento](../../30--user-manual/33--flows/README.md)
+*   [Módulo de Agendamento](../30--user-manual/33--flows/README.md)

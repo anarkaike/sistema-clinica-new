@@ -49,6 +49,30 @@ Estrutura criada automaticamente:
 
 ---
 
+## ⚙️ Ritual Automático (auto-ritual)
+> **Comando**: `npm run ai:auto-ritual`
+
+### O que faz?
+Executa, em sequência:
+1. `queue/list.cjs` (diagnóstico rápido da fila);
+2. `queue/process-next.js` (processa o próximo item quando houver);
+3. `reports/generate-dashboard.js` (atualiza dashboard e espelho público);
+4. `reports/publish-lint-report.js` (mantém lint em `docs/99--metrics`);
+5. `system/presence.js start ...` (refresha presença da persona ativa).
+
+### Saída & Logs
+- Cada etapa imprime `✅/⚠️` no terminal.
+- O resultado consolidado é anexado em `.ai-doc/data/memory/memory-log.md` com o título “Ritual Automático”.
+
+### Como usar
+1. Confirme qual persona/dev estão ativos (ou ajuste flags `--identity`/`--dev` na presença se necessário).
+2. Rode `npm run ai:auto-ritual`.
+3. Caso alguma etapa falhe (ex.: inconsciência de queue), revise o stderr informado e execute manualmente o script correspondente.
+
+> Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”.
+
+---
+
 ## 🧪 Scripts sugeridos
 - `node .ai-doc/kernel/scripts/memory/log-event.js "Processada queue item X"` para registrar progresso.  
 - (Futuro) `queue/list.js`, `queue/process-next.js` podem automatizar os passos acima.

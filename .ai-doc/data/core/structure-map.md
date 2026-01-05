@@ -19,7 +19,7 @@ description: Fonte única sobre onde guardar e como consumir dados, templates e 
 | Subpasta | Conteúdo | Uso obrigatório |
 | --- | --- | --- |
 | `analysis/` | Findings, planos e README de governança | Diagnóstico → planejamento → task → archive.
-| `tasks/` | Tasks ativas (`33--in-dev`) e histórico | Sempre espelhar nomes `AI-{PERSONA}--TASK-{YYYYMMDD}-{slug}.md`.
+| `tasks/` | Fila única de tasks em execução (`README.md` + arquivos soltos) | Cada arquivo segue `AI-{PERSONA}--TASK-{YYYYMMDD}-{slug}.md` (sem subpastas).
 | `reports/` | Dashboards, lint, autoevo | Scripts dos módulos `___reports` / `___analysis` salvam aqui.
 | `changelog/` | `changelog.json`, guias | Registrar entregas ao finalizar tasks.
 | `memory/` | `project-state.json`, `tech-stack.md`, `user-preferences.md`, `system-config.json`, `memory-log.md` | Ler no boot e atualizar quando mudar sprint/stack.

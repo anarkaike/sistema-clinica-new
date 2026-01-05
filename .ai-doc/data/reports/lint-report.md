@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-05 01:37:42
+> **Data:** 2026-01-05 02:51:25
 > **Executor:** junio
 
 ---
@@ -10,7 +10,7 @@
 
 | Metadado | Valor |
 | :--- | :--- |
-| **Branch Atual** | `feature/poc-vitest4` |
+| **Branch Atual** | `master` |
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **9** | **1** | **1** | **0** |
+| **16** | **1** | **1** | **1** |
 
 
 ---
@@ -35,7 +35,7 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 8
+    "Conforme" : 15
     "Com Violações" : 1
 ```
 
@@ -48,12 +48,15 @@ pie title Qualidade dos Docs
 ### 🚨 Top 20 Arquivos Críticos
 
 <details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260105-ai-doc-hardening.md</b> [docops] (1 E, 0 A)</summary>
+<summary>🔴 <b>AI-STRANGE--TASK-20260105--ai-doc-hardening.md</b> [task] (1 E, 1 A)</summary>
 
-*Local: `data/tasks/AI-ORIONZEN--TASK-20260105-ai-doc-hardening.md`*
+*Local: `data/tasks/AI-STRANGE--TASK-20260105--ai-doc-hardening.md`*
 
 **Erros:**
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
 
 </details>
 
@@ -70,21 +73,27 @@ pie title Qualidade dos Docs
 {
   "summary": {
     "errorCount": 1,
-    "warningCount": 0
+    "warningCount": 1
   },
   "topViolations": [
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-ai-doc-hardening.md",
-      "filename": "AI-ORIONZEN--TASK-20260105-ai-doc-hardening.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-STRANGE--TASK-20260105--ai-doc-hardening.md",
+      "filename": "AI-STRANGE--TASK-20260105--ai-doc-hardening.md",
       "violations": [
         {
           "ruleId": "G002",
           "name": "Histórico de Alterações",
           "level": "error",
           "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T004",
+          "name": "Plano de Implementação",
+          "level": "warning",
+          "desc": "Deve ter seção de Plano/Plan/Implementação"
         }
       ],
-      "type": "docops"
+      "type": "task"
     }
   ]
 }
