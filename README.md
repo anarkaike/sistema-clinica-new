@@ -30,16 +30,16 @@ O propósito central do projeto é servir como uma **Implementação de Referên
 
 > 🔗 **Veja também**:
 > *   **[Manual do Usuário](docs/30--user-manual/README.md)**: Visão funcional do sistema para quem opera.
-> *   **[Tarefas e Backlog](.ai-doc/tasks/README.md)**: O que estamos construindo e o que já foi entregue.
+> *   **[Tarefas e Backlog](.ai-doc/data/tasks/README.md)**: O que estamos construindo e o que já foi entregue.
 > *   **[Manual Técnico](docs/40--tech-manual/README.md)**: Documentação profunda para desenvolvedores.
 
 ---
 
 ## 🤖 Instruções para Agentes de IA e Humanos
 
-**⚠️ LEITURA OBRIGATÓRIA**: Antes de começar, leia o **[Manual do Operador (.ai-doc/manual)](.ai-doc/manual/README.md)**. Ele explica nossa filosofia "Docs First", o uso de Personas e os scripts de automação.
+**⚠️ LEITURA OBRIGATÓRIA**: Antes de começar, leia o **[Kernel do Agente (.ai-doc)](.ai-doc/README.md)**. Ele explica nossa filosofia "Docs First", o uso de Personas e os scripts de automação.
 
-Sempre que ler este README.md da raiz, procure por um arquivo de identificação pessoal em `.ai-doc/tasks/11--coffe-break/identifications/` usando o mesmo identificador utilizado nos prefixos das tarefas (ex: `HUMAN-JUNIO.md` ou `AI-CASCADE.md`). Este arquivo contém pensamentos, rascunhos e contexto pessoal sobre o trabalho no projeto.
+Sempre que ler este README.md da raiz, consulte as identidades em `.ai-doc/data/identity/identities.json`. Esse arquivo contém o estado de sessão e a identidade ativa.
 
 ---
 
@@ -421,7 +421,7 @@ O sistema é dividido em módulos funcionais isolados, cobrindo 100% das operaç
 
 > 🔗 **Veja também**:
 > *   **[Catálogo de Entidades](docs/40--tech-manual/40--entities/README.md)**: Detalhes de banco de dados.
-> *   **[Estrutura de Pastas](.ai-doc/manual/00--intro/architecture-overview.md)**: Onde encontrar cada coisa.
+> *   **[Estrutura de Pastas](.ai-doc/README.md)**: Onde encontrar cada coisa.
 
 ---
 
@@ -571,17 +571,16 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
 
 - **[`docs/`](docs/)**
     - **[`.ai-doc/`](.ai-doc/)** _(Kernel Cognitivo)_
-        - [`architecture-overview.md`](.ai-doc/manual/00--intro/architecture-overview.md): Visão geral, boas-vindas e primeiros passos na documentação.
-        - [`tone-and-persona.md`](.ai-doc/manual/10--agents/tone-and-persona.md): Diretrizes de personalidade e tom para Agentes de IA.
-        - [`strategy-and-rules.md`](.ai-doc/manual/10--agents/strategy-and-rules.md): Protocolos de manutenção, atualização e governança da documentação.
-        - [`mcp-tools.md`](.ai-doc/manual/20--tools/mcp-tools.md): Boas práticas para agentes operando via MCP (Model Context Protocol).
-        - [`ai-ui-guidelines.md`](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/ai-ui-guidelines.md): Guia de UI/UX e componentes visuais para desenvolvimento assistido.
-        - [`legacy-index.md`](.ai-doc/manual/99--legacy/legacy-index.md): Índice rápido para navegar por materiais históricos.
-    - **[`tasks/`](.ai-doc/tasks/)** _(Gestão de Projetos e Kanban)_
-        - [`README.md`](.ai-doc/tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
-        - **[`33--in-dev/`](.ai-doc/tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).
-        - **[`55--new/`](.ai-doc/tasks/55--new/)**: Backlog, novas solicitações e ideias futuras.
-        - **[`77--done/`](.ai-doc/tasks/77--done/)**: Histórico de tarefas concluídas e entregues.
+        - [`README.md`](.ai-doc/README.md): Visão geral do Kernel e como operar (boot, build, health).
+        - [`QUICK-START.md`](.ai-doc/QUICK-START.md): Ações rápidas e comandos úteis.
+        - [`ai-instructions.md`](.ai-doc/ai-instructions.md): Artefato compilado consumido pelo agente.
+        - [`ai-package.json`](.ai-doc/ai-package.json): Manifesto do Kernel.
+        - [`data/analysis/active-state.json`](.ai-doc/data/analysis/active-state.json): Cache do estado técnico do projeto.
+    - **[`tasks/`](.ai-doc/data/tasks/)** _(Gestão de Projetos e Kanban)_
+        - [`README.md`](.ai-doc/data/tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
+        - **[`33--in-dev/`](.ai-doc/data/tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).
+        - **[`55--backlog/`](.ai-doc/data/tasks/55--backlog/)**: Backlog e novas solicitações.
+        - **[`77--done/`](.ai-doc/data/tasks/77--done/)**: Histórico de tarefas concluídas e entregues.
     - **[`20--changelog/`](docs/20--changelog/)** _(Registro de Mudanças)_
         - [`README.md`](docs/20--changelog/README.md): Histórico de versões, releases e atualizações do sistema.
     - **[`30--user-manual/`](docs/30--user-manual/)** _(Documentação para Usuários Finais)_
@@ -660,20 +659,8 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
     - **[`70--external/`](docs/70--external/)** _(Recursos Externos)_
         - [`README.md`](docs/70--external/README.md): Links e referências externas.
         - [`EvolutionAPI.postman_collection.json`](docs/70--external/EvolutionAPI.postman_collection.json): Collection Postman da API de Mensagens.
-    - **[`80--analyses-wip/`](.ai-doc/analysis/)** _(Análises em Progresso)_
-        - [`README.md`](.ai-doc/analysis/README.md): Índice de análises e rascunhos.
-        - [`MELHORIAS-README.md`](.ai-doc/analysis/MELHORIAS-README.md): Propostas de melhoria para documentação.
-        - [`O_QUE_FALTA.md`](.ai-doc/analysis/O_QUE_FALTA.md): Lista de pendências identificadas.
-        - [`PLANO-ACAO-MELHORIAS.md`](.ai-doc/analysis/PLANO-ACAO-MELHORIAS.md): Plano de ação para refatoração.
-        - [`PLANO-ACAO-RESUMO.md`](.ai-doc/analysis/PLANO-ACAO-RESUMO.md): Resumo executivo de melhorias.
-        - [`RELATORIO-ENTIDADES-INCOMPLETAS.md`](.ai-doc/analysis/RELATORIO-ENTIDADES-INCOMPLETAS.md): Relatório de cobertura de docs.
-        - [`RELATORIO-PADROES-E-LACUNAS.md`](.ai-doc/analysis/RELATORIO-PADROES-E-LACUNAS.md): Análise de conformidade com padrões.
-        - [`TESTES-FALTANTES-SERVICE-PACKAGES.md`](.ai-doc/analysis/TESTES-FALTANTES-SERVICE-PACKAGES.md): Lacunas de teste em pacotes.
-        - [`analise-cobertura-business-businessunit.md`](.ai-doc/analysis/analise-cobertura-business-businessunit.md): Análise de cobertura de testes.
-        - [`analise-cobertura-testes-lookup.md`](.ai-doc/analysis/analise-cobertura-testes-lookup.md): Análise de testes de lookup.
-        - [`analise-testes-api-keys.md`](.ai-doc/analysis/analise-testes-api-keys.md): Análise de segurança de API Keys.
-        - [`analise-testes-service-categories.md`](.ai-doc/analysis/analise-testes-service-categories.md): Análise de categorias de serviço.
-        - [`relatorio-cobertura-service-categories.md`](.ai-doc/analysis/relatorio-cobertura-service-categories.md): Relatório final de cobertura.
+    - **[`80--analyses-wip/`](docs/80--analyses-wip/)** _(Análises em Progresso - Docs)_
+        - [`README.md`](docs/80--analyses-wip/README.md): Índice de análises e rascunhos (documentação).
     - **[`90--legacies/`](docs/90--legacies/)** _(Legado)_
         - [`README.md`](docs/90--legacies/README.md): Documentação de sistemas e códigos legados.
         - **[`history/`](docs/90--legacies/history/)**: Histórico de banco de dados e decisões.
@@ -691,17 +678,17 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
     - **[`99--tmps/`](docs/99--tmps/)** _(Temporários)_
         - [`README.md`](docs/99--tmps/README.md): Área de arquivos temporários e descartáveis.
         - [`theme.json`](docs/99--tmps/theme.json): Configuração de tema temporária.
-    - **[`.ai-doc/templates/`](.ai-doc/templates/)** _(Modelos de Documentação)_
-        - [`README.md`](.ai-doc/templates/README.md): Guia de uso dos templates.
-        - [`TPL--DOC--folder-readme.md`](.ai-doc/templates/TPL--DOC--folder-readme.md): Template para README de diretório.
-        - [`TPL--DOC--entity.md`](.ai-doc/templates/TPL--DOC--entity.md): Template para documentação de Entidade.
-        - [`TPL--DOC--tech-pattern.md`](.ai-doc/templates/TPL--DOC--tech-pattern.md): Template para Padrão Técnico.
-        - [`TPL--TASK--feature.md`](.ai-doc/templates/TPL--TASK--feature.md): Template para Tarefa ou Feature.
-        - [`TPL--DOC--analysis-rfc.md`](.ai-doc/templates/TPL--DOC--analysis-rfc.md): Template para RFC ou Análise Técnica.
-        - [`TPL--DOC--user-guide.md`](.ai-doc/templates/TPL--DOC--user-guide.md): Template para Guia do Usuário.
-        - [`TPL--TASK--bug-fix.md`](.ai-doc/templates/TPL--TASK--bug-fix.md): Template para Relatório de Bug/Erro.
-        - [`TPL--DOC--business-rule.md`](.ai-doc/templates/TPL--DOC--business-rule.md): Template para Regra de Negócio.
-        - [`TPL--DOC--tech-stack.md`](.ai-doc/templates/TPL--DOC--tech-stack.md): Template para Item de Stack Tecnológica.
+    - **[`.ai-doc/ai-modules/___templates/assets/`](.ai-doc/ai-modules/___templates/assets/)** _(Modelos de Documentação)_
+        - [`README.md`](.ai-doc/ai-modules/___templates/assets/README.md): Guia de uso dos templates.
+        - [`TPL--DOC--folder-readme.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md): Template para README de diretório.
+        - [`TPL--DOC--entity.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md): Template para documentação de Entidade.
+        - [`TPL--DOC--tech-pattern.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md): Template para Padrão Técnico.
+        - [`TPL--TASK--feature.md`](.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md): Template para Tarefa ou Feature.
+        - [`TPL--DOC--analysis-rfc.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md): Template para RFC ou Análise Técnica.
+        - [`TPL--DOC--user-guide.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md): Template para Guia do Usuário.
+        - [`TPL--TASK--bug-fix.md`](.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md): Template para Relatório de Bug/Erro.
+        - [`TPL--DOC--business-rule.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md): Template para Regra de Negócio.
+        - [`TPL--DOC--tech-stack.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md): Template para Item de Stack Tecnológica.
 
 ---
 

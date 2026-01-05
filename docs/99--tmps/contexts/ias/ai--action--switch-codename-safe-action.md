@@ -10,7 +10,7 @@
 
 ### 1. 🔍 Identificação
 
-1.  Se o usuário não especificou o nome, liste as IAs disponíveis em `.ai-doc/tasks/11--coffe-break/identifications/`.
+1.  Se o usuário não especificou o nome, liste as IAs disponíveis via `npm run ai:list-ids` (SSoT: `.ai-doc/data/identity/identities.json`).
 2.  Leia o arquivo da IA escolhida (ex: `AI-NARUTO.md`).
 
 ### 2. 🔄 Troca de Contexto (System Prompt Injection)
