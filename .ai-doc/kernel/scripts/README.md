@@ -38,9 +38,11 @@ A organização segue a lógica de **Functional Grouping** (Agrupamento por Fun�
 | Propósito | Comando | Descrição |
 | :--- | :--- | :--- |
 | **Build & Sync** | `node .ai-doc/kernel/build.cjs` | Compila o kernel e sincroniza regras das IDEs. (Antigo `update-ai-rules.js`) |
+| Sincronizar Tech Stack (SSoT) | `node .ai-doc/kernel/scripts/docs/import-tech-stack-items.js` | Lê `docs/55--tech-stack/*.md` e mantém o SSoT `tech-stack-items.json` atualizado. |
+| Gerar capítulos da Tech Stack | `node .ai-doc/kernel/scripts/docs/build-tech-stack-items.js` | Publica os arquivos de `docs/55--tech-stack/` a partir do JSON estruturado (aceita `raw_markdown`). |
 | Lint de Documentação | `node .ai-doc/kernel/scripts/docs/lint-docs.js` | Valida templates/formatos dos `.md`. |
 | Corrigir avisos do lint | `node .ai-doc/kernel/scripts/docs/fix-docs-warnings.js` | Aplica correções automáticas (quando possível). |
-| Gerar documentação (scaffold) | `node .ai-doc/kernel/scripts/docs/generate-docs.js` | Reconstrói `/docs` a partir de templates. |
+| Gerar documentação (scaffold) | `node .ai-doc/kernel/scripts/docs/generate-docs.js` | Reconstrói `/docs`, sincroniza templates e dispara as automações listadas acima. |
 | Gerar dashboard | `node .ai-doc/kernel/scripts/reports/generate-dashboard.js` | Atualiza `docs/index.html` com métricas. |
 | Ler memória do sistema | `node .ai-doc/kernel/scripts/system/read-memory.js` | Exibe dados persistidos para diagnósticos. |
 

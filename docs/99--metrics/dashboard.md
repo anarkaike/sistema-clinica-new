@@ -1,10 +1,10 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 1/5/2026, 4:38:30 AM
+**Gerado em:** 1/5/2026, 9:43:26 AM
 **Executor:** junio
-**Branch:** master
+**Branch:** feature/poc-vitest4
 **Ambiente:** local
-**Tasks em Progresso:** 14
+**Tasks em Progresso:** 7
 
 > Este painel é gerado automaticamente pelo script `kernel/scripts/reports/generate-dashboard.js`.
 
@@ -16,16 +16,17 @@
 ---
 
 ## 📊 Resumo Executivo
-- **Tasks ativas**: 14
-- **Owners ativos**: 7
-- **Status principais**: in_progress (14)
+- **Tasks ativas**: 7
+- **Owners ativos**: 6
+- **Status principais**: done (2), in_progress (5)
 
 ---
 
 ## 📈 Gráficos e Métricas
 ```mermaid
 pie title Distribuição por Status
-  "in_progress" : 14
+  "done" : 2
+  "in_progress" : 5
 ```
 
 ---
@@ -58,53 +59,47 @@ pie title Distribuição por Status
 ---
 
 ## 📝 Detalhamento das Entregas
-### AI-STRANGE--TASK-20260105--ai-doc-hardening
-- Status: **in_progress**
-- Owner: AI-STRANGE (Junio Vitorino) | Prioridade: high | Epic: EPIC-ai-kernel-hardening
-- Atualizado em: 1/5/2026, 3:33:47 AM
-- Arquivo: `AI-STRANGE--TASK-20260105--ai-doc-hardening.md`
+### AI-JAY--TASK-20260104-zerar-lint-report
+- Status: **done**
+- Owner: AI-JAY (Auto) | Prioridade: high
+- Atualizado em: 1/5/2026, 9:42:55 AM
+- Arquivo: `AI-JAY--TASK-20260104-zerar-lint-report.md`
 
-### AI-ORIONZEN--TASK-20260105--contexto-cognitivo
+### AI-ORIONZEN--TASK-20260105-ai-doc-hardening
 - Status: **in_progress**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium
-- Atualizado em: 1/5/2026, 3:33:29 AM
-- Arquivo: `AI-ORIONZEN--TASK-20260105--contexto-cognitivo.md`
-
-### AI-ORIONZEN--TASK-20260105--qualidade-proativa
-- Status: **in_progress**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium
-- Atualizado em: 1/5/2026, 3:19:03 AM
-- Arquivo: `AI-ORIONZEN--TASK-20260105--qualidade-proativa.md`
+- Owner: AI-OrionZen | Prioridade: high
+- Atualizado em: 1/5/2026, 9:40:51 AM
+- Arquivo: `AI-ORIONZEN--TASK-20260105-ai-doc-hardening.md`
 
 ### AI-STRANGE--TASK-20260105-docs-automation
 - Status: **in_progress**
-- Owner: AI-STRANGE (Junio Vitorino) | Prioridade: medium
-- Atualizado em: 1/5/2026, 3:04:26 AM
+- Owner: AI-INUYASHA (Junio Vitorino) | Prioridade: medium
+- Atualizado em: 1/5/2026, 5:45:07 AM
 - Arquivo: `AI-STRANGE--TASK-20260105-docs-automation.md`
+
+### AI-INUYASHA--TASK-20260104-dependency-audit-followup
+- Status: **done**
+- Owner: AI-INUYASHA | Prioridade: medium
+- Atualizado em: 1/5/2026, 5:30:21 AM
+- Arquivo: `AI-INUYASHA--TASK-20260104-dependency-audit-followup.md`
 
 ### AI-RICK--TASK-20260104-poc-vitest4
 - Status: **in_progress**
 - Owner: AI-RICK (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 1/5/2026, 3:04:24 AM
+- Atualizado em: 1/5/2026, 5:27:08 AM
 - Arquivo: `AI-RICK--TASK-20260104-poc-vitest4.md`
 
-### AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup
+### AI-ORIONZEN--TASK-20260105-auto-evolution-fronts
 - Status: **in_progress**
-- Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
-- Atualizado em: 1/5/2026, 3:04:23 AM
-- Arquivo: `AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md`
+- Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high
+- Atualizado em: 1/5/2026, 5:27:08 AM
+- Arquivo: `AI-ORIONZEN--TASK-20260105-auto-evolution-fronts.md`
 
-### AI-ORIONZEN--TASK-20260105-diagnosticos-proativos
+### AI-JAY--TASK-20260104-processar-queue
 - Status: **in_progress**
-- Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
-- Atualizado em: 1/5/2026, 3:04:21 AM
-- Arquivo: `AI-ORIONZEN--TASK-20260105-diagnosticos-proativos.md`
-
-### AI-ORIONZEN--TASK-20260105-autonomia-operacional
-- Status: **in_progress**
-- Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
-- Atualizado em: 1/5/2026, 3:04:20 AM
-- Arquivo: `AI-ORIONZEN--TASK-20260105-autonomia-operacional.md`
+- Owner: AI-JAY (Auto) | Prioridade: normal
+- Atualizado em: 1/5/2026, 5:27:08 AM
+- Arquivo: `AI-JAY--TASK-20260104-processar-queue.md`
 
 
 ---
@@ -113,16 +108,16 @@ pie title Distribuição por Status
 RAW_LOGS:
 {
   "statusCounts": {
-    "in_progress": 14
+    "done": 2,
+    "in_progress": 5
   },
   "ownerCounts": {
     "AI-INUYASHA": 1,
     "AI-JAY (Auto)": 2,
-    "AI-ORIONZEN (Junio Vitorino)": 3,
     "AI-OrionZen": 1,
-    "AI-OrionZen (Junio Vitorino)": 4,
+    "AI-OrionZen (Junio Vitorino)": 1,
     "AI-RICK (Junio Vitorino)": 1,
-    "AI-STRANGE (Junio Vitorino)": 2
+    "AI-INUYASHA (Junio Vitorino)": 1
   }
 }
 -->

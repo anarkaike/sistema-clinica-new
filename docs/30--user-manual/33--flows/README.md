@@ -11,21 +11,21 @@
 
 ## 🏥 Clínico
 
-| Fluxo | Descrição | Status |
+| Fluxo | Descrição | Passos Principais |
 | :--- | :--- | :--- |
-| **Realizar Atendimento** | Processo completo de atendimento médico. | 🚧 Em construção — crie o arquivo usando o template `tmp--global--doc-user-guide.md`. |
+| **[Realizar Atendimento](flows/atendimento.md)** | Processo completo de atendimento médico. | 1. Acessar agenda<br>2. Selecionar paciente<br>3. Preencher anamnese<br>4. Finalizar |
 
 ## 📅 Recepção
 
-| Fluxo | Descrição | Status |
+| Fluxo | Descrição | Passos Principais |
 | :--- | :--- | :--- |
-| **Agendar Paciente** | Marcação de consultas e procedimentos. | 🚧 Em construção — utilize `/go-task` para acompanhar o progresso. |
+| **[Agendar Paciente](flows/agendar.md)** | Marcação de consultas e procedimentos. | 1. Verificar disponibilidade<br>2. Buscar/Cadastrar paciente<br>3. Selecionar procedimento<br>4. Confirmar |
 
 ## 💰 Financeiro
 
-| Fluxo | Descrição | Status |
+| Fluxo | Descrição | Passos Principais |
 | :--- | :--- | :--- |
-| **Faturar Convênio** | Geração de faturas e XML TISS. | 🚧 Em construção — consulte as tasks relacionadas via workflow `/go-task`. |
+| **[Faturar Convênio](flows/faturamento.md)** | Geração de faturas e XML TISS. | 1. Relatório de guias<br>2. Exportar XML<br>3. Enviar operadora |
 
 > ℹ️ **Nota**: Estes links são placeholders. Crie os arquivos específicos conforme a necessidade usando o template de Guia do Usuário.
 
@@ -33,5 +33,5 @@
 
 *   [Manual do Usuário](../README.md)
 *   [Primeiros Passos](../00--getting-started.md)
-*   [Workflow `/go-task`](../../.windsurf/workflows/go-task.md)
+*   [Fila de Tasks (SSoT)](../../.ai-doc/data/tasks/README.md)
 

@@ -13,7 +13,8 @@ Esta pasta destina-se a concentrar iniciativas ligadas a IA/ML dentro do projeto
 ## 📑 Conteúdo
 | Arquivo | Descrição |
 | --- | --- |
-| _(vazio)_ | Adicione RFCs ou guias conforme surgirem projetos IA. |
+| `AI-AUTO-RITUAL.md` *(em preparação)* | Playbook do comando `npm run ai:auto-ritual`. |
+| _(outros)_ | Adicione RFCs ou guias conforme surgirem projetos IA. |
 
 ### Sugestões de próximos documentos
 1. `IA-ARCH--pipeline-classificacao.md`
@@ -27,16 +28,12 @@ Esta pasta destina-se a concentrar iniciativas ligadas a IA/ML dentro do projeto
 
 ---
 
-## ⚙️ Procedimento Operacional · Ritual Automático da IA
+## ⚙️ Ritual Automático de IA (`npm run ai:auto-ritual`)
 
-| Item | Detalhe |
+| Item | Descrição |
 | --- | --- |
-| **Comando** | `npm run ai:auto-ritual` |
-| **Escopo** | Processa `.ai-doc/queue`, gera dashboard, publica lint e sincroniza presença em sequência única. |
-| **Scripts envolvidos** | `queue/list.cjs`, `queue/process-next.cjs`, `reports/generate-dashboard.js`, `reports/publish-lint-report.js`, `system/presence.js`. |
-| **Saída** | Resumo no terminal com ✅/⚠️ por etapa + registro automático em `.ai-doc/data/memory/memory-log.md`. |
-| **Telemetria obrigatória** | Sempre anexar ao handoff o bloco: <br>```markdown<br>⚙️ **Execuções Automáticas**<br>- `npm run ai:auto-ritual` @YYYY-MM-DD HH:mm:ss (OK/FAIL)<br>``` |
-| **Quando rodar** | 1×/dia ou sob pedido de “sincronizar rituais automáticos”. Repetir após correções se algum passo falhar. |
-| **Relacionamentos** | Task `AI-ORIONZEN--TASK-20260105--autonomia-operacional` (ClickUp 868gxmmgf). |
-
-> Use este procedimento como playbook oficial para manter queue, relatórios e presença alinhados antes de ciclos longos ou trocas de IA.
+| **Comando** | `npm run ai:auto-ritual -- --identity AI-INUYASHA --dev "Junio Vitorino" --ide Windsurf` |
+| **Passos encadeados** | 1) Lista/processa queue (`queue/list.cjs` + `queue/process-next.cjs`); 2) Gera dashboard (`generate-dashboard.js`); 3) Executa lint das docs (`lint-docs.js`); 4) Atualiza presença (`ai:presence start ...`); 5) Registra evento em `.ai-doc/data/memory/memory-log.md`. |
+| **Configuração** | Script localizado em `.ai-doc/kernel/scripts/system/auto-ritual.js` e registrado no `package.json` como `ai:auto-ritual`. Aceita flags `--skip-queue`, `--skip-dashboard`, `--skip-lint`, `--skip-presence`, `--skip-log`. |
+| **Quando rodar** | 1×/dia ou antes de entregar handoff importante. Gera evidências automáticas em `docs/99--metrics/dashboard.md` e `.ai-doc/data/reports/lint-report.md`. |
+| **Observações** | *Identity/Dev* são opcionais se já existirem em `.ai-doc/data/live-state/presence.json`. O comando registra o evento “Auto-ritual executado...” no `memory-log`. |

@@ -10,6 +10,23 @@ type: action
 ## OBJETIVO
 Executar a análise estatística de todas as tasks do projeto e compilar um relatório visual com gráficos.
 
+---
+
+## 📊 Matriz de Sensores (Recorte de Dashboards)
+
+| Tipo de Entrega | Sensores Obrigatórios | Sensores Recomendados | Observações |
+| --- | --- | --- | --- |
+| Docs/Task Update | `ai:dashboard` (handover) | `ai:coffee-post` | Atualiza métricas com contexto social. |
+| Feature Frontend | `ai:dashboard` após testes | `ai:insights:sync-clickup` | Ajuda a sinalizar backlog de UI/QA. |
+| Feature Backend | `ai:dashboard` + resumo PHP | `ai:insights:sync-clickup` | Destacar filas de jobs/migrations. |
+| Bugfix/Hotfix | `ai:dashboard`, `ai:health` | `ai:coffee-post` | Necessário para mostrar risco residual. |
+| Release/Handoff | `ai:dashboard`, `ai:health`, `ai:insights:sync-clickup` | `ai:coffee-post` | Base para snapshot executivo. |
+| Integração externa | `ai:dashboard`, `ai:insights:sync-clickup` | `ai:lint` | Garantir que relatórios refletem integrações. |
+
+> Sempre linkar o arquivo `.ai-doc/data/reports/dashboard-report.md` (SSoT) e o espelho `docs/99--metrics/dashboard.md`.
+
+---
+
 ## PASSO A PASSO
 
 1.  **Anunciar Início**  

@@ -1,13 +1,39 @@
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { spawnSync } from 'child_process';
+import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // --- Configuration ---
 const CONFIG_PATH = path.join(__dirname, '../config.json');
+const AUTOMATION_SCRIPTS = [
+    {
+        label: 'Sincronizar SSoT da tech stack',
+        file: 'import-tech-stack-items.js',
+    },
+    {
+        label: 'Gerar capítulos da tech stack',
+        file: 'build-tech-stack-items.js',
+    },
+    {
+        label: 'Sincronizar padrões backend',
+        file: 'import-backend-patterns.js',
+    },
+    {
+        label: 'Gerar capítulos de backend patterns',
+        file: 'build-backend-patterns.js',
+    },
+    {
+        label: 'Sincronizar padrões frontend',
+        file: 'import-frontend-patterns.js',
+    },
+    {
+        label: 'Gerar capítulos de frontend patterns',
+        file: 'build-frontend-patterns.js',
+    },
+];
 
 function loadConfig() {
     try {
@@ -19,9 +45,25 @@ function loadConfig() {
     }
 }
 
+function runAutomationScripts() {
+    for (const { label, file } of AUTOMATION_SCRIPTS) {
+        const scriptPath = path.join(__dirname, file);
+        if (!fs.existsSync(scriptPath)) {
+            console.warn(`⚠️ Script não encontrado (${label}): ${scriptPath}`);
+            continue;
+        }
+
+        console.log(`⚙️ ${label}`);
+        const result = spawnSync('node', [scriptPath], { stdio: 'inherit' });
+        if (result.status !== 0) {
+            console.error(`❌ Falha ao executar ${label}.`);
+            process.exit(result.status ?? 1);
+        }
+    }
+}
+
 const config = loadConfig();
 const PROJECT_ROOT = path.join(__dirname, '../../');
-const SCRIPTS_ROOT = path.join(__dirname, '..');
 const MODEL_DIR = path.join(PROJECT_ROOT, config.paths.structure_model);
 const TARGET_ROOT = path.join(PROJECT_ROOT, config.paths.doc);
 const TEMPLATE_DIR = path.join(PROJECT_ROOT, config.paths.templates);
@@ -69,34 +111,6 @@ function copyTemplates() {
 
 // --- Main Execution ---
 
-function runBuilders(builders = []) {
-    if (!Array.isArray(builders) || builders.length === 0) {
-        return;
-    }
-
-    console.log('🧩 Running configured builders...');
-    builders
-        .filter((builder) => builder?.enabled !== false)
-        .forEach((builder) => {
-            const builderPath = path.join(SCRIPTS_ROOT, builder.script);
-
-            if (!fs.existsSync(builderPath)) {
-                console.warn(`⚠️  Builder não encontrado: ${builderPath}`);
-                return;
-            }
-
-            console.log(`   → Executando: ${builder.label ?? builder.script}`);
-            const result = spawnSync('node', [builderPath], {
-                stdio: 'inherit',
-            });
-
-            if (result.status !== 0) {
-                console.error(`❌ Builder falhou: ${builder.label ?? builder.script}`);
-                process.exit(result.status ?? 1);
-            }
-        });
-}
-
 function main() {
     console.log('🚀 Starting Documentation Generation (Model Based)...');
     console.log(`📦 Model Source: ${MODEL_DIR}`);
@@ -113,8 +127,8 @@ function main() {
     // Sync Templates (optional, but good for keeping templates updated)
     copyTemplates();
 
-    // Trigger downstream builders
-    runBuilders(config.builders);
+    // Run automation scripts (tech stack builders, etc.)
+    runAutomationScripts();
 
     console.log('✅ Documentation generation complete.');
 }

@@ -1,76 +1,90 @@
 ---
 title: Laravel
 subtitle: Versão 12.0
-description: O Framework PHP para Artesãos da Web.
+description: Framework PHP expressivo que orquestra toda a regra de negócio da Alpha Clinic.
 author: Time Alpha Clinic
-status: done
+status: in_use
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Laravel]
 
 # 🛠️ Laravel
 
-**Framework web PHP expressivo e elegante, servindo como a espinha dorsal da nossa aplicação.**
+**Framework web PHP moderno usado como núcleo do monolito Inertia.**
 
-> 🏷️ **Categoria**: Backend | 🚀 **Versão**: 12.0
+> 🏷️ **Categoria**: backend | 🚀 **Versão**: 12.0
 >
-> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)
-> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+> ![Status](https://img.shields.io/badge/Status-Em_Uso-blue?style=flat-square)
+> ![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue?style=flat-square)
+
+> 📄 _Gerado automaticamente a partir de `.ai-doc/data/memory/tech-stack-items.json`._
 
 ---
 
 ## 🌍 Contexto de Mercado & Alternativas
 
-Laravel é, de longe, o framework PHP mais popular e maduro do mercado, conhecido por sua sintaxe elegante ("Developer Happiness") e ecossistema robusto.
+Laravel é o framework PHP mais popular, com ecossistema robusto e foco em produtividade.
 
 ### Alternativas Consideradas
-*   **Symfony**: Excelente, mas com curva de aprendizado mais íngreme e configuração mais verbosa. Usamos componentes do Symfony indiretamente via Laravel.
-*   **Slim/Lumen**: Microframeworks. Descartados pois precisamos de uma bateria completa de recursos (Auth, Queue, Scheduler) para um sistema SaaS complexo.
-*   **Node.js (NestJS/Express)**: Considerado, mas a velocidade de desenvolvimento e a robustez do Eloquent ORM mantiveram o PHP como escolha principal para o Core.
+* **Symfony**: Excelente, porém com curva de aprendizado maior e boilerplate verboso.
+* **Slim / Lumen**: Microframeworks sem os recursos completos necessários para o SaaS.
+* **Node.js (NestJS/Express)**: Considerado, mas Eloquent e a produtividade do ecossistema PHP venceram.
 
 ### 🏆 Por que escolhemos Laravel?
-1.  **Ecossistema Completo**: Filas, Agendamento, Autenticação e Eventos funcionam "out of the box".
-2.  **Eloquent ORM**: A melhor abstração de banco de dados do mercado, facilitando queries complexas e relacionamentos.
-3.  **Inertia.js First-Class Support**: A integração nativa com Inertia nos permite construir um Monolito Moderno sem a complexidade de APIs REST separadas.
+* Ecossistema completo com filas, agendamento, autenticação e eventos
+* ORM Eloquent para consultas complexas e modelagem rica
+* Integração first-class com Inertia, permitindo monolito moderno
 
 ---
 
 ## 🏗️ Implementação no Projeto
 
-Na **Alpha Clinic**, o Laravel não é apenas uma API, é o orquestrador de toda a regra de negócio.
+
 
 ### 📂 Estrutura de Arquivos
-Adotamos uma estrutura orientada a domínios dentro do padrão Laravel:
 
 ```text
 app/
-├── Http/
-│   ├── Controllers/    # Orquestradores (Inertia Responses)
-│   └── Requests/       # Validação de Entrada
-├── Models/             # Eloquent Models (Dados)
-├── Services/           # Regra de Negócio Pura
-└── Policies/           # Autorização e Segurança
+├── Http/ (Controllers + Requests)
+├── Models/
+├── Services/
+└── Policies/
 ```
 
 ### 🧩 Padrões Adotados
-*   **Service Layer**: Controllers não têm regra de negócio. Tudo é delegado para `App\Services`.
-*   **Form Requests**: Validação sempre em classes dedicadas, nunca no Controller.
-*   **Resource Classes**: Transformação de dados para JSON/Frontend padronizada.
+* Service Layer: Controllers delegam toda a regra para classes em App\Services
+* Form Requests para validação dedicada
+* Resource Classes para padronizar payloads
 
 ### ⚠️ Desafios & Soluções
 > [!NOTE]
-> **Desafio**: Gerenciar múltiplos tenants (clínicas) no mesmo banco de dados.
-> **Solução**: Implementação de **Global Scopes** (`TenantOwned`) e Middleware `TenantContext` para garantir isolamento de dados transparente.
+> **Desafio**: Gerenciar múltiplos tenants no mesmo banco.
+>
+> **Solução**: Global scopes TenantOwned + middleware TenantContext garantem isolamento.
 
 ---
 
-## � Recursos & Referências
+## 📚 Recursos & Referências
 
 ### 🔗 Links Oficiais
-*   [Documentação Oficial](https://laravel.com/docs/12.x)
-*   [Laravel News](https://laravel-news.com/)
+* [Documentação](https://laravel.com/docs/12.x)
+* [Laravel News](https://laravel-news.com/)
 
 ### 📘 Documentação Interna Relacionada
-*   [Arquitetura de Controllers](../40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)
-*   [Camada de Serviços](../40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)
-*   [Multi-Tenancy](../40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)
+* [Arquitetura de Controllers](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)
+* [Camada de Serviços](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)
+* [Multi-Tenancy](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)
+
+---
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2026-01-05 | 1.0.0 | AI-INUYASHA | Primeira formalização do registro estruturado da tecnologia. |
+
+## 🔗 Veja Também
+
+> 🔗 **Links Relacionados**:
+> * **[Tech Stack](../55--tech-stack/README.md)** — visão geral.
+> * **[Manual Técnico](../40--tech-manual/README.md)** — padrões e arquiteturas relacionadas.
