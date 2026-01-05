@@ -12,29 +12,29 @@
           "name": "AI Doc Kernel",
           "files": [
             {
-              "name": "ACTION--SPACE--scaffold.md",
+              "name": "tool--space-scaffold.md",
               "description": "Checklist operacional para criação de tasks/análises",
-              "path": ".ai-doc/ACTION--SPACE--scaffold.md"
+              "path": ".ai-doc/ai-modules/___core/tools/tool--space-scaffold.md"
             },
             {
-              "name": "ACTION--SPACE--quality.md",
+              "name": "tool--space-quality.md",
               "description": "Fluxo de QA com lint, dashboard e playbooks",
-              "path": ".ai-doc/ACTION--SPACE--quality.md"
+              "path": ".ai-doc/ai-modules/___core/tools/tool--space-quality.md"
             },
             {
-              "name": "ACTION--SPACE--knowledge.md",
+              "name": "tool--space-knowledge.md",
               "description": "Mapa de navegação da base de conhecimento",
-              "path": ".ai-doc/ACTION--SPACE--knowledge.md"
+              "path": ".ai-doc/ai-modules/___core/tools/tool--space-knowledge.md"
             },
             {
-              "name": "ACTION--SYSTEM--self-check.md",
+              "name": "tool--sys-self-check.md",
               "description": "Playbook de verificação rápida",
-              "path": ".ai-doc/actions/ACTION--SYSTEM--self-check.md"
+              "path": ".ai-doc/ai-modules/___core/tools/tool--sys-self-check.md"
             },
             {
-              "name": "ACTION--QA--health-check.md",
+              "name": "tool--qa-health-check.md",
               "description": "Diagnóstico completo de saúde",
-              "path": ".ai-doc/actions/ACTION--QA--health-check.md"
+              "path": ".ai-doc/ai-modules/___analysis/tools/tool--qa-health-check.md"
             },
             {
               "name": "analysis/README.md",
@@ -44,7 +44,7 @@
             {
               "name": "scripts/README.md",
               "description": "Tabela de comandos oficiais dos scripts",
-              "path": ".ai-doc/scripts/README.md"
+              "path": ".ai-doc/kernel/scripts/README.md"
             }
           ]
         }

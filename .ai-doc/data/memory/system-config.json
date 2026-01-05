@@ -21,7 +21,8 @@
     "memory": ".ai-doc/data/memory",
     "templates": ".ai-doc/ai-modules/___templates/assets",
     "instructions": ".ai-doc/ai-instructions.md",
-    "sandbox": "docs-sandbox"
+    "sandbox": "docs-sandbox",
+    "docs_tech_stack": "docs/55--tech-stack"
   },
   "reports": {
     "dashboard": {

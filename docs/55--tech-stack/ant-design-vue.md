@@ -65,4 +65,4 @@ resources/js/Components/ui/ # Nossos Wrappers
 *   [Documentação Oficial](https://antdv.com/components/overview)
 
 ### 📘 Documentação Interna Relacionada
-*   [Guia de Componentes UI](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/ai-ui-guidelines.md)
+*   [Guia de Componentes UI](../../00--intro/ai-agents-ui-guide.md)

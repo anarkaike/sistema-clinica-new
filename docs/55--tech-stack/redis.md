@@ -69,4 +69,4 @@ config/
 *   [Laravel Redis](https://laravel.com/docs/redis)
 
 ### 📘 Documentação Interna Relacionada
-*   [Cache & Performance](../40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md) (Seção de otimização)
+*   [Cache & Performance](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md) (Seção de otimização)

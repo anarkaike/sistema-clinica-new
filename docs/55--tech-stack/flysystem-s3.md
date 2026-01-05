@@ -64,4 +64,4 @@ app/Services/FileService.php # Serviço centralizador de uploads
 *   [Flysystem Docs](https://flysystem.thephpleague.com/docs/)
 
 ### 📘 Documentação Interna Relacionada
-*   [DevOps & Storage](../40--tech-manual/50--devops/README.md)
+*   [DevOps & Storage](../../40--tech-manual/50--devops/README.md)

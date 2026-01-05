@@ -62,4 +62,4 @@ routes/api.php      # Rotas protegidas por auth:sanctum
 *   [Documentação Oficial](https://laravel.com/docs/12.x/sanctum)
 
 ### 📘 Documentação Interna Relacionada
-*   [Autorização e Autenticação](../40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md)
+*   [Autorização e Autenticação](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md)

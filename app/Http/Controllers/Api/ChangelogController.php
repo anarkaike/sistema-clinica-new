@@ -32,7 +32,7 @@ class ChangelogController
                 return $this->unauthorizedResponse(__('api.unauthorized'));
             }
 
-            $changelogPath = base_path('docs/changelog.json');
+            $changelogPath = base_path('.ai-doc/data/changelog/changelog.json');
 
             if (! File::exists($changelogPath)) {
                 return $this->errorResponse(__('changelog.file_not_found'), 404);
