@@ -130,7 +130,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  

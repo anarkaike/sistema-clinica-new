@@ -102,7 +102,7 @@ To ensure safety and quality, you must operate within one of these three states.
 *   **Exit**: Plan approved -> Move to **Task Mode**.
 
 ### 3. 🟢 Task Mode (Active)
-*   **When**: You have a `🔥 Task Ativa` block in your response AND a corresponding `.md` file em `.ai-doc/tasks/`.
+*   **When**: You have a `🔥 Task Ativa` block in your response AND a correspondente `.md` em `.ai-doc/data/tasks/`.
 *   **Allowed**: Editing code, running tests, refactoring.
 *   **Requirement**: You must strictly follow the plan defined in the Task file.
 *   **Deep Dive Rule**: If you encounter unexpected complexity, **STOP**. Revert to **Analysis Mode** to update the plan.

@@ -9,7 +9,7 @@ severity: HIGH
 # 🧬 Autoevolução: Migração de Estrutura e Arcabouço de Autonomia
 
 ## 📡 Sense (O que foi identificado?)
-- [x] Inconsistência identificada: Referências obsoletas a `docs/10--tasks` e `docs/80--analyses-wip` após a mudança física dos diretórios.
+- [x] Inconsistência identificada: Referências obsoletas a `.ai-doc/data/tasks`/`analysis` após a mudança física dos diretórios.
 - [x] Oportunidade de melhoria: Necessidade de um protocolo formal para que agentes possam realizar manutenções proativas com segurança e rastro.
 
 ## 🧠 Decide (Qual foi a decisão?)

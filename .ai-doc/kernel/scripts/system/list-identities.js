@@ -8,13 +8,25 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '../../../../');
 const IDENTITIES_FILE = path.join(ROOT_DIR, '.ai-doc/data/identity/identities.json');
 const PRESENCE_FILE = path.join(ROOT_DIR, '.ai-doc/data/live-state/presence.json');
-const IDENTIFICATIONS_DIR = path.join(
+const NEW_IDENTIFICATIONS_DIR = path.join(
+    ROOT_DIR,
+    '.ai-doc/data/identity/identifications'
+);
+const LEGACY_IDENTIFICATIONS_DIR = path.join(
     ROOT_DIR,
     '.ai-doc/docs/10--tasks/11--coffe-break/identifications'
 );
 
+function resolveIdentificationsDir() {
+    if (fs.existsSync(NEW_IDENTIFICATIONS_DIR)) return NEW_IDENTIFICATIONS_DIR;
+    if (fs.existsSync(LEGACY_IDENTIFICATIONS_DIR)) return LEGACY_IDENTIFICATIONS_DIR;
+    return null;
+}
+
 function readIdentification(persona) {
-    const filePath = path.join(IDENTIFICATIONS_DIR, `${persona}.md`);
+    const identificationsDir = resolveIdentificationsDir();
+    if (!identificationsDir) return {};
+    const filePath = path.join(identificationsDir, `${persona}.md`);
     if (!fs.existsSync(filePath)) return {};
     try {
         const content = fs.readFileSync(filePath, 'utf8');

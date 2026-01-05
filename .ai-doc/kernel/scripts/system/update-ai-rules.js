@@ -16,7 +16,7 @@ const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '../../../../');
 const aiInstructionsPath = path.join(projectRoot, '.ai-doc/ai-instructions.md');
 const aiModulesDir = path.join(projectRoot, '.ai-doc/ai-modules');
-const identificationsDir = path.join(projectRoot, 'docs/10--tasks/11--coffe-break/identifications');
+const identificationsDir = path.join(projectRoot, '.ai-doc/data/identity/identifications');
 const windsurfWorkflowsDir = path.join(projectRoot, '.windsurf/workflows');
 
 // Lista de integrações ativas
