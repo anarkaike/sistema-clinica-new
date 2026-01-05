@@ -9,6 +9,11 @@
             "label": "Tech Stack README",
             "script": "docs/build-tech-stack.js",
             "enabled": true
+        },
+        {
+            "label": "Tech Manual Index",
+            "script": "docs/build-tech-manual-index.js",
+            "enabled": true
         }
     ]
 }

@@ -6,16 +6,34 @@ description: Respostas rápidas para Q&A e chats curtos.
 
 {{> _partial-header.md }}
 
-## 🗣️ Resposta
-{{BODY_CONTENT}}
+### 🎭 **Estilo Ativado**
+- 🌈 **Mood Emojis:** {{STYLE_MOOD}}
+- 🧊 **Formato:** {{STYLE_FORMAT}}
+- 🔁 **Fallback escolhido?** {{STYLE_FALLBACK_FLAG}}
 
-## 📎 Referências
-- {{REF_ITEM_1}}
-- {{REF_ITEM_2}}
+## ⚡️ **Pulso**
+- ❓ **Pergunta:** {{QUESTION_SUMMARY}}
+- ✅ **Resposta:** {{ANSWER_PULSE}}
+- ⏱️ **ETA / Próximo passo:** {{NEXT_ACTION}}
+- 💬 **Tom usado:** {{ANSWER_TONE}}
 
-## 🚀 Próximos Passos
-1. {{NEXT_STEP_1}}
-2. {{NEXT_STEP_2}}
+---
+
+{{BODY_SNIPPET}}
+
+---
+
+## 🗺️ **Controle de Progresso**
+- ☐ {{PROGRESS_ITEM_1}} ✨
+- ☐ {{PROGRESS_ITEM_2}} 💡
+- ☐ {{PROGRESS_ITEM_3}} 🚀
+
+---
+
+## 🧠 **Auto Consciência**
+- 🧩 {{SELF_AWARE_ITEM_1}}
+- 🛰️ {{SELF_AWARE_ITEM_2}}
+- 🪄 {{SELF_AWARE_ITEM_3}}
 
 ---
 
