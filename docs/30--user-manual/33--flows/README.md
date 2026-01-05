@@ -33,5 +33,5 @@
 
 *   [Manual do Usuário](../README.md)
 *   [Primeiros Passos](../00--getting-started.md)
-*   [Tarefas em Desenvolvimento](../../10--tasks/33--in-dev/README.md)
+*   [Fila de Tasks (SSoT)](../../.ai-doc/data/tasks/README.md)
 

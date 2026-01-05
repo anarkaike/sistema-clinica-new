@@ -171,7 +171,6 @@ Documentação do sistema legado (mantida para referência histórica):
 ```
 docs/
 ├── 00--intro/                       # Introdução e guias para Agentes IA
-├── 10--tasks/                       # Gerenciamento de tarefas (documentado)
 ├── 20--changelog/                   # Histórico de mudanças
 ├── 30--user-manual/                 # Manuais para o usuário final
 │   └── 00--getting-started.md       # Este arquivo
