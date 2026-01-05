@@ -62,4 +62,4 @@ resources/js/utils/date.ts # Configuração global (Plugins, Locale pt-br)
 *   [Documentação Oficial](https://day.js.org/)
 
 ### 📘 Documentação Interna Relacionada
-*   [Bibliotecas Frontend](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md)
+*   [Bibliotecas Frontend](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md)

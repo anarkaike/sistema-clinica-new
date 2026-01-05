@@ -65,4 +65,4 @@ app/Http/Controllers/Api/
 *   [Repositório GitHub](https://github.com/tailflow/laravel-orion)
 
 ### 📘 Documentação Interna Relacionada
-*   [Padrão de Controllers](../40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)
+*   [Padrão de Controllers](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)

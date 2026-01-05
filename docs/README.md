@@ -25,7 +25,7 @@ A documentação é vasta, então aqui vai um roteiro sugerido dependendo do seu
 
 ## 📊 Radar em Tempo Real
 
-> Fonte oficial: `.ai-doc/data/memory/project-state.json`
+> Fonte oficial: execute `node .ai-doc/kernel/scripts/memory/sync-state.js` ou abra o arquivo local `./ai-doc/data/memory/project-state.json` no repositório.
 
 | Item | Valor |
 | :--- | :--- |
@@ -37,18 +37,18 @@ A documentação é vasta, então aqui vai um roteiro sugerido dependendo do seu
 > ⚙️ **Ritual Automático**: rode `npm run ai:auto-ritual` para processar fila, dashboard, lint e presença em sequência única. A rotina gera evidências em `.ai-doc/data/memory/memory-log.md` e está descrita em [`docs/40--tech-manual/41--ia/README.md`](40--tech-manual/41--ia/README.md).
 
 ### 🚀 Sou novo aqui!
-Se você acabou de chegar, comece entendendo a **visão geral do Kernel** em [`../.ai-doc/README.md`](../.ai-doc/README.md) e, em seguida, leia o **[Manual do Usuário](30--user-manual/README.md)** com o **[guia de primeiros passos](30--user-manual/00--getting-started.md)** para ver o sistema rodando.
+Se você acabou de chegar, comece entendendo a **visão geral do Kernel** (arquivo local `./ai-doc/README.md` dentro do repositório) e, em seguida, leia o **[Manual do Usuário](30--user-manual/README.md)** com o **[guia de primeiros passos](30--user-manual/00--getting-started.md)** para ver o sistema rodando.
 
 ### 🤖 Manual do Operador (IA + Humano)
-Nossa metodologia de trabalho é única e altamente automatizada. Acesse o **[Kernel do Agente (.ai-doc)](../.ai-doc/README.md)** para entender como colaborar com nossas IAs, usar os scripts de automação (Linter, Dashboard) e seguir a filosofia "Docs First".
+Nossa metodologia de trabalho é única e altamente automatizada. Consulte o Kernel do Agente (`./ai-doc/README.md`, arquivo local) para entender como colaborar com nossas IAs, usar os scripts de automação (Linter, Dashboard) e seguir a filosofia "Docs First".
 
 ### 🏗️ Quero entender a Arquitetura
 Para os engenheiros de software de plantão, preparamos um **[manual técnico completo](40--tech-manual/README.md)**. Nele, dissecamos nossa **[arquitetura e padrões](40--tech-manual/20--project-architecture-patterns/README.md)**, explicamos como funciona o **[Backend Service Layer](40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)** e o **[Frontend Modular Monolith](40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**, e detalhamos nossa estratégia de **[Multi-Tenancy](40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**.
 
 ### 📅 O que tem pra fazer?
-Quer colocar a mão na massa? Nosso **[quadro de tarefas](../.ai-doc/data/tasks/README.md)** é uma fila única controlada por arquivos Markdown.  
+Quer colocar a mão na massa? Nosso quadro de tarefas fica em `.ai-doc/data/tasks/` (arquivos locais do repositório) e é controlado via CLI.  
 Use `npm run ai:tasks:view -- --status in-dev` (ou o workflow `/go-task`) para listar rapidamente o que está em progresso e `npm run ai:tasks:view -- --status backlog` para enxergar o que ainda não começou.  
-Quando terminar uma entrega, siga o checklist descrito no README da fila para migrar evidências para ClickUp/Changelog.
+Quando terminar uma entrega, abra o arquivo `./ai-doc/data/tasks/README.md` localmente e siga o checklist descrito ali para migrar evidências para ClickUp/Changelog.
 
 ### 👥 Como o usuário usa isso?
 Às vezes a gente esquece, mas tem gente de verdade usando o sistema! O **[Manual do Usuário](30--user-manual/README.md)** explica as funcionalidades do ponto de vista de quem opera a clínica, cobrindo desde **[fluxos principais](30--user-manual/33--flows/README.md)** até detalhes de cada tela.

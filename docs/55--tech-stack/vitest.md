@@ -71,4 +71,4 @@ resources/js/
 *   [Vue Test Utils](https://test-utils.vuejs.org/)
 
 ### 📘 Documentação Interna Relacionada
-*   [Guia de Testes Frontend](../40--tech-manual/20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md)
+*   [Guia de Testes Frontend](../../40--tech-manual/20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md)

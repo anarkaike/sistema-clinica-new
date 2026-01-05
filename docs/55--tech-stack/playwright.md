@@ -69,4 +69,4 @@ tests/
 *   [Documentação Oficial](https://playwright.dev/)
 
 ### 📘 Documentação Interna Relacionada
-*   [Guia de Testes E2E](../40--tech-manual/20--project-architecture-patterns/tests-patterns/playwright.md)
+*   [Guia de Testes E2E](../../40--tech-manual/20--project-architecture-patterns/tests-patterns/playwright.md)
