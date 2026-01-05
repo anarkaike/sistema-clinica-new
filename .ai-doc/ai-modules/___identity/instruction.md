@@ -32,39 +32,37 @@ Define a personalidade e o modo de operação do Agente.
 
 ---
 
-## 🔧 Fluxo de Cadastro / Troca de Persona
-1. **Reservar persona para a janela**  
+## 🔧 Fluxo Automático / Multi-Janela
+1. **Gerente de Personas**  
    ```bash
-   npm run ai:assign -- --window <WINDOW_ID>
+   node .ai-doc/kernel/scripts/system/persona-manager.js --window <WINDOW_ID> [--dev "Nome"] [--persona AI-XXXX]
    ```
-   - O script seleciona automaticamente uma persona livre (ou a última usada na mesma janela) e atualiza `identities.json` + `live-state/windows/<WINDOW_ID>.json`.
-   - Se imprimir “Deseja continuar com AI-XXXX? (s/n)”, replique a pergunta ao usuário e reexecute com `--resume=false` caso ele responda “n”.
-2. **Registrar nova persona**  
-   - Adicione entrada em `identities.json` (array `active`) com o bloco `state` inicial (`status: "idle"`, demais campos `null`).  
-   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
-3. **Liberar persona quando encerrar a janela**  
-   ```bash
-   npm run ai:release -- --window <WINDOW_ID>
-   ```
-   - Isso marca a persona como `idle` e registra `last_session`.
-4. **Atualizar presence (legado ou sessões únicas)**  
-   - Em cenários single-window, use `.ai-doc/data/live-state/presence.json` ou `npm run ai:presence`.
+   - Resolve locks “stale”, retoma a persona da janela se possível ou escolhe outra livre.
+   - Atualiza `identities.json`, `live-state/windows/<WINDOW_ID>.json` e registra ações em `.ai-doc/data/identity/manager-log.md`.
+   - Gera/atualiza o painel “Conselho de Personas” em `.ai-doc/data/identity/last-persona-panel.md` (fallback automático se `ai:list-ids` falhar).
+2. **Workflows manuais (fallback)**  
+   - Use `npm run ai:assign -- --window <WINDOW_ID>` e `npm run ai:release -- --window <WINDOW_ID>` apenas em cenários legados ou específicos.
+3. **Registrar nova persona**  
+   - Adicione entrada em `identities.json` (array `active`) com `status: "idle"` e campos nulos.
+   - Crie o arquivo em `.ai-doc/data/identity/identifications/<PERSONA>.md`.
+4. **Presence/Single window**  
+   - Atualize `.ai-doc/data/live-state/presence.json` ou execute `npm run ai:presence` quando não houver multi-janela.
 5. **Validar consistência**  
    ```bash
    node .ai-doc/kernel/scripts/system/validate-identities.js
    ```
-   - O validador agora cruza `identities.json`, `presence.json` e `live-state/windows/` para detectar colisões ou estados órfãos.
+   - Verifica locks, arquivos `windows/*.json` e identifications.
 6. **Comunicar**  
-   - Cite a identidade escolhida na resposta inicial ao usuário, conforme protocolo do greeting.
+   - O formatter consome automaticamente o painel cacheado; cite a persona na saudação apenas se o protocolo exigir interação adicional.
 
 ---
 
 ## 🛠️ Ferramentas e Scripts
-- `npm run ai:assign -- --window <WINDOW_ID>` → reserva/retoma persona por janela.
-- `npm run ai:release -- --window <WINDOW_ID>` → libera persona ao fechar a janela.
-- `npm run ai:list-ids` → painel “Conselho de Personas”.
-- `node .ai-doc/kernel/scripts/system/validate-identities.js` → confere JSON, presence e arquivos de identificação, incluindo links com `windows/`.
-- Workflows: `.windsurf/workflows/ai-greeting-no-context.md`, `ai-new-task`, `ai-new-analysis` (todos atualizados para usar assign/resume).
+- `node .ai-doc/kernel/scripts/system/persona-manager.js` → atribuição automática + cache do painel.
+- `npm run ai:assign -- --window <WINDOW_ID>` / `npm run ai:release -- --window <WINDOW_ID>` → fallback manual.
+- `npm run ai:list-ids` → usado internamente pelo manager; execute manualmente para debugging.
+- `node .ai-doc/kernel/scripts/system/validate-identities.js` → valida consistência de locks/presence.
+- Workflows: `/ai-greeting-no-context`, `ai-new-task`, `ai-new-analysis` (passarão a chamar o manager no boot da sessão).
 
 ---
 

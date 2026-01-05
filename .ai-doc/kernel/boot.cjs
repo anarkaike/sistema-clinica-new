@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const schedulerUtils = require('./scripts/_core/utils/scheduler.cjs');
 
 // Carrega o manifesto da raiz do .ai-doc
 const manifestPath = path.resolve(__dirname, '../ai-package.json');
@@ -9,10 +10,9 @@ const manifest = require(manifestPath);
 const rootDir = path.resolve(__dirname, '../../');
 const aiDocDir = path.join(rootDir, '.ai-doc');
 const dataDir = path.join(aiDocDir, 'data');
-const queueDir = path.join(rootDir, '.ai-doc/data/queue');
-const queueInboxDir = path.join(queueDir, 'inbox');
-const queueArchiveDir = path.join(queueDir, 'archive');
-const queueMdPath = path.join(queueDir, 'queue.md');
+const { resolveQueuePaths, ensureQueueStructure } = schedulerUtils;
+const queuePaths = resolveQueuePaths(rootDir);
+const { queueDir, queueInboxDir, queueArchiveDir, queuePlaylistPath: queueMdPath } = queuePaths;
 
 console.log('🔌 Booting AI Kernel v4.2 (NPM Style)...');
 
@@ -46,12 +46,7 @@ if (createdArtifacts.length) {
 console.log('✅ Kernel Ready.');
 
 function ensureQueueDirs() {
-    [queueDir, queueInboxDir, queueArchiveDir].forEach(dir => {
-        if (!fs.existsSync(dir)) {
-            fs.mkdirSync(dir, { recursive: true });
-            console.log(`📁 Criado diretório de queue: ${path.relative(rootDir, dir)}`);
-        }
-    });
+    ensureQueueStructure(queuePaths);
 }
 
 function reportQueueStatus() {

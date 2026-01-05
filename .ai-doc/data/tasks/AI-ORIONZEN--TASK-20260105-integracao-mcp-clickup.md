@@ -78,8 +78,15 @@ Sem relatório formal; as divergências foram observadas ao tentar arquivar task
 - Avaliar autenticação/token e limites da API para suportar “arquivar” no futuro.
 - Futuro: integrar com Coffee-Break para registrar cada sync executado.
 
+## 🧾 Evidências de Sync
+- **2026-01-05 18:58 BRT** — `npm run ai:clickup-sync`  
+  - Criadas: 0 | Atualizadas: 6 | Movidas: 0 | Skipped: 0  
+  - Lista remota: `SPRINT-2026-W05`  
+  - Exit code 0 após hardening do `clickup-sync.js` (ajuste no `buildFinalSignals`).
+
 ## 📜 Histórico de Alterações
 | Data | Autor | Alteração |
 | --- | --- | --- |
 | 2026-01-05 | AI-ORIONZEN | Task criada para sincronização MCP ↔ ClickUp. |
 | 2026-01-05 | AI-ORIONZEN | Adicionados Objetivo, Plano e Histórico para conformidade do lint. |
+| 2026-01-05 | AI-JAY | Registrada rodada bem-sucedida do `ai:clickup-sync` (6 updates, exit 0). |

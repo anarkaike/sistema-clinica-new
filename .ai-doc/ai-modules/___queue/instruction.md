@@ -4,7 +4,7 @@
 ---
 
 ## ✅ Formatos suportados
-1. **Playlist (`.ai-doc/queue/queue.md`)**  
+1. **Playlist (`.ai-doc/data/queue/queue.md`)**  
    - Utilize o template `tmp--queue--playlist.md`.  
    - Cada linha é um checklist apontando para uma task existente:
      ```
@@ -13,14 +13,14 @@
    - Se a linha não apontar para uma task válida, o agente deve localizá-la em `.ai-doc/data/tasks/`.  
      - Não existindo: criar a task antes de manter o item na fila.
 
-2. **Arquivos individuais (`.ai-doc/queue/inbox/`)**  
+2. **Arquivos individuais (`.ai-doc/data/queue/inbox/`)**  
    - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).  
    - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.  
    - Após execução, mover para `.ai-doc/queue/archive/`.
 
 Estrutura criada automaticamente:
 ```
-.ai-doc/queue/
+.ai-doc/data/queue/
  ├─ queue.md (opcional)
  ├─ inbox/
  └─ archive/
@@ -58,11 +58,11 @@ Executa, em sequência:
 2. `queue/process-next.cjs` (processa o próximo item quando houver);
 3. `reports/generate-dashboard.js` (atualiza dashboard e espelho público);
 4. `reports/publish-lint-report.js` (mantém lint em `docs/99--metrics`);
-5. `system/presence.js start ...` (refresha presença da persona ativa).
+5. `system/presence.js start ...` (refresha presença da persona ativa);
 6. Registro no memory-log + telemetria social.
 
 Quando qualquer etapa falha e não foi ignorada por flag `--skip-*`, o orquestrador:
-- Gera automaticamente um arquivo em `.ai-doc/queue/inbox/` descrevendo as falhas e próximas ações;
+- Gera automaticamente um arquivo em `.ai-doc/data/queue/inbox/` descrevendo as falhas e próximas ações;
 - Posta um alerta no Coffee-Break (`ai:coffee-post`) avisando o time.
 
 ### Saída & Logs
@@ -79,7 +79,7 @@ Quando qualquer etapa falha e não foi ignorada por flag `--skip-*`, o orquestra
 2. Rode `npm run ai:auto-ritual`.
 3. Caso alguma etapa falhe (ex.: inconsistência de queue), revise o stderr informado e execute manualmente o script correspondente antes de repetir o ritual.
 
-> Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”. Em caso de falha, priorize o item criado automaticamente em `queue/inbox` para restaurar a cadência.
+> Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”. Em caso de falha, priorize o item criado automaticamente em `data/queue/inbox` para restaurar a cadência.
 
 ---
 

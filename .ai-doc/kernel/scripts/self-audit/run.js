@@ -2,14 +2,19 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const schedulerUtils = require('../_core/utils/scheduler.cjs');
+const { resolveQueuePaths, readSystemConfig } = schedulerUtils;
 
 const PROJECT_ROOT = process.cwd();
-const CONFIG_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/memory/system-config.json');
 const PRESENCE_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/live-state/presence.json');
 const IDENTITIES_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/identity/identities.json');
 const WINDOWS_DIR = path.join(PROJECT_ROOT, '.ai-doc/data/live-state/windows');
-const QUEUE_INBOX_DIR = path.join(PROJECT_ROOT, '.ai-doc/data/queue/inbox');
-const QUEUE_ALERTS_DIR = path.join(PROJECT_ROOT, '.ai-doc/data/queue/alerts');
+const queuePaths = resolveQueuePaths(PROJECT_ROOT);
+const QUEUE_INBOX_DIR = queuePaths.queueInboxDir;
+const QUEUE_ALERTS_DIR = path.join(queuePaths.queueDir, 'alerts');
 const PERSONA_STATE_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/identity/persona-live-state.md');
 const MEMORY_LOG_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/memory/memory-log.md');
 
@@ -121,10 +126,11 @@ function toCamel(value) {
 }
 
 function loadConfig() {
-    if (!fs.existsSync(CONFIG_FILE)) {
+    const config = readSystemConfig(PROJECT_ROOT);
+    if (!Object.keys(config).length) {
         throw new Error('Arquivo system-config.json não encontrado.');
     }
-    return JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf-8'));
+    return config;
 }
 
 function readJson(filePath, fallback) {

@@ -64,7 +64,7 @@ Quando terminar uma entrega, abra o arquivo `./ai-doc/data/tasks/README.md` loca
 1. `node .ai-doc/kernel/boot.cjs` — garante módulos carregados e paths válidos.
 2. `npm run ai:list-ids` → confirme persona/identidade indicada no greeting.
 3. `node .ai-doc/kernel/scripts/system/update-ai-rules.js` → atualiza regras dos IDEs (`.windsurfrules`, `.cursorrules`, `.trae/...`).
-4. Rodar `scripts/lint-docs.js` após editar Markdown para manter o status verde em `docs/99--metrics/lint-report.md`.
+4. Rodar `npm run ai:lint` (ou `scripts/lint-docs.js`) após editar Markdown para manter o status verde no SSoT `/.ai-doc/data/reports/lint-report.md` e, quando necessário, publicar o espelho público via `npm run ai:publish-lint` (atualiza `docs/99--metrics/lint-report.md`).
 5. `npm run ai:auto-ritual` antes de grandes entregas para sincronizar queue, dashboards e presença conforme playbook da pasta `40--tech-manual/41--ia`.
 
 ---

@@ -2,11 +2,13 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import schedulerUtils from '../_core/utils/scheduler.cjs';
 
 const PROJECT_ROOT = process.cwd();
-const CONFIG_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/memory/system-config.json');
+const { resolveQueuePaths, readSystemConfig } = schedulerUtils;
 const SELF_AUDIT_DIR = path.join(PROJECT_ROOT, '.ai-doc/data/self-audit');
 const IDENTITIES_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/identity/identities.json');
+const queuePaths = resolveQueuePaths(PROJECT_ROOT);
 
 main();
 
@@ -20,7 +22,7 @@ function main() {
         process.exit(1);
     }
 
-    const queueDir = path.join(PROJECT_ROOT, schedulerCfg.queue_inbox || '.ai-doc/data/queue/inbox');
+    const queueDir = queuePaths.queueDir;
     ensureDir(queueDir);
 
     const reports = [];
@@ -64,10 +66,11 @@ function parseArgs(argv) {
 }
 
 function loadConfig() {
-    if (!fs.existsSync(CONFIG_FILE)) {
+    const config = readSystemConfig(PROJECT_ROOT);
+    if (!Object.keys(config).length) {
         throw new Error('system-config.json não encontrado.');
     }
-    return JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf-8'));
+    return config;
 }
 
 function ensureDir(dir) {

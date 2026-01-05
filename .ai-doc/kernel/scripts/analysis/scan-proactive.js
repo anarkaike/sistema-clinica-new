@@ -16,11 +16,13 @@ import { spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { logAutoConscious } from '../system/auto-conscious.js';
+import schedulerUtils from '../_core/utils/scheduler.cjs';
 
 const root = process.cwd();
 const activeStatePath = path.join(root, '.ai-doc/data/analysis/active-state.json');
 const findingsDir = path.join(root, '.ai-doc/data/analysis/findings');
-const queueInboxDir = path.join(root, '.ai-doc/data/queue/inbox');
+const { resolveQueuePaths } = schedulerUtils;
+const { queueInboxDir } = resolveQueuePaths(root);
 const memoryLogFile = path.join(root, '.ai-doc/data/memory/memory-log.md');
 const identity = process.env.AI_IDENTITY || 'AI-ORIONZEN';
 const developer = process.env.AI_DEVELOPER || 'Junio Vitorino';

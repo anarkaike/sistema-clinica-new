@@ -7,11 +7,16 @@
       "registered_at": "2026-01-04T14:55:00.000Z",
       "state": {
         "status": "locked",
-        "window_id": "winds-1",
-        "session_id": "AI-RICK-winds-1-1767578139228-89471c00",
-        "assigned_at": "2026-01-05T01:55:39.227Z",
-        "last_seen": "2026-01-05T01:55:39.227Z",
-        "last_session": null
+        "window_id": "CLI-DEMO",
+        "session_id": "AI-RICK-CLI-DEMO-1767650284472",
+        "assigned_at": "2026-01-05T21:58:04.463Z",
+        "last_seen": "2026-01-05T21:58:04.463Z",
+        "last_session": {
+          "window_id": "winds-1",
+          "session_id": "AI-RICK-winds-1-1767578139228-89471c00",
+          "ended_at": "2026-01-05T21:29:36.991Z"
+        },
+        "dev": "unknown-dev"
       }
     },
     {

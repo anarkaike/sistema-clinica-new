@@ -7,7 +7,7 @@
 ## 📂 Estrutura
 
 ```
-.ai-doc/queue/
+.ai-doc/data/queue/
  ├─ README.md (este arquivo)
  ├─ queue.md         # (opcional) playlist única em Markdown
  ├─ inbox/           # arquivos individuais (cada item = 1 entrada)

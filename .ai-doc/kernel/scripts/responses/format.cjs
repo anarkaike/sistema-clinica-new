@@ -23,6 +23,7 @@ const templateMap = {
 
 const CONTEXT_GRAPH_FILE = path.join(rootDir, '.ai-doc/data/context/context-graph.json');
 const SENSORS_MATRIX_FILE = path.join(rootDir, '.ai-doc/data/quality/sensors-matrix.json');
+const PERSONA_PANEL_FILE = path.join(rootDir, '.ai-doc/data/identity/last-persona-panel.md');
 let cachedSensorsMatrix = null;
 
 const options = parseArgs(process.argv.slice(2));
@@ -31,6 +32,27 @@ const templateKey = options.template.toLowerCase();
 if (!templateMap[templateKey]) {
     console.error(`❌ Template desconhecido: ${options.template}. Opções: ${Object.keys(templateMap).join(', ')}`);
     process.exit(1);
+}
+
+function enrichWithPersonaPanel(payload) {
+    if (payload.PERSONA_PANEL) {
+        return payload;
+    }
+
+    try {
+        if (!fs.existsSync(PERSONA_PANEL_FILE)) {
+            payload.PERSONA_PANEL =
+                '_Painel de personas indisponível. Rode `npm run ai:list-ids` ou `persona-manager.js` para atualizar._';
+            return payload;
+        }
+
+        const content = fs.readFileSync(PERSONA_PANEL_FILE, 'utf-8').trim();
+        payload.PERSONA_PANEL = content || '_Painel de personas em branco._';
+        return payload;
+    } catch (error) {
+        payload.PERSONA_PANEL = `_Falha ao ler painel de personas (${error.message})._`;
+        return payload;
+    }
 }
 
 const templatePath = path.join(templatesDir, templateMap[templateKey]);
@@ -87,7 +109,8 @@ function loadData(opts) {
     }
 
     payload = enrichWithSensors(payload);
-    return enrichWithContext(payload);
+    payload = enrichWithContext(payload);
+    return enrichWithPersonaPanel(payload);
 }
 
 function ensureAutoConsciousness(payload) {
