@@ -98,6 +98,14 @@ Coordenar com o módulo ___responses para ajustar o formato das respostas e evit
 
 | Sensor / Script | Categoria | Quando usar | Observações |
 | --- | --- | --- | --- |
+| `npm run ai:lint` | Documentação / Templates | Sempre que atualizar docs/tasks ou antes de qualquer handoff. | Gera `.ai-doc/data/reports/lint-report.md` e valida estrutura das tasks. |
+| `npm run ai:dashboard` | Métricas / Reports | Após encerramento de entregas relevantes ou handovers. | Atualiza `.ai-doc/data/reports/dashboard-report.md` + espelho em `docs/99--metrics/`. |
+| `npm run test` / `npm run test:changed` | Frontend (Vitest) | Features/bugfixes Vue/TS. | `test:changed` acelera execuções focadas; registrar suite coberta na resposta. |
+| `php artisan test` / suites PHPUnit | Backend (Laravel/PHP) | Features/bases Laravel e integrações backend. | Indicar módulos impactados no checklist/padrão da task. |
+| `npm run test:e2e` (Playwright) | Fluxos críticos / regressões | Bugfix hotfix, releases ou mudanças que afetam journey completa. | Pode usar variantes (`headed`, `debug`) conforme severidade. |
+| `npm run ai:health` | Health / Identidades | Antes de deploys críticos e hotfixes. | Roda lint + valida identidades; garante kernel sincronizado. |
+| `npm run ai:insights:sync-clickup` | Integrações externas | Quando houver ajustes ClickUp/Insights. | Alimenta `.ai-doc/data/clickup/tasks.json` e gera alertas de risco. |
+| `npm run ai:coffee-post` | Comunicação | Encerramentos com handover humano. | Mantém histórico social do kernel e reforça recomendações aos devs. |
 
 ## 📜 Histórico de Alterações
 | Data | Autor | Alteração |

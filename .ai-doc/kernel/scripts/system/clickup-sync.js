@@ -31,10 +31,22 @@ const configPath = path.join(root, '.ai-doc/kernel/scripts/system/clickup-sync.c
 const TOKEN = process.env.CLICKUP_API_TOKEN || process.env.CLICKUP_TOKEN;
 const SPACE_ID = process.env.CLICKUP_SPACE_ID || readConfigField('spaceId');
 const DEFAULT_FOLDER_ID = process.env.CLICKUP_FOLDER_ID || readConfigField('folderId');
+const DEFAULT_LIST_ID = process.env.CLICKUP_LIST_ID || readConfigField('listId');
 const remoteSyncEnabled = Boolean(TOKEN && SPACE_ID);
 const EXPECTED_RESPONSE_CODES = new Set([400]);
 const identity = process.env.AI_IDENTITY || 'AI-ORIONZEN';
 const developer = process.env.AI_DEVELOPER || 'Junio Vitorino';
+const STATUS_MAP = {
+    done: 'shipped',
+    completed: 'shipped',
+    shipped: 'shipped',
+    in_progress: 'in progress',
+    'in progress': 'in progress',
+    backlog: 'backlog',
+    todo: 'to do',
+    'to do': 'to do',
+    pending: 'to do',
+};
 
 main().catch((error) => {
     console.error(`❌ Erro no clickup-sync: ${error.message}`);
@@ -126,11 +138,13 @@ async function main() {
 
     for (const [sprintName, tasks] of tasksBySprint.entries()) {
         const folderId = determineFolderIdForSprint(tasks, remoteDetailsCache, DEFAULT_FOLDER_ID);
-        const listId = await ensureListExists({
-            sprintName,
-            listsCache,
-            folderId,
-        });
+        const listId =
+            DEFAULT_LIST_ID ||
+            (await ensureListExists({
+                sprintName,
+                listsCache,
+                folderId,
+            }));
 
         const remoteSnapshot = await fetchRemoteTasks(listId);
         snapshots.push({
@@ -476,9 +490,7 @@ function extractTitle(task) {
 function mapStatus(status) {
     if (!status) return undefined;
     const normalized = status.toLowerCase();
-    if (normalized === 'in_progress') return 'in development';
-    if (normalized === 'completed') return 'done';
-    return status;
+    return STATUS_MAP[normalized] || status;
 }
 
 function loadProjectState() {

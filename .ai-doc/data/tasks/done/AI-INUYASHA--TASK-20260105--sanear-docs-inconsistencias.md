@@ -3,8 +3,9 @@ type: task
 status: done
 priority: high
 owner: AI-INUYASHA (Junio Vitorino)
-start_date: 2026-01-05
+start_date: 2026-01-05T00:00:00.000Z
 epic_id: EPIC-2026-WAVE-1-AI-GAARA
+clickup_id: 868gy3hyz
 ---
 
 # Sanear inconsistências da pasta docs/

@@ -20,7 +20,7 @@ const executionResults = [];
 const presenceDefaults = readPresenceDefaults();
 const memoryDir = path.join(rootDir, '.ai-doc/data/memory');
 const memoryLogFile = path.join(memoryDir, 'memory-log.md');
-const queueDir = path.join(rootDir, '.ai-doc/queue');
+const queueDir = path.join(rootDir, '.ai-doc/data/queue');
 const queueInboxDir = path.join(queueDir, 'inbox');
 
 const identity =

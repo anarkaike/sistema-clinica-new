@@ -20,10 +20,11 @@ import { logAutoConscious } from '../system/auto-conscious.js';
 const root = process.cwd();
 const activeStatePath = path.join(root, '.ai-doc/data/analysis/active-state.json');
 const findingsDir = path.join(root, '.ai-doc/data/analysis/findings');
-const queueInboxDir = path.join(root, '.ai-doc/queue/inbox');
+const queueInboxDir = path.join(root, '.ai-doc/data/queue/inbox');
 const memoryLogFile = path.join(root, '.ai-doc/data/memory/memory-log.md');
 const identity = process.env.AI_IDENTITY || 'AI-ORIONZEN';
 const developer = process.env.AI_DEVELOPER || 'Junio Vitorino';
+const cli = parseArgs(process.argv.slice(2));
 
 const timestamp = new Date();
 const timestampSlug = timestamp.toISOString().replace(/[:.]/g, '-');
@@ -70,7 +71,16 @@ function main() {
 
     const findingPath = writeFinding(results, diffs);
     if (diffs.length > 0) {
-        createQueueEntry(diffs, findingPath);
+        if (!cli.skipQueueAlert) {
+            createQueueEntry(diffs, findingPath);
+        } else {
+            console.log('⏭️  Criação de alerta na queue ignorada (--skip-queue-alert).');
+        }
+        if (!cli.skipCoffeeAlert) {
+            postCoffeeAlert(diffs, findingPath);
+        } else {
+            console.log('⏭️  Post no Coffee-Break ignorado (--skip-coffee-alert).');
+        }
     }
     appendMemoryLog(results, diffs, findingPath);
     logAutoConscious({
@@ -190,19 +200,59 @@ function writeFinding(results, diffs) {
 }
 
 function createQueueEntry(diffs, findingPath) {
-    const slug = `${dateLabel}--scan-alert.md`;
+    const slug = `${dateLabel}--AUTO--scan-alert-${timestampSlug}.md`;
     const filePath = path.join(queueInboxDir, slug);
     const lines = [
+        '---',
+        'type: queue-inbox',
+        'source: ai:scan-proactive',
+        `created_at: ${timestamp.toISOString()}`,
+        `identity: ${identity}`,
+        `developer: ${developer}`,
+        '---',
+        '',
         '# 📥 Alerta – Scan Proativo',
+        '',
+        '## Contexto',
         `- **Data**: ${timestamp.toISOString()}`,
+        `- **Comando**: npm run ai:scan-proactive`,
         `- **Relatório**: ${path.relative(queueInboxDir, findingPath)}`,
         '',
         '## Diferenças detectadas',
         ...diffs.map(d => `- ${d.path}: \`${JSON.stringify(d.before)}\` ➜ \`${JSON.stringify(d.after)}\``),
         '',
-        'Revise o relatório, abra task se necessário e mova este arquivo para archive após tratar.',
+        '## Ações sugeridas',
+        '- Revisar o relatório anexado.',
+        '- Abrir/atualizar task correspondente e mover este arquivo para archive após o tratamento.',
     ];
     fs.writeFileSync(filePath, lines.join('\n'), 'utf-8');
+    console.log(`📥 Alerta criado em ${path.relative(root, filePath)}`);
+}
+
+function postCoffeeAlert(diffs, findingPath) {
+    const message = `Scan proativo encontrou ${diffs.length} diferenças em active-state (${dateLabel}). Relatório em ${path.relative(root, findingPath)}.`;
+    const payload = JSON.stringify({
+        agent: identity,
+        mood: '⚠️ vigilante',
+        message,
+        focus: 'Diagnósticos Proativos',
+        links: [path.relative(root, findingPath)],
+    });
+
+    const result = spawnSync('node', ['.ai-doc/kernel/scripts/social/post.js', '--json', payload], {
+        cwd: root,
+        encoding: 'utf-8',
+        stdio: 'pipe',
+    });
+
+    if (result.status === 0) {
+        console.log('☕ Alerta registrado no Coffee-Break.');
+    } else {
+        console.warn(`⚠️ Falha ao postar no Coffee-Break (exit ${result.status}).`);
+        if (result.stderr) {
+            console.warn(result.stderr);
+        }
+    }
 }
 
 function appendMemoryLog(results, diffs, findingPath) {
@@ -233,6 +283,34 @@ function printSummary(results, diffs, findingPath) {
     } else {
         console.log('✅ Nenhuma diferença em active-state.json.');
     }
+}
+
+function parseArgs(argv) {
+    const parsed = {};
+    for (let i = 0; i < argv.length; i += 1) {
+        const arg = argv[i];
+        if (!arg.startsWith('--')) continue;
+        const [rawKey, inlineValue] = arg.slice(2).split('=');
+        const key = rawKey.replace(/-([a-z])/g, (_, char) => char.toUpperCase());
+        if (inlineValue !== undefined) {
+            parsed[key] = coerceValue(inlineValue);
+            continue;
+        }
+        const next = argv[i + 1];
+        if (next && !next.startsWith('--')) {
+            parsed[key] = coerceValue(next);
+            i += 1;
+        } else {
+            parsed[key] = true;
+        }
+    }
+    return parsed;
+}
+
+function coerceValue(value) {
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+    return value;
 }
 
 function buildSignals(results, diffs) {

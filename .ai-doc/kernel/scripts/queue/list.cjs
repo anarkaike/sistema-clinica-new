@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '../../../..');
-const queueDir = path.join(root, '.ai-doc/queue');
+const queueDir = path.join(root, '.ai-doc/data/queue');
 const inboxDir = path.join(queueDir, 'inbox');
 const queueMd = path.join(queueDir, 'queue.md');
 

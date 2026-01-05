@@ -10,6 +10,7 @@ tags:
   - mcp
   - clickup
 clickup_id: 868gxmqgt
+sync_warning: "Sync pendente: ClickUp retorna 404 ao mover tasks antigas porque ainda estão nas listas legadas (SPRINT-2025-W01/List). Mantenha o clickup_id e reexecute ai:clickup-sync após mover os cards manualmente para SPRINT-2026-W05."
 ---
 
 # Integração Viva MCP ↔ ClickUp

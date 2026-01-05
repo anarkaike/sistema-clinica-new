@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-01-05T19:14:04.386Z",
+  "generated_at": "2026-01-05T20:18:00.813Z",
   "nodes": [
     {
       "id": "project-state",
@@ -22,26 +22,6 @@
       "title": "EPIC-2026-WAVE-1-AI-GAARA",
       "status": "in_progress",
       "path": ".ai-doc/ai-modules/___epics"
-    },
-    {
-      "id": "task-ai-inuyasha-task-20260105-sanear-docs-inconsistencias",
-      "type": "task",
-      "title": "AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
-      "path": ".ai-doc/data/tasks/AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
-      "status": "done",
-      "owner": "AI-INUYASHA (Junio Vitorino)",
-      "priority": "high",
-      "epic": "EPIC-2026-WAVE-1-AI-GAARA"
-    },
-    {
-      "id": "task-ai-orionzen-task-20260105-autonomia-operacional",
-      "type": "task",
-      "title": "AI-ORIONZEN--TASK-20260105--autonomia-operacional.md",
-      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--autonomia-operacional.md",
-      "status": "in_progress",
-      "owner": "AI-OrionZen (Junio Vitorino)",
-      "priority": "high",
-      "epic": "EPIC-KERNEL-AUTOEVOLUCAO"
     },
     {
       "id": "task-ai-orionzen-task-20260105-contexto-cognitivo",
@@ -104,7 +84,7 @@
       "type": "task",
       "title": "AI-ORIONZEN--TASK-20260105-diagnosticos-proativos.md",
       "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-diagnosticos-proativos.md",
-      "status": "in_progress",
+      "status": "done",
       "owner": "AI-OrionZen (Junio Vitorino)",
       "priority": "high",
       "epic": "EPIC-KERNEL-AUTOEVOLUCAO"
@@ -124,7 +104,7 @@
       "type": "task",
       "title": "AI-STRANGE--TASK-20260105--ai-doc-hardening.md",
       "path": ".ai-doc/data/tasks/AI-STRANGE--TASK-20260105--ai-doc-hardening.md",
-      "status": "in_progress",
+      "status": "done",
       "owner": "AI-STRANGE (Junio Vitorino)",
       "priority": "high",
       "epic": "EPIC-ai-kernel-hardening"
@@ -142,24 +122,6 @@
       "to": "project-state",
       "relation": "guia",
       "impact": "Epic ativo"
-    },
-    {
-      "from": "task-ai-inuyasha-task-20260105-sanear-docs-inconsistencias",
-      "to": "project-state",
-      "relation": "alinha_com",
-      "impact": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria"
-    },
-    {
-      "from": "task-ai-inuyasha-task-20260105-sanear-docs-inconsistencias",
-      "to": "epic-epic-2026-wave-1-ai-gaara",
-      "relation": "contribui_para",
-      "impact": "Task deste epic"
-    },
-    {
-      "from": "task-ai-orionzen-task-20260105-autonomia-operacional",
-      "to": "project-state",
-      "relation": "alinha_com",
-      "impact": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria"
     },
     {
       "from": "task-ai-orionzen-task-20260105-contexto-cognitivo",
