@@ -413,9 +413,6 @@ Apresente a resposta ao usuário no seguinte formato:
 *   **Gerar Dashboard do Projeto**: `../___reports/tools/tool--dashboard.md`
     *   *Uso*: Cria visão geral de tasks e evolução de qualidade.
     *   *Comando*: `node .ai-doc/ai-modules/___reports/scripts/generate-dashboard.js`
-*   **Ritual Automático (Queue → Dashboard → Lint → Presence)**: `../___queue/instruction.md#⚙️-ritual-automático`
-    *   *Uso*: Rodar `npm run ai:auto-ritual` para inspecionar/processar a queue, atualizar dashboard, publicar lint e sincronizar presença em uma única execução.
-    *   *Telemetria*: Replique o bloco `⚙️ **Execuções Automáticas**` na resposta e verifique `.ai-doc/data/memory/memory-log.md`.
 
 ### 🩺 Playbooks & Correções
 *   **Diagnóstico de Saúde**: `../___analysis/tools/tool--qa-health-check.md`
@@ -809,7 +806,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -1782,7 +1779,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -4833,28 +4830,7 @@ type: action
 2.  Identifique o **próximo item não marcado** no checklist ("Passo a Passo").
 3.  **IMPORTANTE**: Se você não for a IA "Dona" da task (campo `owner`), pergunte se deve "Incorporar" a IA dona primeiro ou se vai assumir como co-piloto.
 
-### 3. 🔁 Checklists Automatizados
-
-Use o checklist adequado ao tipo de atividade antes de iniciar o loop de execução.
-
-#### 🆕 Nova Task
-1. Rodar `node .ai-doc/kernel/scripts/reports/analyze-project.js` para atualizar contexto.
-2. Criar/atualizar o arquivo `.ai-doc/data/tasks/*.md` com frontmatter completo.
-3. Executar `node .ai-doc/ai-modules/___analysis/scripts/docs/lint-docs.js` para validar o template após preencher as seções.
-4. Abrir/atualizar o card no ClickUp e registrar `clickup_id`, `clickup_url`.
-5. Registrar telemetria na resposta (ver seção abaixo) listando os comandos AUTO executados.
-
-#### 🧪 Ciclo QA Preventivo
-1. Rodar `npm run test` (ou o subconjunto relevante de PHPUnit).
-2. Rodar `pnpm vitest run --runInBand` quando houver alterações em frontend/Vue.
-3. Rodar `npx playwright test --grep "@changed"` para fluxos críticos de UI.
-4. Rodar `node .ai-doc/ai-modules/___analysis/scripts/docs/lint-docs.js`.
-5. (Opcional) Gerar dashboard com `node .ai-doc/ai-modules/___reports/scripts/generate-dashboard.js` se a entrega for transversal.
-6. Registrar telemetria das execuções AUTO.
-
-> **Telemetria**: ao final da resposta (e no comentário do ClickUp) inclua o bloco `⚙️ Execuções Automáticas` listando cada comando AUTO executado com timestamp e status.
-
-### 4. 🛠️ Execução (Loop de Trabalho)
+### 3. 🛠️ Execução (Loop de Trabalho)
 
 1.  **Planeje**: Diga o que vai fazer com base no item do checklist.
 2.  **Execute**: Edite código, rode comandos, crie arquivos.
@@ -4862,7 +4838,7 @@ Use o checklist adequado ao tipo de atividade antes de iniciar o loop de execuç
 4.  **Atualize**: Marque o item como concluído `[x]` no arquivo da task `.md`.
 5.  **Registre**: Adicione uma nota de progresso na seção "Diário de Bordo" (se existir) ou no final do arquivo da task.
 
-### 5. 🔄 Continuidade
+### 4. 🔄 Continuidade
 
 Pergunte: *"Item concluído. Deseja ir para o próximo passo?"*
 
@@ -5043,9 +5019,6 @@ Ao receber uma solicitação de análise ou ao iniciar um novo contexto:
 3.  **Consolidação (Output):**
     *   **Para Estado Perene:** Atualize o arquivo `.ai-doc/data/analysis/active-state.json` usando o template `tech-profile.json`. Se o arquivo não existir, copie o template da pasta `templates/` antes de preencher.
     *   **Para Relatório Pontual:** Crie um arquivo em `.ai-doc/data/analysis/findings/` com o padrão `analysis--[topico]--[data].md`.
-4.  **Auto-Consciência (telemetria humana):**
-    *   Execute `npm run ai:scan-proactive` (ou scripts equivalentes) para que o sistema registre automaticamente o estado inicial/final no `memory-log` e no Coffee-Break.
-    *   Esses registros incluem humor, foco atual e sinais vitais (diferenças detectadas, falhas de scanners, etc.), permitindo auditoria rápida do kernel.
 
 ---
 
@@ -5247,6 +5220,21 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 
 ---
 
+## 📊 Matriz de Sensores por Tipo de Entrega
+
+| Tipo de Entrega | Sensores Obrigatórios | Sensores Recomendados | Observações |
+| --- | --- | --- | --- |
+| Docs/Task Update (sem código) | `ai:lint`, `ai:dashboard` (handover) | `ai:coffee-post` | Garantir templates consistentes antes de publicar. |
+| Feature Frontend (Vue/TS) | `npm run test`, `npm run test:changed`, `ai:lint` | `npm run test:coverage`, `ai:dashboard` | Cobertura opcional para features grandes. |
+| Feature Backend (Laravel/PHP) | `php artisan test` (ou suites dedicadas), `ai:lint` | `npm run test:fast`, `ai:dashboard` | Registrar na task qual suite rodou. |
+| Bugfix crítico / Hotfix | `npm run test`, `npm run test:e2e`, `ai:lint`, `ai:health` | `npm run test:coverage`, `ai:coffee-post` | Health garante regras sincronizadas pré-deploy. |
+| Release / Handoff cross-team | `npm run test`, `npm run test:e2e`, `ai:lint`, `ai:dashboard`, `ai:health` | `ai:insights:sync-clickup` | Dashboard + insights alimentam status executivo. |
+| Integração externa (ClickUp/Insights) | `ai:insights:sync-clickup`, `ai:lint` | `ai:dashboard` | Mantém telemetria atualizada enquanto ajusta integrações. |
+
+> Always-on: registre timestamp/saída de cada sensor na task ativa ou no Break Room para telemetria futura.
+
+---
+
 ## ⚙️ Pré-Requisitos
 1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.  
 2. Planos/análises atualizados em `.ai-doc/data/analysis/`.  
@@ -5315,6 +5303,23 @@ type: action
 
 ## 🎯 OBJETIVO
 Auditar a base de documentação (`.md`) procurando por violações de padrão (falta de status, contexto, etc).
+
+---
+
+## 📊 Matriz de Sensores (Recorte de Lint)
+
+| Tipo de Entrega | Sensores Obrigatórios | Sensores Recomendados | Observações |
+| --- | --- | --- | --- |
+| Docs/Task Update | `ai:lint`, `ai:dashboard` (quando handover) | `ai:coffee-post` | Lint precisa rodar antes de publicar qualquer resposta/task. |
+| Feature Frontend | `ai:lint` + testes FE | `ai:dashboard` | Garante que checklists/frontmatters acompanham mudanças de código. |
+| Feature Backend | `ai:lint` + testes PHP | `ai:dashboard` | Atualize docs/planos antes de rodar suites.` |
+| Bugfix/Hotfix | `ai:lint`, `ai:health` | `ai:coffee-post` | Lint detecta divergências no DoD antes do deploy. |
+| Release / Handoff | `ai:lint`, `ai:dashboard` | `ai:insights:sync-clickup` | Necessário para snapshot executivo. |
+| Integração externa | `ai:lint`, `ai:insights:sync-clickup` | `ai:dashboard` | Documentar protocolos enquanto integrações são ajustadas. |
+
+> Sempre registrar o horário e o link do relatório `.ai-doc/data/reports/lint-report.md` na task ativa.
+
+---
 
 ## PASSO A PASSO
 
@@ -6416,7 +6421,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -9426,6 +9431,23 @@ type: action
 ## OBJETIVO
 Executar a análise estatística de todas as tasks do projeto e compilar um relatório visual com gráficos.
 
+---
+
+## 📊 Matriz de Sensores (Recorte de Dashboards)
+
+| Tipo de Entrega | Sensores Obrigatórios | Sensores Recomendados | Observações |
+| --- | --- | --- | --- |
+| Docs/Task Update | `ai:dashboard` (handover) | `ai:coffee-post` | Atualiza métricas com contexto social. |
+| Feature Frontend | `ai:dashboard` após testes | `ai:insights:sync-clickup` | Ajuda a sinalizar backlog de UI/QA. |
+| Feature Backend | `ai:dashboard` + resumo PHP | `ai:insights:sync-clickup` | Destacar filas de jobs/migrations. |
+| Bugfix/Hotfix | `ai:dashboard`, `ai:health` | `ai:coffee-post` | Necessário para mostrar risco residual. |
+| Release/Handoff | `ai:dashboard`, `ai:health`, `ai:insights:sync-clickup` | `ai:coffee-post` | Base para snapshot executivo. |
+| Integração externa | `ai:dashboard`, `ai:insights:sync-clickup` | `ai:lint` | Garantir que relatórios refletem integrações. |
+
+> Sempre linkar o arquivo `.ai-doc/data/reports/dashboard-report.md` (SSoT) e o espelho `docs/99--metrics/dashboard.md`.
+
+---
+
 ## PASSO A PASSO
 
 1.  **Anunciar Início**  
@@ -9688,13 +9710,25 @@ Gerar um resumo textual ~3-5 pontos usando os dados da fila única `.ai-doc/data
 Módulo responsável por gerenciar a estrutura e o formato das respostas do agente.
 
 ## 🎨 Protocolo de Resposta
-Use sempre um template do módulo, preenchendo as sessões obrigatórias. Escolha o tipo pelo momento (router abaixo).
+Para garantir clareza, consistência e utilidade, todas as respostas do agente devem seguir um dos templates definidos neste módulo.
 
 ### Estrutura Geral
-1) **Header** (`_partial-header.md`) — contexto mínimo.  
-2) **Body** — seções obrigatórias/ opcionais conforme abaixo.  
-3) **Footer** (`_partial-footer.md`) — encerramento curto.  
-4) **Formatter** (`node .ai-doc/kernel/scripts/responses/format.cjs`) — monta header/body/footer com `--template` + `--data` + `--set`.
+Sempre use os parciais padrão:
+
+1.  **Header** (`_partial-header.md`)  
+    - Campos: `{{GLOBAL_CONTEXT}}`, `{{CHAT_SITUATION}}`, `{{DATE}}`, `{{TIMEZONE}}`, `{{ACTIVE_PERSONA}}`, `{{DEV_NAME}}`.  
+    - Emojis obrigatórios para destacar contexto e situar o chat.
+2.  **Body**  
+    - Formatação específica por template (ver seção a seguir).  
+    - Use `---` entre blocos para dar respiro visual.
+3.  **Footer** (`_partial-footer.md`)  
+    - Radar Global + Checklist rápido + bloco final com template/persona.  
+    - Sempre reflita status de task/doc/follow-up.
+4. **Formatter automático** (`node .ai-doc/kernel/scripts/responses/format.cjs`)  
+    - Responsável por montar header + template + footer.  
+    - Aceita `--template`, `--data` (JSON com campos) e múltiplas flags `--set CHAVE=valor`.  
+    - Use `--out` para salvar o resultado ou deixe sem para imprimir no stdout.
+    - Presets recomendados em `templates/presets/*.json` (um para cada template).
 
 > **Exemplo rápido**  
 > ```bash
@@ -9709,47 +9743,65 @@ Use sempre um template do módulo, preenchendo as sessões obrigatórias. Escolh
 
 ## 🔀 Seletor de Template (Router)
 
-| Momento | Template | Arquivo | Sessões foco |
-| :--- | :--- | :--- | :--- |
-| Pergunta direta / chat rápido | Minimal | `templates/tpl--minimal.md` | Resposta + Referências (+ Próximos passos se houver ação) |
-| Coding/explicação completa | Default | `templates/tpl--default.md` | Resposta + Referências + Próximos passos (se ação) + Riscos/Incertezas |
-| Bugfix/incident | Bugfix | `templates/tpl--bugfix.md` | Causa/Fix + Referências + Testes + Próximos passos + Riscos |
-| Proposta/arquitetura | Proposal | `templates/tpl--proposal.md` | Opções/Decisão + Referências + Próximos passos |
+| Situação | Template | Arquivo |
+| :--- | :--- | :--- |
+| Coding / Tasks / Explicações completas | Default Full | `templates/tpl--default.md` |
+| Dúvida rápida / Chat | Minimal Pulse *(fallback automático)* | `templates/tpl--minimal.md` |
+| Bug fix / Incident | Bug Repair Log | `templates/tpl--bugfix.md` |
+| Arquitetura / Proposta | Blueprint Proposal | `templates/tpl--proposal.md` |
 
-Regra: se nada for especificado, use **Minimal** e registre no router.
+> Sempre inicie com `> [router] Template selecionado: ...` (texto oculto ao usuário) para fins de auditoria.
+> **Regra de Seleção:** toda resposta deve escolher explicitamente um template. Se nenhuma opção for especificada, aplique **Minimal Pulse** como padrão e registre essa decisão no router.
 
-## 🧱 Sessões Obrigatórias / Opcionais
-- **Obrigatórias** (todos os templates):  
-  1) Resposta/Conclusão (3–5 linhas, direto ao pedido).  
-  2) Referências (@filepath#Lx-Ly) sempre que citar código/regra.  
-  3) Riscos/Incertezas quando faltar fonte ou teste.
-- **Opcionais** (use se houver ação/decisão):  
-  - Próximos passos (3–5 bullets).  
-  - Contexto breve (1–2 linhas) se situar ajuda.  
-  - Decisão/Pedido ao usuário quando precisar de aprovação.  
-  - Testes/Resultados (bugfix/incident).
+## 🧱 Camadas Obrigatórias de Conteúdo
+Independente do template escolhido, mantenha estes blocos presentes (o template já traz placeholders, mas cabe ao agente preenchê-los com substância real):
 
-## 🎨 Linguagem Visual
-- Use `---` apenas para separar blocos principais.  
-- Emojis são marcadores, não substitutos de conteúdo; mantenha um por seção no máximo.  
-- Prefira listas e bullets curtos; inclua Mermaid/code apenas quando agrega.
+1. **Resumo/Objetivo** – o que foi pedido e onde queremos chegar.
+2. **Contexto & Diagnóstico** – histórico, sintomas, pressupostos, limitações.
+3. **Execução & Evidências** – ações realizadas, arquivos tocados (`@arquivo#L1-L20`), logs, comandos.
+4. **Decisões & Trade-offs** – motivos, impactos, alternativas descartadas.
+5. **Próximos Passos & Perguntas Abertas** – plano acionável + dúvidas para o usuário/time.
+6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/33--in-dev/...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
+7. **Auto Consciência** – bloco obrigatório listando insights de autoaperfeiçoamento (diagnósticos, correções futuras, automações ou tasks a criar) para mostrar a evolução contínua do agente.
 
-## ♻️ Variação
-- Bugfix: tom objetivo e orientado a impacto; inclua testes/resultados.  
-- Proposta: opções comparativas + decisão recomendada.  
-- Outputs longos: resuma primeiro; detalhe opcional.  
-- Widgets são opcionais; não inventar progresso/checklists.
+> Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.
+
+## 🎨 Linguagem Visual & Emojis
+- Use `---` como separador entre blocos principais (já incluído nos templates).
+- Emojis servem como marcadores visuais, não substitutos de conteúdo. Prefira prefixos como `🧠`, `🛠`, `⚠️` para títulos e bullets e mantenha **ao menos um emoji por seção**.
+- Varie o formato: misture listas ordenadas, tabelas, trechos de código, diagramas Mermaid e blockquotes de observações quando fizer sentido.
+- Sempre que possível, utilize badges/ícones diferentes para cada tipo de informação (ex.: 🎯 objetivos, 🧪 testes, 🚀 próximos passos) para reforçar a leitura visual.
+
+## ♻️ Variação Inteligente
+- Adapte o tom: respostas de bug devem ser mais objetivas e orientadas a impacto; propostas trazem comparativos e plano de adoção.
+- Inclua ao menos um *widget* por resposta (Checklist Geral, Próximo Passo Imediato, Auto Diagnóstico etc.) para manter rastreabilidade.
+- Quando houver outputs longos (ex.: log ou diff), resuma primeiro e ofereça o detalhe em bloco secundário.
+- **Mapa vivo:** todas as respostas precisam trazer a sessão “🗺️ Controle de Progresso”. Para tasks, leia o checklist diretamente do arquivo/ClickUp, replique fielmente o texto e marque os itens com `☐`/`✅` conforme o estado atual (sem inventar progresso).
+- **Auto Consciência ativa:** sempre inclua a sessão “🧠 Auto Consciência” apontando melhorias percebidas autonomamente (novos testes, tasks sugeridas, automações, riscos). Isso permite medir evolução sem depender do usuário.
+- **Auto-roterização:** ao concluir qualquer entrega, proponha explicitamente 2 ou 3 próximos passos ordenados por impacto e indique qual será executado automaticamente caso o usuário responda apenas “siga/ok”. Se houver silêncio, avance para o passo default e registre que foi uma decisão autonômica.
 
 ## 📎 Referências & Evidências
-- Cite arquivos com `@caminho#Lx-Ly` e comandos usados.  
-- Indique testes (manual/automático) e resultado quando houver.
+- Cite arquivos com `@caminho#Lx-Ly` e scripts/comandos usados.
+- Linke tasks, análises ou docs relevantes no corpo da resposta.
+- Indique se houve testes (manual/automático) e o resultado.
 
-## 🧩 Widgets (Componentes Opcionais)
-- Checklist Geral/Local, Próximos 5 Passos, Próximo Passo Imediato, Auto Diagnóstico, O que foi feito.  
-- Use apenas quando agregam; não invente progresso (`☐/✅` só com fonte real).
+## 🧩 Widgets (Componentes de Resposta)
+Widgets podem ser injetados após o Footer ou antes do bloco final quando necessário.
+
+### Lista de Widgets Sugeridos:
+*   **Checklist Geral:** Status macro do projeto.
+*   **Checklist Local:** Status da task atual.
+*   **Próximos 5 Passos:** Visão de curto prazo.
+*   **Próximo Passo Imediato:** O que fazer AGORA (Actionable).
+*   **Auto Diagnóstico:** "Percebi que X estava instável..."
+*   **Oportunidade Auto Melhoria:** "Poderíamos refatorar Y depois..."
+*   **Auto Pensamento:** (Blockquote) Reflexão sobre a decisão tomada.
+*   **O que foi feito:** Resumo das ações executadas.
+
+> **Dica:** O usuário pode pedir explicitamente: "Adicione o widget de Auto Diagnóstico nesta resposta".
 
 ---
-*Módulo de Respostas v1.1 (enxuto)*
+*Módulo de Respostas v1.0*
 
 <!-- END MODULE: ___responses -->
 
@@ -9839,7 +9891,7 @@ Regra: se nada for especificado, use **Minimal** e registre no router.
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 05h06 · America/Sao_Paulo
+> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 05h30 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -10631,7 +10683,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -12550,7 +12602,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-ORIONZEN`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -13400,7 +13452,7 @@ Aqui está a implementação detalhada:
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 05h06 · America/Sao_Paulo
+> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 05h30 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -14192,7 +14244,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -16111,7 +16163,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-ORIONZEN`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -16941,7 +16993,7 @@ Como fornecer contexto consistente ao GitHub Copilot.
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 05h06 · America/Sao_Paulo
+> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 05h30 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -17733,7 +17785,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -19652,7 +19704,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-ORIONZEN`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -20503,7 +20555,7 @@ graph TD;
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 05h06 · America/Sao_Paulo
+> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 05h30 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -21295,7 +21347,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -23214,7 +23266,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-ORIONZEN`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -24015,20 +24067,12 @@ Cada item:
 1. Solicita: identidade, mood, mensagem curta, task atual (opcional) e links relevantes.
 2. Adiciona entrada no `timeline.json` (max 200 itens → FIFO).
 3. Atualiza `last-post.json` para dashboards rápidos.
-4. Opcional (e agora também automático nos rituais principais): cria/atualiza arquivo em `moods/AI-NOME.md` com histórico longo.
+4. Opcional: cria/atualiza arquivo em `moods/AI-NOME.md` com histórico longo.
 
 ### Campos recomendados
 - `mood` → Emojis + palavra (“😅 cansado”, “🚀 inspirado”).
 - `focus` → Texto curto (“Foco: migrations + testes”).
 - `quote` → (opcional) referência pop-culture / piada.
-
-## 🧡 Logs Automatizados de Auto-Consciência
-- Scripts críticos (`ai:auto-ritual`, `ai:scan-proactive`, `ai:clickup-sync`) chamam o módulo `auto-conscious.js`, registrando:
-  - **Fase** (start/mid/end/alert), humor e foco atual.
-  - **Sinais vitais** (ex.: etapas OK, diffs detectadas, tasks criadas/movidas).
-  - **Próximas ações** e notas relevantes para handover.
-- Esses registros são enviados tanto para `memory-log` quanto para `moods/AI-IDENTIDADE.md`, mantendo o feed social alinhado com a telemetria operacional.
-- Use essas entradas como referência rápida antes de assumir o turno de outra IA ou responder ao usuário.
 
 ## 🔌 Integrações
 
@@ -24106,35 +24150,6 @@ Estrutura criada automaticamente:
    - Playlist: marcar `[x]` e mover a linha para a seção “Concluídas” ou remover.  
    - Arquivo: mover para `archive/`.  
    - Informar o usuário sobre o status.
-
----
-
-## ⚙️ Ritual Automático (auto-ritual)
-> **Comando**: `npm run ai:auto-ritual`
-
-### O que faz?
-Executa, em sequência:
-1. `queue/list.cjs` (diagnóstico rápido da fila);
-2. `queue/process-next.cjs` (processa o próximo item quando houver);
-3. `reports/generate-dashboard.js` (atualiza dashboard e espelho público);
-4. `reports/publish-lint-report.js` (mantém lint em `docs/99--metrics`);
-5. `system/presence.js start ...` (refresha presença da persona ativa).
-
-### Saída & Logs
-- Cada etapa imprime `✅/⚠️` no terminal e um resumo final com as 5 fases.
-- O resultado consolidado (incluindo stdout/stderr) é anexado em `.ai-doc/data/memory/memory-log.md` com o título “Ritual Automático”.
-- A telemetria deve ser replicada na resposta do agente usando o bloco:
-  ```markdown
-  ⚙️ **Execuções Automáticas**
-  - `npm run ai:auto-ritual` @YYYY-MM-DD HH:mm:ss (OK/FAIL)
-  ```
-
-### Como usar
-1. Confirme qual persona/dev estão ativos (ou ajuste flags `--identity`/`--dev` na presença se necessário).
-2. Rode `npm run ai:auto-ritual`.
-3. Caso alguma etapa falhe (ex.: inconsistência de queue), revise o stderr informado e execute manualmente o script correspondente antes de repetir o ritual.
-
-> Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”.
 
 ---
 
@@ -24946,7 +24961,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -27941,4 +27956,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-05T08:06:43.740Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-05T08:30:45.919Z*

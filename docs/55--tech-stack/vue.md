@@ -1,72 +1,87 @@
 ---
 title: Vue.js
 subtitle: Versão 3.5
-description: Framework JavaScript progressivo para construção de interfaces de usuário.
+description: Framework progressivo usado com Composition API e `<script setup>` para toda a camada de apresentação.
 author: Time Alpha Clinic
-status: done
+status: in_use
 ---
 
 > 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Vue.js]
 
 # 🛠️ Vue.js
 
-**O coração reativo do nosso frontend, oferecendo uma experiência de desenvolvimento intuitiva e performática.**
+**Frontend SPA controlado por Inertia com forte uso de componentes atômicos.**
 
-> 🏷️ **Categoria**: Frontend | 🚀 **Versão**: 3.5
+> 🏷️ **Categoria**: frontend | 🚀 **Versão**: 3.5
 >
-> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)
-> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+> ![Status](https://img.shields.io/badge/Status-Em_Uso-blue?style=flat-square)
+> ![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue?style=flat-square)
+
+> 📄 _Gerado automaticamente a partir de `.ai-doc/data/memory/tech-stack-items.json`._
 
 ---
 
 ## 🌍 Contexto de Mercado & Alternativas
 
-O Vue 3 consolidou o uso da **Composition API**, aproximando-se da flexibilidade do React, mas mantendo a facilidade do sistema de templates HTML.
+Vue 3 oferece curva suave, tipagem aprimorada e performance competitiva com React/Svelte.
 
 ### Alternativas Consideradas
-*   **React**: Muito popular, mas a gestão de estado e o JSX podem adicionar complexidade desnecessária. O Vue oferece "batteries included" (Router, Style Scoped) que agilizam o setup.
-*   **Angular**: Muito verboso e opinativo demais para a velocidade que precisamos.
-*   **Svelte**: Promissor, mas ecossistema ainda menor comparado ao Vue/React.
+* **React**: Ecossistema gigante, porém demandaria Next/Remix; preferimos integração direta com Laravel.
+* **Angular**: Robusto porém pesado e opinativo em demasia para nosso monorepo.
 
 ### 🏆 Por que escolhemos Vue.js?
-1.  **Curva de Aprendizado**: Mais suave para quem vem do HTML/CSS padrão.
-2.  **Performance**: O Virtual DOM do Vue 3 e o compilador otimizado garantem renderizações rápidas.
-3.  **Ecossistema Laravel**: Historicamente, Laravel e Vue têm uma "química" perfeita, com suporte oficial de primeira classe.
+* Integração fluida com Inertia e Laravel
+* Composition API e `<script setup>` facilitam organização de estado
+* Comunidade sólida e excelente suporte a TypeScript
 
 ---
 
 ## 🏗️ Implementação no Projeto
 
-Utilizamos exclusivamente a **Composition API** com `<script setup>`, abandonando a Options API legada.
+
 
 ### 📂 Estrutura de Arquivos
 
 ```text
 resources/js/
-├── Pages/          # Páginas (Views) do Inertia
-├── Components/     # Componentes Reutilizáveis
-├── Composables/    # Lógica de Estado Reutilizável (Hooks)
-└── Layouts/        # Wrappers de Página
+├── Components/ (átomos e moléculas)
+├── Layouts/
+├── Pages/
+└── composables/
 ```
 
 ### 🧩 Padrões Adotados
-*   **Single File Components (SFC)**: Tudo (HTML, CSS, JS) em um arquivo `.vue`.
-*   **Props & Emits**: Comunicação estrita entre Pai e Filho. Nada de `$parent` ou Event Bus global.
-*   **Composables**: Lógicas complexas (ex: paginação, filtros) são extraídas para funções `useFeature()` em `resources/js/Composables`.
+* Componentes atômicos reutilizáveis em Components/ui
+* Layouts Inertia para cascas globais
+* Pinia como store padrão; composables para estados locais
 
 ### ⚠️ Desafios & Soluções
 > [!NOTE]
-> **Desafio**: Reatividade profunda em objetos complexos.
-> **Solução**: Uso cuidadoso de `reactive()` vs `ref()`. Padronizamos o uso de `ref()` para quase tudo para manter a consistência (`.value`).
+> **Desafio**: Evitar desorganização de componentes e estados globais.
+>
+> **Solução**: Adoção de convenções atômicas + Pinia modular e testes visuais em Storybook interno.
 
 ---
 
 ## 📚 Recursos & Referências
 
 ### 🔗 Links Oficiais
-*   [Documentação Oficial](https://vuejs.org/guide/introduction.html)
-*   [Vue School](https://vueschool.io/)
+* [Documentação](https://vuejs.org/guide/introduction.html)
 
 ### 📘 Documentação Interna Relacionada
-*   [Guia de Componentes](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md)
-*   [Padrão de Módulos Frontend](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)
+* [Guia UI/Frontend](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/ai-ui-guidelines.md)
+* [Estado Global](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/state-management.md)
+
+---
+
+## 📜 Histórico de Alterações
+
+| Data | Versão | Autor | Descrição |
+| :--- | :---: | :--- | :--- |
+| 2026-01-05 | 1.0.0 | AI-INUYASHA | Registro inicial alinhado ao template tech-stack. |
+
+## 🔗 Veja Também
+
+> 🔗 **Links Relacionados**:
+> * **[Tech Stack](../55--tech-stack/README.md)** — visão geral.
+> * **[Manual Técnico](../40--tech-manual/README.md)** — padrões e arquiteturas relacionadas.

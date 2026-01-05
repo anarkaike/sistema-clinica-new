@@ -28,6 +28,19 @@ O **Alpha Clinic** é um sistema de gestão **[SaaS (Software as a Service)](doc
 
 O propósito central do projeto é servir como uma **Implementação de Referência** para arquiteturas Laravel modernas, demonstrando como desacoplar regras de negócio (**[Backend Service Layer](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)**) da interface de usuário (**[Frontend Modular Monolith](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**). O sistema suporta múltiplas clínicas (**[Tenants](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**) em uma única base de dados, utilizando isolamento lógico rigoroso em três níveis. As clínicas podem gerenciar filiais.
 
+### 📊 Estado Operacional Atual · Wave 1 (AI-GAARA)
+
+> Fonte oficial: `.ai-doc/data/memory/project-state.json`
+
+| Item | Valor |
+| :--- | :--- |
+| **Fase** | Wave 1 — **AI-GAARA** |
+| **Sprint** | #5 · 04/01/2026 → 18/01/2026 |
+| **Objetivo** | Executar a Onda 1 e normalizar o kernel após a auditoria |
+| **Task ativa** | `wave-1-ai-gaara` |
+
+> 💡 **Ritual Diário**: rode `npm run ai:auto-ritual` para processar fila, dashboard, lint e presença em um único fluxo (detalhes em `docs/40--tech-manual/41--ia/README.md`).
+
 > 🔗 **Veja também**:
 > *   **[Manual do Usuário](docs/30--user-manual/README.md)**: Visão funcional do sistema para quem opera.
 > *   **[Tarefas e Backlog](.ai-doc/data/tasks/README.md)**: O que estamos construindo e o que já foi entregue.
@@ -591,11 +604,10 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
         - [`ai-instructions.md`](.ai-doc/ai-instructions.md): Artefato compilado consumido pelo agente.
         - [`ai-package.json`](.ai-doc/ai-package.json): Manifesto do Kernel.
         - [`data/analysis/active-state.json`](.ai-doc/data/analysis/active-state.json): Cache do estado técnico do projeto.
-    - **[`tasks/`](.ai-doc/data/tasks/)** _(Gestão de Projetos e Kanban)_
-        - [`README.md`](.ai-doc/data/tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
-        - **[`33--in-dev/`](.ai-doc/data/tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).
-        - **[`55--backlog/`](.ai-doc/data/tasks/55--backlog/)**: Backlog e novas solicitações.
-        - **[`77--done/`](.ai-doc/data/tasks/77--done/)**: Histórico de tarefas concluídas e entregues.
+    - **[`tasks/`](.ai-doc/data/tasks/)** _(Gestão de Projetos e Kanban · SSoT Atual)_
+        - [`README.md`](.ai-doc/data/tasks/README.md): Fluxo oficial de tasks, incluindo convenção `AI-{PERSONA}--TASK-YYYYMMDD-slug.md`.
+        - 🌀 **Fila Viva**: Tasks ficam diretamente nesta raiz (as subpastas `33--in-dev`, `55--backlog`, `77--done` foram descontinuadas). Utilize `npm run ai:tasks:view` ou o workflow `/go-task` para filtrar por status.
+        - [`analysis/`](.ai-doc/data/analysis/): Planos e diagnósticos que originam tasks (linkados no README de tasks).
     - **[`20--changelog/`](docs/20--changelog/)** _(Registro de Mudanças)_
         - [`README.md`](docs/20--changelog/README.md): Histórico de versões, releases e atualizações do sistema.
     - **[`30--user-manual/`](docs/30--user-manual/)** _(Documentação para Usuários Finais)_

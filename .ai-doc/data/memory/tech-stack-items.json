@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-01-05T08:34:01.087Z",
+  "items": [
+    {
+      "slug": "ant-design-vue",
+      "title": "Ant Design Vue",
+      "subtitle": "Versão 4.2",
+      "description": "Biblioteca de componentes UI de nível empresarial.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Ant Design Vue\nsubtitle: Versão 4.2\ndescription: Biblioteca de componentes UI de nível empresarial.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Ant Design Vue]\n\n# 🛠️ Ant Design Vue\n\n**Nossa biblioteca de componentes base para interfaces administrativas complexas.**\n\n> 🏷️ **Categoria**: Frontend | 🚀 **Versão**: 4.2\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nPara sistemas administrativos (Dashboards, Tabelas de Dados, Formulários Complexos), construir tudo do zero com Tailwind é improdutivo. Precisamos de componentes prontos e robustos.\n\n### Alternativas Consideradas\n*   **Vuetify**: Muito atrelado ao Material Design (Google), que nem sempre gostamos. E é pesado.\n*   **PrimeVue**: Excelente, mas o Ant Design oferece uma estética mais \"Enterprise/SaaS\" clean que preferimos.\n*   **Shadcn-vue**: Moderno e leve, mas o Ant Design ainda vence em densidade de features para tabelas e forms complexos \"out of the box\".\n\n### 🏆 Por que escolhemos Ant Design Vue?\n1.  **Riqueza de Componentes**: DataPickers, Uploaders, Trees, Tabelas com sort/filter... tudo pronto.\n2.  **Consistência**: Segue uma linguagem de design coesa.\n3.  **Customizável**: Com a v4, o uso de Design Tokens (CSS Variables) facilitou a adaptação ao nosso branding.\n\n---\n\n## 🏗️ Implementação no Projeto\n\n**IMPORTANTE**: Não usamos o Ant Design \"cru\" nas páginas. Usamos Wrappers.\n\n### 📂 Estrutura de Arquivos\n\n```text\nresources/js/Components/ui/ # Nossos Wrappers\n├── AppModal.vue            # Wrapper do a-modal\n├── FieldInput.vue          # Wrapper do a-input\n└── AppTable.vue            # Wrapper do a-table\n```\n\n### 🧩 Padrões Adotados\n*   **Wrappers**: Sempre encapsulamos componentes do AntD para padronizar comportamentos (ex: tratamento de erros de validação automáticos nos Inputs).\n*   **Tree Shaking**: Importamos apenas o necessário para não inchar o bundle final.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Estilizar/Sobrescrever o CSS do Ant Design.\n> **Solução**: Evitamos lutar contra o framework. Usamos o `ConfigProvider` para alterar tokens de design (cores, bordas) globalmente, em vez de CSS hacks.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://antdv.com/components/overview)\n\n### 📘 Documentação Interna Relacionada\n*   [Guia de Componentes UI](../../00--intro/ai-agents-ui-guide.md)\n"
+    },
+    {
+      "slug": "apexcharts",
+      "title": "ApexCharts",
+      "subtitle": "Versão 3.0",
+      "description": "Gráficos modernos, interativos e responsivos.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: ApexCharts\nsubtitle: Versão 3.0\ndescription: Gráficos modernos, interativos e responsivos.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [ApexCharts]\n\n# 🛠️ ApexCharts\n\n**Visualização de dados bonita e funcional para nossos Dashboards.**\n\n> 🏷️ **Categoria**: Frontend | 🚀 **Versão**: 3.0\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nDashboards precisam ser rápidos de carregar e fáceis de entender.\n\n### Alternativas Consideradas\n*   **Chart.js**: Clássico, canvas-based. Bom, mas a API de configuração é verbosa e menos declarativa que o ApexCharts.\n*   **D3.js**: Poder infinito, complexidade infinita. Curva de aprendizado muito alta para gráficos de negócios padrão (barra, linha, pizza).\n*   **ECharts**: Muito poderoso (Baidu), mas documentação as vezes confusa. ApexCharts é mais \"Developer Friendly\".\n\n### 🏆 Por que escolhemos ApexCharts?\n1.  **Wrapper Vue**: O `vue3-apexcharts` funciona perfeitamente com a reatividade. Mudou os dados -> Gráfico anima e atualiza.\n2.  **SVG**: Renderiza em SVG (não Canvas), o que garante nitidez em qualquer resolução e acessibilidade melhor.\n3.  **Interatividade**: Tooltips, Zoom e Exportação (PNG/CSV) vêm prontos.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nUsado na Dashboard Principal e Relatórios Financeiros.\n\n### 📂 Estrutura de Arquivos\n\n```text\nresources/js/Components/Charts/\n├── BarChart.vue    # Wrapper configurado\n├── DonutChart.vue  # Wrapper configurado\n```\n\n### 🧩 Padrões Adotados\n*   **Lazy Loading**: Gráficos são pesados. Usamos `defineAsyncComponent` para carregá-los apenas quando estão visíveis na tela.\n*   **Dark Mode**: Configuramos os temas do ApexCharts para reagirem automaticamente à mudança de tema do sistema.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Renderizar milhares de pontos de dados sem travar o navegador.\n> **Solução**: O ApexCharts lida bem até certo ponto. Para datasets gigantes, implementamos agregação no Backend (SQL Group By) antes de enviar para o front.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://apexcharts.com/docs/vue-charts/)\n\n### 📘 Documentação Interna Relacionada\n*   [Guia de UI](../../00--intro/ai-agents-ui-guide.md)\n"
+    },
+    {
+      "slug": "dayjs",
+      "title": "Day.js",
+      "subtitle": "Versão 1.11",
+      "description": "Alternativa minimalista de 2kB ao Moment.js.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Day.js\nsubtitle: Versão 1.11\ndescription: Alternativa minimalista de 2kB ao Moment.js.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Day.js]\n\n# 🛠️ Day.js\n\n**Manipulação de datas e horas sem dor e sem peso.**\n\n> 🏷️ **Categoria**: Frontend | 🚀 **Versão**: 1.11\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nDatas em JS (`Date` object) são notoriamente ruins de trabalhar.\n\n### Alternativas Consideradas\n*   **Moment.js**: O rei antigo, mas agora está em modo de manutenção e é GIGANTE (bundle size ruim). O próprio time do Moment recomenda não usar em projetos novos.\n*   **date-fns**: Excelente (tree-shakable), mas a sintaxe funcional (`format(new Date(), ...)` é diferente da sintaxe orientada a objetos (`dayjs().format()`) que muitos devs preferem.\n*   **Luxon**: Poderoso (fuso horários), mas mais pesado que Day.js.\n\n### 🏆 Por que escolhemos Day.js?\n1.  **API Compatível com Moment**: Para quem conhece Moment, a transição é instantânea.\n2.  **Tamanho**: Apenas 2kB. Performance é feature.\n3.  **Imutabilidade**: Ao contrário do Moment, operações no Day.js não mudam o objeto original, prevenindo bugs sutis.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nUsado globalmente para formatar datas na UI e manipular lógicas de tempo.\n\n### 📂 Estrutura de Arquivos\n\n```text\nresources/js/utils/date.ts # Configuração global (Plugins, Locale pt-br)\n```\n\n### 🧩 Padrões Adotados\n*   **Plugins**: Ativamos plugins essenciais como `customParseFormat`, `relativeTime` (para \"há 2 horas\") e `timezone`.\n*   **Filtros Vue**: Disponibilizamos helpers globais `$date()` nos templates para formatação rápida.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Formatos de data diferentes por idioma.\n> **Solução**: Configuramos o locale dinamicamente baseado na preferência do usuário logado.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://day.js.org/)\n\n### 📘 Documentação Interna Relacionada\n*   [Bibliotecas Frontend](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md)\n"
+    },
+    {
+      "slug": "flysystem-s3",
+      "title": "Flysystem S3",
+      "subtitle": "Versão 3.0",
+      "description": "Abstração de sistema de arquivos para armazenamento em nuvem.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Flysystem S3\nsubtitle: Versão 3.0\ndescription: Abstração de sistema de arquivos para armazenamento em nuvem.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Flysystem S3]\n\n# 🛠️ Flysystem S3\n\n**Gerencia o upload e armazenamento de arquivos em Object Storage compatível com S3.**\n\n> 🏷️ **Categoria**: Backend | 🚀 **Versão**: 3.0\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nArmazenar uploads no disco local do servidor é um anti-pattern em aplicações escaláveis ( impede auto-scaling, backup difícil).\n\n### Alternativas Consideradas\n*   **Local Disk**: Usado apenas em desenvolvimento.\n*   **FTP/SFTP**: Lento e inseguro para aplicações web modernas.\n*   **Google Cloud Storage / Azure Blob**: Bons, mas o protocolo S3 é o padrão de fato da indústria, suportado por AWS, MinIO, DigitalOcean, Cloudflare R2, etc.\n\n### 🏆 Por que escolhemos Flysystem S3?\n1.  **Agnóstico**: O código não sabe se está salvando na AWS, DigitalOcean ou MinIO local. Apenas usa o driver `s3`.\n2.  **Performance**: Permite gerar URLs assinadas (Presigned URLs) para uploads/downloads diretos, aliviando o servidor.\n3.  **Segurança**: Buckets privados por padrão, com acesso controlado via aplicação.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nUsado para armazenar avatares de usuários, documentos de pacientes e anexos do sistema.\n\n### 📂 Estrutura de Arquivos\n\n```text\nconfig/filesystems.php  # Configuração dos discos\napp/Services/FileService.php # Serviço centralizador de uploads\n```\n\n### 🧩 Padrões Adotados\n*   **Pastas por Tenant**: Arquivos são organizados em `tenant_{id}/{resource}/{file}`.\n*   **Visibilidade**: Arquivos sensíveis (prontuários) são `private` e servidos via URLs temporárias ou Proxy. Arquivos públicos (logos) são `public`.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Testar uploads S3 localmente sem internet ou custos.\n> **Solução**: Uso do **MinIO** via Docker em desenvolvimento, que simula uma API S3 perfeita localmente.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Laravel Filesystem](https://laravel.com/docs/12.x/filesystem)\n*   [Flysystem Docs](https://flysystem.thephpleague.com/docs/)\n\n### 📘 Documentação Interna Relacionada\n*   [DevOps & Storage](../../40--tech-manual/50--devops/README.md)\n"
+    },
+    {
+      "slug": "fullcalendar",
+      "title": "FullCalendar",
+      "subtitle": "Versão 6.1",
+      "description": "A biblioteca de calendário JavaScript mais popular do mundo.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: FullCalendar\nsubtitle: Versão 6.1\ndescription: A biblioteca de calendário JavaScript mais popular do mundo.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [FullCalendar]\n\n# 🛠️ FullCalendar\n\n**O coração da gestão de agendamentos da clínica.**\n\n> 🏷️ **Categoria**: Frontend | 🚀 **Versão**: 6.1\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-Standard-green?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nConstruir um calendário com drag-and-drop, redimensionamento, suporte a timezones e recorrência do zero é um projeto de anos. Não reinventamos a roda.\n\n### Alternativas Consideradas\n*   **V-Calendar**: Muito bonito para DatePickers, mas fraco para visualização de Agenda Diária/Semanal complexa (Time Grid).\n*   **Tui Calendar**: Boa opção open-source, mas documentação e comunidade menores.\n*   **Construir do Zero**: Inviável dado a complexidade de lógica de datas.\n\n### 🏆 Por que escolhemos FullCalendar?\n1.  **Robustez**: É o padrão da indústria há mais de 10 anos.\n2.  **Vue Adapter**: Integração oficial com Vue 3.\n3.  **Features**: Suporta múltiplas visualizações (Mês, Semana, Dia, Lista), Drag & Drop de eventos e customização de renderização (slots).\n\n---\n\n## 🏗️ Implementação no Projeto\n\nFundamental para o módulo de **Agendamento**.\n\n### 📂 Estrutura de Arquivos\n\n```text\nresources/js/Modules/Agendamento/Components/\n├── CalendarWidget.vue  # Instância customizada do FullCalendar\n```\n\n### 🧩 Padrões Adotados\n*   **Event Sources**: Carregamos eventos via JSON Feed (AJAX) conforme o usuário navega nos meses, para não carregar o banco inteiro de uma vez.\n*   **Interação**: Clicar no espaço vazio -> Abre Modal de Criação. Clicar no evento -> Abre Modal de Edição.\n*   **Styling**: Sobrescrevemos o CSS padrão para usar nossas variáveis do Tailwind/Ant Design, garantindo visual nativo.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Lidar com Timezones (Horário de Verão, Fuso do Cliente vs Fuso da Clínica).\n> **Solução**: Armazenamos tudo em UTC no banco e usamos o FullCalendar configurado com `timeZone: 'local'` ou o timezone da clínica para exibição correta.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://fullcalendar.io/docs/vue)\n\n### 📘 Documentação Interna Relacionada\n*   [Módulo de Agendamento](../../30--user-manual/33--flows/README.md)\n"
+    },
+    {
+      "slug": "inertia",
+      "title": "Inertia.js",
+      "subtitle": "Versão 2.0",
+      "description": "Construa SPAs monolíticas modernas usando roteamento server-side clássico.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Inertia.js\nsubtitle: Versão 2.0\ndescription: Construa SPAs monolíticas modernas usando roteamento server-side clássico.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Inertia.js]\n\n# 🛠️ Inertia.js\n\n**O elo perdido entre o Monolito e a SPA. Permite criar apps Vue.js modernos sem construir uma API REST complexa.**\n\n> 🏷️ **Categoria**: Frontend | 🚀 **Versão**: 2.0\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nTradicionalmente, você tinha duas escolhas: SSR (Blade/Twig) com recarregamento de página (lento) ou SPA (React/Vue) via API (complexo). O Inertia oferece o melhor dos dois mundos.\n\n### Alternativas Consideradas\n*   **Livewire**: Ótimo para stacks puramente PHP, mas o Inertia nos dá o poder total do Vue.js no cliente, o que preferimos para interações complexas de UI.\n*   **API REST + SPA Separada**: Adiciona overhead de autenticação (OAuth), CORS, e duplicidade de rotas. O Inertia elimina isso.\n*   **Nuxt.js**: Excelente, mas para este projeto, o backend Laravel é a fonte da verdade, não precisamos de um servidor Node intermediário para SSR.\n\n### 🏆 Por que escolhemos Inertia.js?\n1.  **Produtividade de Monolito**: Usamos Controllers e Rotas do Laravel (`web.php`), sem precisar de serializers ou API Versioning.\n2.  **UX de SPA**: Navegação via `Link` é instantânea, sem refresh, preservando o estado da página.\n3.  **Dados Compartilhados**: Props globais (Auth user, Flash messages) são injetados automaticamente em todas as páginas.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nO Inertia v2 traz melhorias de performance e SSR (se necessário).\n\n### 📂 Estrutura de Arquivos\n\n```text\nresources/js/Pages/   # Cada arquivo aqui corresponde a uma View de Controller\napp/Http/Middleware/HandleInertiaRequests.php # Injeta dados globais\n```\n\n### 🧩 Padrões Adotados\n*   **Controllers**: Retornam `Inertia::render('Pasta/Componente', ['dados' => ...])`.\n*   **Formulários**: Usamos o `useForm()` do Inertia para submissões, que já lida com loading state e erros de validação automaticamente.\n*   **Partial Reloads**: Usamos `only: ['dados_pesados']` para recarregar apenas partes da página quando necessário.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Excesso de dados no payload inicial (JSON grande).\n> **Solução**: Uso de `Inertia::lazy()` para carregar dados pesados apenas sob demanda ou quando o componente é montado.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://inertiajs.com/)\n*   [PingCRM (Demo App)](https://github.com/inertiajs/pingcrm)\n\n### 📘 Documentação Interna Relacionada\n*   [Fluxo de Interação Híbrida](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/interaction-flow.md)\n"
+    },
+    {
+      "slug": "laravel",
+      "title": "Laravel",
+      "subtitle": "Versão 12.0",
+      "category": "backend",
+      "status": "in_use",
+      "author": "Time Alpha Clinic",
+      "description": "Framework PHP expressivo que orquestra toda a regra de negócio da Alpha Clinic.",
+      "summary": "Framework web PHP moderno usado como núcleo do monolito Inertia.",
+      "version": "12.0",
+      "badges": [
+        {
+          "label": "Status",
+          "value": "Em Uso"
+        },
+        {
+          "label": "Licença",
+          "value": "MIT"
+        }
+      ],
+      "context": {
+        "market": "Laravel é o framework PHP mais popular, com ecossistema robusto e foco em produtividade.",
+        "alternatives": [
+          {
+            "name": "Symfony",
+            "rationale": "Excelente, porém com curva de aprendizado maior e boilerplate verboso."
+          },
+          {
+            "name": "Slim / Lumen",
+            "rationale": "Microframeworks sem os recursos completos necessários para o SaaS."
+          },
+          {
+            "name": "Node.js (NestJS/Express)",
+            "rationale": "Considerado, mas Eloquent e a produtividade do ecossistema PHP venceram."
+          }
+        ],
+        "reasons": [
+          "Ecossistema completo com filas, agendamento, autenticação e eventos",
+          "ORM Eloquent para consultas complexas e modelagem rica",
+          "Integração first-class com Inertia, permitindo monolito moderno"
+        ]
+      },
+      "implementation": {
+        "file_structure": "app/\n├── Http/ (Controllers + Requests)\n├── Models/\n├── Services/\n└── Policies/",
+        "patterns": [
+          "Service Layer: Controllers delegam toda a regra para classes em App\\Services",
+          "Form Requests para validação dedicada",
+          "Resource Classes para padronizar payloads"
+        ],
+        "challenge": {
+          "description": "Gerenciar múltiplos tenants no mesmo banco.",
+          "solution": "Global scopes TenantOwned + middleware TenantContext garantem isolamento."
+        }
+      },
+      "links": {
+        "official": [
+          {
+            "label": "Documentação",
+            "url": "https://laravel.com/docs/12.x"
+          },
+          {
+            "label": "Laravel News",
+            "url": "https://laravel-news.com/"
+          }
+        ],
+        "internal": [
+          {
+            "label": "Arquitetura de Controllers",
+            "path": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md"
+          },
+          {
+            "label": "Camada de Serviços",
+            "path": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md"
+          },
+          {
+            "label": "Multi-Tenancy",
+            "path": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md"
+          }
+        ]
+      },
+      "history": [
+        {
+          "date": "2026-01-05",
+          "version": "1.0.0",
+          "author": "AI-INUYASHA",
+          "description": "Primeira formalização do registro estruturado da tecnologia."
+        }
+      ]
+    },
+    {
+      "slug": "laravel-orion",
+      "title": "Laravel Orion",
+      "subtitle": "Versão 2.23",
+      "description": "APIs RESTful rápidas e padronizadas baseadas em Eloquent.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Laravel Orion\nsubtitle: Versão 2.23\ndescription: APIs RESTful rápidas e padronizadas baseadas em Eloquent.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Laravel Orion]\n\n# 🛠️ Laravel Orion\n\n**Superpoderes para criar APIs RESTful completas com pouquíssimo código.**\n\n> 🏷️ **Categoria**: Backend | 🚀 **Versão**: 2.23\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nEscrever CRUDs repetitivos (Index, Show, Create, Update, Delete) é tedioso e propenso a erros. O Orion automatiza isso.\n\n### Alternativas Consideradas\n*   **Controllers Manuais**: Total controle, mas muito boilerplate.\n*   **Spatie Query Builder**: Ótimo para filtros, mas não resolve o CRUD completo (validação, store, update).\n*   **GraphQL**: Poderoso, mas adiciona complexidade desnecessária para nossa equipe e infraestrutura atual.\n\n### 🏆 Por que escolhemos Laravel Orion?\n1.  **Produtividade**: Um controller CRUD completo pode ter menos de 10 linhas.\n2.  **Padronização**: Garante que todas as APIs tenham os mesmos recursos de filtro, ordenação, busca e inclusão de relacionamentos.\n3.  **Segurança**: Integração nativa com Laravel Policies para autorização.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nUsamos o Orion para expor recursos do sistema para o Frontend (via JSON) e para integrações.\n\n### 📂 Estrutura de Arquivos\n\n```text\napp/Http/Controllers/Api/\n└── PatientController.php  # Extends OrionController\n```\n\n### 🧩 Padrões Adotados\n*   **Exposed Scopes**: Usamos para permitir filtros complexos seguros no frontend.\n*   **Filterable/Sortable**: Definimos whitelist estrita de campos que podem ser filtrados para evitar SQL Injection ou DoS.\n*   **Disable Authorization**: Desativamos a auth interna do Orion para usar nossas Policies customizadas via Middleware.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Customizar lógicas de negócio complexas dentro do fluxo padrão do Orion.\n> **Solução**: Uso dos hooks do Orion (`performStore`, `performUpdate`) para injetar lógica de Service Layer antes ou depois da persistência.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://orion.tailflow.org/)\n*   [Repositório GitHub](https://github.com/tailflow/laravel-orion)\n\n### 📘 Documentação Interna Relacionada\n*   [Padrão de Controllers](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)\n"
+    },
+    {
+      "slug": "laravel-sanctum",
+      "title": "Laravel Sanctum",
+      "subtitle": "Versão 4.2",
+      "description": "Sistema de autenticação leve para SPAs e APIs simples.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Laravel Sanctum\nsubtitle: Versão 4.2\ndescription: Sistema de autenticação leve para SPAs e APIs simples.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Laravel Sanctum]\n\n# 🛠️ Laravel Sanctum\n\n**Gerencia a autenticação da aplicação SPA (Cookie-based) e emissão de API Tokens.**\n\n> 🏷️ **Categoria**: Backend | 🚀 **Versão**: 4.2\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nAutenticação é crítica. O Sanctum preenche a lacuna entre a autenticação tradicional de sessão e a complexidade do OAuth2.\n\n### Alternativas Consideradas\n*   **Laravel Passport (OAuth2)**: Muito pesado e complexo para nossas necessidades. Não precisamos ser um provedor de identidade para terceiros (ainda).\n*   **JWT (tymon/jwt-auth)**: Stateless é bom, mas invalidar tokens JWT é difícil. O Sanctum com Cookies oferece melhor segurança (HttpOnly) contra XSS para o Frontend.\n\n### 🏆 Por que escolhemos Laravel Sanctum?\n1.  **SPA Nativo**: Funciona perfeitamente com Inertia.js usando cookies de sessão, sem precisar gerenciar Tokens no LocalStorage (inseguro).\n2.  **API Tokens**: Permite gerar tokens simples para integrações externas (ex: Webhooks, Zapier) com o mesmo pacote.\n3.  **Simplicidade**: Configuração mínima e zero manutenção.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nO Sanctum protege tanto as rotas `web` (sessão) quanto `api` (tokens).\n\n### 📂 Estrutura de Arquivos\n\n```text\nconfig/sanctum.php  # Configuração\nroutes/api.php      # Rotas protegidas por auth:sanctum\n```\n\n### 🧩 Padrões Adotados\n*   **Stateful Domains**: Configurado para aceitar requisições do frontend Vue.js no mesmo domínio.\n*   **Personal Access Tokens**: Usado para dar acesso a desenvolvedores ou integrações de terceiros, com escopos (abilities) definidos.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: CSRF Protection em requisições SPA.\n> **Solução**: O Sanctum lida automaticamente com o cookie `X-XSRF-TOKEN`, mas precisamos garantir que o Axios no frontend esteja configurado com `withCredentials: true` e `withXSRFToken: true`.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://laravel.com/docs/12.x/sanctum)\n\n### 📘 Documentação Interna Relacionada\n*   [Autorização e Autenticação](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md)\n"
+    },
+    {
+      "slug": "mailersend",
+      "title": "MailerSend",
+      "subtitle": "Versão 2.12",
+      "description": "Gateway transacional de e-mails focado em entregabilidade.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: MailerSend\nsubtitle: Versão 2.12\ndescription: Gateway transacional de e-mails focado em entregabilidade.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [MailerSend]\n\n# 🛠️ MailerSend\n\n**Infraestrutura confiável para envio de e-mails transacionais (não-marketing).**\n\n> 🏷️ **Categoria**: Backend | 🚀 **Versão**: 2.12\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-Proprietário-red?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nEnviar e-mail é fácil; garantir que ele chegue na Inbox (e não no Spam) é difícil.\n\n### Alternativas Consideradas\n*   **Amazon SES**: Mais barato, mas configuração complexa e reputação de IP compartilhada pode ser problemática.\n*   **Mailgun/SendGrid**: Líderes de mercado, mas encareceram e complicaram os planos gratuitos/iniciais.\n*   **SMTP Padrão**: Inviável para produção devido a bloqueios e falta de analytics.\n\n### 🏆 Por que escolhemos MailerSend?\n1.  **Foco Transacional**: Otimizado para notificações de sistema, recuperação de senha, etc.\n2.  **SDK Laravel**: Integração oficial excelente com o sistema de Mail do Laravel.\n3.  **Analytics**: Rastreamento preciso de aberturas e cliques para auditoria.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nO MailerSend é o driver padrão de e-mail em produção.\n\n### 📂 Estrutura de Arquivos\n\n```text\nconfig/mail.php       # Configuração do driver 'mailersend'\napp/Mail/             # Classes Mailable do Laravel\nresources/views/mail/ # Templates Blade (ou templates remotos)\n```\n\n### 🧩 Padrões Adotados\n*   **Filas**: Todo envio de e-mail é enfileirado (`ShouldQueue`) para não bloquear a requisição do usuário.\n*   **Templates Remotos**: Preferimos usar templates gerenciados no painel do MailerSend (para facilitar edição por não-devs) e passar apenas variáveis via API.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Evitar envio de e-mails reais em ambiente de testes/local.\n> **Solução**: Em `local`, usamos o driver `log` ou `mailpit` para capturar e-mails sem enviar. O MailerSend só é ativado em `production` ou `staging`.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://www.mailersend.com/docs)\n*   [Laravel Driver](https://github.com/mailersend/mailersend-laravel-driver)\n\n### 📘 Documentação Interna Relacionada\n*   [Notificações de Sistema](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/backend-libraries.md)\n"
+    },
+    {
+      "slug": "php",
+      "title": "PHP",
+      "subtitle": "Versão 8.2",
+      "description": "Linguagem de script de propósito geral popular que é especialmente adequada para desenvolvimento web.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: PHP\nsubtitle: Versão 8.2\ndescription: Linguagem de script de propósito geral popular que é especialmente adequada para desenvolvimento web.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [PHP]\n\n# 🛠️ PHP\n\n**Linguagem base do backend, utilizada com rigor e modernidade.**\n\n> 🏷️ **Categoria**: Backend | 🚀 **Versão**: 8.2\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-PHP-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nO PHP moderno (8.0+) renasceu. Longe da linguagem caótica do passado, hoje oferece tipagem forte, JIT compiler, Enums e Attributes, competindo de igual para igual em performance web com outras linguagens interpretadas.\n\n### Alternativas Consideradas\n*   **Python**: Ótimo para IA, mas o PHP vence em performance bruta para requisições web síncronas e facilidade de deploy.\n*   **Go (Golang)**: Melhor performance, mas menor produtividade para regras de negócio complexas e CRUDs se comparado ao Laravel/PHP.\n\n### 🏆 Por que escolhemos PHP?\n1.  **Maturidade**: Estabilidade comprovada em décadas de web.\n2.  **Modernidade**: A versão 8.2 traz `readonly classes`, `enums` e `types` que tornam o código seguro e limpo.\n3.  **Disponibilidade**: Fácil encontrar desenvolvedores e servidores compatíveis.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nEsqueça o PHP espaguete. Aqui escrevemos PHP como se fosse Java ou C#, com tipagem estrita e padrões de design.\n\n### 📂 Estrutura de Arquivos\nTodo o diretório `app/` é estritamente PHP orientado a objetos.\n\n### 🧩 Padrões Adotados\n*   **Strict Typing**: Todo arquivo PHP DEVE começar com `declare(strict_types=1);`.\n*   **Constructor Property Promotion**: Para reduzir boilerplate em DTOs e Value Objects.\n*   **Attributes**: Uso extensivo de atributos PHP 8 para metadados (ex: em Rotas e DTOs do Laravel Orion).\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Garantir a tipagem em um ecossistema dinâmico.\n> **Solução**: Uso rigoroso de ferramentas de análise estática (Larastan/PHPStan) e tipagem de retorno em todos os métodos.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://www.php.net/docs.php)\n*   [PHP The Right Way](https://phptherightway.com/)\n\n### 📘 Documentação Interna Relacionada\n*   [Padrões de Nomenclatura](../../40--tech-manual/00--nomenclatura.md)\n"
+    },
+    {
+      "slug": "phpunit",
+      "title": "PHPUnit",
+      "subtitle": "Versão 10+",
+      "description": "Framework de testes para o Backend Laravel.",
+      "author": "Sistema Clínica Team",
+      "status": "done",
+      "raw_markdown": "---\ntitle: PHPUnit\nsubtitle: Versão 10+\ndescription: Framework de testes para o Backend Laravel.\nauthor: Sistema Clínica Team\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > PHPUnit / Pest\n\n# 🐘 PHPUnit (via Pest)\n\n**Framework de testes padrão do ecossistema PHP. Utilizamos a camada PEST para uma sintaxe mais expressiva.**\n\n> 🏷️ **Categoria**: QA / Testes Backend | 🚀 **Versão**: 10+ (Pest 2.x)\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-BSD-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nO backend é o guardião das regras de negócio e da integridade dos dados. Testes automatizados aqui são obrigatórios.\n\n### Alternativas Consideradas\n*   **PHPUnit Puro**: Padrão robusto, mas muito verboso (classes, métodos longos).\n*   **Behat**: Focado em BDD (Behavior Driven Development) com sintaxe Gherkin. Poderoso, mas adiciona uma camada de complexidade extra na manutenção dos arquivos `.feature`.\n\n### 🏆 Por que escolhemos Pest (sobre PHPUnit)?\nO Pest é um wrapper em cima do PHPUnit. Ele roda em cima do motor do PHPUnit, mas oferece:\n1.  **Sintaxe Limpa**: `it('does something', function () { ... })` em vez de criar classes e métodos.\n2.  **Expectation API**: `expect($value)->toBeTrue()` é mais legível que `$this->assertTrue($value)`.\n3.  **Output Lindo**: Relatórios de erro mais limpos e coloridos no terminal.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nCobrimos Features (Endpoints API) e Unidades (Services/Actions).\n\n### 📂 Estrutura de Arquivos\n\n```text\ntests/\n├── Feature/            # Testes de Integração (Rota -> Controller -> DB)\n│   ├── Auth/\n│   ├── Agendamento/\n│   └── ...\n├── Unit/               # Testes Isolados (Regras de negócio puras)\n│   └── Services/\n└── Pest.php            # Configuração global do Pest\n```\n\n### 🧩 Padrões Adotados\n*   **RefreshDatabase**: Todo teste roda em uma transação ou recria o banco (SQLite em memória ou Postgres de teste), garantindo isolamento.\n*   **Factories**: Usamos Model Factories para gerar dados de teste expressivos (`User::factory()->create()`).\n*   **HTTP Tests**: Focamos em testar os endpoints JSON. Enviamos um request, verificamos o status code e a estrutura do JSON de resposta.\n*   **Happy Path & Edge Cases**: Testamos o caminho feliz (sucesso) e os erros (validação, permissão negada).\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Testes lentos devido ao banco de dados.\n> **Solução**: Usamos `RefreshDatabase` com inteligência e, onde possível, `LazilyRefreshDatabase`. Para testes puramente lógicos (Unit), não tocamos no banco.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Pest PHP](https://pestphp.com/)\n*   [Laravel Testing](https://laravel.com/docs/testing)\n\n### 📘 Documentação Interna Relacionada\n*   [Guia de Testes Backend](../../40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md)\n"
+    },
+    {
+      "slug": "pinia",
+      "title": "Pinia",
+      "subtitle": "Versão 3.0",
+      "description": "O Store oficial do Vue.js. Intuitivo, seguro e leve.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Pinia\nsubtitle: Versão 3.0\ndescription: O Store oficial do Vue.js. Intuitivo, seguro e leve.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Pinia]\n\n# 🛠️ Pinia\n\n**Gerenciamento de estado global reativo. O sucessor espiritual (e oficial) do Vuex.**\n\n> 🏷️ **Categoria**: Frontend | 🚀 **Versão**: 3.0\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nGerenciar estado compartilhado (ex: usuário logado, carrinho de compras, tema) passando props entre componentes (Prop Drilling) é insustentável.\n\n### Alternativas Consideradas\n*   **Vuex (Legacy)**: Verboso, complexo (Mutations vs Actions) e suporte a TypeScript ruim. Pinia mata o Vuex.\n*   **Provide/Inject**: Bom para escopos pequenos, mas difícil de rastrear em apps grandes.\n*   **Composables (useState)**: Válido, mas o Pinia oferece DevTools, HMR (Hot Module Replacement) e SSR support de graça.\n\n### 🏆 Por que escolhemos Pinia?\n1.  **Simplicidade**: Parece apenas um objeto simples. Sem `mutations`, apenas `actions` que são funções normais.\n2.  **TypeScript**: Inferência de tipos automática. O VS Code sabe exatamente o que tem no seu store.\n3.  **Modularidade**: Criamos stores pequenos e focados (`useAuthStore`, `useThemeStore`) em vez de uma árvore gigante de estado.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nUsamos Pinia para estados **globais**. Para estados de servidor (cache de API), preferimos TanStack Query.\n\n### 📂 Estrutura de Arquivos\n\n```text\nresources/js/Stores/\n├── authStore.ts    # Usuário logado\n├── uiStore.ts      # Controle de Sidebar, Modais globais\n└── cartStore.ts    # (Exemplo) Carrinho\n```\n\n### 🧩 Padrões Adotados\n*   **Setup Stores**: Preferimos a sintaxe de Setup Stores (similar a componentes `script setup`) pela flexibilidade.\n*   **Persistência**: Usamos plugins (ex: `pinia-plugin-persistedstate`) para salvar certos estados (como tema dark/light) no LocalStorage automaticamente.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Resetar o estado ao fazer logout.\n> **Solução**: O Pinia não tem reset nativo fácil em Setup Stores. Criamos um padrão onde cada store exporta uma função `$reset` ou recarregamos a aplicação (full reload) no logout para limpar a memória.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://pinia.vuejs.org/)\n\n### 📘 Documentação Interna Relacionada\n*   [Padrão de Catálogo e Estado](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/catalog-pattern.md)\n"
+    },
+    {
+      "slug": "playwright",
+      "title": "Playwright",
+      "subtitle": "Versão Latest",
+      "description": "Framework para testes End-to-End (E2E) confiáveis.",
+      "author": "Sistema Clínica Team",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Playwright\nsubtitle: Versão Latest\ndescription: Framework para testes End-to-End (E2E) confiáveis.\nauthor: Sistema Clínica Team\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > Playwright\n\n# 🎭 Playwright\n\n**Framework de automação de navegador para testes End-to-End (E2E). Simula um usuário real navegando no sistema.**\n\n> 🏷️ **Categoria**: QA / Testes | 🚀 **Versão**: Latest\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nTestes unitários garantem que a função soma(1,1) retorna 2. Testes E2E garantem que o usuário consegue clicar em \"Login\", digitar a senha e ver o Dashboard.\n\n### Alternativas Consideradas\n*   **Cypress**: Muito popular e excelente DX. Porém, historicamente teve problemas com suporte a múltiplos tabs, iframes e performance em CI. O Playwright é mais rápido e suporta todos os motores de browser nativamente.\n*   **Selenium**: O padrão antigo. Lento, frágil (flaky tests) e complexo de configurar drivers.\n*   **Laravel Dusk**: Solução nativa do Laravel baseada em Selenium/ChromeDriver. É boa, mas o Playwright (baseado em Node) tem se mostrado mais robusto e rápido para SPAs modernas como a nossa (Inertia/Vue).\n\n### 🏆 Por que escolhemos Playwright?\n1.  **Velocidade**: Execução paralela de testes muito rápida.\n2.  **Confiabilidade**: Auto-wait (espera elementos aparecerem antes de clicar) reduz drasticamente testes \"flaky\" (que falham aleatoriamente).\n3.  **Ferramentas**: O Codegen (gerador de código gravando a tela) e o Trace Viewer (debug com timeline e screenshots) são incríveis.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nUsado para garantir fluxos críticos de negócio (\"Critical Paths\").\n\n### 📂 Estrutura de Arquivos\nOs testes E2E ficam separados dos testes PHP.\n\n```text\ntests/\n├── E2E/                # Pasta raiz dos testes Playwright\n│   ├── auth.spec.ts    # Testes de Login/Registro\n│   ├── agenda.spec.ts  # Testes de Agendamento\n│   └── ...\n├── playwright.config.ts # Configuração global\n```\n\n### 🧩 Padrões Adotados\n*   **Page Object Model (POM)**: Abstraímos as páginas em classes (ex: `LoginPage`, `AgendaPage`) para reutilizar seletores e lógica de interação.\n*   **Test Database**: Os testes rodam contra um banco de dados de teste limpo, que é \"seedado\" antes da execução.\n*   **Data Attributes**: Preferimos selecionar elementos por `data-testid=\"submit-btn\"` em vez de classes CSS, para que mudanças de design não quebrem os testes.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Autenticação em cada teste é lenta.\n> **Solução**: Usamos o recurso de **Global Setup** do Playwright para logar uma vez, salvar o estado (cookies/storage) em um arquivo JSON e reutilizar em todos os testes.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://playwright.dev/)\n\n### 📘 Documentação Interna Relacionada\n*   [Guia de Testes E2E](../../40--tech-manual/20--project-architecture-patterns/tests-patterns/playwright.md)\n"
+    },
+    {
+      "slug": "postgresql",
+      "title": "PostgreSQL",
+      "subtitle": "Versão 15+",
+      "description": "Banco de dados relacional principal da aplicação.",
+      "author": "Sistema Clínica Team",
+      "status": "done",
+      "raw_markdown": "---\ntitle: PostgreSQL\nsubtitle: Versão 15+\ndescription: Banco de dados relacional principal da aplicação.\nauthor: Sistema Clínica Team\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > PostgreSQL\n\n# 🐘 PostgreSQL\n\n**Sistema gerenciador de banco de dados objeto-relacional (ORDBMS) robusto, utilizado como fonte primária de dados persistentes.**\n\n> 🏷️ **Categoria**: Dados | 🚀 **Versão**: 15+\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-PostgreSQL-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nPara uma aplicação Enterprise como um ERP clínico, a integridade dos dados é inegociável. O PostgreSQL é amplamente considerado o banco de dados relacional open-source mais avançado do mundo.\n\n### Alternativas Consideradas\n*   **MySQL / MariaDB**: Muito populares no ecossistema PHP. Porém, o Postgres historicamente lida melhor com queries complexas, CTEs e suporte a JSONB, que usamos para configurações dinâmicas.\n*   **MongoDB (NoSQL)**: Seria bom para dados flexíveis, mas um ERP clínico requer relacionamentos estritos (Integridade Referencial) para faturamento e agendamento. O modelo relacional é superior aqui.\n\n### 🏆 Por que escolhemos PostgreSQL?\n1.  **Confiabilidade**: ACID compliance rigoroso.\n2.  **JSONB**: Permite armazenar dados semi-estruturados (ex: configurações de prontuário) com performance de indexação, unindo o melhor do SQL e NoSQL.\n3.  **Ecossistema Laravel**: Suporte de primeira classe no Eloquent.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nArmazena **todos** os dados críticos: Pacientes, Agendamentos, Financeiro, Usuários.\n\n### 📂 Estrutura de Arquivos\nA estrutura do banco é definida via código (Migrations):\n\n```text\ndatabase/\n├── migrations/         # Definição de tabelas e alterações\n├── factories/          # Geração de dados fake para testes\n└── seeders/            # População inicial (ex: Admin User, Tabelas de Domínio)\n```\n\n### 🧩 Padrões Adotados\n*   **UUIDs**: Utilizamos UUIDs como chaves primárias em tabelas sensíveis ou que podem ser expostas (ex: links públicos), ou BigInt para tabelas internas de alta performance.\n*   **Soft Deletes**: Quase nenhuma tabela crítica deleta registros fisicamente. Usamos `deleted_at` para manter histórico.\n*   **Multi-tenancy Lógico**: Todas as tabelas de dados pertencem a um `business_id`.\n*   **Foreign Keys**: Integridade referencial sempre forçada no nível do banco, não apenas na aplicação.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Garantir que um Tenant (Clínica) nunca acesse dados de outra.\n> **Solução**: Utilizamos [Global Scopes](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md) no Laravel para injetar `WHERE business_id = ?` em todas as queries automaticamente, além de índices compostos `(business_id, id)` para performance.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://www.postgresql.org/docs/)\n*   [Laravel Database](https://laravel.com/docs/database)\n\n### 📘 Documentação Interna Relacionada\n*   [Padrão de Migrations](../../40--tech-manual/20--project-architecture-patterns/database-patterns/migrations.md)\n*   [Multi-tenancy](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)\n"
+    },
+    {
+      "slug": "redis",
+      "title": "Redis",
+      "subtitle": "Versão 7+",
+      "description": "Armazenamento de estrutura de dados em memória (Cache, Sessão, Filas).",
+      "author": "Sistema Clínica Team",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Redis\nsubtitle: Versão 7+\ndescription: Armazenamento de estrutura de dados em memória (Cache, Sessão, Filas).\nauthor: Sistema Clínica Team\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > Redis\n\n# ⚡ Redis\n\n**Armazenamento de estrutura de dados em memória, utilizado como banco de dados, cache e message broker.**\n\n> 🏷️ **Categoria**: Dados/Infra | 🚀 **Versão**: 7+\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-BSD-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nA performance da aplicação depende de reduzir a carga no banco de dados principal (PostgreSQL) e processar tarefas pesadas em segundo plano.\n\n### Alternativas Consideradas\n*   **Memcached**: Excelente para cache simples de chave-valor, mas não suporta estruturas de dados complexas ou persistência necessária para filas de jobs robustas.\n*   **Banco de Dados (para Filas/Cache)**: Usar o Postgres para filas (`database` driver) funciona em pequena escala, mas gera locking e poluição de I/O desnecessária em escala.\n*   **Arquivos (para Cache/Sessão)**: Lento e não funciona bem em ambientes distribuídos (ex: Kubernetes, múltiplos servidores).\n\n### 🏆 Por que escolhemos Redis?\n1.  **Velocidade**: Latência sub-milissegundo.\n2.  **Versatilidade**: Resolve 3 problemas de uma vez: Cache, Gerenciamento de Sessão de Usuário e Filas de Background Jobs.\n3.  **Atomicidade**: Operações atômicas essenciais para *rate limiting* e *locks* distribuídos.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nO Redis é a espinha dorsal da performance e assincronicidade do sistema.\n\n### 📂 Configuração\nConfigurado principalmente via `.env` e `config/database.php`.\n\n```text\nconfig/\n├── cache.php    # Driver redis configurado\n├── queue.php    # Driver redis configurado\n└── session.php  # Driver redis configurado\n```\n\n### 🧩 Padrões Adotados\n*   **Cache**: Cacheamos resultados de queries pesadas (ex: Dashboards) e configurações de sistema.\n*   **Filas (Laravel Horizon)**: Todo envio de e-mail, geração de PDF ou processamento de importação vai para uma fila no Redis, liberando o usuário imediatamente.\n*   **Rate Limiting**: Proteção da API contra abuso (Throttling) usa Redis para contar requisições por IP/Usuário.\n*   **Sessões**: As sessões de login dos usuários ficam no Redis, permitindo logout rápido e persistência rápida.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Gerenciar o tamanho da memória e chaves órfãs.\n> **Solução**: Definimos TTL (Time To Live) para quase todas as chaves de cache. Para filas, monitoramos via **Laravel Horizon** para garantir que jobs falhos não entupam a memória.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://redis.io/docs/)\n*   [Laravel Redis](https://laravel.com/docs/redis)\n\n### 📘 Documentação Interna Relacionada\n*   [Cache & Performance](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md) (Seção de otimização)\n"
+    },
+    {
+      "slug": "tailwind-css",
+      "title": "Tailwind CSS",
+      "subtitle": "Versão 4.0",
+      "description": "Framework CSS utility-first para construção rápida de designs customizados.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Tailwind CSS\nsubtitle: Versão 4.0\ndescription: Framework CSS utility-first para construção rápida de designs customizados.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Tailwind CSS]\n\n# 🛠️ Tailwind CSS\n\n**Estilização atômica e rápida. Escrevemos menos CSS e construímos mais UI.**\n\n> 🏷️ **Categoria**: Frontend | 🚀 **Versão**: 4.0\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nO Tailwind mudou o paradigma de \"CSS Semântico\" (classes como `.btn-primary`) para \"CSS Utilitário\" (classes como `bg-blue-500 p-4 rounded`).\n\n### Alternativas Consideradas\n*   **Bootstrap**: Muito opinativo. Sites Bootstrap tendem a parecer todos iguais. Difícil de customizar profundamente.\n*   **CSS/SASS Puro**: Difícil de manter em equipes grandes (conflitos de nomes, arquivos gigantes).\n*   **CSS-in-JS (Styled Components)**: Adiciona runtime overhead no JS. O Tailwind é zero-runtime (compilado).\n\n### 🏆 Por que escolhemos Tailwind CSS?\n1.  **Velocidade**: Não precisamos inventar nomes de classes (`.wrapper-inner-container-left`). Apenas estilizamos.\n2.  **Consistência**: O Design System (cores, espaçamentos) é configurado no tema e imposto pelas classes utilitárias.\n3.  **Tailwind v4**: A nova versão (Oxide engine) é instantânea, sem necessidade de configuração complexa de `content` paths.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nUsamos o Tailwind como base para o nosso Design System.\n\n### 📂 Estrutura de Arquivos\n\n```text\nresources/css/app.css  # Diretivas @tailwind\ntailwind.config.js     # (Opcional na v4, mas usado para temas customizados)\n```\n\n### 🧩 Padrões Adotados\n*   **Utility-First**: Evitamos criar classes CSS customizadas (`.minha-classe`). Preferimos compor utilitários no HTML.\n*   **Componentes**: Se um conjunto de classes se repete muito, extraímos para um componente Vue (`<Button>`), não para uma classe CSS (`@apply`).\n*   **Dark Mode**: Suporte nativo via classe `dark:`, integrado com nosso store de tema.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: HTML poluído com muitas classes (`class=\"flex items-center justify-between p-4 bg-white...\"`).\n> **Solução**: É o preço da flexibilidade. Mitigamos extraindo componentes pequenos e reutilizáveis (Atomic Design).\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://tailwindcss.com/docs)\n*   [Tailwind UI (Referências)](https://tailwindui.com/)\n\n### 📘 Documentação Interna Relacionada\n*   [Guia de UI](../../00--intro/ai-agents-ui-guide.md)\n"
+    },
+    {
+      "slug": "tanstack-query",
+      "title": "TanStack Query",
+      "subtitle": "Versão 5.0",
+      "description": "Gerenciamento de estado de servidor assíncrono para TS/JS, React, Solid, Vue e Svelte.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: TanStack Query\nsubtitle: Versão 5.0\ndescription: Gerenciamento de estado de servidor assíncrono para TS/JS, React, Solid, Vue e Svelte.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [TanStack Query]\n\n# 🛠️ TanStack Query (Vue Query)\n\n**Diga adeus ao `useEffect` e gerenciamento manual de loading states. O TanStack Query cuida do cache e sincronização de dados.**\n\n> 🏷️ **Categoria**: Frontend | 🚀 **Versão**: 5.0\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nGerenciar dados que vêm do servidor (Server State) é diferente de gerenciar estado da UI (Client State).\n\n### Alternativas Consideradas\n*   **Axios Puro no Componente**: Causa \"waterfall requests\", prop drilling e não tem cache/deduplicação.\n*   **Pinia/Vuex para Cache**: Requer muito boilerplate para gerenciar loading, error e re-fetching.\n*   **SWR**: Ótima alternativa, mas o TanStack Query é mais robusto e agnóstico de framework.\n\n### 🏆 Por que escolhemos TanStack Query?\n1.  **Cache Automático**: Se você navega para outra página e volta, os dados estão lá instantaneamente (stale-while-revalidate).\n2.  **Deduplicação**: Se 3 componentes pedem o mesmo dado, apenas 1 request é feito.\n3.  **Mutations**: Gerencia o estado de \"salvando...\" e invalida o cache automaticamente após o sucesso (ex: criar usuário -> recarregar lista).\n\n---\n\n## 🏗️ Implementação no Projeto\n\nUsamos o pacote `@tanstack/vue-query`.\n\n### 📂 Estrutura de Arquivos\n\n```text\nresources/js/Composables/\n├── usePatients.ts  # Hooks customizados (usePatientsQuery, useCreatePatientMutation)\n```\n\n### 🧩 Padrões Adotados\n*   **Custom Hooks**: Nunca usamos `useQuery` direto no componente. Sempre encapsulamos em um hook `useRecurso()` para centralizar as chaves de cache (`queryKey`).\n*   **Query Keys Factory**: Usamos objetos ou arrays constantes para evitar erros de digitação nas keys.\n*   **Integração com Inertia**: Embora o Inertia traga dados iniciais, usamos o Vue Query para dados que precisam de polling ou paginação client-side complexa.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Dados duplicados entre Inertia Props e Vue Query.\n> **Solução**: Usamos o Vue Query principalmente para **ações assíncronas secundárias** (ex: carregar detalhes em um modal, search bar autocomplete) ou quando precisamos de cache agressivo. Para dados principais da página, confiamos no Inertia.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://tanstack.com/query/latest/docs/framework/vue/overview)\n\n### 📘 Documentação Interna Relacionada\n*   [Padrões de Data Fetching](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/tanstack-query.md)\n"
+    },
+    {
+      "slug": "tooling-scripts",
+      "title": "Scripts & Tooling",
+      "subtitle": "Ferramentas de desenvolvimento e automação",
+      "description": "Documentação dos scripts utilitários do projeto (setup, deploy, i18n).",
+      "author": "Sistema Clínica Team",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Scripts & Tooling\nsubtitle: Ferramentas de desenvolvimento e automação\ndescription: Documentação dos scripts utilitários do projeto (setup, deploy, i18n).\nauthor: Sistema Clínica Team\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > Scripts & Tooling\n\n# 🛠️ Scripts & Tooling\n\n**Coleção de scripts e utilitários para acelerar o desenvolvimento e garantir consistência.**\n\n> 🏷️ **Categoria**: DevOps/DX | 🚀 **Localização**: `/scripts`\n>\n> ![Status](https://img.shields.io/badge/Status-Active-success?style=flat-square)\n\n---\n\n## 🏗️ Scripts de Ambiente\n\nScripts para configuração e manutenção do ambiente de desenvolvimento.\n\n### `fresh-env.sh`\nReseta o ambiente de banco de dados completamente.\n\n*   **Uso**: `npm run db:fresh-env` (via package.json)\n*   **O que faz**:\n    1.  Derruba o banco de dados.\n    2.  Roda as migrations do zero.\n    3.  Roda os seeders essenciais.\n    4.  Limpa caches.\n*   **Quando usar**: Quando você puxar uma atualização grande do git e o banco quebrar, ou quando quiser \"começar do zero\".\n\n---\n\n## 🚀 Scripts de Deploy\n\n### `00-laravel-deploy.sh`\nScript utilizado pelo Render.com (ou CI/CD) para deploy da aplicação.\n\n*   **O que faz**:\n    1.  Instala dependências PHP e Node.\n    2.  Compila assets (Vite).\n    3.  Roda migrations (`--force`).\n    4.  Otimiza caches (config, route, view).\n\n---\n\n## 🌍 Scripts de Internacionalização (i18n)\n\nScripts para gerenciar traduções automatizadas e consistência.\n\n> [!TIP]\n> Veja a documentação completa em **[Guia de Internacionalização (i18n)](../../40--tech-manual/i18n.md#🛠️-ferramentas--scripts-de-desenvolvimento)**.\n\n| Script | Função |\n| :--- | :--- |\n| `extract-i18n.js` | Extrai chaves `$t()` do código fonte. |\n| `sync-i18n.js` | Sincroniza chaves entre idiomas. |\n| `fix-untranslated.js` | Marca chaves faltantes. |\n| `cleanup-unused.js` | Remove chaves obsoletas. |\n\n---\n\n## 📦 Scripts do package.json\n\nMapeamento dos comandos NPM mais usados:\n\n```json\n\"scripts\": {\n    \"dev\": \"Inicia servidor Vite + Laravel (Hot Reload)\",\n    \"build\": \"Compila assets para produção\",\n    \"test\": \"Roda testes unitários (Vitest)\",\n    \"test:e2e\": \"Roda testes E2E (Playwright)\",\n    \"db:fresh\": \"Reseta banco de dados (PHP only)\",\n    \"db:fresh-env\": \"Reseta ambiente completo (Shell script)\"\n}\n```\n"
+    },
+    {
+      "slug": "typescript",
+      "title": "TypeScript",
+      "subtitle": "Versão 5.6",
+      "description": "Superset tipado de JavaScript que compila para JavaScript limpo.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: TypeScript\nsubtitle: Versão 5.6\ndescription: Superset tipado de JavaScript que compila para JavaScript limpo.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [TypeScript]\n\n# 🛠️ TypeScript\n\n**JavaScript com superpoderes. Traz segurança de tipos e autocompletar inteligente para o frontend.**\n\n> 🏷️ **Categoria**: Frontend | 🚀 **Versão**: 5.6\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-Apache-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nEm 2024+, escrever JavaScript puro (Vanilla) em projetos grandes é considerado irresponsável. TypeScript venceu a guerra dos tipos.\n\n### Alternativas Consideradas\n*   **JavaScript (ES6+)**: Flexível, mas propenso a erros de runtime (`undefined is not a function`) que só aparecem na mão do usuário.\n*   **JSDoc**: Ajuda, mas é verboso e não oferece a mesma garantia de compilação que o TS.\n\n### 🏆 Por que escolhemos TypeScript?\n1.  **Manutenibilidade**: \"Se compila, provavelmente funciona\". Refatorar código em TS é seguro.\n2.  **DX (Developer Experience)**: O VS Code entende o código, oferecendo sugestões de props de componentes e métodos de objetos.\n3.  **Contrato Backend-Frontend**: Podemos tipar as respostas da API (usando Interfaces) para garantir que o front espere exatamente o que o back envia.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nNosso modo TypeScript é **Strict**. Não permitimos `any` explícito se puder ser evitado.\n\n### 📂 Estrutura de Arquivos\n\n```text\nresources/js/\n├── types/          # Definições globais (.d.ts) e Interfaces compartilhadas\n└── app.ts          # Ponto de entrada tipado\n```\n\n### 🧩 Padrões Adotados\n*   **Interfaces de Modelo**: Para cada Model do Laravel, temos uma Interface TS equivalente em `resources/js/types/models.d.ts` (ou similar).\n*   **Props Tipadas**: Componentes Vue usam `defineProps<PropsInterface>()`.\n*   **Generics**: Usados em componentes de Tabela e Select para garantir que o tipo de dado selecionado seja preservado.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Sincronizar tipos do Backend (PHP) com Frontend (TS).\n> **Solução**: Atualmente manual ou via geração de tipos (ex: `spatie/laravel-typescript-transformer` pode ser considerado no futuro). Hoje, mantemos interfaces espelhadas manualmente.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://www.typescriptlang.org/docs/)\n*   [Total TypeScript](https://www.totaltypescript.com/)\n\n### 📘 Documentação Interna Relacionada\n*   [Padrões de Tipagem](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md)\n"
+    },
+    {
+      "slug": "vee-validate-zod",
+      "title": "Vee-Validate + Zod",
+      "subtitle": "Versão 4.15",
+      "description": "Validação de formulários complexos com schemas robustos.",
+      "author": "Time Alpha Clinic",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Vee-Validate + Zod\nsubtitle: Versão 4.15\ndescription: Validação de formulários complexos com schemas robustos.\nauthor: Time Alpha Clinic\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > [Vee-Validate + Zod]\n\n# 🛠️ Vee-Validate + Zod\n\n**A dupla dinâmica para formulários à prova de balas.**\n\n> 🏷️ **Categoria**: Frontend | 🚀 **Versão**: 4.15\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nFormulários são a parte mais difícil do frontend. Validar e-mail, senhas iguais, campos dependentes... fazer isso na mão é um pesadelo.\n\n### Alternativas Consideradas\n*   **Validação Manual**: `if (!email.includes('@')) ...`. Inviável em escala.\n*   **Vuelidate**: Ótimo, mas baseado em models. O Vee-Validate foca mais na UX do input e acessibilidade.\n*   **Yup**: Era o padrão, mas o **Zod** oferece inferência de tipos TypeScript superior (`z.infer<typeof schema>`).\n\n### 🏆 Por que escolhemos Vee-Validate + Zod?\n1.  **Integração TypeScript**: O Zod define o schema E o tipo TS ao mesmo tempo. DRY (Don't Repeat Yourself).\n2.  **Componentes Headless**: O Vee-Validate nos dá a lógica (`<Field>`, `<Form>`), mas temos total controle do UI.\n3.  **Backend Parity**: Podemos criar regras no Zod que imitam as regras do Laravel Validation, mantendo consistência.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nUsamos schemas Zod definidos separadamente para serem reutilizáveis.\n\n### 📂 Estrutura de Arquivos\n\n```text\nresources/js/Schemas/\n├── PatientSchema.ts  # export const patientSchema = z.object(...)\n```\n\n### 🧩 Padrões Adotados\n*   **Schema First**: Definimos o schema Zod antes de criar o formulário.\n*   **Typed Forms**: Usamos `useForm<z.infer<typeof schema>>()` para garantir que o formulário tenha exatamente os campos esperados.\n*   **Validation Triggers**: Configuramos para validar `onBlur` (ao sair do campo) para não incomodar o usuário enquanto digita (exceto senhas).\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Validar unicidade (ex: e-mail já existe) no frontend.\n> **Solução**: Criamos validadores assíncronos no Zod que chamam endpoints de verificação da API, mas com `debounce` para não spamar o servidor.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Vee-Validate](https://vee-validate.logaretm.com/v4/)\n*   [Zod](https://zod.dev/)\n\n### 📘 Documentação Interna Relacionada\n*   [Bibliotecas Frontend](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md)\n"
+    },
+    {
+      "slug": "vitest",
+      "title": "Vitest",
+      "subtitle": "Versão Latest",
+      "description": "Runner de testes unitários para o Frontend (Vue/TS).",
+      "author": "Sistema Clínica Team",
+      "status": "done",
+      "raw_markdown": "---\ntitle: Vitest\nsubtitle: Versão Latest\ndescription: Runner de testes unitários para o Frontend (Vue/TS).\nauthor: Sistema Clínica Team\nstatus: done\n---\n\n> 🍞 **Caminho**: [Home](../../README.md) > [Stack Tecnológica](./README.md) > Vitest\n\n# ⚡ Vitest\n\n**Framework de testes unitários extremamente rápido, nativo do ecossistema Vite.**\n\n> 🏷️ **Categoria**: QA / Testes Frontend | 🚀 **Versão**: Latest\n>\n> ![Status](https://img.shields.io/badge/Status-Em_Uso-success?style=flat-square)\n> ![Licença](https://img.shields.io/badge/License-MIT-blue?style=flat-square)\n\n---\n\n## 🌍 Contexto de Mercado & Alternativas\n\nCom a lógica de frontend crescendo (Composables, Stores Pinia, Utils), precisamos garantir que ela funcione isoladamente.\n\n### Alternativas Consideradas\n*   **Jest**: O padrão da indústria por anos. Porém, configurar Jest para trabalhar com TypeScript e Vite (ESM) é complexo e lento.\n*   **Mocha/Chai**: Mais verboso e requer configuração de várias bibliotecas separadas.\n\n### 🏆 Por que escolhemos Vitest?\n1.  **Velocidade**: Usa a mesma configuração do Vite. Se o build funciona, o teste funciona. É muito rápido por usar ESM nativo.\n2.  **Compatibilidade Jest**: A API (`describe`, `it`, `expect`) é quase idêntica ao Jest, facilitando a migração mental.\n3.  **DX**: Watch mode instantâneo.\n\n---\n\n## 🏗️ Implementação no Projeto\n\nFocado em testar lógica de negócio no frontend e componentes isolados.\n\n### 📂 Estrutura de Arquivos\nAdotamos a **colocação** (colocation). O teste vive ao lado do arquivo testado.\n\n```text\nresources/js/\n├── Utils/\n│   ├── date.ts\n│   └── date.test.ts      # Teste unitário da utilitária\n├── Components/\n│   ├── Button.vue\n│   └── __tests__/        # Testes de componentes\n│       └── Button.test.ts\n```\n\n### 🧩 Padrões Adotados\n*   **Testar Lógica, não Framework**: Focamos em testar `Composables` e `Stores` (Pinia), onde reside a regra de negócio do front.\n*   **Vue Test Utils**: Usado para montar componentes isoladamente quando necessário verificar renderização condicional ou emissão de eventos.\n*   **Mocking**: Mockamos chamadas de API (Axios/Inertia) para que o teste unitário não dependa do backend estar rodando.\n\n### ⚠️ Desafios & Soluções\n> [!NOTE]\n> **Desafio**: Testar componentes que dependem de muitos providers (Pinia, Router, I18n).\n> **Solução**: Criamos um helper `renderWithProviders` que monta o componente já injetando mocks dessas dependências globais.\n\n---\n\n## 📚 Recursos & Referências\n\n### 🔗 Links Oficiais\n*   [Documentação Oficial](https://vitest.dev/)\n*   [Vue Test Utils](https://test-utils.vuejs.org/)\n\n### 📘 Documentação Interna Relacionada\n*   [Guia de Testes Frontend](../../40--tech-manual/20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md)\n"
+    },
+    {
+      "slug": "vue",
+      "title": "Vue.js",
+      "subtitle": "Versão 3.5",
+      "category": "frontend",
+      "status": "in_use",
+      "author": "Time Alpha Clinic",
+      "description": "Framework progressivo usado com Composition API e `<script setup>` para toda a camada de apresentação.",
+      "summary": "Frontend SPA controlado por Inertia com forte uso de componentes atômicos.",
+      "version": "3.5",
+      "badges": [
+        {
+          "label": "Status",
+          "value": "Em Uso"
+        },
+        {
+          "label": "Licença",
+          "value": "MIT"
+        }
+      ],
+      "context": {
+        "market": "Vue 3 oferece curva suave, tipagem aprimorada e performance competitiva com React/Svelte.",
+        "alternatives": [
+          {
+            "name": "React",
+            "rationale": "Ecossistema gigante, porém demandaria Next/Remix; preferimos integração direta com Laravel."
+          },
+          {
+            "name": "Angular",
+            "rationale": "Robusto porém pesado e opinativo em demasia para nosso monorepo."
+          }
+        ],
+        "reasons": [
+          "Integração fluida com Inertia e Laravel",
+          "Composition API e `<script setup>` facilitam organização de estado",
+          "Comunidade sólida e excelente suporte a TypeScript"
+        ]
+      },
+      "implementation": {
+        "file_structure": "resources/js/\n├── Components/ (átomos e moléculas)\n├── Layouts/\n├── Pages/\n└── composables/",
+        "patterns": [
+          "Componentes atômicos reutilizáveis em Components/ui",
+          "Layouts Inertia para cascas globais",
+          "Pinia como store padrão; composables para estados locais"
+        ],
+        "challenge": {
+          "description": "Evitar desorganização de componentes e estados globais.",
+          "solution": "Adoção de convenções atômicas + Pinia modular e testes visuais em Storybook interno."
+        }
+      },
+      "links": {
+        "official": [
+          {
+            "label": "Documentação",
+            "url": "https://vuejs.org/guide/introduction.html"
+          }
+        ],
+        "internal": [
+          {
+            "label": "Guia UI/Frontend",
+            "path": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/ai-ui-guidelines.md"
+          },
+          {
+            "label": "Estado Global",
+            "path": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/state-management.md"
+          }
+        ]
+      },
+      "history": [
+        {
+          "date": "2026-01-05",
+          "version": "1.0.0",
+          "author": "AI-INUYASHA",
+          "description": "Registro inicial alinhado ao template tech-stack."
+        }
+      ]
+    }
+  ]
+}

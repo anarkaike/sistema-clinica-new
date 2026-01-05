@@ -3,6 +3,7 @@ import path from 'path'
 import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
+  cacheDir: 'node_modules/.vitest',
   test: {
     // Ambiente de teste mais leve
     environment: 'happy-dom',
@@ -15,10 +16,6 @@ export default defineConfig({
     // Otimizações de desempenho
     threads: true, // Execução em paralelo
     isolate: true, // Isolamento para evitar conflitos com mocks
-    cache: {
-      dir: 'node_modules/.vitest',
-    },
-
     // Configuração de cobertura otimizada
     coverage: {
       enabled: !!process.env.COVERAGE,

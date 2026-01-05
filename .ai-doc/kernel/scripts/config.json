@@ -1,5 +1,6 @@
 {
     "paths": {
+<<<<<<< HEAD
         "structure_model": "../structure-model",
         "doc": "../../docs",
         "templates": "../ai-modules/___templates/assets"
@@ -16,4 +17,10 @@
             "enabled": true
         }
     ]
+=======
+        "structure_model": ".ai-doc/structure-model",
+        "doc": "docs",
+        "templates": ".ai-doc/ai-modules/___templates/assets"
+    }
+>>>>>>> feature/poc-vitest4
 }

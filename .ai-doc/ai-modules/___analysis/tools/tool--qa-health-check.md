@@ -15,6 +15,21 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 
 ---
 
+## 📊 Matriz de Sensores por Tipo de Entrega
+
+| Tipo de Entrega | Sensores Obrigatórios | Sensores Recomendados | Observações |
+| --- | --- | --- | --- |
+| Docs/Task Update (sem código) | `ai:lint`, `ai:dashboard` (handover) | `ai:coffee-post` | Garantir templates consistentes antes de publicar. |
+| Feature Frontend (Vue/TS) | `npm run test`, `npm run test:changed`, `ai:lint` | `npm run test:coverage`, `ai:dashboard` | Cobertura opcional para features grandes. |
+| Feature Backend (Laravel/PHP) | `php artisan test` (ou suites dedicadas), `ai:lint` | `npm run test:fast`, `ai:dashboard` | Registrar na task qual suite rodou. |
+| Bugfix crítico / Hotfix | `npm run test`, `npm run test:e2e`, `ai:lint`, `ai:health` | `npm run test:coverage`, `ai:coffee-post` | Health garante regras sincronizadas pré-deploy. |
+| Release / Handoff cross-team | `npm run test`, `npm run test:e2e`, `ai:lint`, `ai:dashboard`, `ai:health` | `ai:insights:sync-clickup` | Dashboard + insights alimentam status executivo. |
+| Integração externa (ClickUp/Insights) | `ai:insights:sync-clickup`, `ai:lint` | `ai:dashboard` | Mantém telemetria atualizada enquanto ajusta integrações. |
+
+> Always-on: registre timestamp/saída de cada sensor na task ativa ou no Break Room para telemetria futura.
+
+---
+
 ## ⚙️ Pré-Requisitos
 1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.  
 2. Planos/análises atualizados em `.ai-doc/data/analysis/`.  

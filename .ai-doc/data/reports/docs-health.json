@@ -1,22 +1,154 @@
 {
-  "scanned_at": "2026-01-05T05:53:59.392Z",
+  "scanned_at": "2026-01-05T13:12:02.340Z",
   "summary": {
-    "directories": 35,
-    "files": 184,
-    "issues": 73
+    "directories": 34,
+    "files": 175,
+    "issues": 105
   },
   "issues": [
     {
       "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 49,
+      "target": "../.ai-doc/data/tasks/33--in-dev/"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 49,
+      "target": "../.ai-doc/data/tasks/55--backlog/"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 49,
+      "target": "../.ai-doc/data/tasks/77--done/"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 201,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 202,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 203,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 204,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 205,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 206,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 207,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 208,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 209,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md"
+    },
+    {
+      "type": "invalid-link",
       "file": "docs/70--external/README.md",
       "line": 47,
-      "target": "../.windsurf/workflows/go-task.md"
+      "target": "../10--tasks/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/ant-design-vue.md",
+      "line": 68,
+      "target": "../../00--intro/ai-agents-ui-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/apexcharts.md",
+      "line": 67,
+      "target": "../../00--intro/ai-agents-ui-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/dayjs.md",
+      "line": 65,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/flysystem-s3.md",
+      "line": 67,
+      "target": "../../40--tech-manual/50--devops/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/fullcalendar.md",
+      "line": 67,
+      "target": "../../30--user-manual/33--flows/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/inertia.md",
+      "line": 68,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/interaction-flow.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/55--tech-stack/laravel-orion.md",
       "line": 68,
       "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/laravel-sanctum.md",
+      "line": 65,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/laravel.md",
+      "line": 74,
+      "target": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/laravel.md",
+      "line": 75,
+      "target": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/laravel.md",
+      "line": 76,
+      "target": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md"
     },
     {
       "type": "invalid-link",
@@ -29,6 +161,12 @@
       "file": "docs/55--tech-stack/php.md",
       "line": 63,
       "target": "../../40--tech-manual/00--nomenclatura.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/phpunit.md",
+      "line": 75,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md"
     },
     {
       "type": "invalid-link",
@@ -59,6 +197,18 @@
       "file": "docs/55--tech-stack/postgresql.md",
       "line": 72,
       "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/redis.md",
+      "line": 72,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/tailwind-css.md",
+      "line": 68,
+      "target": "../../00--intro/ai-agents-ui-guide.md"
     },
     {
       "type": "invalid-link",
@@ -93,14 +243,14 @@
     {
       "type": "invalid-link",
       "file": "docs/55--tech-stack/vue.md",
-      "line": 71,
-      "target": "../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md"
+      "line": 72,
+      "target": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/ai-ui-guidelines.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/55--tech-stack/vue.md",
-      "line": 72,
-      "target": "../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md"
+      "line": 73,
+      "target": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/state-management.md"
     },
     {
       "type": "invalid-link",
@@ -130,7 +280,7 @@
       "type": "invalid-link",
       "file": "docs/40--tech-manual/README.md",
       "line": 47,
-      "target": "../.windsurf/workflows/go-task.md"
+      "target": "../10--tasks/33--in-dev/README.md"
     },
     {
       "type": "invalid-link",
@@ -155,12 +305,6 @@
       "file": "docs/40--tech-manual/60--known-errors/README.md",
       "line": 39,
       "target": "../../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md"
-    },
-    {
-      "type": "invalid-link",
-      "file": "docs/40--tech-manual/50--testing/README.md",
-      "line": 44,
-      "target": "../../.windsurf/workflows/ai-tpl-bugfix.md"
     },
     {
       "type": "invalid-link",
@@ -248,12 +392,6 @@
     },
     {
       "type": "invalid-link",
-      "file": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/tests/phpunit/README.md",
-      "line": 45,
-      "target": "../../../../../.windsurf/workflows/ai-tpl-bugfix.md"
-    },
-    {
-      "type": "invalid-link",
       "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/README.md",
       "line": 39,
       "target": "../../../../55--tech-stack/ant-design-vue.md"
@@ -317,6 +455,12 @@
       "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md",
       "line": 212,
       "target": "../tests-patterns/frontend.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/pages/users-page.md",
+      "line": 9,
+      "target": "README.md"
     },
     {
       "type": "invalid-link",
@@ -393,6 +537,12 @@
     {
       "type": "invalid-link",
       "file": "docs/30--user-manual/00--getting-started.md",
+      "line": 81,
+      "target": "../00--intro/ai-agents-ui-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/00--getting-started.md",
       "line": 123,
       "target": "../40--tech-manual/20--project-architecture-patterns/tests-patterns/backend.md"
     },
@@ -411,38 +561,66 @@
     {
       "type": "invalid-link",
       "file": "docs/30--user-manual/00--getting-started.md",
-      "line": 157,
-      "target": "../10--tasks/33--in-dev/00001---camadas-entidades.md"
-    },
-    {
-      "type": "invalid-link",
-      "file": "docs/30--user-manual/00--getting-started.md",
-      "line": 234,
+      "line": 235,
       "target": "../40--tech-manual/40--entities/00--getting-started.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/30--user-manual/00--getting-started.md",
-      "line": 254,
+      "line": 255,
       "target": "../80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/30--user-manual/33--flows/README.md",
+      "line": 16,
+      "target": "flows/atendimento.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/33--flows/README.md",
+      "line": 22,
+      "target": "flows/agendar.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/33--flows/README.md",
+      "line": 28,
+      "target": "flows/faturamento.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/33--flows/README.md",
       "line": 36,
-      "target": "../../.windsurf/workflows/go-task.md"
+      "target": "../../10--tasks/33--in-dev/README.md"
     },
     {
-      "type": "invalid-link",
-      "file": "docs/00--intro/README.md",
-      "line": 43,
-      "target": "../AGENTS.md"
+      "type": "missing-readme",
+      "path": "docs/99--metrics"
     },
     {
-      "type": "invalid-link",
-      "file": "docs/00--intro/README.md",
-      "line": 45,
-      "target": "../.windsurf/workflows/go-task.md"
+      "type": "missing-readme",
+      "path": "docs/90--legacies/history"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/80--analyses-wip"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/40--tech-manual/50--testing"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/40--tech-manual/40--entities/entities"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/tests/phpunit"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/pages"
     }
   ]
 }
