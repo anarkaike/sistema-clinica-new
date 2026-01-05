@@ -1,0 +1,224 @@
+{
+  "generated_at": "2026-01-05T06:29:00.822Z",
+  "nodes": [
+    {
+      "id": "project-state",
+      "type": "project_state",
+      "title": "Estado do Projeto",
+      "status": "unknown",
+      "path": ".ai-doc/data/memory/project-state.json"
+    },
+    {
+      "id": "task-ai-inuyasha-task-20260104-dependency-audit-followup",
+      "type": "task",
+      "title": "Avaliar próximas ações do npm audit (Vitest/Quill)",
+      "path": ".ai-doc/data/tasks/AI-INUYASHA--TASK-20260104-dependency-audit-followup.md",
+      "status": "in_progress",
+      "owner": "AI-INUYASHA"
+    },
+    {
+      "id": "task-ai-jay-task-20260104-processar-queue",
+      "type": "task",
+      "title": "AI-JAY--TASK-20260104-processar-queue.md",
+      "path": ".ai-doc/data/tasks/AI-JAY--TASK-20260104-processar-queue.md",
+      "status": "in_progress",
+      "owner": "AI-JAY (Auto)"
+    },
+    {
+      "id": "task-ai-jay-task-20260104-zerar-lint-report",
+      "type": "task",
+      "title": "AI-JAY--TASK-20260104-zerar-lint-report.md",
+      "path": ".ai-doc/data/tasks/AI-JAY--TASK-20260104-zerar-lint-report.md",
+      "status": "in_progress",
+      "owner": "AI-JAY (Auto)"
+    },
+    {
+      "id": "task-ai-orionzen-task-20260105-autonomia-operacional",
+      "type": "task",
+      "title": "AI-ORIONZEN--TASK-20260105--autonomia-operacional.md",
+      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--autonomia-operacional.md",
+      "status": "in_progress",
+      "owner": "AI-ORIONZEN (Junio Vitorino)"
+    },
+    {
+      "id": "task-ai-orionzen-task-20260105-contexto-cognitivo",
+      "type": "task",
+      "title": "AI-ORIONZEN--TASK-20260105--contexto-cognitivo.md",
+      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--contexto-cognitivo.md",
+      "status": "in_progress",
+      "owner": "AI-ORIONZEN (Junio Vitorino)"
+    },
+    {
+      "id": "task-ai-orionzen-task-20260105-qualidade-proativa",
+      "type": "task",
+      "title": "AI-ORIONZEN--TASK-20260105--qualidade-proativa.md",
+      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md",
+      "status": "in_progress",
+      "owner": "AI-ORIONZEN (Junio Vitorino)"
+    },
+    {
+      "id": "task-ai-orionzen-task-20260105-ai-doc-hardening",
+      "type": "task",
+      "title": "AI-ORIONZEN--TASK-20260105-ai-doc-hardening.md",
+      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-ai-doc-hardening.md",
+      "status": "in_progress",
+      "owner": "AI-OrionZen"
+    },
+    {
+      "id": "task-ai-orionzen-task-20260105-auto-evolution-fronts",
+      "type": "task",
+      "title": "AI-ORIONZEN--TASK-20260105-auto-evolution-fronts.md",
+      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-auto-evolution-fronts.md",
+      "status": "in_progress",
+      "owner": "AI-OrionZen (Junio Vitorino)"
+    },
+    {
+      "id": "task-ai-orionzen-task-20260105-autonomia-operacional",
+      "type": "task",
+      "title": "AI-ORIONZEN--TASK-20260105-autonomia-operacional.md",
+      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-autonomia-operacional.md",
+      "status": "in_progress",
+      "owner": "AI-OrionZen (Junio Vitorino)"
+    },
+    {
+      "id": "task-ai-orionzen-task-20260105-diagnosticos-proativos",
+      "type": "task",
+      "title": "AI-ORIONZEN--TASK-20260105-diagnosticos-proativos.md",
+      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-diagnosticos-proativos.md",
+      "status": "in_progress",
+      "owner": "AI-OrionZen (Junio Vitorino)"
+    },
+    {
+      "id": "task-ai-orionzen-task-20260105-integracao-mcp-clickup",
+      "type": "task",
+      "title": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
+      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
+      "status": "in_progress",
+      "owner": "AI-OrionZen (Junio Vitorino)"
+    },
+    {
+      "id": "task-ai-rick-task-20260104-poc-vitest4",
+      "type": "task",
+      "title": "AI-RICK--TASK-20260104-poc-vitest4.md",
+      "path": ".ai-doc/data/tasks/AI-RICK--TASK-20260104-poc-vitest4.md",
+      "status": "in_progress",
+      "owner": "AI-RICK (Junio Vitorino)"
+    },
+    {
+      "id": "task-ai-strange-task-20260105-ai-doc-hardening",
+      "type": "task",
+      "title": "AI-STRANGE--TASK-20260105--ai-doc-hardening.md",
+      "path": ".ai-doc/data/tasks/AI-STRANGE--TASK-20260105--ai-doc-hardening.md",
+      "status": "in_progress",
+      "owner": "AI-STRANGE (Junio Vitorino)"
+    },
+    {
+      "id": "task-ai-strange-task-20260105-docs-automation",
+      "type": "task",
+      "title": "AI-STRANGE--TASK-20260105-docs-automation.md",
+      "path": ".ai-doc/data/tasks/AI-STRANGE--TASK-20260105-docs-automation.md",
+      "status": "in_progress",
+      "owner": "AI-STRANGE (Junio Vitorino)"
+    },
+    {
+      "id": "task-readme",
+      "type": "task",
+      "title": "README.md",
+      "path": ".ai-doc/data/tasks/README.md",
+      "status": "unknown",
+      "owner": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "task-ai-inuyasha-task-20260104-dependency-audit-followup",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-jay-task-20260104-processar-queue",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-jay-task-20260104-zerar-lint-report",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-autonomia-operacional",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-contexto-cognitivo",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-qualidade-proativa",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-ai-doc-hardening",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-auto-evolution-fronts",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-autonomia-operacional",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-diagnosticos-proativos",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-integracao-mcp-clickup",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-rick-task-20260104-poc-vitest4",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-strange-task-20260105-ai-doc-hardening",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-ai-strange-task-20260105-docs-automation",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    },
+    {
+      "from": "task-readme",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Atualiza estado do projeto"
+    }
+  ]
+}

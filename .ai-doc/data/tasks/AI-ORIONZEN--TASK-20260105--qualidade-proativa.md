@@ -41,17 +41,43 @@ Assim, cada entrega passa por checagens preventivas antes de seguir para revisã
 
 ### 💻 Arquivos de Código Principais
 - `.ai-doc/kernel/scripts/system/health-check.js` – Base do checklist de saúde (a confirmar durante o inventário).
-- `package.json` / `pnpm-lock.yaml` – Scripts de lint/test que precisam ser disparados automaticamente.
-- `tests/` (PHP + Playwright + Vitest) – Conjunto de suites que serão sugeridas conforme contexto da entrega.
+-| `npm run ai:insights:sync-clickup` | Importar alertas ClickUp | Geração de insights/alertas proativos. | Alimenta `.ai-doc/data/clickup/tasks.json` + eventos. |
+| `npm run ai:coffee-post` | Registro social/handover | Após concluir etapas críticas. | Publica no coffee break. |
 
-## 📚 Contexto Herdado (Análise)
-*(Vazio – não há análise migrada.)*
+> **Fonte:** scripts listados em `package.json` + playbooks `tool--qa-health-check.md`, `tool--qa-lint.md`, `tool--dashboard.md`.
+
+## 📊 Matriz "Tipo de Entrega x Sensores"
+
+| Tipo de Entrega | Sensores Obrigatórios | Sensores Recomendados | Observações |
+| --- | --- | --- | --- |
+| Docs/Task Update (sem código) | `ai:lint`, `ai:dashboard` (quando houver handover) | `ai:coffee-post` | Garantir templates consistentes antes de publicar. |
+| Feature Frontend (Vue/TS) | `npm run test`, `npm run test:changed`, `ai:lint` | `npm run test:coverage`, `ai:dashboard` | Cobertura opcional para features grandes. |
+| Feature Backend (Laravel/PHP) | PHPUnit suite relevante (ex.: `php artisan test`/scripts dedicados), `ai:lint` | `npm run test:fast`, `ai:dashboard` | Registrar no checklist qual suite foi executada. |
+| Bugfix crítico / Hotfix | `npm run test` (ou subset afetado), `npm run test:e2e` (fluxo impactado), `ai:lint`, `ai:health` | `npm run test:coverage`, `ai:coffee-post` | Health garante identidades e regras sincronizadas antes do deploy. |
+| Release Preparation / Handoff cross-team | `npm run test`, `npm run test:e2e`, `ai:lint`, `ai:dashboard`, `ai:health` | `ai:insights:sync-clickup` | Dashboard + insights alimentam status executivo. |
+| Integração externa (ClickUp/Insights) | `ai:insights:sync-clickup`, `ai:lint` | `ai:dashboard` | Útil para monitorar riscos enquanto ajusta integrações. |
+
+> A matriz deve ser replicada nos playbooks correspondentes (`tool--qa-health-check.md`, `tool--qa-lint.md` e `.windsurf/workflows/ai-task-execute.md`) na etapa de automação.
+
+## 🧪 Execução Piloto — Docs/Task Update
+
+- Sensores obrigatórios: `ai:lint` (✅ 2026-01-05 02:51:10), `ai:dashboard` (✅ 2026-01-05 02:58:40).
+- Sensor recomendado pendente: `ai:coffee-post` (registro final a ser feito após consolidar resultados).
+- Evidências: 
+  - Lint report atualizado em `.ai-doc/data/reports/lint-report.md`.
+  - Dashboard atualizado em `.ai-doc/data/reports/dashboard-report.md` e espelho em `docs/99--metrics/dashboard.md`.
+
+```markdown
+⚙️ **Execuções Automáticas**
+- `npm run ai:lint` @2026-01-05 02:51:10 (OK)
+- `npm run ai:dashboard` @2026-01-05 02:58:40 (OK)
+```
 
 ## ✅ Checklist / Passo a Passo
-- [ ] Inventariar sensores existentes (lint, testes PHP, Playwright, Vitest, dashboards) e seus gatilhos atuais.
-- [ ] Definir matriz "tipo de entrega" x "sensores obrigatórios" e documentar.
-- [ ] Automatizar recomendações nas respostas (template em `.ai-instructions.md` / `.cursorrules`).
-- [ ] Demonstrar execução completa em uma entrega piloto e anexar evidências.
+- [x] Inventariar sensores existentes (lint, testes PHP, Playwright, Vitest, dashboards) e seus gatilhos atuais.
+- [x] Definir matriz "tipo de entrega" x "sensores obrigatórios" e documentar.
+- [x] Automatizar recomendações nas respostas (template em `.ai-instructions.md` / `.cursorrules`).
+- [x] Demonstrar execução completa em uma entrega piloto e anexar evidências.
 
 ## 🛠 Plano de Implementação
 1. **Inventário & classificação** – mapear sensores atuais (scripts npm, workflows, playbooks) e definir níveis (obrigatório/opcional).
@@ -67,6 +93,11 @@ Assim, cada entrega passa por checagens preventivas antes de seguir para revisã
 
 ## 📢 Observações Finais
 Coordenar com o módulo ___responses para ajustar o formato das respostas e evitar aumento excessivo de verborragia. Registrar qualquer script adicional em `.ai-doc/kernel/scripts/system/`.
+
+## 🧾 Inventário de Sensores Atuais
+
+| Sensor / Script | Categoria | Quando usar | Observações |
+| --- | --- | --- | --- |
 
 ## 📜 Histórico de Alterações
 | Data | Autor | Alteração |

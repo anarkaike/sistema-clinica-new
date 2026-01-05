@@ -15,12 +15,15 @@
 import { spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
+import { logAutoConscious } from '../system/auto-conscious.js';
 
 const root = process.cwd();
 const activeStatePath = path.join(root, '.ai-doc/data/analysis/active-state.json');
 const findingsDir = path.join(root, '.ai-doc/data/analysis/findings');
 const queueInboxDir = path.join(root, '.ai-doc/queue/inbox');
 const memoryLogFile = path.join(root, '.ai-doc/data/memory/memory-log.md');
+const identity = process.env.AI_IDENTITY || 'AI-ORIONZEN';
+const developer = process.env.AI_DEVELOPER || 'Junio Vitorino';
 
 const timestamp = new Date();
 const timestampSlug = timestamp.toISOString().replace(/[:.]/g, '-');
@@ -50,6 +53,16 @@ function main() {
     ensureDirs([findingsDir, queueInboxDir, path.dirname(memoryLogFile)]);
 
     const beforeState = readJson(activeStatePath);
+    logAutoConscious({
+        identity,
+        developer,
+        command: 'ai:scan-proactive',
+        phase: 'start',
+        mood: '🔍 atento',
+        focus: 'Diagnósticos Proativos',
+        signals: ['Garantindo active-state', 'Rodando scanners críticos'],
+        nextSteps: 'Executar ensure → sync → analyze',
+    });
     const results = steps.map(runStep);
     const afterState = readJson(activeStatePath);
 
@@ -60,6 +73,19 @@ function main() {
         createQueueEntry(diffs, findingPath);
     }
     appendMemoryLog(results, diffs, findingPath);
+    logAutoConscious({
+        identity,
+        developer,
+        command: 'ai:scan-proactive',
+        phase: results.every((r) => r.success) ? (diffs.length ? 'alert' : 'end') : 'alert',
+        mood: results.every((r) => r.success) ? (diffs.length ? '⚠️ vigilante' : '✅ alinhado') : '⚠️ alerta',
+        focus: 'Diagnósticos Proativos',
+        signals: buildSignals(results, diffs),
+        nextSteps: diffs.length
+            ? 'Abrir/acompanhar alertas da queue'
+            : 'Seguir com próximos scanners ou rituais',
+        note: diffs.length ? `${diffs.length} diferenças detectadas em active-state` : '',
+    });
 
     printSummary(results, diffs, findingPath);
     process.exit(results.every(r => r.success) ? 0 : 1);
@@ -207,4 +233,16 @@ function printSummary(results, diffs, findingPath) {
     } else {
         console.log('✅ Nenhuma diferença em active-state.json.');
     }
+}
+
+function buildSignals(results, diffs) {
+    const success = results.filter((r) => r.success).length;
+    const failed = results.length - success;
+    const signals = [`Etapas OK: ${success}/${results.length}`];
+    if (failed) {
+        const failedNames = results.filter((r) => !r.success).map((r) => r.name).join(', ');
+        signals.push(`Falhas: ${failed} (${failedNames})`);
+    }
+    signals.push(diffs.length ? `Diferenças detectadas: ${diffs.length}` : 'Nenhuma diferença detectada');
+    return signals;
 }

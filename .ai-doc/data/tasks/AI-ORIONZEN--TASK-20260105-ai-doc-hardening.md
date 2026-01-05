@@ -2,13 +2,16 @@
 type: docops
 status: in_progress
 owner: AI-OrionZen
-description: Completing the .ai-doc readiness checklist (links, widgets, guides, dashboards, playbook, build).
-start_date: 2026-01-05
+description: >-
+  Completing the .ai-doc readiness checklist (links, widgets, guides,
+  dashboards, playbook, build).
+start_date: 2026-01-05T00:00:00.000Z
 priority: high
 links:
   - .ai-doc/data/reports/docs-health.md
   - .ai-doc/ai-instructions.md
   - .ai-doc/ai-modules/___responses/templates
+clickup_id: 868gxmqgh
 ---
 
 ## Contexto

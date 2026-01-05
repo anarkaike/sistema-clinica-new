@@ -18,7 +18,7 @@ status: done
 
 ---
 
-> 🔗 **Relacionados**: [Manual do Usuário](../../30--user-manual/README.md) • [Tasks](../../10--tasks/README.md)
+> 🔗 **Relacionados**: [Manual do Usuário](../../30--user-manual/README.md) • [Fila de Tasks](../../.ai-doc/data/tasks/README.md)
 > 📑 **Índice**: [Visão Geral](#-visão-geral) • [Catálogo](#-catálogo-de-padrões) • [Padrões Principais](#-padrões-principais)
 
 ## 📂 Visão Geral

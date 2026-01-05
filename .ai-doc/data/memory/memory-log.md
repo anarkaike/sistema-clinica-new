@@ -31,3 +31,19 @@ Node.js v22.14.0
   - ✅ Analyze project (fingerprint)
 - Relatório: ../analysis/findings/analysis--scan-proactive--2026-01-05T05-51-38-677Z.md
 - Diferenças: 0
+## 2026-01-05T06:04:26.410Z — ClickUp Sync
+- Lista: 901112781749
+- Criadas: 11
+- Atualizadas: 0
+- Remotas (snapshot): 29
+## 2026-01-05T06:07:21.984Z — ClickUp Sync
+- Lista: 901112781749
+- Criadas: 0
+- Atualizadas: 11
+- Remotas (snapshot): 40
+## 2026-01-05T06:32:24.182Z — ClickUp Sync
+- Listas sincronizadas: SPRINT-2026-W05
+- Criadas: 0
+- Atualizadas: 0
+- Movidas: 0
+- Remotas (snapshot): 0

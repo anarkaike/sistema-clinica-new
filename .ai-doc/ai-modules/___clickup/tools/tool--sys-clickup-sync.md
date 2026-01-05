@@ -55,3 +55,7 @@ updated: 2025-12-31
 - Sempre registre estatísticas de sincronização (↑/↕️/↓/última sync) após cada corrida.  
 - Depois de ajustes nos templates ou scripts, rode `tool--sys-autoconfig.md`.  
 - Apenas use dados pessoais permitidos ao criar tasks no ClickUp (não copie tokens/senhas).
+- **Falhas esperadas (HTTP 400):** o CLI `ai:clickup-sync` silenciosamente classifica essas respostas como “Ignoradas (esperadas)” sem abortar. Revise o log para ver qual task precisa de ajustes manuais (ex.: status que não existe na lista, custom field obrigatório).  
+- **Falhas críticas (401/403/404/5xx):** interrompem o comando — revise token, permissões ou IDs no `clickup-sync.config.json` antes de repetir a sync.  
+- O resumo mostra as tasks ignoradas com o motivo; use `ai:clickup-merge` ou edição manual no ClickUp para corrigir antes da próxima rodada.
+- **Auto-Consciência:** `npm run ai:clickup-sync` publica automaticamente o estado inicial, sinais por sprint e resultado final (humor/foco) no `memory-log` e no Coffee-Break. Leia esses registros para entender rapidamente o que aconteceu em cada sincronização (lista processada, tasks criadas/movidas, pendências).

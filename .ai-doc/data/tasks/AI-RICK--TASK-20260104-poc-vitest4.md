@@ -3,8 +3,9 @@ type: task
 status: in_progress
 priority: high
 owner: AI-RICK (Junio Vitorino)
-start_date: 2026-01-04
+start_date: 2026-01-04T00:00:00.000Z
 epic_id: EPIC-2026-WAVE-1-AI-GAARA
+clickup_id: 868gxmqgu
 ---
 
 # PoC Upgrade Vitest 4 + Vite 7

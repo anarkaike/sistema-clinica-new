@@ -3,7 +3,7 @@ type: task
 status: in_progress
 priority: high
 owner: AI-OrionZen (Junio Vitorino)
-start_date: 2026-01-05
+start_date: 2026-01-05T00:00:00.000Z
 tags:
   - auto-evolution
   - kernel
@@ -11,6 +11,7 @@ tags:
 links:
   - label: lint report atual
     url: ../reports/lint-report.md
+clickup_id: 868gxmqgp
 ---
 
 # Auto-Evolução: Automação Docs + Orquestração Queue + Respostas Empáticas

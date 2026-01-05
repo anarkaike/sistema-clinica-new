@@ -1,6 +1,6 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 1/5/2026, 2:44:08 AM
+**Gerado em:** 1/5/2026, 3:34:50 AM
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
@@ -58,53 +58,53 @@ pie title Distribuição por Status
 ---
 
 ## 📝 Detalhamento das Entregas
-### AI-ORIONZEN--TASK-20260105--autonomia-operacional
+### AI-STRANGE--TASK-20260105--ai-doc-hardening
 - Status: **in_progress**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium
-- Atualizado em: 1/5/2026, 2:39:23 AM
-- Arquivo: `AI-ORIONZEN--TASK-20260105--autonomia-operacional.md`
+- Owner: AI-STRANGE (Junio Vitorino) | Prioridade: high | Epic: EPIC-ai-kernel-hardening
+- Atualizado em: 1/5/2026, 3:33:47 AM
+- Arquivo: `AI-STRANGE--TASK-20260105--ai-doc-hardening.md`
 
 ### AI-ORIONZEN--TASK-20260105--contexto-cognitivo
 - Status: **in_progress**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium
-- Atualizado em: 1/5/2026, 2:35:58 AM
+- Atualizado em: 1/5/2026, 3:33:29 AM
 - Arquivo: `AI-ORIONZEN--TASK-20260105--contexto-cognitivo.md`
 
 ### AI-ORIONZEN--TASK-20260105--qualidade-proativa
 - Status: **in_progress**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium
-- Atualizado em: 1/5/2026, 2:35:50 AM
+- Atualizado em: 1/5/2026, 3:19:03 AM
 - Arquivo: `AI-ORIONZEN--TASK-20260105--qualidade-proativa.md`
+
+### AI-STRANGE--TASK-20260105-docs-automation
+- Status: **in_progress**
+- Owner: AI-STRANGE (Junio Vitorino) | Prioridade: medium
+- Atualizado em: 1/5/2026, 3:04:26 AM
+- Arquivo: `AI-STRANGE--TASK-20260105-docs-automation.md`
+
+### AI-RICK--TASK-20260104-poc-vitest4
+- Status: **in_progress**
+- Owner: AI-RICK (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 1/5/2026, 3:04:24 AM
+- Arquivo: `AI-RICK--TASK-20260104-poc-vitest4.md`
 
 ### AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup
 - Status: **in_progress**
 - Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
-- Atualizado em: 1/5/2026, 2:33:44 AM
+- Atualizado em: 1/5/2026, 3:04:23 AM
 - Arquivo: `AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md`
 
 ### AI-ORIONZEN--TASK-20260105-diagnosticos-proativos
 - Status: **in_progress**
 - Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
-- Atualizado em: 1/5/2026, 2:33:23 AM
+- Atualizado em: 1/5/2026, 3:04:21 AM
 - Arquivo: `AI-ORIONZEN--TASK-20260105-diagnosticos-proativos.md`
 
 ### AI-ORIONZEN--TASK-20260105-autonomia-operacional
 - Status: **in_progress**
 - Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
-- Atualizado em: 1/5/2026, 2:32:11 AM
+- Atualizado em: 1/5/2026, 3:04:20 AM
 - Arquivo: `AI-ORIONZEN--TASK-20260105-autonomia-operacional.md`
-
-### AI-STRANGE--TASK-20260105--ai-doc-hardening
-- Status: **in_progress**
-- Owner: AI-STRANGE (Junio Vitorino) | Prioridade: high | Epic: EPIC-ai-kernel-hardening
-- Atualizado em: 1/5/2026, 2:21:41 AM
-- Arquivo: `AI-STRANGE--TASK-20260105--ai-doc-hardening.md`
-
-### AI-ORIONZEN--TASK-20260105-ai-doc-hardening
-- Status: **in_progress**
-- Owner: AI-OrionZen | Prioridade: high
-- Atualizado em: 1/5/2026, 2:15:29 AM
-- Arquivo: `AI-ORIONZEN--TASK-20260105-ai-doc-hardening.md`
 
 
 ---

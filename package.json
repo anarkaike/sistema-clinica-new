@@ -58,6 +58,7 @@
     "ai:presence": "node .ai-doc/kernel/scripts/system/presence.js",
     "ai:auto-ritual": "node .ai-doc/kernel/scripts/system/auto-ritual.js",
     "ai:scan-proactive": "node .ai-doc/kernel/scripts/analysis/scan-proactive.js",
+    "ai:clickup-sync": "node .ai-doc/kernel/scripts/system/clickup-sync.js",
     "ai:clickup-merge": "node .ai-doc/kernel/scripts/system/clickup-merge.js",
     "ai:presence:stop-all": "node .ai-doc/kernel/scripts/system/presence.js stop --all",
     "ai:validate-tasks": "node .ai-doc/kernel/scripts/docs/validate-tasks-structure.js",

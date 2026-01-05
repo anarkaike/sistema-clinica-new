@@ -29,7 +29,7 @@ Adicionado automaticamente para padronização.
 function getFilesRecursively(dir) {
     let results = [];
     if (!fs.existsSync(dir)) return results;
-    
+
     const list = fs.readdirSync(dir);
     list.forEach(file => {
         const filePath = path.join(dir, file);
@@ -64,7 +64,7 @@ function getType(filePath, fm) {
     if (fm && (fm.type || fm.template)) {
         return fm.type || fm.template;
     }
-    if (filePath.includes('10--tasks')) return 'task-feature';
+    if (filePath.includes('.ai-doc/data/tasks')) return 'task-feature';
     if (filePath.includes('80--analyses-wip')) return 'analysis-rfc';
     return 'unknown';
 }
@@ -110,15 +110,15 @@ function fixFile(filePath) {
     // 3. Fix Conclusion (A003) - Only for Analyses
     if (isAnalysis) {
         if (!/##.*(Conclusão|Conclusion|Solução|Recomendação|Veredito)/i.test(content)) {
-             // Try to insert before Plano de Ação or History
-             const regex = /(##\s*(📅|📜).*)/i;
-             const match = content.match(regex);
-             if (match) {
-                 content = content.replace(regex, `${CONTENT_CONCLUSION}\n\n$1`);
-             } else {
-                 content += `\n${CONTENT_CONCLUSION}\n`;
-             }
-             modified = true;
+            // Try to insert before Plano de Ação or History
+            const regex = /(##\s*(📅|📜).*)/i;
+            const match = content.match(regex);
+            if (match) {
+                content = content.replace(regex, `${CONTENT_CONCLUSION}\n\n$1`);
+            } else {
+                content += `\n${CONTENT_CONCLUSION}\n`;
+            }
+            modified = true;
         }
     }
 
@@ -132,7 +132,7 @@ function fixFile(filePath) {
 function run() {
     console.log('🔧 Iniciando correção automática de Avisos (Contexto, Plano, Conclusão)...');
     let count = 0;
-    
+
     TARGET_DIRS.forEach(dir => {
         const files = getFilesRecursively(dir);
         files.forEach(file => {

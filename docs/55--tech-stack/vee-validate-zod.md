@@ -65,4 +65,4 @@ resources/js/Schemas/
 *   [Zod](https://zod.dev/)
 
 ### 📘 Documentação Interna Relacionada
-*   [Bibliotecas Frontend](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md)
+*   [Bibliotecas Frontend](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md)

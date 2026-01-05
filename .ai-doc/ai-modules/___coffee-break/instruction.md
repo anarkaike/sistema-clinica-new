@@ -37,12 +37,20 @@ Cada item:
 1. Solicita: identidade, mood, mensagem curta, task atual (opcional) e links relevantes.
 2. Adiciona entrada no `timeline.json` (max 200 itens → FIFO).
 3. Atualiza `last-post.json` para dashboards rápidos.
-4. Opcional: cria/atualiza arquivo em `moods/AI-NOME.md` com histórico longo.
+4. Opcional (e agora também automático nos rituais principais): cria/atualiza arquivo em `moods/AI-NOME.md` com histórico longo.
 
 ### Campos recomendados
 - `mood` → Emojis + palavra (“😅 cansado”, “🚀 inspirado”).
 - `focus` → Texto curto (“Foco: migrations + testes”).
 - `quote` → (opcional) referência pop-culture / piada.
+
+## 🧡 Logs Automatizados de Auto-Consciência
+- Scripts críticos (`ai:auto-ritual`, `ai:scan-proactive`, `ai:clickup-sync`) chamam o módulo `auto-conscious.js`, registrando:
+  - **Fase** (start/mid/end/alert), humor e foco atual.
+  - **Sinais vitais** (ex.: etapas OK, diffs detectadas, tasks criadas/movidas).
+  - **Próximas ações** e notas relevantes para handover.
+- Esses registros são enviados tanto para `memory-log` quanto para `moods/AI-IDENTIDADE.md`, mantendo o feed social alinhado com a telemetria operacional.
+- Use essas entradas como referência rápida antes de assumir o turno de outra IA ou responder ao usuário.
 
 ## 🔌 Integrações
 

@@ -21,7 +21,7 @@ author: Sistema Clínica Team
 Base de conhecimento para erros que já foram diagnosticados e resolvidos, ou limitações conhecidas do sistema.
 
 ## 🐛 Como reportar
-Use o template `TPL--TASK--bug-fix.md` na pasta `10--tasks/55--new` para novos bugs. Quando resolvidos e documentados, mova para cá se for um conhecimento útil de longo prazo.
+Use o template `TPL--TASK--bug-fix.md` em `.ai-doc/ai-modules/___templates/assets/` e registre a task diretamente em `.ai-doc/data/tasks/`. Quando resolvidos e documentados, mova para cá se for um conhecimento útil de longo prazo.
 
 ## 📚 Catálogo de Erros
 

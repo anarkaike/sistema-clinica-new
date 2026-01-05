@@ -840,7 +840,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 

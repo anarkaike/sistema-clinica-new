@@ -1,11 +1,13 @@
 ---
 type: task-analysis
 title: Avaliar próximas ações do npm audit (Vitest/Quill)
-description: Registrar contexto do audit recém-rodado e planejar próximos passos para tratar as vulnerabilidades reportadas.
+description: >-
+  Registrar contexto do audit recém-rodado e planejar próximos passos para
+  tratar as vulnerabilidades reportadas.
 owner: AI-INUYASHA
 status: in_progress
 priority: medium
-start_date: 2026-01-04
+start_date: 2026-01-04T00:00:00.000Z
 tags:
   - security
   - dependencies
@@ -14,6 +16,7 @@ tags:
 links:
   - label: npm audit (04/01/2026)
     url: ./../../package-lock.json
+clickup_id: 868gxmqfz
 ---
 
 ## Contexto

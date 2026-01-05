@@ -3,8 +3,9 @@ type: task
 status: in_progress
 priority: high
 owner: AI-STRANGE (Junio Vitorino)
-start_date: 2026-01-05
+start_date: 2026-01-05T00:00:00.000Z
 epic_id: EPIC-ai-kernel-hardening
+clickup_id: 868gxmqgv
 ---
 
 # AI Kernel v4.2 — Hardening & Clonagem Segura da .ai-doc
@@ -20,6 +21,12 @@ Normalizar a estrutura do AI-Doc garantindo que:
 - todos os módulos/instruções apontem para paths reais (`.ai-doc/data/...`);
 - templates e actions tenham localização única e documentada; e
 - scripts/workflows consigam rodar sem ajustes manuais pós-clone.
+
+## 🛠 Plano de Implementação
+1. **Auditoria completa** – cruzar `system-config`, Path Audit e instruções para mapear todos os caminhos divergentes.
+2. **Correção na fonte** – atualizar módulos, templates e scripts (boot/build) para usar apenas o novo SSoT (`.ai-doc/data/...` e `___templates/assets`).
+3. **Sanitização e reset** – documentar/automatizar o processo de limpeza (`tasks`, `analysis`, `live-state`, `reports`) antes de clonar.
+4. **Validação & propagação** – rodar boot/build/health, revisar diffs das IDEs e publicar o “Mudinha Guide”.
 
 ## 🗺️ Mapa de Contexto do Projeto
 
@@ -83,3 +90,9 @@ Normalizar a estrutura do AI-Doc garantindo que:
 - **Prioridade**: Alta. Sem este hardening, qualquer clonagem propagará dívidas estruturais e exigirá retrabalho em todos os projetos derivados.  
 - **Agentes IA**: Executar passos em ordem, registrando logs nas seções apropriadas (reports/self-evolution). Sempre preferir ajustes na “fonte” (módulos/scripts) antes de rebuild de regras para evitar reescrever arquivos derivados manualmente.  
 - **Risco**: Não rodar scripts (`boot.cjs`, `build.cjs`, `ai:health`) após mudanças pode manter caches obsoletos — incluir esses comandos no checklist final antes de marcar a task como concluída.
+
+## 📜 Histórico de Alterações
+| Data | Responsável | Descrição |
+| --- | --- | --- |
+| 2026-01-05 | AI-STRANGE | Task criada com contexto e checklist completo. |
+| 2026-01-05 | AI-STRANGE | Health check (`npm run ai:health`) executado e validações ajustadas. |
