@@ -186,7 +186,7 @@ function collectParticipants(dailies) {
 
 function buildParticipantsFrontmatter(participants) {
     if (!participants.length) return '  - "AI-OrionZen — Junio Vitorino"';
-    return participants.map((p) => `  - "${p.replace(/"/g, "'')}"`).join('\n');
+    return participants.map((p) => `  - "${p.replace(/"/g, "'")}"`).join('\n');
 }
 
 function buildParticipantsSection(participants) {
@@ -194,12 +194,12 @@ function buildParticipantsSection(participants) {
         return '- AI-OrionZen — Junio Vitorino';
     }
 
-    return participants
-        .map((participant) => {
-            const clean = (participant || '').trim();
-            return `- ${clean}`;
-        })
-        .join('\n');
+    const lines = participants.map((participant) => {
+        const clean = (participant || '').trim();
+        return '- ' + clean;
+    });
+
+    return lines.join('\n');
 }
 
 function buildReferences(dailies, weeklies) {

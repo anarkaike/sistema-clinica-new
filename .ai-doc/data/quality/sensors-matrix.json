@@ -1,0 +1,86 @@
+{
+    "updated_at": "2026-01-05T20:20:00Z",
+    "types": [
+        {
+            "slug": "docs_task",
+            "label": "Docs/Task Update",
+            "required": [
+                "ai:lint",
+                "ai:dashboard"
+            ],
+            "recommended": [
+                "ai:coffee-post"
+            ],
+            "notes": "Atualizações sem código devem sempre validar templates e publicar handover quando necessário."
+        },
+        {
+            "slug": "frontend_feature",
+            "label": "Feature Frontend (Vue/TS)",
+            "required": [
+                "npm run test",
+                "npm run test:changed",
+                "ai:lint"
+            ],
+            "recommended": [
+                "npm run test:coverage",
+                "ai:dashboard"
+            ],
+            "notes": "Registre no checklist quais suites/fronts foram executados."
+        },
+        {
+            "slug": "backend_feature",
+            "label": "Feature Backend (Laravel/PHP)",
+            "required": [
+                "php artisan test",
+                "ai:lint"
+            ],
+            "recommended": [
+                "npm run test:fast",
+                "ai:dashboard"
+            ],
+            "notes": "Escolha a suite PHPUnit mais relevante e cite módulos impactados."
+        },
+        {
+            "slug": "bugfix_hotfix",
+            "label": "Bugfix crítico / Hotfix",
+            "required": [
+                "npm run test",
+                "npm run test:e2e",
+                "ai:lint",
+                "ai:health"
+            ],
+            "recommended": [
+                "npm run test:coverage",
+                "ai:coffee-post"
+            ],
+            "notes": "Garantir health antes do deploy e comunicar o time."
+        },
+        {
+            "slug": "release_handoff",
+            "label": "Release Preparation / Handoff cross-team",
+            "required": [
+                "npm run test",
+                "npm run test:e2e",
+                "ai:lint",
+                "ai:dashboard",
+                "ai:health"
+            ],
+            "recommended": [
+                "ai:insights:sync-clickup"
+            ],
+            "notes": "Dashboard e insights alimentam status executivo."
+        },
+        {
+            "slug": "integration_external",
+            "label": "Integração externa (ClickUp/Insights)",
+            "required": [
+                "ai:insights:sync-clickup",
+                "ai:lint"
+            ],
+            "recommended": [
+                "ai:dashboard"
+            ],
+            "notes": "Útil para monitorar riscos enquanto integrações são ajustadas."
+        }
+    ]
+}

@@ -72,6 +72,12 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 
 > Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.
 
+### 📊 Contexto Cruzado Automatizado
+- Rode `npm run ai:context:sync` (alias para `.ai-doc/kernel/scripts/context/sync-graph.js`) sempre que iniciar/encerrar um bloco de trabalho relevante para manter `.ai-doc/data/context/context-graph.json` atualizado.
+- O formatter (`responses/format.cjs`) lê esse grafo e preenche automaticamente o bloco **“Contexto Cruzado & Recomendações”** nos templates. Se precisar forçar outro conteúdo, sobrescreva `CONTEXT_BLOCK` via `--set`.
+- Quando o grafo estiver indisponível, o formatter injeta `_Context graph indisponível._`; investigue antes de entregar.
+- Use o bloco gerado para citar impactos estratégicos, dependências e oportunidades. Se surgir insight adicional, acrescente após a lista automática.
+
 ### 🔥 Blocos Dinâmicos Obrigatórios
 
 1. **Task Ativa 🔥** – aparece sempre que houver task em `.ai-doc/data/tasks/`. Inclua título, objetivo curto e status atual (pode citar blocos da task).

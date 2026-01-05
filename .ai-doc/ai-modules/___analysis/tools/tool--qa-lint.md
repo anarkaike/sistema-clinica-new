@@ -16,12 +16,14 @@ Auditar a base de documentação (`.md`) procurando por violações de padrão (
 
 | Tipo de Entrega | Sensores Obrigatórios | Sensores Recomendados | Observações |
 | --- | --- | --- | --- |
-| Docs/Task Update | `ai:lint`, `ai:dashboard` (quando handover) | `ai:coffee-post` | Lint precisa rodar antes de publicar qualquer resposta/task. |
+| Docs/Task Update | `ai:lint`, `ai:dashboard` (handover) | `ai:coffee-post` | Lint precisa rodar antes de publicar qualquer resposta/task. |
 | Feature Frontend | `ai:lint` + testes FE | `ai:dashboard` | Garante que checklists/frontmatters acompanham mudanças de código. |
 | Feature Backend | `ai:lint` + testes PHP | `ai:dashboard` | Atualize docs/planos antes de rodar suites.` |
 | Bugfix/Hotfix | `ai:lint`, `ai:health` | `ai:coffee-post` | Lint detecta divergências no DoD antes do deploy. |
 | Release / Handoff | `ai:lint`, `ai:dashboard` | `ai:insights:sync-clickup` | Necessário para snapshot executivo. |
 | Integração externa | `ai:lint`, `ai:insights:sync-clickup` | `ai:dashboard` | Documentar protocolos enquanto integrações são ajustadas. |
+
+> 📚 Fonte única da matriz: `@.ai-doc/data/quality/sensors-matrix.json`. Consulte-a sempre que atualizar este playbook para manter coerência com o restante do kernel.
 
 > Sempre registrar o horário e o link do relatório `.ai-doc/data/reports/lint-report.md` na task ativa.
 
