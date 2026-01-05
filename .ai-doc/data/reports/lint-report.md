@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-05 18:02:00
+> **Data:** 2026-01-05 19:31:21
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 25 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 27 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **21** | **12** | **25** | **6** |
+| **23** | **14** | **27** | **8** |
 
 
 ---
@@ -36,7 +36,7 @@
 ```mermaid
 pie title Qualidade dos Docs
     "Conforme" : 9
-    "Com Violações" : 12
+    "Com Violações" : 14
 ```
 
 
@@ -149,6 +149,32 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md</b> [task] (1 E, 1 A)</summary>
+
+*Local: `data/tasks/AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260105--persona-manager.md</b> [task] (1 E, 1 A)</summary>
+
+*Local: `data/tasks/AI-ORIONZEN--TASK-20260105--persona-manager.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+**Avisos:**
+- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+
+</details>
+
+<details>
 <summary>🔴 <b>AI-JAY--TASK-20260105-zerar-lint-report.md</b> [auto-consciousness] (1 E, 0 A)</summary>
 
 *Local: `data/tasks/done/AI-JAY--TASK-20260105-zerar-lint-report.md`*
@@ -210,8 +236,8 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 25,
-    "warningCount": 6
+    "errorCount": 27,
+    "warningCount": 8
   },
   "topViolations": [
     {

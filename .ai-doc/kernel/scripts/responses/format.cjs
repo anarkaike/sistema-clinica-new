@@ -24,6 +24,7 @@ const templateMap = {
 const CONTEXT_GRAPH_FILE = path.join(rootDir, '.ai-doc/data/context/context-graph.json');
 const SENSORS_MATRIX_FILE = path.join(rootDir, '.ai-doc/data/quality/sensors-matrix.json');
 const PERSONA_PANEL_FILE = path.join(rootDir, '.ai-doc/data/identity/last-persona-panel.md');
+const AUTO_MODE_STATE_FILE = path.join(rootDir, '.ai-doc/data/live-state/auto-mode.json');
 let cachedSensorsMatrix = null;
 
 const options = parseArgs(process.argv.slice(2));
@@ -110,7 +111,8 @@ function loadData(opts) {
 
     payload = enrichWithSensors(payload);
     payload = enrichWithContext(payload);
-    return enrichWithPersonaPanel(payload);
+    payload = enrichWithPersonaPanel(payload);
+    return enrichWithAutoMode(payload);
 }
 
 function ensureAutoConsciousness(payload) {
@@ -307,4 +309,54 @@ function formatSensors(list) {
         return '_Nenhum sensor configurado._';
     }
     return list.map((item) => `\`${item}\``).join(', ');
+}
+
+function enrichWithAutoMode(payload) {
+    const hasAllFields =
+        payload.AUTO_MODE_STATUS &&
+        payload.AUTO_MODE_SCOPE &&
+        payload.AUTO_MODE_UNTIL &&
+        payload.AUTO_MODE_SOURCE;
+
+    if (hasAllFields) {
+        return payload;
+    }
+
+    let state = null;
+    try {
+        if (fs.existsSync(AUTO_MODE_STATE_FILE)) {
+            const raw = JSON.parse(fs.readFileSync(AUTO_MODE_STATE_FILE, 'utf-8'));
+            state = raw;
+        }
+    } catch (error) {
+        console.warn(`⚠️ Falha ao ler auto-mode: ${error.message}`);
+    }
+
+    const inactiveDefaults = {
+        status: 'inactive',
+        scope: 'Nenhuma execução prolongada em andamento.',
+        until: null,
+        source: 'chat'
+    };
+
+    const merged = state || inactiveDefaults;
+    const isActive = merged.status?.toLowerCase() === 'active';
+
+    payload.AUTO_MODE_STATUS = isActive ? 'Ativo ✅' : 'Inativo';
+    payload.AUTO_MODE_SCOPE = merged.scope || inactiveDefaults.scope;
+    payload.AUTO_MODE_UNTIL = formatAutoModeUntil(merged.until);
+    payload.AUTO_MODE_SOURCE = merged.source || 'chat';
+
+    return payload;
+}
+
+function formatAutoModeUntil(value) {
+    if (!value) {
+        return '—';
+    }
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) {
+        return value;
+    }
+    return `${date.toISOString()} (UTC)`;
 }
