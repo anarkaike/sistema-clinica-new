@@ -71,6 +71,6 @@ app/
 *   [Laravel News](https://laravel-news.com/)
 
 ### 📘 Documentação Interna Relacionada
-*   [Arquitetura de Controllers](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)
-*   [Camada de Serviços](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)
-*   [Multi-Tenancy](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)
+*   [Arquitetura de Controllers](../40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)
+*   [Camada de Serviços](../40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)
+*   [Multi-Tenancy](../40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)

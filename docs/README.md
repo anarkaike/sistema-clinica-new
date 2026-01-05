@@ -33,7 +33,10 @@ Nossa metodologia de trabalho é única e altamente automatizada. Acesse o **[Ke
 Para os engenheiros de software de plantão, preparamos um **[manual técnico completo](40--tech-manual/README.md)**. Nele, dissecamos nossa **[arquitetura e padrões](40--tech-manual/20--project-architecture-patterns/README.md)**, explicamos como funciona o **[Backend Service Layer](40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)** e o **[Frontend Modular Monolith](40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**, e detalhamos nossa estratégia de **[Multi-Tenancy](40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**.
 
 ### 📅 O que tem pra fazer?
-Quer colocar a mão na massa? Nosso **[quadro de tarefas](../.ai-doc/data/tasks/README.md)** funciona como um Kanban. Você pode ver o que estamos **[desenvolvendo agora](../.ai-doc/data/tasks/33--in-dev/)**, o que está na fila de **[backlog](../.ai-doc/data/tasks/55--backlog/)** e o que já foi **[concluído](../.ai-doc/data/tasks/77--done/)**.
+Quer colocar a mão na massa? Use o **workflow `/go-task`** (ou rode `npm run ai:list-ids` seguido do menu “Tasks”) para abrir o quadro em tempo real. O SSoT continua em `.ai-doc/data/tasks/README.md`, sem subpastas (`33--in-dev` foi descontinuado), e toda navegação deve acontecer pelos scripts/workflows oficiais para evitar links quebrados.
+
+> [!TIP]
+> `npm run ai:tasks:view -- --status in-dev` lista apenas tasks em desenvolvimento; consulte também `node .ai-doc/kernel/scripts/system/validate-tasks-structure.js` antes de criar novas.
 
 ### 👥 Como o usuário usa isso?
 Às vezes a gente esquece, mas tem gente de verdade usando o sistema! O **[Manual do Usuário](30--user-manual/README.md)** explica as funcionalidades do ponto de vista de quem opera a clínica, cobrindo desde **[fluxos principais](30--user-manual/33--flows/README.md)** até detalhes de cada tela.
@@ -42,6 +45,14 @@ Quer colocar a mão na massa? Nosso **[quadro de tarefas](../.ai-doc/data/tasks/
 > *   **[Manual Técnico](40--tech-manual/README.md)**: Detalhes de implementação.
 > *   **[Stack Tecnológica](55--tech-stack/README.md)**: Ferramentas utilizadas.
 > *   **[DevOps](40--tech-manual/50--devops/README.md)**: Deploy e infraestrutura.
+
+---
+
+## ✅ Checklist rápido de sincronização (Docs ↔ Kernel)
+1. `node .ai-doc/kernel/boot.cjs` — garante módulos carregados e paths válidos.
+2. `npm run ai:list-ids` → confirme persona/identidade indicada no greeting.
+3. `node .ai-doc/kernel/scripts/system/update-ai-rules.js` → atualiza regras dos IDEs (`.windsurfrules`, `.cursorrules`, `.trae/...`).
+4. Rodar `scripts/lint-docs.js` após editar Markdown para manter o status verde em `docs/99--metrics/lint-report.md`.
 
 ---
 
@@ -61,39 +72,39 @@ Nossa documentação segue uma **Filosofia de "Docs as Code"**, onde a documenta
 #### 📄 Detalhamento dos Templates
 Abaixo, detalhamos os templates realmente disponíveis no repositório (`../.ai-doc/ai-modules/___templates/assets/`) e como aplicá-los.
 
-##### 1. Folder README ([`tmp--global--doc-folder-readme.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-folder-readme.md))
+##### 1. Folder README (path: `.ai-doc/ai-modules/___templates/assets/tmp--global--doc-folder-readme.md`)
 *   **Propósito**: Ser o índice de cada pasta.
 *   **Estrutura**: `Visão Geral`, `Conteúdo`, `Convenções Locais`.
 
-##### 2. Entidade de Dados ([`tmp--global--doc-entity.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-entity.md))
+##### 2. Entidade de Dados (path: `.ai-doc/ai-modules/___templates/assets/tmp--global--doc-entity.md`)
 *   **Propósito**: Documentar modelos (tabela, backend, frontend).
 *   **Blocos**: Metadados, Estrutura de Dados, Regras, Implementação.
 
-##### 3. Padrão Técnico / ADR ([`tmp--global--doc-tech-pattern.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-tech-pattern.md))
+##### 3. Padrão Técnico / ADR (path: `.ai-doc/ai-modules/___templates/assets/tmp--global--doc-tech-pattern.md`)
 *   **Propósito**: Registrar decisões arquiteturais.
 *   **Blocos**: Contexto, Solução, Implementação, Anti-patterns.
 
-##### 4. Tarefa / Feature ([`___tasks/template.md`](../.ai-doc/ai-modules/___tasks/template.md))
+##### 4. Tarefa / Feature (path: `.ai-doc/ai-modules/___tasks/template.md`)
 *   **Propósito**: Criar tasks operacionais (utilize o template oficial do módulo `___tasks`).
 *   **Blocos**: Contexto, Mapa de Contexto, Passo a Passo, DoD.
 
-##### 5. Análise / RFC ([`tmp--global--doc-analysis-rfc.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-analysis-rfc.md))
+##### 5. Análise / RFC (path: `.ai-doc/ai-modules/___templates/assets/tmp--global--doc-analysis-rfc.md`)
 *   **Propósito**: Guiar investigações e propostas complexas.
 *   **Blocos**: Problema, Hipóteses, Processo, Conclusão.
 
-##### 6. Guia do Usuário ([`tmp--global--doc-user-guide.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-user-guide.md))
+##### 6. Guia do Usuário (path: `.ai-doc/ai-modules/___templates/assets/tmp--global--doc-user-guide.md`)
 *   **Propósito**: Ensinar fluxos ao usuário final.
 *   **Blocos**: Passo a Passo, Screenshots, FAQ/Troubleshooting.
 
-##### 7. Regra de Negócio ([`tmp--global--doc-business-rule.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-business-rule.md))
+##### 7. Regra de Negócio (path: `.ai-doc/ai-modules/___templates/assets/tmp--global--doc-business-rule.md`)
 *   **Propósito**: Materializar regras reutilizáveis.
 *   **Blocos**: Definição, Cenários (Gherkin), Implementação.
 
-##### 8. Item de Tech Stack ([`tmp--global--doc-tech-stack.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-tech-stack.md))
+##### 8. Item de Tech Stack (path: `.ai-doc/ai-modules/___templates/assets/tmp--global--doc-tech-stack.md`)
 *   **Propósito**: Justificar tecnologias adotadas.
 *   **Blocos**: Por que escolhemos, Como configuramos, Desafios.
 
-##### 9. Test Case / Bug Report ([`tmp--global--doc-test-case.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-test-case.md))
+##### 9. Test Case / Bug Report (path: `.ai-doc/ai-modules/___templates/assets/tmp--global--doc-test-case.md`)
 *   **Propósito**: Padronizar relatos de bugs e casos de teste.
 *   **Blocos**: Cenário, Passos para reproduzir, Evidências, Resultado esperado.
 
@@ -172,17 +183,17 @@ tech-manual/40--entities/entities/transaction.entity.md): Transações Financeir
     - **[`99--tmps/`](99--tmps/)** _(Temporários)_
         - [`README.md`](99--tmps/README.md): Área de arquivos temporários e descartáveis.
         - [`theme.json`](99--tmps/theme.json): Configuração de tema temporária.
-    - **[`.ai-doc/ai-modules/___templates/assets/`](../.ai-doc/ai-modules/___templates/assets/)** _(Templates)_
-        - [`README.md`](../.ai-doc/ai-modules/___templates/assets/README.md): Guia de uso dos templates.
-        - [`TPL--DOC--folder-readme.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md): Template para README de diretório.
-        - [`TPL--DOC--entity.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md): Template para documentação de Entidade.
-        - [`TPL--DOC--tech-pattern.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md): Template para Padrão Técnico.
-        - [`TPL--TASK--feature.md`](../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md): Template para Tarefa ou Feature.
-        - [`TPL--DOC--analysis-rfc.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md): Template para RFC ou Análise Técnica.
-        - [`TPL--DOC--user-guide.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md): Template para Guia do Usuário.
-        - [`TPL--TASK--bug-fix.md`](../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md): Template para Relatório de Bug/Erro.
-        - [`TPL--DOC--business-rule.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md): Template para Regra de Negócio.
-        - [`TPL--DOC--tech-stack.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md): Template para Item de Stack Tecnológica.
+    - **Templates oficiais** (armazenados em `.ai-doc/ai-modules/___templates/assets/`)  
+        - `README.md`: Guia de uso dos templates.  
+        - `tmp--global--doc-folder-readme.md`: Template para README de diretório.  
+        - `tmp--global--doc-entity.md`: Template para documentação de Entidade.  
+        - `tmp--global--doc-tech-pattern.md`: Template para Padrão Técnico.  
+        - `tmp--global--doc-analysis-rfc.md`: Template para RFC ou Análise Técnica.  
+        - `tmp--global--doc-user-guide.md`: Template para Guia do Usuário.  
+        - `tmp--global--doc-business-rule.md`: Template para Regra de Negócio.  
+        - `tmp--global--doc-tech-stack.md`: Template para Item de Stack Tecnológica.  
+        - `tmp--global--doc-test-case.md`: Template para caso de teste / bug.  
+        - `___tasks/template.md`: Template operacional para tasks (usar junto dos metadados).  
 ---
 
 <div align="center">

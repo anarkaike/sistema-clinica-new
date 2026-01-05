@@ -65,4 +65,4 @@ app/Http/Middleware/HandleInertiaRequests.php # Injeta dados globais
 *   [PingCRM (Demo App)](https://github.com/inertiajs/pingcrm)
 
 ### 📘 Documentação Interna Relacionada
-*   [Fluxo de Interação Híbrida](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/interaction-flow.md)
+*   [Fluxo de Interação Híbrida](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/interaction-flow.md)
