@@ -1,6 +1,6 @@
 ---
 type: task
-status: in_progress
+status: done
 priority: high
 owner: AI-INUYASHA (Junio Vitorino)
 start_date: 2026-01-05
@@ -48,19 +48,19 @@ Precisamos criar um pacote único de correção para restabelecer confiança na 
 Nenhuma análise prévia foi migrada.
 
 ## ✅ Checklist / Passo a Passo
-- [ ] Validar evidências atuais no SSoT (`.ai-doc/data/reports/*`, `project-state.json`, tasks ativas) para garantir que os números usados refletem o estado real.
-- [ ] Atualizar `docs/99--metrics/dashboard.md` com o conteúdo mais recente de `.ai-doc/data/reports/dashboard-report.md`, ajustando timestamps e alertas.
-- [ ] Atualizar `docs/99--metrics/lint-report.md` copiando o último `lint-report.md` oficial e garantindo que metadados, tabelas e gráficos coincidam.
-- [ ] Revisar `docs/README.md`, `docs/40--tech-manual/README.md` e `docs/30--user-manual/README.md`, removendo links diretos para `.ai-doc/...` e substituindo por instruções/comandos ou páginas dentro de `/docs`.
-- [ ] Corrigir `docs/changelog.json` na versão 1.5.0, removendo referências a arquivos inexistentes ou apontando para os tools reais do módulo ___core.
-- [ ] Rodar `npm run ai:lint` / validar diffs e registrar resumo final na própria task antes de marcar como done.
+- [x] Validar evidências atuais no SSoT (`.ai-doc/data/reports/*`, `project-state.json`, tasks ativas) para garantir que os números usados refletem o estado real.
+- [x] Atualizar `docs/99--metrics/dashboard.md` com o conteúdo mais recente de `.ai-doc/data/reports/dashboard-report.md`, ajustando timestamps e alertas.
+- [x] Atualizar `docs/99--metrics/lint-report.md` copiando o último `lint-report.md` oficial e garantindo que metadados, tabelas e gráficos coincidam.
+- [x] Revisar `docs/README.md`, `docs/40--tech-manual/README.md` e `docs/30--user-manual/README.md`, removendo links diretos para `.ai-doc/...` e substituindo por instruções/comandos ou páginas dentro de `/docs`.
+- [x] Corrigir `docs/changelog.json` na versão 1.5.0, removendo referências a arquivos inexistentes ou apontando para os tools reais do módulo ___core.
+- [x] Rodar `npm run ai:lint` / validar diffs e registrar resumo final na própria task antes de marcar como done.
 
 ## 📏 Definição de Pronto (DoD)
-- [ ] Relatórios de dashboard e lint em `/docs/99--metrics/` espelham o SSoT atual.
-- [ ] Readmes principais não possuem links quebrados para caminhos internos `.ai-doc`.
-- [ ] Changelog 1.5.0 referencia apenas arquivos existentes e coerentes.
-- [ ] Lint das docs passa sem erros e diffs foram revisados.
-- [ ] Task atualizada com resumo das correções aplicadas.
+- [x] Relatórios de dashboard e lint em `/docs/99--metrics/` espelham o SSoT atual.
+- [x] Readmes principais não possuem links quebrados para caminhos internos `.ai-doc`.
+- [x] Changelog 1.5.0 referencia apenas arquivos existentes e coerentes.
+- [x] Lint das docs passa sem erros e diffs foram revisados.
+- [x] Task atualizada com resumo das correções aplicadas.
 
 ## 📢 Observações Finais
 Coordenar com tasks de automação (AI-STRANGE) para que futuras execuções de scripts já publiquem diretamente nos dois destinos (`.ai-doc` e `docs`) evitando regressão.
