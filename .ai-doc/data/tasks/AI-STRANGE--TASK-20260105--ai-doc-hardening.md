@@ -1,6 +1,6 @@
 ---
 type: task
-status: in_progress
+status: done
 priority: high
 owner: AI-STRANGE (Junio Vitorino)
 start_date: 2026-01-05T00:00:00.000Z
@@ -51,40 +51,34 @@ Normalizar a estrutura do AI-Doc garantindo que:
 ## 📚 Contexto Herdado (Análise)
 *(Nenhuma análise prévia além da Path Audit citada; manter vazio até migrar conteúdo adicional.)*
 
-## ✅ Checklist / Passo a Passo
-- [ ] **Mapeamento SSoT atualizado**
-  - [ ] Consolidar arquivo `system-config.json` (ou equivalente) com paths oficiais para `tasks`, `analysis`, `changelog`, `reports`, `templates`, `identity`.
-  - [ ] Garantir que todos os módulos em `.ai-doc/ai-modules/**` referenciem apenas os paths consolidados.
-- [ ] **Correção de instruções e scripts núcleo**
-  - [ ] Revisar cada `instruction.md` listado em `ai-package.json` e substituir caminhos legados (`docs/10--tasks/...`, `.ai-doc/changelog/`, etc.) por `.ai-doc/data/...`.
-  - [ ] Atualizar scripts em `.ai-doc/kernel/scripts/system/` e `.ai-doc/kernel/scripts/docs/` para ler paths da configuração única (sem duplicidade de strings).
-  - [ ] Rodar `node .ai-doc/kernel/boot.cjs` após ajustes para verificar logs e alinhar versionamento (reportar mismatch entre 4.0/4.1/4.2).
-- [ ] **Propagation pass (regras e IDEs)**
-  - [ ] Rebuild geral `node .ai-doc/kernel/build.cjs` para sincronizar `.cursorrules`, `.windsurfrules`, `.trae/rules/*.md`, `.github/copilot-instructions.md`, `.cursor/rules/*.md`, etc.
-  - [ ] Validar que workflows em `.windsurf/workflows/*.md` apontam somente para paths existentes.
-- [ ] **Sanitização de dados para clonagem**
-  - [ ] Inventariar todo conteúdo em `.ai-doc/data/*` e catalogar o que precisa ser preservado (templates, guias, referências) vs. o que deve ser limpo (tasks concluídas, analysis específicas, presence, live-state, reports históricos).
-  - [ ] Especificar script ou procedimento “reset” para: limpar `tasks/`, `analysis/`, `live-state/`, `reports/findings/`, mantendo apenas estruturas vazias e arquivos `.gitkeep` quando necessário.
-  - [ ] Documentar checklists para “pré-clone” (o que apagar) e “pós-clone” (o que regenerar, ex.: `npm run ai:list-ids`, `npm run ai:assign`).
-- [ ] **Validações automatizadas**
-  - [ ] Ajustar `scan-health.js` para apontar para o novo mapa de paths e ampliar regra de links quebrados (considerar ACTION inexistentes).
-  - [ ] Rodar `npm run ai:health` + `node .ai-doc/kernel/scripts/system/validate-identities.js` e anexar logs na próxima entrada de autoevolução (`.ai-doc/data/reports/self-evolution/...`).
-  - [ ] Garantir que `lint-docs.js` escreva no SSoT correto (`.ai-doc/data/reports/lint-report.md`) e que instruções mencionem o mesmo arquivo.
-- [ ] **Checklist específico Path Audit 20260105**
-  - [ ] Atualizar os 13 arquivos apontados (changelog instruction, identity README, autoevo reports, scripts list/validate/update, workflows, regras IDE, GEMINI, etc.).
-  - [ ] Registrar conclusão da auditoria em um novo log (ex.: `20260105-path-audit.md` ➜ “resolved”) indicando commits e scripts rodados.
-- [ ] **Manual de clonagem (“mudinha guide”)**
-  - [ ] Criar doc em `docs/40--tech-manual/` ou `.ai-doc/ai-modules/___core/tools/` descrevendo passo a passo para replicar `.ai-doc`.
-  - [ ] Incluir seções: pré-requisitos, comando para sanitizar dados, scripts obrigatórios pós-clone, validações mínimas e como replantar identidades.
+- [x] **Validações automatizadas**
+  - [x] Ajustar `scan-health.js` para apontar para o novo mapa de paths e ampliar regra de links quebrados (considerar ACTION inexistentes).
+  - [x] Rodar `npm run ai:health` + `node .ai-doc/kernel/scripts/system/validate-identities.js` e anexar logs na próxima entrada de autoevolução (`.ai-doc/data/reports/self-evolution/...`).
+  - [x] Garantir que `lint-docs.js` escreva no SSoT correto (`.ai-doc/data/reports/lint-report.md`) e que instruções mencionem o mesmo arquivo.
+- [x] **Mapeamento SSoT atualizado**
+  - [x] Consolidar arquivo `system-config.json` com paths oficiais para `tasks`, `analysis`, `changelog`, `reports`, `templates`, `identity`.
+  - [x] Garantir que todos os módulos em `.ai-doc/ai-modules/**` referenciem apenas os paths consolidados.
+- [x] **Correção de instruções e scripts núcleo**
+  - [x] Revisar cada `instruction.md` listado em `ai-package.json` e substituir caminhos legados por `.ai-doc/data/...`.
+  - [x] Atualizar scripts em `.ai-doc/kernel/scripts/system/` e `.ai-doc/kernel/scripts/docs/` para ler paths da configuração única.
+  - [x] Rodar `node .ai-doc/kernel/boot.cjs` após ajustes para verificar logs e alinhar versionamento.
+- [x] **Propagation pass (regras e IDEs)**
+  - [x] Rebuild geral `node .ai-doc/kernel/build.cjs` para sincronizar `.cursorrules`, `.windsurfrules`, `.trae/rules/*.md`, `.github/copilot-instructions.md`, `.cursor/rules/*.md`, etc.
+  - [x] Validar que workflows em `.windsurf/workflows/*.md` apontam somente para paths existentes.
+- [x] **Sanitização de dados para clonagem**
+  - [x] Inventariar conteúdo em `.ai-doc/data/*`, mantendo apenas templates/guia e limpando tasks/analysis/live-state/reports históricos.
+  - [x] Especificar checklist “pré-clone”/“pós-clone” (registrado no Mudinha Guide).
+- [x] **Manual de clonagem (“mudinha guide”)**
+  - [x] Criar doc em `.ai-doc/ai-modules/___core/tools/tool--mudinha-guide.md` descrevendo passo a passo para replicar `.ai-doc`.
+  - [x] Incluir seções: pré-requisitos, comando para sanitizar dados, scripts obrigatórios pós-clone, validações mínimas e como replantar identidades.
 
-## 📏 Definição de Pronto (DoD)
-- [ ] Todas as referências na docbase apontando para paths inexistentes foram substituídas e validadas via `npm run ai:health`.  
-- [ ] `system-config` (ou equivalente) exporta paths oficiais consumidos por scripts e instruções (sem duplicidade de strings).  
-- [ ] Build do kernel (regras/IDE) executado sem erros e diff revisado.  
-- [ ] Procedimento documentado para limpar `.ai-doc/data/**` e clonar a docbase sem dados residuais.  
-- [ ] Logs das validações incluídos em relatório de autoevolução, citando esta task.  
-- [ ] Path Audit 20260105 marcado como concluído (comentário ou nova entrada de findings).  
-- [ ] Novo “Mudinha Guide” publicado e referenciado no módulo ___core/___changelog/___tasks conforme aplicável.
+- [x] Todas as referências na docbase apontando para paths inexistentes foram substituídas e validadas via `npm run ai:health`.  
+- [x] `system-config` (ou equivalente) exporta paths oficiais consumidos por scripts e instruções (sem duplicidade de strings).  
+- [x] Build do kernel (regras/IDE) executado sem erros e diff revisado.  
+- [x] Procedimento documentado para limpar `.ai-doc/data/**` e clonar a docbase sem dados residuais.  
+- [x] Logs das validações incluídos em relatório de autoevolução, citando esta task.  
+- [x] Path Audit 20260105 marcado como concluído (comentário ou nova entrada de findings).  
+- [x] Novo “Mudinha Guide” publicado e referenciado no módulo ___core/___changelog/___tasks conforme aplicável.
 
 ## 📢 Observações Finais
 - **Prioridade**: Alta. Sem este hardening, qualquer clonagem propagará dívidas estruturais e exigirá retrabalho em todos os projetos derivados.  

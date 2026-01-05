@@ -3,6 +3,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import matter from 'gray-matter';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -37,17 +38,16 @@ function listTaskFiles() {
         .map((file) => path.join(TASKS_DIR, file));
 }
 
-function parseFrontmatter(content) {
-    const FRONTMATTER_REGEX = /^---\n([\s\S]+?)\n---/;
-    const match = content.match(FRONTMATTER_REGEX);
-    if (!match) return {};
-    const lines = match[1].split('\n');
-    return lines.reduce((acc, line) => {
-        const [key, ...rest] = line.split(':');
-        if (!key || rest.length === 0) return acc;
-        acc[key.trim()] = rest.join(':').trim();
-        return acc;
-    }, {});
+function parseFrontmatter(fileContent) {
+    try {
+        const parsed = matter(fileContent);
+        return {
+            data: parsed.data ?? {},
+            body: parsed.content ?? ''
+        };
+    } catch {
+        return { data: {}, body: fileContent };
+    }
 }
 
 function extractReferences(content) {
@@ -58,6 +58,18 @@ function extractReferences(content) {
         refs.add(match[1]);
     }
     return Array.from(refs);
+}
+
+function extractLinkReferences(frontmatter) {
+    const refs = [];
+    const links = frontmatter?.links;
+    if (!Array.isArray(links)) return refs;
+    links.forEach((link) => {
+        if (typeof link?.url === 'string' && !link.url.startsWith('http')) {
+            refs.push(link.url.replace(/^\.\//, ''));
+        }
+    });
+    return refs;
 }
 
 function classifyType(filePath) {
@@ -73,6 +85,17 @@ function normalizeId(prefix, value) {
     return `${prefix}-${value.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase()}`;
 }
 
+function addNode(nodes, nodeMap, node) {
+    if (nodeMap.has(node.id)) return nodeMap.get(node.id);
+    nodes.push(node);
+    nodeMap.set(node.id, node);
+    return node;
+}
+
+function relativeToProject(absPath) {
+    return absPath.replace(`${PROJECT_ROOT}/`, '');
+}
+
 function buildGraph() {
     const nodes = [];
     const edges = [];
@@ -80,58 +103,105 @@ function buildGraph() {
 
     const projectState = loadProjectState();
     if (projectState) {
-        const stateNode = {
+        const stateNode = addNode(nodes, nodeMap, {
             id: 'project-state',
             type: 'project_state',
-            title: projectState.current?.sprint_name || 'Estado do Projeto',
-            status: projectState.current?.phase || 'unknown',
-            path: PROJECT_STATE_FILE.replace(`${PROJECT_ROOT}/`, '')
-        };
-        nodes.push(stateNode);
-        nodeMap.set(stateNode.id, stateNode);
+            title: projectState.project_name || 'Estado do Projeto',
+            status: projectState.current_phase || 'unknown',
+            path: relativeToProject(PROJECT_STATE_FILE)
+        });
+
+        if (projectState.sprint) {
+            const sprintNode = addNode(nodes, nodeMap, {
+                id: 'project-sprint',
+                type: 'sprint',
+                title: `Sprint ${projectState.sprint.number}`,
+                status: `${projectState.sprint.start_date} → ${projectState.sprint.end_date}`,
+                goal: projectState.sprint.goal,
+                path: relativeToProject(PROJECT_STATE_FILE)
+            });
+            edges.push({
+                from: sprintNode.id,
+                to: stateNode.id,
+                relation: 'pertence_a',
+                impact: projectState.sprint.goal || 'Sprint corrente'
+            });
+        }
+
+        (projectState.active_epics ?? []).forEach((epicId) => {
+            const epicNode = addNode(nodes, nodeMap, {
+                id: normalizeId('epic', epicId),
+                type: 'epic',
+                title: epicId,
+                status: 'in_progress',
+                path: '.ai-doc/ai-modules/___epics'
+            });
+            edges.push({
+                from: epicNode.id,
+                to: 'project-state',
+                relation: 'guia',
+                impact: 'Epic ativo'
+            });
+        });
     }
 
     const taskFiles = listTaskFiles();
 
     taskFiles.forEach((filePath) => {
-        const content = fs.readFileSync(filePath, 'utf8');
-        const fm = parseFrontmatter(content);
-        const relativePath = filePath.replace(`${PROJECT_ROOT}/`, '');
+        if (path.basename(filePath) === 'README.md') return;
+
+        const raw = fs.readFileSync(filePath, 'utf8');
+        const { data: fm, body } = parseFrontmatter(raw);
+        const relativePath = relativeToProject(filePath);
         const taskId = normalizeId('task', path.basename(filePath, '.md'));
 
-        const taskNode = {
+        const taskNode = addNode(nodes, nodeMap, {
             id: taskId,
             type: 'task',
             title: fm?.title || path.basename(filePath),
             path: relativePath,
             status: fm?.status || 'unknown',
-            owner: fm?.owner || null
-        };
+            owner: fm?.owner || null,
+            priority: fm?.priority || null,
+            epic: fm?.epic_id || fm?.epic || null
+        });
 
-        nodes.push(taskNode);
-        nodeMap.set(taskNode.id, taskNode);
-
-        if (projectState) {
+        if (nodeMap.has('project-state')) {
             edges.push({
                 from: taskNode.id,
                 to: 'project-state',
                 relation: 'alinha_com',
-                impact: projectState.current?.goal || 'Atualiza estado do projeto'
+                impact: projectState?.sprint?.goal || 'Atualiza estado do projeto'
             });
         }
 
-        const references = extractReferences(content);
+        if (taskNode.epic) {
+            const epicNodeId = normalizeId('epic', taskNode.epic);
+            if (nodeMap.has(epicNodeId)) {
+                edges.push({
+                    from: taskNode.id,
+                    to: epicNodeId,
+                    relation: 'contribui_para',
+                    impact: 'Task deste epic'
+                });
+            }
+        }
+
+        const references = [
+            ...extractReferences(body),
+            ...extractLinkReferences(fm)
+        ];
+
         references.forEach((refPath) => {
-            const refId = normalizeId('ref', refPath);
+            const normalizedPath = refPath.replace(/^\.\//, '');
+            const refId = normalizeId('ref', normalizedPath);
             if (!nodeMap.has(refId)) {
-                const refNode = {
+                addNode(nodes, nodeMap, {
                     id: refId,
-                    type: classifyType(refPath),
-                    title: refPath.split('/').pop(),
-                    path: refPath
-                };
-                nodes.push(refNode);
-                nodeMap.set(refNode.id, refNode);
+                    type: classifyType(normalizedPath),
+                    title: normalizedPath.split('/').pop(),
+                    path: normalizedPath
+                });
             }
 
             edges.push({

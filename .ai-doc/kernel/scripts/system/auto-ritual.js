@@ -20,6 +20,8 @@ const executionResults = [];
 const presenceDefaults = readPresenceDefaults();
 const memoryDir = path.join(rootDir, '.ai-doc/data/memory');
 const memoryLogFile = path.join(memoryDir, 'memory-log.md');
+const queueDir = path.join(rootDir, '.ai-doc/queue');
+const queueInboxDir = path.join(queueDir, 'inbox');
 
 const identity =
   cli.identity ||
@@ -58,18 +60,21 @@ function main() {
 
   writeMemoryLog(executionResults);
   printSummary(executionResults);
+  const hasFailures = errors.length > 0;
+
   logAutoConscious({
     identity,
     developer,
     command: 'ai:auto-ritual',
-    phase: errors.length > 0 ? 'alert' : 'end',
-    mood: errors.length === 0 ? '✅ alinhado' : '⚠️ alerta',
+    phase: hasFailures ? 'alert' : 'end',
+    mood: hasFailures ? '⚠️ alerta' : '✅ alinhado',
     focus: 'Ritual Automático',
     signals: buildSignals(executionResults),
-    nextSteps: errors.length === 0 ? 'Seguir para próximos rituais' : 'Revisar etapas sinalizadas',
+    nextSteps: hasFailures ? 'Registrar alerta e revisar etapas falhas' : 'Seguir para próximos rituais',
   });
 
-  if (errors.length > 0) {
+  if (hasFailures) {
+    handleAlerts();
     console.error('\n❌ Ritual automático finalizado com erros.');
     process.exit(1);
   }
@@ -176,6 +181,93 @@ function logMemoryEvent() {
   const fallbackIdentity = presenceDefaults.identity || identity || 'AI-Agent';
   const message = cli.logMessage || `Auto-ritual executado por ${fallbackIdentity} (queue + dashboard + lint)`;
   safeStep('Registrar memory-log', 'node', ['.ai-doc/kernel/scripts/memory/log-event.cjs', message], { allowFailure: true });
+}
+
+function handleAlerts() {
+  if (cli.skipAlerts) {
+    console.log('⏭️  Alertas automáticos ignorados (--skip-alerts).');
+    recordSkip('Criar alerta na queue', 'Ignorado via --skip-alerts');
+    recordSkip('Postar alerta no Coffee-Break', 'Ignorado via --skip-alerts');
+    return;
+  }
+
+  const failedSteps = executionResults.filter((step) => step.outcome === 'failure');
+  if (failedSteps.length === 0) {
+    return;
+  }
+
+  if (!cli.skipQueueAlert) {
+    createQueueAlertEntry(failedSteps);
+  } else {
+    recordSkip('Criar alerta na queue', 'Ignorado via --skip-queue-alert');
+  }
+
+  if (!cli.skipCoffeeAlert) {
+    postCoffeeBreakAlert(failedSteps);
+  } else {
+    recordSkip('Postar alerta no Coffee-Break', 'Ignorado via --skip-coffee-alert');
+  }
+}
+
+function createQueueAlertEntry(failedSteps) {
+  ensureQueueStructure();
+  const timestamp = new Date().toISOString();
+  const basename = `${timestamp.slice(0, 19).replace(/[:T]/g, '').replace(/-/g, '')}`;
+  const fileName = `${timestamp.slice(0, 10)}--AUTO--ritual-alert-${basename}.md`;
+  const filePath = path.join(queueInboxDir, fileName);
+
+  const failuresMd = failedSteps
+    .map(
+      (step, index) =>
+        `${index + 1}. **${step.name}**\n   - stderr: ${step.stderr || '—'}\n   - stdout: ${step.stdout || '—'}`,
+    )
+    .join('\n');
+
+  const content = [
+    '---',
+    'type: queue-inbox',
+    'source: ai:auto-ritual',
+    `created_at: ${timestamp}`,
+    `identity: ${identity}`,
+    `developer: ${developer}`,
+    '---',
+    '',
+    '# Ritual Automático — Falhas detectadas',
+    '',
+    '## Contexto',
+    '- Script: `npm run ai:auto-ritual`',
+    `- Persona: ${identity}`,
+    `- Dev: ${developer}`,
+    '',
+    '## Etapas com erro',
+    failuresMd,
+    '',
+    '## Próximas ações sugeridas',
+    '- Revisar logs acima e executar correções.',
+    '- Reprocessar queue/dashboard/lint após ajustes.',
+  ].join('\n');
+
+  fs.writeFileSync(filePath, content, 'utf-8');
+  console.log(`📥 Alerta registrado em ${path.relative(rootDir, filePath)}`);
+}
+
+function postCoffeeBreakAlert(failedSteps) {
+  const failedNames = failedSteps.map((step) => step.name).join(', ');
+  const payload = JSON.stringify({
+    agent: identity,
+    mood: '⚠️ alerta',
+    message: `Auto-ritual falhou em ${failedNames}. Abri alerta na queue.`,
+    focus: 'Ritual Automático',
+    task: cli.task || presenceDefaults.task || null,
+    links: cli.coffeeLinks || [],
+  });
+
+  safeStep(
+    'Postar alerta no Coffee-Break',
+    'node',
+    ['.ai-doc/kernel/scripts/social/post.js', '--json', payload],
+    { allowFailure: true },
+  );
 }
 
 function safeStep(label, command, args = [], options = {}) {

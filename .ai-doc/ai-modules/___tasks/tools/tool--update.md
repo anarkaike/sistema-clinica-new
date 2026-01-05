@@ -14,7 +14,7 @@ type: action
 
 ### 1. 📊 Coleta
 
-Varra a pasta `.ai-doc/data/tasks/33--in-dev/`.
+Varra a pasta `.ai-doc/data/tasks/`.
 
 ### 2. 📋 Relatório
 

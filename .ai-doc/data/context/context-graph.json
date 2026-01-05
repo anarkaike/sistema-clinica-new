@@ -1,36 +1,37 @@
 {
-  "generated_at": "2026-01-05T06:29:00.822Z",
+  "generated_at": "2026-01-05T19:14:04.386Z",
   "nodes": [
     {
       "id": "project-state",
       "type": "project_state",
-      "title": "Estado do Projeto",
-      "status": "unknown",
+      "title": "Sistema Clínica",
+      "status": "Wave 1 - AI-GAARA",
       "path": ".ai-doc/data/memory/project-state.json"
     },
     {
-      "id": "task-ai-inuyasha-task-20260104-dependency-audit-followup",
-      "type": "task",
-      "title": "Avaliar próximas ações do npm audit (Vitest/Quill)",
-      "path": ".ai-doc/data/tasks/AI-INUYASHA--TASK-20260104-dependency-audit-followup.md",
-      "status": "in_progress",
-      "owner": "AI-INUYASHA"
+      "id": "project-sprint",
+      "type": "sprint",
+      "title": "Sprint 5",
+      "status": "2026-01-04 → 2026-01-18",
+      "goal": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria",
+      "path": ".ai-doc/data/memory/project-state.json"
     },
     {
-      "id": "task-ai-jay-task-20260104-processar-queue",
-      "type": "task",
-      "title": "AI-JAY--TASK-20260104-processar-queue.md",
-      "path": ".ai-doc/data/tasks/AI-JAY--TASK-20260104-processar-queue.md",
+      "id": "epic-epic-2026-wave-1-ai-gaara",
+      "type": "epic",
+      "title": "EPIC-2026-WAVE-1-AI-GAARA",
       "status": "in_progress",
-      "owner": "AI-JAY (Auto)"
+      "path": ".ai-doc/ai-modules/___epics"
     },
     {
-      "id": "task-ai-jay-task-20260104-zerar-lint-report",
+      "id": "task-ai-inuyasha-task-20260105-sanear-docs-inconsistencias",
       "type": "task",
-      "title": "AI-JAY--TASK-20260104-zerar-lint-report.md",
-      "path": ".ai-doc/data/tasks/AI-JAY--TASK-20260104-zerar-lint-report.md",
-      "status": "in_progress",
-      "owner": "AI-JAY (Auto)"
+      "title": "AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
+      "path": ".ai-doc/data/tasks/AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
+      "status": "done",
+      "owner": "AI-INUYASHA (Junio Vitorino)",
+      "priority": "high",
+      "epic": "EPIC-2026-WAVE-1-AI-GAARA"
     },
     {
       "id": "task-ai-orionzen-task-20260105-autonomia-operacional",
@@ -38,7 +39,9 @@
       "title": "AI-ORIONZEN--TASK-20260105--autonomia-operacional.md",
       "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--autonomia-operacional.md",
       "status": "in_progress",
-      "owner": "AI-ORIONZEN (Junio Vitorino)"
+      "owner": "AI-OrionZen (Junio Vitorino)",
+      "priority": "high",
+      "epic": "EPIC-KERNEL-AUTOEVOLUCAO"
     },
     {
       "id": "task-ai-orionzen-task-20260105-contexto-cognitivo",
@@ -46,7 +49,45 @@
       "title": "AI-ORIONZEN--TASK-20260105--contexto-cognitivo.md",
       "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--contexto-cognitivo.md",
       "status": "in_progress",
-      "owner": "AI-ORIONZEN (Junio Vitorino)"
+      "owner": "AI-ORIONZEN (Junio Vitorino)",
+      "priority": "medium",
+      "epic": null
+    },
+    {
+      "id": "ref-ai-doc-data-memory-project-state-json",
+      "type": "doc",
+      "title": "project-state.json",
+      "path": ".ai-doc/data/memory/project-state.json"
+    },
+    {
+      "id": "ref-ai-doc-ai-modules-epics-instruction-md",
+      "type": "doc",
+      "title": "instruction.md",
+      "path": ".ai-doc/ai-modules/___epics/instruction.md"
+    },
+    {
+      "id": "ref-ai-doc-ai-modules-tasks-instruction-md",
+      "type": "doc",
+      "title": "instruction.md",
+      "path": ".ai-doc/ai-modules/___tasks/instruction.md"
+    },
+    {
+      "id": "ref-docs-40-tech-manual-readme-md",
+      "type": "doc",
+      "title": "README.md",
+      "path": "docs/40--tech-manual/README.md"
+    },
+    {
+      "id": "ref-ai-doc-data-tasks-ai-orionzen-task-20260105-autonomia-operacional-md",
+      "type": "doc",
+      "title": "AI-ORIONZEN--TASK-20260105--autonomia-operacional.md",
+      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--autonomia-operacional.md"
+    },
+    {
+      "id": "ref-ai-doc-data-tasks-ai-orionzen-task-20260105-qualidade-proativa-md",
+      "type": "doc",
+      "title": "AI-ORIONZEN--TASK-20260105--qualidade-proativa.md",
+      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md"
     },
     {
       "id": "task-ai-orionzen-task-20260105-qualidade-proativa",
@@ -54,31 +95,9 @@
       "title": "AI-ORIONZEN--TASK-20260105--qualidade-proativa.md",
       "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md",
       "status": "in_progress",
-      "owner": "AI-ORIONZEN (Junio Vitorino)"
-    },
-    {
-      "id": "task-ai-orionzen-task-20260105-ai-doc-hardening",
-      "type": "task",
-      "title": "AI-ORIONZEN--TASK-20260105-ai-doc-hardening.md",
-      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-ai-doc-hardening.md",
-      "status": "in_progress",
-      "owner": "AI-OrionZen"
-    },
-    {
-      "id": "task-ai-orionzen-task-20260105-auto-evolution-fronts",
-      "type": "task",
-      "title": "AI-ORIONZEN--TASK-20260105-auto-evolution-fronts.md",
-      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-auto-evolution-fronts.md",
-      "status": "in_progress",
-      "owner": "AI-OrionZen (Junio Vitorino)"
-    },
-    {
-      "id": "task-ai-orionzen-task-20260105-autonomia-operacional",
-      "type": "task",
-      "title": "AI-ORIONZEN--TASK-20260105-autonomia-operacional.md",
-      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-autonomia-operacional.md",
-      "status": "in_progress",
-      "owner": "AI-OrionZen (Junio Vitorino)"
+      "owner": "AI-ORIONZEN (Junio Vitorino)",
+      "priority": "medium",
+      "epic": null
     },
     {
       "id": "task-ai-orionzen-task-20260105-diagnosticos-proativos",
@@ -86,7 +105,9 @@
       "title": "AI-ORIONZEN--TASK-20260105-diagnosticos-proativos.md",
       "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-diagnosticos-proativos.md",
       "status": "in_progress",
-      "owner": "AI-OrionZen (Junio Vitorino)"
+      "owner": "AI-OrionZen (Junio Vitorino)",
+      "priority": "high",
+      "epic": "EPIC-KERNEL-AUTOEVOLUCAO"
     },
     {
       "id": "task-ai-orionzen-task-20260105-integracao-mcp-clickup",
@@ -94,15 +115,9 @@
       "title": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
       "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
       "status": "in_progress",
-      "owner": "AI-OrionZen (Junio Vitorino)"
-    },
-    {
-      "id": "task-ai-rick-task-20260104-poc-vitest4",
-      "type": "task",
-      "title": "AI-RICK--TASK-20260104-poc-vitest4.md",
-      "path": ".ai-doc/data/tasks/AI-RICK--TASK-20260104-poc-vitest4.md",
-      "status": "in_progress",
-      "owner": "AI-RICK (Junio Vitorino)"
+      "owner": "AI-OrionZen (Junio Vitorino)",
+      "priority": "high",
+      "epic": "EPIC-KERNEL-AUTOEVOLUCAO"
     },
     {
       "id": "task-ai-strange-task-20260105-ai-doc-hardening",
@@ -110,115 +125,107 @@
       "title": "AI-STRANGE--TASK-20260105--ai-doc-hardening.md",
       "path": ".ai-doc/data/tasks/AI-STRANGE--TASK-20260105--ai-doc-hardening.md",
       "status": "in_progress",
-      "owner": "AI-STRANGE (Junio Vitorino)"
-    },
-    {
-      "id": "task-ai-strange-task-20260105-docs-automation",
-      "type": "task",
-      "title": "AI-STRANGE--TASK-20260105-docs-automation.md",
-      "path": ".ai-doc/data/tasks/AI-STRANGE--TASK-20260105-docs-automation.md",
-      "status": "in_progress",
-      "owner": "AI-STRANGE (Junio Vitorino)"
-    },
-    {
-      "id": "task-readme",
-      "type": "task",
-      "title": "README.md",
-      "path": ".ai-doc/data/tasks/README.md",
-      "status": "unknown",
-      "owner": null
+      "owner": "AI-STRANGE (Junio Vitorino)",
+      "priority": "high",
+      "epic": "EPIC-ai-kernel-hardening"
     }
   ],
   "edges": [
     {
-      "from": "task-ai-inuyasha-task-20260104-dependency-audit-followup",
+      "from": "project-sprint",
       "to": "project-state",
-      "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
+      "relation": "pertence_a",
+      "impact": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria"
     },
     {
-      "from": "task-ai-jay-task-20260104-processar-queue",
+      "from": "epic-epic-2026-wave-1-ai-gaara",
       "to": "project-state",
-      "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
+      "relation": "guia",
+      "impact": "Epic ativo"
     },
     {
-      "from": "task-ai-jay-task-20260104-zerar-lint-report",
+      "from": "task-ai-inuyasha-task-20260105-sanear-docs-inconsistencias",
       "to": "project-state",
       "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
+      "impact": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria"
+    },
+    {
+      "from": "task-ai-inuyasha-task-20260105-sanear-docs-inconsistencias",
+      "to": "epic-epic-2026-wave-1-ai-gaara",
+      "relation": "contribui_para",
+      "impact": "Task deste epic"
     },
     {
       "from": "task-ai-orionzen-task-20260105-autonomia-operacional",
       "to": "project-state",
       "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
+      "impact": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria"
     },
     {
       "from": "task-ai-orionzen-task-20260105-contexto-cognitivo",
       "to": "project-state",
       "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
+      "impact": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-contexto-cognitivo",
+      "to": "ref-ai-doc-data-memory-project-state-json",
+      "relation": "referencia",
+      "impact": "Contexto cruzado"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-contexto-cognitivo",
+      "to": "ref-ai-doc-ai-modules-epics-instruction-md",
+      "relation": "referencia",
+      "impact": "Contexto cruzado"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-contexto-cognitivo",
+      "to": "ref-ai-doc-ai-modules-tasks-instruction-md",
+      "relation": "referencia",
+      "impact": "Contexto cruzado"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-contexto-cognitivo",
+      "to": "ref-docs-40-tech-manual-readme-md",
+      "relation": "referencia",
+      "impact": "Contexto cruzado"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-contexto-cognitivo",
+      "to": "ref-ai-doc-data-tasks-ai-orionzen-task-20260105-autonomia-operacional-md",
+      "relation": "referencia",
+      "impact": "Contexto cruzado"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-contexto-cognitivo",
+      "to": "ref-ai-doc-data-tasks-ai-orionzen-task-20260105-qualidade-proativa-md",
+      "relation": "referencia",
+      "impact": "Contexto cruzado"
     },
     {
       "from": "task-ai-orionzen-task-20260105-qualidade-proativa",
       "to": "project-state",
       "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
-    },
-    {
-      "from": "task-ai-orionzen-task-20260105-ai-doc-hardening",
-      "to": "project-state",
-      "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
-    },
-    {
-      "from": "task-ai-orionzen-task-20260105-auto-evolution-fronts",
-      "to": "project-state",
-      "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
-    },
-    {
-      "from": "task-ai-orionzen-task-20260105-autonomia-operacional",
-      "to": "project-state",
-      "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
+      "impact": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria"
     },
     {
       "from": "task-ai-orionzen-task-20260105-diagnosticos-proativos",
       "to": "project-state",
       "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
+      "impact": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria"
     },
     {
       "from": "task-ai-orionzen-task-20260105-integracao-mcp-clickup",
       "to": "project-state",
       "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
-    },
-    {
-      "from": "task-ai-rick-task-20260104-poc-vitest4",
-      "to": "project-state",
-      "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
+      "impact": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria"
     },
     {
       "from": "task-ai-strange-task-20260105-ai-doc-hardening",
       "to": "project-state",
       "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
-    },
-    {
-      "from": "task-ai-strange-task-20260105-docs-automation",
-      "to": "project-state",
-      "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
-    },
-    {
-      "from": "task-readme",
-      "to": "project-state",
-      "relation": "alinha_com",
-      "impact": "Atualiza estado do projeto"
+      "impact": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria"
     }
   ]
 }

@@ -35,6 +35,11 @@ description: Resposta completa para coding/tasks explicativas.
 
 ---
 
+## 🔗 **Contexto Cruzado & Recomendações**
+{{CONTEXT_BLOCK}}
+
+---
+
 ## 🗺️ **Controle de Progresso**
 - ☐ {{PROGRESS_ITEM_1}} ✨
 - ☐ {{PROGRESS_ITEM_2}} 💡

@@ -547,7 +547,7 @@ Estas ações afetam o próprio comportamento do Agente:
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task aberta em `.ai-doc/data/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task ativa na fila única `.ai-doc/data/tasks/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `../___tasks/tools/tool--execute.md`
@@ -579,7 +579,7 @@ Estas ações afetam o próprio comportamento do Agente:
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
@@ -882,7 +882,7 @@ node .ai-doc/kernel/scripts/migrations/migrate-template-type.js
    - Compare `system_version` em `.ai-doc/ai-package.json` vs `.ai-doc/ai-instructions.md`.
    - Garanta que os scripts essenciais existem em `.ai-doc/kernel/scripts/system/`.
 3. **Tasks & Análises**
-   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks em `33--in-dev/`.
+   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks na raiz da fila (`.ai-doc/data/tasks/`).
    - Consulte `.ai-doc/data/analysis/findings/` para alertas ativos.
 4. **Changelog**
    - Abra `.ai-doc/data/changelog/changelog.json` e valide `current_version`.
@@ -1376,7 +1376,7 @@ type: action
 
 ### 1. 🔍 Seleção da Task
 
-1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/33--in-dev/`.
+1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/`.
 2.  Peça para o usuário selecionar qual task será trabalhada.
 
 ### 2. 📥 Contextualização
@@ -1516,7 +1516,7 @@ type: action
 
 ### 1. 📊 Coleta
 
-Varra a pasta `.ai-doc/data/tasks/33--in-dev/`.
+Varra a pasta `.ai-doc/data/tasks/`.
 
 ### 2. 📋 Relatório
 
@@ -1776,7 +1776,7 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 ---
 
 ## ⚙️ Pré-Requisitos
-1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.  
+1. Task ativa registrada em `.ai-doc/data/tasks/`.  
 2. Planos/análises atualizados em `.ai-doc/data/analysis/`.  
 3. Ambiente com Node.js disponível para rodar os scripts.
 
@@ -2801,7 +2801,7 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 3. **Execução & Evidências** – ações realizadas, arquivos tocados (`@arquivo#L1-L20`), logs, comandos.
 4. **Decisões & Trade-offs** – motivos, impactos, alternativas descartadas.
 5. **Próximos Passos & Perguntas Abertas** – plano acionável + dúvidas para o usuário/time.
-6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/33--in-dev/...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
+6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
 7. **Auto Consciência** – bloco obrigatório listando insights de autoaperfeiçoamento (diagnósticos, correções futuras, automações ou tasks a criar) para mostrar a evolução contínua do agente.
 
 > Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.
