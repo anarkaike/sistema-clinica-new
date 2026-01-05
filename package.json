@@ -63,6 +63,7 @@
     "ai:active-state:sync": "node .ai-doc/ai-modules/___analysis/scripts/active-state/sync-active-state.js",
     "ai:presence": "node .ai-doc/kernel/scripts/system/presence.js",
     "ai:scan-proactive": "node .ai-doc/kernel/scripts/analysis/scan-proactive.js",
+    "ai:context:sync": "node .ai-doc/kernel/scripts/context/sync-graph.js",
     "ai:clickup-sync": "node .ai-doc/kernel/scripts/system/clickup-sync.js",
     "ai:clickup-merge": "node .ai-doc/kernel/scripts/system/clickup-merge.js",
     "ai:presence:stop-all": "node .ai-doc/kernel/scripts/system/presence.js stop --all",
