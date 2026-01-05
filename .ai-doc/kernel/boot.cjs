@@ -27,7 +27,12 @@ manifest.modules.forEach(mod => {
 
 ensureQueueDirs();
 reportQueueStatus();
-runValidation();
+const validationOk = runValidation();
+
+if (!validationOk) {
+    console.error('❌ Kernel não inicializado devido a problemas na validação. Corrija e rode novamente.');
+    process.exit(1);
+}
 
 console.log('✅ Kernel Ready.');
 
@@ -80,14 +85,15 @@ function runValidation() {
     const validateScript = path.join(rootDir, '.ai-doc/kernel/scripts/memory/validate.cjs');
     if (!fs.existsSync(validateScript)) {
         console.warn('⚠️ Script de validação não encontrado, pulei esta etapa.');
-        return;
+        return true;
     }
 
     console.log('🔍 Executando validação do AI Kernel...');
     const result = spawnSync('node', [validateScript], { stdio: 'inherit' });
     if (result.status !== 0) {
         console.warn('⚠️ Validação reportou problemas. Revise os logs acima.');
-    } else {
-        console.log('🧾 Validação concluída sem problemas.');
+        return false;
     }
+    console.log('🧾 Validação concluída sem problemas.');
+    return true;
 }

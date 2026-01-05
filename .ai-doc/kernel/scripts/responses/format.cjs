@@ -78,7 +78,11 @@ function loadData(opts) {
         payload[key] = value;
     });
 
-    return ensureAutoConsciousness(payload);
+    if (opts.autoConsciousness) {
+        return ensureAutoConsciousness(payload);
+    }
+
+    return payload;
 }
 
 function ensureAutoConsciousness(payload) {
@@ -118,7 +122,8 @@ function parseArgs(argv) {
         template: 'default',
         dataFile: null,
         outFile: null,
-        setValues: {}
+        setValues: {},
+        autoConsciousness: true
     };
 
     for (let i = 0; i < argv.length; i += 1) {
@@ -143,6 +148,10 @@ function parseArgs(argv) {
             i += 1;
         } else if (arg.startsWith('--set=')) {
             applySet(arg.split('=')[1], opts.setValues);
+        } else if (arg === '--auto-consciousness') {
+            opts.autoConsciousness = true;
+        } else if (arg === '--no-auto-consciousness') {
+            opts.autoConsciousness = false;
         }
     }
 

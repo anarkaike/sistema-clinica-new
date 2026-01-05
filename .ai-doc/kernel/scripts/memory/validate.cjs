@@ -129,6 +129,32 @@ function validateAdditionalModules() {
                 { path: '.ai-doc/ai-modules/___analysis/templates/tech-profile.json', type: 'file' },
                 { path: '.ai-doc/ai-modules/___analysis/tools', type: 'dir' }
             ]
+        },
+        {
+            name: '___laravel',
+            requirements: [
+                { path: '.ai-doc/ai-modules/___laravel', type: 'dir' },
+                { path: '.ai-doc/ai-modules/___laravel/instruction.md', type: 'file' },
+                { path: '.ai-doc/ai-modules/___laravel/tools', type: 'dir' }
+            ]
+        },
+        {
+            name: '___templates',
+            requirements: [
+                { path: '.ai-doc/ai-modules/___templates/assets', type: 'dir' },
+                { path: '.ai-doc/ai-modules/___templates/assets/README.md', type: 'file' }
+            ]
+        },
+        {
+            name: '___reports (scripts)',
+            requirements: [
+                { path: '.ai-doc/kernel/scripts/reports', type: 'dir' },
+                { path: '.ai-doc/kernel/scripts/reports/generate-dashboard.js', type: 'file' },
+                { path: '.ai-doc/kernel/scripts/reports/analyze-project.js', type: 'file' },
+                { path: '.ai-doc/kernel/scripts/reports/tasks-movement-report.js', type: 'file' },
+                { path: '.ai-doc/kernel/scripts/reports/clean-reports.js', type: 'file' },
+                { path: '.ai-doc/kernel/scripts/reports/publish-lint-report.js', type: 'file' }
+            ]
         }
     ];
 

@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { updateFileWithMarkers } from '../_core/utils/file-manager.js';
 
 // Importa as integrações
 import windsurf from './ide-integrations/windsurf.js';
@@ -15,6 +16,8 @@ const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '../../../../');
 const aiInstructionsPath = path.join(projectRoot, '.ai-doc/ai-instructions.md');
 const aiModulesDir = path.join(projectRoot, '.ai-doc/ai-modules');
+const docTemplatesDir = path.join(projectRoot, 'docs/99--tmps');
+const identificationsDir = path.join(projectRoot, 'docs/10--tasks/11--coffe-break/identifications');
 const windsurfWorkflowsDir = path.join(projectRoot, '.windsurf/workflows');
 
 // Lista de integrações ativas
@@ -131,6 +134,104 @@ description: ${desc}
     });
 }
 
+function getDocTargets() {
+    return [
+        {
+            label: 'GEMINI Prompt',
+            path: path.join(projectRoot, 'GEMINI.md'),
+            type: 'markdown',
+            startMarker: '<!-- AI-DOC-INSTRUCTIONS:START -->',
+            endMarker: '<!-- AI-DOC-INSTRUCTIONS:END -->'
+        },
+        {
+            label: 'Responses Partial Footer',
+            path: path.join(projectRoot, '.ai-doc/ai-modules/___responses/_partial-footer.md'),
+            type: 'markdown',
+            startMarker: '<!-- AI-DOC-INSTRUCTIONS:START -->',
+            endMarker: '<!-- AI-DOC-INSTRUCTIONS:END -->'
+        },
+        {
+            label: 'Task Protocol (New Task)',
+            path: path.join(docTemplatesDir, 'contexts/tasks/work/ai--action--new-task.md'),
+            type: 'markdown',
+            startMarker: '<!-- AI-DOC-INSTRUCTIONS:START -->',
+            endMarker: '<!-- AI-DOC-INSTRUCTIONS:END -->'
+        },
+        {
+            label: 'Task Protocol (Work on Task)',
+            path: path.join(docTemplatesDir, 'contexts/tasks/work/ai--action--work-on-task.md'),
+            type: 'markdown',
+            startMarker: '<!-- AI-DOC-INSTRUCTIONS:START -->',
+            endMarker: '<!-- AI-DOC-INSTRUCTIONS:END -->'
+        },
+        {
+            label: 'Task Protocol (Status)',
+            path: path.join(docTemplatesDir, 'contexts/tasks/work/ai--action--task-status.md'),
+            type: 'markdown',
+            startMarker: '<!-- AI-DOC-INSTRUCTIONS:START -->',
+            endMarker: '<!-- AI-DOC-INSTRUCTIONS:END -->'
+        },
+        {
+            label: 'Task Protocol (New Task from Analysis)',
+            path: path.join(docTemplatesDir, 'contexts/tasks/work/ai--action--new-task-from-analysis.md'),
+            type: 'markdown',
+            startMarker: '<!-- AI-DOC-INSTRUCTIONS:START -->',
+            endMarker: '<!-- AI-DOC-INSTRUCTIONS:END -->'
+        },
+        {
+            label: 'Identity Protocol (Switch Codename)',
+            path: path.join(docTemplatesDir, 'contexts/ias/ai--action--switch-codename.md'),
+            type: 'markdown',
+            startMarker: '<!-- AI-DOC-INSTRUCTIONS:START -->',
+            endMarker: '<!-- AI-DOC-INSTRUCTIONS:END -->'
+        },
+        {
+            label: 'Queue Protocol (Go Task)',
+            path: path.join(docTemplatesDir, 'contexts/tasks/queue/ai--action--go-task.md'),
+            type: 'markdown',
+            startMarker: '<!-- AI-DOC-INSTRUCTIONS:START -->',
+            endMarker: '<!-- AI-DOC-INSTRUCTIONS:END -->'
+        },
+        {
+            label: 'Memory Module Instruction',
+            path: path.join(projectRoot, '.ai-doc/ai-modules/___memory/instruction.md'),
+            type: 'markdown',
+            startMarker: '<!-- AI-DOC-INSTRUCTIONS:START -->',
+            endMarker: '<!-- AI-DOC-INSTRUCTIONS:END -->'
+        },
+        {
+            label: 'Queue Module Instruction',
+            path: path.join(projectRoot, '.ai-doc/ai-modules/___queue/instruction.md'),
+            type: 'markdown',
+            startMarker: '<!-- AI-DOC-INSTRUCTIONS:START -->',
+            endMarker: '<!-- AI-DOC-INSTRUCTIONS:END -->'
+        },
+        {
+            label: 'Changelog Module Instruction',
+            path: path.join(projectRoot, '.ai-doc/ai-modules/___changelog/instruction.md'),
+            type: 'markdown',
+            startMarker: '<!-- AI-DOC-INSTRUCTIONS:START -->',
+            endMarker: '<!-- AI-DOC-INSTRUCTIONS:END -->'
+        }
+    ];
+}
+
+function injectInstructionsIntoDocs(docTargets, instructions) {
+    docTargets.forEach(target => {
+        try {
+            console.log(`\n📝 Updating ${target.label}`);
+            updateFileWithMarkers(
+                target.path,
+                instructions,
+                target.startMarker,
+                target.endMarker
+            );
+        } catch (error) {
+            console.error(`❌ Falha ao atualizar ${target.label}:`, error.message);
+        }
+    });
+}
+
 try {
     // 1. Lê a Fonte da Verdade (SSoT)
     if (!fs.existsSync(aiInstructionsPath)) {
@@ -144,18 +245,21 @@ try {
     const finalInstructions = masterInstructions.replace('<!-- DYNAMIC_WORKFLOWS -->', workflowsTable);
     generateWindsurfWorkflows(toolFiles);
 
-    // 2. Executa cada integração
+    // 2. Injeta instruções em documentos base e presets
+    const docTargets = getDocTargets();
+    injectInstructionsIntoDocs(docTargets, finalInstructions);
+
+    // 3. Executa integrações de IDE
     for (const integration of INTEGRATIONS) {
         try {
             console.log(`\n🔌 Running integration: ${integration.name}`);
             integration.update(projectRoot, finalInstructions);
         } catch (err) {
             console.error(`❌ Falha na integração ${integration.name}:`, err.message);
-            // Não para o loop, tenta as próximas
         }
     }
 
-    console.log('\n✅ AI Rules synchronization complete across all configured IDEs.');
+    console.log('\n✅ AI Rules synchronization complete across all configured destinations.');
 
 } catch (error) {
     console.error('🔥 Critical Error:', error);
