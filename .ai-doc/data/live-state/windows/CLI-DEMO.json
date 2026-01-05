@@ -1,0 +1,16 @@
+{
+  "window_id": "CLI-DEMO",
+  "active_session": {
+    "persona": "AI-RICK",
+    "session_id": "AI-RICK-CLI-DEMO-1767650284472",
+    "assigned_at": "2026-01-05T21:58:04.463Z",
+    "last_seen": "2026-01-05T21:58:04.463Z",
+    "status": "active",
+    "mode": "auto",
+    "dev": "unknown-dev",
+    "updated_at": "2026-01-05T21:58:04.472Z"
+  },
+  "last_session": null,
+  "history": [],
+  "updated_at": "2026-01-05T21:58:04.472Z"
+}

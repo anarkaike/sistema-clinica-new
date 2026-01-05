@@ -1,14 +1,15 @@
 # Persona Live State
 
-Atualizado em: 2026-01-05T21:07:12.996Z
+Atualizado em: 2026-01-05T21:29:36.993Z
 
 ## AI-RICK
 - Dev: Junio Vitorino
-- Status: locked
-- Window: winds-1
-- Session: AI-RICK-winds-1-1767578139228-89471c00
+- Status: idle
+- Window: -
+- Session: -
 - Assigned at: 2026-01-05T01:55:39.227Z
-- Last seen: 2026-01-05T01:55:39.227Z
+- Last seen: 2026-01-05T21:29:36.991Z
+- Última sessão: AI-RICK-winds-1-1767578139228-89471c00 (ended: 2026-01-05T21:29:36.991Z)
 
 ## AI-JAY
 - Dev: Junio Vitorino

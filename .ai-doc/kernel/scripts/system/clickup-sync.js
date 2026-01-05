@@ -209,9 +209,23 @@ async function main() {
         });
     }
 
-    await writeCache(snapshots);
-    appendMemoryLog(operations, snapshots);
-    printSummary(operations, snapshots);
+    await writeCache({
+        remoteSnapshots: snapshots,
+        localSummary,
+        mode: 'remote',
+    });
+    appendMemoryLog({
+        operations,
+        remoteSnapshots: snapshots,
+        localSummary,
+        mode: 'remote',
+    });
+    printSummary({
+        operations,
+        remoteSnapshots: snapshots,
+        localSummary,
+        mode: 'remote',
+    });
     logAutoConscious({
         identity,
         developer,
@@ -219,7 +233,12 @@ async function main() {
         phase: operations.skipped.length ? 'alert' : 'end',
         mood: operations.skipped.length ? '⚠️ vigilante' : '✅ alinhado',
         focus: 'MCP ↔ ClickUp',
-        signals: buildFinalSignals(operations, snapshots),
+        signals: buildFinalSignals({
+            operations,
+            remoteSnapshots: snapshots,
+            localSummary,
+            mode: 'remote',
+        }),
         nextSteps: operations.skipped.length
             ? 'Revisar itens ignorados/400 no ClickUp'
             : 'Seguir com próximos rituais',

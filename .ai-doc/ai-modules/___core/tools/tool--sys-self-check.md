@@ -12,7 +12,7 @@
    - Compare `system_version` em `.ai-doc/ai-package.json` vs `.ai-doc/ai-instructions.md`.
    - Garanta que os scripts essenciais existem em `.ai-doc/kernel/scripts/system/`.
 3. **Tasks & Análises**
-   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks em `33--in-dev/`.
+   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks na fila única (`.ai-doc/data/tasks/`).
    - Consulte `.ai-doc/data/analysis/findings/` para alertas ativos.
 4. **Changelog**
    - Abra `.ai-doc/data/changelog/changelog.json` e valide `current_version`.

@@ -14,7 +14,8 @@ const path = require('path');
 
 const rootDir = path.resolve(__dirname, '../../../..');
 const reportsDir = path.join(rootDir, '.ai-doc', 'data', 'reports');
-const queueDir = path.join(rootDir, '.ai-doc', 'queue');
+const { resolveQueuePaths } = require('../_core/utils/scheduler.cjs');
+const { queueDir, queueInboxDir } = resolveQueuePaths(rootDir);
 const tasksDir = path.join(rootDir, '.ai-doc', 'data', 'tasks');
 const analysisDir = path.join(rootDir, '.ai-doc', 'data', 'analysis');
 const presencePath = path.join(rootDir, '.ai-doc', 'data', 'live-state', 'presence.json');
@@ -60,7 +61,7 @@ function analyzeLintReport() {
 
 function analyzeQueue() {
     const queuePath = path.join(queueDir, 'queue.md');
-    const inboxPath = path.join(queueDir, 'inbox');
+    const inboxPath = queueInboxDir;
 
     const queueContent = readFileIfExists(queuePath);
     const inboxFiles = fs.existsSync(inboxPath)

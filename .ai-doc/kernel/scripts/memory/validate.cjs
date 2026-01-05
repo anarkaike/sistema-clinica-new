@@ -6,9 +6,12 @@
 
 const fs = require('fs');
 const path = require('path');
+const schedulerUtils = require('../_core/utils/scheduler.cjs');
 
 const root = path.resolve(__dirname, '../../../..');
 const memoryDir = path.join(root, '.ai-doc/data/memory');
+const { resolveQueuePaths } = schedulerUtils;
+const queuePaths = resolveQueuePaths(root);
 
 let hasError = false;
 
@@ -69,15 +72,15 @@ function validateAdditionalModules() {
         {
             name: '___queue',
             requirements: [
-                { path: '.ai-doc/queue', type: 'dir' },
-                { path: '.ai-doc/queue/README.md', type: 'file' },
-                { path: '.ai-doc/queue/inbox', type: 'dir' },
-                { path: '.ai-doc/queue/inbox/README.md', type: 'file' },
-                { path: '.ai-doc/queue/archive', type: 'dir' },
+                { path: path.relative(root, queuePaths.queueDir), type: 'dir' },
+                { path: '.ai-doc/data/queue/README.md', type: 'file' },
+                { path: path.relative(root, queuePaths.queueInboxDir), type: 'dir' },
+                { path: '.ai-doc/data/queue/inbox/README.md', type: 'file' },
+                { path: path.relative(root, path.join(queuePaths.queueDir, 'archive')), type: 'dir' },
                 { path: '.ai-doc/ai-modules/___templates/assets/tmp--queue--playlist.md', type: 'file' },
                 { path: '.ai-doc/ai-modules/___templates/assets/tmp--queue--inbox.md', type: 'file' },
                 { path: '.ai-doc/kernel/scripts/queue/list.cjs', type: 'file' },
-                { path: '.ai-doc/kernel/scripts/queue/process-next.js', type: 'file' }
+                { path: '.ai-doc/kernel/scripts/queue/process-next.cjs', type: 'file' }
             ]
         },
         {
