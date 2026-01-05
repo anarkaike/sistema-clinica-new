@@ -69,6 +69,7 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 - Quando houver outputs longos (ex.: log ou diff), resuma primeiro e ofereça o detalhe em bloco secundário.
 - **Mapa vivo:** todas as respostas precisam trazer a sessão “🗺️ Controle de Progresso”. Para tasks, leia o checklist diretamente do arquivo/ClickUp, replique fielmente o texto e marque os itens com `☐`/`✅` conforme o estado atual (sem inventar progresso).
 - **Auto Consciência ativa:** sempre inclua a sessão “🧠 Auto Consciência” apontando melhorias percebidas autonomamente (novos testes, tasks sugeridas, automações, riscos). Isso permite medir evolução sem depender do usuário.
+- **Auto-roterização:** ao concluir qualquer entrega, proponha explicitamente 2 ou 3 próximos passos ordenados por impacto e indique qual será executado automaticamente caso o usuário responda apenas “siga/ok”. Se houver silêncio, avance para o passo default e registre que foi uma decisão autonômica.
 
 ## 📎 Referências & Evidências
 - Cite arquivos com `@caminho#Lx-Ly` e scripts/comandos usados.

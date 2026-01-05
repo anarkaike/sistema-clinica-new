@@ -43,7 +43,7 @@ contexts/
 
 ## 🧭 Estrutura Recomendada do README
 
-Cada contexto deve seguir este layout (use/ajuste o template em `docs/doc-templates/`):
+Cada contexto deve seguir este layout (use/ajuste o template em `docs/.ai-doc/ai-modules/___templates/assets/`):
 
 1. **Frontmatter** – título, descrição, updated.
 2. **Visão Geral** – propósito, quando usar, público-alvo.
@@ -61,7 +61,7 @@ Cada contexto deve seguir este layout (use/ajuste o template em `docs/doc-templa
 
 ## ✅ Próximos Passos
 
-1. **Atualizar templates** em `docs/doc-templates/` com versões para Root Context, Subcontext e Action Helper.
+1. **Atualizar templates** em `docs/.ai-doc/ai-modules/___templates/assets/` com versões para Root Context, Subcontext e Action Helper.
 2. **Inventariar** os contextos existentes em `ias/`, `project/`, `reports/`, `tasks/` para garantir que cada um segue este guia.
 3. **Documentar** futuramente tipos especiais (checklists/playbooks) se surgirem.
 

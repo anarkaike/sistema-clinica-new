@@ -52,8 +52,8 @@ function copyDirectoryStructure(source, target) {
 }
 
 function copyTemplates() {
-    // Copy loose templates to doc-templates folder if it exists in target
-    const targetTemplatesDir = path.join(TARGET_ROOT, 'doc-templates');
+    // Copy loose templates to .ai-doc/ai-modules/___templates/assets folder if it exists in target
+    const targetTemplatesDir = path.join(TARGET_ROOT, '.ai-doc/ai-modules/___templates/assets');
     
     if (fs.existsSync(TEMPLATE_DIR) && fs.existsSync(targetTemplatesDir)) {
         console.log('ℹ️ Syncing standard templates...');

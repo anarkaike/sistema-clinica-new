@@ -756,7 +756,7 @@ node .ai-doc/kernel/scripts/docs/generate-docs.js
 Após o script finalizar:
 
 1.  Liste o conteúdo da pasta gerada (ex: `ls -R docs-new | head -n 20`).
-2.  Verifique se a pasta `doc-templates` foi populada corretamente.
+2.  Verifique se a pasta `.ai-doc/ai-modules/___templates/assets` foi populada corretamente.
 
 ### 4. 📤 Entrega Final
 Informe ao usuário:
@@ -774,7 +774,7 @@ O script `generate-docs.js` não usa mais um JSON de mapeamento. Ele utiliza uma
 
 1.  **Pasta Modelo**: Existe uma pasta física em `.ai-doc/structure-model` que contém exatamente a estrutura de pastas e arquivos vazios (ou com conteúdo padrão) que desejamos.
 2.  **Clonagem**: O script percorre essa pasta modelo e replica a mesma estrutura para o destino (`/docs-new` por padrão).
-3.  **Templates**: Se houver templates globais definidos em `.ai-doc/ai-modules/___templates/assets`, eles são copiados para a pasta `doc-templates` no destino.
+3.  **Templates**: Se houver templates globais definidos em `.ai-doc/ai-modules/___templates/assets`, eles são copiados para a pasta `.ai-doc/ai-modules/___templates/assets` no destino.
 
 ## Como Alterar a Estrutura da Documentação
 
@@ -1033,7 +1033,7 @@ Responsável por armazenar e sincronizar o “DNA” do projeto: estado, prefer�
 | --- | --- | --- |
 | Datas defasadas em `project-state` | Falta de rotina de sync | Rodar script de sincronização e registrar no log. |
 | Stack divergente entre docs e código | Scanner não aplicou atualização | Rodar scanners (`___analysis`) e alinhar `project-stack`. |
-| Paths incorretos (ex.: `.ai-doc/tasks/`) | Docs antigos ou scripts legados | Atualizar `system-config.json` e instruções usando SSoT (`.ai-doc/data/...`). |
+| Paths incorretos (ex.: `.ai-doc/data/tasks/`) | Docs antigos ou scripts legados | Atualizar `system-config.json` e instruções usando SSoT (`.ai-doc/data/...`). |
 
 ## 📜 Histórico
 | Data | Autor | Mudança |

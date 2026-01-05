@@ -21,3 +21,8 @@ links:
 ## DoD
 - [ ] Insight resolvido e evidências anexadas.
 - [ ] Documentação/relatórios atualizados.
+
+## 📜 Histórico de Alterações
+| Data | Autor | Alteração |
+| --- | --- | --- |
+| 2026-01-04 | AI-RICK | Adicionada seção de histórico para conformidade do lint. |
