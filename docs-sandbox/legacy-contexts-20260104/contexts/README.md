@@ -6,11 +6,16 @@ updated: 2025-12-29
 
 # 📚 Context Library (`docs/99--tmps/contexts`)
 
-Esta pasta funciona como uma **biblioteca de contextos componentizados**. Cada contexto é um bloco reutilizável que pode ser referenciado por ações de IA para carregar rapidamente um cenário específico (ex.: onboarding de tarefas, alinhamento de identidade, relatórios). A estrutura segue os mesmos princípios de componentes front-end:
+> ⚠️ **Rascunho temporário**  
+> Esta pasta não representa a estrutura oficial do projeto e será descontinuada.  
+> **Não crie novas referências externas** (docs, tasks, actions, scripts) apontando para `docs/99--tmps/contexts`.  
+> Use apenas para notas locais durante migrações. Qualquer contexto válido deve ser movido para `.ai-doc/data/contexts/` (ou diretório definitivo) antes de ser consumido por outras rotinas.
 
-- **Contextos podem ser aninhados** (pais, filhos, netos, bisnetos, etc.).
-- **Cada nó tem um README.md obrigatório** descrevendo objetivo, como usar e links para filhos/auxiliares.
-- **Arquivos auxiliares** (ex.: `*.action.md`) descrevem “pontos de entrada” que chamam contextos na ordem correta.
+Historicamente esta pasta funcionava como uma “biblioteca de contextos componentizados”. Atualmente ela permanece apenas para consulta pontual durante a faxina. Se precisar de blocos reutilizáveis:
+
+1. Crie uma task/analysis formal descrevendo o contexto.
+2. Gere o artefato definitivo em `.ai-doc/data/...` ou `/docs/<seção>` correspondente.
+3. Remova o rascunho daqui após migração.
 
 ```
 contexts/
@@ -52,17 +57,8 @@ Cada contexto deve seguir este layout (use/ajuste o template em `docs/.ai-doc/ai
 5. **Filhos & Dependências** – tabela ou lista com `link -> descrição`.
 6. **Logs / Exemplos** (opcional) – como aplicar, snippets de resposta.
 
-## 🔗 Integração com `.ai-doc/actions`
-
-- As actions atuais podem **referenciar contextos** citando caminhos absolutos:  
-  `Use o contexto [Project Bootstrap](docs/99--tmps/contexts/project/bootstrap/README.md)`.
-- Caso queira migrar actions para contexts, mantenha o nome do arquivo adicionando `-action.md`. Assim preservamos as referências existentes, mas adotamos a nova hierarquia.
-- Sempre que um agente iniciar por uma action, ela deve listar explicitamente a sequência de contextos: `Action → Context A → Subcontext B → ...`.
-
 ## ✅ Próximos Passos
 
-1. **Atualizar templates** em `docs/.ai-doc/ai-modules/___templates/assets/` com versões para Root Context, Subcontext e Action Helper.
-2. **Inventariar** os contextos existentes em `ias/`, `project/`, `reports/`, `tasks/` para garantir que cada um segue este guia.
-3. **Documentar** futuramente tipos especiais (checklists/playbooks) se surgirem.
-
-> Qualquer novo contexto deve ser registrado aqui e citado pelas ações relevantes em `.ai-doc/actions` para manter consistência entre agentes.
+1. Migrar qualquer conteúdo relevante para os diretórios oficiais (`.ai-doc/data/...` ou `/docs/<seção>`).  
+2. Apagar arquivos que forem considerados obsoletos.  
+3. Não adicionar novos contextos aqui; use os templates oficiais em `.ai-doc/ai-modules/___templates/assets/`.

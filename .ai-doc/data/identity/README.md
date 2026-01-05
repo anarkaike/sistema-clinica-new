@@ -8,7 +8,7 @@
 - `identities.json` → banco ativo/arquivado.
 - `legacy/` → fichas antigas (somente referência histórica).
 - `../live-state/presence.json` → estado atual (identidade + dev + horário).
-- `../../docs/10--tasks/11--coffe-break/identifications/` → fichas Markdown públicas.
+- `identifications/` → fichas Markdown públicas (SSoT).
 
 ---
 

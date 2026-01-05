@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-04 22:19:30
+> **Data:** 2026-01-04 23:22:46
 > **Executor:** junio
 
 ---
@@ -10,11 +10,11 @@
 
 | Metadado | Valor |
 | :--- | :--- |
-| **Branch Atual** | `master` |
+| **Branch Atual** | `feature/poc-vitest4` |
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> ✅ **SUCESSO**: A documentação está impecável!
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 4 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **4** | **0** | **0** | **0** |
+| **6** | **2** | **4** | **2** |
 
 
 ---
@@ -36,7 +36,7 @@
 ```mermaid
 pie title Qualidade dos Docs
     "Conforme" : 4
-    "Com Violações" : 0
+    "Com Violações" : 2
 ```
 
 
@@ -46,6 +46,34 @@ pie title Qualidade dos Docs
 ## 📝 Detalhamento
 
 ### 🚨 Top 20 Arquivos Críticos
+
+<details>
+<summary>🔴 <b>AI-RICK--TASK-20260104-poc-vitest4.md</b> [task] (2 E, 1 A)</summary>
+
+*Local: `data/tasks/AI-RICK--TASK-20260104-poc-vitest4.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-STRANGE--TASK-20260105-docs-automation.md</b> [task] (2 E, 1 A)</summary>
+
+*Local: `data/tasks/AI-STRANGE--TASK-20260105-docs-automation.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
 
 
 
@@ -59,10 +87,61 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 0,
-    "warningCount": 0
+    "errorCount": 4,
+    "warningCount": 2
   },
-  "topViolations": []
+  "topViolations": [
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-RICK--TASK-20260104-poc-vitest4.md",
+      "filename": "AI-RICK--TASK-20260104-poc-vitest4.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        },
+        {
+          "ruleId": "T004",
+          "name": "Plano de Implementação",
+          "level": "warning",
+          "desc": "Deve ter seção de Plano/Plan/Implementação"
+        }
+      ],
+      "type": "task"
+    },
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-STRANGE--TASK-20260105-docs-automation.md",
+      "filename": "AI-STRANGE--TASK-20260105-docs-automation.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        },
+        {
+          "ruleId": "T004",
+          "name": "Plano de Implementação",
+          "level": "warning",
+          "desc": "Deve ter seção de Plano/Plan/Implementação"
+        }
+      ],
+      "type": "task"
+    }
+  ]
 }
 ```
 

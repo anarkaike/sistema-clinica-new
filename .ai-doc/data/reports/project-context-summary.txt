@@ -1,5 +1,5 @@
 PROJECT CONTEXT SUMMARY
-Generated: 2026-01-04T23:44:14.940Z
+Generated: 2026-01-05T02:20:33.501Z
 ----------------------------------------
 
 ### 1. Project State
@@ -9,8 +9,8 @@ PHP: ^8.2
 Node: v22.14.0
 
 ### 2. Git Status
-Branch: master
-Last Commit: 944c979 - ``` docs(ai-doc): refine report tools, footer template and workflow references (25 minutes ago)
+Branch: feature/poc-vitest4
+Last Commit: 942ff2e - ``` docs(ai-doc): fix incorrect path references across backup and config files (55 minutes ago)
 
 ### 3. High-Level Structure
 📄 AGENTS.md
@@ -127,9 +127,11 @@ Last Commit: 944c979 - ``` docs(ai-doc): refine report tools, footer template an
     📁 legacy-system-react/
   📁 99--metrics/
   📁 99--tmps/
-    📁 contexts/
   📄 README.md
   📄 changelog.json
+📁 docs-sandbox/
+  📁 legacy-contexts-20260104/
+    📁 contexts/
 📁 exemplos/
   📄 task-valida.md
 📄 files_to_keep.txt

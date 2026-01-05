@@ -1,10 +1,11 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 const PROJECT_ROOT = process.cwd();
 const IDENTITIES_DB = path.join(PROJECT_ROOT, '.ai-doc/data/identity/identities.json');
 const PRESENCE_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/live-state/presence.json');
-const IDENTIFICATIONS_DIR = path.join(PROJECT_ROOT, '.ai-doc/docs/10--tasks/11--coffe-break/identifications');
+const IDENTIFICATIONS_DIR = path.join(PROJECT_ROOT, '.ai-doc/data/identity/identifications');
+const WINDOWS_DIR = path.join(PROJECT_ROOT, '.ai-doc/data/live-state/windows');
 
 const COLORS = {
     red: str => `\u001b[31m${str}\u001b[0m`,
@@ -34,6 +35,47 @@ function validateIdentityDbEntry(entry) {
     return errors;
 }
 
+function readWindowStates() {
+    if (!existsSync(WINDOWS_DIR)) return {};
+    const states = {};
+    readdirSync(WINDOWS_DIR).forEach(entry => {
+        if (!entry.endsWith('.json')) return;
+        const filePath = path.join(WINDOWS_DIR, entry);
+        const windowId = entry.replace(/\.json$/, '');
+        const content = safeReadJson(filePath);
+        if (content) {
+            states[windowId] = content;
+        }
+    });
+    return states;
+}
+
+function validateWindowBackrefs(active, windows) {
+    const report = [];
+    Object.entries(windows).forEach(([windowId, state]) => {
+        const persona = state?.active_session?.persona;
+        if (!persona) return;
+        const personaEntry = active.find(entry => entry.persona === persona);
+        if (!personaEntry) {
+            report.push({
+                persona: persona,
+                errors: [`Janela ${windowId} aponta para persona inexistente.`]
+            });
+            return;
+        }
+        const personaState = personaEntry.state || {};
+        if (personaState.window_id !== windowId || personaState.status !== 'locked') {
+            report.push({
+                persona: personaEntry.persona,
+                errors: [
+                    `Janela ${windowId} declara sessão ativa, mas identities.json não está marcado como locked/window_id=${windowId}.`
+                ]
+            });
+        }
+    });
+    return report;
+}
+
 function main() {
     if (!existsSync(IDENTITIES_DB)) {
         console.log(COLORS.red('⚠️  Base de identidades não encontrada.'));
@@ -57,9 +99,39 @@ function main() {
         return;
     }
 
+    const windows = readWindowStates();
+
     const report = [];
     active.forEach(entry => {
         const errors = validateIdentityDbEntry(entry);
+        const state = entry.state || {};
+        if (!state.status) {
+            errors.push('Campo obrigatório ausente em state: status');
+        } else if (!['idle', 'locked'].includes(state.status)) {
+            errors.push(`state.status inválido: ${state.status}`);
+        }
+
+        if (state.status === 'locked') {
+            if (!state.window_id) errors.push('state.window_id ausente para status locked');
+            if (!state.session_id) errors.push('state.session_id ausente para status locked');
+            if (!state.assigned_at) errors.push('state.assigned_at ausente para status locked');
+            if (state.window_id) {
+                const windowState = windows[state.window_id];
+                if (!windowState) {
+                    errors.push(`Janela ${state.window_id} não possui arquivo em live-state/windows.`);
+                } else if (windowState.active_session?.persona !== entry.persona) {
+                    errors.push(
+                        `Janela ${state.window_id} não está ativa com ${entry.persona} (active_session atual: ${windowState.active_session?.persona ?? 'nenhum'}).`
+                    );
+                }
+            }
+        }
+
+        if (state.status === 'idle') {
+            if (state.window_id) errors.push('state.window_id deve ser null quando status=idle');
+            if (state.session_id) errors.push('state.session_id deve ser null quando status=idle');
+        }
+
         if (errors.length > 0) {
             report.push({ persona: entry.persona || 'UNKNOWN', errors });
         }
@@ -83,6 +155,11 @@ function main() {
             report.push({ persona: entry.persona, errors: [`Arquivo de identificação ausente: ${expected}`] });
         }
     });
+
+    const windowReports = validateWindowBackrefs(active, windows);
+    if (windowReports.length > 0) {
+        report.push(...windowReports);
+    }
 
     if (report.length === 0) {
         console.log(COLORS.green('✅ Identidades válidas (data-first) e consistentes com presence.json.'));
