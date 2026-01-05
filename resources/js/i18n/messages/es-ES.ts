@@ -393,7 +393,6 @@ export default {
       deltaSuffix: 'usuarios inactivos'
     },
 
-    subtitlePage: 'Gestionar paquetes de servicios y procedimientos',
     newPackage: 'Nuevo Paquete',
     searchPlaceholder: 'Buscar paquetes por nombre o descripción...',
     createTitle: 'Crear Paquete',

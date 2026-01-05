@@ -370,9 +370,9 @@ const buildGradientPositionsSnapshot = (stops) => {
 const latestGradientPositions = ref(buildGradientPositionsSnapshot(FALLBACK_GRADIENT))
 
 watch(
-  normalizedGradientStops,
-  (stops) => {
-    latestGradientPositions.value = buildGradientPositionsSnapshot(stops)
+  () => JSON.stringify(normalizedGradientStops.value),
+  () => {
+    latestGradientPositions.value = buildGradientPositionsSnapshot(normalizedGradientStops.value)
   },
   { immediate: true, flush: 'sync' }
 )
