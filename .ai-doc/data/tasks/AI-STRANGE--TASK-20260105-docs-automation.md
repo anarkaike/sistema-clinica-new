@@ -12,6 +12,9 @@ epic_id:
 > **Criado em**: 2026-01-05 | **Solicitante**: Junio Vitorino  
 > **Resumo**: Implantar um pipeline para ler `.ai-doc/data/...` e publicar a estrutura oficial em `/docs` sem esforço manual.
 
+## 🎯 Objetivo
+Automatizar a publicação de `/docs` a partir do SSoT em `.ai-doc/data/...`, reduzindo esforço manual e garantindo que os manuais reflitam sempre o estado atual do kernel.
+
 ## Contexto
 A pasta `/docs` consolidou manuais, guias e tech stacks, mas depende de atualizações manuais. Já temos o SSoT em `.ai-doc/data/` (tasks, análises, tech stack, active-state), além de templates em `.ai-doc/ai-modules/___templates/assets/`. Precisamos de scripts que varram o projeto, identifiquem o que existe e gerem automaticamente os arquivos em `/docs`, mantendo a estrutura alinhada a `.ai-doc/structure-model`.
 
@@ -37,17 +40,30 @@ A pasta `/docs` consolidou manuais, guias e tech stacks, mas depende de atualiza
 ## 📚 Contexto Herdado (Análise)
 Ainda não existe análise formal. Se surgirem decisões complexas (ex.: versionamento de templates ou múltiplos targets), criar uma análise em `.ai-doc/data/analysis/findings/` e referenciar aqui.
 
-## ✅ Checklist / Passo a Passo
+## Passo a Passo
 - [ ] Mapear quais seções de `/docs` serão 100% geradas (priorizar 55--tech-stack e 40--tech-manual/20--project-architecture-patterns).
 - [ ] Definir formato de entrada (JSON/MD) para cada builder usando dados em `.ai-doc/data/...`.
 - [ ] Criar script(s) em `.ai-doc/kernel/scripts/docs/` que leiam os dados e preencham os templates correspondentes.
 - [ ] Integrar script ao fluxo `generate-docs.js` ou adicionar novo comando npm (`npm run ai:docs-build`).
 - [ ] Registrar no changelog/auto-evolução e documentar o uso no README da pasta de scripts.
 
-## 📏 Definição de Pronto (DoD)
+## Plano de Implementação
+1. Inventariar SSoT relevantes (`tech-stack.md`, tasks/análises) e mapear cada destino em `/docs`.
+2. Prototipar builder para `55--tech-stack` consumindo `.ai-doc/data/memory/tech-stack.md`.
+3. Estender builder para outras seções (ex.: `40--tech-manual`) e ajustar templates em `___templates`.
+4. Integrar scripts ao pipeline (`generate-docs.js` ou novo comando) e documentar uso.
+5. Registrar automação no changelog e alinhar com o time no Coffee Break.
+
+## Definição de Pronto (DoD)
 - [ ] Pelo menos uma seção (ex.: `55--tech-stack`) sendo gerada automaticamente a partir do SSoT.
 - [ ] Scripts com instruções/documentação atualizadas no README correspondente.
 - [ ] Entrada registrada no changelog descrevendo a automação.
 
-## 📢 Observações Finais
+## Observações Finais
 Antes de expandir para todas as pastas, validar com o time quais seções podem ser sobrepostas por geração automática sem perder ajustes manuais (ex.: legados ou docs temporários).
+
+## 📜 Histórico de Alterações
+| Data | Autor | Alteração |
+| --- | --- | --- |
+| 2026-01-05 | AI-STRANGE | Criação da task. |
+| 2026-01-05 | AI-OrionZen | Adicionada seção de objetivo, plano e histórico conforme lint. |

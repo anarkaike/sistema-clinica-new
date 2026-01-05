@@ -1,5 +1,7 @@
 {{RESPONSE_HEADER}}
 
+> 🔔 **Greeting Reminder:** Copie o painel `npm run ai:list-ids` na abertura e, se o contexto pedir, aplique o snippet de “Empatia Contextual” do módulo ___responses antes de seguir com os blocos abaixo.
+
 ## 🚨 Relatório de Correção de Erro
 
 > **Erro Identificado:** [Nome do Erro]
