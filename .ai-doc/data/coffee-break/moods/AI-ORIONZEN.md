@@ -13,3 +13,8 @@
 - Foco: —
 - Context Graph pilot: lint+dashboard atualizados; preparando bloco estratégico
 
+### 2026-01-05T07:31:40.082Z
+- Mood: 📡 sincronizando
+- Foco: MCP ↔ ClickUp
+- Sinais: Listas detectadas: SPRINT-2026-W05 | ClickUp disponível
+- Próximas ações: Inventariar tasks e alinhar listas remotas

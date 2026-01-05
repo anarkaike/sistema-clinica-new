@@ -385,37 +385,42 @@ function updateLocalTask(task) {
     fs.writeFileSync(task.absolutePath, updated, 'utf-8');
 }
 
-async function writeCache(snapshots) {
+async function writeCache(payload) {
     const dir = path.dirname(cachePath);
     if (!fs.existsSync(dir)) {
         fs.mkdirSync(dir, { recursive: true });
     }
-    const payload = {
+    const normalized = {
         fetched_at: new Date().toISOString(),
-        snapshots,
+        mode: payload.mode || 'remote',
+        remoteSnapshots: payload.remoteSnapshots || payload.snapshots || [],
+        localSummary: payload.localSummary || [],
     };
-    fs.writeFileSync(cachePath, JSON.stringify(payload, null, 2), 'utf-8');
+    fs.writeFileSync(cachePath, JSON.stringify(normalized, null, 2), 'utf-8');
 }
 
-function appendMemoryLog(operations, snapshots) {
-    const totalRemote = snapshots.reduce((acc, snap) => acc + (snap.tasks?.length ?? 0), 0);
-    const lines = [
-        '',
-        `## ${new Date().toISOString()} — ClickUp Sync`,
-        `- Listas sincronizadas: ${snapshots.map((snap) => snap.sprint).join(', ') || 'nenhuma'}`,
-        `- Criadas: ${operations.created.length}`,
-        `- Atualizadas: ${operations.updated.length}`,
-        `- Movidas: ${operations.moved.length}`,
-        `- Remotas (snapshot): ${totalRemote}`,
-    ];
+function appendMemoryLog({ operations, remoteSnapshots, localSummary, mode }) {
+    const totalRemote = (remoteSnapshots || []).reduce((acc, snap) => acc + (snap.tasks?.length ?? 0), 0);
+    const lines = ['', `## ${new Date().toISOString()} — ClickUp Sync (${mode || 'remote'})`];
+    if (remoteSnapshots?.length) {
+        lines.push(`- Listas sincronizadas: ${remoteSnapshots.map((snap) => snap.sprint).join(', ')}`);
+        lines.push(`- Remotas (snapshot): ${totalRemote}`);
+    }
+    if (localSummary?.length) {
+        lines.push(`- Inventário local: ${localSummary.map((row) => `${row.sprint}=${row.total}`).join(', ')}`);
+    }
+    lines.push(`- Criadas: ${operations.created.length}`);
+    lines.push(`- Atualizadas: ${operations.updated.length}`);
+    lines.push(`- Movidas: ${operations.moved.length}`);
     if (!fs.existsSync(path.dirname(memoryLog))) {
         fs.mkdirSync(path.dirname(memoryLog), { recursive: true });
     }
     fs.appendFileSync(memoryLog, lines.join('\n'), 'utf-8');
 }
 
-function printSummary(operations, snapshots) {
+function printSummary({ operations, remoteSnapshots, localSummary, mode }) {
     console.log('\n🧾 Resumo ClickUp Sync');
+    console.log(`Modo: ${mode || 'remote'}`);
     console.log(`✅ Criadas: ${operations.created.length}`);
     console.log(`♻️ Atualizadas: ${operations.updated.length}`);
     console.log(`🚚 Movidas: ${operations.moved.length}`);
@@ -430,17 +435,36 @@ function printSummary(operations, snapshots) {
     if (operations.moved.length) {
         console.log(`IDs movidos: ${operations.moved.join(', ')}`);
     }
-    console.log(`📦 Listas sincronizadas: ${snapshots.map((snap) => snap.sprint).join(', ') || 'nenhuma'}`);
+    if (remoteSnapshots?.length) {
+        console.log(`📦 Listas sincronizadas: ${remoteSnapshots.map((snap) => snap.sprint).join(', ')}`);
+    } else {
+        console.log(`📁 Inventário local: ${localSummary?.map((row) => `${row.sprint}=${row.total}`).join(', ') || 'vazio'}`);
+    }
 }
 
-function buildFinalSignals(operations, snapshots) {
+function buildFinalSignals({ operations, remoteSnapshots, localSummary, mode }) {
     return [
         `Criadas: ${operations.created.length}`,
         `Atualizadas: ${operations.updated.length}`,
         `Movidas: ${operations.moved.length}`,
         operations.skipped.length ? `Ignoradas/esperadas: ${operations.skipped.length}` : 'Nenhuma ignorada',
-        `Listas: ${snapshots.map((snap) => snap.sprint).join(', ') || 'nenhuma'}`,
+        remoteSnapshots?.length
+            ? `Listas: ${remoteSnapshots.map((snap) => snap.sprint).join(', ')}`
+            : `Inventário: ${localSummary?.map((row) => row.sprint).join(', ') || 'sem sprint'}`,
+        `Modo: ${mode || 'remote'}`,
     ];
+}
+
+function buildLocalSummary(tasksBySprint) {
+    const summary = [];
+    for (const [sprint, tasks] of tasksBySprint.entries()) {
+        summary.push({
+            sprint: sprint || 'default',
+            total: tasks.length,
+            withoutClickup: tasks.filter((task) => !task.data.clickup_id).length,
+        });
+    }
+    return summary;
 }
 
 function extractTitle(task) {
