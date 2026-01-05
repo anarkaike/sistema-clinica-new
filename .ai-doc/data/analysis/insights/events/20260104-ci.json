@@ -1,0 +1,59 @@
+[
+    {
+        "source": "ci",
+        "type": "tests",
+        "severity": "high",
+        "message": "Playwright falhou na suíte Dashboard",
+        "timestamp": "2026-01-04T23:15:00-03:00",
+        "metadata": {
+            "suite": "dashboard.spec.ts",
+            "failures": 3
+        }
+    },
+    {
+        "source": "ci",
+        "type": "build",
+        "severity": "medium",
+        "message": "Build frontend demorou 40% acima do baseline",
+        "timestamp": "2026-01-04T23:10:00-03:00",
+        "metadata": {
+            "duration_sec": 720,
+            "baseline_sec": 500
+        }
+    },
+    {
+        "source": "analysis",
+        "type": "architecture-drift",
+        "severity": "medium",
+        "message": "Camada Domain acessando Infra diretamente (scanner arquit.)",
+        "timestamp": "2026-01-04T22:55:00-03:00",
+        "metadata": {
+            "scanner": "architecture-boundaries",
+            "files": [
+                "app/Domain/Appointments/Services/SyncService.php"
+            ]
+        }
+    },
+    {
+        "source": "tasks",
+        "type": "blocking",
+        "severity": "high",
+        "message": "Task AI-GAARA--TASK-20260104-dashboard-regression está bloqueada aguardando logs",
+        "timestamp": "2026-01-04T23:05:00-03:00",
+        "metadata": {
+            "task_id": "AI-GAARA--TASK-20260104-dashboard-regression",
+            "blocking": true
+        }
+    },
+    {
+        "source": "logs",
+        "type": "error",
+        "severity": "critical",
+        "message": "Laravel registrou erro 500 na rota /api/appointments",
+        "timestamp": "2026-01-04T23:12:00-03:00",
+        "metadata": {
+            "error_code": "QueryException",
+            "count": 14
+        }
+    }
+]

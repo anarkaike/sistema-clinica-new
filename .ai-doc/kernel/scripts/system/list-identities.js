@@ -8,6 +8,53 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '../../../../');
 const IDENTITIES_FILE = path.join(ROOT_DIR, '.ai-doc/data/identity/identities.json');
 const PRESENCE_FILE = path.join(ROOT_DIR, '.ai-doc/data/live-state/presence.json');
+const IDENTIFICATIONS_DIR = path.join(
+    ROOT_DIR,
+    '.ai-doc/data/identity/identifications'
+);
+
+function readIdentification(persona) {
+    if (!fs.existsSync(IDENTIFICATIONS_DIR)) return {};
+    const filePath = path.join(IDENTIFICATIONS_DIR, `${persona}.md`);
+    if (!fs.existsSync(filePath)) return {};
+    try {
+        const content = fs.readFileSync(filePath, 'utf8');
+        const details = {};
+        const regex = /^-\s+\*\*(.+?):\*\*\s*(.+)$/gm;
+        let match;
+        while ((match = regex.exec(content)) !== null) {
+            const key = match[1].trim().toLowerCase();
+            details[key] = match[2].trim();
+        }
+        return {
+            dev: details['dev'],
+            mood: details['mood'],
+            theme: details['tema'],
+        };
+    } catch (error) {
+        return {};
+    }
+}
+
+function formatStatus(entry, currentIdentity) {
+    if (entry.persona === currentIdentity) return '🟢 Em sessão';
+    return entry.state?.status === 'locked' ? '🟡 Reservada' : '⚪ Disponível';
+}
+
+function printPersonaPanel(entries, currentIdentity) {
+    console.log('\n🧠 Conselho de Personas (copiar/colar no greeting):\n');
+    entries.forEach(entry => {
+        const info = readIdentification(entry.persona);
+        const theme = info.theme || entry.theme || 'Tema não definido';
+        const mood = info.mood || 'Mood não registrado';
+        const dev = info.dev || entry.dev || 'n/d';
+        const statusLabel = formatStatus(entry, currentIdentity);
+        console.log(
+            `- **${entry.persona}** · Tema: ${theme} · Mood: ${mood} · Dev: ${dev} · Status: ${statusLabel}`
+        );
+    });
+    console.log('');
+}
 
 console.log('🆔 Identity System Check:\n');
 
@@ -30,7 +77,7 @@ if (fs.existsSync(PRESENCE_FILE)) {
 if (fs.existsSync(IDENTITIES_FILE)) {
     try {
         const data = JSON.parse(fs.readFileSync(IDENTITIES_FILE, 'utf8'));
-        
+
         if (data.active && data.active.length > 0) {
             console.log('📋 Registered Identities:');
             console.table(data.active.map(id => ({
@@ -38,6 +85,7 @@ if (fs.existsSync(IDENTITIES_FILE)) {
                 Theme: id.theme,
                 Status: (id.persona === currentIdentity) ? '🟢 ACTIVE' : '⚪ Idle'
             })));
+            printPersonaPanel(data.active, currentIdentity);
         } else {
             console.log('ℹ️  No identities registered in database.');
         }

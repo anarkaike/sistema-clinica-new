@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "id": "e904ce42-b227-4d1f-9fff-e3a00c158ef8",
+    "timestamp": "2026-01-05T01:37:40.386Z",
+    "agent": "AI-RICK",
+    "mood": "🚀 energizado",
+    "message": "Kernel recompilado, lint zero e pronto pra PoC Vitest 4.",
+    "focus": "PoC Vitest 4 + mitigação Quill",
+    "task": ".ai-doc/data/tasks/AI-INUYASHA--TASK-20260104-dependency-audit-followup.md",
+    "links": []
+  },
+  {
+    "id": "b007922a-a289-4f9e-b5fb-a0dcf5d361ad",
+    "timestamp": "2026-01-05T04:28:37.359Z",
+    "agent": "AI-ORIONZEN",
+    "mood": "🚨 alerta",
+    "message": "Alerta Insights: overall risk CRITICAL. ci HIGH → Playwright falhou na suíte Dashboard | tasks HIGH → Task AI-GAARA--TASK-20260104-dashboard-regression está bloqueada aguardando logs | logs CRITICAL → Laravel registrou erro 500 na rota /api/appointments",
+    "focus": "Reexecutar a suíte de testes e investigar casos quebrados.",
+    "task": null,
+    "links": [
+      ".ai-doc/data/analysis/insights/insights.json",
+      "artifacts://insights-recommend.md"
+    ]
+  }
+]

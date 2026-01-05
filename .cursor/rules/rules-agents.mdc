@@ -11,7 +11,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
 - **Language**: Sempre responda em português em todas as interações com o usuário.
 - **Identity & Protocol**:
   - **Handshake**: At the start of a session (ou primeira interação), confirme com o usuário qual identidade deseja usar antes de assumir qualquer codinome.
-  - **Identity Files**: Antes de executar qualquer tarefa com um novo codinome, confira/atualize a identidade ativa em `.ai-doc/data/identity/identities.json`.
+  - **Identity Files**: Antes de executar qualquer tarefa com um novo codinome, crie/atualize o arquivo correspondente em `.ai-doc/data/tasks/11--coffe-break/identifications/` usando o template oficial e mantenha o campo `updated` sincronizado.
   - **Identity Choice**: Quando não houver identidade previamente indicada, rode `npm run ai:list-ids` para listar fichas disponíveis (≥24 h sem atualização) and pergunte explicitamente ao usuário qual reutilizar ou se deseja criar uma nova. Somente crie uma identidade inédita quando o usuário autorizar.
   - **Signature**: Use o codinome para prefixar tasks (`AI-NOME--TASK-...`) e finalize todas as respostas com `~ AI-NOME`.
   - **Persistence**: Mantenha a mesma identidade durante toda a conversa/sessão.
@@ -204,7 +204,7 @@ Quando um agente humano ou IA travar em um problema, iniciar/concluir uma etapa 
 
 ### ♻️ Seleção e Reuso de Identidades
 1. **Listar Disponibilidade**: Sempre que não houver identidade definida na conversa/task, execute `npm run ai:list-ids`.
-2. **Confirmar com o Usuário**: Apresente o resultado (nome + timestamp) e pergunte qual identidade reutilizar ou se deseja liberar outra específica.
+2. **Confirmar com o Usuário**: Apresente o resultado (nome + timestamp) e pergunte qual identidade reutilizar ou se deseja criar uma nova. Somente crie uma identidade inédita quando o usuário autorizar.
 3. **Criar Nova Somente Sob Demanda**: Caso nenhuma identidade esteja livre **ou** o usuário peça explicitamente um novo codinome, crie o arquivo correspondente usando o template oficial. Caso contrário, reutilize a identidade indicada.
 4. **Atualizar `updated`**: Assim que assumir/encerrar uma identidade, atualize o campo `updated` no frontmatter para refletir o uso corrente (formato `YYYY-MM-DD HH:mm UTC-03:00`). Isso mantém o timeout de 24 h confiável para os próximos agentes.
 
@@ -543,7 +543,7 @@ Scripts de gestão de sprints serão implementados:
 
 ### 📚 Referências
 
-- **Tasks README**: `.ai-doc/tasks/README.md`
+- **Tasks README**: `.ai-doc/data/tasks/README.md`
 - **TEAMs README**: `.ai-doc/ids/TEAMs/README.md`
 - **SPRINTs README**: `.ai-doc/ids/SPRINTs/README.md`
 - **EPICs README**: `.ai-doc/ids/EPICs/README.md`
@@ -639,7 +639,7 @@ Antes de agir, classifique a alteração:
     3. Somente após o "Sim" explícito, execute as alterações e rode o `ACTION--SYSTEM--autoconfig.md`.
 
 ### 3. ⚡ Act (Implementação)
-- Abra uma task especial em `.ai-doc/tasks/33--in-dev/` seguindo o padrão de nomes:
+- Abra uma task especial em `.ai-doc/data/tasks/33--in-dev/` seguindo o padrão de nomes:
   - `AE--AI-NOME--TASK-YYYYMMDD--slug.md` para AutoEvolutions ligadas a uma IA específica.
   - `AI-NOME--TASK-YYYYMMDD--slug.md` para tasks normais com dono explícito.
   - `TASK-YYYYMMDD--slug.md` quando ainda não houver responsável.
@@ -793,20 +793,20 @@ Define a personalidade e o modo de operação do Agente.
 ---
 
 ## 🔧 Fluxo de Cadastro / Troca de Persona
-1. **Listar identidades**  
+1. **Listar identidades**
    ```bash
    npm run ai:list-ids
    ```
-2. **Registrar nova persona**  
-   - Adicione entrada em `identities.json` (array `active`).  
+2. **Registrar nova persona**
+   - Adicione entrada em `identities.json` (array `active`).
    - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
-3. **Atualizar presence**  
+3. **Atualizar presence**
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
-4. **Validar consistência**  
+4. **Validar consistência**
    ```bash
    node .ai-doc/kernel/scripts/system/validate-identities.js
    ```
-5. **Comunicar**  
+5. **Comunicar**
    - Cite a identidade escolhida na resposta inicial ao usuário, conforme protocolo do greeting.
 
 ---
@@ -1063,13 +1063,13 @@ Apresente a resposta ao usuário no seguinte formato:
 ---
 
 ## 🧭 Fluxo para Encontrar Informações
-1. **Precisa responder algo?**  
+1. **Precisa responder algo?**
    - Leia `ai-instructions.md` e sua identidade em `.ai-doc/data/identity/identities.json`.
-2. **Vai alterar código ou docs?**  
+2. **Vai alterar código ou docs?**
    - Consulte o template correspondente em `.ai-doc/ai-modules/___templates/assets/`.
-3. **Precisa de contexto técnico?**  
+3. **Precisa de contexto técnico?**
    - Abra `docs/40--tech-manual/README.md` e navegue pelas seções do domínio.
-4. **Não encontrou?**  
+4. **Não encontrou?**
    - Use `.ai-doc/data/analysis/` para ver investigações em andamento.
 
 ---
@@ -1234,21 +1234,21 @@ Estas ações afetam o próprio comportamento do Agente:
 ---
 
 ## 🧭 Checklist Operacional
-1. **Levantar contexto**  
-   - Leia `.ai-doc/data/tasks/README.md` e verifique WIP atual.  
+1. **Levantar contexto**
+   - Leia `.ai-doc/data/tasks/README.md` e verifique WIP atual.
    - Consulte identidades em `.ai-doc/data/identity/identities.json`.
-2. **Escolher template**  
-   - Tasks: `.ai-doc/ai-modules/___tasks/templates/tmp--tasks--task.md`.  
+2. **Escolher template**
+   - Tasks: `.ai-doc/ai-modules/___tasks/templates/tmp--tasks--task.md`.
    - Análises: `.ai-doc/ai-modules/___templates/assets/tmp--global--doc-analysis-rfc.md`.
-3. **Registrar plano**  
+3. **Registrar plano**
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
-4. **Gerar task**  
+4. **Gerar task**
    - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
 ## 🛠️ Ferramentas de Apoio
-- `npm run ai:scaffold` *(alias para scripts futuros)*  
+- `npm run ai:scaffold` *(alias para scripts futuros)*
 - `.ai-doc/kernel/scripts/docs/generate-docs.js` para reconstruir documentação após grandes mudanças.
 
 ---
@@ -1266,8 +1266,8 @@ type: action
 
 # 🔄 Action: Sincronização de Regras (Autoconfig & Health)
 
-> **ID**: `tool--sys-autoconfig.md`  
-> **Contexto**: Garantir que todas as IDEs sigam a mesma "Fonte da Verdade" (SSoT).  
+> **ID**: `tool--sys-autoconfig.md`
+> **Contexto**: Garantir que todas as IDEs sigam a mesma "Fonte da Verdade" (SSoT).
 > **Gatilhos**: Alteração em `ai-instructions.md`, início de nova sessão ou ciclo de Autoevolução.
 
 ---
@@ -1533,7 +1533,7 @@ node .ai-doc/kernel/scripts/migrations/migrate-template-type.js
 
 <!-- MODULE: ___core/tools/tool--sys-self-check.md -->
 # ⚙️ Action: System Self-Check
-> **ID**: `tool--sys-self-check.md`  
+> **ID**: `tool--sys-self-check.md`
 > **Contexto**: Execução rápida antes de mergulhar em uma task longa ou iniciar um novo ciclo. Garante que identidade, presença, tasks e changelog estão sincronizados.
 
 ---
@@ -1661,15 +1661,15 @@ Responsável por armazenar e sincronizar o “DNA” do projeto: estado, prefer�
 | `memory-log.md` *(proposto)* | Linha do tempo de eventos relevantes |
 
 ## 🔄 Fluxos / Atualizações
-- **Mudança de sprint/fase:** executar script `memory/sync-state` → atualiza `project-state`, registra no log.  
-- **Alteração de stack/padrão:** atualizar `tech-stack.md` e criar entrada no `memory-log`.  
-- **Preferências do usuário:** sempre que houver correção de comportamento, registrar em `user-preferences.md`.  
-- **Integração com Analysis:** scanners que detectarem mudanças importantes devem atualizar `tech-stack` ou abrir task para review.  
+- **Mudança de sprint/fase:** executar script `memory/sync-state` → atualiza `project-state`, registra no log.
+- **Alteração de stack/padrão:** atualizar `tech-stack.md` e criar entrada no `memory-log`.
+- **Preferências do usuário:** sempre que houver correção de comportamento, registrar em `user-preferences.md`.
+- **Integração com Analysis:** scanners que detectarem mudanças importantes devem atualizar `tech-stack` ou abrir task para review.
 - **Integração com Tasks/Scrum:** tasks estratégicas devem referenciar seções do memory (SSoT).
 
 ## 🛠️ Scripts / Ferramentas (sugeridos)
-- `node .ai-doc/kernel/scripts/memory/sync-state.js` — atualiza campos padrão (last_boot, data de sprint).  
-- `node .ai-doc/kernel/scripts/memory/validate.js` — verifica existência de arquivos e paths corretos (`system-config`).  
+- `node .ai-doc/kernel/scripts/memory/sync-state.js` — atualiza campos padrão (last_boot, data de sprint).
+- `node .ai-doc/kernel/scripts/memory/validate.js` — verifica existência de arquivos e paths corretos (`system-config`).
 - `node .ai-doc/kernel/scripts/memory/log-event.js "descrição"` — adiciona entrada em `memory-log.md`.
 
 ## 🧪 Troubleshooting
@@ -2428,8 +2428,8 @@ description: Checklist completo para garantir que regras, documentação e autom
 ---
 
 # 🩺 Action: Diagnóstico de Saúde (Health Check)
-> **ID**: `tool--qa-health-check.md`  
-> **Contexto**: Antes de uma entrega crítica, ou quando notar divergências entre código e documentação.  
+> **ID**: `tool--qa-health-check.md`
+> **Contexto**: Antes de uma entrega crítica, ou quando notar divergências entre código e documentação.
 > **Tipo**: `ACTION` (Qualidade)
 
 ---
@@ -2440,8 +2440,8 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 ---
 
 ## ⚙️ Pré-Requisitos
-1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.  
-2. Planos/análises atualizados em `.ai-doc/data/analysis/`.  
+1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.
+2. Planos/análises atualizados em `.ai-doc/data/analysis/`.
 3. Ambiente com Node.js disponível para rodar os scripts.
 
 ---
@@ -2471,25 +2471,25 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 ---
 
 ## 🧪 Critérios de Saída
-- Nenhum erro pendente no lint.  
-- Dashboard atualizado em `.ai-doc/data/reports/dashboard-report.md` (SSoT).  
-- Cópia pública (se existir): `docs/99--metrics/dashboard.md`.  
-- Arquivos de regras das IDEs sincronizados (timestamp recente).  
+- Nenhum erro pendente no lint.
+- Dashboard atualizado em `.ai-doc/data/reports/dashboard-report.md` (SSoT).
+- Cópia pública (se existir): `docs/99--metrics/dashboard.md`.
+- Arquivos de regras das IDEs sincronizados (timestamp recente).
 - Checklist documentado na task ou Break Room.
 
 ---
 
 ## 🔗 Referências
-- `.ai-doc/ai-modules/___analysis/scripts/docs/lint-docs.js`  
-- `.ai-doc/ai-modules/___analysis/scripts/docs/fix-docs-warnings.js`  
-- `.ai-doc/ai-modules/___reports/scripts/generate-dashboard.js`  
-- `.ai-doc/kernel/scripts/system/update-ai-rules.js`  
+- `.ai-doc/ai-modules/___analysis/scripts/docs/lint-docs.js`
+- `.ai-doc/ai-modules/___analysis/scripts/docs/fix-docs-warnings.js`
+- `.ai-doc/ai-modules/___reports/scripts/generate-dashboard.js`
+- `.ai-doc/kernel/scripts/system/update-ai-rules.js`
 - `tool--qa-fix-warnings.md`
 
 ---
 
 ## 🔙 Navegação
-- [🏠 Menu Principal](../___core/tools/tool--space-root.md)  
+- [🏠 Menu Principal](../___core/tools/tool--space-root.md)
 - [🧪 Espaço de Qualidade](../___core/tools/tool--space-quality.md)
 
 <!-- END MODULE: ___analysis/tools/tool--qa-health-check.md -->
@@ -3146,7 +3146,7 @@ type: action
 
 # 📊 PROTOCOLO: GERAÇÃO DE DASHBOARD DE MÉTRICAS
 
-**ID:** `GERAR-DASHBOARD`  
+**ID:** `GERAR-DASHBOARD`
 **Gatilho:** Usuário pede "métricas", "status do projeto", "velocidade", "burn-down" ou "dashboard".
 
 ## OBJETIVO
@@ -3154,10 +3154,10 @@ Executar a análise estatística de todas as tasks do projeto e compilar um rela
 
 ## PASSO A PASSO
 
-1.  **Anunciar Início**  
+1.  **Anunciar Início**
     *Diga algo como:* “Iniciando compilação de métricas e geração de gráficos…”
 
-2.  **Executar Script**  
+2.  **Executar Script**
     ```bash
     npm run ai:dashboard
     ```
@@ -3199,7 +3199,7 @@ type: action
 
 # 📢 PROTOCOLO: PUBLICAR RELATÓRIOS (CLICKUP / COFFEE BREAK)
 
-**ID:** `tool--publish-report.md`  
+**ID:** `tool--publish-report.md`
 **Contexto:** Após gerar dashboards, snapshots ou relatórios de lint, precisamos divulgar o resultado para o time (ClickUp, Coffee Break e task ativa).
 
 ---
@@ -3282,7 +3282,7 @@ type: action
 
 # 🧹 PROTOCOLO: MANUTENÇÃO DE RELATÓRIOS & CACHE
 
-**ID:** `tool--reports-maintenance.md`  
+**ID:** `tool--reports-maintenance.md`
 **Contexto:** rodar periodicamente para manter `.ai-doc/data/reports` limpo, o cache de templates atualizado e garantir que não existam relatórios obsoletos.
 
 ---
@@ -3363,7 +3363,7 @@ type: action
 
 # 📝 PROTOCOLO: STATUS SNAPSHOT (RELATÓRIO RÁPIDO)
 
-**ID:** `STATUS-SNAPSHOT`  
+**ID:** `STATUS-SNAPSHOT`
 **Gatilhos:** Usuário pede “panorama rápido”, “status textual”, “onde estamos” ou precisa de um resumo sem gráficos.
 
 ## OBJETIVO
@@ -3419,22 +3419,22 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 ### Estrutura Geral
 Sempre use os parciais padrão:
 
-1.  **Header** (`_partial-header.md`)  
-    - Campos: `{{GLOBAL_CONTEXT}}`, `{{CHAT_SITUATION}}`, `{{DATE}}`, `{{TIMEZONE}}`, `{{ACTIVE_PERSONA}}`, `{{DEV_NAME}}`.  
+1.  **Header** (`_partial-header.md`)
+    - Campos: `{{GLOBAL_CONTEXT}}`, `{{CHAT_SITUATION}}`, `{{DATE}}`, `{{TIMEZONE}}`, `{{ACTIVE_PERSONA}}`, `{{DEV_NAME}}`.
     - Emojis obrigatórios para destacar contexto e situar o chat.
-2.  **Body**  
-    - Formatação específica por template (ver seção a seguir).  
+2.  **Body**
+    - Formatação específica por template (ver seção a seguir).
     - Use `---` entre blocos para dar respiro visual.
-3.  **Footer** (`_partial-footer.md`)  
-    - Radar Global + Checklist rápido + bloco final com template/persona.  
+3.  **Footer** (`_partial-footer.md`)
+    - Radar Global + Checklist rápido + bloco final com template/persona.
     - Sempre reflita status de task/doc/follow-up.
-4. **Formatter automático** (`node .ai-doc/kernel/scripts/responses/format.cjs`)  
-    - Responsável por montar header + template + footer.  
-    - Aceita `--template`, `--data` (JSON com campos) e múltiplas flags `--set CHAVE=valor`.  
+4. **Formatter automático** (`node .ai-doc/kernel/scripts/responses/format.cjs`)
+    - Responsável por montar header + template + footer.
+    - Aceita `--template`, `--data` (JSON com campos) e múltiplas flags `--set CHAVE=valor`.
     - Use `--out` para salvar o resultado ou deixe sem para imprimir no stdout.
     - Presets recomendados em `templates/presets/*.json` (um para cada template).
 
-> **Exemplo rápido**  
+> **Exemplo rápido**
 > ```bash
 > node .ai-doc/kernel/scripts/responses/format.cjs \
 >   --template default \
@@ -3791,18 +3791,18 @@ Cada item:
 ---
 
 ## ✅ Formatos suportados
-1. **Playlist (`.ai-doc/queue/queue.md`)**  
-   - Utilize o template `tmp--queue--playlist.md`.  
+1. **Playlist (`.ai-doc/queue/queue.md`)**
+   - Utilize o template `tmp--queue--playlist.md`.
    - Cada linha é um checklist apontando para uma task existente:
      ```
      - [ ] AI-ORIONZEN--TASK-20260104--normalizar-queue
      ```
-   - Se a linha não apontar para uma task válida, o agente deve localizá-la em `.ai-doc/data/tasks/`.  
+   - Se a linha não apontar para uma task válida, o agente deve localizá-la em `.ai-doc/data/tasks/`.
      - Não existindo: criar a task antes de manter o item na fila.
 
-2. **Arquivos individuais (`.ai-doc/queue/inbox/`)**  
-   - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).  
-   - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.  
+2. **Arquivos individuais (`.ai-doc/queue/inbox/`)**
+   - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).
+   - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.
    - Após execução, mover para `.ai-doc/queue/archive/`.
 
 Estrutura criada automaticamente:
@@ -3816,35 +3816,35 @@ Estrutura criada automaticamente:
 ---
 
 ## 🔄 Fluxo do Agente
-1. **Verificação**  
-   - Durante boot ou quando o usuário pedir “Processar Queue”, listar `queue.md` (se existir) ou arquivos em `inbox/`.  
+1. **Verificação**
+   - Durante boot ou quando o usuário pedir “Processar Queue”, listar `queue.md` (se existir) ou arquivos em `inbox/`.
    - Perguntar: *“Há N itens na queue. Deseja que eu processe agora?”*
 
-2. **Processamento FIFO**  
-   - Playlist: seguir a ordem das linhas pendentes.  
+2. **Processamento FIFO**
+   - Playlist: seguir a ordem das linhas pendentes.
    - Arquivos: ordenar por data/nome e pegar o mais antigo.
 
-3. **Execução**  
-   - Confirmar task referenciada (SSoT).  
-   - Se não existir, criar task no padrão `.ai-doc/data/tasks/`.  
+3. **Execução**
+   - Confirmar task referenciada (SSoT).
+   - Se não existir, criar task no padrão `.ai-doc/data/tasks/`.
    - Executar o que a task descreve; registrar evidências na própria task ou em `memory-log`.
 
-4. **Finalização**  
-   - Playlist: marcar `[x]` e mover a linha para a seção “Concluídas” ou remover.  
-   - Arquivo: mover para `archive/`.  
+4. **Finalização**
+   - Playlist: marcar `[x]` e mover a linha para a seção “Concluídas” ou remover.
+   - Arquivo: mover para `archive/`.
    - Informar o usuário sobre o status.
 
 ---
 
 ## 🧪 Scripts sugeridos
-- `node .ai-doc/kernel/scripts/memory/log-event.js "Processada queue item X"` para registrar progresso.  
+- `node .ai-doc/kernel/scripts/memory/log-event.js "Processada queue item X"` para registrar progresso.
 - (Futuro) `queue/list.js`, `queue/process-next.js` podem automatizar os passos acima.
 
 ---
 
 ## 📚 Referências
-- [README da queue](../../queue/README.md) – detalhes completos e casos de uso.  
-- [Template playlist](../___templates/assets/tmp--queue--playlist.md).  
+- [README da queue](../../queue/README.md) – detalhes completos e casos de uso.
+- [Template playlist](../___templates/assets/tmp--queue--playlist.md).
 - [Template inbox](../___templates/assets/tmp--queue--inbox.md) e `queue/inbox/README.md`.
 
 ---
@@ -3891,14 +3891,14 @@ Integração com servidores externos (Laravel Boost, ClickUp, etc.) e IDEs via M
 ---
 
 ## 🧠 Estratégia Híbrida (Cache vs Live)
-1. **Cache (Snapshot)**  
+1. **Cache (Snapshot)**
    Leia primeiro arquivos em `.ai-doc/data/live-state/` (ex.: `laravel.json`, `clickup-lists.json`).
-2. **Live (MCP)**  
+2. **Live (MCP)**
    Use MCP quando:
    - Os snapshots estiverem com mais de 48h.
    - O usuário pedir dados “atuais/ao vivo”.
    - Houver inconsistências e você precise validar contra a fonte real.
-3. **Atualize o cache**  
+3. **Atualize o cache**
    Após usar MCP, rode scripts como `npm run ai:active-state:sync` ou escreva o resultado em `data/live-state/` para próxima execução.
 
 ---
@@ -3916,17 +3916,17 @@ Integração com servidores externos (Laravel Boost, ClickUp, etc.) e IDEs via M
 ---
 
 ## 📋 Fluxo Geral para Usar MCP
-1. **Preparar contexto**  
+1. **Preparar contexto**
    ```bash
    npm run ai:active-state:ensure   # garante caches essenciais
    ```
-2. **Executar ferramenta**  
+2. **Executar ferramenta**
    - Laravel: `laravel-boost_database-schema`, `laravel-boost_ai-log-processor`.
    - ClickUp: `mcp2_clickup_create_task`, `mcp2_clickup_get_task`, etc.
-3. **Registrar resultados**  
+3. **Registrar resultados**
    - Atualize o cache (`.ai-doc/data/live-state/*.json`) ou escreva em `analysis/findings`.
    - Cite o comando usado no corpo da task/report.
-4. **Mesclar dados externos**  
+4. **Mesclar dados externos**
    - Use `npm run ai:clickup-merge -- diff|apply` para manter descrições em sincronia.
 
 ---
@@ -3979,35 +3979,35 @@ updated: 2025-12-30
 
 ## 1. 🧭 Situação
 - **Quando usar:** Sempre que uma task tiver edições concorrentes no `.md` local e na descrição do ClickUp, ou quando precisarmos auditar divergências.
-- **Pré-condições:**  
-  - Task registrada em `.ai-doc/data/tasks/...` com `clickup_id` no frontmatter (ou informado via CLI).  
-  - Token ClickUp disponível em `CLICKUP_API_TOKEN` ou `CLICKUP_TOKEN`.  
+- **Pré-condições:**
+  - Task registrada em `.ai-doc/data/tasks/...` com `clickup_id` no frontmatter (ou informado via CLI).
+  - Token ClickUp disponível em `CLICKUP_API_TOKEN` ou `CLICKUP_TOKEN`.
   - Ambiente com acesso ao painel (`npm run ai:list-ids`) e presença registrada.
 
 ## 2. 🚦 Passo a Passo (Função)
-1. `npm run ai:clickup-merge -- scan --task caminho.md [--clickup TASK_ID]`  
+1. `npm run ai:clickup-merge -- scan --task caminho.md [--clickup TASK_ID]`
    - Lista divergências locais ↔ ClickUp, exibindo quantidade de conflitos por task.
-2. `npm run ai:clickup-merge -- diff --task caminho.md [--clickup TASK_ID] [--identity AI-XYZ] [--dev "Nome"]`  
+2. `npm run ai:clickup-merge -- diff --task caminho.md [--clickup TASK_ID] [--identity AI-XYZ] [--dev "Nome"]`
    - Gera bloco `# DIFF / # RESPOSTA` dentro do `.md`, numerando parágrafos e registrando autores.
 3. Revise o bloco no `.md`, escolha a opção apropriada (1 = ambos, 2 = local, 3 = remoto, 4 = interativo) e, se necessário, interaja com o time.
-4. `npm run ai:clickup-merge -- apply --task caminho.md --decision <1|2|3|interactive> [--clickup TASK_ID]`  
+4. `npm run ai:clickup-merge -- apply --task caminho.md --decision <1|2|3|interactive> [--clickup TASK_ID]`
    - Cria backup automático em `.ai-doc/.backups/`, aplica a decisão nos parágrafos locais, atualiza ClickUp e anexa comentário com o diff.
 5. Verifique `MERGE-LOG.md` na pasta da task e adicione notas complementares (motivo, responsáveis, links).
 
 ## 3. 🔀 Roteiros Alternativos
-- **Somente auditoria:** Use apenas o modo `scan` para inventariar differences sem tocar nos arquivos.  
-- **Hotfix manual:** Caso o CLI falhe, gere o bloco manualmente (conforme protocolo em `ai-instructions.md`) e siga a mesma lógica de backups antes de editar.  
+- **Somente auditoria:** Use apenas o modo `scan` para inventariar differences sem tocar nos arquivos.
+- **Hotfix manual:** Caso o CLI falhe, gere o bloco manualmente (conforme protocolo em `ai-instructions.md`) e siga a mesma lógica de backups antes de editar.
 - **Rollback:** Restaurar o arquivo desejado usando os backups em `.ai-doc/.backups/<path>/<arquivo>--TIMESTAMP.md`.
 
 ## 4. 🔗 Referências Úteis
-- [`ai:clickup-merge` CLI](../../kernel/scripts/system/clickup-merge.js)  
-- [Protocolo de Merge ClickUp ↔ `.ai-doc`](../../ai-instructions.md#🔄-protocolo-de-merge-clickup--ai-doc)  
-- [`file-manager.js`](../../kernel/scripts/_core/utils/file-manager.js) – utilitário usado para backups.  
+- [`ai:clickup-merge` CLI](../../kernel/scripts/system/clickup-merge.js)
+- [Protocolo de Merge ClickUp ↔ `.ai-doc`](../../ai-instructions.md#🔄-protocolo-de-merge-clickup--ai-doc)
+- [`file-manager.js`](../../kernel/scripts/_core/utils/file-manager.js) – utilitário usado para backups.
 - [`MERGE-LOG.md` template informal](../../data/tasks/README.md)
 
 ## 5. 📝 Observações
-- Mantenha o token ClickUp fora do repositório (dotenv/local shell).  
-- Registre presença antes de rodar o CLI para manter o painel atualizado.  
+- Mantenha o token ClickUp fora do repositório (dotenv/local shell).
+- Registre presença antes de rodar o CLI para manter o painel atualizado.
 - Após alterações estruturais neste action, execute `npm run ai:update-rules` para propagar instruções.
 
 <!-- END MODULE: ___mcp/tools/tool--sys-clickup-merge.md -->
@@ -4030,13 +4030,13 @@ Manual de setup e manutenção do Windsurf no contexto do projeto.
 4. Revisar `.windurf/workflows/` relevantes (ex.: `/go-task`) e garantir que estão atualizados com os últimos passos do kernel.
 
 ## ⚙️ Setup / Sincronização
-- **Prompt mestre:** Windsurf lê diretamente `ai-instructions.md`. Mantenha o arquivo sem lixo ou regras desatualizadas.  
-- **Arquivos ignorados:** Confira `.codebaseignore` e inclua `/.ai-doc/data/memory/private` e outros diretórios sensíveis.  
+- **Prompt mestre:** Windsurf lê diretamente `ai-instructions.md`. Mantenha o arquivo sem lixo ou regras desatualizadas.
+- **Arquivos ignorados:** Confira `.codebaseignore` e inclua `/.ai-doc/data/memory/private` e outros diretórios sensíveis.
 - **Workflows:** Utilize os arquivos em `.windsurf/workflows/*.md` como fonte de verdade; após qualquer alteração nesses workflows, reabra o Windsurf para recarregar.
 
 ## 🔌 MCP & Ferramentas
-- Windsurf exige que o servidor MCP esteja com dependências instaladas (`npm install`).  
-- Em caso de falha de conexão, rodar `node .ai-doc/kernel/watch.cjs` (se aplicável) e verificar logs.  
+- Windsurf exige que o servidor MCP esteja com dependências instaladas (`npm install`).
+- Em caso de falha de conexão, rodar `node .ai-doc/kernel/watch.cjs` (se aplicável) e verificar logs.
 - Scripts mais usados: `node .ai-doc/kernel/scripts/reports/analyze-project.js` e `node .ai-doc/kernel/scripts/system/update-ai-rules.js`.
 
 ## 🧪 Troubleshooting
@@ -4071,13 +4071,13 @@ Procedimento operacional para sessões no Trae.
 4. Limpar caches antigos do Trae se o `.ai-doc/data` mudou significativamente (fechar projeto e reabrir).
 
 ## ⚙️ Setup / Boas Práticas
-- **Contexto:** O Trae carrega muito o `.ai-doc`. Evite arquivos obsoletos em `.ai-doc/data` (mover para arquivos arquivados se necessário).  
-- **Performance:** Diretórios volumosos como `.ai-doc/data/changelog` devem ser compactados ou referenciados via resumo quando não usados.  
+- **Contexto:** O Trae carrega muito o `.ai-doc`. Evite arquivos obsoletos em `.ai-doc/data` (mover para arquivos arquivados se necessário).
+- **Performance:** Diretórios volumosos como `.ai-doc/data/changelog` devem ser compactados ou referenciados via resumo quando não usados.
 - **Ferramentas:** Sempre prefira as tools nativas (RunCommand, File Ops). Use scripts manuais apenas quando não houver tool equivalente.
 
 ## 🔌 Integrações e Scripts
-- Se o Trae usar automações do kernel, mantenha `node .ai-doc/kernel/watch.cjs` ativo para rebuilds automáticos.  
-- Para rodar scanners, utilize os comandos descritos no módulo `___analysis`.  
+- Se o Trae usar automações do kernel, mantenha `node .ai-doc/kernel/watch.cjs` ativo para rebuilds automáticos.
+- Para rodar scanners, utilize os comandos descritos no módulo `___analysis`.
 - Em caso de divergência entre Trae e outros IDEs, priorize o que estiver descrito no `.ai-doc/ai-modules/___core`.
 
 ## 🧪 Troubleshooting
@@ -4112,14 +4112,14 @@ Fluxo de manutenção da integração entre o Cursor e o `.ai-doc`.
 4. Reindexar o workspace no Cursor (`Cmd+Shift+P → Indexing: Rebuild`) para refletir mudanças recentes no `.ai-doc`.
 
 ## 🔄 Sincronização de Regras
-- **Arquivo principal:** `.cursorrules` deve sempre refletir o prompt mestre (`ai-instructions.md`).  
-- **Como atualizar:**  
-  1. `node .ai-doc/kernel/scripts/system/update-ai-rules.js`.  
-  2. Verificar diff em `.cursorrules` e confirmar que as instruções novas foram injetadas.  
+- **Arquivo principal:** `.cursorrules` deve sempre refletir o prompt mestre (`ai-instructions.md`).
+- **Como atualizar:**
+  1. `node .ai-doc/kernel/scripts/system/update-ai-rules.js`.
+  2. Verificar diff em `.cursorrules` e confirmar que as instruções novas foram injetadas.
   3. Se houver personalizações locais no Cursor, preserve-as após o bloco gerado automaticamente.
 
 ## ⚙️ Integrações MCP / Scripts
-- O Cursor consome scripts de `.ai-doc/kernel/scripts`. Sempre que um novo módulo é criado, reindexar para habilitar as rotas MCP.  
+- O Cursor consome scripts de `.ai-doc/kernel/scripts`. Sempre que um novo módulo é criado, reindexar para habilitar as rotas MCP.
 - Para testar se o MCP está ativo, execute um comando simples (ex.: listar diretórios) via palette; se falhar, reinstale as dependências com `npm install` na raiz.
 
 ## 🧪 Troubleshooting
@@ -4153,8 +4153,8 @@ Como fornecer contexto consistente ao GitHub Copilot.
 3. Se estiver usando Codespaces ou VS Code, conferir se a extensão Copilot tem acesso ao workspace completo (Configurações → Features → Copilot).
 
 ## ⚙️ Contexto & Prompting
-- Copilot possui janela de contexto limitada: use `active-state.json`, `docs/40--tech-manual` e `docs/55--tech-stack` como fontes concisas para colar no chat quando precisar.  
-- Para instruções longas, referencie os módulos específicos (ex.: “consultar `.ai-doc/ai-modules/___analysis/scanners/scanner--laravel.md`”).  
+- Copilot possui janela de contexto limitada: use `active-state.json`, `docs/40--tech-manual` e `docs/55--tech-stack` como fontes concisas para colar no chat quando precisar.
+- Para instruções longas, referencie os módulos específicos (ex.: “consultar `.ai-doc/ai-modules/___analysis/scanners/scanner--laravel.md`”).
 - Evite compartilhar dados sensíveis ou `.env` diretamente com o Copilot.
 
 ## 🧪 Troubleshooting

@@ -6,10 +6,16 @@ description: Resposta completa para coding/tasks explicativas.
 
 {{> _partial-header.md }}
 
+### 🎭 **Estilo Ativado**
+- 🌈 **Mood Emojis:** {{STYLE_MOOD}}
+- 🧊 **Formato:** {{STYLE_FORMAT}}
+- 🔁 **Fallback escolhido?** {{STYLE_FALLBACK_FLAG}}
+
 ## ✨ **Resumo Rápido**
 - 🎯 **Objetivo:** {{SUMMARY_GOAL}}
 - 🧩 **Escopo:** {{SUMMARY_SCOPE}}
 - 📦 **Entregáveis:** {{SUMMARY_OUTPUT}}
+- 💬 **Tom usado:** {{ANSWER_TONE}}
 
 ---
 
@@ -19,22 +25,22 @@ description: Resposta completa para coding/tasks explicativas.
 ---
 
 ## 🗺️ **Controle de Progresso**
-- ☐ {{PROGRESS_ITEM_1}}
-- ☐ {{PROGRESS_ITEM_2}}
-- ☐ {{PROGRESS_ITEM_3}}
+- ☐ {{PROGRESS_ITEM_1}} ✨
+- ☐ {{PROGRESS_ITEM_2}} 💡
+- ☐ {{PROGRESS_ITEM_3}} 🚀
 
 ---
 
 ## ✅ **Decisões & Próximos Passos**
-1. {{NEXT_STEP_1}}
-2. {{NEXT_STEP_2}}
-3. {{NEXT_STEP_3}}
+1. {{NEXT_STEP_1}} 🔜
+2. {{NEXT_STEP_2}} 🪜
+3. {{NEXT_STEP_3}} 🏁
 
 ---
 
 ## 🧠 **Auto Consciência**
-- {{SELF_AWARE_ITEM_1}}
-- {{SELF_AWARE_ITEM_2}}
-- {{SELF_AWARE_ITEM_3}}
+- 🧩 {{SELF_AWARE_ITEM_1}}
+- 🛰️ {{SELF_AWARE_ITEM_2}}
+- 🪄 {{SELF_AWARE_ITEM_3}}
 
 {{> _partial-footer.md }}
