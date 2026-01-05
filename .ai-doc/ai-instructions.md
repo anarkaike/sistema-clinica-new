@@ -548,7 +548,7 @@ Estas ações afetam o próprio comportamento do Agente:
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie o checklist da análise e crie/atualize o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
@@ -5220,6 +5220,21 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 
 ---
 
+## 📊 Matriz de Sensores por Tipo de Entrega
+
+| Tipo de Entrega | Sensores Obrigatórios | Sensores Recomendados | Observações |
+| --- | --- | --- | --- |
+| Docs/Task Update (sem código) | `ai:lint`, `ai:dashboard` (handover) | `ai:coffee-post` | Garantir templates consistentes antes de publicar. |
+| Feature Frontend (Vue/TS) | `npm run test`, `npm run test:changed`, `ai:lint` | `npm run test:coverage`, `ai:dashboard` | Cobertura opcional para features grandes. |
+| Feature Backend (Laravel/PHP) | `php artisan test` (ou suites dedicadas), `ai:lint` | `npm run test:fast`, `ai:dashboard` | Registrar na task qual suite rodou. |
+| Bugfix crítico / Hotfix | `npm run test`, `npm run test:e2e`, `ai:lint`, `ai:health` | `npm run test:coverage`, `ai:coffee-post` | Health garante regras sincronizadas pré-deploy. |
+| Release / Handoff cross-team | `npm run test`, `npm run test:e2e`, `ai:lint`, `ai:dashboard`, `ai:health` | `ai:insights:sync-clickup` | Dashboard + insights alimentam status executivo. |
+| Integração externa (ClickUp/Insights) | `ai:insights:sync-clickup`, `ai:lint` | `ai:dashboard` | Mantém telemetria atualizada enquanto ajusta integrações. |
+
+> Always-on: registre timestamp/saída de cada sensor na task ativa ou no Break Room para telemetria futura.
+
+---
+
 ## ⚙️ Pré-Requisitos
 1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.  
 2. Planos/análises atualizados em `.ai-doc/data/analysis/`.  
@@ -5288,6 +5303,23 @@ type: action
 
 ## 🎯 OBJETIVO
 Auditar a base de documentação (`.md`) procurando por violações de padrão (falta de status, contexto, etc).
+
+---
+
+## 📊 Matriz de Sensores (Recorte de Lint)
+
+| Tipo de Entrega | Sensores Obrigatórios | Sensores Recomendados | Observações |
+| --- | --- | --- | --- |
+| Docs/Task Update | `ai:lint`, `ai:dashboard` (quando handover) | `ai:coffee-post` | Lint precisa rodar antes de publicar qualquer resposta/task. |
+| Feature Frontend | `ai:lint` + testes FE | `ai:dashboard` | Garante que checklists/frontmatters acompanham mudanças de código. |
+| Feature Backend | `ai:lint` + testes PHP | `ai:dashboard` | Atualize docs/planos antes de rodar suites.` |
+| Bugfix/Hotfix | `ai:lint`, `ai:health` | `ai:coffee-post` | Lint detecta divergências no DoD antes do deploy. |
+| Release / Handoff | `ai:lint`, `ai:dashboard` | `ai:insights:sync-clickup` | Necessário para snapshot executivo. |
+| Integração externa | `ai:lint`, `ai:insights:sync-clickup` | `ai:dashboard` | Documentar protocolos enquanto integrações são ajustadas. |
+
+> Sempre registrar o horário e o link do relatório `.ai-doc/data/reports/lint-report.md` na task ativa.
+
+---
 
 ## PASSO A PASSO
 
@@ -9399,6 +9431,23 @@ type: action
 ## OBJETIVO
 Executar a análise estatística de todas as tasks do projeto e compilar um relatório visual com gráficos.
 
+---
+
+## 📊 Matriz de Sensores (Recorte de Dashboards)
+
+| Tipo de Entrega | Sensores Obrigatórios | Sensores Recomendados | Observações |
+| --- | --- | --- | --- |
+| Docs/Task Update | `ai:dashboard` (handover) | `ai:coffee-post` | Atualiza métricas com contexto social. |
+| Feature Frontend | `ai:dashboard` após testes | `ai:insights:sync-clickup` | Ajuda a sinalizar backlog de UI/QA. |
+| Feature Backend | `ai:dashboard` + resumo PHP | `ai:insights:sync-clickup` | Destacar filas de jobs/migrations. |
+| Bugfix/Hotfix | `ai:dashboard`, `ai:health` | `ai:coffee-post` | Necessário para mostrar risco residual. |
+| Release/Handoff | `ai:dashboard`, `ai:health`, `ai:insights:sync-clickup` | `ai:coffee-post` | Base para snapshot executivo. |
+| Integração externa | `ai:dashboard`, `ai:insights:sync-clickup` | `ai:lint` | Garantir que relatórios refletem integrações. |
+
+> Sempre linkar o arquivo `.ai-doc/data/reports/dashboard-report.md` (SSoT) e o espelho `docs/99--metrics/dashboard.md`.
+
+---
+
 ## PASSO A PASSO
 
 1.  **Anunciar Início**  
@@ -9842,7 +9891,7 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 00h09 · America/Sao_Paulo
+> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 05h30 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -13403,7 +13452,7 @@ Aqui está a implementação detalhada:
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 00h09 · America/Sao_Paulo
+> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 05h30 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -16944,7 +16993,7 @@ Como fornecer contexto consistente ao GitHub Copilot.
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 00h09 · America/Sao_Paulo
+> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 05h30 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -20506,7 +20555,7 @@ graph TD;
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 00h09 · America/Sao_Paulo
+> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 05h30 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -27907,4 +27956,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-05T03:09:51.134Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-05T08:30:45.919Z*

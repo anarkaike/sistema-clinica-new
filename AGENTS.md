@@ -157,7 +157,7 @@ To create a new identity:
 3. Fill all sections with relevant information
 4. Save in `.ai-doc/data/tasks/11--coffe-break/identifications/`
 
-**Reference**: `.ai-doc/tasks/11--coffe-break/identifications/README.md` for full protocol.
+**Reference**: `.ai-doc/data/tasks/11--coffe-break/identifications/README.md` for full protocol.
 
 ## 📋 Task Management Protocol (MANDATORY)
 
@@ -184,8 +184,8 @@ You must ensure every significant coding effort is tracked.
     - Mark all items as done.
     - Move the file to `.ai-doc/data/tasks/77--done/`.
     - **Update your identity file**: Move task to **Tasks Recentes**, clear **Task Atual**.
-    - **If the work started from an analysis in `.ai-doc/analysis/`**: copy the entire analysis body into the destination task file (e.g., under the Descrição Detalhada or Plano sections) before moving it to `77--done/`, and then delete the original analysis file so we do not leave orphaned analyses in the repository.
-    - **Reference**: `.ai-doc/tasks/README.md` (Read this for full protocol).
+    - **If the work started from an analysis in `.ai-doc/data/analysis/`**: copy the entire analysis body into the destination task file (e.g., under the Descrição Detalhada or Plano sections) before moving it to `77--done/`, and then delete the original analysis file so we do not leave orphaned análises in the repository.
+    - **Reference**: `.ai-doc/data/tasks/README.md` (Read this for full protocol).
 
 ## 🧬 Self-Correction & Documentation Protocol (The "Docs First" Rule)
 
