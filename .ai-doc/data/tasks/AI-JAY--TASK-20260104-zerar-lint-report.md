@@ -16,7 +16,12 @@ links:
 - Origem: .ai-doc/data/reports/lint-report.md
 
 ## Passo a Passo
-- [ ] Resolver o insight descrito acima.
+- [ ] Rodar `npm run ai:lint` e coletar novo relatório em `.ai-doc/data/reports/lint-report.md`.
+- [ ] Corrigir entradas apontadas e registrar evidências nos arquivos/links correspondentes.
+
+## Checklist
+- [ ] Lint report atualizado sem pendências críticas.
+- [ ] Evidências anexadas (logs/commits) mencionadas no Coffee Break ou task mãe.
 
 ## DoD
 - [ ] Insight resolvido e evidências anexadas.

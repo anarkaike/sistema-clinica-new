@@ -27,6 +27,7 @@ O sistema foi refatorado para operar como um conjunto de **Micro-Kernels** indep
 *   **`templates/`**: Modelos brutos para geração de arquivos (não confundir com templates de resposta).
 *   **`ai-instructions.md`**: O **Artefato Compilado**. É o único arquivo que a IA precisa ler para "bootar".
 *   **`ai-package.json`**: O Manifesto do Kernel. Define quais módulos estão ativos e sua ordem de carregamento.
+*   **`data/core/structure-map.md`**: **Mapa SSoT** — descreve a fonte única de pastas oficiais, fluxos e scripts obrigatórios. Consulte antes de criar/editar qualquer artefato.
 
 ---
 

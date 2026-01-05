@@ -2,6 +2,82 @@
   "current_version": "1.5.0",
   "versions": [
     {
+      "version": "1.5.2",
+      "type": "documentation",
+      "name": "Kernel Greeting & SSoT Cleanup",
+      "description": "<p>Refinamos o protocolo de greeting obrigatório e resolvemos referências antigas que ainda apontavam para diretórios legados.</p><ul><li>Footer padrão agora exige Conselho de Personas + confirmação de identidade/nome antes de continuar</li><li>Recriamos o stub de <code>.ai-doc/analysis/</code> apontando para o SSoT em <code>.ai-doc/data/analysis/</code></li><li>Atualizamos guias (GEMINI) e logs de testes para usar caminhos oficiais</li></ul>",
+      "date": "2026-01-05T02:05:00Z",
+      "modules": [
+        {
+          "name": "AI Doc Kernel",
+          "files": [
+            {
+              "name": "___responses/_partial-footer.md",
+              "description": "Bloco inicial reforçando o protocolo de greeting obrigatório",
+              "path": ".ai-doc/ai-modules/___responses/_partial-footer.md"
+            },
+            {
+              "name": "analysis/README.md",
+              "description": "Stub atualizado apontando para .ai-doc/data/analysis/README.md",
+              "path": ".ai-doc/analysis/README.md"
+            },
+            {
+              "name": "GEMINI.md",
+              "description": "Protocolo orientando planos diretamente em .ai-doc/data/analysis/",
+              "path": "GEMINI.md"
+            },
+            {
+              "name": "tests/USER_REGISTRATION_CONTROLLER_TEST_RUN.md",
+              "description": "Log de testes passando a referenciar tasks em .ai-doc/data/tasks/",
+              "path": "tests/USER_REGISTRATION_CONTROLLER_TEST_RUN.md"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "AI-JAY",
+          "role": "AI Assistant"
+        }
+      ]
+    },
+    {
+      "version": "1.5.1",
+      "type": "documentation",
+      "name": "Centralização das análises no SSoT",
+      "description": "<p>Padronização completa das referências de análises para o diretório oficial <code>.ai-doc/data/analysis/</code>.</p><h3>Principais ajustes:</h3><ul><li><strong>README:</strong> Movido integralmente para a pasta de dados</li><li><strong>Stub legado:</strong> Arquivo antigo agora apenas aponta para o novo caminho</li><li><strong>Regras Trae:</strong> Instruções atualizadas para orientar novos agentes</li></ul>",
+      "date": "2026-01-05T01:33:00Z",
+      "modules": [
+        {
+          "name": "AI Doc Kernel",
+          "files": [
+            {
+              "name": "data/analysis/README.md",
+              "description": "Governança das análises consolidada no SSoT",
+              "path": ".ai-doc/data/analysis/README.md"
+            },
+            {
+              "name": "analysis/README.md",
+              "description": "Stub apontando para o novo caminho oficial",
+              "path": ".ai-doc/analysis/README.md"
+            },
+            {
+              "name": "project_rules.md",
+              "description": "Regras do Trae atualizadas com o path correto",
+              "path": ".trae/rules/project_rules.md"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "AI-STRANGE",
+          "role": "AI Assistant",
+          "email": "ai-strange@alpha-clinic.dev"
+        }
+      ]
+    },
+    {
       "version": "1.5.0",
       "type": "documentation",
       "name": "Kernel IA-Doc Refresh",

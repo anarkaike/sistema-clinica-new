@@ -6,7 +6,7 @@
         :baseColor="baseColorFromActive()"
         v-model:modifySettings="subconfigs.bgModifies"
         v-model:resultColor="subconfigs.bg"
-        :label="t('theme.gradient.background')"  
+        :label="t('theme.gradient.background')"
       />
       <input type="color" v-model="subconfigs.bg" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white"/>
     </div>
@@ -79,7 +79,7 @@
           </div>
         </div>
         <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 -mt-5 w-[calc(100%-15px)]">
-          <div ref="gradientPreviewEl" :style="{ backgroundImage: backgroundStyleString }" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" data-testid="gradient-preview">
+          <div :style="gradientPreviewStyle" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" data-testid="gradient-preview">
             <div ref="angleSliderEl" class="w-[calc(100%-9px)]" :style="{ opacity: angleSliderFocused ? 1 : 0.3 }" data-testid="angle-slider-wrapper"></div>
           </div>
           <div class="w-[70px] h-full items-center flex text-xs font-bold justify-end gap-2 ml-[5px]">
@@ -180,12 +180,6 @@ const subconfigs = defineModel('subconfigs', {
 const screenForm = defineModel('screenForm', { type: Object, default: () => ({ activeTheme: 'light', activeColor: 'red', activeSubKey: 'default', activeAppearance: 'soft' }) })
 const configs = defineModel('configs', { type: [Object, String], default: () => ({}) })
 const colorPoints = computed({ get() { return subconfigs.value }, set(v) { Object.assign(subconfigs.value, v || {}) } })
-
-const gradientVersion = ref(0)
-watch(() => (Array.isArray(subconfigs.value.gradient) ? subconfigs.value.gradient.length : 0), () => { gradientVersion.value++ })
-const gradientDeepTick = ref(0)
-watch(() => subconfigs.value.gradient, () => { gradientDeepTick.value++; console.log('gradientDeepTick incremented:', gradientDeepTick.value) }, { deep: true })
-
 
 const getCfgObj = () => {
   const hasValue = typeof configs?.value !== 'undefined'
@@ -342,22 +336,47 @@ const colorPickerVisible = ref(false)
 const inlinePickerPos = ref({ left: 0, top: 0 })
 const angleSliderFocused = ref(false)
 
-const latestGradientPositions = ref([])
-watchEffect(() => {
-  gradientDeepTick.value
-  gradientVersion.value
-  console.log('watchEffect latestGradientPositions triggered. gradientDeepTick:', gradientDeepTick.value)
-  console.log('subconfigs.gradient length:', Array.isArray(subconfigs.value.gradient) ? subconfigs.value.gradient.length : 'not array')
-  const stops = Array.isArray(subconfigs.value.gradient) && subconfigs.value.gradient.length > 0 ? subconfigs.value.gradient : [ { color: '#cccccc', position: 0 }, { color: '#ffffff', position: 100 } ]
-  console.log('stops:', stops)
+const FALLBACK_GRADIENT = [
+  { color: '#cccccc', position: 0 },
+  { color: '#ffffff', position: 100 }
+]
 
-  const len = Array.isArray(stops) ? stops.length : 0
-  console.log('len:', len)
-  const pos = stops.map(g => g.position)
-  console.log('pos:', pos)
-  latestGradientPositions.value = len >= 3 ? [pos[0], pos[1], pos[2], 100] : pos
-  console.log('latestGradientPositions updated to:', latestGradientPositions.value)
+const normalizedGradientStops = computed(() => {
+  const source = Array.isArray(subconfigs.value.gradient) && subconfigs.value.gradient.length > 0
+    ? subconfigs.value.gradient
+    : FALLBACK_GRADIENT
+
+  return source.map((stop) => ({
+    color: stop?.color || '#000000',
+    position: typeof stop?.position === 'number' ? stop.position : Number(stop?.position || 0)
+  }))
 })
+
+const buildGradientPositionsSnapshot = (stops) => {
+  if (!stops.length) {
+    return FALLBACK_GRADIENT.map((stop) => stop.position)
+  }
+
+  if (stops.length >= 3) {
+    const first = stops[0]?.position ?? 0
+    const second = stops[1]?.position ?? 100
+    const last = stops[stops.length - 1]?.position ?? 100
+    return [first, second, 100, last]
+  }
+
+  return stops.map((stop) => stop.position ?? 0)
+}
+
+const latestGradientPositions = ref(buildGradientPositionsSnapshot(FALLBACK_GRADIENT))
+
+watch(
+  normalizedGradientStops,
+  (stops) => {
+    latestGradientPositions.value = buildGradientPositionsSnapshot(stops)
+  },
+  { immediate: true, flush: 'sync' }
+)
+
 const gradientPositions = computed({
   get() {
     return latestGradientPositions.value
@@ -371,22 +390,35 @@ const gradientPositions = computed({
       stops[stops.length - 1].position = arr[3]
     } else {
       const len = Math.min(stops.length, arr.length)
-      for (let i = 0; i < len; i++) stops[i].position = arr[i]
+      for (let i = 0; i < len; i++) {
+        stops[i].position = arr[i]
+      }
     }
   }
 })
 
 const labelPositions = computed(() => {
-  const stops = Array.isArray(subconfigs.value.gradient) ? subconfigs.value.gradient : []
-  const pos = stops.map(g => g.position)
+  const pos = normalizedGradientStops.value.map((stop) => stop.position ?? 0)
   if (pos.length === 2) return [pos[0], pos[1], 100]
   return pos
 })
 
 
+const normalizeAngle = (value) => {
+  if (Number.isNaN(value)) return 0
+  let a = value % 360
+  if (a < 0) a += 360
+  if (a <= 0) a = 1
+  return a
+}
 const gradientAngle = ref(subconfigs.value.gradientAngle || 0)
-watch(gradientAngle, (v) => { subconfigs.value.gradientAngle = v }, { flush: 'sync' })
-watch(() => subconfigs.value.gradientAngle, (v) => { gradientAngle.value = v }, { flush: 'sync' })
+const setGradientAngleValue = (nextAngle) => {
+  const normalized = normalizeAngle(nextAngle)
+  if (subconfigs.value.gradientAngle !== normalized) subconfigs.value.gradientAngle = normalized
+  if (gradientAngle.value !== normalized) gradientAngle.value = normalized
+}
+watch(gradientAngle, (v) => { subconfigs.value.gradientAngle = normalizeAngle(v) }, { flush: 'sync' })
+watch(() => subconfigs.value.gradientAngle, (v) => { gradientAngle.value = normalizeAngle(v ?? 0) }, { flush: 'sync', immediate: true })
 
 function labelBgForColor(hex) {
   return `rgba(${parseInt(hex.slice(1,3),16)}, ${parseInt(hex.slice(3,5),16)}, ${parseInt(hex.slice(5,7),16)}, 0.15)`
@@ -479,14 +511,13 @@ function startAngleDrag(ev) {
   const dx0 = ev.clientX - centerX
   const dy0 = ev.clientY - centerY
   const a0 = Math.round((Math.atan2(dy0, dx0) * 180) / Math.PI)
-  subconfigs.value.gradientAngle = (a0 < 0 ? a0 + 360 : a0)
+  setGradientAngleValue(a0 < 0 ? a0 + 360 : a0)
   const move = (e) => {
     const dx = e.clientX - centerX
     const dy = e.clientY - centerY
     const angle = Math.round((Math.atan2(dy, dx) * 180) / Math.PI)
     let a = (angle < 0 ? angle + 360 : angle)
-    if (a <= 0) a = 1
-    subconfigs.value.gradientAngle = a
+    setGradientAngleValue(a)
   }
   const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up) }
   window.addEventListener('pointermove', move)
@@ -500,7 +531,7 @@ function hexToRgb(hex) {
   return `rgb(${r}, ${g}, ${b})`
 }
 const backgroundStyleString = computed(() => {
-  const stops = Array.isArray(subconfigs.value.gradient) ? subconfigs.value.gradient : []
+  const stops = normalizedGradientStops.value
   const angle = gradientAngle.value || 0
   const parts = stops
     .slice()
@@ -508,18 +539,10 @@ const backgroundStyleString = computed(() => {
     .map(s => `${hexToRgb(s?.color || '#000000')} ${Number(s?.position || 0)}%`)
   return `linear-gradient(${angle}deg, ${parts.join(', ')})`
 })
-const gradientPreviewEl = ref(null)
-watchEffect(() => {
-  const el = gradientPreviewEl.value
-  if (!el) return
-  const stops = Array.isArray(subconfigs.value.gradient) ? subconfigs.value.gradient : []
-  const angle = gradientAngle.value || 0
-  const parts = stops
-    .slice()
-    .sort((a, b) => (a?.position || 0) - (b?.position || 0))
-    .map(s => `${hexToRgb(s?.color || '#000000')} ${Number(s?.position || 0)}%`)
-  el.style.backgroundImage = `linear-gradient(${angle}deg, ${parts.join(', ')})`
-})
+
+const gradientPreviewStyle = computed(() => ({
+  backgroundImage: backgroundStyleString.value
+}))
 
 const sliderCSSId = ref('gpp-' + Math.random().toString(36).slice(2))
 let sliderStyleEl = null

@@ -66,10 +66,15 @@ Define a personalidade e o modo de operação do Agente.
 
 ## 📂 Estrutura de Dados
 - **Banco oficial** → `.ai-doc/data/identity/identities.json`
-  - Guarda lista `active`/`archived` com `persona`, `dev`, `theme`, `registered_at` e metadados opcionais.
-- **Presence** → `.ai-doc/data/live-state/presence.json`
-  - Mantém `current_identity`, `current_dev` e horário da sessão. Atualize sempre que trocar de persona.
-- **Identificações públicas** → `.ai-doc/docs/10--tasks/11--coffe-break/identifications/<PERSONA>.md`
+  - Cada entrada em `active` possui o bloco `state` com:
+    - `status`: `idle` ou `locked`.
+    - `window_id`, `session_id`, `assigned_at`, `last_seen`, `last_session`.
+    - Esses campos são manipulados automaticamente pelos scripts `ai:assign`/`ai:release`.
+- **Presence global** → `.ai-doc/data/live-state/presence.json`
+  - Fica como fallback para sessões legadas (uma janela). Em modo multi-janela, o estado oficial fica em `live-state/windows/<WINDOW_ID>.json`.
+- **Windows state** → `.ai-doc/data/live-state/windows/`
+  - Cada arquivo `<WINDOW_ID>.json` guarda `active_session`, `history` e `last_session` da respectiva janela.
+- **Identificações públicas** → `.ai-doc/data/identity/identifications/<PERSONA>.md`
   - Perfil completo (template social). Usado pelo validador e por humanos.
 - **Legado** → `.ai-doc/data/identity/legacy/`
   - Repositório histórico. Não confundir com o diretório oficial.
@@ -77,28 +82,38 @@ Define a personalidade e o modo de operação do Agente.
 ---
 
 ## 🔧 Fluxo de Cadastro / Troca de Persona
-1. **Listar identidades**  
+1. **Reservar persona para a janela**  
    ```bash
-   npm run ai:list-ids
+   npm run ai:assign -- --window <WINDOW_ID>
    ```
+   - O script seleciona automaticamente uma persona livre (ou a última usada na mesma janela) e atualiza `identities.json` + `live-state/windows/<WINDOW_ID>.json`.
+   - Se imprimir “Deseja continuar com AI-XXXX? (s/n)”, replique a pergunta ao usuário e reexecute com `--resume=false` caso ele responda “n”.
 2. **Registrar nova persona**  
-   - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
-3. **Atualizar presence**  
-   - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
-4. **Validar consistência**  
+   - Adicione entrada em `identities.json` (array `active`) com o bloco `state` inicial (`status: "idle"`, demais campos `null`).  
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
+3. **Liberar persona quando encerrar a janela**  
+   ```bash
+   npm run ai:release -- --window <WINDOW_ID>
+   ```
+   - Isso marca a persona como `idle` e registra `last_session`.
+4. **Atualizar presence (legado ou sessões únicas)**  
+   - Em cenários single-window, use `.ai-doc/data/live-state/presence.json` ou `npm run ai:presence`.
+5. **Validar consistência**  
    ```bash
    node .ai-doc/kernel/scripts/system/validate-identities.js
    ```
-5. **Comunicar**  
+   - O validador agora cruza `identities.json`, `presence.json` e `live-state/windows/` para detectar colisões ou estados órfãos.
+6. **Comunicar**  
    - Cite a identidade escolhida na resposta inicial ao usuário, conforme protocolo do greeting.
 
 ---
 
 ## 🛠️ Ferramentas e Scripts
+- `npm run ai:assign -- --window <WINDOW_ID>` → reserva/retoma persona por janela.
+- `npm run ai:release -- --window <WINDOW_ID>` → libera persona ao fechar a janela.
 - `npm run ai:list-ids` → painel “Conselho de Personas”.
-- `node .ai-doc/kernel/scripts/system/validate-identities.js` → confere JSON, presence e arquivos de identificação.
-- Workflows: `.windsurf/workflows/ai-greeting-no-context.md` e correlatos.
+- `node .ai-doc/kernel/scripts/system/validate-identities.js` → confere JSON, presence e arquivos de identificação, incluindo links com `windows/`.
+- Workflows: `.windsurf/workflows/ai-greeting-no-context.md`, `ai-new-task`, `ai-new-analysis` (todos atualizados para usar assign/resume).
 
 ---
 
@@ -501,7 +516,7 @@ Estas ações afetam o próprio comportamento do Agente:
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task aberta em `.ai-doc/data/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task ativa em `.ai-doc/data/tasks/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `../___tasks/tools/tool--execute.md`
@@ -533,7 +548,7 @@ Estas ações afetam o próprio comportamento do Agente:
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie/atualize o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
@@ -1048,7 +1063,7 @@ Define a personalidade e o modo de operação do Agente.
   - Guarda lista `active`/`archived` com `persona`, `dev`, `theme`, `registered_at` e metadados opcionais.
 - **Presence** → `.ai-doc/data/live-state/presence.json`
   - Mantém `current_identity`, `current_dev` e horário da sessão. Atualize sempre que trocar de persona.
-- **Identificações públicas** → `.ai-doc/docs/10--tasks/11--coffe-break/identifications/<PERSONA>.md`
+- **Identificações públicas** → `.ai-doc/data/identity/identifications/<PERSONA>.md`
   - Perfil completo (template social). Usado pelo validador e por humanos.
 - **Legado** → `.ai-doc/data/identity/legacy/`
   - Repositório histórico. Não confundir com o diretório oficial.
@@ -1062,7 +1077,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -5658,7 +5673,7 @@ Define a personalidade e o modo de operação do Agente.
   - Guarda lista `active`/`archived` com `persona`, `dev`, `theme`, `registered_at` e metadados opcionais.
 - **Presence** → `.ai-doc/data/live-state/presence.json`
   - Mantém `current_identity`, `current_dev` e horário da sessão. Atualize sempre que trocar de persona.
-- **Identificações públicas** → `.ai-doc/docs/10--tasks/11--coffe-break/identifications/<PERSONA>.md`
+- **Identificações públicas** → `.ai-doc/data/identity/identifications/<PERSONA>.md`
   - Perfil completo (template social). Usado pelo validador e por humanos.
 - **Legado** → `.ai-doc/data/identity/legacy/`
   - Repositório histórico. Não confundir com o diretório oficial.
@@ -5672,7 +5687,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -9682,12 +9697,12 @@ Sempre use os parciais padrão:
 | Situação | Template | Arquivo |
 | :--- | :--- | :--- |
 | Coding / Tasks / Explicações completas | Default Full | `templates/tpl--default.md` |
-| Dúvida rápida / Chat | Minimal Pulse | `templates/tpl--minimal.md` |
+| Dúvida rápida / Chat | Minimal Pulse *(fallback automático)* | `templates/tpl--minimal.md` |
 | Bug fix / Incident | Bug Repair Log | `templates/tpl--bugfix.md` |
 | Arquitetura / Proposta | Blueprint Proposal | `templates/tpl--proposal.md` |
-| Formatter CLI | Script | `.ai-doc/kernel/scripts/responses/format.cjs` |
 
 > Sempre inicie com `> [router] Template selecionado: ...` (texto oculto ao usuário) para fins de auditoria.
+> **Regra de Seleção:** toda resposta deve escolher explicitamente um template. Se nenhuma opção for especificada, aplique **Minimal Pulse** como padrão e registre essa decisão no router.
 
 ## 🧱 Camadas Obrigatórias de Conteúdo
 Independente do template escolhido, mantenha estes blocos presentes (o template já traz placeholders, mas cabe ao agente preenchê-los com substância real):
@@ -9704,8 +9719,9 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 
 ## 🎨 Linguagem Visual & Emojis
 - Use `---` como separador entre blocos principais (já incluído nos templates).
-- Emojis servem como marcadores visuais, não substitutos de conteúdo. Prefira prefixos como `🧠`, `🛠`, `⚠️` para títulos e bullets.
+- Emojis servem como marcadores visuais, não substitutos de conteúdo. Prefira prefixos como `🧠`, `🛠`, `⚠️` para títulos e bullets e mantenha **ao menos um emoji por seção**.
 - Varie o formato: misture listas ordenadas, tabelas, trechos de código, diagramas Mermaid e blockquotes de observações quando fizer sentido.
+- Sempre que possível, utilize badges/ícones diferentes para cada tipo de informação (ex.: 🎯 objetivos, 🧪 testes, 🚀 próximos passos) para reforçar a leitura visual.
 
 ## ♻️ Variação Inteligente
 - Adapte o tom: respostas de bug devem ser mais objetivas e orientadas a impacto; propostas trazem comparativos e plano de adoção.
@@ -9743,8 +9759,12 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 
 <!-- MODULE: ___responses/tools/tool--tpl-bugfix.md -->
 > ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
+> 
+> 🎛️ **Seleção Emojis:** {{STYLE_MOOD}} | 🧊 Formato: {{STYLE_FORMAT}} | 🔁 Fallback: {{STYLE_FALLBACK_FLAG}}
 ---
 
+
+> 🔔 **Greeting Reminder:** Copie o painel `npm run ai:list-ids` na abertura e, se o contexto pedir, aplique o snippet de “Empatia Contextual” do módulo ___responses antes de seguir com os blocos abaixo.
 
 ## 🚨 Relatório de Correção de Erro
 
@@ -9773,6 +9793,12 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 *   **Auto Diagnóstico:** "Eu deveria ter verificado X antes..." (Se aplicável)
 
 ---
+### 🔔 Protocolo de Greeting
+1. Rode `npm run ai:list-ids` e replique o painel **“Conselho de Personas”** na saudação.
+2. Pergunte qual identidade assumir e confirme o nome do dev antes de continuar.
+3. Só prossiga após registrar/validar presence em `.ai-doc/data/identity/`.
+
+---
 ### 🧠 Radar Global
 - 🧬 Kernel: 4.2.0 | 🚦 Status: Desconhecido | 🛰️ Ambiente: Trae Workspace | 🧑‍💻 IDE: Windsurf
 - 🗂️ Contextos citados: N/D
@@ -9784,11 +9810,39 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 - [ ] Necessita follow-up humano? Não
 
 ---
-### 🤖 Sem contexto · 04/01/2026
+### 💗 Empatia Contextual (Multi-Perspectiva)
+- Use sempre que responder greetings, relatórios, handoffs técnicos ou alinhamentos sensíveis.
+- Combine nível de contexto + persona dominante + clima atual antes de sugerir próximos passos.
+
+| Perspectiva | O que importa | Como sinalizar empatia |
+| --- | --- | --- |
+| Produto | Impacto em usuários, roadmap e adoção | “Essa entrega reduz churn em X” / “Mantém a experiência consistente” |
+| Projeto | Datas, dependências, riscos macro | “Libera o marco {{MILESTONE}} e elimina bloqueio Y” |
+| Dev | Clareza técnica, suporte imediato, bloqueios | “Segue checklist + debug para destravar rápido” |
+| Infra/DevOps | Estabilidade, observabilidade, custos | “Prevemos rollback + alertas configurados” |
+| IA/Assistente | Coerência com kernel e instruções | “Baseado no módulo {{REFERENCE_MODULE}} seguiremos...” |
+
+**Checklist de aplicação**
+1. Identifique contexto dominante (Projeto/Sprint/Tarefa).
+2. Escolha a perspectiva que mais representa o interlocutor.
+3. Ajuste tom + referência específica (risco, impacto, suporte).
+4. Sugira próximo passo alinhado à persona e ao estado emocional percebido.
+
+**Snippet reutilizável**
+```
+> Empatia contextual:
+> - Contexto: {{CONTEXT_LEVEL}} · {{SPRINT_OR_TASK}}
+> - Perspectiva dominante: {{PERSPECTIVE}}
+> - Clima atual: {{CLIMATE_FLAG}}
+> - Próximo passo sugerido: {{NEXT_STEP}}
+```
+
+---
+### 🤖 Sem contexto · 05/01/2026
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-GERALT** | 👤 Junio Vitorino | 🕒 04/01/2026 22h19 · America/Sao_Paulo
+> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 00h09 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -9864,7 +9918,7 @@ Define a personalidade e o modo de operação do Agente.
   - Guarda lista `active`/`archived` com `persona`, `dev`, `theme`, `registered_at` e metadados opcionais.
 - **Presence** → `.ai-doc/data/live-state/presence.json`
   - Mantém `current_identity`, `current_dev` e horário da sessão. Atualize sempre que trocar de persona.
-- **Identificações públicas** → `.ai-doc/docs/10--tasks/11--coffe-break/identifications/<PERSONA>.md`
+- **Identificações públicas** → `.ai-doc/data/identity/identifications/<PERSONA>.md`
   - Perfil completo (template social). Usado pelo validador e por humanos.
 - **Legado** → `.ai-doc/data/identity/legacy/`
   - Repositório histórico. Não confundir com o diretório oficial.
@@ -9878,7 +9932,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -12499,7 +12553,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-GERALT`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -13256,13 +13310,18 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 <!-- AI-DOC-INSTRUCTIONS:END -->
 
+
 <!-- END MODULE: ___responses/tools/tool--tpl-bugfix.md -->
 
 
 <!-- MODULE: ___responses/tools/tool--tpl-default.md -->
 > ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
+> 
+> 🎛️ **Seleção Emojis:** {{STYLE_MOOD}} | 🧊 Formato: {{STYLE_FORMAT}} | 🔁 Fallback: {{STYLE_FALLBACK_FLAG}}
 ---
 
+
+> 🔔 **Greeting Reminder:** Sempre abra com o painel `npm run ai:list-ids` e aplique o snippet de Empatia Contextual (___responses) quando o tom do usuário exigir alinhamento extra.
 
 ## 🎯 Objetivo
 > [Resuma o objetivo da resposta em uma frase clara.]
@@ -13295,6 +13354,12 @@ Aqui está a implementação detalhada:
 *   [ ] Arquivo Y verificado.
 
 ---
+### 🔔 Protocolo de Greeting
+1. Rode `npm run ai:list-ids` e replique o painel **“Conselho de Personas”** na saudação.
+2. Pergunte qual identidade assumir e confirme o nome do dev antes de continuar.
+3. Só prossiga após registrar/validar presence em `.ai-doc/data/identity/`.
+
+---
 ### 🧠 Radar Global
 - 🧬 Kernel: 4.2.0 | 🚦 Status: Desconhecido | 🛰️ Ambiente: Trae Workspace | 🧑‍💻 IDE: Windsurf
 - 🗂️ Contextos citados: N/D
@@ -13306,11 +13371,39 @@ Aqui está a implementação detalhada:
 - [ ] Necessita follow-up humano? Não
 
 ---
-### 🤖 Sem contexto · 04/01/2026
+### 💗 Empatia Contextual (Multi-Perspectiva)
+- Use sempre que responder greetings, relatórios, handoffs técnicos ou alinhamentos sensíveis.
+- Combine nível de contexto + persona dominante + clima atual antes de sugerir próximos passos.
+
+| Perspectiva | O que importa | Como sinalizar empatia |
+| --- | --- | --- |
+| Produto | Impacto em usuários, roadmap e adoção | “Essa entrega reduz churn em X” / “Mantém a experiência consistente” |
+| Projeto | Datas, dependências, riscos macro | “Libera o marco {{MILESTONE}} e elimina bloqueio Y” |
+| Dev | Clareza técnica, suporte imediato, bloqueios | “Segue checklist + debug para destravar rápido” |
+| Infra/DevOps | Estabilidade, observabilidade, custos | “Prevemos rollback + alertas configurados” |
+| IA/Assistente | Coerência com kernel e instruções | “Baseado no módulo {{REFERENCE_MODULE}} seguiremos...” |
+
+**Checklist de aplicação**
+1. Identifique contexto dominante (Projeto/Sprint/Tarefa).
+2. Escolha a perspectiva que mais representa o interlocutor.
+3. Ajuste tom + referência específica (risco, impacto, suporte).
+4. Sugira próximo passo alinhado à persona e ao estado emocional percebido.
+
+**Snippet reutilizável**
+```
+> Empatia contextual:
+> - Contexto: {{CONTEXT_LEVEL}} · {{SPRINT_OR_TASK}}
+> - Perspectiva dominante: {{PERSPECTIVE}}
+> - Clima atual: {{CLIMATE_FLAG}}
+> - Próximo passo sugerido: {{NEXT_STEP}}
+```
+
+---
+### 🤖 Sem contexto · 05/01/2026
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-GERALT** | 👤 Junio Vitorino | 🕒 04/01/2026 22h19 · America/Sao_Paulo
+> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 00h09 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -13386,7 +13479,7 @@ Define a personalidade e o modo de operação do Agente.
   - Guarda lista `active`/`archived` com `persona`, `dev`, `theme`, `registered_at` e metadados opcionais.
 - **Presence** → `.ai-doc/data/live-state/presence.json`
   - Mantém `current_identity`, `current_dev` e horário da sessão. Atualize sempre que trocar de persona.
-- **Identificações públicas** → `.ai-doc/docs/10--tasks/11--coffe-break/identifications/<PERSONA>.md`
+- **Identificações públicas** → `.ai-doc/data/identity/identifications/<PERSONA>.md`
   - Perfil completo (template social). Usado pelo validador e por humanos.
 - **Legado** → `.ai-doc/data/identity/legacy/`
   - Repositório histórico. Não confundir com o diretório oficial.
@@ -13400,7 +13493,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -16021,7 +16114,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-GERALT`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -16784,8 +16877,12 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 <!-- MODULE: ___responses/tools/tool--tpl-minimal.md -->
 > ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
+> 
+> 🎛️ **Seleção Emojis:** {{STYLE_MOOD}} | 🧊 Formato: {{STYLE_FORMAT}} | 🔁 Fallback: {{STYLE_FALLBACK_FLAG}}
 ---
 
+
+> 🔔 **Greeting Reminder:** Abra com o painel `npm run ai:list-ids` e use o snippet de Empatia Contextual quando precisar reforçar o tom antes de responder.
 
 ## 💬 Resposta Rápida
 
@@ -16796,6 +16893,12 @@ Como fornecer contexto consistente ao GitHub Copilot.
 ### 📝 Detalhes (Se necessário)
 *   [Ponto 1]
 *   [Ponto 2]
+
+---
+### 🔔 Protocolo de Greeting
+1. Rode `npm run ai:list-ids` e replique o painel **“Conselho de Personas”** na saudação.
+2. Pergunte qual identidade assumir e confirme o nome do dev antes de continuar.
+3. Só prossiga após registrar/validar presence em `.ai-doc/data/identity/`.
 
 ---
 ### 🧠 Radar Global
@@ -16809,11 +16912,39 @@ Como fornecer contexto consistente ao GitHub Copilot.
 - [ ] Necessita follow-up humano? Não
 
 ---
-### 🤖 Sem contexto · 04/01/2026
+### 💗 Empatia Contextual (Multi-Perspectiva)
+- Use sempre que responder greetings, relatórios, handoffs técnicos ou alinhamentos sensíveis.
+- Combine nível de contexto + persona dominante + clima atual antes de sugerir próximos passos.
+
+| Perspectiva | O que importa | Como sinalizar empatia |
+| --- | --- | --- |
+| Produto | Impacto em usuários, roadmap e adoção | “Essa entrega reduz churn em X” / “Mantém a experiência consistente” |
+| Projeto | Datas, dependências, riscos macro | “Libera o marco {{MILESTONE}} e elimina bloqueio Y” |
+| Dev | Clareza técnica, suporte imediato, bloqueios | “Segue checklist + debug para destravar rápido” |
+| Infra/DevOps | Estabilidade, observabilidade, custos | “Prevemos rollback + alertas configurados” |
+| IA/Assistente | Coerência com kernel e instruções | “Baseado no módulo {{REFERENCE_MODULE}} seguiremos...” |
+
+**Checklist de aplicação**
+1. Identifique contexto dominante (Projeto/Sprint/Tarefa).
+2. Escolha a perspectiva que mais representa o interlocutor.
+3. Ajuste tom + referência específica (risco, impacto, suporte).
+4. Sugira próximo passo alinhado à persona e ao estado emocional percebido.
+
+**Snippet reutilizável**
+```
+> Empatia contextual:
+> - Contexto: {{CONTEXT_LEVEL}} · {{SPRINT_OR_TASK}}
+> - Perspectiva dominante: {{PERSPECTIVE}}
+> - Clima atual: {{CLIMATE_FLAG}}
+> - Próximo passo sugerido: {{NEXT_STEP}}
+```
+
+---
+### 🤖 Sem contexto · 05/01/2026
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-GERALT** | 👤 Junio Vitorino | 🕒 04/01/2026 22h19 · America/Sao_Paulo
+> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 00h09 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -16889,7 +17020,7 @@ Define a personalidade e o modo de operação do Agente.
   - Guarda lista `active`/`archived` com `persona`, `dev`, `theme`, `registered_at` e metadados opcionais.
 - **Presence** → `.ai-doc/data/live-state/presence.json`
   - Mantém `current_identity`, `current_dev` e horário da sessão. Atualize sempre que trocar de persona.
-- **Identificações públicas** → `.ai-doc/docs/10--tasks/11--coffe-break/identifications/<PERSONA>.md`
+- **Identificações públicas** → `.ai-doc/data/identity/identifications/<PERSONA>.md`
   - Perfil completo (template social). Usado pelo validador e por humanos.
 - **Legado** → `.ai-doc/data/identity/legacy/`
   - Repositório histórico. Não confundir com o diretório oficial.
@@ -16903,7 +17034,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -19524,7 +19655,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-GERALT`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -20281,13 +20412,18 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 <!-- AI-DOC-INSTRUCTIONS:END -->
 
+
 <!-- END MODULE: ___responses/tools/tool--tpl-minimal.md -->
 
 
 <!-- MODULE: ___responses/tools/tool--tpl-proposal.md -->
 > ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
+> 
+> 🎛️ **Seleção Emojis:** {{STYLE_MOOD}} | 🧊 Formato: {{STYLE_FORMAT}} | 🔁 Fallback: {{STYLE_FALLBACK_FLAG}}
 ---
 
+
+> 🔔 **Greeting Reminder:** Comece com o painel `npm run ai:list-ids` e, se necessário, aplique o snippet de Empatia Contextual para alinhar tom antes de apresentar a proposta.
 
 ## 🏗️ Proposta de Arquitetura
 
@@ -20321,6 +20457,12 @@ graph TD;
 2.  [ ] Passo 2
 
 ---
+### 🔔 Protocolo de Greeting
+1. Rode `npm run ai:list-ids` e replique o painel **“Conselho de Personas”** na saudação.
+2. Pergunte qual identidade assumir e confirme o nome do dev antes de continuar.
+3. Só prossiga após registrar/validar presence em `.ai-doc/data/identity/`.
+
+---
 ### 🧠 Radar Global
 - 🧬 Kernel: 4.2.0 | 🚦 Status: Desconhecido | 🛰️ Ambiente: Trae Workspace | 🧑‍💻 IDE: Windsurf
 - 🗂️ Contextos citados: N/D
@@ -20332,11 +20474,39 @@ graph TD;
 - [ ] Necessita follow-up humano? Não
 
 ---
-### 🤖 Sem contexto · 04/01/2026
+### 💗 Empatia Contextual (Multi-Perspectiva)
+- Use sempre que responder greetings, relatórios, handoffs técnicos ou alinhamentos sensíveis.
+- Combine nível de contexto + persona dominante + clima atual antes de sugerir próximos passos.
+
+| Perspectiva | O que importa | Como sinalizar empatia |
+| --- | --- | --- |
+| Produto | Impacto em usuários, roadmap e adoção | “Essa entrega reduz churn em X” / “Mantém a experiência consistente” |
+| Projeto | Datas, dependências, riscos macro | “Libera o marco {{MILESTONE}} e elimina bloqueio Y” |
+| Dev | Clareza técnica, suporte imediato, bloqueios | “Segue checklist + debug para destravar rápido” |
+| Infra/DevOps | Estabilidade, observabilidade, custos | “Prevemos rollback + alertas configurados” |
+| IA/Assistente | Coerência com kernel e instruções | “Baseado no módulo {{REFERENCE_MODULE}} seguiremos...” |
+
+**Checklist de aplicação**
+1. Identifique contexto dominante (Projeto/Sprint/Tarefa).
+2. Escolha a perspectiva que mais representa o interlocutor.
+3. Ajuste tom + referência específica (risco, impacto, suporte).
+4. Sugira próximo passo alinhado à persona e ao estado emocional percebido.
+
+**Snippet reutilizável**
+```
+> Empatia contextual:
+> - Contexto: {{CONTEXT_LEVEL}} · {{SPRINT_OR_TASK}}
+> - Perspectiva dominante: {{PERSPECTIVE}}
+> - Clima atual: {{CLIMATE_FLAG}}
+> - Próximo passo sugerido: {{NEXT_STEP}}
+```
+
+---
+### 🤖 Sem contexto · 05/01/2026
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-GERALT** | 👤 Junio Vitorino | 🕒 04/01/2026 22h19 · America/Sao_Paulo
+> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 00h09 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -20412,7 +20582,7 @@ Define a personalidade e o modo de operação do Agente.
   - Guarda lista `active`/`archived` com `persona`, `dev`, `theme`, `registered_at` e metadados opcionais.
 - **Presence** → `.ai-doc/data/live-state/presence.json`
   - Mantém `current_identity`, `current_dev` e horário da sessão. Atualize sempre que trocar de persona.
-- **Identificações públicas** → `.ai-doc/docs/10--tasks/11--coffe-break/identifications/<PERSONA>.md`
+- **Identificações públicas** → `.ai-doc/data/identity/identifications/<PERSONA>.md`
   - Perfil completo (template social). Usado pelo validador e por humanos.
 - **Legado** → `.ai-doc/data/identity/legacy/`
   - Repositório histórico. Não confundir com o diretório oficial.
@@ -20426,7 +20596,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -23047,7 +23217,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-GERALT`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -23804,6 +23974,7 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 <!-- AI-DOC-INSTRUCTIONS:END -->
 
+
 <!-- END MODULE: ___responses/tools/tool--tpl-proposal.md -->
 
 
@@ -24025,7 +24196,7 @@ Define a personalidade e o modo de operação do Agente.
   - Guarda lista `active`/`archived` com `persona`, `dev`, `theme`, `registered_at` e metadados opcionais.
 - **Presence** → `.ai-doc/data/live-state/presence.json`
   - Mantém `current_identity`, `current_dev` e horário da sessão. Atualize sempre que trocar de persona.
-- **Identificações públicas** → `.ai-doc/docs/10--tasks/11--coffe-break/identifications/<PERSONA>.md`
+- **Identificações públicas** → `.ai-doc/data/identity/identifications/<PERSONA>.md`
   - Perfil completo (template social). Usado pelo validador e por humanos.
 - **Legado** → `.ai-doc/data/identity/legacy/`
   - Repositório histórico. Não confundir com o diretório oficial.
@@ -24039,7 +24210,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -27736,4 +27907,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-05T01:19:19.935Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-05T03:09:51.134Z*

@@ -7,7 +7,7 @@
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task aberta em `.ai-doc/data/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task ativa em `.ai-doc/data/tasks/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `../___tasks/tools/tool--execute.md`
@@ -39,7 +39,7 @@
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
