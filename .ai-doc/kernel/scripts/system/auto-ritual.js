@@ -11,6 +11,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { logAutoConscious } from './auto-conscious.js';
+import schedulerUtils from '../_core/utils/scheduler.cjs';
 
 const rootDir = process.cwd();
 const cli = parseArgs(process.argv.slice(2));
@@ -20,8 +21,9 @@ const executionResults = [];
 const presenceDefaults = readPresenceDefaults();
 const memoryDir = path.join(rootDir, '.ai-doc/data/memory');
 const memoryLogFile = path.join(memoryDir, 'memory-log.md');
-const queueDir = path.join(rootDir, '.ai-doc/data/queue');
-const queueInboxDir = path.join(queueDir, 'inbox');
+const { resolveQueuePaths, ensureQueueStructure } = schedulerUtils;
+const queuePaths = resolveQueuePaths(rootDir);
+const { queueDir, queueInboxDir } = queuePaths;
 
 const identity =
   cli.identity ||
@@ -55,6 +57,7 @@ function main() {
   runQueueSteps();
   runDashboard();
   runDocsLint();
+  runSelfAudit();
   updatePresence();
   logMemoryEvent();
 
@@ -112,6 +115,26 @@ function runDocsLint() {
   }
 
   safeStep('Executar lint de documentação', 'node', ['.ai-doc/ai-modules/___analysis/scripts/docs/lint-docs.js']);
+}
+
+function runSelfAudit() {
+  if (cli.skipSelfAudit) {
+    console.log('⏭️  Self-audit ignorado (--skip-self-audit).');
+    recordSkip('Executar self-audit', 'Ignorado via --skip-self-audit');
+    return;
+  }
+
+  const args = [
+    'run',
+    'ai:self-audit',
+    '--',
+    '--identity',
+    identity,
+    '--dev',
+    developer,
+  ];
+
+  safeStep('Executar self-audit', 'npm', args, { allowFailure: true });
 }
 
 function updatePresence() {
@@ -210,7 +233,7 @@ function handleAlerts() {
 }
 
 function createQueueAlertEntry(failedSteps) {
-  ensureQueueStructure();
+  ensureQueueStructure(queuePaths);
   const timestamp = new Date().toISOString();
   const basename = `${timestamp.slice(0, 19).replace(/[:T]/g, '').replace(/-/g, '')}`;
   const fileName = `${timestamp.slice(0, 10)}--AUTO--ritual-alert-${basename}.md`;

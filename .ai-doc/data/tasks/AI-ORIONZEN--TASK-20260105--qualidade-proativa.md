@@ -61,16 +61,20 @@ Assim, cada entrega passa por checagens preventivas antes de seguir para revisã
 
 ## 🧪 Execução Piloto — Docs/Task Update
 
-- Sensores obrigatórios: `ai:lint` (✅ 2026-01-05 02:51:10), `ai:dashboard` (✅ 2026-01-05 02:58:40).
-- Sensor recomendado pendente: `ai:coffee-post` (registro final a ser feito após consolidar resultados).
-- Evidências: 
-  - Lint report atualizado em `.ai-doc/data/reports/lint-report.md`.
-  - Dashboard atualizado em `.ai-doc/data/reports/dashboard-report.md` e espelho em `docs/99--metrics/dashboard.md`.
+- Sensores obrigatórios:
+  - `ai:lint` — ✅ 2026-01-05 20:50:42 UTC (`npm run ai:lint`) com avisos de metadata pendente em tasks legadas, relatório em `.ai-doc/data/reports/lint-report.md`.
+  - `ai:dashboard` — ✅ 2026-01-05 20:53:10 UTC (`npm run ai:dashboard`) gerando `.ai-doc/data/reports/dashboard-report.md` + espelho `docs/99--metrics/dashboard.md`.
+- Sensor recomendado:
+  - `ai:coffee-post` — ✅ 2026-01-05 20:55:58 UTC (`npm run ai:coffee-post -- --agent AI-INUYASHA ...`) registrando foco `ai-doc`, task ativa e links de evidência.
+- Evidências:
+  - Coffee break registrado em `.ai-doc/data/coffee-break/timeline.json` e `moods/AI-INUYASHA.md`.
+  - Relatórios de lint e dashboard atualizados conforme paths acima.
 
 ```markdown
 ⚙️ **Execuções Automáticas**
-- `npm run ai:lint` @2026-01-05 02:51:10 (OK)
-- `npm run ai:dashboard` @2026-01-05 02:58:40 (OK)
+- `npm run ai:lint` @2026-01-05 20:50:42 UTC (OK, com avisos de metadata)
+- `npm run ai:dashboard` @2026-01-05 20:53:10 UTC (OK)
+- `npm run ai:coffee-post -- --agent AI-INUYASHA ...` @2026-01-05 20:55:58 UTC (OK)
 ```
 
 ## ✅ Checklist / Passo a Passo
@@ -86,10 +90,10 @@ Assim, cada entrega passa por checagens preventivas antes de seguir para revisã
 4. **Piloto** – aplicar a matriz em uma task recente, registrar logs/outputs e ajustar conforme feedback.
 
 ## 📏 Definição de Pronto (DoD)
-- [ ] Inventário publicado na task.
-- [ ] Matriz anexada e referenciada nas instruções/tarefas.
-- [ ] Templates de resposta atualizados para incluir os sensores.
-- [ ] Execução piloto registrada com logs/comandos.
+- [x] Inventário publicado na task.
+- [x] Matriz anexada e referenciada nas instruções/tarefas.
+- [x] Templates de resposta atualizados para incluir os sensores.
+- [x] Execução piloto registrada com logs/comandos.
 
 ## 📢 Observações Finais
 Coordenar com o módulo ___responses para ajustar o formato das respostas e evitar aumento excessivo de verborragia. Registrar qualquer script adicional em `.ai-doc/kernel/scripts/system/`.

@@ -9,10 +9,10 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '../../../..');
-const queueDir = path.join(root, '.ai-doc/data/queue');
-const queueMd = path.join(queueDir, 'queue.md');
-const inboxDir = path.join(queueDir, 'inbox');
-const archiveDir = path.join(queueDir, 'archive');
+const { resolveQueuePaths } = require('../_core/utils/scheduler.cjs');
+
+const { queueDir, queueInboxDir: inboxDir, queueArchiveDir: archiveDir, queuePlaylistPath: queueMd } =
+    resolveQueuePaths(root);
 const timestamp = new Date().toISOString();
 
 function ensureDirs() {

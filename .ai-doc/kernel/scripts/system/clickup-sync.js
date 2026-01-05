@@ -36,17 +36,7 @@ const remoteSyncEnabled = Boolean(TOKEN && SPACE_ID);
 const EXPECTED_RESPONSE_CODES = new Set([400]);
 const identity = process.env.AI_IDENTITY || 'AI-ORIONZEN';
 const developer = process.env.AI_DEVELOPER || 'Junio Vitorino';
-const STATUS_MAP = {
-    done: 'shipped',
-    completed: 'shipped',
-    shipped: 'shipped',
-    in_progress: 'in progress',
-    'in progress': 'in progress',
-    backlog: 'backlog',
-    todo: 'to do',
-    'to do': 'to do',
-    pending: 'to do',
-};
+const STATUS_MAP = buildStatusMap();
 
 main().catch((error) => {
     console.error(`❌ Erro no clickup-sync: ${error.message}`);
@@ -246,6 +236,56 @@ function readConfigField(field) {
     }
 }
 
+function readConfigObject(field) {
+    if (!fs.existsSync(configPath)) return null;
+    try {
+        const content = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+        if (content?.[field] && typeof content[field] === 'object') {
+            return content[field];
+        }
+    } catch {
+        // ignore
+    }
+    return null;
+}
+
+function buildStatusMap() {
+    const baseMap = {
+        backlog: 'BACKLOG',
+        todo: 'BACKLOG',
+        'to do': 'BACKLOG',
+        scoping: 'SCOPING',
+        design: 'IN DESIGN',
+        'in design': 'IN DESIGN',
+        ready: 'READY FOR DEVELOPMENT',
+        'ready for development': 'READY FOR DEVELOPMENT',
+        ready_for_development: 'READY FOR DEVELOPMENT',
+        pending: 'READY FOR DEVELOPMENT',
+        in_progress: 'IN DEVELOPMENT',
+        'in development': 'IN DEVELOPMENT',
+        development: 'IN DEVELOPMENT',
+        testing: 'TESTING',
+        qa: 'TESTING',
+        review: 'IN REVIEW',
+        'in review': 'IN REVIEW',
+        done: 'SHIPPED',
+        completed: 'SHIPPED',
+        shipped: 'SHIPPED',
+        cancelled: 'CANCELLED',
+    };
+
+    const overrides = readConfigObject('statusMap');
+    if (overrides) {
+        Object.entries(overrides).forEach(([key, value]) => {
+            if (typeof value === 'string' && value.trim()) {
+                baseMap[key.toLowerCase()] = value;
+            }
+        });
+    }
+
+    return baseMap;
+}
+
 function loadLocalTasks(defaultSprint) {
     const tasks = [];
 
@@ -262,6 +302,10 @@ function loadLocalTasks(defaultSprint) {
             const raw = fs.readFileSync(absolutePath, 'utf-8');
             const parsed = matter(raw);
             const relativePath = path.relative(tasksDir, absolutePath);
+            const firstSegment = relativePath.split(path.sep)[0];
+            if (firstSegment === 'done' || firstSegment === 'archive' || firstSegment === 'archived') {
+                continue;
+            }
             const targetSprint = inferSprintFromPath(relativePath, defaultSprint);
 
             tasks.push({
@@ -307,10 +351,13 @@ async function createRemoteTask(task, listId) {
     try {
         const payload = {
             name: task.data.title || extractTitle(task) || task.file,
-            status: mapStatus(task.data.status),
             description: task.body || '(sem descrição)',
             tags: task.data.tags || [],
         };
+        const mappedStatus = mapStatus(task.data.status);
+        if (mappedStatus) {
+            payload.status = mappedStatus;
+        }
         const url = `https://api.clickup.com/api/v2/list/${listId}/task`;
         const response = await fetch(url, {
             method: 'POST',
@@ -357,8 +404,9 @@ async function updateRemoteTask(task) {
         name: task.data.title || extractTitle(task) || task.file,
         description: task.body || '(sem descrição)',
     };
-    if (task.data.status) {
-        payload.status = mapStatus(task.data.status);
+    const mappedStatus = mapStatus(task.data.status);
+    if (mappedStatus) {
+        payload.status = mappedStatus;
     }
     const url = `https://api.clickup.com/api/v2/task/${task.data.clickup_id}`;
 

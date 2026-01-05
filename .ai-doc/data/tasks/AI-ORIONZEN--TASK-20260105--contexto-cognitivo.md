@@ -51,8 +51,8 @@ Esse objetivo garante que toda entrega informe impactos e dependências de manei
 ## ✅ Checklist / Passo a Passo
 - [x] Definir modelo de "contexto cruzado" (docs, tasks, epics, código) e registrar na task.
 - [x] Implementar mecanismo de busca/atualização que leia `project-state`, epics e tasks relacionadas automaticamente.
-- [ ] Atualizar templates de resposta/task para incluir bloco de recomendações estratégicas.
-- [ ] Demonstrar uso em uma entrega real com referências cruzadas documentadas.
+- [x] Atualizar templates de resposta/task para incluir bloco de recomendações estratégicas.
+- [x] Demonstrar uso em uma entrega real com referências cruzadas documentadas.
 
 ## 🛠 Plano de Implementação
 1. **Modelagem** – definir campos obrigatórios do grafo (artefato, tipo, relação, impacto) e registrar no README.
@@ -68,6 +68,12 @@ Esse objetivo garante que toda entrega informe impactos e dependências de manei
 
 ## 📢 Observações Finais
 Essa frente depende das outras duas para ter dados confiáveis (autonomia para rodar fluxos e sensores de qualidade para nutrir insights). Planejar entregas coordenadas para evitar inconsistências.
+
+## 📑 Evidências Recentes
+- 2026-01-05 20:45 UTC — `npm run ai:context:sync` executado (14 nós / 13 arestas) após criação do alias em `package.json`.
+- 2026-01-05 20:48 UTC — Templates `tpl--default.md`, `tpl--minimal.md` e `tpl--bugfix.md` atualizados com callout referenciando `.ai-doc/data/context/context-graph.json` e o comando `ai:context:sync`.
+- 2026-01-05 20:50 UTC — Módulo ___responses instruído sobre o bloco automático na seção “📊 Contexto Cruzado Automatizado”.
+- 2026-01-05 21:00 UTC — Resposta piloto gerada via formatter (`.ai-doc/data/examples/context-graph-pilot.md`) demonstrando o bloco “Contexto Cruzado & Recomendações” alimentado pelo grafo (grafo sincronizado com 15 nós / 14 arestas).
 
 ## 🧩 Modelo do Grafo de Contexto
 
@@ -105,3 +111,4 @@ Essa frente depende das outras duas para ter dados confiáveis (autonomia para r
 | --- | --- | --- |
 | 2026-01-05 | AI-ORIONZEN | Task criada com mapeamento inicial de contexto cruzado. |
 | 2026-01-05 | AI-ORIONZEN | Adicionados Objetivo, Plano e Histórico para atender regras do lint. |
+| 2026-01-05 | AI-ORIONZEN | Alias `ai:context:sync`, templates e instruções do módulo ___responses atualizados com o bloco automático. |

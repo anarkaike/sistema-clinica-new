@@ -22,6 +22,8 @@ const templateMap = {
 };
 
 const CONTEXT_GRAPH_FILE = path.join(rootDir, '.ai-doc/data/context/context-graph.json');
+const SENSORS_MATRIX_FILE = path.join(rootDir, '.ai-doc/data/quality/sensors-matrix.json');
+let cachedSensorsMatrix = null;
 
 const options = parseArgs(process.argv.slice(2));
 const templateKey = options.template.toLowerCase();
@@ -84,6 +86,7 @@ function loadData(opts) {
         payload = ensureAutoConsciousness(payload);
     }
 
+    payload = enrichWithSensors(payload);
     return enrichWithContext(payload);
 }
 
@@ -189,30 +192,96 @@ function enrichWithContext(payload) {
 
         const rawGraph = JSON.parse(fs.readFileSync(CONTEXT_GRAPH_FILE, 'utf-8'));
         const nodes = new Map();
-        (rawGraph.nodes ?? []).forEach((node) => {
-            nodes.set(node.id, node);
-        });
+        (rawGraph.nodes ?? []).forEach((node) => nodes.set(node.id, node));
 
-        const relevantEdges = (rawGraph.edges ?? [])
-            .filter((edge) => edge.relation === 'referencia' || edge.relation === 'contribui_para' || edge.relation === 'alinha_com')
-            .slice(0, 6);
+        const summarizeEdges = (edges, label) =>
+            edges.slice(0, 5).map((edge) => {
+                const fromNode = nodes.get(edge.from) || { title: edge.from };
+                const toNode = nodes.get(edge.to) || { title: edge.to };
+                const impact = edge.impact ? ` — ${edge.impact}` : '';
+                return `- **${label}:** ${fromNode.title ?? fromNode.id} → ${toNode.title ?? toNode.id}${impact}`;
+            });
 
-        if (!relevantEdges.length) {
-            payload.CONTEXT_BLOCK = '_Sem recomendações automáticas._';
-            return payload;
-        }
+        const impactEdges = (rawGraph.edges ?? []).filter(
+            (edge) => edge.relation === 'alinha_com' || edge.relation === 'contribui_para'
+        );
+        const referenceEdges = (rawGraph.edges ?? []).filter((edge) => edge.relation === 'referencia');
 
-        const lines = relevantEdges.slice(0, 5).map((edge) => {
-            const fromNode = nodes.get(edge.from) || { title: edge.from };
-            const toNode = nodes.get(edge.to) || { title: edge.to };
-            const impact = edge.impact ? ` (${edge.impact})` : '';
-            return `- **${fromNode.title ?? fromNode.id}** → ${toNode.title ?? toNode.id} _${edge.relation}_${impact}`;
-        });
+        const lines = [...summarizeEdges(impactEdges, 'Impacto'), ...summarizeEdges(referenceEdges, 'Referência')];
 
-        payload.CONTEXT_BLOCK = lines.join('\n');
+        payload.CONTEXT_BLOCK = lines.length ? lines.join('\n') : '_Sem recomendações automáticas._';
         return payload;
     } catch (error) {
         payload.CONTEXT_BLOCK = `_Falha ao ler contexto (${error.message})._`;
         return payload;
     }
+}
+
+function enrichWithSensors(payload) {
+    const alreadySet =
+        payload.QUALITY_SENSORS_REQUIRED &&
+        payload.QUALITY_SENSORS_OPTIONAL &&
+        payload.QUALITY_DELIVERY_TYPE;
+
+    const matrix = loadSensorsMatrix();
+    if (alreadySet || !matrix.length) {
+        if (!matrix.length && !payload.QUALITY_SENSORS_REQUIRED) {
+            payload.QUALITY_SENSORS_REQUIRED = '_Matriz de sensores indisponível._';
+            payload.QUALITY_SENSORS_OPTIONAL = '_Matriz de sensores indisponível._';
+            payload.QUALITY_DELIVERY_TYPE =
+                payload.QUALITY_DELIVERY_TYPE || '_Tipo de entrega não identificado._';
+            payload.QUALITY_SENSORS_NOTES = '_Sem notas._';
+        }
+        return payload;
+    }
+
+    const hint =
+        (payload.QUALITY_DELIVERY_TYPE_SLUG ||
+            payload.QUALITY_DELIVERY_TYPE ||
+            payload.DELIVERY_TYPE ||
+            payload.delivery_type ||
+            '').toString().toLowerCase();
+
+    const selected =
+        matrix.find(
+            (type) =>
+                type.slug?.toLowerCase() === hint ||
+                type.label?.toLowerCase() === hint
+        ) || matrix[0];
+
+    payload.QUALITY_DELIVERY_TYPE = selected.label;
+    payload.QUALITY_DELIVERY_TYPE_SLUG = selected.slug;
+    payload.QUALITY_SENSORS_REQUIRED = formatSensors(selected.required);
+    payload.QUALITY_SENSORS_OPTIONAL = formatSensors(selected.recommended);
+    payload.QUALITY_SENSORS_NOTES = selected.notes || '_Sem notas._';
+
+    return payload;
+}
+
+function loadSensorsMatrix() {
+    if (cachedSensorsMatrix) {
+        return cachedSensorsMatrix;
+    }
+
+    if (!fs.existsSync(SENSORS_MATRIX_FILE)) {
+        cachedSensorsMatrix = [];
+        return cachedSensorsMatrix;
+    }
+
+    try {
+        const parsed = JSON.parse(fs.readFileSync(SENSORS_MATRIX_FILE, 'utf-8'));
+        cachedSensorsMatrix = parsed.types || [];
+    } catch (error) {
+        console.error(`⚠️ Falha ao ler matriz de sensores: ${error.message}`);
+        cachedSensorsMatrix = [];
+    }
+
+    return cachedSensorsMatrix;
+}
+
+function formatSensors(list) {
+    if (!Array.isArray(list) || !list.length) {
+        return '_Nenhum sensor configurado._';
+    }
+    return list.map((item) => `\`${item}\``).join(', ');
 }

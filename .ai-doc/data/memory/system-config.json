@@ -240,5 +240,23 @@
       "watch": "atenção",
       "steady": "confiante"
     }
+  },
+  "self_audit": {
+    "folder": ".ai-doc/data/self-audit",
+    "template": ".ai-doc/ai-modules/___templates/assets/tmp--self-audit.md",
+    "stale_hours": 4,
+    "queue_threshold": 3,
+    "actions": {
+      "presence_missing": "Executar npm run ai:presence -- start",
+      "session_conflict": "Rodar npm run ai:sessions -- unlock --window-id <id>",
+      "queue_overflow": "Processar queue via npm run ai:queue:process"
+    }
+  },
+  "scheduler": {
+    "queue_inbox": ".ai-doc/data/queue/inbox",
+    "hypotheses": {
+      "self_audit_recency_hours": 24,
+      "persona_lock_hours": 8
+    }
   }
 }

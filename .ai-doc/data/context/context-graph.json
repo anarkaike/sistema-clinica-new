@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-01-05T20:21:41.853Z",
+  "generated_at": "2026-01-05T20:56:34.639Z",
   "nodes": [
     {
       "id": "project-state",
@@ -22,6 +22,16 @@
       "title": "EPIC-2026-WAVE-1-AI-GAARA",
       "status": "in_progress",
       "path": ".ai-doc/ai-modules/___epics"
+    },
+    {
+      "id": "task-ai-orionzen-task-20260105-autonomia-operacional",
+      "type": "task",
+      "title": "AI-ORIONZEN--TASK-20260105--autonomia-operacional.md",
+      "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--autonomia-operacional.md",
+      "status": "unknown",
+      "owner": null,
+      "priority": null,
+      "epic": null
     },
     {
       "id": "task-ai-orionzen-task-20260105-contexto-cognitivo",
@@ -122,6 +132,12 @@
       "to": "project-state",
       "relation": "guia",
       "impact": "Epic ativo"
+    },
+    {
+      "from": "task-ai-orionzen-task-20260105-autonomia-operacional",
+      "to": "project-state",
+      "relation": "alinha_com",
+      "impact": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria"
     },
     {
       "from": "task-ai-orionzen-task-20260105-contexto-cognitivo",
