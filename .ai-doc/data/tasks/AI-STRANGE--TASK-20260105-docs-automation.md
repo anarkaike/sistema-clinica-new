@@ -3,7 +3,7 @@ type: task
 status: in_progress
 priority: medium
 owner: AI-INUYASHA (Junio Vitorino)
-start_date: 2026-01-05
+start_date: 2026-01-05T00:00:00.000Z
 epic_id: null
 clickup_id: 868gxmqgw
 ---
