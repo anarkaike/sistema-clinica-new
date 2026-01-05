@@ -51,15 +51,20 @@ clickup_id: 868gxmqfz
 
 ## Passo a Passo
 - [x] Consolidar resumo técnico do audit (cadeias, versões, effort estimado).
-- [ ] Decidir se abriremos subtasks (ex.: “Upgrade Vitest 4”) ou manteremos mitigação manual.
-- [ ] Verificar se já existe patch upstream para `quill`; registrar issue/link.
-- [ ] Atualizar este arquivo com plano recomendado (upgrade, mitigação ou monitoramento).
+- [x] Decidir se abriremos subtasks (ex.: “Upgrade Vitest 4”) ou manteremos mitigação manual.
+- [x] Verificar se já existe patch upstream para `quill`; registrar issue/link.
+- [x] Atualizar este arquivo com plano recomendado (upgrade, mitigação ou monitoramento).
 - [ ] Compartilhar decisão com o time (Coffee Break / ClickUp) se necessário.
 
 ## DoD
 - Documento registra claramente o estado atual das vulnerabilidades e próximos passos.
 - Checklist com pelo menos uma decisão tomada (upgrade planejado ou monitoração).
 - Links para advisories e arquivos relevantes adicionados.
+
+## Plano Atual (2026-01-05)
+- **Vitest/Vite**: PoC em andamento (`AI-RICK--TASK-20260104-poc-vitest4`) para validar compatibilidade com a stack atual. Não abrir novas subtasks até recebermos resultado, mas monitorar blockers dessa task.
+- **Quill**: Advisory GHSA-4943-9vgg-gr5r (<=1.3.7) segue sem fix upstream; issue aberta em https://github.com/quilljs/quill/issues/4772 permanece ativa. Mitigação: registrar risco nos docs e avaliar alternativas (TipTap/Toast UI) quando houver capacidade.
+- **Monitoramento**: rodar `npm audit --json` semanalmente até o patch do Quill ou substituição definitiva.
 
 ## 📜 Histórico de Alterações
 | Data | Autor | Alteração |
