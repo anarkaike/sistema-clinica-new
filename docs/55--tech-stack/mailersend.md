@@ -65,4 +65,4 @@ resources/views/mail/ # Templates Blade (ou templates remotos)
 *   [Laravel Driver](https://github.com/mailersend/mailersend-laravel-driver)
 
 ### 📘 Documentação Interna Relacionada
-*   [Notificações de Sistema](../40--tech-manual/20--project-architecture-patterns/backend-patterns/backend-libraries.md)
+*   [Notificações de Sistema](../../40--tech-manual/20--project-architecture-patterns/backend-patterns/backend-libraries.md)

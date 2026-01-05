@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-05 04:37:45
+> **Data:** 2026-01-05 09:42:31
 > **Executor:** junio
 
 ---
@@ -10,7 +10,7 @@
 
 | Metadado | Valor |
 | :--- | :--- |
-| **Branch Atual** | `master` |
+| **Branch Atual** | `feature/poc-vitest4` |
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **17** | **0** | **0** | **0** |
+| **9** | **0** | **0** | **0** |
 
 
 ---
@@ -35,7 +35,7 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 17
+    "Conforme" : 9
     "Com Violações" : 0
 ```
 

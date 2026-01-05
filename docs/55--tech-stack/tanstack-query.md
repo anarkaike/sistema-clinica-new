@@ -64,4 +64,4 @@ resources/js/Composables/
 *   [Documentação Oficial](https://tanstack.com/query/latest/docs/framework/vue/overview)
 
 ### 📘 Documentação Interna Relacionada
-*   [Padrões de Data Fetching](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/tanstack-query.md)
+*   [Padrões de Data Fetching](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/tanstack-query.md)

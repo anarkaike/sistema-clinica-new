@@ -47,7 +47,12 @@ Finalizou/Gerou evidências? Migre para ClickUp, atualize as docs e remova o arq
    - Atualize `status` (ex.: `blocked`) e cite o motivo no corpo.  
    - Se outra IA assumir, renomeie o arquivo com o novo prefixo e registre a passagem.
 
-3. **Finalizar**  
+3. **Arquivamento**  
+   - Mova tasks concluídas para o diretório `done/` com o mesmo nome do arquivo.  
+   - Não crie subpastas adicionais.  
+   - A pasta `archive/` deve permanecer vazia (ou ausente) para evitar warnings nos linters.
+
+4. **Finalizar**  
    - Consolidar resultado no ClickUp/documentação/changelog.  
    - Adicionar seção “## Entregas & Links” com commits/PRs/artefatos.  
    - Status `done`, checklist completo → remover o arquivo local (ou mover para `tasks/archive/` se for necessário guardar temporariamente).  
