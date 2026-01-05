@@ -21,8 +21,8 @@ ssot: .ai-doc/data/orchestration/manifesto.md
 | **Heart-02 · Upside Down** | AI-STRANGE | JANELA-2 (cursor-1) | 🟡 Em preparação | Diário (janela da tarde) | `persona-manager`, `validate-identities` | 2026-01-04 19:00 BRT | 2026-01-05 17:00 BRT | Scheduler sincronizado | `window lock mismatch`, `self-audit alerta` |
 | **Heart-03 · Sierra Heist** | AI-SIERRA | JANELA-3 (trae-1) | 🟡 Em preparação | Dias úteis (manhã) | `persona-manager`, `ai:auto` (timer) | 2026-01-03 10:00 BRT | 2026-01-06 09:00 BRT | Manager-log sem falhas | `persona idle > 72h`, `queue backlog` |
 | **Heart-04 · Wednesday Echo** | AI-WEDNESDAY | JANELA-4 (cursor-2) | ⚪ Em repouso controlado | Dias úteis (fim de tarde) | `persona-manager`, `release-persona` | 2026-01-02 18:30 BRT | 2026-01-06 18:00 BRT | Presence alinhada | `janela aberta sem persona`, `auto-ritual falho` |
-| **Heart-05 · Rick Portal** | AI-RICK | CLI-DEMO | 🔴 Suspenso p/ manutenção | Sob demanda / testes | `persona-manager`, `release-persona`, `ai:auto` | 2026-01-05 21:40 BRT | TBD (depende de testes CLI) | Auto-drive instável | `auto-drive crash`, `CLI lock stale` |
-| **Heart-06 · Backfill** | _Persona livre_ | JANELA-6 | ⚫ Não atribuído | Sob demanda (failover) | `persona-manager`, `ai:auto` | _nunca_ | Ativar após novo cadastro | N/A | `todos os hearts ocupados`, `alerta crítico` |
+| **Heart-05 · Rick Portal** | AI-RICK | JANELA-6 (failover) | 🟢 Ativo | Sob demanda / testes | `persona-manager`, `release-persona`, `ai:auto` | 2026-01-05 23:25 BRT | 2026-01-06 13:00 BRT | Auto-drive estável (último teste CLI) | `auto-drive crash`, `CLI lock stale` |
+| **Heart-06 · Backfill** | _Persona livre_ | JANELA-5 (buffer) | ⚪ Em standby | Sob demanda (failover) | `persona-manager`, `ai:auto` | _nunca_ | Ativar após novo cadastro ou liberação | N/A | `todos os hearts ocupados`, `alerta crítico` |
 
 ## 2) Cadências e Rituais Obrigatórios
 - **Auto-ritual (queue/memory/telemetria)**: `npm run ai:auto-ritual` (chamado pelo auto-drive).  

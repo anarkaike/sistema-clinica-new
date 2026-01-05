@@ -1,18 +1,15 @@
 #!/usr/bin/env node
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { execSync } from 'node:child_process';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const fs = require('node:fs');
+const path = require('node:path');
+const { execSync, spawnSync } from 'node:child_process';
 
 const AI_DOC_ROOT = path.resolve(__dirname, '../../..');
 const PROJECT_ROOT = path.resolve(AI_DOC_ROOT, '..');
 const LIVE_STATE_FILE = path.join(AI_DOC_ROOT, 'data/live-state/auto-mode.json');
 const LIVE_STATE_DIR = path.dirname(LIVE_STATE_FILE);
 const TASKS_ROOT = path.join(AI_DOC_ROOT, 'data/tasks');
+const DASHBOARD_HOOK = path.join(AI_DOC_ROOT, 'kernel/scripts/system/orchestration-dashboard-update.mjs');
 
 const DEFAULT_HEARTBEAT_MS = 60_000;
 const AUTO_RITUAL_COMMAND = 'npm run ai:auto-ritual';
@@ -20,9 +17,10 @@ const AUTO_RITUAL_COMMAND = 'npm run ai:auto-ritual';
 let currentState = null;
 let cleanupTriggered = false;
 
-await main().catch(error => {
+main().catch(error => {
     console.error(`❌ ${error.message}`);
     cleanup('error');
+    triggerDashboardUpdate('error');
     process.exit(1);
 });
 
@@ -54,12 +52,14 @@ async function main() {
         } else {
             throw new Error(`Modo desconhecido: ${initialState.mode}`);
         }
+
         console.log('✅ Auto-drive concluído');
     } catch (error) {
         cleanupReason = 'error';
         throw error;
     } finally {
         cleanup(cleanupReason);
+        await updateDashboard(cleanupReason);
     }
 
     function runTimerLoop(state) {
@@ -286,6 +286,20 @@ function updateState(partial) {
         ...partial
     };
     persistState();
+}
+
+function triggerDashboardUpdate(reason) {
+    if (!fs.existsSync(DASHBOARD_HOOK)) {
+        return;
+    }
+
+    const result = spawnSync(process.execPath, [DASHBOARD_HOOK, `--reason=${reason}`], {
+        stdio: 'inherit',
+    });
+
+    if (result.status !== 0) {
+        console.warn('⚠️ Falha ao atualizar dashboard de orquestração automaticamente.');
+    }
 }
 
 function persistState() {

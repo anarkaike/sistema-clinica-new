@@ -95,6 +95,12 @@ Documentar e estruturar o "sistema de corações" do AI Kernel, conectando perso
   - ✅ Inventário de personas/janelas/rituais concluído (MEMORY[Orquestração de Corações - Inventário Inicial])
   - ✅ Manifesto dos Corações rascunhado em `.ai-doc/data/orchestration/manifesto.md`
   - ▶️ Iniciando playbook para Heart-01 (Windsurf/AI-JAY)
+
+## Batimento Diário — 2026-01-05
+- **Corações:** Heart-01 (AI-JAY / winds-1) 🟢 · Heart-02 (AI-STRANGE / cursor-1) 🟡 · Heart-03 (AI-SIERRA / trae-1) 🟡 · Heart-04 (AI-WEDNESDAY / cursor-2) ⚪ · Heart-05 (AI-RICK / CLI-DEMO) 🔴 · Heart-06 (Failover) ⚫
+- **Auto-ritual:** 22:30 BRT · sucesso · ciclo diário do Heart-01 concluído via `ai:auto-ritual`.
+- **Eventos do manager-log:** Liberação da persona AI-RICK na janela CLI-DEMO e atribuição do Heart-01 para AI-JAY às 22:28.
+- **Pendências/alertas:** Reativar batimentos dos Hearts 02/03 nas próximas 24h e monitorar retomada do Heart-05 após estabilização do auto-drive CLI.
 - **PROGRESSO 22:45**:
   - ✅ Watcher `auto-mode-service.js` criado para manter timers (hot-restart)
   - ✅ Alias `npm run ai:auto:service` documentado (timer 10s contínuo)
