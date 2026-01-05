@@ -154,7 +154,8 @@ Documentação específica sobre entidades implementadas:
 
 ### 📋 Tarefas e Análises
 
-*   **[Análise de Camadas das Entidades](../10--tasks/33--in-dev/00001---camadas-entidades.md)** - Análise detalhada das camadas de backend e frontend para entidades
+*   **Fila Viva de Tasks** → consulte `.ai-doc/data/tasks/README.md` e use `npm run ai:tasks:view -- --status in-dev` (ou o workflow `/go-task`) para navegar pelas demandas atuais.
+*   **Planos e Análises** → arquivos em `.ai-doc/data/analysis/` descrevem diagnósticos e RFCs que podem ser promovidos a tasks (linkados no README da fila).
 
 ### 🏛️ Documentação Histórica
 

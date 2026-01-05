@@ -23,6 +23,19 @@ Este repositório não é apenas um amontoado de códigos; é um organismo vivo,
 
 A documentação é vasta, então aqui vai um roteiro sugerido dependendo do seu objetivo:
 
+## 📊 Radar em Tempo Real
+
+> Fonte oficial: `.ai-doc/data/memory/project-state.json`
+
+| Item | Valor |
+| :--- | :--- |
+| **Fase Atual** | Wave 1 — **AI-GAARA** |
+| **Sprint** | #5 · 04/01/2026 → 18/01/2026 |
+| **Objetivo** | Executar a Onda 1 e normalizar o kernel após a auditoria |
+| **Task ativa** | `wave-1-ai-gaara` |
+
+> ⚙️ **Ritual Automático**: rode `npm run ai:auto-ritual` para processar fila, dashboard, lint e presença em sequência única. A rotina gera evidências em `.ai-doc/data/memory/memory-log.md` e está descrita em [`docs/40--tech-manual/41--ia/README.md`](40--tech-manual/41--ia/README.md).
+
 ### 🚀 Sou novo aqui!
 Se você acabou de chegar, comece entendendo a **visão geral do Kernel** em [`../.ai-doc/README.md`](../.ai-doc/README.md) e, em seguida, leia o **[Manual do Usuário](30--user-manual/README.md)** com o **[guia de primeiros passos](30--user-manual/00--getting-started.md)** para ver o sistema rodando.
 
@@ -42,6 +55,15 @@ Quer colocar a mão na massa? Nosso **[quadro de tarefas](../.ai-doc/data/tasks/
 > *   **[Manual Técnico](40--tech-manual/README.md)**: Detalhes de implementação.
 > *   **[Stack Tecnológica](55--tech-stack/README.md)**: Ferramentas utilizadas.
 > *   **[DevOps](40--tech-manual/50--devops/README.md)**: Deploy e infraestrutura.
+
+---
+
+## ✅ Checklist rápido de sincronização (Docs ↔ Kernel)
+1. `node .ai-doc/kernel/boot.cjs` — garante módulos carregados e paths válidos.
+2. `npm run ai:list-ids` → confirme persona/identidade indicada no greeting.
+3. `node .ai-doc/kernel/scripts/system/update-ai-rules.js` → atualiza regras dos IDEs (`.windsurfrules`, `.cursorrules`, `.trae/...`).
+4. Rodar `scripts/lint-docs.js` após editar Markdown para manter o status verde em `docs/99--metrics/lint-report.md`.
+5. `npm run ai:auto-ritual` antes de grandes entregas para sincronizar queue, dashboards e presença conforme playbook da pasta `40--tech-manual/41--ia`.
 
 ---
 
@@ -121,7 +143,9 @@ tech-manual/40--entities/entities/transaction.entity.md): Transações Financeir
         - **[`50--devops/`](40--tech-manual/50--devops/)** _(Infraestrutura)_
             - [`README.md`](40--tech-manual/50--devops/README.md): Visão geral de DevOps.
             - [`render-blueprint.md`](40--tech-manual/50--devops/render-blueprint.md): Configuração de Deploy no Render.
-        - **[`60--known-errors/`](40--tech-manual/60--known-errors/)** _(Base de Conhecimento)_
+        - **[`41--ia/`](40--tech-manual/41--ia/)** _(Inteligência Artificial & Automação)_
+        - [`README.md`](40--tech-manual/41--ia/README.md): Guia dos pipelines de IA, rituais automáticos (`npm run ai:auto-ritual`) e telemetria obrigatória.
+   - **[`60--known-errors/`](40--tech-manual/60--known-errors/)** _(Base de Conhecimento)_
             - [`README.md`](40--tech-manual/60--known-errors/README.md): Soluções para erros conhecidos.
         - **[`80--backlog/`](40--tech-manual/80--backlog/)** _(Débitos Técnicos)_
             - [`README.md`](40--tech-manual/80--backlog/README.md): Lista de melhorias e débitos técnicos.
