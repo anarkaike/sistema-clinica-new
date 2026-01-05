@@ -97,7 +97,9 @@
     "ai:response:proposal": "node .ai-doc/kernel/scripts/responses/format.cjs --template proposal --data .ai-doc/ai-modules/___responses/templates/presets/proposal.json",
     "ai:auto": "node .ai-doc/kernel/scripts/system/auto-mode.js",
     "ai:auto:service": "node --watch .ai-doc/kernel/scripts/system/auto-mode-service.js --scope=\"timer 10s\"",
-    "ai:watch": "npx concurrently -c \"#f472b6,#34d399\" --names kernel,insights \"node .ai-doc/kernel/watch.cjs\" \"npm run ai:insights:watch\""
+    "ai:watch": "npx concurrently -c \"#f472b6,#34d399,#fcd34d\" --names kernel,insights,reports \"node .ai-doc/kernel/watch.cjs\" \"npm run ai:insights:watch\" \"npm run ai:reports:watch\"",
+    "ai:reports:watch": "node .ai-doc/kernel/scripts/reports/watch-reports.cjs",
+    "ai:telemetry": "node .ai-doc/kernel/scripts/orchestration/generate-telemetry.js"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",

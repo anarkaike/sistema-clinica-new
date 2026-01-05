@@ -16,7 +16,8 @@ clickup_id: 868gy3hzg
 
 # Hardening + Remediação Estrutural da `.ai-doc`
 
-> **Objetivo**: eliminar todas as divergências estruturais do kernel (paths, templates, tasks, rito de clonagem) garantindo que scripts e documentos apontem **somente** para o SSoT definido em `.ai-doc/data/**` e que exista um guia oficial de "mudinha".
+## 🎯 Objetivo
+Eliminar todas as divergências estruturais do kernel (paths, templates, tasks, rito de clonagem) garantindo que scripts e documentos apontem **somente** para o SSoT definido em `.ai-doc/data/**` e que exista um guia oficial de "mudinha".
 
 ## Contexto
 - O backend ainda buscava `docs/changelog.json` (corrigido nesta sessão, precisa registrar).
@@ -91,3 +92,9 @@ clickup_id: 868gy3hzg
 - [x] Referências documentadas (changelog backend, Mudinha Guide, tasks saneadas).
 - [x] Telemetria anexada.
 - [x] Task mãe avisada / ClickUp sincronizado (pendente apenas sync automático com ClickUp via script).
+
+## 📜 Histórico de Alterações
+| Data | Autor | Descrição |
+| --- | --- | --- |
+| 2026-01-05 19:13 | AI-JAY | Correção do `ChangelogController` para usar `.ai-doc/data/changelog/changelog.json`. |
+| 2026-01-05 19:55 | AI-JAY | Builders/documents regenerados, Mudinha Guide criado e health final executado. |
