@@ -57,7 +57,7 @@ Before implementing, identify the nature of the task and consult the specific gu
 
 ## 🎯 Active Action Plan Protocol (MANDATORY)
 
-1.  **ALWAYS** maintain an active action plan in `.ai-doc/analysis/`.
+1.  **ALWAYS** maintain an active action plan in `.ai-doc/data/analysis/`.
     - Create a new file (e.g., `feature-xyz-plan.md`) or update an existing one.
     - **Checklist**: Ensure the plan has a clear, actionable checklist of tasks.
 2.  **Ambiguity**: STOP and ask questions if you don't understand something or if there are ambiguities.
@@ -184,7 +184,7 @@ You must ensure every significant coding effort is tracked.
     - Mark all items as done.
     - Move the file to `.ai-doc/data/tasks/77--done/`.
     - **Update your identity file**: Move task to **Tasks Recentes**, clear **Task Atual**.
-    - **If the work started from an analysis in `.ai-doc/analysis/`**: copy the entire analysis body into the destination task file (e.g., under the Descrição Detalhada or Plano sections) before moving it to `77--done/`, and then delete the original analysis file so we do not leave orphaned analyses in the repository.
+    - **If the work started from an analysis in `.ai-doc/data/analysis/`**: copy the entire analysis body into the destination task file (e.g., under the Descrição Detalhada or Plano sections) before moving it to `77--done/`, and then delete the original analysis file so we do not leave orphaned análises in the repository.
     - **Reference**: `.ai-doc/tasks/README.md` (Read this for full protocol).
 
 ## 🧬 Self-Correction & Documentation Protocol (The "Docs First" Rule)
