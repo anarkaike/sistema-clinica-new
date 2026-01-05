@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-05 16:34:29
+> **Data:** 2026-01-05 16:54:12
 > **Executor:** junio
 
 ---
@@ -81,7 +81,7 @@ pie title Qualidade dos Docs
 <details>
 <summary>🔴 <b>AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md</b> [task] (2 E, 1 A)</summary>
 
-*Local: `data/tasks/AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md`*
+*Local: `data/tasks/done/AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md`*
 
 **Erros:**
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
@@ -208,7 +208,7 @@ pie title Qualidade dos Docs
       "type": "analysis"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
       "filename": "AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
       "violations": [
         {

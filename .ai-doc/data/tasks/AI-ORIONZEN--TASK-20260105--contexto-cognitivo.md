@@ -71,38 +71,31 @@ Essa frente depende das outras duas para ter dados confiáveis (autonomia para r
 
 ## 🧩 Modelo do Grafo de Contexto
 
-- **Entidade base:** `ContextNode` com campos `{ id, tipo, título, path/ou URL, owner, status }`.
-- **Tipos suportados (inicial):** `project_state`, `epic`, `task`, `doc`, `code`, `analysis`.
-- **Relações:** `ContextEdge` com `{ from, to, relação (ex.: depende_de, detalha, implementa, monitorado_por), impacto }`.
-- **Fonte de dados mínima:**
-  - `project-state.json` → nó `project_state` com sprint/fase.
-  - Tasks `.ai-doc/data/tasks/*.md` (status in_progress/done) → nós `task`.
-  - Docs citados nos checklists/planos → nós `doc`.
-  - Scripts/arquivos citados nas tasks → nós `code`.
-- **Armazenamento inicial:** `.ai-doc/data/context/context-graph.json` (novo arquivo a ser versionado).
-- **Atualização:** script em `kernel/scripts/context/sync-graph.js` (a criar) que:
-  1. Lê `project-state.json`.
-  2. Varrer tasks ativas (`status in_progress` ou `done` recente).
-  3. Extrair referências (links `@path#Lx-Ly`) para docs/código e gerar edges automaticamente.
-  4. Optionally combinar com dados de epics (via `.ai-doc/ai-modules/___epics/instruction.md`).
-- **Consumo:** módulo ___responses passa a ler `context-graph.json` para montar bloco “Recomendações Estratégicas”, sugerindo:
-  - Impacto em epics ativos.
-  - Dependências abertas.
-  - Oportunidades identificadas via edges `monitorado_por` (ex.: dashboards/sensores).
-
-- **Formato JSON proposto:**
+- **Arquivo SSoT:** `.ai-doc/data/context/context-graph.json` (já versionado). Sempre gerado por `node .ai-doc/kernel/scripts/context/sync-graph.js`.
+- **Atualização:** `sync-graph.js` lê `project-state.json`, tasks (`.ai-doc/data/tasks/*.md`) e referências anotadas com `@path#Lx-Ly` ou `frontmatter.links`. O comando oficial será `npm run ai:context:sync`.
+- **Entidade base:** `ContextNode` `{ id, type, title, path, status, owner?, priority?, epic? }`.
+- **Tipos suportados (atuais):** `project_state`, `sprint`, `epic`, `task`, `doc`, `code`. (Tudo fora das áreas conhecidas cai em `doc`).
+- **Relações (ContextEdge):** `{ from, to, relation, impact }`, usando verbos como `pertence_a`, `guia`, `alinha_com`, `contribui_para`, `referencia`.
+- **Fontes mínimas:**
+  - `project-state.json` → nós `project_state` + `sprint`.
+  - `active_epics` → nós `epic`.
+  - Tasks (`status in_progress/done`) → nós `task` com owner/priority/epic.
+  - Referências encontradas nos corpos/links → nós `doc/code`.
+- **Consumo planejado:** módulo ___responses lê `context-graph.json` para montar o bloco “Recomendações Estratégicas”, destacando impactos em epics/sprint, dependências abertas e sensores/arquivos citados.
+- **Exemplo real (recorte atual):**
 
 ```jsonc
 {
-  "generated_at": "2026-01-05T03:30:00Z",
+  "generated_at": "2026-01-05T19:14:04.386Z",
   "nodes": [
-    { "id": "project-state", "type": "project_state", "title": "Sprint 05 - Autonomia", "status": "in_progress" },
-    { "id": "task-contexto", "type": "task", "title": "Contexto Cruzado", "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--contexto-cognitivo.md", "status": "in_progress" },
-    { "id": "doc-tech-manual", "type": "doc", "title": "Tech Manual", "path": "docs/40--tech-manual/README.md" }
+    { "id": "project-state", "type": "project_state", "title": "Sistema Clínica", "status": "Wave 1 - AI-GAARA", "path": ".ai-doc/data/memory/project-state.json" },
+    { "id": "project-sprint", "type": "sprint", "title": "Sprint 5", "status": "2026-01-04 → 2026-01-18", "goal": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria" },
+    { "id": "task-ai-orionzen-task-20260105-contexto-cognitivo", "type": "task", "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--contexto-cognitivo.md", "status": "in_progress" },
+    { "id": "ref-docs-40-tech-manual-readme-md", "type": "doc", "path": "docs/40--tech-manual/README.md" }
   ],
   "edges": [
-    { "from": "task-contexto", "to": "project-state", "relation": "alinha_com", "impact": "Atualiza status sprint" },
-    { "from": "task-contexto", "to": "doc-tech-manual", "relation": "referencia", "impact": "Entidades base" }
+    { "from": "project-sprint", "to": "project-state", "relation": "pertence_a", "impact": "Executar a Onda 1 (AI-GAARA) e normalizar o kernel após a auditoria" },
+    { "from": "task-ai-orionzen-task-20260105-contexto-cognitivo", "to": "ref-docs-40-tech-manual-readme-md", "relation": "referencia", "impact": "Contexto cruzado" }
   ]
 }
 ```

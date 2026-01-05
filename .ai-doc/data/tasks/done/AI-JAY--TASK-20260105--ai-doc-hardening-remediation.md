@@ -11,6 +11,7 @@ links:
     url: ../reports/findings/20260105-path-audit.md
   - label: Task Mãe
     url: ./AI-STRANGE--TASK-20260105--ai-doc-hardening.md
+clickup_id: 868gy3hzg
 ---
 
 # Hardening + Remediação Estrutural da `.ai-doc`

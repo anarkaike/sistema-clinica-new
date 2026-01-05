@@ -67,10 +67,19 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 3. **Execução & Evidências** – ações realizadas, arquivos tocados (`@arquivo#L1-L20`), logs, comandos.
 4. **Decisões & Trade-offs** – motivos, impactos, alternativas descartadas.
 5. **Próximos Passos & Perguntas Abertas** – plano acionável + dúvidas para o usuário/time.
-6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
+6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; use exatamente o checklist real da task (ClickUp ou `.ai-doc/data/tasks/AI-...`) sincronizado com `✅`/`▫️`.
 7. **Auto Consciência** – bloco obrigatório listando insights de autoaperfeiçoamento (diagnósticos, correções futuras, automações ou tasks a criar) para mostrar a evolução contínua do agente.
 
 > Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.
+
+### 🔥 Blocos Dinâmicos Obrigatórios
+
+1. **Task Ativa 🔥** – aparece sempre que houver task em `.ai-doc/data/tasks/`. Inclua título, objetivo curto e status atual (pode citar blocos da task).
+2. **🧬 Análise Ativa** – se existir arquivo em `.ai-doc/data/analysis/` vinculado ao trabalho, liste nome + foco + próximos checkpoints.
+3. **🟢 Checklist de Progresso** – logo abaixo da Task Ativa. Comece com a linha “O que falta para fechar a task?” e replique cada item real usando `✅` para concluído e `▫️` para pendente. Emojis no fim da linha podem sinalizar sentimento/alerta.
+4. **💜 Meus Passos** – liste em ordem os últimos arquivos `.md` tocados ou consultados na sessão (até 3 itens) para manter rastreabilidade local.
+
+> Esses blocos compõem o “corpo vivo” da resposta. Mesmo templates minimalistas devem mantê-los quando houver task/análise ativa.
 
 ## 🎨 Linguagem Visual & Emojis
 - Use `---` como separador entre blocos principais (já incluído nos templates).

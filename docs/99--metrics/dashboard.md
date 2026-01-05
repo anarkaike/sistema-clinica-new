@@ -1,10 +1,10 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 1/5/2026, 4:34:28 PM
+**Gerado em:** 1/5/2026, 4:54:11 PM
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
-**Tasks em Progresso:** 7
+**Tasks em Progresso:** 5
 
 > Este painel é gerado automaticamente pelo script `kernel/scripts/reports/generate-dashboard.js`.
 
@@ -16,17 +16,17 @@
 ---
 
 ## 📊 Resumo Executivo
-- **Tasks ativas**: 7
-- **Owners ativos**: 4
-- **Status principais**: done (2), in_progress (5)
+- **Tasks ativas**: 5
+- **Owners ativos**: 3
+- **Status principais**: in_progress (3), done (2)
 
 ---
 
 ## 📈 Gráficos e Métricas
 ```mermaid
 pie title Distribuição por Status
+  "in_progress" : 3
   "done" : 2
-  "in_progress" : 5
 ```
 
 ---
@@ -69,29 +69,17 @@ pie title Distribuição por Status
 ---
 
 ## 📝 Detalhamento das Entregas
+### AI-ORIONZEN--TASK-20260105-diagnosticos-proativos
+- Status: **done**
+- Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
+- Atualizado em: 1/5/2026, 4:52:32 PM
+- Arquivo: `AI-ORIONZEN--TASK-20260105-diagnosticos-proativos.md`
+
 ### AI-STRANGE--TASK-20260105--ai-doc-hardening
 - Status: **done**
 - Owner: AI-STRANGE (Junio Vitorino) | Prioridade: high | Epic: EPIC-ai-kernel-hardening
 - Atualizado em: 1/5/2026, 4:30:55 PM
 - Arquivo: `AI-STRANGE--TASK-20260105--ai-doc-hardening.md`
-
-### AI-ORIONZEN--TASK-20260105-diagnosticos-proativos
-- Status: **in_progress**
-- Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
-- Atualizado em: 1/5/2026, 4:08:20 PM
-- Arquivo: `AI-ORIONZEN--TASK-20260105-diagnosticos-proativos.md`
-
-### AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias
-- Status: **done**
-- Owner: AI-INUYASHA (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 1/5/2026, 4:04:06 PM
-- Arquivo: `AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md`
-
-### AI-ORIONZEN--TASK-20260105--autonomia-operacional
-- Status: **in_progress**
-- Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
-- Atualizado em: 1/5/2026, 10:47:23 AM
-- Arquivo: `AI-ORIONZEN--TASK-20260105--autonomia-operacional.md`
 
 ### AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup
 - Status: **in_progress**
@@ -118,13 +106,12 @@ pie title Distribuição por Status
 RAW_LOGS:
 {
   "statusCounts": {
-    "done": 2,
-    "in_progress": 5
+    "in_progress": 3,
+    "done": 2
   },
   "ownerCounts": {
-    "AI-INUYASHA (Junio Vitorino)": 1,
-    "AI-OrionZen (Junio Vitorino)": 3,
     "AI-ORIONZEN (Junio Vitorino)": 2,
+    "AI-OrionZen (Junio Vitorino)": 2,
     "AI-STRANGE (Junio Vitorino)": 1
   }
 }

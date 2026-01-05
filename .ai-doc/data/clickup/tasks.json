@@ -1,11 +1,6 @@
 {
-  "fetched_at": "2026-01-05T06:32:24.181Z",
-  "snapshots": [
-    {
-      "sprint": "SPRINT-2026-W05",
-      "fetched_at": "2026-01-05T06:32:07.991Z",
-      "list_id": "901112808174",
-      "tasks": []
-    }
-  ]
+  "fetched_at": "2026-01-05T20:03:08.785Z",
+  "mode": "remote",
+  "remoteSnapshots": [],
+  "localSummary": []
 }

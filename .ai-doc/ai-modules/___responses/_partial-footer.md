@@ -5,6 +5,40 @@
 3. Só prossiga após registrar/validar presence em `.ai-doc/data/identity/`.
 
 ---
+### 🔥 Task Ativa
+{{#if TASK_ACTIVE}}
+- **Arquivo:** {{TASK_ACTIVE.FILE}}
+- **Resumo:** {{TASK_ACTIVE.SUMMARY}}
+- **Status atual:** {{TASK_ACTIVE.STATUS}}
+{{else}}
+- *Nenhuma task ativa registrada em `.ai-doc/data/tasks/` no momento.*
+{{/if}}
+
+### 🧬 Análise Ativa
+{{#if ACTIVE_ANALYSIS}}
+- **Arquivo:** {{ACTIVE_ANALYSIS.FILE}}
+- **Foco:** {{ACTIVE_ANALYSIS.SUMMARY}}
+- **Próximos checkpoints:** {{ACTIVE_ANALYSIS.NEXT_STEPS}}
+{{else}}
+- *Sem análise ativa vinculada a esta iteração.*
+{{/if}}
+
+### 🟢 Checklist de Progresso
+O que falta para fechar a task?
+{{#each PROGRESS_CHECKLIST}}
+- {{#if this.done}}✅{{else}}▫️{{/if}}  {{this.label}} {{this.comment}}
+{{/each}}
+
+### 💜 Meus Passos
+{{#if RECENT_FILES.length}}
+{{#each RECENT_FILES}}
+1. {{this}}
+{{/each}}
+{{else}}
+*Nenhum arquivo recente registrado nesta sessão.*
+{{/if}}
+
+---
 ### 🧠 Radar Global
 - 🧬 Kernel: {{KERNEL_VERSION}} | 🚦 Status: {{PROJECT_HEALTH}} | 🛰️ Ambiente: {{ENVIRONMENT}} | 🧑‍💻 IDE: {{IDE_NAME}}
 - 🗂️ Contextos citados: {{CONTEXT_SOURCES}}

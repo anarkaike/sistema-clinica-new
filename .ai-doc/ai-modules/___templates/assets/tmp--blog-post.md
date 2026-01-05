@@ -6,16 +6,16 @@ description: Modelo oficial para postagens automáticas ou híbridas do blog do 
 
 # {{TITLE}}
 
-> **Data**: {{PUBLISHED_AT}}  
-> **Modo**: {{MODE}} (config: `blog_publisher.default_mode`)  
+> **Data**: {{PUBLISHED_AT}}
+>
+> **Modo**: {{MODE}}  
 > **Persona autora**: {{PERSONA}}  
 > **Dev parceiro**: {{DEV}}  
-> **Fontes**: {{SOURCES}}
+> **Fontes**:  
+{{SOURCES}}
 
 ## 🎯 Visão Geral
-- Contexto macro do projeto na data.
-- Objetivo do post (ex.: “explicar entrega X para stakeholders não técnicos”).
-- Resumo da cadência (sprint, epics tocados).
+{{VISION_OVERVIEW}}
 
 ## 🛠️ Camada Técnica
 {{TECH_LAYER}}
@@ -27,8 +27,8 @@ description: Modelo oficial para postagens automáticas ou híbridas do blog do 
 {{DEV_REVIEW}}
 
 ## ✅ Checklist de Publicação
-- [ ] Review IA ✅
-- [ ] Review Dev ✅
+- [ ] Review IA
+- [ ] Review Dev
 - [ ] Links conferidos
 - [ ] Post replicado em `docs/blog/...` (se aplicável)
 
