@@ -78,6 +78,7 @@
     "ai:insights:watch": "node .ai-doc/kernel/scripts/analysis/insights-watcher.mjs",
     "ai:insights:recommend": "node .ai-doc/kernel/scripts/analysis/insights-recommend.mjs",
     "ai:insights:alert": "node .ai-doc/kernel/scripts/analysis/insights-alert.mjs",
+    "ai:insights:clickup": "node .ai-doc/kernel/scripts/analysis/insights-clickup.mjs",
     "ai:response:default": "node .ai-doc/kernel/scripts/responses/format.cjs --template default --data .ai-doc/ai-modules/___responses/templates/presets/default.json",
     "ai:response:minimal": "node .ai-doc/kernel/scripts/responses/format.cjs --template minimal --data .ai-doc/ai-modules/___responses/templates/presets/minimal.json",
     "ai:response:bugfix": "node .ai-doc/kernel/scripts/responses/format.cjs --template bugfix --data .ai-doc/ai-modules/___responses/templates/presets/bugfix.json",
