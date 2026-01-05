@@ -4,7 +4,7 @@ import { http, HttpResponse } from 'msw'
 import { getLookupsByType, listLookups, listLookupsNoCache } from '../api'
 
 const server = setupServer(
-  http.get('/api/v1/lookups', ({ request }) => {
+  http.get('/v1/lookups', ({ request }) => {
     const url = new URL(request.url)
     const type = url.searchParams.get('filter[type]')
     const isActive = url.searchParams.get('filter[is_active]')

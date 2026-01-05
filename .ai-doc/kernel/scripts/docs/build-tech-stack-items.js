@@ -195,8 +195,9 @@ function main() {
         }
 
         const targetFile = path.join(TARGET_DIR, `${item.slug}.md`);
-        const content = buildMarkdown(item);
-        fs.writeFileSync(targetFile, `${content.trim()}\n`, 'utf8');
+        const content = item.raw_markdown ? item.raw_markdown : buildMarkdown(item);
+        const finalContent = content.endsWith('\n') ? content : `${content}\n`;
+        fs.writeFileSync(targetFile, finalContent, 'utf8');
         console.log(`✅ Atualizado: ${path.relative(PROJECT_ROOT, targetFile)}`);
     });
 }

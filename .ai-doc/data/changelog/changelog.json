@@ -2,6 +2,46 @@
   "current_version": "1.5.0",
   "versions": [
     {
+      "version": "1.5.3",
+      "type": "documentation",
+      "name": "Automação da Tech Stack em /docs",
+      "description": "<p>Pipeline da Tech Stack agora 100% automático a partir do SSoT.</p><ul><li>Added <code>tech-stack-items.json</code> consolidando metadados de cada tecnologia</li><li>Novos scripts <code>import-tech-stack-items.js</code> e <code>build-tech-stack-items.js</code> sincronizam SSoT ⇄ docs</li><li><code>generate-docs.js</code> passou a executar as automações após clonar a estrutura</li></ul>",
+      "date": "2026-01-05T08:10:00Z",
+      "modules": [
+        {
+          "name": "AI Doc Kernel",
+          "files": [
+            {
+              "name": "tech-stack-items.json",
+              "description": "Fonte de verdade das tecnologias usadas",
+              "path": ".ai-doc/data/memory/tech-stack-items.json"
+            },
+            {
+              "name": "import-tech-stack-items.js",
+              "description": "Sincroniza docs existentes com o SSoT",
+              "path": ".ai-doc/kernel/scripts/docs/import-tech-stack-items.js"
+            },
+            {
+              "name": "build-tech-stack-items.js",
+              "description": "Gera cada capítulo da pasta 55--tech-stack",
+              "path": ".ai-doc/kernel/scripts/docs/build-tech-stack-items.js"
+            },
+            {
+              "name": "generate-docs.js",
+              "description": "Fluxo atualizado para rodar automações pós-clone",
+              "path": ".ai-doc/kernel/scripts/docs/generate-docs.js"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "AI-INUYASHA",
+          "role": "AI Assistant"
+        }
+      ]
+    },
+    {
       "version": "1.5.2",
       "type": "documentation",
       "name": "Kernel Greeting & SSoT Cleanup",

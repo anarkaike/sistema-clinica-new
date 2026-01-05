@@ -32,6 +32,41 @@ O usuário pediu para levar o kernel `.ai-doc` até o estado “start pronto”,
 - [ ] **Queue & READMEs Automation**: garantir scripts (`process-next`, `list`) e READMEs sincronizados, além de gerar faltantes.
 - [ ] **Build & Sync**: rodar `npm run ai:health`, `node .ai-doc/kernel/build.cjs`, atualizar regras (Cursor/Windsurf/Trae/Copilot) e registrar no changelog/autoevo log.
 
+## 🧹 Sanitização & Pré-clone (2026-01-05)
+> Resultado do inventário manual — usar como checklist antes de gerar uma “mudinha” da `.ai-doc`.
+
+### `.ai-doc/data/tasks/`
+- **Preservar**: `README.md`, convenções e quaisquer templates auxiliares.
+- **Limpar**: arquivos `AI-*/DEV-*/AE-*` concluídos (mover para `tasks/done/` ou remover) e relatórios temporários.
+- **Regenerar pós-clone**:
+  1. `npm run ai:list-ids` → confirmar personas disponíveis.
+  2. Criar primeira task ativa usando `docs/doc-templates/03-task-feature.md`.
+
+### `.ai-doc/data/analysis/`
+- **Preservar**: `README.md`, `active-state.json`, diretório `insights/` apenas se for documentação evergreen.
+- **Limpar**: `findings/` e análises específicas da sprint; remover `insights/` que não sejam guias.
+- **Regenerar pós-clone**: criar plano inicial em `analysis/` antes de codar (ex.: `feature-bootstrap-plan.md`).
+
+### `.ai-doc/data/live-state/`
+- **Preservar**: somente estrutura (`presence.json`, pasta `windows/`).
+- **Limpar**: valores antigos de `presence.json` e `windows/*.json`.
+- **Regenerar pós-clone**:
+  1. `npm run ai:assign -- --window <WINDOW_ID>`
+  2. Atualizar greeting conforme protocolo (painel de personas + dev).
+
+### `.ai-doc/data/reports/`
+- **Preservar**: `README.md`, templates (dashboard, lint), arquivos de referência (`docs-health.*`, `project-context-summary.txt`).
+- **Limpar**: relatórios datados (`dashboard-report.md`, `lint-report.md`, `tasks-movement*.md`, `ai-doc-snapshot-*`) e diretórios `findings/` / `self-evolution/` específicos da sprint.
+- **Regenerar pós-clone**:
+  1. `npm run ai:lint` para recriar `lint-report.md`.
+  2. `npm run ai:dashboard` (quando aplicável).
+  3. Executar o playbook de autoevolução para registrar o novo estado.
+
+### Pós-sanitização obrigatória
+1. `node .ai-doc/kernel/build.cjs`
+2. `npm run ai:health`
+3. Atualizar task ativa + autoevo-log com os resultados.
+
 ## DoD
 - [ ] `docs-health` zerado (sem links inválidos/READMEs pendentes).
 - [ ] Novos artefatos entregues (widget, guia, menu, checklists) com referências reais do projeto.
