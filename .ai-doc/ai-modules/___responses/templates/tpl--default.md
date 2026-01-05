@@ -19,6 +19,13 @@ description: Resposta completa para coding/tasks explicativas.
 
 ---
 
+## 🛡️ **Sensores Recomendados**
+- ✅ **Obrigatórios:** {{QUALITY_SENSORS_REQUIRED}}
+- 💡 **Recomendados:** {{QUALITY_SENSORS_OPTIONAL}}
+- 📍 **Tipo de entrega:** {{QUALITY_DELIVERY_TYPE}}
+
+---
+
 ## 🛠️ **Detalhamento**
 {{BODY_CONTENT}}
 

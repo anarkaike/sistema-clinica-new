@@ -2,9 +2,10 @@
 type: task
 status: in_progress
 priority: medium
-owner: AI-STRANGE (Junio Vitorino)
+owner: AI-INUYASHA (Junio Vitorino)
 start_date: 2026-01-05
-epic_id: 
+epic_id: null
+clickup_id: 868gxmqgw
 ---
 
 # Automação da geração de `/docs`
@@ -41,11 +42,20 @@ A pasta `/docs` consolidou manuais, guias e tech stacks, mas depende de atualiza
 Ainda não existe análise formal. Se surgirem decisões complexas (ex.: versionamento de templates ou múltiplos targets), criar uma análise em `.ai-doc/data/analysis/findings/` e referenciar aqui.
 
 ## Passo a Passo
-- [ ] Mapear quais seções de `/docs` serão 100% geradas (priorizar 55--tech-stack e 40--tech-manual/20--project-architecture-patterns).
+- [x] Mapear quais seções de `/docs` serão 100% geradas (priorizar 55--tech-stack e 40--tech-manual/20--project-architecture-patterns).
 - [ ] Definir formato de entrada (JSON/MD) para cada builder usando dados em `.ai-doc/data/...`.
 - [ ] Criar script(s) em `.ai-doc/kernel/scripts/docs/` que leiam os dados e preencham os templates correspondentes.
 - [ ] Integrar script ao fluxo `generate-docs.js` ou adicionar novo comando npm (`npm run ai:docs-build`).
 - [ ] Registrar no changelog/auto-evolução e documentar o uso no README da pasta de scripts.
+
+### Prioridade imediata (2026-01-05 05:32)
+1. Inventário das seções 55--tech-stack e 40--tech-manual/20--project-architecture-patterns, indicando quais arquivos já possuem SSoT em `.ai-doc/data/...`.
+2. Definição do formato de entrada para o builder de tech stack, consumindo `.ai-doc/data/memory/tech-stack.md`.
+3. Prototipação do builder de `55--tech-stack` antes de acoplar ao `generate-docs.js`.
+
+### Inventário das seções-alvo (2026-01-05 05:40)
+- **55--tech-stack**: Pasta contém 1 `README` + 23 capítulos (`ant-design-vue.md`, `apexcharts.md`, `dayjs.md`, `flysystem-s3.md`, `fullcalendar.md`, `inertia.md`, `laravel-orion.md`, `laravel-sanctum.md`, `laravel.md`, `mailersend.md`, `php.md`, `phpunit.md`, `pinia.md`, `playwright.md`, `postgresql.md`, `redis.md`, `tailwind-css.md`, `tanstack-query.md`, `tooling-scripts.md`, `typescript.md`, `vee-validate-zod.md`, `vitest.md`, `vue.md`). O `README` já deveria ser auto-gerado mas aponta para um builder inexistente (`build-tech-stack.js`). Cada capítulo é manual, sem SSoT estruturado; precisarão de metadados por tecnologia em `.ai-doc/data/memory/tech-stack/` ou arquivo dedicado.
+- **40--tech-manual/20--project-architecture-patterns**: Estrutura com 6 subpastas (`backend-patterns`, `business-patterns`, `database-patterns`, `design-patterns`, `frontend-patterns`, `tests-patterns`). Cada subpasta possui README + diversos capítulos (ex.: `backend-patterns` possui 13 arquivos como `controllers.md`, `services.md`, etc.). Atualmente não existe SSoT em `.ai-doc/data/` para esses conteúdos; precisamos definir se serão migrados para um formato declarativo (ex.: JSON/YAML por padrão arquitetural) antes de automatizar.
 
 ## Plano de Implementação
 1. Inventariar SSoT relevantes (`tech-stack.md`, tasks/análises) e mapear cada destino em `/docs`.
@@ -67,3 +77,4 @@ Antes de expandir para todas as pastas, validar com o time quais seções podem 
 | --- | --- | --- |
 | 2026-01-05 | AI-STRANGE | Criação da task. |
 | 2026-01-05 | AI-OrionZen | Adicionada seção de objetivo, plano e histórico conforme lint. |
+| 2026-01-05 | AI-INUYASHA | Assumiu a task e definiu prioridades imediatas. |
