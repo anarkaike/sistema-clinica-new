@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-01-05T02:18:56.189Z",
+  "generated_at": "2026-01-05T23:03:30.558Z",
   "totals": {
-    "events": 5,
+    "events": 6,
     "by_source": {
-      "ci": 2,
+      "ci": 3,
       "analysis": 1,
       "tasks": 1,
       "logs": 1
@@ -11,21 +11,19 @@
     "by_severity": {
       "high": 2,
       "medium": 2,
-      "critical": 1
+      "critical": 1,
+      "info": 1
     }
   },
   "latest_events": {
     "ci": {
       "source": "ci",
       "type": "tests",
-      "severity": "high",
-      "message": "Playwright falhou na suíte Dashboard",
-      "timestamp": "2026-01-04T23:15:00-03:00",
-      "metadata": {
-        "suite": "dashboard.spec.ts",
-        "failures": 3
-      },
-      "origin": "20260104-ci.json#0"
+      "severity": "info",
+      "message": "Vitest ok",
+      "timestamp": "2026-01-05T02:23:49.964Z",
+      "metadata": {},
+      "origin": "20260105-ci.json#0"
     },
     "analysis": {
       "source": "analysis",

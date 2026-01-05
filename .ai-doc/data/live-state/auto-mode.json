@@ -1,0 +1,18 @@
+{
+  "status": "inactive",
+  "scope": "until-task AI-ORIONZEN--TASK-20260105--autonomia-operacional.md",
+  "source": "cli",
+  "heartbeatMs": 5000,
+  "activatedAt": "2026-01-05T22:54:35.369Z",
+  "heartbeatCount": 19,
+  "lastHeartbeat": "2026-01-05T22:56:19.772Z",
+  "mode": "until-task",
+  "until": null,
+  "targetTask": {
+    "identifier": "AI-ORIONZEN--TASK-20260105--autonomia-operacional.md",
+    "status": "in_progress",
+    "path": ".ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--autonomia-operacional.md"
+  },
+  "finishedAt": "2026-01-05T22:56:22.255Z",
+  "reason": "interrupted"
+}

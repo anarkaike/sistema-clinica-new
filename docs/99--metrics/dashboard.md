@@ -1,32 +1,31 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 1/5/2026, 5:54:12 PM
+**Gerado em:** 1/5/2026, 7:56:20 PM
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
-**Tasks em Progresso:** 6
+**Tasks em Progresso:** 8
 
 > Este painel é gerado automaticamente pelo script `kernel/scripts/reports/generate-dashboard.js`.
 
 ---
 
 ## ⚠️ Alertas e Contexto
-- ❓ 1 tasks sem owner definido (campo `owner`).
+- ✅ Nenhum alerta crítico.
 
 ---
 
 ## 📊 Resumo Executivo
-- **Tasks ativas**: 6
+- **Tasks ativas**: 8
 - **Owners ativos**: 4
-- **Status principais**: unknown (1), in_progress (3), done (2)
+- **Status principais**: in_progress (6), done (2)
 
 ---
 
 ## 📈 Gráficos e Métricas
 ```mermaid
 pie title Distribuição por Status
-  "unknown" : 1
-  "in_progress" : 3
+  "in_progress" : 6
   "done" : 2
 ```
 
@@ -70,22 +69,40 @@ pie title Distribuição por Status
 ---
 
 ## 📝 Detalhamento das Entregas
+### AI-ORIONZEN--TASK-20260105--orquestracao-coracoes
+- Status: **in_progress**
+- Owner: AI-ORIONZEN | Prioridade: high
+- Atualizado em: 1/5/2026, 7:32:48 PM
+- Arquivo: `AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md`
+
+### AI-ORIONZEN--TASK-20260105--persona-manager
+- Status: **in_progress**
+- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high
+- Atualizado em: 1/5/2026, 7:10:48 PM
+- Arquivo: `AI-ORIONZEN--TASK-20260105--persona-manager.md`
+
+### AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup
+- Status: **in_progress**
+- Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
+- Atualizado em: 1/5/2026, 7:03:53 PM
+- Arquivo: `AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md`
+
 ### AI-ORIONZEN--TASK-20260105--autonomia-operacional
-- Status: **unknown**
-- Owner: N/A
-- Atualizado em: 1/5/2026, 5:49:35 PM
+- Status: **in_progress**
+- Owner: AI-ORIONZEN | Prioridade: high
+- Atualizado em: 1/5/2026, 6:14:06 PM
 - Arquivo: `AI-ORIONZEN--TASK-20260105--autonomia-operacional.md`
 
 ### AI-ORIONZEN--TASK-20260105--contexto-cognitivo
 - Status: **in_progress**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium
-- Atualizado em: 1/5/2026, 5:19:32 PM
+- Atualizado em: 1/5/2026, 6:06:51 PM
 - Arquivo: `AI-ORIONZEN--TASK-20260105--contexto-cognitivo.md`
 
 ### AI-ORIONZEN--TASK-20260105--qualidade-proativa
 - Status: **in_progress**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium
-- Atualizado em: 1/5/2026, 5:18:17 PM
+- Atualizado em: 1/5/2026, 5:56:49 PM
 - Arquivo: `AI-ORIONZEN--TASK-20260105--qualidade-proativa.md`
 
 ### AI-ORIONZEN--TASK-20260105-diagnosticos-proativos
@@ -93,12 +110,6 @@ pie title Distribuição por Status
 - Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
 - Atualizado em: 1/5/2026, 5:13:54 PM
 - Arquivo: `AI-ORIONZEN--TASK-20260105-diagnosticos-proativos.md`
-
-### AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup
-- Status: **in_progress**
-- Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
-- Atualizado em: 1/5/2026, 5:13:13 PM
-- Arquivo: `AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md`
 
 ### AI-STRANGE--TASK-20260105--ai-doc-hardening
 - Status: **done**
@@ -113,13 +124,12 @@ pie title Distribuição por Status
 RAW_LOGS:
 {
   "statusCounts": {
-    "unknown": 1,
-    "in_progress": 3,
+    "in_progress": 6,
     "done": 2
   },
   "ownerCounts": {
-    "Sem owner": 1,
-    "AI-ORIONZEN (Junio Vitorino)": 2,
+    "AI-ORIONZEN": 2,
+    "AI-ORIONZEN (Junio Vitorino)": 3,
     "AI-OrionZen (Junio Vitorino)": 2,
     "AI-STRANGE (Junio Vitorino)": 1
   }

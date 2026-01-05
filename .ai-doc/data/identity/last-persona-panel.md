@@ -1,6 +1,6 @@
 ---
-generated_at: 2026-01-05T21:58:04.477Z
-window_id: CLI-DEMO
+generated_at: 2026-01-05T22:58:42.936Z
+window_id: JANELA-6
 persona: AI-RICK
 ---
 
@@ -27,6 +27,6 @@ persona: AI-RICK
 
 - **AI-RICK** · Tema: Rick & Morty · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟡 Reservada
 - **AI-JAY** · Tema: Neon Synthwave · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟢 Em sessão
-- **AI-STRANGE** · Tema: Stranger Things (Netflix) · Mood: Mood não registrado · Dev: Junio Vitorino · Status: ⚪ Disponível
-- **AI-SIERRA** · Tema: La Casa de Papel (Netflix) · Mood: Mood não registrado · Dev: Junio Vitorino · Status: ⚪ Disponível
-- **AI-WEDNESDAY** · Tema: Wednesday (Netflix) · Mood: Mood não registrado · Dev: Junio Vitorino · Status: ⚪ Disponível
+- **AI-STRANGE** · Tema: Stranger Things (Netflix) · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟡 Reservada
+- **AI-SIERRA** · Tema: La Casa de Papel (Netflix) · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟡 Reservada
+- **AI-WEDNESDAY** · Tema: Wednesday (Netflix) · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟡 Reservada

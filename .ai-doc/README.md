@@ -52,6 +52,11 @@
 * `npm run ai:response:<template>` — para formatar resposta.  
 * `npm run ai:health` — checar kernel/identidades.
 
+> 💡 **Watcher automático (Tempo Real)**  
+> - Ao rodar `composer dev`, além de `php artisan serve`, `queue:listen` e `npm run dev`, o comando agora sobe `npm run ai:watch`.  
+> - Esse watcher executa `node .ai-doc/kernel/watch.cjs` + `npm run ai:insights:watch`, recompilando `ai-instructions.md` sempre que algum módulo muda e atualizando os dashboards de insights em tempo real.  
+> - Se precisar apenas do watcher (sem servidor), rode `npm run ai:watch` manualmente em outro terminal.
+
 ### Quando NÃO rodar scripts
 * Se o usuário só pediu leitura/análise textual.  
 * Se `ai-package.json` existe e não há erro estrutural.  

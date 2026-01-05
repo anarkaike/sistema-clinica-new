@@ -41,6 +41,13 @@ Documentar e estruturar o "sistema de corações" do AI Kernel, conectando perso
 5. Planejar storytelling (templates de relatórios + triggers) e sua periodicidade (diário/semanal).
 6. Estabelecer critérios de prontidão para integrar automações externas futuramente (checklist de compatibilidade por coração).
 
+## 🛠️ Plano de Implementação
+1. **Inventário dos corações existentes** (personas × janelas × rituais) → consolidar em memória e alimentar o manifesto.
+2. **Manifesto v1** (`.ai-doc/data/orchestration/manifesto.md`) → definir estrutura, estados e cadências, validar com requester.
+3. **Playbooks por IDE/janela** → criar templates em `.windsurf/.trae/.cursor` com fluxos completos (pré/pós-condições).
+4. **Telemetria & Storytelling** → montar painel compartilhado + template de relatório (diário/semanal) e orquestrar atualização.
+5. **Roadmap & critérios de automação externa** → checklist de prontidão por coração e backlog de integrações futuras.
+
 ## ✅ Checklist Inicial
 - [ ] Inventário completo de personas/janelas/rituais existentes.
 - [ ] Esboço do manifesto dos corações (estrutura e campos obrigatórios + estados/cadências).
@@ -70,6 +77,13 @@ Documentar e estruturar o "sistema de corações" do AI Kernel, conectando perso
 3. Especificar dashboard/telemetria (arquivos, indicadores, frequência de atualização) e um template de storytelling.
 4. Validar narrativa desejada com o requester antes de partir para implementação e revisar o roadmap evolutivo.
 
+
+## 📜 Histórico de Alterações
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2026-01-05 | AI-ORIONZEN | Criação da task e definição do objetivo/contexto. |
+| 2026-01-05 22:30 | AI-ORIONZEN | Inventário inicial e rascunho do manifesto registrados em `.ai-doc/data/orchestration/manifesto.md`. |
+
 ## 🤝 Coordenação Multi-Janelas
 - **2026-01-05T22:28:00.000Z | AI-ORIONZEN (janela ?)**: Iniciando inventário de personas, janelas e rituais. Por favor, sincronizem esforços nesta thread.
 
@@ -77,3 +91,11 @@ Documentar e estruturar o "sistema de corações" do AI Kernel, conectando perso
 - **AI-JAY** nesta janela está assumindo a frente de inventário e manifesto
 - Evitar alterações nas seções 1 e 2 até próximo aviso
 - Comunicar progressos via comentários nesta task
+- **PROGRESSO 22:30**: 
+  - ✅ Inventário de personas/janelas/rituais concluído (MEMORY[Orquestração de Corações - Inventário Inicial])
+  - ✅ Manifesto dos Corações rascunhado em `.ai-doc/data/orchestration/manifesto.md`
+  - ▶️ Iniciando playbook para Heart-01 (Windsurf/AI-JAY)
+- **PROGRESSO 22:45**:
+  - ✅ Watcher `auto-mode-service.js` criado para manter timers (hot-restart)
+  - ✅ Alias `npm run ai:auto:service` documentado (timer 10s contínuo)
+  - ℹ️ Uso: `npm run ai:auto:service` ou ajustar `--scope` conforme o coração
