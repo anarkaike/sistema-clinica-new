@@ -1,26 +1,7 @@
 {
-    "paths": {
-<<<<<<< HEAD
-        "structure_model": "../structure-model",
-        "doc": "../../docs",
-        "templates": "../ai-modules/___templates/assets"
-    },
-    "builders": [
-        {
-            "label": "Tech Stack README",
-            "script": "docs/build-tech-stack.js",
-            "enabled": true
-        },
-        {
-            "label": "Tech Manual Index",
-            "script": "docs/build-tech-manual-index.js",
-            "enabled": true
-        }
-    ]
-=======
-        "structure_model": ".ai-doc/structure-model",
-        "doc": "docs",
-        "templates": ".ai-doc/ai-modules/___templates/assets"
-    }
->>>>>>> feature/poc-vitest4
+  "paths": {
+    "structure_model": ".ai-doc/structure-model",
+    "doc": "docs",
+    "templates": ".ai-doc/ai-modules/___templates/assets"
+  }
 }
