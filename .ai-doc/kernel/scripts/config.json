@@ -1,0 +1,7 @@
+{
+    "paths": {
+        "structure_model": ".ai-doc/structure-model",
+        "doc": "docs",
+        "templates": ".ai-doc/ai-modules/___templates/assets"
+    }
+}

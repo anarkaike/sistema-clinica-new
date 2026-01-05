@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -7,6 +8,24 @@ const __dirname = path.dirname(__filename);
 
 // --- Configuration ---
 const CONFIG_PATH = path.join(__dirname, '../config.json');
+const AUTOMATION_SCRIPTS = [
+    {
+        label: 'Sincronizar SSoT da tech stack',
+        file: 'import-tech-stack-items.js',
+    },
+    {
+        label: 'Gerar capítulos da tech stack',
+        file: 'build-tech-stack-items.js',
+    },
+    {
+        label: 'Sincronizar padrões backend',
+        file: 'import-backend-patterns.js',
+    },
+    {
+        label: 'Gerar capítulos de backend patterns',
+        file: 'build-backend-patterns.js',
+    },
+];
 
 function loadConfig() {
     try {
@@ -15,6 +34,23 @@ function loadConfig() {
     } catch (err) {
         console.error('❌ Error reading config.json:', err.message);
         process.exit(1);
+    }
+}
+
+function runAutomationScripts() {
+    for (const { label, file } of AUTOMATION_SCRIPTS) {
+        const scriptPath = path.join(__dirname, file);
+        if (!fs.existsSync(scriptPath)) {
+            console.warn(`⚠️ Script não encontrado (${label}): ${scriptPath}`);
+            continue;
+        }
+
+        console.log(`⚙️ ${label}`);
+        const result = spawnSync('node', [scriptPath], { stdio: 'inherit' });
+        if (result.status !== 0) {
+            console.error(`❌ Falha ao executar ${label}.`);
+            process.exit(result.status ?? 1);
+        }
     }
 }
 
@@ -54,13 +90,13 @@ function copyDirectoryStructure(source, target) {
 function copyTemplates() {
     // Copy loose templates to .ai-doc/ai-modules/___templates/assets folder if it exists in target
     const targetTemplatesDir = path.join(TARGET_ROOT, '.ai-doc/ai-modules/___templates/assets');
-    
+
     if (fs.existsSync(TEMPLATE_DIR) && fs.existsSync(targetTemplatesDir)) {
         console.log('ℹ️ Syncing standard templates...');
         const templates = fs.readdirSync(TEMPLATE_DIR);
         for (const tmpl of templates) {
-             fs.copyFileSync(path.join(TEMPLATE_DIR, tmpl), path.join(targetTemplatesDir, tmpl));
-             console.log(`   - ${tmpl}`);
+            fs.copyFileSync(path.join(TEMPLATE_DIR, tmpl), path.join(targetTemplatesDir, tmpl));
+            console.log(`   - ${tmpl}`);
         }
     }
 }
@@ -82,6 +118,9 @@ function main() {
 
     // Sync Templates (optional, but good for keeping templates updated)
     copyTemplates();
+
+    // Run automation scripts (tech stack builders, etc.)
+    runAutomationScripts();
 
     console.log('✅ Documentation generation complete.');
 }

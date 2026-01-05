@@ -43,10 +43,10 @@ Ainda não existe análise formal. Se surgirem decisões complexas (ex.: version
 
 ## Passo a Passo
 - [x] Mapear quais seções de `/docs` serão 100% geradas (priorizar 55--tech-stack e 40--tech-manual/20--project-architecture-patterns).
-- [ ] Definir formato de entrada (JSON/MD) para cada builder usando dados em `.ai-doc/data/...`.
-- [ ] Criar script(s) em `.ai-doc/kernel/scripts/docs/` que leiam os dados e preencham os templates correspondentes.
-- [ ] Integrar script ao fluxo `generate-docs.js` ou adicionar novo comando npm (`npm run ai:docs-build`).
-- [ ] Registrar no changelog/auto-evolução e documentar o uso no README da pasta de scripts.
+- [x] Definir formato de entrada (JSON/MD) para cada builder usando dados em `.ai-doc/data/...`.
+- [x] Criar script(s) em `.ai-doc/kernel/scripts/docs/` que leiam os dados e preencham os templates correspondentes.
+- [x] Integrar script ao fluxo `generate-docs.js` ou adicionar novo comando npm (`npm run ai:docs-build`).
+- [x] Registrar no changelog/auto-evolução e documentar o uso no README da pasta de scripts.
 
 ### Prioridade imediata (2026-01-05 05:32)
 1. Inventário das seções 55--tech-stack e 40--tech-manual/20--project-architecture-patterns, indicando quais arquivos já possuem SSoT em `.ai-doc/data/...`.
@@ -56,6 +56,18 @@ Ainda não existe análise formal. Se surgirem decisões complexas (ex.: version
 ### Inventário das seções-alvo (2026-01-05 05:40)
 - **55--tech-stack**: Pasta contém 1 `README` + 23 capítulos (`ant-design-vue.md`, `apexcharts.md`, `dayjs.md`, `flysystem-s3.md`, `fullcalendar.md`, `inertia.md`, `laravel-orion.md`, `laravel-sanctum.md`, `laravel.md`, `mailersend.md`, `php.md`, `phpunit.md`, `pinia.md`, `playwright.md`, `postgresql.md`, `redis.md`, `tailwind-css.md`, `tanstack-query.md`, `tooling-scripts.md`, `typescript.md`, `vee-validate-zod.md`, `vitest.md`, `vue.md`). O `README` já deveria ser auto-gerado mas aponta para um builder inexistente (`build-tech-stack.js`). Cada capítulo é manual, sem SSoT estruturado; precisarão de metadados por tecnologia em `.ai-doc/data/memory/tech-stack/` ou arquivo dedicado.
 - **40--tech-manual/20--project-architecture-patterns**: Estrutura com 6 subpastas (`backend-patterns`, `business-patterns`, `database-patterns`, `design-patterns`, `frontend-patterns`, `tests-patterns`). Cada subpasta possui README + diversos capítulos (ex.: `backend-patterns` possui 13 arquivos como `controllers.md`, `services.md`, etc.). Atualmente não existe SSoT em `.ai-doc/data/` para esses conteúdos; precisamos definir se serão migrados para um formato declarativo (ex.: JSON/YAML por padrão arquitetural) antes de automatizar.
+
+### Atualização 2026-01-05 05:55
+- Criado SSoT estruturado em `.ai-doc/data/memory/tech-stack-items.json`, já preenchido com os 23 capítulos da pasta `55--tech-stack` (import automatizado pelo script `import-tech-stack-items.js`).
+- Implementado builder `build-tech-stack-items.js`, que lê o JSON (ou `raw_markdown`) e publica todos os capítulos em `docs/55--tech-stack/*.md`.
+- Integração concluída no fluxo `generate-docs.js`, garantindo execução automática dos scripts de import/build após o clone da estrutura.
+- README/changelog atualizados com os novos comandos da Tech Stack; próxima frente é expandir automações para o Tech Manual.
+
+### Atualização 2026-01-05 06:05
+- Sincronizados todos os padrões de backend em `.ai-doc/data/memory/backend-patterns.json` através do `import-backend-patterns.js` (13 capítulos).
+- Builder `build-backend-patterns.js` criado para publicar `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/*.md` diretamente do SSoT (com fallback para campos estruturados).
+- `generate-docs.js` agora dispara automaticamente os scripts da Tech Stack e Backend Patterns, permitindo reconstruir `/docs` por completo em uma única execução.
+- Changelog atualizado (versão `1.5.3`) e README dos scripts documenta os novos comandos; próximos passos: definir SSoT e builders para `frontend-patterns`.
 
 ## Plano de Implementação
 1. Inventariar SSoT relevantes (`tech-stack.md`, tasks/análises) e mapear cada destino em `/docs`.
