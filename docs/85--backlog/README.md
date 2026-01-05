@@ -1,10 +1,10 @@
 # 📦 85--backlog
 
 > **Status**: Rascunho · **Responsável**: Chapter Tech  
-> **Função**: registrar estudos e abstrações de backlog técnico fora do `/tasks`
+> **Função**: registrar estudos e abstrações de backlog técnico fora do workflow `/go-task`
 
 ## 🎯 Visão Geral
-Esta pasta guarda artefatos complementares ao backlog oficial (mantido em `.ai-doc/data/tasks`). Use-a para:
+Esta pasta guarda artefatos complementares ao backlog oficial (mantido via módulo de tasks do Kernel). Use-a para:
 
 1. Anotações de discovery técnico que ainda não viraram task.
 2. Clusters de débitos ou iniciativas que dependem de validação.

@@ -516,7 +516,7 @@ Estas ações afetam o próprio comportamento do Agente:
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task aberta em `.ai-doc/data/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task ativa em `.ai-doc/data/tasks/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `../___tasks/tools/tool--execute.md`
@@ -548,7 +548,7 @@ Estas ações afetam o próprio comportamento do Agente:
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
@@ -4830,7 +4830,28 @@ type: action
 2.  Identifique o **próximo item não marcado** no checklist ("Passo a Passo").
 3.  **IMPORTANTE**: Se você não for a IA "Dona" da task (campo `owner`), pergunte se deve "Incorporar" a IA dona primeiro ou se vai assumir como co-piloto.
 
-### 3. 🛠️ Execução (Loop de Trabalho)
+### 3. 🔁 Checklists Automatizados
+
+Use o checklist adequado ao tipo de atividade antes de iniciar o loop de execução.
+
+#### 🆕 Nova Task
+1. Rodar `node .ai-doc/kernel/scripts/reports/analyze-project.js` para atualizar contexto.
+2. Criar/atualizar o arquivo `.ai-doc/data/tasks/*.md` com frontmatter completo.
+3. Executar `node .ai-doc/ai-modules/___analysis/scripts/docs/lint-docs.js` para validar o template após preencher as seções.
+4. Abrir/atualizar o card no ClickUp e registrar `clickup_id`, `clickup_url`.
+5. Registrar telemetria na resposta (ver seção abaixo) listando os comandos AUTO executados.
+
+#### 🧪 Ciclo QA Preventivo
+1. Rodar `npm run test` (ou o subconjunto relevante de PHPUnit).
+2. Rodar `pnpm vitest run --runInBand` quando houver alterações em frontend/Vue.
+3. Rodar `npx playwright test --grep "@changed"` para fluxos críticos de UI.
+4. Rodar `node .ai-doc/ai-modules/___analysis/scripts/docs/lint-docs.js`.
+5. (Opcional) Gerar dashboard com `node .ai-doc/ai-modules/___reports/scripts/generate-dashboard.js` se a entrega for transversal.
+6. Registrar telemetria das execuções AUTO.
+
+> **Telemetria**: ao final da resposta (e no comentário do ClickUp) inclua o bloco `⚙️ Execuções Automáticas` listando cada comando AUTO executado com timestamp e status.
+
+### 4. 🛠️ Execução (Loop de Trabalho)
 
 1.  **Planeje**: Diga o que vai fazer com base no item do checklist.
 2.  **Execute**: Edite código, rode comandos, crie arquivos.
@@ -4838,7 +4859,7 @@ type: action
 4.  **Atualize**: Marque o item como concluído `[x]` no arquivo da task `.md`.
 5.  **Registre**: Adicione uma nota de progresso na seção "Diário de Bordo" (se existir) ou no final do arquivo da task.
 
-### 4. 🔄 Continuidade
+### 5. 🔄 Continuidade
 
 Pergunte: *"Item concluído. Deseja ir para o próximo passo?"*
 
@@ -5687,7 +5708,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -9728,8 +9749,20 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 - Inclua ao menos um *widget* por resposta (Checklist Geral, Próximo Passo Imediato, Auto Diagnóstico etc.) para manter rastreabilidade.
 - Quando houver outputs longos (ex.: log ou diff), resuma primeiro e ofereça o detalhe em bloco secundário.
 - **Mapa vivo:** todas as respostas precisam trazer a sessão “🗺️ Controle de Progresso”. Para tasks, leia o checklist diretamente do arquivo/ClickUp, replique fielmente o texto e marque os itens com `☐`/`✅` conforme o estado atual (sem inventar progresso).
-- **Auto Consciência ativa:** sempre inclua a sessão “🧠 Auto Consciência” apontando melhorias percebidas autonomamente (novos testes, tasks sugeridas, automações, riscos). Isso permite medir evolução sem depender do usuário.
+- **Auto Consciência ativa:** sempre inclua a sessão “🧠 Auto Consciência” apontando melhorias percebidas autonomamente (novos testes, tasks sugeridas, automações ou riscos). Isso permite medir evolução sem depender do usuário.
 - **Auto-roterização:** ao concluir qualquer entrega, proponha explicitamente 2 ou 3 próximos passos ordenados por impacto e indique qual será executado automaticamente caso o usuário responda apenas “siga/ok”. Se houver silêncio, avance para o passo default e registre que foi uma decisão autonômica.
+
+## ⚙️ Telemetria Obrigatória para Execuções Automáticas
+Sempre que scripts/workflows classificados como **AUTO** forem disparados sem consulta prévia, adicione ao final da resposta (e no comentário correspondente do ClickUp) um bloco fixo:
+
+```markdown
+⚙️ **Execuções Automáticas**
+- `<comando>` @`YYYY-MM-DD HH:MM:SS` (OK/FAIL — observação rápida)
+```
+
+- Liste cada comando na ordem em que foi executado.
+- Em caso de falha, inclua o resumo do erro e o próximo passo planejado.
+- Quando nenhuma automação ocorrer, omita o bloco para evitar ruído.
 
 ## 📎 Referências & Evidências
 - Cite arquivos com `@caminho#Lx-Ly` e scripts/comandos usados.
@@ -9842,7 +9875,7 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 00h09 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 02h50 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -9932,7 +9965,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -12553,7 +12586,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-ORIONZEN`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -13403,7 +13436,7 @@ Aqui está a implementação detalhada:
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 00h09 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 02h50 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -13493,7 +13526,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -16114,7 +16147,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-ORIONZEN`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -16944,7 +16977,7 @@ Como fornecer contexto consistente ao GitHub Copilot.
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 00h09 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 02h50 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -17034,7 +17067,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -19655,7 +19688,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-ORIONZEN`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -20506,7 +20539,7 @@ graph TD;
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 00h09 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 02h50 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -20596,7 +20629,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -23217,7 +23250,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-ORIONZEN`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -24101,6 +24134,30 @@ Estrutura criada automaticamente:
    - Playlist: marcar `[x]` e mover a linha para a seção “Concluídas” ou remover.  
    - Arquivo: mover para `archive/`.  
    - Informar o usuário sobre o status.
+
+---
+
+## ⚙️ Ritual Automático (auto-ritual)
+> **Comando**: `npm run ai:auto-ritual`
+
+### O que faz?
+Executa, em sequência:
+1. `queue/list.cjs` (diagnóstico rápido da fila);
+2. `queue/process-next.js` (processa o próximo item quando houver);
+3. `reports/generate-dashboard.js` (atualiza dashboard e espelho público);
+4. `reports/publish-lint-report.js` (mantém lint em `docs/99--metrics`);
+5. `system/presence.js start ...` (refresha presença da persona ativa).
+
+### Saída & Logs
+- Cada etapa imprime `✅/⚠️` no terminal.
+- O resultado consolidado é anexado em `.ai-doc/data/memory/memory-log.md` com o título “Ritual Automático”.
+
+### Como usar
+1. Confirme qual persona/dev estão ativos (ou ajuste flags `--identity`/`--dev` na presença se necessário).
+2. Rode `npm run ai:auto-ritual`.
+3. Caso alguma etapa falhe (ex.: inconsciência de queue), revise o stderr informado e execute manualmente o script correspondente.
+
+> Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”.
 
 ---
 
@@ -27907,4 +27964,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-05T03:09:51.134Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-05T05:50:00.802Z*

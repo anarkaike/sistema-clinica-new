@@ -72,4 +72,4 @@ tests/
 *   [Laravel Testing](https://laravel.com/docs/testing)
 
 ### 📘 Documentação Interna Relacionada
-*   [Guia de Testes Backend](../../40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md)
+*   [Guia de Testes Backend](../40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md)

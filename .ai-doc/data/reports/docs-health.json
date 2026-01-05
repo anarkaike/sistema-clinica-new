@@ -1,81 +1,63 @@
 {
-  "scanned_at": "2026-01-05T03:15:35.901Z",
+  "scanned_at": "2026-01-05T05:17:42.546Z",
   "summary": {
     "directories": 34,
     "files": 175,
-    "issues": 106
+    "issues": 103
   },
   "issues": [
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 36,
-      "target": "../.ai-doc/data/tasks/33--in-dev/README.md"
-    },
-    {
-      "type": "invalid-link",
-      "file": "docs/README.md",
-      "line": 36,
-      "target": "../.ai-doc/data/tasks/55--backlog/README.md"
-    },
-    {
-      "type": "invalid-link",
-      "file": "docs/README.md",
-      "line": 36,
-      "target": "../.ai-doc/data/tasks/77--done/README.md"
-    },
-    {
-      "type": "invalid-link",
-      "file": "docs/README.md",
-      "line": 177,
+      "line": 188,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 178,
+      "line": 189,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 179,
+      "line": 190,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 180,
+      "line": 191,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 181,
+      "line": 192,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 182,
+      "line": 193,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 183,
+      "line": 194,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 184,
+      "line": 195,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 185,
+      "line": 196,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md"
     },
     {

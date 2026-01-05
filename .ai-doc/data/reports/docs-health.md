@@ -1,24 +1,21 @@
 # 📋 Docs Health Report
 
-- Última execução: 2026-01-05T03:15:35.901Z
+- Última execução: 2026-01-05T05:17:42.546Z
 - Diretórios escaneados: 34
 - Arquivos analisados: 175
-- Issues detectadas: 106
+- Issues detectadas: 103
 
 | Severidade | Local | Detalhes |
 | --- | --- | --- |
-| ⚠️ Link inválido | docs/README.md:36 | ../.ai-doc/data/tasks/33--in-dev/README.md |
-| ⚠️ Link inválido | docs/README.md:36 | ../.ai-doc/data/tasks/55--backlog/README.md |
-| ⚠️ Link inválido | docs/README.md:36 | ../.ai-doc/data/tasks/77--done/README.md |
-| ⚠️ Link inválido | docs/README.md:177 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md |
-| ⚠️ Link inválido | docs/README.md:178 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md |
-| ⚠️ Link inválido | docs/README.md:179 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md |
-| ⚠️ Link inválido | docs/README.md:180 | ../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md |
-| ⚠️ Link inválido | docs/README.md:181 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md |
-| ⚠️ Link inválido | docs/README.md:182 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md |
-| ⚠️ Link inválido | docs/README.md:183 | ../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md |
-| ⚠️ Link inválido | docs/README.md:184 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md |
-| ⚠️ Link inválido | docs/README.md:185 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md |
+| ⚠️ Link inválido | docs/README.md:188 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md |
+| ⚠️ Link inválido | docs/README.md:189 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md |
+| ⚠️ Link inválido | docs/README.md:190 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md |
+| ⚠️ Link inválido | docs/README.md:191 | ../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md |
+| ⚠️ Link inválido | docs/README.md:192 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md |
+| ⚠️ Link inválido | docs/README.md:193 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md |
+| ⚠️ Link inválido | docs/README.md:194 | ../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md |
+| ⚠️ Link inválido | docs/README.md:195 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md |
+| ⚠️ Link inválido | docs/README.md:196 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md |
 | ⚠️ Link inválido | docs/70--external/README.md:47 | ../10--tasks/README.md |
 | ⚠️ Link inválido | docs/55--tech-stack/ant-design-vue.md:68 | ../../00--intro/ai-agents-ui-guide.md |
 | ⚠️ Link inválido | docs/55--tech-stack/apexcharts.md:67 | ../../00--intro/ai-agents-ui-guide.md |

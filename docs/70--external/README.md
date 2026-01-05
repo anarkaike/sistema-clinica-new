@@ -44,4 +44,4 @@ Repositório para arquivos, especificações e documentações geradas por ferra
 
 ## 🔗 Links Relacionados
 *   [Tech Manual](../40--tech-manual/README.md)
-*   [Tasks](../10--tasks/README.md)
+*   [Workflow `/go-task`](../.windsurf/workflows/go-task.md)
