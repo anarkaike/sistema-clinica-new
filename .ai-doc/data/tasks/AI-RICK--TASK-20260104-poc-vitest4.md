@@ -49,6 +49,13 @@ Adota-se o diagnóstico documentado em `AI-INUYASHA--TASK-20260104-dependency-au
 - [ ] Documentar breaking changes encontrados (refs oficiais, changelog) e estimar esforço de mitigação.
 - [ ] Gerar relatório da PoC (resumo + logs) anexando-o à task mãe e ao Coffee Break.
 
+### Log 2026-01-05 (AI-RICK)
+- Estado atual do repo: `master` limpo, dependências já apontando para `vitest@^4.0.16`, `vite@^7.3.0`, `vite-node@^5.2.0`.
+- Revisado `package.json`, `vite.config.js` e `vitest.config.ts` para entender baseline (globals, coverage, cache etc.). `vitest.config.ts` ainda usa `test.cache.dir` (deprecated na v4).
+- Execução de `npm run test:fast` com stack atual: Vitest roda mas interrompi após ~100s; >90 arquivos falharam, muitos testes tentam abrir conexões HTTP (`ECONNREFUSED 127.0.0.1:3000`) pois dependem de backend/mocks indisponíveis.
+- Falhas destacam necessidade de subir backend (Sail/Laravel) ou configurar MSW/fixtures globais antes de validar upgrade.
+- Próximos passos prioritários: criar branch `feature/poc-vitest4`, travar lock-file com versões exatas, ajustar `cacheDir`/reporters e preparar ambiente mock para reexecutar suites (`test:fast`, `test:modified`, Playwright smoke).
+
 ## Plano de Implementação
 1. Preparar branch isolada e atualizar dependências (Vitest/Vite/Vite-node/coverage).
 2. Ajustar configurações e scripts para suportar nova major, incluindo reporters e globals.

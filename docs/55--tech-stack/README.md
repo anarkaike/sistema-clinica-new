@@ -1,7 +1,7 @@
 # 📚 Stack Tecnológica
 
 > Documento sincronizado automaticamente a partir de `.ai-doc/data/memory/tech-stack.md`.
-> Última geração: 2026-01-05T07:58:11.528Z
+> Última geração: 2026-01-05T08:09:10.912Z
 
 _Não edite manualmente: utilize o SSoT ou ajuste o builder em `.ai-doc/kernel/scripts/docs/build-tech-stack.js`._
 

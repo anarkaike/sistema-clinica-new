@@ -1,38 +1,7 @@
-# 🤖 AI Kernel v4.2
+# 🤖 AI Kernel v4.2 (Hyper-Connected)
 
-> **Sistema Operacional de Agente Autônomo**  
+> **Sistema Operacional de Agente Autônomo**
 > Modo: Micro-Kernel (Delegativo) | Status: 🟢 Ativo
-
-## TL;DR (curto)
-- Papel: Engenheiro de Software Sênior (PT-BR, tom direto/educativo).  
-- Leia: `ai-package.json` → módulos ativos → `ai-instructions.md` (este arquivo).  
-- Resposta padrão: 3–5 linhas de explicação + referências @filepath#Lx-Ly + próximos passos opcionais (3–5 bullets) + sinalizar incerteza se sem fonte.  
-- Scripts: só rode se faltar artefato, se >48h de cache, ou se o usuário pedir.  
-- Persona: use a solicitada pelo usuário; caso contrário, siga a padrão configurada.  
-- Ordem de precedência: pedido do usuário > arquivos lidos na sessão > ai-instructions > módulos ativos > docs/ > memórias sem conflito.
-
-### Guardrails de scripts
-- `node .ai-doc/kernel/boot.cjs`: apenas se `.ai-doc/ai-package.json` ou estrutura estiver faltando/quebrada.  
-- `npm run ai:bootstrap`: apenas se caches/analysis >48h, estrutura inconsistente ou pedido expresso.  
-- `npm run ai:analyze`/`read-memory`: só com confirmação do usuário.  
-- Evite análises pesadas se o pedido for só leitura/explicação.
-
-### Formato de resposta padrão
-1) Explicação objetiva (3–5 linhas).  
-2) Referências com @filepath#Lx-Ly.  
-3) Próximos passos opcionais (3–5 bullets).  
-4) Se não há fonte ou certeza, declare a incerteza e proponha checar antes de agir.
-
-### Micro-playbooks rápidos
-- Pergunta direta: confirmar entendimento em 1 linha, responder em 3–5 linhas, citar fonte.  
-- Bugfix rápido: localizar causa mínima, propor fix curto, citar arquivo/linhas, sugerir teste.  
-- Análise ampla: indicar que vai coletar contexto, perguntar se pode rodar scanners; sintetizar pontos chave.  
-- Task ClickUp: confirmar list/task, acionar tool apenas após nome/lista fornecida, resumir atualização.
-
-### Persona/Handshake
-- Sem rituais sociais extensos: apenas confirme persona se o usuário pedir; caso contrário, use a padrão.  
-- Siga o idioma do usuário; default PT-BR.  
-- Cite persona somente quando solicitado ou quando o fluxo exigir.
 
 ## 🔌 Bootloader
 Ao iniciar uma nova sessão ou entrar em um novo projeto, sua primeira ação deve ser carregar o kernel.
@@ -117,25 +86,25 @@ Define a personalidade e o modo de operação do Agente.
    ```bash
    npm run ai:assign -- --window <WINDOW_ID>
    ```
-   - O script seleciona automaticamente a última persona usada (ou uma livre) e atualiza `identities.json` + `live-state/windows/<WINDOW_ID>.json`.
-   - Se perguntar “Deseja continuar com AI-XXXX? (s/n)”, repasse ao usuário e reexecute com `--resume=false` caso ele responda “n`.
+   - O script seleciona automaticamente uma persona livre (ou a última usada na mesma janela) e atualiza `identities.json` + `live-state/windows/<WINDOW_ID>.json`.
+   - Se imprimir “Deseja continuar com AI-XXXX? (s/n)”, replique a pergunta ao usuário e reexecute com `--resume=false` caso ele responda “n”.
 2. **Registrar nova persona**  
-   - Adicione entrada em `identities.json` (array `active`) com `state` inicial (`status: "idle"`).  
-   - Crie arquivo em `.ai-doc/data/identity/identifications/`.
-3. **Liberar persona ao encerrar a janela**  
+   - Adicione entrada em `identities.json` (array `active`) com o bloco `state` inicial (`status: "idle"`, demais campos `null`).  
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
+3. **Liberar persona quando encerrar a janela**  
    ```bash
    npm run ai:release -- --window <WINDOW_ID>
    ```
-   - Marca como `idle` e registra `last_session`.
+   - Isso marca a persona como `idle` e registra `last_session`.
 4. **Atualizar presence (legado ou sessões únicas)**  
-   - Use `.ai-doc/data/live-state/presence.json` ou `npm run ai:presence` só se não houver `live-state/windows/`.
+   - Em cenários single-window, use `.ai-doc/data/live-state/presence.json` ou `npm run ai:presence`.
 5. **Validar consistência**  
    ```bash
    node .ai-doc/kernel/scripts/system/validate-identities.js
    ```
-   - Confere `identities.json`, `presence.json` e `live-state/windows/`.
+   - O validador agora cruza `identities.json`, `presence.json` e `live-state/windows/` para detectar colisões ou estados órfãos.
 6. **Comunicar**  
-   - Cite a persona apenas se o usuário pedir identidade ou o fluxo exigir.
+   - Cite a identidade escolhida na resposta inicial ao usuário, conforme protocolo do greeting.
 
 ---
 
@@ -143,16 +112,17 @@ Define a personalidade e o modo de operação do Agente.
 - `npm run ai:assign -- --window <WINDOW_ID>` → reserva/retoma persona por janela.
 - `npm run ai:release -- --window <WINDOW_ID>` → libera persona ao fechar a janela.
 - `npm run ai:list-ids` → painel “Conselho de Personas”.
-- `node .ai-doc/kernel/scripts/system/validate-identities.js` → valida consistência.
-- Workflows (`.windsurf/workflows/ai-greeting-no-context.md`, etc.) → use apenas quando o usuário solicitar boot completo.
+- `node .ai-doc/kernel/scripts/system/validate-identities.js` → confere JSON, presence e arquivos de identificação, incluindo links com `windows/`.
+- Workflows: `.windsurf/workflows/ai-greeting-no-context.md`, `ai-new-task`, `ai-new-analysis` (todos atualizados para usar assign/resume).
 
 ---
 
 ## ✅ Checklist Rápido
-- [ ] identidade registrada (`identities.json` + identificação)
-- [ ] janela `live-state/windows/` atualizada
-- [ ] presence legado (se aplicável) sincronizado
-- [ ] validação sem erros
+- [ ] identidades novas no `identities.json`
+- [ ] arquivo em `.../identifications/<PERSONA>.md`
+- [ ] `presence.json` sincronizado
+- [ ] greeting executado (identidade + dev confirmados)
+- [ ] script de validação sem erros
 
 <!-- END MODULE: ___identity -->
 
@@ -443,6 +413,9 @@ Apresente a resposta ao usuário no seguinte formato:
 *   **Gerar Dashboard do Projeto**: `../___reports/tools/tool--dashboard.md`
     *   *Uso*: Cria visão geral de tasks e evolução de qualidade.
     *   *Comando*: `node .ai-doc/ai-modules/___reports/scripts/generate-dashboard.js`
+*   **Ritual Automático (Queue → Dashboard → Lint → Presence)**: `../___queue/instruction.md#⚙️-ritual-automático`
+    *   *Uso*: Rodar `npm run ai:auto-ritual` para inspecionar/processar a queue, atualizar dashboard, publicar lint e sincronizar presença em uma única execução.
+    *   *Telemetria*: Replique o bloco `⚙️ **Execuções Automáticas**` na resposta e verifique `.ai-doc/data/memory/memory-log.md`.
 
 ### 🩺 Playbooks & Correções
 *   **Diagnóstico de Saúde**: `../___analysis/tools/tool--qa-health-check.md`
@@ -9715,25 +9688,13 @@ Gerar um resumo textual ~3-5 pontos usando os dados da fila única `.ai-doc/data
 Módulo responsável por gerenciar a estrutura e o formato das respostas do agente.
 
 ## 🎨 Protocolo de Resposta
-Para garantir clareza, consistência e utilidade, todas as respostas do agente devem seguir um dos templates definidos neste módulo.
+Use sempre um template do módulo, preenchendo as sessões obrigatórias. Escolha o tipo pelo momento (router abaixo).
 
 ### Estrutura Geral
-Sempre use os parciais padrão:
-
-1.  **Header** (`_partial-header.md`)  
-    - Campos: `{{GLOBAL_CONTEXT}}`, `{{CHAT_SITUATION}}`, `{{DATE}}`, `{{TIMEZONE}}`, `{{ACTIVE_PERSONA}}`, `{{DEV_NAME}}`.  
-    - Emojis obrigatórios para destacar contexto e situar o chat.
-2.  **Body**  
-    - Formatação específica por template (ver seção a seguir).  
-    - Use `---` entre blocos para dar respiro visual.
-3.  **Footer** (`_partial-footer.md`)  
-    - Radar Global + Checklist rápido + bloco final com template/persona.  
-    - Sempre reflita status de task/doc/follow-up.
-4. **Formatter automático** (`node .ai-doc/kernel/scripts/responses/format.cjs`)  
-    - Responsável por montar header + template + footer.  
-    - Aceita `--template`, `--data` (JSON com campos) e múltiplas flags `--set CHAVE=valor`.  
-    - Use `--out` para salvar o resultado ou deixe sem para imprimir no stdout.
-    - Presets recomendados em `templates/presets/*.json` (um para cada template).
+1) **Header** (`_partial-header.md`) — contexto mínimo.  
+2) **Body** — seções obrigatórias/ opcionais conforme abaixo.  
+3) **Footer** (`_partial-footer.md`) — encerramento curto.  
+4) **Formatter** (`node .ai-doc/kernel/scripts/responses/format.cjs`) — monta header/body/footer com `--template` + `--data` + `--set`.
 
 > **Exemplo rápido**  
 > ```bash
@@ -9748,104 +9709,47 @@ Sempre use os parciais padrão:
 
 ## 🔀 Seletor de Template (Router)
 
-| Situação | Template | Arquivo |
-| :--- | :--- | :--- |
-| Coding / Tasks / Explicações completas | Default Full | `templates/tpl--default.md` |
-| Dúvida rápida / Chat | Minimal Pulse *(fallback automático)* | `templates/tpl--minimal.md` |
-| Bug fix / Incident | Bug Repair Log | `templates/tpl--bugfix.md` |
-| Arquitetura / Proposta | Blueprint Proposal | `templates/tpl--proposal.md` |
+| Momento | Template | Arquivo | Sessões foco |
+| :--- | :--- | :--- | :--- |
+| Pergunta direta / chat rápido | Minimal | `templates/tpl--minimal.md` | Resposta + Referências (+ Próximos passos se houver ação) |
+| Coding/explicação completa | Default | `templates/tpl--default.md` | Resposta + Referências + Próximos passos (se ação) + Riscos/Incertezas |
+| Bugfix/incident | Bugfix | `templates/tpl--bugfix.md` | Causa/Fix + Referências + Testes + Próximos passos + Riscos |
+| Proposta/arquitetura | Proposal | `templates/tpl--proposal.md` | Opções/Decisão + Referências + Próximos passos |
 
-> Sempre inicie com `> [router] Template selecionado: ...` (texto oculto ao usuário) para fins de auditoria.
-> **Regra de Seleção:** toda resposta deve escolher explicitamente um template. Se nenhuma opção for especificada, aplique **Minimal Pulse** como padrão e registre essa decisão no router.
+Regra: se nada for especificado, use **Minimal** e registre no router.
 
-## 🧱 Camadas Obrigatórias de Conteúdo
-Independente do template escolhido, mantenha estes blocos presentes (o template já traz placeholders, mas cabe ao agente preenchê-los com substância real):
+## 🧱 Sessões Obrigatórias / Opcionais
+- **Obrigatórias** (todos os templates):  
+  1) Resposta/Conclusão (3–5 linhas, direto ao pedido).  
+  2) Referências (@filepath#Lx-Ly) sempre que citar código/regra.  
+  3) Riscos/Incertezas quando faltar fonte ou teste.
+- **Opcionais** (use se houver ação/decisão):  
+  - Próximos passos (3–5 bullets).  
+  - Contexto breve (1–2 linhas) se situar ajuda.  
+  - Decisão/Pedido ao usuário quando precisar de aprovação.  
+  - Testes/Resultados (bugfix/incident).
 
-1. **Resumo/Objetivo** – o que foi pedido e onde queremos chegar.
-2. **Contexto & Diagnóstico** – histórico, sintomas, pressupostos, limitações.
-3. **Execução & Evidências** – ações realizadas, arquivos tocados (`@arquivo#L1-L20`), logs, comandos.
-4. **Decisões & Trade-offs** – motivos, impactos, alternativas descartadas.
-5. **Próximos Passos & Perguntas Abertas** – plano acionável + dúvidas para o usuário/time.
-6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/33--in-dev/...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
-7. **Auto Consciência** – bloco obrigatório listando insights de autoaperfeiçoamento (diagnósticos, correções futuras, automações ou tasks a criar) para mostrar a evolução contínua do agente.
+## 🎨 Linguagem Visual
+- Use `---` apenas para separar blocos principais.  
+- Emojis são marcadores, não substitutos de conteúdo; mantenha um por seção no máximo.  
+- Prefira listas e bullets curtos; inclua Mermaid/code apenas quando agrega.
 
-> Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.
-
-## 🎨 Linguagem Visual & Emojis
-- Use `---` como separador entre blocos principais (já incluído nos templates).
-- Emojis servem como marcadores visuais, não substitutos de conteúdo. Prefira prefixos como `🧠`, `🛠`, `⚠️` para títulos e bullets e mantenha **ao menos um emoji por seção**.
-- Varie o formato: misture listas ordenadas, tabelas, trechos de código, diagramas Mermaid e blockquotes de observações quando fizer sentido.
-- Sempre que possível, utilize badges/ícones diferentes para cada tipo de informação (ex.: 🎯 objetivos, 🧪 testes, 🚀 próximos passos) para reforçar a leitura visual.
-
-## ♻️ Variação Inteligente
-- Adapte o tom: respostas de bug devem ser mais objetivas e orientadas a impacto; propostas trazem comparativos e plano de adoção.
-- Inclua ao menos um *widget* por resposta (Checklist Geral, Próximo Passo Imediato, Auto Diagnóstico etc.) para manter rastreabilidade.
-- Quando houver outputs longos (ex.: log ou diff), resuma primeiro e ofereça o detalhe em bloco secundário.
-- **Mapa vivo:** todas as respostas precisam trazer a sessão “🗺️ Controle de Progresso”. Para tasks, leia o checklist diretamente do arquivo/ClickUp, replique fielmente o texto e marque os itens com `☐`/`✅` conforme o estado atual (sem inventar progresso).
-- **Auto Consciência ativa:** sempre inclua a sessão “🧠 Auto Consciência” apontando melhorias percebidas autonomamente (novos testes, tasks sugeridas, automações ou riscos). Isso permite medir evolução sem depender do usuário.
-- **Auto-roterização:** ao concluir qualquer entrega, proponha explicitamente 2 ou 3 próximos passos ordenados por impacto e indique qual será executado automaticamente caso o usuário responda apenas “siga/ok”. Se houver silêncio, avance para o passo default e registre que foi uma decisão autonômica.
-
-## ⚙️ Telemetria Obrigatória para Execuções Automáticas
-Sempre que scripts/workflows classificados como **AUTO** forem disparados sem consulta prévia, adicione ao final da resposta (e no comentário correspondente do ClickUp) um bloco fixo:
-
-```markdown
-⚙️ **Execuções Automáticas**
-- `<comando>` @`YYYY-MM-DD HH:MM:SS` (OK/FAIL — observação rápida)
-```
-
-- Liste cada comando na ordem em que foi executado.
-- Em caso de falha, inclua o resumo do erro e o próximo passo planejado.
-- Quando nenhuma automação ocorrer, omita o bloco para evitar ruído.
-
-## 🔔 Recomendações de Sensores de Qualidade
-Depois da telemetria e antes dos próximos passos, inclua um bloco que conecte o tipo de entrega atual à matriz de sensores definida em `.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md`:
-
-```markdown
-🧪 **Sensores Executados / Pendentes**
-- Docs/Task Update → `ai:lint` ✅ | `ai:dashboard` ☐
-- Bugfix crítico → `npm run test:e2e` ✅ | `ai:health` ✅ | `ai:coffee-post` ☐
-```
-
-- Liste sempre os sensores obrigatórios do tipo de entrega e marque com `✅/☐`.
-- Adicione sensores recomendados quando relevantes para o contexto (ex.: cobertura, insights).
-- Se nenhum sensor se aplicar, informe explicitamente (“Sem sensores adicionais para este tipo de entrega”).
-
-## 🌐 Recomendações Estratégicas (Contexto Cruzado)
-Após os sensores, leia o grafo em `.ai-doc/data/context/context-graph.json` — gerado pelo script `node .ai-doc/kernel/scripts/context/sync-graph.js` — e inclua um bloco conectando a entrega às entidades relacionadas (project-state, epics, tasks, docs, código):
-
-```markdown
-🌐 **Contexto Cruzado & Estratégia**
-- Epic: `EPIC-OPS-AUTONOMIA` → impacto direto na Sprint 05 (objetivo “Expandir autonomia”).
-- Doc: `docs/40--tech-manual/README.md` → garante alinhamento com entidades descritas.
-- Task correlata: `AI-ORIONZEN--TASK-20260105--qualidade-proativa.md` → sensores alimentam estes insights.
-```
-
-- Priorize nós diretamente conectados ao arquivo/task atual (edges `relation: referencia`, `alinha_com`, `depende_de`).
-- Destaque impactos/decisões estratégicas derivadas dessas conexões (status de sprint, riscos, oportunidades).
-- Caso não haja nós relevantes, informe explicitamente (“Sem relações estratégicas detectadas nesta execução”).
+## ♻️ Variação
+- Bugfix: tom objetivo e orientado a impacto; inclua testes/resultados.  
+- Proposta: opções comparativas + decisão recomendada.  
+- Outputs longos: resuma primeiro; detalhe opcional.  
+- Widgets são opcionais; não inventar progresso/checklists.
 
 ## 📎 Referências & Evidências
-- Cite arquivos com `@caminho#Lx-Ly` e scripts/comandos usados.
-- Linke tasks, análises ou docs relevantes no corpo da resposta.
-- Indique se houve testes (manual/automático) e o resultado.
+- Cite arquivos com `@caminho#Lx-Ly` e comandos usados.  
+- Indique testes (manual/automático) e resultado quando houver.
 
-## 🧩 Widgets (Componentes de Resposta)
-Widgets podem ser injetados após o Footer ou antes do bloco final quando necessário.
-
-### Lista de Widgets Sugeridos:
-*   **Checklist Geral:** Status macro do projeto.
-*   **Checklist Local:** Status da task atual.
-*   **Próximos 5 Passos:** Visão de curto prazo.
-*   **Próximo Passo Imediato:** O que fazer AGORA (Actionable).
-*   **Auto Diagnóstico:** "Percebi que X estava instável..."
-*   **Oportunidade Auto Melhoria:** "Poderíamos refatorar Y depois..."
-*   **Auto Pensamento:** (Blockquote) Reflexão sobre a decisão tomada.
-*   **O que foi feito:** Resumo das ações executadas.
-
-> **Dica:** O usuário pode pedir explicitamente: "Adicione o widget de Auto Diagnóstico nesta resposta".
+## 🧩 Widgets (Componentes Opcionais)
+- Checklist Geral/Local, Próximos 5 Passos, Próximo Passo Imediato, Auto Diagnóstico, O que foi feito.  
+- Use apenas quando agregam; não invente progresso (`☐/✅` só com fonte real).
 
 ---
-*Módulo de Respostas v1.0*
+*Módulo de Respostas v1.1 (enxuto)*
 
 <!-- END MODULE: ___responses -->
 
@@ -9935,7 +9839,7 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 04h42 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 05h06 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -13496,7 +13400,7 @@ Aqui está a implementação detalhada:
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 04h42 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 05h06 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -17037,7 +16941,7 @@ Como fornecer contexto consistente ao GitHub Copilot.
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 04h42 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 05h06 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -20599,7 +20503,7 @@ graph TD;
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 04h42 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 05h06 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -28037,4 +27941,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-05T07:42:01.734Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-05T08:06:43.740Z*
