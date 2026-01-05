@@ -16,7 +16,6 @@ summary: Panorama em tempo real da pasta .ai-doc após alinhamento com layout da
 .ai-doc/
 ├── ai-instructions.md
 ├── ai-package.json
-├── QUICK-START.md
 ├── README.md
 ├── ai-modules/              # Cada módulo = instruções parciais
 ├── data/                    # Estado dinâmico (analysis, tasks, memory, reports...)
