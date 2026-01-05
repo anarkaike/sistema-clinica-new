@@ -79,7 +79,7 @@
           </div>
         </div>
         <div class="flex justify-between h-[49px] rounded border border-neutral-200 p-1 -mt-5 w-[calc(100%-15px)]">
-          <div ref="gradientPreviewEl" :style="gradientPreviewStyle" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" data-testid="gradient-preview">
+          <div :style="{ backgroundImage: backgroundStyleString }" class="flex-1 h-full py-1 px-2 flex items-center justify-between rounded-md" data-testid="gradient-preview">
             <div ref="angleSliderEl" class="w-[calc(100%-9px)]" :style="{ opacity: angleSliderFocused ? 1 : 0.3 }" data-testid="angle-slider-wrapper"></div>
           </div>
           <div class="w-[70px] h-full items-center flex text-xs font-bold justify-end gap-2 ml-[5px]">
@@ -336,31 +336,42 @@ const colorPickerVisible = ref(false)
 const inlinePickerPos = ref({ left: 0, top: 0 })
 const angleSliderFocused = ref(false)
 
-const latestGradientPositions = ref([])
-const buildGradientPositionsSnapshot = (stopsInput) => {
-  const safeStops = Array.isArray(stopsInput) && stopsInput.length > 0
-    ? stopsInput
-    : [{ color: '#cccccc', position: 0 }, { color: '#ffffff', position: 100 }]
+const FALLBACK_GRADIENT = [
+  { color: '#cccccc', position: 0 },
+  { color: '#ffffff', position: 100 }
+]
 
-  if (safeStops.length >= 3) {
-    const first = safeStops[0]?.position ?? 0
-    const second = safeStops[1]?.position ?? 100
-    const last = safeStops[safeStops.length - 1]?.position ?? 100
+const normalizedGradientStops = computed(() => {
+  const source = Array.isArray(subconfigs.value.gradient) && subconfigs.value.gradient.length > 0
+    ? subconfigs.value.gradient
+    : FALLBACK_GRADIENT
+
+  return source.map((stop) => ({
+    color: stop?.color || '#000000',
+    position: typeof stop?.position === 'number' ? stop.position : Number(stop?.position || 0)
+  }))
+})
+
+const buildGradientPositionsSnapshot = (stops) => {
+  if (!stops.length) {
+    return FALLBACK_GRADIENT.map((stop) => stop.position)
+  }
+
+  if (stops.length >= 3) {
+    const first = stops[0]?.position ?? 0
+    const second = stops[1]?.position ?? 100
+    const last = stops[stops.length - 1]?.position ?? 100
     return [first, second, 100, last]
   }
 
-  return safeStops.map((stop) => stop.position)
+  return stops.map((stop) => stop.position ?? 0)
 }
 
-watch(
-  () => (Array.isArray(subconfigs.value.gradient)
-    ? subconfigs.value.gradient.map((stop) => ({ color: stop.color, position: stop.position }))
-    : []),
-  (stops) => {
-    latestGradientPositions.value = buildGradientPositionsSnapshot(stops)
-  },
-  { deep: true, immediate: true, flush: 'sync' }
-)
+const latestGradientPositions = ref(buildGradientPositionsSnapshot(FALLBACK_GRADIENT))
+
+watch(normalizedGradientStops, (stops) => {
+  latestGradientPositions.value = buildGradientPositionsSnapshot(stops)
+}, { immediate: true })
 
 const gradientPositions = computed({
   get() {
@@ -375,14 +386,15 @@ const gradientPositions = computed({
       stops[stops.length - 1].position = arr[3]
     } else {
       const len = Math.min(stops.length, arr.length)
-      for (let i = 0; i < len; i++) stops[i].position = arr[i]
+      for (let i = 0; i < len; i++) {
+        stops[i].position = arr[i]
+      }
     }
   }
 })
 
 const labelPositions = computed(() => {
-  const stops = Array.isArray(subconfigs.value.gradient) ? subconfigs.value.gradient : []
-  const pos = stops.map(g => g.position)
+  const pos = normalizedGradientStops.value.map((stop) => stop.position ?? 0)
   if (pos.length === 2) return [pos[0], pos[1], 100]
   return pos
 })
@@ -515,7 +527,7 @@ function hexToRgb(hex) {
   return `rgb(${r}, ${g}, ${b})`
 }
 const backgroundStyleString = computed(() => {
-  const stops = Array.isArray(subconfigs.value.gradient) ? subconfigs.value.gradient : []
+  const stops = normalizedGradientStops.value
   const angle = gradientAngle.value || 0
   const parts = stops
     .slice()
@@ -524,15 +536,10 @@ const backgroundStyleString = computed(() => {
   return `linear-gradient(${angle}deg, ${parts.join(', ')})`
 })
 
-const gradientPreviewStyle = computed(() => ({
-  backgroundImage: backgroundStyleString.value
-}))
-
-const gradientPreviewEl = ref(null)
 watchEffect(() => {
-  const el = gradientPreviewEl.value
-  if (!el) return
-  el.style.backgroundImage = backgroundStyleString.value
+  if (process.env.NODE_ENV === 'test') {
+    console.log('[ColorPalettePoints] backgroundStyleString =', backgroundStyleString.value)
+  }
 })
 
 const sliderCSSId = ref('gpp-' + Math.random().toString(36).slice(2))
