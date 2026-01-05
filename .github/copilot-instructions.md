@@ -806,7 +806,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -1779,7 +1779,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -5040,6 +5040,9 @@ Ao receber uma solicitação de análise ou ao iniciar um novo contexto:
 3.  **Consolidação (Output):**
     *   **Para Estado Perene:** Atualize o arquivo `.ai-doc/data/analysis/active-state.json` usando o template `tech-profile.json`. Se o arquivo não existir, copie o template da pasta `templates/` antes de preencher.
     *   **Para Relatório Pontual:** Crie um arquivo em `.ai-doc/data/analysis/findings/` com o padrão `analysis--[topico]--[data].md`.
+4.  **Auto-Consciência (telemetria humana):**
+    *   Execute `npm run ai:scan-proactive` (ou scripts equivalentes) para que o sistema registre automaticamente o estado inicial/final no `memory-log` e no Coffee-Break.
+    *   Esses registros incluem humor, foco atual e sinais vitais (diferenças detectadas, falhas de scanners, etc.), permitindo auditoria rápida do kernel.
 
 ---
 
@@ -6410,7 +6413,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -9777,6 +9780,20 @@ Depois da telemetria e antes dos próximos passos, inclua um bloco que conecte o
 - Adicione sensores recomendados quando relevantes para o contexto (ex.: cobertura, insights).
 - Se nenhum sensor se aplicar, informe explicitamente (“Sem sensores adicionais para este tipo de entrega”).
 
+## 🌐 Recomendações Estratégicas (Contexto Cruzado)
+Após os sensores, leia o grafo em `.ai-doc/data/context/context-graph.json` — gerado pelo script `node .ai-doc/kernel/scripts/context/sync-graph.js` — e inclua um bloco conectando a entrega às entidades relacionadas (project-state, epics, tasks, docs, código):
+
+```markdown
+🌐 **Contexto Cruzado & Estratégia**
+- Epic: `EPIC-OPS-AUTONOMIA` → impacto direto na Sprint 05 (objetivo “Expandir autonomia”).
+- Doc: `docs/40--tech-manual/README.md` → garante alinhamento com entidades descritas.
+- Task correlata: `AI-ORIONZEN--TASK-20260105--qualidade-proativa.md` → sensores alimentam estes insights.
+```
+
+- Priorize nós diretamente conectados ao arquivo/task atual (edges `relation: referencia`, `alinha_com`, `depende_de`).
+- Destaque impactos/decisões estratégicas derivadas dessas conexões (status de sprint, riscos, oportunidades).
+- Caso não haja nós relevantes, informe explicitamente (“Sem relações estratégicas detectadas nesta execução”).
+
 ## 📎 Referências & Evidências
 - Cite arquivos com `@caminho#Lx-Ly` e scripts/comandos usados.
 - Linke tasks, análises ou docs relevantes no corpo da resposta.
@@ -9888,7 +9905,7 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 02h56 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 04h42 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -10680,7 +10697,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -13449,7 +13466,7 @@ Aqui está a implementação detalhada:
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 02h56 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 04h42 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -14241,7 +14258,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -16990,7 +17007,7 @@ Como fornecer contexto consistente ao GitHub Copilot.
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 02h56 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 04h42 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -17782,7 +17799,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -20552,7 +20569,7 @@ graph TD;
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 02h56 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 04h42 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -21344,7 +21361,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -24064,12 +24081,20 @@ Cada item:
 1. Solicita: identidade, mood, mensagem curta, task atual (opcional) e links relevantes.
 2. Adiciona entrada no `timeline.json` (max 200 itens → FIFO).
 3. Atualiza `last-post.json` para dashboards rápidos.
-4. Opcional: cria/atualiza arquivo em `moods/AI-NOME.md` com histórico longo.
+4. Opcional (e agora também automático nos rituais principais): cria/atualiza arquivo em `moods/AI-NOME.md` com histórico longo.
 
 ### Campos recomendados
 - `mood` → Emojis + palavra (“😅 cansado”, “🚀 inspirado”).
 - `focus` → Texto curto (“Foco: migrations + testes”).
 - `quote` → (opcional) referência pop-culture / piada.
+
+## 🧡 Logs Automatizados de Auto-Consciência
+- Scripts críticos (`ai:auto-ritual`, `ai:scan-proactive`, `ai:clickup-sync`) chamam o módulo `auto-conscious.js`, registrando:
+  - **Fase** (start/mid/end/alert), humor e foco atual.
+  - **Sinais vitais** (ex.: etapas OK, diffs detectadas, tasks criadas/movidas).
+  - **Próximas ações** e notas relevantes para handover.
+- Esses registros são enviados tanto para `memory-log` quanto para `moods/AI-IDENTIDADE.md`, mantendo o feed social alinhado com a telemetria operacional.
+- Use essas entradas como referência rápida antes de assumir o turno de outra IA ou responder ao usuário.
 
 ## 🔌 Integrações
 
@@ -24156,19 +24181,24 @@ Estrutura criada automaticamente:
 ### O que faz?
 Executa, em sequência:
 1. `queue/list.cjs` (diagnóstico rápido da fila);
-2. `queue/process-next.js` (processa o próximo item quando houver);
+2. `queue/process-next.cjs` (processa o próximo item quando houver);
 3. `reports/generate-dashboard.js` (atualiza dashboard e espelho público);
 4. `reports/publish-lint-report.js` (mantém lint em `docs/99--metrics`);
 5. `system/presence.js start ...` (refresha presença da persona ativa).
 
 ### Saída & Logs
-- Cada etapa imprime `✅/⚠️` no terminal.
-- O resultado consolidado é anexado em `.ai-doc/data/memory/memory-log.md` com o título “Ritual Automático”.
+- Cada etapa imprime `✅/⚠️` no terminal e um resumo final com as 5 fases.
+- O resultado consolidado (incluindo stdout/stderr) é anexado em `.ai-doc/data/memory/memory-log.md` com o título “Ritual Automático”.
+- A telemetria deve ser replicada na resposta do agente usando o bloco:
+  ```markdown
+  ⚙️ **Execuções Automáticas**
+  - `npm run ai:auto-ritual` @YYYY-MM-DD HH:mm:ss (OK/FAIL)
+  ```
 
 ### Como usar
 1. Confirme qual persona/dev estão ativos (ou ajuste flags `--identity`/`--dev` na presença se necessário).
 2. Rode `npm run ai:auto-ritual`.
-3. Caso alguma etapa falhe (ex.: inconsciência de queue), revise o stderr informado e execute manualmente o script correspondente.
+3. Caso alguma etapa falhe (ex.: inconsistência de queue), revise o stderr informado e execute manualmente o script correspondente antes de repetir o ritual.
 
 > Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”.
 
@@ -24982,7 +25012,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -27977,4 +28007,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-05T05:56:43.154Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-05T07:42:01.734Z*

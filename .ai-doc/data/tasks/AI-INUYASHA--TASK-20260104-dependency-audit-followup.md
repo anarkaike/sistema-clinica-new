@@ -42,10 +42,15 @@ clickup_id: 868gxmqfz
 ## Atualização 2026-01-04 22:07 (npm audit)
 - Cadeia `esbuild → vite → vitest/@vitest/coverage-v8` continua vulnerável (GHSA-67mh-4wv8-2f99). Mitigação automática exige `npm audit fix --force`, que elevaria `vitest` para `4.0.16` (breaking change).  
 - `quill` (via `@vueup/vue-quill`) segue com advisory GHSA-4943-9vgg-gr5r sem patch oficial; requer acompanhamento upstream ou substituição do editor.
-- Ação sugerida: planejar PoC de upgrade controlado para Vite/Vitest 4 (em branch isolada) e avaliar alternativas/mitigações para `quill`.
+- Ação sugerida: planejar PoC de upgrade controlado para Vite/Vitest 4 (em branch isolada) and avaliar alternativas/mitigações para `quill`.
+
+## Atualização 2026-01-05 04:41 (npm audit)
+- Novo `npm audit --json` confirma que as vulnerabilidades restantes são apenas o advisory GHSA-4943-9vgg-gr5r na cadeia `@vueup/vue-quill → quill`.  
+- Dependências Vite/Vitest aparecem atualizadas (devDependencies já estão em ^4.0.16/^7.3.0), portanto o próximo passo é validar compatibilidade via task `AI-RICK--TASK-20260104-poc-vitest4`.  
+- Sem fix disponível para Quill ≤1.3.7; precisamos definir se aguardamos patch upstream ou substituímos o editor (ex.: TipTap, Toast UI) e registrar esse risco em docs/roadmap.
 
 ## Passo a Passo
-- [ ] Consolidar resumo técnico do audit (cadeias, versões, effort estimado).
+- [x] Consolidar resumo técnico do audit (cadeias, versões, effort estimado).
 - [ ] Decidir se abriremos subtasks (ex.: “Upgrade Vitest 4”) ou manteremos mitigação manual.
 - [ ] Verificar se já existe patch upstream para `quill`; registrar issue/link.
 - [ ] Atualizar este arquivo com plano recomendado (upgrade, mitigação ou monitoramento).

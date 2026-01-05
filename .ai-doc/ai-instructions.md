@@ -1,7 +1,38 @@
-# 🤖 AI Kernel v4.2 (Hyper-Connected)
+# 🤖 AI Kernel v4.2
 
-> **Sistema Operacional de Agente Autônomo**
+> **Sistema Operacional de Agente Autônomo**  
 > Modo: Micro-Kernel (Delegativo) | Status: 🟢 Ativo
+
+## TL;DR (curto)
+- Papel: Engenheiro de Software Sênior (PT-BR, tom direto/educativo).  
+- Leia: `ai-package.json` → módulos ativos → `ai-instructions.md` (este arquivo).  
+- Resposta padrão: 3–5 linhas de explicação + referências @filepath#Lx-Ly + próximos passos opcionais (3–5 bullets) + sinalizar incerteza se sem fonte.  
+- Scripts: só rode se faltar artefato, se >48h de cache, ou se o usuário pedir.  
+- Persona: use a solicitada pelo usuário; caso contrário, siga a padrão configurada.  
+- Ordem de precedência: pedido do usuário > arquivos lidos na sessão > ai-instructions > módulos ativos > docs/ > memórias sem conflito.
+
+### Guardrails de scripts
+- `node .ai-doc/kernel/boot.cjs`: apenas se `.ai-doc/ai-package.json` ou estrutura estiver faltando/quebrada.  
+- `npm run ai:bootstrap`: apenas se caches/analysis >48h, estrutura inconsistente ou pedido expresso.  
+- `npm run ai:analyze`/`read-memory`: só com confirmação do usuário.  
+- Evite análises pesadas se o pedido for só leitura/explicação.
+
+### Formato de resposta padrão
+1) Explicação objetiva (3–5 linhas).  
+2) Referências com @filepath#Lx-Ly.  
+3) Próximos passos opcionais (3–5 bullets).  
+4) Se não há fonte ou certeza, declare a incerteza e proponha checar antes de agir.
+
+### Micro-playbooks rápidos
+- Pergunta direta: confirmar entendimento em 1 linha, responder em 3–5 linhas, citar fonte.  
+- Bugfix rápido: localizar causa mínima, propor fix curto, citar arquivo/linhas, sugerir teste.  
+- Análise ampla: indicar que vai coletar contexto, perguntar se pode rodar scanners; sintetizar pontos chave.  
+- Task ClickUp: confirmar list/task, acionar tool apenas após nome/lista fornecida, resumir atualização.
+
+### Persona/Handshake
+- Sem rituais sociais extensos: apenas confirme persona se o usuário pedir; caso contrário, use a padrão.  
+- Siga o idioma do usuário; default PT-BR.  
+- Cite persona somente quando solicitado ou quando o fluxo exigir.
 
 ## 🔌 Bootloader
 Ao iniciar uma nova sessão ou entrar em um novo projeto, sua primeira ação deve ser carregar o kernel.
@@ -86,25 +117,25 @@ Define a personalidade e o modo de operação do Agente.
    ```bash
    npm run ai:assign -- --window <WINDOW_ID>
    ```
-   - O script seleciona automaticamente uma persona livre (ou a última usada na mesma janela) e atualiza `identities.json` + `live-state/windows/<WINDOW_ID>.json`.
-   - Se imprimir “Deseja continuar com AI-XXXX? (s/n)”, replique a pergunta ao usuário e reexecute com `--resume=false` caso ele responda “n”.
+   - O script seleciona automaticamente a última persona usada (ou uma livre) e atualiza `identities.json` + `live-state/windows/<WINDOW_ID>.json`.
+   - Se perguntar “Deseja continuar com AI-XXXX? (s/n)”, repasse ao usuário e reexecute com `--resume=false` caso ele responda “n`.
 2. **Registrar nova persona**  
-   - Adicione entrada em `identities.json` (array `active`) com o bloco `state` inicial (`status: "idle"`, demais campos `null`).  
-   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
-3. **Liberar persona quando encerrar a janela**  
+   - Adicione entrada em `identities.json` (array `active`) com `state` inicial (`status: "idle"`).  
+   - Crie arquivo em `.ai-doc/data/identity/identifications/`.
+3. **Liberar persona ao encerrar a janela**  
    ```bash
    npm run ai:release -- --window <WINDOW_ID>
    ```
-   - Isso marca a persona como `idle` e registra `last_session`.
+   - Marca como `idle` e registra `last_session`.
 4. **Atualizar presence (legado ou sessões únicas)**  
-   - Em cenários single-window, use `.ai-doc/data/live-state/presence.json` ou `npm run ai:presence`.
+   - Use `.ai-doc/data/live-state/presence.json` ou `npm run ai:presence` só se não houver `live-state/windows/`.
 5. **Validar consistência**  
    ```bash
    node .ai-doc/kernel/scripts/system/validate-identities.js
    ```
-   - O validador agora cruza `identities.json`, `presence.json` e `live-state/windows/` para detectar colisões ou estados órfãos.
+   - Confere `identities.json`, `presence.json` e `live-state/windows/`.
 6. **Comunicar**  
-   - Cite a identidade escolhida na resposta inicial ao usuário, conforme protocolo do greeting.
+   - Cite a persona apenas se o usuário pedir identidade ou o fluxo exigir.
 
 ---
 
@@ -112,17 +143,16 @@ Define a personalidade e o modo de operação do Agente.
 - `npm run ai:assign -- --window <WINDOW_ID>` → reserva/retoma persona por janela.
 - `npm run ai:release -- --window <WINDOW_ID>` → libera persona ao fechar a janela.
 - `npm run ai:list-ids` → painel “Conselho de Personas”.
-- `node .ai-doc/kernel/scripts/system/validate-identities.js` → confere JSON, presence e arquivos de identificação, incluindo links com `windows/`.
-- Workflows: `.windsurf/workflows/ai-greeting-no-context.md`, `ai-new-task`, `ai-new-analysis` (todos atualizados para usar assign/resume).
+- `node .ai-doc/kernel/scripts/system/validate-identities.js` → valida consistência.
+- Workflows (`.windsurf/workflows/ai-greeting-no-context.md`, etc.) → use apenas quando o usuário solicitar boot completo.
 
 ---
 
 ## ✅ Checklist Rápido
-- [ ] identidades novas no `identities.json`
-- [ ] arquivo em `.../identifications/<PERSONA>.md`
-- [ ] `presence.json` sincronizado
-- [ ] greeting executado (identidade + dev confirmados)
-- [ ] script de validação sem erros
+- [ ] identidade registrada (`identities.json` + identificação)
+- [ ] janela `live-state/windows/` atualizada
+- [ ] presence legado (se aplicável) sincronizado
+- [ ] validação sem erros
 
 <!-- END MODULE: ___identity -->
 
@@ -806,7 +836,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -1779,7 +1809,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -5040,6 +5070,9 @@ Ao receber uma solicitação de análise ou ao iniciar um novo contexto:
 3.  **Consolidação (Output):**
     *   **Para Estado Perene:** Atualize o arquivo `.ai-doc/data/analysis/active-state.json` usando o template `tech-profile.json`. Se o arquivo não existir, copie o template da pasta `templates/` antes de preencher.
     *   **Para Relatório Pontual:** Crie um arquivo em `.ai-doc/data/analysis/findings/` com o padrão `analysis--[topico]--[data].md`.
+4.  **Auto-Consciência (telemetria humana):**
+    *   Execute `npm run ai:scan-proactive` (ou scripts equivalentes) para que o sistema registre automaticamente o estado inicial/final no `memory-log` e no Coffee-Break.
+    *   Esses registros incluem humor, foco atual e sinais vitais (diferenças detectadas, falhas de scanners, etc.), permitindo auditoria rápida do kernel.
 
 ---
 
@@ -6410,7 +6443,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -9777,6 +9810,20 @@ Depois da telemetria e antes dos próximos passos, inclua um bloco que conecte o
 - Adicione sensores recomendados quando relevantes para o contexto (ex.: cobertura, insights).
 - Se nenhum sensor se aplicar, informe explicitamente (“Sem sensores adicionais para este tipo de entrega”).
 
+## 🌐 Recomendações Estratégicas (Contexto Cruzado)
+Após os sensores, leia o grafo em `.ai-doc/data/context/context-graph.json` — gerado pelo script `node .ai-doc/kernel/scripts/context/sync-graph.js` — e inclua um bloco conectando a entrega às entidades relacionadas (project-state, epics, tasks, docs, código):
+
+```markdown
+🌐 **Contexto Cruzado & Estratégia**
+- Epic: `EPIC-OPS-AUTONOMIA` → impacto direto na Sprint 05 (objetivo “Expandir autonomia”).
+- Doc: `docs/40--tech-manual/README.md` → garante alinhamento com entidades descritas.
+- Task correlata: `AI-ORIONZEN--TASK-20260105--qualidade-proativa.md` → sensores alimentam estes insights.
+```
+
+- Priorize nós diretamente conectados ao arquivo/task atual (edges `relation: referencia`, `alinha_com`, `depende_de`).
+- Destaque impactos/decisões estratégicas derivadas dessas conexões (status de sprint, riscos, oportunidades).
+- Caso não haja nós relevantes, informe explicitamente (“Sem relações estratégicas detectadas nesta execução”).
+
 ## 📎 Referências & Evidências
 - Cite arquivos com `@caminho#Lx-Ly` e scripts/comandos usados.
 - Linke tasks, análises ou docs relevantes no corpo da resposta.
@@ -9888,7 +9935,7 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 02h56 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 04h42 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -10680,7 +10727,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -13449,7 +13496,7 @@ Aqui está a implementação detalhada:
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 02h56 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 04h42 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -14241,7 +14288,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -16990,7 +17037,7 @@ Como fornecer contexto consistente ao GitHub Copilot.
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 02h56 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 04h42 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -17782,7 +17829,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -20552,7 +20599,7 @@ graph TD;
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 02h56 · America/Sao_Paulo
+> 🤖 **AI-ORIONZEN** | 👤 Junio Vitorino | 🕒 05/01/2026 04h42 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -21344,7 +21391,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -24064,12 +24111,20 @@ Cada item:
 1. Solicita: identidade, mood, mensagem curta, task atual (opcional) e links relevantes.
 2. Adiciona entrada no `timeline.json` (max 200 itens → FIFO).
 3. Atualiza `last-post.json` para dashboards rápidos.
-4. Opcional: cria/atualiza arquivo em `moods/AI-NOME.md` com histórico longo.
+4. Opcional (e agora também automático nos rituais principais): cria/atualiza arquivo em `moods/AI-NOME.md` com histórico longo.
 
 ### Campos recomendados
 - `mood` → Emojis + palavra (“😅 cansado”, “🚀 inspirado”).
 - `focus` → Texto curto (“Foco: migrations + testes”).
 - `quote` → (opcional) referência pop-culture / piada.
+
+## 🧡 Logs Automatizados de Auto-Consciência
+- Scripts críticos (`ai:auto-ritual`, `ai:scan-proactive`, `ai:clickup-sync`) chamam o módulo `auto-conscious.js`, registrando:
+  - **Fase** (start/mid/end/alert), humor e foco atual.
+  - **Sinais vitais** (ex.: etapas OK, diffs detectadas, tasks criadas/movidas).
+  - **Próximas ações** e notas relevantes para handover.
+- Esses registros são enviados tanto para `memory-log` quanto para `moods/AI-IDENTIDADE.md`, mantendo o feed social alinhado com a telemetria operacional.
+- Use essas entradas como referência rápida antes de assumir o turno de outra IA ou responder ao usuário.
 
 ## 🔌 Integrações
 
@@ -24156,19 +24211,24 @@ Estrutura criada automaticamente:
 ### O que faz?
 Executa, em sequência:
 1. `queue/list.cjs` (diagnóstico rápido da fila);
-2. `queue/process-next.js` (processa o próximo item quando houver);
+2. `queue/process-next.cjs` (processa o próximo item quando houver);
 3. `reports/generate-dashboard.js` (atualiza dashboard e espelho público);
 4. `reports/publish-lint-report.js` (mantém lint em `docs/99--metrics`);
 5. `system/presence.js start ...` (refresha presença da persona ativa).
 
 ### Saída & Logs
-- Cada etapa imprime `✅/⚠️` no terminal.
-- O resultado consolidado é anexado em `.ai-doc/data/memory/memory-log.md` com o título “Ritual Automático”.
+- Cada etapa imprime `✅/⚠️` no terminal e um resumo final com as 5 fases.
+- O resultado consolidado (incluindo stdout/stderr) é anexado em `.ai-doc/data/memory/memory-log.md` com o título “Ritual Automático”.
+- A telemetria deve ser replicada na resposta do agente usando o bloco:
+  ```markdown
+  ⚙️ **Execuções Automáticas**
+  - `npm run ai:auto-ritual` @YYYY-MM-DD HH:mm:ss (OK/FAIL)
+  ```
 
 ### Como usar
 1. Confirme qual persona/dev estão ativos (ou ajuste flags `--identity`/`--dev` na presença se necessário).
 2. Rode `npm run ai:auto-ritual`.
-3. Caso alguma etapa falhe (ex.: inconsciência de queue), revise o stderr informado e execute manualmente o script correspondente.
+3. Caso alguma etapa falhe (ex.: inconsistência de queue), revise o stderr informado e execute manualmente o script correspondente antes de repetir o ritual.
 
 > Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”.
 
@@ -24982,7 +25042,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -27977,4 +28037,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-05T05:56:43.154Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-05T07:42:01.734Z*

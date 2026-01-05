@@ -1,101 +1,78 @@
-# 🧠 .ai-doc (Hyper-Connected Kernel)
+# 🧠 .ai-doc (Kernel)
 
-> **Caminho**: [Raiz](../README.md) > [.ai-doc](./README.md)
-> **Status**: 🟢 Ativo | **Versão do Kernel**: 4.2.0 (Micro-Kernel Architecture)
+> **Caminho**: [Raiz](../README.md) > [.ai-doc](./README.md)  
+> **Status**: 🟢 | **Versão**: 4.2.0
 
-## 🌟 Visão Geral
+## 🌟 Visão Geral (curta)
 
-O `.ai-doc` não é apenas uma pasta de documentação; é o **Sistema Operacional do Agente de IA** deste projeto. 
-
-Diferente de sistemas passivos (onde a IA apenas lê arquivos Markdown), este Kernel implementa uma arquitetura **ativa e modular**, permitindo que a IA:
-1.  **Entenda** profundamente o contexto via módulos especializados (`___analysis`, `___scrum`).
-2.  **Execute** tarefas complexas com fluxos definidos (`___tasks`, `___queue`).
-3.  **Sincronize** sua memória com ferramentas externas via MCP (ClickUp, Laravel Boost).
-4.  **Auto-Evolua** reescrevendo suas próprias regras e compilando novos manuais de instrução.
+`.ai-doc` é o kernel de instruções do agente. Ele carrega módulos, scripts e regras para responder com contexto do projeto.
 
 ---
 
-## Arquitetura de Micro-Kernel
+## Estrutura de Diretórios
 
-O sistema foi refatorado para operar como um conjunto de **Micro-Kernels** independentes, organizados em módulos "NPM-Style".
-
-### Estrutura de Diretórios
-
-*   **`kernel/`**: O coração do sistema. Contém scripts de build, compiladores e lógica de boot.
-*   **`ai-modules/`**: Módulos funcionais (plugins). Cada pasta começando com `___` é um sub-kernel.
-*   **`data/`**: Armazenamento de estado persistente e cache (Tasks, Logs, Analysis).
-*   **`templates/`**: Modelos brutos para geração de arquivos (não confundir com templates de resposta).
-*   **`ai-instructions.md`**: O **Artefato Compilado**. É o único arquivo que a IA precisa ler para "bootar".
-*   **`ai-package.json`**: O Manifesto do Kernel. Define quais módulos estão ativos e sua ordem de carregamento.
-*   **`data/core/structure-map.md`**: **Mapa SSoT** — descreve a fonte única de pastas oficiais, fluxos e scripts obrigatórios. Consulte antes de criar/editar qualquer artefato.
+* **`kernel/`**: scripts de boot/build.  
+* **`ai-modules/`**: sub-kernels (`___analysis`, `___scrum`, etc.).  
+* **`data/`**: estado persistente e cache.  
+* **`templates/`**: modelos brutos.  
+* **`ai-instructions.md`**: artefato compilado que a IA lê primeiro.  
+* **`ai-package.json`**: manifesto dos módulos ativos.  
+* **`data/core/structure-map.md`**: fonte única de pastas e fluxos.
 
 ---
 
-## Módulos do Sistema
+## Módulos do Sistema (ativos via `ai-package.json`)
 
-Os módulos são carregados dinamicamente pelo **AI Compiler** (`npm run ai:build`).
-
-| Módulo | Função | Descrição |
-| :--- | :--- | :--- |
-| **___identity** | Personalidade | Define quem é o Agente, tom de voz e diretrizes éticas. |
-| **___core** | Sistema | Bootloader, manutenção e comandos de sistema (`ai:build`, `ai:health`). |
-| **___memory** | Memória | Gestão de contexto técnico e regras de projeto (`.cursorrules`, etc). |
-| **___scrum** | Processo | Gestão ágil, dailies e planejamento. |
-| **___tasks** | Execução | Motor de tarefas. Integração com ClickUp e gestão de backlog. |
-| **___analysis** | Introspecção | Scanners de código (Laravel/Vue) e logs de erro. Integração Laravel Boost. |
-| **___laravel** | Observabilidade Laravel | Centro de playbooks e ferramentas MCP para diagnosticar o backend Laravel. |
-| **___changelog**| Histórico | Rastreamento de mudanças e controle de versão semântico. |
-| **___reports** | Saída | Geração de relatórios técnicos padronizados. |
-| **___responses**| Interface | Protocolos de resposta do chat (Header/Body/Footer dinâmicos). |
-| **___queue** | Async | Fila de processamento para tarefas em lote ou deferred. |
-| **___mcp** | Integração | Conectores para Model Context Protocol (Ferramentas Externas). |
+| Módulo | Função |
+| :--- | :--- |
+| **___identity** | Persona, tom, ética. |
+| **___core** | Boot/manutenção (`ai:build`, `ai:health`). |
+| **___memory** | Regras de projeto e contexto. |
+| **___scrum** | Processo ágil. |
+| **___tasks** | Motor de tasks, ClickUp. |
+| **___analysis** | Scanners Laravel/Vue, logs. |
+| **___laravel** | Playbooks de backend. |
+| **___changelog** | Histórico e semântica. |
+| **___reports** | Relatórios. |
+| **___responses** | Formato de respostas. |
+| **___queue** | Fila/async. |
+| **___mcp** | Integrações MCP. |
 
 ---
 
-## Botão de Ativação (Leia `.ai-doc`)
+## Uso Rápido
 
-Sempre que o usuário disser **"Leia o .ai-doc"**, execute esta sequência automaticamente:
+1) Leia `ai-instructions.md` (artefato compilado).  
+2) Só rode scripts se precisar (ver abaixo).  
+3) Responda no formato curto: explicação (3–5 linhas) + referências @filepath#Lx-Ly + próximos passos (opcional).
 
-1.  `npm run ai:bootstrap`
-    * Verifica/instala dependências do kernel, garante estrutura de dados e recompila instruções se necessário.
-    * Reexecuta scanners e atualiza caches (`.ai-doc/data/analysis/active-state.json`) se estiverem velhos (+2 dias).
-2.  Carregue o Manifesto (`.ai-doc/ai-package.json`) e confirme os módulos ativos.
-3.  Leia `ai-instructions.md` e os `instruction.md` dos módulos listados.
-4.  Gere um **Menu Dinâmico** na resposta para o usuário (veja abaixo).
+### Scripts principais (quando usar)
+* `npm run ai:bootstrap` — apenas se estrutura/caches quebrados ou pedido do usuário.  
+* `npm run ai:build` — após editar módulos/ai-instructions.  
+* `npm run ai:response:<template>` — para formatar resposta.  
+* `npm run ai:health` — checar kernel/identidades.
 
-### Menu Dinâmico (resposta padrão após boot)
+### Quando NÃO rodar scripts
+* Se o usuário só pediu leitura/análise textual.  
+* Se `ai-package.json` existe e não há erro estrutural.  
+* Se caches não estão desatualizados (>48h) e não houve pedido expresso.  
+* Evite análises pesadas sem confirmação.
 
-```
-=== AI Kernel Menu ===
-1) Status do Kernel        → mostra versão, módulos e último bootstrap
-2) Navegar Tasks           → abre sumário de .ai-doc/data/tasks
-3) Scanners & Análises     → sugere scanners disponíveis
-4) Integrações MCP         → ClickUp, Laravel Boost, etc.
-5) Queue & Batch           → itens pendentes em .ai-doc/data/queue
-6) Logs & Relatórios       → últimos artefatos em data/reports
-```
+### Menu Dinâmico (opcional)
+Use apenas se o usuário pedir navegação/ajuda:
+1) Status do Kernel  
+2) Navegar Tasks  
+3) Scanners & Análises  
+4) Integrações MCP  
+5) Queue & Batch  
+6) Logs & Relatórios
 
-> Sempre finalize a resposta perguntando qual opção o usuário deseja explorar, ou se quer repetir o bootstrap.
+### Ritual de Boot (condicional)
 
-### Ritual de Boot & Comandos Essenciais
-
-1. `node .ai-doc/kernel/boot.cjs`
-   - Cria diretórios, verifica queue, executa validação completa e **faila** se houver inconsistências (fail-fast).
-2. `npm run ai:bootstrap` (atalho oficial que encadeia o boot acima + scanners extras quando necessário).
-3. `npm run ai:response:<template>`
-   - Aciona o formatter com presets (`default`, `minimal`, `bugfix`, `proposal`) e injeta auto-consciência automaticamente (desligável com `--no-auto-consciousness`).
-4. `npm run ai:build`
-   - Recompila `ai-instructions.md` e atualiza arquivos satélite (`.cursorrules`, `.windsurfrules`, etc.)
-
-```bash
-npm run ai:bootstrap          # Boot oficial (queue + validação + scanners)
-npm run ai:response:default   # Formatter padrão com auto-consciência
-npm run ai:response:bugfix    # Formatter focado em incidentes
-npm run ai:build              # Recompila ai-instructions e regras satélite
-npm run ai:health             # Lint + validação de identidades
-npm run ai:analyze            # Scanner completo do projeto (atualiza caches)
-npm run ai:update-rules       # Replica instruções para IDEs
-```
+* `node .ai-doc/kernel/boot.cjs` — só se estrutura ausente/quebrada.  
+* `npm run ai:bootstrap` — encadeia boot + scanners se necessário.  
+* `npm run ai:analyze` — análise completa, só com aval do usuário.  
+* `npm run ai:update-rules` — para replicar instruções nas IDEs.
 
 ---
 

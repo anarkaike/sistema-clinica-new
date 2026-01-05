@@ -102,12 +102,15 @@ Esses checklists serão adicionados aos workflows `.windsurf/workflows/ai-task-e
 - [x] Definir padrão de telemetria nas respostas para registrar comandos executados sem confirmação.
 - [x] Criar checklists automatizados para cenários recorrentes (ex.: abrir task, rodar QA) e documentá-los.
 - [x] Atualizar instruções relevantes (.cursorrules/.windsurfrules) para refletir a nova autonomia.
+- [x] Corrigir execução automática da queue (renomear script para `.cjs` e ajustar referência no auto-ritual).
+- [x] Validar ritual completo via `npm run ai:auto-ritual` e registrar saída.
 
 ## 🧪 Execuções Registradas (Telemetria Piloto)
 ```markdown
 ⚙️ **Execuções Automáticas**
 - `node .ai-doc/kernel/build.cjs` @2026-01-05 02:48:30 (OK)
 - `node .ai-doc/kernel/scripts/reports/analyze-project.js` @2026-01-05 02:50:05 (OK)
+- `npm run ai:auto-ritual` @2026-01-05 04:39:08 (OK)
 ```
 
 ## 🛠 Plano de Implementação
@@ -115,12 +118,13 @@ Esses checklists serão adicionados aos workflows `.windsurf/workflows/ai-task-e
 2. **Protótipo do orquestrador** – script único chamando queue → relatórios → presence, com try/catch e logs.
 3. **Telemetria & alertas** – padronizar bloco nas respostas + integração com Coffee Break quando houver falha.
 4. **Documentação & comandos npm** – publicar instrução/tool e registrar novos scripts em README/core.
+5. **Cronograma recorrente** – avaliar execução automática diária (cron/local runner) após estabilização.
 
 ## 📏 Definição de Pronto (DoD)
-- [ ] Script único executa todos os rituais críticos sem intervenção manual.
-- [ ] Logs e resultados registrados em `.ai-doc/data/memory/memory-log.md` e/ou Coffee-Break.
-- [ ] Comando npm/documentação disponível em módulo ___core ou ___queue.
-- [ ] Evidência de execução automática (pelo menos 1 rodada registrada).
+- [x] Script único executa todos os rituais críticos sem intervenção manual (auto-ritual agora roda queue/list/process + relatórios + presença).
+- [x] Logs e resultados registrados em `.ai-doc/data/memory/memory-log.md` e/ou Coffee-Break.
+- [x] Comando npm/documentação disponível em módulo ___core ou ___queue (___queue atualizado + playbook público em docs/40--tech-manual/41--ia/README.md).
+- [x] Evidência de execução automática (pelo menos 1 rodada registrada).
 
 ## 📢 Observações Finais
 - Após estabilizar, avaliar mover execução para cron/local runner.

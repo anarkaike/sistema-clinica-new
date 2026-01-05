@@ -55,19 +55,24 @@ Estrutura criada automaticamente:
 ### O que faz?
 Executa, em sequência:
 1. `queue/list.cjs` (diagnóstico rápido da fila);
-2. `queue/process-next.js` (processa o próximo item quando houver);
+2. `queue/process-next.cjs` (processa o próximo item quando houver);
 3. `reports/generate-dashboard.js` (atualiza dashboard e espelho público);
 4. `reports/publish-lint-report.js` (mantém lint em `docs/99--metrics`);
 5. `system/presence.js start ...` (refresha presença da persona ativa).
 
 ### Saída & Logs
-- Cada etapa imprime `✅/⚠️` no terminal.
-- O resultado consolidado é anexado em `.ai-doc/data/memory/memory-log.md` com o título “Ritual Automático”.
+- Cada etapa imprime `✅/⚠️` no terminal e um resumo final com as 5 fases.
+- O resultado consolidado (incluindo stdout/stderr) é anexado em `.ai-doc/data/memory/memory-log.md` com o título “Ritual Automático”.
+- A telemetria deve ser replicada na resposta do agente usando o bloco:
+  ```markdown
+  ⚙️ **Execuções Automáticas**
+  - `npm run ai:auto-ritual` @YYYY-MM-DD HH:mm:ss (OK/FAIL)
+  ```
 
 ### Como usar
 1. Confirme qual persona/dev estão ativos (ou ajuste flags `--identity`/`--dev` na presença se necessário).
 2. Rode `npm run ai:auto-ritual`.
-3. Caso alguma etapa falhe (ex.: inconsciência de queue), revise o stderr informado e execute manualmente o script correspondente.
+3. Caso alguma etapa falhe (ex.: inconsistência de queue), revise o stderr informado e execute manualmente o script correspondente antes de repetir o ritual.
 
 > Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”.
 
