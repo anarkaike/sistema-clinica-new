@@ -1398,7 +1398,7 @@ Responsável por armazenar e sincronizar o “DNA” do projeto: estado, prefer�
 | --- | --- | --- |
 | Datas defasadas em `project-state` | Falta de rotina de sync | Rodar script de sincronização e registrar no log. |
 | Stack divergente entre docs e código | Scanner não aplicou atualização | Rodar scanners (`___analysis`) e alinhar `project-stack`. |
-| Paths incorretos (ex.: `.ai-doc/tasks/`) | Docs antigos ou scripts legados | Atualizar `system-config.json` e instruções usando SSoT (`.ai-doc/data/...`). |
+| Paths incorretos (ex.: `.ai-doc/data/tasks/`) | Docs antigos ou scripts legados | Atualizar `system-config.json` e instruções usando SSoT (`.ai-doc/data/...`). |
 
 ## 📜 Histórico
 | Data | Autor | Mudança |

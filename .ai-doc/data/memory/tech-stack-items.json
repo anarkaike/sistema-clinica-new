@@ -1,0 +1,172 @@
+{
+    "schema_version": "1.0.0",
+    "generated_at": "2026-01-05T08:42:00.000Z",
+    "items": [
+        {
+            "slug": "laravel",
+            "title": "Laravel",
+            "subtitle": "Versão 12.0",
+            "category": "backend",
+            "status": "in_use",
+            "author": "Time Alpha Clinic",
+            "description": "Framework PHP expressivo que orquestra toda a regra de negócio da Alpha Clinic.",
+            "summary": "Framework web PHP moderno usado como núcleo do monolito Inertia.",
+            "version": "12.0",
+            "badges": [
+                {
+                    "label": "Status",
+                    "value": "Em Uso"
+                },
+                {
+                    "label": "Licença",
+                    "value": "MIT"
+                }
+            ],
+            "context": {
+                "market": "Laravel é o framework PHP mais popular, com ecossistema robusto e foco em produtividade.",
+                "alternatives": [
+                    {
+                        "name": "Symfony",
+                        "rationale": "Excelente, porém com curva de aprendizado maior e boilerplate verboso."
+                    },
+                    {
+                        "name": "Slim / Lumen",
+                        "rationale": "Microframeworks sem os recursos completos necessários para o SaaS."
+                    },
+                    {
+                        "name": "Node.js (NestJS/Express)",
+                        "rationale": "Considerado, mas Eloquent e a produtividade do ecossistema PHP venceram."
+                    }
+                ],
+                "reasons": [
+                    "Ecossistema completo com filas, agendamento, autenticação e eventos",
+                    "ORM Eloquent para consultas complexas e modelagem rica",
+                    "Integração first-class com Inertia, permitindo monolito moderno"
+                ]
+            },
+            "implementation": {
+                "file_structure": "app/\n├── Http/ (Controllers + Requests)\n├── Models/\n├── Services/\n└── Policies/",
+                "patterns": [
+                    "Service Layer: Controllers delegam toda a regra para classes em App\\Services",
+                    "Form Requests para validação dedicada",
+                    "Resource Classes para padronizar payloads"
+                ],
+                "challenge": {
+                    "description": "Gerenciar múltiplos tenants no mesmo banco.",
+                    "solution": "Global scopes TenantOwned + middleware TenantContext garantem isolamento."
+                }
+            },
+            "links": {
+                "official": [
+                    {
+                        "label": "Documentação",
+                        "url": "https://laravel.com/docs/12.x"
+                    },
+                    {
+                        "label": "Laravel News",
+                        "url": "https://laravel-news.com/"
+                    }
+                ],
+                "internal": [
+                    {
+                        "label": "Arquitetura de Controllers",
+                        "path": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md"
+                    },
+                    {
+                        "label": "Camada de Serviços",
+                        "path": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md"
+                    },
+                    {
+                        "label": "Multi-Tenancy",
+                        "path": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md"
+                    }
+                ]
+            },
+            "history": [
+                {
+                    "date": "2026-01-05",
+                    "version": "1.0.0",
+                    "author": "AI-INUYASHA",
+                    "description": "Primeira formalização do registro estruturado da tecnologia."
+                }
+            ]
+        },
+        {
+            "slug": "vue",
+            "title": "Vue.js",
+            "subtitle": "Versão 3.5",
+            "category": "frontend",
+            "status": "in_use",
+            "author": "Time Alpha Clinic",
+            "description": "Framework progressivo usado com Composition API e `<script setup>` para toda a camada de apresentação.",
+            "summary": "Frontend SPA controlado por Inertia com forte uso de componentes atômicos.",
+            "version": "3.5",
+            "badges": [
+                {
+                    "label": "Status",
+                    "value": "Em Uso"
+                },
+                {
+                    "label": "Licença",
+                    "value": "MIT"
+                }
+            ],
+            "context": {
+                "market": "Vue 3 oferece curva suave, tipagem aprimorada e performance competitiva com React/Svelte.",
+                "alternatives": [
+                    {
+                        "name": "React",
+                        "rationale": "Ecossistema gigante, porém demandaria Next/Remix; preferimos integração direta com Laravel."
+                    },
+                    {
+                        "name": "Angular",
+                        "rationale": "Robusto porém pesado e opinativo em demasia para nosso monorepo."
+                    }
+                ],
+                "reasons": [
+                    "Integração fluida com Inertia e Laravel",
+                    "Composition API e `<script setup>` facilitam organização de estado",
+                    "Comunidade sólida e excelente suporte a TypeScript"
+                ]
+            },
+            "implementation": {
+                "file_structure": "resources/js/\n├── Components/ (átomos e moléculas)\n├── Layouts/\n├── Pages/\n└── composables/",
+                "patterns": [
+                    "Componentes atômicos reutilizáveis em Components/ui",
+                    "Layouts Inertia para cascas globais",
+                    "Pinia como store padrão; composables para estados locais"
+                ],
+                "challenge": {
+                    "description": "Evitar desorganização de componentes e estados globais.",
+                    "solution": "Adoção de convenções atômicas + Pinia modular e testes visuais em Storybook interno."
+                }
+            },
+            "links": {
+                "official": [
+                    {
+                        "label": "Documentação",
+                        "url": "https://vuejs.org/guide/introduction.html"
+                    }
+                ],
+                "internal": [
+                    {
+                        "label": "Guia UI/Frontend",
+                        "path": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/ai-ui-guidelines.md"
+                    },
+                    {
+                        "label": "Estado Global",
+                        "path": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/state-management.md"
+                    }
+                ]
+            },
+            "history": [
+                {
+                    "date": "2026-01-05",
+                    "version": "1.0.0",
+                    "author": "AI-INUYASHA",
+                    "description": "Registro inicial alinhado ao template tech-stack."
+                }
+            ]
+        }
+    ]
+}
