@@ -8,7 +8,7 @@ description: 🌅 Ritual para novos chats sem contexto local
    - Se o script imprimir “Deseja continuar com AI-XXXX? (s/n)”, pergunte exatamente isso ao usuário.  
    - Resposta "s" → mantenha a persona retornada.  
    - Resposta "n" → execute novamente `npm run ai:assign -- --window <WINDOW_ID> --resume=false` para pegar outra persona livre.
-2. // turbo Execute `npm run ai:list-ids` para gerar o painel **🌅 Conselho de Personas** (já traz tema/mood/dev/status a partir dos arquivos em `.ai-doc/docs/10--tasks/11--coffe-break/identifications/`).
+2. // turbo Execute `npm run ai:list-ids` para gerar o painel **🌅 Conselho de Personas** (já traz tema/mood/dev/status a partir dos arquivos em `.ai-doc/data/identity/identifications/`).
 3. Copie **integramente** o painel impresso no terminal para a resposta inicial (sem resumos, sem prompts extras) e, se precisar reforçar empatia, use o snippet de “Empatia Contextual” do módulo ___responses.
 4. Se ainda não houver confirmação explícita da persona (usuário respondeu "n" no passo 1), pergunte: "Qual identidade deseja usar?".
 5. Assim que a persona estiver definida, pergunte: "Seu nome?" e aguarde a resposta (ex.: Junio).

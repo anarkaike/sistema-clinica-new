@@ -408,16 +408,17 @@ const normalizeAngle = (value) => {
   if (Number.isNaN(value)) return 0
   let a = value % 360
   if (a < 0) a += 360
+  if (a <= 0) a = 1
   return a
 }
-const gradientAngle = computed({
-  get() {
-    return subconfigs.value.gradientAngle ?? 0
-  },
-  set(value) {
-    subconfigs.value.gradientAngle = normalizeAngle(value ?? 0)
-  }
-})
+const gradientAngle = ref(subconfigs.value.gradientAngle || 0)
+const setGradientAngleValue = (nextAngle) => {
+  const normalized = normalizeAngle(nextAngle)
+  if (subconfigs.value.gradientAngle !== normalized) subconfigs.value.gradientAngle = normalized
+  if (gradientAngle.value !== normalized) gradientAngle.value = normalized
+}
+watch(gradientAngle, (v) => { subconfigs.value.gradientAngle = normalizeAngle(v) }, { flush: 'sync' })
+watch(() => subconfigs.value.gradientAngle, (v) => { gradientAngle.value = normalizeAngle(v ?? 0) }, { flush: 'sync', immediate: true })
 
 function labelBgForColor(hex) {
   return `rgba(${parseInt(hex.slice(1,3),16)}, ${parseInt(hex.slice(3,5),16)}, ${parseInt(hex.slice(5,7),16)}, 0.15)`
@@ -510,13 +511,13 @@ function startAngleDrag(ev) {
   const dx0 = ev.clientX - centerX
   const dy0 = ev.clientY - centerY
   const a0 = Math.round((Math.atan2(dy0, dx0) * 180) / Math.PI)
-  gradientAngle.value = a0 < 0 ? a0 + 360 : a0
+  setGradientAngleValue(a0 < 0 ? a0 + 360 : a0)
   const move = (e) => {
     const dx = e.clientX - centerX
     const dy = e.clientY - centerY
     const angle = Math.round((Math.atan2(dy, dx) * 180) / Math.PI)
     let a = (angle < 0 ? angle + 360 : angle)
-    gradientAngle.value = a
+    setGradientAngleValue(a)
   }
   const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up) }
   window.addEventListener('pointermove', move)

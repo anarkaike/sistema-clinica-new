@@ -516,7 +516,7 @@ Estas ações afetam o próprio comportamento do Agente:
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task aberta em `.ai-doc/data/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task ativa em `.ai-doc/data/tasks/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `../___tasks/tools/tool--execute.md`
@@ -548,7 +548,7 @@ Estas ações afetam o próprio comportamento do Agente:
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie/atualize o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
@@ -9932,7 +9932,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
@@ -13493,7 +13493,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  

@@ -414,7 +414,7 @@ Define a personalidade e o modo de operação do Agente.
   - Guarda lista `active`/`archived` com `persona`, `dev`, `theme`, `registered_at` e metadados opcionais.
 - **Presence** → `.ai-doc/data/live-state/presence.json`
   - Mantém `current_identity`, `current_dev` e horário da sessão. Atualize sempre que trocar de persona.
-- **Identificações públicas** → `.ai-doc/docs/10--tasks/11--coffe-break/identifications/<PERSONA>.md`
+- **Identificações públicas** → `.ai-doc/data/identity/identifications/<PERSONA>.md`
   - Perfil completo (template social). Usado pelo validador e por humanos.
 - **Legado** → `.ai-doc/data/identity/legacy/`
   - Repositório histórico. Não confundir com o diretório oficial.
@@ -428,7 +428,7 @@ Define a personalidade e o modo de operação do Agente.
    ```
 2. **Registrar nova persona**  
    - Adicione entrada em `identities.json` (array `active`).  
-   - Crie arquivo Markdown em `docs/10--tasks/11--coffe-break/identifications/`.
+   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
 3. **Atualizar presence**  
    - Edite `.ai-doc/data/live-state/presence.json` ou use workflow de greeting.
 4. **Validar consistência**  
