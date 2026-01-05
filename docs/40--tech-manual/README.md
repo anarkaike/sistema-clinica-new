@@ -44,7 +44,7 @@ A base de tudo. Se você não ler isso, vai escrever código legado no dia 1.
 
 > 🔗 **Veja também**:
 > *   **[Tech Stack](../55--tech-stack/README.md)**: Lista de tecnologias e versões.
-> *   **[Tarefas Técnicas](../10--tasks/33--in-dev/README.md)**: O que está sendo codado agora.
+> *   **[Fila viva de tasks](../.ai-doc/data/tasks/README.md)**: Status atual e comandos para navegar.
 
 ---
 

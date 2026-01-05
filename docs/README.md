@@ -46,7 +46,9 @@ Nossa metodologia de trabalho é única e altamente automatizada. Acesse o **[Ke
 Para os engenheiros de software de plantão, preparamos um **[manual técnico completo](40--tech-manual/README.md)**. Nele, dissecamos nossa **[arquitetura e padrões](40--tech-manual/20--project-architecture-patterns/README.md)**, explicamos como funciona o **[Backend Service Layer](40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)** e o **[Frontend Modular Monolith](40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**, e detalhamos nossa estratégia de **[Multi-Tenancy](40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**.
 
 ### 📅 O que tem pra fazer?
-Quer colocar a mão na massa? Nosso **[quadro de tarefas](../.ai-doc/data/tasks/README.md)** funciona como um Kanban. Você pode ver o que estamos **[desenvolvendo agora](../.ai-doc/data/tasks/33--in-dev/)**, o que está na fila de **[backlog](../.ai-doc/data/tasks/55--backlog/)** e o que já foi **[concluído](../.ai-doc/data/tasks/77--done/)**.
+Quer colocar a mão na massa? Nosso **[quadro de tarefas](../.ai-doc/data/tasks/README.md)** é uma fila única controlada por arquivos Markdown.  
+Use `npm run ai:tasks:view -- --status in-dev` (ou o workflow `/go-task`) para listar rapidamente o que está em progresso e `npm run ai:tasks:view -- --status backlog` para enxergar o que ainda não começou.  
+Quando terminar uma entrega, siga o checklist descrito no README da fila para migrar evidências para ClickUp/Changelog.
 
 ### 👥 Como o usuário usa isso?
 Às vezes a gente esquece, mas tem gente de verdade usando o sistema! O **[Manual do Usuário](30--user-manual/README.md)** explica as funcionalidades do ponto de vista de quem opera a clínica, cobrindo desde **[fluxos principais](30--user-manual/33--flows/README.md)** até detalhes de cada tela.
