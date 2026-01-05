@@ -1,0 +1,27 @@
+{
+  "system_version": "4.2.0",
+  "kernel_mode": "compiled",
+  "modules": [
+    "___identity",
+    "___core",
+    "___memory",
+    "___epics",
+    "___scrum",
+    "___tasks",
+    "___analysis",
+    "___laravel",
+    "___changelog",
+    "___reports",
+    "___responses",
+    "___coffee-break",
+    "___queue",
+    "___templates",
+    "___mcp"
+  ],
+  "ide_integrations": [
+    "___windsurf",
+    "___trae",
+    "___cursor",
+    "___copilot"
+  ]
+}

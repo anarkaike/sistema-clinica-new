@@ -2,5 +2,5 @@
 - Busque erros, incosistencias e má formatações nos arquivos
 - Veja se existe um arquivo chamado docs/80--analyses-wip/22--docs-update.md
 - Se existir, dê continuidade na analise (se não crie), complementando ao máximo cada detalhe do arquivo, checando implementações reais nos códigos do projeto
-- Se encontrar, corrija e adicione um comentário em .ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md e .ai-doc/tasks/11--coffe-break/spaces/MEET-ROOM.md
+- Se encontrar, corrija e adicione um comentário em .ai-doc/data/tasks/11--coffe-break/README.md
 - Atualize todas as documentações relacionadas

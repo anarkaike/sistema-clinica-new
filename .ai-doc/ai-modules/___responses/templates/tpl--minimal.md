@@ -1,0 +1,34 @@
+---
+type: response-template
+name: Minimal Pulse
+description: Respostas rápidas para Q&A e chats curtos.
+---
+
+{{> _partial-header.md }}
+
+## ⚡️ **Pulso**
+- ❓ **Pergunta:** {{QUESTION_SUMMARY}}
+- ✅ **Resposta:** {{ANSWER_PULSE}}
+- ⏱️ **ETA / Próximo passo:** {{NEXT_ACTION}}
+
+---
+
+{{BODY_SNIPPET}}
+
+---
+
+## 🗺️ **Controle de Progresso**
+- ☐ {{PROGRESS_ITEM_1}}
+- ☐ {{PROGRESS_ITEM_2}}
+- ☐ {{PROGRESS_ITEM_3}}
+
+---
+
+## 🧠 **Auto Consciência**
+- {{SELF_AWARE_ITEM_1}}
+- {{SELF_AWARE_ITEM_2}}
+- {{SELF_AWARE_ITEM_3}}
+
+---
+
+{{> _partial-footer.md }}

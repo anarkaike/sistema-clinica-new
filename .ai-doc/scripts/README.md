@@ -1,47 +1,50 @@
-# 🛠️ AI Scripts Registry
+# 📜 Scripts Oficiais (.ai-doc/scripts)
 
-Este diretório contém os scripts de automação e manutenção do sistema **AI-Smart-Doc**, organizados por domínio funcional.
+> Índice rápido dos scripts relacionados ao kernel e automações internas.  
+> Atenção: os executáveis residem em `.ai-doc/kernel/scripts/`. Esta pasta serve como ponte/documentação.
 
-## 📂 Estrutura de Pastas
+---
 
-A organização segue a lógica de **Functional Grouping** (Agrupamento por Função):
+## 📂 Estrutura
+- `README.md` — este índice.
+- `aliases/` (opcional) — scripts helpers (quando criados).
 
-*   **`_core/`**: Bibliotecas, utilitários e configurações compartilhadas. Código de infraestrutura que suporta outros scripts.
-    *   *Ex: `utils/file-manager.js`, `logger.js`*
-*   **`docs/`**: Scripts relacionados à geração, validação e manutenção da documentação.
-    *   *Ex: `generate-docs.js`, `lint-docs.js`, `update-ai-rules.js`*
-*   **`reports/`**: Scripts focados em análise de código, métricas e geração de dashboards.
-    *   *Ex: `generate-dashboard.js`, `analyze-project.js`*
-*   **`system/`**: Configurações de ambiente, integrações com IDEs e leitura de memória do sistema.
-    *   *Ex: `setup-windsurf.js`, `read-memory.js`, `ide-integrations/`*
-*   **`migrations/`**: Scripts de execução única para atualizações de versão ou refatorações estruturais.
-    *   *Ex: `migrate-references.js`*
+---
 
-## 📜 Regras de Desenvolvimento
+## 🚀 Como Executar
+Use sempre `node` apontando para o arquivo em `.ai-doc/kernel/scripts/...`.
 
-1.  **Onde criar um novo script?**
-    *   Se for um relatório -> `reports/`
-    *   Se for automação de doc -> `docs/`
-    *   Se for config de IDE -> `system/`
-    *   Se for utilitário genérico -> `_core/`
+Exemplo:
+```bash
+node .ai-doc/kernel/scripts/docs/generate-docs.js
+node .ai-doc/kernel/scripts/system/list-identities.js
+```
 
-2.  **Imports Relativos**:
-    *   Ao importar utilitários do core, lembre-se de ajustar o caminho.
-    *   Ex: `import { ... } from '../../_core/utils/file-manager.js'`
+> Para atalhos `npm run`, consulte `package.json`.
 
-3.  **Registro no Manifesto**:
-    *   Todo script "público" deve ser registrado em `.ai-doc/ai-manifest.json` com seu caminho relativo.
-    *   Ex: `"lint": "docs/lint-docs.js"`
+---
 
-## 🚀 Scripts Disponíveis
+## 📚 Principais Categorias
 
-| Propósito | Comando | Descrição |
-| :--- | :--- | :--- |
-| Sincronizar regras das IDEs | `node .ai-doc/scripts/update-ai-rules.js` | Injeta `ai-instructions.md` em Windsurf, Cursor, Trae e Copilot e regenera workflows. |
-| Lint de Documentação | `node .ai-doc/scripts/docs/lint-docs.js` | Valida templates/formatos dos `.md`. |
-| Corrigir avisos do lint | `node .ai-doc/scripts/docs/fix-docs-warnings.js` | Aplica correções automáticas (quando possível). |
-| Gerar documentação (scaffold) | `node .ai-doc/scripts/docs/generate-docs.js` | Reconstrói `/docs` a partir de templates. |
-| Gerar dashboard | `node .ai-doc/scripts/reports/generate-dashboard.js` | Atualiza `docs/index.html` com métricas. |
-| Ler memória do sistema | `node .ai-doc/scripts/system/read-memory.js` | Exibe dados persistidos para diagnósticos. |
+| Categoria | Caminho base | Exemplos |
+| --- | --- | --- |
+| **Docs & Templates** | `.ai-doc/kernel/scripts/docs/` | `generate-docs.js`, `validate-tasks-structure.js` |
+| **System & Kernel** | `.ai-doc/kernel/scripts/system/` | `bootstrap.js`, `list-identities.js`, `update-ai-rules.js` |
+| **Reports** | `.ai-doc/kernel/scripts/reports/` | `analyze-project.js`, `tasks-movement-report.js` |
+| **Tasks** | `.ai-doc/kernel/scripts/tasks/` | `create-task.js`, `list-tasks.js` |
+| **I18n** | `.ai-doc/kernel/scripts/i18n/` | `extract-i18n.js`, `fix-untranslated.js` |
+| **Refactoring** | `.ai-doc/kernel/scripts/refactoring/` | `refactor-imports.js` |
 
-> 📌 Dica: adicione aliases no `package.json` (ex.: `npm run ai:health`) para facilitar execuções recorrentes.
+---
+
+## ✅ Boas Práticas
+1. Antes de rodar qualquer script, leia o próprio arquivo para entender parâmetros.
+2. Registre resultados relevantes em `.ai-doc/data/reports/`.
+3. Se adaptar um script, documente aqui e atualize o changelog.
+
+---
+
+## 🔗 Referências
+- Espaço de Qualidade → `.ai-doc/ai-modules/___core/tools/tool--space-quality.md`
+- Health Check → `.ai-doc/ai-modules/___analysis/tools/tool--qa-health-check.md`
+- Guia de Changelog → `.ai-doc/data/changelog/changelog-guide.md`
