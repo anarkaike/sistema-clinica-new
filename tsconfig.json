@@ -3,6 +3,7 @@
     "target": "ES2020",
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "noEmit": true,
     "allowSyntheticDefaultImports": true,
     "jsx": "preserve",
     "strict": false,
@@ -13,20 +14,50 @@
     "useDefineForClassFields": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["resources/js/*"],
-      "@components/*": ["resources/js/components/*"],
-      "@modules/*": ["resources/js/modules/*"],
-      "@common/*": ["resources/js/common/*"],
-      "@composables/*": ["resources/js/composables/*"],
-      "@stores/*": ["resources/js/stores/*"],
-      "@utils/*": ["resources/js/utils/*"],
-      "@i18n/*": ["resources/js/i18n/*"],
-      "@pages/*": ["resources/js/Pages/*"],
-      "@services/*": ["resources/js/services/*"],
-      "@layouts/*": ["resources/js/Layouts/*"],
-      "@buttons/*": ["resources/js/components/ui/buttons/*"]
+      "@/*": [
+        "resources/js/*"
+      ],
+      "@components/*": [
+        "resources/js/components/*"
+      ],
+      "@modules/*": [
+        "resources/js/modules/*"
+      ],
+      "@common/*": [
+        "resources/js/common/*"
+      ],
+      "@composables/*": [
+        "resources/js/composables/*"
+      ],
+      "@stores/*": [
+        "resources/js/stores/*"
+      ],
+      "@utils/*": [
+        "resources/js/utils/*"
+      ],
+      "@i18n/*": [
+        "resources/js/i18n/*"
+      ],
+      "@pages/*": [
+        "resources/js/Pages/*"
+      ],
+      "@services/*": [
+        "resources/js/services/*"
+      ],
+      "@layouts/*": [
+        "resources/js/Layouts/*"
+      ],
+      "@buttons/*": [
+        "resources/js/components/ui/buttons/*"
+      ]
     },
-    "types": ["vite/client", "node", "vitest/globals", "vee-validate", "@vee-validate/zod"]
+    "types": [
+      "vite/client",
+      "node",
+      "vitest/globals",
+      "vee-validate",
+      "@vee-validate/zod"
+    ]
   },
   "include": [
     "resources/js/**/*.ts",
