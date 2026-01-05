@@ -588,7 +588,6 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
 - **[`docs/`](docs/)**
     - **[`.ai-doc/`](.ai-doc/)** _(Kernel Cognitivo)_
         - [`README.md`](.ai-doc/README.md): Visão geral do Kernel e como operar (boot, build, health).
-        - [`QUICK-START.md`](.ai-doc/QUICK-START.md): Ações rápidas e comandos úteis.
         - [`ai-instructions.md`](.ai-doc/ai-instructions.md): Artefato compilado consumido pelo agente.
         - [`ai-package.json`](.ai-doc/ai-package.json): Manifesto do Kernel.
         - [`data/analysis/active-state.json`](.ai-doc/data/analysis/active-state.json): Cache do estado técnico do projeto.
