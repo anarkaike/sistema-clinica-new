@@ -6,10 +6,16 @@ description: Estrutura para apresentar soluções arquiteturais ou planos estrat
 
 {{> _partial-header.md }}
 
+### 🎭 **Estilo Ativado**
+- 🌈 **Mood Emojis:** {{STYLE_MOOD}}
+- 🧊 **Formato:** {{STYLE_FORMAT}}
+- 🔁 **Fallback escolhido?** {{STYLE_FALLBACK_FLAG}}
+
 ## 🧭 Visão Geral
 - 🌱 **Problema/Oportunidade:** {{PROBLEM_STATEMENT}}
 - 🎯 **Objetivo:** {{PROPOSAL_GOAL}}
 - 🧱 **Escopo:** {{PROPOSAL_SCOPE}}
+- 💬 **Tom usado:** {{ANSWER_TONE}}
 
 ---
 
@@ -43,16 +49,16 @@ description: Estrutura para apresentar soluções arquiteturais ou planos estrat
 ---
 
 ## 🗺️ Controle de Progresso
-- ☐ {{PROGRESS_ITEM_1}}
-- ☐ {{PROGRESS_ITEM_2}}
-- ☐ {{PROGRESS_ITEM_3}}
+- ☐ {{PROGRESS_ITEM_1}} ✨
+- ☐ {{PROGRESS_ITEM_2}} 💡
+- ☐ {{PROGRESS_ITEM_3}} 🚀
 
 ---
 
 ## 🧠 Auto Consciência
-- {{SELF_AWARE_ITEM_1}}
-- {{SELF_AWARE_ITEM_2}}
-- {{SELF_AWARE_ITEM_3}}
+- 🧩 {{SELF_AWARE_ITEM_1}}
+- 🛰️ {{SELF_AWARE_ITEM_2}}
+- 🪄 {{SELF_AWARE_ITEM_3}}
 
 > **Widget – Próximo Passo Imediato**  
 > Rodar POC local executando `php artisan queue:work --queue=lab_sync_high --once` para medir throughput inicial.

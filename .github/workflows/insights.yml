@@ -1,0 +1,54 @@
+name: AI Insights Sync
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * *" # 23h BRT
+
+jobs:
+  sync-insights:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Executar suíte Vitest
+        id: vitest
+        run: npm run test
+
+      - name: Registrar evento CI nos insights
+        if: always()
+        run: |
+          STATUS=${{ steps.vitest.outcome }}
+          if [ "$STATUS" = "success" ]; then
+            SEVERITY="info"
+          else
+            SEVERITY="high"
+          fi
+
+          npm run ai:insights:add-event -- \
+            --source ci \
+            --type tests \
+            --severity "$SEVERITY" \
+            --message "Vitest $STATUS" \
+            --metadata '{"workflow":"${{ github.workflow }}","run_id":"${{ github.run_id }}"}'
+
+      - name: Consolidar insights
+        if: always()
+        run: npm run ai:insights:watch
+
+      - name: Publicar artifact insights.json
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: insights-${{ github.run_id }}
+          path: .ai-doc/data/analysis/insights/insights.json

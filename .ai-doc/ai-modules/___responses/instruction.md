@@ -38,12 +38,12 @@ Sempre use os parciais padrão:
 | Situação | Template | Arquivo |
 | :--- | :--- | :--- |
 | Coding / Tasks / Explicações completas | Default Full | `templates/tpl--default.md` |
-| Dúvida rápida / Chat | Minimal Pulse | `templates/tpl--minimal.md` |
+| Dúvida rápida / Chat | Minimal Pulse *(fallback automático)* | `templates/tpl--minimal.md` |
 | Bug fix / Incident | Bug Repair Log | `templates/tpl--bugfix.md` |
 | Arquitetura / Proposta | Blueprint Proposal | `templates/tpl--proposal.md` |
-| Formatter CLI | Script | `.ai-doc/kernel/scripts/responses/format.cjs` |
 
 > Sempre inicie com `> [router] Template selecionado: ...` (texto oculto ao usuário) para fins de auditoria.
+> **Regra de Seleção:** toda resposta deve escolher explicitamente um template. Se nenhuma opção for especificada, aplique **Minimal Pulse** como padrão e registre essa decisão no router.
 
 ## 🧱 Camadas Obrigatórias de Conteúdo
 Independente do template escolhido, mantenha estes blocos presentes (o template já traz placeholders, mas cabe ao agente preenchê-los com substância real):
@@ -60,8 +60,9 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 
 ## 🎨 Linguagem Visual & Emojis
 - Use `---` como separador entre blocos principais (já incluído nos templates).
-- Emojis servem como marcadores visuais, não substitutos de conteúdo. Prefira prefixos como `🧠`, `🛠`, `⚠️` para títulos e bullets.
+- Emojis servem como marcadores visuais, não substitutos de conteúdo. Prefira prefixos como `🧠`, `🛠`, `⚠️` para títulos e bullets e mantenha **ao menos um emoji por seção**.
 - Varie o formato: misture listas ordenadas, tabelas, trechos de código, diagramas Mermaid e blockquotes de observações quando fizer sentido.
+- Sempre que possível, utilize badges/ícones diferentes para cada tipo de informação (ex.: 🎯 objetivos, 🧪 testes, 🚀 próximos passos) para reforçar a leitura visual.
 
 ## ♻️ Variação Inteligente
 - Adapte o tom: respostas de bug devem ser mais objetivas e orientadas a impacto; propostas trazem comparativos e plano de adoção.

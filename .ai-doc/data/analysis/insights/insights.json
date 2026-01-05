@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-01-05T02:18:56.189Z",
+  "totals": {
+    "events": 5,
+    "by_source": {
+      "ci": 2,
+      "analysis": 1,
+      "tasks": 1,
+      "logs": 1
+    },
+    "by_severity": {
+      "high": 2,
+      "medium": 2,
+      "critical": 1
+    }
+  },
+  "latest_events": {
+    "ci": {
+      "source": "ci",
+      "type": "tests",
+      "severity": "high",
+      "message": "Playwright falhou na suíte Dashboard",
+      "timestamp": "2026-01-04T23:15:00-03:00",
+      "metadata": {
+        "suite": "dashboard.spec.ts",
+        "failures": 3
+      },
+      "origin": "20260104-ci.json#0"
+    },
+    "analysis": {
+      "source": "analysis",
+      "type": "architecture-drift",
+      "severity": "medium",
+      "message": "Camada Domain acessando Infra diretamente (scanner arquit.)",
+      "timestamp": "2026-01-04T22:55:00-03:00",
+      "metadata": {
+        "scanner": "architecture-boundaries",
+        "files": [
+          "app/Domain/Appointments/Services/SyncService.php"
+        ]
+      },
+      "origin": "20260104-ci.json#2"
+    },
+    "tasks": {
+      "source": "tasks",
+      "type": "blocking",
+      "severity": "high",
+      "message": "Task AI-GAARA--TASK-20260104-dashboard-regression está bloqueada aguardando logs",
+      "timestamp": "2026-01-04T23:05:00-03:00",
+      "metadata": {
+        "task_id": "AI-GAARA--TASK-20260104-dashboard-regression",
+        "blocking": true
+      },
+      "origin": "20260104-ci.json#3"
+    },
+    "logs": {
+      "source": "logs",
+      "type": "error",
+      "severity": "critical",
+      "message": "Laravel registrou erro 500 na rota /api/appointments",
+      "timestamp": "2026-01-04T23:12:00-03:00",
+      "metadata": {
+        "error_code": "QueryException",
+        "count": 14
+      },
+      "origin": "20260104-ci.json#4"
+    }
+  },
+  "alerts": [
+    {
+      "source": "ci",
+      "type": "tests",
+      "severity": "high",
+      "message": "Playwright falhou na suíte Dashboard",
+      "timestamp": "2026-01-04T23:15:00-03:00"
+    },
+    {
+      "source": "tasks",
+      "type": "blocking",
+      "severity": "high",
+      "message": "Task AI-GAARA--TASK-20260104-dashboard-regression está bloqueada aguardando logs",
+      "timestamp": "2026-01-04T23:05:00-03:00"
+    },
+    {
+      "source": "logs",
+      "type": "error",
+      "severity": "critical",
+      "message": "Laravel registrou erro 500 na rota /api/appointments",
+      "timestamp": "2026-01-04T23:12:00-03:00"
+    }
+  ],
+  "recommended_actions": [
+    "Reexecutar a suíte de testes e investigar casos quebrados.",
+    "Inspecionar pipeline CI/CD para falhas de build ou dependências.",
+    "Rodar scanners arquiteturais e priorizar refactors apontados.",
+    "Desbloquear tasks estratégicas no ClickUp antes do próximo deploy.",
+    "Revisar logs no Laravel Boost e abrir task para erro crítico."
+  ],
+  "overall_risk": "critical"
+}

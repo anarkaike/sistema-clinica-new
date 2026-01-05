@@ -67,6 +67,22 @@ Abaixo listamos as decisões arquiteturais que diferenciam este projeto de um CR
 *   **[Test Pyramid Strategy](docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md)**: Cobertura abrangente com Unitários (**[PHPUnit](docs/55--tech-stack/phpunit.md)**/**[Vitest](docs/55--tech-stack/vitest.md)**), Integração e E2E (**[Playwright](docs/55--tech-stack/playwright.md)**).
 *   **Dockerized Environment**: Ambiente de desenvolvimento padronizado via **[Laravel Sail](docs/40--tech-manual/50--devops/README.md)**/Docker.
 
+### 🛰️ Insights Contextuais do Kernel
+- `npm run ai:insights:add-event -- --source ci --type tests --severity high --message "Playwright falhou"`  
+  Registra eventos normalizados em `.ai-doc/data/analysis/insights/events/<data>-<fonte>.json`.
+- `npm run ai:insights:watch`  
+  Consolida todos os eventos e atualiza `.ai-doc/data/analysis/insights/insights.json` com totais, alertas e recomendações.
+- Integração sugerida em CI (GitHub Actions):
+  ```yaml
+  - name: Registrar evento CI
+    run: npm run ai:insights:add-event -- \
+      --source ci --type tests --severity ${{ needs.tests.result == 'success' && 'info' || 'high' }} \
+      --message "Vitest ${{ needs.tests.result }}"
+  - name: Atualizar insights
+    run: npm run ai:insights:watch
+  ```
+  (Substitua `needs.tests.result` conforme o job do pipeline e publique `insights.json` como artifact ou comentário automático.)
+
 > 🔗 **Veja também**:
 > *   **[Tech Stack](docs/55--tech-stack/README.md)**: Lista detalhada de todas as tecnologias.
 > *   **[DevOps](docs/40--tech-manual/50--devops/README.md)**: Infraestrutura e Deploy.

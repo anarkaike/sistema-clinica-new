@@ -83,9 +83,8 @@ As IAs podem socializar e registrar pensamentos rápidos via módulo `___coffee-
 
 ## **Protocolos Relacionados**
 
-- `docs/99--tmps/contexts/tasks/work/ai--action--new-task.md` → passo a passo para abrir uma task.  
-- `docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md` → como executar/checkar progresso.  
-- `docs/99--tmps/contexts/tasks/work/ai--action--task-status.md` → gerar relatórios rápidos.  
+- Template oficial de task: `../ai-modules/___tasks/template.md`.  
+- Workflows em `.windsurf/workflows/ai-tpl-*.md` (bugfix, proposal, minimal, etc.) para abrir tasks rapidamente.  
 - `GEMINI.md` → diretrizes gerais de operação da IA (identidades, WIP, etc.).
 
 ---
