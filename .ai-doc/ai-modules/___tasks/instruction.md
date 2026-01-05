@@ -27,6 +27,16 @@ Pergunte ao usuário as seguintes informações (uma pergunta por vez ou em bloc
 4.  **Tipo de Task**: Feature, Bugfix, Refactor, Test, Docs?
 5.  **Epic Relacionado (Opcional)**: Se fizer parte de um epic ativo, registrar `epic_id` ou link para o arquivo em `.ai-doc/data/epics/`.
 
+#### 🤖 Sugestão Automática (quando o usuário apenas disser “siga”)
+
+Se qualquer um dos campos acima não for respondido explicitamente:
+
+1. Consulte o histórico recente (`.ai-doc/data/tasks/`, `project-state.json`, `lint-report.md`) para inferir o título/objetivo mais provável.
+2. Proponha valores default com justificativa curta (ex.: “Título sugerido: PoC Vitest 4 — mantendo alinhamento com a task-mãe AI-INUYASHA…”).
+3. Caso o usuário apenas confirme com “siga/ok”, use os valores sugeridos e registre essa decisão no histórico da nova task.
+
+> Meta: nunca travar a criação de tasks por falta de resposta; ofereça um caminho padrão e avance após confirmação simples.
+
 ### 2. 🕵️ Verificação de Duplicidade e Contexto
 
 Antes de criar o arquivo, verifique se a task já existe ou se há material de análise prévio:

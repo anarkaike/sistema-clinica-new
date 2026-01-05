@@ -4,13 +4,43 @@
       "persona": "AI-RICK",
       "dev": "Junio Vitorino",
       "theme": "Rick & Morty",
-      "registered_at": "2026-01-04T14:55:00.000Z"
+      "registered_at": "2026-01-04T14:55:00.000Z",
+      "state": {
+        "status": "idle",
+        "window_id": null,
+        "session_id": null,
+        "assigned_at": null,
+        "last_seen": null,
+        "last_session": null
+      }
     },
     {
       "persona": "AI-JAY",
       "dev": "Junio Vitorino",
       "theme": "Neon Synthwave",
-      "registered_at": "2026-01-04T23:40:00.000Z"
+      "registered_at": "2026-01-04T23:40:00.000Z",
+      "state": {
+        "status": "idle",
+        "window_id": null,
+        "session_id": null,
+        "assigned_at": null,
+        "last_seen": null,
+        "last_session": null
+      }
+    },
+    {
+      "persona": "AI-STRANGE",
+      "dev": "Junio Vitorino",
+      "theme": "Stranger Things (Netflix)",
+      "registered_at": "2026-01-05T01:06:00.000Z",
+      "state": {
+        "status": "idle",
+        "window_id": null,
+        "session_id": null,
+        "assigned_at": null,
+        "last_seen": null,
+        "last_session": null
+      }
     }
   ],
   "archived": []

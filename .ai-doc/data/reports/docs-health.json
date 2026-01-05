@@ -1,0 +1,2134 @@
+{
+  "scanned_at": "2026-01-05T01:21:36.719Z",
+  "summary": {
+    "directories": 44,
+    "files": 203,
+    "issues": 357
+  },
+  "issues": [
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 36,
+      "target": "../.ai-doc/data/tasks/33--in-dev/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 36,
+      "target": "../.ai-doc/data/tasks/55--backlog/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 36,
+      "target": "../.ai-doc/data/tasks/77--done/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 139,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 139,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 148,
+      "target": "00--intro/"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 149,
+      "target": "00--intro/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 150,
+      "target": "00--intro/ai-agent-tone.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 151,
+      "target": "00--intro/ai-agents-strategy-and-rules.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 152,
+      "target": "00--intro/ai-agents-mcp-recommendations.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 153,
+      "target": "00--intro/ai-agents-ui-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 154,
+      "target": "00--intro/legacy-index.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 157,
+      "target": "../.ai-doc/data/tasks/33--in-dev/"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 158,
+      "target": "../.ai-doc/data/tasks/55--backlog/"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 159,
+      "target": "../.ai-doc/data/tasks/77--done/"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 160,
+      "target": "20--changelog/"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 161,
+      "target": "20--changelog/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 260,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 261,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 262,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 263,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 264,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 265,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 266,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 267,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/README.md",
+      "line": 268,
+      "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/README.md",
+      "line": 58,
+      "target": "docs/99--tmps/contexts/project/bootstrap/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-analysis.md",
+      "line": 43,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-analysis.md",
+      "line": 46,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-analysis.md",
+      "line": 49,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-analysis.md",
+      "line": 52,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-analysis.md",
+      "line": 53,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 30,
+      "target": "../../analysis/findings/ANALISE-XYZ.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 231,
+      "target": "../../kernel/scripts/reports/analyze-project.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 415,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 475,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 587,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 808,
+      "target": "../../kernel/scripts/migrations/migrate-references.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 852,
+      "target": "../../kernel/scripts/migrations/migrate-template-type.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 907,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 908,
+      "target": "tool--space-quality.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 909,
+      "target": "tool--space-scaffold.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 954,
+      "target": "../../kernel/scripts/system/update-ai-rules.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 955,
+      "target": "../../ai-instructions.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1297,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1300,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1303,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1306,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1307,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1467,
+      "target": "instruction.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1471,
+      "target": "../../analysis/findings/ANALISE-XYZ.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1659,
+      "target": "docs/40--tech-manual/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1662,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1665,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1668,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1669,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1741,
+      "target": "../scripts/docs/fix-docs-warnings.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1742,
+      "target": "tool--qa-lint.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1822,
+      "target": "../___core/tools/tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 1823,
+      "target": "../___core/tools/tool--space-quality.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 2119,
+      "target": "../../data/changelog/changelog-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 2155,
+      "target": "./README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 2326,
+      "target": "../../actions/ACTION--QA--health-check.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 3176,
+      "target": "../../queue/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 3177,
+      "target": "../___templates/assets/tmp--queue--playlist.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 3178,
+      "target": "../___templates/assets/tmp--queue--inbox.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 3333,
+      "target": "../../kernel/scripts/system/clickup-merge.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 3334,
+      "target": "../../ai-instructions.md#🔄-protocolo-de-merge-clickup--ai-doc"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 3335,
+      "target": "../../kernel/scripts/_core/utils/file-manager.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-analysis.md",
+      "line": 3336,
+      "target": "../../data/tasks/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-tests.md",
+      "line": 36,
+      "target": "ACTION--TASK--create-new.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task-from-tests.md",
+      "line": 40,
+      "target": "ACTION--TASK--create-new.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 50,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 53,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 56,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 59,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 60,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 293,
+      "target": "../../kernel/scripts/reports/analyze-project.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 477,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 537,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 649,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 870,
+      "target": "../../kernel/scripts/migrations/migrate-references.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 914,
+      "target": "../../kernel/scripts/migrations/migrate-template-type.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 969,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 970,
+      "target": "tool--space-quality.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 971,
+      "target": "tool--space-scaffold.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1016,
+      "target": "../../kernel/scripts/system/update-ai-rules.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1017,
+      "target": "../../ai-instructions.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1359,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1362,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1365,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1368,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1369,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1529,
+      "target": "instruction.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1533,
+      "target": "../../analysis/findings/ANALISE-XYZ.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1721,
+      "target": "docs/40--tech-manual/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1724,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1727,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1730,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1731,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1803,
+      "target": "../scripts/docs/fix-docs-warnings.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1804,
+      "target": "tool--qa-lint.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1884,
+      "target": "../___core/tools/tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 1885,
+      "target": "../___core/tools/tool--space-quality.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 2181,
+      "target": "../../data/changelog/changelog-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 2217,
+      "target": "./README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 2388,
+      "target": "../../actions/ACTION--QA--health-check.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 3238,
+      "target": "../../queue/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 3239,
+      "target": "../___templates/assets/tmp--queue--playlist.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 3240,
+      "target": "../___templates/assets/tmp--queue--inbox.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 3395,
+      "target": "../../kernel/scripts/system/clickup-merge.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 3396,
+      "target": "../../ai-instructions.md#🔄-protocolo-de-merge-clickup--ai-doc"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 3397,
+      "target": "../../kernel/scripts/_core/utils/file-manager.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--new-task.md",
+      "line": 3398,
+      "target": "../../data/tasks/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 222,
+      "target": "../../kernel/scripts/reports/analyze-project.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 406,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 466,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 578,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 799,
+      "target": "../../kernel/scripts/migrations/migrate-references.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 843,
+      "target": "../../kernel/scripts/migrations/migrate-template-type.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 898,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 899,
+      "target": "tool--space-quality.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 900,
+      "target": "tool--space-scaffold.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 945,
+      "target": "../../kernel/scripts/system/update-ai-rules.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 946,
+      "target": "../../ai-instructions.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1288,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1291,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1294,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1297,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1298,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1458,
+      "target": "instruction.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1462,
+      "target": "../../analysis/findings/ANALISE-XYZ.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1650,
+      "target": "docs/40--tech-manual/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1653,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1656,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1659,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1660,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1732,
+      "target": "../scripts/docs/fix-docs-warnings.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1733,
+      "target": "tool--qa-lint.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1813,
+      "target": "../___core/tools/tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 1814,
+      "target": "../___core/tools/tool--space-quality.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 2110,
+      "target": "../../data/changelog/changelog-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 2146,
+      "target": "./README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 2317,
+      "target": "../../actions/ACTION--QA--health-check.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 3167,
+      "target": "../../queue/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 3168,
+      "target": "../___templates/assets/tmp--queue--playlist.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 3169,
+      "target": "../___templates/assets/tmp--queue--inbox.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 3324,
+      "target": "../../kernel/scripts/system/clickup-merge.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 3325,
+      "target": "../../ai-instructions.md#🔄-protocolo-de-merge-clickup--ai-doc"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 3326,
+      "target": "../../kernel/scripts/_core/utils/file-manager.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--task-status.md",
+      "line": 3327,
+      "target": "../../data/tasks/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 222,
+      "target": "../../kernel/scripts/reports/analyze-project.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 406,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 466,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 578,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 799,
+      "target": "../../kernel/scripts/migrations/migrate-references.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 843,
+      "target": "../../kernel/scripts/migrations/migrate-template-type.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 898,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 899,
+      "target": "tool--space-quality.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 900,
+      "target": "tool--space-scaffold.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 945,
+      "target": "../../kernel/scripts/system/update-ai-rules.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 946,
+      "target": "../../ai-instructions.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1288,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1291,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1294,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1297,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1298,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1458,
+      "target": "instruction.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1462,
+      "target": "../../analysis/findings/ANALISE-XYZ.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1650,
+      "target": "docs/40--tech-manual/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1653,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1656,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1659,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1660,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1732,
+      "target": "../scripts/docs/fix-docs-warnings.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1733,
+      "target": "tool--qa-lint.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1813,
+      "target": "../___core/tools/tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 1814,
+      "target": "../___core/tools/tool--space-quality.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 2110,
+      "target": "../../data/changelog/changelog-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 2146,
+      "target": "./README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 2317,
+      "target": "../../actions/ACTION--QA--health-check.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 3167,
+      "target": "../../queue/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 3168,
+      "target": "../___templates/assets/tmp--queue--playlist.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 3169,
+      "target": "../___templates/assets/tmp--queue--inbox.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 3324,
+      "target": "../../kernel/scripts/system/clickup-merge.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 3325,
+      "target": "../../ai-instructions.md#🔄-protocolo-de-merge-clickup--ai-doc"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 3326,
+      "target": "../../kernel/scripts/_core/utils/file-manager.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/work/ai--action--work-on-task.md",
+      "line": 3327,
+      "target": "../../data/tasks/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 187,
+      "target": "../../kernel/scripts/reports/analyze-project.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 371,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 431,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 543,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 764,
+      "target": "../../kernel/scripts/migrations/migrate-references.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 808,
+      "target": "../../kernel/scripts/migrations/migrate-template-type.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 863,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 864,
+      "target": "tool--space-quality.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 865,
+      "target": "tool--space-scaffold.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 910,
+      "target": "../../kernel/scripts/system/update-ai-rules.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 911,
+      "target": "../../ai-instructions.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1253,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1256,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1259,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1262,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1263,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1423,
+      "target": "instruction.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1427,
+      "target": "../../analysis/findings/ANALISE-XYZ.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1615,
+      "target": "docs/40--tech-manual/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1618,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1621,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1624,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1625,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1697,
+      "target": "../scripts/docs/fix-docs-warnings.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1698,
+      "target": "tool--qa-lint.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1778,
+      "target": "../___core/tools/tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 1779,
+      "target": "../___core/tools/tool--space-quality.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 2075,
+      "target": "../../data/changelog/changelog-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 2111,
+      "target": "./README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 2282,
+      "target": "../../actions/ACTION--QA--health-check.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 3132,
+      "target": "../../queue/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 3133,
+      "target": "../___templates/assets/tmp--queue--playlist.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 3134,
+      "target": "../___templates/assets/tmp--queue--inbox.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 3289,
+      "target": "../../kernel/scripts/system/clickup-merge.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 3290,
+      "target": "../../ai-instructions.md#🔄-protocolo-de-merge-clickup--ai-doc"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 3291,
+      "target": "../../kernel/scripts/_core/utils/file-manager.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/tasks/queue/ai--action--go-task.md",
+      "line": 3292,
+      "target": "../../data/tasks/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 245,
+      "target": "../../kernel/scripts/reports/analyze-project.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 429,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 489,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 601,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 822,
+      "target": "../../kernel/scripts/migrations/migrate-references.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 866,
+      "target": "../../kernel/scripts/migrations/migrate-template-type.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 921,
+      "target": "tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 922,
+      "target": "tool--space-quality.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 923,
+      "target": "tool--space-scaffold.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 968,
+      "target": "../../kernel/scripts/system/update-ai-rules.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 969,
+      "target": "../../ai-instructions.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1311,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1314,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1317,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1320,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1321,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1481,
+      "target": "instruction.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1485,
+      "target": "../../analysis/findings/ANALISE-XYZ.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1673,
+      "target": "docs/40--tech-manual/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1676,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1679,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1682,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1683,
+      "target": "caminho"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1755,
+      "target": "../scripts/docs/fix-docs-warnings.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1756,
+      "target": "tool--qa-lint.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1836,
+      "target": "../___core/tools/tool--space-root.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 1837,
+      "target": "../___core/tools/tool--space-quality.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 2133,
+      "target": "../../data/changelog/changelog-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 2340,
+      "target": "../../actions/ACTION--QA--health-check.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 3190,
+      "target": "../../queue/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 3191,
+      "target": "../___templates/assets/tmp--queue--playlist.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 3192,
+      "target": "../___templates/assets/tmp--queue--inbox.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 3347,
+      "target": "../../kernel/scripts/system/clickup-merge.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 3348,
+      "target": "../../ai-instructions.md#🔄-protocolo-de-merge-clickup--ai-doc"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 3349,
+      "target": "../../kernel/scripts/_core/utils/file-manager.js"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/99--tmps/contexts/ias/ai--action--switch-codename.md",
+      "line": 3350,
+      "target": "../../data/tasks/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/70--external/README.md",
+      "line": 47,
+      "target": "../10--tasks/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/ant-design-vue.md",
+      "line": 68,
+      "target": "../../00--intro/ai-agents-ui-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/apexcharts.md",
+      "line": 67,
+      "target": "../../00--intro/ai-agents-ui-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/dayjs.md",
+      "line": 65,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/flysystem-s3.md",
+      "line": 67,
+      "target": "../../40--tech-manual/50--devops/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/fullcalendar.md",
+      "line": 67,
+      "target": "../../30--user-manual/33--flows/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/inertia.md",
+      "line": 68,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/interaction-flow.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/laravel-orion.md",
+      "line": 68,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/laravel-sanctum.md",
+      "line": 65,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/laravel.md",
+      "line": 74,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/laravel.md",
+      "line": 75,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/laravel.md",
+      "line": 76,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/mailersend.md",
+      "line": 68,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/backend-libraries.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/php.md",
+      "line": 63,
+      "target": "../../40--tech-manual/00--nomenclatura.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/phpunit.md",
+      "line": 75,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/pinia.md",
+      "line": 68,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/catalog-pattern.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/playwright.md",
+      "line": 72,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/tests-patterns/playwright.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/postgresql.md",
+      "line": 60,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/postgresql.md",
+      "line": 71,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/database-patterns/migrations.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/postgresql.md",
+      "line": 72,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/redis.md",
+      "line": 72,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/tailwind-css.md",
+      "line": 68,
+      "target": "../../00--intro/ai-agents-ui-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/tanstack-query.md",
+      "line": 67,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/tanstack-query.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/tooling-scripts.md",
+      "line": 56,
+      "target": "../../40--tech-manual/i18n.md#🛠️-ferramentas--scripts-de-desenvolvimento"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/typescript.md",
+      "line": 68,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/vee-validate-zod.md",
+      "line": 68,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/vitest.md",
+      "line": 74,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/vue.md",
+      "line": 71,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/55--tech-stack/vue.md",
+      "line": 72,
+      "target": "../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/00--database-migration.md",
+      "line": 23,
+      "target": "20--project-architecture-patterns/backend/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/00--lookups.md",
+      "line": 24,
+      "target": "20--project-architecture-patterns/frontend/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/00--nomenclatura.md",
+      "line": 19,
+      "target": "20--project-architecture-patterns/backend/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/00--nomenclatura.md",
+      "line": 20,
+      "target": "20--project-architecture-patterns/frontend/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/README.md",
+      "line": 47,
+      "target": "../10--tasks/33--in-dev/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/README.md",
+      "line": 57,
+      "target": "../.ai-doc/ai-modules/___templates/assets/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/i18n.md",
+      "line": 24,
+      "target": "20--project-architecture-patterns/frontend/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/80--backlog/README.md",
+      "line": 39,
+      "target": "../../10--tasks/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/60--known-errors/README.md",
+      "line": 39,
+      "target": "../../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/40--entities/11--new-entity-guide.md",
+      "line": 21,
+      "target": "entities/services.entity.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/40--entities/11--new-entity-guide.md",
+      "line": 262,
+      "target": "../../../30--user-manual/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/40--entities/11--new-entity-guide.md",
+      "line": 294,
+      "target": "guia-adicao-entidade/telas-listagem.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/40--entities/entities/api_key.entity.md",
+      "line": 21,
+      "target": "../20--project-architecture-patterns/backend-patterns/authorization.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/40--entities/entities/service.entity.md",
+      "line": 21,
+      "target": "service-category.entity.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/README.md",
+      "line": 21,
+      "target": "../../10--tasks/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md",
+      "line": 38,
+      "target": "../../../../55--tech-stack/phpunit.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md",
+      "line": 42,
+      "target": "../../../../55--tech-stack/pinia.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md",
+      "line": 43,
+      "target": "../../../../55--tech-stack/vitest.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md",
+      "line": 48,
+      "target": "../../../../55--tech-stack/playwright.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md",
+      "line": 18,
+      "target": "../../40--entities/00--getting-started.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/services-coverage-plan.md",
+      "line": 372,
+      "target": "backend.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/services-coverage-summary.md",
+      "line": 235,
+      "target": "backend.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/tests/README.md",
+      "line": 18,
+      "target": "../../../../../.ai-doc/ai-modules/___templates/assets/TPL--DOC--test-case.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/README.md",
+      "line": 39,
+      "target": "../../../../55--tech-stack/ant-design-vue.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/README.md",
+      "line": 40,
+      "target": "../../../../55--tech-stack/tailwind-css.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/README.md",
+      "line": 41,
+      "target": "../../../../55--tech-stack/pinia.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/README.md",
+      "line": 41,
+      "target": "../../../../55--tech-stack/tanstack-query.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/README.md",
+      "line": 43,
+      "target": "../../../../55--tech-stack/inertia.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/ai-ui-guidelines.md",
+      "line": 13,
+      "target": "../40--tech-manual/README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/ai-ui-guidelines.md",
+      "line": 14,
+      "target": "../40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/catalog-pattern.md",
+      "line": 21,
+      "target": "../../../40--entities/00--getting-started.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md",
+      "line": 21,
+      "target": "../../../40--entities/00--getting-started.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md",
+      "line": 21,
+      "target": "../../../40--entities/00--getting-started.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md",
+      "line": 212,
+      "target": "../tests-patterns/frontend.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/pages/users-page.md",
+      "line": 9,
+      "target": "README.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/pages/users-page.md",
+      "line": 26,
+      "target": "../../../../10--tasks/33--in-dev/TASK-20251228-users-page-full-coverage.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/pages/users-page.md",
+      "line": 92,
+      "target": "../../../../../../tests/Feature/UsersListTest.php"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/pages/users-page.md",
+      "line": 93,
+      "target": "../../../../../../resources/js/modules/users/ui/__tests__/ListUsers.spec.ts"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/database-patterns/README.md",
+      "line": 33,
+      "target": "../../../../55--tech-stack/postgresql.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/database-patterns/memberships.md",
+      "line": 21,
+      "target": "../../../40--entities/entities/users.entity.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/database-patterns/migrations.md",
+      "line": 21,
+      "target": "../../../40--entities/00--getting-started.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/README.md",
+      "line": 39,
+      "target": "../../../../55--tech-stack/laravel-orion.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/README.md",
+      "line": 81,
+      "target": "../../../../55--tech-stack/laravel-orion.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/models.md",
+      "line": 275,
+      "target": "../padroes-database/memberships.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/resources.md",
+      "line": 21,
+      "target": "../../40--entities/00--getting-started.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/sync-endpoints.md",
+      "line": 21,
+      "target": "../../40--entities/00--getting-started.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/00--getting-started.md",
+      "line": 78,
+      "target": "../40--tech-manual/40--entities/00--getting-started.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/00--getting-started.md",
+      "line": 81,
+      "target": "../00--intro/ai-agents-ui-guide.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/00--getting-started.md",
+      "line": 123,
+      "target": "../40--tech-manual/20--project-architecture-patterns/tests-patterns/backend.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/00--getting-started.md",
+      "line": 124,
+      "target": "../40--tech-manual/20--project-architecture-patterns/tests-patterns/frontend.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/00--getting-started.md",
+      "line": 148,
+      "target": "../40--tech-manual/40--entities/entities/services.entity.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/00--getting-started.md",
+      "line": 157,
+      "target": "../10--tasks/33--in-dev/00001---camadas-entidades.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/00--getting-started.md",
+      "line": 234,
+      "target": "../40--tech-manual/40--entities/00--getting-started.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/00--getting-started.md",
+      "line": 254,
+      "target": "../80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/33--flows/README.md",
+      "line": 16,
+      "target": "flows/atendimento.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/33--flows/README.md",
+      "line": 22,
+      "target": "flows/agendar.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/33--flows/README.md",
+      "line": 28,
+      "target": "flows/faturamento.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/30--user-manual/33--flows/README.md",
+      "line": 36,
+      "target": "../../10--tasks/33--in-dev/README.md"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/99--tmps/contexts/tasks/work"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/99--tmps/contexts/tasks/queue"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/99--metrics"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/90--legacies/history"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/80--analyses-wip"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/40--tech-manual/50--testing"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/40--tech-manual/40--entities/entities"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/tests/phpunit"
+    },
+    {
+      "type": "missing-readme",
+      "path": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/pages"
+    }
+  ]
+}

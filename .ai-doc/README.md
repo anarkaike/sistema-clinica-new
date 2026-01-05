@@ -76,14 +76,24 @@ Sempre que o usuário disser **"Leia o .ai-doc"**, execute esta sequência autom
 
 > Sempre finalize a resposta perguntando qual opção o usuário deseja explorar, ou se quer repetir o bootstrap.
 
-### Comandos Essenciais
+### Ritual de Boot & Comandos Essenciais
+
+1. `node .ai-doc/kernel/boot.cjs`
+   - Cria diretórios, verifica queue, executa validação completa e **faila** se houver inconsistências (fail-fast).
+2. `npm run ai:bootstrap` (atalho oficial que encadeia o boot acima + scanners extras quando necessário).
+3. `npm run ai:response:<template>`
+   - Aciona o formatter com presets (`default`, `minimal`, `bugfix`, `proposal`) e injeta auto-consciência automaticamente (desligável com `--no-auto-consciousness`).
+4. `npm run ai:build`
+   - Recompila `ai-instructions.md` e atualiza arquivos satélite (`.cursorrules`, `.windsurfrules`, etc.)
 
 ```bash
-npm run ai:bootstrap     # Botão oficial de ativação
-npm run ai:build         # Recompila ai-instructions e regras satélite
-npm run ai:health        # Lint + validação de identidades
-npm run ai:analyze       # Scanner completo do projeto (atualiza caches)
-npm run ai:update-rules  # Replica instruções para IDEs
+npm run ai:bootstrap          # Boot oficial (queue + validação + scanners)
+npm run ai:response:default   # Formatter padrão com auto-consciência
+npm run ai:response:bugfix    # Formatter focado em incidentes
+npm run ai:build              # Recompila ai-instructions e regras satélite
+npm run ai:health             # Lint + validação de identidades
+npm run ai:analyze            # Scanner completo do projeto (atualiza caches)
+npm run ai:update-rules       # Replica instruções para IDEs
 ```
 
 ---

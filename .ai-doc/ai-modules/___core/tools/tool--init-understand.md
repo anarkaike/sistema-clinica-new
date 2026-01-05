@@ -10,6 +10,12 @@ type: action
 
 Siga rigorosamente este roteiro para executar esta ação:
 
+### 🔁 Execução Automática Recomendada
+
+- Após finalizar o greeting (nome + persona confirmados) e sempre que o usuário responder apenas “siga/continue” sem novo contexto, execute este protocolo automaticamente.
+- Informe ao usuário que o snapshot está sendo coletado para evitar períodos “sem direção”.
+- Registre no log/resposta que tomou a iniciativa com base no protocolo de autoaperfeiçoamento.
+
 ### 1. ⚙️ Execução de Scripts
 Execute os scripts de análise e leitura de memória:
 

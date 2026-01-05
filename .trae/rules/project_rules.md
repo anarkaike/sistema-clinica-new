@@ -30,7 +30,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
 
 ## ⚡ TL;DR para Novos Agentes
 1. **Identidade** – leia sua ficha em `.ai-doc/ids/`, rode `npm run ai:list-ids` se necessário, confirme com o usuário qual codinome usar (ou se deseja criar um novo) e mantenha-o ativo até o fim da sessão.
-2. **Task & Plano** – confira a fila viva em `.ai-doc/data/tasks/` e, se necessário, crie/atualize um plano em `.ai-doc/analysis/` (com checklist acionável).
+2. **Task & Plano** – confira a fila viva em `.ai-doc/data/tasks/` e, se necessário, crie/atualize um plano em `.ai-doc/data/analysis/` (com checklist acionável).
 3. **Fluxo de Resposta** – use a estrutura de 12 passos descrita abaixo e registre o checklist vertical `· 1⃣ ...`.
 4. **Sincronização** – se as regras mudarem, um humano ou agente deve rodar a action `ACTION--SYSTEM--autoconfig.md`.
 5. **Documentação Viva** – qualquer divergência entre código e docs deve ser resolvida atualizando ambos imediatamente.
@@ -97,7 +97,7 @@ To ensure safety and quality, you must operate within one of these three states.
 ### 2. 🟡 Analysis Mode
 *   **When**: User asks for a new feature, bug fix, or complex explanation.
 *   **Goal**: Create a plan (`PLAN--...`) or analysis (`ANALYSIS--...`).
-*   **Allowed**: Reading code, running tests (read-only), creating MD files in `.ai-doc/analysis/`.
+*   **Allowed**: Reading code, running tests (read-only), criando arquivos MD dentro de `.ai-doc/data/analysis/`.
 *   **FORBIDDEN**: Changing application code.
 *   **Exit**: Plan approved -> Move to **Task Mode**.
 
@@ -171,7 +171,7 @@ You have access to a library of specialized protocols in `.ai-doc/actions/`. Use
 
 ## 🎯 Active Action Plan Protocol (MANDATORY)
 
-1.  **ALWAYS** maintain an active action plan in `.ai-doc/analysis/`.
+1.  **ALWAYS** maintain an active action plan in `.ai-doc/data/analysis/`.
     - Create a new file (e.g., `feature-xyz-plan.md`) or update an existing one.
     - **Checklist**: Ensure the plan has a clear, actionable checklist of tasks.
 2.  **Ambiguity**: STOP and ask questions if you don't understand something or if there are ambiguities.

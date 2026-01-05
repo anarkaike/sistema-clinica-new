@@ -1,4 +1,4 @@
-# 🧠 Governança de Análises (.ai-doc/analysis)
+# 🧠 Governança de Análises (.ai-doc/data/analysis)
 
 > Hub para armazenar documentação estrutural das análises (checklists, convenções e rotinas de arquivamento).  
 > Fonte complementar aos arquivos vivos de `.ai-doc/data/analysis/`.
