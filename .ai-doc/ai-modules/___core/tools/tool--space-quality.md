@@ -18,6 +18,9 @@
 *   **Gerar Dashboard do Projeto**: `../___reports/tools/tool--dashboard.md`
     *   *Uso*: Cria visão geral de tasks e evolução de qualidade.
     *   *Comando*: `node .ai-doc/ai-modules/___reports/scripts/generate-dashboard.js`
+*   **Ritual Automático (Queue → Dashboard → Lint → Presence)**: `../___queue/instruction.md#⚙️-ritual-automático`
+    *   *Uso*: Rodar `npm run ai:auto-ritual` para inspecionar/processar a queue, atualizar dashboard, publicar lint e sincronizar presença em uma única execução.
+    *   *Telemetria*: Replique o bloco `⚙️ **Execuções Automáticas**` na resposta e verifique `.ai-doc/data/memory/memory-log.md`.
 
 ### 🩺 Playbooks & Correções
 *   **Diagnóstico de Saúde**: `../___analysis/tools/tool--qa-health-check.md`

@@ -29,7 +29,7 @@ const steps = [
     {
         name: 'Queue process next',
         command: 'node',
-        args: ['.ai-doc/kernel/scripts/queue/process-next.js'],
+        args: ['.ai-doc/kernel/scripts/queue/process-next.cjs'],
     },
     {
         name: 'Generate dashboard report',

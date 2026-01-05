@@ -1,0 +1,14 @@
+{
+    "paths": {
+        "structure_model": "../structure-model",
+        "doc": "../../docs",
+        "templates": "../ai-modules/___templates/assets"
+    },
+    "builders": [
+        {
+            "label": "Tech Stack README",
+            "script": "docs/build-tech-stack.js",
+            "enabled": true
+        }
+    ]
+}
