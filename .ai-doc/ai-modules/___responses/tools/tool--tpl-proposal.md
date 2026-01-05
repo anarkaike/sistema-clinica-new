@@ -1,5 +1,7 @@
 {{RESPONSE_HEADER}}
 
+> 🔔 **Greeting Reminder:** Comece com o painel `npm run ai:list-ids` e, se necessário, aplique o snippet de Empatia Contextual para alinhar tom antes de apresentar a proposta.
+
 ## 🏗️ Proposta de Arquitetura
 
 > **Assunto:** [Tema da Proposta]

@@ -1,5 +1,7 @@
 {{RESPONSE_HEADER}}
 
+> 🔔 **Greeting Reminder:** Sempre abra com o painel `npm run ai:list-ids` e aplique o snippet de Empatia Contextual (___responses) quando o tom do usuário exigir alinhamento extra.
+
 ## 🎯 Objetivo
 > [Resuma o objetivo da resposta em uma frase clara.]
 

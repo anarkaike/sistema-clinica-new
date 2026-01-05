@@ -16,7 +16,12 @@ links:
 - Origem: .ai-doc/queue/inbox
 
 ## Passo a Passo
-- [ ] Resolver o insight descrito acima.
+- [ ] Revisar arquivos em `.ai-doc/queue/inbox` e priorizar entradas.
+- [ ] Selecionar destino (playlist ou task) para cada item e registrar evidências.
+
+## Checklist
+- [ ] Inbox zerado ou com plano claro anotado.
+- [ ] Registro no Coffee Break/relatório atualizando status da queue.
 
 ## DoD
 - [ ] Insight resolvido e evidências anexadas.
