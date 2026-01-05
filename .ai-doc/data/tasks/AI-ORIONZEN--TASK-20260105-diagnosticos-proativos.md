@@ -50,9 +50,9 @@ Esse objetivo garante visibilidade antecipada de riscos, permitindo intervençõ
 Sem análise dedicada; usar `analysis/findings` existentes para calibrar alertas.
 
 ## ✅ Checklist / Passo a Passo
-- [ ] Inventariar scanners disponíveis + dependências MCP (Laravel Boost, ClickUp).
+- [x] Inventariar scanners disponíveis + dependências MCP (Laravel Boost, ClickUp).
 - [ ] Definir cronograma e comando único (ex.: `npm run ai:scan-proactive`) que execute todos os scanners críticos.
-- [ ] Atualizar `active-state.json` automaticamente e comparar diffs para gerar alertas.
+- [x] Atualizar `active-state.json` automaticamente e comparar diffs para gerar alertas.
 - [ ] Criar rotina que abra task automaticamente ao detectar divergência severa (fila única em `.ai-doc/data/tasks/` + registro em Coffee-Break).
 - [ ] Documentar processo no módulo ___analysis/tools (novo playbook).
 

@@ -1,5 +1,5 @@
 PROJECT CONTEXT SUMMARY
-Generated: 2026-01-05T07:48:09.780Z
+Generated: 2026-01-05T19:07:53.319Z
 ----------------------------------------
 
 ### 1. Project State
@@ -10,7 +10,7 @@ Node: v22.14.0
 
 ### 2. Git Status
 Branch: master
-Last Commit: 027a2c0 - ``` feat(ai-doc): add local inventory mode to ClickUp sync workflow (15 minutes ago)
+Last Commit: 89fe698 - ``` chore(ai-doc): standardize task archival workflow and update lint report with new violations (5 minutes ago)
 
 ### 3. High-Level Structure
 📄 AGENTS.md
@@ -61,8 +61,6 @@ Last Commit: 027a2c0 - ``` feat(ai-doc): add local inventory mode to ClickUp syn
     📁 Integrations/
     📁 Logs/
   📁 Support/
-  📁 Webhooks/
-    📁 Evolution/
 📄 artisan
 📄 boost.json
 📁 bootstrap/
@@ -147,8 +145,6 @@ Last Commit: 027a2c0 - ``` feat(ai-doc): add local inventory mode to ClickUp syn
 📄 playwright.noserver.config.ts
 📄 pnpm-lock.yaml
 📁 public/
-  📁 assets/
-    📁 assets/
   📁 build/
     📁 assets/
   📁 changelog-images/

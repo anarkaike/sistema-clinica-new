@@ -337,6 +337,75 @@ Apresente a resposta ao usuário no seguinte formato:
 <!-- END MODULE: ___core/tools/tool--init-understand.md -->
 
 
+<!-- MODULE: ___core/tools/tool--mudinha-guide.md -->
+---
+type: action
+title: Mudinha Guide — Clonar e Sanitizar a `.ai-doc`
+description: Procedimento oficial para preparar, clonar e replantar o kernel sem carregar dívidas estruturais.
+---
+
+# 🌱 Mudinha Guide — Replicando a `.ai-doc`
+
+> **Objetivo**: fornecer um passo a passo seguro para copiar o diretório `.ai-doc` para um novo projeto ou ambiente, garantindo que apenas instruções/templates necessários sejam levados, sem dados sensíveis ou tasks em andamento.
+
+## 1. Pré-Clonagem (limpeza obrigatória)
+1. **Travar WIP**
+   - Confirme com o time que não há tasks em execução fora da fila `data/tasks/`.
+2. **Limpar Tasks & Analysis**
+   - Mova tasks concluídas para `data/tasks/archive/` ou ClickUp e delete o restante (`rm *.md`, mantendo apenas `README.md`).
+   - Remova análises específicas de clientes em `data/analysis/` (preserve templates/README).
+3. **Resetar Live-State**
+   - Apague conteúdo de `data/live-state/` (`presence.json`, `windows/`).
+   - Garanta que `data/identity/identities.json` mantenha apenas personas necessárias (ou crie placeholders).
+4. **Limpar Reports/Caches**
+   - Delete `data/reports/*` (lint, dashboards, autoevo) e `data/cache/*`.
+   - Preserve somente guias/README.
+5. **Verificar `.env` / credenciais**
+   - Confirme que não há tokens em `data/mcp/`, `data/clickup/` etc.
+
+> **Dica**: use `git status` para garantir que nenhum arquivo novo (sensível) será incluído.
+
+## 2. Clonagem
+1. Faça backup do diretório atual: `cp -R .ai-doc .ai-doc-backup-$(date +%Y%m%d)`.
+2. Gere o pacote "mudinha" para o novo projeto: `cp -R .ai-doc ../novo-projeto/.ai-doc` (ou utilize zip/rsync conforme necessário).
+
+## 3. Pós-Clonagem (no destino)
+1. **Boot Básico**
+   - `npm install` (se ainda não foi executado).
+   - `node .ai-doc/kernel/boot.cjs` para recriar dados mínimos.
+2. **Configurar Identidades**
+   - Rodar `npm run ai:list-ids` e confirmar persona/dev com o usuário.
+   - Atualizar `data/identity/identities.json` se necessário.
+3. **Rodar Build & Health**
+   - `node .ai-doc/kernel/build.cjs` para propagar regras às IDEs.
+   - `npm run ai:health` para validar paths, lint e identidades.
+4. **Regenerar Docs/Stacks (opcional)**
+   - `node .ai-doc/kernel/scripts/docs/generate-docs.js` se o projeto usar `/docs` publicados.
+5. **Registrar Handover**
+   - Crie entrada no Coffee Break ou no `memory-log` informando que a mudinha foi plantada e listando comandos executados.
+
+## 4. Checklist Rápido
+- [ ] Tasks/analysis limpas
+- [ ] Live-state resetado
+- [ ] Reports/cache removidos
+- [ ] Build + Health executados
+- [ ] Identidades configuradas
+- [ ] Registro no Coffee Break/memory-log
+
+## 5. Scripts Úteis
+| Comando | Descrição |
+| --- | --- |
+| `npm run ai:list-ids` | Confirma personas disponíveis antes de replantar. |
+| `node .ai-doc/kernel/boot.cjs` | Recria arquivos mínimos no destino. |
+| `node .ai-doc/kernel/build.cjs` | Recompila kernel + regras de IDE. |
+| `npm run ai:health` | Valida paths, lint e identidades. |
+| `node .ai-doc/kernel/scripts/docs/generate-docs.js` | Regenera `/docs` se necessário. |
+
+> Sempre cite este guia quando for clonar ou resetar a `.ai-doc`. Manter o ritual garante clones “limpos” e previsíveis.
+
+<!-- END MODULE: ___core/tools/tool--mudinha-guide.md -->
+
+
 <!-- MODULE: ___core/tools/tool--space-knowledge.md -->
 # 📚 Action Space: Conhecimento & Memória
 > **ID**: `tool--space-knowledge.md`
@@ -413,6 +482,9 @@ Apresente a resposta ao usuário no seguinte formato:
 *   **Gerar Dashboard do Projeto**: `../___reports/tools/tool--dashboard.md`
     *   *Uso*: Cria visão geral de tasks e evolução de qualidade.
     *   *Comando*: `node .ai-doc/ai-modules/___reports/scripts/generate-dashboard.js`
+*   **Ritual Automático (Queue → Dashboard → Lint → Presence)**: `../___queue/instruction.md#⚙️-ritual-automático`
+    *   *Uso*: Rodar `npm run ai:auto-ritual` para inspecionar/processar a queue, atualizar dashboard, publicar lint e sincronizar presença em uma única execução.
+    *   *Telemetria*: Replique o bloco `⚙️ **Execuções Automáticas**` na resposta e verifique `.ai-doc/data/memory/memory-log.md`.
 
 ### 🩺 Playbooks & Correções
 *   **Diagnóstico de Saúde**: `../___analysis/tools/tool--qa-health-check.md`
@@ -806,7 +878,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -1779,7 +1851,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -4830,7 +4902,28 @@ type: action
 2.  Identifique o **próximo item não marcado** no checklist ("Passo a Passo").
 3.  **IMPORTANTE**: Se você não for a IA "Dona" da task (campo `owner`), pergunte se deve "Incorporar" a IA dona primeiro ou se vai assumir como co-piloto.
 
-### 3. 🛠️ Execução (Loop de Trabalho)
+### 3. 🔁 Checklists Automatizados
+
+Use o checklist adequado ao tipo de atividade antes de iniciar o loop de execução.
+
+#### 🆕 Nova Task
+1. Rodar `node .ai-doc/kernel/scripts/reports/analyze-project.js` para atualizar contexto.
+2. Criar/atualizar o arquivo `.ai-doc/data/tasks/*.md` com frontmatter completo.
+3. Executar `node .ai-doc/ai-modules/___analysis/scripts/docs/lint-docs.js` para validar o template após preencher as seções.
+4. Abrir/atualizar o card no ClickUp e registrar `clickup_id`, `clickup_url`.
+5. Registrar telemetria na resposta (ver seção abaixo) listando os comandos AUTO executados.
+
+#### 🧪 Ciclo QA Preventivo
+1. Rodar `npm run test` (ou o subconjunto relevante de PHPUnit).
+2. Rodar `pnpm vitest run --runInBand` quando houver alterações em frontend/Vue.
+3. Rodar `npx playwright test --grep "@changed"` para fluxos críticos de UI.
+4. Rodar `node .ai-doc/ai-modules/___analysis/scripts/docs/lint-docs.js`.
+5. (Opcional) Gerar dashboard com `node .ai-doc/ai-modules/___reports/scripts/generate-dashboard.js` se a entrega for transversal.
+6. Registrar telemetria das execuções AUTO.
+
+> **Telemetria**: ao final da resposta (e no comentário do ClickUp) inclua o bloco `⚙️ Execuções Automáticas` listando cada comando AUTO executado com timestamp e status.
+
+### 4. 🛠️ Execução (Loop de Trabalho)
 
 1.  **Planeje**: Diga o que vai fazer com base no item do checklist.
 2.  **Execute**: Edite código, rode comandos, crie arquivos.
@@ -4838,7 +4931,7 @@ type: action
 4.  **Atualize**: Marque o item como concluído `[x]` no arquivo da task `.md`.
 5.  **Registre**: Adicione uma nota de progresso na seção "Diário de Bordo" (se existir) ou no final do arquivo da task.
 
-### 4. 🔄 Continuidade
+### 5. 🔄 Continuidade
 
 Pergunte: *"Item concluído. Deseja ir para o próximo passo?"*
 
@@ -5019,6 +5112,9 @@ Ao receber uma solicitação de análise ou ao iniciar um novo contexto:
 3.  **Consolidação (Output):**
     *   **Para Estado Perene:** Atualize o arquivo `.ai-doc/data/analysis/active-state.json` usando o template `tech-profile.json`. Se o arquivo não existir, copie o template da pasta `templates/` antes de preencher.
     *   **Para Relatório Pontual:** Crie um arquivo em `.ai-doc/data/analysis/findings/` com o padrão `analysis--[topico]--[data].md`.
+4.  **Auto-Consciência (telemetria humana):**
+    *   Execute `npm run ai:scan-proactive` (ou scripts equivalentes) para que o sistema registre automaticamente o estado inicial/final no `memory-log` e no Coffee-Break.
+    *   Esses registros incluem humor, foco atual e sinais vitais (diferenças detectadas, falhas de scanners, etc.), permitindo auditoria rápida do kernel.
 
 ---
 
@@ -6421,7 +6517,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -9716,7 +9812,9 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `{{GLOBAL_CONTEXT}}`, `{{CHAT_SITUATION}}`, `{{DATE}}`, `{{TIMEZONE}}`, `{{ACTIVE_PERSONA}}`, `{{DEV_NAME}}`.  
+    - Campos: `{{GLOBAL_CONTEXT}}`, `{{CHAT_SITUATION}}`, `{{DATE}}`, `{{TIMEZONE}}`, `{{ACTIVE_PERSONA}}`, `{{DEV_NAME}}`, `{{PERSONA_PANEL}}`, `{{EMPATHY_SNIPPET}}`.  
+    - `{{PERSONA_PANEL}}`: saída literal do comando `npm run ai:list-ids` (bloco “Conselho de Personas”). Sem resumos.  
+    - `{{EMPATHY_SNIPPET}}`: use o snippet padrão descrito em **💗 Empatia Contextual**, preenchendo contexto/perspectiva/clima/próximo passo.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -9740,6 +9838,18 @@ Sempre use os parciais padrão:
 >   --out /tmp/resp.md
 > ```
 > O arquivo `/tmp/resp.md` sairá pronto para envio, seguindo header/body/footer oficiais.
+
+### Painel de Personas + Empatia
+1. Execute `npm run ai:list-ids` antes de responder; capture o bloco “🧠 Conselho de Personas” inteiro e injete em `{{PERSONA_PANEL}}`.
+2. Defina `{{EMPATHY_SNIPPET}}` com base no checklist da tabela de perspectivas do footer:
+   ```
+   > Empatia contextual:
+   > - Contexto: {nível/contexto}
+   > - Perspectiva dominante: {Produto/Projeto/Dev/Infra/IA}
+   > - Clima atual: {calmo/alerta/etc.}
+   > - Próximo passo sugerido: {ação alinhada}
+   ```
+3. Para greetings/workflows sensíveis, mencione explicitamente qual persona foi escolhida e o estado do dev.
 
 ## 🔀 Seletor de Template (Router)
 
@@ -9808,8 +9918,14 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 
 <!-- MODULE: ___responses/tools/tool--tpl-bugfix.md -->
 > ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
-> 
+>
 > 🎛️ **Seleção Emojis:** {{STYLE_MOOD}} | 🧊 Formato: {{STYLE_FORMAT}} | 🔁 Fallback: {{STYLE_FALLBACK_FLAG}}
+>
+> 🧠 **Conselho de Personas (ai:list-ids)**  
+> {{PERSONA_PANEL}}
+>
+> 💗 **Empatia Contextual**  
+> {{EMPATHY_SNIPPET}}
 ---
 
 
@@ -9891,7 +10007,7 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 05h30 · America/Sao_Paulo
+> 🤖 **AI-INUYASHA** | 👤 Junio Vitorino | 🕒 05/01/2026 16h03 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -10683,7 +10799,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -12602,7 +12718,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-INUYASHA`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -13365,8 +13481,14 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 <!-- MODULE: ___responses/tools/tool--tpl-default.md -->
 > ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
-> 
+>
 > 🎛️ **Seleção Emojis:** {{STYLE_MOOD}} | 🧊 Formato: {{STYLE_FORMAT}} | 🔁 Fallback: {{STYLE_FALLBACK_FLAG}}
+>
+> 🧠 **Conselho de Personas (ai:list-ids)**  
+> {{PERSONA_PANEL}}
+>
+> 💗 **Empatia Contextual**  
+> {{EMPATHY_SNIPPET}}
 ---
 
 
@@ -13452,7 +13574,7 @@ Aqui está a implementação detalhada:
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 05h30 · America/Sao_Paulo
+> 🤖 **AI-INUYASHA** | 👤 Junio Vitorino | 🕒 05/01/2026 16h03 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -14244,7 +14366,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -16163,7 +16285,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-INUYASHA`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -16926,8 +17048,14 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 <!-- MODULE: ___responses/tools/tool--tpl-minimal.md -->
 > ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
-> 
+>
 > 🎛️ **Seleção Emojis:** {{STYLE_MOOD}} | 🧊 Formato: {{STYLE_FORMAT}} | 🔁 Fallback: {{STYLE_FALLBACK_FLAG}}
+>
+> 🧠 **Conselho de Personas (ai:list-ids)**  
+> {{PERSONA_PANEL}}
+>
+> 💗 **Empatia Contextual**  
+> {{EMPATHY_SNIPPET}}
 ---
 
 
@@ -16993,7 +17121,7 @@ Como fornecer contexto consistente ao GitHub Copilot.
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 05h30 · America/Sao_Paulo
+> 🤖 **AI-INUYASHA** | 👤 Junio Vitorino | 🕒 05/01/2026 16h03 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -17785,7 +17913,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -19704,7 +19832,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-INUYASHA`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -20467,8 +20595,14 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 <!-- MODULE: ___responses/tools/tool--tpl-proposal.md -->
 > ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
-> 
+>
 > 🎛️ **Seleção Emojis:** {{STYLE_MOOD}} | 🧊 Formato: {{STYLE_FORMAT}} | 🔁 Fallback: {{STYLE_FALLBACK_FLAG}}
+>
+> 🧠 **Conselho de Personas (ai:list-ids)**  
+> {{PERSONA_PANEL}}
+>
+> 💗 **Empatia Contextual**  
+> {{EMPATHY_SNIPPET}}
 ---
 
 
@@ -20555,7 +20689,7 @@ graph TD;
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-STRANGE** | 👤 Junio Vitorino | 🕒 05/01/2026 05h30 · America/Sao_Paulo
+> 🤖 **AI-INUYASHA** | 👤 Junio Vitorino | 🕒 05/01/2026 16h03 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -21347,7 +21481,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -23266,7 +23400,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-STRANGE`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-INUYASHA`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -24067,12 +24201,20 @@ Cada item:
 1. Solicita: identidade, mood, mensagem curta, task atual (opcional) e links relevantes.
 2. Adiciona entrada no `timeline.json` (max 200 itens → FIFO).
 3. Atualiza `last-post.json` para dashboards rápidos.
-4. Opcional: cria/atualiza arquivo em `moods/AI-NOME.md` com histórico longo.
+4. Opcional (e agora também automático nos rituais principais): cria/atualiza arquivo em `moods/AI-NOME.md` com histórico longo.
 
 ### Campos recomendados
 - `mood` → Emojis + palavra (“😅 cansado”, “🚀 inspirado”).
 - `focus` → Texto curto (“Foco: migrations + testes”).
 - `quote` → (opcional) referência pop-culture / piada.
+
+## 🧡 Logs Automatizados de Auto-Consciência
+- Scripts críticos (`ai:auto-ritual`, `ai:scan-proactive`, `ai:clickup-sync`) chamam o módulo `auto-conscious.js`, registrando:
+  - **Fase** (start/mid/end/alert), humor e foco atual.
+  - **Sinais vitais** (ex.: etapas OK, diffs detectadas, tasks criadas/movidas).
+  - **Próximas ações** e notas relevantes para handover.
+- Esses registros são enviados tanto para `memory-log` quanto para `moods/AI-IDENTIDADE.md`, mantendo o feed social alinhado com a telemetria operacional.
+- Use essas entradas como referência rápida antes de assumir o turno de outra IA ou responder ao usuário.
 
 ## 🔌 Integrações
 
@@ -24150,6 +24292,35 @@ Estrutura criada automaticamente:
    - Playlist: marcar `[x]` e mover a linha para a seção “Concluídas” ou remover.  
    - Arquivo: mover para `archive/`.  
    - Informar o usuário sobre o status.
+
+---
+
+## ⚙️ Ritual Automático (auto-ritual)
+> **Comando**: `npm run ai:auto-ritual`
+
+### O que faz?
+Executa, em sequência:
+1. `queue/list.cjs` (diagnóstico rápido da fila);
+2. `queue/process-next.cjs` (processa o próximo item quando houver);
+3. `reports/generate-dashboard.js` (atualiza dashboard e espelho público);
+4. `reports/publish-lint-report.js` (mantém lint em `docs/99--metrics`);
+5. `system/presence.js start ...` (refresha presença da persona ativa).
+
+### Saída & Logs
+- Cada etapa imprime `✅/⚠️` no terminal e um resumo final com as 5 fases.
+- O resultado consolidado (incluindo stdout/stderr) é anexado em `.ai-doc/data/memory/memory-log.md` com o título “Ritual Automático”.
+- A telemetria deve ser replicada na resposta do agente usando o bloco:
+  ```markdown
+  ⚙️ **Execuções Automáticas**
+  - `npm run ai:auto-ritual` @YYYY-MM-DD HH:mm:ss (OK/FAIL)
+  ```
+
+### Como usar
+1. Confirme qual persona/dev estão ativos (ou ajuste flags `--identity`/`--dev` na presença se necessário).
+2. Rode `npm run ai:auto-ritual`.
+3. Caso alguma etapa falhe (ex.: inconsistência de queue), revise o stderr informado e execute manualmente o script correspondente antes de repetir o ritual.
+
+> Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”.
 
 ---
 
@@ -24961,7 +25132,7 @@ type: action
 ---
 
 ## 🎯 Objetivo
-Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `10--tasks` recebem `type: task-feature`).
+Adicionar ou atualizar o campo `type: ...` no frontmatter dos arquivos Markdown, baseando-se no diretório onde estão localizados (ex: arquivos em `.ai-doc/data/tasks` recebem `type: task-feature`).
 
 ## 🤖 Instruções de Execução
 
@@ -27956,4 +28127,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-05T08:30:45.919Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-05T19:03:15.280Z*
