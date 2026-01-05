@@ -39,7 +39,7 @@
             {
               "name": "analysis/README.md",
               "description": "Checklist de arquivamento de análises",
-              "path": ".ai-doc/analysis/README.md"
+              "path": ".ai-doc/data/analysis/README.md"
             },
             {
               "name": "scripts/README.md",

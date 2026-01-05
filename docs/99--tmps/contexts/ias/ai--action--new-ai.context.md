@@ -17,9 +17,7 @@ Pergunte ao usuário:
 
 ### 2. 📄 Geração do Arquivo de Identidade
 
-Crie o arquivo na pasta: `.ai-doc/tasks/11--coffe-break/identifications/`
-
-**Nome do Arquivo**: `AI-{NOME_MAIUSCULO}.md`
+Registre a identidade em: `.ai-doc/data/identity/identities.json`
 
 **Conteúdo (Baseado no Template de Identidade):**
 ```markdown

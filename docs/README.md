@@ -24,16 +24,16 @@ Este repositório não é apenas um amontoado de códigos; é um organismo vivo,
 A documentação é vasta, então aqui vai um roteiro sugerido dependendo do seu objetivo:
 
 ### 🚀 Sou novo aqui!
-Se você acabou de chegar, o ideal é começar entendendo o **[básico e a visão geral](00--intro/README.md)** do projeto. Lá explicamos as regras da casa e como interagir com o código. Depois, dê uma olhada no nosso **[guia de primeiros passos](30--user-manual/00--getting-started.md)** para ver o sistema rodando.
+Se você acabou de chegar, comece entendendo a **visão geral do Kernel** em [`../.ai-doc/README.md`](../.ai-doc/README.md) e, em seguida, leia o **[Manual do Usuário](30--user-manual/README.md)** com o **[guia de primeiros passos](30--user-manual/00--getting-started.md)** para ver o sistema rodando.
 
 ### 🤖 Manual do Operador (IA + Humano)
-Nossa metodologia de trabalho é única e altamente automatizada. Acesse o **[Manual do Operador](../.ai-doc/manual/README.md)** para entender como colaborar com nossas IAs, usar os scripts de automação (Linter, Dashboard) e seguir a filosofia "Docs First".
+Nossa metodologia de trabalho é única e altamente automatizada. Acesse o **[Kernel do Agente (.ai-doc)](../.ai-doc/README.md)** para entender como colaborar com nossas IAs, usar os scripts de automação (Linter, Dashboard) e seguir a filosofia "Docs First".
 
 ### 🏗️ Quero entender a Arquitetura
 Para os engenheiros de software de plantão, preparamos um **[manual técnico completo](40--tech-manual/README.md)**. Nele, dissecamos nossa **[arquitetura e padrões](40--tech-manual/20--project-architecture-patterns/README.md)**, explicamos como funciona o **[Backend Service Layer](40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)** e o **[Frontend Modular Monolith](40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**, e detalhamos nossa estratégia de **[Multi-Tenancy](40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**.
 
 ### 📅 O que tem pra fazer?
-Quer colocar a mão na massa? Nosso **[quadro de tarefas](../.ai-doc/tasks/README.md)** funciona como um Kanban. Você pode ver o que estamos **[desenvolvendo agora](../.ai-doc/tasks/33--in-dev/README.md)**, o que está na fila de **[novidades](../.ai-doc/tasks/55--new/README.md)** e o que já foi **[concluído](../.ai-doc/tasks/77--done/README.md)**.
+Quer colocar a mão na massa? Nosso **[quadro de tarefas](../.ai-doc/data/tasks/README.md)** funciona como um Kanban. Você pode ver o que estamos **[desenvolvendo agora](../.ai-doc/data/tasks/33--in-dev/README.md)**, o que está na fila de **[backlog](../.ai-doc/data/tasks/55--backlog/README.md)** e o que já foi **[concluído](../.ai-doc/data/tasks/77--done/README.md)**.
 
 ### 👥 Como o usuário usa isso?
 Às vezes a gente esquece, mas tem gente de verdade usando o sistema! O **[Manual do Usuário](30--user-manual/README.md)** explica as funcionalidades do ponto de vista de quem opera a clínica, cobrindo desde **[fluxos principais](30--user-manual/33--flows/README.md)** até detalhes de cada tela.
@@ -59,85 +59,46 @@ Nossa documentação segue uma **Filosofia de "Docs as Code"**, onde a documenta
 ---
 
 #### 📄 Detalhamento dos Templates
-Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicação de seus blocos internos.
+Abaixo, detalhamos os templates realmente disponíveis no repositório (`../.ai-doc/ai-modules/___templates/assets/`) e como aplicá-los.
 
-##### 1. Folder README ([`TPL--DOC--folder-readme.md`](doc-templates/TPL--DOC--folder-readme.md))
-*   **Propósito**: Atuar como o "Index" ou "Capa" de cada diretório. Nenhum diretório deve existir sem um README explicativo.
-*   **Visão**: Quem entra na pasta deve entender em 5 segundos: O que tem aqui? Quem cuida disso? O que é importante?
-*   **Estrutura Interna**:
-    *   `🎯 Visão Geral`: O "Pitch" do diretório. Resumo executivo.
-    *   `📑 Conteúdo`: Lista curada dos arquivos mais importantes (não liste tudo, apenas o vital).
-    *   `🤝 Convenções Locais`: Regras que só valem ali (ex: "Aqui usamos Snake Case").
+##### 1. Folder README ([`tmp--global--doc-folder-readme.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-folder-readme.md))
+*   **Propósito**: Ser o índice de cada pasta.
+*   **Estrutura**: `Visão Geral`, `Conteúdo`, `Convenções Locais`.
 
-##### 2. Entidade de Dados ([`TPL--DOC--entity.md`](doc-templates/TPL--DOC--entity.md))
-*   **Propósito**: Documentar um "Objeto de Negócio" (Model) de ponta a ponta (Banco -> Backend -> Frontend).
-*   **Visão**: Eliminar a necessidade de abrir o banco de dados para entender uma tabela.
-*   **Estrutura Interna**:
-    *   `📋 Metadados`: Tabela, Model, se é Multi-tenant, se tem Soft Delete.
-    *   `🏗 Estrutura de Dados`: Diagrama ERD (Mermaid) e Dicionário de Dados (Tabela de colunas).
-    *   `🔒 Regras & Policies`: Quem pode criar, editar, ver? (Authorization).
-    *   `💻 Implementação`: Rotas da API, Observers, e onde estão os arquivos Vue relacionados.
+##### 2. Entidade de Dados ([`tmp--global--doc-entity.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-entity.md))
+*   **Propósito**: Documentar modelos (tabela, backend, frontend).
+*   **Blocos**: Metadados, Estrutura de Dados, Regras, Implementação.
 
-##### 3. Padrão Técnico ([`TPL--DOC--tech-pattern.md`](doc-templates/TPL--DOC--tech-pattern.md))
-*   **Propósito**: Registrar decisões de arquitetura e padrões de código (ADRs - Architecture Decision Records).
-*   **Visão**: Evitar "re-inventar a roda" e debates circulares. Se decidimos um padrão, ele vira lei.
-*   **Estrutura Interna**:
-    *   `🎯 Contexto & Problema`: A "dor" que originou o padrão. Por que mudamos?
-    *   `💡 Solução Proposta`: O "remédio". Diagramas conceituais e explicação teórica.
-    *   `🛠 Implementação`: Como fazer na prática (Snippets de código, estrutura de pastas).
-    *   `⚠️ Anti-Patterns`: O que **NÃO** fazer. Vacinas contra erros comuns.
+##### 3. Padrão Técnico / ADR ([`tmp--global--doc-tech-pattern.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-tech-pattern.md))
+*   **Propósito**: Registrar decisões arquiteturais.
+*   **Blocos**: Contexto, Solução, Implementação, Anti-patterns.
 
-##### 4. Tarefa / Feature ([`TPL--TASK--feature.md`](doc-templates/TPL--TASK--feature.md))
-*   **Propósito**: Especificação técnica de uma demanda antes de escrever código (Tech Spec).
-*   **Visão**: "Pensar antes de codar". Reduzir retrabalho alinhando expectativas técnicas e de negócio.
-*   **Estrutura Interna**:
-    *   `🎯 Objetivos (DoD)`: Definition of Done. Lista de checkboxes clara do que é "Pronto".
-    *   `🛠 Plano de Implementação`: Checklist técnico dividido em Backend, Frontend e Validação.
-    *   `❓ Dúvidas & Riscos`: Mapeamento prévio de bloqueios (ex: dependência de API externa).
+##### 4. Tarefa / Feature ([`___tasks/template.md`](../.ai-doc/ai-modules/___tasks/template.md))
+*   **Propósito**: Criar tasks operacionais (utilize o template oficial do módulo `___tasks`).
+*   **Blocos**: Contexto, Mapa de Contexto, Passo a Passo, DoD.
 
-##### 5. Análise / RFC ([`TPL--DOC--analysis-rfc.md`](doc-templates/TPL--DOC--analysis-rfc.md))
-*   **Propósito**: Investigação profunda de problemas complexos ou propostas de grandes mudanças (Request for Comments).
-*   **Visão**: Debugar com método científico (Hipótese -> Teste -> Conclusão).
-*   **Estrutura Interna**:
-    *   `🧐 Problema / Cenário`: Descrição rica do cenário (Logs, contexto).
-    *   `🧪 Hipóteses`: Tabela de suspeitas e status de validação.
-    *   `🔍 Processo`: Diário de bordo da investigação (Logs, Queries, Tentativas).
-    *   `💡 Conclusão`: Veredito final e recomendação de correção.
+##### 5. Análise / RFC ([`tmp--global--doc-analysis-rfc.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-analysis-rfc.md))
+*   **Propósito**: Guiar investigações e propostas complexas.
+*   **Blocos**: Problema, Hipóteses, Processo, Conclusão.
 
-##### 6. Guia do Usuário ([`TPL--DOC--user-guide.md`](doc-templates/TPL--DOC--user-guide.md))
-*   **Propósito**: Ensinar o usuário final a realizar uma tarefa no sistema.
-*   **Visão**: Empatia total. Linguagem simples, sem "technobabble" (jargão técnico).
-*   **Estrutura Interna**:
-    *   `👣 Passo a Passo`: Instruções numeradas e sequenciais.
-    *   `📸 Screenshots`: Imagens ilustrativas (obrigatório).
-    *   `❓ FAQ / Troubleshooting`: "Se der erro, faça isso". Antecipar frustrações.
+##### 6. Guia do Usuário ([`tmp--global--doc-user-guide.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-user-guide.md))
+*   **Propósito**: Ensinar fluxos ao usuário final.
+*   **Blocos**: Passo a Passo, Screenshots, FAQ/Troubleshooting.
 
-##### 7. Bug Report ([`TPL--TASK--bug-fix.md`](doc-templates/TPL--TASK--bug-fix.md))
-*   **Propósito**: Padronizar o relato de erros para facilitar a reprodução e correção.
-*   **Visão**: Um bug mal relatado é um bug não corrigido. Fatos > Opiniões.
-*   **Estrutura Interna**:
-    *   `🔄 Passos para Reproduzir`: Receita de bolo para causar o erro.
-    *   `📸 Evidências`: Prints, Logs do Backend, Logs do Console (obrigatório).
-    *   `🕵️‍♂️ Análise Técnica`: Espaço para o dev documentar a causa raiz (Root Cause Analysis).
+##### 7. Regra de Negócio ([`tmp--global--doc-business-rule.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-business-rule.md))
+*   **Propósito**: Materializar regras reutilizáveis.
+*   **Blocos**: Definição, Cenários (Gherkin), Implementação.
 
-##### 8. Regra de Negócio ([`TPL--DOC--business-rule.md`](doc-templates/TPL--DOC--business-rule.md))
-*   **Propósito**: Isolar e documentar uma lógica de negócio complexa e reutilizável.
-*   **Visão**: Regras de negócio não devem ficar escondidas em `if/else` no código. Devem ser explícitas.
-*   **Estrutura Interna**:
-    *   `📜 Definição Detalhada`: A regra em português claro.
-    *   `🧪 Cenários (Gherkin)`: "Dado que... Quando... Então...". Testes de aceitação legíveis.
-    *   `💻 Implementação`: Onde essa regra vive no código (Service/Class) e snippet.
+##### 8. Item de Tech Stack ([`tmp--global--doc-tech-stack.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-tech-stack.md))
+*   **Propósito**: Justificar tecnologias adotadas.
+*   **Blocos**: Por que escolhemos, Como configuramos, Desafios.
 
-##### 9. Item de Tech Stack ([`TPL--DOC--tech-stack.md`](doc-templates/TPL--DOC--tech-stack.md))
-*   **Propósito**: Justificar e explicar o uso de uma tecnologia específica no projeto.
-*   **Visão**: Cada dependência é um compromisso. Precisamos saber por que "casamos" com ela.
-*   **Estrutura Interna**:
-    *   `🏆 Por que escolhemos?`: Motivação técnica e de negócio.
-    *   `🏗 Implementação`: Como configuramos isso aqui? (Não copie a doc oficial, explique a *nossa* config).
-    *   `⚠️ Desafios`: Pegadinhas e lições aprendidas (Knowledge Base).
+##### 9. Test Case / Bug Report ([`tmp--global--doc-test-case.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-test-case.md))
+*   **Propósito**: Padronizar relatos de bugs e casos de teste.
+*   **Blocos**: Cenário, Passos para reproduzir, Evidências, Resultado esperado.
 
 > [!TIP]
-> **Acesso Rápido**: Os templates ficam em [`docs/doc-templates/`](doc-templates/). Copie o conteúdo "raw" e seja feliz!
+> Há outros templates auxiliares (context-root, context-sub, meta-epic, space, etc.). Consulte o `README.md` dessa pasta para escolher o melhor formato antes de iniciar uma documentação nova.
 
 ---
 
@@ -145,32 +106,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
 
 Explorando a documentação pasta por pasta para você não perder nenhum detalhe.
 
-### [`00--intro`](00--intro/) (Introdução)
-Focado em contextualizar rapidamente novas pessoas. Você encontrará o **[README da pasta](00--intro/README.md)** com visão geral e, em seguida, guias como:
-
-- [`ai-agent-tone.md`](00--intro/ai-agent-tone.md) — Diretrizes de tom para agentes.
-- [`ai-agents-strategy-and-rules.md`](00--intro/ai-agents-strategy-and-rules.md) — Governança e manutenção contínua da documentação.
-- [`ai-agents-mcp-recommendations.md`](00--intro/ai-agents-mcp-recommendations.md) — Boas práticas para operar via MCP.
-- [`ai-agents-ui-guide.md`](00--intro/ai-agents-ui-guide.md) — Guia rápido de UI/UX para manter consistência.
-- [`legacy-index.md`](00--intro/legacy-index.md) — Índice para navegar por artefatos históricos.
-
-### [`tasks`](../.ai-doc/tasks/) (Tarefas)
-Focado na gestão do projeto e fluxo de trabalho. O **[README de Tarefas](../.ai-doc/tasks/README.md)** explica como operamos. Você pode acompanhar as tarefas em **[Desenvolvimento (WIP)](../.ai-doc/tasks/33--in-dev/README.md)**, ver o **[Backlog e Novas Ideias](../.ai-doc/tasks/55--new/README.md)** e consultar o histórico de itens **[Entregues](../.ai-doc/tasks/77--done/README.md)**.
-
-### [`20--changelog`](20--changelog/) (Mudanças)
-O registro histórico da evolução do sistema. O arquivo **[Changelog README](20--changelog/README.md)** centraliza as notas de versão, releases e atualizações importantes.
-
-### [`30--user-manual`](30--user-manual/) (Manual do Usuário)
-Documentação voltada para o usuário final do sistema. O índice principal está no **[Manual do Usuário](30--user-manual/README.md)**. Novos usuários devem começar pelo **[Guia de Primeiros Passos](30--user-manual/00--getting-started.md)**. Para fluxos de uso específicos e detalhados, consulte a pasta **[Fluxos (Flows)](30--user-manual/33--flows/README.md)**.
-
-### [`40--tech-manual`](40--tech-manual/) (Manual Técnico)
-O coração da documentação para desenvolvedores. Inicie pelo **[Manual Técnico](40--tech-manual/README.md)**.
-*   **Padrões Gerais**: Definições de **[Nomenclatura](40--tech-manual/00--nomenclatura.md)** e o guia de **[Internacionalização (i18n)](40--tech-manual/i18n.md)**.
-*   **Arquitetura**: A pasta **[Arquitetura e Padrões](40--tech-manual/20--project-architecture-patterns/README.md)** detalha nossos padrões, divididos em subpastas:*   **[Backend Patterns](40--tech-manual/20--project-architecture-patterns/backend-patterns/README.md)**: **[Controllers](40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md)**, **[Services](40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)**, **[Repositories](40--tech-manual/20--project-architecture-patterns/backend-patterns/repositories.md)**.
-    *   **[Database Patterns](40--tech-manual/20--project-architecture-patterns/database-patterns/README.md)**: **[Migrations](40--tech-manual/20--project-architecture-patterns/database-patterns/migrations.md)**, Seeders, **[Multi-tenancy](40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**.
-    *   **[Frontend Patterns](40--tech-manual/20--project-architecture-patterns/frontend-patterns/README.md)**: **[Vue](55--tech-stack/vue.md)**, **[Pinia](55--tech-stack/pinia.md)**, Componentes.
-    *   **[Test Patterns](40--tech-manual/20--project-architecture-patterns/tests-patterns/README.md)**: Estratégias e padrões de Testes (**[Unitários](40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md)**, **[E2E](40--tech-manual/20--project-architecture-patterns/tests-patterns/playwright.md)**).Unitários, E2E.
-*   **Entidades**: O Dicionário de Dados fica em **[Entidades](40--tech-manual/40--entities/README.md)**. Inclui guias como **[Criar Nova Entidade](40--tech-manual/40--entities/11--new-entity-guide.md)** e a **[Lista de Páginas](40--tech-manual/40--entities/22--entity-page-list.md)**. A pasta **[Entities Detail](40--tech-manual/40--entities/entities/)** detalha cada Model (Ex: **[Patient](40--tech-manual/40--entities/entities/patient.entity.md)**, **[Appointment](40--tech-manual/40--entities/entities/appointment.entity.md)**, **[Business](40--tech-manual/40--entities/entities/business.entity.md)**).
+/README.md)**. Inclui guias como **[Criar Nova Entidade](40--tech-manual/40--entities/11--new-entity-guide.md)** e a **[Lista de Páginas](40--tech-manual/40--entities/22--entity-page-list.md)**. A pasta **[Entities Detail](40--tech-manual/40--entities/entities/)** detalha cada Model (Ex: **[Patient](40--tech-manual/40--entities/entities/patient.entity.md)**, **[Appointment](40--tech-manual/40--entities/entities/appointment.entity.md)**, **[Business](40--tech-manual/40--entities/entities/business.entity.md)**).
 *   **DevOps**: Infraestrutura e deploy são cobertos em **[DevOps](40--tech-manual/50--devops/README.md)**, incluindo o **[Blueprint do Render](40--tech-manual/50--devops/render-blueprint.md)**.
 *   **Suporte**: **[Erros Conhecidos](40--tech-manual/60--known-errors/README.md)** e **[Débitos Técnicos](40--tech-manual/80--backlog/README.md)**.
 
@@ -178,90 +114,7 @@ O coração da documentação para desenvolvedores. Inicie pelo **[Manual Técni
 > *   **[Lookups e Enums](40--tech-manual/00--lookups.md)**: Tabelas auxiliares.
 > *   **[Sync Endpoints](40--tech-manual/20--project-architecture-patterns/backend-patterns/sync-endpoints.md)**: Estratégia Offline-First.
 
-### [`55--tech-stack`](55--tech-stack/) (Tecnologias)
-Explicação detalhada de cada ferramenta da nossa stack. Veja o **[Tech Stack README](55--tech-stack/README.md)** geral.
-*   **Backend**: **[Laravel](55--tech-stack/laravel.md)**, **[PHP](55--tech-stack/php.md)**, **[Sanctum](55--tech-stack/laravel-sanctum.md)**, **[Orion](55--tech-stack/laravel-orion.md)**, **[MailerSend](55--tech-stack/mailersend.md)**, **[Flysystem S3](55--tech-stack/flysystem-s3.md)**.
-*   **Frontend**: **[Vue.js](55--tech-stack/vue.md)**, **[TypeScript](55--tech-stack/typescript.md)**, **[Inertia](55--tech-stack/inertia.md)**, **[Tailwind CSS](55--tech-stack/tailwind-css.md)**, **[Ant Design Vue](55--tech-stack/ant-design-vue.md)**, **[Pinia](55--tech-stack/pinia.md)**, **[TanStack Query](55--tech-stack/tanstack-query.md)**, **[Vee-Validate/Zod](55--tech-stack/vee-validate-zod.md)**, **[ApexCharts](55--tech-stack/apexcharts.md)**, **[FullCalendar](55--tech-stack/fullcalendar.md)**, **[Day.js](55--tech-stack/dayjs.md)**.
-*   **Dados & QA**: **[PostgreSQL](55--tech-stack/postgresql.md)**, **[Redis](55--tech-stack/redis.md)**, **[Playwright](55--tech-stack/playwright.md)**, **[Vitest](55--tech-stack/vitest.md)**, **[PHPUnit](55--tech-stack/phpunit.md)**.
-
-### [`70--external`](70--external/) (Externos)
-Recursos e referências externas ao projeto. Contém o **[README Externo](70--external/README.md)** e arquivos auxiliares como a collection do Postman.
-
-### [`80--analyses-wip`](80--analyses-wip/) (Análises em Progresso)
-Espaço reservado para estudos temporários. Neste momento o diretório contém apenas o plano **[`AI-COMETA--PLAN-20251229-work-in-new-tasks.md`](80--analyses-wip/AI-COMETA--PLAN-20251229-work-in-new-tasks.md)**. Documentos de análise são efêmeros: quando um estudo é concluído, o arquivo correspondente é movido para a task relacionada ou arquivado, portanto nem sempre existirão todos os relatórios citados em versões anteriores.
-
-### [`90--legacies`](90--legacies/) (Legado)
-Acervo histórico do projeto. **[README Legado](90--legacies/README.md)**.
-*   **Histórico**: Diagramas antigos (**[ERD Database](90--legacies/history/DATABASE_ERD.md)**), análises de segurança e tabelas.
-*   **Sistema React Antigo**: Dumps SQL e schemas do sistema anterior.
-
-### [`99--tmps`](99--tmps/) (Temporários)
-Arquivos temporários e descartáveis. **[README Temp](99--tmps/README.md)** e configurações efêmeras.
-
-### [`doc-templates`](doc-templates/) (Modelos)
-Templates padronizados para manter a consistência da documentação. **[README Templates](../.ai-doc/templates/README.md)**.
-Modelos disponíveis: **[Readme de Pasta](../.ai-doc/templates/TPL--DOC--folder-readme.md)**, **[Entidade](../.ai-doc/templates/TPL--DOC--entity.md)**, **[Padrão Técnico](../.ai-doc/templates/TPL--DOC--tech-pattern.md)**, **[Tarefa/Feature](../.ai-doc/templates/TPL--TASK--feature.md)**, **[RFC/Análise](../.ai-doc/templates/TPL--DOC--analysis-rfc.md)**, **[Guia do Usuário](../.ai-doc/templates/TPL--DOC--user-guide.md)**, **[Bug/Erro](../.ai-doc/templates/TPL--TASK--bug-fix.md)**.
-
----
-
-## 🗺️ Mapa da Documentação
-
-Abaixo, a estrutura completa em árvore da nossa documentação:
-
-- **[`docs/`](../docs/)**
-    - **[`00--intro/`](00--intro/)** _(Introdução e Guias Básicos)_
-        - [`README.md`](00--intro/README.md): Visão geral, boas-vindas e primeiros passos na documentação.
-        - [`ai-agent-tone.md`](00--intro/ai-agent-tone.md): Diretrizes de personalidade e tom para Agentes de IA.
-        - [`ai-agents-strategy-and-rules.md`](00--intro/ai-agents-strategy-and-rules.md): Protocolos de manutenção, atualização e governança da documentação.
-        - [`ai-agents-mcp-recommendations.md`](00--intro/ai-agents-mcp-recommendations.md): Boas práticas para agentes operando via MCP (Model Context Protocol).
-        - [`ai-agents-ui-guide.md`](00--intro/ai-agents-ui-guide.md): Guia de UI/UX e componentes visuais para desenvolvimento assistido.
-        - [`legacy-index.md`](00--intro/legacy-index.md): Índice rápido para navegar por materiais históricos.
-    - **[`tasks/`](../.ai-doc/tasks/)** _(Gestão de Projetos e Kanban)_
-        - [`README.md`](../.ai-doc/tasks/README.md): Explicação do fluxo de trabalho e gerenciamento de tarefas.
-        - **[`33--in-dev/`](../.ai-doc/tasks/33--in-dev/)**: Tarefas atualmente em desenvolvimento (WIP).
-        - **[`55--new/`](../.ai-doc/tasks/55--new/)**: Backlog, novas solicitações e ideias futuras.
-        - **[`77--done/`](../.ai-doc/tasks/77--done/)**: Histórico de tarefas concluídas e entregues.
-    - **[`20--changelog/`](20--changelog/)** _(Registro de Mudanças)_
-        - [`README.md`](20--changelog/README.md): Histórico de versões, releases e atualizações do sistema.
-    - **[`30--user-manual/`](30--user-manual/)** _(Documentação para Usuários Finais)_
-        - [`README.md`](30--user-manual/README.md): Índice do manual do usuário.
-        - [`00--getting-started.md`](30--user-manual/00--getting-started.md): Guia de primeiros passos para novos usuários.
-        - **[`33--flows/`](30--user-manual/33--flows/)**: Documentação detalhada de fluxos de uso (ex: Agendamento).
-    - **[`40--tech-manual/`](40--tech-manual/)** _(Manual Técnico e Arquitetura)_
-        - [`README.md`](40--tech-manual/README.md): Visão geral técnica e mapa do manual técnico.
-        - [`00--nomenclatura.md`](40--tech-manual/00--nomenclatura.md): Convenções de nomes para código, banco de dados e arquivos.
-        - [`i18n.md`](40--tech-manual/i18n.md): Guia de Internacionalização e tradução.
-        - **[`20--project-architecture-patterns/`](40--tech-manual/20--project-architecture-patterns/)** _(Padrões de Arquitetura)_
-            - [`README.md`](40--tech-manual/20--project-architecture-patterns/README.md): Índice de padrões arquiteturais.
-            - **[`backend-patterns/`](40--tech-manual/20--project-architecture-patterns/backend-patterns/)**: Padrões de Backend (Controllers, Services, Repositories).
-            - **[`database-patterns/`](40--tech-manual/20--project-architecture-patterns/database-patterns/)**: Padrões de Banco de Dados (Migrations, Seeders, Multi-tenancy).
-            - **[`frontend-patterns/`](40--tech-manual/20--project-architecture-patterns/frontend-patterns/)**: Padrões de Frontend (Vue, Pinia, Componentes).
-            - **[`tests-patterns/`](40--tech-manual/20--project-architecture-patterns/tests-patterns/)**: Estratégias e padrões de Testes (Unitários, E2E).
-        - **[`40--entities/`](40--tech-manual/40--entities/)** _(Dicionário de Dados)_
-            - [`README.md`](40--tech-manual/40--entities/README.md): Índice e mapa de relacionamento das entidades.
-            - [`11--new-entity-guide.md`](40--tech-manual/40--entities/11--new-entity-guide.md): Guia passo-a-passo para criar novas entidades.
-            - [`22--entity-page-list.md`](40--tech-manual/40--entities/22--entity-page-list.md): Mapeamento de Entidades vs Páginas do Sistema.
-            - **[`entities/`](40--tech-manual/40--entities/entities/)**: Documentação detalhada de cada entidade (Model).
-                - [`anamnesis.entity.md`](40--tech-manual/40--entities/entities/anamnesis.entity.md): Fichas de Anamnese.
-                - [`appointment.entity.md`](40--tech-manual/40--entities/entities/appointment.entity.md): Agendamentos e Consultas.
-                - [`business.entity.md`](40--tech-manual/40--entities/entities/business.entity.md): Clínicas (Tenants).
-                - [`business_unit.entity.md`](40--tech-manual/40--entities/entities/business_unit.entity.md): Unidades de Negócio.
-                - [`doc.entity.md`](40--tech-manual/40--entities/entities/doc.entity.md): Documentos e Arquivos (GED).
-                - [`lookup.entity.md`](40--tech-manual/40--entities/entities/lookup.entity.md): Tabelas Auxiliares e Dicionários.
-                - [`market_vertical.entity.md`](40--tech-manual/40--entities/entities/market_vertical.entity.md): Segmentos de Mercado.
-                - [`membership.entity.md`](40--tech-manual/40--entities/entities/membership.entity.md): Vínculo Usuário-Clínica.
-                - [`module.entity.md`](40--tech-manual/40--entities/entities/module.entity.md): Módulos do Sistema.
-                - [`notification.entity.md`](40--tech-manual/40--entities/entities/notification.entity.md): Notificações do Sistema.
-                - [`patient.entity.md`](40--tech-manual/40--entities/entities/patient.entity.md): Pacientes.
-                - [`permission.entity.md`](40--tech-manual/40--entities/entities/permission.entity.md): Permissões de Acesso.
-                - [`plan.entity.md`](40--tech-manual/40--entities/entities/plan.entity.md): Planos e Assinaturas SaaS.
-                - [`role.entity.md`](40--tech-manual/40--entities/entities/role.entity.md): Papéis de Usuário.
-                - [`sale.entity.md`](40--tech-manual/40--entities/entities/sale.entity.md): Vendas e Orçamentos.
-                - [`sale_item.entity.md`](40--tech-manual/40--entities/entities/sale_item.entity.md): Itens de Venda.
-                - [`service.entity.md`](40--tech-manual/40--entities/entities/service.entity.md): Serviços Oferecidos.
-                - [`service_package.entity.md`](40--tech-manual/40--entities/entities/service_package.entity.md): Pacotes de Serviços.
-                - [`taxonomy.entity.md`](40--tech-manual/40--entities/entities/taxonomy.entity.md): Categorias e Classificações.
-                - [`transaction.entity.md`](40--tech-manual/40--entities/entities/transaction.entity.md): Transações Financeiras.
+tech-manual/40--entities/entities/transaction.entity.md): Transações Financeiras.
                 - [`user_professional.entity.md`](40--tech-manual/40--entities/entities/user_professional.entity.md): Profissionais de Saúde.
                 - [`users.entity.md`](40--tech-manual/40--entities/entities/users.entity.md): Usuários do Sistema.
                 - [`work_schedule.entity.md`](40--tech-manual/40--entities/entities/work_schedule.entity.md): Escalas de Trabalho.
@@ -319,17 +172,17 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
     - **[`99--tmps/`](99--tmps/)** _(Temporários)_
         - [`README.md`](99--tmps/README.md): Área de arquivos temporários e descartáveis.
         - [`theme.json`](99--tmps/theme.json): Configuração de tema temporária.
-    - **[`.ai-doc/templates/`](../.ai-doc/templates/)** _(Templates)_
-        - [`README.md`](../.ai-doc/templates/README.md): Guia de uso dos templates.
-        - [`TPL--DOC--folder-readme.md`](../.ai-doc/templates/TPL--DOC--folder-readme.md): Template para README de diretório.
-        - [`TPL--DOC--entity.md`](../.ai-doc/templates/TPL--DOC--entity.md): Template para documentação de Entidade.
-        - [`TPL--DOC--tech-pattern.md`](../.ai-doc/templates/TPL--DOC--tech-pattern.md): Template para Padrão Técnico.
-        - [`TPL--TASK--feature.md`](../.ai-doc/templates/TPL--TASK--feature.md): Template para Tarefa ou Feature.
-        - [`TPL--DOC--analysis-rfc.md`](../.ai-doc/templates/TPL--DOC--analysis-rfc.md): Template para RFC ou Análise Técnica.
-        - [`TPL--DOC--user-guide.md`](../.ai-doc/templates/TPL--DOC--user-guide.md): Template para Guia do Usuário.
-        - [`TPL--TASK--bug-fix.md`](../.ai-doc/templates/TPL--TASK--bug-fix.md): Template para Relatório de Bug/Erro.
-        - [`TPL--DOC--business-rule.md`](../.ai-doc/templates/TPL--DOC--business-rule.md): Template para Regra de Negócio.
-        - [`TPL--DOC--tech-stack.md`](../.ai-doc/templates/TPL--DOC--tech-stack.md): Template para Item de Stack Tecnológica.
+    - **[`.ai-doc/ai-modules/___templates/assets/`](../.ai-doc/ai-modules/___templates/assets/)** _(Templates)_
+        - [`README.md`](../.ai-doc/ai-modules/___templates/assets/README.md): Guia de uso dos templates.
+        - [`TPL--DOC--folder-readme.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md): Template para README de diretório.
+        - [`TPL--DOC--entity.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md): Template para documentação de Entidade.
+        - [`TPL--DOC--tech-pattern.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md): Template para Padrão Técnico.
+        - [`TPL--TASK--feature.md`](../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md): Template para Tarefa ou Feature.
+        - [`TPL--DOC--analysis-rfc.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md): Template para RFC ou Análise Técnica.
+        - [`TPL--DOC--user-guide.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md): Template para Guia do Usuário.
+        - [`TPL--TASK--bug-fix.md`](../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md): Template para Relatório de Bug/Erro.
+        - [`TPL--DOC--business-rule.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md): Template para Regra de Negócio.
+        - [`TPL--DOC--tech-stack.md`](../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md): Template para Item de Stack Tecnológica.
 ---
 
 <div align="center">

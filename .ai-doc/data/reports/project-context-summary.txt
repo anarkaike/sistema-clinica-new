@@ -1,0 +1,375 @@
+PROJECT CONTEXT SUMMARY
+Generated: 2026-01-04T23:44:14.940Z
+----------------------------------------
+
+### 1. Project State
+Laravel: ^12.0
+Vue: ^3.5.24
+PHP: ^8.2
+Node: v22.14.0
+
+### 2. Git Status
+Branch: master
+Last Commit: 944c979 - ``` docs(ai-doc): refine report tools, footer template and workflow references (25 minutes ago)
+
+### 3. High-Level Structure
+📄 AGENTS.md
+📄 CLAUDE.md
+📄 Dockerfile
+📄 GEMINI.md
+📄 README.md
+📄 all_tests_output.txt
+📄 all_tests_result.txt
+📁 api/
+  📄 index.php
+📁 app/
+  📁 Console/
+    📁 Commands/
+  📁 Domain/
+    📁 Integrations/
+  📁 Events/
+  📁 Exceptions/
+  📁 Facades/
+  📁 Helpers/
+  📁 Http/
+    📁 Controllers/
+    📁 Middleware/
+    📁 Requests/
+    📁 Resources/
+    📁 Traits/
+  📁 Jobs/
+  📁 Listeners/
+  📁 Logging/
+    📁 Taps/
+  📁 Mail/
+  📁 Mcp/
+    📁 Servers/
+    📁 Tools/
+  📁 Models/
+    📁 Concerns/
+    📁 Traits/
+  📁 Notifications/
+  📁 Observers/
+  📁 Policies/
+    📁 Concerns/
+  📁 Providers/
+  📁 Repositories/
+    📁 Contracts/
+  📁 Services/
+    📁 Ai/
+    📁 Cache/
+    📁 Integrations/
+    📁 Logs/
+  📁 Support/
+  📁 Webhooks/
+    📁 Evolution/
+📄 artisan
+📄 boost.json
+📁 bootstrap/
+  📄 app.php
+  📁 cache/
+  📄 providers.php
+📄 composer.json
+📄 composer.lock
+📁 conf/
+  📁 nginx/
+📁 config/
+  📄 ai.php
+  📄 app.php
+  📄 auth.php
+  📄 cache.php
+  📄 database.php
+  📄 filesystems.php
+  📄 localization.php
+  📄 logging.php
+  📄 mail.php
+  📄 orion.php
+  📄 queue.php
+  📄 sanctum.php
+  📄 services.php
+  📄 session.php
+  📄 view.php
+📁 coverage/
+  📄 base.css
+  📄 block-navigation.js
+  📄 clover.xml
+  📄 coverage-final.json
+  📄 favicon.png
+  📄 index.html
+  📄 prettify.css
+  📄 prettify.js
+  📄 sort-arrow-sprite.png
+  📄 sorter.js
+  📁 ui/
+    📁 buttons/
+📁 database/
+  📁 factories/
+  📁 migrations/
+  📁 seeders/
+📄 docker-compose.yml
+📁 docs/
+  📁 30--user-manual/
+    📁 33--flows/
+  📁 40--tech-manual/
+    📁 20--project-architecture-patterns/
+    📁 40--entities/
+    📁 41--ia/
+    📁 50--devops/
+    📁 50--testing/
+    📁 60--known-errors/
+    📁 80--backlog/
+  📁 55--tech-stack/
+  📁 70--external/
+  📁 80--analyses-wip/
+  📁 85--backlog/
+  📁 90--legacies/
+    📁 history/
+    📁 legacy-system-react/
+  📁 99--metrics/
+  📁 99--tmps/
+    📁 contexts/
+  📄 README.md
+  📄 changelog.json
+📁 exemplos/
+  📄 task-valida.md
+📄 files_to_keep.txt
+📄 jsconfig.json
+📄 list_routes.php
+📄 logfile
+📄 opencode.json
+📄 openmemory.md
+📄 package-lock.json
+📄 package.json
+📄 phpunit.xml
+📁 playwright-report/
+  📄 index.html
+📄 playwright.config.ts
+📄 playwright.noserver.config.ts
+📄 pnpm-lock.yaml
+📁 public/
+  📁 assets/
+    📁 assets/
+  📁 build/
+    📁 assets/
+  📁 changelog-images/
+  📄 favicon.ico
+  📄 index.php
+  📄 openapi.json
+  📄 robots.txt
+  📄 swagger.html
+📄 render.yaml
+📁 resources/
+  📁 css/
+    📁 __tests__/
+  📁 js/
+    📁 Layouts/
+    📁 Pages/
+    📁 __tests__/
+    📁 app/
+    📁 bootstrap/
+    📁 common/
+    📁 components/
+    📁 composables/
+    📁 i18n/
+    📁 modules/
+    📁 services/
+    📁 stores/
+    📁 test/
+    📁 utils/
+  📁 lang/
+    📁 de_DE/
+    📁 en/
+    📁 es_ES/
+    📁 fr_FR/
+    📁 it_IT/
+    📁 ja_JP/
+    📁 pt_BR/
+    📁 zh_CN/
+  📄 theme.json
+  📁 views/
+    📁 emails/
+📁 routes/
+  📄 api.php
+  📄 console.php
+  📄 web.php
+📁 scripts/
+  📄 00-laravel-deploy.sh
+  📄 cli-simple.mjs
+  📄 cli.mjs
+  📄 fresh-env.sh
+  📄 generate-phpunit-failure-tasks.php
+  📁 lib/
+    📁 parsers/
+    📁 validators/
+  📄 list_tables.php
+  📄 package.json
+  📄 replace-i18n.js
+  📄 sync-i18n.js
+  📁 test/
+📄 sistema_clinica
+📁 storage/
+  📁 app/
+    📁 private/
+    📁 public/
+  📁 framework/
+    📁 cache/
+    📁 sessions/
+    📁 testing/
+    📁 views/
+  📁 logs/
+  📁 pail/
+📁 test-results/
+  📁 auth-login-comprehensive-L-05ef3-fazer-login-via-tecla-Enter-chromium/
+  📁 auth-login-comprehensive-L-05ef3-fazer-login-via-tecla-Enter-chromium-no-auth/
+  📁 auth-login-comprehensive-L-38173-enha-mínima-de-8-caracteres-chromium/
+  📁 auth-login-comprehensive-L-38173-enha-mínima-de-8-caracteres-chromium-no-auth/
+  📁 auth-login-comprehensive-L-4bbaa--definir-business-na-sessão-chromium/
+  📁 auth-login-comprehensive-L-4bbaa--definir-business-na-sessão-chromium-no-auth/
+  📁 auth-login-comprehensive-L-544b6-são-após-login-bem-sucedido-chromium/
+  📁 auth-login-comprehensive-L-544b6-são-após-login-bem-sucedido-chromium-no-auth/
+  📁 auth-login-comprehensive-L-662aa-ina-de-recuperação-de-senha-chromium/
+  📁 auth-login-comprehensive-L-662aa-ina-de-recuperação-de-senha-chromium-no-auth/
+  📁 auth-login-comprehensive-L-8a129-gar-para-página-de-registro-chromium/
+  📁 auth-login-comprehensive-L-8a129-gar-para-página-de-registro-chromium-no-auth/
+  📁 auth-login-comprehensive-L-a51b2-dar-campo-email-obrigatório-chromium/
+  📁 auth-login-comprehensive-L-a51b2-dar-campo-email-obrigatório-chromium-no-auth/
+  📁 auth-login-comprehensive-L-c06c3-r-login-com-senha-incorreta-chromium/
+  📁 auth-login-comprehensive-L-c06c3-r-login-com-senha-incorreta-chromium-no-auth/
+  📁 auth-login-comprehensive-L-c9d74-redirecionar-para-dashboard-chromium/
+  📁 auth-login-comprehensive-L-c9d74-redirecionar-para-dashboard-chromium-no-auth/
+  📁 auth-login-comprehensive-L-e0565-er-login-com-email-inválido-chromium/
+  📁 auth-login-comprehensive-L-e0565-er-login-com-email-inválido-chromium-no-auth/
+  📁 auth-login-comprehensive-L-ee37c-branding-quando-disponíveis-chromium-no-auth/
+  📁 auth-login-comprehensive-L-f3908-entar-fazer-login-novamente-chromium/
+  📁 auth-login-comprehensive-L-f3908-entar-fazer-login-novamente-chromium-no-auth/
+  📁 auth-login-comprehensive-L-f7bef-g-durante-processo-de-login-chromium/
+  📁 auth-login-comprehensive-L-f7bef-g-durante-processo-de-login-chromium-no-auth/
+  📁 auth-login-comprehensive-L-fa22a-dar-campo-senha-obrigatório-chromium/
+  📁 auth-login-comprehensive-L-fa22a-dar-campo-senha-obrigatório-chromium-no-auth/
+  📁 auth-login-register-Tela-d-26082-n-com-credenciais-inválidas-chromium-no-auth/
+  📁 auth-login-register-Tela-d-31920-m-novo-business-com-sucesso-chromium-no-auth/
+  📁 auth-login-register-Tela-d-35f10-rios-no-formulário-de-login-chromium-no-auth/
+  📁 auth-login-register-Tela-d-3e517-ra-o-formulário-de-registro-chromium-no-auth/
+  📁 auth-login-register-Tela-d-4d553-s-no-formulário-de-registro-chromium-no-auth/
+  📁 auth-login-register-Tela-d-57f84-ágina-de-login-corretamente-chromium-no-auth/
+  📁 auth-login-register-Tela-d-639ca-rmação-de-senha-no-registro-chromium-no-auth/
+  📁 auth-login-register-Tela-d-d43f9-ormato-de-email-no-registro-chromium-no-auth/
+  📁 auth-login-register-Tela-d-d9f18-gin-com-credenciais-válidas-chromium-no-auth/
+  📁 auth-password-reset-compre-1aec7--quando-token-está-expirado-chromium-no-auth/
+  📁 auth-password-reset-compre-50719-o-de-senha-com-email-válido-chromium-no-auth/
+  📁 auth-password-reset-compre-5909c-ir-formulário-de-nova-senha-chromium-no-auth/
+  📁 auth-password-reset-compre-5c0c8-ração-com-email-inexistente-chromium-no-auth/
+  📁 auth-password-reset-compre-60da2--obrigatório-na-solicitação-chromium-no-auth/
+  📁 auth-password-reset-compre-7b76b--solicitação-de-recuperação-chromium-no-auth/
+  📁 auth-password-reset-compre-9d7ca-fazer-login-automaticamente-chromium-no-auth/
+  📁 auth-password-reset-compre-9ffc3-rro-quando-token-é-inválido-chromium-no-auth/
+  📁 auth-password-reset-compre-b6c92-gin-a-partir-da-recuperação-chromium-no-auth/
+  📁 auth-password-reset-compre-cb311--solicitação-de-recuperação-chromium-no-auth/
+  📁 auth-register-comprehensiv-02cbc-brigatórios-simultaneamente-chromium-no-auth/
+  📁 auth-register-comprehensiv-02f07--erro-de-rede-graciosamente-chromium-no-auth/
+  📁 auth-register-comprehensiv-03adf--nome-muito-longo-truncado--chromium-no-auth/
+  📁 auth-register-comprehensiv-55323-todos-os-campos-preenchidos-chromium-no-auth/
+  📁 auth-register-comprehensiv-71525-liciosa-no-nome-do-business-chromium-no-auth/
+  📁 auth-register-comprehensiv-77a74-io-ao-navegar-entre-páginas-chromium-no-auth/
+  📁 auth-register-comprehensiv-82a2b-formato-de-email-do-usuário-chromium-no-auth/
+  📁 auth-register-comprehensiv-a10b4-e-loading-durante-submissão-chromium-no-auth/
+  📁 auth-register-comprehensiv-a134b-enha-mínima-de-8-caracteres-chromium-no-auth/
+  📁 auth-register-comprehensiv-b191f--após-registro-bem-sucedido-chromium-no-auth/
+  📁 auth-register-comprehensiv-b2626-ejeitar-senha-muito-simples-chromium-no-auth/
+  📁 auth-register-comprehensiv-b3e94-ome-do-business-obrigatório-chromium-no-auth/
+  📁 auth-register-comprehensiv-bad6e-ness-com-nome-mínimo-válido-chromium-no-auth/
+  📁 auth-register-comprehensiv-be8d7-gistrar-com-email-duplicado-chromium-no-auth/
+  📁 auth-register-comprehensiv-bf826--nome-de-business-duplicado-chromium-no-auth/
+  📁 auth-register-comprehensiv-c5a64-de-erro-claras-e-acionáveis-chromium-no-auth/
+  📁 auth-register-comprehensiv-c8960-n-do-formulário-de-registro-chromium-no-auth/
+  📁 auth-register-comprehensiv-d81a9--após-registro-bem-sucedido-chromium-no-auth/
+  📁 auth-register-comprehensiv-f589a-alidar-confirmação-de-senha-chromium-no-auth/
+  📁 auth-register-login-flow-F-018c5-ico---logout---login-manual-chromium-no-auth/
+  📁 changelog-changelog-switch-0592c-witch-Lido-da-última-versão-chromium-no-auth/
+  📁 changelog-changelog-switch-07d2f-s-sem-afetar-outras-versões-chromium-no-auth/
+  📁 changelog-changelog-switch-10ae5--Testado-da-primeira-versão-chromium-no-auth/
+  📁 changelog-changelog-switch-30ffc-iferentes-independentemente-chromium-no-auth/
+  📁 changelog-changelog-switch-469f7-em-afetar-primeira-e-última-chromium-no-auth/
+  📁 changelog-changelog-switch-5dd9e-ch-Visto-da-primeira-versão-chromium-no-auth/
+  📁 changelog-changelog-switch-6e0d2-em-afetar-primeira-e-última-chromium-no-auth/
+  📁 changelog-changelog-switch-87edf-em-afetar-primeira-e-última-chromium-no-auth/
+  📁 changelog-changelog-switch-98285-s-sem-afetar-outras-versões-chromium-no-auth/
+  📁 changelog-changelog-switch-a8c4c-ch-Testado-da-última-versão-chromium-no-auth/
+  📁 changelog-changelog-switch-ab021-itch-Visto-da-última-versão-chromium-no-auth/
+  📁 changelog-changelog-switch-c2c66-ndo-o-changelog-não-carrega-chromium-no-auth/
+  📁 changelog-changelog-switch-cbac1-iferentes-independentemente-chromium-no-auth/
+  📁 changelog-changelog-switch-da03d-tch-Lido-da-primeira-versão-chromium-no-auth/
+  📁 changelog-changelog-switch-fbb36-iferentes-independentemente-chromium-no-auth/
+  📁 changelog-changelog-switch-fbb9f-s-sem-afetar-outras-versões-chromium-no-auth/
+  📁 lookups-lookup-components--0ac58--status-filter-from-lookups-chromium-no-auth/
+  📁 lookups-lookup-components--39af1-ns-are-translated-correctly-chromium-no-auth/
+  📁 lookups-lookup-components--6c37a--origin-filter-from-lookups-chromium-no-auth/
+  📁 lookups-lookup-components--a7083--persists-after-page-reload-chromium-no-auth/
+  📁 lookups-lookup-components--fc5f2-lter-options-are-selectable-chromium-no-auth/
+  📁 pages-pages-navigation-Nav-27ad9-s-e-renderizar-corretamente-chromium-no-auth/
+  📁 pages-pages-navigation-Nav-4162a-s-e-renderizar-corretamente-chromium-no-auth/
+  📁 pages-pages-navigation-Nav-74f6f-a-e-renderizar-corretamente-chromium-no-auth/
+  📁 pages-pages-navigation-Nav-8bfd8-as-principais-sem-problemas-chromium-no-auth/
+  📁 pages-pages-navigation-Nav-d40da-s-e-renderizar-corretamente-chromium-no-auth/
+  📁 services-service-create-mo-57796-viço-pelo-modal-em-services-chromium-no-auth/
+  📁 services-service-create-mo-958c9-cancelar-criação-de-serviço-chromium-no-auth/
+  📁 services-service-create-mo-f89b5--obrigatórios-no-formulário-chromium-no-auth/
+  📁 users-users-crud-Usuários--02212-com-os-elementos-principais-chromium-no-auth/
+  📁 users-users-crud-Usuários--0a66a-editar-um-usuário-existente-chromium-no-auth/
+  📁 users-users-crud-Usuários--164de--registros-não-relacionados-chromium-no-auth/
+  📁 users-users-crud-Usuários--50ad1-xcluir-um-usuário-existente-chromium-no-auth/
+  📁 users-users-crud-Usuários--cbd3a-mostrar-detalhes-adicionais-chromium-no-auth/
+  📁 users-users-crud-Usuários--cff2f-odal-e-encontrá-lo-na-lista-chromium-no-auth/
+  📁 users-users-registration-U-898ef--list-with-membership-badge-chromium-no-auth/
+📄 test_failures.txt
+📄 test_failures_2.txt
+📄 test_failures_3.txt
+📄 test_results.log
+📄 test_runner.sh
+📄 test_sqlite.php
+📁 tests/
+  📁 Concerns/
+  📄 CreatesApplication.php
+  📁 Feature/
+    📁 Api/
+    📁 Auth/
+    📁 Services/
+  📁 Integration/
+  📄 TestCase.php
+  📄 USER_REGISTRATION_CONTROLLER_TEST_RUN.md
+  📁 Unit/
+    📁 Http/
+    📁 Integrations/
+    📁 Models/
+    📁 Observers/
+    📁 Policies/
+    📁 Repositories/
+    📁 Requests/
+    📁 Resources/
+    📁 Services/
+    📁 Utils/
+  📄 color-palette-sync.spec.ts
+  📁 playwright/
+    📁 auth/
+    📁 changelog/
+    📁 factories/
+    📁 fixtures/
+    📁 lookups/
+    📁 multi-tenant/
+    📁 page-objects/
+    📁 pages/
+    📁 screenshots/
+    📁 services/
+    📁 users/
+    📁 utils/
+  📄 theme-components-css-vars.spec.ts
+  📄 theme-engine-aggregate.spec.ts
+📄 touch
+📄 tsconfig.json
+📄 vercel.json
+📄 vite.config.js
+📄 vitest.config.js
+📄 vitest.config.ts
+
+----------------------------------------
+End of Summary

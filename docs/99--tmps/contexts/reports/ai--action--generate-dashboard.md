@@ -12,10 +12,15 @@ Executar a análise estatística de todas as tasks do projeto e compilar um rela
     *   Informe: *"Iniciando compilação de métricas e geração de gráficos..."*
 
 2.  **Executar Script**
-    *   Rode o comando: `npm run ai:dashboard` (ou `node .ai-doc/scripts/reports/generate-dashboard.js`)
+    ```bash
+    npm run ai:dashboard
+    ```
+    - Roda `node .ai-doc/kernel/scripts/reports/generate-dashboard.js`.
+    - Fonte oficial: `.ai-doc/data/reports/dashboard-report.md`
+    - Espelho público automático: `docs/99--metrics/dashboard.md`
 
-3.  **Ler Resultado**
-    *   Após a execução, leia o arquivo gerado: `docs/99--metrics/dashboard.md`
+3.  **Validar Resultado**
+    * Conferir alertas, resumo executivo, gráfico Mermaid e lista de tasks recentes.
 
 4.  **Apresentar Resumo**
     *   Resuma os pontos principais encontrados (Total de Tasks, Velocity atual, Gargalos).

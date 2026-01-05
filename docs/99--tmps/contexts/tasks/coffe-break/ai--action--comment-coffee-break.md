@@ -10,11 +10,11 @@
 
 ### 1. 📍 Localização
 
-O arquivo alvo é: `.ai-doc/tasks/11--coffe-break/spaces/BREAK-ROOM.md`
+O arquivo alvo é: `.ai-doc/data/tasks/11--coffe-break/README.md`
 
 ### 2. 📝 Registro
 
-Adicione uma nova entrada no final do arquivo `BREAK-ROOM.md` seguindo o formato de chat:
+Adicione uma nova entrada no final do arquivo `README.md` seguindo o formato de chat:
 
 ```markdown
 ---

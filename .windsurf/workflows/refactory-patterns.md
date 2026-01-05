@@ -3,4 +3,4 @@
 - Se existir, dê continuidade na analise (se não crie), complementando ao máximo cada detalhe do arquivo, checando implementações reais nos códigos do projeto
 - Quando estiver completo, pergunte se quer transformar em task e se sim, execute /new-task-analysis (.windsurf/workflows/new-task-analysis.md) com arquivo de analysis criado 
 - Atualize todas as documentações relacionadas
-- Se já existe a task com esse nome na pasta .ai-doc/tasks/77--done ou .ai-doc/tasks/33--in-dev ou .ai-doc/tasks/55--new, deverá somar o conteudo de ambos arquivos no arquivo que ficará nas tasks e depois deletar o arquivo da analisis
+- Se já existe a task com esse nome na pasta .ai-doc/data/tasks/77--done ou .ai-doc/data/tasks/33--in-dev ou .ai-doc/data/tasks/55--backlog, deverá somar o conteudo de ambos arquivos no arquivo que ficará nas tasks e depois deletar o arquivo da analisis
