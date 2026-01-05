@@ -39,10 +39,10 @@ description: Fonte única sobre onde guardar e como consumir dados, templates e 
    - Ler `ai-package.json`, `ai-instructions.md`, `instruction.md` dos módulos ativos.
 2. **Contexto**
    - Checar `data/memory/project-state.json`, `tech-stack.md`, `user-preferences.md`.
-   - Verificar tasks em `data/tasks/33--in-dev/` e relatórios em `data/reports/`.
+   - Verificar tasks na fila única `data/tasks/` e relatórios em `data/reports/`.
 3. **Trabalho**
    - Para novas análises: `data/analysis/findings/` + template `tmp--global--doc-analysis-rfc.md`.
-   - Para tasks: mover plano para `data/tasks/33--in-dev/`, seguir checklist real.
+   - Para tasks: mover plano para `data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`, seguir checklist real.
    - Registrar decisões em `memory-log.md`/tasks/changelog conforme impacto.
 4. **Entrega & Sincronização**
    - Atualizar `data/changelog/changelog.json` quando concluir algo relevante.

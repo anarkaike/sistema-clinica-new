@@ -21,6 +21,8 @@ const templateMap = {
     proposal: 'tpl--proposal.md'
 };
 
+const CONTEXT_GRAPH_FILE = path.join(rootDir, '.ai-doc/data/context/context-graph.json');
+
 const options = parseArgs(process.argv.slice(2));
 const templateKey = options.template.toLowerCase();
 
@@ -79,10 +81,10 @@ function loadData(opts) {
     });
 
     if (opts.autoConsciousness) {
-        return ensureAutoConsciousness(payload);
+        payload = ensureAutoConsciousness(payload);
     }
 
-    return payload;
+    return enrichWithContext(payload);
 }
 
 function ensureAutoConsciousness(payload) {
@@ -172,4 +174,45 @@ function applySet(entry, target) {
         process.exit(1);
     }
     target[key] = value;
+}
+
+function enrichWithContext(payload) {
+    if (payload.CONTEXT_BLOCK) {
+        return payload;
+    }
+
+    try {
+        if (!fs.existsSync(CONTEXT_GRAPH_FILE)) {
+            payload.CONTEXT_BLOCK = '_Context graph indisponível._';
+            return payload;
+        }
+
+        const rawGraph = JSON.parse(fs.readFileSync(CONTEXT_GRAPH_FILE, 'utf-8'));
+        const nodes = new Map();
+        (rawGraph.nodes ?? []).forEach((node) => {
+            nodes.set(node.id, node);
+        });
+
+        const relevantEdges = (rawGraph.edges ?? [])
+            .filter((edge) => edge.relation === 'referencia' || edge.relation === 'contribui_para' || edge.relation === 'alinha_com')
+            .slice(0, 6);
+
+        if (!relevantEdges.length) {
+            payload.CONTEXT_BLOCK = '_Sem recomendações automáticas._';
+            return payload;
+        }
+
+        const lines = relevantEdges.slice(0, 5).map((edge) => {
+            const fromNode = nodes.get(edge.from) || { title: edge.from };
+            const toNode = nodes.get(edge.to) || { title: edge.to };
+            const impact = edge.impact ? ` (${edge.impact})` : '';
+            return `- **${fromNode.title ?? fromNode.id}** → ${toNode.title ?? toNode.id} _${edge.relation}_${impact}`;
+        });
+
+        payload.CONTEXT_BLOCK = lines.join('\n');
+        return payload;
+    } catch (error) {
+        payload.CONTEXT_BLOCK = `_Falha ao ler contexto (${error.message})._`;
+        return payload;
+    }
 }

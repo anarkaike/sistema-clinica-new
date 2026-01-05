@@ -67,7 +67,7 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 3. **Execução & Evidências** – ações realizadas, arquivos tocados (`@arquivo#L1-L20`), logs, comandos.
 4. **Decisões & Trade-offs** – motivos, impactos, alternativas descartadas.
 5. **Próximos Passos & Perguntas Abertas** – plano acionável + dúvidas para o usuário/time.
-6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/33--in-dev/...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
+6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
 7. **Auto Consciência** – bloco obrigatório listando insights de autoaperfeiçoamento (diagnósticos, correções futuras, automações ou tasks a criar) para mostrar a evolução contínua do agente.
 
 > Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.

@@ -14,7 +14,7 @@ type: action
 
 ### 1. 🔍 Seleção da Task
 
-1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/33--in-dev/`.
+1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/`.
 2.  Peça para o usuário selecionar qual task será trabalhada.
 
 ### 2. 📥 Contextualização

@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-05 16:04:18
+> **Data:** 2026-01-05 16:34:29
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 7 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 13 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **12** | **3** | **7** | **2** |
+| **15** | **6** | **13** | **3** |
 
 
 ---
@@ -36,7 +36,7 @@
 ```mermaid
 pie title Qualidade dos Docs
     "Conforme" : 9
-    "Com Violações" : 3
+    "Com Violações" : 6
 ```
 
 
@@ -46,6 +46,22 @@ pie title Qualidade dos Docs
 ## 📝 Detalhamento
 
 ### 🚨 Top 20 Arquivos Críticos
+
+<details>
+<summary>🔴 <b>analysis--scan-proactive--2026-01-05T19-07-53-223Z.md</b> [analysis-rfc] (4 E, 1 A)</summary>
+
+*Local: `data/analysis/findings/analysis--scan-proactive--2026-01-05T19-07-53-223Z.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [A001] **Seção de Contexto**: Deve explicar o cenário atual
+- [A002] **Análise Profunda**: Deve conter a análise técnica
+
+**Avisos:**
+- [A003] **Conclusão**: Deve conter conclusões ou recomendações
+
+</details>
 
 <details>
 <summary>🔴 <b>analysis--automation-insights-20260105.md</b> [analysis] (3 E, 1 A)</summary>
@@ -79,11 +95,31 @@ pie title Qualidade dos Docs
 <details>
 <summary>🔴 <b>AI-JAY--TASK-20260105--ai-doc-hardening-remediation.md</b> [task] (2 E, 0 A)</summary>
 
-*Local: `data/tasks/AI-JAY--TASK-20260105--ai-doc-hardening-remediation.md`*
+*Local: `data/tasks/done/AI-JAY--TASK-20260105--ai-doc-hardening-remediation.md`*
 
 **Erros:**
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
 - [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-JAY--TASK-20260105-zerar-lint-report.md</b> [auto-consciousness] (1 E, 0 A)</summary>
+
+*Local: `data/tasks/done/AI-JAY--TASK-20260105-zerar-lint-report.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-JAY--ANALYSIS-20260105-health-check-lint.md</b> [auto-consciousness] (1 E, 0 A)</summary>
+
+*Local: `data/analysis/AI-JAY--ANALYSIS-20260105-health-check-lint.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
 
 </details>
 
@@ -99,10 +135,47 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 7,
-    "warningCount": 2
+    "errorCount": 13,
+    "warningCount": 3
   },
   "topViolations": [
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/analysis/findings/analysis--scan-proactive--2026-01-05T19-07-53-223Z.md",
+      "filename": "analysis--scan-proactive--2026-01-05T19-07-53-223Z.md",
+      "violations": [
+        {
+          "ruleId": "G001",
+          "name": "Definição de Template",
+          "level": "error",
+          "desc": "O arquivo deve definir o tipo de template usado (metadata \"type\" ou \"template\")"
+        },
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "A001",
+          "name": "Seção de Contexto",
+          "level": "error",
+          "desc": "Deve explicar o cenário atual"
+        },
+        {
+          "ruleId": "A002",
+          "name": "Análise Profunda",
+          "level": "error",
+          "desc": "Deve conter a análise técnica"
+        },
+        {
+          "ruleId": "A003",
+          "name": "Conclusão",
+          "level": "warning",
+          "desc": "Deve conter conclusões ou recomendações"
+        }
+      ],
+      "type": "analysis-rfc"
+    },
     {
       "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/analysis/findings/analysis--automation-insights-20260105.md",
       "filename": "analysis--automation-insights-20260105.md",
@@ -160,7 +233,7 @@ pie title Qualidade dos Docs
       "type": "task"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260105--ai-doc-hardening-remediation.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-JAY--TASK-20260105--ai-doc-hardening-remediation.md",
       "filename": "AI-JAY--TASK-20260105--ai-doc-hardening-remediation.md",
       "violations": [
         {
@@ -177,6 +250,19 @@ pie title Qualidade dos Docs
         }
       ],
       "type": "task"
+    },
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-JAY--TASK-20260105-zerar-lint-report.md",
+      "filename": "AI-JAY--TASK-20260105-zerar-lint-report.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        }
+      ],
+      "type": "auto-consciousness"
     }
   ]
 }
