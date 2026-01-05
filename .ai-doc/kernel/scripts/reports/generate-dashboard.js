@@ -8,6 +8,7 @@ const TASKS_ROOT = path.join(PROJECT_ROOT, '.ai-doc/data/tasks');
 const TEMPLATE_FILE = path.join(PROJECT_ROOT, '.ai-doc/ai-modules/___reports/templates/tmp--reports--dashboard.md');
 const OUTPUT_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/reports/dashboard-report.md');
 const PUBLIC_OUTPUT_FILE = path.join(PROJECT_ROOT, 'docs/99--metrics/dashboard.md');
+const AUTO_CONSCIOUS_LOG = path.join(PROJECT_ROOT, '.ai-doc/data/reports/auto-consciousness-log.md');
 
 function ensureDir(filePath) {
     const dir = path.dirname(filePath);
@@ -103,6 +104,90 @@ function renderTemplate(template, context) {
     return template.replace(/{{(.*?)}}/g, (_, key) => context[key.trim()] ?? '');
 }
 
+function parseAutoConsciousLog() {
+    if (!fs.existsSync(AUTO_CONSCIOUS_LOG)) {
+        return {
+            totalEntries: 0,
+            totalTasks: 0,
+            totalAnalyses: 0,
+            latestEntries: [],
+        };
+    }
+
+    const content = fs.readFileSync(AUTO_CONSCIOUS_LOG, 'utf8');
+    const entries = content
+        .split(/^## /m)
+        .filter((chunk) => chunk.trim().length > 0)
+        .map((chunk) => chunk.trim());
+
+    let totalTasks = 0;
+    let totalAnalyses = 0;
+
+    const parsedEntries = entries.map((chunk) => {
+        const [headerLine, ...rest] = chunk.split('\n');
+        const timestamp = headerLine.split('·')[0]?.trim() || 'N/D';
+        const body = rest.join('\n');
+
+        const taskMatches = body.match(/Task:\s*@.+/g) || [];
+        const analysisMatches = body.match(/Analysis:\s*@.+/g) || [];
+
+        totalTasks += taskMatches.length;
+        totalAnalyses += analysisMatches.length;
+
+        return {
+            timestamp,
+            body,
+            tasks: taskMatches,
+            analyses: analysisMatches,
+        };
+    });
+
+    return {
+        totalEntries: parsedEntries.length,
+        totalTasks,
+        totalAnalyses,
+        latestEntries: parsedEntries.slice(0, 3),
+    };
+}
+
+function formatAutoConsciousSummary(metrics) {
+    if (metrics.totalEntries === 0) {
+        return '- 🤖 Sem registros de Auto Consciência no período.';
+    }
+
+    return [
+        `- Registros analisados: **${metrics.totalEntries}**`,
+        `- Tasks criadas automaticamente: **${metrics.totalTasks}**`,
+        `- Análises criadas automaticamente: **${metrics.totalAnalyses}**`,
+    ].join('\n');
+}
+
+function formatAutoConsciousDetails(metrics) {
+    if (metrics.latestEntries.length === 0) {
+        return '_Sem entradas recentes no log._';
+    }
+
+    return metrics.latestEntries
+        .map((entry) => {
+            const tasksList = entry.tasks.length
+                ? entry.tasks.map((line) => `    - ${line}`).join('\n')
+                : '    - Nenhuma task';
+            const analysesList = entry.analyses.length
+                ? entry.analyses.map((line) => `    - ${line}`).join('\n')
+                : '    - Nenhuma análise';
+
+            return `### ${entry.timestamp}
+- Tasks:
+${tasksList}
+- Análises:
+${analysesList}
+- Resumo:
+${entry.body.split('\n').slice(0, 3).join('\n')}
+`;
+        })
+        .join('\n');
+}
+
 function main() {
     console.log('📊 Gerando dashboard da fila única...');
     if (!fs.existsSync(TEMPLATE_FILE)) {
@@ -115,6 +200,8 @@ function main() {
     const statusCounts = groupCounts(tasks, 'status');
     const ownerCounts = groupCounts(tasks, 'owner', 'Sem owner');
 
+    const autoConsciousMetrics = parseAutoConsciousLog();
+
     const context = {
         REPORT_TITLE: 'Dashboard da Fila Única',
         DATE_TIME: new Date().toLocaleString(),
@@ -126,6 +213,8 @@ function main() {
         CONTEXT_ALERTS: formatAlerts(tasks),
         EXECUTIVE_SUMMARY: `- **Tasks ativas**: ${tasks.length}\n- **Owners ativos**: ${Object.keys(ownerCounts).length}\n- **Status principais**: ${Object.entries(statusCounts).map(([k, v]) => `${k} (${v})`).join(', ') || 'N/A'}`,
         MERMAID_CHARTS: buildMermaidPie(statusCounts),
+        AUTO_CONSCIOUS_SUMMARY: formatAutoConsciousSummary(autoConsciousMetrics),
+        AUTO_CONSCIOUS_DETAILS: formatAutoConsciousDetails(autoConsciousMetrics),
         DETAILED_CONTENT: formatDetailed(tasks),
         RAW_LOGS: JSON.stringify({ statusCounts, ownerCounts }, null, 2),
     };

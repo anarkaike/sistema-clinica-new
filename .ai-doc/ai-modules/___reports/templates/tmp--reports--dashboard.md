@@ -25,6 +25,13 @@
 
 ---
 
+## 🤖 Auto Consciência
+{{AUTO_CONSCIOUS_SUMMARY}}
+
+{{AUTO_CONSCIOUS_DETAILS}}
+
+---
+
 ## 📝 Detalhamento das Entregas
 {{DETAILED_CONTENT}}
 
