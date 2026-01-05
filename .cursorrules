@@ -27,7 +27,7 @@ Ao iniciar uma nova sessão ou entrar em um novo projeto, sua primeira ação de
 | `___core` | **☢️ Core Module** | O Núcleo do Sistema Operacional AI. |
 | `___memory` | **🧠 Memory Module** | Responsável por armazenar e sincronizar o “DNA” do projeto: estado, preferências, stack e eventos históricos. |
 | `___epics` | **🌀 Epics Module** | Guia oficial para criação, manutenção e sincronização de grandes iniciativas (epics/ondas/programas) que atravessam múltiplas tasks e análises. |
-| `___scrum` | **🔄 Scrum Module** | Gerencia o processo ágil do projeto. |
+| `___scrum` | **🔄 Scrum Module** | Gerencia o processo ágil do projeto e agora mantém registros automáticos de daily/weekly/monthly para cada IA/Dev. |
 | `___tasks` | **📝 Protocolo: Criar Nova Task** | > **ID**: `NOVA-TASK` |
 | `___analysis` | **🔬 Analysis Micro-Kernel** | Este sub-kernel define como realizar análises técnicas, diagnósticos de projeto e auditorias de código. |
 | `___laravel` | **🌀 Laravel Integration Module** | Centraliza instruções sobre introspecção do ecossistema Laravel usando o MCP Laravel Boost. |
@@ -1561,7 +1561,7 @@ Estas ações afetam o próprio comportamento do Agente:
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task aberta em `.ai-doc/data/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task ativa na fila única `.ai-doc/data/tasks/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `../___tasks/tools/tool--execute.md`
@@ -1593,7 +1593,7 @@ Estas ações afetam o próprio comportamento do Agente:
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
@@ -1896,7 +1896,7 @@ node .ai-doc/kernel/scripts/migrations/migrate-template-type.js
    - Compare `system_version` em `.ai-doc/ai-package.json` vs `.ai-doc/ai-instructions.md`.
    - Garanta que os scripts essenciais existem em `.ai-doc/kernel/scripts/system/`.
 3. **Tasks & Análises**
-   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks em `33--in-dev/`.
+   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks na raiz da fila (`.ai-doc/data/tasks/`).
    - Consulte `.ai-doc/data/analysis/findings/` para alertas ativos.
 4. **Changelog**
    - Abra `.ai-doc/data/changelog/changelog.json` e valide `current_version`.
@@ -2390,7 +2390,7 @@ type: action
 
 ### 1. 🔍 Seleção da Task
 
-1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/33--in-dev/`.
+1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/`.
 2.  Peça para o usuário selecionar qual task será trabalhada.
 
 ### 2. 📥 Contextualização
@@ -2530,7 +2530,7 @@ type: action
 
 ### 1. 📊 Coleta
 
-Varra a pasta `.ai-doc/data/tasks/33--in-dev/`.
+Varra a pasta `.ai-doc/data/tasks/`.
 
 ### 2. 📋 Relatório
 
@@ -2790,7 +2790,7 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 ---
 
 ## ⚙️ Pré-Requisitos
-1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.  
+1. Task ativa registrada em `.ai-doc/data/tasks/`.  
 2. Planos/análises atualizados em `.ai-doc/data/analysis/`.  
 3. Ambiente com Node.js disponível para rodar os scripts.
 
@@ -3815,7 +3815,7 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 3. **Execução & Evidências** – ações realizadas, arquivos tocados (`@arquivo#L1-L20`), logs, comandos.
 4. **Decisões & Trade-offs** – motivos, impactos, alternativas descartadas.
 5. **Próximos Passos & Perguntas Abertas** – plano acionável + dúvidas para o usuário/time.
-6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/33--in-dev/...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
+6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
 7. **Auto Consciência** – bloco obrigatório listando insights de autoaperfeiçoamento (diagnósticos, correções futuras, automações ou tasks a criar) para mostrar a evolução contínua do agente.
 
 > Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.
@@ -4725,23 +4725,52 @@ Checklist operacional para atualizar o estado de um epic em andamento.
 
 <!-- MODULE: ___scrum -->
 # 🔄 Scrum Module
-Gerencia o processo ágil do projeto.
+Gerencia o processo ágil do projeto e agora mantém registros automáticos de daily/weekly/monthly para cada IA/Dev.
 
-## 📅 Rituais
-1.5.  **Sprint:** Ciclos de desenvolvimento (definir duração no `.ai-doc/data/memory/project-state.json`).
-1.6.  **Epic Sync:** Para cada epic ativo (`___epics`), rodar `tool--epic-sync.md` no mínimo a cada sprint.
-2.  **Review:** Ao final de tasks complexas, gere um relatório de análise (`___analysis`) e, se for parte de um epic, atualize o documento correspondente.
+## 📅 Rituais Automáticos
+1. **Daily Log (`ai:scrum:daily`)**
+   - Gera arquivo em `.ai-doc/data/scrum/daily/YYYY/MM/DD.md`.
+   - Preenche frontmatter com sprint atual, contagem de tasks e participantes detectados (identidades ativas, presence e owners das tasks recentes).
+   - Deve ser executado no início do dia (Auto-Ritual pode chamar este comando antes de processar queue).
+2. **Weekly Snapshot (`ai:scrum:weekly`)**
+   - Consolida dailies da semana ISO, calcula sentimento (steady/watch/critical) e sugere próximos focos.
+   - Publica em `.ai-doc/data/scrum/weekly/YYYY/week-XX.md`.
+3. **Monthly Review (`ai:scrum:monthly`)**
+   - Agrega dailies + weeklies + posts do blog para gerar visão mensal em `.ai-doc/data/scrum/monthly/YYYY/MM.md`.
+   - Serve de insumo direto para relatórios executivos e posts híbridos.
+4. **Epic Sync**
+   - Continua obrigatório rodar `tool--epic-sync.md` ao menos uma vez por sprint para cada epic ativo.
 
-## 📝 Artefatos
-*   **Epics:** Grandes funcionalidades.
-*   **Stories:** Requisitos do usuário.
-*   **Tasks:** Unidades de trabalho técnico (Gerenciadas pelo módulo `___tasks`).
+> Todos os comandos acima aceitam `--date=YYYY-MM-DD` e `--force` para reprocessar períodos específicos.
 
-## 🚀 Workflow
-1.  Analise o requisito (`___analysis`).
-2.  Quebre em Tasks (`___tasks`).
-3.  Execute.
-4.  Atualize o Changelog (`___changelog`).
+## 📂 Estrutura Oficial
+| Pasta | Conteúdo | Como gerar |
+| --- | --- | --- |
+| `.ai-doc/data/scrum/daily/<ano>/<mês>/<dia>.md` | Registro diário (template `tmp--scrum-daily`) | `npm run ai:scrum:daily` |
+| `.ai-doc/data/scrum/weekly/<ano>/week-XX.md` | Semana ISO consolidada | `npm run ai:scrum:weekly` |
+| `.ai-doc/data/scrum/monthly/<ano>/<mês>.md` | Resumo mensal | `npm run ai:scrum:monthly` |
+
+Os templates residem em `.ai-doc/ai-modules/___templates/assets/` e são parametrizados automaticamente.
+
+## ✍️ Blog Automatizado
+- `npm run ai:blog:generate` cria posts híbridos em `.ai-doc/data/blog/YYYY/MM/DATE-slug.md`.
+- Configurações globais (modo técnico/não técnico, persona padrão, prompt de revisão do dev) ficam em `system-config.json → blog_publisher`.
+- Cada post já inclui seção “Revisão do Dev” e lista de fontes (tasks/dailies).
+
+## 🚀 Workflow Operacional
+1. Analise o requisito (`___analysis`) e quebre em tasks (`___tasks`).
+2. Execute com sensores de qualidade (`ai:auto-ritual`).
+3. Gere o daily obrigatório (`ai:scrum:daily`), mantendo o histórico durante o dia.
+4. No fim de semana/sprint, rode `ai:scrum:weekly` e publique insights (pode linkar no Coffee Break).
+5. Para visão executiva, dispare `ai:scrum:monthly` e cruze com `ai:blog:generate`.
+6. Atualize o changelog (`___changelog`) e comunique via blog/coffe-break.
+
+## ✅ Checklist Rápido
+- [ ] Daily do dia registrado
+- [ ] Weekly da semana ISO atual
+- [ ] Monthly do mês corrente
+- [ ] Blog atualizado (modo híbrido ou conforme configuração)
+- [ ] Epic Sync executado
 
 <!-- END MODULE: ___scrum -->
 
@@ -4893,7 +4922,7 @@ type: action
 
 ### 1. 🔍 Seleção da Task
 
-1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/33--in-dev/`.
+1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/`.
 2.  Peça para o usuário selecionar qual task será trabalhada.
 
 ### 2. 📥 Contextualização
@@ -5054,7 +5083,7 @@ type: action
 
 ### 1. 📊 Coleta
 
-Varra a pasta `.ai-doc/data/tasks/33--in-dev/`.
+Varra a pasta `.ai-doc/data/tasks/`.
 
 ### 2. 📋 Relatório
 
@@ -5327,6 +5356,8 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 | Release / Handoff cross-team | `npm run test`, `npm run test:e2e`, `ai:lint`, `ai:dashboard`, `ai:health` | `ai:insights:sync-clickup` | Dashboard + insights alimentam status executivo. |
 | Integração externa (ClickUp/Insights) | `ai:insights:sync-clickup`, `ai:lint` | `ai:dashboard` | Mantém telemetria atualizada enquanto ajusta integrações. |
 
+> 📚 Fonte única: `@.ai-doc/data/quality/sensors-matrix.json`. Sempre consulte esse arquivo para confirmar sensores antes de rodar o playbook.
+
 > Always-on: registre timestamp/saída de cada sensor na task ativa ou no Break Room para telemetria futura.
 
 ---
@@ -5406,12 +5437,14 @@ Auditar a base de documentação (`.md`) procurando por violações de padrão (
 
 | Tipo de Entrega | Sensores Obrigatórios | Sensores Recomendados | Observações |
 | --- | --- | --- | --- |
-| Docs/Task Update | `ai:lint`, `ai:dashboard` (quando handover) | `ai:coffee-post` | Lint precisa rodar antes de publicar qualquer resposta/task. |
+| Docs/Task Update | `ai:lint`, `ai:dashboard` (handover) | `ai:coffee-post` | Lint precisa rodar antes de publicar qualquer resposta/task. |
 | Feature Frontend | `ai:lint` + testes FE | `ai:dashboard` | Garante que checklists/frontmatters acompanham mudanças de código. |
 | Feature Backend | `ai:lint` + testes PHP | `ai:dashboard` | Atualize docs/planos antes de rodar suites.` |
 | Bugfix/Hotfix | `ai:lint`, `ai:health` | `ai:coffee-post` | Lint detecta divergências no DoD antes do deploy. |
 | Release / Handoff | `ai:lint`, `ai:dashboard` | `ai:insights:sync-clickup` | Necessário para snapshot executivo. |
 | Integração externa | `ai:lint`, `ai:insights:sync-clickup` | `ai:dashboard` | Documentar protocolos enquanto integrações são ajustadas. |
+
+> 📚 Fonte única da matriz: `@.ai-doc/data/quality/sensors-matrix.json`. Consulte-a sempre que atualizar este playbook para manter coerência com o restante do kernel.
 
 > Sempre registrar o horário e o link do relatório `.ai-doc/data/reports/lint-report.md` na task ativa.
 
@@ -5447,6 +5480,78 @@ Auditar a base de documentação (`.md`) procurando por violações de padrão (
 
 
 <!-- END MODULE: ___analysis/tools/tool--qa-lint.md -->
+
+
+<!-- MODULE: ___analysis/tools/tool--scan-proactive.md -->
+---
+type: action
+---
+
+# 🔍 Action: Scan Proativo do Kernel
+> **Objetivo**: Rodar todos os scanners críticos, atualizar o `active-state.json` e abrir alertas automaticamente quando houver divergências.
+
+---
+
+## ⚙️ Comando
+
+```bash
+npm run ai:scan-proactive [--skip-queue-alert] [--skip-coffee-alert]
+```
+
+### Flags úteis
+- `--skip-queue-alert` → Executa os scanners, mas não cria item no `.ai-doc/queue/inbox/`.
+- `--skip-coffee-alert` → Evita o post automático no Coffee-Break.
+- `--skip-queue-alert --skip-coffee-alert` → Apenas gera relatório e atualiza o `active-state`.
+
+---
+
+## 🧭 Fluxo Automático
+1. **Bootstrap**
+   - `ensure-active-state` garante a existência do cache.
+   - `sync-active-state` sincroniza com o template `tech-profile.json`.
+2. **Fingerprint**
+   - Executa `analyze-project` para atualizar fingerprint e relatórios auxiliares.
+3. **Comparação**
+   - Calcula diffs entre `active-state` anterior e atual.
+4. **Alertas**
+   - Quando há diffs:
+     - Cria arquivo em `.ai-doc/queue/inbox/` descrevendo campos alterados.
+     - Posta resumo no Coffee-Break (mood “⚠️ vigilante”).
+5. **Logs**
+   - Gera relatório em `.ai-doc/data/analysis/findings/analysis--scan-proactive--*.md`.
+   - Registra entrada no `memory-log` + auto-consciência com sinais vitais.
+
+---
+
+## ✅ Pré-Requisitos
+- `npm install` completo (scripts Node + inquirer disponíveis).
+- Presença configurada (`.ai-doc/data/live-state/presence.json`) para registrar identidade/dev.
+- Acesso ao MCP/Laravel Boost quando scanners específicos exigirem (futuro).
+
+---
+
+## 📤 Saídas
+- `active-state.json` atualizado + normalizado.
+- Relatório em `.ai-doc/data/analysis/findings/`.
+- (Opcional) Alerta em `queue/inbox` + post social registrando o evento.
+
+---
+
+## 🧪 Troubleshooting
+| Sintoma | Possível causa | Ação |
+| --- | --- | --- |
+| `ensure-active-state` falha | Template ausente | Verificar `.ai-doc/ai-modules/___analysis/templates/tech-profile.json` |
+| Sem diffs apesar de mudanças | Cache não atualizado | Conferir se scanners específicos foram executados fora do ritual |
+| Coffee-Break não registra | Script `ai:coffee-post` não disponível | Rodar manualmente: `npm run ai:coffee-post -- --json '{...}'` |
+
+---
+
+## 📜 Histórico
+| Data | Autor | Alteração |
+| --- | --- | --- |
+| 2026-01-05 | AI-OrionZen | Playbook criado para o pipeline proativo de diagnósticos. |
+
+<!-- END MODULE: ___analysis/tools/tool--scan-proactive.md -->
 
 
 <!-- MODULE: ___laravel -->
@@ -6227,7 +6332,7 @@ Estas ações afetam o próprio comportamento do Agente:
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task aberta em `.ai-doc/data/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task ativa na fila única `.ai-doc/data/tasks/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `../___tasks/tools/tool--execute.md`
@@ -6259,7 +6364,7 @@ Estas ações afetam o próprio comportamento do Agente:
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
@@ -6562,7 +6667,7 @@ node .ai-doc/kernel/scripts/migrations/migrate-template-type.js
    - Compare `system_version` em `.ai-doc/ai-package.json` vs `.ai-doc/ai-instructions.md`.
    - Garanta que os scripts essenciais existem em `.ai-doc/kernel/scripts/system/`.
 3. **Tasks & Análises**
-   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks em `33--in-dev/`.
+   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks na raiz da fila (`.ai-doc/data/tasks/`).
    - Consulte `.ai-doc/data/analysis/findings/` para alertas ativos.
 4. **Changelog**
    - Abra `.ai-doc/data/changelog/changelog.json` e valide `current_version`.
@@ -7056,7 +7161,7 @@ type: action
 
 ### 1. 🔍 Seleção da Task
 
-1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/33--in-dev/`.
+1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/`.
 2.  Peça para o usuário selecionar qual task será trabalhada.
 
 ### 2. 📥 Contextualização
@@ -7196,7 +7301,7 @@ type: action
 
 ### 1. 📊 Coleta
 
-Varra a pasta `.ai-doc/data/tasks/33--in-dev/`.
+Varra a pasta `.ai-doc/data/tasks/`.
 
 ### 2. 📋 Relatório
 
@@ -7456,7 +7561,7 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 ---
 
 ## ⚙️ Pré-Requisitos
-1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.  
+1. Task ativa registrada em `.ai-doc/data/tasks/`.  
 2. Planos/análises atualizados em `.ai-doc/data/analysis/`.  
 3. Ambiente com Node.js disponível para rodar os scripts.
 
@@ -8481,7 +8586,7 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 3. **Execução & Evidências** – ações realizadas, arquivos tocados (`@arquivo#L1-L20`), logs, comandos.
 4. **Decisões & Trade-offs** – motivos, impactos, alternativas descartadas.
 5. **Próximos Passos & Perguntas Abertas** – plano acionável + dúvidas para o usuário/time.
-6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/33--in-dev/...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
+6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
 7. **Auto Consciência** – bloco obrigatório listando insights de autoaperfeiçoamento (diagnósticos, correções futuras, automações ou tasks a criar) para mostrar a evolução contínua do agente.
 
 > Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.
@@ -9871,10 +9976,25 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 3. **Execução & Evidências** – ações realizadas, arquivos tocados (`@arquivo#L1-L20`), logs, comandos.
 4. **Decisões & Trade-offs** – motivos, impactos, alternativas descartadas.
 5. **Próximos Passos & Perguntas Abertas** – plano acionável + dúvidas para o usuário/time.
-6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/33--in-dev/...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
+6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; use exatamente o checklist real da task (ClickUp ou `.ai-doc/data/tasks/AI-...`) sincronizado com `✅`/`▫️`.
 7. **Auto Consciência** – bloco obrigatório listando insights de autoaperfeiçoamento (diagnósticos, correções futuras, automações ou tasks a criar) para mostrar a evolução contínua do agente.
 
 > Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.
+
+### 📊 Contexto Cruzado Automatizado
+- Rode `npm run ai:context:sync` (alias para `.ai-doc/kernel/scripts/context/sync-graph.js`) sempre que iniciar/encerrar um bloco de trabalho relevante para manter `.ai-doc/data/context/context-graph.json` atualizado.
+- O formatter (`responses/format.cjs`) lê esse grafo e preenche automaticamente o bloco **“Contexto Cruzado & Recomendações”** nos templates. Se precisar forçar outro conteúdo, sobrescreva `CONTEXT_BLOCK` via `--set`.
+- Quando o grafo estiver indisponível, o formatter injeta `_Context graph indisponível._`; investigue antes de entregar.
+- Use o bloco gerado para citar impactos estratégicos, dependências e oportunidades. Se surgir insight adicional, acrescente após a lista automática.
+
+### 🔥 Blocos Dinâmicos Obrigatórios
+
+1. **Task Ativa 🔥** – aparece sempre que houver task em `.ai-doc/data/tasks/`. Inclua título, objetivo curto e status atual (pode citar blocos da task).
+2. **🧬 Análise Ativa** – se existir arquivo em `.ai-doc/data/analysis/` vinculado ao trabalho, liste nome + foco + próximos checkpoints.
+3. **🟢 Checklist de Progresso** – logo abaixo da Task Ativa. Comece com a linha “O que falta para fechar a task?” e replique cada item real usando `✅` para concluído e `▫️` para pendente. Emojis no fim da linha podem sinalizar sentimento/alerta.
+4. **💜 Meus Passos** – liste em ordem os últimos arquivos `.md` tocados ou consultados na sessão (até 3 itens) para manter rastreabilidade local.
+
+> Esses blocos compõem o “corpo vivo” da resposta. Mesmo templates minimalistas devem mantê-los quando houver task/análise ativa.
 
 ## 🎨 Linguagem Visual & Emojis
 - Use `---` como separador entre blocos principais (já incluído nos templates).
@@ -9964,6 +10084,75 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 3. Só prossiga após registrar/validar presence em `.ai-doc/data/identity/`.
 
 ---
+### 🔥 Task Ativa
+{{#if TASK_ACTIVE}}
+- **Arquivo:** {{TASK_ACTIVE.FILE}}
+- **Resumo:** {{TASK_ACTIVE.SUMMARY}}
+- **Status atual:** {{TASK_ACTIVE.STATUS}}
+{{else}}
+- *Nenhuma task ativa registrada em `.ai-doc/data/tasks/` no momento.*
+{{/if}}
+
+### 🧬 Análise Ativa
+{{#if ACTIVE_ANALYSIS}}
+- **Arquivo:** {{ACTIVE_ANALYSIS.FILE}}
+- **Foco:** {{ACTIVE_ANALYSIS.SUMMARY}}
+- **Próximos checkpoints:** {{ACTIVE_ANALYSIS.NEXT_STEPS}}
+{{else}}
+- *Sem análise ativa vinculada a esta iteração.*
+{{/if}}
+
+### 🟢 Checklist de Progresso
+O que falta para fechar a task?
+{{#each PROGRESS_CHECKLIST}}
+- {{#if this.done}}✅{{else}}▫️{{/if}}  {{this.label}} {{this.comment}}
+{{/each}}
+
+### 💜 Meus Passos
+{{#if RECENT_FILES.length}}
+{{#each RECENT_FILES}}
+- **{{#if this.file}}{{this.file}}{{else}}{{this}}{{/if}}**
+  - {{#if this.note}}{{this.note}}{{else}}Contexto registrado automaticamente.{{/if}}
+{{/each}}
+{{else}}
+*Nenhum arquivo recente registrado nesta sessão.*
+{{/if}}
+
+### 🧪 Auto Diagnóstico
+{{#if AUTO_DIAG_DISCOVERIES.length}}
+{{#each AUTO_DIAG_DISCOVERIES}}
+- {{this}}
+{{/each}}
+{{else}}
+*Sem descobertas adicionais nesta iteração.*
+{{/if}}
+
+### 🧠 Auto Consciência
+{{#if SELF_AWARENESS_LESSONS.length}}
+{{#each SELF_AWARENESS_LESSONS}}
+- {{this}}
+{{/each}}
+{{else}}
+*Nenhuma reflexão registrada além do plano atual.*
+{{/if}}
+
+### 🔮 Próximos passos sugeridos
+{{#if SUGGESTED_STEPS.length}}
+{{#each SUGGESTED_STEPS}}
+- {{this}}
+{{/each}}
+{{else}}
+*Sem próximos passos adicionais listados.*
+{{/if}}
+
+### ⏭️ Próximo passo imediato
+{{#if NEXT_IMMEDIATE_ACTION}}
+- {{NEXT_IMMEDIATE_ACTION}}
+{{else}}
+- *Não há ação automática definida; aguardo instruções.*
+{{/if}}
+
+---
 ### 🧠 Radar Global
 - 🧬 Kernel: 4.2.0 | 🚦 Status: Desconhecido | 🛰️ Ambiente: Trae Workspace | 🧑‍💻 IDE: Windsurf
 - 🗂️ Contextos citados: N/D
@@ -10007,7 +10196,7 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-INUYASHA** | 👤 Junio Vitorino | 🕒 05/01/2026 16h03 · America/Sao_Paulo
+> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 05/01/2026 17h54 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -10509,7 +10698,7 @@ Estas ações afetam o próprio comportamento do Agente:
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task aberta em `.ai-doc/data/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task ativa na fila única `.ai-doc/data/tasks/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `../___tasks/tools/tool--execute.md`
@@ -10541,7 +10730,7 @@ Estas ações afetam o próprio comportamento do Agente:
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
@@ -10844,7 +11033,7 @@ node .ai-doc/kernel/scripts/migrations/migrate-template-type.js
    - Compare `system_version` em `.ai-doc/ai-package.json` vs `.ai-doc/ai-instructions.md`.
    - Garanta que os scripts essenciais existem em `.ai-doc/kernel/scripts/system/`.
 3. **Tasks & Análises**
-   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks em `33--in-dev/`.
+   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks na raiz da fila (`.ai-doc/data/tasks/`).
    - Consulte `.ai-doc/data/analysis/findings/` para alertas ativos.
 4. **Changelog**
    - Abra `.ai-doc/data/changelog/changelog.json` e valide `current_version`.
@@ -11338,7 +11527,7 @@ type: action
 
 ### 1. 🔍 Seleção da Task
 
-1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/33--in-dev/`.
+1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/`.
 2.  Peça para o usuário selecionar qual task será trabalhada.
 
 ### 2. 📥 Contextualização
@@ -11478,7 +11667,7 @@ type: action
 
 ### 1. 📊 Coleta
 
-Varra a pasta `.ai-doc/data/tasks/33--in-dev/`.
+Varra a pasta `.ai-doc/data/tasks/`.
 
 ### 2. 📋 Relatório
 
@@ -11738,7 +11927,7 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 ---
 
 ## ⚙️ Pré-Requisitos
-1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.  
+1. Task ativa registrada em `.ai-doc/data/tasks/`.  
 2. Planos/análises atualizados em `.ai-doc/data/analysis/`.  
 3. Ambiente com Node.js disponível para rodar os scripts.
 
@@ -12718,7 +12907,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-INUYASHA`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-JAY`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -12802,6 +12991,14 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 
 ---
 *Módulo de Respostas v1.0*
+
+---
+{{#if TASK_ACTIVE}}
+🔥 Task 🔥 {{TASK_ACTIVE.TITLE}}{{#if TASK_ACTIVE.BADGE}} · {{TASK_ACTIVE.BADGE}}{{/if}}
+{{else}}
+🔥 Task 🔥 Sem task ativa registrada
+{{/if}}
+🤖 AI-JAY • 🕹 Junio Vitorino
 
 <!-- END MODULE: ___responses -->
 
@@ -13531,6 +13728,75 @@ Aqui está a implementação detalhada:
 3. Só prossiga após registrar/validar presence em `.ai-doc/data/identity/`.
 
 ---
+### 🔥 Task Ativa
+{{#if TASK_ACTIVE}}
+- **Arquivo:** {{TASK_ACTIVE.FILE}}
+- **Resumo:** {{TASK_ACTIVE.SUMMARY}}
+- **Status atual:** {{TASK_ACTIVE.STATUS}}
+{{else}}
+- *Nenhuma task ativa registrada em `.ai-doc/data/tasks/` no momento.*
+{{/if}}
+
+### 🧬 Análise Ativa
+{{#if ACTIVE_ANALYSIS}}
+- **Arquivo:** {{ACTIVE_ANALYSIS.FILE}}
+- **Foco:** {{ACTIVE_ANALYSIS.SUMMARY}}
+- **Próximos checkpoints:** {{ACTIVE_ANALYSIS.NEXT_STEPS}}
+{{else}}
+- *Sem análise ativa vinculada a esta iteração.*
+{{/if}}
+
+### 🟢 Checklist de Progresso
+O que falta para fechar a task?
+{{#each PROGRESS_CHECKLIST}}
+- {{#if this.done}}✅{{else}}▫️{{/if}}  {{this.label}} {{this.comment}}
+{{/each}}
+
+### 💜 Meus Passos
+{{#if RECENT_FILES.length}}
+{{#each RECENT_FILES}}
+- **{{#if this.file}}{{this.file}}{{else}}{{this}}{{/if}}**
+  - {{#if this.note}}{{this.note}}{{else}}Contexto registrado automaticamente.{{/if}}
+{{/each}}
+{{else}}
+*Nenhum arquivo recente registrado nesta sessão.*
+{{/if}}
+
+### 🧪 Auto Diagnóstico
+{{#if AUTO_DIAG_DISCOVERIES.length}}
+{{#each AUTO_DIAG_DISCOVERIES}}
+- {{this}}
+{{/each}}
+{{else}}
+*Sem descobertas adicionais nesta iteração.*
+{{/if}}
+
+### 🧠 Auto Consciência
+{{#if SELF_AWARENESS_LESSONS.length}}
+{{#each SELF_AWARENESS_LESSONS}}
+- {{this}}
+{{/each}}
+{{else}}
+*Nenhuma reflexão registrada além do plano atual.*
+{{/if}}
+
+### 🔮 Próximos passos sugeridos
+{{#if SUGGESTED_STEPS.length}}
+{{#each SUGGESTED_STEPS}}
+- {{this}}
+{{/each}}
+{{else}}
+*Sem próximos passos adicionais listados.*
+{{/if}}
+
+### ⏭️ Próximo passo imediato
+{{#if NEXT_IMMEDIATE_ACTION}}
+- {{NEXT_IMMEDIATE_ACTION}}
+{{else}}
+- *Não há ação automática definida; aguardo instruções.*
+{{/if}}
+
+---
 ### 🧠 Radar Global
 - 🧬 Kernel: 4.2.0 | 🚦 Status: Desconhecido | 🛰️ Ambiente: Trae Workspace | 🧑‍💻 IDE: Windsurf
 - 🗂️ Contextos citados: N/D
@@ -13574,7 +13840,7 @@ Aqui está a implementação detalhada:
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-INUYASHA** | 👤 Junio Vitorino | 🕒 05/01/2026 16h03 · America/Sao_Paulo
+> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 05/01/2026 17h54 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -14076,7 +14342,7 @@ Estas ações afetam o próprio comportamento do Agente:
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task aberta em `.ai-doc/data/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task ativa na fila única `.ai-doc/data/tasks/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `../___tasks/tools/tool--execute.md`
@@ -14108,7 +14374,7 @@ Estas ações afetam o próprio comportamento do Agente:
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
@@ -14411,7 +14677,7 @@ node .ai-doc/kernel/scripts/migrations/migrate-template-type.js
    - Compare `system_version` em `.ai-doc/ai-package.json` vs `.ai-doc/ai-instructions.md`.
    - Garanta que os scripts essenciais existem em `.ai-doc/kernel/scripts/system/`.
 3. **Tasks & Análises**
-   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks em `33--in-dev/`.
+   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks na raiz da fila (`.ai-doc/data/tasks/`).
    - Consulte `.ai-doc/data/analysis/findings/` para alertas ativos.
 4. **Changelog**
    - Abra `.ai-doc/data/changelog/changelog.json` e valide `current_version`.
@@ -14905,7 +15171,7 @@ type: action
 
 ### 1. 🔍 Seleção da Task
 
-1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/33--in-dev/`.
+1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/`.
 2.  Peça para o usuário selecionar qual task será trabalhada.
 
 ### 2. 📥 Contextualização
@@ -15045,7 +15311,7 @@ type: action
 
 ### 1. 📊 Coleta
 
-Varra a pasta `.ai-doc/data/tasks/33--in-dev/`.
+Varra a pasta `.ai-doc/data/tasks/`.
 
 ### 2. 📋 Relatório
 
@@ -15305,7 +15571,7 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 ---
 
 ## ⚙️ Pré-Requisitos
-1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.  
+1. Task ativa registrada em `.ai-doc/data/tasks/`.  
 2. Planos/análises atualizados em `.ai-doc/data/analysis/`.  
 3. Ambiente com Node.js disponível para rodar os scripts.
 
@@ -16285,7 +16551,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-INUYASHA`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-JAY`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -16369,6 +16635,14 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 
 ---
 *Módulo de Respostas v1.0*
+
+---
+{{#if TASK_ACTIVE}}
+🔥 Task 🔥 {{TASK_ACTIVE.TITLE}}{{#if TASK_ACTIVE.BADGE}} · {{TASK_ACTIVE.BADGE}}{{/if}}
+{{else}}
+🔥 Task 🔥 Sem task ativa registrada
+{{/if}}
+🤖 AI-JAY • 🕹 Junio Vitorino
 
 <!-- END MODULE: ___responses -->
 
@@ -17078,6 +17352,75 @@ Como fornecer contexto consistente ao GitHub Copilot.
 3. Só prossiga após registrar/validar presence em `.ai-doc/data/identity/`.
 
 ---
+### 🔥 Task Ativa
+{{#if TASK_ACTIVE}}
+- **Arquivo:** {{TASK_ACTIVE.FILE}}
+- **Resumo:** {{TASK_ACTIVE.SUMMARY}}
+- **Status atual:** {{TASK_ACTIVE.STATUS}}
+{{else}}
+- *Nenhuma task ativa registrada em `.ai-doc/data/tasks/` no momento.*
+{{/if}}
+
+### 🧬 Análise Ativa
+{{#if ACTIVE_ANALYSIS}}
+- **Arquivo:** {{ACTIVE_ANALYSIS.FILE}}
+- **Foco:** {{ACTIVE_ANALYSIS.SUMMARY}}
+- **Próximos checkpoints:** {{ACTIVE_ANALYSIS.NEXT_STEPS}}
+{{else}}
+- *Sem análise ativa vinculada a esta iteração.*
+{{/if}}
+
+### 🟢 Checklist de Progresso
+O que falta para fechar a task?
+{{#each PROGRESS_CHECKLIST}}
+- {{#if this.done}}✅{{else}}▫️{{/if}}  {{this.label}} {{this.comment}}
+{{/each}}
+
+### 💜 Meus Passos
+{{#if RECENT_FILES.length}}
+{{#each RECENT_FILES}}
+- **{{#if this.file}}{{this.file}}{{else}}{{this}}{{/if}}**
+  - {{#if this.note}}{{this.note}}{{else}}Contexto registrado automaticamente.{{/if}}
+{{/each}}
+{{else}}
+*Nenhum arquivo recente registrado nesta sessão.*
+{{/if}}
+
+### 🧪 Auto Diagnóstico
+{{#if AUTO_DIAG_DISCOVERIES.length}}
+{{#each AUTO_DIAG_DISCOVERIES}}
+- {{this}}
+{{/each}}
+{{else}}
+*Sem descobertas adicionais nesta iteração.*
+{{/if}}
+
+### 🧠 Auto Consciência
+{{#if SELF_AWARENESS_LESSONS.length}}
+{{#each SELF_AWARENESS_LESSONS}}
+- {{this}}
+{{/each}}
+{{else}}
+*Nenhuma reflexão registrada além do plano atual.*
+{{/if}}
+
+### 🔮 Próximos passos sugeridos
+{{#if SUGGESTED_STEPS.length}}
+{{#each SUGGESTED_STEPS}}
+- {{this}}
+{{/each}}
+{{else}}
+*Sem próximos passos adicionais listados.*
+{{/if}}
+
+### ⏭️ Próximo passo imediato
+{{#if NEXT_IMMEDIATE_ACTION}}
+- {{NEXT_IMMEDIATE_ACTION}}
+{{else}}
+- *Não há ação automática definida; aguardo instruções.*
+{{/if}}
+
+---
 ### 🧠 Radar Global
 - 🧬 Kernel: 4.2.0 | 🚦 Status: Desconhecido | 🛰️ Ambiente: Trae Workspace | 🧑‍💻 IDE: Windsurf
 - 🗂️ Contextos citados: N/D
@@ -17121,7 +17464,7 @@ Como fornecer contexto consistente ao GitHub Copilot.
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-INUYASHA** | 👤 Junio Vitorino | 🕒 05/01/2026 16h03 · America/Sao_Paulo
+> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 05/01/2026 17h54 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -17623,7 +17966,7 @@ Estas ações afetam o próprio comportamento do Agente:
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task aberta em `.ai-doc/data/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task ativa na fila única `.ai-doc/data/tasks/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `../___tasks/tools/tool--execute.md`
@@ -17655,7 +17998,7 @@ Estas ações afetam o próprio comportamento do Agente:
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
@@ -17958,7 +18301,7 @@ node .ai-doc/kernel/scripts/migrations/migrate-template-type.js
    - Compare `system_version` em `.ai-doc/ai-package.json` vs `.ai-doc/ai-instructions.md`.
    - Garanta que os scripts essenciais existem em `.ai-doc/kernel/scripts/system/`.
 3. **Tasks & Análises**
-   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks em `33--in-dev/`.
+   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks na raiz da fila (`.ai-doc/data/tasks/`).
    - Consulte `.ai-doc/data/analysis/findings/` para alertas ativos.
 4. **Changelog**
    - Abra `.ai-doc/data/changelog/changelog.json` e valide `current_version`.
@@ -18452,7 +18795,7 @@ type: action
 
 ### 1. 🔍 Seleção da Task
 
-1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/33--in-dev/`.
+1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/`.
 2.  Peça para o usuário selecionar qual task será trabalhada.
 
 ### 2. 📥 Contextualização
@@ -18592,7 +18935,7 @@ type: action
 
 ### 1. 📊 Coleta
 
-Varra a pasta `.ai-doc/data/tasks/33--in-dev/`.
+Varra a pasta `.ai-doc/data/tasks/`.
 
 ### 2. 📋 Relatório
 
@@ -18852,7 +19195,7 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 ---
 
 ## ⚙️ Pré-Requisitos
-1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.  
+1. Task ativa registrada em `.ai-doc/data/tasks/`.  
 2. Planos/análises atualizados em `.ai-doc/data/analysis/`.  
 3. Ambiente com Node.js disponível para rodar os scripts.
 
@@ -19832,7 +20175,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-INUYASHA`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-JAY`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -19916,6 +20259,14 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 
 ---
 *Módulo de Respostas v1.0*
+
+---
+{{#if TASK_ACTIVE}}
+🔥 Task 🔥 {{TASK_ACTIVE.TITLE}}{{#if TASK_ACTIVE.BADGE}} · {{TASK_ACTIVE.BADGE}}{{/if}}
+{{else}}
+🔥 Task 🔥 Sem task ativa registrada
+{{/if}}
+🤖 AI-JAY • 🕹 Junio Vitorino
 
 <!-- END MODULE: ___responses -->
 
@@ -20646,6 +20997,75 @@ graph TD;
 3. Só prossiga após registrar/validar presence em `.ai-doc/data/identity/`.
 
 ---
+### 🔥 Task Ativa
+{{#if TASK_ACTIVE}}
+- **Arquivo:** {{TASK_ACTIVE.FILE}}
+- **Resumo:** {{TASK_ACTIVE.SUMMARY}}
+- **Status atual:** {{TASK_ACTIVE.STATUS}}
+{{else}}
+- *Nenhuma task ativa registrada em `.ai-doc/data/tasks/` no momento.*
+{{/if}}
+
+### 🧬 Análise Ativa
+{{#if ACTIVE_ANALYSIS}}
+- **Arquivo:** {{ACTIVE_ANALYSIS.FILE}}
+- **Foco:** {{ACTIVE_ANALYSIS.SUMMARY}}
+- **Próximos checkpoints:** {{ACTIVE_ANALYSIS.NEXT_STEPS}}
+{{else}}
+- *Sem análise ativa vinculada a esta iteração.*
+{{/if}}
+
+### 🟢 Checklist de Progresso
+O que falta para fechar a task?
+{{#each PROGRESS_CHECKLIST}}
+- {{#if this.done}}✅{{else}}▫️{{/if}}  {{this.label}} {{this.comment}}
+{{/each}}
+
+### 💜 Meus Passos
+{{#if RECENT_FILES.length}}
+{{#each RECENT_FILES}}
+- **{{#if this.file}}{{this.file}}{{else}}{{this}}{{/if}}**
+  - {{#if this.note}}{{this.note}}{{else}}Contexto registrado automaticamente.{{/if}}
+{{/each}}
+{{else}}
+*Nenhum arquivo recente registrado nesta sessão.*
+{{/if}}
+
+### 🧪 Auto Diagnóstico
+{{#if AUTO_DIAG_DISCOVERIES.length}}
+{{#each AUTO_DIAG_DISCOVERIES}}
+- {{this}}
+{{/each}}
+{{else}}
+*Sem descobertas adicionais nesta iteração.*
+{{/if}}
+
+### 🧠 Auto Consciência
+{{#if SELF_AWARENESS_LESSONS.length}}
+{{#each SELF_AWARENESS_LESSONS}}
+- {{this}}
+{{/each}}
+{{else}}
+*Nenhuma reflexão registrada além do plano atual.*
+{{/if}}
+
+### 🔮 Próximos passos sugeridos
+{{#if SUGGESTED_STEPS.length}}
+{{#each SUGGESTED_STEPS}}
+- {{this}}
+{{/each}}
+{{else}}
+*Sem próximos passos adicionais listados.*
+{{/if}}
+
+### ⏭️ Próximo passo imediato
+{{#if NEXT_IMMEDIATE_ACTION}}
+- {{NEXT_IMMEDIATE_ACTION}}
+{{else}}
+- *Não há ação automática definida; aguardo instruções.*
+{{/if}}
+
+---
 ### 🧠 Radar Global
 - 🧬 Kernel: 4.2.0 | 🚦 Status: Desconhecido | 🛰️ Ambiente: Trae Workspace | 🧑‍💻 IDE: Windsurf
 - 🗂️ Contextos citados: N/D
@@ -20689,7 +21109,7 @@ graph TD;
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-INUYASHA** | 👤 Junio Vitorino | 🕒 05/01/2026 16h03 · America/Sao_Paulo
+> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 05/01/2026 17h54 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -21191,7 +21611,7 @@ Estas ações afetam o próprio comportamento do Agente:
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task aberta em `.ai-doc/data/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task ativa na fila única `.ai-doc/data/tasks/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `../___tasks/tools/tool--execute.md`
@@ -21223,7 +21643,7 @@ Estas ações afetam o próprio comportamento do Agente:
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
@@ -21526,7 +21946,7 @@ node .ai-doc/kernel/scripts/migrations/migrate-template-type.js
    - Compare `system_version` em `.ai-doc/ai-package.json` vs `.ai-doc/ai-instructions.md`.
    - Garanta que os scripts essenciais existem em `.ai-doc/kernel/scripts/system/`.
 3. **Tasks & Análises**
-   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks em `33--in-dev/`.
+   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks na raiz da fila (`.ai-doc/data/tasks/`).
    - Consulte `.ai-doc/data/analysis/findings/` para alertas ativos.
 4. **Changelog**
    - Abra `.ai-doc/data/changelog/changelog.json` e valide `current_version`.
@@ -22020,7 +22440,7 @@ type: action
 
 ### 1. 🔍 Seleção da Task
 
-1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/33--in-dev/`.
+1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/`.
 2.  Peça para o usuário selecionar qual task será trabalhada.
 
 ### 2. 📥 Contextualização
@@ -22160,7 +22580,7 @@ type: action
 
 ### 1. 📊 Coleta
 
-Varra a pasta `.ai-doc/data/tasks/33--in-dev/`.
+Varra a pasta `.ai-doc/data/tasks/`.
 
 ### 2. 📋 Relatório
 
@@ -22420,7 +22840,7 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 ---
 
 ## ⚙️ Pré-Requisitos
-1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.  
+1. Task ativa registrada em `.ai-doc/data/tasks/`.  
 2. Planos/análises atualizados em `.ai-doc/data/analysis/`.  
 3. Ambiente com Node.js disponível para rodar os scripts.
 
@@ -23400,7 +23820,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-INUYASHA`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-JAY`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -23484,6 +23904,14 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 
 ---
 *Módulo de Respostas v1.0*
+
+---
+{{#if TASK_ACTIVE}}
+🔥 Task 🔥 {{TASK_ACTIVE.TITLE}}{{#if TASK_ACTIVE.BADGE}} · {{TASK_ACTIVE.BADGE}}{{/if}}
+{{else}}
+🔥 Task 🔥 Sem task ativa registrada
+{{/if}}
+🤖 AI-JAY • 🕹 Junio Vitorino
 
 <!-- END MODULE: ___responses -->
 
@@ -24296,7 +24724,7 @@ Estrutura criada automaticamente:
 ---
 
 ## ⚙️ Ritual Automático (auto-ritual)
-> **Comando**: `npm run ai:auto-ritual`
+> **Comando**: `npm run ai:auto-ritual` *(alias: `npm run ai:ritual`)*
 
 ### O que faz?
 Executa, em sequência:
@@ -24305,6 +24733,11 @@ Executa, em sequência:
 3. `reports/generate-dashboard.js` (atualiza dashboard e espelho público);
 4. `reports/publish-lint-report.js` (mantém lint em `docs/99--metrics`);
 5. `system/presence.js start ...` (refresha presença da persona ativa).
+6. Registro no memory-log + telemetria social.
+
+Quando qualquer etapa falha e não foi ignorada por flag `--skip-*`, o orquestrador:
+- Gera automaticamente um arquivo em `.ai-doc/queue/inbox/` descrevendo as falhas e próximas ações;
+- Posta um alerta no Coffee-Break (`ai:coffee-post`) avisando o time.
 
 ### Saída & Logs
 - Cada etapa imprime `✅/⚠️` no terminal e um resumo final com as 5 fases.
@@ -24320,7 +24753,7 @@ Executa, em sequência:
 2. Rode `npm run ai:auto-ritual`.
 3. Caso alguma etapa falhe (ex.: inconsistência de queue), revise o stderr informado e execute manualmente o script correspondente antes de repetir o ritual.
 
-> Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”.
+> Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”. Em caso de falha, priorize o item criado automaticamente em `queue/inbox` para restaurar a cadência.
 
 ---
 
@@ -24842,7 +25275,7 @@ Estas ações afetam o próprio comportamento do Agente:
 
 ## ⚡ Ações de Criação (Creation Actions)
 
-> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task aberta em `.ai-doc/data/tasks/33--in-dev/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
+> Antes de criar qualquer coisa, valide se já existe análise em `.ai-doc/data/analysis/` ou task ativa na fila única `.ai-doc/data/tasks/`. Use este espaço como roteiro rápido para sair do zero até um card executável.
 
 ### 📋 Gestão de Tasks
 *   **Criar Nova Task**: `../___tasks/tools/tool--execute.md`
@@ -24874,7 +25307,7 @@ Estas ações afetam o próprio comportamento do Agente:
 3. **Registrar plano**  
    - Crie/atualize arquivo em `.ai-doc/data/analysis/` antes de alterar código.
 4. **Gerar task**  
-   - Copie checklist da análise e mova para `.ai-doc/data/tasks/33--in-dev/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
+   - Copie o checklist da análise e crie o arquivo diretamente em `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...md`.
 
 ---
 
@@ -25177,7 +25610,7 @@ node .ai-doc/kernel/scripts/migrations/migrate-template-type.js
    - Compare `system_version` em `.ai-doc/ai-package.json` vs `.ai-doc/ai-instructions.md`.
    - Garanta que os scripts essenciais existem em `.ai-doc/kernel/scripts/system/`.
 3. **Tasks & Análises**
-   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks em `33--in-dev/`.
+   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks na raiz da fila (`.ai-doc/data/tasks/`).
    - Consulte `.ai-doc/data/analysis/findings/` para alertas ativos.
 4. **Changelog**
    - Abra `.ai-doc/data/changelog/changelog.json` e valide `current_version`.
@@ -25671,7 +26104,7 @@ type: action
 
 ### 1. 🔍 Seleção da Task
 
-1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/33--in-dev/`.
+1.  Liste as tasks em andamento na pasta `.ai-doc/data/tasks/`.
 2.  Peça para o usuário selecionar qual task será trabalhada.
 
 ### 2. 📥 Contextualização
@@ -25811,7 +26244,7 @@ type: action
 
 ### 1. 📊 Coleta
 
-Varra a pasta `.ai-doc/data/tasks/33--in-dev/`.
+Varra a pasta `.ai-doc/data/tasks/`.
 
 ### 2. 📋 Relatório
 
@@ -26071,7 +26504,7 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 ---
 
 ## ⚙️ Pré-Requisitos
-1. Task ativa registrada em `.ai-doc/data/tasks/33--in-dev/`.  
+1. Task ativa registrada em `.ai-doc/data/tasks/`.  
 2. Planos/análises atualizados em `.ai-doc/data/analysis/`.  
 3. Ambiente com Node.js disponível para rodar os scripts.
 
@@ -27096,7 +27529,7 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 3. **Execução & Evidências** – ações realizadas, arquivos tocados (`@arquivo#L1-L20`), logs, comandos.
 4. **Decisões & Trade-offs** – motivos, impactos, alternativas descartadas.
 5. **Próximos Passos & Perguntas Abertas** – plano acionável + dúvidas para o usuário/time.
-6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/33--in-dev/...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
+6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/AI-<CODINOME>--TASK-YYYYMMDD-...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
 7. **Auto Consciência** – bloco obrigatório listando insights de autoaperfeiçoamento (diagnósticos, correções futuras, automações ou tasks a criar) para mostrar a evolução contínua do agente.
 
 > Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.
@@ -28127,4 +28560,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-05T19:03:15.280Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-05T20:54:58.947Z*
