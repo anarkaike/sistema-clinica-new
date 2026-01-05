@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { execSync, spawnSync } from 'node:child_process';
+const { execSync, spawnSync } = require('node:child_process');
 
 const AI_DOC_ROOT = path.resolve(__dirname, '../../..');
 const PROJECT_ROOT = path.resolve(AI_DOC_ROOT, '..');
@@ -288,7 +288,7 @@ function updateState(partial) {
     persistState();
 }
 
-function triggerDashboardUpdate(reason) {
+function updateDashboard(reason) {
     if (!fs.existsSync(DASHBOARD_HOOK)) {
         return;
     }

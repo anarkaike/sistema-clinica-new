@@ -105,3 +105,20 @@ Documentar e estruturar o "sistema de corações" do AI Kernel, conectando perso
   - ✅ Watcher `auto-mode-service.js` criado para manter timers (hot-restart)
   - ✅ Alias `npm run ai:auto:service` documentado (timer 10s contínuo)
   - ℹ️ Uso: `npm run ai:auto:service` ou ajustar `--scope` conforme o coração
+- **PROGRESSO 22:45**:
+  - ✅ Watcher `auto-mode-service.js` criado para manter timers (hot-restart)
+  - ✅ Alias `npm run ai:auto:service` documentado (timer 10s contínuo)
+  - ℹ️ Uso: `npm run ai:auto:service` ou ajustar `--scope` conforme o coração
+- **PROGRESSO 22:55**:
+  - ✅ Playbook Heart-02 (AI-STRANGE @ cursor-1) adicionado em `.ai-doc/data/orchestration/playbooks/heart-02.md`
+  - ✅ `npm run ai:telemetry` gera dashboard + journal consolidando playbooks/auto-mode/presence
+  - ℹ️ Executar `ai:telemetry` após cada ritual para manter painel/journal atualizados
+
+## Batimento Diário — 2026-01-05
+- **Corações ativos:** 5 / 5
+- **Pulsos (24h):** 9
+- **Pulsos (7 dias):** 9
+- **Auto-drive:** inactive (razão: timer_complete)
+
+**Alertas & Pendências:**
+- Sem alertas no momento.

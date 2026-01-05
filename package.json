@@ -95,7 +95,7 @@
     "ai:response:minimal": "node .ai-doc/kernel/scripts/responses/format.cjs --template minimal --data .ai-doc/ai-modules/___responses/templates/presets/minimal.json",
     "ai:response:bugfix": "node .ai-doc/kernel/scripts/responses/format.cjs --template bugfix --data .ai-doc/ai-modules/___responses/templates/presets/bugfix.json",
     "ai:response:proposal": "node .ai-doc/kernel/scripts/responses/format.cjs --template proposal --data .ai-doc/ai-modules/___responses/templates/presets/proposal.json",
-    "ai:auto": "node .ai-doc/kernel/scripts/system/auto-mode.js",
+    "ai:auto": "node .ai-doc/kernel/scripts/system/auto-mode.cjs",
     "ai:auto:service": "node --watch .ai-doc/kernel/scripts/system/auto-mode-service.js --scope=\"timer 10s\"",
     "ai:watch": "npx concurrently -c \"#f472b6,#34d399,#fcd34d\" --names kernel,insights,reports \"node .ai-doc/kernel/watch.cjs\" \"npm run ai:insights:watch\" \"npm run ai:reports:watch\"",
     "ai:reports:watch": "node .ai-doc/kernel/scripts/reports/watch-reports.cjs",

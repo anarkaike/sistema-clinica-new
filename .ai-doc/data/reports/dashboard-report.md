@@ -1,6 +1,6 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 1/5/2026, 7:56:20 PM
+**Gerado em:** 1/5/2026, 8:26:10 PM
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
@@ -72,8 +72,14 @@ pie title Distribuição por Status
 ### AI-ORIONZEN--TASK-20260105--orquestracao-coracoes
 - Status: **in_progress**
 - Owner: AI-ORIONZEN | Prioridade: high
-- Atualizado em: 1/5/2026, 7:32:48 PM
+- Atualizado em: 1/5/2026, 8:25:38 PM
 - Arquivo: `AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md`
+
+### AI-ORIONZEN--TASK-20260105--autonomia-operacional
+- Status: **in_progress**
+- Owner: AI-ORIONZEN | Prioridade: high
+- Atualizado em: 1/5/2026, 8:04:27 PM
+- Arquivo: `AI-ORIONZEN--TASK-20260105--autonomia-operacional.md`
 
 ### AI-ORIONZEN--TASK-20260105--persona-manager
 - Status: **in_progress**
@@ -86,12 +92,6 @@ pie title Distribuição por Status
 - Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high | Epic: EPIC-KERNEL-AUTOEVOLUCAO
 - Atualizado em: 1/5/2026, 7:03:53 PM
 - Arquivo: `AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md`
-
-### AI-ORIONZEN--TASK-20260105--autonomia-operacional
-- Status: **in_progress**
-- Owner: AI-ORIONZEN | Prioridade: high
-- Atualizado em: 1/5/2026, 6:14:06 PM
-- Arquivo: `AI-ORIONZEN--TASK-20260105--autonomia-operacional.md`
 
 ### AI-ORIONZEN--TASK-20260105--contexto-cognitivo
 - Status: **in_progress**
