@@ -14,10 +14,19 @@ const WATCH_TARGETS = [
     '.ai-doc/data/queue',
 ];
 const DEBOUNCE_MS = 1500;
+const PATTERNS = [
+    { pattern: /\.ai-doc\/data\/tasks/, actions: ['dashboard', 'telemetry', 'story', 'feed'] },
+    { pattern: /\.ai-doc\/data\/reports/, actions: ['dashboard', 'telemetry', 'story', 'feed'] },
+    { pattern: /\.ai-doc\/data\/orchestration/, actions: ['telemetry', 'story', 'feed'] },
+    { pattern: /\.ai-doc\/data\/live-state/, actions: ['telemetry', 'story', 'feed'] },
+    { pattern: /\.ai-doc\/data\/identity/, actions: ['telemetry', 'story'] },
+    { pattern: /\.ai-doc\/data\/queue/, actions: ['telemetry', 'story'] },
+];
 
 let debounceTimer = null;
 let running = false;
 let rerunRequested = false;
+let pendingTasks = new Set();
 
 function log(message) {
     console.log(`[reports-watch] ${message}`);
@@ -32,8 +41,27 @@ function runReports(trigger = 'change detectado') {
     running = true;
     rerunRequested = false;
 
-    log(`Gerando relatórios (${trigger})...`);
-    const child = exec('npm run ai:dashboard', { cwd: PROJECT_ROOT }, (error, stdout, stderr) => {
+    const commands = [];
+    if (pendingTasks.has('dashboard')) {
+        commands.push('npm run ai:dashboard');
+    }
+    if (pendingTasks.has('telemetry')) {
+        commands.push('npm run ai:telemetry');
+    }
+    if (pendingTasks.has('story')) {
+        commands.push('npm run ai:story:daily');
+    }
+    if (pendingTasks.has('feed')) {
+        commands.push('npm run ai:telemetry:feed');
+    }
+    if (commands.length === 0) {
+        pendingTasks.clear();
+        running = false;
+        return;
+    }
+
+    log(`Executando (${trigger}): ${commands.join(' && ')}`);
+    const child = exec(commands.join(' && '), { cwd: PROJECT_ROOT }, (error, stdout, stderr) => {
         if (stdout?.trim()) {
             process.stdout.write(stdout);
         }

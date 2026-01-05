@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-05 20:18:52
+> **Data:** 2026-01-05 20:26:10
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 25 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 23 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **23** | **12** | **25** | **6** |
+| **23** | **11** | **23** | **6** |
 
 
 ---
@@ -35,8 +35,8 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 11
-    "Com Violações" : 12
+    "Conforme" : 12
+    "Com Violações" : 11
 ```
 
 
@@ -125,17 +125,6 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
-<summary>🔴 <b>AI-JAY--TASK-20260105--ai-doc-hardening-remediation.md</b> [task] (2 E, 0 A)</summary>
-
-*Local: `data/tasks/done/AI-JAY--TASK-20260105--ai-doc-hardening-remediation.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
-
-</details>
-
-<details>
 <summary>🔴 <b>AI-ORIONZEN--TASK-20260105--persona-manager.md</b> [task] (1 E, 1 A)</summary>
 
 *Local: `data/tasks/AI-ORIONZEN--TASK-20260105--persona-manager.md`*
@@ -210,7 +199,7 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 25,
+    "errorCount": 23,
     "warningCount": 6
   },
   "topViolations": [
