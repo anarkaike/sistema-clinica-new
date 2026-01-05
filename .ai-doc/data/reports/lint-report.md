@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-04 20:44:12
+> **Data:** 2026-01-04 21:28:07
 > **Executor:** junio
 
 ---

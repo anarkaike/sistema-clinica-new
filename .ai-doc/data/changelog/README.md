@@ -21,8 +21,8 @@ Esta pasta mantém o registro histórico de todas as mudanças significativas no
 | **[`changelog.json`](changelog.json)** | Registro estruturado das mudanças, útil para automações ou exibição no frontend. |
 | **[`changelog-guide.md`](changelog-guide.md)** | Guia oficial de atualização (fluxo SemVer, checklist e troubleshooting). |
 | **[`../README.md`](../README.md)** | Visão geral do kernel .ai-doc e convenções globais. |
-| **[`../../ACTION--SPACE--quality.md`](../../ACTION--SPACE--quality.md)** | Action Space para rodar lint, dashboards e health check antes de publicar. |
-| **[`../../actions/ACTION--QA--health-check.md`](../../actions/ACTION--QA--health-check.md)** | Playbook completo do health check citado nas instruções. |
+| **[`../../ai-modules/___core/tools/tool--space-quality.md`](../../ai-modules/___core/tools/tool--space-quality.md)** | Hub de Qualidade para lint, dashboards e checklists oficiais. |
+| **[`../../ai-modules/___analysis/tools/tool--qa-health-check.md`](../../ai-modules/___analysis/tools/tool--qa-health-check.md)** | Playbook completo do health check citado nas instruções. |
 
 ---
 
@@ -46,7 +46,7 @@ Ao concluir uma tarefa em `.ai-doc/data/tasks`, adicione uma entrada no changelo
 *   **Validação**: Mantenha o `changelog.json` válido (use `npm run lint:json` ou validadores online).
 *   **Referências reais**: Sempre cite arquivos/tarefas que existem no repositório.
 *   **Histórico**: Não apague entradas antigas; apenas adicione novas versões no topo.
-*   **QA obrigatório**: Execute o [Health Check](../../actions/ACTION--QA--health-check.md) antes de atualizar `current_version`.
+*   **QA obrigatório**: Execute o [Health Check](../../ai-modules/___analysis/tools/tool--qa-health-check.md) antes de atualizar `current_version`.
 
 ---
 

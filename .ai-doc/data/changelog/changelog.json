@@ -5,36 +5,36 @@
       "version": "1.5.0",
       "type": "documentation",
       "name": "Kernel IA-Doc Refresh",
-      "description": "<p>Atualização completa do kernel .ai-doc com novos playbooks, action spaces e rotinas de governança.</p><h3>Principais melhorias:</h3><ul><li><strong>Playbooks:</strong> Adição dos protocolos Self Check e Health Check</li><li><strong>Action Spaces:</strong> Scaffold, Quality e Knowledge receberam checklists e ferramentas</li><li><strong>Governança:</strong> Nova rotina de arquivamento em analyses e comandos oficiais para scripts</li></ul>",
+      "description": "<p>Atualização completa do kernel .ai-doc com novos playbooks, hubs de navegação e rotinas de governança.</p><h3>Principais melhorias:</h3><ul><li><strong>Playbooks:</strong> Adição dos protocolos Self Check e Health Check</li><li><strong>Hubs:</strong> Scaffold, Quality e Knowledge receberam checklists e ferramentas centralizadas</li><li><strong>Governança:</strong> Nova rotina de arquivamento em analyses e comandos oficiais para scripts</li></ul>",
       "date": "2025-12-30T08:00:00Z",
       "modules": [
         {
           "name": "AI Doc Kernel",
           "files": [
             {
-              "name": "ACTION--SPACE--scaffold.md",
+              "name": "tool--space-scaffold.md",
               "description": "Hub operacional para criação de tasks/análises",
-              "path": ".ai-doc/ACTION--SPACE--scaffold.md"
+              "path": ".ai-doc/ai-modules/___core/tools/tool--space-scaffold.md"
             },
             {
-              "name": "ACTION--SPACE--quality.md",
+              "name": "tool--space-quality.md",
               "description": "Centro de QA para lint, health-check e dashboards",
-              "path": ".ai-doc/ACTION--SPACE--quality.md"
+              "path": ".ai-doc/ai-modules/___core/tools/tool--space-quality.md"
             },
             {
-              "name": "ACTION--SPACE--knowledge.md",
+              "name": "tool--space-knowledge.md",
               "description": "Mapa rápido da base de conhecimento",
-              "path": ".ai-doc/ACTION--SPACE--knowledge.md"
+              "path": ".ai-doc/ai-modules/___core/tools/tool--space-knowledge.md"
             },
             {
-              "name": "ACTION--SYSTEM--self-check.md",
+              "name": "tool--sys-self-check.md",
               "description": "Checklist de verificação rápida",
-              "path": ".ai-doc/actions/ACTION--SYSTEM--self-check.md"
+              "path": ".ai-doc/ai-modules/___core/tools/tool--sys-self-check.md"
             },
             {
-              "name": "ACTION--QA--health-check.md",
+              "name": "tool--qa-health-check.md",
               "description": "Playbook completo de health check",
-              "path": ".ai-doc/actions/ACTION--QA--health-check.md"
+              "path": ".ai-doc/ai-modules/___analysis/tools/tool--qa-health-check.md"
             },
             {
               "name": "analysis/README.md",

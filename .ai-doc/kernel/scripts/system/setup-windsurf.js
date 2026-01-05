@@ -15,9 +15,9 @@ const workflowRuleContent = `
 
 Quando o usuário usar o prefixo \`/doc-a\` ou solicitar uma ação de documentação:
 
-1.  Consulte o índice em \`.ai-doc/actions/README.md\`.
-2.  Identifique a ação correspondente ao pedido do usuário.
-3.  **MANDATÓRIO**: Leia o arquivo da action linkada (ex: \`.ai-doc/actions/ai-new-task-action.md\`) para carregar o protocolo completo.
+1.  Consulte o catálogo em \`.ai-doc/ai-modules/___core/tools/README.md\`.
+2.  Identifique o tool \`tool--*.md\` correspondente ao pedido do usuário.
+3.  **MANDATÓRIO**: Leia o arquivo do tool (ex: \`.ai-doc/ai-modules/___tasks/tools/tool--execute.md\`) para carregar o protocolo completo.
 4.  Siga rigorosamente as instruções contidas naquele arquivo específico.
 `;
 
@@ -25,12 +25,12 @@ console.log('🤖 Configurando Workflows do Windsurf...');
 
 try {
     let content = '';
-    
+
     // Verifica se o arquivo já existe
     if (fs.existsSync(windsurfRulesPath)) {
         content = fs.readFileSync(windsurfRulesPath, 'utf8');
         console.log('📄 Arquivo .windsurfrules encontrado.');
-        
+
         // Verifica se a regra já foi adicionada
         if (content.includes('## ⚡ AI Doc Smart Workflows')) {
             console.log('✅ A regra de workflows já existe no arquivo. Nenhuma alteração necessária.');

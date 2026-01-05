@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { spawnSync } = require('child_process');
 
 // Carrega o manifesto da raiz do .ai-doc
 const manifestPath = path.resolve(__dirname, '../ai-package.json');
@@ -26,6 +27,7 @@ manifest.modules.forEach(mod => {
 
 ensureQueueDirs();
 reportQueueStatus();
+runValidation();
 
 console.log('✅ Kernel Ready.');
 
@@ -72,4 +74,20 @@ function countInboxPending() {
     const files = fs.readdirSync(queueInboxDir)
         .filter(file => file.endsWith('.md'));
     return files.length;
+}
+
+function runValidation() {
+    const validateScript = path.join(rootDir, '.ai-doc/kernel/scripts/memory/validate.cjs');
+    if (!fs.existsSync(validateScript)) {
+        console.warn('⚠️ Script de validação não encontrado, pulei esta etapa.');
+        return;
+    }
+
+    console.log('🔍 Executando validação do AI Kernel...');
+    const result = spawnSync('node', [validateScript], { stdio: 'inherit' });
+    if (result.status !== 0) {
+        console.warn('⚠️ Validação reportou problemas. Revise os logs acima.');
+    } else {
+        console.log('🧾 Validação concluída sem problemas.');
+    }
 }

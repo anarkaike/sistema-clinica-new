@@ -12,9 +12,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Configuração de caminhos
-const projectRoot = path.resolve(__dirname, '../../../');
+const projectRoot = path.resolve(__dirname, '../../../../');
 const aiInstructionsPath = path.join(projectRoot, '.ai-doc/ai-instructions.md');
-const actionsDir = path.join(projectRoot, '.ai-doc/actions');
+const aiModulesDir = path.join(projectRoot, '.ai-doc/ai-modules');
 const windsurfWorkflowsDir = path.join(projectRoot, '.windsurf/workflows');
 
 // Lista de integrações ativas
@@ -30,7 +30,7 @@ console.log('🤖 Syncing AI Agent Rules (Modular System)...');
 function getWorkflowName(filename) {
     const base = filename.replace('.md', '');
     const normalized = base
-        .replace(/^ACTION--/i, '')
+        .replace(/^tool--/i, '')
         .split('--')
         .map(part => part.trim().toLowerCase())
         .filter(Boolean)
@@ -39,57 +39,82 @@ function getWorkflowName(filename) {
     return `ai-${normalized || 'workflow'}`;
 }
 
-function generateWorkflowsSection() {
-    if (!fs.existsSync(actionsDir)) return '';
+function collectToolFiles() {
+    if (!fs.existsSync(aiModulesDir)) return [];
 
-    const files = fs.readdirSync(actionsDir).filter(file => file.endsWith('.md'));
+    const modules = fs.readdirSync(aiModulesDir).filter(entry => {
+        const fullPath = path.join(aiModulesDir, entry);
+        return fs.statSync(fullPath).isDirectory();
+    });
+
+    const tools = [];
+
+    modules.forEach(modName => {
+        const toolsDir = path.join(aiModulesDir, modName, 'tools');
+        if (!fs.existsSync(toolsDir)) return;
+
+        const files = fs.readdirSync(toolsDir).filter(file => file.startsWith('tool--') && file.endsWith('.md'));
+        files.forEach(file => {
+            tools.push({
+                module: modName,
+                file,
+                absolutePath: path.join(toolsDir, file),
+                relativePath: `.ai-doc/ai-modules/${modName}/tools/${file}`
+            });
+        });
+    });
+
+    return tools.sort((a, b) => a.relativePath.localeCompare(b.relativePath));
+}
+
+function generateWorkflowsSection(toolFiles) {
+    if (!toolFiles.length) return '';
 
     let section = '| Workflow Name | Instruction File | Description |\n';
     section += '| :--- | :--- | :--- |\n';
 
-    files.forEach(file => {
-        const name = getWorkflowName(file);
+    toolFiles.forEach(tool => {
+        const name = getWorkflowName(tool.file);
         let desc = 'Execute protocol';
 
         try {
-            const content = fs.readFileSync(path.join(actionsDir, file), 'utf8');
+            const content = fs.readFileSync(tool.absolutePath, 'utf8');
             const header = content.split('\n').find(line => line.startsWith('# '));
             if (header) {
                 desc = header.replace('# ', '').trim();
             }
         } catch (error) {
-            console.error(`Error reading description for ${file}:`, error);
+            console.error(`Error reading description for ${tool.relativePath}:`, error);
         }
 
-        section += `| **${name}** | [.ai-doc/actions/${file}](.ai-doc/actions/${file}) | ${desc} |\n`;
+        section += `| **${name}** | [${tool.relativePath}](${tool.relativePath}) | ${desc} |\n`;
     });
 
     return section;
 }
 
-function generateWindsurfWorkflows() {
-    if (!fs.existsSync(actionsDir)) return;
+function generateWindsurfWorkflows(toolFiles) {
+    if (!toolFiles.length) return;
 
     if (!fs.existsSync(windsurfWorkflowsDir)) {
         console.log(`📁 Creating directory: ${windsurfWorkflowsDir}`);
         fs.mkdirSync(windsurfWorkflowsDir, { recursive: true });
     }
 
-    const files = fs.readdirSync(actionsDir).filter(file => file.endsWith('.md') && file.startsWith('ACTION--'));
     console.log('🌊 Generating Windsurf workflows...');
 
-    files.forEach(file => {
-        const name = getWorkflowName(file);
+    toolFiles.forEach(tool => {
+        const name = getWorkflowName(tool.file);
         let desc = 'Execute protocol';
 
         try {
-            const content = fs.readFileSync(path.join(actionsDir, file), 'utf8');
+            const content = fs.readFileSync(tool.absolutePath, 'utf8');
             const header = content.split('\n').find(line => line.startsWith('# '));
             if (header) {
                 desc = header.replace('# ', '').trim();
             }
         } catch (error) {
-            console.error(`Error reading description for ${file}:`, error);
+            console.error(`Error reading description for ${tool.relativePath}:`, error);
         }
 
         const workflowContent = `---
@@ -97,7 +122,7 @@ description: ${desc}
 ---
 # Execute Protocol: ${name}
 
-1. Read the protocol file: .ai-doc/actions/${file}
+1. Read the protocol file: ${tool.relativePath}
 2. Execute the steps exactly as described in that file.
 `;
 
@@ -114,9 +139,10 @@ try {
     const masterInstructions = fs.readFileSync(aiInstructionsPath, 'utf8');
     console.log(`📜 Source loaded: ${path.basename(aiInstructionsPath)}`);
 
-    const workflowsTable = generateWorkflowsSection();
+    const toolFiles = collectToolFiles();
+    const workflowsTable = generateWorkflowsSection(toolFiles);
     const finalInstructions = masterInstructions.replace('<!-- DYNAMIC_WORKFLOWS -->', workflowsTable);
-    generateWindsurfWorkflows();
+    generateWindsurfWorkflows(toolFiles);
 
     // 2. Executa cada integração
     for (const integration of INTEGRATIONS) {

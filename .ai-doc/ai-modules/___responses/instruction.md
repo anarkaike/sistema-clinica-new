@@ -16,6 +16,22 @@ Sempre use os parciais padrão:
 3.  **Footer** (`_partial-footer.md`)  
     - Radar Global + Checklist rápido + bloco final com template/persona.  
     - Sempre reflita status de task/doc/follow-up.
+4. **Formatter automático** (`node .ai-doc/kernel/scripts/responses/format.cjs`)  
+    - Responsável por montar header + template + footer.  
+    - Aceita `--template`, `--data` (JSON com campos) e múltiplas flags `--set CHAVE=valor`.  
+    - Use `--out` para salvar o resultado ou deixe sem para imprimir no stdout.
+    - Presets recomendados em `templates/presets/*.json` (um para cada template).
+
+> **Exemplo rápido**  
+> ```bash
+> node .ai-doc/kernel/scripts/responses/format.cjs \
+>   --template default \
+>   --data .ai-doc/tmp/response-data.json \
+>   --set SUMMARY_GOAL="Validar kernel" \
+>   --set SUMMARY_SCOPE="Queue + formatter" \
+>   --out /tmp/resp.md
+> ```
+> O arquivo `/tmp/resp.md` sairá pronto para envio, seguindo header/body/footer oficiais.
 
 ## 🔀 Seletor de Template (Router)
 
@@ -25,6 +41,7 @@ Sempre use os parciais padrão:
 | Dúvida rápida / Chat | Minimal Pulse | `templates/tpl--minimal.md` |
 | Bug fix / Incident | Bug Repair Log | `templates/tpl--bugfix.md` |
 | Arquitetura / Proposta | Blueprint Proposal | `templates/tpl--proposal.md` |
+| Formatter CLI | Script | `.ai-doc/kernel/scripts/responses/format.cjs` |
 
 > Sempre inicie com `> [router] Template selecionado: ...` (texto oculto ao usuário) para fins de auditoria.
 
@@ -37,6 +54,7 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 4. **Decisões & Trade-offs** – motivos, impactos, alternativas descartadas.
 5. **Próximos Passos & Perguntas Abertas** – plano acionável + dúvidas para o usuário/time.
 6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/33--in-dev/...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
+7. **Auto Consciência** – bloco obrigatório listando insights de autoaperfeiçoamento (diagnósticos, correções futuras, automações ou tasks a criar) para mostrar a evolução contínua do agente.
 
 > Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.
 
@@ -50,6 +68,7 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 - Inclua ao menos um *widget* por resposta (Checklist Geral, Próximo Passo Imediato, Auto Diagnóstico etc.) para manter rastreabilidade.
 - Quando houver outputs longos (ex.: log ou diff), resuma primeiro e ofereça o detalhe em bloco secundário.
 - **Mapa vivo:** todas as respostas precisam trazer a sessão “🗺️ Controle de Progresso”. Para tasks, leia o checklist diretamente do arquivo/ClickUp, replique fielmente o texto e marque os itens com `☐`/`✅` conforme o estado atual (sem inventar progresso).
+- **Auto Consciência ativa:** sempre inclua a sessão “🧠 Auto Consciência” apontando melhorias percebidas autonomamente (novos testes, tasks sugeridas, automações, riscos). Isso permite medir evolução sem depender do usuário.
 
 ## 📎 Referências & Evidências
 - Cite arquivos com `@caminho#Lx-Ly` e scripts/comandos usados.

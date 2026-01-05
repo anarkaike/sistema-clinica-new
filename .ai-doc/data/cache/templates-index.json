@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-01-04T22:36:29.636Z",
+  "generated_at": "2026-01-05T00:27:44.059Z",
   "global": {
     "action-generic": ".ai-doc/ai-modules/___templates/assets/tmp--global--action-generic.md",
     "doc-analysis-rfc": ".ai-doc/ai-modules/___templates/assets/tmp--global--doc-analysis-rfc.md",
@@ -21,6 +21,10 @@
     "space-generic": ".ai-doc/ai-modules/___templates/assets/tmp--global--space-generic.md"
   },
   "scopes": {
+    "queue": {
+      "inbox": ".ai-doc/ai-modules/___templates/assets/tmp--queue--inbox.md",
+      "playlist": ".ai-doc/ai-modules/___templates/assets/tmp--queue--playlist.md"
+    },
     "analytics": {
       "scanner": ".ai-doc/ai-modules/___analysis/templates/tmp--analytics--scanner.md"
     },
@@ -49,6 +53,28 @@
       "meta-team": ".ai-doc/ai-modules/___templates/assets/tmp--global--meta-team.md",
       "readme": ".ai-doc/ai-modules/___templates/assets/tmp--global--readme.md",
       "space-generic": ".ai-doc/ai-modules/___templates/assets/tmp--global--space-generic.md"
+    },
+    "queue": {
+      "action-generic": ".ai-doc/ai-modules/___templates/assets/tmp--global--action-generic.md",
+      "doc-analysis-rfc": ".ai-doc/ai-modules/___templates/assets/tmp--global--doc-analysis-rfc.md",
+      "doc-business-rule": ".ai-doc/ai-modules/___templates/assets/tmp--global--doc-business-rule.md",
+      "doc-context-root": ".ai-doc/ai-modules/___templates/assets/tmp--global--doc-context-root.md",
+      "doc-context-sub": ".ai-doc/ai-modules/___templates/assets/tmp--global--doc-context-sub.md",
+      "doc-entity": ".ai-doc/ai-modules/___templates/assets/tmp--global--doc-entity.md",
+      "doc-folder-readme": ".ai-doc/ai-modules/___templates/assets/tmp--global--doc-folder-readme.md",
+      "doc-tech-pattern": ".ai-doc/ai-modules/___templates/assets/tmp--global--doc-tech-pattern.md",
+      "doc-tech-stack": ".ai-doc/ai-modules/___templates/assets/tmp--global--doc-tech-stack.md",
+      "doc-test-case": ".ai-doc/ai-modules/___templates/assets/tmp--global--doc-test-case.md",
+      "doc-user-guide": ".ai-doc/ai-modules/___templates/assets/tmp--global--doc-user-guide.md",
+      "meta-auto-evolution": ".ai-doc/ai-modules/___templates/assets/tmp--global--meta-auto-evolution.md",
+      "meta-epic": ".ai-doc/ai-modules/___templates/assets/tmp--global--meta-epic.md",
+      "meta-identification": ".ai-doc/ai-modules/___templates/assets/tmp--global--meta-identification.md",
+      "meta-sprint": ".ai-doc/ai-modules/___templates/assets/tmp--global--meta-sprint.md",
+      "meta-team": ".ai-doc/ai-modules/___templates/assets/tmp--global--meta-team.md",
+      "readme": ".ai-doc/ai-modules/___templates/assets/tmp--global--readme.md",
+      "space-generic": ".ai-doc/ai-modules/___templates/assets/tmp--global--space-generic.md",
+      "inbox": ".ai-doc/ai-modules/___templates/assets/tmp--queue--inbox.md",
+      "playlist": ".ai-doc/ai-modules/___templates/assets/tmp--queue--playlist.md"
     },
     "analytics": {
       "action-generic": ".ai-doc/ai-modules/___templates/assets/tmp--global--action-generic.md",
