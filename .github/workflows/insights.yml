@@ -46,9 +46,24 @@ jobs:
         if: always()
         run: npm run ai:insights:watch
 
+      - name: Gerar recomendações proativas
+        if: always()
+        run: npm run ai:insights:recommend > insights-recommend.md
+
+      - name: Registrar alerta no coffee-break
+        if: always()
+        run: npm run ai:insights:alert -- --agent AI-ORIONZEN --mood "🚨 alerta" --focus "Monitorar insights"
+
       - name: Publicar artifact insights.json
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: insights-${{ github.run_id }}
           path: .ai-doc/data/analysis/insights/insights.json
+
+      - name: Publicar artifact insights-recommend.md
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: insights-recommend-${{ github.run_id }}
+          path: insights-recommend.md
