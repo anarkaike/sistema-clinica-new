@@ -35,7 +35,7 @@ Ao iniciar uma nova sessão ou entrar em um novo projeto, sua primeira ação de
 | `___reports` | **📊 Reports Module** | Orquestra geração e publicação de relatórios (dashboards, snapshots e métricas executivas) usando os dados reais da fila `.ai-doc/data/tasks/` e artefatos derivados. |
 | `___responses` | **💬 Responses Module** | Módulo responsável por gerenciar a estrutura e o formato das respostas do agente. |
 | `___coffee-break` | **☕ Coffee-Break Module** | Canal social das IAs. Registra humores, pequenos status e micro-insights para manter o clima leve e fornecer contexto humano. |
-| `___queue` | **📥 Queue Module** | Módulo responsável pelo gerenciamento de filas de execução assíncrona e processamento em lote. |
+| `___queue` | **📥 Queue Module** | > **Função**: orquestrar filas de execução para o agente IA (playlist em Markdown ou arquivos individuais). |
 | `___templates` | **📋 Templates Module** | Central de modelos padronizados. |
 | `___mcp` | **🔌 MCP Module (Model Context Protocol)** | Integração com servidores externos (Laravel Boost, ClickUp, etc.) e IDEs via MCP. |
 | `___windsurf` | **🏄 Windsurf IDE Module** | Integração de IDE / Ambiente. |
@@ -813,6 +813,56 @@ node .ai-doc/kernel/scripts/migrations/migrate-template-type.js
 
 
 <!-- END MODULE: ___core/tools/tool--sys-migrate-tpl.md -->
+
+
+<!-- MODULE: ___core/tools/tool--sys-self-check.md -->
+# ⚙️ Action: System Self-Check
+> **ID**: `tool--sys-self-check.md`  
+> **Contexto**: Execução rápida antes de mergulhar em uma task longa ou iniciar um novo ciclo. Garante que identidade, presença, tasks e changelog estão sincronizados.
+
+---
+
+## 🧭 Checklist Express
+1. **Identidade & Presence**
+   - Rode `npm run ai:list-ids` e confirme a persona ativa.
+   - Atualize `.ai-doc/data/live-state/presence.json` se houver troca.
+2. **Kernel & Módulos**
+   - Compare `system_version` em `.ai-doc/ai-package.json` vs `.ai-doc/ai-instructions.md`.
+   - Garanta que os scripts essenciais existem em `.ai-doc/kernel/scripts/system/`.
+3. **Tasks & Análises**
+   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks em `33--in-dev/`.
+   - Consulte `.ai-doc/data/analysis/findings/` para alertas ativos.
+4. **Changelog**
+   - Abra `.ai-doc/data/changelog/changelog.json` e valide `current_version`.
+   - Prepare nova entrada se houver entrega pendente.
+5. **Ferramentas IDE**
+   - Execute `node .ai-doc/kernel/scripts/system/update-ai-rules.js`.
+   - Garanta que `.windsurfrules`, `.cursor/rules/rules-agents.mdc`, `.trae/rules/project_rules.md` e `.github/copilot-instructions.md` foram atualizados.
+
+---
+
+## ✅ Saída Esperada
+- Status anotado (OK / Ajustes Necessários).
+- Discrepâncias registradas em análise ou task.
+- Próximos passos definidos antes de codar.
+
+---
+
+## 🔗 Referências
+- `tool--sys-autoconfig.md`
+- `.ai-doc/ai-instructions.md`
+- `.ai-doc/data/tasks/README.md`
+- `.ai-doc/data/analysis/findings/`
+- `.ai-doc/data/changelog/changelog.json`
+
+---
+
+## 🔙 Navegação
+- [🏠 Menu Principal](tool--space-root.md)
+- [🧪 Espaço de Qualidade](tool--space-quality.md)
+- [🏗️ Espaço Scaffold](tool--space-scaffold.md)
+
+<!-- END MODULE: ___core/tools/tool--sys-self-check.md -->
 
 
 <!-- MODULE: ___core/tools/tool--sys-update-rules.md -->
@@ -2033,7 +2083,7 @@ Sempre que uma tarefa for concluída ou uma versão fechada:
    - Referencie arquivos reais (usar paths relativos existentes).
 
 4. **Rodar QA**
-   - Execute `.ai-doc/actions/ACTION--QA--health-check.md` para garantir sincronização.
+   - Execute `.ai-doc/ai-modules/___analysis/tools/tool--qa-health-check.md` para garantir sincronização.
    - Gere dashboard e lint report antes de publicar.
 
 5. **Sincronize Docs (Opcional)**
@@ -2337,7 +2387,7 @@ Orquestra geração e publicação de relatórios (dashboards, snapshots e métr
 - Tasks ativas: `.ai-doc/data/tasks/*.md` (fila única).
 - Configurações: `.ai-doc/data/memory/system-config.json` → `reports.dashboard`.
 - Template cache: `.ai-doc/data/cache/templates-index.json`.
-- Scripts auxiliares: `scripts/generate-dashboard.js`.
+- Scripts auxiliares: `.ai-doc/kernel/scripts/reports/{generate-dashboard,tasks-movement-report,publish-lint-report,clean-reports}.js`.
 
 ## 📤 Saídas
 - `.ai-doc/data/reports/dashboard-report.md` (fonte oficial).
@@ -2356,15 +2406,18 @@ Orquestra geração e publicação de relatórios (dashboards, snapshots e métr
 
 ## ✅ Checklist Operacional
 1. Verifique se o template cache está atualizado (`npm run ai:build` antes de gerar relatórios).
-2. Execute a ferramenta desejada (dashboard ou snapshot).
-3. Publique o resultado:  
-   - Atualize tasks ou ClickUp com o link do relatório.  
+2. Execute o comando apropriado:
+   - `npm run ai:dashboard` → dashboard completo.
+   - `npm run ai:publish-lint` após `npm run ai:lint` para espelho público.
+   - `npm run ai:clean-reports` para housekeeping.
+3. Publique o resultado:
+   - Atualize tasks ou ClickUp com o link do relatório.
    - Registre evidências no Coffee Break quando relevante.
 4. Anexe o relatório mais recente à task ativa ou ao changelog, se aplicável.
 
 ## 🔁 Manutenção
 - Se alterar templates/scripts, rode `npm run ai:build`.
-- Limpe relatórios antigos ou arquivados em `.ai-doc/data/reports/archive/` (quando implementado).
+- Limpe relatórios antigos executando `npm run ai:clean-reports` (arquiva em `.ai-doc/data/reports/archive/`).
 - Garanta que o script leia o layout atual da fila única; ajuste sempre que a convenção de tasks mudar.
 
 <!-- END MODULE: ___reports -->
@@ -2377,7 +2430,7 @@ type: action
 
 # 📊 PROTOCOLO: GERAÇÃO DE DASHBOARD DE MÉTRICAS
 
-**ID:** `GERAR-DASHBOARD`
+**ID:** `GERAR-DASHBOARD`  
 **Gatilho:** Usuário pede "métricas", "status do projeto", "velocidade", "burn-down" ou "dashboard".
 
 ## OBJETIVO
@@ -2385,19 +2438,27 @@ Executar a análise estatística de todas as tasks do projeto e compilar um rela
 
 ## PASSO A PASSO
 
-1.  **Anunciar Início**
-    *   Informe: *"Iniciando compilação de métricas e geração de gráficos..."*
+1.  **Anunciar Início**  
+    *Diga algo como:* “Iniciando compilação de métricas e geração de gráficos…”
 
-2.  **Executar Script**
-    *   Rode o comando: `npm run ai:dashboard`
+2.  **Executar Script**  
+    ```bash
+    npm run ai:dashboard
+    ```
+    Este comando roda `kernel/scripts/reports/generate-dashboard.js`, que lê as tasks, gera gráficos Mermaid e atualiza os arquivos oficiais.
 
-3.  **Ler Resultado**
-    *   Após a execução, leia o arquivo gerado: `.ai-doc/data/reports/dashboard-report.md`
-    *   Cópia pública (se existir): `docs/99--metrics/dashboard.md`
+3.  **Validar Saídas**
+    - Fonte: `.ai-doc/data/reports/dashboard-report.md`
+    - Espelho público: `docs/99--metrics/dashboard.md`
+    - Verifique se o relatório contém:
+        * Alertas
+        * Resumo executivo
+        * Gráfico Mermaid
+        * Lista das tasks mais recentes
 
-4.  **Apresentar Resumo**
-    *   Resuma os pontos principais encontrados (Total de Tasks, Velocity atual, Gargalos).
-    *   Forneça o link para o dashboard completo.
+4.  **Apresentar Resumo ao Usuário**
+    - Destaque KPIs relevantes (quantidade de tasks, gargalos, tasks bloqueadas, etc.).
+    - Inclua o link/arquivo do dashboard para consulta completa.
 
 ## CRITÉRIOS DE SUCESSO
 *   Script roda sem erros.
@@ -2409,6 +2470,7 @@ Executar a análise estatística de todas as tasks do projeto e compilar um rela
 | Data | Autor | Descrição |
 | :--- | :--- | :--- |
 | 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
+| 2026-01-04 | AI-RICK | Atualizado para usar `generate-dashboard.js` e publicar espelho em `docs/99--metrics/`. |
 
 
 <!-- END MODULE: ___reports/tools/tool--dashboard.md -->
@@ -2594,8 +2656,8 @@ Gerar um resumo textual ~3-5 pontos usando os dados da fila única `.ai-doc/data
 ## PASSO A PASSO
 
 1. **Sincronizar contexto**
-   - Certifique-se de que a fila está atualizada (tasks abertas no git e no ClickUp estão alinhadas).
-   - Rode `npm run ai:build` se houver dúvidas sobre o cache de templates.
+   - Verifique se a fila única (.ai-doc/data/tasks) reflete o estado atual.
+   - Opcional: rode `npm run ai:dashboard` se precisar de dados complementares.
 
 2. **Extrair dados**
    - Liste os arquivos em `.ai-doc/data/tasks/` (ignorando `README.md`).
@@ -2604,7 +2666,7 @@ Gerar um resumo textual ~3-5 pontos usando os dados da fila única `.ai-doc/data
      - Anote últimos updates em `## Passo a Passo` e estado atual.
 
 3. **Montar snapshot**
-   - Estruture em bullets:
+   - Estruture em bullets (Markdown simples):
      1. Quantidade total + distribuição por status (Done/In Progress/Waiting/Blocked).
      2. Principais itens ativos (máx. 3) com objetivo e próximo passo.
      3. Bloqueios/gargalos (se houver).
@@ -2650,6 +2712,22 @@ Sempre use os parciais padrão:
 3.  **Footer** (`_partial-footer.md`)  
     - Radar Global + Checklist rápido + bloco final com template/persona.  
     - Sempre reflita status de task/doc/follow-up.
+4. **Formatter automático** (`node .ai-doc/kernel/scripts/responses/format.cjs`)  
+    - Responsável por montar header + template + footer.  
+    - Aceita `--template`, `--data` (JSON com campos) e múltiplas flags `--set CHAVE=valor`.  
+    - Use `--out` para salvar o resultado ou deixe sem para imprimir no stdout.
+    - Presets recomendados em `templates/presets/*.json` (um para cada template).
+
+> **Exemplo rápido**  
+> ```bash
+> node .ai-doc/kernel/scripts/responses/format.cjs \
+>   --template default \
+>   --data .ai-doc/tmp/response-data.json \
+>   --set SUMMARY_GOAL="Validar kernel" \
+>   --set SUMMARY_SCOPE="Queue + formatter" \
+>   --out /tmp/resp.md
+> ```
+> O arquivo `/tmp/resp.md` sairá pronto para envio, seguindo header/body/footer oficiais.
 
 ## 🔀 Seletor de Template (Router)
 
@@ -2659,6 +2737,7 @@ Sempre use os parciais padrão:
 | Dúvida rápida / Chat | Minimal Pulse | `templates/tpl--minimal.md` |
 | Bug fix / Incident | Bug Repair Log | `templates/tpl--bugfix.md` |
 | Arquitetura / Proposta | Blueprint Proposal | `templates/tpl--proposal.md` |
+| Formatter CLI | Script | `.ai-doc/kernel/scripts/responses/format.cjs` |
 
 > Sempre inicie com `> [router] Template selecionado: ...` (texto oculto ao usuário) para fins de auditoria.
 
@@ -2670,6 +2749,8 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 3. **Execução & Evidências** – ações realizadas, arquivos tocados (`@arquivo#L1-L20`), logs, comandos.
 4. **Decisões & Trade-offs** – motivos, impactos, alternativas descartadas.
 5. **Próximos Passos & Perguntas Abertas** – plano acionável + dúvidas para o usuário/time.
+6. **Controle de Progresso** – mapa atualizado do que já foi feito vs. o que falta; se houver task vinculada, copie o checklist real (ex.: `.ai-doc/data/tasks/33--in-dev/...` ou ClickUp) e mantenha sincronizado usando `☐` (pendente) e `✅` (concluído).
+7. **Auto Consciência** – bloco obrigatório listando insights de autoaperfeiçoamento (diagnósticos, correções futuras, automações ou tasks a criar) para mostrar a evolução contínua do agente.
 
 > Regra de ouro: nunca responda apenas com “feito” ou “veja acima”. Sempre enriqueça com insights, referências e possíveis riscos.
 
@@ -2682,6 +2763,8 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 - Adapte o tom: respostas de bug devem ser mais objetivas e orientadas a impacto; propostas trazem comparativos e plano de adoção.
 - Inclua ao menos um *widget* por resposta (Checklist Geral, Próximo Passo Imediato, Auto Diagnóstico etc.) para manter rastreabilidade.
 - Quando houver outputs longos (ex.: log ou diff), resuma primeiro e ofereça o detalhe em bloco secundário.
+- **Mapa vivo:** todas as respostas precisam trazer a sessão “🗺️ Controle de Progresso”. Para tasks, leia o checklist diretamente do arquivo/ClickUp, replique fielmente o texto e marque os itens com `☐`/`✅` conforme o estado atual (sem inventar progresso).
+- **Auto Consciência ativa:** sempre inclua a sessão “🧠 Auto Consciência” apontando melhorias percebidas autonomamente (novos testes, tasks sugeridas, automações, riscos). Isso permite medir evolução sem depender do usuário.
 
 ## 📎 Referências & Evidências
 - Cite arquivos com `@caminho#Lx-Ly` e scripts/comandos usados.
@@ -2710,10 +2793,7 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 
 
 <!-- MODULE: ___responses/tools/tool--tpl-bugfix.md -->
-> 🌐 **Contexto Global:** {{GLOBAL_CONTEXT}}
-> 🧭 **Situação do Chat:** {{CHAT_SITUATION}}
-> 🕒 **Data/Hora:** {{DATE}} · {{TIMEZONE}}
-> 🪪 **Persona:** {{ACTIVE_PERSONA}} | 👤 Dev: {{DEV_NAME}}
+> ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
 ---
 
 
@@ -2745,28 +2825,27 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 
 ---
 ### 🧠 Radar Global
-- 🧬 Kernel: {{KERNEL_VERSION}} | 🚦 Status: {{PROJECT_HEALTH}}
-- 🛰️ Ambiente: {{ENVIRONMENT}} | 🧑‍💻 IDE: {{IDE_NAME}}
-- 🗂️ Contextos citados: {{CONTEXT_SOURCES}}
+- 🧬 Kernel: 4.2.0 | 🚦 Status: Desconhecido | 🛰️ Ambiente: Trae Workspace | 🧑‍💻 IDE: Windsurf
+- 🗂️ Contextos citados: N/D
 
 ---
 ### 📌 Checklist Rápido
-- [ ] Task atual atualizada em `.ai-doc/data/tasks/33--in-dev/`
-- [ ] Documentação sincronizada? {{DOC_SYNC_STATUS}}
-- [ ] Necessita follow-up humano? {{FOLLOWUP_FLAG}}
+- [ ] Task atual atualizada em `.ai-doc/data/tasks/`
+- [ ] Documentação sincronizada? N/D
+- [ ] Necessita follow-up humano? Não
 
 ---
-### 🤖 Trae AI · {{DATE}}
-*Template:* `System` · *Auto-Evolution:* {{AUTO_EVOLUTION_STATUS}} · *Persona:* {{ACTIVE_PERSONA}}
+### 🤖 Sem contexto · 04/01/2026
+🌐 **Contexto Global:** Sem contexto global
+
+> ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
+> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 04/01/2026 21h27 · America/Sao_Paulo
 
 <!-- END MODULE: ___responses/tools/tool--tpl-bugfix.md -->
 
 
 <!-- MODULE: ___responses/tools/tool--tpl-default.md -->
-> 🌐 **Contexto Global:** {{GLOBAL_CONTEXT}}
-> 🧭 **Situação do Chat:** {{CHAT_SITUATION}}
-> 🕒 **Data/Hora:** {{DATE}} · {{TIMEZONE}}
-> 🪪 **Persona:** {{ACTIVE_PERSONA}} | 👤 Dev: {{DEV_NAME}}
+> ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
 ---
 
 
@@ -2802,29 +2881,28 @@ Aqui está a implementação detalhada:
 
 ---
 ### 🧠 Radar Global
-- 🧬 Kernel: {{KERNEL_VERSION}} | 🚦 Status: {{PROJECT_HEALTH}}
-- 🛰️ Ambiente: {{ENVIRONMENT}} | 🧑‍💻 IDE: {{IDE_NAME}}
-- 🗂️ Contextos citados: {{CONTEXT_SOURCES}}
+- 🧬 Kernel: 4.2.0 | 🚦 Status: Desconhecido | 🛰️ Ambiente: Trae Workspace | 🧑‍💻 IDE: Windsurf
+- 🗂️ Contextos citados: N/D
 
 ---
 ### 📌 Checklist Rápido
-- [ ] Task atual atualizada em `.ai-doc/data/tasks/33--in-dev/`
-- [ ] Documentação sincronizada? {{DOC_SYNC_STATUS}}
-- [ ] Necessita follow-up humano? {{FOLLOWUP_FLAG}}
+- [ ] Task atual atualizada em `.ai-doc/data/tasks/`
+- [ ] Documentação sincronizada? N/D
+- [ ] Necessita follow-up humano? Não
 
 ---
-### 🤖 Trae AI · {{DATE}}
-*Template:* `System` · *Auto-Evolution:* {{AUTO_EVOLUTION_STATUS}} · *Persona:* {{ACTIVE_PERSONA}}
+### 🤖 Sem contexto · 04/01/2026
+🌐 **Contexto Global:** Sem contexto global
+
+> ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
+> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 04/01/2026 21h27 · America/Sao_Paulo
 
 
 <!-- END MODULE: ___responses/tools/tool--tpl-default.md -->
 
 
 <!-- MODULE: ___responses/tools/tool--tpl-minimal.md -->
-> 🌐 **Contexto Global:** {{GLOBAL_CONTEXT}}
-> 🧭 **Situação do Chat:** {{CHAT_SITUATION}}
-> 🕒 **Data/Hora:** {{DATE}} · {{TIMEZONE}}
-> 🪪 **Persona:** {{ACTIVE_PERSONA}} | 👤 Dev: {{DEV_NAME}}
+> ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
 ---
 
 
@@ -2840,28 +2918,27 @@ Aqui está a implementação detalhada:
 
 ---
 ### 🧠 Radar Global
-- 🧬 Kernel: {{KERNEL_VERSION}} | 🚦 Status: {{PROJECT_HEALTH}}
-- 🛰️ Ambiente: {{ENVIRONMENT}} | 🧑‍💻 IDE: {{IDE_NAME}}
-- 🗂️ Contextos citados: {{CONTEXT_SOURCES}}
+- 🧬 Kernel: 4.2.0 | 🚦 Status: Desconhecido | 🛰️ Ambiente: Trae Workspace | 🧑‍💻 IDE: Windsurf
+- 🗂️ Contextos citados: N/D
 
 ---
 ### 📌 Checklist Rápido
-- [ ] Task atual atualizada em `.ai-doc/data/tasks/33--in-dev/`
-- [ ] Documentação sincronizada? {{DOC_SYNC_STATUS}}
-- [ ] Necessita follow-up humano? {{FOLLOWUP_FLAG}}
+- [ ] Task atual atualizada em `.ai-doc/data/tasks/`
+- [ ] Documentação sincronizada? N/D
+- [ ] Necessita follow-up humano? Não
 
 ---
-### 🤖 Trae AI · {{DATE}}
-*Template:* `System` · *Auto-Evolution:* {{AUTO_EVOLUTION_STATUS}} · *Persona:* {{ACTIVE_PERSONA}}
+### 🤖 Sem contexto · 04/01/2026
+🌐 **Contexto Global:** Sem contexto global
+
+> ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
+> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 04/01/2026 21h27 · America/Sao_Paulo
 
 <!-- END MODULE: ___responses/tools/tool--tpl-minimal.md -->
 
 
 <!-- MODULE: ___responses/tools/tool--tpl-proposal.md -->
-> 🌐 **Contexto Global:** {{GLOBAL_CONTEXT}}
-> 🧭 **Situação do Chat:** {{CHAT_SITUATION}}
-> 🕒 **Data/Hora:** {{DATE}} · {{TIMEZONE}}
-> 🪪 **Persona:** {{ACTIVE_PERSONA}} | 👤 Dev: {{DEV_NAME}}
+> ⚙️ **Resposta ativa do Kernel** — mantenha os blocos abaixo como fonte da verdade.
 ---
 
 
@@ -2898,19 +2975,21 @@ graph TD;
 
 ---
 ### 🧠 Radar Global
-- 🧬 Kernel: {{KERNEL_VERSION}} | 🚦 Status: {{PROJECT_HEALTH}}
-- 🛰️ Ambiente: {{ENVIRONMENT}} | 🧑‍💻 IDE: {{IDE_NAME}}
-- 🗂️ Contextos citados: {{CONTEXT_SOURCES}}
+- 🧬 Kernel: 4.2.0 | 🚦 Status: Desconhecido | 🛰️ Ambiente: Trae Workspace | 🧑‍💻 IDE: Windsurf
+- 🗂️ Contextos citados: N/D
 
 ---
 ### 📌 Checklist Rápido
-- [ ] Task atual atualizada em `.ai-doc/data/tasks/33--in-dev/`
-- [ ] Documentação sincronizada? {{DOC_SYNC_STATUS}}
-- [ ] Necessita follow-up humano? {{FOLLOWUP_FLAG}}
+- [ ] Task atual atualizada em `.ai-doc/data/tasks/`
+- [ ] Documentação sincronizada? N/D
+- [ ] Necessita follow-up humano? Não
 
 ---
-### 🤖 Trae AI · {{DATE}}
-*Template:* `System` · *Auto-Evolution:* {{AUTO_EVOLUTION_STATUS}} · *Persona:* {{ACTIVE_PERSONA}}
+### 🤖 Sem contexto · 04/01/2026
+🌐 **Contexto Global:** Sem contexto global
+
+> ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
+> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 04/01/2026 21h27 · America/Sao_Paulo
 
 <!-- END MODULE: ___responses/tools/tool--tpl-proposal.md -->
 
@@ -2991,32 +3070,73 @@ Cada item:
 
 <!-- MODULE: ___queue -->
 # 📥 Queue Module
-Módulo responsável pelo gerenciamento de filas de execução assíncrona e processamento em lote.
-
-## 📂 Inbox: `.ai-doc/queue/`
-Este diretório serve como uma caixa de entrada para tarefas que não precisam ser executadas imediatamente ou que foram agendadas.
-
-### 🔄 Fluxo de Trabalho
-1.  **Enqueue (Enfileirar):**
-    *   Crie um arquivo `.md` ou `.json` dentro de `.ai-doc/queue/`.
-    *   Convenção de nome: `YYYY-MM-DD--[TIPO]--[TITULO].md`.
-    *   Conteúdo: Instruções claras do que deve ser feito.
-    
-2.  **Process (Processar):**
-    *   O Agente verifica periodicamente esta pasta.
-    *   Ao processar um item, ele deve ser movido para `archive/` ou deletado.
-    *   **Nunca** deixe um arquivo processado na raiz da queue.
-
-### 💡 Casos de Uso
-*   **Batch Refactor:** O usuário lista 10 arquivos para refatorar. Cria-se um item na queue para cada um (ou um arquivo mestre).
-*   **Deferred Ideas:** "Ideia legal, mas não agora." -> Salva na queue.
-*   **External Triggers:** Webhooks ou scripts externos podem dropar arquivos aqui para o Agente agir.
-
-## 🤖 Automação
-Se encontrar arquivos aqui durante o boot ou uma instrução explícita de "Check Queue", processe o item mais antigo primeiro (FIFO).
+> **Função**: orquestrar filas de execução para o agente IA (playlist em Markdown ou arquivos individuais).
 
 ---
-*Módulo Queue v1.0*
+
+## ✅ Formatos suportados
+1. **Playlist (`.ai-doc/queue/queue.md`)**  
+   - Utilize o template `tmp--queue--playlist.md`.  
+   - Cada linha é um checklist apontando para uma task existente:
+     ```
+     - [ ] AI-ORIONZEN--TASK-20260104--normalizar-queue
+     ```
+   - Se a linha não apontar para uma task válida, o agente deve localizá-la em `.ai-doc/data/tasks/`.  
+     - Não existindo: criar a task antes de manter o item na fila.
+
+2. **Arquivos individuais (`.ai-doc/queue/inbox/`)**  
+   - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).  
+   - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.  
+   - Após execução, mover para `.ai-doc/queue/archive/`.
+
+Estrutura criada automaticamente:
+```
+.ai-doc/queue/
+ ├─ queue.md (opcional)
+ ├─ inbox/
+ └─ archive/
+```
+
+---
+
+## 🔄 Fluxo do Agente
+1. **Verificação**  
+   - Durante boot ou quando o usuário pedir “Processar Queue”, listar `queue.md` (se existir) ou arquivos em `inbox/`.  
+   - Perguntar: *“Há N itens na queue. Deseja que eu processe agora?”*
+
+2. **Processamento FIFO**  
+   - Playlist: seguir a ordem das linhas pendentes.  
+   - Arquivos: ordenar por data/nome e pegar o mais antigo.
+
+3. **Execução**  
+   - Confirmar task referenciada (SSoT).  
+   - Se não existir, criar task no padrão `.ai-doc/data/tasks/`.  
+   - Executar o que a task descreve; registrar evidências na própria task ou em `memory-log`.
+
+4. **Finalização**  
+   - Playlist: marcar `[x]` e mover a linha para a seção “Concluídas” ou remover.  
+   - Arquivo: mover para `archive/`.  
+   - Informar o usuário sobre o status.
+
+---
+
+## 🧪 Scripts sugeridos
+- `node .ai-doc/kernel/scripts/memory/log-event.js "Processada queue item X"` para registrar progresso.  
+- (Futuro) `queue/list.js`, `queue/process-next.js` podem automatizar os passos acima.
+
+---
+
+## 📚 Referências
+- [README da queue](../../queue/README.md) – detalhes completos e casos de uso.  
+- [Template playlist](../___templates/assets/tmp--queue--playlist.md).  
+- [Template inbox](../___templates/assets/tmp--queue--inbox.md) e `queue/inbox/README.md`.
+
+---
+
+## 📜 Histórico
+| Data | Autor | Mudança |
+| :--- | :--- | :--- |
+| 2026-01-04 | AI Agent | Arquitetura atualizada (playlist + inbox/archive) e protocolo de execução. |
 
 <!-- END MODULE: ___queue -->
 
@@ -3337,4 +3457,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-04T22:36:29.640Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-05T00:27:44.062Z*
