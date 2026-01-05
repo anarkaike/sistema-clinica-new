@@ -30,4 +30,11 @@ description: Resposta completa para coding/tasks explicativas.
 2. {{NEXT_STEP_2}}
 3. {{NEXT_STEP_3}}
 
+---
+
+## 🧠 **Auto Consciência**
+- {{SELF_AWARE_ITEM_1}}
+- {{SELF_AWARE_ITEM_2}}
+- {{SELF_AWARE_ITEM_3}}
+
 {{> _partial-footer.md }}

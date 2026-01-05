@@ -24,4 +24,11 @@ description: Respostas rápidas para Q&A e chats curtos.
 
 ---
 
+## 🧠 **Auto Consciência**
+- {{SELF_AWARE_ITEM_1}}
+- {{SELF_AWARE_ITEM_2}}
+- {{SELF_AWARE_ITEM_3}}
+
+---
+
 {{> _partial-footer.md }}

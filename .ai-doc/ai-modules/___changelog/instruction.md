@@ -23,7 +23,7 @@ Sempre que uma tarefa for concluída ou uma versão fechada:
    - Referencie arquivos reais (usar paths relativos existentes).
 
 4. **Rodar QA**
-   - Execute `.ai-doc/actions/ACTION--QA--health-check.md` para garantir sincronização.
+   - Execute `.ai-doc/ai-modules/___analysis/tools/tool--qa-health-check.md` para garantir sincronização.
    - Gere dashboard e lint report antes de publicar.
 
 5. **Sincronize Docs (Opcional)**

@@ -45,6 +45,6 @@ node .ai-doc/kernel/scripts/system/list-identities.js
 ---
 
 ## 🔗 Referências
-- Action Space Quality → `.ai-doc/ACTION--SPACE--quality.md`
-- Health Check → `.ai-doc/actions/ACTION--QA--health-check.md`
+- Espaço de Qualidade → `.ai-doc/ai-modules/___core/tools/tool--space-quality.md`
+- Health Check → `.ai-doc/ai-modules/___analysis/tools/tool--qa-health-check.md`
 - Guia de Changelog → `.ai-doc/data/changelog/changelog-guide.md`

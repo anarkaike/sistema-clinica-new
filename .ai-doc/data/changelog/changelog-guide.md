@@ -13,8 +13,8 @@
 - **Arquivo JSON**: `.ai-doc/data/changelog/changelog.json`
 - **Imagens**: `public/changelog-images/`
 - **Ações Relacionadas**:
-  - `.ai-doc/ACTION--SPACE--quality.md`
-  - `.ai-doc/actions/ACTION--QA--health-check.md`
+  - `.ai-doc/ai-modules/___core/tools/tool--space-quality.md`
+  - `.ai-doc/ai-modules/___analysis/tools/tool--qa-health-check.md`
 
 ---
 
@@ -78,7 +78,7 @@
 - [ ] Entrada adicionada ao `changelog.json`.
 - [ ] `current_version` atualizado.
 - [ ] Imagens disponíveis em `public/changelog-images/`.
-- [ ] Health-check executado (`.ai-doc/actions/ACTION--QA--health-check.md`).
+- [ ] Health-check executado (`.ai-doc/ai-modules/___analysis/tools/tool--qa-health-check.md`).
 - [ ] Dashboard gerado (`.ai-doc/data/reports/dashboard-report.md`).
 
 ---

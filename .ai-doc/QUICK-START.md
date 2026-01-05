@@ -83,8 +83,8 @@ sg docker -c "docker compose up -d"
 
 ### Problema: Task não aparece
 ```bash
-# Verifique se está na pasta correta
-ls .ai-doc/data/tasks/33--in-dev/
+# Verifique se o arquivo está na fila viva
+ls .ai-doc/data/tasks/
 
 # Valide estrutura
 npm run ai:validate-tasks

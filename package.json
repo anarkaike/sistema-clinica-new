@@ -64,7 +64,11 @@
     "ai:list-ids": "node .ai-doc/kernel/scripts/system/list-identities.js",
     "ai:build-search-index": "node .ai-doc/kernel/scripts/search/build-index.js",
     "ai:search": "node .ai-doc/kernel/scripts/search/search.js",
-    "ai:cli": "node .ai-doc/kernel/scripts/cli/cli.js"
+    "ai:cli": "node .ai-doc/kernel/scripts/cli/cli.js",
+    "ai:response:default": "node .ai-doc/kernel/scripts/responses/format.cjs --template default --data .ai-doc/ai-modules/___responses/templates/presets/default.json",
+    "ai:response:minimal": "node .ai-doc/kernel/scripts/responses/format.cjs --template minimal --data .ai-doc/ai-modules/___responses/templates/presets/minimal.json",
+    "ai:response:bugfix": "node .ai-doc/kernel/scripts/responses/format.cjs --template bugfix --data .ai-doc/ai-modules/___responses/templates/presets/bugfix.json",
+    "ai:response:proposal": "node .ai-doc/kernel/scripts/responses/format.cjs --template proposal --data .ai-doc/ai-modules/___responses/templates/presets/proposal.json"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",

@@ -40,4 +40,11 @@ description: Formato para incidentes, hotfixes e relatos de erro.
 1. {{FOLLOWUP_1}}
 2. {{FOLLOWUP_2}}
 
+---
+
+## 🧠 Auto Consciência
+- {{SELF_AWARE_ITEM_1}}
+- {{SELF_AWARE_ITEM_2}}
+- {{SELF_AWARE_ITEM_3}}
+
 {{> _partial-footer.md }}

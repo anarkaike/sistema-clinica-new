@@ -47,6 +47,13 @@ description: Estrutura para apresentar soluções arquiteturais ou planos estrat
 - ☐ {{PROGRESS_ITEM_2}}
 - ☐ {{PROGRESS_ITEM_3}}
 
+---
+
+## 🧠 Auto Consciência
+- {{SELF_AWARE_ITEM_1}}
+- {{SELF_AWARE_ITEM_2}}
+- {{SELF_AWARE_ITEM_3}}
+
 > **Widget – Próximo Passo Imediato**  
 > Rodar POC local executando `php artisan queue:work --queue=lab_sync_high --once` para medir throughput inicial.
 

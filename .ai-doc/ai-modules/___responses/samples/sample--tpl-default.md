@@ -41,6 +41,13 @@ persona: AI-OrionZen
 2. Criar tarefa para revisar cron que recalcula caches semanais (pode ter efeito semelhante em feriados).
 3. Documentar comportamento esperado no manual `docs/40--tech-manual/20--project-architecture-patterns/scheduling.md`.
 
+---
+
+## 🧠 **Auto Consciência**
+- ✅ Identifiquei ausência de teste de timezone e adicionei cobertura — continuar replicando para feriados móveis.
+- ☐ Criar alerta automático quando `slots-before-after.md` divergir >5% para avisar squads.
+- ☐ Propor automação para rodar `rebuild-schedules` após toda alteração em `ScheduleService`.
+
 > **Widget – Próximo Passo Imediato**  
 > 🔜 Rodar script `scripts/cache/rebuild-schedules.sh` em produção com supervisão do SRE.
 

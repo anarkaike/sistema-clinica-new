@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { getResponseContext } = require('./scripts/lib/response-context.cjs');
 
 // Configuration
 const ROOT_DIR = path.resolve(__dirname, '../../');
@@ -159,6 +160,13 @@ function append(content, sourceName) {
         }
 
         currentFooter = currentFooter.replace(/\{\{TEMPLATE_NAME\}\}/g, templateName);
+
+        const context = getResponseContext({ rootDir: ROOT_DIR });
+        Object.entries(context).forEach(([key, value]) => {
+            const placeholder = new RegExp(`\\{\\{${key}\\}\\}`, 'g');
+            currentFooter = currentFooter.replace(placeholder, value);
+        });
+
         processedContent = processedContent.replace(/\{\{RESPONSE_FOOTER\}\}/g, currentFooter);
     }
 
