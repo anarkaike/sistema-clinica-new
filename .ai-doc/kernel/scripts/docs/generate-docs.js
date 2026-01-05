@@ -25,6 +25,14 @@ const AUTOMATION_SCRIPTS = [
         label: 'Gerar capítulos de backend patterns',
         file: 'build-backend-patterns.js',
     },
+    {
+        label: 'Sincronizar padrões frontend',
+        file: 'import-frontend-patterns.js',
+    },
+    {
+        label: 'Gerar capítulos de frontend patterns',
+        file: 'build-frontend-patterns.js',
+    },
 ];
 
 function loadConfig() {

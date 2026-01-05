@@ -8,7 +8,9 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `{{GLOBAL_CONTEXT}}`, `{{CHAT_SITUATION}}`, `{{DATE}}`, `{{TIMEZONE}}`, `{{ACTIVE_PERSONA}}`, `{{DEV_NAME}}`.  
+    - Campos: `{{GLOBAL_CONTEXT}}`, `{{CHAT_SITUATION}}`, `{{DATE}}`, `{{TIMEZONE}}`, `{{ACTIVE_PERSONA}}`, `{{DEV_NAME}}`, `{{PERSONA_PANEL}}`, `{{EMPATHY_SNIPPET}}`.  
+    - `{{PERSONA_PANEL}}`: saída literal do comando `npm run ai:list-ids` (bloco “Conselho de Personas”). Sem resumos.  
+    - `{{EMPATHY_SNIPPET}}`: use o snippet padrão descrito em **💗 Empatia Contextual**, preenchendo contexto/perspectiva/clima/próximo passo.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -32,6 +34,18 @@ Sempre use os parciais padrão:
 >   --out /tmp/resp.md
 > ```
 > O arquivo `/tmp/resp.md` sairá pronto para envio, seguindo header/body/footer oficiais.
+
+### Painel de Personas + Empatia
+1. Execute `npm run ai:list-ids` antes de responder; capture o bloco “🧠 Conselho de Personas” inteiro e injete em `{{PERSONA_PANEL}}`.
+2. Defina `{{EMPATHY_SNIPPET}}` com base no checklist da tabela de perspectivas do footer:
+   ```
+   > Empatia contextual:
+   > - Contexto: {nível/contexto}
+   > - Perspectiva dominante: {Produto/Projeto/Dev/Infra/IA}
+   > - Clima atual: {calmo/alerta/etc.}
+   > - Próximo passo sugerido: {ação alinhada}
+   ```
+3. Para greetings/workflows sensíveis, mencione explicitamente qual persona foi escolhida e o estado do dev.
 
 ## 🔀 Seletor de Template (Router)
 

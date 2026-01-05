@@ -1,6 +1,6 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 1/5/2026, 5:40:19 AM
+**Gerado em:** 1/5/2026, 9:43:26 AM
 **Executor:** junio
 **Branch:** feature/poc-vitest4
 **Ambiente:** local
@@ -18,15 +18,15 @@
 ## 📊 Resumo Executivo
 - **Tasks ativas**: 7
 - **Owners ativos**: 6
-- **Status principais**: done (1), in_progress (6)
+- **Status principais**: done (2), in_progress (5)
 
 ---
 
 ## 📈 Gráficos e Métricas
 ```mermaid
 pie title Distribuição por Status
-  "done" : 1
-  "in_progress" : 6
+  "done" : 2
+  "in_progress" : 5
 ```
 
 ---
@@ -59,10 +59,22 @@ pie title Distribuição por Status
 ---
 
 ## 📝 Detalhamento das Entregas
+### AI-JAY--TASK-20260104-zerar-lint-report
+- Status: **done**
+- Owner: AI-JAY (Auto) | Prioridade: high
+- Atualizado em: 1/5/2026, 9:42:55 AM
+- Arquivo: `AI-JAY--TASK-20260104-zerar-lint-report.md`
+
+### AI-ORIONZEN--TASK-20260105-ai-doc-hardening
+- Status: **in_progress**
+- Owner: AI-OrionZen | Prioridade: high
+- Atualizado em: 1/5/2026, 9:40:51 AM
+- Arquivo: `AI-ORIONZEN--TASK-20260105-ai-doc-hardening.md`
+
 ### AI-STRANGE--TASK-20260105-docs-automation
 - Status: **in_progress**
 - Owner: AI-INUYASHA (Junio Vitorino) | Prioridade: medium
-- Atualizado em: 1/5/2026, 5:38:39 AM
+- Atualizado em: 1/5/2026, 5:45:07 AM
 - Arquivo: `AI-STRANGE--TASK-20260105-docs-automation.md`
 
 ### AI-INUYASHA--TASK-20260104-dependency-audit-followup
@@ -77,12 +89,6 @@ pie title Distribuição por Status
 - Atualizado em: 1/5/2026, 5:27:08 AM
 - Arquivo: `AI-RICK--TASK-20260104-poc-vitest4.md`
 
-### AI-ORIONZEN--TASK-20260105-ai-doc-hardening
-- Status: **in_progress**
-- Owner: AI-OrionZen | Prioridade: high
-- Atualizado em: 1/5/2026, 5:27:08 AM
-- Arquivo: `AI-ORIONZEN--TASK-20260105-ai-doc-hardening.md`
-
 ### AI-ORIONZEN--TASK-20260105-auto-evolution-fronts
 - Status: **in_progress**
 - Owner: AI-OrionZen (Junio Vitorino) | Prioridade: high
@@ -95,12 +101,6 @@ pie title Distribuição por Status
 - Atualizado em: 1/5/2026, 5:27:08 AM
 - Arquivo: `AI-JAY--TASK-20260104-processar-queue.md`
 
-### AI-JAY--TASK-20260104-zerar-lint-report
-- Status: **in_progress**
-- Owner: AI-JAY (Auto) | Prioridade: high
-- Atualizado em: 1/5/2026, 5:27:08 AM
-- Arquivo: `AI-JAY--TASK-20260104-zerar-lint-report.md`
-
 
 ---
 
@@ -108,8 +108,8 @@ pie title Distribuição por Status
 RAW_LOGS:
 {
   "statusCounts": {
-    "done": 1,
-    "in_progress": 6
+    "done": 2,
+    "in_progress": 5
   },
   "ownerCounts": {
     "AI-INUYASHA": 1,
