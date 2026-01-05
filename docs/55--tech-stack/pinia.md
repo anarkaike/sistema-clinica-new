@@ -65,4 +65,4 @@ resources/js/Stores/
 *   [Documentação Oficial](https://pinia.vuejs.org/)
 
 ### 📘 Documentação Interna Relacionada
-*   [Padrão de Catálogo e Estado](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/catalog-pattern.md)
+*   [Padrão de Catálogo e Estado](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/catalog-pattern.md)
