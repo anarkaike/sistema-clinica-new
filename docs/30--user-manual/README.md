@@ -17,6 +17,9 @@
 
 Bem-vindo à seção "traduzida" da documentação. Aqui a linguagem é **não-técnica**, didática e focada em resolver problemas do dia a dia. Se você precisa saber "como faço X", você está no lugar certo.
 
+> ℹ️ **Status do Projeto (Wave 1 · Sprint #5)**  
+> Para acompanhar o que está em desenvolvimento agora, consulte o **Radar em Tempo Real** em [`docs/README.md`](../README.md#-radar-em-tempo-real) ou acione o workflow `/go-task`.
+
 ---
 
 ## 📑 Conteúdo
@@ -31,6 +34,10 @@ Organizamos os manuais por jornada de uso:
     *   Como agendar uma consulta.
     *   Como realizar um atendimento.
     *   Como fechar o faturamento do dia.
+
+### 📋 Tarefas e Acompanhamento
+*   **Fila Viva**: Use `npm run ai:tasks:view -- --status in-dev` (ou `/go-task`) para ver tarefas em andamento. O SSoT permanece em `.ai-doc/data/tasks/README.md`.
+*   **Planos e RFCs**: Consulte `.ai-doc/data/analysis/` para entender diagnósticos antes de executar correções.
 
 ---
 
