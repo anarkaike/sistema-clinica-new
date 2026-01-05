@@ -39,6 +39,12 @@ O que falta para fechar a task?
 *Nenhum arquivo recente registrado nesta sessão.*
 {{/if}}
 
+### ⚙️ Modo Auto-Drive
+- **Status:** {{AUTO_MODE_STATUS}}
+- **Contexto:** {{AUTO_MODE_SCOPE}}
+- **Expira/Termina:** {{AUTO_MODE_UNTIL}}
+- **Origem:** {{AUTO_MODE_SOURCE}}
+
 ### 🧪 Auto Diagnóstico
 {{#if AUTO_DIAG_DISCOVERIES.length}}
 {{#each AUTO_DIAG_DISCOVERIES}}

@@ -17,7 +17,8 @@ Sempre use os parciais padrão:
     - Use `---` entre blocos para dar respiro visual.
 3.  **Footer** (`_partial-footer.md`)  
     - Radar Global + Checklist rápido + bloco final com template/persona.  
-    - Sempre reflita status de task/doc/follow-up.
+    - Sempre reflita status de task/doc/follow-up.  
+    - **Novo bloco obrigatório:** `⚙️ Modo Auto-Drive` (exibe `status/contexto/expira/origem`). Se não houver auto-drive ativo, preencha com “Inativo”.
 4. **Formatter automático** (`node .ai-doc/kernel/scripts/responses/format.cjs`)  
     - Responsável por montar header + template + footer.  
     - Aceita `--template`, `--data` (JSON com campos) e múltiplas flags `--set CHAVE=valor`.  
@@ -84,6 +85,7 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 2. **🧬 Análise Ativa** – se existir arquivo em `.ai-doc/data/analysis/` vinculado ao trabalho, liste nome + foco + próximos checkpoints.
 3. **🟢 Checklist de Progresso** – logo abaixo da Task Ativa. Comece com a linha “O que falta para fechar a task?” e replique cada item real usando `✅` para concluído e `▫️` para pendente. Emojis no fim da linha podem sinalizar sentimento/alerta.
 4. **💜 Meus Passos** – liste em ordem os últimos arquivos `.md` tocados ou consultados na sessão (até 3 itens) para manter rastreabilidade local.
+5. **⚙️ Modo Auto-Drive** – indique se o agente está operando em execução prolongada. Campos mínimos: `Status (Ativo/Inativo)`, `Contexto` (ex.: “Timer 30m” ou “Até concluir AI-FOO...”), `Expira/Termina`, `Origem` (chat, workflow, CLI).
 
 > Esses blocos compõem o “corpo vivo” da resposta. Mesmo templates minimalistas devem mantê-los quando houver task/análise ativa.
 
