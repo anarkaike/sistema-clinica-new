@@ -1,24 +1,24 @@
 # 📋 Docs Health Report
 
-- Última execução: 2026-01-05T03:15:35.901Z
+- Última execução: 2026-01-05T13:12:02.340Z
 - Diretórios escaneados: 34
 - Arquivos analisados: 175
-- Issues detectadas: 106
+- Issues detectadas: 105
 
 | Severidade | Local | Detalhes |
 | --- | --- | --- |
-| ⚠️ Link inválido | docs/README.md:36 | ../.ai-doc/data/tasks/33--in-dev/README.md |
-| ⚠️ Link inválido | docs/README.md:36 | ../.ai-doc/data/tasks/55--backlog/README.md |
-| ⚠️ Link inválido | docs/README.md:36 | ../.ai-doc/data/tasks/77--done/README.md |
-| ⚠️ Link inválido | docs/README.md:177 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md |
-| ⚠️ Link inválido | docs/README.md:178 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md |
-| ⚠️ Link inválido | docs/README.md:179 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md |
-| ⚠️ Link inválido | docs/README.md:180 | ../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md |
-| ⚠️ Link inválido | docs/README.md:181 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md |
-| ⚠️ Link inválido | docs/README.md:182 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md |
-| ⚠️ Link inválido | docs/README.md:183 | ../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md |
-| ⚠️ Link inválido | docs/README.md:184 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md |
-| ⚠️ Link inválido | docs/README.md:185 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md |
+| ⚠️ Link inválido | docs/README.md:49 | ../.ai-doc/data/tasks/33--in-dev/ |
+| ⚠️ Link inválido | docs/README.md:49 | ../.ai-doc/data/tasks/55--backlog/ |
+| ⚠️ Link inválido | docs/README.md:49 | ../.ai-doc/data/tasks/77--done/ |
+| ⚠️ Link inválido | docs/README.md:201 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md |
+| ⚠️ Link inválido | docs/README.md:202 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md |
+| ⚠️ Link inválido | docs/README.md:203 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md |
+| ⚠️ Link inválido | docs/README.md:204 | ../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md |
+| ⚠️ Link inválido | docs/README.md:205 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md |
+| ⚠️ Link inválido | docs/README.md:206 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md |
+| ⚠️ Link inválido | docs/README.md:207 | ../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md |
+| ⚠️ Link inválido | docs/README.md:208 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md |
+| ⚠️ Link inválido | docs/README.md:209 | ../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md |
 | ⚠️ Link inválido | docs/70--external/README.md:47 | ../10--tasks/README.md |
 | ⚠️ Link inválido | docs/55--tech-stack/ant-design-vue.md:68 | ../../00--intro/ai-agents-ui-guide.md |
 | ⚠️ Link inválido | docs/55--tech-stack/apexcharts.md:67 | ../../00--intro/ai-agents-ui-guide.md |
@@ -28,9 +28,9 @@
 | ⚠️ Link inválido | docs/55--tech-stack/inertia.md:68 | ../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/interaction-flow.md |
 | ⚠️ Link inválido | docs/55--tech-stack/laravel-orion.md:68 | ../../40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md |
 | ⚠️ Link inválido | docs/55--tech-stack/laravel-sanctum.md:65 | ../../40--tech-manual/20--project-architecture-patterns/backend-patterns/authorization.md |
-| ⚠️ Link inválido | docs/55--tech-stack/laravel.md:74 | ../../40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md |
-| ⚠️ Link inválido | docs/55--tech-stack/laravel.md:75 | ../../40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md |
-| ⚠️ Link inválido | docs/55--tech-stack/laravel.md:76 | ../../40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md |
+| ⚠️ Link inválido | docs/55--tech-stack/laravel.md:74 | docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/controllers.md |
+| ⚠️ Link inválido | docs/55--tech-stack/laravel.md:75 | docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md |
+| ⚠️ Link inválido | docs/55--tech-stack/laravel.md:76 | docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md |
 | ⚠️ Link inválido | docs/55--tech-stack/mailersend.md:68 | ../../40--tech-manual/20--project-architecture-patterns/backend-patterns/backend-libraries.md |
 | ⚠️ Link inválido | docs/55--tech-stack/php.md:63 | ../../40--tech-manual/00--nomenclatura.md |
 | ⚠️ Link inválido | docs/55--tech-stack/phpunit.md:75 | ../../40--tech-manual/20--project-architecture-patterns/tests-patterns/backend-test-patterns.md |
@@ -46,8 +46,8 @@
 | ⚠️ Link inválido | docs/55--tech-stack/typescript.md:68 | ../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md |
 | ⚠️ Link inválido | docs/55--tech-stack/vee-validate-zod.md:68 | ../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md |
 | ⚠️ Link inválido | docs/55--tech-stack/vitest.md:74 | ../../40--tech-manual/20--project-architecture-patterns/tests-patterns/frontend-test-patterns.md |
-| ⚠️ Link inválido | docs/55--tech-stack/vue.md:71 | ../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md |
-| ⚠️ Link inválido | docs/55--tech-stack/vue.md:72 | ../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md |
+| ⚠️ Link inválido | docs/55--tech-stack/vue.md:72 | docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/ai-ui-guidelines.md |
+| ⚠️ Link inválido | docs/55--tech-stack/vue.md:73 | docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/state-management.md |
 | ⚠️ Link inválido | docs/40--tech-manual/00--database-migration.md:23 | 20--project-architecture-patterns/backend/README.md |
 | ⚠️ Link inválido | docs/40--tech-manual/00--lookups.md:24 | 20--project-architecture-patterns/frontend/README.md |
 | ⚠️ Link inválido | docs/40--tech-manual/00--nomenclatura.md:19 | 20--project-architecture-patterns/backend/README.md |
@@ -99,9 +99,8 @@
 | ⚠️ Link inválido | docs/30--user-manual/00--getting-started.md:123 | ../40--tech-manual/20--project-architecture-patterns/tests-patterns/backend.md |
 | ⚠️ Link inválido | docs/30--user-manual/00--getting-started.md:124 | ../40--tech-manual/20--project-architecture-patterns/tests-patterns/frontend.md |
 | ⚠️ Link inválido | docs/30--user-manual/00--getting-started.md:148 | ../40--tech-manual/40--entities/entities/services.entity.md |
-| ⚠️ Link inválido | docs/30--user-manual/00--getting-started.md:157 | ../10--tasks/33--in-dev/00001---camadas-entidades.md |
-| ⚠️ Link inválido | docs/30--user-manual/00--getting-started.md:234 | ../40--tech-manual/40--entities/00--getting-started.md |
-| ⚠️ Link inválido | docs/30--user-manual/00--getting-started.md:254 | ../80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md |
+| ⚠️ Link inválido | docs/30--user-manual/00--getting-started.md:235 | ../40--tech-manual/40--entities/00--getting-started.md |
+| ⚠️ Link inválido | docs/30--user-manual/00--getting-started.md:255 | ../80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md |
 | ⚠️ Link inválido | docs/30--user-manual/33--flows/README.md:16 | flows/atendimento.md |
 | ⚠️ Link inválido | docs/30--user-manual/33--flows/README.md:22 | flows/agendar.md |
 | ⚠️ Link inválido | docs/30--user-manual/33--flows/README.md:28 | flows/faturamento.md |
