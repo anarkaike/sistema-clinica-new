@@ -65,4 +65,4 @@ resources/js/
 *   [Total TypeScript](https://www.totaltypescript.com/)
 
 ### 📘 Documentação Interna Relacionada
-*   [Padrões de Tipagem](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md)
+*   [Padrões de Tipagem](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md)

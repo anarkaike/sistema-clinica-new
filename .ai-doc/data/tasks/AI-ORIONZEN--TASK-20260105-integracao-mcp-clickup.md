@@ -3,12 +3,13 @@ type: task
 status: in_progress
 priority: high
 owner: AI-OrionZen (Junio Vitorino)
-start_date: 2026-01-05
+start_date: 2026-01-05T00:00:00.000Z
 epic_id: EPIC-KERNEL-AUTOEVOLUCAO
 tags:
   - auto-evolution
   - mcp
   - clickup
+clickup_id: 868gxmqgt
 ---
 
 # Integração Viva MCP ↔ ClickUp

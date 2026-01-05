@@ -48,6 +48,102 @@ function appendMoodNote(agent, entry) {
     fs.appendFileSync(filePath, note);
 }
 
+function parseArgs() {
+    const args = process.argv.slice(2);
+    const options = {};
+
+    const setOption = (key, value) => {
+        if (value === undefined || value === null) return;
+        options[key] = value;
+    };
+
+    for (let i = 0; i < args.length; i += 1) {
+        const arg = args[i];
+        if (!arg.startsWith('--')) continue;
+
+        const [rawKey, inlineValue] = arg.replace(/^--/, '').split('=');
+        const key = rawKey.trim();
+
+        let value = inlineValue;
+        if (value === undefined) {
+            // look ahead for next argument if it isn't another flag
+            const next = args[i + 1];
+            if (next && !next.startsWith('--')) {
+                value = next;
+                i += 1;
+            } else {
+                value = true;
+            }
+        }
+
+        setOption(key, value);
+    }
+
+    return options;
+}
+
+function normalizeLinks(raw) {
+    if (!raw) return [];
+    if (Array.isArray(raw)) {
+        return raw.map((link) => `${link}`.trim()).filter(Boolean);
+    }
+    return String(raw)
+        .split(',')
+        .map((link) => link.trim())
+        .filter(Boolean);
+}
+
+function buildEntryFromData(data = {}) {
+    const agent = (data.agent || data.identity || '').trim();
+    const mood = (data.mood || '').trim();
+    const message = (data.message || '').trim();
+
+    if (!agent || !mood || !message) return null;
+
+    return {
+        id: uuid(),
+        timestamp: new Date().toISOString(),
+        agent,
+        mood,
+        message: message.slice(0, 280),
+        focus: (data.focus || '').trim() || null,
+        task: (data.task || '').trim() || null,
+        links: normalizeLinks(data.links)
+    };
+}
+
+function loadEntryFromInput(options) {
+    let payload = {};
+
+    if (options.input) {
+        const filePath = path.isAbsolute(options.input)
+            ? options.input
+            : path.join(process.cwd(), options.input);
+        if (!fs.existsSync(filePath)) {
+            throw new Error(`Arquivo de entrada não encontrado: ${filePath}`);
+        }
+        const raw = fs.readFileSync(filePath, 'utf8');
+        payload = JSON.parse(raw);
+    }
+
+    if (options.json) {
+        const inline = typeof options.json === 'string' ? options.json : '';
+        payload = { ...payload, ...JSON.parse(inline) };
+    }
+
+    const merged = {
+        ...payload,
+        agent: payload.agent || options.agent || options.identity,
+        mood: payload.mood || options.mood,
+        message: payload.message || options.message,
+        focus: payload.focus || options.focus,
+        task: payload.task || options.task,
+        links: payload.links || options.links
+    };
+
+    return buildEntryFromData(merged);
+}
+
 async function promptEntry() {
     const answers = await inquirer.prompt([
         {
@@ -105,7 +201,19 @@ async function promptEntry() {
 
 async function main() {
     ensureStructure();
-    const entry = await promptEntry();
+    const options = parseArgs();
+
+    let entry = null;
+    try {
+        entry = loadEntryFromInput(options);
+    } catch (error) {
+        console.error('Erro ao ler entrada JSON:', error.message);
+        process.exit(1);
+    }
+
+    if (!entry) {
+        entry = await promptEntry();
+    }
 
     const timeline = loadTimeline();
     timeline.push(entry);

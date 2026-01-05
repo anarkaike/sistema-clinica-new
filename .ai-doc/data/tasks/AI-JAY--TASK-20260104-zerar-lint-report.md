@@ -6,6 +6,7 @@ start_date: 2026-04
 priority: high
 links:
   - .ai-doc/data/reports/lint-report.md
+clickup_id: 868gxmqg2
 ---
 
 ## Contexto

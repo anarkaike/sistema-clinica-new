@@ -90,5 +90,5 @@ SELECT * FROM huge_table WHERE non_indexed_col = 'X';
 ## 🔗 Veja Também
 
 > 🔗 **Links Relacionados**:
-> *   **[Tarefas](../10--tasks/README.md)**: Acompanhe o progresso.
+> *   **[Tarefas](../../data/tasks/README.md)**: Acompanhe o progresso.
 > *   **[Manual Técnico](../40--tech-manual/README.md)**: Padrões afetados.

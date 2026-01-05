@@ -84,6 +84,33 @@ Sempre que scripts/workflows classificados como **AUTO** forem disparados sem co
 - Em caso de falha, inclua o resumo do erro e o próximo passo planejado.
 - Quando nenhuma automação ocorrer, omita o bloco para evitar ruído.
 
+## 🔔 Recomendações de Sensores de Qualidade
+Depois da telemetria e antes dos próximos passos, inclua um bloco que conecte o tipo de entrega atual à matriz de sensores definida em `.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md`:
+
+```markdown
+🧪 **Sensores Executados / Pendentes**
+- Docs/Task Update → `ai:lint` ✅ | `ai:dashboard` ☐
+- Bugfix crítico → `npm run test:e2e` ✅ | `ai:health` ✅ | `ai:coffee-post` ☐
+```
+
+- Liste sempre os sensores obrigatórios do tipo de entrega e marque com `✅/☐`.
+- Adicione sensores recomendados quando relevantes para o contexto (ex.: cobertura, insights).
+- Se nenhum sensor se aplicar, informe explicitamente (“Sem sensores adicionais para este tipo de entrega”).
+
+## 🌐 Recomendações Estratégicas (Contexto Cruzado)
+Após os sensores, leia o grafo em `.ai-doc/data/context/context-graph.json` — gerado pelo script `node .ai-doc/kernel/scripts/context/sync-graph.js` — e inclua um bloco conectando a entrega às entidades relacionadas (project-state, epics, tasks, docs, código):
+
+```markdown
+🌐 **Contexto Cruzado & Estratégia**
+- Epic: `EPIC-OPS-AUTONOMIA` → impacto direto na Sprint 05 (objetivo “Expandir autonomia”).
+- Doc: `docs/40--tech-manual/README.md` → garante alinhamento com entidades descritas.
+- Task correlata: `AI-ORIONZEN--TASK-20260105--qualidade-proativa.md` → sensores alimentam estes insights.
+```
+
+- Priorize nós diretamente conectados ao arquivo/task atual (edges `relation: referencia`, `alinha_com`, `depende_de`).
+- Destaque impactos/decisões estratégicas derivadas dessas conexões (status de sprint, riscos, oportunidades).
+- Caso não haja nós relevantes, informe explicitamente (“Sem relações estratégicas detectadas nesta execução”).
+
 ## 📎 Referências & Evidências
 - Cite arquivos com `@caminho#Lx-Ly` e scripts/comandos usados.
 - Linke tasks, análises ou docs relevantes no corpo da resposta.

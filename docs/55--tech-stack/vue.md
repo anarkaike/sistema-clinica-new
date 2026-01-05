@@ -68,5 +68,5 @@ resources/js/
 *   [Vue School](https://vueschool.io/)
 
 ### 📘 Documentação Interna Relacionada
-*   [Guia de Componentes](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md)
-*   [Padrão de Módulos Frontend](../../40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)
+*   [Guia de Componentes](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/componentes-reutilizaveis.md)
+*   [Padrão de Módulos Frontend](../40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)

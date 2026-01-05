@@ -6,6 +6,7 @@ start_date: 2026-04
 priority: normal
 links:
   - .ai-doc/queue/inbox
+clickup_id: 868gxmqg0
 ---
 
 ## Contexto

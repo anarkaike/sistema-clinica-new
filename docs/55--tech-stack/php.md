@@ -60,4 +60,4 @@ Todo o diretório `app/` é estritamente PHP orientado a objetos.
 *   [PHP The Right Way](https://phptherightway.com/)
 
 ### 📘 Documentação Interna Relacionada
-*   [Padrões de Nomenclatura](../../40--tech-manual/00--nomenclatura.md)
+*   [Padrões de Nomenclatura](../40--tech-manual/00--nomenclatura.md)

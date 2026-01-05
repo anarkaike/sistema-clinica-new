@@ -11,10 +11,14 @@
 import { spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
+import { logAutoConscious } from './auto-conscious.js';
 
 const root = process.cwd();
 const memoryDir = path.join(root, '.ai-doc/data/memory');
 const memoryLogFile = path.join(memoryDir, 'memory-log.md');
+
+const identity = process.env.AI_IDENTITY || 'AI-ORIONZEN';
+const developer = process.env.AI_DEVELOPER || 'Junio Vitorino';
 
 const steps = [
     {
@@ -45,9 +49,32 @@ const steps = [
     },
 ];
 
+logAutoConscious({
+    identity,
+    developer,
+    command: 'ai:auto-ritual',
+    phase: 'start',
+    mood: '🧘 focado',
+    focus: 'Ritual Automático',
+    signals: ['Inicializando queue → dashboard → presence'],
+    nextSteps: 'Executar 5 etapas sequenciais',
+});
+
 const executionResults = steps.map(runStep);
 writeMemoryLog(executionResults);
 printSummary(executionResults);
+logAutoConscious({
+    identity,
+    developer,
+    command: 'ai:auto-ritual',
+    phase: executionResults.every((r) => r.success) ? 'end' : 'alert',
+    mood: executionResults.every((r) => r.success) ? '✅ alinhado' : '⚠️ alerta',
+    focus: 'Ritual Automático',
+    signals: buildSignals(executionResults),
+    nextSteps: executionResults.every((r) => r.success)
+        ? 'Seguir para próximos rituais'
+        : 'Revisar etapas sinalizadas',
+});
 
 function runStep(step) {
     const startedAt = new Date();
@@ -105,4 +132,17 @@ function printSummary(results) {
             console.log(`   stderr: ${r.stderr}`);
         }
     });
+}
+
+function buildSignals(results) {
+    const success = results.filter((r) => r.success).length;
+    const failed = results.length - success;
+    const list = [`Etapas OK: ${success}/${results.length}`];
+    if (failed) {
+        const failedNames = results.filter((r) => !r.success).map((r) => r.name).join(', ');
+        list.push(`Falhas: ${failed} (${failedNames})`);
+    } else {
+        list.push('Nenhuma falha registrada');
+    }
+    return list;
 }

@@ -1,40 +1,11 @@
-[
+{
+  "fetched_at": "2026-01-05T06:32:24.181Z",
+  "snapshots": [
     {
-        "id": "AI-GAARA--TASK-20260104-dashboard-regression",
-        "name": "Corrigir regressão Dashboard",
-        "status": "blocked",
-        "priority": "urgent",
-        "assignees": [
-            "junio"
-        ],
-        "due_date": "2026-01-05T12:00:00-03:00",
-        "blocking": true,
-        "tags": [
-            "regression",
-            "dashboard"
-        ],
-        "custom_fields": {
-            "risk_score": 4
-        },
-        "updated_at": "2026-01-04T22:00:00-03:00"
-    },
-    {
-        "id": "AI-GAARA--TASK-20260105-performance",
-        "name": "Investigar lentidão Playwright",
-        "status": "in progress",
-        "priority": "high",
-        "assignees": [
-            "ai-orionzen"
-        ],
-        "due_date": "2026-01-06T18:00:00-03:00",
-        "blocking": false,
-        "tags": [
-            "playwright",
-            "performance"
-        ],
-        "custom_fields": {
-            "risk_score": 3
-        },
-        "updated_at": "2026-01-05T00:10:00-03:00"
+      "sprint": "SPRINT-2026-W05",
+      "fetched_at": "2026-01-05T06:32:07.991Z",
+      "list_id": "901112808174",
+      "tasks": []
     }
-]
+  ]
+}

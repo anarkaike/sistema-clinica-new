@@ -98,10 +98,17 @@ Esses checklists serão adicionados aos workflows `.windsurf/workflows/ai-task-e
 *(Vazio – não há análise migrada.)*
 
 ## ✅ Checklist / Passo a Passo
-- [ ] Mapear rituais obrigatórios (queue FIFO, dashboard, lint, presence) e definir frequência mínima.
-- [ ] Criar script orquestrador (ex.: `node .ai-doc/kernel/scripts/system/auto-ritual.cjs`) que execute rituais em sequência e registre logs em `memory-log`.
-- [ ] Integrar alertas: quando qualquer rotina falhar, registrar em Coffee-Break + abrir item automático na queue.
-- [ ] Documentar fluxo (README ou tool) e adicionar comando npm (ex.: `npm run ai:auto-ritual`).
+- [x] Inventariar workflows/scripts e classificá-los por nível de risco (auto, confirmar, proibido).
+- [x] Definir padrão de telemetria nas respostas para registrar comandos executados sem confirmação.
+- [x] Criar checklists automatizados para cenários recorrentes (ex.: abrir task, rodar QA) e documentá-los.
+- [x] Atualizar instruções relevantes (.cursorrules/.windsurfrules) para refletir a nova autonomia.
+
+## 🧪 Execuções Registradas (Telemetria Piloto)
+```markdown
+⚙️ **Execuções Automáticas**
+- `node .ai-doc/kernel/build.cjs` @2026-01-05 02:48:30 (OK)
+- `node .ai-doc/kernel/scripts/reports/analyze-project.js` @2026-01-05 02:50:05 (OK)
+```
 
 ## 🛠 Plano de Implementação
 1. **Inventário dos rituais** – consolidar comandos/scripts existentes e validar pré-condições.
