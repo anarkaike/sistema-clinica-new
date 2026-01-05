@@ -3420,7 +3420,7 @@ Cada item:
 ---
 
 ## ✅ Formatos suportados
-1. **Playlist (`.ai-doc/queue/queue.md`)**  
+1. **Playlist (`.ai-doc/data/queue/queue.md`)**  
    - Utilize o template `tmp--queue--playlist.md`.  
    - Cada linha é um checklist apontando para uma task existente:
      ```
@@ -3429,14 +3429,14 @@ Cada item:
    - Se a linha não apontar para uma task válida, o agente deve localizá-la em `.ai-doc/data/tasks/`.  
      - Não existindo: criar a task antes de manter o item na fila.
 
-2. **Arquivos individuais (`.ai-doc/queue/inbox/`)**  
+2. **Arquivos individuais (`.ai-doc/data/queue/inbox/`)**  
    - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).  
    - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.  
-   - Após execução, mover para `.ai-doc/queue/archive/`.
+   - Após execução, mover para `.ai-doc/data/queue/archive/`.
 
 Estrutura criada automaticamente:
 ```
-.ai-doc/queue/
+.ai-doc/data/queue/
  ├─ queue.md (opcional)
  ├─ inbox/
  └─ archive/

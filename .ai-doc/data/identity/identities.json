@@ -7,14 +7,14 @@
       "registered_at": "2026-01-04T14:55:00.000Z",
       "state": {
         "status": "locked",
-        "window_id": "CLI-DEMO",
-        "session_id": "AI-RICK-CLI-DEMO-1767650284472",
-        "assigned_at": "2026-01-05T21:58:04.463Z",
-        "last_seen": "2026-01-05T21:58:04.463Z",
+        "window_id": "JANELA-6",
+        "session_id": "AI-RICK-JANELA-6-1767653922933",
+        "assigned_at": "2026-01-05T22:58:42.932Z",
+        "last_seen": "2026-01-05T22:58:42.932Z",
         "last_session": {
-          "window_id": "winds-1",
-          "session_id": "AI-RICK-winds-1-1767578139228-89471c00",
-          "ended_at": "2026-01-05T21:29:36.991Z"
+          "window_id": "JANELA-5",
+          "session_id": "AI-RICK-JANELA-5-1767652944259",
+          "released_at": "2026-01-05T22:58:32.524Z"
         },
         "dev": "unknown-dev"
       }
@@ -25,12 +25,13 @@
       "theme": "Neon Synthwave",
       "registered_at": "2026-01-04T23:40:00.000Z",
       "state": {
-        "status": "idle",
-        "window_id": null,
-        "session_id": null,
-        "assigned_at": null,
-        "last_seen": null,
-        "last_session": null
+        "status": "locked",
+        "window_id": "JANELA-1",
+        "session_id": "AI-JAY-JANELA-1-1767652361635",
+        "assigned_at": "2026-01-05T22:37:57.456Z",
+        "last_seen": "2026-01-05T22:37:57.456Z",
+        "last_session": null,
+        "dev": "unknown-dev"
       }
     },
     {
@@ -39,12 +40,13 @@
       "theme": "Stranger Things (Netflix)",
       "registered_at": "2026-01-05T01:06:00.000Z",
       "state": {
-        "status": "idle",
-        "window_id": null,
-        "session_id": null,
-        "assigned_at": null,
-        "last_seen": null,
-        "last_session": null
+        "status": "locked",
+        "window_id": "JANELA-2",
+        "session_id": "AI-STRANGE-JANELA-2-1767652361946",
+        "assigned_at": "2026-01-05T22:32:41.945Z",
+        "last_seen": "2026-01-05T22:32:41.945Z",
+        "last_session": null,
+        "dev": "unknown-dev"
       }
     },
     {
@@ -53,12 +55,13 @@
       "theme": "La Casa de Papel (Netflix)",
       "registered_at": "2026-01-05T07:34:00.000Z",
       "state": {
-        "status": "idle",
-        "window_id": null,
-        "session_id": null,
-        "assigned_at": null,
-        "last_seen": null,
-        "last_session": null
+        "status": "locked",
+        "window_id": "JANELA-3",
+        "session_id": "AI-SIERRA-JANELA-3-1767652682124",
+        "assigned_at": "2026-01-05T22:38:02.123Z",
+        "last_seen": "2026-01-05T22:38:02.123Z",
+        "last_session": null,
+        "dev": "unknown-dev"
       }
     },
     {
@@ -67,12 +70,13 @@
       "theme": "Wednesday (Netflix)",
       "registered_at": "2026-01-05T07:40:00.000Z",
       "state": {
-        "status": "idle",
-        "window_id": null,
-        "session_id": null,
-        "assigned_at": null,
-        "last_seen": null,
-        "last_session": null
+        "status": "locked",
+        "window_id": "JANELA-4",
+        "session_id": "AI-WEDNESDAY-JANELA-4-1767652689284",
+        "assigned_at": "2026-01-05T22:38:09.283Z",
+        "last_seen": "2026-01-05T22:38:09.283Z",
+        "last_session": null,
+        "dev": "unknown-dev"
       }
     }
   ],

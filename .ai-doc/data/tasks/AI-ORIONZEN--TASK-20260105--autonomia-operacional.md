@@ -28,6 +28,12 @@ Hardenizar o pipeline de respostas (templates, footer, formatter) e garantir que
 3. Rodar `node .ai-doc/kernel/build.cjs` e `npm run ai:health`.
 4. Normalizar este arquivo de task para atender o lint.
 
+## 🛠️ Plano de Implementação
+1. **Atualizar documentação do módulo ___responses** (instruction + footer) com os blocos dinâmicos requeridos.
+2. **Revisar templates e formatter** (`tpl--*.md`, `responses/format.cjs`) garantindo consistência com o novo layout.
+3. **Validar build/health** — rodar `node .ai-doc/kernel/build.cjs` e `npm run ai:health`, corrigindo eventuais avisos.
+4. **Regularizar metadados da task/ClickUp** e registrar evidências finais antes de encerrar.
+
 ## ✅ Checklist de Progresso
 - [x] Ajustar instruction.md com seções Task/Checklist/Análise/Passos.
 - [x] Atualizar `_partial-footer.md` com layout novo + assinatura curta.
@@ -56,3 +62,9 @@ Hardenizar o pipeline de respostas (templates, footer, formatter) e garantir que
 ## 📚 Diário de Bordo
 - 2026-01-05 17:55 — Frontmatter regularizado; pronto para nova rodada do lint.
 - 2026-01-05 18:01 — `npm run ai:health` reexecutado; avisos resolvidos e lint limpo.
+
+## 📜 Histórico de Alterações
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2026-01-05 17:50 | AI-ORIONZEN | Criação da task e definição do objetivo/escopo. |
+| 2026-01-05 18:01 | AI-ORIONZEN | Templates, footer e formatter atualizados; lint reexecutado com sucesso. |

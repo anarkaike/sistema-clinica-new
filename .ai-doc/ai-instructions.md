@@ -36,8 +36,6 @@ Ao iniciar uma nova sessão ou entrar em um novo projeto, sua primeira ação de
 | `___responses` | **💬 Responses Module** | Módulo responsável por gerenciar a estrutura e o formato das respostas do agente. |
 | `___coffee-break` | **☕ Coffee-Break Module** | Canal social das IAs. Registra humores, pequenos status e micro-insights para manter o clima leve e fornecer contexto humano. |
 | `___queue` | **📥 Queue Module** | > **Função**: orquestrar filas de execução para o agente IA (playlist em Markdown ou arquivos individuais). |
-| `___self-audit` | **🧾 Self-Audit Module** | Gera relatórios automáticos de auto-inspeção, abastecendo `persona-live-state.md` e a governança multi-janela. |
-| `___scheduler` | **⏱️ Scheduler Module** | Observa sinais (self-audit, sessões) e cria hipóteses automatizadas na queue para garantir cadência semanal/mensal. |
 | `___templates` | **📋 Templates Module** | Central de modelos padronizados. |
 | `___mcp` | **🔌 MCP Module (Model Context Protocol)** | Integração com servidores externos (Laravel Boost, ClickUp, etc.) e IDEs via MCP. |
 | `___windsurf` | **🏄 Windsurf IDE Module** | Integração de IDE / Ambiente. |
@@ -83,40 +81,37 @@ Define a personalidade e o modo de operação do Agente.
 
 ---
 
-## 🔧 Fluxo de Cadastro / Troca de Persona
-1. **Reservar persona para a janela**  
+## 🔧 Fluxo Automático / Multi-Janela
+1. **Gerente de Personas**  
    ```bash
-   npm run ai:assign -- --window <WINDOW_ID>
+   node .ai-doc/kernel/scripts/system/persona-manager.js --window <WINDOW_ID> [--dev "Nome"] [--persona AI-XXXX]
    ```
-   - O script seleciona automaticamente uma persona livre (ou a última usada na mesma janela) e atualiza `identities.json` + `live-state/windows/<WINDOW_ID>.json`.
-   - Se imprimir “Deseja continuar com AI-XXXX? (s/n)”, replique a pergunta ao usuário e reexecute com `--resume=false` caso ele responda “n”.
-2. **Registrar nova persona**  
-   - Adicione entrada em `identities.json` (array `active`) com o bloco `state` inicial (`status: "idle"`, demais campos `null`).  
-   - Crie arquivo Markdown em `.ai-doc/data/identity/identifications/`.
-3. **Liberar persona quando encerrar a janela**  
-   ```bash
-   npm run ai:release -- --window <WINDOW_ID>
-   ```
-   - Isso marca a persona como `idle` e registra `last_session`.
-4. **Atualizar presence (legado ou sessões únicas)**  
-   - Em cenários single-window, use `.ai-doc/data/live-state/presence.json` ou `npm run ai:presence`.
+   - Resolve locks “stale”, retoma a persona da janela se possível ou escolhe outra livre.
+   - Atualiza `identities.json`, `live-state/windows/<WINDOW_ID>.json` e registra ações em `.ai-doc/data/identity/manager-log.md`.
+   - Gera/atualiza o painel “Conselho de Personas” em `.ai-doc/data/identity/last-persona-panel.md` (fallback automático se `ai:list-ids` falhar).
+2. **Workflows manuais (fallback)**  
+   - Use `npm run ai:assign -- --window <WINDOW_ID>` e `npm run ai:release -- --window <WINDOW_ID>` apenas em cenários legados ou específicos.
+3. **Registrar nova persona**  
+   - Adicione entrada em `identities.json` (array `active`) com `status: "idle"` e campos nulos.
+   - Crie o arquivo em `.ai-doc/data/identity/identifications/<PERSONA>.md`.
+4. **Presence/Single window**  
+   - Atualize `.ai-doc/data/live-state/presence.json` ou execute `npm run ai:presence` quando não houver multi-janela.
 5. **Validar consistência**  
    ```bash
    node .ai-doc/kernel/scripts/system/validate-identities.js
    ```
-   - O validador agora cruza `identities.json`, `presence.json` e arquivos de identificação, incluindo links com `windows/`.
+   - Verifica locks, arquivos `windows/*.json` e identifications.
 6. **Comunicar**  
-   - Cite a identidade escolhida na resposta inicial ao usuário, conforme protocolo do greeting.
+   - O formatter consome automaticamente o painel cacheado; cite a persona na saudação apenas se o protocolo exigir interação adicional.
 
 ---
 
 ## 🛠️ Ferramentas e Scripts
-- `npm run ai:assign -- --window <WINDOW_ID>` → reserva/retoma persona por janela.
-- `npm run ai:release -- --window <WINDOW_ID>` → libera persona ao fechar a janela.
-- `npm run ai:sessions -- <list|lock|unlock>` → governança explícita das sessões multi-janela (atualiza `persona-live-state.md`).
-- `npm run ai:list-ids` → painel “Conselho de Personas”.
-- `node .ai-doc/kernel/scripts/system/validate-identities.js` → confere JSON, presence e arquivos de identificação, incluindo links com `windows/`.
-- Workflows: `.windsurf/workflows/ai-greeting-no-context.md`, `ai-new-task`, `ai-new-analysis` (todos atualizados para usar assign/resume).
+- `node .ai-doc/kernel/scripts/system/persona-manager.js` → atribuição automática + cache do painel.
+- `npm run ai:assign -- --window <WINDOW_ID>` / `npm run ai:release -- --window <WINDOW_ID>` → fallback manual.
+- `npm run ai:list-ids` → usado internamente pelo manager; execute manualmente para debugging.
+- `node .ai-doc/kernel/scripts/system/validate-identities.js` → valida consistência de locks/presence.
+- Workflows: `/ai-greeting-no-context`, `ai-new-task`, `ai-new-analysis` (passarão a chamar o manager no boot da sessão).
 
 ---
 
@@ -639,6 +634,57 @@ Estas ações afetam o próprio comportamento do Agente:
 <!-- END MODULE: ___core/tools/tool--space-scaffold.md -->
 
 
+<!-- MODULE: ___core/tools/tool--sys-auto-loop.md -->
+---
+description: Protocolo para execução prolongada (auto-loop) do agente IA
+---
+
+# 🌀 Auto-Loop Protocol
+
+> **ID**: `AUTO-LOOP`  
+> **Módulo**: `___core`  
+> **Tipo**: `tool`  
+> **Autor**: AI Kernel  
+> **Versão**: 1.0.0
+
+## Objetivo
+Permitir que o agente IA opere de forma autônoma por um período prolongado (ex: 30 minutos) ou até a conclusão de uma tarefa específica.
+
+## Parâmetros
+- `scope`: Define o contexto da execução prolongada. Pode ser:
+  - `timer <duration>`: Executar por um período de tempo (ex: `timer 30m`)
+  - `until-task <task-id>`: Executar até que a tarefa especificada seja concluída
+- `source`: Origem do comando (ex: `cli`, `workflow`, `chat`)
+
+## Fluxo
+
+1. **Inicialização**:
+   - Escreve o estado no arquivo `.ai-doc/data/live-state/auto-mode.json` com:
+     ```json
+     {
+       "status": "active",
+       "scope": "<scope>",
+       "until": "<timestamp>", // se for timer, calcula a data de término
+       "source": "<source>"
+     }
+     ```
+   - Se o escopo for `timer`, calcula o timestamp de término (data atual + duração)
+
+2. **Execução Principal**:
+   - Se o escopo for `until-task`, monitora a tarefa até que seja marcada como concluída
+   - Se for `timer`, executa o loop principal até o tempo expirar
+
+3. **Finalização**:
+   - Atualiza o estado para `inactive` no `auto-mode.json`
+   - Remove o arquivo `auto-mode.json` ou define um estado inativo
+
+## Notas
+- O agente deve respeitar o modo auto-drive, evitando interrupções desnecessárias
+- O usuário pode interromper a qualquer momento
+
+<!-- END MODULE: ___core/tools/tool--sys-auto-loop.md -->
+
+
 <!-- MODULE: ___core/tools/tool--sys-autoconfig.md -->
 ---
 type: action
@@ -926,7 +972,7 @@ node .ai-doc/kernel/scripts/migrations/migrate-template-type.js
    - Compare `system_version` em `.ai-doc/ai-package.json` vs `.ai-doc/ai-instructions.md`.
    - Garanta que os scripts essenciais existem em `.ai-doc/kernel/scripts/system/`.
 3. **Tasks & Análises**
-   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks em `33--in-dev/`.
+   - Leia `.ai-doc/data/tasks/README.md` e revise as últimas tasks na fila única (`.ai-doc/data/tasks/`).
    - Consulte `.ai-doc/data/analysis/findings/` para alertas ativos.
 4. **Changelog**
    - Abra `.ai-doc/data/changelog/changelog.json` e valide `current_version`.
@@ -4144,7 +4190,7 @@ Cada item:
 ---
 
 ## ✅ Formatos suportados
-1. **Playlist (`.ai-doc/data/queue/queue.md`)**  
+1. **Playlist (`.ai-doc/queue/queue.md`)**  
    - Utilize o template `tmp--queue--playlist.md`.  
    - Cada linha é um checklist apontando para uma task existente:
      ```
@@ -4153,14 +4199,14 @@ Cada item:
    - Se a linha não apontar para uma task válida, o agente deve localizá-la em `.ai-doc/data/tasks/`.  
      - Não existindo: criar a task antes de manter o item na fila.
 
-2. **Arquivos individuais (`.ai-doc/data/queue/inbox/`)**  
+2. **Arquivos individuais (`.ai-doc/queue/inbox/`)**  
    - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).  
    - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.  
-   - Após execução, mover para `.ai-doc/data/queue/archive/`.
+   - Após execução, mover para `.ai-doc/queue/archive/`.
 
 Estrutura criada automaticamente:
 ```
-.ai-doc/data/queue/
+.ai-doc/queue/
  ├─ queue.md (opcional)
  ├─ inbox/
  └─ archive/
@@ -5502,7 +5548,7 @@ npm run ai:scan-proactive [--skip-queue-alert] [--skip-coffee-alert]
 ```
 
 ### Flags úteis
-- `--skip-queue-alert` → Executa os scanners, mas não cria item no `.ai-doc/data/queue/inbox/`.
+- `--skip-queue-alert` → Executa os scanners, mas não cria item no `.ai-doc/queue/inbox/`.
 - `--skip-coffee-alert` → Evita o post automático no Coffee-Break.
 - `--skip-queue-alert --skip-coffee-alert` → Apenas gera relatório e atualiza o `active-state`.
 
@@ -5518,7 +5564,7 @@ npm run ai:scan-proactive [--skip-queue-alert] [--skip-coffee-alert]
    - Calcula diffs entre `active-state` anterior e atual.
 4. **Alertas**
    - Quando há diffs:
-     - Cria arquivo em `.ai-doc/data/queue/inbox/` descrevendo campos alterados.
+     - Cria arquivo em `.ai-doc/queue/inbox/` descrevendo campos alterados.
      - Posta resumo no Coffee-Break (mood “⚠️ vigilante”).
 5. **Logs**
    - Gera relatório em `.ai-doc/data/analysis/findings/analysis--scan-proactive--*.md`.
@@ -8915,7 +8961,7 @@ Cada item:
 ---
 
 ## ✅ Formatos suportados
-1. **Playlist (`.ai-doc/data/queue/queue.md`)**  
+1. **Playlist (`.ai-doc/queue/queue.md`)**  
    - Utilize o template `tmp--queue--playlist.md`.  
    - Cada linha é um checklist apontando para uma task existente:
      ```
@@ -8924,14 +8970,14 @@ Cada item:
    - Se a linha não apontar para uma task válida, o agente deve localizá-la em `.ai-doc/data/tasks/`.  
      - Não existindo: criar a task antes de manter o item na fila.
 
-2. **Arquivos individuais (`.ai-doc/data/queue/inbox/`)**  
+2. **Arquivos individuais (`.ai-doc/queue/inbox/`)**  
    - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).  
    - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.  
-   - Após execução, mover para `.ai-doc/data/queue/archive/`.
+   - Após execução, mover para `.ai-doc/queue/archive/`.
 
 Estrutura criada automaticamente:
 ```
-.ai-doc/data/queue/
+.ai-doc/queue/
  ├─ queue.md (opcional)
  ├─ inbox/
  └─ archive/
@@ -9929,7 +9975,8 @@ Sempre use os parciais padrão:
     - Use `---` entre blocos para dar respiro visual.
 3.  **Footer** (`_partial-footer.md`)  
     - Radar Global + Checklist rápido + bloco final com template/persona.  
-    - Sempre reflita status de task/doc/follow-up.
+    - Sempre reflita status de task/doc/follow-up.  
+    - **Novo bloco obrigatório:** `⚙️ Modo Auto-Drive` (exibe `status/contexto/expira/origem`). Se não houver auto-drive ativo, preencha com “Inativo”.
 4. **Formatter automático** (`node .ai-doc/kernel/scripts/responses/format.cjs`)  
     - Responsável por montar header + template + footer.  
     - Aceita `--template`, `--data` (JSON com campos) e múltiplas flags `--set CHAVE=valor`.  
@@ -9996,6 +10043,7 @@ Independente do template escolhido, mantenha estes blocos presentes (o template 
 2. **🧬 Análise Ativa** – se existir arquivo em `.ai-doc/data/analysis/` vinculado ao trabalho, liste nome + foco + próximos checkpoints.
 3. **🟢 Checklist de Progresso** – logo abaixo da Task Ativa. Comece com a linha “O que falta para fechar a task?” e replique cada item real usando `✅` para concluído e `▫️` para pendente. Emojis no fim da linha podem sinalizar sentimento/alerta.
 4. **💜 Meus Passos** – liste em ordem os últimos arquivos `.md` tocados ou consultados na sessão (até 3 itens) para manter rastreabilidade local.
+5. **⚙️ Modo Auto-Drive** – indique se o agente está operando em execução prolongada. Campos mínimos: `Status (Ativo/Inativo)`, `Contexto` (ex.: “Timer 30m” ou “Até concluir AI-FOO...”), `Expira/Termina`, `Origem` (chat, workflow, CLI).
 
 > Esses blocos compõem o “corpo vivo” da resposta. Mesmo templates minimalistas devem mantê-los quando houver task/análise ativa.
 
@@ -10121,6 +10169,12 @@ O que falta para fechar a task?
 *Nenhum arquivo recente registrado nesta sessão.*
 {{/if}}
 
+### ⚙️ Modo Auto-Drive
+- **Status:** {{AUTO_MODE_STATUS}}
+- **Contexto:** {{AUTO_MODE_SCOPE}}
+- **Expira/Termina:** {{AUTO_MODE_UNTIL}}
+- **Origem:** {{AUTO_MODE_SOURCE}}
+
 ### 🧪 Auto Diagnóstico
 {{#if AUTO_DIAG_DISCOVERIES.length}}
 {{#each AUTO_DIAG_DISCOVERIES}}
@@ -10199,7 +10253,7 @@ O que falta para fechar a task?
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 05/01/2026 17h54 · America/Sao_Paulo
+> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 05/01/2026 20h03 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -13289,7 +13343,7 @@ Cada item:
 ---
 
 ## ✅ Formatos suportados
-1. **Playlist (`.ai-doc/data/queue/queue.md`)**  
+1. **Playlist (`.ai-doc/queue/queue.md`)**  
    - Utilize o template `tmp--queue--playlist.md`.  
    - Cada linha é um checklist apontando para uma task existente:
      ```
@@ -13298,14 +13352,14 @@ Cada item:
    - Se a linha não apontar para uma task válida, o agente deve localizá-la em `.ai-doc/data/tasks/`.  
      - Não existindo: criar a task antes de manter o item na fila.
 
-2. **Arquivos individuais (`.ai-doc/data/queue/inbox/`)**  
+2. **Arquivos individuais (`.ai-doc/queue/inbox/`)**  
    - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).  
    - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.  
-   - Após execução, mover para `.ai-doc/data/queue/archive/`.
+   - Após execução, mover para `.ai-doc/queue/archive/`.
 
 Estrutura criada automaticamente:
 ```
-.ai-doc/data/queue/
+.ai-doc/queue/
  ├─ queue.md (opcional)
  ├─ inbox/
  └─ archive/
@@ -13765,6 +13819,12 @@ O que falta para fechar a task?
 *Nenhum arquivo recente registrado nesta sessão.*
 {{/if}}
 
+### ⚙️ Modo Auto-Drive
+- **Status:** {{AUTO_MODE_STATUS}}
+- **Contexto:** {{AUTO_MODE_SCOPE}}
+- **Expira/Termina:** {{AUTO_MODE_UNTIL}}
+- **Origem:** {{AUTO_MODE_SOURCE}}
+
 ### 🧪 Auto Diagnóstico
 {{#if AUTO_DIAG_DISCOVERIES.length}}
 {{#each AUTO_DIAG_DISCOVERIES}}
@@ -13843,7 +13903,7 @@ O que falta para fechar a task?
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 05/01/2026 17h54 · America/Sao_Paulo
+> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 05/01/2026 20h03 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -16933,7 +16993,7 @@ Cada item:
 ---
 
 ## ✅ Formatos suportados
-1. **Playlist (`.ai-doc/data/queue/queue.md`)**  
+1. **Playlist (`.ai-doc/queue/queue.md`)**  
    - Utilize o template `tmp--queue--playlist.md`.  
    - Cada linha é um checklist apontando para uma task existente:
      ```
@@ -16942,14 +17002,14 @@ Cada item:
    - Se a linha não apontar para uma task válida, o agente deve localizá-la em `.ai-doc/data/tasks/`.  
      - Não existindo: criar a task antes de manter o item na fila.
 
-2. **Arquivos individuais (`.ai-doc/data/queue/inbox/`)**  
+2. **Arquivos individuais (`.ai-doc/queue/inbox/`)**  
    - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).  
    - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.  
-   - Após execução, mover para `.ai-doc/data/queue/archive/`.
+   - Após execução, mover para `.ai-doc/queue/archive/`.
 
 Estrutura criada automaticamente:
 ```
-.ai-doc/data/queue/
+.ai-doc/queue/
  ├─ queue.md (opcional)
  ├─ inbox/
  └─ archive/
@@ -17389,6 +17449,12 @@ O que falta para fechar a task?
 *Nenhum arquivo recente registrado nesta sessão.*
 {{/if}}
 
+### ⚙️ Modo Auto-Drive
+- **Status:** {{AUTO_MODE_STATUS}}
+- **Contexto:** {{AUTO_MODE_SCOPE}}
+- **Expira/Termina:** {{AUTO_MODE_UNTIL}}
+- **Origem:** {{AUTO_MODE_SOURCE}}
+
 ### 🧪 Auto Diagnóstico
 {{#if AUTO_DIAG_DISCOVERIES.length}}
 {{#each AUTO_DIAG_DISCOVERIES}}
@@ -17467,7 +17533,7 @@ O que falta para fechar a task?
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 05/01/2026 17h54 · America/Sao_Paulo
+> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 05/01/2026 20h03 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -20557,7 +20623,7 @@ Cada item:
 ---
 
 ## ✅ Formatos suportados
-1. **Playlist (`.ai-doc/data/queue/queue.md`)**  
+1. **Playlist (`.ai-doc/queue/queue.md`)**  
    - Utilize o template `tmp--queue--playlist.md`.  
    - Cada linha é um checklist apontando para uma task existente:
      ```
@@ -20566,14 +20632,14 @@ Cada item:
    - Se a linha não apontar para uma task válida, o agente deve localizá-la em `.ai-doc/data/tasks/`.  
      - Não existindo: criar a task antes de manter o item na fila.
 
-2. **Arquivos individuais (`.ai-doc/data/queue/inbox/`)**  
+2. **Arquivos individuais (`.ai-doc/queue/inbox/`)**  
    - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).  
    - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.  
-   - Após execução, mover para `.ai-doc/data/queue/archive/`.
+   - Após execução, mover para `.ai-doc/queue/archive/`.
 
 Estrutura criada automaticamente:
 ```
-.ai-doc/data/queue/
+.ai-doc/queue/
  ├─ queue.md (opcional)
  ├─ inbox/
  └─ archive/
@@ -21034,6 +21100,12 @@ O que falta para fechar a task?
 *Nenhum arquivo recente registrado nesta sessão.*
 {{/if}}
 
+### ⚙️ Modo Auto-Drive
+- **Status:** {{AUTO_MODE_STATUS}}
+- **Contexto:** {{AUTO_MODE_SCOPE}}
+- **Expira/Termina:** {{AUTO_MODE_UNTIL}}
+- **Origem:** {{AUTO_MODE_SOURCE}}
+
 ### 🧪 Auto Diagnóstico
 {{#if AUTO_DIAG_DISCOVERIES.length}}
 {{#each AUTO_DIAG_DISCOVERIES}}
@@ -21112,7 +21184,7 @@ O que falta para fechar a task?
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 05/01/2026 17h54 · America/Sao_Paulo
+> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 05/01/2026 20h03 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -24202,7 +24274,7 @@ Cada item:
 ---
 
 ## ✅ Formatos suportados
-1. **Playlist (`.ai-doc/data/queue/queue.md`)**  
+1. **Playlist (`.ai-doc/queue/queue.md`)**  
    - Utilize o template `tmp--queue--playlist.md`.  
    - Cada linha é um checklist apontando para uma task existente:
      ```
@@ -24211,14 +24283,14 @@ Cada item:
    - Se a linha não apontar para uma task válida, o agente deve localizá-la em `.ai-doc/data/tasks/`.  
      - Não existindo: criar a task antes de manter o item na fila.
 
-2. **Arquivos individuais (`.ai-doc/data/queue/inbox/`)**  
+2. **Arquivos individuais (`.ai-doc/queue/inbox/`)**  
    - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).  
    - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.  
-   - Após execução, mover para `.ai-doc/data/queue/archive/`.
+   - Após execução, mover para `.ai-doc/queue/archive/`.
 
 Estrutura criada automaticamente:
 ```
-.ai-doc/data/queue/
+.ai-doc/queue/
  ├─ queue.md (opcional)
  ├─ inbox/
  └─ archive/
@@ -24693,7 +24765,7 @@ Cada item:
 2. **Arquivos individuais (`.ai-doc/data/queue/inbox/`)**  
    - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).  
    - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.  
-   - Após execução, mover para `.ai-doc/data/queue/archive/`.
+   - Após execução, mover para `.ai-doc/queue/archive/`.
 
 Estrutura criada automaticamente:
 ```
@@ -24735,7 +24807,7 @@ Executa, em sequência:
 2. `queue/process-next.cjs` (processa o próximo item quando houver);
 3. `reports/generate-dashboard.js` (atualiza dashboard e espelho público);
 4. `reports/publish-lint-report.js` (mantém lint em `docs/99--metrics`);
-5. `system/presence.js start ...` (refresha presença da persona ativa).
+5. `system/presence.js start ...` (refresha presença da persona ativa);
 6. Registro no memory-log + telemetria social.
 
 Quando qualquer etapa falha e não foi ignorada por flag `--skip-*`, o orquestrador:
@@ -24756,7 +24828,7 @@ Quando qualquer etapa falha e não foi ignorada por flag `--skip-*`, o orquestra
 2. Rode `npm run ai:auto-ritual`.
 3. Caso alguma etapa falhe (ex.: inconsistência de queue), revise o stderr informado e execute manualmente o script correspondente antes de repetir o ritual.
 
-> Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”. Em caso de falha, priorize o item criado automaticamente em `queue/inbox` para restaurar a cadência.
+> Use este comando ao menos uma vez por dia ou sempre que o usuário pedir para “sincronizar rituais automáticos”. Em caso de falha, priorize o item criado automaticamente em `data/queue/inbox` para restaurar a cadência.
 
 ---
 
@@ -27858,7 +27930,7 @@ Cada item:
 ---
 
 ## ✅ Formatos suportados
-1. **Playlist (`.ai-doc/data/queue/queue.md`)**  
+1. **Playlist (`.ai-doc/queue/queue.md`)**  
    - Utilize o template `tmp--queue--playlist.md`.  
    - Cada linha é um checklist apontando para uma task existente:
      ```
@@ -27867,14 +27939,14 @@ Cada item:
    - Se a linha não apontar para uma task válida, o agente deve localizá-la em `.ai-doc/data/tasks/`.  
      - Não existindo: criar a task antes de manter o item na fila.
 
-2. **Arquivos individuais (`.ai-doc/data/queue/inbox/`)**  
+2. **Arquivos individuais (`.ai-doc/queue/inbox/`)**  
    - Convenção: `YYYY-MM-DD--[TIPO]--[slug].md` (use o template `tmp--queue--inbox.md`).  
    - Conteúdo mínimo: título, link da task, descrição/resumo e checklist sugerido.  
-   - Após execução, mover para `.ai-doc/data/queue/archive/`.
+   - Após execução, mover para `.ai-doc/queue/archive/`.
 
 Estrutura criada automaticamente:
 ```
-.ai-doc/data/queue/
+.ai-doc/queue/
  ├─ queue.md (opcional)
  ├─ inbox/
  └─ archive/
@@ -28563,4 +28635,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-05T20:54:58.947Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-05T23:03:30.634Z*
