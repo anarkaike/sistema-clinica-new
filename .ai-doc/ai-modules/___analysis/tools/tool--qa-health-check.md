@@ -26,6 +26,8 @@ Executar um ciclo completo de validação (docs → dashboards → regras → wo
 | Release / Handoff cross-team | `npm run test`, `npm run test:e2e`, `ai:lint`, `ai:dashboard`, `ai:health` | `ai:insights:sync-clickup` | Dashboard + insights alimentam status executivo. |
 | Integração externa (ClickUp/Insights) | `ai:insights:sync-clickup`, `ai:lint` | `ai:dashboard` | Mantém telemetria atualizada enquanto ajusta integrações. |
 
+> 📚 Fonte única: `@.ai-doc/data/quality/sensors-matrix.json`. Sempre consulte esse arquivo para confirmar sensores antes de rodar o playbook.
+
 > Always-on: registre timestamp/saída de cada sensor na task ativa ou no Break Room para telemetria futura.
 
 ---
