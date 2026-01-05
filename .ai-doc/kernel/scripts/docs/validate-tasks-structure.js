@@ -14,6 +14,7 @@ import matter from 'gray-matter';
 const TASKS_ROOT = path.resolve(process.cwd(), '.ai-doc/data/tasks');
 
 const REQUIRED_FILES = ['README.md'];
+const ALLOWED_DIRECTORIES = ['done'];
 
 const ALLOWED_FILENAME_PATTERNS = [
     /^AI-[A-Z][A-Za-z0-9]+--TASK-\d{8}-.+\.md$/,     // AI-NARUTO--TASK-20260104-nova-feature.md
@@ -35,7 +36,8 @@ class StructureReport {
             total: 0,
             byStatus: {},
             missingOwner: 0,
-            missingChecklist: 0
+            missingChecklist: 0,
+            doneTotal: 0
         };
     }
 
@@ -100,6 +102,82 @@ class StructureReport {
     }
 }
 
+function validateTaskFile(entryPath, entryName, report, { isArchived = false } = {}) {
+    const content = fs.readFileSync(entryPath, 'utf8');
+    let frontmatter = {};
+
+    try {
+        const parsed = matter(content);
+        frontmatter = parsed.data || {};
+    } catch (error) {
+        report.addError(`Frontmatter inválido em ${entryName}: ${error.message}`);
+        return;
+    }
+
+    REQUIRED_FRONTMATTER_FIELDS.forEach(field => {
+        if (!frontmatter[field]) {
+            report.addWarning(`Campo obrigatório ausente (${field}) em ${entryName}`);
+        }
+    });
+
+    if (frontmatter.status && !STATUS_ALLOWLIST.includes(frontmatter.status)) {
+        report.addWarning(`Status inválido (${frontmatter.status}) em ${entryName}`);
+    }
+
+    if (isArchived && frontmatter.status && frontmatter.status !== 'done') {
+        report.addWarning(`Task arquivada (${entryName}) deveria estar com status "done" (atual: ${frontmatter.status}).`);
+    }
+
+    if (!frontmatter.owner) {
+        report.stats.missingOwner += 1;
+    }
+
+    if (!content.includes('## Passo a Passo') && !content.includes('## Plano de Implementação')) {
+        report.stats.missingChecklist += 1;
+    }
+
+    if (isArchived) {
+        report.stats.doneTotal += 1;
+    } else {
+        report.stats.total += 1;
+        const statusKey = frontmatter.status || 'unknown';
+        report.stats.byStatus[statusKey] = (report.stats.byStatus[statusKey] || 0) + 1;
+    }
+}
+
+function processTaskEntry(entry, report, { directoryName = '' } = {}) {
+    const entryPath = path.join(directoryName || TASKS_ROOT, entry.name);
+
+    if (entry.name === 'README.md') return;
+
+    if (!entry.name.endsWith('.md')) {
+        report.addWarning(`Arquivo não suportado ignorado: ${path.relative(TASKS_ROOT, entryPath)}`);
+        return;
+    }
+
+    const isValidName = ALLOWED_FILENAME_PATTERNS.some(pattern => pattern.test(entry.name));
+    if (!isValidName) {
+        report.addWarning(`Nomenclatura não padrão: ${entry.name}`);
+    }
+
+    validateTaskFile(entryPath, entry.name, report, { isArchived: directoryName.includes('done') });
+}
+
+function validateDoneDirectory(donePath, report) {
+    const doneEntries = fs.readdirSync(donePath, { withFileTypes: true });
+
+    doneEntries.forEach(doneEntry => {
+        if (doneEntry.name.startsWith('.')) return;
+
+        if (doneEntry.isDirectory()) {
+            report.addError(`Subdiretórios não são permitidos dentro de tasks/done (encontrado: ${doneEntry.name}).`);
+            return;
+        }
+
+        processTaskEntry(doneEntry, report, { directoryName: donePath });
+    });
+}
+
 function validateTasksStructure() {
     const report = new StructureReport();
 
@@ -124,54 +202,16 @@ function validateTasksStructure() {
         const entryPath = path.join(TASKS_ROOT, entry.name);
 
         if (entry.isDirectory()) {
-            report.addError(`Diretório inesperado encontrado: tasks/${entry.name} (modelo atual permite apenas arquivos).`);
-            return;
-        }
-
-        if (entry.name === 'README.md') return;
-
-        if (!entry.name.endsWith('.md')) {
-            report.addWarning(`Arquivo não suportado ignorado: tasks/${entry.name}`);
-            return;
-        }
-
-        const isValidName = ALLOWED_FILENAME_PATTERNS.some(pattern => pattern.test(entry.name));
-        if (!isValidName) {
-            report.addWarning(`Nomenclatura não padrão: ${entry.name}`);
-        }
-
-        const content = fs.readFileSync(entryPath, 'utf8');
-        let frontmatter = {};
-
-        try {
-            const parsed = matter(content);
-            frontmatter = parsed.data || {};
-        } catch (error) {
-            report.addError(`Frontmatter inválido em ${entry.name}: ${error.message}`);
-            return;
-        }
-
-        REQUIRED_FRONTMATTER_FIELDS.forEach(field => {
-            if (!frontmatter[field]) {
-                report.addWarning(`Campo obrigatório ausente (${field}) em ${entry.name}`);
+            if (ALLOWED_DIRECTORIES.includes(entry.name)) {
+                validateDoneDirectory(entryPath, report);
+                return;
             }
-        });
 
-        if (frontmatter.status && !STATUS_ALLOWLIST.includes(frontmatter.status)) {
-            report.addWarning(`Status inválido (${frontmatter.status}) em ${entry.name}`);
+            report.addError(`Diretório inesperado encontrado: tasks/${entry.name} (somente README.md + arquivos ou 'done/').`);
+            return;
         }
 
-        if (!frontmatter.owner) {
-            report.stats.missingOwner += 1;
-        }
-
-        if (!content.includes('## Passo a Passo') && !content.includes('## Plano de Implementação')) {
-            report.stats.missingChecklist += 1;
-        }
-
-        report.stats.total += 1;
-        const statusKey = frontmatter.status || 'unknown';
-        report.stats.byStatus[statusKey] = (report.stats.byStatus[statusKey] || 0) + 1;
+        processTaskEntry(entry, report);
     });
 
     return report;
