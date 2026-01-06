@@ -249,8 +249,9 @@ function enrichWithSensors(payload) {
         payload.QUALITY_DELIVERY_TYPE;
 
     const matrix = loadSensorsMatrix();
-    if (alreadySet || !matrix.length) {
-        if (!matrix.length && !payload.QUALITY_SENSORS_REQUIRED) {
+    const types = matrix.types || [];
+    if (alreadySet || !types.length) {
+        if (!types.length && !payload.QUALITY_SENSORS_REQUIRED) {
             payload.QUALITY_SENSORS_REQUIRED = '_Matriz de sensores indisponível._';
             payload.QUALITY_SENSORS_OPTIONAL = '_Matriz de sensores indisponível._';
             payload.QUALITY_DELIVERY_TYPE =
@@ -268,17 +269,49 @@ function enrichWithSensors(payload) {
             '').toString().toLowerCase();
 
     const selected =
-        matrix.find(
+        types.find(
             (type) =>
                 type.slug?.toLowerCase() === hint ||
                 type.label?.toLowerCase() === hint
-        ) || matrix[0];
+        ) || types[0];
+    const bundles = matrix.bundles || [];
 
     payload.QUALITY_DELIVERY_TYPE = selected.label;
     payload.QUALITY_DELIVERY_TYPE_SLUG = selected.slug;
     payload.QUALITY_SENSORS_REQUIRED = formatSensors(selected.required);
     payload.QUALITY_SENSORS_OPTIONAL = formatSensors(selected.recommended);
     payload.QUALITY_SENSORS_NOTES = selected.notes || '_Sem notas._';
+    payload.QUALITY_SENSORS_SCOPES = formatList(selected.scopes, '_Sem escopos definidos._');
+    payload.QUALITY_SENSORS_MODULES = formatList(selected.modules, '_Sem módulos listados._');
+    payload.QUALITY_SENSORS_CI = formatList(
+        selected.ciPipelines,
+        '_Sem pipelines especificados._',
+        true
+    );
+    payload.QUALITY_SENSORS_TELEMETRY = formatList(
+        selected.telemetry?.reports,
+        '_Sem relatórios de telemetria._',
+        true
+    );
+
+    const bundleHint = payload.QUALITY_SENSORS_BUNDLE_SLUG || selected.defaultBundle;
+    const bundle =
+        bundles.find((entry) => entry.slug === bundleHint) ||
+        (selected.defaultBundle
+            ? bundles.find((entry) => entry.slug === selected.defaultBundle)
+            : null);
+
+    if (bundle) {
+        payload.QUALITY_SENSORS_BUNDLE = bundle.label;
+        payload.QUALITY_SENSORS_BUNDLE_SLUG = bundle.slug;
+        payload.QUALITY_SENSORS_BUNDLE_NOTES = bundle.description || '_Sem descrição._';
+        payload.QUALITY_SENSORS_BUNDLE_SENSORS = formatSensors(bundle.sensors);
+    } else {
+        payload.QUALITY_SENSORS_BUNDLE = '_Nenhum bundle aplicado._';
+        payload.QUALITY_SENSORS_BUNDLE_SLUG = '';
+        payload.QUALITY_SENSORS_BUNDLE_NOTES = '_Sem descrição._';
+        payload.QUALITY_SENSORS_BUNDLE_SENSORS = '_Nenhum sensor configurado._';
+    }
 
     return payload;
 }
@@ -289,16 +322,19 @@ function loadSensorsMatrix() {
     }
 
     if (!fs.existsSync(SENSORS_MATRIX_FILE)) {
-        cachedSensorsMatrix = [];
+        cachedSensorsMatrix = { types: [], bundles: [] };
         return cachedSensorsMatrix;
     }
 
     try {
         const parsed = JSON.parse(fs.readFileSync(SENSORS_MATRIX_FILE, 'utf-8'));
-        cachedSensorsMatrix = parsed.types || [];
+        cachedSensorsMatrix = {
+            types: parsed.types || [],
+            bundles: parsed.bundles || [],
+        };
     } catch (error) {
         console.error(`⚠️ Falha ao ler matriz de sensores: ${error.message}`);
-        cachedSensorsMatrix = [];
+        cachedSensorsMatrix = { types: [], bundles: [] };
     }
 
     return cachedSensorsMatrix;
@@ -309,6 +345,16 @@ function formatSensors(list) {
         return '_Nenhum sensor configurado._';
     }
     return list.map((item) => `\`${item}\``).join(', ');
+}
+
+function formatList(list, fallback, wrapAsCode = false) {
+    if (!Array.isArray(list) || !list.length) {
+        return fallback;
+    }
+    if (wrapAsCode) {
+        return list.map((item) => `\`${item}\``).join(', ');
+    }
+    return list.join(', ');
 }
 
 function enrichWithAutoMode(payload) {

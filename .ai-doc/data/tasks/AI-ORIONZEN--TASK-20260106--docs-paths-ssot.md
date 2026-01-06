@@ -1,0 +1,55 @@
+---
+type: task
+status: in_progress
+priority: high
+owner: AI-ORIONZEN (Junio Vitorino)
+start_date: 2026-01-06
+epic_id: EPIC-2026-WAVE-1-AI-GAARA
+---
+
+# Padronizar referências SSoT nas docs
+
+> **Criado em**: 2026-01-06 | **Solicitante**: Junio Vitorino  
+> **Resumo**: Alinhar todos os links e instruções do `/docs` para os caminhos reais em `.ai-doc/data/...`, eliminando referências legadas como `.ai-doc/tasks/`, `.ai-doc/changelog/` e `.ai-doc/templates/`.
+
+## Contexto
+Durante a auditoria do kernel e da central de documentação, identificamos que vários capítulos ainda apontam para caminhos antigos da época pré-migração (`.ai-doc/tasks`, `.ai-doc/changelog`, `.ai-doc/templates`). Isso causa confusão para devs e agentes, além de quebrar os protocolos do Memory Module. Precisamos atualizar as referências nos manuais principais para refletir o SSoT atual (`.ai-doc/data/tasks/`, `.ai-doc/data/changelog/changelog.json`, `.ai-doc/ai-modules/___templates/assets`, etc.) e garantir que o lint de docs volte a passar sem falsos positivos.
+
+## 🗺️ Mapa de Contexto do Projeto
+
+### 📚 Documentação Relacionada
+- [docs/README.md](../../docs/README.md) – Central cita caminhos antigos para tasks e templates.
+- [docs/30--user-manual/README.md](../../docs/30--user-manual/README.md) – Orienta operadores a consultarem paths legados.
+- [docs/40--tech-manual/README.md](../../docs/40--tech-manual/README.md) – Links de navegação ainda apontam para `.ai-doc/tasks`.
+- [docs/99--metrics/dashboard.md](../../docs/99--metrics/dashboard.md) – Logs publicados com menção a `.ai-doc/data/tasks/...`.
+
+### 🔬 Análises Prévias
+- [AI-ORIONZEN—Diagnóstico Docs 2026-01-06](../../docs/80--analyses-wip/AI-OrionZen--PLAN-20251229-bootstrap.md) – Plano mãe da higienização do kernel.
+
+### 📋 Tasks Relacionadas
+- [wave-1-ai-gaara](./AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md) (Status: In-Dev) – Task macro de higienização do kernel.
+
+### 💻 Arquivos de Código Principais
+- `docs/README.md` – índice geral impactado.
+- `docs/30--user-manual/README.md` e `00--getting-started.md` – instruções ao usuário final.
+- `docs/40--tech-manual/**/*.md` – capítulos técnicos com referências cruzadas.
+- `docs/99--metrics/*.md` – relatórios publicados com paths antigos.
+
+## 📚 Contexto Herdado (Análise)
+Não há análise dedicada; os itens constam no plano AI-OrionZen.
+
+## ✅ Checklist / Passo a Passo
+- [ ] Rodar `rg` para mapear todos os caminhos `.ai-doc/` que não passam por `/data/` ou `/ai-modules/`.
+- [ ] Atualizar docs prioritárias (README geral, user manual, tech manual, metrics).
+- [ ] Revisar demais ocorrências (flows, backlog, legacies) ajustando path correto e adicionando observação quando for arquivo privado.
+- [ ] Executar `npm run ai:lint` e anexar resultado no dashboard.
+- [ ] Atualizar esta task com lista de arquivos modificados.
+
+## 📏 Definição de Pronto (DoD)
+- [ ] Nenhum arquivo em `/docs` referencia `.ai-doc/tasks` ou `.ai-doc/changelog`.
+- [ ] Links para templates apontam para `.ai-doc/ai-modules/___templates/assets`.
+- [ ] Lint de docs passa sem avisos relativos a links quebrados.
+- [ ] Registro no changelog/coffee break mencionando a higienização.
+
+## 📢 Observações Finais
+Caso surjam referências a scripts inexistentes, abrir subtasks específicas ou documentar no backlog técnico.

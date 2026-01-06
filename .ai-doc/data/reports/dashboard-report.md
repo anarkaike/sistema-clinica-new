@@ -1,10 +1,10 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 06/01/2026, 17:30:09
+**Gerado em:** 06/01/2026, 18:04:21
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
-**Tasks em Progresso:** 3
+**Tasks em Progresso:** 5
 
 > Este painel é gerado automaticamente pelo script `kernel/scripts/reports/generate-dashboard.js`.
 
@@ -16,17 +16,17 @@
 ---
 
 ## 📊 Resumo Executivo
-- **Tasks ativas**: 3
-- **Owners ativos**: 2
-- **Status principais**: done (2), in_progress (1)
+- **Tasks ativas**: 5
+- **Owners ativos**: 3
+- **Status principais**: in_progress (3), done (2)
 
 ---
 
 ## 📈 Gráficos e Métricas
 ```mermaid
 pie title Distribuição por Status
+  "in_progress" : 3
   "done" : 2
-  "in_progress" : 1
 ```
 
 ---
@@ -69,6 +69,18 @@ pie title Distribuição por Status
 ---
 
 ## 📝 Detalhamento das Entregas
+### AI-ORIONZEN--TASK-20260106--docs-paths-ssot
+- Status: **in_progress**
+- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 06/01/2026, 18:04:18
+- Arquivo: `AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md`
+
+### AI-JAY--TASK-20260106--kernel-higienizacao-operacional
+- Status: **in_progress**
+- Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 06/01/2026, 17:53:51
+- Arquivo: `AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md`
+
 ### AI-ORIONZEN--TASK-20260105--qualidade-proativa
 - Status: **done**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium
@@ -94,11 +106,12 @@ pie title Distribuição por Status
 RAW_LOGS:
 {
   "statusCounts": {
-    "done": 2,
-    "in_progress": 1
+    "in_progress": 3,
+    "done": 2
   },
   "ownerCounts": {
-    "AI-ORIONZEN (Junio Vitorino)": 2,
+    "AI-JAY (Junio Vitorino)": 1,
+    "AI-ORIONZEN (Junio Vitorino)": 3,
     "AI-WEDNESDAY (Auto)": 1
   }
 }

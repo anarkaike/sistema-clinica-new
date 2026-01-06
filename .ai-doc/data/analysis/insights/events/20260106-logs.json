@@ -1,0 +1,1612 @@
+[
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:56:35.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:56:33.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:56:29.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:56:26.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:56:22.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:56:19.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:56:15.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:56:12.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:56:09.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:56:05.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:56:02.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:58.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:55.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:52.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:48.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:45.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:41.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:38.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:35.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:31.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:28.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:24.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:21.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:18.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:14.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:11.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:07.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:04.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:55:01.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:57.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:54.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:50.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:47.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:44.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:40.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:37.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:33.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:30.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:27.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:23.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:19.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:16.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:12.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:09.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:05.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:54:00.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:56.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:51.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:47.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:44.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:41.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:37.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:33.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:30.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:26.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:23.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:20.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:16.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:13.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:09.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:06.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:53:02.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:59.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:55.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:52.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:49.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:45.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:42.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:39.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:35.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:32.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:28.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:25.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:22.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:18.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:15.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:11.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:08.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:05.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:52:01.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:58.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:54.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:51.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:48.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:44.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:41.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:38.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:34.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:31.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:28.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:24.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:21.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:17.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:14.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:11.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:07.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:04.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:51:00.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:57.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:53.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:50.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:47.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:43.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:40.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:36.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:32.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:28.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:25.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:21.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:17.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:12.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:08.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:04.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:50:00.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:56.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:50.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:45.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:41.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-error",
+    "severity": "high",
+    "message": "    ORDER BY table_schema, table_name\",\"bindings\":[],\"time_ms\":871.82} ",
+    "timestamp": "2026-01-06T20:56:44.422Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-error",
+    "severity": "high",
+    "message": "      AND table_schema NOT IN ('pg_catalog','information_schema')",
+    "timestamp": "2026-01-06T20:56:44.423Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-error",
+    "severity": "high",
+    "message": "    WHERE table_type = 'BASE TABLE'",
+    "timestamp": "2026-01-06T20:56:44.423Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-error",
+    "severity": "high",
+    "message": "    FROM information_schema.tables",
+    "timestamp": "2026-01-06T20:56:44.423Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:37.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:32.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:28.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:24.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:20.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:15.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:11.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:07.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:49:02.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:57.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:52.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:48.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:43.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:39.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:35.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:30.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:26.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:21.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:16.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:12.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:07.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:48:02.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:47:56.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:47:50.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:47:45.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:47:39.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:47:34.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:47:28.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:47:22.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:47:17.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:47:13.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:47:08.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:47:02.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:46:56.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:46:50.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:46:44.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:46:40.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:46:35.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  },
+  {
+    "source": "logs",
+    "type": "backend-warning",
+    "severity": "medium",
+    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-06T23:46:32.000Z",
+    "metadata": {
+      "channel": "backend"
+    }
+  }
+]

@@ -65,8 +65,34 @@ function runAutomationScripts() {
 const config = loadConfig();
 const PROJECT_ROOT = path.join(__dirname, '../../');
 const MODEL_DIR = path.join(PROJECT_ROOT, config.paths.structure_model);
-const TARGET_ROOT = path.join(PROJECT_ROOT, config.paths.doc);
 const TEMPLATE_DIR = path.join(PROJECT_ROOT, config.paths.templates);
+
+function resolveTargetRoot() {
+    const args = process.argv.slice(2);
+    const modeArg = args.find((arg) => arg.startsWith('--mode='));
+    const mode = modeArg ? modeArg.split('=')[1] : 'test';
+
+    if (!['test', 'prod'].includes(mode)) {
+        console.error('❌ Invalid mode. Use --mode=test (default) or --mode=prod');
+        process.exit(1);
+    }
+
+    if (mode === 'prod') {
+        console.warn('⚠️ Running documentation generation in PRODUCTION mode. Current /docs will be updated.');
+    } else if (!config.paths.doc_test) {
+        console.warn('⚠️ No doc_test path configured. Using production docs folder.');
+    }
+
+    const targetRelativePath =
+        mode === 'prod' || !config.paths.doc_test ? config.paths.doc : config.paths.doc_test;
+
+    return {
+        absolutePath: path.join(PROJECT_ROOT, targetRelativePath),
+        mode,
+    };
+}
+
+const { absolutePath: TARGET_ROOT, mode: EXECUTION_MODE } = resolveTargetRoot();
 
 // --- Helper Functions ---
 
@@ -114,7 +140,7 @@ function copyTemplates() {
 function main() {
     console.log('🚀 Starting Documentation Generation (Model Based)...');
     console.log(`📦 Model Source: ${MODEL_DIR}`);
-    console.log(`🎯 Target: ${TARGET_ROOT}`);
+    console.log(`🎯 Target: ${TARGET_ROOT} (mode: ${EXECUTION_MODE})`);
 
     if (!fs.existsSync(MODEL_DIR)) {
         console.error('❌ Model directory not found! Please create .ai-doc/structure-model');

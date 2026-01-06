@@ -7,7 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const aiDocRoot = path.resolve(__dirname, '../../..');
 const matrixPath = path.join(aiDocRoot, 'data/quality/sensors-matrix.json');
 const lastSensorsPath = path.join(aiDocRoot, 'data/quality/last-sensors.json');
-const SUPPORTED_SCHEMA = '2.0.0';
+const SUPPORTED_SCHEMAS = ['2.0.0', '2.1.0'];
 
 function loadMatrix() {
     if (!fs.existsSync(matrixPath)) {
@@ -22,9 +22,11 @@ function loadMatrix() {
         return matrix;
     }
 
-    if (matrix.schema_version !== SUPPORTED_SCHEMA) {
+    if (!SUPPORTED_SCHEMAS.includes(matrix.schema_version)) {
         throw new Error(
-            `schema_version ${matrix.schema_version} não suportado. Esperado: ${SUPPORTED_SCHEMA}`
+            `schema_version ${matrix.schema_version} não suportado. Esperado: ${SUPPORTED_SCHEMAS.join(
+                ', '
+            )}`
         );
     }
 
@@ -94,8 +96,8 @@ function recordLastSensors(payload) {
 
 function listTypes(matrix) {
     console.log('📋 Tipos disponíveis (use um slug como argumento ou --type=slug):\n');
-    matrix.types.forEach(({ slug: typeSlug, label }) => {
-        console.log(`- ${typeSlug} → ${label}`);
+    matrix.types.forEach(({ slug: typeSlug, label, description }) => {
+        console.log(`- ${typeSlug} → ${label}${description ? ` — ${description}` : ''}`);
     });
 }
 
@@ -105,7 +107,9 @@ function listBundles(matrix) {
     }
     console.log('\n📦 Bundles disponíveis:\n');
     matrix.bundles.forEach((bundle) => {
-        console.log(`- ${bundle.slug} → ${bundle.label} (${bundle.description})`);
+        console.log(
+            `- ${bundle.slug} → ${bundle.label}${bundle.description ? ` — ${bundle.description}` : ''}`
+        );
     });
 }
 
@@ -207,12 +211,38 @@ function resolveTypes(matrix, slugs = []) {
     return types;
 }
 
+function formatMetadata(label, values) {
+    if (!values || !values.length) {
+        return `${label}: _não definido_`;
+    }
+    return `${label}: ${values.join(', ')}`;
+}
+
 function renderSummary(targets, bundle) {
     if (bundle) {
         console.log(`\n📦 Bundle selecionado: ${bundle.label} (${bundle.slug})`);
+        if (bundle.description) {
+            console.log(`   ↳ ${bundle.description}`);
+        }
+        if (bundle.sensors?.length) {
+            console.log(renderSensorList('Bundle sensors', bundle.sensors));
+        }
     }
     targets.forEach((target) => {
         console.log(`\n🧪 Sensores para "${target.label}" (${target.slug})`);
+        if (target.description) {
+            console.log(`   ↳ ${target.description}`);
+        }
+        console.log(
+            [
+                formatMetadata('Escopos', target.scopes),
+                formatMetadata('Módulos', target.modules),
+                formatMetadata('CI Pipelines', target.ciPipelines),
+            ].join(' | ')
+        );
+        if (target.telemetry?.reports?.length) {
+            console.log(formatMetadata('Telemetria', target.telemetry.reports));
+        }
         console.log(renderSensorList('Obrigatórios', target.required));
         console.log(renderSensorList('Recomendados', target.recommended));
         if (target.notes) {
@@ -221,31 +251,56 @@ function renderSummary(targets, bundle) {
     });
 }
 
+function normalizeCommand(command) {
+    if (!command) {
+        return null;
+    }
+    const trimmed = command.trim();
+    if (!trimmed) {
+        return null;
+    }
+    if (trimmed.startsWith('ai:')) {
+        return `npm run ${trimmed}`;
+    }
+    return trimmed;
+}
+
 function runCommand(command) {
-    console.log(`\n▶️ Executando: ${command}`);
-    const result = spawnSync(command, {
+    const normalized = normalizeCommand(command);
+    if (!normalized) {
+        return;
+    }
+    console.log(`\n▶️ Executando: ${normalized}`);
+    const result = spawnSync(normalized, {
         stdio: 'inherit',
         shell: true,
         cwd: aiDocRoot,
     });
     if (result.status !== 0) {
-        throw new Error(`Comando "${command}" falhou (status ${result.status}).`);
+        throw new Error(`Comando "${normalized}" falhou (status ${result.status}).`);
     }
 }
 
 function combineCommands(targets, bundle) {
-    const commands = new Set();
+    const commands = [];
+    const pushIfNew = (cmd) => {
+        if (cmd && !commands.includes(cmd)) {
+            commands.push(cmd);
+        }
+    };
     targets.forEach((target) => {
-        (target.required || []).forEach((cmd) => commands.add(cmd));
-        if (target.bundles && target.bundles.length && !bundle) {
-            // Tipo define bundles adicionais — se o usuário não selecionou bundle,
-            // recomendamos comandos obrigatórios apenas.
+        (target.required || []).forEach(pushIfNew);
+        if (!bundle && target.defaultBundle) {
+            const defaultBundle = (targets.matrixBundles || []).find(
+                (item) => item.slug === target.defaultBundle
+            );
+            defaultBundle?.sensors?.forEach(pushIfNew);
         }
     });
     if (bundle) {
-        (bundle.sensors || []).forEach((cmd) => commands.add(cmd));
+        (bundle.sensors || []).forEach(pushIfNew);
     }
-    return Array.from(commands);
+    return commands;
 }
 
 function deriveBundle(matrix, explicitBundleSlug, targets) {
@@ -277,6 +332,10 @@ function deriveBundle(matrix, explicitBundleSlug, targets) {
 
 function main() {
     const matrix = loadMatrix();
+    // referenciar bundles dentro dos targets para combinações padrão
+    matrix.types.forEach((type) => {
+        type.matrixBundles = matrix.bundles || [];
+    });
     const { slug, record, bundle: bundleSlug, run, fromGit } = parseArgs();
 
     if (!slug && !bundleSlug && !fromGit) {
@@ -330,10 +389,25 @@ function main() {
     if (record) {
         recordLastSensors({
             generated_at: new Date().toISOString(),
-            bundle: bundle ? { slug: bundle.slug, label: bundle.label } : null,
+            schema_version: matrix.schema_version,
+            bundle: bundle
+                ? {
+                    slug: bundle.slug,
+                    label: bundle.label,
+                    description: bundle.description || '',
+                    sensors: bundle.sensors || [],
+                }
+                : null,
             types: targets.map((target) => ({
                 slug: target.slug,
                 label: target.label,
+                description: target.description || '',
+                scopes: target.scopes || [],
+                modules: target.modules || [],
+                defaultBundle: target.defaultBundle || null,
+                bundles: target.bundles || [],
+                ciPipelines: target.ciPipelines || [],
+                telemetry: target.telemetry || {},
                 required: target.required || [],
                 recommended: target.recommended || [],
             })),

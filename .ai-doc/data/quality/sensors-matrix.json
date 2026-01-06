@@ -1,11 +1,12 @@
 {
-    "schema_version": "2.0.0",
+    "schema_version": "2.1.0",
     "generated_by": "AI-ORIONZEN",
-    "updated_at": "2026-01-06T20:10:00Z",
+    "updated_at": "2026-01-06T20:45:00Z",
     "types": [
         {
             "slug": "docs_task",
             "label": "Docs/Task Update",
+            "description": "Entregas sem código que exigem telemetria mínima e handover automático.",
             "scopes": [
                 "docs",
                 "handover"
@@ -25,7 +26,7 @@
             "ciPipelines": [
                 "ai:lint"
             ],
-            "notes": "Atualizações sem código validam templates, telemetria e publicam handover quando necessário.",
+            "notes": "Atualizações sem código validam templates e publicam handover quando necessário.",
             "autoTriggers": {
                 "globs": [
                     "docs/**",
@@ -58,6 +59,7 @@
         {
             "slug": "frontend_feature",
             "label": "Feature Frontend (Vue/TS)",
+            "description": "Alterações em Vue/TS/CSS exigindo testes rápidos e dashboard atualizado.",
             "scopes": [
                 "frontend",
                 "vue",
@@ -66,7 +68,7 @@
             "modules": [
                 "___analysis"
             ],
-            "defaultBundle": null,
+            "defaultBundle": "frontend_bundle",
             "required": [
                 "npm run test",
                 "npm run test:changed",
@@ -100,7 +102,9 @@
                     "vitest"
                 ]
             },
-            "bundles": [],
+            "bundles": [
+                "frontend_bundle"
+            ],
             "telemetry": {
                 "reports": [
                     "dashboard-report.md"
@@ -110,6 +114,7 @@
         {
             "slug": "backend_feature",
             "label": "Feature Backend (Laravel/PHP)",
+            "description": "Mudanças em serviços/APIs Laravel com suites PHPUnit mínimas.",
             "scopes": [
                 "backend",
                 "laravel"
@@ -118,7 +123,7 @@
                 "___analysis",
                 "___laravel"
             ],
-            "defaultBundle": null,
+            "defaultBundle": "backend_bundle",
             "required": [
                 "php artisan test",
                 "ai:lint"
@@ -149,7 +154,9 @@
                     "artisan"
                 ]
             },
-            "bundles": [],
+            "bundles": [
+                "backend_bundle"
+            ],
             "telemetry": {
                 "reports": [
                     "dashboard-report.md"
@@ -159,6 +166,7 @@
         {
             "slug": "bugfix_hotfix",
             "label": "Bugfix crítico / Hotfix",
+            "description": "Correções urgentes com execução completa de saúde antes do deploy.",
             "scopes": [
                 "frontend",
                 "backend",
@@ -212,6 +220,7 @@
         {
             "slug": "release_handoff",
             "label": "Release Preparation / Handoff cross-team",
+            "description": "Pacotes de release com relatórios executivos completos.",
             "scopes": [
                 "release",
                 "handoff"
@@ -263,6 +272,7 @@
         {
             "slug": "integration_external",
             "label": "Integração externa (ClickUp/Insights)",
+            "description": "Sincronizações MCP/ClickUp que precisam refletir sensores e dashboards.",
             "scopes": [
                 "integrations",
                 "insights"
@@ -271,7 +281,7 @@
                 "___analysis",
                 "___mcp"
             ],
-            "defaultBundle": "release_bundle",
+            "defaultBundle": "insights_bundle",
             "required": [
                 "ai:insights:sync-clickup",
                 "ai:lint"
@@ -280,7 +290,7 @@
                 "ai:dashboard"
             ],
             "ciPipelines": [],
-            "notes": "Útil para monitorar riscos enquanto integrações são ajustadas.",
+            "notes": "Monitorar riscos enquanto integrações são ajustadas.",
             "autoTriggers": {
                 "globs": [
                     ".ai-doc/data/clickup/**",
@@ -298,7 +308,7 @@
                 ]
             },
             "bundles": [
-                "release_bundle"
+                "insights_bundle"
             ],
             "telemetry": {
                 "reports": [
@@ -308,7 +318,8 @@
         },
         {
             "slug": "observability_snapshot",
-            "label": "Observabilidade / Insights",
+            "label": "Observabilidade / Logs",
+            "description": "Snapshots de telemetria/logs para auditoria executiva.",
             "scopes": [
                 "observability",
                 "telemetry"
@@ -326,7 +337,7 @@
                 "ai:insights:alert"
             ],
             "ciPipelines": [],
-            "notes": "Gera snapshot de logs/insights para auditoria executiva.",
+            "notes": "Gera snapshot de logs/insights e publica dashboards.",
             "autoTriggers": {
                 "globs": [
                     "storage/logs/**",
@@ -359,7 +370,7 @@
         {
             "slug": "docs_bundle",
             "label": "Docs / Handoff Express",
-            "description": "Executa sensores mínimos para entregas sem código com handover automático.",
+            "description": "Executa sensores mínimos para entregas sem código.",
             "types": [
                 "docs_task"
             ],
@@ -371,9 +382,38 @@
             "autoRun": true
         },
         {
+            "slug": "frontend_bundle",
+            "label": "Frontend Quality Pack",
+            "description": "Suite de validação completa para alterações Vue/TS.",
+            "types": [
+                "frontend_feature"
+            ],
+            "sensors": [
+                "npm run test",
+                "npm run test:changed",
+                "ai:lint",
+                "ai:dashboard"
+            ],
+            "autoRun": false
+        },
+        {
+            "slug": "backend_bundle",
+            "label": "Backend Quality Pack",
+            "description": "Executa PHPUnit + lint para serviços Laravel.",
+            "types": [
+                "backend_feature"
+            ],
+            "sensors": [
+                "php artisan test",
+                "ai:lint",
+                "ai:dashboard"
+            ],
+            "autoRun": false
+        },
+        {
             "slug": "release_bundle",
             "label": "Release Readiness",
-            "description": "Combina release_handoff + integration_external para gerar snapshot completo.",
+            "description": "Combina release_handoff e integrações para snapshot completo.",
             "types": [
                 "release_handoff",
                 "integration_external"
@@ -403,9 +443,23 @@
             "autoRun": true
         },
         {
+            "slug": "insights_bundle",
+            "label": "Insights Sync Pack",
+            "description": "Mantém ClickUp/insights coerentes com sensores executados.",
+            "types": [
+                "integration_external"
+            ],
+            "sensors": [
+                "ai:insights:sync-clickup",
+                "ai:insights:sync-logs",
+                "ai:dashboard"
+            ],
+            "autoRun": false
+        },
+        {
             "slug": "critical_bundle",
             "label": "Critical Fix Express",
-            "description": "Sensores mínimos para hotfixes com comunicação imediata.",
+            "description": "Sensores mínimos para hotfixes com comunicação.",
             "types": [
                 "bugfix_hotfix"
             ],

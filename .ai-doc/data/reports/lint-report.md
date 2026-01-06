@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-06 17:30:05
+> **Data:** 2026-01-06 18:00:42
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 15 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 17 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **28** | **17** | **15** | **9** |
+| **29** | **18** | **17** | **10** |
 
 
 ---
@@ -36,7 +36,7 @@
 ```mermaid
 pie title Qualidade dos Docs
     "Conforme" : 11
-    "Com Violações" : 17
+    "Com Violações" : 18
 ```
 
 
@@ -46,6 +46,20 @@ pie title Qualidade dos Docs
 ## 📝 Detalhamento
 
 ### 🚨 Top 20 Arquivos Críticos
+
+<details>
+<summary>🔴 <b>AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md</b> [task] (2 E, 1 A)</summary>
+
+*Local: `data/tasks/AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
 
 <details>
 <summary>🔴 <b>AI-ORIONZEN--TASK-20260105--qualidade-proativa.md</b> [task] (2 E, 2 A)</summary>
@@ -244,10 +258,35 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 15,
-    "warningCount": 9
+    "errorCount": 17,
+    "warningCount": 10
   },
   "topViolations": [
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md",
+      "filename": "AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        },
+        {
+          "ruleId": "T004",
+          "name": "Plano de Implementação",
+          "level": "warning",
+          "desc": "Deve ter seção de Plano/Plan/Implementação"
+        }
+      ],
+      "type": "task"
+    },
     {
       "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md",
       "filename": "AI-ORIONZEN--TASK-20260105--qualidade-proativa.md",
@@ -320,19 +359,6 @@ pie title Qualidade dos Docs
     {
       "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md",
       "filename": "AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md",
-      "violations": [
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        }
-      ],
-      "type": "auto-consciousness"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-JAY--TASK-20260105-zerar-lint-report.md",
-      "filename": "AI-JAY--TASK-20260105-zerar-lint-report.md",
       "violations": [
         {
           "ruleId": "G002",
