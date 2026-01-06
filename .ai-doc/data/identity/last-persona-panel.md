@@ -1,7 +1,7 @@
 ---
-generated_at: 2026-01-05T22:58:42.936Z
-window_id: JANELA-6
-persona: AI-RICK
+generated_at: 2026-01-06T13:05:48.218Z
+window_id: JANELA-1
+persona: AI-INUYASHA
 ---
 
 > ai:list-ids
@@ -21,6 +21,7 @@ persona: AI-RICK
 │ 2       │ 'AI-STRANGE'   │ 'Stranger Things (Netflix)'  │ '⚪ Idle'   │
 │ 3       │ 'AI-SIERRA'    │ 'La Casa de Papel (Netflix)' │ '⚪ Idle'   │
 │ 4       │ 'AI-WEDNESDAY' │ 'Wednesday (Netflix)'        │ '⚪ Idle'   │
+│ 5       │ 'AI-INUYASHA'  │ 'Inuyasha'                   │ '⚪ Idle'   │
 └─────────┴────────────────┴──────────────────────────────┴─────────────┘
 
 🧠 Conselho de Personas (copiar/colar no greeting):
@@ -30,3 +31,4 @@ persona: AI-RICK
 - **AI-STRANGE** · Tema: Stranger Things (Netflix) · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟡 Reservada
 - **AI-SIERRA** · Tema: La Casa de Papel (Netflix) · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟡 Reservada
 - **AI-WEDNESDAY** · Tema: Wednesday (Netflix) · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟡 Reservada
+- **AI-INUYASHA** · Tema: Inuyasha · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟡 Reservada

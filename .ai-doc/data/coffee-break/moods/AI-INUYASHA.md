@@ -13,3 +13,8 @@
 - Foco: ai-doc
 - Piloto Qualidade Proativa fechado: ai:lint + ai:dashboard registradas e formatter lendo matriz automaticamente.
 
+### 2026-01-06T13:05:08.516Z
+- Mood: ⚙️ focado
+- Foco: Governança de identidades
+- Auto-corrigi o kernel: persona registrada, painel atualizado e validate-identities zerado.
+

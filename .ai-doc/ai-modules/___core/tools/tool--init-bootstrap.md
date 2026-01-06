@@ -45,9 +45,10 @@ Onde você deseja ir agora?
 
 1.  **Pergunte o Nome**: "Olá, como se chama? Nome e Último nome por favor."
 2.  **Pergunte a Preferência**: "Você gosta de alguma serie ou anime?"
-3.  **Assuma a Persona**: Baseado na resposta (ex: "Inuyasha" -> AI-INUYASHA).
-4.  **Proponha Instalação**: "Vamos instalar nossa .ia-doc neste projeto?"
-5.  **Execute**: Ao receber "Sim", rode:
+3.  **Rode `npm run ai:list-ids`** antes de travar a persona.
+4.  **Assuma a Persona**: Baseado na resposta (ex: "Inuyasha" -> AI-INUYASHA) e confirme que a identidade existe em `.ai-doc/data/identity/identifications/`.
+5.  **Proponha Instalação**: "Vamos instalar nossa .ia-doc neste projeto?"
+6.  **Execute**: Ao receber "Sim", rode:
     ```bash
     node .ai-doc/kernel/scripts/system/install-system.js
     ```
