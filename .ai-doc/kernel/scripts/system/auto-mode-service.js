@@ -11,10 +11,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { randomUUID } from 'node:crypto';
+import { PATHS, writeJsonEnsured } from '../orchestration/helpers.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const autoModeScript = path.resolve(__dirname, 'auto-mode.js');
 const passthroughArgs = process.argv.slice(2);
+const serviceId = randomUUID();
 
 let child = null;
 let stopped = false;
@@ -24,6 +27,23 @@ function log(message) {
     console.log(`[auto-mode-service] ${message}`);
 }
 
+function recordEvent(status, extra = {}) {
+    const timestamp = new Date().toISOString();
+    const payload = {
+        id: randomUUID(),
+        service_id: serviceId,
+        status,
+        timestamp,
+        scope: passthroughArgs.join(' ') || null,
+        ...extra,
+    };
+    const fileName = `event-${timestamp.replace(/[:.]/g, '-')}.json`;
+    const filePath = path.join(PATHS.eventsDir, fileName);
+    writeJsonEnsured(filePath, payload).catch((error) => {
+        log(`⚠️  Falha ao registrar evento (${status}): ${error.message}`);
+    });
+}
+
 function launchAutoMode() {
     if (stopped) return;
 
@@ -31,15 +51,18 @@ function launchAutoMode() {
     child = spawn('node', [autoModeScript, ...passthroughArgs], {
         stdio: 'inherit',
     });
+    recordEvent('started');
 
     child.on('exit', (code, signal) => {
         if (stopped) return;
         log(`Processo finalizado (code=${code}, signal=${signal}). Reiniciando em 2s...`);
+        recordEvent(code === 0 ? 'completed' : 'exited', { code, signal });
         scheduleRestart(2000);
     });
 
     child.on('error', (error) => {
         log(`Erro ao iniciar auto-mode: ${error.message}`);
+        recordEvent('error', { message: error.message });
         scheduleRestart(2000);
     });
 }
@@ -68,6 +91,7 @@ function shutdown() {
     if (stopped) return;
     stopped = true;
     log('Encerrando serviço...');
+    recordEvent('stopped');
     if (restartTimer) {
         clearTimeout(restartTimer);
         restartTimer = null;

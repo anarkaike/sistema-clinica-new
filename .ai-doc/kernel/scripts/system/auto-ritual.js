@@ -60,6 +60,7 @@ function main() {
   runSelfAudit();
   updatePresence();
   logMemoryEvent();
+  runTelemetry();
 
   writeMemoryLog(executionResults);
   printSummary(executionResults);
@@ -204,6 +205,16 @@ function logMemoryEvent() {
   const fallbackIdentity = presenceDefaults.identity || identity || 'AI-Agent';
   const message = cli.logMessage || `Auto-ritual executado por ${fallbackIdentity} (queue + dashboard + lint)`;
   safeStep('Registrar memory-log', 'node', ['.ai-doc/kernel/scripts/memory/log-event.cjs', message], { allowFailure: true });
+}
+
+function runTelemetry() {
+  if (cli.skipTelemetry) {
+    console.log('⏭️  Telemetria ignorada (--skip-telemetry).');
+    recordSkip('Atualizar telemetria', 'Ignorado via --skip-telemetry');
+    return;
+  }
+
+  safeStep('Atualizar telemetria', 'npm', ['run', 'ai:telemetry'], { allowFailure: true });
 }
 
 function handleAlerts() {
