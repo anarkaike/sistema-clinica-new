@@ -1,0 +1,23 @@
+{
+  "window_id": "cursor-2",
+  "active_session": null,
+  "last_session": {
+    "persona": "AI-WEDNESDAY",
+    "session_id": "AI-WEDNESDAY-cursor-2-1767726120247",
+    "closed_at": "2026-01-06T19:18:37.542Z"
+  },
+  "history": [
+    {
+      "persona": "AI-WEDNESDAY",
+      "session_id": "AI-WEDNESDAY-cursor-2-1767726120247",
+      "assigned_at": "2026-01-06T19:02:00.246Z",
+      "last_seen": "2026-01-06T19:02:00.246Z",
+      "status": "closed",
+      "mode": "forced",
+      "dev": "Junio Vitorino",
+      "updated_at": "2026-01-06T19:02:00.247Z",
+      "closed_at": "2026-01-06T19:18:37.542Z"
+    }
+  ],
+  "updated_at": "2026-01-06T19:18:37.542Z"
+}

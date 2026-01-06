@@ -1,45 +1,54 @@
 ---
 title: Painel de Batimentos — Orquestração de Corações
 version: 0.2.0
-updated_at: 2026-01-06T18:00:46.545Z
+updated_at: 2026-01-06T20:30:08.992Z
 ---
 
 # 📊 Dashboard — Estado dos Corações
 
 ## 1) Resumo Geral
-- **Corações ativos:** 1 / 2
-- **Watcher / Auto-mode:** 🟡 Pendente (scope: timer 1m)
-- **Último heartbeat:** 2026-01-05T23:34:19.048Z
-- **Presence atual:** AI-JAY @ auto-ritual (focused)
+- **Corações ativos:** 2 / 8
+- **Watcher / Auto-mode:** 🟢 Ativo (scope: timer 30m)
+- **Último heartbeat:** 2026-01-06T20:29:55.266Z
+- **Presence atual:** AI-WEDNESDAY @ auto-ritual (focused)
 
 ## 2) Batimentos (Playbooks)
 | Heart | Persona ↔ Janela | Status | Cadência | Ritual |
 | --- | --- | --- | --- | --- |
 | Heart-01 | AI-JAY ↔ winds-1 | 🟢 Ativo | Contínua (sessões interativas) | auto-ritual + auto-mode-service |
+| Heart-02 | AI-STRANGE ↔ cursor-1 | ⚫ Indefinido | Diária (janela da tarde) | persona-manager + auto-ritual |
 | Heart-02 | AI-STRANGE ↔ cursor-1 | 🟡 Preparação | Rituais diários + timers sob demanda | auto-ritual + sessions watcher |
+| Heart-03 | AI-SIERRA ↔ trae-1 | ⚫ Indefinido | Dias úteis (manhã) | persona-manager + auto-ritual + ai:auto:service |
+| Heart-04 | AI-WEDNESDAY ↔ cursor-2 | ⚫ Indefinido | Dias úteis (fim de tarde) | persona-manager + auto-ritual (modo stealth) |
+| Heart-05 | AI-RICK ↔ cli-demo | 🟢 Ativo | Sob demanda • testes CLI / auto-drive | persona-manager + auto-ritual + auto-mode timers |
+| Heart-06 | _livre_ ↔ JANELA-5 (buffer) | ⚫ Indefinido | Sob demanda / contingência | persona-manager + auto-ritual (rota curta) |
+| Heart-06 | Disponível (failover) ↔ buffer-1 | ⚫ Indefinido | Standby • ativa apenas em incidentes | persona-manager + auto-ritual rápido |
 
 ## 3) Janela ↔ Persona
 - CLI-DEMO: vazio (idle)
 - JANELA-1: AI-INUYASHA (active)
-- JANELA-2: AI-STRANGE (active)
-- JANELA-3: AI-SIERRA (active)
-- JANELA-4: AI-WEDNESDAY (active)
+- JANELA-2: vazio (idle)
+- JANELA-3: vazio (idle)
+- JANELA-4: vazio (idle)
 - JANELA-5: vazio (idle)
-- JANELA-6: AI-RICK (active)
-- winds-1: vazio (idle)
+- JANELA-6: vazio (idle)
+- cursor-1: AI-STRANGE (active)
+- cursor-2: vazio (idle)
+- trae-1: AI-SIERRA (active)
+- winds-1: AI-JAY (active)
 
 ## 4) Alertas & Pendências
-- Watcher não está ativo → execute `npm run ai:auto:service`.
+- Nenhum alerta crítico.
 
 ## 5) Queue e Persona-manager
 **Queue Inbox**
 - ✅ Inbox vazia
 
 **Eventos recentes (persona-manager)**
-- - Mode: keep
-- ## 2026-01-06T13:05:48.213Z
-- - Window: JANELA-1
-- - Persona: AI-INUYASHA
+- - Mode: forced
+- ## 2026-01-06T19:04:52.831Z
+- - Window: CLI-DEMO
+- - Persona: AI-RICK
 - - Mode: forced
 
 ## 6) Recomendações Automáticas

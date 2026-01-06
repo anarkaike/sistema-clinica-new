@@ -1,0 +1,32 @@
+{
+  "window_id": "trae-1",
+  "active_session": {
+    "persona": "AI-SIERRA",
+    "session_id": "AI-SIERRA-trae-1-1767726254823",
+    "assigned_at": "2026-01-06T19:04:14.816Z",
+    "last_seen": "2026-01-06T19:04:14.816Z",
+    "status": "active",
+    "mode": "forced",
+    "dev": "unknown-dev",
+    "updated_at": "2026-01-06T19:04:14.824Z"
+  },
+  "last_session": {
+    "persona": "AI-SIERRA",
+    "session_id": "AI-SIERRA-trae-1-1767725088629",
+    "closed_at": "2026-01-06T18:50:57.740Z"
+  },
+  "history": [
+    {
+      "persona": "AI-SIERRA",
+      "session_id": "AI-SIERRA-trae-1-1767725088629",
+      "assigned_at": "2026-01-06T18:49:37.059Z",
+      "last_seen": "2026-01-06T18:49:37.059Z",
+      "status": "closed",
+      "mode": "keep",
+      "dev": "Junio Vitorino",
+      "updated_at": "2026-01-06T18:49:37.060Z",
+      "closed_at": "2026-01-06T18:50:57.740Z"
+    }
+  ],
+  "updated_at": "2026-01-06T19:04:14.824Z"
+}

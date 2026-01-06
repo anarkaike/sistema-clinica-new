@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-01-05T21:53:01.988Z",
+  "fetched_at": "2026-01-06T18:42:29.708Z",
   "mode": "remote",
   "remoteSnapshots": [
     {
       "sprint": "SPRINT-2026-W05",
-      "fetched_at": "2026-01-05T21:52:55.048Z",
+      "fetched_at": "2026-01-06T18:42:21.872Z",
       "list_id": "901112808174",
       "tasks": [
         {
@@ -12,7 +12,7 @@
           "name": "🧠 Task — Autonomia Operacional do AI Kernel",
           "status": "in development",
           "assignees": [],
-          "updated_at": "2026-01-05T21:37:59.484Z"
+          "updated_at": "2026-01-05T21:52:55.598Z"
         },
         {
           "id": "868gy3j05",
@@ -40,21 +40,21 @@
           "name": "AI Kernel v4.2 — Hardening & Clonagem Segura da .ai-doc",
           "status": "shipped",
           "assignees": [],
-          "updated_at": "2026-01-05T21:38:05.561Z"
+          "updated_at": "2026-01-05T21:53:01.362Z"
         },
         {
           "id": "868gxmqgt",
           "name": "Integração Viva MCP ↔ ClickUp",
           "status": "in development",
           "assignees": [],
-          "updated_at": "2026-01-05T21:38:04.349Z"
+          "updated_at": "2026-01-05T22:12:10.147Z"
         },
         {
           "id": "868gxmqgr",
           "name": "Diagnósticos Proativos do Kernel",
           "status": "shipped",
           "assignees": [],
-          "updated_at": "2026-01-05T21:38:03.061Z"
+          "updated_at": "2026-01-05T21:52:59.096Z"
         },
         {
           "id": "868gxmqgq",
@@ -68,14 +68,14 @@
           "name": "Conectar Contexto Cruzado & Recomendações Estratégicas",
           "status": "in development",
           "assignees": [],
-          "updated_at": "2026-01-05T21:38:00.744Z"
+          "updated_at": "2026-01-06T18:41:43.000Z"
         },
         {
           "id": "868gxmmgm",
           "name": "Implementar Sensores de Qualidade Proativa",
           "status": "in development",
           "assignees": [],
-          "updated_at": "2026-01-05T21:38:01.882Z"
+          "updated_at": "2026-01-05T21:52:57.989Z"
         }
       ]
     }
@@ -84,7 +84,7 @@
     {
       "sprint": "SPRINT-2026-W05",
       "total": 6,
-      "withoutClickup": 0
+      "withoutClickup": 1
     }
   ]
 }

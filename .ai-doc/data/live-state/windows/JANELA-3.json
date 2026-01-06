@@ -1,16 +1,23 @@
 {
   "window_id": "JANELA-3",
-  "active_session": {
+  "active_session": null,
+  "last_session": {
     "persona": "AI-SIERRA",
     "session_id": "AI-SIERRA-JANELA-3-1767652682124",
-    "assigned_at": "2026-01-05T22:38:02.123Z",
-    "last_seen": "2026-01-05T22:38:02.123Z",
-    "status": "active",
-    "mode": "auto",
-    "dev": "unknown-dev",
-    "updated_at": "2026-01-05T22:38:02.125Z"
+    "closed_at": "2026-01-06T18:49:47.461Z"
   },
-  "last_session": null,
-  "history": [],
-  "updated_at": "2026-01-05T22:38:02.125Z"
+  "history": [
+    {
+      "persona": "AI-SIERRA",
+      "session_id": "AI-SIERRA-JANELA-3-1767652682124",
+      "assigned_at": "2026-01-05T22:38:02.123Z",
+      "last_seen": "2026-01-05T22:38:02.123Z",
+      "status": "closed",
+      "mode": "auto",
+      "dev": "unknown-dev",
+      "updated_at": "2026-01-05T22:38:02.125Z",
+      "closed_at": "2026-01-06T18:49:47.461Z"
+    }
+  ],
+  "updated_at": "2026-01-06T18:49:47.461Z"
 }

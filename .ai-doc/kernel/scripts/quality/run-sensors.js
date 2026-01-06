@@ -1,0 +1,357 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const aiDocRoot = path.resolve(__dirname, '../../..');
+const matrixPath = path.join(aiDocRoot, 'data/quality/sensors-matrix.json');
+const lastSensorsPath = path.join(aiDocRoot, 'data/quality/last-sensors.json');
+const SUPPORTED_SCHEMA = '2.0.0';
+
+function loadMatrix() {
+    if (!fs.existsSync(matrixPath)) {
+        throw new Error(`Sensors matrix not found at ${matrixPath}`);
+    }
+
+    const content = fs.readFileSync(matrixPath, 'utf-8');
+    const matrix = JSON.parse(content);
+
+    if (!matrix.schema_version) {
+        console.warn('⚠️ Matriz sem schema_version. Assumindo formato leg legado.');
+        return matrix;
+    }
+
+    if (matrix.schema_version !== SUPPORTED_SCHEMA) {
+        throw new Error(
+            `schema_version ${matrix.schema_version} não suportado. Esperado: ${SUPPORTED_SCHEMA}`
+        );
+    }
+
+    return matrix;
+}
+
+function parseArgs() {
+    const args = process.argv.slice(2);
+    const options = {
+        slug: null,
+        record: true,
+        bundle: null,
+        run: false,
+        fromGit: false,
+    };
+
+    args.forEach((arg) => {
+        if (arg === '--no-record') {
+            options.record = false;
+            return;
+        }
+        if (arg === '--run') {
+            options.run = true;
+            return;
+        }
+        if (arg === '--from-git') {
+            options.fromGit = true;
+            return;
+        }
+        if (arg.startsWith('--type=')) {
+            options.slug = arg.split('=')[1];
+            return;
+        }
+        if (arg.startsWith('--bundle=')) {
+            options.bundle = arg.split('=')[1];
+            return;
+        }
+        if (!arg.startsWith('--') && !options.slug) {
+            options.slug = arg;
+        }
+    });
+
+    return options;
+}
+
+function renderSensorList(title, commands) {
+    if (!commands || commands.length === 0) {
+        return `- ${title}: (nenhum)\n`;
+    }
+
+    return [`- ${title}:`, ...commands.map((cmd) => `  • ${cmd}`)].join('\n') + '\n';
+}
+
+function ensureDir(filePath) {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+}
+
+function recordLastSensors(payload) {
+    try {
+        ensureDir(lastSensorsPath);
+        fs.writeFileSync(lastSensorsPath, JSON.stringify(payload, null, 2));
+        console.log(`💾 Registro salvo em ${path.relative(process.cwd(), lastSensorsPath)}`);
+    } catch (error) {
+        console.warn(`⚠️ Não foi possível salvar registro dos sensores: ${error.message}`);
+    }
+}
+
+function listTypes(matrix) {
+    console.log('📋 Tipos disponíveis (use um slug como argumento ou --type=slug):\n');
+    matrix.types.forEach(({ slug: typeSlug, label }) => {
+        console.log(`- ${typeSlug} → ${label}`);
+    });
+}
+
+function listBundles(matrix) {
+    if (!Array.isArray(matrix.bundles) || !matrix.bundles.length) {
+        return;
+    }
+    console.log('\n📦 Bundles disponíveis:\n');
+    matrix.bundles.forEach((bundle) => {
+        console.log(`- ${bundle.slug} → ${bundle.label} (${bundle.description})`);
+    });
+}
+
+function globToRegex(pattern) {
+    const escaped = pattern
+        .replace(/[.+^${}()|[\]\\]/g, '\\$&')
+        .replace(/\*\*/g, '###DOUBLESTAR###')
+        .replace(/\*/g, '[^/]*')
+        .replace(/###DOUBLESTAR###/g, '.*');
+    return new RegExp(`^${escaped}$`);
+}
+
+function matchGlobs(file, globs = []) {
+    return globs.some((pattern) => globToRegex(pattern).test(file));
+}
+
+function matchKeywords(input, keywords = []) {
+    const normalized = input.toLowerCase();
+    return keywords.some((keyword) => normalized.includes(keyword.toLowerCase()));
+}
+
+function normalizeTriggers(type) {
+    if (!type.autoTriggers) {
+        return { globs: [], keywords: [], gitScopes: [], watchers: [] };
+    }
+
+    // v1 usava array, v2 usa objeto
+    if (Array.isArray(type.autoTriggers)) {
+        const allGlobs = [];
+        const allKeywords = [];
+        type.autoTriggers.forEach((trigger) => {
+            allGlobs.push(...(trigger.globs || []));
+            allKeywords.push(...(trigger.keywords || []));
+        });
+        return { globs: allGlobs, keywords: allKeywords, gitScopes: [], watchers: [] };
+    }
+
+    return {
+        globs: type.autoTriggers.globs || [],
+        keywords: type.autoTriggers.keywords || [],
+        gitScopes: type.autoTriggers.gitScopes || [],
+        watchers: type.autoTriggers.watchers || [],
+    };
+}
+
+function detectTypesFromGit(matrix) {
+    const result = spawnSync('git', ['diff', '--name-only', 'HEAD'], {
+        encoding: 'utf-8',
+        cwd: aiDocRoot,
+    });
+
+    if (result.status !== 0) {
+        console.warn('⚠️ Não foi possível detectar arquivos alterados via git. Utilize --type ou --bundle manualmente.');
+        return [];
+    }
+
+    const files = result.stdout
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+    if (!files.length) {
+        console.warn('⚠️ Nenhum arquivo alterado detectado. Informe manualmente o tipo ou bundle.');
+        return [];
+    }
+
+    const matched = [];
+    matrix.types.forEach((type) => {
+        const triggers = normalizeTriggers(type);
+        const hasMatch = files.some(
+            (file) =>
+                matchGlobs(file, triggers.globs) ||
+                matchGlobs(file, triggers.gitScopes) ||
+                matchKeywords(file, triggers.keywords)
+        );
+        if (hasMatch) {
+            matched.push(type.slug);
+        }
+    });
+
+    return matched;
+}
+
+function resolveBundle(matrix, bundleSlug) {
+    const bundle = (matrix.bundles || []).find(({ slug }) => slug === bundleSlug);
+    if (!bundle) {
+        throw new Error(`Bundle "${bundleSlug}" não encontrado.`);
+    }
+    return bundle;
+}
+
+function resolveTypes(matrix, slugs = []) {
+    const types = slugs
+        .map((slug) => matrix.types.find((type) => type.slug === slug))
+        .filter(Boolean);
+    if (!types.length) {
+        throw new Error('Nenhum tipo válido encontrado para os parâmetros fornecidos.');
+    }
+    return types;
+}
+
+function renderSummary(targets, bundle) {
+    if (bundle) {
+        console.log(`\n📦 Bundle selecionado: ${bundle.label} (${bundle.slug})`);
+    }
+    targets.forEach((target) => {
+        console.log(`\n🧪 Sensores para "${target.label}" (${target.slug})`);
+        console.log(renderSensorList('Obrigatórios', target.required));
+        console.log(renderSensorList('Recomendados', target.recommended));
+        if (target.notes) {
+            console.log(`📝 Notas: ${target.notes}`);
+        }
+    });
+}
+
+function runCommand(command) {
+    console.log(`\n▶️ Executando: ${command}`);
+    const result = spawnSync(command, {
+        stdio: 'inherit',
+        shell: true,
+        cwd: aiDocRoot,
+    });
+    if (result.status !== 0) {
+        throw new Error(`Comando "${command}" falhou (status ${result.status}).`);
+    }
+}
+
+function combineCommands(targets, bundle) {
+    const commands = new Set();
+    targets.forEach((target) => {
+        (target.required || []).forEach((cmd) => commands.add(cmd));
+        if (target.bundles && target.bundles.length && !bundle) {
+            // Tipo define bundles adicionais — se o usuário não selecionou bundle,
+            // recomendamos comandos obrigatórios apenas.
+        }
+    });
+    if (bundle) {
+        (bundle.sensors || []).forEach((cmd) => commands.add(cmd));
+    }
+    return Array.from(commands);
+}
+
+function deriveBundle(matrix, explicitBundleSlug, targets) {
+    if (explicitBundleSlug) {
+        return resolveBundle(matrix, explicitBundleSlug);
+    }
+
+    const defaultBundles = targets
+        .map((target) => target.defaultBundle)
+        .filter(Boolean);
+
+    if (!defaultBundles.length) {
+        return null;
+    }
+
+    const unique = Array.from(new Set(defaultBundles));
+    if (unique.length > 1) {
+        console.warn(
+            `⚠️ Tipos com bundles padrão diferentes (${unique.join(
+                ', '
+            )}). Selecione manualmente via --bundle.`
+        );
+        return null;
+    }
+
+    console.log(`ℹ️ Aplicando bundle padrão "${unique[0]}" baseado nos tipos selecionados.`);
+    return resolveBundle(matrix, unique[0]);
+}
+
+function main() {
+    const matrix = loadMatrix();
+    const { slug, record, bundle: bundleSlug, run, fromGit } = parseArgs();
+
+    if (!slug && !bundleSlug && !fromGit) {
+        listTypes(matrix);
+        listBundles(matrix);
+        console.log('\nExemplos:\n- npm run ai:sensors -- docs_task\n- npm run ai:sensors --from-git --run\n- npm run ai:sensors --bundle=release_bundle --run');
+        process.exit(0);
+    }
+
+    let typeSlugs = [];
+
+    if (bundleSlug) {
+        const bundle = resolveBundle(matrix, bundleSlug);
+        typeSlugs = [...typeSlugs, ...(bundle.types || [])];
+    }
+
+    if (slug) {
+        typeSlugs.push(slug);
+    }
+
+    if (!typeSlugs.length && fromGit) {
+        typeSlugs = detectTypesFromGit(matrix);
+    }
+
+    if (!typeSlugs.length) {
+        console.error('❌ Nenhum tipo de sensor identificado. Use --type, --bundle ou --from-git.');
+        process.exit(1);
+    }
+
+    typeSlugs = Array.from(new Set(typeSlugs));
+    const targets = resolveTypes(matrix, typeSlugs);
+    const bundle = deriveBundle(matrix, bundleSlug, targets);
+
+    renderSummary(targets, bundle);
+
+    const runCommands = run ? combineCommands(targets, bundle) : [];
+
+    if (run && !runCommands.length) {
+        console.warn('⚠️ Nenhum comando encontrado para executar.');
+    }
+
+    if (run && runCommands.length) {
+        try {
+            runCommands.forEach(runCommand);
+        } catch (error) {
+            console.error(`❌ Erro durante execução dos sensores: ${error.message}`);
+            process.exit(1);
+        }
+    }
+
+    if (record) {
+        recordLastSensors({
+            generated_at: new Date().toISOString(),
+            bundle: bundle ? { slug: bundle.slug, label: bundle.label } : null,
+            types: targets.map((target) => ({
+                slug: target.slug,
+                label: target.label,
+                required: target.required || [],
+                recommended: target.recommended || [],
+            })),
+            executed: run ? runCommands : [],
+            source: fromGit ? 'git' : 'manual',
+        });
+    }
+
+    if (!run) {
+        console.log('👉 Use --run para executar automaticamente os sensores listados.');
+    }
+
+    console.log('👉 Registre cada execução na task ativa (com timestamp + saída) e anexe os relatórios gerados.');
+}
+
+try {
+    main();
+} catch (error) {
+    console.error(`❌ Erro ao carregar sensores: ${error.message}`);
+    process.exit(1);
+}

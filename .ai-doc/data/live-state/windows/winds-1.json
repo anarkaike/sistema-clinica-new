@@ -1,6 +1,15 @@
 {
   "window_id": "winds-1",
-  "active_session": null,
+  "active_session": {
+    "persona": "AI-JAY",
+    "session_id": "AI-JAY-winds-1-1767724853675",
+    "assigned_at": "2026-01-06T18:40:53.674Z",
+    "last_seen": "2026-01-06T18:40:53.674Z",
+    "status": "active",
+    "mode": "auto",
+    "dev": "Junio Vitorino",
+    "updated_at": "2026-01-06T18:40:53.676Z"
+  },
   "last_session": {
     "persona": "AI-RICK",
     "session_id": "AI-RICK-winds-1-1767578139228-89471c00",
@@ -21,5 +30,5 @@
       "ended_at": "2026-01-05T21:29:36.993Z"
     }
   ],
-  "updated_at": "2026-01-05T21:29:36.993Z"
+  "updated_at": "2026-01-06T18:40:53.676Z"
 }

@@ -1,70 +1,68 @@
 {
-  "generated_at": "2026-01-06T18:00:46.536Z",
+  "generated_at": "2026-01-06T20:30:08.949Z",
   "hearts": [
     {
       "id": "Heart-01 · Neon Pulse",
       "persona": "AI-JAY",
-      "window": "JANELA-1 (winds-1)",
+      "window": "winds-1",
       "status": "🟢 Ativo",
-      "cadence": "Diário (08h / 20h)",
+      "cadence": "Contínua (sessões interativas)",
       "ritual": "`persona-manager`, `ai:auto-ritual`, `scheduler.js`"
     },
     {
       "id": "Heart-02 · Upside Down",
       "persona": "AI-STRANGE",
-      "window": "JANELA-2 (cursor-1)",
-      "status": "🟡 Em preparação",
+      "window": "cursor-1",
+      "status": "🟢 Ativo",
       "cadence": "Diário (janela da tarde)",
-      "ritual": "`persona-manager`, `validate-identities`"
+      "ritual": "`persona-manager`, `ai:auto-ritual`"
     },
     {
       "id": "Heart-03 · Sierra Heist",
       "persona": "AI-SIERRA",
-      "window": "JANELA-3 (trae-1)",
-      "status": "🟡 Em preparação",
+      "window": "trae-1",
+      "status": "🟢 Ativo",
       "cadence": "Dias úteis (manhã)",
-      "ritual": "`persona-manager`, `ai:auto` (timer)"
+      "ritual": "`persona-manager`, `ai:auto-ritual`, `ai:auto`"
     },
     {
       "id": "Heart-04 · Wednesday Echo",
       "persona": "AI-WEDNESDAY",
-      "window": "JANELA-4 (cursor-2)",
-      "status": "⚪ Em repouso controlado",
+      "window": "cursor-2",
+      "status": "🟢 Ativo",
       "cadence": "Dias úteis (fim de tarde)",
-      "ritual": "`persona-manager`, `release-persona`"
+      "ritual": "`persona-manager`, `ai:auto-ritual`"
     },
     {
       "id": "Heart-05 · Rick Portal",
       "persona": "AI-RICK",
-      "window": "JANELA-6 (failover)",
+      "window": "CLI-DEMO",
       "status": "🟢 Ativo",
       "cadence": "Sob demanda / testes",
-      "ritual": "`persona-manager`, `release-persona`, `ai:auto`"
+      "ritual": "`persona-manager`, `ai:auto`, `auto-mode-service`"
     },
     {
       "id": "Heart-06 · Backfill",
       "persona": "_Persona livre_",
-      "window": "JANELA-5 (buffer)",
-      "status": "⚪ Em standby",
+      "window": "buffer",
+      "status": "⚪ Standby",
       "cadence": "Sob demanda (failover)",
       "ritual": "`persona-manager`, `ai:auto`"
     }
   ],
   "summary": {
     "total": 6,
-    "active": 2,
+    "active": 5,
     "totals": {
-      "🟢 ativo": 2,
-      "🟡 em preparação": 2,
-      "⚪ em repouso controlado": 1,
-      "⚪ em standby": 1
+      "🟢 ativo": 5,
+      "⚪ standby": 1
     }
   },
   "windows": [
     {
       "windowId": "CLI-DEMO",
       "active": null,
-      "updatedAt": "2026-01-05T22:58:19.361Z"
+      "updatedAt": "2026-01-06T19:33:44.776Z"
     },
     {
       "windowId": "JANELA-1",
@@ -82,45 +80,18 @@
     },
     {
       "windowId": "JANELA-2",
-      "active": {
-        "persona": "AI-STRANGE",
-        "session_id": "AI-STRANGE-JANELA-2-1767652361946",
-        "assigned_at": "2026-01-05T22:37:57.456Z",
-        "last_seen": "2026-01-05T22:37:57.456Z",
-        "status": "active",
-        "mode": "keep",
-        "dev": "unknown-dev",
-        "updated_at": "2026-01-05T22:37:57.465Z"
-      },
-      "updatedAt": "2026-01-05T22:37:57.465Z"
+      "active": null,
+      "updatedAt": "2026-01-06T18:49:43.015Z"
     },
     {
       "windowId": "JANELA-3",
-      "active": {
-        "persona": "AI-SIERRA",
-        "session_id": "AI-SIERRA-JANELA-3-1767652682124",
-        "assigned_at": "2026-01-05T22:38:02.123Z",
-        "last_seen": "2026-01-05T22:38:02.123Z",
-        "status": "active",
-        "mode": "auto",
-        "dev": "unknown-dev",
-        "updated_at": "2026-01-05T22:38:02.125Z"
-      },
-      "updatedAt": "2026-01-05T22:38:02.125Z"
+      "active": null,
+      "updatedAt": "2026-01-06T18:49:47.461Z"
     },
     {
       "windowId": "JANELA-4",
-      "active": {
-        "persona": "AI-WEDNESDAY",
-        "session_id": "AI-WEDNESDAY-JANELA-4-1767652689284",
-        "assigned_at": "2026-01-05T22:38:09.283Z",
-        "last_seen": "2026-01-05T22:38:09.283Z",
-        "status": "active",
-        "mode": "auto",
-        "dev": "unknown-dev",
-        "updated_at": "2026-01-05T22:38:09.284Z"
-      },
-      "updatedAt": "2026-01-05T22:38:09.284Z"
+      "active": null,
+      "updatedAt": "2026-01-06T19:05:41.603Z"
     },
     {
       "windowId": "JANELA-5",
@@ -129,66 +100,99 @@
     },
     {
       "windowId": "JANELA-6",
+      "active": null,
+      "updatedAt": "2026-01-06T19:18:37.453Z"
+    },
+    {
+      "windowId": "cursor-1",
       "active": {
-        "persona": "AI-RICK",
-        "session_id": "AI-RICK-JANELA-6-1767653922933",
-        "assigned_at": "2026-01-05T22:58:42.932Z",
-        "last_seen": "2026-01-05T22:58:42.932Z",
+        "persona": "AI-STRANGE",
+        "session_id": "AI-STRANGE-cursor-1-1767726229936",
+        "assigned_at": "2026-01-06T19:03:49.924Z",
+        "last_seen": "2026-01-06T19:03:49.924Z",
         "status": "active",
-        "mode": "auto",
+        "mode": "forced",
         "dev": "unknown-dev",
-        "updated_at": "2026-01-05T22:58:42.933Z"
+        "updated_at": "2026-01-06T19:03:49.938Z"
       },
-      "updatedAt": "2026-01-05T22:58:42.933Z"
+      "updatedAt": "2026-01-06T19:03:49.938Z"
+    },
+    {
+      "windowId": "cursor-2",
+      "active": null,
+      "updatedAt": "2026-01-06T19:18:37.542Z"
+    },
+    {
+      "windowId": "trae-1",
+      "active": {
+        "persona": "AI-SIERRA",
+        "session_id": "AI-SIERRA-trae-1-1767726254823",
+        "assigned_at": "2026-01-06T19:04:14.816Z",
+        "last_seen": "2026-01-06T19:04:14.816Z",
+        "status": "active",
+        "mode": "forced",
+        "dev": "unknown-dev",
+        "updated_at": "2026-01-06T19:04:14.824Z"
+      },
+      "updatedAt": "2026-01-06T19:04:14.824Z"
     },
     {
       "windowId": "winds-1",
-      "active": null,
-      "updatedAt": "2026-01-05T21:29:36.993Z"
+      "active": {
+        "persona": "AI-JAY",
+        "session_id": "AI-JAY-winds-1-1767724853675",
+        "assigned_at": "2026-01-06T18:40:53.674Z",
+        "last_seen": "2026-01-06T18:40:53.674Z",
+        "status": "active",
+        "mode": "auto",
+        "dev": "Junio Vitorino",
+        "updated_at": "2026-01-06T18:40:53.676Z"
+      },
+      "updatedAt": "2026-01-06T18:40:53.676Z"
     }
   ],
   "presence": {
-    "current_identity": "AI-JAY",
+    "current_identity": "AI-WEDNESDAY",
     "current_dev": "Junio Vitorino",
     "session_started_at": "2026-01-05T01:50:00.000Z",
-    "active_tasks": [],
+    "active_tasks": [
+      "Heart-03"
+    ],
     "last_command": "start",
     "ide": "auto-ritual",
     "hostname": "MacBook-Air-de-Junio.local",
     "status": "focused",
     "started_at": "2026-01-05T01:50:00.000Z",
-    "updated_at": "2026-01-05T23:34:19.940Z"
+    "updated_at": "2026-01-06T20:28:43.296Z"
   },
   "auto_mode": {
-    "status": "inactive",
-    "scope": "timer 1m",
-    "source": "cli",
+    "status": "active",
+    "scope": "timer 30m",
+    "source": "chat:JANELA-2",
     "heartbeatMs": 60000,
-    "activatedAt": "2026-01-05T23:33:18.218Z",
-    "heartbeatCount": 2,
-    "lastHeartbeat": "2026-01-05T23:34:19.048Z",
+    "activatedAt": "2026-01-06T20:12:35.018Z",
+    "heartbeatCount": 14,
+    "lastHeartbeat": "2026-01-06T20:29:55.266Z",
     "mode": "timer",
-    "durationMs": 60000,
-    "remainingMs": 0,
-    "until": "2026-01-05T23:34:18.220Z",
-    "progress": 100,
-    "finishedAt": "2026-01-05T23:34:20.137Z",
-    "reason": "timer_complete"
+    "durationMs": 1800000,
+    "remainingMs": 759769,
+    "until": "2026-01-06T20:42:35.035Z",
+    "progress": 58
   },
   "queue": {
     "count": 0,
     "sample": []
   },
   "manager_log": [
+    "- Persona: AI-STRANGE",
+    "- Mode: forced",
+    "## 2026-01-06T19:04:14.816Z",
+    "- Window: trae-1",
+    "- Persona: AI-SIERRA",
+    "- Mode: forced",
+    "## 2026-01-06T19:04:52.831Z",
+    "- Window: CLI-DEMO",
     "- Persona: AI-RICK",
-    "- Mode: auto",
-    "## 2026-01-06T13:03:41.866Z",
-    "- Window: JANELA-1",
-    "- Persona: AI-JAY",
-    "- Mode: keep",
-    "## 2026-01-06T13:05:48.213Z",
-    "- Window: JANELA-1",
-    "- Persona: AI-INUYASHA",
     "- Mode: forced"
   ]
 }

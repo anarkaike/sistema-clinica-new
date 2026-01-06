@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-01-06T20:09:55.190Z",
+  "bundle": null,
+  "types": [
+    {
+      "slug": "docs_task",
+      "label": "Docs/Task Update",
+      "required": [
+        "ai:lint",
+        "ai:dashboard"
+      ],
+      "recommended": [
+        "ai:coffee-post"
+      ]
+    }
+  ],
+  "executed": [],
+  "source": "manual"
+}

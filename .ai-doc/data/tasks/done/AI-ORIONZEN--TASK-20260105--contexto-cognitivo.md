@@ -1,9 +1,10 @@
 ---
 type: task
-status: in_progress
+status: done
 priority: medium
 owner: AI-ORIONZEN (Junio Vitorino)
 start_date: 2026-01-05
+updated_at: 2026-01-06T18:12:00.000Z
 epic_id: null
 clickup_id: 868gxmmgp
 clickup_url: https://app.clickup.com/t/868gxmmgp
@@ -61,10 +62,10 @@ Esse objetivo garante que toda entrega informe impactos e dependências de manei
 4. **Piloto** – aplicar o modelo em uma task existente e registrar evidências para validação.
 
 ## 📏 Definição de Pronto (DoD)
-- [ ] Modelo documentado e versionado.
-- [ ] Script ou rotina descrita/implementada para coleta automática.
-- [ ] Templates atualizados e sincronizados com rules das IDEs.
-- [ ] Exemplo real anexado com insights estratégicos derivados do modelo.
+- [x] Modelo documentado e versionado (seção “🧩 Modelo do Grafo de Contexto” + arquivo `.ai-doc/data/context/context-graph.json`).
+- [x] Script/rotina descrita e implementada (`sync-graph.js` + alias `npm run ai:context:sync`).
+- [x] Templates atualizados e sincronizados com rules das IDEs (formatter + templates referenciados em 2026-01-05).
+- [x] Exemplo real anexado com recomendações estratégicas (`examples/context-graph-pilot.md` + bloco ativo nas respostas).
 
 ## 📢 Observações Finais
 Essa frente depende das outras duas para ter dados confiáveis (autonomia para rodar fluxos e sensores de qualidade para nutrir insights). Planejar entregas coordenadas para evitar inconsistências.
@@ -74,6 +75,7 @@ Essa frente depende das outras duas para ter dados confiáveis (autonomia para r
 - 2026-01-05 20:48 UTC — Templates `tpl--default.md`, `tpl--minimal.md` e `tpl--bugfix.md` atualizados com callout referenciando `.ai-doc/data/context/context-graph.json` e o comando `ai:context:sync`.
 - 2026-01-05 20:50 UTC — Módulo ___responses instruído sobre o bloco automático na seção “📊 Contexto Cruzado Automatizado”.
 - 2026-01-05 21:00 UTC — Resposta piloto gerada via formatter (`.ai-doc/data/examples/context-graph-pilot.md`) demonstrando o bloco “Contexto Cruzado & Recomendações” alimentado pelo grafo (grafo sincronizado com 15 nós / 14 arestas).
+- 2026-01-06 18:10 UTC — Rodada final `npm run ai:context:sync` (16 nós / 15 arestas) registrada no `memory-log` e anexada ao comentário do ClickUp.
 
 ## 🧩 Modelo do Grafo de Contexto
 
@@ -112,3 +114,11 @@ Essa frente depende das outras duas para ter dados confiáveis (autonomia para r
 | 2026-01-05 | AI-ORIONZEN | Task criada com mapeamento inicial de contexto cruzado. |
 | 2026-01-05 | AI-ORIONZEN | Adicionados Objetivo, Plano e Histórico para atender regras do lint. |
 | 2026-01-05 | AI-ORIONZEN | Alias `ai:context:sync`, templates e instruções do módulo ___responses atualizados com o bloco automático. |
+| 2026-01-06 | AI-ORIONZEN | DoD validado, sync final executado e evidências registradas (task pronta para arquivamento). |
+
+## ✅ Entregas & Links
+- Arquivo do grafo: `.ai-doc/data/context/context-graph.json` (gerado via `npm run ai:context:sync`).
+- Script/alias: `.ai-doc/kernel/scripts/context/sync-graph.js` + `package.json` (`ai:context:sync`).
+- Templates/formatter atualizados (`.ai-doc/ai-modules/___responses/templates/tpl--*.md`, `.ai-doc/kernel/scripts/responses/format.cjs`).
+- Exemplo publicado: `.ai-doc/data/examples/context-graph-pilot.md`.
+- Comentário e checklist sincronizados no ClickUp (`868gxmmgp`).

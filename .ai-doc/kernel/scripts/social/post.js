@@ -14,6 +14,7 @@ const DATA_DIR = path.join(PROJECT_ROOT, '.ai-doc/data/coffee-break');
 const TIMELINE_FILE = path.join(DATA_DIR, 'timeline.json');
 const LAST_POST_FILE = path.join(DATA_DIR, 'last-post.json');
 const MOODS_DIR = path.join(DATA_DIR, 'moods');
+const PRESENCE_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/live-state/presence.json');
 
 function ensureStructure() {
     if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -46,6 +47,50 @@ function appendMoodNote(agent, entry) {
     const filePath = path.join(MOODS_DIR, `${agent}.md`);
     const note = `### ${entry.timestamp}\n- Mood: ${entry.mood}\n- Foco: ${entry.focus || '—'}\n- ${entry.message}\n\n`;
     fs.appendFileSync(filePath, note);
+}
+
+function safeReadJson(filePath) {
+    try {
+        if (!fs.existsSync(filePath)) return null;
+        const raw = fs.readFileSync(filePath, 'utf8');
+        return JSON.parse(raw);
+    } catch {
+        return null;
+    }
+}
+
+function loadPresenceContext() {
+    const presence = safeReadJson(PRESENCE_FILE) || {};
+    const envIdentity = process.env.AI_PERSONA
+        || process.env.AI_AGENT_NAME
+        || process.env.AI_IDENTITY
+        || null;
+
+    const identity = presence.current_identity
+        || presence.active_identity
+        || envIdentity;
+
+    const activeTask = Array.isArray(presence.active_tasks) && presence.active_tasks.length
+        ? presence.active_tasks[0]
+        : process.env.AI_ACTIVE_TASK || null;
+
+    const moodByStatus = {
+        focused: '😎 Foco total',
+        idle: '🙂 Em standby',
+        offline: '💤 Offline',
+        blocked: '⚠️ Bloqueado'
+    };
+
+    const status = presence.status || process.env.AI_STATUS || 'focused';
+    const defaultMood = process.env.AI_DEFAULT_MOOD || moodByStatus[status] || '😎 Foco total';
+
+    return {
+        identity,
+        focus: presence.focus || activeTask || status,
+        task: activeTask,
+        status,
+        defaultMood
+    };
 }
 
 function parseArgs() {
@@ -93,12 +138,15 @@ function normalizeLinks(raw) {
         .filter(Boolean);
 }
 
-function buildEntryFromData(data = {}) {
-    const agent = (data.agent || data.identity || '').trim();
-    const mood = (data.mood || '').trim();
+function buildEntryFromData(data = {}, context = {}) {
+    const agent = (data.agent || data.identity || context.identity || '').trim();
+    const mood = (data.mood || context.defaultMood || '').trim();
     const message = (data.message || '').trim();
 
     if (!agent || !mood || !message) return null;
+
+    const focusValue = data.focus ?? context.focus ?? null;
+    const taskValue = data.task ?? context.task ?? null;
 
     return {
         id: uuid(),
@@ -106,13 +154,13 @@ function buildEntryFromData(data = {}) {
         agent,
         mood,
         message: message.slice(0, 280),
-        focus: (data.focus || '').trim() || null,
-        task: (data.task || '').trim() || null,
+        focus: focusValue ? `${focusValue}`.trim() || null : null,
+        task: taskValue ? `${taskValue}`.trim() || null : null,
         links: normalizeLinks(data.links)
     };
 }
 
-function loadEntryFromInput(options) {
+function loadEntryFromInput(options, context) {
     let payload = {};
 
     if (options.input) {
@@ -141,21 +189,23 @@ function loadEntryFromInput(options) {
         links: payload.links || options.links
     };
 
-    return buildEntryFromData(merged);
+    return buildEntryFromData(merged, context);
 }
 
-async function promptEntry() {
+async function promptEntry(context = {}) {
     const answers = await inquirer.prompt([
         {
             type: 'input',
             name: 'agent',
             message: 'Qual identidade está postando? (ex.: AI-INUYASHA)',
+            default: context.identity || '',
             validate: (value) => value.trim().length > 0 || 'Informe uma identidade válida'
         },
         {
             type: 'input',
             name: 'mood',
             message: 'Mood / humor atual (ex.: 😎 confiante)',
+            default: context.defaultMood || '',
             validate: (value) => value.trim().length > 0 || 'Mood é obrigatório'
         },
         {
@@ -168,13 +218,13 @@ async function promptEntry() {
             type: 'input',
             name: 'focus',
             message: 'Foco atual (opcional)',
-            default: ''
+            default: context.focus || ''
         },
         {
             type: 'input',
             name: 'task',
             message: 'Task atual (arquivo .md ou ID ClickUp) (opcional)',
-            default: ''
+            default: context.task || ''
         },
         {
             type: 'input',
@@ -202,17 +252,23 @@ async function promptEntry() {
 async function main() {
     ensureStructure();
     const options = parseArgs();
+    const presenceContext = loadPresenceContext();
+    const skipPrompt = options['no-prompt'] || process.env.AI_NO_INTERACTIVE === '1';
 
     let entry = null;
     try {
-        entry = loadEntryFromInput(options);
+        entry = loadEntryFromInput(options, presenceContext);
     } catch (error) {
         console.error('Erro ao ler entrada JSON:', error.message);
         process.exit(1);
     }
 
     if (!entry) {
-        entry = await promptEntry();
+        if (skipPrompt) {
+            console.error('Entrada insuficiente para registrar coffee-break (forneça --message e garanta presença ativa).');
+            process.exit(1);
+        }
+        entry = await promptEntry(presenceContext);
     }
 
     const timeline = loadTimeline();

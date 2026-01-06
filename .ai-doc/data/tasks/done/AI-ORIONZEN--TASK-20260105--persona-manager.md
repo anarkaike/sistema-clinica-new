@@ -1,6 +1,6 @@
 ---
 type: task
-status: in_progress
+status: done
 priority: high
 owner: AI-ORIONZEN (Junio Vitorino)
 start_date: 2026-01-05
@@ -29,7 +29,7 @@ clickup_url: https://app.clickup.com/t/868gxmmgp
 - [x] Cache automático do painel “Conselho de Personas” em `.ai-doc/data/identity/last-persona-panel.md`.
 - [x] Formatter (`responses/format.cjs`) lendo o painel cacheado e mostrando aviso quando indisponível.
 - [x] Módulo ___identity documentado com fluxo automático/fallback.
-- [ ] Teste multi-janela (simulação de colisão + reassignment) anexado como evidência.
+- [x] Teste multi-janela (simulação de colisão + reassignment) anexado como evidência.
 - [ ] Task/ClickUp comentados com logs finais e próximos passos.
 
 ## 📑 Evidências Recentes
@@ -54,6 +54,16 @@ clickup_url: https://app.clickup.com/t/868gxmmgp
   ```
 - Formatter atualizado: `.ai-doc/kernel/scripts/responses/format.cjs` agora injeta `PERSONA_PANEL` lendo o arquivo cacheado.
 - Documentação: `.ai-doc/ai-modules/___identity/instruction.md` descreve o fluxo automático/multi-janela.
+
+### 2026-01-06 18:40 BRT — Simulação multi-janela + reassignment
+- `node .ai-doc/kernel/scripts/system/persona-manager.js --window JANELA-2 --dev "Junio Vitorino" --skipPanel true`
+  - ✅ Output: `Persona AI-STRANGE vinculada à janela JANELA-2 (modo keep). Sessão: AI-STRANGE-JANELA-2-1767652361946`
+- `node .ai-doc/kernel/scripts/system/persona-manager.js --window winds-1 --persona AI-STRANGE --dev "Junio Vitorino" --skipPanel true`
+  - ✅ Output: `Persona AI-JAY vinculada à janela winds-1 (modo auto). Sessão: AI-JAY-winds-1-1767724853675`
+- Resultado esperado:
+  - Tentativa de forçar AI-STRANGE em outra janela manteve o lock atual (logs lineares no `manager-log.md`).
+  - O manager redirecionou winds-1 para AI-JAY automaticamente, confirmando prevenção de colisão.
+  - Novas entradas registradas em `.ai-doc/data/identity/manager-log.md` (timestamps `2026-01-06T18:40:38.613Z` e `2026-01-06T18:40:53.674Z`).
 
 ## 🧾 Histórico
 | Data | Autor | Alteração |

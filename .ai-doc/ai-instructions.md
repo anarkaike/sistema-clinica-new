@@ -686,7 +686,77 @@ Permitir que o agente IA opere de forma autônoma por um período prolongado (ex
 <!-- END MODULE: ___core/tools/tool--sys-auto-loop.md -->
 
 
+<!-- MODULE: ___core/tools/tool--sys-auto-recovery.md -->
+---
+type: action
+---
+
+# 🧷 Action: Auto Recovery (Identidades + Formatter + Dashboard)
+
+> **ID**: `tool--sys-auto-recovery.md`  
+> **Objetivo**: Automatizar a correção de locks inconsistentes entre `identities.json` e `live-state/windows`, validar o formatter e atualizar telemetria em um único comando.  
+> **Quando usar**: Sempre que `npm run ai:health` acusar divergências de identidade ou quando o formatter não refletir os blocos obrigatórios das respostas.
+
+---
+
+## ⚙️ Script Oficial
+
+```bash
+npm run ai:auto-recovery
+```
+
+Este comando executa:
+1. **Detecção** – lê `identities.json` + `live-state/windows/*.json` e identifica locks órfãos/mismatches.  
+2. **Correção** – chama `release-persona.js` para liberar janelas/personas inconsistentes.  
+3. **Validação** – roda `npm run ai:validate-identities` e `responses/format.cjs --template default --dry-run`.  
+4. **Telemetria** – dispara `orchestration-dashboard-update.mjs` para atualizar `dashboard.md` + journal/telemetry.
+
+---
+
+## 📋 Protocolo Manual (Fallback / Debug)
+
+1. `npm run ai:validate-identities` → listar discrepâncias.  
+2. Para cada janela/persona listada, rodar `node .ai-doc/kernel/scripts/system/release-persona.js --window <ID>` (ou `--persona`).  
+3. `node .ai-doc/kernel/scripts/responses/format.cjs --template default --dry-run`  
+4. `node .ai-doc/kernel/scripts/system/orchestration-dashboard-update.mjs --reason=manual-recovery`
+
+> O script `ai:auto-recovery` encapsula exatamente os passos acima; o fallback serve apenas se precisar investigar cada etapa isoladamente.
+
+---
+
+## ✅ DoD
+- `npm run ai:auto-recovery` executado com exit code 0.  
+- `ai:validate-identities` sem alertas na saída final.  
+- Formatter dry-run concluído, exibindo o router (`> [router] Template…`).  
+- `dashboard.md` e última entrada de `journal/telemetry-*.md` com timestamp atualizado.  
+- Evidências registradas na task corrente (quando aplicável).
+
+---
+
+## 📜 Histórico
+
+| Data | Autor | Descrição |
+| :--- | :--- | :--- |
+| 2026-01-06 | AI-ORIONZEN | Criação do protocolo auto-recovery e mapeamento no módulo ___core. |
+
+<!-- END MODULE: ___core/tools/tool--sys-auto-recovery.md -->
+
+
 <!-- MODULE: ___core/tools/tool--sys-autoconfig.md -->
+
+### 3. 🧷 Auto-Recovery (locks + formatter + dashboard)
+Execute a rotina automática sempre que `validate-identities` acusar divergências ou quando o formatter não refletir os blocos oficiais:
+
+```bash
+npm run ai:auto-recovery
+```
+
+Este comando:
+- libera personas travadas em `live-state/windows/*.json`;
+- reroda `ai:validate-identities`;
+- executa o formatter (`format.cjs --template default --dry-run`) para garantir que o router esteja alinhado;
+- atualiza `dashboard.md`/journal via `orchestration-dashboard-update.mjs`.
+
 ---
 type: action
 ---
@@ -719,6 +789,12 @@ Caso precise apenas propagar as regras rapidamente:
 ```bash
 npm run ai:update-rules
 ```
+
+> 🔁 **Checklist de Respostas (obrigatório)**  
+> Após rodar `ai:health`/`ai:update-rules`, valide se o módulo ___responses está alinhado:  
+> 1. Rode `node .ai-doc/kernel/scripts/responses/format.cjs --template default --dry-run` para garantir que header/body/footer gerados batem com as instruções atuais.  
+> 2. Se detectar divergência (campos faltando, blocos ausentes), rode novamente a sincronização e registre a correção nesta action.  
+> 3. Antes de responder qualquer usuário, confirme que o template selecionado aparece no log do router (`> [router] Template...`). Sem isso, não responda.
 
 ### 3. 🔍 Verificação de Destinos
 Confirme se os arquivos de regras foram atualizados com o timestamp atual:
@@ -956,6 +1032,62 @@ node .ai-doc/kernel/scripts/migrations/migrate-template-type.js
 
 
 <!-- END MODULE: ___core/tools/tool--sys-migrate-tpl.md -->
+
+
+<!-- MODULE: ___core/tools/tool--sys-reset.md -->
+---
+type: action
+title: Reset Kernel — Replantar a `.ai-doc`
+description: Ritual guiado para limpar tasks, caches e credenciais quando a `.ai-doc` for copiada para um novo projeto.
+---
+
+# ♻️ Reset Kernel — Fluxo de Replantio
+
+> **Objetivo**: limpar o estado vivo do kernel (tasks, análises, live-state, credenciais e caches) para recomeçar o trabalho em um novo projeto, mantendo apenas instruções, templates e guias.
+
+## 🧪 Quando usar?
+1. Após copiar a pasta `.ai-doc/` para outro repositório/projeto.
+2. Antes de compartilhar o kernel com terceiros (garante que não exista dado sensível).
+3. Sempre que precisar “zerar” o estado de operação (tasks paradas, live-state quebrado, queue cheia, etc.).
+
+## 🚀 Como executar?
+```bash
+node .ai-doc/kernel/scripts/system/reset-kernel.js
+```
+
+### Opções
+| Flag | Descrição |
+| --- | --- |
+| `--force` / `-f` / `--yes` | Pula a confirmação interativa (útil para automação). |
+| `--no-boot` | Não roda `node .ai-doc/kernel/boot.cjs` após o reset. |
+| `--no-build` | Não recompila o kernel após o reset. |
+
+> **Dica**: use `--force --no-build` quando estiver preparando vários clones em sequência e quiser rodar o build apenas uma vez no destino final.
+
+## 🧹 O que é limpo/recriado?
+1. **Tasks (`data/tasks/`)** — remove tudo exceto `README.md`; limpa `done/`.
+2. **Analysis (`data/analysis/`)** — limpa findings/insights e recria `active-state.json` com placeholder.
+3. **Live-State (`data/live-state/`)** — limpa `presence.json` e janelas.
+4. **Reports/Cache (`data/reports`, `data/cache`)** — removidos por completo.
+5. **Credenciais (`data/mcp`, `data/clickup`)** — esvaziadas.
+6. **Queue** — limpa inbox/playlist para evitar tasks órfãs.
+7. **Identities** — zera `identities.json`.
+8. **Memória base** — recria `project-state.json` e `memory-log.md` com placeholders seguros.
+9. **Boot & Build** — executa automaticamente (a menos que use `--no-boot`/`--no-build`).
+
+## ✅ Checklist pós-reset
+- [ ] Atualizar `data/memory/tech-stack.md` com a stack do novo projeto.
+- [ ] Configurar identidades/perfiles reais em `data/identity/identities.json`.
+- [ ] Rodar `npm run ai:health` (ou equivalente) para validar o kernel replantado.
+- [ ] Registrar o handover no `memory-log.md` ou coffee break, se necessário.
+
+## 🔗 Referências
+- Script: `.ai-doc/kernel/scripts/system/reset-kernel.js`
+- Guia original de clonagem: `tool--mudinha-guide.md`
+
+> Sempre cite este tool quando o usuário pedir para “limpar”, “resetar” ou “replantar” a `.ai-doc`. Mantém o processo auditável e evita carregar dívidas para o novo ambiente.
+
+<!-- END MODULE: ___core/tools/tool--sys-reset.md -->
 
 
 <!-- MODULE: ___core/tools/tool--sys-self-check.md -->
@@ -10254,7 +10386,7 @@ O que falta para fechar a task?
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 06/01/2026 15h00 · America/Sao_Paulo
+> 🤖 **AI-WEDNESDAY** | 👤 Junio Vitorino | 🕒 06/01/2026 16h47 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -12965,7 +13097,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-JAY`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-WEDNESDAY`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -13056,7 +13188,7 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 {{else}}
 🔥 Task 🔥 Sem task ativa registrada
 {{/if}}
-🤖 AI-JAY • 🕹 Junio Vitorino
+🤖 AI-WEDNESDAY • 🕹 Junio Vitorino
 
 <!-- END MODULE: ___responses -->
 
@@ -13904,7 +14036,7 @@ O que falta para fechar a task?
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 06/01/2026 15h00 · America/Sao_Paulo
+> 🤖 **AI-WEDNESDAY** | 👤 Junio Vitorino | 🕒 06/01/2026 16h47 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -16615,7 +16747,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-JAY`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-WEDNESDAY`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -16706,7 +16838,7 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 {{else}}
 🔥 Task 🔥 Sem task ativa registrada
 {{/if}}
-🤖 AI-JAY • 🕹 Junio Vitorino
+🤖 AI-WEDNESDAY • 🕹 Junio Vitorino
 
 <!-- END MODULE: ___responses -->
 
@@ -17534,7 +17666,7 @@ O que falta para fechar a task?
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 06/01/2026 15h00 · America/Sao_Paulo
+> 🤖 **AI-WEDNESDAY** | 👤 Junio Vitorino | 🕒 06/01/2026 16h47 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -20245,7 +20377,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-JAY`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-WEDNESDAY`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -20336,7 +20468,7 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 {{else}}
 🔥 Task 🔥 Sem task ativa registrada
 {{/if}}
-🤖 AI-JAY • 🕹 Junio Vitorino
+🤖 AI-WEDNESDAY • 🕹 Junio Vitorino
 
 <!-- END MODULE: ___responses -->
 
@@ -21185,7 +21317,7 @@ O que falta para fechar a task?
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-JAY** | 👤 Junio Vitorino | 🕒 06/01/2026 15h00 · America/Sao_Paulo
+> 🤖 **AI-WEDNESDAY** | 👤 Junio Vitorino | 🕒 06/01/2026 16h47 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -23896,7 +24028,7 @@ Para garantir clareza, consistência e utilidade, todas as respostas do agente d
 Sempre use os parciais padrão:
 
 1.  **Header** (`_partial-header.md`)  
-    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-JAY`, `Junio Vitorino`.  
+    - Campos: `Sem contexto global`, `Sem contexto`, `{{DATE}}`, `America/Sao_Paulo`, `AI-WEDNESDAY`, `Junio Vitorino`.  
     - Emojis obrigatórios para destacar contexto e situar o chat.
 2.  **Body**  
     - Formatação específica por template (ver seção a seguir).  
@@ -23987,7 +24119,7 @@ Widgets podem ser injetados após o Footer ou antes do bloco final quando necess
 {{else}}
 🔥 Task 🔥 Sem task ativa registrada
 {{/if}}
-🤖 AI-JAY • 🕹 Junio Vitorino
+🤖 AI-WEDNESDAY • 🕹 Junio Vitorino
 
 <!-- END MODULE: ___responses -->
 
@@ -28636,4 +28768,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-06T18:00:46.457Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-06T19:47:23.346Z*

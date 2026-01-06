@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-05 20:34:19
+> **Data:** 2026-01-06 17:30:05
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 23 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 15 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **23** | **11** | **23** | **6** |
+| **28** | **17** | **15** | **9** |
 
 
 ---
@@ -35,8 +35,8 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 12
-    "Com Violações" : 11
+    "Conforme" : 11
+    "Com Violações" : 17
 ```
 
 
@@ -48,65 +48,17 @@ pie title Qualidade dos Docs
 ### 🚨 Top 20 Arquivos Críticos
 
 <details>
-<summary>🔴 <b>analysis--scan-proactive--2026-01-05T19-07-53-223Z.md</b> [analysis-rfc] (4 E, 1 A)</summary>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260105--qualidade-proativa.md</b> [task] (2 E, 2 A)</summary>
 
-*Local: `data/analysis/findings/analysis--scan-proactive--2026-01-05T19-07-53-223Z.md`*
-
-**Erros:**
-- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [A001] **Seção de Contexto**: Deve explicar o cenário atual
-- [A002] **Análise Profunda**: Deve conter a análise técnica
-
-**Avisos:**
-- [A003] **Conclusão**: Deve conter conclusões ou recomendações
-
-</details>
-
-<details>
-<summary>🔴 <b>analysis--scan-proactive--2026-01-05T20-13-33-311Z.md</b> [analysis-rfc] (4 E, 1 A)</summary>
-
-*Local: `data/analysis/findings/analysis--scan-proactive--2026-01-05T20-13-33-311Z.md`*
-
-**Erros:**
-- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [A001] **Seção de Contexto**: Deve explicar o cenário atual
-- [A002] **Análise Profunda**: Deve conter a análise técnica
-
-**Avisos:**
-- [A003] **Conclusão**: Deve conter conclusões ou recomendações
-
-</details>
-
-<details>
-<summary>🔴 <b>analysis--scan-proactive--2026-01-05T20-15-20-249Z.md</b> [analysis-rfc] (4 E, 1 A)</summary>
-
-*Local: `data/analysis/findings/analysis--scan-proactive--2026-01-05T20-15-20-249Z.md`*
-
-**Erros:**
-- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [A001] **Seção de Contexto**: Deve explicar o cenário atual
-- [A002] **Análise Profunda**: Deve conter a análise técnica
-
-**Avisos:**
-- [A003] **Conclusão**: Deve conter conclusões ou recomendações
-
-</details>
-
-<details>
-<summary>🔴 <b>analysis--automation-insights-20260105.md</b> [analysis] (3 E, 1 A)</summary>
-
-*Local: `data/analysis/findings/analysis--automation-insights-20260105.md`*
+*Local: `data/tasks/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md`*
 
 **Erros:**
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [A001] **Seção de Contexto**: Deve explicar o cenário atual
-- [A002] **Análise Profunda**: Deve conter a análise técnica
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
 
 **Avisos:**
-- [A003] **Conclusão**: Deve conter conclusões ou recomendações
+- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
 
 </details>
 
@@ -125,15 +77,22 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260105--persona-manager.md</b> [task] (1 E, 1 A)</summary>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md</b> [task] (1 E, 0 A)</summary>
 
-*Local: `data/tasks/AI-ORIONZEN--TASK-20260105--persona-manager.md`*
+*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md`*
 
 **Erros:**
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
 
-**Avisos:**
-- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+</details>
+
+<details>
+<summary>🔴 <b>AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md</b> [auto-consciousness] (1 E, 0 A)</summary>
+
+*Local: `data/tasks/AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
 
 </details>
 
@@ -148,6 +107,19 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260105--persona-manager.md</b> [task] (1 E, 1 A)</summary>
+
+*Local: `data/tasks/done/AI-ORIONZEN--TASK-20260105--persona-manager.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+**Avisos:**
+- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+
+</details>
+
+<details>
 <summary>🔴 <b>AI-JAY--ANALYSIS-20260105-health-check-lint.md</b> [auto-consciousness] (1 E, 0 A)</summary>
 
 *Local: `data/analysis/AI-JAY--ANALYSIS-20260105-health-check-lint.md`*
@@ -158,9 +130,42 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
+<summary>🔴 <b>AI-WEDNESDAY--ANALYSIS-20260106-health-check-lint.md</b> [auto-consciousness] (1 E, 0 A)</summary>
+
+*Local: `data/analysis/AI-WEDNESDAY--ANALYSIS-20260106-health-check-lint.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
+<summary>🔴 <b>analysis--automation-insights-20260105.md</b> [analysis-rfc] (1 E, 1 A)</summary>
+
+*Local: `data/analysis/findings/analysis--automation-insights-20260105.md`*
+
+**Erros:**
+- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+
+**Avisos:**
+- [A003] **Conclusão**: Deve conter conclusões ou recomendações
+
+</details>
+
+<details>
 <summary>🔴 <b>05.md</b> [scrum-daily] (1 E, 0 A)</summary>
 
 *Local: `data/scrum/daily/2026/01/05.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
+<summary>🔴 <b>06.md</b> [scrum-daily] (1 E, 0 A)</summary>
+
+*Local: `data/scrum/daily/2026/01/06.md`*
 
 **Erros:**
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
@@ -187,6 +192,46 @@ pie title Qualidade dos Docs
 
 </details>
 
+<details>
+<summary>🟡 <b>analysis--scan-proactive--2026-01-05T19-07-53-223Z.md</b> [analysis-rfc] (0 E, 1 A)</summary>
+
+*Local: `data/analysis/findings/analysis--scan-proactive--2026-01-05T19-07-53-223Z.md`*
+
+**Avisos:**
+- [A003] **Conclusão**: Deve conter conclusões ou recomendações
+
+</details>
+
+<details>
+<summary>🟡 <b>analysis--scan-proactive--2026-01-05T20-13-33-311Z.md</b> [analysis-rfc] (0 E, 1 A)</summary>
+
+*Local: `data/analysis/findings/analysis--scan-proactive--2026-01-05T20-13-33-311Z.md`*
+
+**Avisos:**
+- [A003] **Conclusão**: Deve conter conclusões ou recomendações
+
+</details>
+
+<details>
+<summary>🟡 <b>analysis--scan-proactive--2026-01-05T20-15-20-249Z.md</b> [analysis-rfc] (0 E, 1 A)</summary>
+
+*Local: `data/analysis/findings/analysis--scan-proactive--2026-01-05T20-15-20-249Z.md`*
+
+**Avisos:**
+- [A003] **Conclusão**: Deve conter conclusões ou recomendações
+
+</details>
+
+<details>
+<summary>🟡 <b>analysis--scan-proactive--2026-01-06T18-38-55-929Z.md</b> [analysis-rfc] (0 E, 1 A)</summary>
+
+*Local: `data/analysis/findings/analysis--scan-proactive--2026-01-06T18-38-55-929Z.md`*
+
+**Avisos:**
+- [A003] **Conclusão**: Deve conter conclusões ou recomendações
+
+</details>
+
 
 
 ---
@@ -199,124 +244,13 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 23,
-    "warningCount": 6
+    "errorCount": 15,
+    "warningCount": 9
   },
   "topViolations": [
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/analysis/findings/analysis--scan-proactive--2026-01-05T19-07-53-223Z.md",
-      "filename": "analysis--scan-proactive--2026-01-05T19-07-53-223Z.md",
-      "violations": [
-        {
-          "ruleId": "G001",
-          "name": "Definição de Template",
-          "level": "error",
-          "desc": "O arquivo deve definir o tipo de template usado (metadata \"type\" ou \"template\")"
-        },
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        },
-        {
-          "ruleId": "A001",
-          "name": "Seção de Contexto",
-          "level": "error",
-          "desc": "Deve explicar o cenário atual"
-        },
-        {
-          "ruleId": "A002",
-          "name": "Análise Profunda",
-          "level": "error",
-          "desc": "Deve conter a análise técnica"
-        },
-        {
-          "ruleId": "A003",
-          "name": "Conclusão",
-          "level": "warning",
-          "desc": "Deve conter conclusões ou recomendações"
-        }
-      ],
-      "type": "analysis-rfc"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/analysis/findings/analysis--scan-proactive--2026-01-05T20-13-33-311Z.md",
-      "filename": "analysis--scan-proactive--2026-01-05T20-13-33-311Z.md",
-      "violations": [
-        {
-          "ruleId": "G001",
-          "name": "Definição de Template",
-          "level": "error",
-          "desc": "O arquivo deve definir o tipo de template usado (metadata \"type\" ou \"template\")"
-        },
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        },
-        {
-          "ruleId": "A001",
-          "name": "Seção de Contexto",
-          "level": "error",
-          "desc": "Deve explicar o cenário atual"
-        },
-        {
-          "ruleId": "A002",
-          "name": "Análise Profunda",
-          "level": "error",
-          "desc": "Deve conter a análise técnica"
-        },
-        {
-          "ruleId": "A003",
-          "name": "Conclusão",
-          "level": "warning",
-          "desc": "Deve conter conclusões ou recomendações"
-        }
-      ],
-      "type": "analysis-rfc"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/analysis/findings/analysis--scan-proactive--2026-01-05T20-15-20-249Z.md",
-      "filename": "analysis--scan-proactive--2026-01-05T20-15-20-249Z.md",
-      "violations": [
-        {
-          "ruleId": "G001",
-          "name": "Definição de Template",
-          "level": "error",
-          "desc": "O arquivo deve definir o tipo de template usado (metadata \"type\" ou \"template\")"
-        },
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        },
-        {
-          "ruleId": "A001",
-          "name": "Seção de Contexto",
-          "level": "error",
-          "desc": "Deve explicar o cenário atual"
-        },
-        {
-          "ruleId": "A002",
-          "name": "Análise Profunda",
-          "level": "error",
-          "desc": "Deve conter a análise técnica"
-        },
-        {
-          "ruleId": "A003",
-          "name": "Conclusão",
-          "level": "warning",
-          "desc": "Deve conter conclusões ou recomendações"
-        }
-      ],
-      "type": "analysis-rfc"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/analysis/findings/analysis--automation-insights-20260105.md",
-      "filename": "analysis--automation-insights-20260105.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md",
+      "filename": "AI-ORIONZEN--TASK-20260105--qualidade-proativa.md",
       "violations": [
         {
           "ruleId": "G002",
@@ -325,25 +259,25 @@ pie title Qualidade dos Docs
           "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
         },
         {
-          "ruleId": "A001",
+          "ruleId": "T002",
           "name": "Seção de Contexto",
-          "level": "error",
-          "desc": "Deve explicar o cenário atual"
-        },
-        {
-          "ruleId": "A002",
-          "name": "Análise Profunda",
-          "level": "error",
-          "desc": "Deve conter a análise técnica"
-        },
-        {
-          "ruleId": "A003",
-          "name": "Conclusão",
           "level": "warning",
-          "desc": "Deve conter conclusões ou recomendações"
+          "desc": "Deve ter seção \"## Contexto\" ou similar"
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        },
+        {
+          "ruleId": "T004",
+          "name": "Plano de Implementação",
+          "level": "warning",
+          "desc": "Deve ter seção de Plano/Plan/Implementação"
         }
       ],
-      "type": "analysis"
+      "type": "task"
     },
     {
       "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
@@ -369,6 +303,45 @@ pie title Qualidade dos Docs
         }
       ],
       "type": "task"
+    },
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md",
+      "filename": "AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        }
+      ],
+      "type": "task"
+    },
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md",
+      "filename": "AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        }
+      ],
+      "type": "auto-consciousness"
+    },
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-JAY--TASK-20260105-zerar-lint-report.md",
+      "filename": "AI-JAY--TASK-20260105-zerar-lint-report.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        }
+      ],
+      "type": "auto-consciousness"
     }
   ]
 }

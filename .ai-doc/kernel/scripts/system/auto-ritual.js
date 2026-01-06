@@ -61,6 +61,7 @@ function main() {
   updatePresence();
   logMemoryEvent();
   runTelemetry();
+  runOrchestrationHook();
 
   writeMemoryLog(executionResults);
   printSummary(executionResults);
@@ -215,6 +216,21 @@ function runTelemetry() {
   }
 
   safeStep('Atualizar telemetria', 'npm', ['run', 'ai:telemetry'], { allowFailure: true });
+}
+
+function runOrchestrationHook() {
+  if (cli.skipOrchestrationHook) {
+    console.log('⏭️  Hook de orquestração ignorado (--skip-orchestration-hook).');
+    recordSkip('Atualizar painel de corações', 'Ignorado via --skip-orchestration-hook');
+    return;
+  }
+
+  safeStep(
+    'Atualizar painel de corações',
+    'node',
+    ['.ai-doc/kernel/scripts/system/orchestration-dashboard-update.mjs', '--reason=auto-ritual'],
+    { allowFailure: false },
+  );
 }
 
 function handleAlerts() {
