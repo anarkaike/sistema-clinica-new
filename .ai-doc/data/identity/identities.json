@@ -25,13 +25,16 @@
       "theme": "Neon Synthwave",
       "registered_at": "2026-01-04T23:40:00.000Z",
       "state": {
-        "status": "locked",
-        "window_id": "JANELA-1",
-        "session_id": "AI-JAY-JANELA-1-1767652361635",
-        "assigned_at": "2026-01-05T22:37:57.456Z",
-        "last_seen": "2026-01-05T22:37:57.456Z",
-        "last_session": null,
-        "dev": "unknown-dev"
+        "status": "idle",
+        "window_id": null,
+        "session_id": null,
+        "assigned_at": null,
+        "last_seen": "2026-01-06T13:05:30.629Z",
+        "last_session": {
+          "window_id": "JANELA-1",
+          "session_id": "AI-JAY-JANELA-1-1767652361635",
+          "released_at": "2026-01-06T13:05:30.629Z"
+        }
       }
     },
     {
@@ -77,6 +80,21 @@
         "last_seen": "2026-01-05T22:38:09.283Z",
         "last_session": null,
         "dev": "unknown-dev"
+      }
+    },
+    {
+      "persona": "AI-INUYASHA",
+      "dev": "Junio Vitorino",
+      "theme": "Inuyasha",
+      "registered_at": "2026-01-06T12:00:00.000Z",
+      "state": {
+        "status": "locked",
+        "window_id": "JANELA-1",
+        "session_id": "AI-INUYASHA-JANELA-1-1767704748214",
+        "assigned_at": "2026-01-06T13:05:48.213Z",
+        "last_seen": "2026-01-06T13:05:48.213Z",
+        "last_session": null,
+        "dev": "Junio Vitorino"
       }
     }
   ],
