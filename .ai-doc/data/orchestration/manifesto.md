@@ -17,12 +17,12 @@ ssot: .ai-doc/data/orchestration/manifesto.md
 ### 1.1) Corações, Janelas e Cadências
 | Heart ID | Persona preferencial | Janela padrão | Estado atual | Cadência | Scripts-chave | Último pulso | Próximo ritual | Indicadores observados | Gatilhos automáticos |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Heart-01 · Neon Pulse** | AI-JAY | JANELA-1 (winds-1) | 🟢 Ativo | Diário (08h / 20h) | `persona-manager`, `ai:auto-ritual`, `scheduler.js` | 2026-01-05 22:30 BRT | 2026-01-06 08:00 BRT | Queue < 3, auto-mode ativo | `queue > 3`, `auto-mode:stale > 2h` |
-| **Heart-02 · Upside Down** | AI-STRANGE | JANELA-2 (cursor-1) | 🟡 Em preparação | Diário (janela da tarde) | `persona-manager`, `validate-identities` | 2026-01-04 19:00 BRT | 2026-01-05 17:00 BRT | Scheduler sincronizado | `window lock mismatch`, `self-audit alerta` |
-| **Heart-03 · Sierra Heist** | AI-SIERRA | JANELA-3 (trae-1) | 🟡 Em preparação | Dias úteis (manhã) | `persona-manager`, `ai:auto` (timer) | 2026-01-03 10:00 BRT | 2026-01-06 09:00 BRT | Manager-log sem falhas | `persona idle > 72h`, `queue backlog` |
-| **Heart-04 · Wednesday Echo** | AI-WEDNESDAY | JANELA-4 (cursor-2) | ⚪ Em repouso controlado | Dias úteis (fim de tarde) | `persona-manager`, `release-persona` | 2026-01-02 18:30 BRT | 2026-01-06 18:00 BRT | Presence alinhada | `janela aberta sem persona`, `auto-ritual falho` |
-| **Heart-05 · Rick Portal** | AI-RICK | JANELA-6 (failover) | 🟢 Ativo | Sob demanda / testes | `persona-manager`, `release-persona`, `ai:auto` | 2026-01-05 23:25 BRT | 2026-01-06 13:00 BRT | Auto-drive estável (último teste CLI) | `auto-drive crash`, `CLI lock stale` |
-| **Heart-06 · Backfill** | _Persona livre_ | JANELA-5 (buffer) | ⚪ Em standby | Sob demanda (failover) | `persona-manager`, `ai:auto` | _nunca_ | Ativar após novo cadastro ou liberação | N/A | `todos os hearts ocupados`, `alerta crítico` |
+| **Heart-01 · Neon Pulse** | AI-JAY | winds-1 | 🟢 Ativo | Contínua (sessões interativas) | `persona-manager`, `ai:auto-ritual`, `scheduler.js` | 2026-01-06 17:45 BRT | 2026-01-06 20:00 BRT | Queue estável, auto-mode testado | `queue > 3`, `auto-mode:stale > 2h` |
+| **Heart-02 · Upside Down** | AI-STRANGE | cursor-1 | 🟢 Ativo | Diário (janela da tarde) | `persona-manager`, `ai:auto-ritual` | 2026-01-06 18:50 BRT | 2026-01-07 18:00 BRT | Manager-log ok, telemetria ok | `window lock mismatch`, `self-audit alerta` |
+| **Heart-03 · Sierra Heist** | AI-SIERRA | trae-1 | 🟢 Ativo | Dias úteis (manhã) | `persona-manager`, `ai:auto-ritual`, `ai:auto` | 2026-01-06 18:51 BRT | 2026-01-07 09:00 BRT | Auto-drive validado (timer) | `persona idle > 72h`, `queue backlog` |
+| **Heart-04 · Wednesday Echo** | AI-WEDNESDAY | cursor-2 | 🟢 Ativo | Dias úteis (fim de tarde) | `persona-manager`, `ai:auto-ritual` | 2026-01-06 19:06 BRT | 2026-01-07 18:00 BRT | Presença registrada, telemetria ok | `janela aberta sem persona`, `auto-ritual falho` |
+| **Heart-05 · Rick Portal** | AI-RICK | CLI-DEMO | 🟢 Ativo | Sob demanda / testes | `persona-manager`, `ai:auto`, `auto-mode-service` | 2026-01-06 13:10 BRT | Sob demanda | Auto-drive CLI validado | `auto-drive crash`, `CLI lock stale` |
+| **Heart-06 · Backfill** | _Persona livre_ | buffer | ⚪ Standby | Sob demanda (failover) | `persona-manager`, `ai:auto` | _nunca_ | Ativar após novo cadastro ou liberação | N/A | `todos os hearts ocupados`, `alerta crítico` |
 
 ## 2) Cadências e Rituais Obrigatórios
 - **Auto-ritual (queue/memory/telemetria)**: `npm run ai:auto-ritual` (chamado pelo auto-drive).  
@@ -57,16 +57,14 @@ ssot: .ai-doc/data/orchestration/manifesto.md
 - Status do auto-drive (ativo/parado/erro) e último scope usado.
 
 ### 4.2) Estratégia de atualização automática pós `ai:auto`
-1. **Hook no auto-mode**  
-   - Adicionar etapa final no `.ai-doc/kernel/scripts/system/auto-mode.cjs` chamando um script dedicado (`orchestration-dashboard-update.mjs`).  
-   - Esse hook roda após cada ciclo ou ao finalizar o timer, garantindo refresh dos indicadores.
-2. **Script de atualização**  
-   - Ler `auto-mode.json`, `manager-log.md`, `live-state/windows/*.json` e `last-persona-panel.md`.  
-   - Recalcular últimos batimentos por heart e escrever em `.ai-doc/data/orchestration/dashboard.md`.  
-   - Registrar timestamp da atualização no frontmatter do dashboard.
+1. **Hook no auto-mode** — implementado  
+   - `auto-mode.cjs` aciona `orchestration-dashboard-update.mjs` ao final de cada ciclo/timer.  
+   - O hook roda `generate-telemetry.js` e atualiza dashboard + journal automaticamente.
+2. **Script de atualização** — implementado  
+   - Lê `auto-mode.json`, `manager-log.md`, `live-state/windows/*.json`.  
+   - Recalcula últimos batimentos por heart e escreve em `.ai-doc/data/orchestration/dashboard.md` + `journal/*.md`.  
 3. **Fallback manual**  
-   - Enquanto o hook não estiver ativo, seguir instrução dos playbooks: editar manualmente o dashboard ao término de cada ciclo.  
-   - Caso o hook falhe, `auto-mode.cjs` deve logar aviso e seguir com a limpeza do estado.
+   - Usar `node .ai-doc/kernel/scripts/system/orchestration-dashboard-update.mjs --reason=<motivo>` se precisar forçar refresh manual.
 
 ## 5) Storytelling / Relatórios
 - **Diário/Semanal (markdown)**: gerar snapshot com:  
@@ -103,9 +101,15 @@ ssot: .ai-doc/data/orchestration/manifesto.md
 ### 6.1) Checklist de Readiness por Coração
 | Item | Descrição | Status | Evidência |
 | --- | --- | --- | --- |
-| Manifesto atualizado | Heart documentado com cadências, gatilhos e scripts | ✅ | Seção 1.1 |
-| Playbook publicado | Passo a passo disponível em `.windsurf/.trae/.cursor` | 🟢 Heart-01 pronto (`heart-01-windsurf.md`) |
-| Telemetria ativa | Dashboard registra batimentos nas últimas 24h | 🟡 Heart-02/03 aguardando novo pulso |
-| Auto-drive estável | `npm run ai:auto` executa sem erro | 🔴 Depende da correção ESM/CJS |
-| Logs sincronizados | `manager-log.md` reflete trocas e releases | ✅ Últimos eventos registrados |
-| Storytelling configurado | Template aplicado ao último ciclo | 🟡 Próximo batimento diário pendente |
+| Manifesto atualizado | Heart documentado com cadências, gatilhos e scripts | ✅ | Seção 1.1 (atualizado 2026-01-06) |
+| Playbook publicado | Passo a passo disponível em `.windsurf/.trae/.cursor` | ✅ Todos os hearts com playbook em `data/orchestration/playbooks/` |
+| Telemetria ativa | Dashboard registra batimentos nas últimas 24h | ✅ Telemetria 2026-01-06 (dashboard + journal) |
+| Auto-drive estável | `npm run ai:auto` executa sem erro | ✅ Timer 1m concluído (reason: timer_complete) |
+| Logs sincronizados | `manager-log.md` reflete trocas e releases | ✅ Últimos eventos registrados (2026-01-06) |
+| Storytelling configurado | Template aplicado ao último ciclo | ✅ Hook gera `journal/telemetry-*.md`; diário 2026-01-06 atualizado |
+
+## 7) Backlog Operacional Imediato
+- **Inventário vivo das janelas** – manter `journal/YYYY-MM-DD.md` via hook (já gerando `telemetry-*.md` a cada batimento).  
+- **Playbooks** – revisar apenas se mudarem cadências; todos os hearts já possuem playbook publicado.  
+- **Telemetria diária** – seguir com `ai:auto-ritual`/`ai:auto:service` + hook (pós-batimento).  
+- **Storytelling** – usar o template da seção 5 ao registrar entradas diárias/semanais (hook já escreve o diário base).  

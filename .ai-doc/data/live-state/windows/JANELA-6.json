@@ -1,16 +1,23 @@
 {
   "window_id": "JANELA-6",
-  "active_session": {
+  "active_session": null,
+  "last_session": {
     "persona": "AI-RICK",
     "session_id": "AI-RICK-JANELA-6-1767653922933",
-    "assigned_at": "2026-01-05T22:58:42.932Z",
-    "last_seen": "2026-01-05T22:58:42.932Z",
-    "status": "active",
-    "mode": "auto",
-    "dev": "unknown-dev",
-    "updated_at": "2026-01-05T22:58:42.933Z"
+    "closed_at": "2026-01-06T19:18:37.453Z"
   },
-  "last_session": null,
-  "history": [],
-  "updated_at": "2026-01-05T22:58:42.933Z"
+  "history": [
+    {
+      "persona": "AI-RICK",
+      "session_id": "AI-RICK-JANELA-6-1767653922933",
+      "assigned_at": "2026-01-05T22:58:42.932Z",
+      "last_seen": "2026-01-05T22:58:42.932Z",
+      "status": "closed",
+      "mode": "auto",
+      "dev": "unknown-dev",
+      "updated_at": "2026-01-05T22:58:42.933Z",
+      "closed_at": "2026-01-06T19:18:37.453Z"
+    }
+  ],
+  "updated_at": "2026-01-06T19:18:37.453Z"
 }

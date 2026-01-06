@@ -1,0 +1,32 @@
+{
+  "window_id": "cursor-1",
+  "active_session": {
+    "persona": "AI-STRANGE",
+    "session_id": "AI-STRANGE-cursor-1-1767726229936",
+    "assigned_at": "2026-01-06T19:03:49.924Z",
+    "last_seen": "2026-01-06T19:03:49.924Z",
+    "status": "active",
+    "mode": "forced",
+    "dev": "unknown-dev",
+    "updated_at": "2026-01-06T19:03:49.938Z"
+  },
+  "last_session": {
+    "persona": "AI-STRANGE",
+    "session_id": "AI-STRANGE-cursor-1-1767724970974",
+    "closed_at": "2026-01-06T18:50:40.281Z"
+  },
+  "history": [
+    {
+      "persona": "AI-STRANGE",
+      "session_id": "AI-STRANGE-cursor-1-1767724970974",
+      "assigned_at": "2026-01-06T18:49:27.714Z",
+      "last_seen": "2026-01-06T18:49:27.714Z",
+      "status": "closed",
+      "mode": "keep",
+      "dev": "Junio Vitorino",
+      "updated_at": "2026-01-06T18:49:27.715Z",
+      "closed_at": "2026-01-06T18:50:40.281Z"
+    }
+  ],
+  "updated_at": "2026-01-06T19:03:49.938Z"
+}

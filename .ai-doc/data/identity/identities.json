@@ -6,17 +6,16 @@
       "theme": "Rick & Morty",
       "registered_at": "2026-01-04T14:55:00.000Z",
       "state": {
-        "status": "locked",
-        "window_id": "JANELA-6",
-        "session_id": "AI-RICK-JANELA-6-1767653922933",
-        "assigned_at": "2026-01-05T22:58:42.932Z",
-        "last_seen": "2026-01-05T22:58:42.932Z",
+        "status": "idle",
+        "window_id": null,
+        "session_id": null,
+        "assigned_at": null,
+        "last_seen": "2026-01-06T19:18:37.453Z",
         "last_session": {
-          "window_id": "JANELA-5",
-          "session_id": "AI-RICK-JANELA-5-1767652944259",
-          "released_at": "2026-01-05T22:58:32.524Z"
-        },
-        "dev": "unknown-dev"
+          "window_id": "CLI-DEMO",
+          "session_id": "AI-RICK-CLI-DEMO-1767726292834",
+          "released_at": "2026-01-06T19:18:37.453Z"
+        }
       }
     },
     {
@@ -25,16 +24,17 @@
       "theme": "Neon Synthwave",
       "registered_at": "2026-01-04T23:40:00.000Z",
       "state": {
-        "status": "idle",
-        "window_id": null,
-        "session_id": null,
-        "assigned_at": null,
-        "last_seen": "2026-01-06T13:05:30.629Z",
+        "status": "locked",
+        "window_id": "winds-1",
+        "session_id": "AI-JAY-winds-1-1767724853675",
+        "assigned_at": "2026-01-06T18:40:53.674Z",
+        "last_seen": "2026-01-06T18:40:53.674Z",
         "last_session": {
           "window_id": "JANELA-1",
           "session_id": "AI-JAY-JANELA-1-1767652361635",
           "released_at": "2026-01-06T13:05:30.629Z"
-        }
+        },
+        "dev": "Junio Vitorino"
       }
     },
     {
@@ -44,11 +44,15 @@
       "registered_at": "2026-01-05T01:06:00.000Z",
       "state": {
         "status": "locked",
-        "window_id": "JANELA-2",
-        "session_id": "AI-STRANGE-JANELA-2-1767652361946",
-        "assigned_at": "2026-01-05T22:32:41.945Z",
-        "last_seen": "2026-01-05T22:32:41.945Z",
-        "last_session": null,
+        "window_id": "cursor-1",
+        "session_id": "AI-STRANGE-cursor-1-1767726229936",
+        "assigned_at": "2026-01-06T19:03:49.924Z",
+        "last_seen": "2026-01-06T19:03:49.924Z",
+        "last_session": {
+          "window_id": "cursor-1",
+          "session_id": "AI-STRANGE-cursor-1-1767724970974",
+          "released_at": "2026-01-06T18:49:43.015Z"
+        },
         "dev": "unknown-dev"
       }
     },
@@ -59,11 +63,15 @@
       "registered_at": "2026-01-05T07:34:00.000Z",
       "state": {
         "status": "locked",
-        "window_id": "JANELA-3",
-        "session_id": "AI-SIERRA-JANELA-3-1767652682124",
-        "assigned_at": "2026-01-05T22:38:02.123Z",
-        "last_seen": "2026-01-05T22:38:02.123Z",
-        "last_session": null,
+        "window_id": "trae-1",
+        "session_id": "AI-SIERRA-trae-1-1767726254823",
+        "assigned_at": "2026-01-06T19:04:14.816Z",
+        "last_seen": "2026-01-06T19:04:14.816Z",
+        "last_session": {
+          "window_id": "trae-1",
+          "session_id": "AI-SIERRA-trae-1-1767725088629",
+          "released_at": "2026-01-06T18:49:47.461Z"
+        },
         "dev": "unknown-dev"
       }
     },
@@ -73,13 +81,16 @@
       "theme": "Wednesday (Netflix)",
       "registered_at": "2026-01-05T07:40:00.000Z",
       "state": {
-        "status": "locked",
-        "window_id": "JANELA-4",
-        "session_id": "AI-WEDNESDAY-JANELA-4-1767652689284",
-        "assigned_at": "2026-01-05T22:38:09.283Z",
-        "last_seen": "2026-01-05T22:38:09.283Z",
-        "last_session": null,
-        "dev": "unknown-dev"
+        "status": "idle",
+        "window_id": null,
+        "session_id": null,
+        "assigned_at": null,
+        "last_seen": "2026-01-06T19:05:41.603Z",
+        "last_session": {
+          "window_id": "cursor-2",
+          "session_id": "AI-WEDNESDAY-cursor-2-1767726120247",
+          "released_at": "2026-01-06T19:05:41.603Z"
+        }
       }
     },
     {

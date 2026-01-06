@@ -52,3 +52,4 @@ docs-to-mv
 .ai-doc/memory/me.json
 
 .npm-cache
+.ai-doc/data/orchestration/*

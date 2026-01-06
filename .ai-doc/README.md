@@ -49,6 +49,7 @@
 ### Scripts principais (quando usar)
 * `npm run ai:bootstrap` — apenas se estrutura/caches quebrados ou pedido do usuário.  
 * `npm run ai:build` — após editar módulos/ai-instructions.  
+* `node .ai-doc/kernel/scripts/system/reset-kernel.js` — limpa tasks/caches/credenciais ao replantar a `.ai-doc` em novo projeto.  
 * `npm run ai:response:<template>` — para formatar resposta.  
 * `npm run ai:health` — checar kernel/identidades.
 

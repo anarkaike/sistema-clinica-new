@@ -1,9 +1,20 @@
 {
-    "updated_at": "2026-01-05T20:20:00Z",
+    "schema_version": "2.0.0",
+    "generated_by": "AI-ORIONZEN",
+    "updated_at": "2026-01-06T20:10:00Z",
     "types": [
         {
             "slug": "docs_task",
             "label": "Docs/Task Update",
+            "scopes": [
+                "docs",
+                "handover"
+            ],
+            "modules": [
+                "___analysis",
+                "___reports"
+            ],
+            "defaultBundle": "docs_bundle",
             "required": [
                 "ai:lint",
                 "ai:dashboard"
@@ -11,11 +22,51 @@
             "recommended": [
                 "ai:coffee-post"
             ],
-            "notes": "Atualizações sem código devem sempre validar templates e publicar handover quando necessário."
+            "ciPipelines": [
+                "ai:lint"
+            ],
+            "notes": "Atualizações sem código validam templates, telemetria e publicam handover quando necessário.",
+            "autoTriggers": {
+                "globs": [
+                    "docs/**",
+                    ".ai-doc/**/*.md",
+                    "*.md"
+                ],
+                "keywords": [
+                    "docs",
+                    "handover",
+                    "task update"
+                ],
+                "gitScopes": [
+                    "docs/",
+                    ".ai-doc/"
+                ],
+                "watchers": [
+                    "ai:list-ids"
+                ]
+            },
+            "bundles": [
+                "docs_bundle"
+            ],
+            "telemetry": {
+                "reports": [
+                    "lint-report.md",
+                    "dashboard-report.md"
+                ]
+            }
         },
         {
             "slug": "frontend_feature",
             "label": "Feature Frontend (Vue/TS)",
+            "scopes": [
+                "frontend",
+                "vue",
+                "ts"
+            ],
+            "modules": [
+                "___analysis"
+            ],
+            "defaultBundle": null,
             "required": [
                 "npm run test",
                 "npm run test:changed",
@@ -25,11 +76,49 @@
                 "npm run test:coverage",
                 "ai:dashboard"
             ],
-            "notes": "Registre no checklist quais suites/fronts foram executados."
+            "ciPipelines": [
+                "vitest"
+            ],
+            "notes": "Registre no checklist quais suites/fronts foram executados.",
+            "autoTriggers": {
+                "globs": [
+                    "resources/js/**",
+                    "resources/css/**",
+                    "resources/sass/**"
+                ],
+                "keywords": [
+                    ".vue",
+                    ".ts",
+                    "frontend"
+                ],
+                "gitScopes": [
+                    "resources/js",
+                    "resources/css"
+                ],
+                "watchers": [
+                    "vite",
+                    "vitest"
+                ]
+            },
+            "bundles": [],
+            "telemetry": {
+                "reports": [
+                    "dashboard-report.md"
+                ]
+            }
         },
         {
             "slug": "backend_feature",
             "label": "Feature Backend (Laravel/PHP)",
+            "scopes": [
+                "backend",
+                "laravel"
+            ],
+            "modules": [
+                "___analysis",
+                "___laravel"
+            ],
+            "defaultBundle": null,
             "required": [
                 "php artisan test",
                 "ai:lint"
@@ -38,11 +127,48 @@
                 "npm run test:fast",
                 "ai:dashboard"
             ],
-            "notes": "Escolha a suite PHPUnit mais relevante e cite módulos impactados."
+            "ciPipelines": [
+                "phpunit"
+            ],
+            "notes": "Escolha a suite PHPUnit mais relevante e cite módulos impactados.",
+            "autoTriggers": {
+                "globs": [
+                    "app/**",
+                    "database/**",
+                    "routes/**"
+                ],
+                "keywords": [
+                    ".php",
+                    "laravel"
+                ],
+                "gitScopes": [
+                    "app/",
+                    "database/"
+                ],
+                "watchers": [
+                    "artisan"
+                ]
+            },
+            "bundles": [],
+            "telemetry": {
+                "reports": [
+                    "dashboard-report.md"
+                ]
+            }
         },
         {
             "slug": "bugfix_hotfix",
             "label": "Bugfix crítico / Hotfix",
+            "scopes": [
+                "frontend",
+                "backend",
+                "critical"
+            ],
+            "modules": [
+                "___analysis",
+                "___reports"
+            ],
+            "defaultBundle": "critical_bundle",
             "required": [
                 "npm run test",
                 "npm run test:e2e",
@@ -53,11 +179,49 @@
                 "npm run test:coverage",
                 "ai:coffee-post"
             ],
-            "notes": "Garantir health antes do deploy e comunicar o time."
+            "ciPipelines": [
+                "phpunit",
+                "playwright"
+            ],
+            "notes": "Garantir health antes do deploy e comunicar o time.",
+            "autoTriggers": {
+                "globs": [],
+                "keywords": [
+                    "hotfix",
+                    "bugfix",
+                    "critical"
+                ],
+                "gitScopes": [
+                    "app/",
+                    "resources/js/"
+                ],
+                "watchers": [
+                    "auto-mode-service"
+                ]
+            },
+            "bundles": [
+                "critical_bundle"
+            ],
+            "telemetry": {
+                "reports": [
+                    "dashboard-report.md",
+                    "health-report.md"
+                ]
+            }
         },
         {
             "slug": "release_handoff",
             "label": "Release Preparation / Handoff cross-team",
+            "scopes": [
+                "release",
+                "handoff"
+            ],
+            "modules": [
+                "___analysis",
+                "___reports",
+                "___scrum"
+            ],
+            "defaultBundle": "release_bundle",
             "required": [
                 "npm run test",
                 "npm run test:e2e",
@@ -68,11 +232,46 @@
             "recommended": [
                 "ai:insights:sync-clickup"
             ],
-            "notes": "Dashboard e insights alimentam status executivo."
+            "ciPipelines": [
+                "phpunit",
+                "playwright"
+            ],
+            "notes": "Dashboard e insights alimentam status executivo.",
+            "autoTriggers": {
+                "globs": [],
+                "keywords": [
+                    "release",
+                    "handoff"
+                ],
+                "gitScopes": [
+                    "docs/40--tech-manual/**"
+                ],
+                "watchers": [
+                    "ai:auto-ritual"
+                ]
+            },
+            "bundles": [
+                "release_bundle"
+            ],
+            "telemetry": {
+                "reports": [
+                    "dashboard-report.md",
+                    "insights-report.md"
+                ]
+            }
         },
         {
             "slug": "integration_external",
             "label": "Integração externa (ClickUp/Insights)",
+            "scopes": [
+                "integrations",
+                "insights"
+            ],
+            "modules": [
+                "___analysis",
+                "___mcp"
+            ],
+            "defaultBundle": "release_bundle",
             "required": [
                 "ai:insights:sync-clickup",
                 "ai:lint"
@@ -80,7 +279,144 @@
             "recommended": [
                 "ai:dashboard"
             ],
-            "notes": "Útil para monitorar riscos enquanto integrações são ajustadas."
+            "ciPipelines": [],
+            "notes": "Útil para monitorar riscos enquanto integrações são ajustadas.",
+            "autoTriggers": {
+                "globs": [
+                    ".ai-doc/data/clickup/**",
+                    ".ai-doc/kernel/scripts/analysis/**"
+                ],
+                "keywords": [
+                    "clickup",
+                    "insights"
+                ],
+                "gitScopes": [
+                    ".ai-doc/data/clickup/"
+                ],
+                "watchers": [
+                    "ai:insights:watcher"
+                ]
+            },
+            "bundles": [
+                "release_bundle"
+            ],
+            "telemetry": {
+                "reports": [
+                    "insights-report.md"
+                ]
+            }
+        },
+        {
+            "slug": "observability_snapshot",
+            "label": "Observabilidade / Insights",
+            "scopes": [
+                "observability",
+                "telemetry"
+            ],
+            "modules": [
+                "___analysis",
+                "___reports"
+            ],
+            "defaultBundle": "observability_bundle",
+            "required": [
+                "ai:insights:sync-logs",
+                "ai:dashboard"
+            ],
+            "recommended": [
+                "ai:insights:alert"
+            ],
+            "ciPipelines": [],
+            "notes": "Gera snapshot de logs/insights para auditoria executiva.",
+            "autoTriggers": {
+                "globs": [
+                    "storage/logs/**",
+                    ".ai-doc/data/reports/**"
+                ],
+                "keywords": [
+                    "log",
+                    "insight",
+                    "telemetry"
+                ],
+                "gitScopes": [
+                    "storage/logs/"
+                ],
+                "watchers": [
+                    "ai:telemetry"
+                ]
+            },
+            "bundles": [
+                "observability_bundle"
+            ],
+            "telemetry": {
+                "reports": [
+                    "insights-report.md",
+                    "dashboard-report.md"
+                ]
+            }
+        }
+    ],
+    "bundles": [
+        {
+            "slug": "docs_bundle",
+            "label": "Docs / Handoff Express",
+            "description": "Executa sensores mínimos para entregas sem código com handover automático.",
+            "types": [
+                "docs_task"
+            ],
+            "sensors": [
+                "ai:lint",
+                "ai:dashboard",
+                "ai:coffee-post"
+            ],
+            "autoRun": true
+        },
+        {
+            "slug": "release_bundle",
+            "label": "Release Readiness",
+            "description": "Combina release_handoff + integration_external para gerar snapshot completo.",
+            "types": [
+                "release_handoff",
+                "integration_external"
+            ],
+            "sensors": [
+                "npm run test",
+                "npm run test:e2e",
+                "ai:lint",
+                "ai:dashboard",
+                "ai:health",
+                "ai:insights:sync-clickup"
+            ],
+            "autoRun": false
+        },
+        {
+            "slug": "observability_bundle",
+            "label": "Observabilidade Completa",
+            "description": "Foco em telemetria/logs antes de incidentes.",
+            "types": [
+                "observability_snapshot"
+            ],
+            "sensors": [
+                "ai:insights:sync-logs",
+                "ai:dashboard",
+                "ai:insights:alert"
+            ],
+            "autoRun": true
+        },
+        {
+            "slug": "critical_bundle",
+            "label": "Critical Fix Express",
+            "description": "Sensores mínimos para hotfixes com comunicação imediata.",
+            "types": [
+                "bugfix_hotfix"
+            ],
+            "sensors": [
+                "npm run test",
+                "npm run test:e2e",
+                "ai:lint",
+                "ai:health",
+                "ai:coffee-post"
+            ],
+            "autoRun": false
         }
     ]
 }

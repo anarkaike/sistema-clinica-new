@@ -1,5 +1,5 @@
 PROJECT CONTEXT SUMMARY
-Generated: 2026-01-05T20:15:20.352Z
+Generated: 2026-01-06T18:38:56.124Z
 ----------------------------------------
 
 ### 1. Project State
@@ -10,7 +10,7 @@ Node: v22.14.0
 
 ### 2. Git Status
 Branch: master
-Last Commit: d02e8ba - docs(ai-doc): remove legacy task path references (33--in-dev) across all modules (30 minutes ago)
+Last Commit: 826c3e9a - chore(ai-doc): update kernel compilation timestamp and regenerate orchestration dashboard with playbook-based heart tracking (35 minutes ago)
 
 ### 3. High-Level Structure
 📄 AGENTS.md
@@ -149,6 +149,7 @@ Last Commit: d02e8ba - docs(ai-doc): remove legacy task path references (33--in-
     📁 assets/
   📁 changelog-images/
   📄 favicon.ico
+  📄 hot
   📄 index.php
   📄 openapi.json
   📄 robots.txt

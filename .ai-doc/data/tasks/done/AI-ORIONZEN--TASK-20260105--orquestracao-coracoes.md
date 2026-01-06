@@ -4,11 +4,11 @@ codename: AI-ORIONZEN
 owner: AI-ORIONZEN
 requester: Junio Vitorino
 priority: high
-status: in_progress
+status: done
 type: task
 start_date: 2026-01-05T00:00:00.000Z
-updated_at: 2026-01-05T22:15:00.000Z
-clickup_id: null
+updated_at: 2026-01-06T19:22:00.000Z
+clickup_id: 868gyrvam
 clickup_url: null
 ---
 
@@ -49,11 +49,11 @@ Documentar e estruturar o "sistema de corações" do AI Kernel, conectando perso
 5. **Roadmap & critérios de automação externa** → checklist de prontidão por coração e backlog de integrações futuras.
 
 ## ✅ Checklist Inicial
-- [ ] Inventário completo de personas/janelas/rituais existentes.
-- [ ] Esboço do manifesto dos corações (estrutura e campos obrigatórios + estados/cadências).
-- [ ] Lista de playbooks necessários por IDE/janela com formato comum.
-- [ ] Plano de telemetria e storytelling (dados + templates + indicadores).
-- [ ] Roadmap de evolução (curto/médio prazo) com marcos e dependências, incluindo critérios para automação externa.
+- [x] Inventário completo de personas/janelas/rituais existentes.
+- [x] Esboço do manifesto dos corações (estrutura e campos obrigatórios + estados/cadências).
+- [x] Lista de playbooks necessários por IDE/janela com formato comum.
+- [x] Plano de telemetria e storytelling (dados + templates + indicadores).
+- [x] Roadmap de evolução (curto/médio prazo) com marcos e dependências, incluindo critérios para automação externa.
 
 ## 📎 Referências & Artefatos Relacionados
 - `.ai-doc/ai-instructions.md` — identidade do kernel e módulos ativos.
