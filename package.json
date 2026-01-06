@@ -41,6 +41,7 @@
     "ai:dashboard": "node .ai-doc/kernel/scripts/reports/generate-dashboard.js",
     "ai:analyze": "node .ai-doc/kernel/scripts/reports/analyze-project.js",
     "ai:auto-fix": "node .ai-doc/kernel/scripts/docs/auto-fix-docs.js",
+    "ai:auto-recovery": "node .ai-doc/kernel/scripts/system/auto-recovery.mjs",
     "ai:auto-ritual": "node .ai-doc/kernel/scripts/system/auto-ritual.js",
     "ai:ritual": "node .ai-doc/kernel/scripts/system/auto-ritual.js",
     "ai:docs:migrate": "node .ai-doc/kernel/scripts/docs/migrate-paths.js",
@@ -101,7 +102,8 @@
     "ai:reports:watch": "node .ai-doc/kernel/scripts/reports/watch-reports.cjs",
     "ai:telemetry": "node .ai-doc/kernel/scripts/orchestration/generate-telemetry.js",
     "ai:telemetry:feed": "node .ai-doc/kernel/scripts/orchestration/generate-feed.js",
-    "ai:story:daily": "node .ai-doc/kernel/scripts/orchestration/generate-story.js"
+    "ai:story:daily": "node .ai-doc/kernel/scripts/orchestration/generate-story.js",
+    "ai:sensors": "node .ai-doc/kernel/scripts/quality/run-sensors.js"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",
