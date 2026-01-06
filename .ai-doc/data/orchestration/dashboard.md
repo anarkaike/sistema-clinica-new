@@ -1,39 +1,48 @@
 ---
 title: Painel de Batimentos — Orquestração de Corações
 version: 0.2.0
-generated_from:
-  - .ai-doc/data/orchestration/manifesto.md
-  - .ai-doc/data/identity/last-persona-panel.md
-  - .ai-doc/data/live-state/windows
-  - .ai-doc/data/identity/manager-log.md
-updated_at: 2026-01-05T23:34:20.162Z
+updated_at: 2026-01-06T18:00:46.545Z
 ---
 
 # 📊 Dashboard — Estado dos Corações
 
-> _SSoT atualizado automaticamente em 2026-01-05T23:34:20.162Z (motivo: timer_complete)._
-
 ## 1) Resumo Geral
-- **Corações ativos:** 5 / 5
-- **Pulsos (24h):** 9
-- **Pulsos (7 dias):** 9
-- **Auto-drive:** inactive (razão: timer_complete)
+- **Corações ativos:** 1 / 2
+- **Watcher / Auto-mode:** 🟡 Pendente (scope: timer 1m)
+- **Último heartbeat:** 2026-01-05T23:34:19.048Z
+- **Presence atual:** AI-JAY @ auto-ritual (focused)
 
-## 2) Batimentos Recentes
-| Heart | Persona ↔ Janela | Último pulso | Status | Próxima cadência | Observações |
-| --- | --- | --- | --- | --- | --- |
-| Heart-01 · Neon Pulse | AI-JAY ↔ JANELA-1 | 2026-01-05T22:37:57.456Z | 🟢 OK | 2026-01-06T10:37:57.456Z | Ativa em JANELA-1 (sessão AI-JAY-JANELA-1-1767652361635) |
-| Heart-02 · Upside Down | AI-STRANGE ↔ JANELA-2 | 2026-01-05T22:37:57.456Z | 🟢 OK | 2026-01-06T10:37:57.456Z | Ativa em JANELA-2 (sessão AI-STRANGE-JANELA-2-1767652361946) |
-| Heart-03 · Sierra Heist | AI-SIERRA ↔ JANELA-3 | 2026-01-05T22:38:02.123Z | 🟢 OK | 2026-01-06T10:38:02.123Z | Ativa em JANELA-3 (sessão AI-SIERRA-JANELA-3-1767652682124) |
-| Heart-04 · Wednesday Echo | AI-WEDNESDAY ↔ JANELA-4 | 2026-01-05T22:38:09.283Z | 🟢 OK | 2026-01-06T10:38:09.283Z | Ativa em JANELA-4 (sessão AI-WEDNESDAY-JANELA-4-1767652689284) |
-| Heart-05 · Rick Portal | AI-RICK ↔ JANELA-6 | 2026-01-05T22:58:42.932Z | 🟢 OK | 2026-01-06T10:58:42.932Z | Ativa em JANELA-6 (sessão AI-RICK-JANELA-6-1767653922933) |
-| Heart-06 · Backfill | — ↔ JANELA-5 | — | ⚫ Indisponível | Sob demanda | Reservado para failover |
+## 2) Batimentos (Playbooks)
+| Heart | Persona ↔ Janela | Status | Cadência | Ritual |
+| --- | --- | --- | --- | --- |
+| Heart-01 | AI-JAY ↔ winds-1 | 🟢 Ativo | Contínua (sessões interativas) | auto-ritual + auto-mode-service |
+| Heart-02 | AI-STRANGE ↔ cursor-1 | 🟡 Preparação | Rituais diários + timers sob demanda | auto-ritual + sessions watcher |
 
-## 3) Alertas & Pendências
-- Sem alertas no momento.
+## 3) Janela ↔ Persona
+- CLI-DEMO: vazio (idle)
+- JANELA-1: AI-INUYASHA (active)
+- JANELA-2: AI-STRANGE (active)
+- JANELA-3: AI-SIERRA (active)
+- JANELA-4: AI-WEDNESDAY (active)
+- JANELA-5: vazio (idle)
+- JANELA-6: AI-RICK (active)
+- winds-1: vazio (idle)
 
-## 4) Fontes Consultadas
-- `auto-mode.json`
-- `manager-log.md`
-- `last-persona-panel.md`
-- `live-state/windows/*.json`
+## 4) Alertas & Pendências
+- Watcher não está ativo → execute `npm run ai:auto:service`.
+
+## 5) Queue e Persona-manager
+**Queue Inbox**
+- ✅ Inbox vazia
+
+**Eventos recentes (persona-manager)**
+- - Mode: keep
+- ## 2026-01-06T13:05:48.213Z
+- - Window: JANELA-1
+- - Persona: AI-INUYASHA
+- - Mode: forced
+
+## 6) Recomendações Automáticas
+- `npm run ai:auto:service` (manter watcher ativo)
+- `npm run ai:auto-ritual -- --identity AI-JAY --dev "Junio Vitorino" --ide Windsurf` (cadência diária)
+- `npm run ai:telemetry` após cada turno para atualizar este painel

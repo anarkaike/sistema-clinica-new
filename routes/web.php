@@ -177,6 +177,7 @@ Route::get('/metricas', fn () => Inertia::render('NewPages/Dashboard/MetricsPage
 Route::get('/financeiro', fn () => Inertia::render('NewPages/Dashboard/FinancialPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/relatorios', fn () => Inertia::render('NewPages/Dashboard/ReportsPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/experiencia', fn () => Inertia::render('NewPages/Dashboard/ExperiencePage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/ias', fn () => Inertia::render('IasPage'));
 
 Route::redirect('/settings', '/configuracoes')->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/configuracoes', fn () => Inertia::render('NewPages/Settings/SettingsPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
