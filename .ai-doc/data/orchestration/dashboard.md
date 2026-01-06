@@ -6,12 +6,12 @@ generated_from:
   - .ai-doc/data/identity/last-persona-panel.md
   - .ai-doc/data/live-state/windows
   - .ai-doc/data/identity/manager-log.md
-updated_at: 2026-01-05T23:26:11.556Z
+updated_at: 2026-01-05T23:34:20.162Z
 ---
 
 # 📊 Dashboard — Estado dos Corações
 
-> _SSoT atualizado automaticamente em 2026-01-05T23:26:11.556Z (motivo: error)._
+> _SSoT atualizado automaticamente em 2026-01-05T23:34:20.162Z (motivo: timer_complete)._
 
 ## 1) Resumo Geral
 - **Corações ativos:** 5 / 5

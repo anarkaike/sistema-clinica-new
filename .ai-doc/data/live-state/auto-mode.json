@@ -3,14 +3,14 @@
   "scope": "timer 1m",
   "source": "cli",
   "heartbeatMs": 60000,
-  "activatedAt": "2026-01-05T23:25:09.364Z",
+  "activatedAt": "2026-01-05T23:33:18.218Z",
   "heartbeatCount": 2,
-  "lastHeartbeat": "2026-01-05T23:26:10.346Z",
+  "lastHeartbeat": "2026-01-05T23:34:19.048Z",
   "mode": "timer",
   "durationMs": 60000,
   "remainingMs": 0,
-  "until": "2026-01-05T23:26:09.364Z",
+  "until": "2026-01-05T23:34:18.220Z",
   "progress": 100,
-  "finishedAt": "2026-01-05T23:26:11.468Z",
+  "finishedAt": "2026-01-05T23:34:20.137Z",
   "reason": "timer_complete"
 }

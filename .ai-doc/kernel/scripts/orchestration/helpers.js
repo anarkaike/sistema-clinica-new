@@ -7,6 +7,9 @@ export const AI_DOC_DIR = path.join(ROOT_DIR, '.ai-doc');
 export const PATHS = {
     manifest: path.join(AI_DOC_DIR, 'data/orchestration/manifesto.md'),
     playbooksDir: path.join(AI_DOC_DIR, 'data/orchestration/playbooks'),
+    telemetryLatest: path.join(AI_DOC_DIR, 'data/orchestration/telemetry-latest.json'),
+    telemetryPrevious: path.join(AI_DOC_DIR, 'data/orchestration/telemetry-prev.json'),
+    latestTelemetryMarkdown: path.join(AI_DOC_DIR, 'data/orchestration/latest-telemetry.md'),
     windowsDir: path.join(AI_DOC_DIR, 'data/live-state/windows'),
     presenceFile: path.join(AI_DOC_DIR, 'data/live-state/presence.json'),
     autoModeFile: path.join(AI_DOC_DIR, 'data/live-state/auto-mode.json'),
