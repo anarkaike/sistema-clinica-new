@@ -20,11 +20,15 @@
 
 </div>
 
+> ℹ️ **Sobre este arquivo**: o README raiz repete e reforça trechos críticos de `/docs` de forma deliberada para servir como _landing page_ operacional. Considere-o uma cola rápida – mantenha este espelho sincronizado com as fontes oficiais indicadas nos links.
+
+</div>
+
 ---
 
 ## 👋 Visão Geral e Propósito
 
-O **Alpha Clinic** é um sistema de gestão **[SaaS (Software as a Service)](docs/10--business/README.md)** multi-tenant projetado para escalar horizontalmente desenvolvido com **[Laravel](docs/55--tech-stack/laravel.md)** + **[VueJS](docs/55--tech-stack/vue.md)**. A arquitetura resolve problemas comuns de isolamento de dados e manutenção de código em aplicações de grande porte.
+O **Alpha Clinic** é um sistema de gestão **[SaaS (Software as a Service)](docs/00--intro/README.md)** multi-tenant projetado para escalar horizontalmente desenvolvido com **[Laravel](docs/55--tech-stack/laravel.md)** + **[VueJS](docs/55--tech-stack/vue.md)**. A arquitetura resolve problemas comuns de isolamento de dados e manutenção de código em aplicações de grande porte.
 
 O propósito central do projeto é servir como uma **Implementação de Referência** para arquiteturas Laravel modernas, demonstrando como desacoplar regras de negócio (**[Backend Service Layer](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)**) da interface de usuário (**[Frontend Modular Monolith](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**). O sistema suporta múltiplas clínicas (**[Tenants](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**) em uma única base de dados, utilizando isolamento lógico rigoroso em três níveis. As clínicas podem gerenciar filiais.
 

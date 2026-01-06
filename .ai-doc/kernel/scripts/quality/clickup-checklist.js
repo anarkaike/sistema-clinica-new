@@ -17,12 +17,49 @@ function loadLastSensors() {
 function buildChecklist(data) {
     const lines = [];
     lines.push(`# Checklist de Sensores — ${data.generated_at}`);
+    if (data.schema_version) {
+        lines.push(`Schema: ${data.schema_version}`);
+    }
     if (data.bundle) {
         lines.push(`Bundle: **${data.bundle.label} (${data.bundle.slug})**`);
+        if (data.bundle.description) {
+            lines.push(`> ${data.bundle.description}`);
+        }
+        if (Array.isArray(data.bundle.sensors) && data.bundle.sensors.length) {
+            lines.push('');
+            lines.push('### Sensores do bundle');
+            data.bundle.sensors.forEach((cmd) => lines.push(`- ${cmd}`));
+        }
     }
     lines.push('');
     (data.types || []).forEach((type) => {
         lines.push(`## ${type.label} (${type.slug})`);
+        if (type.description) {
+            lines.push(`> ${type.description}`);
+        }
+        const metaRows = [];
+        if (type.scopes?.length) {
+            metaRows.push(`Escopos: ${type.scopes.join(', ')}`);
+        }
+        if (type.modules?.length) {
+            metaRows.push(`Módulos: ${type.modules.join(', ')}`);
+        }
+        if (type.ciPipelines?.length) {
+            metaRows.push(`CI: ${type.ciPipelines.join(', ')}`);
+        }
+        if (type.telemetry?.reports?.length) {
+            metaRows.push(`Telemetria: ${type.telemetry.reports.join(', ')}`);
+        }
+        if (metaRows.length) {
+            lines.push('');
+            metaRows.forEach((row) => lines.push(`- ${row}`));
+        }
+        if (type.defaultBundle) {
+            lines.push(`- Bundle padrão: ${type.defaultBundle}`);
+        }
+        if (type.bundles?.length) {
+            lines.push(`- Bundles disponíveis: ${type.bundles.join(', ')}`);
+        }
         lines.push('');
         lines.push('### Obrigatórios');
         (type.required || []).forEach((cmd) => {
