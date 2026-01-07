@@ -44,7 +44,7 @@ A base de tudo. Se você não ler isso, vai escrever código legado no dia 1.
 
 > 🔗 **Veja também**:
 > *   **[Tech Stack](../55--tech-stack/README.md)**: Lista de tecnologias e versões.
-> *   **[Fila viva de tasks](../.ai-doc/data/tasks/README.md)** (pasta privada): Status atual controlado via CLI. Use `npm run ai:tasks:view` se não tiver acesso direto.
+> *   **Fila viva de tasks**: execute `npm run ai:tasks:view -- --status in-dev` (ou `/go-task`) para consultar o SSoT localizado em `.ai-doc/data/tasks/`. O arquivo privado `README.md` é acessado automaticamente pelos scripts; não abra manualmente.
 
 ---
 
