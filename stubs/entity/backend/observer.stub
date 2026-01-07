@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Observers;
+
+use App\Models\{{ Studly }};
+
+class {{ Studly }}Observer
+{
+    public function creating({{ Studly }} $model): void
+    {
+        if (blank($model->created_by) && auth()->check()) {
+            $model->created_by = auth()->id();
+        }
+    }
+
+    public function updating({{ Studly }} $model): void
+    {
+        if (auth()->check()) {
+            $model->updated_by = auth()->id();
+        }
+    }
+
+    public function deleting({{ Studly }} $model): void
+    {
+        if (auth()->check()) {
+            $model->deleted_by = auth()->id();
+        }
+    }
+}

@@ -158,4 +158,8 @@
 - Mood: ✅ alinhado
 - Foco: MCP ↔ ClickUp
 - Sinais: Criadas: 1 | Atualizadas: 5 | Movidas: 0 | Nenhuma ignorada | Listas: SPRINT-2026-W05 | Modo: remote
-- Próximas ações: Seguir com próximos rituais
+- Próximas ações: Seguir com próximos rituais### 2026-01-07T01:36:44.903Z
+- Mood: 😎 Foco total
+- Foco: docs-paths-ssot
+- Higienização das docs finalizada: todos os paths agora apontam para .ai-doc/data/... e templates oficiais. DoD da task AI-ORIONZEN--TASK-20260106--docs-paths-ssot marcado, lint verde e relatório publicado.
+

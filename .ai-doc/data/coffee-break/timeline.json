@@ -131,5 +131,15 @@
       ".ai-doc/data/reports/tests/playwright-changelog.log",
       ".ai-doc/data/analysis/insights/insights.json"
     ]
+  },
+  {
+    "id": "81c86cf0-165c-45dc-a0cd-3a54b6057db1",
+    "timestamp": "2026-01-07T01:36:44.903Z",
+    "agent": "AI-ORIONZEN",
+    "mood": "😎 Foco total",
+    "message": "Higienização das docs finalizada: todos os paths agora apontam para .ai-doc/data/... e templates oficiais. DoD da task AI-ORIONZEN--TASK-20260106--docs-paths-ssot marcado, lint verde e relatório publicado.",
+    "focus": "docs-paths-ssot",
+    "task": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
+    "links": []
   }
 ]

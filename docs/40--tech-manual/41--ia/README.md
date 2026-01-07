@@ -26,6 +26,14 @@ Se você precisa rodar automações ou entender “como a IA mantém o sistema v
 
 ## 🔄 Rituais Principais
 
+### 💓 Ativar / Desativar Corações (Personas)
+| Situação | Passos |
+| --- | --- |
+| **Ativar coração em uma janela** | 1. Identifique a janela (`winds-1`, `cursor-1`, `trae-1`, etc.).<br>2. Rode o persona manager: <br>`node .ai-doc/kernel/scripts/system/persona-manager.js --window winds-1 --persona AI-JAY --dev "Junio Vitorino"`.<br>3. Execute `npm run ai:list-ids` e registre o painel “Conselho de Personas” na saudação inicial (ver workflow `heart-01-windsurf.md`). |
+| **Conflito / lock preso** | 1. Libere a janela: `node .ai-doc/kernel/scripts/system/release-persona.js --window winds-1`.<br>2. Re-rodar o persona manager com a persona correta.<br>3. Validar `identities.json` com `node .ai-doc/kernel/scripts/system/validate-identities.js`. |
+| **Desativar coração ao encerrar** | 1. Confirme que não há comandos em execução.<br>2. Rode `node .ai-doc/kernel/scripts/system/release-persona.js --window winds-1`.<br>3. Registre nota final na task ativa e atualize o dashboard/storytelling (detalhes nos workflows Heart). |
+| **Referências** | - Workflow Heart-01: `.windsurf/workflows/heart-01-windsurf.md`.<br>- Manifesto de Orquestração: `.ai-doc/data/orchestration/manifesto.md`.<br>- Logs: `.ai-doc/data/identity/manager-log.md` e `.ai-doc/data/live-state/`. |
+
 ### 1. Ritual Automático (`npm run ai:auto-ritual`)
 | Item | Descrição |
 | --- | --- |
