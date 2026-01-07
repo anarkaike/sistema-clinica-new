@@ -115,6 +115,51 @@ App/
 - ✅ Validação E2E executor em 2026-01-06 (Book → Notification): teste `Tests\Feature\Agenda\BookAppointmentNotificationTest` garante criação de `SystemNotification` via listener `HandleAppointmentBooked`.
 - Próximos registros esperados: início do piloto Financeiro seguindo o plano acima.
 
+## 11. Estado Atual · Domínio Financeiro
+- **Controllers**: `SaleController` e `TransactionController` estendem `ResourceController`, injetam `SaleRepositoryInterface`/`TransactionRepositoryInterface` e usam apenas `SyncableController` + `SaleRequest`/`TransactionRequest`. Não há camada Application intermediária.
+- **Repositórios**: `SaleRepository` e `TransactionRepository` expõem apenas métodos CRUD genéricos (`all/find/create/update/delete`) replicando o padrão vigente antes do piloto da Agenda.
+- **Services**: `SaleService` contém apenas um método `recalculateTotals`; `Transaction` não possui service dedicado. Não existem Commands, DTOs ou Events no domínio Financeiro.
+- **Sync**: Endpoints `sync()` de Sales/Transactions dependem de `SyncService::performSync`, que resolve repositórios por mapa estático (acrescenta mais acoplamento ao container).
+- **Validações**: `SaleRequest` e `TransactionRequest` são classes Orion com `commonRules`, mas não há Value Objects para dinheiro, métodos de pagamento, parcelamento etc.
+- **Telemetria/Testes**: inexistem testes específicos para Sales/Transactions (apenas cobertura genérica nas suites antigas). Não há eventos/outbox nem listeners ligados a faturamento.
+
+## 12. Plano Detalhado · Piloto Financeiro
+1. **Inventário aprofundado**
+   - Mapear rotas REST e sync (`routes/api.php`), jobs (`ProcessSale`, se existirem), observers e integrações externas (Evolution/API de pagamentos).
+   - Extrair contratos atuais de migrations (`sales`, `sale_items`, `transactions`, `transaction_logs` se houver) e relacionamentos.
+2. **Domain Layer**
+   - Criar VOs:
+     - `Money` (valor + moeda, validações de escala).
+     - `PaymentMethod` (enum/lookup com tipo + metadata).
+     - `InstallmentPlan` (parcelas, juros, primeira parcela).
+   - Interfaces:
+     - `SalesRepositoryInterface` (métodos `store(SaleAggregate $aggregate)`, `attachItems`, `attachTransactions`, consultas por status).
+     - `TransactionsRepositoryInterface` (métodos de conciliação, busca por `external_payment_id`, marcação de status).
+   - Eventos de domínio:
+     - `SaleRegistered`, `SaleCancelled`, `PaymentCaptured`, `PaymentFailed`.
+3. **Application Layer**
+   - DTOs via `spatie/laravel-data`: `RegisterSaleData`, `SaleItemData`, `PaymentData`.
+   - Commands/Handlers:
+     - `RegisterSaleCommand` → `RegisterSaleHandler` (cria venda, itens, transação inicial, dispara `SaleRegistered`).
+     - `CapturePaymentCommand` → `CapturePaymentHandler` (atualiza transação, dispara `PaymentCaptured`).
+     - `CancelSaleCommand` (opcional, mantém paridade com Agenda).
+   - Controllers passam a montar DTOs e delegar a `CommandBus` (ou handler injetado) — mesmo padrão do piloto Agenda.
+4. **Infraestrutura**
+   - Repositórios Eloquent reorganizados em `App/Infrastructure/Finance/Persistence`.
+   - Gateways (ex.: Evolution, adquirentes) movidos para `App/Infrastructure/Finance/Gateways`.
+   - Outbox: eventos persistidos em `domain_events` (ou `event_sourcing` caso use `spatie/laravel-event-sourcing`).
+   - Atualizar `SyncService` para depender dos Application Services em vez de mapear repositórios crus.
+5. **Telemetria e Observabilidade**
+   - Métricas básicas: tempo de registro de venda, tempo de captura de pagamento, taxa de falhas.
+   - Registrar eventos no `insights.json` (source `manual|jobs|queue`).
+6. **Testes**
+   - Unit: `RegisterSaleHandlerTest`, `CapturePaymentHandlerTest` (mocks de repos/gateways).
+   - Feature: `POST /sales` (feliz e erro), `POST /sales/{id}/capture`.
+   - Contratos: garantir que listeners (ex.: notificações financeiras) recebam os novos eventos.
+7. **Rollout**
+   - Atualizar docs (`docs/40--tech-manual/40--entities/finance.md`) e changelog interno.
+   - Registrar execução na task + memory-log + coffee-break.
+
 
 ## 💡 Conclusões & Solução Recomendada
 
