@@ -31,7 +31,7 @@ class {{ Studly }}Controller extends ResourceController
 
     public function exposedScopes(): array
     {
-        return ['forBusiness', 'changedSince', 'excludeIds', 'onlyDeleted'];
+        return ['{{ sync_scopes }}'];
     }
 
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
@@ -45,10 +45,7 @@ class {{ Studly }}Controller extends ResourceController
     public function sync(Request $request)
     {
         $validated = $request->validate([
-            'business_id' => 'required|integer|exists:businesses,business_id',
-            'updated_since' => 'nullable|date',
-            'exclude_ids' => 'nullable|array',
-            'exclude_ids.*' => 'integer',
+{{ sync_validation }}
         ]);
 
         $businessId = (int) ($validated['business_id'] ?? 0);
@@ -62,7 +59,7 @@ class {{ Studly }}Controller extends ResourceController
             $businessId,
             $since,
             $excludeIds,
-            ['{{ table }}.{{ primary_key }} as id', '{{ table }}.deleted_at'],
+            ['{{ sync_delta_columns }}'],
             {{ Studly }}Resource::class
         );
     }

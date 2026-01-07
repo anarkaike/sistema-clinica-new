@@ -32,5 +32,6 @@ class {{ Studly }} extends Model
     protected $casts = [
 {{ casts }}
     ];
+
 {{ relations }}
 }

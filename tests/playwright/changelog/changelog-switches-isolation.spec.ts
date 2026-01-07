@@ -1,6 +1,6 @@
 import { test, expect, chromium, BrowserContext, Page, Locator } from '@playwright/test';
 import { ensureAuthenticated } from '../utils/auth-session';
-import { getDefaultDemoRole, DemoRole } from '../utils/demo-credentials';
+import { getDefaultDemoRole, DemoRole, getDemoCredentials } from '../utils/demo-credentials';
 import { ChangelogModalPage, type SwitchType } from '../page-objects/ChangelogModalPage';
 import { navigateTo, waitForInertiaNavigation, waitForElementTransition, smallDelay, waitForStateChange, DEFAULT_TIMEOUTS, createLogger } from '../utils';
 import { resetChangelogViews } from '../utils/test-api';
@@ -58,7 +58,7 @@ async function collectSwitchStates(
 
   for (let i = 0; i < count; i++) {
     const card = cards.nth(i);
-    
+
     // Verifica se o card está visível antes de processar
     const cardVisible = await card.isVisible({ timeout: 1000 }).catch(() => false);
     if (!cardVisible) {
@@ -139,7 +139,8 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
   test.setTimeout(120000);
 
   test.beforeEach(async ({ request }) => {
-    await resetChangelogViews(request).catch((error) => {
+    const creds = getDemoCredentials(TEST_ROLE);
+    await resetChangelogViews(request, { email: creds.email }).catch((error) => {
       logger.warn('Falha ao resetar status do changelog antes do teste:', error.message);
     });
   });
@@ -214,7 +215,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
       await ensureAuthenticated(page, { role: TEST_ROLE });
 
       const changelogModal = new ChangelogModalPage(page);
-      
+
       try {
         await changelogModal.open();
       } catch (error) {
@@ -250,7 +251,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
 
         try {
           const changelogModal = new ChangelogModalPage(page);
-          
+
           try {
             await changelogModal.open();
           } catch (error) {
@@ -277,17 +278,17 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           logger.debug(`Estado ANTES de todos os switches:`, allStatesBefore);
 
           logger.debug(`Clicando no switch "${switchType}" da versão ${target.version} (estado antes: ${stateBefore})`);
-          
+
           // Rola até o elemento para garantir que está visível
           await target.switchElement.scrollIntoViewIfNeeded();
           await smallDelay(page, 300);
-          
+
           // Clica no switch diretamente (já temos o elemento)
           await target.switchElement.click({ force: true });
-          
+
           // Espera pela animação e atualização do estado
           await waitForElementTransition(target.switchElement, 1000);
-          
+
           // Espera explicitamente pelo estado mudar usando helper de retry
           const expectedState = !stateBefore;
           const stateChanged = await waitForStateChange(
@@ -296,9 +297,9 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
             expectedState,
             { maxAttempts: 6, delayBetweenAttempts: 500 }
           );
-          
+
           expect(stateChanged).toBe(true);
-          
+
           // Verificar estado final
           const stateAfter = await changelogModal.isSwitchActive(target.switchElement);
           expect(stateAfter).toBe(expectedState);
@@ -334,7 +335,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
 
         try {
           const changelogModal = new ChangelogModalPage(page);
-          
+
           try {
             await changelogModal.open();
           } catch (error) {
@@ -371,7 +372,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
             expectedState,
             { maxAttempts: 6, delayBetweenAttempts: 500 }
           );
-          
+
           const stateAfter = await changelogModal.isSwitchActive(target.switchElement);
           expect(stateChanged).toBe(true);
           expect(stateAfter).toBe(expectedState);
@@ -394,7 +395,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
 
         try {
           const changelogModal = new ChangelogModalPage(page);
-          
+
           try {
             await changelogModal.open();
           } catch (error) {
@@ -443,7 +444,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
 
         try {
           const changelogModal = new ChangelogModalPage(page);
-          
+
           try {
             await changelogModal.open();
           } catch (error) {
@@ -478,7 +479,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
             expectedState,
             { maxAttempts: 6, delayBetweenAttempts: 500 }
           );
-          
+
           const stateAfter = await changelogModal.isSwitchActive(target.switchElement);
           expect(stateChanged).toBe(true);
           expect(stateAfter).toBe(expectedState);
@@ -498,7 +499,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
 
         try {
           const changelogModal = new ChangelogModalPage(page);
-          
+
           try {
             await changelogModal.open();
           } catch (error) {

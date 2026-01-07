@@ -21,4 +21,18 @@ class {{ Studly }}ControllerTest extends TestCase
         $response->assertOk()
             ->assertJsonCount(2, 'data');
     }
+
+    public function test_user_can_create_{{ slug }}(): void
+    {
+        $user = User::factory()->withBusiness()->create();
+
+        $payload = [
+{{ test_payload }}
+        ];
+
+        $response = $this->actingAs($user)->postJson(route('{{ slug }}.store'), $payload);
+
+        $response->assertCreated()
+            ->assertJsonPath('data.business_id', $user->business_id);
+    }
 }
