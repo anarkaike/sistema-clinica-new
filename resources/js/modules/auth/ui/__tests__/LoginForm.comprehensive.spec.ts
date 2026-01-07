@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { useI18n } from 'vue-i18n'
+import { createI18n } from 'vue-i18n'
 import LoginForm from '../LoginForm.vue'
 import * as apiMod from '../../data/api'
 import { router } from '@inertiajs/vue3'
@@ -38,7 +38,51 @@ vi.mock('@modules/business_units/catalog/business_units.store', () => ({
   }),
 }))
 
-const i18n = useI18n({
+vi.mock('@components/forms/FormField.vue', () => ({
+  default: {
+    name: 'FormFieldStub',
+    props: {
+      name: { type: String, default: '' },
+      id: { type: String, default: '' },
+      modelValue: { type: [String, Number], default: '' },
+      value: { type: [String, Number], default: '' }
+    },
+    emits: ['update:modelValue', 'update:value'],
+    template: `<input :id="id" :data-cy="name" :value="modelValue ?? value"
+      @input="$emit('update:modelValue', $event.target.value); $emit('update:value', $event.target.value)" />`
+  }
+}))
+
+vi.mock('@components/ui/buttons/GlobalButton.vue', () => ({
+  default: {
+    name: 'GlobalButtonStub',
+    props: {
+      label: { type: String, default: '' },
+      color: { type: String, default: '' },
+      appearance: { type: String, default: '' },
+      type: { type: String, default: 'button' },
+      loading: { type: Boolean, default: false },
+      disabled: { type: Boolean, default: false },
+      buttonStyle: { type: Object, default: null }
+    },
+    emits: ['click'],
+    template: `<button
+      :type="type"
+      :data-cy="$attrs['data-cy']"
+      :data-color="color"
+      :data-appearance="appearance"
+      :data-loading="loading"
+      :data-disabled="disabled"
+      :style="buttonStyle"
+      :disabled="disabled || loading"
+      @click="$emit('click', $event)"
+    >
+      <slot>{{ label }}</slot>
+    </button>`
+  }
+}))
+
+const i18n = createI18n({
   legacy: false,
   locale: 'pt-BR',
   messages: {
@@ -165,7 +209,7 @@ describe('LoginForm - Testes Completos', () => {
   })
 
   it('deve mostrar loading durante submissão', async () => {
-    vi.spyOn(apiMod, 'login').mockImplementation(() => new Promise(() => {}))
+    vi.spyOn(apiMod, 'login').mockImplementation(() => new Promise(() => { }))
 
     const wrapper = mount(LoginForm, {
       global: {
@@ -177,7 +221,7 @@ describe('LoginForm - Testes Completos', () => {
     await wrapper.find('#password').setValue('password123')
     await wrapper.find('[data-cy="login-submit"]').trigger('click')
 
-    expect(wrapper.find('[data-cy="login-submit"]').attributes('loading')).toBeDefined()
+    expect(wrapper.find('[data-cy="login-submit"]').attributes('data-loading')).toBe('true')
   })
 
   it('deve fazer login com sucesso e redirecionar', async () => {
@@ -270,7 +314,7 @@ describe('LoginForm - Testes Completos', () => {
     })
 
     const button = wrapper.find('[data-cy="login-submit"]')
-    expect(button.attributes('color')).toBe('#FF5733')
+    expect(button.attributes('data-color')).toBe('#FF5733')
   })
 
   it('deve usar slug quando fornecido no createWebSession', async () => {

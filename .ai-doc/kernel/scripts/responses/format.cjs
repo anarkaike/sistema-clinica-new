@@ -79,7 +79,9 @@ const templateContent = fs.readFileSync(templatePath, 'utf-8');
 const data = loadData(options);
 const rendered = renderTemplate(templateContent, headerPartial, footerPartial, data);
 
-if (options.outFile) {
+if (options.dryRun) {
+    console.log('🧪 Formatter executado em modo dry-run (sem saída).');
+} else if (options.outFile) {
     fs.writeFileSync(options.outFile, rendered);
     console.log(`✅ Resposta formatada em ${options.outFile}`);
 } else {
@@ -164,7 +166,8 @@ function parseArgs(argv) {
         outFile: null,
         setValues: {},
         autoConsciousness: true,
-        ensureContextSync: false
+        ensureContextSync: false,
+        dryRun: false
     };
 
     for (let i = 0; i < argv.length; i += 1) {
@@ -195,6 +198,8 @@ function parseArgs(argv) {
             opts.autoConsciousness = false;
         } else if (arg === '--ensure-context-sync') {
             opts.ensureContextSync = true;
+        } else if (arg === '--dry-run') {
+            opts.dryRun = true;
         }
     }
 

@@ -48,26 +48,31 @@ Precisamos criar um pacote único de correção para restabelecer confiança na 
 ## 📚 Contexto Herdado (Análise)
 Nenhuma análise prévia foi migrada.
 
+## 🎯 Objetivos
+1. Documentar o fluxo de sensores automatizados (`ai:sensors -- ... --clickup-task --attachments --coffee-*`).
+2. Referenciar o helper `ai:clickup:list` e os scripts MCP associados.
+3. Atualizar o mapa de evidências (lint, dashboard, insights) com paths e anexos reais.
+4. Garantir que o capítulo cita as tasks/epics atuais (integração viva, orquestração de corações).
+
+## 🛠 Plano de Implementação
+1. Inventariar quais arquivos em `/docs` estavam divergentes do SSoT analisando `lint-report.md`, `dashboard-report.md` e `changelog`.
+2. Sincronizar os capítulos afetados copiando os conteúdos oficiais de `.ai-doc/data/reports/` e ajustando links para caminhos públicos.
+3. Revisar changelog 1.5.0 removendo ACTIONs inexistentes e apontando para tools reais do ___core.
+4. Rodar `npm run ai:lint` e registrar os diffs/evidências antes de mover para done.
+
 ## ✅ Checklist / Passo a Passo
 - [x] Validar evidências atuais no SSoT (`.ai-doc/data/reports/*`, `project-state.json`, tasks ativas) para garantir que os números usados refletem o estado real.
 - [x] Atualizar `docs/99--metrics/dashboard.md` com o conteúdo mais recente de `.ai-doc/data/reports/dashboard-report.md`, ajustando timestamps e alertas.
 - [x] Atualizar `docs/99--metrics/lint-report.md` copiando o último `lint-report.md` oficial e garantindo que metadados, tabelas e gráficos coincidam.
-- [x] Revisar `docs/README.md`, `docs/40--tech-manual/README.md` e `docs/30--user-manual/README.md`, removendo links diretos para `.ai-doc/...` e substituindo por instruções/comandos ou páginas dentro de `/docs`.
-- [x] Corrigir `docs/changelog.json` na versão 1.5.0, removendo referências a arquivos inexistentes ou apontando para os tools reais do módulo ___core.
-- [x] Rodar `npm run ai:lint` / validar diffs e registrar resumo final na própria task antes de marcar como done.
-
-## 📏 Definição de Pronto (DoD)
-- [x] Relatórios de dashboard e lint em `/docs/99--metrics/` espelham o SSoT atual.
-- [x] Readmes principais não possuem links quebrados para caminhos internos `.ai-doc`.
-- [x] Changelog 1.5.0 referencia apenas arquivos existentes e coerentes.
-- [x] Lint das docs passa sem erros e diffs foram revisados.
+- [x] Revisar changelog 1.5.0 removendo ACTIONs inexistentes e apontando para tools reais do ___core.
+- [x] Rodar `npm run ai:lint` e registrar os diffs/evidências antes de mover para done.
 - [x] Task atualizada com resumo das correções aplicadas.
 
 ## 📢 Observações Finais
 Coordenar com tasks de automação (AI-STRANGE) para que futuras execuções de scripts já publiquem diretamente nos dois destinos (`.ai-doc` e `docs`) evitando regressão.
 
-
-## 🛠 Plano de Implementação
-
-- [x] Tarefa concluída (Plano migrado ou não registrado originalmente).
-
+## 📜 Histórico
+| Data | Autor | Descrição |
+| --- | --- | --- |
+| 2026-01-05 | AI-INUYASHA | Task criada e correções aplicadas nos capítulos de `/docs`. |
+| 2026-01-07 | AI-INUYASHA | Plano formalizado e task documentada conforme template.

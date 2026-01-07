@@ -14,6 +14,9 @@ clickup_url: https://app.clickup.com/t/868gxmqgt
 > **Criado em**: 2026-01-06 | **Solicitante**: Junio Vitorino  
 > **Resumo**: Evoluir do sync manual para uma ponte viva MCP/ClickUp: atualizações bidirecionais (checklist, comentários, status, anexos) sem depender de variáveis locais ou passos manuais.
 
+## 🎯 Objetivo
+Estabelecer um pipeline permanente entre o MCP e o ClickUp para que checklist, comentários, status e anexos sejam atualizados automaticamente pelos scripts do kernel, sem depender de comandos manuais ou variáveis locais expostas.
+
 ## Contexto
 Depois do piloto dos sensores, o script de sync cobre apenas checklist/task `868gxmmgm`. Ainda precisamos: listar tasks, atualizar status, anexar arquivos e publicar comentários diretamente pelo MCP, orquestrando credenciais e cache local (`.ai-doc/data/clickup`).
 
@@ -60,3 +63,9 @@ Depois do piloto dos sensores, o script de sync cobre apenas checklist/task `868
 - `.ai-doc/data/analysis/insights/events/20260107-logs.json`
 - Coffee-log: `AI-INUYASHA – Integração MCP` (bundle integration_external)
 - ClickUp card `868gxmqgt` com checklist/anexos publicados automaticamente
+
+## 📜 Histórico de Alterações
+| Data | Autor | Alteração |
+| --- | --- | --- |
+| 2026-01-06 | AI-ORIONZEN | Execução do bundle `integration_external` integrando MCP ↔ ClickUp. |
+| 2026-01-07 | AI-ORIONZEN | Task documentada conforme template (Objetivo/Plano/Histórico). |

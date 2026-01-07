@@ -2759,8 +2759,8 @@ Sempre use os parciais padrão:
 3.  **Footer** (`_partial-footer.md`)  
     - Radar Global + Checklist rápido + bloco final com template/persona.  
     - Sempre reflita status de task/doc/follow-up.
-4. **Formatter automático** (`node .ai-doc/kernel/scripts/responses/format.cjs`)  
-    - Responsável por montar header + template + footer.  
+4. **Wrapper obrigatório (`npm run ai:reply`)**  
+    - Responsável por sincronizar personas/contexto e delegar ao formatter automático (header + template + footer).  
     - Aceita `--template`, `--data` (JSON com campos) e múltiplas flags `--set CHAVE=valor`.  
     - Use `--out` para salvar o resultado ou deixe sem para imprimir no stdout.
     - Presets recomendados em `templates/presets/*.json` (um para cada template).
@@ -2784,7 +2784,7 @@ Sempre use os parciais padrão:
 | Dúvida rápida / Chat | Minimal Pulse | `templates/tpl--minimal.md` |
 | Bug fix / Incident | Bug Repair Log | `templates/tpl--bugfix.md` |
 | Arquitetura / Proposta | Blueprint Proposal | `templates/tpl--proposal.md` |
-| Formatter CLI | Script | `.ai-doc/kernel/scripts/responses/format.cjs` |
+| Wrapper CLI | Script | `npm run ai:reply` (wrapper → formatter oficial) |
 
 > Sempre inicie com `> [router] Template selecionado: ...` (texto oculto ao usuário) para fins de auditoria.
 

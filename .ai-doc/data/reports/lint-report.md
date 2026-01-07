@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-07 01:51:34
+> **Data:** 2026-01-07 02:14:27
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 37 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 28 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **42** | **26** | **37** | **5** |
+| **42** | **22** | **28** | **3** |
 
 
 ---
@@ -35,8 +35,8 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 16
-    "Com Violações" : 26
+    "Conforme" : 20
+    "Com Violações" : 22
 ```
 
 
@@ -46,67 +46,6 @@ pie title Qualidade dos Docs
 ## 📝 Detalhamento
 
 ### 🚨 Top 20 Arquivos Críticos
-
-<details>
-<summary>🔴 <b>AI-JAY--TASK-20260107--playwright-changelog.md</b> [task] (2 E, 1 A)</summary>
-
-*Local: `data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
-
-**Avisos:**
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md</b> [task] (2 E, 0 A)</summary>
-
-*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md</b> [task] (2 E, 0 A)</summary>
-
-*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md</b> [task] (2 E, 0 A)</summary>
-
-*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md</b> [task] (2 E, 1 A)</summary>
-
-*Local: `data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
-
-**Avisos:**
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
-
-</details>
 
 <details>
 <summary>🔴 <b>AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md</b> [task] (2 E, 0 A)</summary>
@@ -187,6 +126,16 @@ pie title Qualidade dos Docs
 
 **Avisos:**
 - [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md</b> [task] (1 E, 0 A)</summary>
+
+*Local: `data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
 
 </details>
 
@@ -273,8 +222,48 @@ pie title Qualidade dos Docs
 
 </details>
 
+<details>
+<summary>🔴 <b>analysis--path-audit-2026-01-06T22-13-58-050Z.md</b> [analysis-finding] (1 E, 0 A)</summary>
 
-> *...e mais 6 arquivos com problemas menores.*
+*Local: `data/analysis/findings/analysis--path-audit-2026-01-06T22-13-58-050Z.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
+<summary>🔴 <b>05.md</b> [scrum-daily] (1 E, 0 A)</summary>
+
+*Local: `data/scrum/daily/2026/01/05.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
+<summary>🔴 <b>06.md</b> [scrum-daily] (1 E, 0 A)</summary>
+
+*Local: `data/scrum/daily/2026/01/06.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+<details>
+<summary>🔴 <b>01.md</b> [scrum-monthly] (1 E, 0 A)</summary>
+
+*Local: `data/scrum/monthly/2026/01.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+</details>
+
+
+> *...e mais 2 arquivos com problemas menores.*
 
 
 ---
@@ -287,13 +276,13 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 37,
-    "warningCount": 5
+    "errorCount": 28,
+    "warningCount": 3
   },
   "topViolations": [
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-      "filename": "AI-JAY--TASK-20260107--playwright-changelog.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
+      "filename": "AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
       "violations": [
         {
           "ruleId": "G002",
@@ -306,19 +295,38 @@ pie title Qualidade dos Docs
           "name": "Objetivo Definido",
           "level": "error",
           "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        }
+      ],
+      "type": "task"
+    },
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md",
+      "filename": "AI-ORIONZEN--TASK-20260105--qualidade-proativa.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
         },
         {
-          "ruleId": "T004",
-          "name": "Plano de Implementação",
+          "ruleId": "T002",
+          "name": "Seção de Contexto",
           "level": "warning",
-          "desc": "Deve ter seção de Plano/Plan/Implementação"
+          "desc": "Deve ter seção \"## Contexto\" ou similar"
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
         }
       ],
       "type": "task"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-      "filename": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-ORIONZEN--TASK-20260106--auditoria-operacional-wave-1.md",
+      "filename": "AI-ORIONZEN--TASK-20260106--auditoria-operacional-wave-1.md",
       "violations": [
         {
           "ruleId": "G002",
@@ -336,8 +344,8 @@ pie title Qualidade dos Docs
       "type": "task"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-      "filename": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md",
+      "filename": "AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md",
       "violations": [
         {
           "ruleId": "G002",
@@ -355,8 +363,8 @@ pie title Qualidade dos Docs
       "type": "task"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-      "filename": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
+      "filename": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
       "violations": [
         {
           "ruleId": "G002",
@@ -369,31 +377,6 @@ pie title Qualidade dos Docs
           "name": "Objetivo Definido",
           "level": "error",
           "desc": "Deve ter seção de Objetivo/Goal/Descrição"
-        }
-      ],
-      "type": "task"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-      "filename": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-      "violations": [
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        },
-        {
-          "ruleId": "T003",
-          "name": "Objetivo Definido",
-          "level": "error",
-          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
-        },
-        {
-          "ruleId": "T004",
-          "name": "Plano de Implementação",
-          "level": "warning",
-          "desc": "Deve ter seção de Plano/Plan/Implementação"
         }
       ],
       "type": "task"

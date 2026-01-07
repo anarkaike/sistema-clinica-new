@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { createI18n } from 'vue-i18n'
 import ServiceCategoryList from '../ServiceCategoryList.vue'
 import AppModal from '@components/ui/AppModal.vue'
 import { useAuthStore } from '@stores/auth'
@@ -14,6 +15,54 @@ vi.mock('@/services/http', () => ({
   deleteJSON: vi.fn(async () => ({ id: 1 })),
 }))
 
+const buildI18n = () =>
+  createI18n({
+    legacy: false,
+    locale: 'pt-BR',
+    messages: {
+      'pt-BR': {
+        common: {
+          loading: 'Carregando...',
+          total_records: 'Total: {count} registros',
+          no_records: 'Nenhum registro encontrado',
+          click_create_to_start: 'Clique em criar para começar',
+          cancel: 'Cancelar',
+          save: 'Salvar',
+          active: 'Ativo',
+          inactive: 'Inativo',
+          image: 'Imagem'
+        },
+        settings: {
+          tabs: {
+            proceduresCategory: 'Categorias de Procedimentos'
+          },
+          proceduresCategory: {
+            create_button: 'Cadastrar novo',
+            create_title: 'Nova categoria de procedimento',
+            create_subtitle: 'Organize seus procedimentos por categoria',
+            edit_title: 'Editar categoria de procedimento',
+            edit_subtitle: 'Atualize as informações da categoria'
+          }
+        },
+        Commons: {
+          text: {
+            sem_detalhes: 'Sem detalhes'
+          }
+        }
+      }
+    }
+  })
+
+const mountComponent = (options = {}) => {
+  const i18n = buildI18n()
+  return mount(ServiceCategoryList, {
+    global: {
+      plugins: [i18n]
+    },
+    ...options
+  })
+}
+
 describe('ServiceCategoryList', () => {
   beforeEach(() => {
     vi.mocked(getJSON).mockClear()
@@ -25,7 +74,7 @@ describe('ServiceCategoryList', () => {
   })
 
   it('renderiza botão de cadastrar e abre modal ao clicar', async () => {
-    const wrapper = mount(ServiceCategoryList, {
+    const wrapper = mountComponent({
       props: { businessUnit: { business_unit_id: 2 } },
     })
 
@@ -42,7 +91,7 @@ describe('ServiceCategoryList', () => {
   })
 
   it('chama API com business_id e filtro business_unit_id', async () => {
-    mount(ServiceCategoryList, {
+    mountComponent({
       props: { businessUnit: { business_unit_id: 2 } },
     })
 

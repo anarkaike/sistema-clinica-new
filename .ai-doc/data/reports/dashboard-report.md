@@ -1,6 +1,6 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 1/7/2026, 1:51:49 AM
+**Gerado em:** 07/01/2026, 02:18:45
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
@@ -72,44 +72,44 @@ pie title Distribuição por Status
 ### AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend
 - Status: **in_progress**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-ai-kernel-hardening
-- Atualizado em: 1/7/2026, 1:51:11 AM
+- Atualizado em: 07/01/2026, 02:12:57
 - Arquivo: `AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md`
-
-### AI-JAY--TASK-20260106--financeiro-piloto
-- Status: **in_progress**
-- Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 1/7/2026, 1:38:30 AM
-- Arquivo: `AI-JAY--TASK-20260106--financeiro-piloto.md`
-
-### AI-JAY--TASK-20260107--playwright-changelog
-- Status: **in_progress**
-- Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 1/7/2026, 12:20:01 AM
-- Arquivo: `AI-JAY--TASK-20260107--playwright-changelog.md`
-
-### AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup
-- Status: **done**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 1/6/2026, 11:29:05 PM
-- Arquivo: `AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md`
-
-### AI-ORIONZEN--TASK-20260106--docs-ia-playbook
-- Status: **in_progress**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 1/6/2026, 11:26:52 PM
-- Arquivo: `AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md`
-
-### AI-ORIONZEN--TASK-20260106--docs-paths-ssot
-- Status: **done**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 1/6/2026, 10:59:00 PM
-- Arquivo: `AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md`
 
 ### AI-ORIONZEN--TASK-20260106--orquestracao-coracoes
 - Status: **done**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 1/6/2026, 10:33:46 PM
+- Atualizado em: 07/01/2026, 02:09:50
 - Arquivo: `AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md`
+
+### AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup
+- Status: **done**
+- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 07/01/2026, 02:03:49
+- Arquivo: `AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md`
+
+### AI-ORIONZEN--TASK-20260106--docs-paths-ssot
+- Status: **done**
+- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 07/01/2026, 02:01:59
+- Arquivo: `AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md`
+
+### AI-JAY--TASK-20260107--playwright-changelog
+- Status: **in_progress**
+- Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 07/01/2026, 01:58:59
+- Arquivo: `AI-JAY--TASK-20260107--playwright-changelog.md`
+
+### AI-JAY--TASK-20260106--financeiro-piloto
+- Status: **in_progress**
+- Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 07/01/2026, 01:38:30
+- Arquivo: `AI-JAY--TASK-20260106--financeiro-piloto.md`
+
+### AI-ORIONZEN--TASK-20260106--docs-ia-playbook
+- Status: **in_progress**
+- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 06/01/2026, 23:26:52
+- Arquivo: `AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md`
 
 
 ---
