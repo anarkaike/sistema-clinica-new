@@ -1,11 +1,9 @@
 <?php
 
-use Orion\Facades\Orion;
-
 Route::middleware(['auth:sanctum', 'tenant'])
     ->prefix('api')
     ->name('{{ slug }}.')
     ->group(function () {
-        Orion::resource('{{ slug }}', \App\Http\Controllers\Api\{{ Studly }}Controller::class);
+        Route::apiResource('{{ slug }}', \App\Http\Controllers\Api\{{ Studly }}Controller::class);
         Route::post('{{ slug }}/sync', [\App\Http\Controllers\Api\{{ Studly }}Controller::class, 'sync'])->name('sync');
     });
