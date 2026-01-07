@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const PROJECT_ROOT = path.resolve(__dirname, '..', '..', '..');
+const PROJECT_ROOT = path.resolve(__dirname, '..', '..', '..', '..');
 const AI_DOC_ROOT = path.join(PROJECT_ROOT, '.ai-doc');
 const CONFIG_FILE = path.join(AI_DOC_ROOT, 'kernel', 'scripts', 'system', 'clickup-sync.config.json');
 

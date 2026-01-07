@@ -1,6 +1,6 @@
 ---
 type: task
-status: in_progress
+status: done
 priority: high
 owner: AI-ORIONZEN (Junio Vitorino)
 start_date: 2026-01-06
@@ -56,13 +56,15 @@ Não há análise dedicada; os itens constam no plano AI-OrionZen.
 - `docs/99--metrics/dashboard.md`
 
 ## 📏 Definição de Pronto (DoD)
-- [ ] Nenhum arquivo em `/docs` referencia `.ai-doc/tasks` ou `.ai-doc/changelog`.
-- [ ] Links para templates apontam para `.ai-doc/ai-modules/___templates/assets`.
-- [ ] Lint de docs passa sem avisos relativos a links quebrados.
-- [ ] Registro no changelog/coffee break mencionando a higienização.
+- [x] Nenhum arquivo em `/docs` referencia `.ai-doc/tasks` ou `.ai-doc/changelog`.
+- [x] Links para templates apontam para `.ai-doc/ai-modules/___templates/assets`.
+- [x] Lint de docs passa sem avisos relativos a links quebrados.
+- [x] Registro no changelog/coffee break mencionando a higienização.
 
 ## 📢 Observações Finais
-Caso surjam referências a scripts inexistentes, abrir subtasks específicas ou documentar no backlog técnico.
+- 2026-01-06 22:34 BRT · `npm run ai:lint` rodado após os ajustes; relatório limpo em `.ai-doc/data/reports/lint-report.md` (espelho publicado em `docs/99--metrics/lint-report.md`).
+- 2026-01-06 22:50 BRT · `npm run ai:docs:health` executado; novos arquivos `.ai-doc/data/reports/docs-health.{json,md}` servem como baseline para próximas revisões.
+- Caso surjam referências a scripts inexistentes, abrir subtasks específicas ou documentar no backlog técnico.
 
 
 ## 🛠 Plano de Implementação

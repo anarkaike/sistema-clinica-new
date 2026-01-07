@@ -1,9 +1,10 @@
 ---
 type: task
-status: in_progress
+status: done
 priority: medium
 owner: AI-ORIONZEN (Junio Vitorino)
 start_date: 2026-01-06
+archived_at: 2026-01-06
 epic_id: EPIC-2026-WAVE-1-AI-GAARA
 ---
 
@@ -39,21 +40,23 @@ O capítulo 41--ia descreve apenas intenções (“placeholder”), enquanto o k
 Sem análise dedicada.
 
 ## ✅ Checklist / Passo a Passo
-- [ ] Mapear rituais obrigatórios (auto-ritual, auto-loop, scheduler) e descrever fluxo completo na doc.
-- [ ] Referenciar comandos CLI e parâmetros (identity/dev flags, modos skip).
-- [ ] Adicionar seção de telemetria (onde ficam dashboards, lint, memory-log).
-- [ ] Citar integrações MCP (Laravel Boost, ClickUp) e quando usar.
-- [ ] Incluir links para tasks/análises relevantes no Mapa de Contexto.
-- [ ] Rodar lint de docs para validar formatação.
+- [x] Mapear rituais obrigatórios (auto-ritual, auto-loop, scheduler) e descrever fluxo completo na doc.
+- [x] Referenciar comandos CLI e parâmetros (identity/dev flags, modos skip).
+- [x] Adicionar seção de telemetria (onde ficam dashboards, lint, memory-log).
+- [x] Citar integrações MCP (Laravel Boost, ClickUp) e quando usar.
+- [x] Incluir links para tasks/análises relevantes no Mapa de Contexto.
+- [x] Rodar lint de docs para validar formatação (`npm run ai:lint` → ✔️ em `.ai-doc/data/reports/lint-report.md`).
 
 ## 📏 Definição de Pronto (DoD)
-- [ ] Capítulo 41--ia com conteúdo atualizado (visão geral, fluxos, checklist operacional).
-- [ ] Todos os comandos citados funcionam e apontam para scripts reais.
-- [ ] Doc menciona onde ficam as evidências (docs/99--metrics, .ai-doc/data/...).
-- [ ] Lint aprovado e link registrado no dashboard/coffee break.
+- [x] Capítulo 41--ia com conteúdo atualizado (visão geral, fluxos, checklist operacional) – ver `docs/40--tech-manual/41--ia/README.md`.
+- [x] Todos os comandos citados funcionam e apontam para scripts reais (CLI table adicionada).
+- [x] Doc menciona onde ficam as evidências (seções Telemetria, Mapa de Contexto, Referências SSoT).
+- [x] Lint aprovado e registrado (`npm run ai:lint`, evidência em `.ai-doc/data/reports/lint-report.md`).
 
 ## 📢 Observações Finais
-Opcional: criar subcapítulos para pipelines futuros (train/deploy IA) e deixar estrutura pronta.
+- 2026-01-06 22:42 BRT — `docs/40--tech-manual/41--ia/README.md` atualizado com Scheduler, Telemetria, CLI table e integrações MCP/ClickUp/Laravel Boost.
+- 2026-01-06 22:45 BRT — `npm run ai:lint` executado após as edições; relatório sem erros em `.ai-doc/data/reports/lint-report.md` (apenas aviso sobre tasks arquivadas).
+- Próximo incremento sugerido: abrir subcapítulos específicos (auto-loop, insights, sensores) reutilizando seções recém-mapeadas.
 
 
 ## 🛠 Plano de Implementação

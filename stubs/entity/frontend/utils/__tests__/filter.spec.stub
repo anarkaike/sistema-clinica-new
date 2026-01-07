@@ -1,0 +1,15 @@
+import { describe, it, expect } from 'vitest';
+import { apply{{ Studly }}Filters, {{ camel }}Matches } from '../filter';
+
+describe('{{ Studly }} filters', () => {
+  const sample = { {{ primary_key }}: 1 } as any;
+
+  it('matches empty term', () => {
+    expect({{ camel }}Matches(sample, '')).toBe(true);
+  });
+
+  it('filters list', () => {
+    const result = apply{{ Studly }}Filters([sample], '1');
+    expect(result.length).toBe(1);
+  });
+});

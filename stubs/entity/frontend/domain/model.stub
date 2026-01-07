@@ -1,0 +1,6 @@
+export interface {{ Studly }} {
+{{ domain_fields }}
+}
+
+export interface Create{{ Studly }}Input extends Omit<{{ Studly }}, '{{ primary_key }}'> {}
+export interface Update{{ Studly }}Input extends Partial<Create{{ Studly }}Input> {}

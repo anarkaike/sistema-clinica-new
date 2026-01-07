@@ -163,3 +163,8 @@
 - Foco: docs-paths-ssot
 - Higienização das docs finalizada: todos os paths agora apontam para .ai-doc/data/... e templates oficiais. DoD da task AI-ORIONZEN--TASK-20260106--docs-paths-ssot marcado, lint verde e relatório publicado.
 
+### 2026-01-07T01:53:51.554Z
+- Mood: 🚨 alerta
+- Foco: Reexecutar a suíte de testes e investigar casos quebrados.
+- Alerta Insights: overall risk CRITICAL. ci HIGH → Playwright falhou na suíte Dashboard | tasks HIGH → Task AI-GAARA--TASK-20260104-dashboard-regression está bloqueada aguardando logs | logs CRITICAL → Laravel registrou erro 500 na rota /api/appointments
+

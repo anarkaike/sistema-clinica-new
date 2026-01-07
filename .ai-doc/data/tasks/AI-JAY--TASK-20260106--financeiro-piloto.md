@@ -36,6 +36,98 @@ O piloto da Agenda foi concluído com fluxo end-to-end validado (`BookAppointmen
 - `app/Models/Sale.php`, `SaleItem.php`, `Transaction.php`
 - `app/Services/SaleService.php`
 
+## 🧭 Passo a Passo Detalhado (Pré-Implementação)
+
+### 1. Radiografia do estado atual
+1. **Rotas e controllers**
+   - Revisar `routes/api.php` para mapear os endpoints `sales/*` e `transactions/*`.
+   - Ler `app/Http/Controllers/Api/SaleController.php` e `TransactionController.php`, anotando cada método exposto (index/show/store/update/destroy/sync) e as dependências (Repository, Requests, Resources).
+2. **Regras de validação**
+   - Catalogar regras em `SaleRequest`, `TransactionRequest`, `SyncSalesRequest`, `SyncTransactionsRequest`.
+3. **Services & Jobs**
+   - Inspecionar `app/Services/SaleService.php` e qualquer job associado (ex.: processamento de faturamento) para entender lógica já consolidada.
+4. **Models & relacionamentos**
+   - Mapear atributos e casts de `Sale`, `SaleItem`, `Transaction` e relacionamentos (belongsTo/hasMany).
+5. **Migrations seeds**
+   - Conferir migrations `create_sales_table`, `create_sale_items_table`, `create_transactions_table` para saber colunas obrigatórias/índices.
+6. **Fluxos integrados**
+   - Identificar gatilhos que cruzam Agenda/Financeiro (ex.: listeners atuais, observers, notificações).
+
+### 2. Domain Layer (Entities, Aggregates, Value Objects)
+1. **Value Objects**
+   - Validar/reutilizar `App\Domain\Finance\ValueObjects\Money`.
+   - Criar `PaymentMethod` (enum/VO) e `InstallmentPlan` (parcelas com validação de quantidade/intervalo).
+2. **Entities**
+   - Modelar `SaleAggregate` contendo `Sale`, itens (`SaleItemCollection`) e `Money` helpers.
+   - Criar eventos de domínio `SaleRegistered` e `PaymentCaptured` (em `App\Domain\Finance\Events\`).
+3. **Interfaces de Repositório**
+   - Definir contratos ricos (`SalesRepositoryInterface`, `TransactionsRepositoryInterface`) em `App\Domain\Finance\Contracts`.
+   - Métodos esperados: `registerSale(SaleAggregate)`, `findByExternalId`, `capturePayment(TransactionData)` etc.
+
+### 3. Application Layer (Commands/Handlers/DTOs)
+1. **DTOs com spatie/laravel-data**
+   - `app/Application/Finance/Data/RegisterSaleData.php`
+   - `app/Application/Finance/Data/CapturePaymentData.php`
+2. **Commands**
+   - `RegisterSaleCommand`, `CapturePaymentCommand`, `CancelSaleCommand` (quando aplicável).
+3. **Handlers**
+   - `RegisterSaleHandler` (persistência + evento `SaleRegistered`).
+   - `CapturePaymentHandler` (integra gateway + `PaymentCaptured`).
+   - Todos sob `app/Application/Finance/Handlers`.
+4. **Controller Adapter**
+   - Atualizar `SaleController@store` para despachar `RegisterSaleCommand` via Command Bus (ou container).
+   - `TransactionController@store` passa a chamar `CapturePaymentCommand`.
+
+### 4. Infrastructure Layer
+1. **Eloquent implementations**
+   - `app/Infrastructure/Finance/Repositories/EloquentSalesRepository.php`
+   - `app/Infrastructure/Finance/Repositories/EloquentTransactionsRepository.php`
+2. **Gateways/Clients**
+   - `app/Infrastructure/Finance/Gateways/PaymentGatewayInterface`
+   - Adapters para Evolution API / adquirentes (mock para piloto).
+3. **Outbox + Eventos**
+   - Registrar eventos em `.ai-doc/data/changelog/changelog.json`.
+   - Implementar dispatch para fila (listeners em `app/Listeners/Finance`).
+4. **Bindings**
+   - Atualizar `AppServiceProvider` (ou provider específico) para registrar contratos → implementações.
+
+### 5. Integrações e Telemetria
+1. **Queue/Listeners**
+   - Listener `NotifyAgendaOfSaleRegistered`.
+   - Listener `SyncPaymentStatus`.
+2. **Telemetria**
+   - Métricas básicas (`sales_registered_total`, `payment_captured_latency_ms`) via logs ou `insights`.
+   - Registrar eventos manualmente com `npm run ai:insights:add-event`.
+
+### 6. Testes
+1. **Unit Tests**
+   - `tests/Unit/Domain/Finance/MoneyTest.php` (casos adicionais).
+   - `tests/Unit/Application/Finance/RegisterSaleHandlerTest.php`.
+2. **Feature Tests**
+   - `tests/Feature/Api/Finance/RegisterSaleTest.php` cobrindo fluxo `/sales`.
+3. **E2E opcional**
+   - Atualizar Playwright/Flows quando interface estiver disponível.
+
+### 7. Documentação & Rollout
+1. **Docs**
+   - Atualizar `docs/40--tech-manual/40--entities/finance.md` com o novo fluxo.
+   - Acrescentar seção no `docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/README.md` explicando Domain/Application/Infrastructure do Financeiro.
+2. **Changelog**
+   - Inserir entrada em `.ai-doc/data/changelog/changelog.json`.
+3. **Rituais**
+   - Registrar no `memory-log`/coffee-break após deploy local.
+4. **ClickUp**
+   - Adicionar checklist/resumo no card relacionado.
+
+## ✅ Checklist Final (Execução)
+- [ ] (1) Radiografia completa da stack atual registrada na seção de Observações (rotas, controllers, services, models, migrations).
+- [ ] (2) Definir/implementar VOs e eventos de domínio (`Money`, `PaymentMethod`, `InstallmentPlan`, `SaleRegistered`, `PaymentCaptured`).
+- [ ] (3) Criar DTOs + Commands + Handlers (`RegisterSale*`, `CapturePayment*`) e adaptar controllers.
+- [ ] (4) Implementar repositórios Eloquent e gateways sob `App\Infrastructure\Finance`.
+- [ ] (5) Configurar listeners/outbox e registrar métricas/insights.
+- [ ] (6) Cobrir o fluxo com testes unitários e feature (Unit: handlers/VOs; Feature: POST /sales).
+- [ ] (7) Atualizar documentação técnica + changelog + registros rituais.
+
 ## 📚 Contexto Herdado (Análise)
 Resumo do plano Financeiro no diagnóstico:
 1. Escopo: ciclo `Sale → SaleItem → Transaction`, priorizando `POST /sales` e integrações Agenda → Financeiro.
@@ -46,16 +138,16 @@ Resumo do plano Financeiro no diagnóstico:
 
 ## ✅ Checklist / Passo a Passo
 ### 1. Diagnóstico e inventário
-- [ ] Mapear rotas atuais (`SaleController`, `TransactionController`) e dependências (services, jobs, observers).
-- [ ] Documentar entidades/relacionamentos a partir das migrations (`sales`, `sale_items`, `transactions`).
+- [x] Mapear rotas atuais (`SaleController`, `TransactionController`) e dependências (services, jobs, observers).
+- [x] Documentar entidades/relacionamentos a partir das migrations (`sales`, `sale_items`, `transactions`).
 
 ### 2. Modelagem de Domain Layer
-- [ ] Definir interfaces de repositório (`SalesRepositoryInterface`, `TransactionsRepositoryInterface`) com métodos significativos.
-- [ ] Criar Value Objects (`Money`, `PaymentMethod`, `InstallmentPlan`) com validações básicas (currency, método, parcelamento).
-- [ ] Criar eventos de domínio `SaleRegistered`, `PaymentCaptured`.
+- [x] Definir interfaces de repositório (`SalesRepositoryInterface`, `TransactionsRepositoryInterface`) com métodos significativos.
+- [x] Criar Value Objects (`Money`, `PaymentMethod`, `InstallmentPlan`) com validações básicas (currency, método, parcelamento).
+- [x] Criar eventos de domínio `SaleRegistered`, `PaymentCaptured`.
 
 ### 3. Application Layer (Commands/Handlers)
-- [ ] Criar DTO `RegisterSaleData` (usando `spatie/laravel-data`).
+- [x] Criar DTO `RegisterSaleData` (usando `spatie/laravel-data`).
 - [ ] Implementar `RegisterSaleCommand` + `RegisterSaleHandler` (persistência + disparo de eventos/outbox).
 - [ ] Adicionar `CapturePaymentCommand` (gateway/conciliação) com handler dedicado.
 - [ ] Atualizar controllers (`SaleController`) para usar handlers em vez de services diretos.

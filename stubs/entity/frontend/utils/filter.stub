@@ -1,0 +1,11 @@
+import type { {{ Studly }} } from '../domain/model';
+
+export function {{ camel }}Matches(entity: {{ Studly }}, term?: string): boolean {
+  const t = term?.trim().toLowerCase() ?? '';
+  if (!t) return true;
+  return JSON.stringify(entity).toLowerCase().includes(t);
+}
+
+export function apply{{ Studly }}Filters(list: {{ Studly }}[], term?: string): {{ Studly }}[] {
+  return list.filter((item) => {{ camel }}Matches(item, term));
+}
