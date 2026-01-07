@@ -36,5 +36,5 @@ Lista de débitos técnicos, refatorações desejadas e melhorias arquiteturais 
 *   [ ] Criar testes E2E para fluxo de agendamento.
 
 ## 🤝 Priorização
-Itens aqui são puxados para [Fila de Tasks](../../.ai-doc/data/tasks/README.md) conforme a capacidade do time técnico.
+Itens aqui são priorizados junto com o time técnico via `npm run ai:tasks:view -- --status backlog` (ou workflow `/go-task`). Use o comando para abrir o painel SSoT em `.ai-doc/data/tasks/` e copiar o link oficial ao criar/atualizar cada item.
 
