@@ -5,11 +5,6 @@ import SettingsPage from '../SettingsPage.vue'
 import CompanySettingsTab from '../tabs/CompanySettingsTab.vue'
 import ApiKeysSettingsTab from '../tabs/ApiKeysSettingsTab.vue'
 
-vi.mock('@inertiajs/vue3', () => ({
-  usePage: () => ({ props: { auth: { user: { id: 1, name: 'Teste', business_id: 1 } } } }),
-  router: { visit: vi.fn(), get: vi.fn(), post: vi.fn(), put: vi.fn(), delete: vi.fn() }
-}))
-
 describe('SettingsPage URL sync with tab', () => {
   it('lê ?tab da URL ao montar e seleciona a aba', async () => {
     window.history.replaceState({}, '', '/configuracoes?tab=empresa')

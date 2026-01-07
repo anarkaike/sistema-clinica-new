@@ -1,18 +1,71 @@
 <template>
   <div>
-    <h1>{{ StudlyPlural }}</h1>
-    <ul>
-      <li v-for="item in items" :key="item.{{ primary_key }}">
-        {{ '{{' }} item | json {{ '}}' }}
-      </li>
-    </ul>
+    <ListCard
+      :items="items"
+      key-field="id"
+      v-model:expandedMap="expanded"
+      :emptyState="emptyStateConfig"
+    >
+      <template #item="{ item }">
+        <ListEntityItem :initials="(String(item?.name || item?.id || '').slice(0,2).toUpperCase())" :title="String(item?.name || item?.id || '')" :subtitle="String(item?.description || '')" />
+      </template>
+      <template #empty-actions>
+        <CreateUpdateButton
+          :label="t('{{ slug }}.emptyState.actionButton')"
+          icon="Plus"
+          @click="handleCreate"
+        />
+      </template>
+    </ListCard>
   </div>
 </template>
 
-<script setup lang="ts">
-import { computed } from 'vue';
-import { {{ camel }}Queries } from '../data/queries';
+<script setup>
+import ListCard from '@components/lists/ListCard.vue'
+import ListEntityItem from '@components/lists/ListEntityItem.vue'
+import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
+import { ref, computed, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useList{{ StudlyPlural }} } from '../data/queries'
+import { use{{ StudlyPlural }}Catalog } from '../catalog/{{ slug }}.store'
+import { storeToRefs } from 'pinia'
+import { pinia } from '@/stores'
+import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
+import { {{ camel }}Matches, scopeByBusiness } from '../utils/filter'
 
-const listQuery = {{ camel }}Queries.useList();
-const items = computed(() => listQuery.data?.value ?? []);
+const { t } = useI18n()
+
+const props = defineProps({
+  businessId: { type: Number, required: true },
+  search: { type: String, default: '' },
+  searchLive: { type: String, default: '' },
+  page: { type: Number, default: 1 },
+  per_page: { type: Number, default: 10 },
+  filters: { type: Object, default: () => ({}) },
+  onCreate: { type: Function, default: null }
+})
+
+const emptyStateConfig = computed(() => ({
+  title: t('{{ slug }}.emptyState.title'),
+  description: t('{{ slug }}.emptyState.description'),
+  icon: 'Menu'
+}))
+
+const handleCreate = () => { if (props.onCreate) props.onCreate() }
+
+const expanded = ref({})
+const params = computed(() => ({ search: props.search, page: props.page, per_page: props.per_page, filters: props.filters }))
+const query = useList{{ StudlyPlural }}(props.businessId, params)
+const store = use{{ StudlyPlural }}Catalog(pinia)
+const { records } = storeToRefs(store)
+const { items } = useFilteredPagedList(records, {
+  businessIdRef: computed(() => props.businessId),
+  searchRef: computed(() => props.searchLive),
+  pageRef: computed(() => props.page),
+  perPageRef: computed(() => props.per_page),
+  matchFn: {{ camel }}Matches,
+  scopeFn: (arr, bid) => scopeByBusiness(arr, bid)
+})
+
+watch([() => props.businessId, params], () => { try { query.refetch?.() } catch {} }, { immediate: true })
 </script>

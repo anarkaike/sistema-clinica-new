@@ -1,7 +1,4 @@
-import { createCatalogStore } from '@common/catalog/catalogFactory';
-import { {{ camel }}Keys } from '../data/keys';
+import { createCatalogStore } from '@common/catalog/catalogFactory'
+import { keyToString } from '../data/keys'
 
-export const use{{ Studly }}Catalog = createCatalogStore({
-  entity: '{{ slug }}',
-  keys: {{ camel }}Keys,
-});
+export const use{{ StudlyPlural }}Catalog = createCatalogStore<any>('{{ slug }}', 'catalog.{{ slug }}', keyToString)

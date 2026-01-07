@@ -89,4 +89,5 @@ Lógica de negócio complexa, integrações externas e operações que envolvem 
 | **[Multi-Tenancy](multi-tenancy.md)** | Isolamento de dados por Business. |
 | **[Finance Outbox Dispatcher](finance-outbox.md)** | Outbox do contexto Financeiro com telemetria. |
 | **[Agenda · Booking Flow](agenda-booking.md)** | Como Domain/Application/Infra cooperam no agendamento. |
+| **[Agenda · Notifications Flow](notifications.md)** | Notificações internas via NotificationService + observers. |
 | **[Integrations · Mail Provider](integrations-mail.md)** | Contrato e providers Mailersend (HTTP/SDK). |

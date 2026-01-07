@@ -25,4 +25,11 @@ class FinanceEventOutboxFactory extends Factory
             'last_error' => null,
         ];
     }
+
+    public function pastAvailable(): self
+    {
+        return $this->state(fn () => [
+            'available_at' => now()->subMinute(),
+        ]);
+    }
 }

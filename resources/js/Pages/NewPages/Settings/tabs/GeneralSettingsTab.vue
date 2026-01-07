@@ -5,28 +5,28 @@
       <Card :title="t('settings.brandIdentity')" class="!w-full ">
         <div v-if="!loading" class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="md:col-span-1">
-            <FormField 
-              name="business.name" 
-              id="business_name" 
-              :label="t('settings.corporateName')" 
-              type="text" 
+            <FormField
+              name="business.name"
+              id="business_name"
+              :label="t('settings.corporateName')"
+              type="text"
               theme="light"
               icon-left="Building"
-              v-model:value="formData.business.name" 
+              v-model:value="formData.business.name"
               :help="serverErrors['business.name']?.[0]"
               :validateStatus="serverErrors['business.name'] ? 'error' : ''"
               :min-width="0"
             />
           </div>
           <div class="md:col-span-1">
-            <FormField 
-              name="business.domain" 
-              id="business_domain" 
-              :label="t('settings.domain')" 
-              type="text" 
+            <FormField
+              name="business.domain"
+              id="business_domain"
+              :label="t('settings.domain')"
+              type="text"
               theme="light"
               icon-left="Globe"
-              v-model:value="formData.business.domain" 
+              v-model:value="formData.business.domain"
               :help="serverErrors['business.domain']?.[0]"
               :validateStatus="serverErrors['business.domain'] ? 'error' : ''"
               :min-width="0"
@@ -96,7 +96,7 @@
           <div class="space-y-4" :class="formData.business.colors.bgLoginClasses">
               <div class="order-3 space-y-2">
                 <label class="text-xs text-neutral-500">{{$t('NewPages.Settings.Tabs.GeneralSettingsTab.label.fundo_do_login')}}</label>
-                <BackgroundPicker 
+                <BackgroundPicker
                     v-model:modelValue="formData.business.colors.bgLogin"
                     v-model:fileList="loginBgFiles"
                     v-model:modalClasses="formData.business.colors.bgLoginClasses"
@@ -171,6 +171,7 @@ const props = defineProps({
 const emit = defineEmits(['save'])
 const auth = useAuthStore(pinia)
 const serverErrors = ref({})
+let skipNextAutoSave = false
 
 // Estrutura reativa centralizada conforme solicitado
 const formData = ref({
@@ -238,7 +239,7 @@ const loginBgFiles = ref([])
 
 const loginPreviewStyle = computed(() => {
   const bgColor = formData.value.business?.colors?.bgLogin || {}
-  
+
   // Debug Log
   console.log('[GeneralSettingsTab] loginPreviewStyle re-computing', JSON.parse(JSON.stringify(bgColor)));
 
@@ -415,10 +416,14 @@ async function saveAll() {
   // Limpeza ou formatação se necessário antes do envio
   await autoModules.businesses.api.update(businessId.value, payload)
   console.log('Save: success', payload)
-  router.reload({ only: ['branding'], preserveScroll: true, preserveState: true })
+  if (typeof window !== 'undefined' && router?.reload) {
+    router.reload({ only: ['branding'], preserveScroll: true, preserveState: true })
+  } else {
+    console.debug('Skipping router.reload outside browser environment')
+  }
 }
 
-const debouncedSave = debounce(async () => {
+async function runSaveWithHandling() {
   try {
     await saveAll()
   } catch (e) {
@@ -427,21 +432,38 @@ const debouncedSave = debounce(async () => {
       serverErrors.value = e.response.data.errors
     }
   }
-}, 700)
+}
+
+const debouncedSave = debounce(runSaveWithHandling, 700)
+const debouncedColorSave = debounce(runSaveWithHandling, 300)
 
 watch(() => formData.value.business, (newVal, oldVal) => {
   if (page.props.branding) {
     if (newVal.colors) page.props.branding.colors = { ...newVal.colors }
     if (newVal.name) page.props.branding.name = newVal.name
   }
+  if (skipNextAutoSave) {
+    skipNextAutoSave = false
+    return
+  }
   debouncedSave()
 }, { deep: true })
+
+function onColorChange(colorKey, nextValue) {
+  const colors = formData.value.business.colors || {}
+  if (!colorKey || typeof colors[colorKey] === 'undefined') return
+  if (colors[colorKey] === nextValue) return
+
+  colors[colorKey] = nextValue
+  skipNextAutoSave = true
+  debouncedColorSave()
+}
 
 function onSave() {
   emit('save')
 }
 
-defineExpose({ saveAll })
+defineExpose({ saveAll, onColorChange })
 
 // Handlers de Upload
 function handleLogoUploaded(payload) {

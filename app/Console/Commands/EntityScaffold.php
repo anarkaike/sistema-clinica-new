@@ -205,6 +205,10 @@ class EntityScaffold extends Command
         $syncValidation .= "            'exclude_ids' => 'nullable|array',\n";
         $syncValidation .= "            'exclude_ids.*' => 'integer',";
 
+        $assertBusinessId = $bp->isBusinessScoped()
+            ? "        \$response->assertJsonPath('data.business_id', \$user->business_id);\n"
+            : '';
+
         $relationsStr = implode("\n\n", $bp->relations());
         $testPayload = $this->buildTestPayload($fields, $bp->isBusinessScoped());
 
@@ -212,7 +216,9 @@ class EntityScaffold extends Command
             '{{ Studly }}' => $bp->studlyName(),
             '{{ StudlyPlural }}' => $bp->studlyPlural(),
             '{{ camel }}' => $bp->camelName(),
+            '{{ camelPlural }}' => Str::camel($bp->studlyPlural()),
             '{{ slug }}' => $bp->slug(),
+            '{{ slugKebab }}' => Str::kebab($bp->slug()),
             '{{ table }}' => $bp->table(),
             '{{ primary_key }}' => $bp->primaryKey(),
             '{{ incrementing }}' => $bp->isIncrementingPrimary() ? 'true' : 'false',
@@ -246,6 +252,7 @@ class EntityScaffold extends Command
             '{{ factory_fields }}' => $factoryFields,
             '{{ relations }}' => $relationsStr ? "\n".$relationsStr : '',
             '{{ test_payload }}' => $testPayload,
+            '{{ assert_business_id }}' => $assertBusinessId,
         ];
 
         return $repl;

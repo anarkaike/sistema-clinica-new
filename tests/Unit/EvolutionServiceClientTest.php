@@ -80,7 +80,7 @@ class EvolutionServiceClientTest extends TestCase
 
         Http::assertSent(function ($request) {
             return $request->hasHeader('apikey', 'TEST_TOKEN')
-                && ! $request->hasHeader('X-Idempotency-Key');
+                && $request->hasHeader('X-Idempotency-Key');
         });
     }
 }

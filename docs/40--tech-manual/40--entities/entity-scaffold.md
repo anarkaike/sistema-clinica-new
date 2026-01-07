@@ -24,3 +24,28 @@
 ## Anotações
 - Providers/rotas geradas ficam em `app/Providers/{Entity}ServiceProvider.php` e `routes/generated/{slug}.php` (importe se necessário).
 - Normalização do `data/api` usa os campos do blueprint; ajuste manual se houver campos computados.
+
+---
+
+## Utilitários de inspeção & manutenção
+
+| Comando | Descrição | Exemplos |
+| --- | --- | --- |
+| `php artisan entity:describe {slug} [--json]` | Resumo rápido com camadas, campos, relações e sugestões. | `php artisan entity:describe services` |
+| `php artisan entity:diff {slug} [--json]` | Mostra apenas divergências (arquivos ausentes, campos/relations faltando). Ideal antes de refatorar. | `php artisan entity:diff users` |
+| `php artisan entity:lint {slug \| --all} [--ci] [--json]` | Valida pendências usando o relatório. Retorna `exit 1` com `--ci` se existir algo ausente/issue. | `php artisan entity:lint --all --ci` |
+| `php artisan entity:report {slug \| --all} [--issues] [--output=path.html]` | Exporta o diagnóstico em HTML (usa `entity:status --html`). | `php artisan entity:report services --output=storage/app/services.html` |
+| `php artisan entity:open {slug} [--layer=controller]` | Exibe todos os paths gerados ou apenas o arquivo de uma camada específica. | `php artisan entity:open service_packages --layer=feature` |
+| `php artisan entity:playbook {slug} [--md]` | Guia acionável com pendências agrupadas (arquivos/campos/relations) e sugestões. | `php artisan entity:playbook services --md` |
+| `php artisan entity:stub-tests {slug} [--frontend] [--backend] [--force]` | Cria testes mínimos (Vitest/Feature) apenas para o que estiver faltando (`--force` recria). | `php artisan entity:stub-tests service_packages --frontend` |
+| `php artisan entity:fill-missing {slug?} [--force]` | Gera blueprint mínimo + stubs implementados para arquivos ausentes (pode apontar para uma entidade específica). | `php artisan entity:fill-missing utilities` |
+
+> **Dica:** todos esses comandos reutilizam o mesmo relatório interno do `entity:status`. Se o status estiver desatualizado, rode-o primeiro com `--json` ou `--html` para conferir.
+
+### `entity:status` — novas flags úteis
+
+- `--issues`: compacta a saída para mostrar apenas ausentes/issue.
+- `--table=nome_tabela`: foca em uma tabela específica quando a migration cria várias.
+- `--all --json`: varredura completa pronta para CI.
+- `--html`: gera a saída colorida em HTML (usado pelo `entity:report`).
+- `--ci`: devolve `exit 1` automaticamente se houver pendências (compatível com `--json` ou `--html`).

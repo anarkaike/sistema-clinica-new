@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Jobs\ProcessFinanceOutboxJob;
 use Illuminate\Console\Command;
 
+// 📘 Docs: docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/finance-outbox.md
 class ProcessFinanceOutboxCommand extends Command
 {
     protected $signature = 'finance:outbox:process {--chunk= : Override default chunk size}';

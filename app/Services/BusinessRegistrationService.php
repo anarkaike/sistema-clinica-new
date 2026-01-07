@@ -43,15 +43,17 @@ class BusinessRegistrationService
                 throw new \InvalidArgumentException('Invalid plan_id');
             }
 
-            $business = Business::create([
-                'market_vertical_id' => $payload['business']['market_vertical_id'] ?? $mvId,
-                'name' => $payload['business']['name'],
-                'plan_id' => $planId,
-                'domain' => $payload['business']['domain'] ?? null,
-                'slug' => $payload['business']['slug'] ?? Str::slug($payload['business']['name']),
-                'colors' => $payload['business']['colors'] ?? null,
-                'images' => $payload['business']['images'] ?? null,
-            ]);
+            $business = Business::withoutEvents(function () use ($payload, $mvId, $planId) {
+                return Business::create([
+                    'market_vertical_id' => $payload['business']['market_vertical_id'] ?? $mvId,
+                    'name' => $payload['business']['name'],
+                    'plan_id' => $planId,
+                    'domain' => $payload['business']['domain'] ?? null,
+                    'slug' => $payload['business']['slug'] ?? Str::slug($payload['business']['name']),
+                    'colors' => $payload['business']['colors'] ?? null,
+                    'images' => $payload['business']['images'] ?? null,
+                ]);
+            });
 
             $unit = BusinessUnit::create([
                 'business_id' => $business->getKey(),

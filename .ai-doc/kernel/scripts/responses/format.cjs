@@ -12,6 +12,7 @@ const { execSync } = require('child_process');
 const { generateAutoConsciousness } = require('./auto-consciousness.cjs');
 
 const rootDir = path.resolve(__dirname, '../../../..');
+const manifest = require(path.join(rootDir, '.ai-doc/ai-package.json'));
 const responsesDir = path.join(rootDir, '.ai-doc/ai-modules/___responses');
 const templatesDir = path.join(responsesDir, 'templates');
 
@@ -124,7 +125,8 @@ function loadData(opts) {
     payload = enrichWithSensors(payload);
     payload = enrichWithContext(payload);
     payload = enrichWithPersonaPanel(payload);
-    return enrichWithAutoMode(payload);
+    payload = enrichWithAutoMode(payload);
+    return applyDefaults(payload);
 }
 
 function ensureAutoConsciousness(payload) {
@@ -142,6 +144,18 @@ function ensureAutoConsciousness(payload) {
         }
     });
 
+    return payload;
+}
+
+function applyDefaults(payload) {
+    payload.STYLE_MOOD = payload.STYLE_MOOD || '😀/🚀';
+    payload.STYLE_FORMAT = payload.STYLE_FORMAT || 'Markdown conciso';
+    payload.STYLE_FALLBACK_FLAG = payload.STYLE_FALLBACK_FLAG || 'Não';
+    payload.KERNEL_VERSION = payload.KERNEL_VERSION || manifest.system_version || 'v4.x';
+    payload.PROJECT_HEALTH = payload.PROJECT_HEALTH || '_Indefinido_';
+    payload.ENVIRONMENT = payload.ENVIRONMENT || process.env.NODE_ENV || 'local';
+    payload.IDE_NAME = payload.IDE_NAME || process.env.IDE_NAME || 'Windsurf';
+    payload.CONTEXT_SOURCES = payload.CONTEXT_SOURCES || '_Não registrado_';
     return payload;
 }
 

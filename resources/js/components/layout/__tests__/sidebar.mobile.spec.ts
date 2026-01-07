@@ -3,11 +3,6 @@ import { nextTick, defineComponent } from 'vue'
 import Sidebar from '../Sidebar.vue'
 import AppShell from '../AppShell.vue'
 
-vi.mock('@inertiajs/vue3', () => ({
-  usePage: () => ({ props: { auth: { user: { name: 'Teste' } } } }),
-  router: { post: vi.fn(), visit: vi.fn() }
-}))
-
 describe('Sidebar mobile overlay', () => {
   it('usa fixed e w-64 quando não colapsado (mobile)', () => {
     const wrapper = mount(Sidebar, { props: { items: [], collapsed: false } })

@@ -1,11 +1,14 @@
-import type { {{ Studly }} } from '../domain/model';
+import { normalizeText } from '@utils/text'
 
-export function {{ camel }}Matches(entity: {{ Studly }}, term?: string): boolean {
-  const t = term?.trim().toLowerCase() ?? '';
-  if (!t) return true;
-  return JSON.stringify(entity).toLowerCase().includes(t);
+export function normalize(val: any) { return normalizeText(val) }
+
+export function {{ camel }}Matches(e: any, term?: string): boolean {
+  const t = normalize(term)
+  if (!t) return true
+  return JSON.stringify(e ?? '').toLowerCase().includes(String(t).toLowerCase())
 }
 
-export function apply{{ Studly }}Filters(list: {{ Studly }}[], term?: string): {{ Studly }}[] {
-  return list.filter((item) => {{ camel }}Matches(item, term));
+export function scopeByBusiness(items: any[], businessId: number) {
+  if (!businessId) return items
+  return items.filter(e => e?.business_id == null || e?.business_id === businessId)
 }

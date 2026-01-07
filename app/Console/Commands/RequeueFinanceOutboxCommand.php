@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\FinanceEventOutbox;
 use Illuminate\Console\Command;
 
+// 📘 Docs: docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/finance-outbox.md
 class RequeueFinanceOutboxCommand extends Command
 {
     protected $signature = 'finance:outbox:requeue

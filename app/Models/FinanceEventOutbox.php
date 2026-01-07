@@ -61,11 +61,12 @@ class FinanceEventOutbox extends Model
         ])->save();
     }
 
-    public function markFailed(Throwable $throwable): void
+    public function markFailed(Throwable $throwable, ?CarbonInterface $nextAttemptAt = null): void
     {
         $this->forceFill([
             'status' => 'failed',
             'last_error' => Str::limit($throwable->getMessage(), 2000),
+            'available_at' => $nextAttemptAt ?? now()->addMinutes(1),
         ])->save();
     }
 }
