@@ -146,16 +146,7 @@ class EntityFillMissing extends Command
         }
 
         $ext = pathinfo($path, PATHINFO_EXTENSION);
-        $content = '';
-        if ($ext === 'php') {
-            $content = "<?php\n\n// TODO: implementar {$label}\n";
-        } elseif (in_array($ext, ['ts', 'js'])) {
-            $content = "// TODO: implementar {$label}\n";
-        } elseif ($ext === 'vue') {
-            $content = "<template>\n</template>\n<script setup lang=\"ts\">\n// TODO: implementar {$label}\n</script>\n";
-        } else {
-            $content = '';
-        }
+        $content = $this->buildStubContent($path, $label, $ext);
 
         File::put($path, $content);
 
@@ -165,5 +156,255 @@ class EntityFillMissing extends Command
     protected function guessPrimaryKey(string $slug): string
     {
         return Str::snake(Str::singular($slug)).'_id';
+    }
+
+    protected function buildStubContent(string $path, string $label, string $ext): string
+    {
+        if ($ext === 'php') {
+            $namespace = $this->guessPhpNamespace($path);
+            $class = $this->guessPhpClass($path);
+
+            // ServiceProvider
+            if (str_contains($path, 'Providers') && str_ends_with($class, 'ServiceProvider')) {
+                return <<<PHP
+<?php
+
+namespace {$namespace};
+
+use Illuminate\\Support\\ServiceProvider;
+
+class {$class} extends ServiceProvider
+{
+    public function register(): void
+    {
+        //
+    }
+
+    public function boot(): void
+    {
+        //
+    }
+}
+
+PHP;
+            }
+
+            // Controller
+            if (str_contains($path, 'Http/Controllers')) {
+                return <<<PHP
+<?php
+
+namespace {$namespace};
+
+use App\\Http\\Controllers\\Controller;
+use Illuminate\\Http\\Request;
+
+class {$class} extends Controller
+{
+    public function index(Request \$request)
+    {
+        // TODO: implementar {$label}
+        return response()->json([]);
+    }
+}
+
+PHP;
+            }
+
+            // Policy
+            if (str_contains($path, 'Policies')) {
+                return <<<PHP
+<?php
+
+namespace {$namespace};
+
+use App\\Models\\User;
+
+class {$class}
+{
+    public function viewAny(User \$user): bool { return true; }
+    public function view(User \$user, \$model): bool { return true; }
+    public function create(User \$user): bool { return true; }
+    public function update(User \$user, \$model): bool { return true; }
+    public function delete(User \$user, \$model): bool { return true; }
+}
+
+PHP;
+            }
+
+            // Model
+            if (str_contains($path, 'app/Models')) {
+                return <<<PHP
+<?php
+
+namespace {$namespace};
+
+use Illuminate\\Database\\Eloquent\\Model;
+
+class {$class} extends Model
+{
+    protected \$guarded = [];
+}
+
+PHP;
+            }
+
+            // Resource / Collection
+            if (str_contains($path, 'Http/Resources')) {
+                return <<<PHP
+<?php
+
+namespace {$namespace};
+
+use Illuminate\\Http\\Resources\\Json\\JsonResource;
+
+class {$class} extends JsonResource
+{
+    public function toArray(\$request): array
+    {
+        return parent::toArray(\$request);
+    }
+}
+
+PHP;
+            }
+
+            // Request
+            if (str_contains($path, 'Http/Requests')) {
+                return <<<PHP
+<?php
+
+namespace {$namespace};
+
+use Illuminate\\Foundation\\Http\\FormRequest;
+
+class {$class} extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [];
+    }
+}
+
+PHP;
+            }
+
+            // Observer
+            if (str_contains($path, 'Observers')) {
+                return <<<PHP
+<?php
+
+namespace {$namespace};
+
+class {$class}
+{
+    // TODO: implementar observer {$label}
+}
+
+PHP;
+            }
+
+            // Factory
+            if (str_contains($path, 'database/factories')) {
+                return <<<PHP
+<?php
+
+namespace {$namespace};
+
+use Illuminate\\Database\\Eloquent\\Factories\\Factory;
+
+class {$class} extends Factory
+{
+    public function definition(): array
+    {
+        return [
+            //
+        ];
+    }
+}
+
+PHP;
+            }
+
+            // Seeder
+            if (str_contains($path, 'database/seeders')) {
+                return <<<PHP
+<?php
+
+namespace {$namespace};
+
+use Illuminate\\Database\\Seeder;
+
+class {$class} extends Seeder
+{
+    public function run(): void
+    {
+        //
+    }
+}
+
+PHP;
+            }
+
+            // Default PHP stub
+            return <<<PHP
+<?php
+
+namespace {$namespace};
+
+class {$class}
+{
+    // TODO: implementar {$label}
+}
+
+PHP;
+        }
+
+        if (in_array($ext, ['ts', 'js'])) {
+            return "// TODO: implementar {$label}\nexport default {};\n";
+        }
+
+        if ($ext === 'vue') {
+            return <<<VUE
+<template>
+  <div class="placeholder">TODO: implementar {$label}</div>
+</template>
+
+<script setup lang="ts">
+// TODO: implementar {$label}
+</script>
+
+<style scoped>
+.placeholder {
+  padding: 16px;
+  border: 1px dashed #ccc;
+}
+</style>
+VUE;
+        }
+
+        return '';
+    }
+
+    protected function guessPhpNamespace(string $path): string
+    {
+        $relative = Str::after($path, base_path().'/');
+        $parts = explode('/', $relative);
+        array_pop($parts); // remove filename
+        $nsParts = collect($parts)
+            ->map(fn ($p) => $p === 'app' ? 'App' : Str::studly($p))
+            ->all();
+
+        return implode('\\', $nsParts);
+    }
+
+    protected function guessPhpClass(string $path): string
+    {
+        return Str::studly(Str::beforeLast(basename($path), '.php'));
     }
 }
