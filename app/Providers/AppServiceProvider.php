@@ -106,6 +106,7 @@ class AppServiceProvider extends ServiceProvider
                 \App\Console\Commands\EntityScaffold::class,
                 \App\Console\Commands\EntityStatus::class,
                 \App\Console\Commands\EntityCli::class,
+                \App\Console\Commands\EntityFillMissing::class,
                 \App\Console\Commands\ProcessFinanceOutboxCommand::class,
                 \App\Console\Commands\RequeueFinanceOutboxCommand::class,
             ]);
