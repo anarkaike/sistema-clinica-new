@@ -21,7 +21,13 @@ author: Sistema Clínica Team
 Base de conhecimento para erros que já foram diagnosticados e resolvidos, ou limitações conhecidas do sistema.
 
 ## 🐛 Como reportar
-Use o template `TPL--TASK--bug-fix.md` em `.ai-doc/ai-modules/___templates/assets/` e registre a task diretamente em `.ai-doc/data/tasks/`. Quando resolvidos e documentados, mova para cá se for um conhecimento útil de longo prazo.
+1. No repositório local, use o template `TPL--TASK--bug-fix.md` (pasta `.ai-doc/ai-modules/___templates/assets/`) para documentar o erro.  
+2. Gere/atualize a task via CLI:  
+   ```bash
+   npm run ai:tasks:view -- --status inbox
+   ```  
+   ou abra o workflow `/go-task` para criar o card no SSoT (`.ai-doc/data/tasks/`) sem acessar o diretório manualmente.  
+3. Depois de resolvido e publicado (ClickUp + changelog), registre o resumo neste capítulo se o aprendizado for duradouro.
 
 ## 📚 Catálogo de Erros
 

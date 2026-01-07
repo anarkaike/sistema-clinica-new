@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 
 class EntityStatus extends Command
 {
-    protected $signature = 'entity:status {slug? : Slug da entidade (ex.: products)} {--json : Retorna em JSON} {--all : Varre todas as entidades conhecidas} {--table= : Nome da tabela a focar quando a migration possui múltiplas} {--issues : Mostra apenas pendências} {--ci : Retorna código de erro se existirem pendências}';
+    protected $signature = 'entity:status {slug? : Slug da entidade (ex.: products)} {--json : Retorna em JSON} {--html : Retorna em HTML} {--all : Varre todas as entidades conhecidas} {--table= : Nome da tabela a focar quando a migration possui múltiplas} {--issues : Mostra apenas pendências} {--ci : Retorna código de erro se existirem pendências}';
 
     protected $description = 'Mostra o mapa completo dos arquivos de uma entidade e diagnostica pendências.';
 
@@ -123,6 +123,9 @@ class EntityStatus extends Command
             $this->line(json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
             return $this->option('ci') && $this->hasIssues($report) ? 1 : 0;
+        } elseif ($this->option('html')) {
+            $this->line($this->renderHtml($report, $issuesOnly));
+            return $this->option('ci') && $this->hasIssues($report) ? 1 : 0;
         }
 
         $this->info("Diagnóstico da entidade: {$report['entity']} ({$report['slug']})");
@@ -228,6 +231,12 @@ class EntityStatus extends Command
             $this->line(json_encode($reports->values(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
             return $ci && $reports->contains(fn ($r) => $this->hasIssues($r)) ? 1 : 0;
+        } elseif ($this->option('html')) {
+            $html = $reports
+                ->map(fn ($r) => $this->renderHtml($r, $issuesOnly))
+                ->implode("\n<hr/>\n");
+            $this->line($html);
+            return $ci && $reports->contains(fn ($r) => $this->hasIssues($r)) ? 1 : 0;
         }
 
         foreach ($reports as $report) {
@@ -242,6 +251,98 @@ class EntityStatus extends Command
     {
         $summary = $report['summary'] ?? ['issues' => 0, 'missing' => 0];
         return ($summary['issues'] ?? 0) > 0 || ($summary['missing'] ?? 0) > 0;
+    }
+
+    protected function renderHtml(array $report, bool $issuesOnly): string
+    {
+        $files = $report['files'] ?? [];
+        if ($issuesOnly) {
+            $files = array_values(array_filter($files, fn ($r) => $r['status_key'] !== 'ok'));
+        }
+        $fieldsReport = $report['fields'] ?? [];
+        if ($issuesOnly) {
+            $fieldsReport = array_values(array_filter($fieldsReport, fn ($r) =>
+                ($r['migration'] ?? true) === false ||
+                ($r['model_fillable'] ?? true) === false ||
+                ($r['resource'] ?? true) === false ||
+                ($r['request'] ?? true) === false
+            ));
+        }
+        $relationsReport = $report['relations'] ?? [];
+        if ($issuesOnly) {
+            $relationsReport = array_values(array_filter($relationsReport, fn ($r) =>
+                ($r['migration_fk'] ?? true) === false ||
+                ($r['model_method'] ?? true) === false
+            ));
+        }
+
+        $summary = $report['summary'] ?? ['ok' => 0, 'issues' => 0, 'missing' => 0];
+
+        $html = [];
+        $html[] = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>';
+        $html[] = 'table{border-collapse:collapse;width:100%;margin-bottom:16px;}th,td{border:1px solid #ddd;padding:6px;font-family:Arial;font-size:13px;}th{background:#f5f5f5;text-align:left;}';
+        $html[] = '.ok{color:green;font-weight:bold;}.missing{color:red;font-weight:bold;}.issue{color:orange;font-weight:bold;}';
+        $html[] = '</style></head><body>';
+        $html[] = "<h2>Diagnóstico: {$report['entity']} ({$report['slug']})</h2>";
+        $html[] = "<p>Resumo → OK: {$summary['ok']} | Questões: {$summary['issues']} | Ausentes: {$summary['missing']}</p>";
+
+        $html[] = '<h3>Arquivos</h3><table><tr><th>Segmento</th><th>Componente</th><th>Status</th><th>Notas</th></tr>';
+        foreach ($files as $r) {
+            $cls = match ($r['status_key'] ?? '') {
+                'ok' => 'ok',
+                'missing' => 'missing',
+                default => 'issue',
+            };
+            $html[] = '<tr>'.
+                "<td>{$r['segment']}</td>".
+                "<td>{$r['label']}</td>".
+                "<td class=\"{$cls}\">".$this->statusLabel($r['status'])."</td>".
+                "<td>{$r['notes']}</td>".
+                '</tr>';
+        }
+        $html[] = '</table>';
+
+        if ($fieldsReport) {
+            $html[] = '<h3>Campos</h3><table><tr><th>Campo</th><th>Tipo</th><th>Nullable</th><th>Unique</th><th>Migration</th><th>Model</th><th>Resource</th><th>Request</th></tr>';
+            foreach ($fieldsReport as $f) {
+                $html[] = '<tr>'.
+                    "<td>{$f['field']}</td>".
+                    "<td>{$f['type']}</td>".
+                    "<td>".(($f['nullable'] ?? false) ? 'Sim' : 'Não')."</td>".
+                    "<td>".(($f['unique'] ?? false) ? 'Sim' : 'Não')."</td>".
+                    "<td>".$this->flagLabel($f['migration'])."</td>".
+                    "<td>".$this->flagLabel($f['model_fillable'])."</td>".
+                    "<td>".$this->flagLabel($f['resource'])."</td>".
+                    "<td>".$this->flagLabel($f['request'])."</td>".
+                    '</tr>';
+            }
+            $html[] = '</table>';
+        }
+
+        if ($relationsReport) {
+            $html[] = '<h3>Relacionamentos</h3><table><tr><th>Campo</th><th>Referência</th><th>Migration FK</th><th>Model relation</th></tr>';
+            foreach ($relationsReport as $r) {
+                $html[] = '<tr>'.
+                    "<td>{$r['field']}</td>".
+                    "<td>".($r['references'] ?: '-')."</td>".
+                    "<td>".$this->flagLabel($r['migration_fk'])."</td>".
+                    "<td>".$this->flagLabel($r['model_method'])."</td>".
+                    '</tr>';
+            }
+            $html[] = '</table>';
+        }
+
+        if (! empty($report['suggestions'])) {
+            $html[] = '<h3>Sugestões</h3><ul>';
+            foreach ($report['suggestions'] as $s) {
+                $html[] = "<li>{$s}</li>";
+            }
+            $html[] = '</ul>';
+        }
+
+        $html[] = '</body></html>';
+
+        return implode('', $html);
     }
 
     protected function buildSuggestions(array $rows, array $provider): array
