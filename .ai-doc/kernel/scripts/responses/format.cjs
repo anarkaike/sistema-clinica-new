@@ -8,6 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execSync } = require('child_process');
 const { generateAutoConsciousness } = require('./auto-consciousness.cjs');
 
 const rootDir = path.resolve(__dirname, '../../../..');
@@ -28,6 +29,15 @@ const AUTO_MODE_STATE_FILE = path.join(rootDir, '.ai-doc/data/live-state/auto-mo
 let cachedSensorsMatrix = null;
 
 const options = parseArgs(process.argv.slice(2));
+
+if (options.ensureContextSync) {
+    try {
+        execSync('npm run ai:list-ids', { stdio: 'inherit' });
+        execSync('npm run ai:context:sync', { stdio: 'inherit' });
+    } catch (err) {
+        console.warn('⚠️ Falha ao atualizar personas/contexto antes do formatter:', err.message);
+    }
+}
 const templateKey = options.template.toLowerCase();
 
 if (!templateMap[templateKey]) {
@@ -153,7 +163,8 @@ function parseArgs(argv) {
         dataFile: null,
         outFile: null,
         setValues: {},
-        autoConsciousness: true
+        autoConsciousness: true,
+        ensureContextSync: false
     };
 
     for (let i = 0; i < argv.length; i += 1) {
@@ -182,6 +193,8 @@ function parseArgs(argv) {
             opts.autoConsciousness = true;
         } else if (arg === '--no-auto-consciousness') {
             opts.autoConsciousness = false;
+        } else if (arg === '--ensure-context-sync') {
+            opts.ensureContextSync = true;
         }
     }
 

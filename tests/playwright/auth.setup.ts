@@ -2,6 +2,7 @@ import { test as setup } from '@playwright/test';
 import { login } from './utils/auth';
 import { getDefaultDemoCredentials, getDemoCredentials, getDefaultDemoRole } from './utils/demo-credentials';
 import { createLogger } from './utils/logger';
+import { assertBackendAvailable } from './utils/server-health';
 import fs from 'fs';
 import path from 'path';
 
@@ -9,17 +10,18 @@ const logger = createLogger('[AUTH-SETUP]');
 
 /**
  * Setup de autenticação para testes E2E
- * 
+ *
  * Este arquivo é executado antes dos testes principais e cria
  * uma sessão de autenticação persistida que será reutilizada
  * em todos os testes subsequentes.
- * 
+ *
  * Por padrão, usa as credenciais demo das seeders baseadas em role.
  * O usuário demo já deve existir (criado por UsersDemoSeeder).
  */
 
 setup('autenticar usuário de teste', async ({ page }) => {
   setup.setTimeout(60000); // Aumentar timeout para setup
+  await assertBackendAvailable(logger);
   // Usar credenciais demo por padrão (criadas pelas seeders)
   // Se E2E_TEST_EMAIL e E2E_TEST_PASSWORD estiverem definidos, usar essas
   let testEmail: string;
@@ -46,8 +48,8 @@ setup('autenticar usuário de teste', async ({ page }) => {
     await login(page, testEmail, testPassword);
 
     // Salvar estado de autenticação para reutilização
-    await page.context().storageState({ 
-      path: 'tests/playwright/.auth/user.json' 
+    await page.context().storageState({
+      path: 'tests/playwright/.auth/user.json'
     });
   } catch (error) {
     // Se o login falhar, não quebrar os testes que não precisam de auth
@@ -56,7 +58,7 @@ setup('autenticar usuário de teste', async ({ page }) => {
     logger.warn('Erro:', error instanceof Error ? error.message : error);
     logger.warn('Dica: Execute as seeders (php artisan db:seed) para criar usuários demo');
     logger.warn('Ou configure E2E_TEST_EMAIL e E2E_TEST_PASSWORD para credenciais customizadas');
-    
+
     // Criar arquivo vazio para não quebrar dependências
     const authDir = path.join(process.cwd(), 'tests/playwright/.auth');
     if (!fs.existsSync(authDir)) {

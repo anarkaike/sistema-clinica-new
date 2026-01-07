@@ -47,6 +47,7 @@ Linha do tempo de eventos relevantes para o kernel de memória.
 | 2026-01-06 | Emojis mandatórios nas respostas | Preferência do dev atualizada: todas as respostas do agente devem incluir emojis visíveis. | AI-JAY |
 | 2026-01-06 | Health + Dashboard snapshot | `npm run ai:health` (lint-report em `.ai-doc/data/reports/lint-report.md`) e `npm run ai:dashboard` (snapshot em `.ai-doc/data/reports/dashboard-report.md` + espelho `docs/99--metrics/dashboard.md`) executados para Wave 1. | AI-ORIONZEN |
 | 2026-01-06 | Wave 1 fechado (tests + insights + docs) | PHPUnit (`phpunit-risk.log`), Vitest (`vitest-appointments.log`), Playwright (`playwright-changelog.log`), insights atualizados (`insights.json`) e docs health (`docs-health.md`/`json`) registrados; task `AI-ORIONZEN--TASK-20260106--auditoria-operacional-wave-1.md` pronta para mover a done. | AI-ORIONZEN |
+| 2026-01-07 | Kernel hygiene round completado | Auto-ritual + health executados (lint verde), tasks legadas duplicadas removidas, baseline consolidado com 7 tasks ativas e relatório em `.ai-doc/data/reports/lint-report.md`. | AI-JAY |
 | 2026-01-06 | Agenda pilot & plano Financeiro | Registro completo no analysis `AI-JAY--ANALYSIS-20260106-bounded-contexts.md` (progresso Agenda + cronograma Financeiro) e task `AI-ORIONZEN--TASK-20260106--auditoria-operacional-wave-1.md`; próximos passos: validar fluxo E2E. | AI-JAY |
 | 2026-01-06 | Auto-ritual kernel | `npm run ai:auto-ritual` (queue/dashboard/presence + lint) executado para AI-WEDNESDAY/Junio Vitorino; registros atualizados em `.ai-doc/data/reports/dashboard-report.md`, docs/99--metrics/dashboard.md e telemetria. | AI-WEDNESDAY |
 
@@ -2958,3 +2959,35 @@ Linha do tempo de eventos relevantes para o kernel de memória.
   - Etapas OK: 9
   - Nenhuma falha registrada
 - Próximas ações: Seguir para próximos rituais
+### 2026-01-07T04:19:52.868Z — Auto-Conscience (ai:auto-ritual)
+- Identidade: AI-JAY
+- Dev: Junio Vitorino
+- Fase: start
+- Humor: 🧘 focado
+- Foco: Ritual Automático
+- Sinais vitais:
+  - Queue → Dashboard → Lint → Presence → Memory Log
+- Próximas ações: Executar etapas sequenciais (use --skip-* para ignorar alguma).
+| 2026-01-07 | Auto-ritual executado por AI-JAY (queue + dashboard + lint) | junio |
+
+## 2026-01-07T04:19:55.511Z — Ritual Automático
+- ✅ Listar status da queue
+- ✅ Processar próximo item da queue
+- ✅ Gerar dashboard
+- ✅ Executar lint de documentação
+- ✅ Executar self-audit
+- ✅ Atualizar presença
+- ✅ Registrar memory-log
+- ✅ Atualizar telemetria
+- ✅ Atualizar painel de corações
+### 2026-01-07T04:19:55.518Z — Auto-Conscience (ai:auto-ritual)
+- Identidade: AI-JAY
+- Dev: Junio Vitorino
+- Fase: end
+- Humor: ✅ alinhado
+- Foco: Ritual Automático
+- Sinais vitais:
+  - Etapas OK: 9
+  - Nenhuma falha registrada
+- Próximas ações: Seguir para próximos rituais
+| 2026-01-07 | Piloto Financeiro: sensores integration_external + teste BookAppointmentConsumesSaleItem executados com sucesso | junio |

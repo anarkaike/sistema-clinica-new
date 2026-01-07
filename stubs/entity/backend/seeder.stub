@@ -2,13 +2,20 @@
 
 namespace Database\Seeders;
 
-use App\Models\{{ Studly }};
 use Illuminate\Database\Seeder;
+use App\Models\Business;
+use App\Models\{{ Studly }};
 
 class {{ Studly }}Seeder extends Seeder
 {
     public function run(): void
     {
-        {{ Studly }}::factory()->count(10)->create();
+        $business = Business::first() ?? Business::factory()->create();
+        {{ Studly }}::factory()->count(10)->create([
+            'business_id' => $business->business_id,
+            'created_by' => null,
+            'updated_by' => null,
+            'deleted_by' => null,
+        ]);
     }
 }

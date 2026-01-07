@@ -1,6 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const { getResponseContext } = require('./scripts/lib/response-context.cjs');
 
 // Configuration
 const ROOT_DIR = path.resolve(__dirname, '../../');
@@ -19,29 +18,12 @@ if (!fs.existsSync(MANIFEST_PATH)) {
 }
 const manifest = require(MANIFEST_PATH);
 
-// Pre-load Response Partials (Header/Footer)
-let responseHeader = "";
-let responseFooter = "";
-
-const responseModDir = path.join(AI_DOC_DIR, 'ai-modules', '___responses');
-const partialHeaderPath = path.join(responseModDir, '_partial-header.md');
-const partialFooterPath = path.join(responseModDir, '_partial-footer.md');
-
-if (fs.existsSync(partialHeaderPath)) {
-    responseHeader = fs.readFileSync(partialHeaderPath, 'utf8');
-    console.log('   🎨 Loaded Partial: Response Header');
-}
-if (fs.existsSync(partialFooterPath)) {
-    responseFooter = fs.readFileSync(partialFooterPath, 'utf8');
-    console.log('   🎨 Loaded Partial: Response Footer');
-}
-
-let compiledContent = "";
 let catalog = [];
 const templateCatalog = {
     global: {},
     scopes: {}
 };
+const moduleData = {};
 
 function ensureDirExists(targetDir) {
     if (!fs.existsSync(targetDir)) {
@@ -135,53 +117,11 @@ function buildTemplateCache() {
     console.log(`   🗂️ Template cache saved: ${TEMPLATE_CACHE_FILE}`);
 }
 
-// Helper to append content with Variable Replacement
-function append(content, sourceName) {
-    if (!content) return;
-
-    // Apply Replacements
-    let processedContent = content;
-    if (responseHeader) processedContent = processedContent.replace(/\{\{RESPONSE_HEADER\}\}/g, responseHeader);
-
-    // Footer Replacement with Dynamic Template Name
-    if (responseFooter) {
-        let currentFooter = responseFooter;
-
-        // Extract Template Name if applicable
-        let templateName = "System";
-
-        // templates/tpl--*.md
-        const tplMatch = sourceName.match(/templates\/tpl--([a-z0-9-]+)\.md/i);
-        if (tplMatch && tplMatch[1]) {
-            templateName = tplMatch[1]
-                .split('-')
-                .map(part => part.charAt(0).toUpperCase() + part.slice(1))
-                .join(' ');
-        }
-
-        currentFooter = currentFooter.replace(/\{\{TEMPLATE_NAME\}\}/g, templateName);
-
-        const context = getResponseContext({ rootDir: ROOT_DIR });
-        Object.entries(context).forEach(([key, value]) => {
-            const placeholder = new RegExp(`\\{\\{${key}\\}\\}`, 'g');
-            currentFooter = currentFooter.replace(placeholder, value);
-        });
-
-        processedContent = processedContent.replace(/\{\{RESPONSE_FOOTER\}\}/g, currentFooter);
-    }
-
-    compiledContent += `\n<!-- MODULE: ${sourceName} -->\n`;
-    compiledContent += processedContent + "\n";
-    compiledContent += `<!-- END MODULE: ${sourceName} -->\n\n`;
-}
-
-// Helper to extract title from markdown
 function extractTitle(content) {
     const match = content.match(/^# (.*)$/m);
     return match ? match[1] : 'Sem Título';
 }
 
-// Helper to extract description (first paragraph after title)
 function extractDescription(content) {
     const lines = content.split('\n');
     let titleFound = false;
@@ -197,153 +137,201 @@ function extractDescription(content) {
     return 'Sem descrição.';
 }
 
-// 1. Process Modules & Build Catalog
-console.log(`📦 Processing ${manifest.modules.length} modules...`);
+function extractSnippet(content) {
+    const lines = content.split('\n');
+    let titleFound = false;
+    const paragraphs = [];
+    let buffer = [];
 
-let systemHeader = "";
+    const flush = () => {
+        if (buffer.length) {
+            paragraphs.push(buffer.join(' ').trim());
+            buffer.length = 0;
+        }
+    };
 
-for (const modName of manifest.modules) {
+    for (const line of lines) {
+        if (line.startsWith('# ')) {
+            if (titleFound) break;
+            titleFound = true;
+            continue;
+        }
+        if (!titleFound) continue;
+        if (!line.trim()) {
+            flush();
+            continue;
+        }
+        if (line.trim().startsWith('#')) {
+            flush();
+            break;
+        }
+        buffer.push(line.trim());
+    }
+    flush();
+
+    const snippet = paragraphs.find(Boolean) || '';
+    if (!snippet) {
+        return content.split('\n').slice(0, 3).join(' ').trim();
+    }
+    return snippet.length > 380 ? `${snippet.slice(0, 377)}...` : snippet;
+}
+
+function toRelativeInstructionPath(absPath) {
+    return path.relative(ROOT_DIR, absPath).replace(/\\/g, '/');
+}
+
+function processModule(modName, { forceDescription } = {}) {
     const modDir = path.join(AI_DOC_DIR, 'ai-modules', modName);
     const instructionPath = path.join(modDir, 'instruction.md');
-    const headerPath = path.join(modDir, 'header.md'); // Check for header first (Core)
+    const headerPath = path.join(modDir, 'header.md');
 
-    let contentToAnalyze = "";
-
-    // Special Handling for Core Header
-    if (modName === '___core') {
-        if (fs.existsSync(headerPath)) {
-            console.log(`   found Core Header at: ${headerPath}`);
-            systemHeader = fs.readFileSync(headerPath, 'utf8');
-        } else {
-            console.log(`   ⚠️ Core Header NOT found at: ${headerPath}`);
-        }
-    }
-
-    // Process main instruction if it exists
+    let content = '';
+    let sourcePath = instructionPath;
     if (fs.existsSync(instructionPath)) {
-        contentToAnalyze = fs.readFileSync(instructionPath, 'utf8');
-        append(contentToAnalyze, modName);
-    } else if (modName !== '___core' && fs.existsSync(headerPath)) {
-        // If it's not core, but has a header.md (unlikely pattern but safe fallback)
-        contentToAnalyze = fs.readFileSync(headerPath, 'utf8');
-        append(contentToAnalyze, `${modName} (Header)`);
+        content = fs.readFileSync(instructionPath, 'utf8');
+    } else if (fs.existsSync(headerPath)) {
+        content = fs.readFileSync(headerPath, 'utf8');
+        sourcePath = headerPath;
+    } else {
+        return;
     }
 
+    const title = extractTitle(content);
+    const description = forceDescription || extractDescription(content);
+    const snippet = extractSnippet(content);
+    const toolsRelative = collectToolFiles(modDir).slice(0, 5).map((relativePath) =>
+        path
+            .join('.ai-doc/ai-modules', modName, relativePath)
+            .replace(/\\/g, '/')
+    );
 
-    // Process additional instructions/tools
-    try {
-        const subInstructionPaths = collectToolFiles(modDir);
+    moduleData[modName] = {
+        title,
+        description,
+        snippet,
+        instructionPath: toRelativeInstructionPath(sourcePath),
+        tools: toolsRelative
+    };
 
-        for (const relativePath of subInstructionPaths) {
-            const absolutePath = path.join(modDir, relativePath);
-            if (!fs.existsSync(absolutePath)) continue;
-            console.log(`   📄 Loaded sub-instruction: ${relativePath}`);
-            const subContent = fs.readFileSync(absolutePath, 'utf8');
-            append(subContent, `${modName}/${relativePath}`);
-        }
-    } catch (err) {
-        console.error(`   ⚠️ Error scanning for sub-instructions in ${modName}:`, err.message);
-    }
-
-    // Add to Catalog
-    if (contentToAnalyze) {
-        catalog.push({
-            module: modName,
-            title: extractTitle(contentToAnalyze),
-            description: extractDescription(contentToAnalyze),
-            path: `.ai-doc/ai-modules/${modName}/instruction.md` // Logic path reference
-        });
-    }
-
-    // Dynamic Generator
-    const generatorPath = path.join(modDir, 'generator.js');
-    if (fs.existsSync(generatorPath)) {
-        try {
-            console.log(`   ⚙️  Running generator: ${modName}`);
-            const generator = require(generatorPath);
-            if (typeof generator.generate === 'function') {
-                const dynamicContent = generator.generate({ rootDir: ROOT_DIR, manifest });
-                if (dynamicContent) {
-                    append(dynamicContent, `${modName} (Dynamic)`);
-                }
-            }
-        } catch (e) {
-            console.error(`   ⚠️  Error running generator for ${modName}:`, e.message);
-        }
-    }
+    catalog.push({
+        module: modName,
+        title,
+        description,
+        path: moduleData[modName].instructionPath
+    });
 }
 
-// Generate template cache after scanning modules
+const CRITICAL_MODULES = ['___identity', '___core', '___responses', '___tasks', '___analysis'];
+const MODULE_EMOJI = {
+    '___identity': '🆔',
+    '___core': '☢️',
+    '___responses': '💬',
+    '___tasks': '📝',
+    '___analysis': '🔬'
+};
+
+function renderVitalProtocols() {
+    return [
+        '- **Bootloader** → Leia `.ai-doc/ai-package.json`, valide `ai-modules` ativos e execute `node .ai-doc/kernel/boot.cjs` quando detectar inconsistências.',
+        '- **Identidade & Presence** → Rode `npm run ai:list-ids` antes de assumir persona e mantenha `data/identity` sincronizado via `persona-manager.js`.',
+        '- **Formato de Resposta** → Toda saída deve ser montada com `node .ai-doc/kernel/scripts/responses/format.cjs` (wrapper obrigatórios em construção).',
+        '- **Tasks & Contexto** → Use `.ai-doc/data/tasks/` como SSoT, valide com `npm run ai:lint` e sincronize com ClickUp via `ai:sensors`.',
+        '- **Telemetria & Health** → Gere `ai:dashboard`, `ai:docs:health` e publique insights para manter o kernel auditável.'
+    ].join('\n');
+}
+
+function renderEssentialSections() {
+    const sections = [];
+    CRITICAL_MODULES.forEach((moduleName) => {
+        const data = moduleData[moduleName];
+        if (!data) return;
+        const emoji = MODULE_EMOJI[moduleName] || '🧱';
+        const toolList = data.tools.length
+            ? data.tools.map((tool) => `[${path.basename(tool)}](${tool})`).join(', ')
+            : '_Sem ferramentas registradas._';
+        sections.push(
+            `### ${emoji} ${data.title}\n${data.snippet}\n\n- 📘 Referência direta: [${data.instructionPath}](${data.instructionPath})\n- 🧰 Ferramentas-chave: ${toolList}`
+        );
+    });
+    if (!sections.length) {
+        sections.push('_Nenhum módulo essencial encontrado no manifest atual._');
+    }
+    return sections.join('\n\n');
+}
+
+function buildCatalogTable() {
+    if (!catalog.length) return '';
+    let rows = "## 🧰 Catálogo de Ferramentas & Módulos (System Capabilities)\n\n";
+    rows += "| Módulo | Capacidade (Título) | Descrição |\n";
+    rows += "| :--- | :--- | :--- |\n";
+    catalog.forEach((item) => {
+        rows += `| \`${item.module}\` | **${item.title}** | ${item.description} |\n`;
+    });
+    rows += "\n---\n";
+    return rows;
+}
+
+function buildReferenceTable() {
+    const order = [
+        ...manifest.modules,
+        ...manifest.ide_integrations
+    ].filter((modName) => moduleData[modName]);
+
+    if (!order.length) return '_Nenhum módulo referenciado._';
+
+    let table = "| Módulo | Descrição | Instrução |\n";
+    table += "| :--- | :--- | :--- |\n";
+    order.forEach((modName) => {
+        const data = moduleData[modName];
+        table += `| \`${modName}\` | ${data.description} | [${data.instructionPath}](${data.instructionPath}) |\n`;
+    });
+    return table;
+}
+
+function assembleDocument(systemHeader) {
+    const overview = [
+        systemHeader.trim(),
+        '> Este documento mantém apenas os protocolos vitais do Kernel. Todos os detalhes estão disponíveis nos módulos referenciados abaixo.',
+        '## 🧭 Índice Rápido',
+        '- [Protocolos Vitais](#-protocolos-vitais)\n- [Blocos Essenciais](#-blocos-essenciais)\n- [Catálogo do Sistema](#-catálogo-de-ferramentas--módulos-system-capabilities)\n- [Referências por Módulo](#-referências-por-módulo)\n- [Workflows & Tools](#-workflows--tools)',
+        '## 🚨 Protocolos Vitais',
+        renderVitalProtocols(),
+        '## 🧱 Blocos Essenciais',
+        renderEssentialSections(),
+        buildCatalogTable(),
+        '## 🔗 Referências por Módulo',
+        buildReferenceTable(),
+        '## 🔧 Workflows & Tools',
+        '<!-- DYNAMIC_WORKFLOWS -->'
+    ].filter(Boolean);
+
+    return overview.join('\n\n').trim() + '\n';
+}
+
+function processAllModules() {
+    console.log(`📦 Processing ${manifest.modules.length} modules...`);
+    manifest.modules.forEach((modName) => processModule(modName));
+
+    console.log('🔌 Processing IDE Integrations...');
+    manifest.ide_integrations.forEach((modName) => {
+        processModule(modName, { forceDescription: 'Integração de IDE / Ambiente.' });
+    });
+}
+
+function getSystemHeader() {
+    const headerPath = path.join(AI_DOC_DIR, 'ai-modules', '___core', 'header.md');
+    if (fs.existsSync(headerPath)) {
+        return fs.readFileSync(headerPath, 'utf8');
+    }
+    return '# 🤖 AI Kernel\n';
+}
+
+processAllModules();
 buildTemplateCache();
 
-// 2. Process IDE Integrations
-console.log(`🔌 Processing IDE Integrations...`);
-for (const ideMod of manifest.ide_integrations) {
-    const modDir = path.join(AI_DOC_DIR, 'ai-modules', ideMod);
-    const instructionPath = path.join(modDir, 'instruction.md');
-
-    if (fs.existsSync(instructionPath)) {
-        const content = fs.readFileSync(instructionPath, 'utf8');
-        append(content, ideMod);
-        // Add to catalog as Environment
-        catalog.push({
-            module: ideMod,
-            title: extractTitle(content),
-            description: "Integração de IDE / Ambiente.",
-            path: `.ai-doc/ai-modules/${ideMod}/instruction.md`
-        });
-    }
-}
-
-// 3. Generate Catalog Table
-let catalogTable = "## 🧰 Catálogo de Ferramentas & Módulos (System Capabilities)\n\n";
-catalogTable += "| Módulo | Capacidade (Título) | Descrição |\n";
-catalogTable += "| :--- | :--- | :--- |\n";
-
-catalog.forEach(item => {
-    catalogTable += `| \`${item.module}\` | **${item.title}** | ${item.description} |\n`;
-});
-catalogTable += "\n---\n\n";
-
-// 4. Final Assembly
-// We insert the Catalog right after the header (which is usually the first item in compiledContent if Core is first)
-// However, since we just appended everything to compiledContent, let's prepend the catalog to the body,
-// BUT we want the Core Header (if present) to stay at the absolute top.
-// Strategy: The Catalog is now part of the build. We will inject it at the very top of the generated file (after the System Header if we had one separate, but Core Header is part of modules).
-// Let's put it at the very top.
-
-const finalContent = (systemHeader ? systemHeader + "\n\n" : "") + catalogTable + compiledContent;
-console.log('DEBUG: systemHeader length:', systemHeader.length);
-console.log('DEBUG: finalContent starts with:', finalContent.substring(0, 50));
-
+const finalDocument = assembleDocument(getSystemHeader());
 const footer = `\n---\n*Generated by AI Kernel Compiler v4.2 at ${new Date().toISOString()}*`;
+const finalContent = `${finalDocument}${footer}`;
 
-fs.writeFileSync(OUTPUT_FILE, finalContent + footer);
-console.log(`✅ Build Complete! Output: ${OUTPUT_FILE}`);
-
-// 5. Propagate to Satellite Files (IDE Rules)
-console.log(`📡 Propagating to Satellite Files...`);
-
-// Cursor (.cursorrules)
-if (manifest.ide_integrations.includes('___cursor')) {
-    const cursorPath = path.join(ROOT_DIR, '.cursorrules');
-    fs.writeFileSync(cursorPath, finalContent + footer);
-    console.log(`   ✨ Updated: .cursorrules`);
-}
-
-// Windsurf (.windsurfrules)
-if (manifest.ide_integrations.includes('___windsurf')) {
-    const windsurfPath = path.join(ROOT_DIR, '.windsurfrules');
-    fs.writeFileSync(windsurfPath, finalContent + footer);
-    console.log(`   ✨ Updated: .windsurfrules`);
-}
-
-// Copilot (.github/copilot-instructions.md)
-if (manifest.ide_integrations.includes('___copilot')) {
-    const copilotDir = path.join(ROOT_DIR, '.github');
-    if (!fs.existsSync(copilotDir)) fs.mkdirSync(copilotDir, { recursive: true });
-
-    const copilotPath = path.join(copilotDir, 'copilot-instructions.md');
-    fs.writeFileSync(copilotPath, finalContent + footer);
-    console.log(`   ✨ Updated: .github/copilot-instructions.md`);
-}
+fs.writeFileSync(OUTPUT_FILE, finalContent);
+console.log(`✅ AI instructions updated → ${OUTPUT_FILE}`);

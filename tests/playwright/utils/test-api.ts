@@ -34,9 +34,15 @@ export async function resetChangelogViews(
         return
       }
     } catch (error: any) {
+      const message = error?.message ?? String(error)
       console.warn(
-        `[test-api] resetChangelogViews tentativa #${attempt} ignorada: ${error?.message ?? error}`
+        `[test-api] resetChangelogViews tentativa #${attempt} ignorada: ${message}`
       )
+      if (/ECONNREFUSED|ENOTFOUND|timeout/i.test(message)) {
+        console.warn(
+          '[test-api] Dica: garanta que o backend esteja rodando no PLAYWRIGHT_BASE_URL antes de executar os testes (ex.: `composer dev` ou `php artisan serve --host=0.0.0.0 --port=8000`).'
+        )
+      }
     }
 
     if (attempt < MAX_RETRIES) {

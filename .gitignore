@@ -35,6 +35,7 @@ playwright-report
 coverage
 # Perfil persistente do Chrome para Playwright
 tests/playwright/.chrome-profile
+tests/playwright/.artifacts
 tests/playwright/screenshots/*
 .mcp.json
 database.sqlite

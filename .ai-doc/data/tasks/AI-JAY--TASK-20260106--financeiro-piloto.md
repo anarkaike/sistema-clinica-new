@@ -12,6 +12,11 @@ epic_id: EPIC-2026-WAVE-1-AI-GAARA
 > **Criado em**: 2026-01-06 | **Solicitante**: Junio Vitorino  
 > **Resumo**: Estruturar o domínio Financeiro (Sales/Transactions) no mesmo padrão aplicado ao contexto de Agenda: Commands + Handlers + DTOs + Eventos, preparando terreno para Command Bus, Outbox e Query Layer unificados.
 
+## 🎯 Objetivo
+- Replicar no Financeiro o blueprint Domain/Application/Infrastructure validado com a Agenda.
+- Garantir que fluxos críticos (`sales/*`, `transactions/*`) passem por Commands/Handlers, com eventos Outbox e métricas associadas.
+- Preparar terreno para expansão futura (Command Bus global e Query Layer dedicada).
+
 ## Contexto
 O piloto da Agenda foi concluído com fluxo end-to-end validado (`BookAppointmentCommand` → listener `HandleAppointmentBooked`). O próximo passo do programa de bounded contexts é replicar a abordagem no domínio Financeiro, garantindo separação clara entre Domain, Application e Infrastructure. Este piloto cobre os endpoints críticos de vendas e transações que suportam faturamento e conciliação.
 
@@ -174,4 +179,12 @@ Resumo do plano Financeiro no diagnóstico:
 - [ ] Documentação atualizada (tech-manual + changelog) e registros nos rituais (memory-log, coffee-break).
 
 ## 📢 Observações Finais
-Preencher conforme execução avançar.
+- 2026-01-07 04:20 BRT — Execução de `npm run ai:sensors -- integration_external --bundle insights_bundle --run` com saída positiva. Relatórios anexos:
+  - `.ai-doc/data/reports/lint-report.md`
+  - `.ai-doc/data/analysis/insights/events/20260107-logs.json`
+  - `.ai-doc/data/reports/dashboard-report.md` + `docs/99--metrics/dashboard.md`
+  - `.ai-doc/data/quality/last-sensors.json` (registro automático)
+- 2026-01-07 04:23 BRT — Teste `vendor/bin/phpunit tests/Feature/Agenda/BookAppointmentConsumesSaleItemTest.php` executado após hardening do `BusinessObserver`, garantindo consumo de créditos.
+
+## 📜 Histórico de Alterações
+- 2026-01-07 — AI-STRANGE — Normalização do template com Objetivo e seção de histórico para atender ao lint report.

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-01-07T02:37:20.925Z",
+  "generated_at": "2026-01-07T04:51:49.376Z",
   "schema_version": "2.1.0",
   "bundle": {
     "slug": "insights_bundle",
@@ -9,6 +9,10 @@
       "ai:insights:sync-clickup",
       "ai:insights:sync-logs",
       "ai:dashboard"
+    ],
+    "autoRun": false,
+    "types": [
+      "integration_external"
     ]
   },
   "types": [
@@ -25,11 +29,9 @@
         "___mcp"
       ],
       "ciPipelines": [],
-      "telemetry": {
-        "reports": [
-          "insights-report.md"
-        ]
-      },
+      "telemetryReports": [
+        "insights-report.md"
+      ],
       "required": [
         "ai:insights:sync-clickup",
         "ai:lint"
@@ -38,15 +40,22 @@
         "ai:dashboard"
       ],
       "defaultBundle": "insights_bundle",
-      "bundles": [
-        "docs_bundle",
-        "frontend_bundle",
-        "backend_bundle",
-        "release_bundle",
-        "observability_bundle",
-        "insights_bundle",
-        "critical_bundle"
-      ]
+      "autoTriggers": {
+        "globs": [
+          ".ai-doc/data/clickup/**",
+          ".ai-doc/kernel/scripts/analysis/**"
+        ],
+        "keywords": [
+          "clickup",
+          "insights"
+        ],
+        "gitScopes": [
+          ".ai-doc/data/clickup/"
+        ],
+        "watchers": [
+          "ai:insights:watcher"
+        ]
+      }
     }
   ],
   "executed": [

@@ -19,11 +19,10 @@ Sempre use os parciais padrão:
     - Radar Global + Checklist rápido + bloco final com template/persona.  
     - Sempre reflita status de task/doc/follow-up.  
     - **Novo bloco obrigatório:** `⚙️ Modo Auto-Drive` (exibe `status/contexto/expira/origem`). Se não houver auto-drive ativo, preencha com “Inativo”.
-4. **Formatter automático** (`node .ai-doc/kernel/scripts/responses/format.cjs`)  
-    - Responsável por montar header + template + footer.  
-    - Aceita `--template`, `--data` (JSON com campos) e múltiplas flags `--set CHAVE=valor`.  
-    - Use `--out` para salvar o resultado ou deixe sem para imprimir no stdout.
-    - Presets recomendados em `templates/presets/*.json` (um para cada template).
+4. **Wrapper obrigatório (`npm run ai:reply`)**  
+    - Sempre dispare respostas via `npm run ai:reply`. Ele roda `ai:list-ids` + `ai:context:sync` antes de chamar o formatter, garantindo painel atualizado e recomendação contextual.  
+    - O wrapper delega para `format.cjs` com a flag `--ensure-context-sync`. Não use o formatter direto, exceto em manutenção avançada.  
+    - Presets recomendados em `templates/presets/*.json` (um para cada template) — o wrapper aceita `--template`, `--data` e múltiplos `--set CHAVE=valor` e repassa tudo ao formatter.
 
 > **Exemplo rápido**  
 > ```bash

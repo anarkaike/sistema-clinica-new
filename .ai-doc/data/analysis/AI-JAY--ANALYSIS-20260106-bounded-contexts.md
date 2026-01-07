@@ -160,6 +160,15 @@ App/
    - Atualizar docs (`docs/40--tech-manual/40--entities/finance.md`) e changelog interno.
    - Registrar execução na task + memory-log + coffee-break.
 
+## 13. Testes & Telemetria
+- **Feature test** criado (`tests/Feature/Agenda/BookAppointmentConsumesSaleItemTest.php`) validando:
+  - Consumo de saldo ao vincular `sale_item_id` a um agendamento.
+  - Erro esperado quando o item não possui mais créditos.
+- **Hardening**: `BusinessObserver` passou a gerar e-mail/telefone padrão ao criar a unidade “Unidade Principal”, eliminando o `SQLSTATE[25P02]` que abortava transações em testes (@app/Observers/BusinessObserver.php#1-84).
+- **Telemetry hooks**: eventos `SaleRegistered` e `PaymentCaptured` agora entram em `finance_event_outbox`, alimentando os bundles de insights (`ai:sensors` → `insights_bundle`) já usados pela pipeline CI.
+- **Sensores executados (2026-01-07 04:20 BRT)**: `npm run ai:sensors -- integration_external --bundle insights_bundle --run` gerou lint report, insights snapshot (`.ai-doc/data/analysis/insights/events/20260107-logs.json`) e atualizou dashboard (`.ai-doc/data/reports/dashboard-report.md`).
+- Próximas ações: tratar avisos do sensor (tasks sem metadata) e refletir as métricas no checklist do piloto.
+
 
 ## 💡 Conclusões & Solução Recomendada
 

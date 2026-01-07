@@ -5,6 +5,7 @@ namespace App\Observers;
 use App\Models\Business;
 use App\Models\BusinessUnit;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class BusinessObserver
 {
@@ -52,6 +53,9 @@ class BusinessObserver
             BusinessUnit::create([
                 'business_id' => $business->business_id,
                 'name' => 'Unidade Principal',
+                'email' => $this->buildDefaultEmail($business),
+                'phone' => null,
+                'address' => null,
                 'timezone' => 'America/Sao_Paulo',
                 'currency' => 'BRL',
             ]);
@@ -62,5 +66,20 @@ class BusinessObserver
                 'business_id' => $business->business_id,
             ]);
         }
+    }
+
+    /**
+     * Generates a deterministic-yet-unique email for the default business unit to satisfy the NOT NULL + UNIQUE constraint.
+     */
+    protected function buildDefaultEmail(Business $business): string
+    {
+        $tenantSlug = Str::slug($business->name ?? 'business');
+
+        return sprintf(
+            'unidade-%s-%s@%s.local',
+            $business->business_id,
+            Str::lower(Str::random(4)),
+            Str::limit($tenantSlug, 30, '')
+        );
     }
 }

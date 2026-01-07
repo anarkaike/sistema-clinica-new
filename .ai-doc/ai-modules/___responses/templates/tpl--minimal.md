@@ -23,6 +23,7 @@ description: Respostas rápidas para Q&A e chats curtos.
 - ✅ **Obrigatórios:** {{QUALITY_SENSORS_REQUIRED}}
 - 💡 **Recomendados:** {{QUALITY_SENSORS_OPTIONAL}}
 - 📍 **Tipo de entrega:** {{QUALITY_DELIVERY_TYPE}}
+- 🧪 **Bundle / Execução:** {{QUALITY_SENSORS_BUNDLE}}
 
 ---
 

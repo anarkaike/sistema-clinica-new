@@ -14,70 +14,6 @@ function loadMatrix() {
         throw new Error(`Sensors matrix not found at ${matrixPath}`);
     }
 
-    function runCoffeePost(context) {
-        const {
-            coffeeAgent,
-            coffeeMood,
-            coffeeMessage,
-            coffeeFocus,
-            coffeeTask,
-            coffeeLinks,
-            options,
-        } = context;
-
-        const agent =
-            coffeeAgent ||
-            process.env.AI_PERSONA ||
-            process.env.AI_AGENT_NAME ||
-            process.env.AI_IDENTITY ||
-            'AI-AUTOMATION';
-
-        const message =
-            coffeeMessage ||
-            `Sensores executados: ${context.typeSlugs.join(', ')} (bundle ${context.bundle?.slug || 'manual'}).`;
-
-        const focus = coffeeFocus || options.slug || context.typeSlugs[0] || 'sensors';
-
-        const args = [
-            '--no-prompt',
-            `--agent=${agent}`,
-            `--mood=${coffeeMood || '😎 Foco total'}`,
-            `--message=${message}`,
-            `--focus=${focus}`,
-        ];
-
-        if (coffeeTask || options.clickupTask) {
-            args.push(`--task=${coffeeTask || options.clickupTask}`);
-        }
-        if (options.attachments) {
-            args.push(`--links=${options.attachments}`);
-        } else if (coffeeLinks) {
-            args.push(`--links=${coffeeLinks}`);
-        }
-
-        const result = spawnSync('npm', ['run', 'ai:coffee-post', '--', ...args], {
-            stdio: 'inherit',
-            cwd: aiDocRoot,
-            env: {
-                ...process.env,
-                AI_NO_INTERACTIVE: '1',
-            },
-        });
-
-        if (result.status !== 0) {
-            throw new Error('Falha ao publicar coffee-post (modo automático).');
-        }
-    }
-
-    function executeCommand(command, context) {
-        const normalized = normalizeCommand(command);
-        if (normalized === 'npm run ai:coffee-post') {
-            runCoffeePost(context);
-            return;
-        }
-        runCommand(command);
-    }
-
     const content = fs.readFileSync(matrixPath, 'utf-8');
     const matrix = JSON.parse(content);
 
@@ -107,12 +43,6 @@ function parseArgs() {
         fromGit: false,
         clickupTask: null,
         attachments: null,
-        coffeeAgent: null,
-        coffeeMood: null,
-        coffeeMessage: null,
-        coffeeFocus: null,
-        coffeeTask: null,
-        coffeeLinks: null,
     };
 
     args.forEach((arg) => {
@@ -142,30 +72,6 @@ function parseArgs() {
         }
         if (arg.startsWith('--attachments=')) {
             options.attachments = arg.split('=')[1];
-            return;
-        }
-        if (arg.startsWith('--coffee-agent=')) {
-            options.coffeeAgent = arg.split('=')[1];
-            return;
-        }
-        if (arg.startsWith('--coffee-mood=')) {
-            options.coffeeMood = arg.split('=')[1];
-            return;
-        }
-        if (arg.startsWith('--coffee-message=')) {
-            options.coffeeMessage = arg.split('=')[1];
-            return;
-        }
-        if (arg.startsWith('--coffee-focus=')) {
-            options.coffeeFocus = arg.split('=')[1];
-            return;
-        }
-        if (arg.startsWith('--coffee-task=')) {
-            options.coffeeTask = arg.split('=')[1];
-            return;
-        }
-        if (arg.startsWith('--coffee-links=')) {
-            options.coffeeLinks = arg.split('=')[1];
             return;
         }
         if (!arg.startsWith('--') && !options.slug) {
@@ -337,13 +243,9 @@ function renderSummary(targets, bundle) {
         if (target.description) {
             console.log(`   ↳ ${target.description}`);
         }
-        console.log(
-            [
-                formatMetadata('Escopos', target.scopes),
-                formatMetadata('Módulos', target.modules),
-                formatMetadata('CI Pipelines', target.ciPipelines),
-            ].join(' | ')
-        );
+        console.log(formatMetadata('Escopos', target.scopes));
+        console.log(formatMetadata('Módulos', target.modules));
+        console.log(formatMetadata('CI Pipelines', target.ciPipelines));
         if (target.telemetry?.reports?.length) {
             console.log(formatMetadata('Telemetria', target.telemetry.reports));
         }
@@ -369,14 +271,6 @@ function normalizeCommand(command) {
     return trimmed;
 }
 
-function normalizeAttachments(raw) {
-    if (!raw) return [];
-    return raw
-        .split(',')
-        .map((item) => item.trim())
-        .filter(Boolean);
-}
-
 function runCommand(command) {
     const normalized = normalizeCommand(command);
     if (!normalized) {
@@ -393,26 +287,24 @@ function runCommand(command) {
     }
 }
 
-function combineCommands(targets, bundle) {
-    const commands = [];
-    const pushIfNew = (cmd) => {
-        if (cmd && !commands.includes(cmd)) {
-            commands.push(cmd);
-        }
-    };
+function combineCommands(targets, bundle, matrix) {
+    const commands = new Set();
+    const bundleLookup = new Map(
+        (matrix.bundles || []).map((item) => [item.slug, item])
+    );
+
     targets.forEach((target) => {
-        (target.required || []).forEach(pushIfNew);
-        if (!bundle && target.defaultBundle) {
-            const defaultBundle = (targets.matrixBundles || []).find(
-                (item) => item.slug === target.defaultBundle
-            );
-            defaultBundle?.sensors?.forEach(pushIfNew);
+        (target.required || []).forEach((cmd) => commands.add(cmd));
+        if (!bundle && target.defaultBundle && bundleLookup.has(target.defaultBundle)) {
+            (bundleLookup.get(target.defaultBundle).sensors || []).forEach((cmd) => commands.add(cmd));
         }
     });
+
     if (bundle) {
-        (bundle.sensors || []).forEach(pushIfNew);
+        (bundle.sensors || []).forEach((cmd) => commands.add(cmd));
     }
-    return commands;
+
+    return Array.from(commands);
 }
 
 function deriveBundle(matrix, explicitBundleSlug, targets) {
@@ -442,12 +334,19 @@ function deriveBundle(matrix, explicitBundleSlug, targets) {
     return resolveBundle(matrix, unique[0]);
 }
 
-function publishChecklist(taskId, attachments) {
-    const scriptPath = path.join(__dirname, 'publish-clickup-checklist.mjs');
+function publishChecklist(taskId, attachments = null) {
     const args = [`--task=${taskId}`];
     if (attachments) {
         args.push(`--attachments=${attachments}`);
     }
+
+    const scriptPath = path.join(
+        aiDocRoot,
+        'kernel',
+        'scripts',
+        'quality',
+        'publish-clickup-checklist.mjs'
+    );
     const result = spawnSync('node', [scriptPath, ...args], {
         stdio: 'inherit',
         cwd: aiDocRoot,
@@ -459,10 +358,6 @@ function publishChecklist(taskId, attachments) {
 
 function main() {
     const matrix = loadMatrix();
-    // referenciar bundles dentro dos targets para combinações padrão
-    matrix.types.forEach((type) => {
-        type.matrixBundles = matrix.bundles || [];
-    });
     const {
         slug,
         record,
@@ -471,12 +366,6 @@ function main() {
         fromGit,
         clickupTask,
         attachments,
-        coffeeAgent,
-        coffeeMood,
-        coffeeMessage,
-        coffeeFocus,
-        coffeeTask,
-        coffeeLinks,
     } = parseArgs();
 
     if (!slug && !bundleSlug && !fromGit) {
@@ -512,7 +401,7 @@ function main() {
 
     renderSummary(targets, bundle);
 
-    const runCommands = run ? combineCommands(targets, bundle) : [];
+    const runCommands = run ? combineCommands(targets, bundle, matrix) : [];
 
     if (run && !runCommands.length) {
         console.warn('⚠️ Nenhum comando encontrado para executar.');
@@ -520,29 +409,7 @@ function main() {
 
     if (run && runCommands.length) {
         try {
-            const context = {
-                typeSlugs,
-                bundle,
-                options: {
-                    slug,
-                    clickupTask,
-                    attachments,
-                },
-                coffeeAgent,
-                coffeeMood,
-                coffeeMessage,
-                coffeeFocus,
-                coffeeTask,
-                coffeeLinks,
-            };
-            runCommands.forEach((cmd) => {
-                const normalized = normalizeCommand(cmd);
-                if (normalized === 'npm run ai:coffee-post') {
-                    runCoffeePost(context);
-                } else {
-                    runCommand(cmd);
-                }
-            });
+            runCommands.forEach(runCommand);
         } catch (error) {
             console.error(`❌ Erro durante execução dos sensores: ${error.message}`);
             process.exit(1);
@@ -559,6 +426,8 @@ function main() {
                     label: bundle.label,
                     description: bundle.description || '',
                     sensors: bundle.sensors || [],
+                    autoRun: !!bundle.autoRun,
+                    types: bundle.types || [],
                 }
                 : null,
             types: targets.map((target) => ({
@@ -568,11 +437,11 @@ function main() {
                 scopes: target.scopes || [],
                 modules: target.modules || [],
                 ciPipelines: target.ciPipelines || [],
-                telemetry: target.telemetry || {},
+                telemetryReports: target.telemetry?.reports || [],
                 required: target.required || [],
                 recommended: target.recommended || [],
                 defaultBundle: target.defaultBundle || null,
-                bundles: (matrix.bundles || []).map((item) => item.slug),
+                autoTriggers: normalizeTriggers(target),
             })),
             executed: runCommands,
             source: fromGit ? 'git' : 'manual',
