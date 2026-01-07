@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-06 22:24:48
+> **Data:** 2026-01-06 23:13:14
 > **Executor:** junio
 
 ---
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **39** | **22** | **32** | **2** |
+| **39** | **22** | **32** | **1** |
 
 
 ---
@@ -48,16 +48,13 @@ pie title Qualidade dos Docs
 ### 🚨 Top 20 Arquivos Críticos
 
 <details>
-<summary>🔴 <b>AI-JAY--TASK-20260106--financeiro-piloto.md</b> [task] (2 E, 1 A)</summary>
+<summary>🔴 <b>AI-JAY--TASK-20260106--financeiro-piloto.md</b> [task] (2 E, 0 A)</summary>
 
 *Local: `data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md`*
 
 **Erros:**
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
 - [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
-
-**Avisos:**
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
 
 </details>
 
@@ -72,28 +69,6 @@ pie title Qualidade dos Docs
 
 **Avisos:**
 - [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md</b> [task] (2 E, 0 A)</summary>
-
-*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md</b> [task] (2 E, 0 A)</summary>
-
-*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
 
 </details>
 
@@ -145,6 +120,28 @@ pie title Qualidade dos Docs
 <summary>🔴 <b>AI-ORIONZEN--TASK-20260106--auditoria-operacional-wave-1.md</b> [task] (2 E, 0 A)</summary>
 
 *Local: `data/tasks/done/AI-ORIONZEN--TASK-20260106--auditoria-operacional-wave-1.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md</b> [task] (2 E, 0 A)</summary>
+
+*Local: `data/tasks/done/AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md</b> [task] (2 E, 0 A)</summary>
+
+*Local: `data/tasks/done/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md`*
 
 **Erros:**
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
@@ -278,7 +275,7 @@ pie title Qualidade dos Docs
 {
   "summary": {
     "errorCount": 32,
-    "warningCount": 2
+    "warningCount": 1
   },
   "topViolations": [
     {
@@ -296,12 +293,6 @@ pie title Qualidade dos Docs
           "name": "Objetivo Definido",
           "level": "error",
           "desc": "Deve ter seção de Objetivo/Goal/Descrição"
-        },
-        {
-          "ruleId": "T004",
-          "name": "Plano de Implementação",
-          "level": "warning",
-          "desc": "Deve ter seção de Plano/Plan/Implementação"
         }
       ],
       "type": "task"
@@ -332,46 +323,46 @@ pie title Qualidade dos Docs
       "type": "task"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md",
-      "filename": "AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md",
-      "violations": [
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        },
-        {
-          "ruleId": "T003",
-          "name": "Objetivo Definido",
-          "level": "error",
-          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
-        }
-      ],
-      "type": "task"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-      "filename": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-      "violations": [
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        },
-        {
-          "ruleId": "T003",
-          "name": "Objetivo Definido",
-          "level": "error",
-          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
-        }
-      ],
-      "type": "task"
-    },
-    {
       "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
       "filename": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        }
+      ],
+      "type": "task"
+    },
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
+      "filename": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        }
+      ],
+      "type": "task"
+    },
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
+      "filename": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
       "violations": [
         {
           "ruleId": "G002",

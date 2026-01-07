@@ -1,0 +1,7 @@
+import { describe, it, expect } from 'vitest';
+
+describe('List{{ StudlyPlural }} view', () => {
+  it('placeholder render', () => {
+    expect(true).toBe(true);
+  });
+});

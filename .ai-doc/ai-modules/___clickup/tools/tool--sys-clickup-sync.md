@@ -40,6 +40,20 @@ updated: 2025-12-31
    - Rodar `ai:clickup-merge -- scan|diff|apply` nos arquivos alterados e registrar em `MERGE-LOG.md`.  
    - Atualizar `.ai-doc/data/clickup/tasks.json` (e derivados) com snapshot filtrado.  
    - Registrar diffs em `memory-log`/task (citar ↑/↕️/↓/última sync e limitações encontradas).  
+7. **Checklist automático ao final dos sensores**  
+   - Use o novo fluxo `npm run ai:sensors -- <slug> --bundle=<bundle> --run --clickup-task=<TASK_ID> --attachments=<paths>` para publicar o checklist no card assim que `last-sensors.json` for gravado.  
+   - Flags disponíveis:  
+     - `--clickup-task=<ID>` → comenta checklist + links direto na task.  
+     - `--attachments=lint.md,dashboard.md,...` → faz upload dos relatórios gerados.  
+     - `--coffee-agent/--coffee-mood/--coffee-message/--coffee-focus/--coffee-task/--coffee-links` → parametrizam o `ai:coffee-post`, evitando prompts interativos.  
+   - Exemplos:  
+     ```bash
+     npm run ai:sensors -- docs_task --bundle insights_bundle --run \
+       --clickup-task=868gxmqgt \
+       --attachments=.ai-doc/data/reports/lint-report.md,.ai-doc/data/reports/dashboard-report.md \
+       --coffee-agent=AI-INUYASHA \
+       --coffee-message="Sensores docs_task rodados automaticamente."
+     ```
 
 ## 3. 🔀 Roteiros Alternativos
 - **Modo rápido:** Se o usuário pedir apenas “sobe” ou “baixa”, pule as etapas que não se aplicam.  

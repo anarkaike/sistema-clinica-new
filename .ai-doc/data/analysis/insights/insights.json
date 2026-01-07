@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-01-07T01:38:22.576Z",
+  "generated_at": "2026-01-07T02:14:54.334Z",
   "totals": {
-    "events": 180,
+    "events": 643,
     "by_source": {
       "ci": 3,
       "analysis": 1,
-      "tasks": 12,
-      "logs": 162,
+      "tasks": 34,
+      "logs": 603,
       "manual": 2
     },
     "by_severity": {
-      "high": 6,
-      "medium": 170,
+      "high": 89,
+      "medium": 550,
       "critical": 1,
       "info": 3
     }
@@ -44,28 +44,28 @@
       "source": "tasks",
       "type": "status",
       "severity": "medium",
-      "message": "[ClickUp] Implementar Sensores de Qualidade Proativa (in development)",
-      "timestamp": "2026-01-06T20:11:12.366Z",
+      "message": "[ClickUp] ❤️ Task — Orquestração de Corações (Personas × Janelas × Ritmos) (in development)",
+      "timestamp": "2026-01-07T01:32:36.285Z",
       "metadata": {
         "priority": "normal",
         "due_date": null,
         "assignees": [],
         "blocking": false,
         "tags": [],
-        "task_id": "868gxmmgm"
+        "task_id": "868gyrvam"
       },
-      "origin": "20260106-clickup.json#10"
+      "origin": "20260107-clickup.json#0"
     },
     "logs": {
       "source": "logs",
       "type": "backend-warning",
       "severity": "medium",
       "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
-      "timestamp": "2026-01-06T23:56:35.000Z",
+      "timestamp": "2026-01-07T05:13:15.000Z",
       "metadata": {
         "channel": "backend"
       },
-      "origin": "20260106-logs.json#0"
+      "origin": "20260107-logs.json#278"
     },
     "manual": {
       "source": "manual",
@@ -126,6 +126,587 @@
       "severity": "high",
       "message": "    FROM information_schema.tables",
       "timestamp": "2026-01-06T20:56:44.423Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (8, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":8} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (7, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":7} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (6, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":6} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (5, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":5} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (4, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":4} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:08, 2026-01-07 01:52:08)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:08.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:07, 2026-01-07 01:52:07)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:07.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:06, 2026-01-07 01:52:06)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:06.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:05, 2026-01-07 01:52:05)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:05.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:04, 2026-01-07 01:52:04)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:04.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:04, 2026-01-07 01:52:04)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:04.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:04, 2026-01-07 01:52:04)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:04.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (3, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:04, 2026-01-07 01:52:04)) {\"business_id\":3} ",
+      "timestamp": "2026-01-07T04:52:04.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:04, 2026-01-07 01:52:04)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:04.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:04, 2026-01-07 01:52:04)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:04.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:04, 2026-01-07 01:52:04)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:04.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:04, 2026-01-07 01:52:04)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:04.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:04, 2026-01-07 01:52:04)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:04.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:04, 2026-01-07 01:52:04)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:04.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:04, 2026-01-07 01:52:04)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:04.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:04, 2026-01-07 01:52:04)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:04.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:03, 2026-01-07 01:52:03)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:03.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:03, 2026-01-07 01:52:03)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:03.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:03, 2026-01-07 01:52:03)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:03.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (2, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:03, 2026-01-07 01:52:03)) {\"business_id\":2} ",
+      "timestamp": "2026-01-07T04:52:03.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:03, 2026-01-07 01:52:03)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:03.000Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "[BusinessObserver] Failed to create default BusinessUnit: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: business_units.email (Connection: sqlite, SQL: insert into \"business_units\" (\"business_id\", \"name\", \"timezone\", \"currency\", \"updated_at\", \"created_at\") values (1, Unidade Principal, America/Sao_Paulo, BRL, 2026-01-07 01:52:03, 2026-01-07 01:52:03)) {\"business_id\":1} ",
+      "timestamp": "2026-01-07T04:52:03.000Z"
     }
   ],
   "recommended_actions": [

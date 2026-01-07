@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Providers;
+
+use App\Models\{{ Studly }};
+use App\Observers\{{ Studly }}Observer;
+use Illuminate\Support\ServiceProvider;
+
+class {{ Studly }}ServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        {{ Studly }}::observe({{ Studly }}Observer::class);
+    }
+}

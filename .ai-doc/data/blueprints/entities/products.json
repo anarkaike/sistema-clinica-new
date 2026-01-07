@@ -1,0 +1,90 @@
+{
+    "$schema": "https://sistema-clinica.dev/schemas/entity-blueprint.json",
+    "name": "Product",
+    "slug": "products",
+    "table": "products",
+    "primary_key": "product_id",
+    "business_scoped": true,
+    "soft_deletes": true,
+    "timestamps": true,
+    "sync": {
+        "enabled": true,
+        "delta_columns": [
+            "product_id as id",
+            "deleted_at"
+        ],
+        "scopes": [
+            "forBusiness",
+            "changedSince",
+            "excludeIds",
+            "onlyDeleted"
+        ]
+    },
+    "fields": [
+        {
+            "name": "product_id",
+            "type": "bigIncrements",
+            "primary": true
+        },
+        {
+            "name": "business_id",
+            "type": "foreignId",
+            "references": "businesses.business_id",
+            "index": true
+        },
+        {
+            "name": "name",
+            "type": "string",
+            "length": 180
+        },
+        {
+            "name": "sku",
+            "type": "string",
+            "length": 80,
+            "nullable": true,
+            "unique": true
+        },
+        {
+            "name": "description",
+            "type": "text",
+            "nullable": true
+        },
+        {
+            "name": "price",
+            "type": "decimal",
+            "precision": 12,
+            "scale": 2
+        },
+        {
+            "name": "is_active",
+            "type": "boolean",
+            "default": true,
+            "index": true
+        },
+        {
+            "name": "created_by",
+            "type": "bigInteger",
+            "nullable": true
+        },
+        {
+            "name": "updated_by",
+            "type": "bigInteger",
+            "nullable": true
+        },
+        {
+            "name": "deleted_by",
+            "type": "bigInteger",
+            "nullable": true
+        }
+    ],
+    "frontend": {
+        "catalog_key": "products",
+        "filters": [
+            "is_active"
+        ],
+        "display": {
+            "title": "name",
+            "subtitle": "sku"
+        }
+    }
+}

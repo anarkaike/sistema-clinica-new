@@ -58,17 +58,64 @@ Se você precisa rodar automações ou entender “como a IA mantém o sistema v
 > [!IMPORTANT]
 > Durante o auto-loop, o agente precisa respeitar o modo auto-drive, evitando interrupções. O usuário pode interromper executando novamente o comando com `--scope stop` (ver tool).
 
-### 3. Health / Self-Audit (`npm run ai:auto-ritual` + `npm run ai:self-audit`)
-- O auto-ritual aciona `npm run ai:self-audit` (passo “Self Audit”) para validar presença de divergências (paths, lint, tasks).
-- Resultados são publicados em `.ai-doc/data/reports/self-evolution/*.md` e, quando necessário, abrem tasks/alerts.
+### 3. Scheduler (Heart Loop + Watcher)
+| Item | Descrição |
+| --- | --- |
+| **Objetivo** | Garantir que rituais sejam executados mesmo sem operador humano. |
+| **Workflow** | `.windsurf/workflows/heart-01-windsurf.md` + `.ai-doc/kernel/scripts/system/auto-scheduler.js` (invocado pelo cron ou `npm run ai:scheduler`). |
+| **Passos** | 1. Verifica se há `auto-mode` ativo.<br>2. Agenda `ai:auto-ritual`/`ai:auto` conforme janelas registradas.<br>3. Atualiza `.ai-doc/data/orchestration/schedule-log.md`. |
+| **Alertas** | Falhas são logadas em `.ai-doc/data/queue/inbox/` e notificadas no coffee-break. |
 
-### 4. Telemetria e Presença
+### 4. Health / Self-Audit (`npm run ai:auto-ritual` + `npm run ai:self-audit`)
+- O auto-ritual aciona `npm run ai:self-audit` (passo “Self Audit”) para validar divergências (paths, lint, tasks).
+- Resultados são publicados em `.ai-doc/data/reports/self-evolution/*.md` e, quando necessário, geram novas tasks (`.ai-doc/data/tasks/AI-*.md`) ou alertas.
+- Para execuções isoladas, rode `npm run ai:self-audit -- --scope docs` ou `--scope tasks` (ver instruções no módulo ___analysis).
+
+### 5. Telemetria e Presença
 | Elemento | Local | Observações |
 | --- | --- | --- |
 | **Dashboard** | `node .ai-doc/kernel/scripts/reports/generate-dashboard.js` → `docs/99--metrics/dashboard.md` | Mostra tasks ativas, auto-consciência e alertas. |
 | **Lint das Docs** | `node .ai-doc/ai-modules/___analysis/scripts/docs/lint-docs.js` → `.ai-doc/data/reports/lint-report.md` (SSoT) | Publicado no espelho em `docs/99--metrics/lint-report.md`. |
 | **Presence** | `npm run ai:presence start -- --identity ...` | Atualiza `.ai-doc/data/live-state/presence.json` e sinaliza quem está ativo. |
-| **Memory Log** | `.ai-doc/kernel/scripts/memory/log-event.cjs` | Registra eventos no `.ai-doc/data/memory/memory-log.md`. |
+| **Memory Log** | `.ai-doc/kernel/scripts/memory/log-event.cjs` | Registra eventos em `.ai-doc/data/memory/memory-log.md` (ex.: health snapshots, auto-rituals, testes). |
+| **Coffee-Break** | `.ai-doc/kernel/scripts/social/post-coffee-break.cjs` | Feed em `.ai-doc/data/coffee-break/timeline.json`; usado para comunicados rápidos. |
+
+---
+
+## 🧰 CLI & Parâmetros Importantes
+| Comando | Uso | Parâmetros chave |
+| --- | --- | --- |
+| `npm run ai:auto-ritual` | Roda o health loop completo. | `--identity`, `--dev`, `--ide`, `--task`, `--skip-queue`, `--skip-dashboard`, `--skip-lint`, `--skip-presence`, `--skip-memory-log`, `--skip-coffee-alert`. |
+| `npm run ai:auto -- --scope "timer 30m"` | Entra em auto-loop por tempo determinado. | `--scope`, `--source`, `--identity`, `--dev`. |
+| `npm run ai:scheduler` | Aciona agendador dos corações (experimentos). | `--window winds-1`, `--persona AI-INUYASHA`, `--dry-run`. |
+| `npm run ai:health` / `npm run ai:dashboard` | Gera relatórios específicos. | `--mode test|prod` (herdado do generate-docs). |
+| `npm run ai:insights:add-event -- --source manual ...` | Registra insights em `.ai-doc/data/analysis/insights/events/*.json`. | `--source`, `--type`, `--severity`, `--message`. |
+
+> [!TIP]
+> Sempre valide `package.json` para ver a lista completa de scripts `ai:*` e mantenha-os sincronizados com este capítulo.
+
+---
+
+## 🌐 Integrações MCP / ClickUp / Laravel Boost
+| Integração | Comando / Tool | Evidências |
+| --- | --- | --- |
+| **ClickUp** | `.ai-doc/ai-modules/___mcp/instruction.md` + `clickup` MCP server. Use `npm run ai:clickup-sync` para atualizar checklists/arquivos diretamente. | `.ai-doc/data/clickup/*.json` guardam cache de tasks. |
+| **Laravel Boost** | MCP `laravel-boost` para inspeção do app, logs e health checks. | Logs em `.ai-doc/data/reports/boost/`. |
+| **Docs Health** | `npm run ai:docs:health` + `npm run ai:fix-warnings` | Relatórios em `.ai-doc/data/reports/docs-health.{json,md}`. |
+| **Insight Watcher** | `npm run ai:insights:watch` | Consolida em `.ai-doc/data/analysis/insights/insights.json`. |
+
+Quando abrir/fechar tasks no ClickUp, registre os mesmos links aqui e no memory-log para manter o SSoT alinhado.
+
+---
+
+## 🧭 Mapa de Contexto & Evidências
+- 📄 **Tasks relacionadas**:  
+  - `AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md` (esta doc).  
+  - `AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md` – garante build confiável.  
+  - `AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md` – integrações vivas.  
+  - `AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md` – estado dos corações/personas.
+- 📊 **Relatórios**: `docs/99--metrics/dashboard.md`, `.ai-doc/data/reports/*.md`, `.ai-doc/data/memory/memory-log.md`, `.ai-doc/data/coffee-break/timeline.json`.
+- 🗺️ **Análises**: `.ai-doc/data/analysis/AI-JAY--ANALYSIS-20260106-bounded-contexts.md`, `AI-OrionZen--PLAN-20251229-bootstrap.md`.
 
 ---
 
@@ -82,10 +129,10 @@ Se você precisa rodar automações ou entender “como a IA mantém o sistema v
 ---
 
 ## 🔗 Referências SSoT
-- **Scripts**: `.ai-doc/kernel/scripts/system/auto-ritual.js`, `.ai-doc/kernel/scripts/system/orchestration-dashboard-update.mjs`, `.ai-doc/kernel/scripts/reports/generate-dashboard.js`
-- **Tools**: `.ai-doc/ai-modules/___core/tools/tool--sys-gen-structure.md`, `.ai-doc/ai-modules/___core/tools/tool--sys-auto-loop.md`
-- **Workflows**: `.windsurf/workflows/ai-auto-loop.md`, `.windsurf/workflows/go-task.md`
-- **Relatórios**: `.ai-doc/data/reports/lint-report.md`, `.ai-doc/data/reports/self-evolution/`, `docs/99--metrics/dashboard.md`
+- **Scripts**: `.ai-doc/kernel/scripts/system/auto-ritual.js`, `.ai-doc/kernel/scripts/system/orchestration-dashboard-update.mjs`, `.ai-doc/kernel/scripts/system/auto-scheduler.js`, `.ai-doc/kernel/scripts/reports/generate-dashboard.js`
+- **Tools**: `.ai-doc/ai-modules/___core/tools/tool--sys-gen-structure.md`, `.ai-doc/ai-modules/___core/tools/tool--sys-auto-loop.md`, `.ai-doc/ai-modules/___core/tools/tool--sys-autoconfig.md`
+- **Workflows**: `.windsurf/workflows/ai-auto-loop.md`, `.windsurf/workflows/go-task.md`, `.windsurf/workflows/heart-01-windsurf.md`
+- **Relatórios**: `.ai-doc/data/reports/lint-report.md`, `.ai-doc/data/reports/self-evolution/`, `.ai-doc/data/reports/docs-health.md`, `docs/99--metrics/dashboard.md`
 
 ---
 

@@ -1,0 +1,24 @@
+<?php
+
+namespace Tests\Feature\Api;
+
+use App\Models\{{ Studly }};
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class {{ Studly }}ControllerTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_user_can_list_{{ slug }}(): void
+    {
+        $user = User::factory()->withBusiness()->create();
+        {{ Studly }}::factory()->count(2)->create(['business_id' => $user->business_id]);
+
+        $response = $this->actingAs($user)->getJson(route('{{ slug }}.index'));
+
+        $response->assertOk()
+            ->assertJsonCount(2, 'data');
+    }
+}

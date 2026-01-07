@@ -103,6 +103,7 @@ class AppServiceProvider extends ServiceProvider
                 \App\Console\Commands\TestAiLogProcessorCommand::class,
                 \App\Console\Commands\InspectMcpResponseCommand::class,
                 \App\Console\Commands\AiLogsCommand::class,
+                \App\Console\Commands\EntityScaffold::class,
             ]);
         }
         // Observers específicos (podem ter lógica customizada)

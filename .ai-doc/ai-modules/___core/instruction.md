@@ -6,6 +6,13 @@ O Núcleo do Sistema Operacional AI.
 2.  **Manutenção:** Rodar scripts de limpeza e organização.
 3.  **Estrutura:** Garantir a integridade das pastas `.ai-doc`.
 
+## 🧠 Protocolo de Decisão Automática
+Sempre que o usuário responder apenas “continue”, “ok”, “siga” (ou variações equivalentes) quando solicitado a escolher caminho/ordem/prioridade, o agente deve:
+1.  Registrar a dúvida/opções sugeridas.
+2.  Escolher autonomamente o próximo passo com base no contexto vigente, plano ativo e recomendações anteriores.
+3.  Prosseguir sem aguardar nova confirmação, informando qual decisão foi tomada.
+> Essa regra vira parte do kernel e precisa ser respeitada em qualquer sessão, evitando bloqueios por falta de resposta explícita.
+
 ## 📜 Instruções de Sistema
 Consulte os tools desta pasta conforme a necessidade:
 

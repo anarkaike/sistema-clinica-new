@@ -1,41 +1,17 @@
 {
-  "generated_at": "2026-01-06T20:56:44.468Z",
+  "generated_at": "2026-01-07T02:13:27.328Z",
   "schema_version": "2.1.0",
-  "bundle": null,
+  "bundle": {
+    "slug": "insights_bundle",
+    "label": "Insights Sync Pack",
+    "description": "Mantém ClickUp/insights coerentes com sensores executados.",
+    "sensors": [
+      "ai:insights:sync-clickup",
+      "ai:insights:sync-logs",
+      "ai:dashboard"
+    ]
+  },
   "types": [
-    {
-      "slug": "docs_task",
-      "label": "Docs/Task Update",
-      "description": "Entregas sem código que exigem telemetria mínima e handover automático.",
-      "scopes": [
-        "docs",
-        "handover"
-      ],
-      "modules": [
-        "___analysis",
-        "___reports"
-      ],
-      "defaultBundle": "docs_bundle",
-      "bundles": [
-        "docs_bundle"
-      ],
-      "ciPipelines": [
-        "ai:lint"
-      ],
-      "telemetry": {
-        "reports": [
-          "lint-report.md",
-          "dashboard-report.md"
-        ]
-      },
-      "required": [
-        "ai:lint",
-        "ai:dashboard"
-      ],
-      "recommended": [
-        "ai:coffee-post"
-      ]
-    },
     {
       "slug": "integration_external",
       "label": "Integração externa (ClickUp/Insights)",
@@ -47,10 +23,6 @@
       "modules": [
         "___analysis",
         "___mcp"
-      ],
-      "defaultBundle": "insights_bundle",
-      "bundles": [
-        "insights_bundle"
       ],
       "ciPipelines": [],
       "telemetry": {
@@ -64,45 +36,24 @@
       ],
       "recommended": [
         "ai:dashboard"
-      ]
-    },
-    {
-      "slug": "observability_snapshot",
-      "label": "Observabilidade / Logs",
-      "description": "Snapshots de telemetria/logs para auditoria executiva.",
-      "scopes": [
-        "observability",
-        "telemetry"
       ],
-      "modules": [
-        "___analysis",
-        "___reports"
-      ],
-      "defaultBundle": "observability_bundle",
+      "defaultBundle": "insights_bundle",
       "bundles": [
-        "observability_bundle"
-      ],
-      "ciPipelines": [],
-      "telemetry": {
-        "reports": [
-          "insights-report.md",
-          "dashboard-report.md"
-        ]
-      },
-      "required": [
-        "ai:insights:sync-logs",
-        "ai:dashboard"
-      ],
-      "recommended": [
-        "ai:insights:alert"
+        "docs_bundle",
+        "frontend_bundle",
+        "backend_bundle",
+        "release_bundle",
+        "observability_bundle",
+        "insights_bundle",
+        "critical_bundle"
       ]
     }
   ],
   "executed": [
-    "ai:lint",
-    "ai:dashboard",
     "ai:insights:sync-clickup",
-    "ai:insights:sync-logs"
+    "ai:lint",
+    "ai:insights:sync-logs",
+    "ai:dashboard"
   ],
-  "source": "git"
+  "source": "manual"
 }

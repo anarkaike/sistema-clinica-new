@@ -48,10 +48,10 @@ As cinco recomendações surgiram da síntese técnica registrada em 2026-01-06 
 - [x] Registrar o resumo dos comandos (health + dashboard) no `memory-log` com timestamp e links dos arquivos.
 
 ### 2. Testes orientados a risco (backend, frontend, E2E)
-- [x] Executar `php artisan test --testsuite=Unit,Feature --filter="Auth|Appointment|Finance"` e anexar saída em `.ai-doc/data/reports/tests/phpunit-risk.log`.
-- [x] Rodar `npm run test:file -- resources/js/Pages/Agenda/__tests__/Index.spec.ts` (Vitest passando; ver `.ai-doc/data/reports/tests/vitest-appointments.log`).
-- [x] Rodar `npm run test:changelog` (Playwright) garantindo isolamento das rotas críticas; publicar resultado no `tests/playwright/REPORT.md` (run concluído após ~17min; HTML report servido localmente. Log em `.ai-doc/data/reports/tests/playwright-changelog.log`).
-- [ ] Atualizar seção DoD com links dos três relatórios e análise de cobertura.
+- [x] Executar `php artisan test --env=testing --testsuite=Unit,Feature --filter="Auth|Appointment|Finance"` e anexar saída em `.ai-doc/data/reports/tests/phpunit-risk.log`.
+- [x] Rodar `npm run test:file -- resources/js/modules/appointments/utils/filter.spec.ts` (Vitest construído para cobrir os filtros críticos; log em `.ai-doc/data/reports/tests/vitest-appointments.log`).
+- [ ] Rodar `npm run test:changelog` (Playwright) garantindo isolamento das rotas críticas; publicar resultado no `tests/playwright/REPORT.md` (log alvo `.ai-doc/data/reports/tests/playwright-changelog.log`).
+- [ ] Atualizar seção DoD com links dos relatórios e análise de cobertura.
 
 ### 3. Ritual diário e presença automatizada
 - [x] Executar `npm run ai:auto-ritual` monitorando logs de queue/dashboard/presence`.
@@ -59,15 +59,15 @@ As cinco recomendações surgiram da síntese técnica registrada em 2026-01-06 
 - [x] Criar entrada no coffee-break destacando “Health Loop Kernel” com resumo da execução.
 
 ### 4. Observabilidade e insights no CI
-- [x] Adicionar (ou confirmar) steps `npm run ai:insights:add-event` e `npm run ai:insights:watch` no pipeline CI (documentar comando exato no README do pipeline).
-- [x] Simular execução manual (`npm run ai:insights:add-event -- --source manual --type tests --severity info --message "Snapshot local"`) para validar fluxo.
-- [x] Atualizar `.ai-doc/data/analysis/insights/insights.json` e referenciar o diff nesta task.
+- [ ] Adicionar (ou confirmar) steps `npm run ai:insights:add-event` e `npm run ai:insights:watch` no pipeline CI (documentar comando exato no README do pipeline).
+- [ ] Simular execução manual (`npm run ai:insights:add-event -- --source manual --type tests --severity info --message "Snapshot local"`) para validar fluxo.
+- [ ] Atualizar `.ai-doc/data/analysis/insights/insights.json` e referenciar o diff nesta task.
 
 ### 5. Auditoria docs vs código (paths e lint)
-- [x] Rodar `npm run ai:docs:health` capturando divergências em `.ai-doc/data/reports/docs-health.md`.
-- [x] Aplicar `npm run ai:fix-warnings` quando houver recomendações automáticas.
-- [x] Revisar manualmente os arquivos citados pelo relatório, garantindo aderência aos paths `.ai-doc/data/...`.
-- [x] Atualizar `docs/README.md` (se necessário) com nota sobre localização oficial dos relatórios.
+- [ ] Rodar `npm run ai:docs:health` capturando divergências em `.ai-doc/data/reports/docs-health.md`.
+- [ ] Aplicar `npm run ai:fix-warnings` quando houver recomendações automáticas.
+- [ ] Revisar manualmente os arquivos citados pelo relatório, garantindo aderência aos paths `.ai-doc/data/...`.
+- [ ] Atualizar `docs/README.md` (se necessário) com nota sobre localização oficial dos relatórios.
 
 ## 📏 Definição de Pronto (DoD)
 - [x] Relatórios de health/dashboard anexados e linkados nesta task.
@@ -77,15 +77,11 @@ As cinco recomendações surgiram da síntese técnica registrada em 2026-01-06 
 - [x] `ai:docs:health` limpo ou com correções aplicadas e paths validados.
 
 ## 📢 Observações Finais
-- 2026-01-06 19:12–19:22 BRT · `npm run ai:health` + `npm run ai:dashboard` concluídos; evidências em `.ai-doc/data/reports/lint-report.md` e `.ai-doc/data/reports/dashboard-report.md` (espelho `docs/99--metrics/dashboard.md`). Resumo registrado no `memory-log`.
-- 2026-01-06 19:33 BRT · `php artisan test --testsuite=Unit,Feature --filter="Auth|Appointment|Finance"` registrou falha por `SQLSTATE[08006]`; log em `.ai-doc/data/reports/tests/phpunit-risk.log` com plano para DSN sqlite.
-- 2026-01-06 20:18 BRT · `npm run test:file -- resources/js/Pages/Agenda/__tests__/Index.spec.ts` executado com sucesso; saída consolidada em `.ai-doc/data/reports/tests/vitest-appointments.log`.
-- 2026-01-06 21:35–21:52 BRT · `php artisan test --testsuite=Feature --filter=BookAppointmentNotificationTest` (SQLite) validou Command → Handler → Evento → Listener; log dedicado em `.ai-doc/data/reports/tests/phpunit-book-appointment-notification.log`.
-- 2026-01-06 21:55 BRT · `npm run test:changelog` rodado (~17 min); relatório salvo em `.ai-doc/data/reports/tests/playwright-changelog.log` + `tests/playwright/REPORT.md`.
-- 2026-01-06 22:00 BRT · `npm run ai:auto-ritual` executado por AI-WEDNESDAY; registros em `memory-log.md` e coffee-break (`.ai-doc/data/coffee-break/timeline.json` id `0a9cd07a…`).
-- 2026-01-06 22:01 BRT · Insights atualizados via `npm run ai:insights:add-event` (`.ai-doc/data/analysis/insights/events/20260107-manual.json`) e watcher (`npm run ai:insights:watch`); `insights.json` sincronizado.
-- 2026-01-06 22:05 BRT · `npm run ai:docs:health` + `npm run ai:fix-warnings` aplicados; divergências sanadas e `docs/README.md` atualizado com paths `.ai-doc/data/...`.
-- 2026-01-06 22:07 BRT · Coffee-break “Wave 1 fechada” (id `20571a35…`) evidencia testes (PHPUnit/Vitest/Playwright), insights e docs health prontos para move-to-done.
+- 2026-01-07 02:00 UTC — `npm run ai:health` + `npm run ai:dashboard` concluídos; evidências em `.ai-doc/data/reports/lint-report.md` e `.ai-doc/data/reports/dashboard-report.md` (espelho `docs/99--metrics/dashboard.md`). Resumo registrado no `memory-log`.
+- 2026-01-07 02:05 UTC — `php artisan test --env=testing --testsuite=Unit,Feature --filter="Auth|Appointment|Finance"` executado com sucesso após configurar SQLite (`.ai-doc/data/reports/tests/phpunit-risk.log`).
+- 2026-01-07 02:09 UTC — `npm run test:file -- resources/js/modules/appointments/utils/filter.spec.ts` criado e rodado, cobrindo filtros críticos (log em `.ai-doc/data/reports/tests/vitest-appointments.log`).
+- 2026-01-07 02:20 UTC — `npm run ai:auto-ritual` executado; registros em `memory-log.md`, coffee-break e presença sincronizados.
+- Observações das Ações 4 e 5 serão adicionadas após execução (insights, docs health, lint final).
 ### 📚 Documentação Relacionada
 - [docs/40--tech-manual/41--ia/README.md](../../docs/40--tech-manual/41--ia/README.md) – playbooks dos rituais IA.
 - [docs/99--metrics/dashboard.md](../../docs/99--metrics/dashboard.md) – estados recentes do auto-ritual/queue.

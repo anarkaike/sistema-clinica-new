@@ -9,19 +9,19 @@
     "blocking": false,
     "tags": [],
     "custom_fields": {},
-    "updated_at": "2026-01-06T18:42:22.408Z"
+    "updated_at": "2026-01-07T01:32:36.285Z"
   },
   {
     "id": "868gy5jzj",
     "name": "🧠 Task — Autonomia Operacional do AI Kernel",
-    "status": "in development",
+    "status": "shipped",
     "priority": "normal",
     "assignees": [],
     "due_date": null,
     "blocking": false,
     "tags": [],
     "custom_fields": {},
-    "updated_at": "2026-01-05T21:52:55.598Z"
+    "updated_at": "2026-01-06T22:20:40.735Z"
   },
   {
     "id": "868gy3j05",
@@ -105,7 +105,7 @@
   {
     "id": "868gxmqgq",
     "name": "Autonomia Operacional do Kernel",
-    "status": "backlog",
+    "status": "shipped",
     "priority": "normal",
     "assignees": [],
     "due_date": null,
@@ -115,7 +115,7 @@
       "automation"
     ],
     "custom_fields": {},
-    "updated_at": "2026-01-05T21:37:23.792Z"
+    "updated_at": "2026-01-06T22:20:47.122Z"
   },
   {
     "id": "868gxmmgp",
@@ -132,13 +132,13 @@
   {
     "id": "868gxmmgm",
     "name": "Implementar Sensores de Qualidade Proativa",
-    "status": "in development",
+    "status": "shipped",
     "priority": "normal",
     "assignees": [],
     "due_date": null,
     "blocking": false,
     "tags": [],
     "custom_fields": {},
-    "updated_at": "2026-01-06T20:11:12.366Z"
+    "updated_at": "2026-01-06T21:12:20.356Z"
   }
 ]

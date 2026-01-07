@@ -1,0 +1,214 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Support\EntityScaffold\EntityBlueprint;
+use Illuminate\Console\Command;
+use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
+
+class EntityScaffold extends Command
+{
+    protected $signature = 'entity:scaffold {slug} {--force} {--dry-run}';
+
+    protected $description = 'Gera arquivos backend/frontend de uma entidade a partir do blueprint JSON';
+
+    protected Filesystem $files;
+
+    protected string $stubBase;
+
+    public function __construct(Filesystem $files)
+    {
+        parent::__construct();
+        $this->files = $files;
+        $this->stubBase = base_path('stubs/entity');
+    }
+
+    public function handle(): int
+    {
+        $slug = Str::snake($this->argument('slug'));
+        $blueprintPath = base_path(".ai-doc/data/blueprints/entities/{$slug}.json");
+        if (! $this->files->exists($blueprintPath)) {
+            $this->error("Blueprint não encontrado: {$blueprintPath}");
+
+            return self::FAILURE;
+        }
+
+        $data = json_decode($this->files->get($blueprintPath), true) ?? [];
+        $bp = EntityBlueprint::fromArray($data);
+
+        $targets = $this->definitions($bp);
+        $dry = (bool) $this->option('dry-run');
+        $force = (bool) $this->option('force');
+
+        foreach ($targets as $target) {
+            $dest = $target['path'];
+            $stub = $target['stub'];
+            $repl = $this->placeholders($bp, Arr::get($target, 'extra', []));
+
+            if ($this->files->exists($dest) && ! $force) {
+                if ($dry) {
+                    $this->line("SKIP (existente): {$dest}");
+                    continue;
+                }
+                if (! $this->confirm("Arquivo existe, sobrescrever? {$dest}", false)) {
+                    $this->line("Ignorado: {$dest}");
+                    continue;
+                }
+            }
+
+            if ($dry) {
+                $this->line("CRIAR: {$dest}");
+                continue;
+            }
+
+            $this->files->ensureDirectoryExists(dirname($dest));
+            $content = $this->files->get($this->stubBase.'/'.$stub);
+            $this->files->put($dest, strtr($content, $repl));
+            $this->info("Gerado: {$dest}");
+        }
+
+        return self::SUCCESS;
+    }
+
+    protected function placeholders(EntityBlueprint $bp, array $extra = []): array
+    {
+        $fillableLines = collect($bp->fillable())->map(fn ($f) => "        '{$f}',")->implode("\n");
+        $castsLines = collect($bp->casts())->map(fn ($c, $k) => "        '{$k}' => '{$c}',")->implode("\n");
+        $migrationFields = implode("\n", $bp->migrationFieldLines());
+        $timestampsBlock = $bp->usesTimestamps() ? "            \$table->timestamps();\n" : '';
+        $softDeletesBlock = $bp->usesSoftDeletes() ? "            \$table->softDeletes();\n" : '';
+        $validation = $bp->validationRules();
+        $commonRules = $this->formatRuleArray($validation['common'] ?? []);
+        $storeRules = $this->formatRuleArray($validation['store'] ?? []);
+        $updateRules = $this->formatRuleArray($validation['update'] ?? []);
+
+        $fields = $bp->fields();
+        $normalizationLines = collect($fields)->map(function ($f) {
+            $n = Arr::get($f, 'name');
+
+            return "    {$n}: entity.{$n},";
+        })->implode("\n");
+        $primary = $bp->primaryKey();
+        $normalization = $primary !== 'id'
+            ? "    id: entity.{$primary},\n{$normalizationLines}"
+            : $normalizationLines;
+
+        $domainFields = collect($fields)->map(function ($f) {
+            $n = Arr::get($f, 'name');
+            $t = Arr::get($f, 'type', 'string');
+            $ts = match ($t) {
+                'integer', 'bigInteger', 'bigIncrements', 'increments', 'decimal', 'float' => 'number',
+                'boolean' => 'boolean',
+                'date', 'datetime', 'timestamp' => 'string',
+                default => 'string',
+            };
+
+            return "  {$n}: {$ts};";
+        })->implode("\n");
+
+        $zodFields = collect($fields)->map(function ($f) {
+            $n = Arr::get($f, 'name');
+            $t = Arr::get($f, 'type', 'string');
+            $nullable = (bool) Arr::get($f, 'nullable', false);
+            $rule = match ($t) {
+                'integer', 'bigInteger', 'bigIncrements', 'increments', 'decimal', 'float' => 'z.number()',
+                'boolean' => 'z.boolean()',
+                'date', 'datetime', 'timestamp' => 'z.string()',
+                default => 'z.string()',
+            };
+            if ($nullable) {
+                $rule .= '.nullable()';
+            }
+
+            return "  {$n}: {$rule},";
+        })->implode("\n");
+
+        $searchable = collect($bp->fillable())->take(3)->implode("', '");
+        $filterable = collect($bp->fillable())->take(3)->implode("', '");
+
+        $repl = [
+            '{{ Studly }}' => $bp->studlyName(),
+            '{{ StudlyPlural }}' => $bp->studlyPlural(),
+            '{{ camel }}' => $bp->camelName(),
+            '{{ slug }}' => $bp->slug(),
+            '{{ table }}' => $bp->table(),
+            '{{ primary_key }}' => $bp->primaryKey(),
+            '{{ incrementing }}' => $bp->primaryKey() === 'id' ? 'true' : 'false',
+            '{{ key_type }}' => 'int',
+            '{{ timestamps }}' => $bp->usesTimestamps() ? 'true' : 'false',
+            '{{ soft_deletes_trait }}' => $bp->usesSoftDeletes() ? '    use SoftDeletes;' : '',
+            '{{ tenant_trait }}' => $bp->isBusinessScoped() ? '    use TenantOwned;' : '',
+            '{{ fillable }}' => $fillableLines ? $fillableLines."\n" : '',
+            '{{ casts }}' => $castsLines ? $castsLines."\n" : '',
+            '{{ migration_fields }}' => $migrationFields,
+            '{{ timestamps_block }}' => $timestampsBlock,
+            '{{ soft_deletes_block }}' => $softDeletesBlock,
+            '{{ validation_common }}' => $commonRules,
+            '{{ validation_store }}' => $storeRules,
+            '{{ validation_update }}' => $updateRules,
+            '{{ searchable_columns }}' => $searchable,
+            '{{ filterable_columns }}' => $filterable,
+            '{{ normalization_fields }}' => $normalization,
+            '{{ domain_fields }}' => $domainFields,
+            '{{ validation_fields }}' => $zodFields,
+            '{{ LookupName }}' => Str::studly(Arr::get($extra, 'lookup_name', 'Lookup')),
+            '{{ lookup_field }}' => Arr::get($extra, 'lookup_field', 'status'),
+        ];
+
+        return $repl;
+    }
+
+    protected function formatRuleArray(array $rules): string
+    {
+        if (empty($rules)) {
+            return '';
+        }
+
+        return collect($rules)
+            ->map(fn ($v, $k) => "            '{$k}' => {$v},")
+            ->implode("\n")."\n";
+    }
+
+    protected function definitions(EntityBlueprint $bp): array
+    {
+        $name = $bp->studlyName();
+        $slug = $bp->slug();
+        $timestamp = now()->format('Y_m_d_His');
+        $paths = [
+            ['stub' => 'backend/migration.stub', 'path' => database_path("migrations/{$timestamp}_create_{$slug}_table.php")],
+            ['stub' => 'backend/model.stub', 'path' => app_path("Models/{$name}.php")],
+            ['stub' => 'backend/request.stub', 'path' => app_path("Http/Requests/{$name}Request.php")],
+            ['stub' => 'backend/policy.stub', 'path' => app_path("Policies/{$name}Policy.php")],
+            ['stub' => 'backend/controller.stub', 'path' => app_path("Http/Controllers/Api/{$name}Controller.php")],
+            ['stub' => 'backend/resource.stub', 'path' => app_path("Http/Resources/{$name}Resource.php")],
+            ['stub' => 'backend/collection.stub', 'path' => app_path("Http/Resources/{$name}Collection.php")],
+            ['stub' => 'backend/factory.stub', 'path' => database_path("factories/{$name}Factory.php")],
+            ['stub' => 'backend/seeder.stub', 'path' => database_path("seeders/{$name}Seeder.php")],
+            ['stub' => 'backend/observer.stub', 'path' => app_path("Observers/{$name}Observer.php")],
+            ['stub' => 'backend/provider.stub', 'path' => app_path("Providers/{$name}ServiceProvider.php")],
+            ['stub' => 'backend/routes.stub', 'path' => base_path("routes/generated/{$slug}.php")],
+            ['stub' => 'backend/feature-test.stub', 'path' => base_path("tests/Feature/{$name}ControllerTest.php")],
+            // Frontend
+            ['stub' => 'frontend/data/keys.stub', 'path' => resource_path("js/modules/{$slug}/data/keys.ts")],
+            ['stub' => 'frontend/data/api.stub', 'path' => resource_path("js/modules/{$slug}/data/api.ts")],
+            ['stub' => 'frontend/data/queries.stub', 'path' => resource_path("js/modules/{$slug}/data/queries.ts")],
+            ['stub' => 'frontend/data/lookups.stub', 'path' => resource_path("js/modules/{$slug}/data/lookups.ts")],
+            ['stub' => 'frontend/catalog/store.stub', 'path' => resource_path("js/modules/{$slug}/catalog/{$slug}.store.ts")],
+            ['stub' => 'frontend/catalog/selectors.stub', 'path' => resource_path("js/modules/{$slug}/catalog/selectors.ts")],
+            ['stub' => 'frontend/domain/model.stub', 'path' => resource_path("js/modules/{$slug}/domain/model.ts")],
+            ['stub' => 'frontend/domain/validation.stub', 'path' => resource_path("js/modules/{$slug}/domain/validation.ts")],
+            ['stub' => 'frontend/utils/filter.stub', 'path' => resource_path("js/modules/{$slug}/utils/filter.ts")],
+            ['stub' => 'frontend/ui/ListEntity.stub', 'path' => resource_path("js/modules/{$slug}/ui/List{$name}.vue")],
+            // Frontend tests
+            ['stub' => 'frontend/data/__tests__/queries.spec.stub', 'path' => resource_path("js/modules/{$slug}/data/__tests__/queries.spec.ts")],
+            ['stub' => 'frontend/data/__tests__/lookups.spec.stub', 'path' => resource_path("js/modules/{$slug}/data/__tests__/lookups.spec.ts")],
+            ['stub' => 'frontend/catalog/__tests__/selectors.spec.stub', 'path' => resource_path("js/modules/{$slug}/catalog/__tests__/selectors.spec.ts")],
+            ['stub' => 'frontend/utils/__tests__/filter.spec.stub', 'path' => resource_path("js/modules/{$slug}/utils/__tests__/filter.spec.ts")],
+            ['stub' => 'frontend/domain/__tests__/validation.spec.stub', 'path' => resource_path("js/modules/{$slug}/domain/__tests__/validation.spec.ts")],
+        ];
+
+        return $paths;
+    }
+}
