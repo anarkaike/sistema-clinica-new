@@ -40,16 +40,21 @@ Auditar a base de documentação (`.md`) procurando por violações de padrão (
 3.  **Ler Relatório**
     *   Leia o arquivo gerado: `.ai-doc/data/reports/lint-report.md`
 
-4.  **Reportar Resultados**
+4.  **Registrar na Task Ativa**
+    *   Abra o painel SSoT com `npm run ai:tasks:view -- --status in-dev` (ou `/go-task`) para copiar o link da task em execução.
+    *   Atualize a task citando o horário do lint, link público (`docs/99--metrics/lint-report.md`) e anexe o arquivo local se necessário (`ai:tasks:checklist` ou workflow).
+
+5.  **Reportar Resultados**
     *   Liste os erros críticos encontrados.
     *   Se houver muitos erros, sugira um plano de correção (ex: "Posso corrigir os 5 arquivos mais críticos agora?").
-    *   Forneça o link para o relatório completo.
+    *   Forneça o link para o relatório completo ou anexo enviado no passo anterior.
 
 ## CRITÉRIOS DE SUCESSO
 *   Todas as violações são detectadas.
 *   Relatório é gerado em `.ai-doc/data/reports/lint-report.md`.
 *   IA propõe proativamente correções para os erros encontrados.
 
+## Histórico de Alterações
 
 ## 📜 Histórico de Alterações
 
