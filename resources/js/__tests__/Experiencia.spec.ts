@@ -1,14 +1,16 @@
 import { mount } from '@vue/test-utils'
-import Experiencia from '@pages/Experiencia/Index.vue'
+import Experiencia from '@pages/NewPages/Dashboard/ExperiencePage.vue'
 import ChartCardLine from '@components/charts/ChartCardLine.vue'
 import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
+
+const appShellStub = { template: '<div><slot name="header-actions" /><slot name="body-content" /><slot /></div>' }
 
 describe('Página Experiência', () => {
   test('renderiza títulos principais e seções', () => {
     const wrapper = mount(Experiencia, {
       global: {
         stubs: {
-          AppShell: { template: '<div><slot /></div>' },
+          AppShell: appShellStub,
           GlobalButton: true,
           StatCard: true,
           Pagination: true,
@@ -28,7 +30,7 @@ describe('Página Experiência', () => {
     const wrapper = mount(Experiencia, {
       global: {
         stubs: {
-          AppShell: { template: '<div><slot /></div>' },
+          AppShell: appShellStub,
           apexchart: true,
           ChartCardDonut,
           ChartCardLine,
