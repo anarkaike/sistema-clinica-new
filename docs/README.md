@@ -25,7 +25,7 @@ A documentação é vasta, então aqui vai um roteiro sugerido dependendo do seu
 
 ## 📊 Radar em Tempo Real
 
-> Fonte oficial: execute `node .ai-doc/kernel/scripts/memory/sync-state.js` ou abra o arquivo local `./ai-doc/data/memory/project-state.json` no repositório.
+> Fonte oficial (SSoT local): execute `node .ai-doc/kernel/scripts/memory/sync-state.js` ou abra `./ai-doc/data/memory/project-state.json`. Caso não tenha acesso ao `.ai-doc`, use a saída do comando para obter os mesmos dados.
 
 | Item | Valor |
 | :--- | :--- |
@@ -46,9 +46,9 @@ Nossa metodologia de trabalho é única e altamente automatizada. Consulte o Ker
 Para os engenheiros de software de plantão, preparamos um **[manual técnico completo](40--tech-manual/README.md)**. Nele, dissecamos nossa **[arquitetura e padrões](40--tech-manual/20--project-architecture-patterns/README.md)**, explicamos como funciona o **[Backend Service Layer](40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)** e o **[Frontend Modular Monolith](40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**, e detalhamos nossa estratégia de **[Multi-Tenancy](40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**.
 
 ### 📅 O que tem pra fazer?
-Quer colocar a mão na massa? Nosso quadro de tarefas fica em `.ai-doc/data/tasks/` (arquivos locais do repositório) e é controlado via CLI.  
-Use `npm run ai:tasks:view -- --status in-dev` (ou o workflow `/go-task`) para listar rapidamente o que está em progresso e `npm run ai:tasks:view -- --status backlog` para enxergar o que ainda não começou.  
-Quando terminar uma entrega, abra o arquivo `./ai-doc/data/tasks/README.md` localmente e siga o checklist descrito ali para migrar evidências para ClickUp/Changelog.
+Quer colocar a mão na massa? O quadro oficial fica em `.ai-doc/data/tasks/` (SSoT local).  
+Se estiver sem acesso ao diretório privado, utilize `npm run ai:tasks:view -- --status in-dev` (ou o workflow `/go-task`) para listar o estado atual e `npm run ai:tasks:view -- --status backlog` para enxergar o restante.  
+Ao concluir uma entrega, siga o checklist descrito em `./ai-doc/data/tasks/README.md` para garantir que o status vá para ClickUp/Changelog.
 
 ### 👥 Como o usuário usa isso?
 Às vezes a gente esquece, mas tem gente de verdade usando o sistema! O **[Manual do Usuário](30--user-manual/README.md)** explica as funcionalidades do ponto de vista de quem opera a clínica, cobrindo desde **[fluxos principais](30--user-manual/33--flows/README.md)** até detalhes de cada tela.
@@ -64,7 +64,7 @@ Quando terminar uma entrega, abra o arquivo `./ai-doc/data/tasks/README.md` loca
 1. `node .ai-doc/kernel/boot.cjs` — garante módulos carregados e paths válidos.
 2. `npm run ai:list-ids` → confirme persona/identidade indicada no greeting.
 3. `node .ai-doc/kernel/scripts/system/update-ai-rules.js` → atualiza regras dos IDEs (`.windsurfrules`, `.cursorrules`, `.trae/...`).
-4. Rodar `npm run ai:lint` (ou `scripts/lint-docs.js`) após editar Markdown para manter o status verde no SSoT `/.ai-doc/data/reports/lint-report.md` e, quando necessário, publicar o espelho público via `npm run ai:publish-lint` (atualiza `docs/99--metrics/lint-report.md`).
+4. Rodar `npm run ai:lint` (ou `scripts/lint-docs.js`) após editar Markdown para manter o status verde no SSoT `.ai-doc/data/reports/lint-report.md` e, quando necessário, publicar o espelho em `docs/99--metrics/lint-report.md`.
 5. `npm run ai:auto-ritual` antes de grandes entregas para sincronizar queue, dashboards e presença conforme playbook da pasta `40--tech-manual/41--ia`.
 
 ---
@@ -83,7 +83,7 @@ Nossa documentação segue uma **Filosofia de "Docs as Code"**, onde a documenta
 ---
 
 #### 📄 Detalhamento dos Templates
-Abaixo, detalhamos os templates realmente disponíveis no repositório (`../.ai-doc/ai-modules/___templates/assets/`) e como aplicá-los.
+Abaixo, detalhamos os templates realmente disponíveis no repositório (pasta privada `../.ai-doc/ai-modules/___templates/assets/`). Sempre acesse-os pelo repositório local; a cópia em `/docs` é apenas referência.
 
 ##### 1. Folder README ([`tmp--global--doc-folder-readme.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-folder-readme.md))
 *   **Propósito**: Ser o índice de cada pasta.
@@ -123,6 +123,21 @@ Abaixo, detalhamos os templates realmente disponíveis no repositório (`../.ai-
 
 > [!TIP]
 > Há outros templates auxiliares (context-root, context-sub, meta-epic, space, etc.). Consulte o `README.md` dessa pasta para escolher o melhor formato antes de iniciar uma documentação nova.
+
+### 🛠️ Gerar Documentação via Builder
+
+Use o script `node .ai-doc/kernel/scripts/docs/generate-docs.js` para reconstruir `/docs` a partir do modelo em `.ai-doc/structure-model`.
+
+1. **Modo padrão (`--mode=test`)** → escreve em `/docs-new` e mantém `/docs` intacto. O script valida se `doc_test` está configurado no `config.json` e aborta com instruções caso o campo esteja ausente.
+2. **Modo produção (`--mode=prod`)** → sobrescreve `/docs`. Utilize apenas com autorização explícita.
+3. Após copiar a estrutura, o builder faz pós-processamento automático:
+   - Garante frontmatter mínimo (`title`, `status`, `last_updated`) em todos os `.md`.
+   - Remove arquivos vazios não Markdown ou adiciona nota `TODO` em placeholders e imprime um resumo com a contagem de arquivos ajustados/removidos.
+
+> ✅ **Checklist rápido após rodar o builder**
+> - Verifique o conteúdo da pasta alvo (`ls -R docs-new | head -n 20`);
+> - Confirme que `.ai-doc/ai-modules/___templates/assets` foi sincronizada;
+> - Revise placeholders marcados para preenchimento antes de promover o build para `/docs`.
 
 ---
 

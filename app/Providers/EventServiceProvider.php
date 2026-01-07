@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Events\ModelChanged;
 use App\Listeners\ProcessModelChanged;
+use App\Domain\Agenda\Events\AppointmentBooked;
+use App\Listeners\HandleAppointmentBooked;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
 class EventServiceProvider extends ServiceProvider
@@ -11,6 +13,9 @@ class EventServiceProvider extends ServiceProvider
     protected $listen = [
         ModelChanged::class => [
             ProcessModelChanged::class,
+        ],
+        AppointmentBooked::class => [
+            HandleAppointmentBooked::class,
         ],
     ];
 }

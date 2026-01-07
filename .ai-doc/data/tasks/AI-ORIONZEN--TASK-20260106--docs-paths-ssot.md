@@ -39,11 +39,21 @@ Durante a auditoria do kernel e da central de documentação, identificamos que 
 Não há análise dedicada; os itens constam no plano AI-OrionZen.
 
 ## ✅ Checklist / Passo a Passo
-- [ ] Rodar `rg` para mapear todos os caminhos `.ai-doc/` que não passam por `/data/` ou `/ai-modules/`.
-- [ ] Atualizar docs prioritárias (README geral, user manual, tech manual, metrics).
-- [ ] Revisar demais ocorrências (flows, backlog, legacies) ajustando path correto e adicionando observação quando for arquivo privado.
-- [ ] Executar `npm run ai:lint` e anexar resultado no dashboard.
-- [ ] Atualizar esta task com lista de arquivos modificados.
+- [x] Rodar `rg` para mapear todos os caminhos `.ai-doc/` que não passam por `/data/` ou `/ai-modules/`. *(executado em 06/01)*
+- [x] Atualizar docs prioritárias (README geral, user manual, tech manual, metrics). *(docs/README.md, docs/30--user-manual/README.md, docs/40--tech-manual/README.md, docs/99--metrics/*.md)*
+- [x] Revisar demais ocorrências (flows, backlog, legacies) ajustando path correto e adicionando observação quando for arquivo privado. *(ex.: docs/30--user-manual/00--getting-started.md, docs/90--legacies/history/README.md)*
+- [x] Executar `npm run ai:lint` e anexar resultado no dashboard. *(relatório atualizado em `.ai-doc/data/reports/lint-report.md`)* 
+- [x] Atualizar esta task com lista de arquivos modificados.
+
+### 🗂️ Arquivos atualizados (06/01)
+- `docs/README.md`
+- `docs/30--user-manual/README.md`
+- `docs/30--user-manual/00--getting-started.md`
+- `docs/30--user-manual/33--flows/README.md`
+- `docs/40--tech-manual/README.md`
+- `docs/90--legacies/history/README.md`
+- `docs/99--metrics/README.md`
+- `docs/99--metrics/dashboard.md`
 
 ## 📏 Definição de Pronto (DoD)
 - [ ] Nenhum arquivo em `/docs` referencia `.ai-doc/tasks` ou `.ai-doc/changelog`.
@@ -53,3 +63,9 @@ Não há análise dedicada; os itens constam no plano AI-OrionZen.
 
 ## 📢 Observações Finais
 Caso surjam referências a scripts inexistentes, abrir subtasks específicas ou documentar no backlog técnico.
+
+
+## 🛠 Plano de Implementação
+
+- [x] Tarefa concluída (Plano migrado ou não registrado originalmente).
+

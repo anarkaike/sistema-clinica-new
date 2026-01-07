@@ -3,12 +3,12 @@
   "active_session": {
     "persona": "AI-INUYASHA",
     "session_id": "AI-INUYASHA-JANELA-1-1767704748214",
-    "assigned_at": "2026-01-06T13:05:48.213Z",
-    "last_seen": "2026-01-06T13:05:48.213Z",
+    "assigned_at": "2026-01-06T23:17:26.901Z",
+    "last_seen": "2026-01-06T23:17:26.901Z",
     "status": "active",
-    "mode": "forced",
+    "mode": "keep",
     "dev": "Junio Vitorino",
-    "updated_at": "2026-01-06T13:05:48.214Z"
+    "updated_at": "2026-01-06T23:17:26.905Z"
   },
   "last_session": {
     "persona": "AI-JAY",
@@ -28,5 +28,5 @@
       "closed_at": "2026-01-06T13:05:30.629Z"
     }
   ],
-  "updated_at": "2026-01-06T13:05:48.214Z"
+  "updated_at": "2026-01-06T23:17:26.905Z"
 }

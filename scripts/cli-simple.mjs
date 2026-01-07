@@ -1,19 +1,59 @@
 #!/usr/bin/env node
 
 /**
- * AI-Doc CLI - Interface interativa com modo conversacional
+ * AI-Doc CLI Simplificado
  *
- * Uso: npm run ai:cli
+ * Uso: node scripts/cli-simple.mjs
  */
 
 import inquirer from 'inquirer';
 import chalk from 'chalk';
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import {
+  ensureTasksDir,
+  listActivePersonas,
+  sanitizeSlug,
+  parseReferenceList,
+  parseChecklist,
+  buildTaskContent,
+  formatDate,
+  getDefaultEpicId,
+  normalizePersona,
+} from './lib/taskUtils.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const TASKS_DIR = ensureTasksDir();
+
+function readTaskMetadata(filePath) {
+  const content = fs.readFileSync(filePath, 'utf8');
+  const title = content.match(/^#\s+(.+)$/m)?.[1]?.trim();
+  const status = content.match(/status:\s*(.+)/)?.[1]?.trim();
+  return {
+    title: title || path.basename(filePath),
+    status: status || 'unknown',
+  };
+}
+
+function listTasks() {
+  return fs.readdirSync(TASKS_DIR)
+    .filter(file => file.endsWith('.md') && file.toLowerCase() !== 'readme.md')
+    .map(file => {
+      const metadata = readTaskMetadata(path.join(TASKS_DIR, file));
+      return { file, ...metadata };
+    });
+}
+
+function buildPersonaChoices() {
+  const personas = listActivePersonas();
+  const choices = personas.map(persona => ({
+    name: `${persona.name} (${persona.status}) — Dev: ${persona.dev}`,
+    value: persona.name,
+  }));
+
+  choices.push(new inquirer.Separator(), { name: 'Outro (digitar manualmente)', value: '__custom__' });
+
+  return { personas, choices };
+}
 
 // Simple spinner replacement
 class SimpleSpinner {
@@ -51,29 +91,10 @@ class SimpleSpinner {
   }
 }
 
-// Configuração
-const CONFIG = {
-  tasksDir: path.join(process.cwd(), '.ai-doc/data/tasks'),
-};
-
-// Helper functions
-function listTasks() {
-  if (!fs.existsSync(CONFIG.tasksDir)) {
-    return [];
-  }
-
-  return fs.readdirSync(CONFIG.tasksDir)
-    .filter(file => file.endsWith('.md') && file.toLowerCase() !== 'readme.md')
-    .map(file => {
-      const content = fs.readFileSync(path.join(CONFIG.tasksDir, file), 'utf8');
-      const title = content.match(/title:\s*(.+)/)?.[1] || file;
-      const status = content.match(/status:\s*(.+)/)?.[1] || 'unknown';
-      return { file, title, status };
-    });
-}
-
 async function createTask() {
   console.log(chalk.blue('\n🚀 Criar nova task\n'));
+
+  const { personas, choices } = buildPersonaChoices();
 
   const answers = await inquirer.prompt([
     {
@@ -83,15 +104,27 @@ async function createTask() {
       validate: input => input.trim() !== '' || 'Título é obrigatório'
     },
     {
+      type: 'input',
+      name: 'summary',
+      message: 'Resumo curto:',
+    },
+    {
       type: 'list',
-      name: 'type',
-      message: 'Tipo da task:',
-      choices: [
-        { name: 'Feature (nova funcionalidade)', value: 'feature' },
-        { name: 'Bug Fix (correção de bug)', value: 'bug-fix' },
-        { name: 'Analysis (análise técnica)', value: 'analysis' },
-        { name: 'Auto Evolution (evolução do sistema)', value: 'ae' }
-      ]
+      name: 'persona',
+      message: 'Escolha a persona responsável:',
+      choices,
+    },
+    {
+      type: 'input',
+      name: 'personaCustom',
+      message: 'Informe o nome da persona (AI-XXXX):',
+      when: answers => answers.persona === '__custom__',
+      validate: input => input.trim() !== '' || 'Persona é obrigatória',
+    },
+    {
+      type: 'input',
+      name: 'devName',
+      message: 'Nome do dev responsável (opcional):',
     },
     {
       type: 'list',
@@ -105,65 +138,85 @@ async function createTask() {
     },
     {
       type: 'input',
-      name: 'description',
-      message: 'Descrição (opcional):'
-    }
+      name: 'requester',
+      message: 'Solicitante:',
+      default: 'Junio Vitorino',
+    },
+    {
+      type: 'input',
+      name: 'context',
+      message: 'Contexto:',
+    },
+    {
+      type: 'input',
+      name: 'docs',
+      message: 'Documentação relacionada (formato caminho::nota):',
+    },
+    {
+      type: 'input',
+      name: 'analyses',
+      message: 'Análises relacionadas:',
+    },
+    {
+      type: 'input',
+      name: 'related',
+      message: 'Tasks relacionadas:',
+    },
+    {
+      type: 'input',
+      name: 'files',
+      message: 'Arquivos principais:',
+    },
+    {
+      type: 'input',
+      name: 'checklist',
+      message: 'Checklist (separar por ";" ou quebra de linha):',
+    },
+    {
+      type: 'input',
+      name: 'dod',
+      message: 'Definição de pronto:',
+    },
+    {
+      type: 'input',
+      name: 'epic',
+      message: 'Epic ID (Enter para usar o ativo atual):',
+    },
   ]);
 
-  const timestamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  const filename = `AI-JIRAYA--TASK-${timestamp}-${answers.title.toLowerCase().replace(/\s+/g, '-')}.md`;
-  const filepath = path.join(CONFIG.tasksDir, filename);
+  const personaName = answers.persona === '__custom__'
+    ? normalizePersona(answers.personaCustom)
+    : normalizePersona(answers.persona);
 
-  const template = `---
-type: task-${answers.type}
-title: ${answers.title}
-subtitle: ${answers.description || ''}
-description: ${answers.description || ''}
-author: AI-JIRAYA
-status: in_progress
-sprint: SPRINT-2025-W05
-epic: EPIC-KERNEL-V2
-team: TEAM-BACKEND
-estimation:
-  complexity: M
-  effort_real: 8h
-  effort_client: 12h
-  confidence: 85%
-tags:
-  - ${answers.type}
----
+  const personaMeta = personas.find(p => p.name === answers.persona);
+  const devName = personaMeta?.dev && !answers.devName ? personaMeta.dev : answers.devName;
 
-## 🎯 Objetivo
+  const startDate = formatDate();
+  const slug = sanitizeSlug(answers.title);
+  const filename = `AI-${personaName}--TASK-${startDate.replace(/-/g, '')}--${slug}.md`;
+  const filepath = `${TASKS_DIR}/${filename}`;
 
-${answers.description || 'Descrição da task'}
+  const content = buildTaskContent({
+    title: answers.title,
+    summary: answers.summary,
+    requester: answers.requester,
+    context: answers.context,
+    docs: parseReferenceList(answers.docs),
+    analyses: parseReferenceList(answers.analyses),
+    relatedTasks: parseReferenceList(answers.related),
+    codeFiles: parseReferenceList(answers.files),
+    checklist: parseChecklist(answers.checklist),
+    dod: parseChecklist(answers.dod),
+    persona: personaName,
+    devName,
+    priority: answers.priority,
+    epicId: answers.epic || getDefaultEpicId(),
+    startDate,
+  });
 
----
-
-## 🛠 Plano de Implementação
-
-### 1. Análise
-- [ ] Entender requisitos
-- [ ] Definir escopo
-
-### 2. Desenvolvimento
-- [ ] Implementar solução
-- [ ] Escrever testes
-
-### 3. Validação
-- [ ] Testar funcionalidade
-- [ ] Revisar código
-
----
-
-## 📜 Histórico
-
-| Data | Autor | Evento |
-|:---|:---|:---|
-| ${new Date().toISOString().slice(0, 10)} | AI-JIRAYA | Task criada |
-`;
-
-  fs.writeFileSync(filepath, template);
+  await fs.promises.writeFile(filepath, content);
   console.log(chalk.green(`✓ Task criada: ${filename}`));
+  console.log(chalk.gray(`   Caminho: ${filepath}`));
   main();
 }
 
@@ -307,20 +360,15 @@ async function main() {
 
 // Verificar dependências
 const requiredPackages = ['inquirer', 'chalk'];
-const missingPackages = requiredPackages.filter(pkg => {
+requiredPackages.forEach(pkg => {
   try {
-    // Para ES modules, precisamos verificar de forma diferente
-    return false; // Assumindo que se o script está rodando, as dependências existem
+    require.resolve(pkg);
   } catch {
-    return true;
+    console.error(chalk.red(`❌ Pacote necessário não encontrado: ${pkg}`));
+    console.error(chalk.yellow('Execute: npm install inquirer chalk'));
+    process.exit(1);
   }
 });
-
-if (missingPackages.length > 0) {
-  console.error(chalk.red(`❌ Pacotes necessários não encontrados: ${missingPackages.join(', ')}`));
-  console.error(chalk.yellow('Execute: npm install inquirer chalk'));
-  process.exit(1);
-}
 
 // Iniciar CLI
 main();

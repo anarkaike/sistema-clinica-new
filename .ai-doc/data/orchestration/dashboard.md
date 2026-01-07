@@ -1,7 +1,7 @@
 ---
 title: Painel de Batimentos — Orquestração de Corações
 version: 0.2.0
-updated_at: 2026-01-06T21:04:21.189Z
+updated_at: 2026-01-07T01:19:21.324Z
 ---
 
 # 📊 Dashboard — Estado dos Corações
@@ -45,11 +45,11 @@ updated_at: 2026-01-06T21:04:21.189Z
 - ✅ Inbox vazia
 
 **Eventos recentes (persona-manager)**
-- - Mode: forced
-- ## 2026-01-06T19:04:52.831Z
-- - Window: CLI-DEMO
-- - Persona: AI-RICK
-- - Mode: forced
+- - Mode: keep
+- ## 2026-01-06T23:17:26.901Z
+- - Window: JANELA-1
+- - Persona: AI-INUYASHA
+- - Mode: keep
 
 ## 6) Recomendações Automáticas
 - `npm run ai:auto:service` (manter watcher ativo)

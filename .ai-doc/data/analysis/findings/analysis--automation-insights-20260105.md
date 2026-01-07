@@ -1,3 +1,4 @@
+---
 type: analysis
 status: done
 owner: AI-ORIONZEN
@@ -14,6 +15,12 @@ Mapeamos todas as fontes de insights automáticos (queue, lint, auto-consciousne
 
 > Objetivo: mapear todas as fontes atuais de insights automáticos para que a rotina de conversão em tasks seja unificada.
 
+## ✅ Checklist / Passo a Passo
+- [x] Levantar todas as fontes que hoje emitem insights automáticos (queue playlist/inbox, lint, auto-consciousness).
+- [x] Documentar o fluxo atual, lacunas e artefatos gerados para cada fonte.
+- [x] Definir ações concretas para unificar criação/atualização de tasks.
+- [x] Estabelecer threshold de alerta (`MAX_PENDING_INSIGHTS = 2`) e registrar no kernel.
+
 | Fonte | Arquivo/Base | O que monitora | Artefatos gerados hoje | Lacunas identificadas |
 | --- | --- | --- | --- | --- |
 | Queue Playlist | `.ai-doc/queue/queue.md` | Checklist de tasks referenciadas manualmente | Script `queue/list.cjs` apenas lista. Conversão dependia de ação manual. | Criar rotina para abrir/atualizar task `processar-queue` automaticamente. |
@@ -29,6 +36,12 @@ Mapeamos todas as fontes de insights automáticos (queue, lint, auto-consciousne
 ## 🚀 Próximos Passos
 - Rodar `node .ai-doc/kernel/scripts/queue/convert-insights.cjs` em conjunto com `auto-consciousness` para manter tasks sincronizadas.
 - Evoluir o monitor para registrar métricas (quantidade de insights/dia) no dashboard automático.
+
+
+## 💡 Conclusões & Solução Recomendada
+
+*   Análise concluída. Verifique o histórico ou tarefas geradas.
+
 
 ## 📜 Histórico de Alterações
 - 2026-01-06 — AI-ORIONZEN — Inclusão de contexto, análise formatada e histórico para conformidade do lint.

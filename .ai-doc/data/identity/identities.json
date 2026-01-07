@@ -27,8 +27,8 @@
         "status": "locked",
         "window_id": "winds-1",
         "session_id": "AI-JAY-winds-1-1767724853675",
-        "assigned_at": "2026-01-06T18:40:53.674Z",
-        "last_seen": "2026-01-06T18:40:53.674Z",
+        "assigned_at": "2026-01-06T23:04:14.925Z",
+        "last_seen": "2026-01-06T23:04:14.925Z",
         "last_session": {
           "window_id": "JANELA-1",
           "session_id": "AI-JAY-JANELA-1-1767652361635",
@@ -46,14 +46,14 @@
         "status": "locked",
         "window_id": "cursor-1",
         "session_id": "AI-STRANGE-cursor-1-1767726229936",
-        "assigned_at": "2026-01-06T19:03:49.924Z",
-        "last_seen": "2026-01-06T19:03:49.924Z",
+        "assigned_at": "2026-01-06T23:17:00.874Z",
+        "last_seen": "2026-01-06T23:17:00.874Z",
         "last_session": {
           "window_id": "cursor-1",
           "session_id": "AI-STRANGE-cursor-1-1767724970974",
           "released_at": "2026-01-06T18:49:43.015Z"
         },
-        "dev": "unknown-dev"
+        "dev": "Junio Vitorino"
       }
     },
     {
@@ -65,14 +65,14 @@
         "status": "locked",
         "window_id": "trae-1",
         "session_id": "AI-SIERRA-trae-1-1767726254823",
-        "assigned_at": "2026-01-06T19:04:14.816Z",
-        "last_seen": "2026-01-06T19:04:14.816Z",
+        "assigned_at": "2026-01-06T23:17:12.038Z",
+        "last_seen": "2026-01-06T23:17:12.038Z",
         "last_session": {
           "window_id": "trae-1",
           "session_id": "AI-SIERRA-trae-1-1767725088629",
           "released_at": "2026-01-06T18:49:47.461Z"
         },
-        "dev": "unknown-dev"
+        "dev": "Junio Vitorino"
       }
     },
     {
@@ -102,8 +102,8 @@
         "status": "locked",
         "window_id": "JANELA-1",
         "session_id": "AI-INUYASHA-JANELA-1-1767704748214",
-        "assigned_at": "2026-01-06T13:05:48.213Z",
-        "last_seen": "2026-01-06T13:05:48.213Z",
+        "assigned_at": "2026-01-06T23:17:26.901Z",
+        "last_seen": "2026-01-06T23:17:26.901Z",
         "last_session": null,
         "dev": "Junio Vitorino"
       }

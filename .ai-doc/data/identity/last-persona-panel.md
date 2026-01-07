@@ -1,7 +1,7 @@
 ---
-generated_at: 2026-01-06T19:04:52.844Z
-window_id: CLI-DEMO
-persona: AI-RICK
+generated_at: 2026-01-06T23:17:26.912Z
+window_id: JANELA-1
+persona: AI-INUYASHA
 ---
 
 > ai:list-ids
@@ -26,7 +26,7 @@ persona: AI-RICK
 
 🧠 Conselho de Personas (copiar/colar no greeting):
 
-- **AI-RICK** · Tema: Rick & Morty · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟡 Reservada
+- **AI-RICK** · Tema: Rick & Morty · Mood: Mood não registrado · Dev: Junio Vitorino · Status: ⚪ Disponível
 - **AI-JAY** · Tema: Neon Synthwave · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟡 Reservada
 - **AI-STRANGE** · Tema: Stranger Things (Netflix) · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟡 Reservada
 - **AI-SIERRA** · Tema: La Casa de Papel (Netflix) · Mood: Mood não registrado · Dev: Junio Vitorino · Status: 🟡 Reservada

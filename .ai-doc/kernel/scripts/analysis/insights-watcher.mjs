@@ -25,6 +25,13 @@ const OUTPUT_FILE = path.join(INSIGHTS_DIR, 'insights.json');
 
 const severityOrder = ['info', 'low', 'medium', 'high', 'critical'];
 
+const args = process.argv.slice(2);
+const intervalSec = Number(getArg('--interval')) || 300;
+const once = args.includes('--once');
+
+let stopping = false;
+let timer = null;
+
 async function ensureDirectories() {
     for (const dir of [INSIGHTS_DIR, EVENTS_DIR]) {
         try {
@@ -164,23 +171,62 @@ async function writeInsights(data) {
     }
 }
 
-async function main() {
+async function runOnce(reason = 'execução manual') {
+    console.log(`[insights-watch] Rodando (${reason})...`);
     await ensureDirectories();
     const events = await loadEvents();
 
     if (!events.length) {
-        console.log('Nenhum evento encontrado. insights.json não será atualizado.');
+        console.log('[insights-watch] Nenhum evento encontrado. insights.json não será atualizado.');
         return;
     }
 
     const summary = aggregate(events);
     await writeInsights(summary);
 
-    console.log(`✅ Insights atualizados com ${events.length} evento(s).`);
+    console.log(`[insights-watch] ✅ Insights atualizados com ${events.length} evento(s).`);
     console.table(summary.totals.by_severity);
 }
 
-main().catch((error) => {
-    console.error('Erro ao executar watcher:', error);
-    process.exit(1);
+function scheduleNext() {
+    if (stopping) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+        runOnce('intervalo').catch((error) => console.error('[insights-watch] Erro na execução periódica:', error));
+        scheduleNext();
+    }, intervalSec * 1000);
+}
+
+function getArg(flag) {
+    const entry = args.find((arg) => arg.startsWith(`${flag}=`));
+    return entry ? entry.split('=')[1] : null;
+}
+
+function setupWatchMode() {
+    process.on('SIGINT', () => {
+        stopping = true;
+        clearTimeout(timer);
+        console.log('[insights-watch] Encerrando watcher...');
+        process.exit(0);
+    });
+    process.on('SIGTERM', () => {
+        stopping = true;
+        clearTimeout(timer);
+        console.log('[insights-watch] Encerrando watcher...');
+        process.exit(0);
+    });
+
+    scheduleNext();
+}
+
+runOnce(once ? 'execução única (--once)' : 'inicialização').catch((error) => {
+    console.error('[insights-watch] Erro ao executar watcher:', error);
+    if (once) {
+        process.exit(1);
+    }
 });
+
+if (!once) {
+    console.log(`[insights-watch] Loop ativado (intervalo ${intervalSec}s).`);
+    setupWatchMode();
+}

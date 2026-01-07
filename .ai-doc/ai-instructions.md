@@ -38,6 +38,7 @@ Ao iniciar uma nova sessão ou entrar em um novo projeto, sua primeira ação de
 | `___queue` | **📥 Queue Module** | > **Função**: orquestrar filas de execução para o agente IA (playlist em Markdown ou arquivos individuais). |
 | `___templates` | **📋 Templates Module** | Central de modelos padronizados. |
 | `___mcp` | **🔌 MCP Module (Model Context Protocol)** | Integração com servidores externos (Laravel Boost, ClickUp, etc.) e IDEs via MCP. |
+| `___autopriority` | **⚖️ AutoPriority Module** | > Inteligência de priorização adaptativa para o kernel IA. |
 | `___windsurf` | **🏄 Windsurf IDE Module** | Integração de IDE / Ambiente. |
 | `___trae` | **🚀 Trae IDE Module** | Integração de IDE / Ambiente. |
 | `___cursor` | **🖱️ Cursor IDE Module** | Integração de IDE / Ambiente. |
@@ -886,33 +887,43 @@ type: action
 Siga rigorosamente este roteiro para executar esta ação:
 
 ### 1. 🛡️ Verificação de Segurança
-Antes de rodar qualquer script, pergunte ao usuário:
-> "Deseja gerar a documentação em modo de teste (`/docs-new`) ou sobrescrever a produção (`/docs`)?"
+Antes de rodar qualquer script, confirme com o usuário:
+> "Deseja gerar a documentação em modo de teste (`--mode=test`, grava em `/docs-new`) ou em produção (`--mode=prod`, sobrescreve `/docs`)?"
 
-*   Se o usuário disser "teste" ou não especificar -> Use o padrão (seguro).
-*   Se o usuário disser "produção" ou "sobrescrever" -> Você precisará editar o script ou passar um argumento (se suportado futuramente). Por enquanto, assuma o modo seguro e instrua o usuário a renomear a pasta manualmente depois.
+*   Modo padrão: `test` (seguro). Só use `prod` com autorização explícita.
+*   Sem `doc_test` configurado no `config.json`, o script aborta para evitar sobrescrever sem intenção.
 
 ### 2. ⚙️ Execução de Script
-Execute o script de geração (Builder):
-
+Execute o builder informando o modo (a flag `--mode=test` já valida se `doc_test` existe no `config.json` e aborta com instruções caso não esteja configurado):
 ```bash
-node .ai-doc/kernel/scripts/docs/generate-docs.js
+# modo teste (default)
+node .ai-doc/kernel/scripts/docs/generate-docs.js --mode=test
+
+# modo produção (sobrescreve /docs)
+node .ai-doc/kernel/scripts/docs/generate-docs.js --mode=prod
 ```
+
+Durante a execução o script:
+1. Copia a estrutura de `.ai-doc/structure-model`.
+2. Sincroniza templates.
+3. **Pós-processa** todos os `.md` garantindo frontmatter mínimo (`title`, `status`, `last_updated`), inserindo nota TODO em placeholders vazios e removendo arquivos não Markdown vazios. Ao final, imprime um resumo com contagem de arquivos ajustados/removidos.
 
 ### 3. ✅ Validação Pós-Execução
 Após o script finalizar:
 
-1.  Liste o conteúdo da pasta gerada (ex: `ls -R docs-new | head -n 20`).
-2.  Verifique se a pasta `.ai-doc/ai-modules/___templates/assets` foi populada corretamente.
+1. Liste o conteúdo da pasta gerada (ex: `ls -R docs-new | head -n 20`).
+2. Verifique se a pasta `.ai-doc/ai-modules/___templates/assets` do destino recebeu os templates.
+3. Cheque se não há arquivos vazios sem frontmatter (o pós-processador deve ter inserido placeholders).
 
 ### 4. 📤 Entrega Final
 Informe ao usuário:
 
 > **✅ Documentação Gerada com Sucesso**
 >
-> *   **Local**: `/docs-new` (ou o local configurado)
+> *   **Local**: destino determinado pelo modo (`/docs-new` para teste ou `/docs` em produção).
 > *   **Templates**: Instalados e atualizados.
-> *   **Próximo Passo**: "Por favor, revise o conteúdo gerado. Se estiver correto, você pode substituir a pasta `/docs` antiga."
+> *   **Pós-processamento**: Frontmatter e placeholders ajustados automaticamente.
+> *   **Próximo Passo**: "Revise o conteúdo gerado. Se estiver correto, substitua `/docs` antigo ou promova o build de `/docs-new`."
 
 ---
 ## Como Funciona
@@ -10386,7 +10397,7 @@ O que falta para fechar a task?
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-WEDNESDAY** | 👤 Junio Vitorino | 🕒 06/01/2026 16h47 · America/Sao_Paulo
+> 🤖 **AI-WEDNESDAY** | 👤 Junio Vitorino | 🕒 06/01/2026 22h21 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -14036,7 +14047,7 @@ O que falta para fechar a task?
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-WEDNESDAY** | 👤 Junio Vitorino | 🕒 06/01/2026 16h47 · America/Sao_Paulo
+> 🤖 **AI-WEDNESDAY** | 👤 Junio Vitorino | 🕒 06/01/2026 22h21 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -17666,7 +17677,7 @@ O que falta para fechar a task?
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-WEDNESDAY** | 👤 Junio Vitorino | 🕒 06/01/2026 16h47 · America/Sao_Paulo
+> 🤖 **AI-WEDNESDAY** | 👤 Junio Vitorino | 🕒 06/01/2026 22h21 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -21317,7 +21328,7 @@ O que falta para fechar a task?
 🌐 **Contexto Global:** Sem contexto global
 
 > ⚙️ **Template:** `System` | 🧬 **Auto-Evolution:** Enabled
-> 🤖 **AI-WEDNESDAY** | 👤 Junio Vitorino | 🕒 06/01/2026 16h47 · America/Sao_Paulo
+> 🤖 **AI-WEDNESDAY** | 👤 Junio Vitorino | 🕒 06/01/2026 22h21 · America/Sao_Paulo
 
 
 <!-- AI-DOC-INSTRUCTIONS:START -->
@@ -28608,6 +28619,117 @@ updated: 2025-12-30
 <!-- END MODULE: ___mcp/tools/tool--sys-clickup-merge.md -->
 
 
+<!-- MODULE: ___autopriority -->
+# ⚖️ AutoPriority Module
+> Inteligência de priorização adaptativa para o kernel IA.
+
+---
+
+## 🎯 Propósito
+Automatizar a análise de prioridades do agente usando sinais reais (queue, tasks, lint, preferências e históricos) e permitir que novos critérios sejam aprendidos, aprovados e incorporados dinamicamente.
+
+- **Entrada:** tasks em `.ai-doc/data/tasks/`, playlist/queue, relatórios de lint/dashboard, memórias e preferências.
+- **Processamento:** motor de critérios ponderados (`criteria.json`) + registro de sinais.
+- **Saída:** ranking de itens com justificativas, sugestões de ações e critérios candidatos.
+
+---
+
+## 🧱 Estrutura
+```
+.ai-doc/ai-modules/___autopriority/
+  instruction.md
+.ai-doc/data/autopriority/
+  criteria.json              # critérios confirmados
+  pending/                   # drafts aguardando aprovação
+  signals-log.json           # histórico das avaliações
+.ai-doc/kernel/scripts/autopriority/
+  evaluate-priority.cjs      # motor principal
+  learn-signals.cjs          # gera novos critérios sugeridos
+  apply-criteria.cjs         # promove drafts após aprovação
+```
+
+---
+
+## ⚙️ Fluxo Operacional
+1. **Coleta de Sinais** (`evaluate-priority`)
+   - Tasks abertas, idade, prioridade, status.
+   - Itens na playlist/inbox da queue.
+   - Último relatório de lint (`.ai-doc/data/reports/lint-report.md`).
+   - Preferências do usuário (ex.: emojis obrigatórios).
+2. **Motor de Priorização**
+   - Aplica critérios ativos (`criteria.json`), cada um com `condition`, `weight` e histórico.
+   - Gera `score` + `reasons` + ação sugerida.
+   - Registra resultado em `signals-log.json` (mantém histórico recente).
+3. **Aprendizado Adaptativo** (`learn-signals`)
+   - Detecta padrões ainda não cobertos (ex.: tasks > 72h sem atualização, lint crítico).
+   - Cria drafts em `data/autopriority/pending/` e informa o usuário para aprovar.
+4. **Confirmação** (`apply-criteria`)
+   - Usuário escolhe um draft (`--id` ou `--file`) e promove para `criteria.json`.
+   - Histórico atualizado com autor/motivo.
+5. **Integração com o Kernel**
+   - `npm run ai:auto-priority` pode ser chamado a qualquer momento.
+   - O ritual automático (`npm run ai:auto-ritual`) executa o ranking e mostra o Top N.
+
+---
+
+## 🛠️ Comandos
+| Comando | Descrição |
+| --- | --- |
+| `npm run ai:auto-priority` | Avalia tasks/queue e gera ranking (tabela padrão).
+| `npm run ai:auto-priority -- --top 5 --format json` | Opções de saída (`table` ou `json`). |
+| `npm run ai:auto-priority:learn` | Analisa sinais recentes e cria critérios sugeridos (`pending/`). |
+| `npm run ai:auto-priority:apply -- --id <draft_id>` | Move draft aprovado para `criteria.json`. |
+| `npm run ai:auto-priority:watch -- --interval 300 --top 5` | Roda o ranking em loop (default 5 min) e espelha o Top N continuamente. |
+
+> Todos os scripts aceitam `--help` para detalhar flags adicionais (`--scope`, `--from-git`, etc.).
+
+---
+
+## 📁 criteria.json (exemplo)
+```json
+[
+  {
+    "id": "high_priority_task",
+    "description": "Tasks marcadas como priority=high",
+    "condition": { "field": "priority", "operator": "==", "value": "high" },
+    "weight": 3,
+    "status": "active",
+    "history": [
+      { "timestamp": "2026-01-06T18:20:00Z", "author": "AI-JAY", "note": "Critério inicial" }
+    ]
+  }
+]
+```
+- `field`: atributo do item (`priority`, `status`, `age_hours`, `in_queue`, etc.).
+- `operator`: `==`, `!=`, `>`, `>=`, `<`, `<=`, `includes`.
+- `weight`: impacto no score.
+- `scope`: opcional (`global`) para aplicar em todo o conjunto.
+
+---
+
+## 🤖 Como Aprovar Novos Critérios
+1. Execute `npm run ai:auto-priority:learn`.
+2. Se houver sugestão, será criado um draft em `.ai-doc/data/autopriority/pending/` com explicação.
+3. Revise o conteúdo e confirme com `npm run ai:auto-priority:apply -- --file pending/draft-XYZ.json`.
+4. Rode `npm run ai:build` + `npm run ai:health` para propagar regras.
+
+---
+
+## 📝 Boas Práticas
+- Sempre anexe links/evidências ao responder ao usuário (ex.: ranking JSON) para transparência.
+- Se um critério parecer redundante, registre o motivo no histórico ao removê-lo ou ajustar peso.
+- Use o módulo para justificar “por que estou priorizando X agora” diretamente na resposta.
+
+---
+
+## 📜 Histórico
+| Data | Autor | Ação |
+| --- | --- | --- |
+| 2026-01-06 | AI-JAY | Criação do módulo AutoPriority com motor, aprendizado e aplicação.
+
+<!-- END MODULE: ___autopriority -->
+
+
 <!-- MODULE: ___windsurf -->
 ---
 type: guide
@@ -28768,4 +28890,4 @@ Como fornecer contexto consistente ao GitHub Copilot.
 
 
 ---
-*Generated by AI Kernel Compiler v4.2 at 2026-01-06T19:47:23.346Z*
+*Generated by AI Kernel Compiler v4.2 at 2026-01-07T01:21:49.259Z*

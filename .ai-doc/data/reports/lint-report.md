@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-06 18:00:42
+> **Data:** 2026-01-06 22:24:48
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 17 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 32 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **29** | **18** | **17** | **10** |
+| **39** | **22** | **32** | **2** |
 
 
 ---
@@ -35,8 +35,8 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 11
-    "Com Violações" : 18
+    "Conforme" : 17
+    "Com Violações" : 22
 ```
 
 
@@ -48,9 +48,9 @@ pie title Qualidade dos Docs
 ### 🚨 Top 20 Arquivos Críticos
 
 <details>
-<summary>🔴 <b>AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md</b> [task] (2 E, 1 A)</summary>
+<summary>🔴 <b>AI-JAY--TASK-20260106--financeiro-piloto.md</b> [task] (2 E, 1 A)</summary>
 
-*Local: `data/tasks/AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md`*
+*Local: `data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md`*
 
 **Erros:**
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
@@ -62,7 +62,7 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260105--qualidade-proativa.md</b> [task] (2 E, 2 A)</summary>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260105--qualidade-proativa.md</b> [task] (2 E, 1 A)</summary>
 
 *Local: `data/tasks/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md`*
 
@@ -72,12 +72,66 @@ pie title Qualidade dos Docs
 
 **Avisos:**
 - [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
 
 </details>
 
 <details>
-<summary>🔴 <b>AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md</b> [task] (2 E, 1 A)</summary>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md</b> [task] (2 E, 0 A)</summary>
+
+*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md</b> [task] (2 E, 0 A)</summary>
+
+*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md</b> [task] (2 E, 0 A)</summary>
+
+*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md</b> [task] (2 E, 0 A)</summary>
+
+*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md</b> [task] (2 E, 0 A)</summary>
+
+*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md</b> [task] (2 E, 0 A)</summary>
 
 *Local: `data/tasks/done/AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md`*
 
@@ -85,8 +139,27 @@ pie title Qualidade dos Docs
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
 - [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
 
-**Avisos:**
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+</details>
+
+<details>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--auditoria-operacional-wave-1.md</b> [task] (2 E, 0 A)</summary>
+
+*Local: `data/tasks/done/AI-ORIONZEN--TASK-20260106--auditoria-operacional-wave-1.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-JAY--ANALYSIS-20260106-bounded-contexts.md</b> [analysis] (2 E, 0 A)</summary>
+
+*Local: `data/analysis/AI-JAY--ANALYSIS-20260106-bounded-contexts.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [A002] **Análise Profunda**: Deve conter a análise técnica
 
 </details>
 
@@ -94,16 +167,6 @@ pie title Qualidade dos Docs
 <summary>🔴 <b>AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md</b> [task] (1 E, 0 A)</summary>
 
 *Local: `data/tasks/AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md</b> [auto-consciousness] (1 E, 0 A)</summary>
-
-*Local: `data/tasks/AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md`*
 
 **Erros:**
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
@@ -121,15 +184,22 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260105--persona-manager.md</b> [task] (1 E, 1 A)</summary>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260105--persona-manager.md</b> [task] (1 E, 0 A)</summary>
 
 *Local: `data/tasks/done/AI-ORIONZEN--TASK-20260105--persona-manager.md`*
 
 **Erros:**
 - [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
 
-**Avisos:**
-- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+</details>
+
+<details>
+<summary>🔴 <b>AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md</b> [auto-consciousness] (1 E, 0 A)</summary>
+
+*Local: `data/tasks/done/AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
 
 </details>
 
@@ -154,15 +224,22 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
-<summary>🔴 <b>analysis--automation-insights-20260105.md</b> [analysis-rfc] (1 E, 1 A)</summary>
+<summary>🔴 <b>20260106-path-audit.md</b> [analysis-finding] (1 E, 0 A)</summary>
 
-*Local: `data/analysis/findings/analysis--automation-insights-20260105.md`*
+*Local: `data/analysis/findings/20260106-path-audit.md`*
 
 **Erros:**
-- [G001] **Definição de Template**: O arquivo deve definir o tipo de template usado (metadata "type" ou "template")
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
 
-**Avisos:**
-- [A003] **Conclusão**: Deve conter conclusões ou recomendações
+</details>
+
+<details>
+<summary>🔴 <b>analysis--path-audit-2026-01-06T22-13-58-050Z.md</b> [analysis-finding] (1 E, 0 A)</summary>
+
+*Local: `data/analysis/findings/analysis--path-audit-2026-01-06T22-13-58-050Z.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
 
 </details>
 
@@ -186,66 +263,8 @@ pie title Qualidade dos Docs
 
 </details>
 
-<details>
-<summary>🔴 <b>01.md</b> [scrum-monthly] (1 E, 0 A)</summary>
 
-*Local: `data/scrum/monthly/2026/01.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>week-02.md</b> [scrum-weekly] (1 E, 0 A)</summary>
-
-*Local: `data/scrum/weekly/2026/week-02.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🟡 <b>analysis--scan-proactive--2026-01-05T19-07-53-223Z.md</b> [analysis-rfc] (0 E, 1 A)</summary>
-
-*Local: `data/analysis/findings/analysis--scan-proactive--2026-01-05T19-07-53-223Z.md`*
-
-**Avisos:**
-- [A003] **Conclusão**: Deve conter conclusões ou recomendações
-
-</details>
-
-<details>
-<summary>🟡 <b>analysis--scan-proactive--2026-01-05T20-13-33-311Z.md</b> [analysis-rfc] (0 E, 1 A)</summary>
-
-*Local: `data/analysis/findings/analysis--scan-proactive--2026-01-05T20-13-33-311Z.md`*
-
-**Avisos:**
-- [A003] **Conclusão**: Deve conter conclusões ou recomendações
-
-</details>
-
-<details>
-<summary>🟡 <b>analysis--scan-proactive--2026-01-05T20-15-20-249Z.md</b> [analysis-rfc] (0 E, 1 A)</summary>
-
-*Local: `data/analysis/findings/analysis--scan-proactive--2026-01-05T20-15-20-249Z.md`*
-
-**Avisos:**
-- [A003] **Conclusão**: Deve conter conclusões ou recomendações
-
-</details>
-
-<details>
-<summary>🟡 <b>analysis--scan-proactive--2026-01-06T18-38-55-929Z.md</b> [analysis-rfc] (0 E, 1 A)</summary>
-
-*Local: `data/analysis/findings/analysis--scan-proactive--2026-01-06T18-38-55-929Z.md`*
-
-**Avisos:**
-- [A003] **Conclusão**: Deve conter conclusões ou recomendações
-
-</details>
-
+> *...e mais 2 arquivos com problemas menores.*
 
 
 ---
@@ -258,13 +277,13 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 17,
-    "warningCount": 10
+    "errorCount": 32,
+    "warningCount": 2
   },
   "topViolations": [
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md",
-      "filename": "AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
+      "filename": "AI-JAY--TASK-20260106--financeiro-piloto.md",
       "violations": [
         {
           "ruleId": "G002",
@@ -308,19 +327,13 @@ pie title Qualidade dos Docs
           "name": "Objetivo Definido",
           "level": "error",
           "desc": "Deve ter seção de Objetivo/Goal/Descrição"
-        },
-        {
-          "ruleId": "T004",
-          "name": "Plano de Implementação",
-          "level": "warning",
-          "desc": "Deve ter seção de Plano/Plan/Implementação"
         }
       ],
       "type": "task"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
-      "filename": "AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md",
+      "filename": "AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md",
       "violations": [
         {
           "ruleId": "G002",
@@ -333,41 +346,47 @@ pie title Qualidade dos Docs
           "name": "Objetivo Definido",
           "level": "error",
           "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        }
+      ],
+      "type": "task"
+    },
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
+      "filename": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
         },
         {
-          "ruleId": "T004",
-          "name": "Plano de Implementação",
-          "level": "warning",
-          "desc": "Deve ter seção de Plano/Plan/Implementação"
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
         }
       ],
       "type": "task"
     },
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md",
-      "filename": "AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
+      "filename": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
       "violations": [
         {
           "ruleId": "G002",
           "name": "Histórico de Alterações",
           "level": "error",
           "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
         }
       ],
       "type": "task"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md",
-      "filename": "AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md",
-      "violations": [
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        }
-      ],
-      "type": "auto-consciousness"
     }
   ]
 }

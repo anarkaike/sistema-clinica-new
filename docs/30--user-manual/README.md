@@ -36,8 +36,8 @@ Organizamos os manuais por jornada de uso:
     *   Como fechar o faturamento do dia.
 
 ### 📋 Tarefas e Acompanhamento
-*   **Fila Viva**: Use `npm run ai:tasks:view -- --status in-dev` (ou `/go-task`) para ver tarefas em andamento. O SSoT permanece em `.ai-doc/data/tasks/README.md`.
-*   **Planos e RFCs**: Consulte `.ai-doc/data/analysis/` para entender diagnósticos antes de executar correções.
+*   **Fila Viva**: Use `npm run ai:tasks:view -- --status in-dev` (ou `/go-task`) para ver tarefas em andamento. O SSoT permanece em `.ai-doc/data/tasks/README.md` (pasta privada dentro do repositório).
+*   **Planos e RFCs**: Consulte `.ai-doc/data/analysis/` (acesso local) para entender diagnósticos antes de executar correções. Caso não tenha acesso, peça ao time técnico para compartilhar o plano correspondente.
 
 ---
 

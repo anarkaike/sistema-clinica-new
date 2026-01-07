@@ -16,7 +16,8 @@
     "___coffee-break",
     "___queue",
     "___templates",
-    "___mcp"
+    "___mcp",
+    "___autopriority"
   ],
   "ide_integrations": [
     "___windsurf",

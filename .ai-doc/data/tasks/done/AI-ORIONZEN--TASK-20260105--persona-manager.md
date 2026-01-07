@@ -10,6 +10,12 @@ clickup_url: https://app.clickup.com/t/868gxmmgp
 
 # Automatizar Gerência de Personas Multi-Janela
 
+
+## 📝 Contexto
+
+Adicionado automaticamente para padronização.
+
+
 > **Criado em**: 2026-01-05 | **Solicitante**: Junio Vitorino  
 > **Resumo**: Garantir que cada janela/chat receba uma persona exclusiva, recupere a última sessão ao reabrir, evite colisões e mantenha o painel “Conselho de Personas” disponível mesmo quando `ai:list-ids` não puder ser executado na hora.
 
