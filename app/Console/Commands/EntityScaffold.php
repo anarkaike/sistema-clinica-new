@@ -166,6 +166,8 @@ class EntityScaffold extends Command
         }
         $resourceFields = implode("\n", $resourceLines)."\n";
 
+        $resourceRelations = '';
+
         $factoryLines = [];
         foreach ($fields as $f) {
             $n = Arr::get($f, 'name');
@@ -240,6 +242,7 @@ class EntityScaffold extends Command
             '{{ sync_delta_columns }}' => $syncDelta,
             '{{ sync_validation }}' => $syncValidation,
             '{{ resource_fields }}' => $resourceFields,
+            '{{ resource_relations }}' => $resourceRelations,
             '{{ factory_fields }}' => $factoryFields,
             '{{ relations }}' => $relationsStr ? "\n".$relationsStr : '',
             '{{ test_payload }}' => $testPayload,

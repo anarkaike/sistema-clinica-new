@@ -7,11 +7,6 @@ use Orion\Http\Requests\Request;
 
 class {{ Studly }}Request extends Request
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
-
     public function commonRules(): array
     {
         return [
