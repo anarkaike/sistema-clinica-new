@@ -3,30 +3,34 @@ import { mount } from '@vue/test-utils'
 import { createI18n } from 'vue-i18n'
 import Financeiro from '@pages/NewPages/Dashboard/FinancialPage.vue'
 
-const appShellStub = {
-  template: `
-    <div class="app-shell">
+const namedStub = (name: string, template = '<div><slot /></div>') => ({
+  name,
+  props: ['title', 'subtitle', 'label'],
+  template
+})
+
+const appShellStub = namedStub(
+  'AppShell',
+  `<div class="app-shell">
       <h1>{{ title }}</h1>
       <h2>{{ subtitle }}</h2>
       <slot name="header-actions" />
       <slot name="body-content" />
       <slot />
-    </div>
-  `,
-  props: ['title', 'subtitle']
-}
+    </div>`
+)
 
 const baseStubs = {
-  PageHeader: { template: '<div class="PageHeader">{{ title }} {{ subtitle }}<slot name="actions"/></div>', props: ['title', 'subtitle'] },
-  PeriodPickerButton: { template: '<div class="period-picker" />' },
-  GlobalButton: { template: '<button>{{ label }}</button>', props: ['label'] },
-  Badge: { template: '<span><slot /></span>' },
-  Icon: { template: '<i />' },
-  StatCard: { template: '<div class="stat-card">{{ title }}<slot /></div>', props: ['title', 'value'] },
-  Card: { template: '<div class="card">{{ title }} {{ subtitle }}<slot /></div>', props: ['title', 'subtitle'] },
-  ChartCardArea: { template: '<div class="chart-area">{{ title }} {{ subtitle }}<slot /></div>', props: ['title', 'subtitle'] },
-  ChartCardDonut: { template: '<div class="chart-donut">{{ title }} {{ subtitle }}<slot /></div>', props: ['title', 'subtitle'] },
-  ChartCardBar: { template: '<div class="chart-bar">{{ title }} {{ subtitle }}<slot /></div>', props: ['title', 'subtitle'] },
+  PageHeader: namedStub('PageHeader', '<div class="PageHeader">{{ title }} {{ subtitle }}<slot name="actions"/></div>'),
+  PeriodPickerButton: namedStub('PeriodPickerButton', '<div class="period-picker" />'),
+  GlobalButton: namedStub('GlobalButton', '<button class="global-button">{{ label }}</button>'),
+  Badge: namedStub('Badge', '<span class="badge"><slot /></span>'),
+  Icon: namedStub('Icon', '<i class="icon" />'),
+  StatCard: namedStub('StatCard', '<div class="stat-card">{{ title }}<slot /></div>'),
+  Card: namedStub('Card', '<div class="card">{{ title }} {{ subtitle }}<slot /></div>'),
+  ChartCardArea: namedStub('ChartCardArea', '<div class="chart-area">{{ title }} {{ subtitle }}<slot /></div>'),
+  ChartCardDonut: namedStub('ChartCardDonut', '<div class="chart-donut">{{ title }} {{ subtitle }}<slot /></div>'),
+  ChartCardBar: namedStub('ChartCardBar', '<div class="chart-bar">{{ title }} {{ subtitle }}<slot /></div>'),
   apexchart: true,
   'a-switch': true
 }
@@ -105,13 +109,13 @@ describe('Financeiro', () => {
     })
     const text = wrapper.text()
     expect(text).toContain('Financeiro')
-    expect(wrapper.findAllComponents({ name: 'StatCard' }).length).toBeGreaterThan(0)
-    expect(wrapper.findAllComponents({ name: 'ChartCardArea' }).length).toBeGreaterThan(0)
-    expect(wrapper.findAllComponents({ name: 'ChartCardDonut' }).length).toBeGreaterThan(0)
-    expect(wrapper.findAllComponents({ name: 'ChartCardBar' }).length).toBeGreaterThan(0)
-    expect(wrapper.find('.chart-donut').text()).toContain('Receita Recorrente vs Nova')
-    expect(wrapper.find('.chart-bar').text()).toContain('Receita por Procedimento')
-    expect(wrapper.find('.card').text()).toContain('Transações Recentes')
+    expect(wrapper.findAll('.stat-card').length).toBeGreaterThan(0)
+    expect(wrapper.findAll('.chart-area').length).toBeGreaterThan(0)
+    expect(wrapper.findAll('.chart-donut').length).toBeGreaterThan(0)
+    expect(wrapper.findAll('.chart-bar').length).toBeGreaterThan(0)
+    expect(wrapper.findAll('.chart-donut').some(w => w.text().includes('Receita Recorrente vs Nova'))).toBeTruthy()
+    expect(wrapper.findAll('.chart-bar').some(w => w.text().includes('Receita por Procedimento'))).toBeTruthy()
+    expect(wrapper.findAll('.card').some(w => w.text().includes('Transações Recentes'))).toBeTruthy()
     expect(text).toMatch(/Cartão de Crédito/i)
     expect(text).toMatch(/Pix/i)
   })

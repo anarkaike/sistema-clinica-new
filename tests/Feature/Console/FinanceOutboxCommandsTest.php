@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Console;
 
+use App\Domain\Finance\Events\SaleRegistered;
 use App\Models\FinanceEventOutbox;
 use App\Services\Telemetry\InsightsRecorder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -21,6 +22,8 @@ class FinanceOutboxCommandsTest extends TestCase
     public function test_finance_outbox_process_command_runs_dispatcher(): void
     {
         $event = FinanceEventOutbox::factory()->create([
+            'event_type' => SaleRegistered::class,
+            'payload' => ['sale_id' => 123],
             'status' => 'pending',
             'available_at' => now()->subMinute(),
         ]);
