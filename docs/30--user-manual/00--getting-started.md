@@ -154,8 +154,17 @@ Documentação específica sobre entidades implementadas:
 
 ### 📋 Tarefas e Análises
 
-*   **Fila Viva de Tasks** → consulte `.ai-doc/data/tasks/README.md` (SSoT privado) e use `npm run ai:tasks:view -- --status in-dev` (ou o workflow `/go-task`) para navegar pelas demandas atuais, mesmo sem acesso direto.
-*   **Planos e Análises** → arquivos em `.ai-doc/data/analysis/` descrevem diagnósticos e RFCs que podem ser promovidos a tasks. Caso não tenha acesso, solicite ao time técnico o link correspondente.
+*   **Fila Viva de Tasks** → use o CLI abaixo (ou `/go-task`) para consultar o SSoT localizado em `.ai-doc/data/tasks/` sem precisar abrir o diretório privado:
+    ```bash
+    npm run ai:tasks:view -- --status in-dev
+    npm run ai:tasks:view -- --status backlog
+    ```
+    Ao fechar uma entrega, execute `npm run ai:tasks:checklist` para garantir o handoff com ClickUp/Changelog.
+*   **Planos e Análises** → acesse os relatórios oficiais com:
+    ```bash
+    npm run ai:analysis:list
+    ```
+    O comando lista os arquivos de `.ai-doc/data/analysis/` e fornece o caminho seguro para leitura. Se precisar de um diagnóstico específico, peça o link ao time técnico.
 
 ### 🏛️ Documentação Histórica
 

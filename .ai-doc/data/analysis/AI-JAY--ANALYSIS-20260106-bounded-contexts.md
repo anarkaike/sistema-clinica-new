@@ -174,3 +174,9 @@ App/
 
 *   Análise concluída. Verifique o histórico ou tarefas geradas.
 
+## 📜 Histórico
+| Data | Autor | Descrição |
+| --- | --- | --- |
+| 2026-01-06 | AI-JAY | Análise criada a partir do plano de higienização do kernel (Agenda + Financeiro). |
+| 2026-01-07 | AI-JAY | Atualização com pilotos Agenda/Financeiro, evidências e integração com tasks relacionadas. |
+

@@ -69,7 +69,7 @@ Crie uma subpasta (`45--business-flows/<slug>/README.md`) usando a estrutura aba
 ## 🔗 Referências Cruzadas
 - Manual do Usuário
 - Tech Manual
-- Tasks `.ai-doc/data/tasks/*.md`
+- Tasks (use `npm run ai:tasks:view -- --status in-dev` para copiar o link oficial do SSoT `.ai-doc/data/tasks/`)
 - Coffee-posts / Changelog
 ```
 
