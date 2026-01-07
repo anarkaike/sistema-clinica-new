@@ -12,6 +12,7 @@ use App\Services\AppointmentService;
 use Illuminate\Support\Carbon;
 use Orion\Http\Requests\Request;
 
+// 📘 Docs: docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/agenda-booking.md
 class AppointmentController extends ResourceController
 {
     use SyncableController;
