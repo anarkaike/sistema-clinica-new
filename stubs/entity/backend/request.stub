@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Validation\Rule;
+use Orion\Http\Requests\Request;
+
+class {{ Studly }}Request extends Request
+{
+    public function commonRules(): array
+    {
+        return [
+{{ validation_common }}
+        ];
+    }
+
+    public function storeRules(): array
+    {
+        return [
+{{ validation_store }}
+        ];
+    }
+
+    public function updateRules(): array
+    {
+        return [
+{{ validation_update }}
+        ];
+    }
+}

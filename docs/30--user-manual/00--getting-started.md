@@ -154,8 +154,8 @@ Documentação específica sobre entidades implementadas:
 
 ### 📋 Tarefas e Análises
 
-*   **Fila Viva de Tasks** → consulte `.ai-doc/data/tasks/README.md` e use `npm run ai:tasks:view -- --status in-dev` (ou o workflow `/go-task`) para navegar pelas demandas atuais.
-*   **Planos e Análises** → arquivos em `.ai-doc/data/analysis/` descrevem diagnósticos e RFCs que podem ser promovidos a tasks (linkados no README da fila).
+*   **Fila Viva de Tasks** → consulte `.ai-doc/data/tasks/README.md` (SSoT privado) e use `npm run ai:tasks:view -- --status in-dev` (ou o workflow `/go-task`) para navegar pelas demandas atuais, mesmo sem acesso direto.
+*   **Planos e Análises** → arquivos em `.ai-doc/data/analysis/` descrevem diagnósticos e RFCs que podem ser promovidos a tasks. Caso não tenha acesso, solicite ao time técnico o link correspondente.
 
 ### 🏛️ Documentação Histórica
 

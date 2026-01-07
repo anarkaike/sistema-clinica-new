@@ -2,19 +2,23 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Application\Agenda\Commands\BookAppointmentCommand;
+use App\Application\Agenda\Handlers\BookAppointmentHandler;
 use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\AppointmentRequest;
 use App\Http\Requests\SyncAppointmentsRequest;
 use App\Models\Appointment;
 use App\Services\AppointmentService;
 use Illuminate\Support\Carbon;
+use Orion\Http\Requests\Request;
 
 class AppointmentController extends ResourceController
 {
     use SyncableController;
 
     public function __construct(
-        protected AppointmentService $appointmentService
+        protected AppointmentService $appointmentService,
+        protected BookAppointmentHandler $bookAppointmentHandler
     ) {
         $this->middleware('auth:sanctum');
         parent::__construct();
@@ -49,5 +53,14 @@ class AppointmentController extends ResourceController
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
 
         return $this->appointmentService->performSync(Appointment::class, $businessId, $since, $excludeIds, ['appointments.appointment_id as id', 'appointments.deleted_at'], \App\Http\Resources\AppointmentResource::class);
+    }
+
+    public function store(Request $request)
+    {
+        $payload = $request->validated();
+        $command = BookAppointmentCommand::fromArray($payload);
+        $appointment = $this->bookAppointmentHandler->handle($command);
+
+        return new \App\Http\Resources\AppointmentResource($appointment);
     }
 }
