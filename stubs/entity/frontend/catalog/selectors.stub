@@ -1,4 +1,9 @@
-import { createSelectors } from '@common/catalog/selectorsFactory';
-import { use{{ Studly }}Catalog } from './{{ slug }}.store';
+import { use{{ StudlyPlural }}Catalog } from './{{ slug }}.store'
+import type { {{ Studly }} } from '../domain/model'
+import { {{ camelPlural }}Keys, keyToString } from '../data/keys'
+import { createSelectors } from '@common/catalog/selectorsFactory'
+import { pinia } from '@/stores'
 
-export const {{ camel }}Selectors = createSelectors(use{{ Studly }}Catalog);
+const base = createSelectors<{{ Studly }}>(() => use{{ StudlyPlural }}Catalog(pinia), {{ camelPlural }}Keys, keyToString)
+export const selectList = base.selectList
+export const selectById = base.selectById

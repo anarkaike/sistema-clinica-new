@@ -11,6 +11,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Throwable;
 
 // 📘 Docs: docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/finance-outbox.md
@@ -59,7 +60,13 @@ class ProcessFinanceOutboxJob implements ShouldQueue
                 $processed++;
             } catch (Throwable $throwable) {
                 $failed++;
-                $event->markFailed($throwable);
+                FinanceEventOutbox::query()
+                    ->whereKey($event->getKey())
+                    ->update([
+                        'status' => 'failed',
+                        'last_error' => Str::limit($throwable->getMessage(), 2000),
+                    ]);
+                $event = $event->fresh();
                 Log::error('[FinanceOutbox] Failed to dispatch event', [
                     'event_id' => $event->getKey(),
                     'event_type' => $event->event_type,

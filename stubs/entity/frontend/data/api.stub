@@ -1,18 +1,37 @@
-import { createEntityApi } from '@common/api/entityApiFactory';
-import type { {{ Studly }} } from '../domain/model';
-import { {{ camel }}Keys } from './keys';
+import { createEntityApi } from '@common/api/entityApiFactory'
 
-const api = createEntityApi<{{ Studly }}>({
-  baseUrl: '/api/{{ slug }}',
-  entityKey: {{ camel }}Keys.base(),
-  normalize: (entity) => ({
-{{ normalization_fields }}
-  }),
-});
+const api = createEntityApi({
+  basePath: '/v1/{{ slugKebab }}',
+  syncPath: '/v1/{{ slugKebab }}/sync',
+  normalizeListItem: (e: any, business_id: number) => ({ id: e?.id ?? e?.{{ primary_key }}, business_id, ...e }),
+  normalizeById: (e: any, business_id: number) => ({ id: e?.id ?? e?.{{ primary_key }}, business_id, ...e })
+})
 
-export const list{{ StudlyPlural }} = api.list;
-export const get{{ Studly }} = api.get;
-export const create{{ Studly }} = api.create;
-export const update{{ Studly }} = api.update;
-export const remove{{ Studly }} = api.remove;
-export const sync{{ StudlyPlural }} = api.sync;
+export async function list{{ StudlyPlural }}(params: { business_id: number; search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
+  return await api.list(params)
+}
+
+export async function list{{ StudlyPlural }}NoCache(params: { business_id: number; search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
+  return await api.listNoCache(params)
+}
+
+export async function get{{ Studly }}ById(business_id: number, id: number) {
+  return await api.getById(business_id, id)
+}
+
+export async function create{{ Studly }}(payload: any) {
+  return await api.create(payload)
+}
+
+export async function update{{ Studly }}(id: number, payload: any) {
+  return await api.update(id, payload)
+}
+
+export async function remove{{ Studly }}(id: number) {
+  await api.remove(id)
+  return { id }
+}
+
+export async function syncDelta(params: { business_id: number; updated_since?: string; exclude_ids?: number[] }) {
+  return await api.syncDelta(params)
+}

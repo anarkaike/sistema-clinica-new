@@ -8,7 +8,11 @@ export default defineConfig({
     // Ambiente de teste mais leve
     environment: 'happy-dom',
     globals: true,
-    setupFiles: ['resources/js/test/setup.ts'],
+    setupFiles: [
+      'resources/js/test/setup.ts',
+      'tests/setup/inertia.ts',
+      'tests/setup/intl.ts',
+    ],
 
     // Excluir testes playwright que necessitam servidor
     exclude: ['**/node_modules/**', '**/playwright/**'],

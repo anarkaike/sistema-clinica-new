@@ -16,7 +16,8 @@ class NotificationSettingRequest extends Request
             'email_alerts' => 'required|boolean',
             'msg_alerts' => 'required|boolean',
             'appointment_reminders' => 'required|boolean',
-            'marketing_emails' => 'required|boolean'
+            'marketing_emails' => 'required|boolean',
+            'preferences' => 'nullable|array',
         ];
     }
 

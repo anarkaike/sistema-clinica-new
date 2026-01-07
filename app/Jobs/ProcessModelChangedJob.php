@@ -36,13 +36,34 @@ class ProcessModelChangedJob implements ShouldQueue
 
     public function handle(): void
     {
+        $modelId = $this->resolveModelId($this->model);
+
         \Log::info('model.changed', [
             'model' => $this->modelClass,
             'action' => $this->action,
-            'id' => method_exists($this->model, 'getKey') ? $this->model->getKey() : null,
+            'id' => $modelId,
             'request_id' => $this->requestId,
             'tenant_id' => $this->tenantId,
             'user_id' => $this->userId,
         ]);
+    }
+
+    protected function resolveModelId(mixed $model): mixed
+    {
+        if (is_object($model)) {
+            if (method_exists($model, 'getKey')) {
+                return $model->getKey();
+            }
+
+            if (isset($model->id)) {
+                return $model->id;
+            }
+        }
+
+        if (is_array($model)) {
+            return $model['id'] ?? $model['getKey'] ?? null;
+        }
+
+        return $model;
     }
 }

@@ -1,0 +1,184 @@
+[
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T08:04:21+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T08:12:49+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T08:13:19+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T18:31:42+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T18:31:47+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T18:41:10+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T18:56:49+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T19:12:51+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T19:21:32+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T19:28:41+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T19:29:15+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T19:32:08+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-07T19:38:46+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    }
+]

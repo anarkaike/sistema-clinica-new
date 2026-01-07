@@ -11,6 +11,7 @@ use App\Http\Resources\TransactionResource;
 use App\Models\Transaction;
 use App\Repositories\Contracts\TransactionRepositoryInterface;
 use Illuminate\Support\Carbon;
+use Illuminate\Http\JsonResponse;
 use Orion\Http\Requests\Request;
 
 class TransactionController extends ResourceController
@@ -73,7 +74,7 @@ class TransactionController extends ResourceController
         return TransactionResource::collection($paginated);
     }
 
-    public function store(Request $request): TransactionResource
+    public function store(Request $request): JsonResponse
     {
         $payload = $request->validated();
         $command = CapturePaymentCommand::fromArray($payload);
@@ -81,7 +82,9 @@ class TransactionController extends ResourceController
 
         $transaction = Transaction::with('sale')->findOrFail($transactionId);
 
-        return TransactionResource::make($transaction);
+        return TransactionResource::make($transaction)
+            ->response()
+            ->setStatusCode(201);
     }
 
     public function sync(SyncTransactionsRequest $request)

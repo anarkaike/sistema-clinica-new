@@ -1,21 +1,30 @@
-import { createEntityQueries } from '@common/queries/entityQueriesFactory';
-import { {{ camel }}Keys } from './keys';
-import { list{{ StudlyPlural }}, get{{ Studly }}, create{{ Studly }}, update{{ Studly }}, remove{{ Studly }}, sync{{ StudlyPlural }} } from './api';
-import { use{{ Studly }}Catalog } from '../catalog/{{ slug }}.store';
+import { {{ camelPlural }}Keys } from './keys'
+import { list{{ StudlyPlural }}, list{{ StudlyPlural }}NoCache, get{{ Studly }}ById, create{{ Studly }}, update{{ Studly }}, remove{{ Studly }}, syncDelta } from './api'
+import { use{{ StudlyPlural }}Catalog } from '../catalog/{{ slug }}.store'
+import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 
-export const {{ camel }}Queries = createEntityQueries({
-  keys: {{ camel }}Keys,
+const q = createEntityQueries<any>({
+  keys: {{ camelPlural }}Keys,
   api: {
-    list: list{{ StudlyPlural }},
-    get: get{{ Studly }},
+    list: async (p: any) => await list{{ StudlyPlural }}(p),
+    listNoCache: async (p: any) => await list{{ StudlyPlural }}NoCache(p),
+    getById: get{{ Studly }}ById,
     create: create{{ Studly }},
     update: update{{ Studly }},
     remove: remove{{ Studly }},
-    sync: sync{{ StudlyPlural }},
+    syncDelta
   },
-  useCatalog: use{{ Studly }}Catalog,
-  placeholderFilter: (item, term) => {
-    const t = term?.toLowerCase() ?? '';
-    return t === '' ? true : JSON.stringify(item).toLowerCase().includes(t);
-  },
-});
+  useCatalog: use{{ StudlyPlural }}Catalog,
+  placeholderFilter: (e: any, term: string) => {
+    const t = String(term || '').toLowerCase()
+    return t === '' ? true : JSON.stringify(e).toLowerCase().includes(t)
+  }
+})
+
+export const useList{{ StudlyPlural }} = q.useList
+export const use{{ Studly }}ById = q.useById
+export const useCreate{{ Studly }} = q.useCreate
+export const useUpdate{{ Studly }} = q.useUpdate
+export const useRemove{{ Studly }} = q.useRemove
+export const use{{ StudlyPlural }}SyncDelta = q.useSyncDelta
+export const resyncStale{{ StudlyPlural }} = q.resyncStale

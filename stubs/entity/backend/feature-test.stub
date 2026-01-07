@@ -32,8 +32,8 @@ class {{ Studly }}ControllerTest extends TestCase
 
         $response = $this->actingAs($user)->postJson(route('{{ slug }}.store'), $payload);
 
-        $response->assertCreated()
-            ->assertJsonPath('data.business_id', $user->business_id);
+        $response->assertCreated();
+{{ assert_business_id }}
     }
 
     public function test_validation_fails_on_create_{{ slug }}(): void

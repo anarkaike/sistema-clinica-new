@@ -15,6 +15,7 @@ class NotificationSettingResource extends BaseResource
             'msg_alerts' => (bool) $this->msg_alerts,
             'appointment_reminders' => (bool) $this->appointment_reminders,
             'marketing_emails' => (bool) $this->marketing_emails,
+            'preferences' => $this->preferences ?? [],
             'created_at' => $this->iso($this->created_at),
             'updated_at' => $this->iso($this->updated_at),
             'deleted_at' => $this->iso($this->deleted_at),

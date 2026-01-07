@@ -3,6 +3,19 @@
 Este sub-kernel define como realizar análises técnicas, diagnósticos de projeto e auditorias de código.
 Ele transforma **observação** em **dados estruturados** para tomada de decisão.
 
+## 🔗 Regra de Referência Cruzada (Docs ↔ Código)
+
+1. **Entry points obrigatórios** (jobs, commands, handlers, controllers, services públicos) devem trazer o comentário:
+   ```
+   // 📘 Docs: docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/<arquivo>.md
+   ```
+   Ajuste o caminho conforme o capítulo correspondente.
+2. **Nova funcionalidade** → crie/atualize o `.md` no Tech Manual **antes** do código e inclua o comentário no PR inicial.
+3. **Auditoria**: ao revisar legado, se o comentário estiver ausente ou desatualizado, corrija imediatamente (faz parte do Definition of Done).
+4. **Múltiplos docs**: use comentários adicionais (um por linha) quando a classe representar fluxos diferentes.
+
+> Esta regra vale para todos os agentes IA/humanos; sem o link o trabalho é considerado incompleto.
+
 ## 🎯 Objetivo
 Identificar padrões, tecnologias, dívidas técnicas e lacunas de documentação sem alucinações.
 O resultado de uma análise deve ser sempre um **Fato**, não uma opinião.

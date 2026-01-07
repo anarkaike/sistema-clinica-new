@@ -63,7 +63,7 @@ import BusinessInfoBar from '@/modules/auth/components/BusinessInfoBar.vue'
 
 const page = usePage()
 const { t } = useI18n()
-const user = computed(() => page.props.auth?.user || { name: t('common.user') })
+const user = computed(() => page?.props?.auth?.user || { name: t('common.user') })
 const { checkAndOpenIfNeeded } = useChangelog()
 
 function goAction(action) {

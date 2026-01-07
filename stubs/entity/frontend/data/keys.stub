@@ -1,3 +1,4 @@
-import { createEntityKeys } from '@common/queries/entityKeysFactory';
+import { createEntityKeys } from '@utils/keys'
 
-export const {{ camel }}Keys = createEntityKeys('{{ slug }}');
+export const {{ camelPlural }}Keys = createEntityKeys('{{ slug }}')
+export { keyToString } from '@utils/keys'
