@@ -12,7 +12,7 @@
 - **Models**: `App\Models\Appointment`, `App\Models\Business`, `App\Models\UserProfessional`.
 - **Controllers**: `App\Http\Controllers\Api\AppointmentController`, `.../AgendaController`.
 - **Events/Listeners**: `App\Domain\Agenda\Events\AppointmentBooked`, notificações pós agendamento.
-- **Tasks**: referenciar tasks vivas em `.ai-doc/data/tasks/`.
+- **Tasks**: use `npm run ai:tasks:view -- --status in-dev` para copiar o link oficial do SSoT `.ai-doc/data/tasks/`.
 
 ## 🔄 Sequência
 1. **Recepção** acessa Agenda.
@@ -37,7 +37,7 @@
 ## 📊 Telemetria & Alertas
 - Sensores: rodar `npm run ai:sensors -- agenda_fullfill ...`.
 - Dashboards: `docs/99--metrics/dashboard.md`.
-- Insights: `.ai-doc/data/analysis/insights/events/*`.
+- Insights: liste eventos com `npm run ai:analysis:list -- --type insights` e acesse os arquivos correspondentes em `.ai-doc/data/analysis/insights/events/*`.
 - Coffee-posts para executar handover (AI-JAY / AI-INUYASHA).
 
 ## ✅ Checklists Operacionais
@@ -48,5 +48,5 @@
 ## 🔗 Referências Cruzadas
 - Manual do Usuário – [Agendar Paciente](../../30--user-manual/33--flows/README.md#-recepção).
 - Entities – Appointment, Patient.
-- Tasks – referenciar tasks em `.ai-doc/data/tasks/AI-*.md`.
+- Tasks – cite o link retornado pelo `ai:tasks:view` para cada item relacionado.
 *** End Patch
