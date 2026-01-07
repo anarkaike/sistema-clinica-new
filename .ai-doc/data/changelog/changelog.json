@@ -2,6 +2,56 @@
   "current_version": "1.5.0",
   "versions": [
     {
+      "version": "1.5.5",
+      "type": "feature",
+      "name": "Financeiro · Dispatcher assíncrono + telemetria",
+      "description": "<p>Complementamos o piloto Financeiro com o dispatcher assíncrono, manutenção via CLI e telemetria integrada ao pipeline de insights.</p><ul><li><strong>Processamento:</strong> <code>ProcessFinanceOutboxJob</code> busca registros prontos, marca status e delega para handlers configurados via container.</li><li><strong>Manutenção:</strong> Comandos <code>finance:outbox:process</code> e <code>finance:outbox:requeue</code> garantem operação manual e requeue em massa.</li><li><strong>Observabilidade:</strong> <code>InsightsRecorder</code> gera eventos <code>finance_outbox/dispatcher</code> em <code>.ai-doc/data/analysis/insights/events</code> com métricas do lote.</li><li><strong>Documentação:</strong> Novo capítulo \"Finance Outbox Dispatcher\" no Tech Manual descreve o fluxo completo.</li></ul>",
+      "date": "2026-01-07T06:10:00Z",
+      "modules": [
+        {
+          "name": "Financeiro",
+          "files": [
+            {
+              "name": "ProcessFinanceOutboxJob.php",
+              "description": "Job com retries/backoff, telemetria e re-dispatch automático.",
+              "path": "app/Jobs/ProcessFinanceOutboxJob.php"
+            },
+            {
+              "name": "FinanceOutboxDispatcher.php + Handlers",
+              "description": "Resolve handlers por tipo de evento e publica para integrações.",
+              "path": "app/Services/Finance/Outbox/"
+            },
+            {
+              "name": "finance:outbox:* commands",
+              "description": "CLI para disparar e re-enfileirar eventos pendentes.",
+              "path": "app/Console/Commands/"
+            },
+            {
+              "name": "InsightsRecorder.php",
+              "description": "Serviço que grava eventos no pipeline de insights.",
+              "path": "app/Services/Telemetry/InsightsRecorder.php"
+            },
+            {
+              "name": "finance-outbox.md",
+              "description": "Documentação do padrão e telemetria no Tech Manual.",
+              "path": "docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/finance-outbox.md"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "AI-JAY",
+          "role": "AI Assistant"
+        },
+        {
+          "name": "Junio de Almeida Vitorino",
+          "role": "Maintainer",
+          "email": "junio@gmail.com"
+        }
+      ]
+    },
+    {
       "version": "1.5.4",
       "type": "feature",
       "name": "Piloto Financeiro · Outbox e Consumo de Créditos",

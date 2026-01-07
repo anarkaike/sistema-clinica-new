@@ -18,7 +18,7 @@ status: done
 
 ---
 
-> 🔗 **Relacionados**: [Manual do Usuário](../../30--user-manual/README.md) • [Fila de Tasks](../../.ai-doc/data/tasks/README.md)
+> 🔗 **Relacionados**: [Manual do Usuário](../../30--user-manual/README.md) • Fila de Tasks (`npm run ai:tasks:view -- --status in-dev`)
 > 📑 **Índice**: [Visão Geral](#-visão-geral) • [Catálogo](#-catálogo-de-padrões) • [Padrões Principais](#-padrões-principais)
 
 ## 📂 Visão Geral
