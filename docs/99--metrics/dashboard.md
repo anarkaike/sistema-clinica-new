@@ -1,10 +1,10 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 06/01/2026, 23:16:15
+**Gerado em:** 1/6/2026, 11:37:20 PM
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
-**Tasks em Progresso:** 6
+**Tasks em Progresso:** 8
 
 > Este painel é gerado automaticamente pelo script `kernel/scripts/reports/generate-dashboard.js`.
 
@@ -16,17 +16,17 @@
 ---
 
 ## 📊 Resumo Executivo
-- **Tasks ativas**: 6
+- **Tasks ativas**: 8
 - **Owners ativos**: 2
-- **Status principais**: in_progress (3), done (3)
+- **Status principais**: in_progress (4), done (4)
 
 ---
 
 ## 📈 Gráficos e Métricas
 ```mermaid
 pie title Distribuição por Status
-  "in_progress" : 3
-  "done" : 3
+  "in_progress" : 4
+  "done" : 4
 ```
 
 ---
@@ -69,40 +69,52 @@ pie title Distribuição por Status
 ---
 
 ## 📝 Detalhamento das Entregas
+### AI-JAY--TASK-20260106--kernel-higienizacao-operacional
+- Status: **in_progress**
+- Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 1/6/2026, 11:30:48 PM
+- Arquivo: `AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md`
+
+### AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup
+- Status: **done**
+- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 1/6/2026, 11:29:05 PM
+- Arquivo: `AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md`
+
+### AI-ORIONZEN--TASK-20260106--docs-ia-playbook
+- Status: **in_progress**
+- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 1/6/2026, 11:26:52 PM
+- Arquivo: `AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md`
+
 ### AI-JAY--TASK-20260106--financeiro-piloto
 - Status: **in_progress**
 - Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 06/01/2026, 23:09:46
+- Atualizado em: 1/6/2026, 11:09:46 PM
 - Arquivo: `AI-JAY--TASK-20260106--financeiro-piloto.md`
 
 ### AI-ORIONZEN--TASK-20260106--docs-paths-ssot
 - Status: **done**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 06/01/2026, 22:59:00
+- Atualizado em: 1/6/2026, 10:59:00 PM
 - Arquivo: `AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md`
 
 ### AI-ORIONZEN--TASK-20260106--orquestracao-coracoes
 - Status: **done**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 06/01/2026, 22:33:46
+- Atualizado em: 1/6/2026, 10:33:46 PM
 - Arquivo: `AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md`
 
 ### AI-ORIONZEN--TASK-20260105--qualidade-proativa
 - Status: **done**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium
-- Atualizado em: 06/01/2026, 22:06:35
+- Atualizado em: 1/6/2026, 10:06:35 PM
 - Arquivo: `AI-ORIONZEN--TASK-20260105--qualidade-proativa.md`
-
-### AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup
-- Status: **in_progress**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 06/01/2026, 19:21:34
-- Arquivo: `AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md`
 
 ### AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos
 - Status: **in_progress**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high
-- Atualizado em: 06/01/2026, 16:50:20
+- Atualizado em: 1/6/2026, 4:50:20 PM
 - Arquivo: `AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md`
 
 
@@ -112,12 +124,12 @@ pie title Distribuição por Status
 RAW_LOGS:
 {
   "statusCounts": {
-    "in_progress": 3,
-    "done": 3
+    "in_progress": 4,
+    "done": 4
   },
   "ownerCounts": {
-    "AI-JAY (Junio Vitorino)": 1,
-    "AI-ORIONZEN (Junio Vitorino)": 5
+    "AI-JAY (Junio Vitorino)": 2,
+    "AI-ORIONZEN (Junio Vitorino)": 6
   }
 }
 -->

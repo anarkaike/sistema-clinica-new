@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-06 23:13:14
+> **Data:** 2026-01-06 23:37:07
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 32 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 34 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **39** | **22** | **32** | **1** |
+| **41** | **24** | **34** | **3** |
 
 
 ---
@@ -36,7 +36,7 @@
 ```mermaid
 pie title Qualidade dos Docs
     "Conforme" : 17
-    "Com Violações" : 22
+    "Com Violações" : 24
 ```
 
 
@@ -161,6 +161,32 @@ pie title Qualidade dos Docs
 </details>
 
 <details>
+<summary>🔴 <b>AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md</b> [task] (1 E, 1 A)</summary>
+
+*Local: `data/tasks/AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md</b> [task] (1 E, 1 A)</summary>
+
+*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+
+**Avisos:**
+- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
+
+</details>
+
+<details>
 <summary>🔴 <b>AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md</b> [task] (1 E, 0 A)</summary>
 
 *Local: `data/tasks/AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md`*
@@ -240,28 +266,8 @@ pie title Qualidade dos Docs
 
 </details>
 
-<details>
-<summary>🔴 <b>05.md</b> [scrum-daily] (1 E, 0 A)</summary>
 
-*Local: `data/scrum/daily/2026/01/05.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>06.md</b> [scrum-daily] (1 E, 0 A)</summary>
-
-*Local: `data/scrum/daily/2026/01/06.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-
-> *...e mais 2 arquivos com problemas menores.*
+> *...e mais 4 arquivos com problemas menores.*
 
 
 ---
@@ -274,8 +280,8 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 32,
-    "warningCount": 1
+    "errorCount": 34,
+    "warningCount": 3
   },
   "topViolations": [
     {

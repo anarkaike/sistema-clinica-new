@@ -127,6 +127,14 @@ class EntityScaffold extends Command
 
         $searchable = collect($bp->fillable())->take(3)->implode("', '");
         $filterable = collect($bp->fillable())->take(3)->implode("', '");
+        $policyUse = "use App\\Models\\{$bp->studlyName()};";
+        $policyTrait = '';
+        $policyMethods = "    public function viewAny(User \$user): bool\n    {\n        return true;\n    }\n\n    public function view(User \$user, {$bp->studlyName()} \$model): bool\n    {\n        return true;\n    }\n\n    public function create(User \$user): bool\n    {\n        return true;\n    }\n\n    public function update(User \$user, {$bp->studlyName()} \$model): bool\n    {\n        return true;\n    }\n\n    public function delete(User \$user, {$bp->studlyName()} \$model): bool\n    {\n        return true;\n    }\n";
+        if ($bp->isBusinessScoped()) {
+            $policyUse = "use App\\Models\\{$bp->studlyName()};\nuse App\\Policies\\Concerns\\EnforcesTenantOwnership;";
+            $policyTrait = "    use EnforcesTenantOwnership;\n";
+            $policyMethods = "    public function viewAny(User \$user): bool\n    {\n        return true;\n    }\n\n    public function view(User \$user, {$bp->studlyName()} \$model): bool\n    {\n        return \$this->owns(\$user, \$model);\n    }\n\n    public function create(User \$user): bool\n    {\n        return \$this->userBusinessId(\$user) !== null;\n    }\n\n    public function update(User \$user, {$bp->studlyName()} \$model): bool\n    {\n        return \$this->owns(\$user, \$model);\n    }\n\n    public function delete(User \$user, {$bp->studlyName()} \$model): bool\n    {\n        return \$this->owns(\$user, \$model);\n    }\n";
+        }
 
         $repl = [
             '{{ Studly }}' => $bp->studlyName(),
@@ -155,6 +163,9 @@ class EntityScaffold extends Command
             '{{ validation_fields }}' => $zodFields,
             '{{ LookupName }}' => Str::studly(Arr::get($extra, 'lookup_name', 'Lookup')),
             '{{ lookup_field }}' => Arr::get($extra, 'lookup_field', 'status'),
+            '{{ policy_use_statement }}' => $policyUse,
+            '{{ policy_trait }}' => $policyTrait,
+            '{{ policy_methods }}' => $policyMethods,
         ];
 
         return $repl;

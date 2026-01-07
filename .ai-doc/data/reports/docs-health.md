@@ -1,8 +1,8 @@
 # 📋 Docs Health Report
 
-- Última execução: 2026-01-07T01:44:18.439Z
+- Última execução: 2026-01-07T02:21:23.186Z
 - Diretórios escaneados: 35
-- Arquivos analisados: 184
+- Arquivos analisados: 185
 - Issues detectadas: 96
 
 | Severidade | Local | Detalhes |

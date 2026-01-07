@@ -3,32 +3,10 @@
 namespace App\Policies;
 
 use App\Models\User;
-use App\Models\{{ Studly }};
+{{ policy_use_statement }}
 
 class {{ Studly }}Policy
 {
-    public function viewAny(User $user): bool
-    {
-        return true;
-    }
-
-    public function view(User $user, {{ Studly }} $model): bool
-    {
-        return true;
-    }
-
-    public function create(User $user): bool
-    {
-        return true;
-    }
-
-    public function update(User $user, {{ Studly }} $model): bool
-    {
-        return true;
-    }
-
-    public function delete(User $user, {{ Studly }} $model): bool
-    {
-        return true;
-    }
+{{ policy_trait }}
+{{ policy_methods }}
 }
