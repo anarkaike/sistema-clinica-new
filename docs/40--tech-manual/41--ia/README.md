@@ -80,6 +80,28 @@ Se você precisa rodar automações ou entender “como a IA mantém o sistema v
 | **Memory Log** | `.ai-doc/kernel/scripts/memory/log-event.cjs` | Registra eventos em `.ai-doc/data/memory/memory-log.md` (ex.: health snapshots, auto-rituals, testes). |
 | **Coffee-Break** | `.ai-doc/kernel/scripts/social/post-coffee-break.cjs` | Feed em `.ai-doc/data/coffee-break/timeline.json`; usado para comunicados rápidos. |
 
+### 6. Sensores Automatizados + Checklist ClickUp
+
+| Item | Descrição |
+| --- | --- |
+| **Comando base** | `npm run ai:sensors -- <slug> --bundle=<bundle> --run --clickup-task=<ID>` |
+| **Flags principais** |<ul><li>`--clickup-task=<ID>` → publica o checklist de sensores diretamente no card ClickUp indicado.</li><li>`--attachments=<paths>` → anexa relatórios (lint, dashboard, insights) gerados pelo bundle.</li><li>`--coffee-agent`, `--coffee-mood`, `--coffee-message`, `--coffee-focus`, `--coffee-task`, `--coffee-links` → parametrizam o `ai:coffee-post` automático (sem prompts).</li></ul> |
+| **Checklist automático** | Após gravar `.ai-doc/data/quality/last-sensors.json`, o script `publish-clickup-checklist.mjs` roda e comenta o checklist completo no ClickUp, anexando os arquivos listados em `--attachments`. |
+| **Bundles prontos** | `docs_bundle`, `insights_bundle`, `observability_bundle` (vide `sensors-matrix.json`). |
+| **Evidências** | `lint-report.md`, `dashboard-report.md`, `analysis/insights/events/DATE-clickup.json`, `analysis/insights/events/DATE-logs.json`. |
+
+> [!TIP]
+> Exemplo usado na Integração Viva (task `868gxmqgt`):  
+> ```bash
+> npm run ai:sensors -- integration_external --bundle insights_bundle --run \
+>   --clickup-task=868gxmqgt \
+>   --attachments=.ai-doc/data/reports/lint-report.md,.ai-doc/data/reports/dashboard-report.md,.ai-doc/data/analysis/insights/events/20260107-clickup.json,.ai-doc/data/analysis/insights/events/20260107-logs.json \
+>   --coffee-agent=AI-INUYASHA \
+>   --coffee-message="Bundle integration_external executado: lint + dashboard + insights sync." \
+>   --coffee-focus="Integração MCP" \
+>   --coffee-task=AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md
+> ```
+
 ---
 
 ## 🧰 CLI & Parâmetros Importantes
@@ -90,6 +112,7 @@ Se você precisa rodar automações ou entender “como a IA mantém o sistema v
 | `npm run ai:scheduler` | Aciona agendador dos corações (experimentos). | `--window winds-1`, `--persona AI-INUYASHA`, `--dry-run`. |
 | `npm run ai:health` / `npm run ai:dashboard` | Gera relatórios específicos. | `--mode test|prod` (herdado do generate-docs). |
 | `npm run ai:insights:add-event -- --source manual ...` | Registra insights em `.ai-doc/data/analysis/insights/events/*.json`. | `--source`, `--type`, `--severity`, `--message`. |
+| `npm run ai:clickup:list -- --search=insights --status="in development"` | Lista tasks do ClickUp usando o client MCP/REST. | `--search`, `--status`, `--tag`, `--limit`, `--list`. |
 
 > [!TIP]
 > Sempre valide `package.json` para ver a lista completa de scripts `ai:*` e mantenha-os sincronizados com este capítulo.
