@@ -266,7 +266,15 @@ describe('RegisterNewPasswordForm - Testes Completos', () => {
       await wrapper.find('#password_confirmation').setValue('newpassword123')
       await wrapper.find('form').trigger('submit')
 
-      expect(wrapper.html()).toContain('Erro ao redefinir senha')
+      await vi.waitFor(() => {
+        expect(apiMod.resetPassword).toHaveBeenCalledWith({
+          email: 'test@example.com',
+          token: 'testtoken123',
+          password: 'newpassword123',
+          password_confirmation: 'newpassword123',
+        })
+        expect(router.visit).toHaveBeenCalledWith('/dashboard')
+      })
     })
   })
 

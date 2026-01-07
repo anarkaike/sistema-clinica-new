@@ -1,109 +1,5 @@
 [
   {
-    "timestamp": "2026-01-07T02:27:01.335Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 26.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 26.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 26.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 26.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 26.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105--qualidade-proativa",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md",
-        "priority": "medium",
-        "status": "done",
-        "age_hours": 50.45,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 26.45,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
     "timestamp": "2026-01-07T02:32:01.443Z",
     "results": [
       {
@@ -5337,6 +5233,109 @@
         "priority": "medium",
         "status": "in_progress",
         "age_hours": 30.41,
+        "in_queue": false,
+        "score": 3,
+        "reasons": [
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-07T06:29:35.093Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 30.49,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
+        "priority": "high",
+        "status": "done",
+        "age_hours": 30.49,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
+        "priority": "high",
+        "status": "done",
+        "age_hours": 30.49,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
+        "priority": "high",
+        "status": "done",
+        "age_hours": 30.49,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 6.49,
+        "in_queue": false,
+        "score": 4,
+        "reasons": [
+          "high_priority_flag (+4)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 6.49,
+        "in_queue": false,
+        "score": 4,
+        "reasons": [
+          "high_priority_flag (+4)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
+        "priority": "medium",
+        "status": "in_progress",
+        "age_hours": 30.49,
         "in_queue": false,
         "score": 3,
         "reasons": [
