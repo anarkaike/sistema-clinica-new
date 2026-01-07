@@ -8,6 +8,7 @@ use Illuminate\Contracts\Container\Container;
 use Illuminate\Support\Arr;
 use RuntimeException;
 
+// 📘 Docs: docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/finance-outbox.md
 class FinanceOutboxDispatcher
 {
     public function __construct(private readonly Container $container)

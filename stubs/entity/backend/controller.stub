@@ -8,6 +8,7 @@ use App\Http\Resources\{{ Studly }}Resource;
 use App\Models\{{ Studly }};
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class {{ Studly }}Controller extends ResourceController
 {
@@ -49,7 +50,7 @@ class {{ Studly }}Controller extends ResourceController
         ]);
 
         $businessId = (int) ($validated['business_id'] ?? 0);
-        $since = isset($validated['updated_since']) ? now()->parse($validated['updated_since']) : null;
+        $since = isset($validated['updated_since']) ? Carbon::parse($validated['updated_since']) : null;
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids'])
             ? array_map('intval', $validated['exclude_ids'])
             : [];
