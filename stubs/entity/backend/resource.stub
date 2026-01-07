@@ -8,6 +8,7 @@ class {{ Studly }}Resource extends BaseResource
     {
         return [
 {{ resource_fields }}
+{{ resource_relations }}
         ];
     }
 }

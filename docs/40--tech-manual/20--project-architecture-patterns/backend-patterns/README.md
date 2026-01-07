@@ -87,3 +87,6 @@ Lógica de negócio complexa, integrações externas e operações que envolvem 
 | **[AI Services](ai-services.md)** | Integração com LLMs (OpenAI, Gemini). |
 | **[Error Handling](error-handling.md)** | Tratamento de exceções e logs. |
 | **[Multi-Tenancy](multi-tenancy.md)** | Isolamento de dados por Business. |
+| **[Finance Outbox Dispatcher](finance-outbox.md)** | Outbox do contexto Financeiro com telemetria. |
+| **[Agenda · Booking Flow](agenda-booking.md)** | Como Domain/Application/Infra cooperam no agendamento. |
+| **[Integrations · Mail Provider](integrations-mail.md)** | Contrato e providers Mailersend (HTTP/SDK). |
