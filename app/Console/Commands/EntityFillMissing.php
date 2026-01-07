@@ -9,15 +9,20 @@ use Illuminate\Support\Str;
 
 class EntityFillMissing extends Command
 {
-    protected $signature = 'entity:fill-missing {--force : Sobrescreve arquivos/trechos existentes}';
+    protected $signature = 'entity:fill-missing {slug? : Opcional: apenas uma entidade} {--force : Sobrescreve arquivos/trechos existentes}';
 
     protected $description = 'Gera componentes ausentes de todas as entidades (blueprints/stubs) sem sobrescrever, a menos que --force.';
 
     public function handle(): int
     {
-        Artisan::call('entity:status', ['--all' => true, '--json' => true]);
-        $output = Artisan::output();
-        $reports = json_decode($output, true);
+        $slug = $this->argument('slug');
+        if ($slug) {
+            Artisan::call('entity:status', ['slug' => $slug, '--json' => true]);
+            $reports = [json_decode(Artisan::output(), true)];
+        } else {
+            Artisan::call('entity:status', ['--all' => true, '--json' => true]);
+            $reports = json_decode(Artisan::output(), true);
+        }
 
         if (! is_array($reports)) {
             $this->error('Não foi possível obter o diagnóstico (--all --json).');
