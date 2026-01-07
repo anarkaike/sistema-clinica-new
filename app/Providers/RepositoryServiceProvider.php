@@ -49,6 +49,8 @@ class RepositoryServiceProvider extends ServiceProvider
             \App\Repositories\Contracts\SessionRepositoryInterface::class => \App\Repositories\SessionRepository::class,
             \App\Repositories\Contracts\SystemNotificationRepositoryInterface::class => \App\Repositories\SystemNotificationRepository::class,
             \App\Repositories\Contracts\TransactionRepositoryInterface::class => \App\Repositories\TransactionRepository::class,
+            \App\Domain\Finance\Contracts\SalesRepository::class => \App\Infrastructure\Finance\Persistence\EloquentSalesRepository::class,
+            \App\Domain\Finance\Contracts\TransactionsRepository::class => \App\Infrastructure\Finance\Persistence\EloquentTransactionsRepository::class,
             \App\Repositories\Contracts\UserPatientRepositoryInterface::class => \App\Repositories\UserPatientRepository::class,
             \App\Repositories\Contracts\UserProfessionalRepositoryInterface::class => \App\Repositories\UserProfessionalRepository::class,
             \App\Repositories\Contracts\UserWorkScheduleRepositoryInterface::class => \App\Repositories\UserWorkScheduleRepository::class,

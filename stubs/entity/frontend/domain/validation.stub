@@ -1,0 +1,12 @@
+import { z } from 'zod';
+import type { {{ Studly }}, Create{{ Studly }}Input, Update{{ Studly }}Input } from './model';
+
+export const {{ Studly }}Schema: z.ZodSchema<{{ Studly }}> = z.object({
+{{ validation_fields }}
+});
+
+export const Create{{ Studly }}Schema: z.ZodSchema<Create{{ Studly }}Input> = {{ Studly }}Schema.omit({
+  {{ primary_key }}: true,
+});
+
+export const Update{{ Studly }}Schema: z.ZodSchema<Update{{ Studly }}Input> = Create{{ Studly }}Schema.partial();

@@ -1,0 +1,4 @@
+import { createSelectors } from '@common/catalog/selectorsFactory';
+import { use{{ Studly }}Catalog } from './{{ slug }}.store';
+
+export const {{ camel }}Selectors = createSelectors(use{{ Studly }}Catalog);

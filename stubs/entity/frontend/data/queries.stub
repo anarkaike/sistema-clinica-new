@@ -1,0 +1,21 @@
+import { createEntityQueries } from '@common/queries/entityQueriesFactory';
+import { {{ camel }}Keys } from './keys';
+import { list{{ StudlyPlural }}, get{{ Studly }}, create{{ Studly }}, update{{ Studly }}, remove{{ Studly }}, sync{{ StudlyPlural }} } from './api';
+import { use{{ Studly }}Catalog } from '../catalog/{{ slug }}.store';
+
+export const {{ camel }}Queries = createEntityQueries({
+  keys: {{ camel }}Keys,
+  api: {
+    list: list{{ StudlyPlural }},
+    get: get{{ Studly }},
+    create: create{{ Studly }},
+    update: update{{ Studly }},
+    remove: remove{{ Studly }},
+    sync: sync{{ StudlyPlural }},
+  },
+  useCatalog: use{{ Studly }}Catalog,
+  placeholderFilter: (item, term) => {
+    const t = term?.toLowerCase() ?? '';
+    return t === '' ? true : JSON.stringify(item).toLowerCase().includes(t);
+  },
+});

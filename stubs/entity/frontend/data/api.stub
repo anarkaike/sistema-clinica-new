@@ -1,0 +1,18 @@
+import { createEntityApi } from '@common/api/entityApiFactory';
+import type { {{ Studly }} } from '../domain/model';
+import { {{ camel }}Keys } from './keys';
+
+const api = createEntityApi<{{ Studly }}>({
+  baseUrl: '/api/{{ slug }}',
+  entityKey: {{ camel }}Keys.base(),
+  normalize: (entity) => ({
+{{ normalization_fields }}
+  }),
+});
+
+export const list{{ StudlyPlural }} = api.list;
+export const get{{ Studly }} = api.get;
+export const create{{ Studly }} = api.create;
+export const update{{ Studly }} = api.update;
+export const remove{{ Studly }} = api.remove;
+export const sync{{ StudlyPlural }} = api.sync;
