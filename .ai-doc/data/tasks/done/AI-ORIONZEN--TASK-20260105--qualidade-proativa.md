@@ -11,9 +11,13 @@ canonical: .ai-doc/data/tasks/done/AI-ORIONZEN--TASK-20260105--qualidade-proativ
 > Task arquivada. Consulte `done/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md` para histórico completo, entregas e evidências.
 
 
-## 🛠 Plano de Implementação
+## 🎯 Objetivo
+Consolidar um piloto de sensores proativos que valide fluxos de docs/tasks, rodando `ai:sensors`, lint, dashboard e coffee-post em sequência para garantir que entregas passem por checklist automático antes do handover.
 
-- [x] Tarefa concluída (Plano migrado ou não registrado originalmente).
+## 🛠 Plano de Implementação
+1. Rodar bundle `docs_task` usando `ai:sensors` para capturar o baseline (lint, dashboard, coffee).
+2. Repetir o processo no bundle `frontend_feature`, registrando falhas herdadas e evidências para correções futuras.
+3. Anexar logs e resultados (lint, dashboard, coffee) na task, documentando próximos passos para estabilização.
 
 
 ## 🧪 Execuções Piloto

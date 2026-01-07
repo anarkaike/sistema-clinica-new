@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 
 class EntityStatus extends Command
 {
-    protected $signature = 'entity:status {slug : Slug da entidade (ex.: products)} {--json : Retorna em JSON} {--all : Oculta linhas redundantes para uso em varreduras}';
+    protected $signature = 'entity:status {slug? : Slug da entidade (ex.: products)} {--json : Retorna em JSON} {--all : Varre todas as entidades conhecidas} {--table= : Nome da tabela a focar quando a migration possui múltiplas} {--issues : Mostra apenas pendências} {--ci : Retorna código de erro se existirem pendências}';
 
     protected $description = 'Mostra o mapa completo dos arquivos de uma entidade e diagnostica pendências.';
 

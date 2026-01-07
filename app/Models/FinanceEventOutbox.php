@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
+use Throwable;
 
 class FinanceEventOutbox extends Model
 {
@@ -36,5 +39,33 @@ class FinanceEventOutbox extends Model
                 $builder->whereNull('available_at')
                     ->orWhere('available_at', '<=', now());
             });
+    }
+
+    public function markProcessing(): bool
+    {
+        return $this->newQuery()
+            ->whereKey($this->getKey())
+            ->whereIn('status', ['pending', 'failed'])
+            ->update([
+                'status' => 'processing',
+                'last_error' => null,
+            ]) === 1;
+    }
+
+    public function markProcessed(?CarbonInterface $processedAt = null): void
+    {
+        $this->forceFill([
+            'status' => 'processed',
+            'processed_at' => $processedAt ?? now(),
+            'last_error' => null,
+        ])->save();
+    }
+
+    public function markFailed(Throwable $throwable): void
+    {
+        $this->forceFill([
+            'status' => 'failed',
+            'last_error' => Str::limit($throwable->getMessage(), 2000),
+        ])->save();
     }
 }

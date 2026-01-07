@@ -9,7 +9,11 @@ epic_id: EPIC-ai-kernel-hardening
 
 # Estabilizar Sensores Frontend (Vitest)
 
+> **Criado em**: 2026-01-07 | **Solicitante**: Junio Vitorino  
 > **Resumo**: Corrigir as falhas massivas detectadas pelo piloto "frontend_feature" da matriz de sensores proativos (Vitest) para que os sensores obrigatórios possam voltar a bloquear regressões antes do handover.
+
+## 🎯 Objetivo
+Restabelecer os sensores Vitest para que `npm run test` / `npm run test:changed` possam rodar no CI e nos sensores proativos sem quedas, mantendo mocks consistentes (traduções, HTTP, uploads) e garantindo isolamento das suites Vue/Pinia.
 
 ## Contexto
 Durante a execução do piloto de qualidade proativa (07/01) os sensores obrigatórios `npm run test` e `npm run test:changed` falharam com 58 arquivos / 117 testes. As falhas são anteriores à task atual (dívidas herdadas) e impedem que entregas frontend cumpram o protocolo de sensores. Os principais problemas observados:
@@ -31,8 +35,22 @@ Durante a execução do piloto de qualidade proativa (07/01) os sensores obrigat
   - `resources/js/Pages/Users/__tests__/Edit.submit.fail.spec.ts`
   - Suites que dependem de `Intlify` keys novas e estrutura de Pinia isolada.
 
-## 📂 Evidências e Logs Centralizados (2026-01-07)
+## 🛠 Plano de Implementação
+1. Categorizar as falhas (traduções ausentes, APIs externas, Pinia duplicada, uploads reais) e definir mocks globais.
+2. Aplicar fixtures/mocks compartilhados para traduções (`settings.proceduresCategory.*`), HTTP (`fetch/axios`), storage e upload.
+3. Adicionar utilitário de bootstrap para testes Vue/Pinia isolados, garantindo reset entre specs.
+4. Documentar no README/Vitest guidelines como subir dependências locais e como rodar sensores em modo `frontend_feature`.
+5. Rodar `npm run test` e `npm run test:changed`, anexando os logs verdes.
 
+## ✅ Checklist
+- [ ] Categorizar falhas por tipo e registrar no README dos sensores.
+- [ ] Criar mocks globais para traduções/settings e storage.
+- [ ] Mockar chamadas HTTP/Upload utilizadas nos specs listados.
+- [ ] Garantir instâncias únicas de Pinia/Vue em cada suite.
+- [ ] Rodar `npm run test` e `npm run test:changed` com saída verde e anexar logs/artifacts.
+- [ ] Atualizar sensores-matrix para reabilitar `frontend_feature`.
+
+## 📂 Evidências e Logs Centralizados (2026-01-07)
 ### 1. Backend — `php artisan test`
 > Fonte: `test_failures.txt`
 

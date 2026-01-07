@@ -2764,15 +2764,15 @@ Sempre use os parciais padrão:
 3.  **Footer** (`_partial-footer.md`)  
     - Radar Global + Checklist rápido + bloco final com template/persona.  
     - Sempre reflita status de task/doc/follow-up.
-4. **Formatter automático** (`node .ai-doc/kernel/scripts/responses/format.cjs`)  
-    - Responsável por montar header + template + footer.  
+4. **Wrapper obrigatório (`npm run ai:reply`)**  
+    - Sincroniza personas/contexto automaticamente e delega ao formatter (header + template + footer).  
     - Aceita `--template`, `--data` (JSON com campos) e múltiplas flags `--set CHAVE=valor`.  
     - Use `--out` para salvar o resultado ou deixe sem para imprimir no stdout.
     - Presets recomendados em `templates/presets/*.json` (um para cada template).
 
 > **Exemplo rápido**  
 > ```bash
-> node .ai-doc/kernel/scripts/responses/format.cjs \
+> npm run ai:reply -- \
 >   --template default \
 >   --data .ai-doc/tmp/response-data.json \
 >   --set SUMMARY_GOAL="Validar kernel" \
