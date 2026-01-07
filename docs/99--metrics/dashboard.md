@@ -1,24 +1,24 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 07/01/2026, 02:36:20
+**Gerado em:** 07/01/2026, 03:39:53
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
-**Tasks em Progresso:** 7
+**Tasks em Progresso:** 9
 
 > Este painel é gerado automaticamente pelo script `kernel/scripts/reports/generate-dashboard.js`.
 
 ---
 
 ## ⚠️ Alertas e Contexto
-- ✅ Nenhum alerta crítico.
+- ❓ 2 tasks sem owner definido (campo `owner`).
 
 ---
 
 ## 📊 Resumo Executivo
-- **Tasks ativas**: 7
-- **Owners ativos**: 2
-- **Status principais**: in_progress (4), done (3)
+- **Tasks ativas**: 9
+- **Owners ativos**: 3
+- **Status principais**: in_progress (4), unknown (2), done (3)
 
 ---
 
@@ -26,6 +26,7 @@
 ```mermaid
 pie title Distribuição por Status
   "in_progress" : 4
+  "unknown" : 2
   "done" : 3
 ```
 
@@ -69,6 +70,18 @@ pie title Distribuição por Status
 ---
 
 ## 📝 Detalhamento das Entregas
+### AI-ORIONZEN--TASK-20260105--orquestracao-coracoes
+- Status: **unknown**
+- Owner: N/A
+- Atualizado em: 07/01/2026, 03:39:51
+- Arquivo: `AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md`
+
+### AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup
+- Status: **unknown**
+- Owner: N/A
+- Atualizado em: 07/01/2026, 03:39:50
+- Arquivo: `AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md`
+
 ### AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend
 - Status: **in_progress**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-ai-kernel-hardening
@@ -105,12 +118,6 @@ pie title Distribuição por Status
 - Atualizado em: 07/01/2026, 01:38:30
 - Arquivo: `AI-JAY--TASK-20260106--financeiro-piloto.md`
 
-### AI-ORIONZEN--TASK-20260106--docs-ia-playbook
-- Status: **in_progress**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 06/01/2026, 23:26:52
-- Arquivo: `AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md`
-
 
 ---
 
@@ -119,10 +126,12 @@ RAW_LOGS:
 {
   "statusCounts": {
     "in_progress": 4,
+    "unknown": 2,
     "done": 3
   },
   "ownerCounts": {
     "AI-JAY (Junio Vitorino)": 2,
+    "Sem owner": 2,
     "AI-ORIONZEN (Junio Vitorino)": 5
   }
 }

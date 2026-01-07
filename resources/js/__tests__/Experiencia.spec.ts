@@ -1,14 +1,66 @@
 import { mount } from '@vue/test-utils'
+import { createI18n } from 'vue-i18n'
 import Experiencia from '@pages/NewPages/Dashboard/ExperiencePage.vue'
 import ChartCardLine from '@components/charts/ChartCardLine.vue'
 import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
 
-const appShellStub = { template: '<div><slot name="header-actions" /><slot name="body-content" /><slot /></div>' }
+const appShellStub = {
+  template: `
+    <div class="app-shell">
+      <h1>{{ title }}</h1>
+      <h2>{{ subtitle }}</h2>
+      <slot name="header-actions" />
+      <slot name="body-content" />
+      <slot />
+    </div>
+  `,
+  props: ['title', 'subtitle']
+}
+const i18n = createI18n({
+  legacy: false,
+  locale: 'pt-BR',
+  messages: {
+    'pt-BR': {
+      experience: {
+        title: 'Experiência do Paciente',
+        subtitle: '',
+        lineTitle: 'Evolução do NPS',
+        lineSubtitle: '',
+        donutTitle: 'Origem dos Pacientes',
+        donutSubtitle: '',
+        actions: { feedback: '', npsSurvey: '' },
+        cards: {
+          npsScore: '',
+          returnRate: '',
+          averageRating: '',
+          recommendations: '',
+          newPatients: '',
+          responseTime: '',
+          complaints: '',
+          loyalty: '',
+        },
+        recentFeedbacks: { title: 'Feedbacks Recentes', subtitle: '' },
+        seeAll: '',
+        deltaSuffix: '',
+        metricsUnavailable: '',
+        categorySatisfaction: { title: '', subtitle: '', emptyText: '', linkNote: '' },
+        badge: { procedure: '' },
+        item: { patient: '' },
+        feedback: { sampleExcellentResults: '' },
+      },
+      pagination: { page: 'Página', of: 'de', itemsPerPage: 'Itens por página' },
+      dashboard: { mobile: { normal: '', compact: '' } },
+      lookups: { patient_origin: { instagram: '', events: '', whatsapp: '', facebook: '', google_ads: '', indication: '', partnerships: '' } },
+      common: { monthsShort: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'] },
+    },
+  },
+})
 
 describe('Página Experiência', () => {
   test('renderiza títulos principais e seções', () => {
     const wrapper = mount(Experiencia, {
       global: {
+        plugins: [i18n],
         stubs: {
           AppShell: appShellStub,
           GlobalButton: true,
@@ -29,6 +81,7 @@ describe('Página Experiência', () => {
   test('passa séries e opções para gráficos', () => {
     const wrapper = mount(Experiencia, {
       global: {
+        plugins: [i18n],
         stubs: {
           AppShell: appShellStub,
           apexchart: true,
