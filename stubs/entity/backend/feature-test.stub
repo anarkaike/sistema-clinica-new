@@ -35,4 +35,22 @@ class {{ Studly }}ControllerTest extends TestCase
         $response->assertCreated()
             ->assertJsonPath('data.business_id', $user->business_id);
     }
+
+    public function test_validation_fails_on_create_{{ slug }}(): void
+    {
+        $user = User::factory()->withBusiness()->create();
+
+        $response = $this->actingAs($user)->postJson(route('{{ slug }}.store'), []);
+
+        $response->assertStatus(422);
+    }
+
+    public function test_user_gets_404_on_missing_{{ slug }}(): void
+    {
+        $user = User::factory()->withBusiness()->create();
+
+        $response = $this->actingAs($user)->getJson(route('{{ slug }}.show', 999999));
+
+        $response->assertNotFound();
+    }
 }
