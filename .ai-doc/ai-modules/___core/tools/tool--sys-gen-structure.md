@@ -11,33 +11,43 @@ type: action
 Siga rigorosamente este roteiro para executar esta ação:
 
 ### 1. 🛡️ Verificação de Segurança
-Antes de rodar qualquer script, pergunte ao usuário:
-> "Deseja gerar a documentação em modo de teste (`/docs-new`) ou sobrescrever a produção (`/docs`)?"
+Antes de rodar qualquer script, confirme com o usuário:
+> "Deseja gerar a documentação em modo de teste (`--mode=test`, grava em `/docs-new`) ou em produção (`--mode=prod`, sobrescreve `/docs`)?"
 
-*   Se o usuário disser "teste" ou não especificar -> Use o padrão (seguro).
-*   Se o usuário disser "produção" ou "sobrescrever" -> Você precisará editar o script ou passar um argumento (se suportado futuramente). Por enquanto, assuma o modo seguro e instrua o usuário a renomear a pasta manualmente depois.
+*   Modo padrão: `test` (seguro). Só use `prod` com autorização explícita.
+*   Sem `doc_test` configurado no `config.json`, o script aborta para evitar sobrescrever sem intenção.
 
 ### 2. ⚙️ Execução de Script
-Execute o script de geração (Builder):
-
+Execute o builder informando o modo (a flag `--mode=test` já valida se `doc_test` existe no `config.json` e aborta com instruções caso não esteja configurado):
 ```bash
-node .ai-doc/kernel/scripts/docs/generate-docs.js
+# modo teste (default)
+node .ai-doc/kernel/scripts/docs/generate-docs.js --mode=test
+
+# modo produção (sobrescreve /docs)
+node .ai-doc/kernel/scripts/docs/generate-docs.js --mode=prod
 ```
+
+Durante a execução o script:
+1. Copia a estrutura de `.ai-doc/structure-model`.
+2. Sincroniza templates.
+3. **Pós-processa** todos os `.md` garantindo frontmatter mínimo (`title`, `status`, `last_updated`), inserindo nota TODO em placeholders vazios e removendo arquivos não Markdown vazios. Ao final, imprime um resumo com contagem de arquivos ajustados/removidos.
 
 ### 3. ✅ Validação Pós-Execução
 Após o script finalizar:
 
-1.  Liste o conteúdo da pasta gerada (ex: `ls -R docs-new | head -n 20`).
-2.  Verifique se a pasta `.ai-doc/ai-modules/___templates/assets` foi populada corretamente.
+1. Liste o conteúdo da pasta gerada (ex: `ls -R docs-new | head -n 20`).
+2. Verifique se a pasta `.ai-doc/ai-modules/___templates/assets` do destino recebeu os templates.
+3. Cheque se não há arquivos vazios sem frontmatter (o pós-processador deve ter inserido placeholders).
 
 ### 4. 📤 Entrega Final
 Informe ao usuário:
 
 > **✅ Documentação Gerada com Sucesso**
 >
-> *   **Local**: `/docs-new` (ou o local configurado)
+> *   **Local**: destino determinado pelo modo (`/docs-new` para teste ou `/docs` em produção).
 > *   **Templates**: Instalados e atualizados.
-> *   **Próximo Passo**: "Por favor, revise o conteúdo gerado. Se estiver correto, você pode substituir a pasta `/docs` antiga."
+> *   **Pós-processamento**: Frontmatter e placeholders ajustados automaticamente.
+> *   **Próximo Passo**: "Revise o conteúdo gerado. Se estiver correto, substitua `/docs` antigo ou promova o build de `/docs-new`."
 
 ---
 ## Como Funciona

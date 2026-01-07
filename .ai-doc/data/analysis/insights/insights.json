@@ -1,18 +1,19 @@
 {
-  "generated_at": "2026-01-06T19:21:33.196Z",
+  "generated_at": "2026-01-07T01:18:36.162Z",
   "totals": {
-    "events": 6,
+    "events": 180,
     "by_source": {
       "ci": 3,
       "analysis": 1,
-      "tasks": 1,
-      "logs": 1
+      "tasks": 12,
+      "logs": 162,
+      "manual": 2
     },
     "by_severity": {
-      "high": 2,
-      "medium": 2,
+      "high": 6,
+      "medium": 170,
       "critical": 1,
-      "info": 1
+      "info": 3
     }
   },
   "latest_events": {
@@ -41,27 +42,39 @@
     },
     "tasks": {
       "source": "tasks",
-      "type": "blocking",
-      "severity": "high",
-      "message": "Task AI-GAARA--TASK-20260104-dashboard-regression está bloqueada aguardando logs",
-      "timestamp": "2026-01-04T23:05:00-03:00",
+      "type": "status",
+      "severity": "medium",
+      "message": "[ClickUp] Implementar Sensores de Qualidade Proativa (in development)",
+      "timestamp": "2026-01-06T20:11:12.366Z",
       "metadata": {
-        "task_id": "AI-GAARA--TASK-20260104-dashboard-regression",
-        "blocking": true
+        "priority": "normal",
+        "due_date": null,
+        "assignees": [],
+        "blocking": false,
+        "tags": [],
+        "task_id": "868gxmmgm"
       },
-      "origin": "20260104-ci.json#3"
+      "origin": "20260106-clickup.json#10"
     },
     "logs": {
       "source": "logs",
-      "type": "error",
-      "severity": "critical",
-      "message": "Laravel registrou erro 500 na rota /api/appointments",
-      "timestamp": "2026-01-04T23:12:00-03:00",
+      "type": "backend-warning",
+      "severity": "medium",
+      "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+      "timestamp": "2026-01-06T23:56:35.000Z",
       "metadata": {
-        "error_code": "QueryException",
-        "count": 14
+        "channel": "backend"
       },
-      "origin": "20260104-ci.json#4"
+      "origin": "20260106-logs.json#0"
+    },
+    "manual": {
+      "source": "manual",
+      "type": "tests",
+      "severity": "info",
+      "message": "Book→Notification validation (phpunit sqlite)",
+      "timestamp": "2026-01-07T01:08:38.078Z",
+      "metadata": {},
+      "origin": "20260107-manual.json#0"
     }
   },
   "alerts": [
@@ -85,6 +98,34 @@
       "severity": "critical",
       "message": "Laravel registrou erro 500 na rota /api/appointments",
       "timestamp": "2026-01-04T23:12:00-03:00"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "    ORDER BY table_schema, table_name\",\"bindings\":[],\"time_ms\":871.82} ",
+      "timestamp": "2026-01-06T20:56:44.422Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "      AND table_schema NOT IN ('pg_catalog','information_schema')",
+      "timestamp": "2026-01-06T20:56:44.423Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "    WHERE table_type = 'BASE TABLE'",
+      "timestamp": "2026-01-06T20:56:44.423Z"
+    },
+    {
+      "source": "logs",
+      "type": "backend-error",
+      "severity": "high",
+      "message": "    FROM information_schema.tables",
+      "timestamp": "2026-01-06T20:56:44.423Z"
     }
   ],
   "recommended_actions": [

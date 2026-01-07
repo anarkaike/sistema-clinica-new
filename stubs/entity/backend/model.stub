@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Concerns\SyncScopes;
+use App\Models\Traits\TenantOwned;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class {{ Studly }} extends Model
+{
+    use HasFactory;
+{{ tenant_trait }}
+{{ soft_deletes_trait }}
+    use SyncScopes;
+
+    protected $table = '{{ table }}';
+
+    protected $primaryKey = '{{ primary_key }}';
+
+    public $incrementing = {{ incrementing }};
+
+    protected $keyType = '{{ key_type }}';
+
+    public $timestamps = {{ timestamps }};
+
+    protected $fillable = [
+{{ fillable }}
+    ];
+
+    protected $casts = [
+{{ casts }}
+    ];
+{{ relations }}
+}

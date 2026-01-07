@@ -26,16 +26,16 @@ Esta pasta funciona como a “sala de controle” da documentação. Tudo que fo
 ## 📑 Conteúdo
 
 ### 📄 Relatórios principais
-- **[`lint-report.md`](./lint-report.md)**: Resultado publicado do `npm run ai:publish-lint`.
-- **[`dashboard.md`](./dashboard.md)** *(se existente)*: Visão consolidada dos scanners DocOps.
+- **[`lint-report.md`](./lint-report.md)**: Resultado publicado do `npm run ai:publish-lint`. O SSoT permanece em `.ai-doc/data/reports/lint-report.md`.
+- **[`dashboard.md`](./dashboard.md)** *(se existente)*: Visão consolidada dos scanners DocOps. Os links `@.ai-doc/...` apontam para os arquivos privados originais.
 
 ### 📁 Convenções
 - Relatórios gerados automaticamente devem citar o script responsável e timestamp.
-- Relatórios antigos podem ser arquivados em `.ai-doc/data/reports/` ou compactados quando ultrapassarem 30 dias.
+- Relatórios antigos podem ser arquivados em `.ai-doc/data/reports/` (SSoT) ou compactados quando ultrapassarem 30 dias. Use `/docs/99--metrics` apenas como espelho público.
 
 ## 🤝 Convenções Locais
 
-1. **Somente arquivos derivados de scripts**: nada feito manualmente aqui; use `.ai-doc/data/reports` para rascunhos.
+1. **Somente arquivos derivados de scripts**: nada feito manualmente aqui; use `.ai-doc/data/reports` para rascunhos (privado) e publique em `/docs/99--metrics` apenas o espelho validado.
 2. **Metadados obrigatórios**: cada relatório precisa indicar script, autor (usuário), data/hora e status (erros/avisos).
 
 ---

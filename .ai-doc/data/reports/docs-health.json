@@ -1,88 +1,64 @@
 {
-  "scanned_at": "2026-01-05T13:12:02.340Z",
+  "scanned_at": "2026-01-07T01:12:47.129Z",
   "summary": {
-    "directories": 34,
-    "files": 175,
-    "issues": 105
+    "directories": 35,
+    "files": 184,
+    "issues": 96
   },
   "issues": [
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 49,
-      "target": "../.ai-doc/data/tasks/33--in-dev/"
-    },
-    {
-      "type": "invalid-link",
-      "file": "docs/README.md",
-      "line": 49,
-      "target": "../.ai-doc/data/tasks/55--backlog/"
-    },
-    {
-      "type": "invalid-link",
-      "file": "docs/README.md",
-      "line": 49,
-      "target": "../.ai-doc/data/tasks/77--done/"
-    },
-    {
-      "type": "invalid-link",
-      "file": "docs/README.md",
-      "line": 201,
+      "line": 218,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 202,
+      "line": 219,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 203,
+      "line": 220,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 204,
+      "line": 221,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 205,
+      "line": 222,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 206,
+      "line": 223,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 207,
+      "line": 224,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 208,
+      "line": 225,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/README.md",
-      "line": 209,
+      "line": 226,
       "target": "../.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md"
-    },
-    {
-      "type": "invalid-link",
-      "file": "docs/70--external/README.md",
-      "line": 47,
-      "target": "../10--tasks/README.md"
     },
     {
       "type": "invalid-link",
@@ -280,7 +256,7 @@
       "type": "invalid-link",
       "file": "docs/40--tech-manual/README.md",
       "line": 47,
-      "target": "../10--tasks/33--in-dev/README.md"
+      "target": "../.ai-doc/data/tasks/README.md"
     },
     {
       "type": "invalid-link",
@@ -298,13 +274,19 @@
       "type": "invalid-link",
       "file": "docs/40--tech-manual/80--backlog/README.md",
       "line": 39,
-      "target": "../../10--tasks/README.md"
+      "target": "../../.ai-doc/data/tasks/README.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/40--tech-manual/60--known-errors/README.md",
       "line": 39,
       "target": "../../.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/50--testing/README.md",
+      "line": 44,
+      "target": "../../.windsurf/workflows/ai-tpl-bugfix.md"
     },
     {
       "type": "invalid-link",
@@ -340,7 +322,7 @@
       "type": "invalid-link",
       "file": "docs/40--tech-manual/20--project-architecture-patterns/README.md",
       "line": 21,
-      "target": "../../10--tasks/README.md"
+      "target": "../../.ai-doc/data/tasks/README.md"
     },
     {
       "type": "invalid-link",
@@ -389,6 +371,12 @@
       "file": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/tests/README.md",
       "line": 18,
       "target": "../../../../../.ai-doc/ai-modules/___templates/assets/TPL--DOC--test-case.md"
+    },
+    {
+      "type": "invalid-link",
+      "file": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/tests/phpunit/README.md",
+      "line": 45,
+      "target": "../../../../../.windsurf/workflows/ai-tpl-bugfix.md"
     },
     {
       "type": "invalid-link",
@@ -455,12 +443,6 @@
       "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/frontend-libraries.md",
       "line": 212,
       "target": "../tests-patterns/frontend.md"
-    },
-    {
-      "type": "invalid-link",
-      "file": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/pages/users-page.md",
-      "line": 9,
-      "target": "README.md"
     },
     {
       "type": "invalid-link",
@@ -537,12 +519,6 @@
     {
       "type": "invalid-link",
       "file": "docs/30--user-manual/00--getting-started.md",
-      "line": 81,
-      "target": "../00--intro/ai-agents-ui-guide.md"
-    },
-    {
-      "type": "invalid-link",
-      "file": "docs/30--user-manual/00--getting-started.md",
       "line": 123,
       "target": "../40--tech-manual/20--project-architecture-patterns/tests-patterns/backend.md"
     },
@@ -561,13 +537,13 @@
     {
       "type": "invalid-link",
       "file": "docs/30--user-manual/00--getting-started.md",
-      "line": 235,
+      "line": 234,
       "target": "../40--tech-manual/40--entities/00--getting-started.md"
     },
     {
       "type": "invalid-link",
       "file": "docs/30--user-manual/00--getting-started.md",
-      "line": 255,
+      "line": 254,
       "target": "../80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md"
     },
     {
@@ -592,35 +568,19 @@
       "type": "invalid-link",
       "file": "docs/30--user-manual/33--flows/README.md",
       "line": 36,
-      "target": "../../10--tasks/33--in-dev/README.md"
+      "target": "../../.ai-doc/data/tasks/README.md"
     },
     {
-      "type": "missing-readme",
-      "path": "docs/99--metrics"
+      "type": "invalid-link",
+      "file": "docs/00--intro/README.md",
+      "line": 43,
+      "target": "../AGENTS.md"
     },
     {
-      "type": "missing-readme",
-      "path": "docs/90--legacies/history"
-    },
-    {
-      "type": "missing-readme",
-      "path": "docs/80--analyses-wip"
-    },
-    {
-      "type": "missing-readme",
-      "path": "docs/40--tech-manual/50--testing"
-    },
-    {
-      "type": "missing-readme",
-      "path": "docs/40--tech-manual/40--entities/entities"
-    },
-    {
-      "type": "missing-readme",
-      "path": "docs/40--tech-manual/20--project-architecture-patterns/tests-patterns/tests/phpunit"
-    },
-    {
-      "type": "missing-readme",
-      "path": "docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/pages"
+      "type": "invalid-link",
+      "file": "docs/00--intro/README.md",
+      "line": 45,
+      "target": "../.windsurf/workflows/go-task.md"
     }
   ]
 }

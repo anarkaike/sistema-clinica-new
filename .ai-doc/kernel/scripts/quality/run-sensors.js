@@ -41,6 +41,8 @@ function parseArgs() {
         bundle: null,
         run: false,
         fromGit: false,
+        clickupTask: null,
+        attachments: null,
     };
 
     args.forEach((arg) => {
@@ -62,6 +64,14 @@ function parseArgs() {
         }
         if (arg.startsWith('--bundle=')) {
             options.bundle = arg.split('=')[1];
+            return;
+        }
+        if (arg.startsWith('--clickup-task=')) {
+            options.clickupTask = arg.split('=')[1];
+            return;
+        }
+        if (arg.startsWith('--attachments=')) {
+            options.attachments = arg.split('=')[1];
             return;
         }
         if (!arg.startsWith('--') && !options.slug) {
@@ -330,13 +340,28 @@ function deriveBundle(matrix, explicitBundleSlug, targets) {
     return resolveBundle(matrix, unique[0]);
 }
 
+function publishChecklist(taskId, attachments) {
+    const scriptPath = path.join(__dirname, 'publish-clickup-checklist.mjs');
+    const args = [`--task=${taskId}`];
+    if (attachments) {
+        args.push(`--attachments=${attachments}`);
+    }
+    const result = spawnSync('node', [scriptPath, ...args], {
+        stdio: 'inherit',
+        cwd: aiDocRoot,
+    });
+    if (result.status !== 0) {
+        console.warn('⚠️ Falha ao publicar checklist no ClickUp.');
+    }
+}
+
 function main() {
     const matrix = loadMatrix();
     // referenciar bundles dentro dos targets para combinações padrão
     matrix.types.forEach((type) => {
         type.matrixBundles = matrix.bundles || [];
     });
-    const { slug, record, bundle: bundleSlug, run, fromGit } = parseArgs();
+    const { slug, record, bundle: bundleSlug, run, fromGit, clickupTask, attachments } = parseArgs();
 
     if (!slug && !bundleSlug && !fromGit) {
         listTypes(matrix);
@@ -404,16 +429,19 @@ function main() {
                 description: target.description || '',
                 scopes: target.scopes || [],
                 modules: target.modules || [],
-                defaultBundle: target.defaultBundle || null,
-                bundles: target.bundles || [],
                 ciPipelines: target.ciPipelines || [],
                 telemetry: target.telemetry || {},
                 required: target.required || [],
                 recommended: target.recommended || [],
+                defaultBundle: target.defaultBundle || null,
+                bundles: (matrix.bundles || []).map((item) => item.slug),
             })),
-            executed: run ? runCommands : [],
+            executed: runCommands,
             source: fromGit ? 'git' : 'manual',
         });
+        if (clickupTask) {
+            publishChecklist(clickupTask, attachments);
+        }
     }
 
     if (!run) {

@@ -1,0 +1,56 @@
+[
+    {
+        "id": "high_priority_flag",
+        "description": "Tasks com priority=high recebem peso máximo",
+        "condition": {
+            "field": "priority",
+            "operator": "==",
+            "value": "high"
+        },
+        "weight": 4,
+        "status": "active",
+        "history": [
+            {
+                "timestamp": "2026-01-06T18:20:00Z",
+                "author": "AI-JAY",
+                "note": "Critério semente para urgências explícitas"
+            }
+        ]
+    },
+    {
+        "id": "stale_task_24h",
+        "description": "Tasks abertas há mais de 24h sem conclusão",
+        "condition": {
+            "field": "age_hours",
+            "operator": ">",
+            "value": 24
+        },
+        "weight": 3,
+        "status": "active",
+        "history": [
+            {
+                "timestamp": "2026-01-06T18:20:00Z",
+                "author": "AI-JAY",
+                "note": "Mitigar envelhecimento da fila"
+            }
+        ]
+    },
+    {
+        "id": "queue_flagged",
+        "description": "Itens presentes na playlist da queue",
+        "condition": {
+            "field": "in_queue",
+            "operator": "==",
+            "value": true
+        },
+        "weight": 2,
+        "status": "active",
+        "history": [
+            {
+                "timestamp": "2026-01-06T18:20:00Z",
+                "author": "AI-JAY",
+                "note": "Garantir processamento FIFO"
+            }
+        ]
+    }
+]

@@ -11,52 +11,103 @@ import chalk from 'chalk';
 import ora from 'ora';
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import {
+  ensureTasksDir,
+  listActivePersonas,
+  sanitizeSlug,
+  parseReferenceList,
+  parseChecklist,
+  buildTaskContent,
+  formatDate,
+  getDefaultEpicId,
+  normalizePersona,
+} from './lib/taskUtils.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const TASKS_DIR = ensureTasksDir();
+const AUTOMATION_MODE = process.env.AI_DOC_CLI_MODE || null;
 
-// Configuração
-const CONFIG = {
-  tasksDir: path.join(process.cwd(), '.ai-doc/data/tasks'),
-};
-
-// Helper functions
-function listTasks() {
-  if (!fs.existsSync(CONFIG.tasksDir)) {
-    return [];
+function getAutomationPayload() {
+  const raw = process.env.AI_DOC_CLI_INPUT;
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch (error) {
+    console.warn('⚠️ Entrada automatizada inválida em AI_DOC_CLI_INPUT. Ignorando.');
+    return null;
   }
+}
 
-  return fs.readdirSync(CONFIG.tasksDir)
+function readTaskMetadata(filePath) {
+  const content = fs.readFileSync(filePath, 'utf8');
+  const title = content.match(/^#\s+(.+)$/m)?.[1]?.trim();
+  const status = content.match(/status:\s*(.+)/)?.[1]?.trim();
+  return {
+    title: title || path.basename(filePath),
+    status: status || 'unknown',
+  };
+}
+
+function listTasks() {
+  return fs.readdirSync(TASKS_DIR)
     .filter(file => file.endsWith('.md') && file.toLowerCase() !== 'readme.md')
     .map(file => {
-      const content = fs.readFileSync(path.join(CONFIG.tasksDir, file), 'utf8');
-      const title = content.match(/title:\s*(.+)/)?.[1] || file;
-      const status = content.match(/status:\s*(.+)/)?.[1] || 'unknown';
-      return { file, title, status };
+      const metadata = readTaskMetadata(path.join(TASKS_DIR, file));
+      return { file, ...metadata };
     });
+}
+
+function buildPersonaChoices() {
+  const personas = listActivePersonas();
+  const choices = personas.map(persona => ({
+    name: `${persona.name} (${persona.status}) — Dev: ${persona.dev}`,
+    value: persona.name,
+  }));
+
+  choices.push(new inquirer.Separator(), { name: 'Outro (digitar manualmente)', value: '__custom__' });
+
+  return { personas, choices };
 }
 
 async function createTask() {
   console.log(chalk.blue('\n🚀 Criar nova task\n'));
 
-  const answers = await inquirer.prompt([
+  const { personas, choices } = buildPersonaChoices();
+  const automationPayload = getAutomationPayload();
+  const usingAutomation = Boolean(automationPayload);
+
+  if (usingAutomation) {
+    console.log(chalk.gray('⚙️ CLI em modo automatizado (AI_DOC_CLI_INPUT detectado).'));
+  }
+
+  const answers = usingAutomation ? automationPayload : await inquirer.prompt([
     {
       type: 'input',
       name: 'title',
       message: 'Título da task:',
-      validate: input => input.trim() !== '' || 'Título é obrigatório'
+      validate: input => input.trim() !== '' || 'Título é obrigatório',
+    },
+    {
+      type: 'input',
+      name: 'summary',
+      message: 'Resumo curto (linha do cabeçalho):',
     },
     {
       type: 'list',
-      name: 'type',
-      message: 'Tipo da task:',
-      choices: [
-        { name: 'Feature (nova funcionalidade)', value: 'feature' },
-        { name: 'Bug Fix (correção de bug)', value: 'bug-fix' },
-        { name: 'Analysis (análise técnica)', value: 'analysis' },
-        { name: 'Auto Evolution (evolução do sistema)', value: 'ae' }
-      ]
+      name: 'persona',
+      message: 'Escolha a persona responsável:',
+      choices,
+    },
+    {
+      type: 'input',
+      name: 'personaCustom',
+      message: 'Informe o nome da persona (AI-XXXX):',
+      when: answers => answers.persona === '__custom__',
+      validate: input => input.trim() !== '' || 'Persona é obrigatória',
+    },
+    {
+      type: 'input',
+      name: 'devName',
+      message: 'Nome do dev responsável (opcional):',
     },
     {
       type: 'list',
@@ -65,70 +116,102 @@ async function createTask() {
       choices: [
         { name: 'Alta', value: 'high' },
         { name: 'Média', value: 'medium' },
-        { name: 'Baixa', value: 'low' }
-      ]
+        { name: 'Baixa', value: 'low' },
+      ],
+      default: 'medium',
     },
     {
       type: 'input',
-      name: 'description',
-      message: 'Descrição (opcional):'
-    }
+      name: 'requester',
+      message: 'Solicitante:',
+      default: 'Junio Vitorino',
+    },
+    {
+      type: 'input',
+      name: 'context',
+      message: 'Contexto (pode usar markdown curto):',
+    },
+    {
+      type: 'input',
+      name: 'docs',
+      message: 'Documentação relacionada (use "caminho::motivo", separando por ";" ou quebra de linha):',
+    },
+    {
+      type: 'input',
+      name: 'analyses',
+      message: 'Análises relacionadas (formato "caminho::nota"):',
+    },
+    {
+      type: 'input',
+      name: 'related',
+      message: 'Tasks relacionadas (formato "arquivo::motivo::status"):',
+    },
+    {
+      type: 'input',
+      name: 'files',
+      message: 'Arquivos principais (use "`caminho`::responsabilidade"):',
+    },
+    {
+      type: 'input',
+      name: 'checklist',
+      message: 'Checklist (itens separados por ";" ou quebra de linha):',
+    },
+    {
+      type: 'input',
+      name: 'dod',
+      message: 'Definição de pronto (itens separados por ";" ou quebra de linha):',
+    },
+    {
+      type: 'input',
+      name: 'epic',
+      message: 'Epic ID (Enter para usar o ativo atual):',
+    },
   ]);
 
-  const timestamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  const filename = `AI-JIRAYA--TASK-${timestamp}-${answers.title.toLowerCase().replace(/\s+/g, '-')}.md`;
-  const filepath = path.join(CONFIG.tasksDir, filename);
+  const personaName = answers.persona === '__custom__'
+    ? normalizePersona(answers.personaCustom)
+    : normalizePersona(answers.persona);
 
-  const template = `---
-type: task-${answers.type}
-title: ${answers.title}
-subtitle: ${answers.description || ''}
-description: ${answers.description || ''}
-author: AI-JIRAYA
-status: in_progress
-sprint: SPRINT-2025-W05
-epic: EPIC-KERNEL-V2
-team: TEAM-BACKEND
-estimation:
-  complexity: M
-  effort_real: 8h
-  effort_client: 12h
-  confidence: 85%
-tags:
-  - ${answers.type}
----
+  const personaMeta = personas.find(p => p.name === answers.persona);
+  const devName = personaMeta?.dev && !answers.devName ? personaMeta.dev : answers.devName;
 
-## 🎯 Objetivo
+  const startDate = formatDate();
+  const slug = sanitizeSlug(answers.title);
+  const filename = `AI-${personaName}--TASK-${startDate.replace(/-/g, '')}--${slug}.md`;
+  const filepath = path.join(TASKS_DIR, filename);
 
-${answers.description || 'Descrição da task'}
+  if (fs.existsSync(filepath)) {
+    console.log(chalk.red(`❌ Já existe uma task com o slug ${filename}. Escolha outro título ou ajuste manualmente.`));
+    return main();
+  }
 
----
+  const content = buildTaskContent({
+    title: answers.title,
+    summary: answers.summary,
+    requester: answers.requester,
+    context: answers.context,
+    docs: parseReferenceList(answers.docs),
+    analyses: parseReferenceList(answers.analyses),
+    relatedTasks: parseReferenceList(answers.related),
+    codeFiles: parseReferenceList(answers.files),
+    checklist: parseChecklist(answers.checklist),
+    dod: parseChecklist(answers.dod),
+    persona: personaName,
+    devName,
+    priority: answers.priority,
+    epicId: answers.epic || getDefaultEpicId(),
+    startDate,
+  });
 
-## 🛠 Plano de Implementação
-
-### 1. Análise
-- [ ] Entender requisitos
-- [ ] Definir escopo
-
-### 2. Desenvolvimento
-- [ ] Implementar solução
-- [ ] Escrever testes
-
-### 3. Validação
-- [ ] Testar funcionalidade
-- [ ] Revisar código
-
----
-
-## 📜 Histórico
-
-| Data | Autor | Evento |
-|:---|:---|:---|
-| ${new Date().toISOString().slice(0, 10)} | AI-JIRAYA | Task criada |
-`;
-
-  fs.writeFileSync(filepath, template);
+  fs.writeFileSync(filepath, content);
   console.log(chalk.green(`✓ Task criada: ${filename}`));
+  console.log(chalk.gray(`   Caminho: ${filepath}`));
+
+  if (AUTOMATION_MODE === 'create-task') {
+    console.log(chalk.gray('🧪 Execução automatizada concluída.'));
+    return;
+  }
+
   main();
 }
 
@@ -177,12 +260,11 @@ Digite comandos em linguagem natural como:
 function validateStructure() {
   const spinner = ora('Validando estrutura...').start();
 
-  // Validações básicas
   const checks = [
     { name: 'Diretório .ai-doc', check: fs.existsSync('.ai-doc') },
-    { name: 'Diretório data/tasks', check: fs.existsSync('.ai-doc/data/tasks') },
+    { name: 'Diretório data/tasks', check: fs.existsSync(TASKS_DIR) },
     { name: 'Diretório data/identity', check: fs.existsSync('.ai-doc/data/identity') },
-    { name: 'Package.json', check: fs.existsSync('package.json') }
+    { name: 'Package.json', check: fs.existsSync('package.json') },
   ];
 
   setTimeout(() => {
@@ -198,7 +280,7 @@ function validateStructure() {
     }
 
     main();
-  }, 1000);
+  }, 800);
 }
 
 async function mainMenu() {
@@ -265,6 +347,11 @@ function listTasksMenu() {
 
 // Inicialização
 async function main() {
+  if (AUTOMATION_MODE === 'create-task') {
+    await createTask();
+    return;
+  }
+
   await mainMenu();
 }
 
