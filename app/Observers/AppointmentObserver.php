@@ -6,6 +6,7 @@ use App\Models\Appointment;
 use App\Services\NotificationService;
 use Illuminate\Support\Facades\Log;
 
+// 📘 Docs: docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/notifications.md
 class AppointmentObserver
 {
     public function __construct(

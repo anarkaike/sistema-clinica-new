@@ -1,10 +1,10 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 07/01/2026, 04:32:06
+**Gerado em:** 07/01/2026, 16:57:17
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
-**Tasks em Progresso:** 9
+**Tasks em Progresso:** 10
 
 > Este painel é gerado automaticamente pelo script `kernel/scripts/reports/generate-dashboard.js`.
 
@@ -16,16 +16,16 @@
 ---
 
 ## 📊 Resumo Executivo
-- **Tasks ativas**: 9
-- **Owners ativos**: 3
-- **Status principais**: in_progress (4), unknown (2), done (3)
+- **Tasks ativas**: 10
+- **Owners ativos**: 4
+- **Status principais**: in_progress (5), unknown (2), done (3)
 
 ---
 
 ## 📈 Gráficos e Métricas
 ```mermaid
 pie title Distribuição por Status
-  "in_progress" : 4
+  "in_progress" : 5
   "unknown" : 2
   "done" : 3
 ```
@@ -33,9 +33,9 @@ pie title Distribuição por Status
 ---
 
 ## 🤖 Auto Consciência
-- Registros analisados: **5**
-- Tasks criadas automaticamente: **5**
-- Análises criadas automaticamente: **3**
+- Registros analisados: **7**
+- Tasks criadas automaticamente: **7**
+- Análises criadas automaticamente: **5**
 
 ### # 🧠 Auto Consciência Log
 - Tasks:
@@ -70,6 +70,12 @@ pie title Distribuição por Status
 ---
 
 ## 📝 Detalhamento das Entregas
+### AI-JAY--TASK-20260107-zerar-lint-report
+- Status: **in_progress**
+- Owner: AI-JAY (Auto) | Prioridade: high
+- Atualizado em: 07/01/2026, 16:56:50
+- Arquivo: `AI-JAY--TASK-20260107-zerar-lint-report.md`
+
 ### AI-ORIONZEN--TASK-20260105--orquestracao-coracoes
 - Status: **unknown**
 - Owner: N/A
@@ -112,12 +118,6 @@ pie title Distribuição por Status
 - Atualizado em: 07/01/2026, 01:58:59
 - Arquivo: `AI-JAY--TASK-20260107--playwright-changelog.md`
 
-### AI-JAY--TASK-20260106--financeiro-piloto
-- Status: **in_progress**
-- Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 07/01/2026, 01:38:30
-- Arquivo: `AI-JAY--TASK-20260106--financeiro-piloto.md`
-
 
 ---
 
@@ -125,12 +125,13 @@ pie title Distribuição por Status
 RAW_LOGS:
 {
   "statusCounts": {
-    "in_progress": 4,
+    "in_progress": 5,
     "unknown": 2,
     "done": 3
   },
   "ownerCounts": {
     "AI-JAY (Junio Vitorino)": 2,
+    "AI-JAY (Auto)": 1,
     "Sem owner": 2,
     "AI-ORIONZEN (Junio Vitorino)": 5
   }

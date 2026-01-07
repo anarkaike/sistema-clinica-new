@@ -7,29 +7,64 @@
             <div class="text-sm">{{ t('settings.alertEmail') }}</div>
             <div class="text-xs text-neutral-500">{{ t('settings.alertEmailDesc') }}</div>
           </div>
-          <ToggleSwitch :model-value="prefs.email" @update:model-value="v => handleUpdate('email', v)" :loading="loadingState.email" />
+          <ToggleSwitch :model-value="prefs.email" @update:model-value="v => handleBooleanUpdate('email', v)" :loading="loadingState.email" />
         </div>
         <div class="flex items-center justify-between">
           <div>
             <div class="text-sm">{{ t('settings.alertMessage') }}</div>
             <div class="text-xs text-neutral-500">{{ t('settings.alertMessageDesc') }}</div>
           </div>
-          <ToggleSwitch :model-value="prefs.whatsapp" @update:model-value="v => handleUpdate('whatsapp', v)" :loading="loadingState.whatsapp" />
+          <ToggleSwitch :model-value="prefs.whatsapp" @update:model-value="v => handleBooleanUpdate('whatsapp', v)" :loading="loadingState.whatsapp" />
         </div>
         <div class="flex items-center justify-between">
           <div>
             <div class="text-sm">{{ t('settings.alertReminders') }}</div>
             <div class="text-xs text-neutral-500">{{ t('settings.alertRemindersDesc') }}</div>
           </div>
-          <ToggleSwitch :model-value="prefs.reminders" @update:model-value="v => handleUpdate('reminders', v)" :loading="loadingState.reminders" />
+          <ToggleSwitch :model-value="prefs.reminders" @update:model-value="v => handleBooleanUpdate('reminders', v)" :loading="loadingState.reminders" />
         </div>
         <div class="flex items-center justify-between">
           <div>
             <div class="text-sm">{{ t('settings.alertMarketing') }}</div>
             <div class="text-xs text-neutral-500">{{ t('settings.alertMarketingDesc') }}</div>
           </div>
-          <ToggleSwitch :model-value="prefs.marketing" @update:model-value="v => handleUpdate('marketing', v)" :loading="loadingState.marketing" />
+          <ToggleSwitch :model-value="prefs.marketing" @update:model-value="v => handleBooleanUpdate('marketing', v)" :loading="loadingState.marketing" />
         </div>
+      </div>
+    </Card>
+
+    <Card :title="t('settings.notificationMatrix')" class="!w-full">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-neutral-200 text-sm">
+          <thead>
+            <tr>
+              <th class="px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                {{ t('settings.notificationEvent') }}
+              </th>
+              <th v-for="channel in CHANNELS" :key="channel" class="px-3 py-2 text-center text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                {{ channelLabel(channel) }}
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-100">
+            <tr v-for="event in NOTIFICATION_EVENTS" :key="event.key">
+              <td class="px-3 py-3">
+                <div class="font-medium text-neutral-800">{{ event.label }}</div>
+                <div class="text-xs text-neutral-500">
+                  {{ event.key }}
+                </div>
+              </td>
+              <td v-for="channel in CHANNELS" :key="channel" class="px-3 py-3 text-center">
+                <ToggleSwitch
+                  size="sm"
+                  :model-value="channelPrefs[channel][event.key]"
+                  @update:model-value="(value) => handleChannelToggle(channel, event.key, value)"
+                  :loading="channelLoading(channel, event.key)"
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </Card>
   </div>
@@ -44,12 +79,21 @@ const { t } = useI18n()
 import { autoModules } from '@modules/auto/entities'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
-import { mapPrefsToPayload } from './notifications'
+import {
+  mapPrefsToPayload,
+  CHANNELS,
+  NOTIFICATION_EVENTS,
+  mergeChannelPrefs,
+  buildEmptyChannelPrefs,
+  type ChannelKey,
+} from './notifications'
 import { successT, errorT } from '@/components/ui/notify-i18n'
 
 const props = defineProps({ businessUnit: { type: Object, default: () => null } })
 const prefs = ref({ email: true, whatsapp: true, reminders: true, marketing: false })
 const loadingState = reactive({ email: false, whatsapp: false, reminders: false, marketing: false })
+const channelPrefs = ref(mergeChannelPrefs())
+const channelLoadingState = reactive(buildChannelLoadingState())
 
 const auth = useAuthStore(pinia)
 const existingId = ref(null)
@@ -79,16 +123,42 @@ watch(() => props.businessUnit, async (bu) => {
   } catch {}
 }, { immediate: true, deep: true })
 
-async function handleUpdate(key, value) {
+function buildChannelLoadingState() {
+  const state: Record<ChannelKey, Record<string, boolean>> = {} as any
+  CHANNELS.forEach((channel) => {
+    state[channel] = {}
+    NOTIFICATION_EVENTS.forEach((event) => {
+      state[channel][event.key] = false
+    })
+  })
+  return state
+}
+
+function channelLoading(channel: ChannelKey, eventKey: string) {
+  return channelLoadingState[channel][eventKey]
+}
+
+async function handleBooleanUpdate(key, value) {
   loadingState[key] = true
   prefs.value[key] = value
-  
+  await persistSettings()
+  loadingState[key] = false
+}
+
+async function handleChannelToggle(channel: ChannelKey, eventKey: string, value: boolean) {
+  channelPrefs.value[channel][eventKey] = value
+  channelLoadingState[channel][eventKey] = true
+  await persistSettings()
+  channelLoadingState[channel][eventKey] = false
+}
+
+async function persistSettings() {
   try {
     const id = businessUnitId.value
     if (!id || !businessId.value) throw new Error('No ID')
-      
-    const payload = mapPrefsToPayload(prefs.value, businessId.value, id)
-    
+
+    const payload = mapPrefsToPayload(prefs.value, channelPrefs.value, businessId.value, id)
+
     let result
     if (existingId.value) {
       result = await autoModules.notification_settings.api.update(existingId.value, payload)
@@ -96,28 +166,24 @@ async function handleUpdate(key, value) {
       result = await autoModules.notification_settings.api.create(payload)
       existingId.value = Number(result?.id || 0) || null
     }
-    
+
     successT('components.notifications.saved', 'components.notifications.savedDesc')
   } catch (err) {
     console.error(err)
     errorT('components.notifications.serverError', 'components.notifications.tryLater')
-  } finally {
-    loadingState[key] = false
   }
 }
 
 async function saveAll() {
-  const id = businessUnitId.value
-  if (!id || !businessId.value) return
-  const payload = mapPrefsToPayload(prefs.value, businessId.value, id)
-  if (existingId.value) {
-    const updated = await autoModules.notification_settings.api.update(existingId.value, payload)
-    existingId.value = Number(updated?.id || existingId.value) || existingId.value
-  } else {
-    const created = await autoModules.notification_settings.api.create(payload)
-    existingId.value = Number(created?.id || 0) || null
-  }
-  successT('components.notifications.saved', 'components.notifications.savedDesc')
+  await persistSettings()
+}
+
+function channelLabel(channel: ChannelKey) {
+  return {
+    email: t('settings.channelEmail'),
+    whatsapp: t('settings.channelWhatsapp'),
+    push: t('settings.channelPush'),
+  }[channel]
 }
 
 defineExpose({ saveAll })

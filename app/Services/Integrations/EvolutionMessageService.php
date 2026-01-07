@@ -392,10 +392,6 @@ class EvolutionMessageService
 
     protected function canPersist(): bool
     {
-        if (DB::getDriverName() === 'sqlite') {
-            return false;
-        }
-
         return Schema::hasTable('integration_messages');
     }
 

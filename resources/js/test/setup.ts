@@ -16,18 +16,133 @@ config.global.plugins = [
   pinia
 ]
 
+function createStorageMock() {
+  const store = new Map<string, string>()
+  return {
+    getItem: (key: string) => (store.has(key) ? store.get(key)! : null),
+    setItem: (key: string, value: string) => { store.set(key, String(value)) },
+    removeItem: (key: string) => { store.delete(key) },
+    clear: () => { store.clear() },
+    key: (index: number) => Array.from(store.keys())[index] ?? null,
+    get length() {
+      return store.size
+    }
+  }
+}
+
+if (typeof globalThis.window === 'undefined') {
+  // @ts-ignore
+  globalThis.window = {} as Window
+}
+
+if (typeof globalThis.document === 'undefined') {
+  // @ts-ignore
+  globalThis.document = {
+    createElement: () => ({ style: {} })
+  } as Document
+}
+
+if (typeof window.localStorage === 'undefined') {
+  // @ts-ignore
+  window.localStorage = createStorageMock()
+}
+
+if (typeof window.sessionStorage === 'undefined') {
+  // @ts-ignore
+  window.sessionStorage = createStorageMock()
+}
+
+if (typeof window.location === 'undefined') {
+  window.location = {
+    href: 'http://localhost',
+    pathname: '/',
+    assign: vi.fn(),
+    replace: vi.fn(),
+  } as any
+}
+
 // Polyfill para matchMedia exigido pelo Ant Design Vue
 if (typeof window !== 'undefined' && !window.matchMedia) {
   // @ts-ignore
   window.matchMedia = (query: string) => ({
     matches: false,
     media: query,
-    addListener: () => {},
-    removeListener: () => {},
-    addEventListener: () => {},
-    removeEventListener: () => {},
-    dispatchEvent: () => false
-  }) as any
+    addListener: () => { },
+    removeListener: () => { },
+    addEventListener: () => { },
+    removeEventListener: () => { },
+    dispatchEvent: () => false,
+  })
+}
+
+// Intl fallbacks usados pelos componentes de i18n
+if (typeof globalThis.Intl === 'undefined') {
+  // @ts-ignore
+  globalThis.Intl = {}
+}
+
+if (!Intl.DateTimeFormat) {
+  Intl.DateTimeFormat = class {
+    constructor(locale?: string, options?: any) {
+      this.locale = locale || 'en'
+      this.options = options || {}
+    }
+    locale
+    options
+    format(date: number | Date) {
+      const d = typeof date === 'number' ? new Date(date) : date
+      return d.toISOString()
+    }
+    formatToParts(date: number | Date) {
+      return [{ type: 'literal', value: this.format(date) }]
+    }
+    resolvedOptions() {
+      return {
+        locale: this.locale,
+        calendar: 'gregory',
+        numberingSystem: 'latn',
+        timeZone: this.options?.timeZone || 'UTC',
+        now: () => Date.now()
+      }
+    }
+  } as Intl.DateTimeFormat as any
+}
+
+if (!Intl.NumberFormat) {
+  Intl.NumberFormat = class {
+    constructor(locale?: string, options?: any) {
+      this.locale = locale || 'en'
+      this.options = options || {}
+    }
+    locale
+    options
+    format(value: number) {
+      return String(value)
+    }
+    resolvedOptions() {
+      return {
+        locale: this.locale,
+        numberingSystem: 'latn'
+      }
+    }
+  } as Intl.NumberFormat as any
+}
+
+if (!Intl.RelativeTimeFormat) {
+  Intl.RelativeTimeFormat = class {
+    constructor(locale?: string, options?: any) {
+      this.locale = locale
+      this.options = options
+    }
+    locale
+    options
+    format(value: number, unit: Intl.RelativeTimeFormatUnit) {
+      return `${value} ${unit}`
+    }
+    formatToParts(value: number, unit: Intl.RelativeTimeFormatUnit) {
+      return [{ type: 'literal', value: this.format(value, unit) }]
+    }
+  } as Intl.RelativeTimeFormat as any
 }
 
 // Mock global de IndexedDB para ambiente de teste (jsdom não tem IndexedDB nativo)
@@ -141,11 +256,11 @@ function getStore(store?: any): Map<string, any> {
   // Se store foi passado, usa o identificador do store
   // Caso contrário, usa 'default'
   const storeKey = store?.store || store?.name || 'default'
-  
+
   if (!idbStores.has(storeKey)) {
     idbStores.set(storeKey, new Map())
   }
-  
+
   return idbStores.get(storeKey)!
 }
 

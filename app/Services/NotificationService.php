@@ -4,8 +4,11 @@ namespace App\Services;
 
 use App\Models\Lookup;
 use App\Models\SystemNotification;
+use App\Services\Notifications\NotificationChannelDispatcher;
+use App\Services\Notifications\NotificationPreferenceResolver;
 use Illuminate\Support\Facades\Log;
 
+// 📘 Docs: docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/notifications.md
 /**
  * Serviço centralizado para criação de notificações do sistema.
  *
@@ -24,6 +27,12 @@ class NotificationService
     /**
      * Cria uma notificação de agendamento criado.
      */
+    public function __construct(
+        protected ?NotificationChannelDispatcher $channelDispatcher = null,
+        protected ?NotificationPreferenceResolver $preferenceResolver = null
+    ) {
+    }
+
     public function notifyAppointmentCreated(
         int $businessId,
         ?int $businessUnitId,
@@ -155,6 +164,8 @@ class NotificationService
 
             Log::debug("[NotificationService] Created notification: {$title} for user_id={$userId}");
 
+            $this->dispatchChannels($notification);
+
             return $notification;
         } catch (\Throwable $e) {
             Log::error("[NotificationService] Failed to create notification: {$e->getMessage()}", [
@@ -195,5 +206,12 @@ class NotificationService
     public static function clearLookupCache(): void
     {
         self::$lookupCache = [];
+    }
+
+    protected function dispatchChannels(SystemNotification $notification): void
+    {
+        if ($this->channelDispatcher) {
+            $this->channelDispatcher->dispatch($notification);
+        }
     }
 }

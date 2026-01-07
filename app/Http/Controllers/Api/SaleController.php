@@ -10,6 +10,7 @@ use App\Http\Requests\SyncSalesRequest;
 use App\Http\Resources\SaleResource;
 use App\Models\Sale;
 use App\Repositories\Contracts\SaleRepositoryInterface;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Carbon;
 use Orion\Http\Requests\Request;
 
@@ -44,7 +45,7 @@ class SaleController extends ResourceController
         return ['forBusiness', 'changedSince', 'excludeIds', 'onlyDeleted'];
     }
 
-    public function store(Request $request): SaleResource
+    public function store(Request $request): JsonResponse
     {
         $payload = $request->validated();
         $command = RegisterSaleCommand::fromArray($payload);
@@ -52,7 +53,9 @@ class SaleController extends ResourceController
 
         $sale = Sale::with(['saleItems', 'transactions'])->findOrFail($saleId);
 
-        return SaleResource::make($sale);
+        return SaleResource::make($sale)
+            ->response()
+            ->setStatusCode(201);
     }
 
     public function sync(SyncSalesRequest $request)

@@ -71,9 +71,9 @@ class TransactionControllerTest extends TestCase
             ->getJson('/api/v1/transactions?business_id='.$ctx['business']->business_id);
 
         $res->assertStatus(200);
-        $data = $res->json('data');
-        $this->assertGreaterThanOrEqual(1, count($data));
-        $this->assertSame($ctx['business']->business_id, $data[0]['business_id']);
+        $data = collect($res->json('data') ?? []);
+        $this->assertTrue($data->isNotEmpty(), 'Response data should not be empty');
+        $this->assertSame($ctx['business']->business_id, $data->first()['business_id']);
     }
 
     public function test_store_creates_transaction(): void

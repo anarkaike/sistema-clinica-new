@@ -1,7 +1,10 @@
-import { getEntityFieldOptions } from '@common/data/lookups';
+import { useEntityFieldOptions } from '@modules/lookups/data/entityQueries'
+import { getEntityFieldOptions } from '@modules/lookups/entity'
 
-export const get{{ Studly }}{{ LookupName }}Options = () =>
-  getEntityFieldOptions({
-    entity: '{{ slug }}',
-    field: '{{ lookup_field }}',
-  });
+export async function get{{ Studly }}{{ LookupName }}Options(idMode: 'id' | 'value' = 'id') {
+  return await getEntityFieldOptions('{{ slug }}', '{{ lookup_field }}', idMode)
+}
+
+export function use{{ Studly }}{{ LookupName }}Options(idMode: 'id' | 'value' = 'id') {
+  return useEntityFieldOptions('{{ slug }}', '{{ lookup_field }}', { idMode })
+}

@@ -23,7 +23,7 @@ class EvolutionMessageControllerTest extends TestCase
         $idempotency = (string) Str::uuid();
 
         Http::fake([
-            'evolution.local/api/message/sendText' => Http::response([
+            'evolution.local/api/message/sendText*' => Http::response([
                 'status' => 'sent',
                 'message' => ['key' => ['id' => 'MSG123']],
                 'messageTimestamp' => '1733700000',
@@ -62,7 +62,7 @@ class EvolutionMessageControllerTest extends TestCase
         Config::set('evolution.default_token', 'TEST_TOKEN');
 
         Http::fake([
-            'evolution.local/api/message/sendMedia' => Http::response([
+            'evolution.local/api/message/sendMedia*' => Http::response([
                 'status' => 'queued',
                 'message' => ['key' => ['id' => 'MSG999']],
             ], 200),

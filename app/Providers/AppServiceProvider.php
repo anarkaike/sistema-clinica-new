@@ -12,6 +12,8 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\ParallelTesting;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -95,6 +97,22 @@ class AppServiceProvider extends ServiceProvider
         });
         if (config('app.env') === 'production') {
             URL::forceScheme('https');
+        }
+
+        if ($this->app->environment('testing')) {
+            ParallelTesting::setUpProcess(function (string $token): void {
+                Artisan::call('migrate:fresh', [
+                    '--env' => 'testing',
+                    '--force' => true,
+                ]);
+            });
+
+            ParallelTesting::setUpTestDatabase(function (string $database, string $token, string $connection): void {
+                Artisan::call('db:seed', [
+                    '--database' => $connection,
+                    '--force' => true,
+                ]);
+            });
         }
 
         if ($this->app->runningInConsole()) {

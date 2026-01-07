@@ -9,6 +9,7 @@ use App\Models\Membership;
 use App\Models\Plan;
 use App\Models\Role;
 use App\Models\Sale;
+use App\Models\Service;
 use App\Models\User;
 use App\Models\UserPatient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -87,6 +88,10 @@ class SaleControllerTest extends TestCase
     {
         $ctx = $this->bootTenant();
         $userPatient = UserPatient::factory()->create();
+        $service = Service::factory()->create([
+            'business_id' => $ctx['business']->business_id,
+            'business_unit_id' => $ctx['businessUnit']->business_unit_id,
+        ]);
 
         $payload = [
             'business_id' => $ctx['business']->business_id,
@@ -96,6 +101,17 @@ class SaleControllerTest extends TestCase
             'discount_amount' => 10.00,
             'final_amount' => 90.00,
             'notes' => 'Venda teste',
+            'payment_method' => 'credit_card',
+            'payment_metadata' => [],
+            'installment_plan' => null,
+            'items' => [
+                [
+                    'service_id' => $service->service_id,
+                    'quantity' => 1,
+                    'unit_price' => 100.00,
+                    'total_price' => 100.00,
+                ],
+            ],
         ];
 
         $res = $this
