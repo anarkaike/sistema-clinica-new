@@ -5,6 +5,7 @@ namespace Tests\Unit\Jobs;
 use App\Jobs\ProcessFinanceOutboxJob;
 use App\Models\FinanceEventOutbox;
 use App\Services\Finance\Outbox\FinanceOutboxDispatcher;
+use App\Services\Telemetry\InsightsRecorder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Bus;
 use Mockery;
@@ -33,8 +34,11 @@ class ProcessFinanceOutboxJobTest extends TestCase
             ->once()
             ->with(Mockery::on(fn ($payload) => $payload->getKey() === $event->getKey()));
 
+        $recorder = Mockery::mock(InsightsRecorder::class);
+        $recorder->shouldReceive('record')->once();
+
         $job = new ProcessFinanceOutboxJob();
-        $job->handle($dispatcher);
+        $job->handle($dispatcher, $recorder);
 
         $this->assertEquals('processed', $event->fresh()->status);
         $this->assertNotNull($event->fresh()->processed_at);
@@ -52,8 +56,11 @@ class ProcessFinanceOutboxJobTest extends TestCase
             ->once()
             ->andThrow(new RuntimeException('boom'));
 
+        $recorder = Mockery::mock(InsightsRecorder::class);
+        $recorder->shouldReceive('record')->once();
+
         $job = new ProcessFinanceOutboxJob();
-        $job->handle($dispatcher);
+        $job->handle($dispatcher, $recorder);
 
         $fresh = $event->fresh();
         $this->assertEquals('failed', $fresh->status);
@@ -71,6 +78,9 @@ class ProcessFinanceOutboxJobTest extends TestCase
         $dispatcher = Mockery::mock(FinanceOutboxDispatcher::class);
         $dispatcher->shouldReceive('dispatch')->once();
 
+        $recorder = Mockery::mock(InsightsRecorder::class);
+        $recorder->shouldReceive('record')->once();
+
         $job = new class(1) extends ProcessFinanceOutboxJob {
             public bool $dispatchedNext = false;
 
@@ -84,7 +94,7 @@ class ProcessFinanceOutboxJobTest extends TestCase
                 $this->dispatchedNext = true;
             }
         };
-        $job->handle($dispatcher);
+        $job->handle($dispatcher, $recorder);
 
         $reflection = new \ReflectionClass($job);
         $property = $reflection->getProperty('dispatchedNext');

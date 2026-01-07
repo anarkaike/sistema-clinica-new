@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Models\FinanceEventOutbox;
 use App\Services\Finance\Outbox\FinanceOutboxDispatcher;
+use App\Services\Telemetry\InsightsRecorder;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -25,7 +26,7 @@ class ProcessFinanceOutboxJob implements ShouldQueue
         $this->onQueue('finance-outbox');
     }
 
-    public function handle(FinanceOutboxDispatcher $dispatcher): void
+    public function handle(FinanceOutboxDispatcher $dispatcher, InsightsRecorder $insightsRecorder): void
     {
         $chunkSize = $this->chunk ?? (int) config('finance.outbox.chunk', 50);
 
@@ -69,12 +70,15 @@ class ProcessFinanceOutboxJob implements ShouldQueue
 
         $remaining = $this->remainingCount();
 
-        Log::info('[FinanceOutbox] Batch processing finished', [
+        $stats = [
             'processed' => $processed,
             'failed' => $failed,
             'skipped' => $skipped,
             'remaining' => $remaining,
-        ]);
+        ];
+
+        Log::info('[FinanceOutbox] Batch processing finished', $stats);
+        $this->recordInsights($insightsRecorder, $stats);
 
         if ($remaining > 0) {
             $this->dispatchNextBatch();
@@ -89,5 +93,36 @@ class ProcessFinanceOutboxJob implements ShouldQueue
     protected function dispatchNextBatch(): void
     {
         static::dispatch($this->chunk)->delay(now()->addSeconds(5));
+    }
+
+    protected function recordInsights(InsightsRecorder $recorder, array $stats): void
+    {
+        $totalHandled = $stats['processed'] + $stats['failed'];
+        if ($totalHandled === 0) {
+            return;
+        }
+
+        $severity = $stats['failed'] > 0 ? 'high' : 'info';
+        $message = sprintf(
+            'Finance outbox dispatch finished — processed: %d, failed: %d, skipped: %d, remaining: %d',
+            $stats['processed'],
+            $stats['failed'],
+            $stats['skipped'],
+            $stats['remaining']
+        );
+
+        $recorder->record(
+            source: 'finance_outbox',
+            type: 'dispatcher',
+            severity: $severity,
+            message: $message,
+            metadata: [
+                'processed' => $stats['processed'],
+                'failed' => $stats['failed'],
+                'skipped' => $stats['skipped'],
+                'remaining' => $stats['remaining'],
+                'chunk' => $this->chunk,
+            ]
+        );
     }
 }

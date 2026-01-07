@@ -33,7 +33,7 @@ Ao iniciar uma nova sessão ou entrar em um novo projeto, sua primeira ação de
 - **Bootloader** → Leia `.ai-doc/ai-package.json`, valide `ai-modules` ativos e execute `node .ai-doc/kernel/boot.cjs` quando detectar inconsistências.
 - **Identidade & Presence** → Rode `npm run ai:list-ids` antes de assumir persona e mantenha `data/identity` sincronizado via `persona-manager.js`.
 - **Formato de Resposta** → Toda saída deve ser montada com `npm run ai:reply` (wrapper oficial que sincroniza personas/contexto e invoca o formatter com `--ensure-context-sync`).
-- **Tasks & Contexto** → Use `.ai-doc/data/tasks/` como SSoT, valide com `npm run ai:lint` e sincronize com ClickUp via `ai:sensors`.
+- **Tasks & Contexto** → Consulte o SSoT rodando `npm run ai:tasks:view` (ou workflow `/go-task`), valide com `npm run ai:lint` e sincronize com ClickUp via `ai:sensors`.
 - **Telemetria & Health** → Gere `ai:dashboard`, `ai:docs:health` e publique insights para manter o kernel auditável.
 
 ### 🧾 Checklist Obrigatório por Resposta
