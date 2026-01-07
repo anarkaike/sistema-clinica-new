@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-01-07 02:13:15",
+    "timestamp": "2026-01-07 02:37:08",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -8,7 +8,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:13:13",
+    "timestamp": "2026-01-07 02:37:07",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -16,7 +16,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:13:10",
+    "timestamp": "2026-01-07 02:37:03",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -24,7 +24,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:13:09",
+    "timestamp": "2026-01-07 02:37:00",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -32,7 +32,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:13:05",
+    "timestamp": "2026-01-07 02:36:56",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -40,7 +40,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:13:02",
+    "timestamp": "2026-01-07 02:36:52",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -48,7 +48,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:59",
+    "timestamp": "2026-01-07 02:36:49",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -56,7 +56,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:55",
+    "timestamp": "2026-01-07 02:36:45",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -64,7 +64,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:51",
+    "timestamp": "2026-01-07 02:36:42",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -72,7 +72,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:48",
+    "timestamp": "2026-01-07 02:36:38",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -80,7 +80,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:44",
+    "timestamp": "2026-01-07 02:36:35",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -88,7 +88,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:41",
+    "timestamp": "2026-01-07 02:36:31",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -96,7 +96,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:38",
+    "timestamp": "2026-01-07 02:36:28",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -104,7 +104,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:34",
+    "timestamp": "2026-01-07 02:36:25",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -112,7 +112,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:31",
+    "timestamp": "2026-01-07 02:36:21",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -120,7 +120,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:28",
+    "timestamp": "2026-01-07 02:36:18",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -128,7 +128,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:24",
+    "timestamp": "2026-01-07 02:36:14",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -136,7 +136,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:21",
+    "timestamp": "2026-01-07 02:36:11",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -144,7 +144,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:17",
+    "timestamp": "2026-01-07 02:36:08",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -152,7 +152,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:14",
+    "timestamp": "2026-01-07 02:36:04",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -160,7 +160,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:10",
+    "timestamp": "2026-01-07 02:36:01",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -168,7 +168,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:07",
+    "timestamp": "2026-01-07 02:35:57",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -176,7 +176,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:04",
+    "timestamp": "2026-01-07 02:35:54",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -184,7 +184,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:01",
+    "timestamp": "2026-01-07 02:35:50",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -192,7 +192,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:12:00",
+    "timestamp": "2026-01-07 02:35:50",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -200,7 +200,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:56",
+    "timestamp": "2026-01-07 02:35:46",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -208,7 +208,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:53",
+    "timestamp": "2026-01-07 02:35:43",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -216,7 +216,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:49",
+    "timestamp": "2026-01-07 02:35:39",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -224,7 +224,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:45",
+    "timestamp": "2026-01-07 02:35:36",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -232,7 +232,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:42",
+    "timestamp": "2026-01-07 02:35:33",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -240,7 +240,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:38",
+    "timestamp": "2026-01-07 02:35:29",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -248,7 +248,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:34",
+    "timestamp": "2026-01-07 02:35:26",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -256,7 +256,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:30",
+    "timestamp": "2026-01-07 02:35:22",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -264,7 +264,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:27",
+    "timestamp": "2026-01-07 02:35:19",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -272,7 +272,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:23",
+    "timestamp": "2026-01-07 02:35:15",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -280,7 +280,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:20",
+    "timestamp": "2026-01-07 02:35:12",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -288,7 +288,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:16",
+    "timestamp": "2026-01-07 02:35:08",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -296,7 +296,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:13",
+    "timestamp": "2026-01-07 02:35:05",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -304,7 +304,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:09",
+    "timestamp": "2026-01-07 02:35:01",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -312,7 +312,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:06",
+    "timestamp": "2026-01-07 02:34:58",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -320,7 +320,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:11:03",
+    "timestamp": "2026-01-07 02:34:55",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -328,7 +328,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:59",
+    "timestamp": "2026-01-07 02:34:51",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -336,7 +336,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:55",
+    "timestamp": "2026-01-07 02:34:48",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -344,7 +344,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:52",
+    "timestamp": "2026-01-07 02:34:44",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -352,7 +352,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:48",
+    "timestamp": "2026-01-07 02:34:41",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -360,7 +360,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:45",
+    "timestamp": "2026-01-07 02:34:37",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -368,7 +368,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:41",
+    "timestamp": "2026-01-07 02:34:34",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -376,7 +376,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:38",
+    "timestamp": "2026-01-07 02:34:31",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -384,7 +384,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:35",
+    "timestamp": "2026-01-07 02:34:27",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -392,7 +392,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:31",
+    "timestamp": "2026-01-07 02:34:23",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -400,7 +400,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:28",
+    "timestamp": "2026-01-07 02:34:19",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -408,327 +408,975 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:25",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.610Z",
+    "level": "error",
+    "message": "\"} ",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:21",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.611Z",
+    "level": "error",
+    "message": "#45 {main}",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:18",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.611Z",
+    "level": "error",
+    "message": "#44 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('/Users/junio/Do...')",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:14",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.611Z",
+    "level": "error",
+    "message": "#43 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/public/index.php(20): Illuminate\\\\Foundation\\\\Application->handleRequest(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:11",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.611Z",
+    "level": "error",
+    "message": "#42 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1220): Illuminate\\\\Foundation\\\\Http\\\\Kernel->handle(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:07",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.611Z",
+    "level": "error",
+    "message": "#41 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(144): Illuminate\\\\Foundation\\\\Http\\\\Kernel->sendRequestThroughRouter(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:03",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.611Z",
+    "level": "error",
+    "message": "#40 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(175): Illuminate\\\\Pipeline\\\\Pipeline->then(Object(Closure))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:10:00",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.611Z",
+    "level": "error",
+    "message": "#39 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:56",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.611Z",
+    "level": "error",
+    "message": "#38 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:53",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#37 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(26): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:50",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#36 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:46",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#35 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:43",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#34 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Http\\\\Middleware\\\\TrustProxies->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:39",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#33 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:36",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#32 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Http\\\\Middleware\\\\HandleCors->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:33",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#31 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(48): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:29",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#30 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:26",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#29 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(109): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:22",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#28 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:19",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#27 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:16",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#26 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:12",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#25 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:09",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#24 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:05",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#23 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:09:02",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#22 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:59",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#21 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:55",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#20 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\\\\Foundation\\\\Http\\\\Kernel->Illuminate\\\\Foundation\\\\Http\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:51",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#19 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(200): Illuminate\\\\Routing\\\\Router->dispatch(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:48",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#18 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Routing/Router.php(753): Illuminate\\\\Routing\\\\Router->dispatchToRoute(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:44",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#17 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Routing/Router.php(764): Illuminate\\\\Routing\\\\Router->runRoute(Object(Illuminate\\\\Http\\\\Request), Object(Illuminate\\\\Routing\\\\Route))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:41",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#16 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Routing/Router.php(800): Illuminate\\\\Routing\\\\Router->runRouteWithinStack(Object(Illuminate\\\\Routing\\\\Route), Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:38",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#15 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Routing/Router.php(821): Illuminate\\\\Pipeline\\\\Pipeline->then(Object(Closure))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:34",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#14 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:31",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#13 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(208): Illuminate\\\\Foundation\\\\Application->make('Illuminate\\\\\\\\Cook...')",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:27",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#12 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\\\\Container\\\\Container->make('Illuminate\\\\\\\\Cook...', Array)",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:24",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#11 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(864): Illuminate\\\\Foundation\\\\Application->resolve('Illuminate\\\\\\\\Cook...', Array)",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:21",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#10 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\\\\Container\\\\Container->resolve('Illuminate\\\\\\\\Cook...', Array, true)",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:17",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#9 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(933): Illuminate\\\\Container\\\\Container->build('Illuminate\\\\\\\\Cook...')",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:14",
-    "level": "warning",
-    "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#8 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(1162): Illuminate\\\\Container\\\\Container->resolveDependencies(Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#7 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(1239): Illuminate\\\\Container\\\\Container->resolveClass(Object(ReflectionParameter))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#6 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(1338): Illuminate\\\\Foundation\\\\Application->make('encrypter')",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#5 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\\\\Container\\\\Container->make('encrypter', Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#4 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(864): Illuminate\\\\Foundation\\\\Application->resolve('encrypter', Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#3 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\\\\Container\\\\Container->resolve('encrypter', Array, true)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#2 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(933): Illuminate\\\\Container\\\\Container->build(Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#1 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(1115): Illuminate\\\\Encryption\\\\EncryptionServiceProvider->Illuminate\\\\Encryption\\\\{closure}(Object(Illuminate\\\\Foundation\\\\Application), Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#0 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Encryption/EncryptionServiceProvider.php(32): Illuminate\\\\Encryption\\\\Encrypter->__construct('${APP_KEY:-base...', 'AES-256-CBC')",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "[stacktrace]",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07 02:34:19",
+    "level": "error",
+    "message": "Unsupported cipher or incorrect key length. Supported ciphers are: aes-128-cbc, aes-256-cbc, aes-128-gcm, aes-256-gcm. {\"exception\":\"[object] (RuntimeException(code: 0): Unsupported cipher or incorrect key length. Supported ciphers are: aes-128-cbc, aes-256-cbc, aes-128-gcm, aes-256-gcm. at /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Encryption/Encrypter.php:61)",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:11",
+    "timestamp": "2026-01-07 02:34:19",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "\"} ",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#18 {main}",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#17 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('/Users/junio/Do...')",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#16 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/public/index.php(20): Illuminate\\\\Foundation\\\\Application->handleRequest(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#15 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1222): Illuminate\\\\Foundation\\\\Http\\\\Kernel->terminate(Object(Illuminate\\\\Http\\\\Request), Object(Illuminate\\\\Http\\\\Response))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#14 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(215): Illuminate\\\\Foundation\\\\Http\\\\Kernel->terminateMiddleware(Object(Illuminate\\\\Http\\\\Request), Object(Illuminate\\\\Http\\\\Response))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#13 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(257): Illuminate\\\\Foundation\\\\Application->make('Illuminate\\\\\\\\Cook...')",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#12 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\\\\Container\\\\Container->make('Illuminate\\\\\\\\Cook...', Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#11 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(864): Illuminate\\\\Foundation\\\\Application->resolve('Illuminate\\\\\\\\Cook...', Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#10 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\\\\Container\\\\Container->resolve('Illuminate\\\\\\\\Cook...', Array, true)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#9 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(933): Illuminate\\\\Container\\\\Container->build('Illuminate\\\\\\\\Cook...')",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#8 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(1162): Illuminate\\\\Container\\\\Container->resolveDependencies(Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#7 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(1239): Illuminate\\\\Container\\\\Container->resolveClass(Object(ReflectionParameter))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#6 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(1338): Illuminate\\\\Foundation\\\\Application->make('encrypter')",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#5 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\\\\Container\\\\Container->make('encrypter', Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#4 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(864): Illuminate\\\\Foundation\\\\Application->resolve('encrypter', Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#3 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\\\\Container\\\\Container->resolve('encrypter', Array, true)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#2 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(933): Illuminate\\\\Container\\\\Container->build(Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#1 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(1115): Illuminate\\\\Encryption\\\\EncryptionServiceProvider->Illuminate\\\\Encryption\\\\{closure}(Object(Illuminate\\\\Foundation\\\\Application), Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#0 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Encryption/EncryptionServiceProvider.php(32): Illuminate\\\\Encryption\\\\Encrypter->__construct('${APP_KEY:-base...', 'AES-256-CBC')",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "[stacktrace]",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07 02:34:18",
+    "level": "error",
+    "message": "Unsupported cipher or incorrect key length. Supported ciphers are: aes-128-cbc, aes-256-cbc, aes-128-gcm, aes-256-gcm. {\"exception\":\"[object] (RuntimeException(code: 0): Unsupported cipher or incorrect key length. Supported ciphers are: aes-128-cbc, aes-256-cbc, aes-128-gcm, aes-256-gcm. at /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Encryption/Encrypter.php:61)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "\"} ",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#45 {main}",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#44 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('/Users/junio/Do...')",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#43 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/public/index.php(20): Illuminate\\\\Foundation\\\\Application->handleRequest(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#42 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1220): Illuminate\\\\Foundation\\\\Http\\\\Kernel->handle(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#41 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(144): Illuminate\\\\Foundation\\\\Http\\\\Kernel->sendRequestThroughRouter(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#40 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(175): Illuminate\\\\Pipeline\\\\Pipeline->then(Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#39 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#38 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#37 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(26): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#36 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#35 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#34 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Http\\\\Middleware\\\\TrustProxies->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#33 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#32 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Http\\\\Middleware\\\\HandleCors->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#31 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(48): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#30 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#29 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(109): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#28 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#27 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#26 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#25 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#24 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#23 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#22 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest->handle(Object(Illuminate\\\\Http\\\\Request), Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#21 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#20 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\\\\Foundation\\\\Http\\\\Kernel->Illuminate\\\\Foundation\\\\Http\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#19 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(200): Illuminate\\\\Routing\\\\Router->dispatch(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#18 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Routing/Router.php(753): Illuminate\\\\Routing\\\\Router->dispatchToRoute(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#17 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Routing/Router.php(764): Illuminate\\\\Routing\\\\Router->runRoute(Object(Illuminate\\\\Http\\\\Request), Object(Illuminate\\\\Routing\\\\Route))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#16 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Routing/Router.php(800): Illuminate\\\\Routing\\\\Router->runRouteWithinStack(Object(Illuminate\\\\Routing\\\\Route), Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#15 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Routing/Router.php(821): Illuminate\\\\Pipeline\\\\Pipeline->then(Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#14 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\\\\Pipeline\\\\Pipeline->Illuminate\\\\Pipeline\\\\{closure}(Object(Illuminate\\\\Http\\\\Request))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#13 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(208): Illuminate\\\\Foundation\\\\Application->make('Illuminate\\\\\\\\Cook...')",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#12 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\\\\Container\\\\Container->make('Illuminate\\\\\\\\Cook...', Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#11 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(864): Illuminate\\\\Foundation\\\\Application->resolve('Illuminate\\\\\\\\Cook...', Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#10 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\\\\Container\\\\Container->resolve('Illuminate\\\\\\\\Cook...', Array, true)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#9 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(933): Illuminate\\\\Container\\\\Container->build('Illuminate\\\\\\\\Cook...')",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#8 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(1162): Illuminate\\\\Container\\\\Container->resolveDependencies(Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#7 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(1239): Illuminate\\\\Container\\\\Container->resolveClass(Object(ReflectionParameter))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#6 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(1338): Illuminate\\\\Foundation\\\\Application->make('encrypter')",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#5 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1058): Illuminate\\\\Container\\\\Container->make('encrypter', Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#4 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(864): Illuminate\\\\Foundation\\\\Application->resolve('encrypter', Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#3 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1078): Illuminate\\\\Container\\\\Container->resolve('encrypter', Array, true)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#2 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(933): Illuminate\\\\Container\\\\Container->build(Object(Closure))",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#1 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Container/Container.php(1115): Illuminate\\\\Encryption\\\\EncryptionServiceProvider->Illuminate\\\\Encryption\\\\{closure}(Object(Illuminate\\\\Foundation\\\\Application), Array)",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "#0 /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Encryption/EncryptionServiceProvider.php(32): Illuminate\\\\Encryption\\\\Encrypter->__construct('${APP_KEY:-base...', 'AES-256-CBC')",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07T02:37:20.612Z",
+    "level": "error",
+    "message": "[stacktrace]",
+    "channel": "backend",
+    "context": {},
+    "extra": {}
+  },
+  {
+    "timestamp": "2026-01-07 02:34:17",
+    "level": "error",
+    "message": "Unsupported cipher or incorrect key length. Supported ciphers are: aes-128-cbc, aes-256-cbc, aes-128-gcm, aes-256-gcm. {\"exception\":\"[object] (RuntimeException(code: 0): Unsupported cipher or incorrect key length. Supported ciphers are: aes-128-cbc, aes-256-cbc, aes-128-gcm, aes-256-gcm. at /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/vendor/laravel/framework/src/Illuminate/Encryption/Encrypter.php:61)",
     "channel": "backend",
     "context": {},
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:07",
+    "timestamp": "2026-01-07 02:34:17",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -736,7 +1384,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:04",
+    "timestamp": "2026-01-07 02:34:16",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -744,7 +1392,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:08:00",
+    "timestamp": "2026-01-07 02:34:12",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -752,7 +1400,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:57",
+    "timestamp": "2026-01-07 02:34:09",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -760,7 +1408,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:54",
+    "timestamp": "2026-01-07 02:34:05",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -768,7 +1416,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:50",
+    "timestamp": "2026-01-07 02:34:02",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -776,7 +1424,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:47",
+    "timestamp": "2026-01-07 02:33:58",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -784,7 +1432,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:43",
+    "timestamp": "2026-01-07 02:33:55",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -792,7 +1440,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:40",
+    "timestamp": "2026-01-07 02:33:51",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -800,7 +1448,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:37",
+    "timestamp": "2026-01-07 02:33:47",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -808,7 +1456,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:33",
+    "timestamp": "2026-01-07 02:33:44",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -816,7 +1464,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:30",
+    "timestamp": "2026-01-07 02:33:40",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -824,7 +1472,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:27",
+    "timestamp": "2026-01-07 02:33:37",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -832,7 +1480,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:23",
+    "timestamp": "2026-01-07 02:33:34",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -840,7 +1488,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:20",
+    "timestamp": "2026-01-07 02:33:30",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -848,7 +1496,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:17",
+    "timestamp": "2026-01-07 02:33:27",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -856,7 +1504,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:13",
+    "timestamp": "2026-01-07 02:33:23",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -864,7 +1512,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:10",
+    "timestamp": "2026-01-07 02:33:20",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -872,7 +1520,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:06",
+    "timestamp": "2026-01-07 02:33:17",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -880,7 +1528,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:03",
+    "timestamp": "2026-01-07 02:33:13",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -888,7 +1536,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:07:00",
+    "timestamp": "2026-01-07 02:33:10",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -896,7 +1544,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:56",
+    "timestamp": "2026-01-07 02:33:07",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -904,7 +1552,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:52",
+    "timestamp": "2026-01-07 02:33:03",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -912,7 +1560,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:49",
+    "timestamp": "2026-01-07 02:33:00",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -920,7 +1568,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:46",
+    "timestamp": "2026-01-07 02:32:56",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -928,7 +1576,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:42",
+    "timestamp": "2026-01-07 02:32:53",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -936,7 +1584,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:39",
+    "timestamp": "2026-01-07 02:32:50",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -944,7 +1592,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:35",
+    "timestamp": "2026-01-07 02:32:46",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -952,7 +1600,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:32",
+    "timestamp": "2026-01-07 02:32:43",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -960,7 +1608,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:29",
+    "timestamp": "2026-01-07 02:32:40",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -968,7 +1616,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:25",
+    "timestamp": "2026-01-07 02:32:36",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -976,7 +1624,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:22",
+    "timestamp": "2026-01-07 02:32:33",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -984,7 +1632,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:18",
+    "timestamp": "2026-01-07 02:32:29",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -992,7 +1640,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:15",
+    "timestamp": "2026-01-07 02:32:26",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1000,7 +1648,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:12",
+    "timestamp": "2026-01-07 02:32:23",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1008,7 +1656,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:08",
+    "timestamp": "2026-01-07 02:32:19",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1016,7 +1664,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:05",
+    "timestamp": "2026-01-07 02:32:16",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1024,7 +1672,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:06:01",
+    "timestamp": "2026-01-07 02:32:13",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1032,7 +1680,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:58",
+    "timestamp": "2026-01-07 02:32:09",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1040,7 +1688,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:55",
+    "timestamp": "2026-01-07 02:32:06",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1048,7 +1696,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:51",
+    "timestamp": "2026-01-07 02:32:02",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1056,7 +1704,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:48",
+    "timestamp": "2026-01-07 02:31:59",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1064,7 +1712,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:45",
+    "timestamp": "2026-01-07 02:31:56",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1072,7 +1720,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:41",
+    "timestamp": "2026-01-07 02:31:52",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1080,7 +1728,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:38",
+    "timestamp": "2026-01-07 02:31:49",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1088,7 +1736,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:34",
+    "timestamp": "2026-01-07 02:31:45",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1096,7 +1744,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:31",
+    "timestamp": "2026-01-07 02:31:42",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1104,7 +1752,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:27",
+    "timestamp": "2026-01-07 02:31:38",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1112,7 +1760,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:24",
+    "timestamp": "2026-01-07 02:31:35",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1120,7 +1768,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:21",
+    "timestamp": "2026-01-07 02:31:31",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1128,7 +1776,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:17",
+    "timestamp": "2026-01-07 02:31:28",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1136,7 +1784,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:14",
+    "timestamp": "2026-01-07 02:31:24",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1144,7 +1792,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:11",
+    "timestamp": "2026-01-07 02:31:21",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1152,7 +1800,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:07",
+    "timestamp": "2026-01-07 02:31:17",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1160,7 +1808,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:04",
+    "timestamp": "2026-01-07 02:31:14",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1168,7 +1816,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:05:00",
+    "timestamp": "2026-01-07 02:31:10",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1176,7 +1824,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:57",
+    "timestamp": "2026-01-07 02:31:07",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1184,7 +1832,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:53",
+    "timestamp": "2026-01-07 02:31:04",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1192,7 +1840,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:50",
+    "timestamp": "2026-01-07 02:31:00",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1200,7 +1848,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:47",
+    "timestamp": "2026-01-07 02:30:57",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1208,7 +1856,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:43",
+    "timestamp": "2026-01-07 02:30:53",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1216,7 +1864,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:40",
+    "timestamp": "2026-01-07 02:30:50",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1224,7 +1872,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:36",
+    "timestamp": "2026-01-07 02:30:47",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1232,7 +1880,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:33",
+    "timestamp": "2026-01-07 02:30:43",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1240,7 +1888,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:30",
+    "timestamp": "2026-01-07 02:30:40",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1248,7 +1896,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:26",
+    "timestamp": "2026-01-07 02:30:36",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1256,7 +1904,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:23",
+    "timestamp": "2026-01-07 02:30:33",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1264,7 +1912,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:19",
+    "timestamp": "2026-01-07 02:30:30",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1272,7 +1920,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:16",
+    "timestamp": "2026-01-07 02:30:26",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1280,7 +1928,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:13",
+    "timestamp": "2026-01-07 02:30:23",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1288,7 +1936,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:09",
+    "timestamp": "2026-01-07 02:30:20",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",
@@ -1296,7 +1944,7 @@
     "extra": {}
   },
   {
-    "timestamp": "2026-01-07 02:04:06",
+    "timestamp": "2026-01-07 02:30:16",
     "level": "warning",
     "message": "[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.  ",
     "channel": "backend",

@@ -1,6 +1,8 @@
 import { resolveListId, getClickupToken } from './clickup-config.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import FormData from 'form-data';
+import axios from 'axios';
 
 async function request({ path, method = 'GET', body, token = getClickupToken() }) {
     if (!token) {
@@ -56,22 +58,21 @@ export async function attachFile({ taskId, fileName, filePath, token }) {
     if (!filePath || !fs.existsSync(filePath)) {
         throw new Error(`Arquivo para upload não encontrado: ${filePath}`);
     }
+
     const form = new FormData();
-    const fileStream = fs.createReadStream(filePath);
-    form.append('attachment', fileStream, fileName || path.basename(filePath));
+    const stream = fs.createReadStream(filePath);
+    form.append('attachment', stream, fileName || path.basename(filePath));
 
-    const response = await fetch(`https://api.clickup.com/api/v2/task/${taskId}/attachment`, {
-        method: 'POST',
-        headers: {
-            Authorization: auth,
-        },
-        body: form,
-    });
+    const response = await axios.post(
+        `https://api.clickup.com/api/v2/task/${taskId}/attachment`,
+        form,
+        {
+            headers: {
+                Authorization: auth,
+                ...form.getHeaders(),
+            },
+        }
+    );
 
-    if (!response.ok) {
-        const text = await response.text();
-        throw new Error(`ClickUp upload falhou (${response.status}): ${text}`);
-    }
-
-    return response.json();
+    return response.data;
 }

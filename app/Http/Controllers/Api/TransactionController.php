@@ -2,19 +2,24 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Application\Finance\Commands\CapturePaymentCommand;
+use App\Application\Finance\Handlers\CapturePaymentHandler;
 use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\SyncTransactionsRequest;
 use App\Http\Requests\TransactionRequest;
+use App\Http\Resources\TransactionResource;
 use App\Models\Transaction;
 use App\Repositories\Contracts\TransactionRepositoryInterface;
 use Illuminate\Support\Carbon;
+use Orion\Http\Requests\Request;
 
 class TransactionController extends ResourceController
 {
     use SyncableController;
 
     public function __construct(
-        protected TransactionRepositoryInterface $repository
+        protected TransactionRepositoryInterface $repository,
+        protected CapturePaymentHandler $capturePaymentHandler
     ) {
         parent::__construct();
         $this->authorizeResource(Transaction::class, 'transaction');
@@ -24,13 +29,13 @@ class TransactionController extends ResourceController
 
     protected $request = TransactionRequest::class;
 
-    protected $resource = \App\Http\Resources\TransactionResource::class;
+    protected $resource = TransactionResource::class;
 
-    protected $collection = \App\Http\Resources\TransactionResource::class;
+    protected $collection = TransactionResource::class;
 
     public function resourceCollectionClass()
     {
-        return \App\Http\Resources\TransactionResource::class;
+        return TransactionResource::class;
     }
 
     public function searchableBy(): array
@@ -48,19 +53,35 @@ class TransactionController extends ResourceController
         return ['forBusiness', 'changedSince', 'excludeIds', 'onlyDeleted'];
     }
 
-    public function index(\Orion\Http\Requests\Request $request)
+    public function index(Request $request)
     {
         if ($request->has('search')) {
             $request->merge(['q' => $request->input('search')]);
         }
+
         $query = $this->buildFetchQuery($request, []);
+
         if ($request->has('q')) {
             $q = $request->input('q');
-            $query->where('payment_method', 'like', '%' . $q . '%');
+            $query->where('payment_method', 'like', '%'.$q.'%');
         }
+
         $query->orderBy('created_at', 'desc');
+
         $paginated = $query->paginate($request->input('per_page', 15));
-        return \App\Http\Resources\TransactionResource::collection($paginated);
+
+        return TransactionResource::collection($paginated);
+    }
+
+    public function store(Request $request): TransactionResource
+    {
+        $payload = $request->validated();
+        $command = CapturePaymentCommand::fromArray($payload);
+        $transactionId = $this->capturePaymentHandler->handle($command);
+
+        $transaction = Transaction::with('sale')->findOrFail($transactionId);
+
+        return TransactionResource::make($transaction);
     }
 
     public function sync(SyncTransactionsRequest $request)
@@ -71,6 +92,7 @@ class TransactionController extends ResourceController
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
 
-        return $this->performSync(Transaction::class, $businessId, $since, $excludeIds, ['transactions.transaction_id as id', 'transactions.deleted_at'], \App\Http\Resources\TransactionResource::class);
+        return $this->performSync(Transaction::class, $businessId, $since, $excludeIds, ['transactions.transaction_id as id', 'transactions.deleted_at'], TransactionResource::class);
     }
 }
+
