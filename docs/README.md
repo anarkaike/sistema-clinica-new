@@ -46,9 +46,19 @@ Nossa metodologia de trabalho é única e altamente automatizada. Consulte o Ker
 Para os engenheiros de software de plantão, preparamos um **[manual técnico completo](40--tech-manual/README.md)**. Nele, dissecamos nossa **[arquitetura e padrões](40--tech-manual/20--project-architecture-patterns/README.md)**, explicamos como funciona o **[Backend Service Layer](40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)** e o **[Frontend Modular Monolith](40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**, e detalhamos nossa estratégia de **[Multi-Tenancy](40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**.
 
 ### 📅 O que tem pra fazer?
-Quer colocar a mão na massa? O quadro oficial fica em `.ai-doc/data/tasks/` (SSoT local).  
-Se estiver sem acesso ao diretório privado, utilize `npm run ai:tasks:view -- --status in-dev` (ou o workflow `/go-task`) para listar o estado atual e `npm run ai:tasks:view -- --status backlog` para enxergar o restante.  
-Ao concluir uma entrega, siga o checklist descrito em `./ai-doc/data/tasks/README.md` para garantir que o status vá para ClickUp/Changelog.
+Quer colocar a mão na massa? O quadro oficial fica no **SSoT local** (`.ai-doc/data/tasks/`).  
+Se não tiver acesso direto ao diretório privado, rode:
+```bash
+npm run ai:tasks:view -- --status in-dev
+npm run ai:tasks:view -- --status backlog
+```
+> Alternativa: workflow `/go-task` abre o painel interativo.
+
+Ao concluir uma entrega, execute o checklist com:
+```bash
+npm run ai:tasks:checklist -- --path .ai-doc/data/tasks/README.md
+```
+Isso garante atualização no ClickUp/Changelog sem precisar abrir o arquivo privado manualmente.
 
 ### 👥 Como o usuário usa isso?
 Às vezes a gente esquece, mas tem gente de verdade usando o sistema! O **[Manual do Usuário](30--user-manual/README.md)** explica as funcionalidades do ponto de vista de quem opera a clínica, cobrindo desde **[fluxos principais](30--user-manual/33--flows/README.md)** até detalhes de cada tela.

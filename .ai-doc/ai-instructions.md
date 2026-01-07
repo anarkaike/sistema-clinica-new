@@ -32,9 +32,20 @@ Ao iniciar uma nova sessão ou entrar em um novo projeto, sua primeira ação de
 
 - **Bootloader** → Leia `.ai-doc/ai-package.json`, valide `ai-modules` ativos e execute `node .ai-doc/kernel/boot.cjs` quando detectar inconsistências.
 - **Identidade & Presence** → Rode `npm run ai:list-ids` antes de assumir persona e mantenha `data/identity` sincronizado via `persona-manager.js`.
-- **Formato de Resposta** → Toda saída deve ser montada com `node .ai-doc/kernel/scripts/responses/format.cjs` (wrapper obrigatórios em construção).
+- **Formato de Resposta** → Toda saída deve ser montada com `npm run ai:reply` (wrapper oficial que sincroniza personas/contexto e invoca o formatter com `--ensure-context-sync`).
 - **Tasks & Contexto** → Use `.ai-doc/data/tasks/` como SSoT, valide com `npm run ai:lint` e sincronize com ClickUp via `ai:sensors`.
 - **Telemetria & Health** → Gere `ai:dashboard`, `ai:docs:health` e publique insights para manter o kernel auditável.
+
+### 🧾 Checklist Obrigatório por Resposta
+1. **Sincronize personas/contexto**: execute `npm run ai:reply -- ...` em vez de interagir manualmente. O wrapper chama `ai:list-ids` + `ai:context:sync`, injeta painel de personas e contexto cruzado e só então formata a resposta.
+2. **Escolha o template correto**: passe `--template default|minimal|bugfix|proposal` no `ai:reply` e declare no corpo com `> [router] Template selecionado: ...`.
+3. **Preencha campos essenciais**:
+   - `SUMMARY_GOAL`, `SUMMARY_SCOPE`, `EXECUTION_LOG`, `PROGRESS_CHECKLIST`.
+   - Blocos obrigatórios: Task Ativa, Checklist, Auto Diagnóstico, Auto Consciência, Próximos Passos.
+4. **Referencie evidências**: cite arquivos modificados usando `@arquivo#Lx-Ly`, scripts executados e resultados de testes/logs.
+5. **Empatia contextual**: inclua o snippet padrão (contexto/perspectiva/clima/próximo passo) no header, baseado no módulo ___responses.
+6. **Auto-drive**: reporte o estado atual no bloco “⚙️ Modo Auto-Drive” (mesmo que Inativo) e indique próximos passos default quando o usuário silenciar.
+7. **Entrega final**: se a resposta exigir plano de ação, feche com checklist real da task e indique follow-ups/manutenção (ClickUp ou `.ai-doc/data/tasks/...`).
 
 ## 🧱 Blocos Essenciais
 

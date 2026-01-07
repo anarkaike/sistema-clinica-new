@@ -12,6 +12,9 @@ epic_id: EPIC-2026-WAVE-1-AI-GAARA
 > **Criado em**: 2026-01-06 | **Solicitante**: Junio Vitorino  
 > **Resumo**: Consolidar as cinco pendências apontadas na avaliação técnica (health snapshot, testes orientados a risco, auto-ritual, observabilidade CI e auditoria docs vs código) em uma única execução rastreável, garantindo evidências e atualização dos manuais.
 
+## 🎯 Objetivo
+Executar, em um único bloco rastreável, as cinco ações críticas da Wave 1: snapshot de saúde, testes orientados a risco, ritual diário, observabilidade/insights e auditoria docs vs código, garantindo que todos os relatórios estejam atualizados e linkados no `memory-log`.
+
 ## Contexto
 Após a revisão técnica do Alpha Clinic, o usuário pediu para formalizar em task as cinco recomendações emitidas e iniciar sua execução imediatamente. As ações abrangem saúde do kernel, cobertura de testes críticos, disciplina do ritual diário, telemetria/observabilidade e coerência entre documentação e paths reais. Todas devem ser descritas com o máximo de detalhe, ter trilha de auditoria e alimentar os relatórios do kernel (`memory-log`, `ai:reports`, `coffee-break`).
 

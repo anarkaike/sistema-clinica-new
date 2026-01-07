@@ -105,6 +105,9 @@ class AppServiceProvider extends ServiceProvider
                 \App\Console\Commands\AiLogsCommand::class,
                 \App\Console\Commands\EntityScaffold::class,
                 \App\Console\Commands\EntityStatus::class,
+                \App\Console\Commands\EntityCli::class,
+                \App\Console\Commands\ProcessFinanceOutboxCommand::class,
+                \App\Console\Commands\RequeueFinanceOutboxCommand::class,
             ]);
         }
         // Observers específicos (podem ter lógica customizada)

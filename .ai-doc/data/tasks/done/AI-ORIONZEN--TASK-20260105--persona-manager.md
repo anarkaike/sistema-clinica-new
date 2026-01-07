@@ -12,10 +12,6 @@ clickup_url: https://app.clickup.com/t/868gxmmgp
 
 
 ## 📝 Contexto
-
-Adicionado automaticamente para padronização.
-
-
 > **Criado em**: 2026-01-05 | **Solicitante**: Junio Vitorino  
 > **Resumo**: Garantir que cada janela/chat receba uma persona exclusiva, recupere a última sessão ao reabrir, evite colisões e mantenha o painel “Conselho de Personas” disponível mesmo quando `ai:list-ids` não puder ser executado na hora.
 
@@ -36,7 +32,7 @@ Adicionado automaticamente para padronização.
 - [x] Formatter (`responses/format.cjs`) lendo o painel cacheado e mostrando aviso quando indisponível.
 - [x] Módulo ___identity documentado com fluxo automático/fallback.
 - [x] Teste multi-janela (simulação de colisão + reassignment) anexado como evidência.
-- [ ] Task/ClickUp comentados com logs finais e próximos passos.
+- [x] Task/ClickUp comentados com logs finais e próximos passos.
 
 ## 📑 Evidências Recentes
 - 2026-01-05 21:58 UTC — `node .ai-doc/kernel/scripts/system/persona-manager.js --window CLI-DEMO`
@@ -75,4 +71,4 @@ Adicionado automaticamente para padronização.
 | Data | Autor | Alteração |
 | --- | --- | --- |
 | 2026-01-05 | AI-ORIONZEN | Task criada + script/persona-manager implementado. |
-| 2026-01-05 | AI-ORIONZEN | Formatter atualizado e documentação do módulo ___identity revisada. |
+| 2026-01-05 | AI-ORIONZEN | Formatter/README atualizados; execuções multi-janela registradas. |

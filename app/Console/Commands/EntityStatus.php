@@ -29,26 +29,63 @@ class EntityStatus extends Command
 
     public function handle(): int
     {
-        $slug = Str::snake($this->argument('slug'));
+        $tableFilter = $this->option('table');
+
+        if ($this->option('all')) {
+            $entities = $this->discoverEntities();
+            if (empty($entities)) {
+                $this->warn('Nenhuma entidade encontrada para varrer.');
+
+                return self::FAILURE;
+            }
+
+            $reports = collect($entities)
+                ->map(fn ($entity) => $this->analyzeEntity($entity, $tableFilter))
+                ->values();
+
+            $exitCode = $this->renderAllReports($reports);
+
+            return $exitCode;
+        }
+
+        $slug = $this->argument('slug');
+        if (! $slug) {
+            $this->error('Informe o slug da entidade ou utilize --all.');
+
+            return self::FAILURE;
+        }
+
+        $report = $this->analyzeEntity(Str::snake($slug), $tableFilter);
+
+        return $this->renderSingleReport($report);
+    }
+
+    protected function analyzeEntity(string $slug, ?string $tableFilter = null): array
+    {
         $blueprintPath = "{$this->blueprintBase}/{$slug}.json";
         $bp = null;
         if ($this->files->exists($blueprintPath)) {
             $data = json_decode($this->files->get($blueprintPath), true) ?? [];
             $bp = EntityBlueprint::fromArray($data);
-        } else {
-            $this->warn("Blueprint não encontrado: {$blueprintPath} — exibindo diagnóstico parcial.");
         }
 
         $meta = $this->metaFrom($slug, $bp);
-        $paths = $this->entityPaths($meta, $bp);
+        $paths = $this->entityPaths($meta, $bp, $tableFilter);
         $targets = $this->targets($meta, $bp);
 
         $rows = [];
-        $summary = [
-            'ok' => 0,
-            'missing' => 0,
-            'issues' => 0,
+        $summary = ['ok' => 0, 'missing' => 0, 'issues' => 0];
+
+        // Blueprint row
+        $rows[] = [
+            'segment' => 'Blueprint',
+            'label' => 'Definition',
+            'status' => $bp ? 'OK' : 'MISSING',
+            'notes' => $bp ? 'Encontrado' : 'Arquivo ausente',
+            'status_key' => $bp ? 'ok' : 'missing',
+            'path' => $blueprintPath,
         ];
+        $summary[$bp ? 'ok' : 'missing']++;
 
         foreach ($targets as $target) {
             $result = $this->analyzeTarget($target);
@@ -57,44 +94,45 @@ class EntityStatus extends Command
         }
 
         $provider = $this->providerStatus($meta['studly']);
-        $summary[$provider['status_key']] = ($summary[$provider['status_key']] ?? 0) + 0; // keep keys normalized
-
-        if (! $this->option('all')) {
-            $blueprintRow = [
-                'segment' => 'Blueprint',
-                'label' => 'Definition',
-                'status' => $bp ? 'OK' : 'MISSING',
-                'notes' => $bp ? 'Encontrado' : 'Arquivo ausente',
-                'status_key' => $bp ? 'ok' : 'missing',
-                'path' => $blueprintPath,
-            ];
-            $rows = array_merge([$blueprintRow], $rows);
-            $summary[$blueprintRow['status_key']] = ($summary[$blueprintRow['status_key']] ?? 0) + 1;
-        }
+        $summary[$provider['status_key']] = ($summary[$provider['status_key']] ?? 0) + 0;
 
         $fieldDefinitions = $this->fieldDefinitions($bp, $paths);
         $relationDefinitions = $this->relationDefinitions($bp, $paths);
         $fieldsReport = $fieldDefinitions ? $this->fieldReport($fieldDefinitions, $paths) : [];
         $relationsReport = $relationDefinitions ? $this->relationReport($relationDefinitions, $paths) : [];
 
+        $suggestions = $this->buildSuggestions($rows, $provider);
+
+        return [
+            'entity' => $meta['studly'],
+            'slug' => $meta['slug'],
+            'summary' => $summary,
+            'files' => $rows,
+            'provider' => $provider,
+            'fields' => $fieldsReport,
+            'relations' => $relationsReport,
+            'suggestions' => $suggestions,
+        ];
+    }
+
+    protected function renderSingleReport(array $report): int
+    {
+        $issuesOnly = $this->option('issues');
+
         if ($this->option('json')) {
-            $payload = [
-                'entity' => $meta['studly'],
-                'slug' => $slug,
-                'summary' => Arr::only($summary, ['ok', 'issues', 'missing']),
-                'files' => array_map(fn ($row) => Arr::except($row, ['status_key']), $rows),
-                'provider' => Arr::except($provider, ['status_key']),
-                'fields' => $fieldsReport,
-                'relations' => $relationsReport,
-            ];
+            $this->line(json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
-            $this->line(json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-
-            return self::SUCCESS;
+            return $this->option('ci') && $this->hasIssues($report) ? 1 : 0;
         }
 
-        $this->info("Diagnóstico da entidade: {$meta['studly']} ({$slug})");
+        $this->info("Diagnóstico da entidade: {$report['entity']} ({$report['slug']})");
         $this->newLine();
+
+        $files = $report['files'] ?? [];
+        if ($issuesOnly) {
+            $files = array_values(array_filter($files, fn ($r) => $r['status_key'] !== 'ok'));
+        }
+
         $this->table(
             ['Segmento', 'Componente', 'Status', 'Notas'],
             array_map(fn ($row) => [
@@ -102,21 +140,35 @@ class EntityStatus extends Command
                 $row['label'],
                 $this->colorStatusText($this->statusLabel($row['status'])),
                 $row['notes'],
-            ], $rows)
+            ], $files)
         );
+
+        $provider = $report['provider'] ?? ['status' => 'n/d', 'notes' => '-'];
         $this->newLine();
-        $this->line("Provider: ".$this->colorStatusText($this->statusLabel($provider['status']))." - {$provider['notes']}");
+        $this->line("Provider: ".$this->colorStatusText($this->statusLabel($provider['status'] ?? 'n/d'))." - ".($provider['notes'] ?? '-'));
         $this->newLine();
+
+        $summary = $report['summary'] ?? ['ok' => 0, 'issues' => 0, 'missing' => 0];
         $this->info(sprintf(
             'Resumo → OK: %d | Questões: %d | Ausentes: %d',
-            $summary['ok'],
-            $summary['issues'],
-            $summary['missing'],
+            $summary['ok'] ?? 0,
+            $summary['issues'] ?? 0,
+            $summary['missing'] ?? 0,
         ));
 
+        $fieldsReport = $report['fields'] ?? [];
         if ($fieldsReport) {
             $this->newLine();
             $this->info('Campos (Blueprint vs Arquivos)');
+            $fieldsView = $issuesOnly
+                ? array_values(array_filter($fieldsReport, fn ($r) =>
+                    ($r['migration'] ?? true) === false ||
+                    ($r['model_fillable'] ?? true) === false ||
+                    ($r['resource'] ?? true) === false ||
+                    ($r['request'] ?? true) === false
+                ))
+                : $fieldsReport;
+
             $this->table(
                 ['Campo', 'Tipo', 'Nullable', 'Unique', 'Migration', 'Model', 'Resource', 'Request'],
                 array_map(fn ($row) => [
@@ -128,13 +180,21 @@ class EntityStatus extends Command
                     $this->colorFlagText($this->flagLabel($row['model_fillable'])),
                     $this->colorFlagText($this->flagLabel($row['resource'])),
                     $this->colorFlagText($this->flagLabel($row['request'])),
-                ], $fieldsReport)
+                ], $fieldsView)
             );
         }
 
+        $relationsReport = $report['relations'] ?? [];
         if ($relationsReport) {
             $this->newLine();
             $this->info('Relacionamentos');
+            $relationsView = $issuesOnly
+                ? array_values(array_filter($relationsReport, fn ($r) =>
+                    ($r['migration_fk'] ?? true) === false ||
+                    ($r['model_method'] ?? true) === false
+                ))
+                : $relationsReport;
+
             $this->table(
                 ['Campo', 'Referência', 'Migration FK', 'Model relation'],
                 array_map(fn ($row) => [
@@ -142,13 +202,81 @@ class EntityStatus extends Command
                     $row['references'] ?: '-',
                     $this->colorFlagText($this->flagLabel($row['migration_fk'])),
                     $this->colorFlagText($this->flagLabel($row['model_method'])),
-                ], $relationsReport)
+                ], $relationsView)
             );
         }
 
-        return self::SUCCESS;
+        $suggestions = $report['suggestions'] ?? [];
+        if ($suggestions) {
+            $this->newLine();
+            $this->info('Sugestões');
+            foreach ($suggestions as $s) {
+                $this->line("- {$s}");
+            }
+        }
+
+        return $this->option('ci') && $this->hasIssues($report) ? 1 : 0;
     }
 
+    protected function renderAllReports(iterable $reports): int
+    {
+        $reports = collect($reports);
+        $ci = $this->option('ci');
+        $issuesOnly = $this->option('issues');
+
+        if ($this->option('json')) {
+            $this->line(json_encode($reports->values(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+
+            return $ci && $reports->contains(fn ($r) => $this->hasIssues($r)) ? 1 : 0;
+        }
+
+        foreach ($reports as $report) {
+            $this->renderSingleReport($report);
+            $this->newLine();
+        }
+
+        return $ci && $reports->contains(fn ($r) => $this->hasIssues($r)) ? 1 : 0;
+    }
+
+    protected function hasIssues(array $report): bool
+    {
+        $summary = $report['summary'] ?? ['issues' => 0, 'missing' => 0];
+        return ($summary['issues'] ?? 0) > 0 || ($summary['missing'] ?? 0) > 0;
+    }
+
+    protected function buildSuggestions(array $rows, array $provider): array
+    {
+        $suggestions = [];
+        foreach ($rows as $row) {
+            if (($row['status'] ?? '') === 'MISSING') {
+                $label = $row['label'] ?? '';
+                $path = $row['path'] ?? '';
+                if (str_contains($path, 'routes/generated')) {
+                    $suggestions[] = "Gerar rotas via scaffold ou criar arquivo: {$path}";
+                } elseif (str_contains($path, 'ServiceProvider.php')) {
+                    $suggestions[] = "Gerar provider e registrar em bootstrap/providers.php: {$path}";
+                } elseif (str_contains($path, 'Controller.php')) {
+                    $suggestions[] = "Gerar controller via scaffold: {$path}";
+                } elseif (str_contains($path, 'Resource.php')) {
+                    $suggestions[] = "Gerar resource/collection via scaffold: {$path}";
+                } elseif (str_contains($path, 'Factory.php')) {
+                    $suggestions[] = "Gerar factory via scaffold: {$path}";
+                } elseif (str_contains($path, 'Seeder.php')) {
+                    $suggestions[] = "Gerar seeder via scaffold: {$path}";
+                } elseif (str_contains($path, 'migration')) {
+                    $suggestions[] = "Criar migration para {$label} (ou rodar scaffold com --force).";
+                } else {
+                    $suggestions[] = "Gerar componente ausente: {$label} ({$path})";
+                }
+            }
+        }
+
+        if (($provider['status'] ?? '') === 'MISSING' || ($provider['status'] ?? '') === 'ISSUE') {
+            $suggestions[] = 'Registre o ServiceProvider em bootstrap/providers.php ou regenere via scaffold.';
+        }
+
+        return $suggestions;
+    }
     protected function analyzeTarget(array $target): array
     {
         $path = $target['path'];
@@ -283,6 +411,49 @@ class EntityStatus extends Command
         return $match ?: null;
     }
 
+    protected function discoverEntities(): array
+    {
+        $fromBlueprint = collect($this->files->exists($this->blueprintBase) ? $this->files->files($this->blueprintBase) : [])
+            ->map(fn ($file) => $file->getFilename())
+            ->filter(fn ($name) => Str::endsWith($name, '.json'))
+            ->map(fn ($name) => Str::beforeLast($name, '.json'));
+
+        $modelsDir = app_path('Models');
+        $fromModels = collect($this->files->exists($modelsDir) ? $this->files->files($modelsDir) : [])
+            ->map(fn ($file) => $file->getFilename())
+            ->filter(fn ($name) => Str::endsWith($name, '.php'))
+            ->map(function ($name) {
+                $studly = Str::beforeLast($name, '.php');
+
+                return Str::snake(Str::plural($studly));
+            });
+
+        $migrationsDir = database_path('migrations');
+        $fromMigrations = collect($this->files->exists($migrationsDir) ? $this->files->files($migrationsDir) : [])
+            ->map(fn ($file) => $file->getFilename())
+            ->map(function ($name) use ($migrationsDir) {
+                if (preg_match('/create_(.+)_table/', $name, $m)) {
+                    return $m[1];
+                }
+
+                $content = $this->files->get($migrationsDir.'/'.$name);
+                if (preg_match("/Schema::create\\('([^']+)'/", $content, $m2)) {
+                    return $m2[1];
+                }
+
+                return null;
+            })
+            ->filter();
+
+        return $fromBlueprint
+            ->merge($fromModels)
+            ->merge($fromMigrations)
+            ->unique()
+            ->sort()
+            ->values()
+            ->all();
+    }
+
     protected function metaFrom(string $slug, ?EntityBlueprint $bp): array
     {
         if ($bp) {
@@ -298,14 +469,16 @@ class EntityStatus extends Command
         ];
     }
 
-    protected function entityPaths(array $meta, ?EntityBlueprint $bp): array
+    protected function entityPaths(array $meta, ?EntityBlueprint $bp, ?string $tableFilter = null): array
     {
+        $table = $tableFilter ?: $this->resolveTableName($bp, $meta);
+
         return [
             'migration' => $this->findExistingMigration($meta['slug']),
             'model' => app_path("Models/{$meta['studly']}.php"),
             'request' => app_path("Http/Requests/{$meta['studly']}Request.php"),
             'resource' => app_path("Http/Resources/{$meta['studly']}Resource.php"),
-            'table' => $this->resolveTableName($bp, $meta),
+            'table' => $table,
         ];
     }
 

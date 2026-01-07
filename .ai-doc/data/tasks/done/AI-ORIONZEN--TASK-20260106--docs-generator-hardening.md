@@ -12,6 +12,9 @@ epic_id: EPIC-2026-WAVE-1-AI-GAARA
 > **Criado em**: 2026-01-06 | **Solicitante**: Junio Vitorino  
 > **Resumo**: Evoluir `generate-docs` e os scripts auxiliares para garantir modo teste/prod robusto, frontmatter consistente e limpeza de placeholders antes de publicar `/docs`.
 
+## 🎯 Objetivo
+Garantir que o pipeline `generate-docs` opere de forma segura nos modos teste/prod, validando configurações obrigatórias, adicionando metadados mínimos e eliminando placeholders antes de publicar a documentação.
+
 ## Contexto
 O script atual copia a estrutura-modelo, mas não reforça metadados mínimos, não remove arquivos placeholder (0 B) e não injeta `last_updated`. Também não havia parâmetro explícito de modo, o que já começamos a resolver. Esta task consolida o fortalecimento completo: validar config obrigatória, acrescentar pós-processamento (frontmatter, timestamps), avisar sobre arquivos vazios e documentar o fluxo no README do módulo ___core.
 
@@ -56,8 +59,12 @@ Sem análise exclusiva; itens levantados no plano AI-OrionZen.
 - 2026-01-06 22:50 UTC — `npm run ai:gen-docs -- --mode=test` gerou snapshot em `docs-new/` com pós-processamento registrado no console (ver log acima); README/tool atualizados descrevendo o fluxo.
 - Aproveitar para revisar scripts auxiliares (`build-tech-stack-*`, `import-*`) e garantir que respeitam o modo selecionado.
 
+## 📜 Histórico
+| Data | Autor | Descrição |
+| --- | --- | --- |
+| 2026-01-06 | AI-ORIONZEN | Modos e pós-processamento adicionados ao `generate-docs`; README/tool atualizados. |
+| 2026-01-07 | AI-ORIONZEN | Task documentada com Objetivo e Histórico seguindo template. |
 
 ## 🛠 Plano de Implementação
 
 - [x] Tarefa concluída (Plano migrado ou não registrado originalmente).
-
