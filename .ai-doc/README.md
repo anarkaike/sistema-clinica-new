@@ -44,13 +44,14 @@
 
 1) Leia `ai-instructions.md` (artefato compilado).  
 2) Só rode scripts se precisar (ver abaixo).  
-3) Responda no formato curto: explicação (3–5 linhas) + referências @filepath#Lx-Ly + próximos passos (opcional).
+3) **Sempre gere respostas via `npm run ai:reply`** — ele sincroniza personas/contexto automaticamente e chama o formatter oficial. Nunca responda manualmente.
 
 ### Scripts principais (quando usar)
 * `npm run ai:bootstrap` — apenas se estrutura/caches quebrados ou pedido do usuário.  
 * `npm run ai:build` — após editar módulos/ai-instructions.  
 * `node .ai-doc/kernel/scripts/system/reset-kernel.js` — limpa tasks/caches/credenciais ao replantar a `.ai-doc` em novo projeto.  
-* `npm run ai:response:<template>` — para formatar resposta.  
+* `npm run ai:reply` — wrapper oficial (força formatter + sync).  
+* `npm run ai:response:<template>` — uso interno/avançado (já incluso no wrapper).  
 * `npm run ai:health` — checar kernel/identidades.
 
 > 💡 **Watcher automático (Tempo Real)**  

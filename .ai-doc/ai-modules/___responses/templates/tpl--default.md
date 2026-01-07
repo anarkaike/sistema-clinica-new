@@ -28,6 +28,8 @@ description: Resposta completa para coding/tasks explicativas.
 - 💡 **Recomendados:** {{QUALITY_SENSORS_OPTIONAL}}
 - 📍 **Tipo de entrega:** {{QUALITY_DELIVERY_TYPE}}
 - 📝 **Notas:** {{QUALITY_SENSORS_NOTES}}
+- 🧪 **Bundle / Execução:** {{QUALITY_SENSORS_BUNDLE}}
+- 🧾 **Resumo AI-Sensors:** {{QUALITY_SENSORS_MATRIX}}
 
 ---
 

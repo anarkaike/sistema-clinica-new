@@ -2,6 +2,46 @@
   "current_version": "1.5.0",
   "versions": [
     {
+      "version": "1.5.4",
+      "type": "feature",
+      "name": "Piloto Financeiro · Outbox e Consumo de Créditos",
+      "description": "<p>Concluímos o piloto do bounded context Financeiro alinhado ao modelo Domain/Application/Infrastructure validado na Agenda.</p><ul><li><strong>Eventos persistidos:</strong> <code>SaleRegistered</code> e <code>PaymentCaptured</code> passam pelo novo <code>finance_event_outbox</code> com listeners dedicados.</li><li><strong>Consumo de créditos:</strong> Agendamentos que recebem <code>sale_item_id</code> agora descontam saldo com locking pessimista e registram telemetria.</li><li><strong>Observabilidade:</strong> Sensores <code>integration_external/insights_bundle</code> executados com lint report, dashboard e snapshot de erros atualizados.</li></ul>",
+      "date": "2026-01-07T04:25:00Z",
+      "modules": [
+        {
+          "name": "Financeiro",
+          "files": [
+            {
+              "name": "BusinessObserver.php",
+              "description": "Normaliza criação de BusinessUnit padrão com e-mail/contatos obrigatórios, evitando falhas em testes.",
+              "path": "app/Observers/BusinessObserver.php"
+            },
+            {
+              "name": "WriteSaleRegisteredToOutbox.php / WritePaymentCapturedToOutbox.php",
+              "description": "Listeners que persistem eventos financeiros no outbox.",
+              "path": "app/Listeners/Finance/"
+            },
+            {
+              "name": "finance_event_outbox migration",
+              "description": "Tabela dedicada para armazenar eventos financeiros até o dispatcher externo.",
+              "path": "database/migrations/2026_01_06_231000_create_finance_event_outbox_table.php"
+            },
+            {
+              "name": "BookAppointmentConsumesSaleItemTest.php",
+              "description": "Teste de regressão assegurando consumo de créditos em agendamentos com sale_item.",
+              "path": "tests/Feature/Agenda/BookAppointmentConsumesSaleItemTest.php"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "AI-JAY",
+          "role": "AI Assistant"
+        }
+      ]
+    },
+    {
       "version": "1.5.3",
       "type": "documentation",
       "name": "Automação da Tech Stack em /docs",

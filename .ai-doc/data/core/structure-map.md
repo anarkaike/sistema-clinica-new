@@ -30,7 +30,7 @@ description: Fonte única sobre onde guardar e como consumir dados, templates e 
 | Local | Tipo | Como usar |
 | --- | --- | --- |
 | `ai-modules/___templates/assets/` | Templates de docs/tasks/análises | Copiar antes de criar novos arquivos.
-| `ai-modules/___responses/templates/` | Templates de resposta (default, minimal, bugfix, proposal) | Usar formatter `npm run ai:response:<template>` ou preencher manualmente.
+| `ai-modules/___responses/templates/` | Templates de resposta (default, minimal, bugfix, proposal) | Nunca usar manualmente; rode `npm run ai:reply` (wrapper oficial) para gerar respostas.
 | `ai-modules/___responses/_partial-*.md` | Header/Footer oficiais | Não responder sem esses blocos.
 
 ## 4. Fluxo Operacional (Diagnóstico → Entrega)
@@ -55,7 +55,8 @@ description: Fonte única sobre onde guardar e como consumir dados, templates e 
 | `npm run ai:bootstrap` | Boot completo (queue + validações + scanners).
 | `npm run ai:build` | Recompila `ai-instructions` e propaga para IDEs.
 | `npm run ai:health` | Lint + validação de identidades/paths.
-| `npm run ai:response:<template>` | Formatter oficial (default/minimal/bugfix/proposal).
+| `npm run ai:reply` | Wrapper oficial: sincroniza personas/contexto e chama o formatter.  
+| `npm run ai:response:<template>` | Uso avançado (já embutido no wrapper).
 | `node .ai-doc/kernel/scripts/system/read-memory.js` | Snapshot de memória.
 | `node .ai-doc/kernel/scripts/reports/analyze-project.js` | Scanner de projeto.
 

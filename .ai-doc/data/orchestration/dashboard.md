@@ -1,7 +1,7 @@
 ---
 title: Painel de Batimentos — Orquestração de Corações
 version: 0.2.0
-updated_at: 2026-01-07T02:37:09.382Z
+updated_at: 2026-01-07T04:51:36.478Z
 ---
 
 # 📊 Dashboard — Estado dos Corações
@@ -10,7 +10,7 @@ updated_at: 2026-01-07T02:37:09.382Z
 - **Corações ativos:** 2 / 8
 - **Watcher / Auto-mode:** 🟢 Ativo (scope: timer 30m)
 - **Último heartbeat:** 2026-01-06T20:29:55.266Z
-- **Presence atual:** AI-JAY @ Windsurf (focused)
+- **Presence atual:** AI-JAY @ auto-ritual (focused)
 
 ## 2) Batimentos (Playbooks)
 | Heart | Persona ↔ Janela | Status | Cadência | Ritual |

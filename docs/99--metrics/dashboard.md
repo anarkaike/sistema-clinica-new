@@ -1,10 +1,10 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 1/6/2026, 11:37:20 PM
+**Gerado em:** 1/7/2026, 1:51:49 AM
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
-**Tasks em Progresso:** 8
+**Tasks em Progresso:** 7
 
 > Este painel é gerado automaticamente pelo script `kernel/scripts/reports/generate-dashboard.js`.
 
@@ -16,9 +16,9 @@
 ---
 
 ## 📊 Resumo Executivo
-- **Tasks ativas**: 8
+- **Tasks ativas**: 7
 - **Owners ativos**: 2
-- **Status principais**: in_progress (4), done (4)
+- **Status principais**: in_progress (4), done (3)
 
 ---
 
@@ -26,7 +26,7 @@
 ```mermaid
 pie title Distribuição por Status
   "in_progress" : 4
-  "done" : 4
+  "done" : 3
 ```
 
 ---
@@ -69,11 +69,23 @@ pie title Distribuição por Status
 ---
 
 ## 📝 Detalhamento das Entregas
-### AI-JAY--TASK-20260106--kernel-higienizacao-operacional
+### AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend
+- Status: **in_progress**
+- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-ai-kernel-hardening
+- Atualizado em: 1/7/2026, 1:51:11 AM
+- Arquivo: `AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md`
+
+### AI-JAY--TASK-20260106--financeiro-piloto
 - Status: **in_progress**
 - Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 1/6/2026, 11:30:48 PM
-- Arquivo: `AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md`
+- Atualizado em: 1/7/2026, 1:38:30 AM
+- Arquivo: `AI-JAY--TASK-20260106--financeiro-piloto.md`
+
+### AI-JAY--TASK-20260107--playwright-changelog
+- Status: **in_progress**
+- Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 1/7/2026, 12:20:01 AM
+- Arquivo: `AI-JAY--TASK-20260107--playwright-changelog.md`
 
 ### AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup
 - Status: **done**
@@ -87,12 +99,6 @@ pie title Distribuição por Status
 - Atualizado em: 1/6/2026, 11:26:52 PM
 - Arquivo: `AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md`
 
-### AI-JAY--TASK-20260106--financeiro-piloto
-- Status: **in_progress**
-- Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 1/6/2026, 11:09:46 PM
-- Arquivo: `AI-JAY--TASK-20260106--financeiro-piloto.md`
-
 ### AI-ORIONZEN--TASK-20260106--docs-paths-ssot
 - Status: **done**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
@@ -105,18 +111,6 @@ pie title Distribuição por Status
 - Atualizado em: 1/6/2026, 10:33:46 PM
 - Arquivo: `AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md`
 
-### AI-ORIONZEN--TASK-20260105--qualidade-proativa
-- Status: **done**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: medium
-- Atualizado em: 1/6/2026, 10:06:35 PM
-- Arquivo: `AI-ORIONZEN--TASK-20260105--qualidade-proativa.md`
-
-### AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos
-- Status: **in_progress**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high
-- Atualizado em: 1/6/2026, 4:50:20 PM
-- Arquivo: `AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md`
-
 
 ---
 
@@ -125,11 +119,11 @@ RAW_LOGS:
 {
   "statusCounts": {
     "in_progress": 4,
-    "done": 4
+    "done": 3
   },
   "ownerCounts": {
     "AI-JAY (Junio Vitorino)": 2,
-    "AI-ORIONZEN (Junio Vitorino)": 6
+    "AI-ORIONZEN (Junio Vitorino)": 5
   }
 }
 -->

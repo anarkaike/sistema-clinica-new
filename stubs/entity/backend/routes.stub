@@ -1,3 +1,5 @@
+<?php
+
 Route::middleware(['auth:sanctum', 'tenant'])
     ->prefix('api')
     ->name('{{ slug }}.')

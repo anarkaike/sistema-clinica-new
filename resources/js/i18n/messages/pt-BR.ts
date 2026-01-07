@@ -142,6 +142,18 @@ export default {
   filters: { title: 'Filtros', clearAll: 'Limpar filtros', clear: 'Limpar', searchPlaceholder: 'Buscar...', noneActive: 'Nenhum filtro ativo', selectCategoryHint: 'Selecione uma categoria ao lado para começar', summary: 'Resumo', period: 'Período', dermatology: 'Dermatologia', aesthetic: 'Estética', select: 'Selecionar' },
   avatar: { profile: 'Perfil', settings: 'Configurações', logout: 'Sair' },
   appearance: { light: 'Claro', dark: 'Escuro' },
+  settings: {
+    tabs: {
+      proceduresCategory: 'Categorias de Procedimentos'
+    },
+    proceduresCategory: {
+      create_button: 'Cadastrar novo',
+      create_title: 'Nova categoria de procedimento',
+      create_subtitle: 'Organize seus procedimentos por categoria',
+      edit_title: 'Editar categoria de procedimento',
+      edit_subtitle: 'Atualize as informações da categoria'
+    }
+  },
   period: {
     today: 'Hoje',
     yesterday: 'Ontem',
@@ -1071,7 +1083,7 @@ export default {
     performedCount: '{count} procedimentos realizados'
   },
 
-// ... (rest of the code remains the same)
+  // ... (rest of the code remains the same)
 
   common: {
     name: 'Nome',

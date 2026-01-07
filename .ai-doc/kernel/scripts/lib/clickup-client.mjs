@@ -1,8 +1,8 @@
 import { resolveListId, getClickupToken } from './clickup-config.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import FormData from 'form-data';
 import axios from 'axios';
+import FormData from 'form-data';
 
 async function request({ path, method = 'GET', body, token = getClickupToken() }) {
     if (!token) {
@@ -60,8 +60,7 @@ export async function attachFile({ taskId, fileName, filePath, token }) {
     }
 
     const form = new FormData();
-    const stream = fs.createReadStream(filePath);
-    form.append('attachment', stream, fileName || path.basename(filePath));
+    form.append('attachment', fs.createReadStream(filePath), fileName || path.basename(filePath));
 
     const response = await axios.post(
         `https://api.clickup.com/api/v2/task/${taskId}/attachment`,
