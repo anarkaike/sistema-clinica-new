@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏥 Alpha Clinic Dashboard
+# 🏥 Alpha Clinic
 ### Sistema de Gestão de Clínicas [SaaS Multi-Tenant](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)
 
 [![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](docs/55--tech-stack/laravel.md)
