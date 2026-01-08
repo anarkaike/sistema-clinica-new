@@ -6,8 +6,10 @@ const isCI = !!process.env.CI;
 const envWorkerCount = process.env.PLAYWRIGHT_WORKERS
   ? Math.max(1, Number.parseInt(process.env.PLAYWRIGHT_WORKERS, 10) || 1)
   : undefined;
+// Local: 1 worker para evitar sobrecarga do servidor
+// CI: até 2 workers para balancear velocidade e estabilidade
 const defaultWorkers = envWorkerCount
-  || (isCI ? Math.max(1, Math.min(4, Math.floor(cpuCount / 2))) : Math.max(1, Math.floor(cpuCount * 0.75)));
+  || (isCI ? Math.min(2, Math.max(1, Math.floor(cpuCount / 2))) : 1);
 const serverHost = process.env.PLAYWRIGHT_SERVER_HOST || '127.0.0.1';
 const serverPort = Number.parseInt(process.env.PLAYWRIGHT_SERVER_PORT || '8000', 10);
 const serverUrl = `http://${serverHost}:${serverPort}`;
@@ -26,16 +28,19 @@ const shouldSkipWebServer = process.env.PLAYWRIGHT_SKIP_WEBSERVER === 'true';
 export default defineConfig({
   testDir: './tests/playwright',
 
-  // Timeout configurável por ambiente (maior em CI para estabilidade)
-  timeout: isCI ? 60_000 : 30_000,
+  // Timeout configurável por ambiente
+  timeout: isCI ? 90_000 : 60_000,
+
+  // Global setup para preparar ambiente (seeds, health check)
+  globalSetup: './tests/playwright/global-setup.ts',
 
   // Timeout para expect (assertions)
   expect: {
     timeout: 10_000, // Aumentado para dar mais tempo para elementos aparecerem
   },
 
-  // Executar testes em paralelo
-  fullyParallel: !isCI,
+  // Executar testes em série localmente para evitar sobrecarga
+  fullyParallel: isCI,
 
   // Falhar o build no CI se você deixar test.only no código
   forbidOnly: !!process.env.CI,
@@ -108,14 +113,17 @@ export default defineConfig({
     },
   ],
 
-  // Servidor web para desenvolvimento (opcional)
-  // Usa --env=testing para carregar .env.testing durante os testes E2E
+  // Servidor web para desenvolvimento
+  // Apenas Laravel backend - Vite deve ser iniciado manualmente ou já estar rodando
+  // Isso evita conflitos de porta e simplifica o setup
   webServer: shouldSkipWebServer
     ? undefined
     : {
-        command: `php artisan serve --host=${serverHost} --port=${serverPort} --env=testing --no-interaction`,
-        url: serverUrl,
-        reuseExistingServer: process.env.PLAYWRIGHT_REUSE_SERVER === 'true' || !isCI,
-        timeout: 120 * 1000,
-      },
+      command: `php artisan serve --host=${serverHost} --port=${serverPort} --env=testing --no-interaction`,
+      url: serverUrl,
+      reuseExistingServer: !isCI,
+      timeout: 120_000,
+      stdout: 'pipe',
+      stderr: 'pipe',
+    },
 });

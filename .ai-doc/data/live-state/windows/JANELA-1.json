@@ -2,18 +2,24 @@
   "window_id": "JANELA-1",
   "active_session": {
     "persona": "AI-INUYASHA",
+    "session_id": "AI-INUYASHA-JANELA-1-1767845343684",
+    "assigned_at": "2026-01-08T04:09:03.681Z",
+    "last_seen": "2026-01-08T04:09:03.681Z",
+    "status": "active",
+    "mode": "forced",
+    "dev": "unknown-dev",
+    "updated_at": "2026-01-08T04:09:03.692Z"
+  },
+  "last_session": {
+    "persona": "AI-INUYASHA",
     "session_id": "AI-INUYASHA-JANELA-1-1767704748214",
     "assigned_at": "2026-01-06T23:17:26.901Z",
     "last_seen": "2026-01-06T23:17:26.901Z",
     "status": "active",
     "mode": "keep",
     "dev": "Junio Vitorino",
-    "updated_at": "2026-01-06T23:17:26.905Z"
-  },
-  "last_session": {
-    "persona": "AI-JAY",
-    "session_id": "AI-JAY-JANELA-1-1767652361635",
-    "closed_at": "2026-01-06T13:05:30.629Z"
+    "updated_at": "2026-01-06T23:17:26.905Z",
+    "ended_at": "2026-01-08T04:09:03.692Z"
   },
   "history": [
     {
@@ -26,7 +32,18 @@
       "dev": "Junio Vitorino",
       "updated_at": "2026-01-06T13:03:41.867Z",
       "closed_at": "2026-01-06T13:05:30.629Z"
+    },
+    {
+      "persona": "AI-INUYASHA",
+      "session_id": "AI-INUYASHA-JANELA-1-1767704748214",
+      "assigned_at": "2026-01-06T23:17:26.901Z",
+      "last_seen": "2026-01-06T23:17:26.901Z",
+      "status": "active",
+      "mode": "keep",
+      "dev": "Junio Vitorino",
+      "updated_at": "2026-01-06T23:17:26.905Z",
+      "ended_at": "2026-01-08T04:09:03.692Z"
     }
   ],
-  "updated_at": "2026-01-06T23:17:26.905Z"
+  "updated_at": "2026-01-08T04:09:03.692Z"
 }

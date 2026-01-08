@@ -46,6 +46,22 @@ Worker teardown timeout of 30000ms exceded.
 - [x] Confirmar se `PLAYWRIGHT_SKIP_WEBSERVER=true` exige subir servidor manualmente e documentar no README do teste. *(seção adicionada em `tests/playwright/README.md`)*
 - [ ] Reexecutar `npm run test:changelog` e anexar saída verde + screenshots atualizados.
 
+## ⚠️ Bloqueios Identificados (2026-01-08)
+
+### 1. Erro de Sintaxe Vue (CORRIGIDO ✅)
+- **Arquivo**: `NotificationsSettingsTab.vue`
+- **Problema**: `<script setup>` sem `lang="ts"` mas usando sintaxe TypeScript
+- **Correção**: Adicionado `lang="ts"` ao script tag
+
+### 2. Vite Dev Server Necessário (DOCUMENTADO ✅)
+- **Problema**: Frontend requer Vite dev server para renderizar
+- **Solução**: Rodar `npm run dev` em paralelo com `php artisan serve`
+
+### 3. Performance sob Carga Paralela (PENDENTE)
+- **Problema**: Múltiplos workers Playwright sobrecarregam o servidor
+- **Sintoma**: Timeouts em `/api/test/changelog/reset` e `/login`
+- **Sugestão**: Reduzir workers (`--workers=1`) ou usar servidor mais robusto
+
 ## DoD
 - Testes `changelog-switches-isolation.spec.ts` passam localmente (sem intervenção manual).
 - Logs do setup instruem claramente quando o backend não está ativo.

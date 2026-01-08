@@ -56,6 +56,10 @@ const IGNORE_DIRS = new Set([
     '.ai-doc/data/self-audit',
     '.ai-doc/data/scrum',
     '.ai-doc/data/reports/dashboard-images',
+    '.ai-doc/data/analysis/findings',
+    '.ai-doc/data/tasks/done',
+    '.ai-doc/data/reports/self-evolution',
+    'scripts/lib/scanners',
 ]);
 
 const TEXT_EXTENSIONS = new Set([

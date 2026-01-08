@@ -18,5 +18,7 @@ Catálogo de actions e spaces do módulo core. Sempre que criar ou renomear um t
 | `tool--sys-gen-structure.md` | Action | Regenerar `/docs` a partir do modelo semântico. | `node .ai-doc/kernel/scripts/docs/generate-docs.js` |
 | `tool--sys-migrate-refs.md` | Action | Ajustar links/nomenclaturas após renomeações. | `node .ai-doc/kernel/scripts/migrations/migrate-references.js` |
 | `tool--sys-migrate-tpl.md` | Action | Preencher `type:` e outros metadados em arquivos legados. | `node .ai-doc/kernel/scripts/migrations/migrate-template-type.js` |
+| `tool--sys-auto-loop.md` | Action | Execução prolongada do agente IA com autonomia estendida. | `npm run ai:auto`, `.ai-doc/kernel/scripts/system/auto-mode.js` |
+| `tool--sys-scan-paths.md` | Action | Scanner de paths legados para auditoria de referências. | `node .ai-doc/kernel/scripts/docs/scan-legacy-paths.mjs` |
 
 > 💡 Use SEMPRE os nomes acima (prefixo `tool--`). Isso mantém o kernel coerente com o padrão atual dos módulos e das IDEs.

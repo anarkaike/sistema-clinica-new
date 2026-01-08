@@ -172,31 +172,67 @@ Veja exemplos completos em:
 - `services/service-create-modal.spec.ts` - Exemplo usando novos padrões
 - `auth/login-register.spec.ts` - Exemplo de testes de autenticação
 
-## ⚠️ Requisitos de Backend
+## 🚀 Início Rápido (Novo!)
 
-### Testes Changelog (`npm run test:changelog`)
-
-Os testes de changelog requerem que o backend Laravel esteja rodando **antes** de executar a suíte:
+A partir de agora, basta executar:
 
 ```bash
-# Terminal 1: Iniciar o backend
-php artisan serve --host=127.0.0.1 --port=8000
-
-# Terminal 2: Executar os testes
 npm run test:changelog
 ```
 
-**Variáveis de ambiente importantes:**
-- `PLAYWRIGHT_BASE_URL` — URL do backend (padrão: `http://localhost:8000`)
-- `PLAYWRIGHT_SKIP_WEBSERVER=true` — Indica que o servidor deve ser iniciado manualmente
+O Playwright irá **automaticamente**:
+1. ✅ Iniciar o backend Laravel (`php artisan serve`)
+2. ✅ Iniciar o Vite dev server (`npm run dev`)
+3. ✅ Executar seeders se necessário
+4. ✅ Rodar os testes com 1 worker (evita sobrecarga)
 
-**Erros comuns:**
-- `net::ERR_CONNECTION_REFUSED` → Backend não está rodando
-- `Timeout 10000ms exceeded` → Backend lento ou indisponível
-- `Worker teardown timeout` → Testes travaram aguardando resposta
+### Modo Manual (opcional)
 
-**Health Check automático:**
-O setup (`auth.setup.ts`) verifica automaticamente se o backend está acessível em `/login` antes de prosseguir. Se falhar, uma mensagem clara será exibida com instruções.
+Se preferir controlar os servidores manualmente:
+
+```bash
+# Terminal 1: Backend
+php artisan serve --host=127.0.0.1 --port=8000
+
+# Terminal 2: Vite
+npm run dev
+
+# Terminal 3: Testes (pula auto-start)
+PLAYWRIGHT_SKIP_WEBSERVER=true npm run test:changelog
+```
+
+## ⚙️ Configurações Otimizadas
+
+| Configuração | Local | CI |
+| :--- | :---: | :---: |
+| Workers | 1 | 2 |
+| Timeout | 60s | 90s |
+| Paralelo | Não | Sim |
+| Retry | 0 | 2 |
+
+**Variáveis de ambiente:**
+- `PLAYWRIGHT_WORKERS` — Número de workers (padrão: 1 local, 2 CI)
+- `PLAYWRIGHT_SKIP_WEBSERVER=true` — Não auto-iniciar servidores
+- `PLAYWRIGHT_RUN_SEEDS=false` — Não executar seeders automaticamente
+- `PLAYWRIGHT_SKIP_VITE=true` — Não verificar Vite (usar build de produção)
+
+## ⚠️ Troubleshooting
+
+### Erros comuns e soluções
+
+| Erro | Causa | Solução |
+| :--- | :--- | :--- |
+| `net::ERR_CONNECTION_REFUSED` | Backend não rodando | Aguarde auto-start ou inicie manualmente |
+| `Selector timeout` | Frontend não hidratou | Verifique se Vite está rodando |
+| `Worker teardown timeout` | Servidor sobrecarregado | Use `--workers=1` |
+| `Seeders failed` | Banco não migrado | Execute `php artisan migrate` |
+
+### Health Check automático
+
+O `global-setup.ts` verifica automaticamente:
+- Backend Laravel disponível em `/login`
+- Vite dev server disponível em `:5173`
+- Executa seeders se necessário
 
 ---
 

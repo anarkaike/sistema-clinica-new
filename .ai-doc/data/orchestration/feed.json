@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-01-08T01:55:03.044Z",
+  "generated_at": "2026-01-08T04:09:16.347Z",
   "hearts": [
     {
       "id": "Heart-01 · Neon Pulse",
@@ -68,15 +68,15 @@
       "windowId": "JANELA-1",
       "active": {
         "persona": "AI-INUYASHA",
-        "session_id": "AI-INUYASHA-JANELA-1-1767704748214",
-        "assigned_at": "2026-01-06T23:17:26.901Z",
-        "last_seen": "2026-01-06T23:17:26.901Z",
+        "session_id": "AI-INUYASHA-JANELA-1-1767845343684",
+        "assigned_at": "2026-01-08T04:09:03.681Z",
+        "last_seen": "2026-01-08T04:09:03.681Z",
         "status": "active",
-        "mode": "keep",
-        "dev": "Junio Vitorino",
-        "updated_at": "2026-01-06T23:17:26.905Z"
+        "mode": "forced",
+        "dev": "unknown-dev",
+        "updated_at": "2026-01-08T04:09:03.692Z"
       },
-      "updatedAt": "2026-01-06T23:17:26.905Z"
+      "updatedAt": "2026-01-08T04:09:03.692Z"
     },
     {
       "windowId": "JANELA-2",
@@ -107,15 +107,15 @@
       "windowId": "cursor-1",
       "active": {
         "persona": "AI-STRANGE",
-        "session_id": "AI-STRANGE-cursor-1-1767726229936",
-        "assigned_at": "2026-01-06T23:17:00.874Z",
-        "last_seen": "2026-01-06T23:17:00.874Z",
+        "session_id": "AI-STRANGE-cursor-1-1767845345218",
+        "assigned_at": "2026-01-08T04:09:05.217Z",
+        "last_seen": "2026-01-08T04:09:05.217Z",
         "status": "active",
-        "mode": "keep",
-        "dev": "Junio Vitorino",
-        "updated_at": "2026-01-06T23:17:00.894Z"
+        "mode": "forced",
+        "dev": "unknown-dev",
+        "updated_at": "2026-01-08T04:09:05.218Z"
       },
-      "updatedAt": "2026-01-06T23:17:00.894Z"
+      "updatedAt": "2026-01-08T04:09:05.218Z"
     },
     {
       "windowId": "cursor-2",
@@ -126,29 +126,29 @@
       "windowId": "trae-1",
       "active": {
         "persona": "AI-SIERRA",
-        "session_id": "AI-SIERRA-trae-1-1767726254823",
-        "assigned_at": "2026-01-06T23:17:12.038Z",
-        "last_seen": "2026-01-06T23:17:12.038Z",
+        "session_id": "AI-SIERRA-trae-1-1767845346408",
+        "assigned_at": "2026-01-08T04:09:06.407Z",
+        "last_seen": "2026-01-08T04:09:06.407Z",
         "status": "active",
-        "mode": "keep",
-        "dev": "Junio Vitorino",
-        "updated_at": "2026-01-06T23:17:12.040Z"
+        "mode": "forced",
+        "dev": "unknown-dev",
+        "updated_at": "2026-01-08T04:09:06.409Z"
       },
-      "updatedAt": "2026-01-06T23:17:12.040Z"
+      "updatedAt": "2026-01-08T04:09:06.409Z"
     },
     {
       "windowId": "winds-1",
       "active": {
         "persona": "AI-JAY",
-        "session_id": "AI-JAY-winds-1-1767724853675",
-        "assigned_at": "2026-01-06T23:04:14.925Z",
-        "last_seen": "2026-01-06T23:04:14.925Z",
+        "session_id": "AI-JAY-winds-1-1767843048286",
+        "assigned_at": "2026-01-08T03:30:48.272Z",
+        "last_seen": "2026-01-08T03:30:48.272Z",
         "status": "active",
-        "mode": "keep",
-        "dev": "Junio Vitorino",
-        "updated_at": "2026-01-06T23:04:14.927Z"
+        "mode": "forced",
+        "dev": "unknown-dev",
+        "updated_at": "2026-01-08T03:30:48.287Z"
       },
-      "updatedAt": "2026-01-06T23:04:14.927Z"
+      "updatedAt": "2026-01-08T03:30:48.287Z"
     }
   ],
   "presence": {
@@ -184,15 +184,15 @@
     "sample": []
   },
   "manager_log": [
+    "- Persona: AI-INUYASHA",
+    "- Mode: forced",
+    "## 2026-01-08T04:09:05.217Z",
+    "- Window: cursor-1",
     "- Persona: AI-STRANGE",
-    "- Mode: keep",
-    "## 2026-01-06T23:17:12.038Z",
+    "- Mode: forced",
+    "## 2026-01-08T04:09:06.407Z",
     "- Window: trae-1",
     "- Persona: AI-SIERRA",
-    "- Mode: keep",
-    "## 2026-01-06T23:17:26.901Z",
-    "- Window: JANELA-1",
-    "- Persona: AI-INUYASHA",
-    "- Mode: keep"
+    "- Mode: forced"
   ]
 }

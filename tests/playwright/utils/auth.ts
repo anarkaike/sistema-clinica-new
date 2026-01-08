@@ -6,7 +6,8 @@ import { promises as fs } from 'fs';
  */
 
 /**
- * Realiza login na aplicação
+ * Realiza login na aplicação com retry inteligente
+ * Otimizado para evitar timeouts e melhorar experiência de desenvolvimento
  */
 export async function login(
   page: Page,
@@ -15,28 +16,44 @@ export async function login(
   slug?: string
 ): Promise<void> {
   console.log(`[AUTH] Starting login for email: ${email}, slug: ${slug || 'none'}`);
-  // Navegar para a página de login
+
   const loginUrl = slug ? `/${slug}/login` : '/login';
   console.log(`[AUTH] Navigating to: ${loginUrl}`);
-  try {
-    await page.goto(loginUrl, { waitUntil: 'load', timeout: 30000 });
-  } catch (gotoError) {
-    console.error(`[AUTH] Goto failed: ${gotoError.message}`);
-    await captureLoginArtifacts(page, 'goto-failure');
-    throw gotoError;
+
+  // Navegar com retry
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      await page.goto(loginUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      break;
+    } catch (gotoError: any) {
+      if (attempt === 3) {
+        console.error(`[AUTH] Goto failed after 3 attempts: ${gotoError.message}`);
+        await captureLoginArtifacts(page, 'goto-failure');
+        throw gotoError;
+      }
+      console.warn(`[AUTH] Goto attempt ${attempt}/3 failed, retrying...`);
+      await page.waitForTimeout(2000);
+    }
   }
+
   console.log(`[AUTH] Navigated to URL: ${page.url()}`);
-  await page.waitForLoadState('networkidle', { timeout: 45000 }).catch(() => {
-    console.warn('[AUTH] networkidle load event did not fire within 45s, continuing with hydration fallback');
+
+  // Aguardar hidratação do Vue (mais eficiente que networkidle)
+  await page.waitForFunction(() => {
+    return document.querySelector('[data-cy="login-email"]') !== null;
+  }, { timeout: 30000 }).catch(() => {
+    console.warn('[AUTH] Vue hydration timeout, trying direct selector wait');
   });
 
-  // Aguardar o formulário de login aparecer usando data-cy
+  // Aguardar elementos do formulário em paralelo (mais rápido)
   console.log('[AUTH] Waiting for login form elements');
   try {
-    await page.waitForSelector('[data-cy="login-email"]', { state: 'visible', timeout: 20000 });
-    await page.waitForSelector('[data-cy="login-password"]', { state: 'visible', timeout: 20000 });
-    await page.waitForSelector('[data-cy="login-submit"]', { state: 'visible', timeout: 20000 });
-  } catch (error) {
+    await Promise.all([
+      page.waitForSelector('[data-cy="login-email"]', { state: 'visible', timeout: 15000 }),
+      page.waitForSelector('[data-cy="login-password"]', { state: 'visible', timeout: 15000 }),
+      page.waitForSelector('[data-cy="login-submit"]', { state: 'visible', timeout: 15000 }),
+    ]);
+  } catch (error: any) {
     console.error(`[AUTH] Selector timeout: ${error.message}`);
     await captureLoginArtifacts(page, 'selector-timeout');
     throw error;

@@ -1,2565 +1,5 @@
 [
   {
-    "timestamp": "2026-01-07T22:06:47.942Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 46.11,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.11,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.11,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.11,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.11,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4177.89,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.11,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 46.11,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T22:11:48.168Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 46.2,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.2,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.2,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.2,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.2,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4177.8,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.2,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 46.2,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T22:16:48.381Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 46.28,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.28,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.28,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.28,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.28,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4177.72,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.28,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 46.28,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T22:21:48.581Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 46.36,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.36,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.36,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.36,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.36,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4177.64,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.36,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 46.36,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T22:26:48.816Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 46.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.45,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4177.55,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.45,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 46.45,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T22:31:49.038Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 46.53,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.53,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.53,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.53,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.53,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4177.47,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.53,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 46.53,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T22:36:49.213Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 46.61,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.61,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.61,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.61,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.61,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4177.39,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.61,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 46.61,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T22:41:49.307Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 46.7,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.7,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.7,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.7,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.7,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4177.3,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.7,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 46.7,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T22:46:50.138Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 46.78,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.78,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.78,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.78,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.78,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4177.22,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.78,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 46.78,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T22:51:50.446Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 46.86,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.86,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.86,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.86,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.86,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4177.14,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.86,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 46.86,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T22:56:50.519Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 46.95,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.95,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.95,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 46.95,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.95,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4177.05,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 22.95,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 46.95,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T23:01:50.707Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 47.03,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.03,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.03,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.03,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.03,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4176.97,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.03,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 47.03,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T23:06:50.935Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 47.11,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.11,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.11,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.11,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.11,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4176.89,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.11,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 47.11,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T23:11:51.171Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 47.2,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.2,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.2,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.2,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.2,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4176.8,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.2,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 47.2,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T23:16:51.272Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 47.28,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.28,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.28,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.28,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.28,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4176.72,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.28,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 47.28,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T23:21:51.364Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 47.36,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.36,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.36,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.36,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.36,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4176.64,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.36,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 47.36,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T23:26:51.447Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 47.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.45,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.45,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4176.55,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.45,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 47.45,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T23:31:51.527Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 47.53,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-paths-ssot",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.53,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.53,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--orquestracao-coracoes",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md",
-        "priority": "high",
-        "status": "done",
-        "age_hours": 47.53,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.53,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4176.47,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.53,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 47.53,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T23:36:51.714Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 47.61,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.61,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4176.39,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.61,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 47.61,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T23:41:52.027Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 47.7,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.7,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4176.3,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.7,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 47.7,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T23:46:52.236Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 47.78,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.78,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4176.22,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.78,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 47.78,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T23:51:52.447Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 47.86,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.86,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4176.14,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.86,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 47.86,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-01-07T23:56:52.527Z",
-    "results": [
-      {
-        "id": "AI-JAY--TASK-20260106--financeiro-piloto",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260106--financeiro-piloto.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 47.95,
-        "in_queue": false,
-        "score": 7,
-        "reasons": [
-          "high_priority_flag (+4)",
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107--playwright-changelog",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.95,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-JAY--TASK-20260107-zerar-lint-report",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107-zerar-lint-report.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": -4176.05,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-        "priority": "high",
-        "status": "in_progress",
-        "age_hours": 23.95,
-        "in_queue": false,
-        "score": 4,
-        "reasons": [
-          "high_priority_flag (+4)"
-        ]
-      },
-      {
-        "id": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-        "priority": "medium",
-        "status": "in_progress",
-        "age_hours": 47.95,
-        "in_queue": false,
-        "score": 3,
-        "reasons": [
-          "stale_task_24h (+3)"
-        ]
-      },
-      {
-        "id": "README",
-        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
-        "priority": "normal",
-        "status": "in_progress",
-        "age_hours": 0,
-        "in_queue": false,
-        "score": 0,
-        "reasons": []
-      }
-    ]
-  },
-  {
     "timestamp": "2026-01-08T00:01:52.605Z",
     "results": [
       {
@@ -4049,6 +1489,1039 @@
         "priority": "high",
         "status": "in_progress",
         "age_hours": 26.33,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T02:25:04.211Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.42,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.42,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T02:30:04.426Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.5,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.5,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T02:35:04.622Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.58,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.58,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T02:40:04.858Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.67,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.67,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T02:45:05.075Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.75,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.75,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T02:50:05.285Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.83,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.83,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T02:55:05.529Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.92,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 26.92,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T03:00:05.796Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T03:05:06.004Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.09,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.09,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T03:10:06.216Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.17,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.17,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T03:15:06.418Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.25,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.25,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T03:20:06.633Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.34,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.34,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T03:25:06.852Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.42,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.42,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-JAY--TASK-20260107--mercadopago-integration",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--mercadopago-integration.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T03:30:09.369Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.5,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.5,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-JAY--TASK-20260107--mercadopago-integration",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--mercadopago-integration.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T03:35:10.262Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.59,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.59,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-JAY--TASK-20260107--mercadopago-integration",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--mercadopago-integration.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T03:40:10.529Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.67,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.67,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-JAY--TASK-20260107--mercadopago-integration",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--mercadopago-integration.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T03:45:11.455Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.75,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.75,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-JAY--TASK-20260107--mercadopago-integration",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--mercadopago-integration.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T03:50:11.827Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.84,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.84,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-JAY--TASK-20260107--mercadopago-integration",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--mercadopago-integration.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T03:55:11.932Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.92,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 27.92,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-JAY--TASK-20260107--mercadopago-integration",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--mercadopago-integration.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T04:00:14.135Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 28,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 28,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-JAY--TASK-20260107--mercadopago-integration",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--mercadopago-integration.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T04:05:16.769Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 28.09,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 28.09,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-JAY--TASK-20260107--mercadopago-integration",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--mercadopago-integration.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T04:10:17.371Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 28.17,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 28.17,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "README",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/README.md",
+        "priority": "normal",
+        "status": "in_progress",
+        "age_hours": 0,
+        "in_queue": false,
+        "score": 0,
+        "reasons": []
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-01-08T04:15:18.407Z",
+    "results": [
+      {
+        "id": "AI-JAY--TASK-20260107--playwright-changelog",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--playwright-changelog.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 28.26,
+        "in_queue": false,
+        "score": 7,
+        "reasons": [
+          "high_priority_flag (+4)",
+          "stale_task_24h (+3)"
+        ]
+      },
+      {
+        "id": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend",
+        "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
+        "priority": "high",
+        "status": "in_progress",
+        "age_hours": 28.26,
         "in_queue": false,
         "score": 7,
         "reasons": [
