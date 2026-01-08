@@ -12,12 +12,12 @@ use App\Models\Service;
 use App\Models\ServicePackage;
 use App\Models\ServicePackageItem;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServicePackageIntegrationTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function bootTenant(): array
     {

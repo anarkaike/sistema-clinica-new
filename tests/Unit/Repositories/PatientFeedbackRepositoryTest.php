@@ -10,12 +10,12 @@ use App\Models\Plan;
 use App\Models\User;
 use App\Models\UserPatient;
 use App\Repositories\PatientFeedbackRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class PatientFeedbackRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected PatientFeedbackRepository $repository;
 

@@ -8,12 +8,12 @@ use App\Models\ApiKey;
 use App\Models\Business;
 use App\Models\MarketVertical;
 use App\Models\Plan;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ApiKeyCollectionTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_collection_uses_api_key_resource(): void
     {

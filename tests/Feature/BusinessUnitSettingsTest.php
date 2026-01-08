@@ -6,13 +6,13 @@ use App\Models\Business;
 use App\Models\BusinessUnit;
 use App\Models\Role;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class BusinessUnitSettingsTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_can_update_business_unit_hours()
     {

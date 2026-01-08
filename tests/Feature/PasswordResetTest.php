@@ -5,13 +5,13 @@ namespace Tests\Feature;
 use App\Models\PasswordResetToken;
 use App\Models\User;
 use App\Notifications\PasswordResetNotification;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class PasswordResetTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_request_sends_notification_and_stores_token(): void
     {

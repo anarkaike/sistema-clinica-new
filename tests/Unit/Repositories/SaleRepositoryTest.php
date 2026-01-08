@@ -10,12 +10,12 @@ use App\Models\Sale;
 use App\Models\User;
 use App\Models\UserPatient;
 use App\Repositories\SaleRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class SaleRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected SaleRepository $repository;
 

@@ -13,13 +13,13 @@ use App\Models\User;
 use App\Models\UserPatient;
 use App\Repositories\Contracts\SaleRepositoryInterface;
 use App\Services\SaleService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Mockery;
 use Tests\TestCase;
 
 class SaleServiceTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected SaleRepositoryInterface $repository;
 

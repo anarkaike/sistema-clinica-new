@@ -3,12 +3,12 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\Business;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class RegistrationConcurrencyTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_multiple_users_can_register_simultaneously_without_conflicts(): void
     {

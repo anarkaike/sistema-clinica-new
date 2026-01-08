@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-08 01:09:14
+> **Data:** 2026-01-08 01:29:52
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 2 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 6 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **36** | **3** | **2** | **1** |
+| **22** | **4** | **6** | **2** |
 
 
 ---
@@ -35,8 +35,8 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 33
-    "Com Violações" : 3
+    "Conforme" : 18
+    "Com Violações" : 4
 ```
 
 
@@ -46,6 +46,34 @@ pie title Qualidade dos Docs
 ## 📝 Detalhamento
 
 ### 🚨 Top 20 Arquivos Críticos
+
+<details>
+<summary>🔴 <b>AI-INUYASHA--TASK-20260108--corrigir-paths-kernel.md</b> [task] (2 E, 1 A)</summary>
+
+*Local: `data/tasks/AI-INUYASHA--TASK-20260108--corrigir-paths-kernel.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
+
+<details>
+<summary>🔴 <b>AI-JAY--TASK-20260107--mercadopago-integration.md</b> [task] (2 E, 1 A)</summary>
+
+*Local: `data/tasks/AI-JAY--TASK-20260107--mercadopago-integration.md`*
+
+**Erros:**
+- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
+- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+
+**Avisos:**
+- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
+
+</details>
 
 <details>
 <summary>🔴 <b>20260108-path-audit.md</b> [analysis-finding] (1 E, 0 A)</summary>
@@ -67,16 +95,6 @@ pie title Qualidade dos Docs
 
 </details>
 
-<details>
-<summary>🟡 <b>AI-JAY--TASK-20260107--mercadopago-integration.md</b> [task] (0 E, 1 A)</summary>
-
-*Local: `data/tasks/done/AI-JAY--TASK-20260107--mercadopago-integration.md`*
-
-**Avisos:**
-- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
-
-</details>
-
 
 
 ---
@@ -89,10 +107,60 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 2,
-    "warningCount": 1
+    "errorCount": 6,
+    "warningCount": 2
   },
   "topViolations": [
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-paths-kernel.md",
+      "filename": "AI-INUYASHA--TASK-20260108--corrigir-paths-kernel.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        },
+        {
+          "ruleId": "T004",
+          "name": "Plano de Implementação",
+          "level": "warning",
+          "desc": "Deve ter seção de Plano/Plan/Implementação"
+        }
+      ],
+      "type": "task"
+    },
+    {
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-JAY--TASK-20260107--mercadopago-integration.md",
+      "filename": "AI-JAY--TASK-20260107--mercadopago-integration.md",
+      "violations": [
+        {
+          "ruleId": "G002",
+          "name": "Histórico de Alterações",
+          "level": "error",
+          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
+        },
+        {
+          "ruleId": "T003",
+          "name": "Objetivo Definido",
+          "level": "error",
+          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+        },
+        {
+          "ruleId": "T004",
+          "name": "Plano de Implementação",
+          "level": "warning",
+          "desc": "Deve ter seção de Plano/Plan/Implementação"
+        }
+      ],
+      "type": "task"
+    },
     {
       "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/analysis/findings/20260108-path-audit.md",
       "filename": "20260108-path-audit.md",
@@ -118,19 +186,6 @@ pie title Qualidade dos Docs
         }
       ],
       "type": "kernel-instructions"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-JAY--TASK-20260107--mercadopago-integration.md",
-      "filename": "AI-JAY--TASK-20260107--mercadopago-integration.md",
-      "violations": [
-        {
-          "ruleId": "T002",
-          "name": "Seção de Contexto",
-          "level": "warning",
-          "desc": "Deve ter seção \"## Contexto\" ou similar"
-        }
-      ],
-      "type": "task"
     }
   ]
 }

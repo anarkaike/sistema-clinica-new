@@ -6,11 +6,11 @@ const isCI = !!process.env.CI;
 const envWorkerCount = process.env.PLAYWRIGHT_WORKERS
   ? Math.max(1, Number.parseInt(process.env.PLAYWRIGHT_WORKERS, 10) || 1)
   : undefined;
-// Local: 1 worker para evitar sobrecarga do servidor
-// CI: até 2 workers para balancear velocidade e estabilidade
-const defaultWorkers = envWorkerCount
-  || (isCI ? Math.min(2, Math.max(1, Math.floor(cpuCount / 2))) : 1);
-const serverHost = process.env.PLAYWRIGHT_SERVER_HOST || '127.0.0.1';
+// IMPORTANTE: Usar 1 worker por padrão para evitar sobrecarga do servidor
+// O backend Laravel não suporta bem múltiplas conexões simultâneas em ambiente de teste
+// Para rodar com mais workers, defina PLAYWRIGHT_WORKERS=N
+const defaultWorkers = envWorkerCount || 1;
+const serverHost = process.env.PLAYWRIGHT_SERVER_HOST || 'localhost';
 const serverPort = Number.parseInt(process.env.PLAYWRIGHT_SERVER_PORT || '8000', 10);
 const serverUrl = `http://${serverHost}:${serverPort}`;
 const resolvedBaseURL = process.env.PLAYWRIGHT_BASE_URL || serverUrl;
@@ -28,19 +28,19 @@ const shouldSkipWebServer = process.env.PLAYWRIGHT_SKIP_WEBSERVER === 'true';
 export default defineConfig({
   testDir: './tests/playwright',
 
-  // Timeout configurável por ambiente
-  timeout: isCI ? 90_000 : 60_000,
+  // Timeout configurável por ambiente (aumentado para estabilidade)
+  timeout: isCI ? 60_000 : 60_000,
 
   // Global setup para preparar ambiente (seeds, health check)
   globalSetup: './tests/playwright/global-setup.ts',
 
   // Timeout para expect (assertions)
   expect: {
-    timeout: 10_000, // Aumentado para dar mais tempo para elementos aparecerem
+    timeout: 15_000, // Aumentado para hidratação Vue
   },
 
-  // Executar testes em série localmente para evitar sobrecarga
-  fullyParallel: isCI,
+  // Executar testes em paralelo para melhor performance
+  fullyParallel: true,
 
   // Falhar o build no CI se você deixar test.only no código
   forbidOnly: !!process.env.CI,
@@ -62,9 +62,9 @@ export default defineConfig({
     // URL base da aplicação
     baseURL: resolvedBaseURL,
 
-    // Timeouts para ações e navegação
-    actionTimeout: 10_000, // Timeout para ações (click, fill, etc)
-    navigationTimeout: 30_000, // Timeout para navegação
+    // Timeouts para ações e navegação (reduzidos para falhar rápido)
+    actionTimeout: 5_000, // Timeout para ações (click, fill, etc)
+    navigationTimeout: 15_000, // Timeout para navegação
 
     // Rastrear trace em caso de falha
     trace: 'on-first-retry',

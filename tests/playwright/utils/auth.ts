@@ -60,20 +60,34 @@ export async function login(
   }
   console.log('[AUTH] Login form elements visible');
 
-  // Preencher email usando data-cy
+  // Preencher email usando data-cy (pressSequentially para disparar eventos Vue)
   const emailField = page.locator('[data-cy="login-email"] input');
   console.log('[AUTH] Filling email');
-  await emailField.fill(email);
+  await emailField.click();
+  await emailField.clear();
+  await emailField.pressSequentially(email, { delay: 10 });
+  await emailField.blur();
 
-  // Preencher senha usando data-cy
+  // Pequena pausa para Vue processar
+  await page.waitForTimeout(300);
+
+  // Preencher senha usando data-cy (pressSequentially para disparar eventos Vue)
   const passwordField = page.locator('[data-cy="login-password"] input');
   console.log('[AUTH] Filling password');
-  await passwordField.fill(password);
+  await passwordField.click();
+  await passwordField.clear();
+  await passwordField.pressSequentially(password, { delay: 10 });
+  await passwordField.blur();
+
+  // Pequena pausa para Vue processar
+  await page.waitForTimeout(300);
 
   // Clicar no botão de login usando data-cy
   const loginButton = page.locator('[data-cy="login-submit"]');
   console.log('[AUTH] Checking login button');
-  await expect(loginButton).toBeVisible();
+
+  // Aguardar botão estar habilitado (validação Vue)
+  await expect(loginButton).toBeEnabled({ timeout: 15000 });
 
   // Promise para capturar a resposta da requisição de login Web
   const webLoginPromise = page.waitForResponse(
@@ -119,7 +133,7 @@ export async function login(
   // Aguardar resposta do backend Web OU Redirecionamento para Dashboard
   // Usamos race para não bloquear se o redirecionamento acontecer antes de capturarmos a resposta
   console.log('[AUTH] Waiting for dashboard redirect');
-  const dashboardPromise = await page.waitForURL(/\/dashboard/, { timeout: 60000 }).catch(() => 'dashboard_timeout');
+  const dashboardPromise = await page.waitForURL(/\/dashboard/, { timeout: 30000 }).catch(() => 'dashboard_timeout');
 
   // Esperamos explicitamente pelo webLoginPromise também, se ele ocorrer
   const webLoginResponse = await webLoginPromise;
@@ -216,12 +230,12 @@ export async function ensureLoggedOut(page: Page): Promise<void> {
       await page.goto('/login');
     }
 
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
   } catch (error) {
     // Em caso de erro, pelo menos garantir que está na página de login
     try {
       await page.goto('/login');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
     } catch {
       // Ignorar erros finais
     }

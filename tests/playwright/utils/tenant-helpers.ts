@@ -40,7 +40,7 @@ export async function createTestBusiness(
 ): Promise<TestBusiness> {
   const name = options.name || `Business Test ${Date.now()}`;
   const slug = options.slug || `business-test-${Date.now()}`;
-  
+
   try {
     // Tentar criar via API se disponível
     const response = await request.post(`${API_BASE_URL}/test/businesses/create`, {
@@ -86,17 +86,28 @@ export async function createTestBusiness(
   `;
 
   const { execSync } = await import('child_process');
-  const result = execSync(
-    `docker exec -it sistema-clinica-app php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
-    { cwd: process.cwd(), encoding: 'utf-8' }
-  );
-  
-  const data = JSON.parse(result.trim());
-  return {
-    business_id: data.business_id,
-    name: data.name,
-    slug: data.slug,
-  };
+  try {
+    // Usar artisan tinker diretamente (sem Docker)
+    const result = execSync(
+      `php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
+      { cwd: process.cwd(), encoding: 'utf-8', env: { ...process.env } }
+    );
+
+    // Extrair JSON da saída (pode ter output extra do tinker)
+    const jsonMatch = result.match(/\{[^}]+\}/);
+    if (!jsonMatch) {
+      throw new Error('Não foi possível extrair JSON da saída do tinker');
+    }
+    const data = JSON.parse(jsonMatch[0]);
+    return {
+      business_id: data.business_id,
+      name: data.name,
+      slug: data.slug,
+    };
+  } catch (error: any) {
+    logger.warn(`Erro ao criar business via tinker: ${error.message}`);
+    throw error;
+  }
 }
 
 /**
@@ -158,16 +169,27 @@ export async function createMembership(
   `;
 
   const { execSync } = await import('child_process');
-  const result = execSync(
-    `docker exec -it sistema-clinica-app php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
-    { cwd: process.cwd(), encoding: 'utf-8' }
-  );
-  
-  const membership = JSON.parse(result.trim());
-  if (cleanup && membership?.membership_id) {
-    cleanup.register('memberships', membership.membership_id);
+  try {
+    // Usar artisan tinker diretamente (sem Docker)
+    const result = execSync(
+      `php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
+      { cwd: process.cwd(), encoding: 'utf-8', env: { ...process.env } }
+    );
+
+    // Extrair JSON da saída (pode ter output extra do tinker)
+    const jsonMatch = result.match(/\{[^}]+\}/);
+    if (!jsonMatch) {
+      throw new Error('Não foi possível extrair JSON da saída do tinker');
+    }
+    const membership = JSON.parse(jsonMatch[0]);
+    if (cleanup && membership?.membership_id) {
+      cleanup.register('memberships', membership.membership_id);
+    }
+    return membership;
+  } catch (error: any) {
+    logger.warn(`Erro ao criar membership via tinker: ${error.message}`);
+    throw error;
   }
-  return membership;
 }
 
 /**

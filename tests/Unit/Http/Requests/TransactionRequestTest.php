@@ -10,13 +10,13 @@ use App\Models\Plan;
 use App\Models\Sale;
 use App\Models\User;
 use App\Models\UserPatient;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
 class TransactionRequestTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function getRules(string $method = 'store'): array
     {

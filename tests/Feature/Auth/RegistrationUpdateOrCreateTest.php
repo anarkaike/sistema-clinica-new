@@ -6,12 +6,12 @@ use App\Models\Business;
 use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class RegistrationUpdateOrCreateTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_user_registration_uses_update_or_create_to_prevent_duplicate_membership(): void
     {

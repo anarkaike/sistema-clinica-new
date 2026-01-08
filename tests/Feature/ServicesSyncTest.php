@@ -4,13 +4,13 @@ namespace Tests\Feature;
 
 use App\Models\Business;
 use App\Models\Service;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class ServicesSyncTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_sync_returns_changed_and_deleted_services()
     {

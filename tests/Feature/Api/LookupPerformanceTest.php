@@ -9,13 +9,13 @@ use App\Models\Membership;
 use App\Models\Plan;
 use App\Models\Role;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class LookupPerformanceTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function bootTenant(): array
     {

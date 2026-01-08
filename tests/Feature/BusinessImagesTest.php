@@ -6,12 +6,12 @@ use App\Models\Business;
 use App\Models\MarketVertical;
 use App\Models\Plan;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class BusinessImagesTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_business_update_merges_images_json()
     {

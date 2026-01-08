@@ -5,12 +5,12 @@ namespace Tests\Unit\Services\Integrations\MercadoPago;
 use App\Models\Business;
 use App\Models\BusinessIntegration;
 use App\Services\Integrations\MercadoPago\MercadoPagoClient;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class MercadoPagoClientTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_global_client_uses_env_credentials(): void
     {

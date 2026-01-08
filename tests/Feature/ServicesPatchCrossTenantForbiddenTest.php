@@ -6,13 +6,13 @@ use App\Models\Business;
 use App\Models\Role;
 use App\Models\Service;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class ServicesPatchCrossTenantForbiddenTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_patch_cross_tenant_is_forbidden()
     {

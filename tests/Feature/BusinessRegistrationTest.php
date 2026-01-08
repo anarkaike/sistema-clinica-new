@@ -6,12 +6,12 @@ use App\Models\Business;
 use App\Models\BusinessUnit;
 use App\Models\Role;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class BusinessRegistrationTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_register_business_creates_all_entities_and_logs_in(): void
     {

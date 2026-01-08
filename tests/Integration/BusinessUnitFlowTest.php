@@ -8,12 +8,12 @@ use App\Models\BusinessUnitHour;
 use App\Models\MarketVertical;
 use App\Models\Plan;
 use App\Services\BusinessUnitService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class BusinessUnitFlowTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function setUp(): void
     {

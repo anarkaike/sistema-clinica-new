@@ -11,14 +11,14 @@ use App\Models\UserPatient;
 use App\Repositories\Contracts\AppointmentRepositoryInterface;
 use App\Services\SyncService;
 use Illuminate\Support\Carbon;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Schema;
 use Mockery;
 use Tests\TestCase;
 
 class SyncServiceTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     private SyncService $service;
 

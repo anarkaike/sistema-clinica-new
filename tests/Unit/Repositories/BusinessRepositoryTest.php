@@ -6,12 +6,12 @@ use App\Models\Business;
 use App\Models\MarketVertical;
 use App\Models\Plan;
 use App\Repositories\BusinessRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class BusinessRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected BusinessRepository $repository;
 

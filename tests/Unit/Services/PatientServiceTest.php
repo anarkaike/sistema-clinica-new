@@ -12,12 +12,12 @@ use App\Models\Service;
 use App\Models\User;
 use App\Models\UserPatient;
 use App\Services\PatientService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class PatientServiceTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected PatientService $service;
 

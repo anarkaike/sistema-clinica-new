@@ -1,25 +1,25 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 08/01/2026, 01:09:16
+**Gerado em:** 08/01/2026, 04:36:10
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
-**Tasks em Progresso:** 2
+**Tasks em Progresso:** 3
 
 > Este painel é gerado automaticamente pelo script `kernel/scripts/reports/generate-dashboard.js`.
 
 ---
 
 ## ⚠️ Alertas e Contexto
-- ✅ Nenhum alerta crítico.
+- ❓ 1 tasks sem owner definido (campo `owner`).
 - ✅ Nenhuma persona travada há mais de 8h.
 
 ---
 
 ## 📊 Resumo Executivo
-- **Tasks ativas**: 2
-- **Owners ativos**: 2
-- **Status principais**: in_progress (2)
+- **Tasks ativas**: 3
+- **Owners ativos**: 3
+- **Status principais**: in_progress (2), unknown (1)
 - **Personas**: 2 idle, 4 locked
 
 ---
@@ -28,6 +28,7 @@
 ```mermaid
 pie title Distribuição por Status
   "in_progress" : 2
+  "unknown" : 1
 ```
 
 ```mermaid
@@ -76,17 +77,23 @@ pie title Personas: Idle vs Locked
 ---
 
 ## 📝 Detalhamento das Entregas
-### AI-JAY--TASK-20260107--playwright-changelog
+### AI-WINDSURF--TASK-20260108--cypress-login-fix
 - Status: **in_progress**
-- Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 08/01/2026, 00:54:38
-- Arquivo: `AI-JAY--TASK-20260107--playwright-changelog.md`
+- Owner: AI-JAY | Prioridade: high | Epic: cypress
+- Atualizado em: 08/01/2026, 03:24:21
+- Arquivo: `AI-WINDSURF--TASK-20260108--cypress-login-fix.md`
 
-### AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend
+### AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite
 - Status: **in_progress**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-ai-kernel-hardening
-- Atualizado em: 07/01/2026, 20:55:46
-- Arquivo: `AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md`
+- Owner: AI-INUYASHA (Junio Vitorino) | Prioridade: medium | Epic: EPIC-slug
+- Atualizado em: 08/01/2026, 03:06:42
+- Arquivo: `AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md`
+
+### AI-WINDSURF--TASK-20260108--cypress-implementation
+- Status: **unknown**
+- Owner: N/A
+- Atualizado em: 08/01/2026, 02:05:43
+- Arquivo: `AI-WINDSURF--TASK-20260108--cypress-implementation.md`
 
 
 ---
@@ -95,11 +102,13 @@ pie title Personas: Idle vs Locked
 RAW_LOGS:
 {
   "statusCounts": {
-    "in_progress": 2
+    "in_progress": 2,
+    "unknown": 1
   },
   "ownerCounts": {
-    "AI-JAY (Junio Vitorino)": 1,
-    "AI-ORIONZEN (Junio Vitorino)": 1
+    "AI-INUYASHA (Junio Vitorino)": 1,
+    "Sem owner": 1,
+    "AI-JAY": 1
   },
   "personaMetrics": {
     "idle": 2,

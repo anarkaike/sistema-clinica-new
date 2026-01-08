@@ -11,13 +11,13 @@ use App\Services\Integrations\EvolutionMessageService;
 use App\Services\Notifications\NotificationChannelDispatcher;
 use App\Services\Notifications\NotificationPreferenceResolver;
 use App\Services\Telemetry\InsightsRecorder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Mockery;
 use Tests\TestCase;
 
 class NotificationChannelDispatcherTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function tearDown(): void
     {

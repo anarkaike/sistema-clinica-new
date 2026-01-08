@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Foundation\Testing\WithoutMiddleware;
 use Tests\TestCase;
 
 class DocsAndPingTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
     use WithoutMiddleware;
 
     public function test_ping_endpoint_returns_ok_true()

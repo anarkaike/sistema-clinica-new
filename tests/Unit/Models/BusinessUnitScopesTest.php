@@ -6,12 +6,12 @@ use App\Models\Business;
 use App\Models\BusinessUnit;
 use App\Models\MarketVertical;
 use App\Models\Plan;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class BusinessUnitScopesTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_scope_for_business_filters_by_business_id(): void
     {

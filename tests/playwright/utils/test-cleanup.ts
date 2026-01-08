@@ -5,7 +5,7 @@ const logger = createLogger('[CLEANUP]');
 
 /**
  * Helper para gerenciar limpeza de recursos de teste
- * 
+ *
  * Registra recursos criados durante os testes e limpa automaticamente
  * no final, garantindo que não haja dados residuais.
  */
@@ -21,19 +21,19 @@ export interface TestResource {
 
 /**
  * Classe para gerenciar limpeza de recursos de teste
- * 
+ *
  * @example
  * ```typescript
  * const cleanup = new TestCleanup();
- * 
+ *
  * test('meu teste', async ({ page, request }) => {
  *   const userId = await createTestUser(...);
  *   cleanup.register('users', userId);
- *   
+ *
  *   const businessId = await createTestBusiness(...);
  *   cleanup.register('businesses', businessId);
  * });
- * 
+ *
  * test.afterEach(async ({ request }) => {
  *   await cleanup.cleanup(request);
  * });
@@ -44,11 +44,11 @@ export class TestCleanup {
 
   /**
    * Registra um recurso para limpeza
-   * 
+   *
    * @param type - Tipo do recurso (ex: 'users', 'businesses', 'services')
    * @param id - ID do recurso
    * @param deleteEndpoint - Endpoint customizado para deletar (opcional)
-   * 
+   *
    * @example
    * ```typescript
    * cleanup.register('users', userId);
@@ -65,10 +65,10 @@ export class TestCleanup {
 
   /**
    * Remove um recurso da lista de limpeza
-   * 
+   *
    * Útil quando você deleta manualmente um recurso e não quer
    * que ele seja deletado novamente.
-   * 
+   *
    * @param type - Tipo do recurso
    * @param id - ID do recurso
    */
@@ -80,10 +80,10 @@ export class TestCleanup {
 
   /**
    * Limpa todos os recursos registrados
-   * 
+   *
    * Deleta os recursos na ordem inversa de registro (LIFO),
    * garantindo que dependências sejam deletadas primeiro.
-   * 
+   *
    * @param request - Contexto de API do Playwright
    * @param options - Opções de limpeza
    */
@@ -142,7 +142,7 @@ export class TestCleanup {
 
   /**
    * Limpa um tipo específico de recurso
-   * 
+   *
    * @param request - Contexto de API do Playwright
    * @param type - Tipo do recurso a limpar
    */
@@ -186,7 +186,7 @@ export class TestCleanup {
 
 /**
  * Helper global para limpeza rápida
- * 
+ *
  * @example
  * ```typescript
  * const cleanup = createTestCleanup();

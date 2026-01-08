@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Webhooks;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class MercadoPagoWebhookTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_webhook_endpoint_accepts_payment_notification(): void
     {

@@ -3,13 +3,13 @@
 namespace Tests\Feature;
 
 use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use App\Models\ServicePackageItem;
 use App\Models\User;
 
 class ServicePackageItemControllerErrorTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_show_returns_404_for_nonexistent_item()
     {

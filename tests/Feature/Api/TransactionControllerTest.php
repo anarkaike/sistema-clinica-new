@@ -12,12 +12,12 @@ use App\Models\Sale;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Models\UserPatient;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class TransactionControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected $connection = 'sqlite';
 

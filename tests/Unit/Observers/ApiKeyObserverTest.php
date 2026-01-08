@@ -5,14 +5,14 @@ namespace Tests\Unit\Observers;
 use App\Models\ApiKey;
 use App\Models\Business;
 use App\Observers\ApiKeyObserver;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Crypt;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class ApiKeyObserverTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     #[Test]
     public function it_generates_secret_hash_and_last_four_on_creating()

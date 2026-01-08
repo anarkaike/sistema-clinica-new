@@ -7,13 +7,13 @@ use App\Models\ApiKey;
 use App\Models\Business;
 use App\Models\MarketVertical;
 use App\Models\Plan;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Crypt;
 use Tests\TestCase;
 
 class ApiKeyResourceTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_serializes_all_fields_correctly(): void
     {

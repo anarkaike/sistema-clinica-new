@@ -6,13 +6,13 @@ use App\Models\Business;
 use App\Models\Membership;
 use App\Models\User;
 use App\Services\TenantContext;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Http\Request;
 use Tests\TestCase;
 
 class TenantContextTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_prefers_query_business_id_over_header_and_membership()
     {

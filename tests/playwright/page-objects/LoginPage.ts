@@ -5,10 +5,10 @@ import { smallDelay } from '../utils/animation-helpers';
 
 /**
  * Page Object para a página de Login
- * 
+ *
  * Encapsula todas as interações com a página de login,
  * tornando os testes mais legíveis e manuteníveis.
- * 
+ *
  * @example
  * ```typescript
  * const loginPage = new LoginPage(page);
@@ -19,7 +19,7 @@ import { smallDelay } from '../utils/animation-helpers';
  * ```
  */
 export class LoginPage {
-  constructor(private page: Page) {}
+  constructor(private page: Page) { }
 
   /**
    * Navega para a página de login
@@ -66,27 +66,35 @@ export class LoginPage {
 
   /**
    * Preenche o campo de email
-   * 
+   * Usa click + clear + type para garantir que Vue detecte as mudanças
+   *
    * @param email - Email a preencher
    */
   async fillEmail(email: string): Promise<void> {
-    await this.emailField.fill(email);
-    await smallDelay(this.page, 300); // Aguardar validação
+    await this.emailField.click();
+    await this.emailField.clear();
+    await this.emailField.pressSequentially(email, { delay: 10 });
+    // Disparar blur para validação Vue
+    await this.emailField.blur();
   }
 
   /**
    * Preenche o campo de senha
-   * 
+   * Usa click + clear + type para garantir que Vue detecte as mudanças
+   *
    * @param password - Senha a preencher
    */
   async fillPassword(password: string): Promise<void> {
-    await this.passwordField.fill(password);
-    await smallDelay(this.page, 300); // Aguardar validação
+    await this.passwordField.click();
+    await this.passwordField.clear();
+    await this.passwordField.pressSequentially(password, { delay: 10 });
+    // Disparar blur para validação Vue
+    await this.passwordField.blur();
   }
 
   /**
    * Preenche o formulário completo
-   * 
+   *
    * @param email - Email
    * @param password - Senha
    */
@@ -97,18 +105,20 @@ export class LoginPage {
 
   /**
    * Submete o formulário de login
-   * 
+   *
    * Aguarda navegação do Inertia.js após submit.
+   * Timeout aumentado para aguardar hidratação Vue.
    */
   async submit(): Promise<void> {
-    await expectVisibleAndEnabled(this.submitButton);
+    // Aguardar botão estar habilitado (hidratação Vue pode demorar)
+    await expectVisibleAndEnabled(this.submitButton, 30_000);
     await this.submitButton.click();
     await waitForInertiaNavigation(this.page);
   }
 
   /**
    * Realiza login completo (preenche e submete)
-   * 
+   *
    * @param email - Email
    * @param password - Senha
    */
@@ -150,12 +160,8 @@ export class LoginPage {
   /**
    * Navega para página de login com slug
    */
-  async goto(slug?: string): Promise<void> {
-    if (slug) {
-      await navigateTo(this.page, `/${slug}/login`);
-    } else {
-      await navigateTo(this.page, '/login');
-    }
+  async gotoWithSlug(slug: string): Promise<void> {
+    await navigateTo(this.page, `/${slug}/login`);
   }
 
   /**
@@ -182,11 +188,11 @@ export class LoginPage {
     const errorLocator = this.page.locator(
       'text=/falhou|inválido|incorreto|failed|invalid/i'
     ).first();
-    
+
     if (await errorLocator.isVisible().catch(() => false)) {
       return errorLocator.textContent();
     }
-    
+
     return null;
   }
 }

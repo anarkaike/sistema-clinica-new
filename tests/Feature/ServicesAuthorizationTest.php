@@ -7,12 +7,12 @@ use App\Models\Membership;
 use App\Models\Role;
 use App\Models\Service;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServicesAuthorizationTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_services_index_requires_auth_and_filters_by_business()
     {

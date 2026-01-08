@@ -4,14 +4,14 @@ namespace Tests\Unit\Models;
 
 use App\Models\ApiKey;
 use App\Models\Business;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Crypt;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class ApiKeyTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     #[Test]
     public function it_decrypts_the_secret_hash_correctly()

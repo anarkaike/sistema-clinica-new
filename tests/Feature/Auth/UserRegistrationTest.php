@@ -7,13 +7,13 @@ use App\Models\BusinessUnit;
 use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class UserRegistrationTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_register_user_with_business_slug_creates_user_and_membership(): void
     {

@@ -7,12 +7,12 @@ use App\Models\Business;
 use App\Models\MarketVertical;
 use App\Models\Plan;
 use App\Repositories\ApiKeyRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ApiKeyRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected ApiKeyRepository $repository;
 

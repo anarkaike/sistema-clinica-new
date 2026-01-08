@@ -3,13 +3,13 @@
 namespace Tests\Feature;
 
 use App\Http\Requests\PlanRequest;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
 class PlanValidationLocalizationTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_validation_messages_localized_pt_br()
     {

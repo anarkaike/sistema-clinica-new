@@ -6,12 +6,12 @@ use App\Models\Business;
 use App\Models\BusinessUnit;
 use App\Models\Service;
 use App\Models\ServiceCategory;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServiceCategoriesControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_returns_translated_names_for_category_and_services()
     {

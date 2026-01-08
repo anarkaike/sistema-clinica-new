@@ -7,13 +7,13 @@ use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\TenantContext;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Http\Request;
 use Tests\TestCase;
 
 class TenantContextTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_from_request_uses_business_id_from_query(): void
     {

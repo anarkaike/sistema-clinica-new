@@ -8,14 +8,14 @@ use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\BusinessRegistrationService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class BusinessRegistrationServiceTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected BusinessRegistrationService $service;
 

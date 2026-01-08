@@ -5,12 +5,12 @@ namespace Tests\Unit\Observers;
 use App\Models\Business;
 use App\Models\ServiceCategory;
 use App\Observers\ServiceCategoryObserver;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServiceCategoryObserverTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_observer_is_registered(): void
     {

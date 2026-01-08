@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-01-08T04:15:07.460Z",
+  "generated_at": "2026-01-08T07:36:09.907Z",
   "totals": {
-    "events": 2560,
+    "events": 2563,
     "by_source": {
       "ci": 3,
       "analysis": 1,
       "tasks": 144,
       "logs": 2396,
       "manual": 3,
-      "finance_outbox": 13
+      "finance_outbox": 16
     },
     "by_severity": {
       "high": 478,
       "medium": 2064,
       "critical": 1,
-      "info": 17
+      "info": 20
     }
   },
   "latest_events": {
@@ -89,7 +89,7 @@
       "type": "dispatcher",
       "severity": "info",
       "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
-      "timestamp": "2026-01-07T19:38:46+00:00",
+      "timestamp": "2026-01-08T06:24:34+00:00",
       "metadata": {
         "processed": 1,
         "failed": 0,
@@ -97,7 +97,7 @@
         "remaining": 0,
         "chunk": null
       },
-      "origin": "20260107-finance-outbox.json#12"
+      "origin": "20260108-finance-outbox.json#2"
     }
   },
   "alerts": [

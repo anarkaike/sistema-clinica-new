@@ -1,4 +1,73 @@
 {
-  "cookies": [],
-  "origins": []
+  "cookies": [
+    {
+      "name": "XSRF-TOKEN",
+      "value": "eyJpdiI6IlUzQVBUcFA1cms0Z3VqSzBJL3p2VVE9PSIsInZhbHVlIjoiVDFOL2xURFROaitmZzB6OWdoNGJrNlZvVS94NXFndlNmK3o5bXZtcmViNUZjL2Zma3ZWUUVCQXJqdnNBcWZ1d3N4a2ZDOFVIRTZWRTF6TjVVRDFyNDYwRXlKOGNqQ2pIUklTOXNhcyt6Qm1BWFBLQ0tkaURsakh1Q0tORVNOWkUiLCJtYWMiOiJmMWZkZjg1Y2IyZTI4MDQyMmU3NzkzODBjMTFmNjk5Y2ZiZGZkOWI0MDc5YWY4YzdiNzZlMWY4NTBhMmQ2YWQ4IiwidGFnIjoiIn0%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1767875800.409567,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "laravel-session",
+      "value": "eyJpdiI6IkdGY293TXBRdWpvVlh5WVlOSU42bHc9PSIsInZhbHVlIjoiNU43cWVuMVluT0dJZDVKb0htYTN5aHZNU0VEQVYrYXIyYTR0TGJ4MVIzNWxSRDBQVnJ5WGZMQi8vdk5lSUxucUkrYy9XNVRMTDVoejZQaXo2NDdXdUtKa2pyb3hSRFVvaC9qMmxZQ1RvQ0hHUUhFS3dBMEIzVmlBVno0ajIrTVUiLCJtYWMiOiJkNGM1ZTAwMzI3MmY4OTIwZDM2ZGIzYzE5OTk0YjRlZjdjMDk2ZmQ4ZjU5N2QyMmZkM2FlOWZiZjdiNDUzNjNiIiwidGFnIjoiIn0%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1767875800.410367,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "DBxVAgVXkjOv5fMlW78k7WPjuOUmWF9J59aLVCRi",
+      "value": "eyJpdiI6ImlyME4xL2NtQU5PZnYrOWNCckw5Y1E9PSIsInZhbHVlIjoiT0luNis1aTh0ZllsUi92OHpNOHBOTzhRRktiR0VtZysxYUJZYy81Vno5MnU0NWpwTStkUmJNc3BZNUwzNkxra1ovSzhBclRVVEJFNXBUZFZ2MGhQOE13V0hMMlpvT2UrVlordEpnQnh4K29jSDRrRnlNMm5PN21LUHFmdU0zZG14NElkOWFQaGtrM29nR0xQOE44WEZzQVAwbmkrVWdiNFlQeVpyZnZRY091UEh1OVdGZmorQ1RXNERZbjNHZlkxQnp2NENDa0RxMkZTWkU3ME9EQWlBaklSdEJDUzhDLzBuUGZlL2xUeUYzMElINitaaU9IWTc0QUo1QXlscklsYWVNNUlvbXhDRlZKVGl4alQyQnJ5Znl5b3Qzd0htSWF3ZnJyb3AvUG1oaTN0TjlTY1FDOWM5NFE3MDluRHFDSU9QbWNQTUtUOWpUVjhMNDBUNEtxWlFrZWI5TUhmMVBiUnpydjRUdStEQzZ5U3c3ZnUzS09UZWtscEZ3VFhlM3RabDdqNjBqNW0yeEdFYUVWclVqLzR3dERtMFFod3R6MkhneHF2M2NkSGRvTks3WC9Fc0ZlczZrWGhyMUZRWWMxY21yVEtuT1RCamZzVTRWNXlwTjd5RDQ2VmlhUEswSlIyNnVkUDAyQitMQU4vMjQ5c1FrajFIdVJ3eUFJZE4yUzlRYjg3bm9BQlkreXFHMDdvNjRIVnBndW9vSFZhdS9DdmJvUmM3MTRQdWYrQmoyTHY5U2xoeWJYQ2FHb21ZTlE2WElVbVRxeGxGd3piY0Uyell0RUtDVW1oak9mUFJkLzlBeEphcnpZeWxIWVBwK2VMbCtaQ1FkL3hzMTVyZ0JxOVBtbUU3Vk9Fc2RTVVl0VGVDNzFnenBhTDRudk9nQVFjc1Z3WGowb1NQZXlYa1JWTEgrdnc0U0xQd3BUL2NrY29tMzcrSXFXdFlvakVVN1AvZFlHYTdRbkJ3RU1mbW0vWjk0Tkc3SVJQUkJnZW5FMTVTaHRZOXJvVXV4NHFqTXJ3MjNrTE9aZkNBQ2pxYytqaWIrZXhWMzRkd2ZsQnkxVWoycVpVSDV6SzdVOGFCYTcwUXU3M1p2ZmNCd0RCcnkzK1BKWUJJQWY1NWxqdS92elUySmR0M3c9PSIsIm1hYyI6ImQ4ZTZkNGQwZWNlYTc3YTQ5MmVmNDMwOWZiYTc0OWVjYmM0YzE2YjgwNGRjZDYwMmU4OTlkNDNmM2MyYzk5NGQiLCJ0YWciOiIifQ%3D%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1767875800.410486,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "http://localhost:8000",
+      "localStorage": [
+        {
+          "name": "auth:session",
+          "value": "{\"token\":\"186|mUylX84N8VHMhpBDGC0LDsmg8b0mWd0JJl3O37MH7d04e719\",\"refreshToken\":null,\"user\":{\"id\":2,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":1,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":1,\"name\":\"Demo Clinic 127.0.0.1\"},\"businessUnit\":null,\"expiresAt\":1767897387,\"membership\":{\"membership_id\":2,\"business_id\":1,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"}}"
+        },
+        {
+          "name": "users",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "services",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "market_verticals",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "ui:submenu:dashboard",
+          "value": "true"
+        },
+        {
+          "name": "business_units",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "businesses",
+          "value": "{\"records\":[{\"id\":1,\"business_id\":1,\"name\":\"Demo Clinic 127.0.0.1\",\"domain\":\"127.0.0.1\",\"slug\":\"demo-127001\",\"colors\":[],\"images\":[]}],\"order\":[1],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "userLocale",
+          "value": "pt-BR"
+        }
+      ]
+    }
+  ]
 }

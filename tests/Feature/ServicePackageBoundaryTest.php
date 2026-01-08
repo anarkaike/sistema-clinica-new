@@ -9,12 +9,12 @@ use App\Models\Plan;
 use App\Models\Service;
 use App\Models\ServicePackage;
 use App\Models\ServicePackageItem;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServicePackageBoundaryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function bootTenant(): array
     {

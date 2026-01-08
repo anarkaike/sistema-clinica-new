@@ -7,12 +7,12 @@ use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
 use App\Observers\UserObserver;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class UserObserverRegistrationTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_user_observer_creates_membership_when_business_id_in_request(): void
     {

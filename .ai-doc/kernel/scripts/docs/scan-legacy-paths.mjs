@@ -59,6 +59,8 @@ const IGNORE_DIRS = new Set([
     '.ai-doc/data/analysis/findings',
     '.ai-doc/data/tasks/done',
     '.ai-doc/data/reports/self-evolution',
+    '.ai-doc/data/reports',
+    '.ai-doc/kernel/scripts/docs',
     'scripts/lib/scanners',
 ]);
 

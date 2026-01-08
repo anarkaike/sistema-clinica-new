@@ -3,13 +3,13 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\Business;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
 class RegistrationMiddlewareTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_api_audit_logger_logs_registration_request(): void
     {

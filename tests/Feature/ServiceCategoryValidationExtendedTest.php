@@ -7,13 +7,13 @@ use App\Models\Business;
 use App\Models\BusinessUnit;
 use App\Models\MarketVertical;
 use App\Models\Plan;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
 class ServiceCategoryValidationExtendedTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function getRules(): array
     {

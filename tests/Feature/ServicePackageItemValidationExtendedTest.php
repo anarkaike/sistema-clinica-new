@@ -9,13 +9,13 @@ use App\Models\MarketVertical;
 use App\Models\Plan;
 use App\Models\Service;
 use App\Models\ServicePackage;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
 class ServicePackageItemValidationExtendedTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function getStoreRules(): array
     {

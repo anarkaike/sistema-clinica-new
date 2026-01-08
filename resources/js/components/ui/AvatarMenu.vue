@@ -1,9 +1,9 @@
 <template>
-  <Menu as="div" class="relative">
+  <Menu as="div" class="relative" data-cy="user-menu">
     <MenuButton data-cy="user-menu-button" class="h-9 w-9 rounded-full bg-neutral-200 text-neutral-700 dark:bg-slate-800 dark:text-slate-950 flex items-center justify-center">
       <span class="text-sm font-medium">{{ initials }}</span>
     </MenuButton>
-    <MenuItems class="!absolute right-0 mt-2 w-64 rounded-md bg-white shadow border border-neutral-200 overflow-hidden !z-999999-red-500">
+    <MenuItems data-cy="user-dropdown" class="!absolute right-0 mt-2 w-64 rounded-md bg-white shadow border border-neutral-200 overflow-hidden !z-999999-red-500">
       <div class="px-3 py-3">
         <div class="text-sm font-medium">{{ user?.name || t('common.user') }}</div>
         <div class="text-xs text-neutral-500">{{ user?.email || '—' }}</div>

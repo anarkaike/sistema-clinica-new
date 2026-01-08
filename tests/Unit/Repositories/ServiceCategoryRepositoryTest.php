@@ -4,12 +4,12 @@ namespace Tests\Unit\Repositories;
 
 use App\Models\ServiceCategory;
 use App\Repositories\ServiceCategoryRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServiceCategoryRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected ServiceCategoryRepository $repository;
 

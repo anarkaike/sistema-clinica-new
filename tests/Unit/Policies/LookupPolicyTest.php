@@ -5,12 +5,12 @@ namespace Tests\Unit\Policies;
 use App\Models\Lookup;
 use App\Models\User;
 use App\Policies\LookupPolicy;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class LookupPolicyTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected LookupPolicy $policy;
 

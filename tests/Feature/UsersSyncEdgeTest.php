@@ -5,13 +5,13 @@ namespace Tests\Feature;
 use App\Models\Business;
 use App\Models\Membership;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class UsersSyncEdgeTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_only_deleted_since_filters_correctly()
     {
