@@ -3,12 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\Business;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class BusinessRegistrationValidationTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_missing_required_fields_returns_validation_errors()
     {

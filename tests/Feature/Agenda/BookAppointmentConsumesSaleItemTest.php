@@ -11,14 +11,14 @@ use App\Models\SaleItem;
 use App\Models\Service;
 use App\Models\User;
 use App\Models\UserPatient;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Carbon;
 use RuntimeException;
 use Tests\TestCase;
 
 class BookAppointmentConsumesSaleItemTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_booking_consumes_sale_item_balance(): void
     {

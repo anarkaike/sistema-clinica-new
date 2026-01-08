@@ -10,12 +10,12 @@ use App\Models\Service;
 use App\Models\ServicePackage;
 use App\Models\ServicePackageItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServicePackageItemModelRelationsTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_service_package_item_belongs_to_service_package(): void
     {

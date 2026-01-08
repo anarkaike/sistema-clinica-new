@@ -6,13 +6,13 @@ use App\Models\Business;
 use App\Models\BusinessUnit;
 use App\Models\Service;
 use App\Models\ServiceCategory;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class ServiceCategoriesFallbackTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_uses_fallback_locale_when_current_missing()
     {

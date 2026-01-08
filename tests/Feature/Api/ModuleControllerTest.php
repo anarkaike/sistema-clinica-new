@@ -4,12 +4,12 @@ namespace Tests\Feature\Api;
 
 use App\Models\Module;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ModuleControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_index_returns_list()
     {

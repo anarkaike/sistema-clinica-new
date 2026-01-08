@@ -8,14 +8,14 @@ use App\Models\PasswordResetToken;
 use App\Models\Role;
 use App\Models\User;
 use App\Notifications\PasswordResetNotification;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class PasswordResetComprehensiveTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_request_password_reset_sends_notification_and_stores_token(): void
     {

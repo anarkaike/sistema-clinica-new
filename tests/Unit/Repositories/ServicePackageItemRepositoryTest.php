@@ -10,12 +10,12 @@ use App\Models\Service;
 use App\Models\ServicePackage;
 use App\Models\ServicePackageItem;
 use App\Repositories\ServicePackageItemRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServicePackageItemRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected ServicePackageItemRepository $repository;
 

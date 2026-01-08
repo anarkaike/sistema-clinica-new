@@ -4,12 +4,12 @@ namespace Tests\Unit\Repositories;
 
 use App\Models\Role;
 use App\Repositories\RoleRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class RoleRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected RoleRepository $repository;
 

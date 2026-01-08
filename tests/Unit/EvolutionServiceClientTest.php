@@ -5,14 +5,14 @@ namespace Tests\Unit;
 use App\Domain\Integrations\Data\SendMediaMessageData;
 use App\Domain\Integrations\Data\SendTextMessageData;
 use App\Services\Integrations\EvolutionService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class EvolutionServiceClientTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function setUp(): void
     {

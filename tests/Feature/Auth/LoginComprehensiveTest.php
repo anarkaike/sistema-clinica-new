@@ -6,13 +6,13 @@ use App\Models\Business;
 use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class LoginComprehensiveTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_login_with_valid_credentials_returns_token_and_user_data(): void
     {

@@ -1,6 +1,9 @@
 <template>
-  <aside :class="[baseClasses, desktopPos, desktopWidth, mobilePos, mobileWidth, mobileTransform]" :style="mobileStyle"
-  class="border-t border-slate-200 shadow-[0_0_5px_0_rgba(0,0,0,0.1)]"
+  <aside
+    data-cy="sidebar-menu"
+    :class="[baseClasses, desktopPos, desktopWidth, mobilePos, mobileWidth, mobileTransform]"
+    :style="mobileStyle"
+    class="border-t border-slate-200 shadow-[0_0_5px_0_rgba(0,0,0,0.1)]"
   >
     <div class="h-14 flex items-center gap-2 px-3 border-b border-neutral-200 dark:border-slate-800 border-t border-slate-200 shadow-[0_0_5px_0_rgba(0,0,0,0.1)]">
       <button class="p-2 rounded hover:bg-neutral-100 dark:hover:bg-slate-800" @click="toggle">

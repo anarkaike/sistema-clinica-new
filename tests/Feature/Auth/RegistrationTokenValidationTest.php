@@ -3,13 +3,13 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\Business;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Laravel\Sanctum\PersonalAccessToken;
 use Tests\TestCase;
 
 class RegistrationTokenValidationTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_registration_token_contains_user_email(): void
     {

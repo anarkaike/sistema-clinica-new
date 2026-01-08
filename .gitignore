@@ -37,6 +37,11 @@ coverage
 tests/playwright/.chrome-profile
 tests/playwright/.artifacts
 tests/playwright/screenshots/*
+
+# Cypress
+cypress/videos
+cypress/screenshots
+cypress.env.json
 .mcp.json
 database.sqlite
 

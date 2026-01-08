@@ -4,12 +4,12 @@ namespace Tests\Unit\Repositories;
 
 use App\Models\MarketVertical;
 use App\Repositories\MarketVerticalRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class MarketVerticalRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected MarketVerticalRepository $repository;
 

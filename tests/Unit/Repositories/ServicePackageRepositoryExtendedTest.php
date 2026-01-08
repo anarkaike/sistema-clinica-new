@@ -8,12 +8,12 @@ use App\Models\MarketVertical;
 use App\Models\Plan;
 use App\Models\ServicePackage;
 use App\Repositories\ServicePackageRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServicePackageRepositoryExtendedTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected ServicePackageRepository $repository;
 

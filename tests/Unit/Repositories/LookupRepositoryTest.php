@@ -4,12 +4,12 @@ namespace Tests\Unit\Repositories;
 
 use App\Models\Lookup;
 use App\Repositories\LookupRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class LookupRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected LookupRepository $repository;
 

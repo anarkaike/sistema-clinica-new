@@ -8,12 +8,12 @@ use App\Models\MarketVertical;
 use App\Models\Plan;
 use App\Models\ServicePackage;
 use App\Observers\ServicePackageObserver;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServicePackageObserverTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_observer_is_registered(): void
     {

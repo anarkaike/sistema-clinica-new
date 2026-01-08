@@ -6,12 +6,12 @@ use App\Models\Business;
 use App\Models\MarketVertical;
 use App\Models\Plan;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class BusinessPartialUpdateTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_patch_business_accepts_partial_fields()
     {

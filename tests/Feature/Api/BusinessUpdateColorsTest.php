@@ -4,13 +4,13 @@ namespace Tests\Feature\Api;
 
 use App\Models\Business;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 use Laravel\Sanctum\Sanctum;
 
 class BusinessUpdateColorsTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function setUp(): void
     {

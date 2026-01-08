@@ -10,12 +10,12 @@ use App\Models\Plan;
 use App\Models\Role;
 use App\Models\User;
 use App\Repositories\MembershipRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class MembershipRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected MembershipRepository $repository;
 

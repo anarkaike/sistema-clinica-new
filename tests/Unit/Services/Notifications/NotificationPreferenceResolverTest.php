@@ -5,12 +5,12 @@ namespace Tests\Unit\Services\Notifications;
 use App\Models\NotificationSetting;
 use App\Models\SystemNotification;
 use App\Services\Notifications\NotificationPreferenceResolver;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class NotificationPreferenceResolverTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_enabled_when_no_setting_found(): void
     {

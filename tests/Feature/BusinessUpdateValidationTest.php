@@ -5,13 +5,13 @@ namespace Tests\Feature;
 use App\Models\Business;
 use App\Models\MarketVertical;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
 class BusinessUpdateValidationTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_can_update_business_with_same_name()
     {

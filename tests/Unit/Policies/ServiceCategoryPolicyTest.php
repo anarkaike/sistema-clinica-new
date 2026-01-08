@@ -11,12 +11,12 @@ use App\Models\Plan;
 use App\Models\Role;
 use App\Models\User;
 use App\Policies\ServiceCategoryPolicy;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServiceCategoryPolicyTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected ServiceCategoryPolicy $policy;
 

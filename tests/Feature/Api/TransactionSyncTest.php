@@ -12,13 +12,13 @@ use App\Models\Sale;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Models\UserPatient;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class TransactionSyncTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function bootTenant(): array
     {

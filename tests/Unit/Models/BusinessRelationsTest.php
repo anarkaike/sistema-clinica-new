@@ -6,12 +6,12 @@ use App\Models\Business;
 use App\Models\BusinessUnit;
 use App\Models\MarketVertical;
 use App\Models\Plan;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class BusinessRelationsTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_business_has_many_business_units(): void
     {

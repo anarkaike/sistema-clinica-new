@@ -4,13 +4,13 @@ namespace Tests\Unit\Observers;
 
 use App\Models\Lookup;
 use App\Observers\LookupObserver;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 class LookupObserverTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected LookupObserver $observer;
 

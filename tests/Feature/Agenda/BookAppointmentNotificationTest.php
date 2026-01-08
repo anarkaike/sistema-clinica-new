@@ -11,13 +11,13 @@ use App\Models\Service;
 use App\Models\SystemNotification;
 use App\Models\User;
 use App\Models\UserPatient;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class BookAppointmentNotificationTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_booking_appointment_dispatches_notification(): void
     {

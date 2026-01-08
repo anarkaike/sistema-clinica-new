@@ -5,12 +5,12 @@ namespace Tests\Unit\Repositories;
 use App\Models\User;
 use App\Models\UserPatient;
 use App\Repositories\UserPatientRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class UserPatientRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected UserPatientRepository $repository;
 

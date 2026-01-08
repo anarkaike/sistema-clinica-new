@@ -5,13 +5,13 @@ namespace Tests\Feature\Console;
 use App\Domain\Finance\Events\SaleRegistered;
 use App\Models\FinanceEventOutbox;
 use App\Services\Telemetry\InsightsRecorder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Mockery;
 use Tests\TestCase;
 
 class FinanceOutboxCommandsTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function tearDown(): void
     {

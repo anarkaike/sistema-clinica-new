@@ -7,70 +7,70 @@ import os from 'os'
 import { VueMcp } from 'vite-plugin-vue-mcp'
 
 function getLocalIPv4() {
-    const nets = os.networkInterfaces()
-    for (const name of Object.keys(nets)) {
-        for (const net of nets[name] || []) {
-            if (net.family === 'IPv4' && !net.internal) return net.address
-        }
+  const nets = os.networkInterfaces()
+  for (const name of Object.keys(nets)) {
+    for (const net of nets[name] || []) {
+      if (net.family === 'IPv4' && !net.internal) return net.address
     }
-    return null
+  }
+  return null
 }
-const devHost = process.env.VITE_DEV_HOST || '127.0.0.1'
+const devHost = process.env.VITE_DEV_HOST || 'localhost'
 
 export default defineConfig({
-    resolve: {
-        alias: {
-            '@': path.resolve(__dirname, 'resources/js'),
-            '@components': path.resolve(__dirname, 'resources/js/components'),
-            '@modules': path.resolve(__dirname, 'resources/js/modules'),
-            '@common': path.resolve(__dirname, 'resources/js/common'),
-            '@composables': path.resolve(__dirname, 'resources/js/composables'),
-            '@stores': path.resolve(__dirname, 'resources/js/stores'),
-            '@utils': path.resolve(__dirname, 'resources/js/utils'),
-            '@i18n': path.resolve(__dirname, 'resources/js/i18n'),
-            '@pages': path.resolve(__dirname, 'resources/js/Pages'),
-            '@services': path.resolve(__dirname, 'resources/js/services'),
-            '@layouts': path.resolve(__dirname, 'resources/js/Layouts'),
-            '@buttons': path.resolve(__dirname, 'resources/js/components/ui/buttons'),
-        },
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, 'resources/js'),
+      '@components': path.resolve(__dirname, 'resources/js/components'),
+      '@modules': path.resolve(__dirname, 'resources/js/modules'),
+      '@common': path.resolve(__dirname, 'resources/js/common'),
+      '@composables': path.resolve(__dirname, 'resources/js/composables'),
+      '@stores': path.resolve(__dirname, 'resources/js/stores'),
+      '@utils': path.resolve(__dirname, 'resources/js/utils'),
+      '@i18n': path.resolve(__dirname, 'resources/js/i18n'),
+      '@pages': path.resolve(__dirname, 'resources/js/Pages'),
+      '@services': path.resolve(__dirname, 'resources/js/services'),
+      '@layouts': path.resolve(__dirname, 'resources/js/Layouts'),
+      '@buttons': path.resolve(__dirname, 'resources/js/components/ui/buttons'),
     },
-    optimizeDeps: {
-        include: [
-            'vue-gpickr',
-            'dayjs',
-            'dayjs/plugin/updateLocale',
-            'dayjs/plugin/localeData',
-            'dayjs/locale/pt-br',
-            'dayjs/locale/es',
-            'dayjs/locale/ja',
-            'dayjs/locale/zh-cn',
-            'dayjs/locale/fr',
-            'dayjs/locale/it',
-            'dayjs/locale/de'
-        ]
+  },
+  optimizeDeps: {
+    include: [
+      'vue-gpickr',
+      'dayjs',
+      'dayjs/plugin/updateLocale',
+      'dayjs/plugin/localeData',
+      'dayjs/locale/pt-br',
+      'dayjs/locale/es',
+      'dayjs/locale/ja',
+      'dayjs/locale/zh-cn',
+      'dayjs/locale/fr',
+      'dayjs/locale/it',
+      'dayjs/locale/de'
+    ]
+  },
+  plugins: [
+    laravel({
+      input: ['resources/js/app.js'],
+      refresh: true,
+    }),
+    vue(),
+    VueMcp({
+      host: devHost,
+    }),
+    tailwindcss(),
+  ],
+  server: {
+    host: devHost,
+    port: 5173,
+    cors: true,
+    hmr: { host: devHost },
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8000',
+        changeOrigin: true,
+        secure: false,
+      },
     },
-    plugins: [
-        laravel({
-            input: ['resources/js/app.js'],
-            refresh: true,
-        }),
-        vue(),
-        VueMcp({
-            host: devHost,
-        }),
-        tailwindcss(),
-    ],
-    server: {
-        host: devHost,
-        port: 5173,
-        cors: true,
-        hmr: { host: devHost },
-        proxy: {
-            '/api': {
-                target: 'http://localhost:8000',
-                changeOrigin: true,
-                secure: false,
-            },
-        },
-    },
+  },
 });

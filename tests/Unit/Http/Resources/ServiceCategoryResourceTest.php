@@ -8,12 +8,12 @@ use App\Models\BusinessUnit;
 use App\Models\MarketVertical;
 use App\Models\Plan;
 use App\Models\ServiceCategory;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServiceCategoryResourceTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_resource_returns_correct_structure(): void
     {

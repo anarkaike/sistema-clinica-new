@@ -1,0 +1,767 @@
+> @php artisan config:clear --ansi
+
+  [37;44m INFO [39;49m Configuration cache cleared successfully.  
+
+> @php artisan test
+
+   WARN  Metadata found in doc-comment for method Tests\Unit\Domain\Finance\PaymentMethodTest::test_accepts_all_supported_methods(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   PASS  Tests\Unit\Application\Finance\CapturePaymentHandlerTest
+  ✓ handle captures payment and dispatches event                         0.25s  
+  ✓ handle uses existing transaction id
+  ✓ handle uses command external reference over gateway
+
+   PASS  Tests\Unit\Application\Finance\RegisterSaleHandlerTest
+  ✓ handle creates sale and dispatches event                             0.21s  
+  ✓ handle works without dispatcher
+
+   PASS  Tests\Unit\BaseSyncRequestTest
+  ✓ rules include business and dates                                     1.41s  
+  ✓ validation passes with valid payload                                 0.41s  
+  ✓ validation fails with invalid exclude ids                            0.48s  
+
+   PASS  Tests\Unit\BelongsToManyTest
+  ✓ plan has modules btm relation                                        1.06s  
+
+   PASS  Tests\Unit\Domain\Finance\MoneyTest
+  ✓ creates from cents                                                   0.05s  
+  ✓ creates from string
+  ✓ zero creates zero amount
+  ✓ add sums amounts
+  ✓ add throws on currency mismatch
+  ✓ subtract subtracts amounts
+  ✓ multiply multiplies amount
+  ✓ multiply throws on negative
+  ✓ equals returns true for same values
+  ✓ equals returns false for different amounts
+  ✓ equals returns false for different currencies
+
+   PASS  Tests\Unit\Domain\Finance\PaymentMethodTest
+  ✓ creates valid payment method                                         0.06s  
+  ✓ from factory creates instance
+  ✓ throws on unsupported method
+  ✓ to array returns expected structure
+  ✓ accepts all supported methods with data set #0
+  ✓ accepts all supported methods with data set #1
+  ✓ accepts all supported methods with data set #2
+  ✓ accepts all supported methods with data set #3
+  ✓ accepts all supported methods with data set #4
+  ✓ accepts all supported methods with data set #5                       0.07s  
+
+   PASS  Tests\Unit\EvolutionApiRetrySendMediaTest
+  ✓ message send media retries on failure then succeeds                  0.65s  
+
+   PASS  Tests\Unit\EvolutionApiRetryTest
+  ✓ message send text retries on failure then succeeds                   0.22s  
+
+   PASS  Tests\Unit\EvolutionServiceClientTest
+  ✓ send text uses apikey and idempotency header                         0.99s  
+  ✓ send media without idempotency header                                0.40s  
+
+   PASS  Tests\Unit\EvolutionServiceIdempotencyTest
+  ✓ send text uses idempotency and apikey headers                        0.07s  
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Unit\FactoriesGeneratedTest
+  ✓ plan factory exists                                                  0.07s  
+
+   PASS  Tests\Unit\Http\Requests\ServiceCategoryRequestTest
+  ✓ store requires name                                                  0.40s  
+  ✓ store validates name max length                                      0.53s  
+  ✓ store validates color regex                                          0.41s  
+  ✓ store accepts valid color format                                     0.27s  
+  ✓ store validates image max length                                     0.26s  
+  ✓ store validates icon max length                                      0.25s  
+  ✓ store validates market vertical exists                               0.25s  
+  ✓ store validates business id exists                                   0.69s  
+  ✓ store validates business unit exists                                 0.32s  
+  ✓ store validates is active boolean                                    0.36s  
+  ✓ store validation passes with valid data                              0.49s  
+  ✓ update allows optional fields                                        0.35s  
+  ✓ update validates color regex when provided                           0.26s  
+  ✓ update validates name max length when provided                       0.26s  
+  ✓ update validation passes with valid data                             0.24s  
+
+   PASS  Tests\Unit\Http\Requests\TransactionRequestTest
+  ✓ common rules include required fields                                 0.30s  
+  ✓ validation passes with valid data                                    0.38s  
+  ✓ validation fails without business id                                 0.26s  
+  ✓ validation fails without amount                                      0.24s  
+  ✓ validation fails with invalid amount                                 0.23s  
+  ✓ validation fails without payment method                              0.22s  
+  ✓ validation fails with payment method too long                        0.23s  
+  ✓ validation fails without transaction date                            0.23s  
+  ✓ validation fails with invalid transaction date                       0.22s  
+  ✓ validation accepts valid status lookup id                            0.32s  
+  ✓ validation accepts optional external payment id                      0.37s  
+  ✓ validation accepts negative amount                                   0.38s  
+  ✓ validation accepts zero amount                                       0.37s  
+  ✓ validation accepts large amount                                      0.34s  
+  ✓ validation accepts different payment methods                         0.32s  
+  ✓ validation accepts future transaction date                           0.30s  
+  ✓ validation accepts past transaction date                             0.32s  
+  ✓ store rules are empty                                                0.22s  
+  ✓ update rules are empty                                               0.22s  
+
+   PASS  Tests\Unit\Http\Resources\ServiceCategoryResourceTest
+  ✓ resource returns correct structure                                   0.35s  
+  ✓ resource maps service categorie id to id                             0.28s  
+  ✓ resource formats timestamps as iso                                   0.27s  
+  ✓ resource handles null optional fields                                0.26s  
+  ✓ resource casts is active to boolean                                  0.28s  
+  ✓ resource includes all fields                                         0.28s  
+
+   PASS  Tests\Unit\Integrations\Mail\MailersendHttpProviderTest
+  ✓ send email successfully                                              0.08s  
+  ✓ send email handles error response                                    0.07s  
+
+   FAIL  Tests\Unit\Jobs\ProcessFinanceOutboxJobTest
+  ✓ handle processes ready events                                        0.23s  
+  ⨯ handle marks failed when handler throws                              0.30s  
+  ✓ handle dispatches follow up job when events remain                   0.29s  
+
+   PASS  Tests\Unit\LangConsistencyTest
+  ✓ lang directories exist and have core files                           0.17s  
+
+   PASS  Tests\Unit\ModelRelationsTest
+  ✓ business unit has business relation                                  0.10s  
+
+   PASS  Tests\Unit\Models\ApiKeyTest
+  ✓ it decrypts the secret hash correctly                                0.31s  
+  ✓ it returns null if secret hash is empty                              0.28s  
+  ✓ it belongs to a business                                             0.27s  
+  ✓ it applies tenant owned scope correctly                              0.28s  
+  ✓ it returns null if decryption fails                                  0.26s  
+
+   FAIL  Tests\Unit\Models\BusinessRelationsTest
+  ⨯ business has many business units                                     0.27s  
+  ✓ business belongs to market vertical                                  0.26s  
+  ✓ business belongs to plan                                             0.28s  
+  ✓ business plan can be null                                            0.28s  
+  ✓ business units are excluded when business is deleted                 0.29s  
+  ⨯ business units relationship with eager loading                       0.28s  
+  ✓ business has many memberships                                        0.40s  
+  ✓ business has many api keys                                           0.30s  
+  ✓ business has many services                                           0.57s  
+  ✓ business has many sales                                              0.55s  
+  ✓ business has many transactions                                       0.76s  
+  ✓ business has many appointments                                       0.45s  
+  ⨯ business can load multiple relationships                             0.42s  
+  ⨯ business relationship counts work                                    0.60s  
+  ✓ business soft deletes preserve relationships                         0.45s  
+
+   PASS  Tests\Unit\Models\BusinessUnitRelationsTest
+  ✓ business unit belongs to business                                    0.38s  
+  ✓ business unit has many business unit hours                           0.40s  
+  ✓ business unit hours are deleted when unit is deleted                 0.70s  
+  ✓ business unit hours relationship with eager loading                  0.68s  
+  ✓ business unit can load business and hours together                   0.55s  
+  ✓ business unit has many memberships                                   0.75s  
+  ✓ business unit has many services                                      0.74s  
+  ✓ business unit has many sales                                         0.49s  
+  ✓ business unit has many transactions                                  0.53s  
+  ✓ business unit has many appointments                                  0.51s  
+  ✓ business unit can load multiple relationships                        0.41s  
+  ✓ business unit relationship counts work                               0.91s  
+  ✓ business unit soft deletes preserve relationships                    0.79s  
+  ✓ business unit belongs to business with eager loading                 0.81s  
+
+   FAIL  Tests\Unit\Models\BusinessUnitScopesTest
+  ⨯ scope for business filters by business id                            0.67s  
+  ✓ scope changed since filters by updated at                            0.47s  
+  ✓ scope changed since returns all when null                            0.36s  
+  ✓ scope exclude ids filters out specified ids                          0.38s  
+  ✓ scope exclude ids returns all when empty array                       0.36s  
+  ✓ scope only deleted returns only soft deleted                         0.37s  
+  ⨯ scope for business filters correctly                                 0.39s  
+  ✓ scopes can be combined                                               0.35s  
+  ✓ scope changed since handles carbon instances                         0.36s  
+  ✓ scope changed since handles string dates                             0.29s  
+  ✓ scope exclude ids handles large arrays                               0.29s  
+  ✓ scope exclude ids handles duplicate ids                              0.26s  
+  ✓ scope only deleted with for business                                 0.27s  
+  ✓ scope changed since with exact timestamp                             0.26s  
+  ✓ scope changed since with future date                                 0.26s  
+  ✓ all scopes combined complex query                                    0.26s  
+
+   PASS  Tests\Unit\Models\ServiceCategoryTest
+  ✓ service category belongs to market vertical                          0.23s  
+  ✓ service category belongs to business                                 0.29s  
+  ✓ service category belongs to business unit                            0.23s  
+  ✓ service category has many services                                   0.22s  
+  ✓ service category can load market vertical relation                   0.27s  
+  ✓ service category can load business relation                          0.28s  
+  ✓ service category can load business unit relation                     0.27s  
+  ✓ service category can load services relation                          0.33s  
+  ✓ service category soft deletes                                        0.26s  
+  ✓ service category casts is active to boolean                          0.25s  
+  ✓ service category uses custom primary key                             0.24s  
+  ✓ service category tenant owned scope                                  0.36s  
+
+   PASS  Tests\Unit\Models\ServicePackageItemModelRelationsTest
+  ✓ service package item belongs to service package                      0.29s  
+  ✓ service package item belongs to service                              0.26s  
+  ✓ service package item can load service package relation               0.36s  
+  ✓ service package item can load service relation                       0.33s  
+  ✓ service package item can eager load both relations                   0.31s  
+  ✓ service package item returns correct service package                 0.27s  
+  ✓ service package item returns correct service                         0.28s  
+
+   PASS  Tests\Unit\Models\ServicePackageItemScopesTest
+  ✓ for business scope filters correctly                                 0.35s  
+  ✓ for business scope with nonexistent business id                      0.27s  
+  ✓ changed since scope filters by date                                  2.29s  
+  ✓ exclude ids scope excludes correct items                             0.24s  
+  ✓ only deleted scope returns only deleted items                        0.36s  
+  ✓ scopes can be combined                                               2.83s  
+
+   PASS  Tests\Unit\Models\ServicePackageModelRelationsTest
+  ✓ service package belongs to business                                  0.31s  
+  ✓ service package belongs to business unit                             0.27s  
+  ✓ service package has many service package items                       0.29s  
+  ✓ service package belongs to many services                             0.25s  
+  ✓ service package can load business relation                           0.35s  
+  ✓ service package can load business unit relation                      0.33s  
+  ✓ service package can load service package items relation              0.36s  
+  ✓ service package can load services relation                           0.56s  
+
+   PASS  Tests\Unit\Observers\ApiKeyObserverTest
+  ✓ it generates secret hash and last four on creating                   0.48s  
+  ✓ it does not overwrite existing secret hash on creating               0.82s  
+  ✓ it removes plain secret after save                                   1.01s  
+
+   PASS  Tests\Unit\Observers\LookupObserverTest
+  ✓ created calls invalidate lookup cache                                0.87s  
+  ✓ created handles lookup with type                                     0.80s  
+  ✓ updated calls invalidate lookup cache                                0.42s  
+  ✓ updated handles type change                                          0.46s  
+  ✓ deleted calls invalidate lookup cache                                0.49s  
+  ✓ deleted handles lookup with type                                     0.45s  
+  ✓ invalidate lookup cache handles null type                            0.91s  
+  ✓ observer works with multiple lookups same type                       0.27s  
+  ✓ observer works with different types                                  0.39s  
+
+   PASS  Tests\Unit\Observers\ServiceCategoryObserverTest
+  ✓ observer is registered                                               0.55s  
+  ✓ created event can be handled                                         0.69s  
+  ✓ updated event can be handled                                         0.81s  
+  ✓ deleted event can be handled                                         1.99s  
+  ✓ observer is called when category is created                          0.99s  
+  ✓ observer is called when category is updated                          1.16s  
+  ✓ observer is called when category is deleted                          1.79s  
+  ✓ observer handles multiple events in sequence                         1.08s  
+  ✓ observer receives correct model data                                 0.89s  
+
+   PASS  Tests\Unit\Observers\ServicePackageObserverTest
+  ✓ observer is registered                                               1.16s  
+  ✓ created event can be handled                                         0.63s  
+  ✓ updated event can be handled                                         0.52s  
+  ✓ deleted event can be handled                                         0.66s  
+  ✓ observer executes on model creation                                  0.79s  
+  ✓ observer executes on model update                                    0.43s  
+  ✓ observer executes on model deletion                                  0.49s  
+
+   PASS  Tests\Unit\Policies\ApiKeyPolicyTest
+  ✓ a user can view any api key within their business                    0.98s  
+  ✓ a user can view an api key within their business                     0.53s  
+  ✓ a user cannot view an api key outside their business                 0.47s  
+  ✓ a user can create api keys within their business                     0.81s  
+  ✓ a user can update an api key within their business                   0.75s  
+  ✓ a user cannot update an api key outside their business               0.68s  
+  ✓ a user can delete an api key within their business                   0.94s  
+  ✓ a user cannot delete an api key outside their business               0.76s  
+  ✓ a user can restore an api key within their business                  0.57s  
+  ✓ a user cannot restore an api key outside their business              0.43s  
+  ✓ a user can force delete an api key within their business             0.77s  
+  ✓ a user cannot force delete an api key outside their business         0.77s  
+
+   PASS  Tests\Unit\Policies\LookupPolicyTest
+  ✓ view any allows all users                                            0.42s  
+  ✓ view any allows different users                                      0.48s  
+  ✓ view allows all users                                                0.83s  
+  ✓ view allows different users for same lookup                          0.47s  
+  ✓ view allows user for different lookups                               0.97s  
+  ✓ create allows all users                                              0.71s  
+  ✓ create allows different users                                        0.92s  
+  ✓ update allows all users                                              0.44s  
+  ✓ update allows different users for same lookup                        0.48s  
+  ✓ update allows user for different lookups                             0.42s  
+  ✓ delete allows all users                                              0.76s  
+  ✓ delete allows different users for same lookup                        0.42s  
+  ✓ delete allows user for different lookups                             0.50s  
+  ✓ all permissions are permissive                                       0.65s  
+
+   PASS  Tests\Unit\Policies\ServiceCategoryPolicyTest
+  ✓ user can create category in own business                             0.79s  
+  ✓ user cannot create category in other business                        0.95s  
+  ✓ user can update category in own business                             1.96s  
+  ✓ user cannot update category in other business                        1.91s  
+  ✓ user can delete category in own business                             3.08s  
+  ✓ user cannot delete category in other business                        2.32s  
+  ✓ user can view category in own business                               4.32s  
+  ✓ user cannot view category in other business                          2.28s  
+
+   PASS  Tests\Unit\Repositories\ApiKeyRepositoryTest
+  ✓ all returns paginated results                                        1.28s  
+  ✓ find returns model when exists                                       1.24s  
+  ✓ find returns null when not exists                                    1.27s  
+  ✓ create creates new model                                             0.51s  
+  ✓ update modifies existing model                                       0.70s  
+  ✓ delete removes model                                                 0.68s  
+  ✓ update returns false when not exists                                 0.34s  
+  ✓ delete returns false when not exists                                 0.37s  
+  ✓ all returns empty when no records                                    0.71s  
+  ✓ all respects pagination                                              1.20s  
+  ✓ update with partial data                                             0.54s  
+  ✓ update with null values                                              1.03s  
+  ✓ create with minimal data                                             1.08s  
+  ✓ create with all fields                                               1.70s  
+  ✓ find with deleted record returns null                                1.02s  
+  ✓ update multiple fields simultaneously                                0.72s  
+
+   PASS  Tests\Unit\Repositories\AppointmentRepositoryTest
+  ✓ all returns paginated results                                        1.74s  
+  ✓ find returns model when exists                                       0.85s  
+  ✓ find returns null when not exists                                    0.23s  
+  ✓ create creates new model                                             0.32s  
+  ✓ update modifies existing model                                       0.31s  
+  ✓ update returns false when not exists                                 0.23s  
+  ✓ delete removes model                                                 0.44s  
+  ✓ delete returns false when not exists                                 0.56s  
+
+   PASS  Tests\Unit\Repositories\BusinessRepositoryTest
+  ✓ all returns paginated results                                        0.70s  
+  ✓ find returns model when exists                                       0.53s  
+  ✓ find returns null when not exists                                    0.36s  
+  ✓ create creates new model                                             0.53s  
+  ✓ update modifies existing model                                       0.49s  
+  ✓ update returns false when not exists                                 0.38s  
+  ✓ delete removes model                                                 0.63s  
+  ✓ delete returns false when not exists                                 0.38s  
+  ✓ create handles colors and images arrays                              0.30s  
+  ✓ update handles partial data                                          0.40s  
+  ✓ find uses where key for custom primary key                           0.42s  
+  ✓ all respects pagination                                              0.67s  
+  ✓ update handles null values                                           1.42s  
+  ✓ find handles non existent id                                         0.39s  
+  ✓ update handles empty data array                                      0.61s  
+
+   PASS  Tests\Unit\Repositories\BusinessUnitRepositoryTest
+  ✓ all returns paginated results                                        0.81s  
+  ✓ find returns model when exists                                       1.24s  
+  ✓ find returns null when not exists                                    1.45s  
+  ✓ create creates new model                                             1.34s  
+  ✓ update modifies existing model                                       0.94s  
+  ✓ update returns false when not exists                                 1.36s  
+  ✓ delete removes model                                                 0.96s  
+  ✓ delete returns false when not exists                                 0.94s  
+  ✓ create handles all fields                                            0.70s  
+  ✓ update handles partial data                                          0.83s  
+  ✓ update handles decimal tax rate                                      0.41s  
+  ✓ all respects pagination                                              0.93s  
+  ✓ find handles non existent id                                         2.32s  
+  ✓ update handles empty data array                                      1.92s  
+  ✓ find uses where key for custom primary key                           1.39s  
+
+   PASS  Tests\Unit\Repositories\LookupRepositoryTest
+  ✓ all returns paginated results                                        0.69s  
+  ✓ find returns model when exists                                       0.37s  
+  ✓ find returns null when not exists                                    0.34s  
+  ✓ create creates new model                                             0.40s  
+  ✓ create with minimal data                                             0.33s  
+  ✓ update modifies existing model                                       0.34s  
+  ✓ update partial fields                                                0.36s  
+  ✓ update returns false when not exists                                 0.40s  
+  ✓ update with metadata                                                 0.29s  
+  ✓ delete removes model                                                 0.30s  
+  ✓ delete returns false when not exists                                 0.44s  
+  ✓ all returns empty when no lookups                                    0.33s  
+  ✓ find with invalid id returns null                                    0.33s  
+  ✓ create preserves all fields                                          0.33s  
+
+   PASS  Tests\Unit\Repositories\MarketVerticalRepositoryTest
+  ✓ all returns paginated results                                        0.49s  
+  ✓ find returns market vertical when exists                             0.73s  
+  ✓ find returns null when not exists                                    0.40s  
+  ✓ create creates new market vertical                                   0.56s  
+  ✓ update modifies existing market vertical                             0.26s  
+  ✓ update returns false when not found                                  0.19s  
+  ✓ delete soft deletes market vertical                                  0.22s  
+  ✓ delete returns false when not found                                  0.20s  
+  ✓ all returns empty when no market verticals                           0.18s  
+  ✓ find handles string id                                               0.25s  
+  ✓ update handles partial data                                          0.27s  
+  ✓ all respects pagination                                              0.52s  
+  ✓ create handles unique key constraint                                 0.34s  
+  ✓ create handles different keys                                        0.70s  
+  ✓ create handles boolean is active                                     1.01s  
+  ✓ update can activate and deactivate                                   0.79s  
+  ✓ find handles numeric string id                                       0.55s  
+
+   PASS  Tests\Unit\Repositories\MembershipRepositoryTest
+  ✓ all returns paginated results                                        0.50s  
+  ✓ find returns membership when exists                                  0.38s  
+  ✓ find returns null when not exists                                    0.35s  
+  ✓ create creates new membership                                        0.38s  
+  ✓ update modifies existing membership                                  0.39s  
+  ✓ update returns false when not found                                  0.37s  
+  ✓ delete soft deletes membership                                       0.50s  
+  ✓ delete returns false when not found                                  0.41s  
+  ✓ find by user id returns latest membership                            0.83s  
+  ✓ find by user id returns null when user has no memberships            0.70s  
+  ✓ find by user id orders by created at desc                            0.61s  
+  ✓ query returns builder                                                0.41s  
+  ✓ query can be chained                                                 0.56s  
+  ✓ query can filter by business id                                      0.59s  
+  ✓ query can filter by user id                                          1.15s  
+  ✓ query can filter by role id                                          0.81s  
+  ✓ query can filter by status                                           0.64s  
+  ✓ all returns empty when no memberships                                0.54s  
+  ✓ find handles string id                                               0.42s  
+  ✓ update handles partial data                                          0.48s  
+  ✓ all respects pagination                                              0.57s  
+  ✓ find by user id excludes soft deleted                                0.41s  
+
+   PASS  Tests\Unit\Repositories\PatientFeedbackRepositoryTest
+  ✓ all returns paginated results                                        0.77s  
+  ✓ find returns model when exists                                       0.47s  
+  ✓ find returns null when not exists                                    0.18s  
+  ✓ create creates new model                                             0.42s  
+  ✓ update modifies existing model                                       0.38s  
+  ✓ update returns false when not exists                                 0.31s  
+  ✓ delete removes model                                                 0.41s  
+  ✓ delete returns false when not exists                                 0.28s  
+
+   PASS  Tests\Unit\Repositories\PlanRepositoryTest
+  ✓ all returns paginated results                                        0.37s  
+  ✓ find returns plan when exists                                        0.56s  
+  ✓ find returns null when not exists                                    0.35s  
+  ✓ create creates new plan                                              0.42s  
+  ✓ update modifies existing plan                                        0.46s  
+  ✓ update returns false when not found                                  0.49s  
+  ✓ delete hard deletes plan                                             0.42s  
+  ✓ delete returns false when not found                                  0.31s  
+  ✓ all returns empty when no plans                                      0.27s  
+  ✓ find handles string id                                               0.33s  
+  ✓ update handles partial data                                          0.41s  
+  ✓ all respects pagination                                              1.37s  
+  ✓ create handles decimal price                                         0.44s  
+  ✓ create handles zero price                                            0.33s  
+  ✓ update handles price changes                                         0.29s  
+  ✓ create handles boolean is active                                     0.33s  
+  ✓ update can activate and deactivate                                   0.42s  
+  ✓ find handles numeric string id                                       0.31s  
+
+   PASS  Tests\Unit\Repositories\RoleRepositoryTest
+  ✓ all returns paginated results                                        0.30s  
+  ✓ find returns role when exists                                        0.25s  
+  ✓ find returns null when not exists                                    0.26s  
+  ✓ create creates new role                                              0.56s  
+  ✓ update modifies existing role                                        0.39s  
+  ✓ update returns false when not found                                  0.24s  
+  ✓ delete soft deletes role                                             0.27s  
+  ✓ delete returns false when not found                                  0.25s  
+  ✓ query returns builder                                                0.26s  
+  ✓ query can be chained                                                 0.28s  
+  ✓ query can filter by slug                                             0.21s  
+  ✓ query can filter by is admin saas                                    0.23s  
+  ✓ all returns empty when no roles                                      0.23s  
+  ✓ find handles string id                                               0.22s  
+  ✓ update handles partial data                                          0.28s  
+  ✓ all respects pagination                                              0.31s  
+  ✓ create handles boolean is admin saas                                 0.22s  
+  ✓ query can search by role name                                        0.24s  
+  ✓ query can order by role name                                         0.26s  
+
+   PASS  Tests\Unit\Repositories\SaleItemRepositoryTest
+  ✓ all returns paginated results                                        0.67s  
+  ✓ find returns sale item when exists                                   0.49s  
+  ✓ find returns null when not exists                                    0.36s  
+  ✓ create creates new sale item                                         0.46s  
+  ✓ update modifies existing sale item                                   0.72s  
+  ✓ update returns false when not found                                  0.44s  
+  ✓ delete soft deletes sale item                                        0.71s  
+  ✓ delete returns false when not found                                  0.71s  
+  ✓ query returns builder                                                0.61s  
+  ✓ query can be chained                                                 0.80s  
+  ✓ query can filter by sale id                                          1.28s  
+  ✓ query can filter by service id                                       0.95s  
+  ✓ query can filter by total price                                      0.63s  
+  ✓ all returns empty when no sale items                                 0.38s  
+  ✓ create handles decimal prices                                        0.50s  
+  ✓ update handles partial data                                          0.42s  
+  ✓ query can sum total price by sale                                    0.64s  
+  ✓ query can count items by sale                                        0.86s  
+  ✓ find handles string id                                               0.50s  
+  ✓ all respects pagination                                              1.18s  
+
+   PASS  Tests\Unit\Repositories\SaleRepositoryTest
+  ✓ all returns paginated results                                        0.63s  
+  ✓ find returns model when exists                                       0.38s  
+  ✓ find returns null when not exists                                    0.42s  
+  ✓ create creates new model                                             0.74s  
+  ✓ update modifies existing model                                       0.52s  
+  ✓ update returns false when not exists                                 0.43s  
+  ✓ delete removes model                                                 0.52s  
+  ✓ delete returns false when not exists                                 0.28s  
+
+   PASS  Tests\Unit\Repositories\ServiceCategoryRepositoryTest
+  ✓ all returns paginated results                                        0.43s  
+  ✓ find returns model when exists                                       0.38s  
+  ✓ find returns null when not exists                                    0.25s  
+  ✓ create creates new model                                             0.31s  
+  ✓ update modifies existing model                                       0.34s  
+  ✓ update returns false when not exists                                 0.25s  
+  ✓ delete soft deletes model                                            0.32s  
+  ✓ delete returns false when not exists                                 0.24s  
+  ✓ query returns builder                                                0.22s  
+
+   PASS  Tests\Unit\Repositories\ServicePackageItemRepositoryExtendedTest
+  ✓ query with multiple filters                                          0.46s  
+  ✓ query with eager loaded relations                                    0.31s  
+  ✓ create with partial data                                             0.28s  
+  ✓ update with empty array                                              0.30s  
+  ✓ update with whitespace only values                                   0.28s  
+  ✓ update with all fields                                               0.30s  
+  ✓ bulk delete                                                          0.41s  
+  ✓ count records                                                        0.51s  
+  ✓ sum total price by service package                                   0.63s  
+  ✓ average unit price                                                   0.48s  
+  ✓ max total price                                                      0.58s  
+  ✓ min total price                                                      0.61s  
+  ✓ group by service package id                                          0.94s  
+
+   PASS  Tests\Unit\Repositories\ServicePackageItemRepositoryTest
+  ✓ all returns paginated results                                        0.48s  
+  ✓ find returns service package item when exists                        0.40s  
+  ✓ find returns null when not exists                                    0.35s  
+  ✓ create creates new service package item                              0.64s  
+  ✓ update modifies existing service package item                        0.45s  
+  ✓ update returns false for nonexistent item                            0.26s  
+  ✓ delete removes service package item                                  0.33s  
+  ✓ delete returns false for nonexistent item                            0.25s  
+  ✓ query can filter by service package id                               0.37s  
+  ✓ query can filter by service id                                       0.37s  
+  ✓ query can filter by quantity                                         0.75s  
+  ✓ query can filter by total price                                      0.74s  
+  ✓ all returns empty when no items                                      0.34s  
+  ✓ create handles decimal prices                                        0.41s  
+  ✓ update handles partial data                                          0.60s  
+  ✓ query can order by quantity                                          0.74s  
+  ✓ query can order by total price                                       0.84s  
+
+   PASS  Tests\Unit\Repositories\ServicePackageRepositoryExtendedTest
+  ✓ all returns empty when no packages                                   0.53s  
+  ✓ all respects pagination                                              0.88s  
+  ✓ find with soft deleted returns null                                  0.48s  
+  ✓ create with all fields                                               0.49s  
+  ✓ update with empty data returns false                                 0.72s  
+  ✓ update with only whitespace name returns true                        0.52s  
+  ✓ update multiple fields                                               0.60s  
+  ✓ delete returns false for already deleted                             0.76s  
+
+   PASS  Tests\Unit\Repositories\ServicePackageRepositoryTest
+  ✓ all returns paginated results                                        0.58s  
+  ✓ find returns model when exists                                       1.17s  
+  ✓ find returns null when not exists                                    0.61s  
+  ✓ create creates new model                                             0.52s  
+  ✓ update modifies existing model                                       0.45s  
+  ✓ update returns false when not exists                                 0.27s  
+  ✓ delete removes model                                                 0.31s  
+  ✓ delete returns false when not exists                                 0.29s  
+
+   WARN  Tests\Unit\Repositories\ServiceRepositoryTest
+  ✓ all returns paginated results                                        0.59s  
+  ✓ find returns model when exists                                       0.36s  
+  ✓ find returns null when not exists                                    0.26s  
+  ✓ create creates new model                                             0.30s  
+  ✓ update modifies existing model                                       0.32s  
+  ✓ update returns false when not exists                                 0.24s  
+  ✓ delete removes model                                                 0.30s  
+  ✓ delete returns false when not exists                                 0.24s  
+  ✓ query returns builder                                                0.25s  
+  ✓ for business filters by business id                                  0.38s  
+  - search filters by search term → SQLite não suporta ILIKE, teste vál… 0.43s  
+  ✓ changed since filters by updated at                                  0.39s  
+  ✓ exclude ids excludes specified ids                                   0.37s  
+  ✓ only deleted returns soft deleted services                           0.35s  
+  ✓ paginate returns paginated results                                   0.90s  
+  ✓ methods can be chained                                               0.38s  
+  ✓ get resets query after execution                                     0.57s  
+  ✓ paginate resets query after execution                                0.27s  
+  ✓ search with null returns all                                         0.48s  
+  ✓ changed since with null returns all                                  0.45s  
+  ✓ exclude ids with empty array returns all                             0.45s  
+
+   PASS  Tests\Unit\Repositories\TransactionRepositoryTest
+  ✓ all returns paginated results                                        0.35s  
+  ✓ find returns transaction when exists                                 0.27s  
+  ✓ find returns null when not exists                                    0.23s  
+  ✓ create creates new transaction                                       0.27s  
+  ✓ update modifies existing transaction                                 0.27s  
+  ✓ update returns false when not found                                  0.22s  
+  ✓ delete soft deletes transaction                                      0.27s  
+  ✓ delete returns false when not found                                  0.20s  
+  ✓ query returns builder                                                0.20s  
+  ✓ query can be chained                                                 0.28s  
+  ✓ all respects pagination                                              0.35s  
+  ✓ find handles string id                                               0.27s  
+  ✓ update handles partial data                                          0.30s  
+  ✓ update handles empty data                                            0.28s  
+  ✓ create handles all fields                                            0.28s  
+  ✓ query can filter by business id                                      0.33s  
+  ✓ query can filter by amount                                           0.37s  
+  ✓ query can filter by payment method                                   0.38s  
+  ✓ all returns empty when no transactions                               0.20s  
+  ✓ create handles decimal amounts                                       0.28s  
+  ✓ update handles empty string values                                   0.30s  
+
+   PASS  Tests\Unit\Repositories\UserPatientRepositoryTest
+  ✓ all returns paginated results                                        0.29s  
+  ✓ find returns user patient when exists                                0.24s  
+  ✓ find returns null when not exists                                    0.22s  
+  ✓ create creates new user patient                                      0.26s  
+  ✓ update modifies existing user patient                                0.24s  
+  ✓ update returns false when not found                                  0.22s  
+  ✓ delete soft deletes user patient                                     0.25s  
+  ✓ delete returns false when not found                                  0.21s  
+  ✓ query returns builder                                                0.22s  
+  ✓ query can be chained                                                 0.25s  
+  ✓ query can filter by user id                                          0.26s  
+  ✓ all returns empty when no user patients                              0.23s  
+  ✓ find handles string id                                               0.25s  
+  ✓ update handles partial data                                          0.35s  
+  ✓ all respects pagination                                              0.38s  
+  ✓ query can count user patients                                        0.32s  
+  ✓ query can filter by multiple user ids                                0.33s  
+  ✓ query can order by created at                                        0.40s  
+  ✓ query can eager load user relationship                               0.49s  
+  ✓ create handles multiple user patients for same user                  0.30s  
+  ✓ query can filter excluding soft deleted                              0.35s  
+
+   PASS  Tests\Unit\Repositories\UserRepositoryTest
+  ✓ all returns paginated results                                        0.36s  
+  ✓ find returns model when exists                                       0.26s  
+  ✓ find returns null when not exists                                    0.22s  
+  ✓ create creates new model                                             0.21s  
+  ✓ update modifies existing model                                       0.27s  
+  ✓ update returns false when not exists                                 0.21s  
+  ✓ delete removes model                                                 0.25s  
+  ✓ delete returns false when not exists                                 0.22s  
+
+   PASS  Tests\Unit\RepositoryBindingTest
+  ✓ business repository is bound                                         0.07s  
+
+   PASS  Tests\Unit\Requests\ApiKeyRequestTest
+  ✓ it has correct authorization rules                                   0.24s  
+  ✓ it validates required fields for store                               0.28s  
+  ✓ it validates scopes as array for update                              0.26s  
+  ✓ it validates expires at as date for update                           0.27s  
+  ✓ it validates revoked at as date for update                           0.24s  
+
+   PASS  Tests\Unit\Resources\ApiKeyCollectionTest
+  ✓ collection uses api key resource                                     0.26s  
+  ✓ collection serializes multiple api keys                              0.79s  
+  ✓ collection handles empty collection                                  0.36s  
+  ✓ collection preserves resource structure                              0.44s  
+  ✓ collection uses correct resource class                               0.26s  
+  ✓ collection serializes with different api key states                  0.27s  
+  ✓ collection handles large collection                                  0.29s  
+  ✓ collection maintains order                                           0.27s  
+
+   PASS  Tests\Unit\Resources\ApiKeyResourceTest
+  ✓ serializes all fields correctly                                      0.27s  
+  ✓ includes secret when decryption succeeds                             0.27s  
+  ✓ does not include secret when decryption fails                        0.28s  
+  ✓ normalizes api key id to id                                          0.26s  
+  ✓ formats timestamps as iso8601                                        0.27s  
+  ✓ handles null values correctly                                        0.29s  
+  ✓ serializes empty scopes array                                        0.24s  
+  ✓ serializes large scopes array                                        0.27s  
+  ✓ formats all timestamps as iso8601                                    0.26s  
+  ✓ includes secret only when decryption succeeds                        0.25s  
+  ✓ does not include secret when hash is empty                           0.26s  
+  ✓ does not include secret when decryption throws exception             0.24s  
+  ✓ id normalization works with different primary keys                   0.23s  
+  ✓ serializes revoked key correctly                                     0.24s  
+  ✓ serializes expired key correctly                                     0.25s  
+  ✓ serializes key with last used at                                     0.23s  
+  ✓ resource works with collection                                       0.23s  
+  ✓ resource preserves all original attributes                           0.29s  
+  ✓ resource handles special characters in name                          0.24s  
+  ✓ resource handles unicode in name                                     0.23s  
+  ✓ resource handles max length name                                     0.25s  
+
+   PASS  Tests\Unit\Resources\ServicePackageItemResourceTest
+  ✓ resource returns correct structure                                   0.28s  
+  ✓ resource maps service package item id to id                          0.28s  
+  ✓ resource casts prices to float                                       0.29s  
+  ✓ resource includes quantity                                           0.32s  
+  ✓ resource formats timestamps as iso                                   0.48s  
+
+   PASS  Tests\Unit\Resources\ServicePackageResourceTest
+  ✓ resource returns correct structure                                   0.45s  
+  ✓ resource maps service package id to id                               0.38s  
+  ✓ resource casts total price to float                                  0.30s  
+  ✓ resource casts discount amount to float                              0.27s  
+  ✓ resource casts is active to boolean                                  0.27s  
+  ✓ resource includes items count when relation loaded                   0.28s  
+  ✓ resource returns null items count when relation not loaded           0.24s  
+  ✓ resource handles null description                                    0.26s  
+  ✓ resource formats timestamps as iso                                   0.23s  
+  ✓ resource handles null deleted at                                     0.50s  
+  ✓ resource handles deleted at when soft deleted                        0.84s  
+
+   PASS  Tests\Unit\ReverseRelationsTest
+  ✓ business has business units relation method                          0.47s  
+
+   PASS  Tests\Unit\Services\Ai\AiServiceTest
+  ✓ suggest returns null when not enabled                                0.08s  
+  ✓ suggest returns null when debug disabled                             0.07s  
+  ✓ suggest delegates to manager when enabled                            0.09s  
+  ✓ is enabled returns false when config disabled                        0.07s  
+  ✓ is enabled returns false when debug disabled                         0.07s  
+  ✓ is enabled returns true when both enabled                            0.07s  
+  ✓ suggest returns null from manager                                    0.07s  
+  ✓ suggest handles empty string error                                   0.08s  
+  ✓ suggest handles complex context                                      0.07s  
+  ✓ suggest handles empty context                                        0.07s  
+  ✓ is enabled handles config not set                                    0.07s  
+  ✓ is enabled handles debug not set                                     0.07s  
+  ✓ suggest handles long error messages                                  0.08s  
+  ✓ suggest handles special characters in error                          0.06s  
+
+   PASS  Tests\Unit\Services\Ai\GeminiProviderTest
+  ✓ is available returns true when api key is set                        0.08s  
+  ✓ is available returns false when api key is empty                     0.07s  
+  ✓ get name returns gemini                                              0.08s  
+  ✓ suggest returns suggestion on successful response                    0.08s  
+  ✓ suggest returns null on failed response                              1.14s  
+  ✓ suggest returns null when provider not available                     0.08s  
+  ✓ suggest handles exceptions gracefully                                1.08s  
+
+   PASS  Tests\Unit\Services\Ai\NullProviderTest
+  ✓ is available always returns true                                     0.13s  
+  ✓ get name returns null                                                0.08s  
+  ✓ suggest always returns null                                          0.07s  
+
+   PASS  Tests\Unit\Services\Ai\OpenAiProviderTest
+  ✓ is available returns true when api key is set                        0.08s  
+  ✓ is available returns false when api key is empty                     0.10s  
+  ✓ get name returns openai                                              0.08s  
+  ✓ suggest returns suggestion on successful response                    0.07s  
+  ✓ suggest returns null on failed response                              1.11s  
+  ✓ suggest returns null when provider not available                     0.12s  
+  ✓ suggest handles exceptions gracefully                                1.17s  
+The following exception is caused by a process timeout
+Check https://getcomposer.org/doc/06-config.md#process-timeout for details
+
+In Process.php line 1205:
+                                                                                                                                                                                        
+  The process "'/Applications/MAMP/bin/php/php8.2.0/bin/php' -d allow_url_fopen='1' -d disable_functions='' -d memory_limit='1536M' artisan test" exceeded the timeout of 300 seconds.  
+                                                                                                                                                                                        
+
+test [--dev] [--no-dev] [--] [<args>...]
+

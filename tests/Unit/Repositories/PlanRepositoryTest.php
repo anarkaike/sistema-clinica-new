@@ -4,12 +4,12 @@ namespace Tests\Unit\Repositories;
 
 use App\Models\Plan;
 use App\Repositories\PlanRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class PlanRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected PlanRepository $repository;
 

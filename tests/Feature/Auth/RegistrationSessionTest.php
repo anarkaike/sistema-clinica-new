@@ -3,12 +3,12 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\Business;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class RegistrationSessionTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_business_registration_creates_session_with_user_data(): void
     {

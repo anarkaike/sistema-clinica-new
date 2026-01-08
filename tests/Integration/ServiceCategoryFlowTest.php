@@ -8,7 +8,7 @@ use App\Models\Plan;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Services\ServiceCategoryService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
@@ -16,7 +16,7 @@ use Tests\TestCase;
 
 class ServiceCategoryFlowTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected ServiceCategoryService $service;
 

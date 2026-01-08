@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Api\Integrations;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -10,7 +10,7 @@ use Tests\TestCase;
 
 class EvolutionMessageControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_send_text_persists_message_and_uses_idempotency_header()
     {

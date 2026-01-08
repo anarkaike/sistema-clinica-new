@@ -9,13 +9,13 @@ use App\Models\MarketVertical;
 use App\Models\Plan;
 use App\Repositories\Contracts\BusinessUnitRepositoryInterface;
 use App\Services\BusinessUnitService;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Mockery;
 use Tests\TestCase;
 
 class BusinessUnitServiceTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected BusinessUnitRepositoryInterface $repository;
 

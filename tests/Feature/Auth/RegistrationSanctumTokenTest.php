@@ -4,13 +4,13 @@ namespace Tests\Feature\Auth;
 
 use App\Models\Business;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Laravel\Sanctum\PersonalAccessToken;
 use Tests\TestCase;
 
 class RegistrationSanctumTokenTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_user_registration_creates_sanctum_token(): void
     {

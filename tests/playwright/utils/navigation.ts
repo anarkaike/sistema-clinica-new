@@ -2,7 +2,7 @@ import { Page } from '@playwright/test';
 
 /**
  * Helpers de navegação padronizados para testes E2E
- * 
+ *
  * Fornece funções consistentes para navegação que aguardam
  * corretamente o carregamento da página e o Inertia.js estar pronto.
  */
@@ -15,12 +15,12 @@ export interface NavigationOptions {
    * - 'load': Aguarda todos os recursos carregarem
    */
   waitFor?: 'domcontentloaded' | 'networkidle' | 'load';
-  
+
   /**
    * Timeout customizado em milissegundos
    */
   timeout?: number;
-  
+
   /**
    * Se deve aguardar Inertia.js estar pronto (padrão: true)
    */
@@ -29,11 +29,11 @@ export interface NavigationOptions {
 
 /**
  * Navega para uma URL e aguarda carregamento completo
- * 
+ *
  * @param page - Página do Playwright
  * @param path - Caminho relativo ou URL completa
  * @param options - Opções de navegação
- * 
+ *
  * @example
  * ```typescript
  * await navigateTo(page, '/services');
@@ -47,7 +47,7 @@ export async function navigateTo(
 ): Promise<void> {
   const {
     waitFor = 'domcontentloaded',
-    timeout = 30_000,
+    timeout = 15_000,
     waitForInertia = true,
   } = options;
 
@@ -61,33 +61,30 @@ export async function navigateTo(
     timeout,
   });
 
-  // Aguardar estado de rede estar idle (importante para SPAs)
-  await page.waitForLoadState('networkidle', { timeout });
-
-  // Aguardar Inertia.js estar pronto (se aplicável)
+  // Aguardar Inertia.js estar pronto (mais eficiente que networkidle)
   if (waitForInertia) {
-    try {
-      await page.waitForFunction(
-        () => typeof window !== 'undefined' && (window as any).Inertia !== undefined,
-        { timeout: 5_000 }
-      ).catch(() => {
-        // Se Inertia não estiver disponível, continuar (pode ser página estática)
-      });
-    } catch {
-      // Ignorar se Inertia não estiver disponível
-    }
+    await page.waitForFunction(
+      () => {
+        // Verificar se Vue/Inertia hidratou
+        const app = document.querySelector('#app');
+        return app && app.children.length > 0;
+      },
+      { timeout: 10_000 }
+    ).catch(() => {
+      // Se não encontrar #app, continuar (pode ser página estática)
+    });
   }
 }
 
 /**
  * Aguarda navegação do Inertia.js estar completa
- * 
+ *
  * Útil após cliques em links ou submissões de formulário que
  * usam Inertia para navegação SPA.
- * 
+ *
  * @param page - Página do Playwright
  * @param timeout - Timeout em milissegundos
- * 
+ *
  * @example
  * ```typescript
  * await page.click('[data-cy="login-submit"]');
@@ -96,37 +93,37 @@ export async function navigateTo(
  */
 export async function waitForInertiaNavigation(
   page: Page,
-  timeout = 10_000
+  timeout = 5_000
 ): Promise<void> {
   try {
     // Aguardar indicador de loading do Inertia desaparecer
     await page.waitForFunction(
       () => {
         const loading = document.querySelector('[data-inertia-loading]');
-        return loading === null;
+        const nprogress = document.querySelector('#nprogress');
+        return loading === null && nprogress === null;
       },
       { timeout }
     );
   } catch {
-    // Se não houver indicador de loading, aguardar um pouco
-    await page.waitForTimeout(500);
+    // Se não houver indicador de loading, continuar
   }
 
-  // Aguardar estado de rede estar idle
-  await page.waitForLoadState('networkidle', { timeout });
+  // Aguardar DOM estar estabilizado (mais rápido que networkidle)
+  await page.waitForLoadState('domcontentloaded', { timeout: 3_000 }).catch(() => { });
 }
 
 /**
  * Navega para uma página e aguarda elemento específico estar visível
- * 
+ *
  * Útil quando você precisa garantir que um elemento específico
  * esteja carregado antes de continuar.
- * 
+ *
  * @param page - Página do Playwright
  * @param path - Caminho para navegar
  * @param selector - Seletor do elemento a aguardar
  * @param timeout - Timeout em milissegundos
- * 
+ *
  * @example
  * ```typescript
  * await navigateToAndWaitFor(page, '/services', '[data-cy="entity-index-create"]');
@@ -144,7 +141,7 @@ export async function navigateToAndWaitFor(
 
 /**
  * Recarrega a página atual e aguarda carregamento completo
- * 
+ *
  * @param page - Página do Playwright
  * @param options - Opções de navegação
  */
@@ -154,7 +151,7 @@ export async function reloadPage(
 ): Promise<void> {
   const {
     waitFor = 'domcontentloaded',
-    timeout = 30_000,
+    timeout = 15_000,
     waitForInertia = true,
   } = options;
 
@@ -162,8 +159,6 @@ export async function reloadPage(
     waitUntil: waitFor,
     timeout,
   });
-
-  await page.waitForLoadState('networkidle', { timeout });
 
   if (waitForInertia) {
     await waitForInertiaNavigation(page, 5_000);

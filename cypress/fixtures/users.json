@@ -1,0 +1,38 @@
+{
+    "admin": {
+        "email": "demo.admin@demo.teste",
+        "password": "Demo@123",
+        "role": "admin",
+        "roleName": "Admin"
+    },
+    "adminSaas": {
+        "email": "demo.admin-saas@demo.teste",
+        "password": "Demo@123",
+        "role": "admin-saas",
+        "roleName": "AdminSaas"
+    },
+    "receptionist": {
+        "email": "demo.receptionist@demo.teste",
+        "password": "Demo@123",
+        "role": "receptionist",
+        "roleName": "Recepcionista"
+    },
+    "professional": {
+        "email": "demo.professional@demo.teste",
+        "password": "Demo@123",
+        "role": "professional",
+        "roleName": "Profissional"
+    },
+    "financial": {
+        "email": "demo.financial@demo.teste",
+        "password": "Demo@123",
+        "role": "financial",
+        "roleName": "Financeiro"
+    },
+    "patient": {
+        "email": "demo.patient@demo.teste",
+        "password": "Demo@123",
+        "role": "patient",
+        "roleName": "Paciente"
+    }
+}

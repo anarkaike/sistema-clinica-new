@@ -6,7 +6,7 @@ use App\Jobs\ProcessFinanceOutboxJob;
 use App\Models\FinanceEventOutbox;
 use App\Services\Finance\Outbox\FinanceOutboxDispatcher;
 use App\Services\Telemetry\InsightsRecorder;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Bus;
 use Mockery;
 use RuntimeException;
@@ -14,7 +14,7 @@ use Tests\TestCase;
 
 class ProcessFinanceOutboxJobTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected function tearDown(): void
     {

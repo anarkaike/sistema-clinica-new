@@ -9,7 +9,7 @@ import { TestDataFactory } from '../factories';
 
 /**
  * Helpers comuns para testes
- * 
+ *
  * Centraliza padrões comuns usados em múltiplos testes
  */
 
@@ -35,13 +35,13 @@ export function getApiUrl(endpoint: string = ''): string {
 
 /**
  * Autentica e aguarda redirecionamento para dashboard
- * 
+ *
  * Helper comum que combina autenticação e verificação de dashboard
- * 
+ *
  * @param page - Página do Playwright
  * @param options - Opções de autenticação
  * @param timeout - Timeout para aguardar dashboard (padrão: 15s)
- * 
+ *
  * @example
  * ```typescript
  * await authenticateAndWaitForDashboard(page, { role: 'admin' });
@@ -58,10 +58,10 @@ export async function authenticateAndWaitForDashboard(
 
 /**
  * Verifica se está no dashboard usando Page Object
- * 
+ *
  * @param page - Página do Playwright
  * @returns true se está no dashboard
- * 
+ *
  * @example
  * ```typescript
  * const isOnDashboard = await expectOnDashboard(page);
@@ -75,16 +75,16 @@ export async function expectOnDashboard(page: Page): Promise<boolean> {
 
 /**
  * Cria usuário de teste com limpeza automática
- * 
+ *
  * Helper que combina criação de usuário e registro para limpeza
- * 
+ *
  * @param email - Email do usuário (opcional, será gerado se não fornecido)
  * @param password - Senha do usuário
  * @param name - Nome do usuário
  * @param request - Contexto de API do Playwright
  * @param cleanup - Instância de TestCleanup (opcional, cria nova se não fornecido)
  * @returns Objeto com userId e cleanup
- * 
+ *
  * @example
  * ```typescript
  * const { userId, cleanup } = await createTestUserWithCleanup(
@@ -104,20 +104,20 @@ export async function createTestUserWithCleanup(
 ): Promise<{ userId: number; cleanup: TestCleanup }> {
   const testCleanup = cleanup || createTestCleanup();
   const testEmail = email || TestDataFactory.generateEmail('test-user');
-  
+
   const userId = await createTestUser(testEmail, password, name, request);
   testCleanup.register('users', userId);
-  
+
   return { userId, cleanup: testCleanup };
 }
 
 /**
  * Obtém valor do localStorage
- * 
+ *
  * @param page - Página do Playwright
  * @param key - Chave do localStorage
  * @returns Valor do localStorage ou null
- * 
+ *
  * @example
  * ```typescript
  * const lastSlug = await getLocalStorageItem(page, 'last_business_slug');
@@ -130,11 +130,11 @@ export async function getLocalStorageItem(page: Page, key: string): Promise<stri
 
 /**
  * Define valor no localStorage
- * 
+ *
  * @param page - Página do Playwright
  * @param key - Chave do localStorage
  * @param value - Valor a definir
- * 
+ *
  * @example
  * ```typescript
  * await setLocalStorageItem(page, 'last_business_slug', 'my-business');
@@ -146,10 +146,10 @@ export async function setLocalStorageItem(page: Page, key: string, value: string
 
 /**
  * Remove item do localStorage
- * 
+ *
  * @param page - Página do Playwright
  * @param key - Chave do localStorage
- * 
+ *
  * @example
  * ```typescript
  * await removeLocalStorageItem(page, 'last_business_slug');
@@ -161,9 +161,9 @@ export async function removeLocalStorageItem(page: Page, key: string): Promise<v
 
 /**
  * Limpa todo o localStorage
- * 
+ *
  * @param page - Página do Playwright
- * 
+ *
  * @example
  * ```typescript
  * await clearLocalStorage(page);

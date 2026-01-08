@@ -7,13 +7,13 @@ use App\Models\Business;
 use App\Models\Membership;
 use App\Models\User;
 use App\Policies\ApiKeyPolicy;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class ApiKeyPolicyTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected ApiKeyPolicy $policy;
 

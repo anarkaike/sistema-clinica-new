@@ -7,12 +7,12 @@ use App\Models\BusinessUnit;
 use App\Models\BusinessUnitHour;
 use App\Models\MarketVertical;
 use App\Models\Plan;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class BusinessUnitRelationsTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_business_unit_belongs_to_business(): void
     {

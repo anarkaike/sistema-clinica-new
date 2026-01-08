@@ -174,10 +174,7 @@ export async function ensureAuthenticated(
 
     // Aguardar navegação completa em vez de waits fixos
     const urlPattern = /\/(dashboard|services|pacientes|users)/;
-    await Promise.race([
-      page.waitForURL(urlPattern, { timeout }),
-      page.waitForLoadState('networkidle', { timeout }),
-    ]).catch(() => {
+    await page.waitForURL(urlPattern, { timeout: 20_000 }).catch(() => {
       // Ignorar para validar manualmente logo abaixo
     });
 
@@ -255,12 +252,12 @@ export async function ensureLoggedOut(page: Page): Promise<void> {
       await page.goto('/login');
     }
 
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
   } catch (error) {
     // Em caso de erro, pelo menos garantir que está na página de login
     try {
       await page.goto('/login');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
     } catch {
       // Ignorar erros finais
     }

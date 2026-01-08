@@ -11,12 +11,12 @@ use App\Models\Transaction;
 use App\Models\User;
 use App\Models\UserPatient;
 use App\Repositories\TransactionRepository;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class TransactionRepositoryTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     protected TransactionRepository $repository;
 
