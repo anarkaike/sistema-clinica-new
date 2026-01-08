@@ -1,6 +1,6 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 07/01/2026, 22:55:03
+**Gerado em:** 08/01/2026, 01:09:16
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
@@ -20,7 +20,7 @@
 - **Tasks ativas**: 2
 - **Owners ativos**: 2
 - **Status principais**: in_progress (2)
-- **Personas**: 6 idle, 0 locked
+- **Personas**: 2 idle, 4 locked
 
 ---
 
@@ -32,8 +32,8 @@ pie title Distribuição por Status
 
 ```mermaid
 pie title Personas: Idle vs Locked
-  "Idle" : 6
-  "Locked" : 0
+  "Idle" : 2
+  "Locked" : 4
 ```
 
 ---
@@ -79,7 +79,7 @@ pie title Personas: Idle vs Locked
 ### AI-JAY--TASK-20260107--playwright-changelog
 - Status: **in_progress**
 - Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 07/01/2026, 22:04:58
+- Atualizado em: 08/01/2026, 00:54:38
 - Arquivo: `AI-JAY--TASK-20260107--playwright-changelog.md`
 
 ### AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend
@@ -102,8 +102,8 @@ RAW_LOGS:
     "AI-ORIONZEN (Junio Vitorino)": 1
   },
   "personaMetrics": {
-    "idle": 6,
-    "locked": 0,
+    "idle": 2,
+    "locked": 4,
     "total": 6,
     "lockedOver8h": []
   }
