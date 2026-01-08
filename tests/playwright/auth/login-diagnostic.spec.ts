@@ -56,7 +56,8 @@ test.describe('🔍 Diagnóstico de Login', () => {
             headers: {
                 'Content-Type': 'application/json',
                 'Accept': 'application/json'
-            }
+            },
+            timeout: 30000
         });
 
         console.log('\n📊 RESPOSTA DA API /v1/auth/token:');
@@ -91,7 +92,7 @@ test.describe('🔍 Diagnóstico de Login', () => {
 
         for (const endpoint of endpoints) {
             try {
-                const response = await request.get(endpoint.url, { timeout: 5000 });
+                const response = await request.get(endpoint.url, { timeout: 30000 });
                 console.log(`✓ ${endpoint.name} (${endpoint.url}): ${response.status()}`);
             } catch (error: any) {
                 console.log(`✗ ${endpoint.name} (${endpoint.url}): ${error.message}`);

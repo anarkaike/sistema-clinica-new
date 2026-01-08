@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-2.5">
+  <div class="space-y-2.5" data-cy="list-card-container">
     <EmptyState
       v-if="items.length === 0 && emptyState"
       :title="emptyState.title"
@@ -10,7 +10,7 @@
         <slot name="empty-actions" />
       </template>
     </EmptyState>
-    <TransitionGroup name="list-item" tag="div" class="space-y-2.5">
+    <TransitionGroup name="list-item" tag="div" class="space-y-2.5" data-cy="list-items">
       <ListCardItem
         v-for="(item, idx) in items"
         :key="getKey(item, idx)"
@@ -22,8 +22,8 @@
         <slot name="item" :item="item" :index="idx" />
       </template>
       <template #actions>
-        <EditButton v-if="hasEditClick" :tooltip="t('common.edit')" appearance="ghost" onlyicon @click="editClick(item)" />
-        <DeleteConfirmButton v-if="hasDeleteClick" :tooltip="t('common.delete')" appearance="ghost" onlyicon  @confirm="deleteClick(item)" />
+        <EditButton v-if="hasEditClick" data-cy="list-item-edit" :tooltip="t('common.edit')" appearance="ghost" onlyicon @click="editClick(item)" />
+        <DeleteConfirmButton v-if="hasDeleteClick" data-cy="list-item-delete" :tooltip="t('common.delete')" appearance="ghost" onlyicon  @confirm="deleteClick(item)" />
         <ViewButton v-if="hasViewClick" :tooltip="t('common.view')" appearance="ghost" onlyicon @click="viewClick(item)" />
         <FocalContextButton v-if="hasDashboardClick" :tooltip="t('common.analyze')" onlyicon @click="dashboardClick(item)" />
         <slot name="item-actions" :item="item" :index="idx" />

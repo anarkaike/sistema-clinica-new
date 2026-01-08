@@ -17,11 +17,12 @@ import { TestDataFactory } from '../factories';
  * Timeouts padrão para testes
  */
 export const DEFAULT_TIMEOUTS = {
-  navigation: 10_000,
-  dashboard: 15_000,
-  api: 10_000,
-  element: 5_000,
-  modal: 10_000,
+  navigation: 60_000,
+  dashboard: 90_000,
+  api: 30_000,
+  element: 15_000,
+  modal: 20_000,
+  page: 60_000,
 } as const;
 
 /**

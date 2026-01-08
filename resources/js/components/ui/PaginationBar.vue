@@ -1,11 +1,11 @@
 <template>
-  <div class="flex flex-col md:flex-row space-y-3 my-2 md:space-y-0 items-center justify-between text-sm text-neutral-600">
-    <div class="flex items-center gap-2">
+  <div class="flex flex-col md:flex-row space-y-3 my-2 md:space-y-0 items-center justify-between text-sm text-neutral-600" data-cy="pagination-wrapper">
+    <div class="flex items-center gap-2" data-cy="pagination-info">
       <span class="text-[12px] md:text-md">{{ t('pagination.page') }} {{ page }} {{ t('pagination.of') }} {{ pages }}</span>
       <span>·</span>
       <span class="flex gap-2 items-center">
         <span class="text-[12px] md:text-md">{{ t('pagination.itemsPerPage') }}</span>
-        <a-select v-model:value="localPageSize" size="small" style="width: 80px">
+        <a-select v-model:value="localPageSize" size="small" style="width: 80px" data-cy="pagination-size-select">
           <a-select-option :value="2">2</a-select-option>
           <a-select-option :value="5">5</a-select-option>
           <a-select-option :value="10">10</a-select-option>
@@ -16,7 +16,7 @@
       </span>
     </div>
     <div class="flex items-center gap-3 flex-col md:flex-row">
-      <Pagination v-model:page="localPage" :pages="pages" :pageSize="localPageSize" :persistInUrl="true" />
+      <Pagination data-cy="pagination-control" v-model:page="localPage" :pages="pages" :pageSize="localPageSize" :persistInUrl="true" />
       <slot name="extra" />
     </div>
   </div>

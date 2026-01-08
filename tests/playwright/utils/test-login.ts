@@ -66,13 +66,13 @@ export async function testLogin(
         // 5. Capturar resposta da API
         const apiPromise = page.waitForResponse(
             response => response.url().includes('/v1/auth/token') && response.request().method() === 'POST',
-            { timeout: 15_000 }
+            { timeout: 30_000 }
         );
 
         // 6. Aguardar botão habilitado e clicar
         const clickStart = Date.now();
         const submitButton = page.locator('[data-cy="login-submit"]');
-        await expect(submitButton).toBeEnabled({ timeout: 15_000 });
+        await expect(submitButton).toBeEnabled({ timeout: 30_000 });
         await submitButton.click();
         timing.click = Date.now() - clickStart;
         log(`[TEST-LOGIN] ✓ Botão clicado: ${timing.click}ms`);
@@ -101,7 +101,7 @@ export async function testLogin(
 
         // 8. Aguardar redirecionamento
         const redirectStart = Date.now();
-        await page.waitForURL(/\/dashboard/, { timeout: 15_000 });
+        await page.waitForURL(/\/dashboard/, { timeout: 45_000 });
         timing.redirect = Date.now() - redirectStart;
         log(`[TEST-LOGIN] ✓ Redirecionado para dashboard: ${timing.redirect}ms`);
 

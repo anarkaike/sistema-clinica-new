@@ -74,8 +74,9 @@ test.describe('Tela de Login e Registro', () => {
     // Realizar login usando Page Object com credenciais demo
     await loginPage.login(DEMO.email, DEMO.password);
 
-    // Aguardar conteúdo do dashboard (Inertia pode atualizar conteúdo antes da URL)
-    await expect(page.locator(DASHBOARD_SELECTOR).first()).toBeVisible({ timeout: 30000 });
+    // Aguardar redirecionamento e conteúdo do dashboard (Vue/Inertia pode demorar)
+    await expect(page).toHaveURL(/\/dashboard/, { timeout: 45_000 });
+    await expect(page.locator(DASHBOARD_SELECTOR).first()).toBeVisible({ timeout: 45_000 });
   });
 
   test('deve exibir erro ao tentar login com credenciais inválidas', async ({ page }) => {

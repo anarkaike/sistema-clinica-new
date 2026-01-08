@@ -92,7 +92,7 @@ export async function login(
   // Promise para capturar a resposta da requisição de login Web
   const webLoginPromise = page.waitForResponse(
     response => response.url().includes('/login') && response.request().method() === 'POST',
-    { timeout: 30000 }
+    { timeout: 60000 }
   ).catch((e) => {
     console.log('⚠️ Timeout ou erro aguardando POST /login (createWebSession):', e.message);
     return null;
@@ -101,7 +101,7 @@ export async function login(
   // Promise para capturar a resposta da API de token
   const apiTokenPromise = page.waitForResponse(
     response => response.url().includes('/v1/auth/token') && response.request().method() === 'POST',
-    { timeout: 30000 }
+    { timeout: 60000 }
   ).catch((e) => {
     console.log('⚠️ Timeout ou erro aguardando POST /v1/auth/token:', e.message);
     return null;
@@ -133,7 +133,7 @@ export async function login(
   // Aguardar resposta do backend Web OU Redirecionamento para Dashboard
   // Usamos race para não bloquear se o redirecionamento acontecer antes de capturarmos a resposta
   console.log('[AUTH] Waiting for dashboard redirect');
-  const dashboardPromise = await page.waitForURL(/\/dashboard/, { timeout: 30000 }).catch(() => 'dashboard_timeout');
+  const dashboardPromise = await page.waitForURL(/\/dashboard/, { timeout: 60000 }).catch(() => 'dashboard_timeout');
 
   // Esperamos explicitamente pelo webLoginPromise também, se ele ocorrer
   const webLoginResponse = await webLoginPromise;
