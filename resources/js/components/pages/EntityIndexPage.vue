@@ -21,11 +21,11 @@
 
       <Card class="col-span-12">
         <!-- : : : : : : : : : : : : BODY CONTENT : : : : : : : : : : : : -->
-        <div class="mt-1">
+        <div class="mt-1" data-cy="entity-body-content">
           <slot :search="search" :searchLive="searchInput" :page="page" :per_page="pageSize" :filters="filters" />
         </div>
         <!-- : : : : : : : : : : : : PAGINAÇÃO : : : : : : : : : : : : -->
-        <PaginationBar class="mt-3 px-2" v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
+        <PaginationBar class="mt-3 px-2" data-cy="pagination-bar" v-model:page="page" v-model:pageSize="pageSize" :pages="pages">
           <template #extra>
             <div class="flex gap-2 items-center">
               <LoadingOutlined v-if="syncing" class="w-5 h-5" />

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center gap-2">
+  <div class="flex items-center gap-2" data-cy="pagination-root">
     <button
       class="ant-pagination-item-link flex items-center justify-center !-mb-0.5"
       :disabled="page <= 1"

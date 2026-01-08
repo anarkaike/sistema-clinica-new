@@ -3,5 +3,6 @@
  */
 
 export { BasePage } from './BasePage';
-export { LoginPage, loginPage } from './LoginPage';
-export { DashboardPage, dashboardPage } from './DashboardPage';
+export * from './LoginPage';
+export * from './DashboardPage';
+export * from './UsersPage';

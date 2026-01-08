@@ -1,10 +1,14 @@
 <template>
   <div class="flex flex-row md:flex-row items-start md:items-center justify-between" v-bind="$attrs">
     <div class="text-left !space-y-0">
-      <h1 class="text-lg/5 md:text-2xl font-bold">
+      <h1 class="text-lg/5 md:text-2xl font-bold" data-cy="page-title">
         {{ title }}
       </h1>
-      <div v-if="subtitle" class="text-neutral-500 dark:text-neutral-400 text-xs md:text-sm">
+      <div
+        v-if="subtitle"
+        class="text-neutral-500 dark:text-neutral-400 text-xs md:text-sm"
+        data-cy="page-subtitle"
+      >
         {{ subtitle }}
       </div>
     </div>

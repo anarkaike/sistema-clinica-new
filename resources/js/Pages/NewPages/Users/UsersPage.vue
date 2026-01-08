@@ -1,5 +1,6 @@
 <template>
   <EntityIndexPage
+    data-cy="users-page"
     ref="entityIndexPageRef"
     :title="t('users.title')"
     :subtitle="t('users.subtitle')"
@@ -26,7 +27,14 @@
 
 
     <template #header-actions>
-      <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
+      <FiltersButton
+        data-cy="filters-button"
+        :categories="userFilterCategories"
+        v-model:modelValue="filters"
+        :persistInUrl="true"
+        paramPrefix="uf"
+        :counts="filterCounts"
+      />
     </template>
     <template #pre-body-content>
       <StatCard class="col-span-12 md:col-span-3" title="Usuários Ativos" delta-sufix=" usuários inativos" :value="20" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
@@ -35,7 +43,7 @@
       <StatCard class="col-span-12 md:col-span-3" title="Recepcionistas" delta-sufix=" usuários inativos" :value="3" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
-      <div class="card-lg">
+      <div class="card-lg" data-cy="users-list-wrapper">
         <ListUsers
           :businessId="businessId"
           :search="search"

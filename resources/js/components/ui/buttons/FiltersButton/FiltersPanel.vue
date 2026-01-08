@@ -1,5 +1,5 @@
 <template>
-  <div class="max-w-[760px] w-full min-w-[460px]">
+  <div class="max-w-[760px] w-full min-w-[460px]" data-cy="filters-panel">
     <div class="flex items-center justify-between px-1 py-1 border-b border-neutral-200 gap-5">
       <div class="text-sm font-semibold">
         {{ currentCategory?.title || currentCategory?.label || t('filters.title') }}
@@ -319,11 +319,11 @@ function presetClasses(p){
   const k = currentCategory.value?.key
   const v = state.value[k]
   if (!Array.isArray(v) || v.length !== 2) return 'hover:bg-neutral-100'
-  
+
   const startMatch = v[0] === p.range[0].format('YYYY-MM-DD')
   const endMatch = v[1] === p.range[1].format('YYYY-MM-DD')
   const match = startMatch && endMatch
-  
+
   return match ? 'bg-white text-blue-700' : 'hover:bg-neutral-100'
 }
 

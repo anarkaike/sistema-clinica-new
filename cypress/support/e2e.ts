@@ -35,15 +35,8 @@ Cypress.on('uncaught:exception', (err) => {
     return true; // Falhar o teste para outros erros
 });
 
-// Configurar hooks globais
-beforeEach(() => {
-    // Preservar cookies de sessão entre testes
-    if (Cypress.env('PRESERVE_SESSION')) {
-        cy.session('preserve', () => { }, {
-            cacheAcrossSpecs: true,
-        });
-    }
-});
+// NOTA: Hooks globais removidos para evitar conflitos com cy.session() nos comandos de login
+// A preservação de sessão é gerenciada pelo cy.session() em cada comando de login (loginApi, login)
 
 // Adicionar logs customizados no modo verbose
 if (Cypress.env('TEST_MODE') === 'verbose') {

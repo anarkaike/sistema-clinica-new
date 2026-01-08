@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\UserChangelogView;
 use App\Repositories\Contracts\UserChangelogViewRepositoryInterface;
+use Illuminate\Database\QueryException;
 
 class UserChangelogViewRepository implements UserChangelogViewRepositoryInterface
 {
@@ -49,27 +50,9 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
             ->first();
 
         if (! $view) {
-            $view = UserChangelogView::create([
-                'user_id' => $userId,
-                'version' => $version,
-                'business_id' => $businessId,
-                'viewed_at' => now(),
-                'is_opened' => now(),
-                'is_viewed' => true,
-                'is_tested' => false,
-                'is_readed' => false,
-                'open_count' => 0,
-            ]);
+            $view = $this->createViewSafely($userId, $businessId, $version);
         } else {
-            // Atualiza para marcar como visto se ainda não estiver
-            if (! $view->is_viewed) {
-                $view->update([
-                    'is_viewed' => true,
-                    'viewed_at' => $view->viewed_at ?? now(),
-                    'is_opened' => $view->is_opened ?? now(),
-                ]);
-                $view->refresh();
-            }
+            $this->ensureMarkedAsViewed($view);
         }
 
         return $view;
@@ -130,7 +113,6 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
         ]);
 
         try {
-            // Busca primeiro se existe
             $view = UserChangelogView::where('user_id', $userId)
                 ->where('version', $version)
                 ->when($businessId !== null, function ($query) use ($businessId) {
@@ -140,28 +122,10 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
                 })
                 ->first();
 
-            // Se não existe, cria
             if (! $view) {
-                $view = UserChangelogView::create([
-                    'user_id' => $userId,
-                    'version' => $version,
-                    'business_id' => $businessId,
-                    'viewed_at' => now(),
-                    'is_opened' => now(),
-                    'is_viewed' => true,
-                    'is_tested' => false,
-                    'is_readed' => false,
-                    'open_count' => 0,
-                ]);
+                $view = $this->createViewSafely($userId, $businessId, $version);
             } else {
-                // Se existe mas ainda não foi marcado como visto, marca agora
-                $isFirstTime = ! $view->is_viewed;
-                if ($isFirstTime) {
-                    $view->update([
-                        'is_viewed' => true,
-                        'is_opened' => $view->is_opened ?? now(),
-                    ]);
-                }
+                $this->ensureMarkedAsViewed($view);
             }
 
             \Illuminate\Support\Facades\Log::info('Repositório incrementOpenCount - Registro encontrado/criado', [
@@ -189,6 +153,7 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
                 'trace' => $e->getTraceAsString(),
                 'exception_class' => get_class($e),
             ]);
+
             throw $e;
         }
     }
@@ -196,7 +161,6 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
     public function updateVersionStatus(int $userId, ?int $businessId, string $version, array $data): UserChangelogView
     {
         try {
-            // Busca primeiro se existe
             $view = UserChangelogView::where('user_id', $userId)
                 ->where('version', $version)
                 ->when($businessId !== null, function ($query) use ($businessId) {
@@ -206,21 +170,12 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
                 })
                 ->first();
 
-            // Se não existe, cria
             if (! $view) {
-                $view = UserChangelogView::create([
-                    'user_id' => $userId,
-                    'version' => $version,
-                    'business_id' => $businessId,
-                    'viewed_at' => now(),
+                $view = $this->createViewSafely($userId, $businessId, $version, [
                     'is_viewed' => false,
-                    'is_tested' => false,
-                    'is_readed' => false,
-                    'open_count' => 0,
                 ]);
             }
 
-            // Remove is_opened dos dados para garantir que não seja atualizado manualmente
             $updateData = $data;
             unset($updateData['is_opened']);
 
@@ -252,7 +207,59 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
                 'data' => $data,
                 'trace' => $e->getTraceAsString(),
             ]);
+
             throw $e;
         }
+    }
+
+    private function createViewSafely(int $userId, ?int $businessId, string $version, array $overrides = []): UserChangelogView
+    {
+        $payload = array_merge([
+            'user_id' => $userId,
+            'version' => $version,
+            'business_id' => $businessId,
+            'viewed_at' => now(),
+            'is_opened' => now(),
+            'is_viewed' => true,
+            'is_tested' => false,
+            'is_readed' => false,
+            'open_count' => 0,
+        ], $overrides);
+
+        try {
+            return UserChangelogView::create($payload);
+        } catch (QueryException $e) {
+            if ($this->isUniqueConstraintException($e)) {
+                return UserChangelogView::where('user_id', $userId)
+                    ->where('version', $version)
+                    ->when($businessId !== null, function ($query) use ($businessId) {
+                        $query->where('business_id', $businessId);
+                    }, function ($query) {
+                        $query->whereNull('business_id');
+                    })
+                    ->firstOrFail();
+            }
+
+            throw $e;
+        }
+    }
+
+    private function ensureMarkedAsViewed(UserChangelogView $view): void
+    {
+        if (! $view->is_viewed || ! $view->viewed_at) {
+            $view->update([
+                'is_viewed' => true,
+                'viewed_at' => $view->viewed_at ?? now(),
+                'is_opened' => $view->is_opened ?? now(),
+            ]);
+            $view->refresh();
+        }
+    }
+
+    private function isUniqueConstraintException(QueryException $exception): bool
+    {
+        $message = strtolower($exception->getMessage());
+
+        return str_contains($message, 'unique constraint') || str_contains($message, 'unique violation');
     }
 }

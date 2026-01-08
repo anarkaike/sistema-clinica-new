@@ -47,7 +47,7 @@ export async function navigateTo(
 ): Promise<void> {
   const {
     waitFor = 'domcontentloaded',
-    timeout = 15_000,
+    timeout = 30_000,
     waitForInertia = true,
   } = options;
 
@@ -55,11 +55,22 @@ export async function navigateTo(
   const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:8000';
   const url = path.startsWith('http') ? path : `${baseURL}${path}`;
 
-  // Navegar para a página
-  await page.goto(url, {
-    waitUntil: waitFor,
-    timeout,
-  });
+  // Navegar para a página com retries para lidar com backend lento
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      await page.goto(url, {
+        waitUntil: waitFor,
+        timeout,
+      });
+      break;
+    } catch (error) {
+      if (attempt === 3) {
+        throw error;
+      }
+      console.warn(`[NAVIGATE] Falha ao acessar ${url} (tentativa ${attempt}/3). Repetindo...`);
+      await page.waitForTimeout(2000);
+    }
+  }
 
   // Aguardar Inertia.js estar pronto (mais eficiente que networkidle)
   if (waitForInertia) {

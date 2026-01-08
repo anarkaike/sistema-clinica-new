@@ -31,7 +31,7 @@ const delay = (ms: number) =>
 /**
  * Aplica uma pausa após a conclusão de um comando para visualização humana
  */
-const pauseAfterAction = <T>(chain: Cypress.Chainable<T>, ms = 2000) =>
+const pauseAfterAction = <T>(chain: Cypress.Chainable<T>, ms = 750) =>
   chain.then((value) =>
     delay(ms).then(() => value)
   );
@@ -89,7 +89,7 @@ Cypress.Commands.overwrite('visit', (originalFn, url, options?) => {
     return result;
   }
 
-  return pauseAfterAction(result as Cypress.Chainable, 2000);
+  return pauseAfterAction(result as Cypress.Chainable, 750);
 });
 
 /**
@@ -103,7 +103,7 @@ Cypress.Commands.overwrite('go', (originalFn, directionOrOptions?: Cypress.Histo
     return result;
   }
 
-  return pauseAfterAction(result as Cypress.Chainable, 2000);
+  return pauseAfterAction(result as Cypress.Chainable, 750);
 });
 
 /**
@@ -117,7 +117,7 @@ Cypress.Commands.overwrite('reload', (originalFn, options = {}) => {
     return result;
   }
 
-  return pauseAfterAction(result as Cypress.Chainable, 2000);
+  return pauseAfterAction(result as Cypress.Chainable, 750);
 });
 
 // ============================================================================
@@ -167,33 +167,31 @@ Cypress.Commands.add('login', (role: DemoRole = 'admin') => {
  * Login via API (mais rápido, sem UI)
  *
  * NOTA: Laravel usa CSRF protection. Este comando:
- * 1. Visita a página de login para obter cookies CSRF
- * 2. Extrai o token XSRF do cookie
- * 3. Faz POST com o token no header X-XSRF-TOKEN
+ * 1. Obtém token CSRF via /sanctum/csrf-cookie
+ * 2. Faz POST /login com o token no header X-XSRF-TOKEN
+ * 3. Navega para a página especificada após autenticação
+ *
+ * @param role - Papel do usuário (admin, receptionist, etc.)
+ * @param redirectPath - Caminho para navegar após login (padrão: /dashboard)
  */
-Cypress.Commands.add('loginApi', (role: DemoRole = 'admin') => {
+Cypress.Commands.add('loginApi', (role: DemoRole = 'admin', redirectPath: string = '/dashboard') => {
   const credentials = getDemoCredentials(role);
 
+  // 1. Criar/restaurar sessão de autenticação
   cy.session(
     `api-login-${role}`,
     () => {
-      const fetchCsrf = () =>
-        cy.request({
-          method: 'GET',
-          url: '/sanctum/csrf-cookie',
-          timeout: 40000,
-          retryOnNetworkFailure: true,
-          retryOnStatusCodeFailure: true,
-        });
+      // Obter CSRF token
+      cy.request({
+        method: 'GET',
+        url: '/sanctum/csrf-cookie',
+        timeout: 30000,
+      });
 
-      fetchCsrf();
-
-      // Aguardar cookie e extrair token
-      cy.getCookie('XSRF-TOKEN', { timeout: 20000 }).then((cookie) => {
+      // Extrair token e fazer login
+      cy.getCookie('XSRF-TOKEN', { timeout: 10000 }).then((cookie) => {
         const xsrfToken = cookie ? decodeURIComponent(cookie.value) : '';
 
-        // Fazer login via API com CSRF token
-        // NOTA: Laravel espera 'username' (não 'email') no body
         cy.request({
           method: 'POST',
           url: '/login',
@@ -206,35 +204,24 @@ Cypress.Commands.add('loginApi', (role: DemoRole = 'admin') => {
             'Accept': 'application/json',
             'X-XSRF-TOKEN': xsrfToken,
           },
-          timeout: 40000,
-          retryOnNetworkFailure: true,
-          retryOnStatusCodeFailure: true,
-          followRedirect: true,
+          timeout: 30000,
+          followRedirect: false, // Não seguir redirect para evitar carregar página desnecessária
         }).then((response) => {
           expect(response.status).to.be.oneOf([200, 302]);
-
-          // Após login bem-sucedido, visitar uma página para estabelecer a sessão no navegador
-          cy.visit('/dashboard', { timeout: 45000 });
-          cy.url({ timeout: 45000 }).should('include', '/dashboard');
         });
       });
     },
     {
       validate: () => {
-        // Validar que tanto XSRF quanto laravel-session existem; se não existir, força visita
-        cy.getCookie('XSRF-TOKEN', { timeout: 20000 }).should('exist');
-        cy.getCookie('laravel-session', { timeout: 20000 }).should('exist');
-        cy.url().then((url) => {
-          if (url.includes('/login')) {
-            cy.visit('/dashboard', { timeout: 45000 });
-            cy.url({ timeout: 45000 }).should('include', '/dashboard');
-            cy.getCookie('laravel-session', { timeout: 20000 }).should('exist');
-          }
-        });
+        cy.getCookie('laravel-session').should('exist');
       },
       cacheAcrossSpecs: true,
     }
   );
+
+  // 2. SEMPRE navegar para a página desejada após sessão estar pronta
+  cy.visit(redirectPath, { timeout: 60000 });
+  cy.url({ timeout: 20000 }).should('include', redirectPath);
 });
 
 /**

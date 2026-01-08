@@ -19,10 +19,10 @@ export interface RegisterFormData {
 
 /**
  * Page Object para o formulário de Registro
- * 
+ *
  * Encapsula todas as interações com o formulário de registro,
  * tornando os testes mais legíveis e manuteníveis.
- * 
+ *
  * @example
  * ```typescript
  * const registerPage = new RegisterPage(page);
@@ -38,11 +38,11 @@ export interface RegisterFormData {
  * ```
  */
 export class RegisterPage {
-  constructor(private page: Page) {}
+  constructor(private page: Page) { }
 
   /**
    * Navega para o formulário de registro via LoginPage
-   * 
+   *
    * O formulário de registro geralmente é acessado através
    * da página de login, então este método navega para login
    * e clica no link de registro.
@@ -50,11 +50,11 @@ export class RegisterPage {
   async goto(): Promise<void> {
     // Navegar para login primeiro usando helper
     await navigateTo(this.page, '/login');
-    
+
     // Clicar no link de registro
     await this.registerLink.click();
     await waitForInertiaNavigation(this.page);
-    
+
     // Aguardar formulário aparecer
     await this.form.waitFor({ state: 'visible', timeout: 10_000 });
   }
@@ -132,14 +132,22 @@ export class RegisterPage {
 
   /**
    * Seleciona o market vertical
-   * 
+   *
    * @param optionIndex - Índice da opção (padrão: 0 = primeira opção)
    */
   async selectMarketVertical(optionIndex: number = 0): Promise<void> {
-    if (await this.marketVerticalField.isVisible({ timeout: 2000 }).catch(() => false)) {
+    const fieldIsVisible = await this.marketVerticalField.isVisible({ timeout: 2000 }).catch(() => false);
+    if (!fieldIsVisible) {
+      return;
+    }
+
+    try {
       await selectDropdownOption(this.page, this.marketVerticalField, {
         optionIndex,
       });
+    } catch {
+      // Alguns ambientes (como modo teste com dados mockados) já possuem um valor padrão selecionado.
+      // Se não conseguirmos abrir o dropdown (ex.: lista não carregada), seguimos com o valor existente.
     }
   }
 
@@ -177,12 +185,12 @@ export class RegisterPage {
 
   /**
    * Preenche o formulário completo
-   * 
+   *
    * @param data - Dados do formulário
    */
   async fillForm(data: RegisterFormData): Promise<void> {
     await this.fillBusinessName(data.businessName);
-    
+
     // Selecionar market vertical se necessário
     if (data.marketVerticalId !== undefined) {
       await this.selectMarketVertical(data.marketVerticalId);
@@ -190,7 +198,7 @@ export class RegisterPage {
       // Selecionar primeira opção por padrão
       await this.selectMarketVertical(0);
     }
-    
+
     await this.fillUserName(data.userName);
     await this.fillUserEmail(data.userEmail);
     await this.fillPassword(data.password);
@@ -199,7 +207,7 @@ export class RegisterPage {
 
   /**
    * Submete o formulário de registro
-   * 
+   *
    * Aguarda navegação do Inertia.js após submit.
    */
   async submit(): Promise<void> {
@@ -210,7 +218,7 @@ export class RegisterPage {
 
   /**
    * Realiza registro completo (preenche e submete)
-   * 
+   *
    * @param data - Dados do formulário
    */
   async register(data: RegisterFormData): Promise<void> {
@@ -243,11 +251,11 @@ export class RegisterPage {
     const errorLocator = this.page.locator(
       'text=/obrigatório|required|inválido|invalid|erro|error/i'
     ).first();
-    
+
     if (await errorLocator.isVisible({ timeout: 1000 }).catch(() => false)) {
       return errorLocator.textContent();
     }
-    
+
     return null;
   }
 }

@@ -134,7 +134,7 @@ export async function ensureAuthenticated(
     role,
     credentials,
     forceReauth = false,
-    timeout = 30000,
+    timeout = 60000,
   } = options;
 
   // Determinar credenciais a usar
@@ -174,11 +174,11 @@ export async function ensureAuthenticated(
 
     // Aguardar navegação completa em vez de waits fixos
     const urlPattern = /\/(dashboard|services|pacientes|users)/;
-    await page.waitForURL(urlPattern, { timeout: 20_000 }).catch(() => {
+    await page.waitForURL(urlPattern, { timeout: 60_000 }).catch(() => {
       // Ignorar para validar manualmente logo abaixo
     });
 
-    await waitForInertiaNavigation(page, Math.min(timeout, 10_000));
+    await waitForInertiaNavigation(page, Math.min(timeout, 30_000));
 
     // Verificar URL atual
     const currentUrl = page.url();
