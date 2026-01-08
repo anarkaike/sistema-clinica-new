@@ -9,20 +9,20 @@ status: ativa
 # 🔎 Self-Audit — 2026-01-07
 
 ## 📌 Contexto
-- Janela: winds-1
-- Sessão: AI-JAY-winds-1-1767724853675
-- Última presença: 2026-01-07T02:31:29.104Z
-- Ritual anterior: 2026-01-07T02:31:29.395Z — Ritual Automático
+- Janela: -
+- Sessão: -
+- Última presença: 2026-01-07T04:19:54.286Z
+- Ritual anterior: 2026-01-07T04:19:55.511Z — Ritual Automático
 
 ## 🔍 Indicadores
 - Presença ativa: ativa
-- Sessões ativas: 4
-- Sessões stale (> 4h): 6
+- Sessões ativas: 0
+- Sessões stale (> 4h): 2
 - Queue (inbox): 0
 - Alerts pendentes: 0
 
 ## ✅ Ações Imediatas
-- Rodar npm run ai:sessions -- unlock --window-id winds-1
+- Rodar npm run ai:sessions -- unlock --window-id -
 
 ## 🧠 Lições do Dia
 - Registrar aprendizado aqui.

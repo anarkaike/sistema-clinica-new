@@ -19,7 +19,11 @@ interface TransactionsRepository
         array $metadata = []
     ): int;
 
-    public function markAsCaptured(int $transactionId, ?string $externalReference = null): void;
+    public function markAsCaptured(
+        int $transactionId,
+        ?string $externalReference = null,
+        array $gatewayPayload = []
+    ): void;
 
     public function markAsFailed(int $transactionId, string $reason): void;
 }

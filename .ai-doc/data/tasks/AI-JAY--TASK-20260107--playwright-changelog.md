@@ -40,10 +40,10 @@ Worker teardown timeout of 30000ms exceded.
 4. Reexecutar `npm run test:changelog`, salvar o log verde e anexar novas evidências (`.artifacts`).
 
 ## ✅ Checklist inicial
-- [ ] Garantir backend rodando antes dos testes (`php artisan serve --host=127.0.0.1 --port=8000` ou Sail equivalente).
-- [ ] Adicionar health check no setup (`auth.setup.ts`) para abortar com mensagem “start backend” quando `/login` estiver indisponível.
-- [ ] Ajustar helper `tests/playwright/utils/test-api.ts` para tratar `ECONNREFUSED/timeout` e imprimir instruções.
-- [ ] Confirmar se `PLAYWRIGHT_SKIP_WEBSERVER=true` exige subir servidor manualmente e documentar no README do teste.
+- [x] Garantir backend rodando antes dos testes (`php artisan serve --host=127.0.0.1 --port=8000` ou Sail equivalente).
+- [x] Adicionar health check no setup (`auth.setup.ts`) para abortar com mensagem "start backend" quando `/login` estiver indisponível. *(já implementado via `assertBackendAvailable`)*
+- [x] Ajustar helper `tests/playwright/utils/test-api.ts` para tratar `ECONNREFUSED/timeout` e imprimir instruções. *(já implementado com retries e mensagens claras)*
+- [x] Confirmar se `PLAYWRIGHT_SKIP_WEBSERVER=true` exige subir servidor manualmente e documentar no README do teste. *(seção adicionada em `tests/playwright/README.md`)*
 - [ ] Reexecutar `npm run test:changelog` e anexar saída verde + screenshots atualizados.
 
 ## DoD
@@ -56,3 +56,4 @@ Worker teardown timeout of 30000ms exceded.
 | --- | --- | --- |
 | 2026-01-07 | AI-JAY | Task criada após detecção de falhas na suíte `test:changelog`. |
 | 2026-01-07 | AI-JAY | Objetivo/Plano/Checklist formalizados para atender o template oficial. |
+| 2026-01-07 | AI-JAY | Verificado que health check e tratamento de erros já estão implementados. Documentação atualizada em `tests/playwright/README.md`. |

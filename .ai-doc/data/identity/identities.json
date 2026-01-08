@@ -24,17 +24,16 @@
       "theme": "Neon Synthwave",
       "registered_at": "2026-01-04T23:40:00.000Z",
       "state": {
-        "status": "locked",
-        "window_id": "winds-1",
-        "session_id": "AI-JAY-winds-1-1767724853675",
-        "assigned_at": "2026-01-06T23:04:14.925Z",
-        "last_seen": "2026-01-06T23:04:14.925Z",
+        "status": "idle",
+        "window_id": null,
+        "session_id": null,
+        "assigned_at": null,
+        "last_seen": "2026-01-08T00:57:14.217Z",
         "last_session": {
-          "window_id": "JANELA-1",
-          "session_id": "AI-JAY-JANELA-1-1767652361635",
-          "released_at": "2026-01-06T13:05:30.629Z"
-        },
-        "dev": "Junio Vitorino"
+          "window_id": "winds-1",
+          "session_id": "AI-JAY-winds-1-1767724853675",
+          "released_at": "2026-01-08T00:57:14.217Z"
+        }
       }
     },
     {
@@ -43,17 +42,16 @@
       "theme": "Stranger Things (Netflix)",
       "registered_at": "2026-01-05T01:06:00.000Z",
       "state": {
-        "status": "locked",
-        "window_id": "cursor-1",
-        "session_id": "AI-STRANGE-cursor-1-1767726229936",
-        "assigned_at": "2026-01-06T23:17:00.874Z",
-        "last_seen": "2026-01-06T23:17:00.874Z",
+        "status": "idle",
+        "window_id": null,
+        "session_id": null,
+        "assigned_at": null,
+        "last_seen": "2026-01-08T00:57:14.217Z",
         "last_session": {
           "window_id": "cursor-1",
-          "session_id": "AI-STRANGE-cursor-1-1767724970974",
-          "released_at": "2026-01-06T18:49:43.015Z"
-        },
-        "dev": "Junio Vitorino"
+          "session_id": "AI-STRANGE-cursor-1-1767726229936",
+          "released_at": "2026-01-08T00:57:14.217Z"
+        }
       }
     },
     {
@@ -62,17 +60,16 @@
       "theme": "La Casa de Papel (Netflix)",
       "registered_at": "2026-01-05T07:34:00.000Z",
       "state": {
-        "status": "locked",
-        "window_id": "trae-1",
-        "session_id": "AI-SIERRA-trae-1-1767726254823",
-        "assigned_at": "2026-01-06T23:17:12.038Z",
-        "last_seen": "2026-01-06T23:17:12.038Z",
+        "status": "idle",
+        "window_id": null,
+        "session_id": null,
+        "assigned_at": null,
+        "last_seen": "2026-01-08T00:57:14.217Z",
         "last_session": {
           "window_id": "trae-1",
-          "session_id": "AI-SIERRA-trae-1-1767725088629",
-          "released_at": "2026-01-06T18:49:47.461Z"
-        },
-        "dev": "Junio Vitorino"
+          "session_id": "AI-SIERRA-trae-1-1767726254823",
+          "released_at": "2026-01-08T00:57:14.217Z"
+        }
       }
     },
     {
@@ -99,13 +96,16 @@
       "theme": "Inuyasha",
       "registered_at": "2026-01-06T12:00:00.000Z",
       "state": {
-        "status": "locked",
-        "window_id": "JANELA-1",
-        "session_id": "AI-INUYASHA-JANELA-1-1767704748214",
-        "assigned_at": "2026-01-06T23:17:26.901Z",
-        "last_seen": "2026-01-06T23:17:26.901Z",
-        "last_session": null,
-        "dev": "Junio Vitorino"
+        "status": "idle",
+        "window_id": null,
+        "session_id": null,
+        "assigned_at": null,
+        "last_seen": "2026-01-08T00:57:14.217Z",
+        "last_session": {
+          "window_id": "JANELA-1",
+          "session_id": "AI-INUYASHA-JANELA-1-1767704748214",
+          "released_at": "2026-01-08T00:57:14.217Z"
+        }
       }
     }
   ],

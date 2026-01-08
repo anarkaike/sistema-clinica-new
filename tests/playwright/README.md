@@ -172,6 +172,34 @@ Veja exemplos completos em:
 - `services/service-create-modal.spec.ts` - Exemplo usando novos padrões
 - `auth/login-register.spec.ts` - Exemplo de testes de autenticação
 
+## ⚠️ Requisitos de Backend
+
+### Testes Changelog (`npm run test:changelog`)
+
+Os testes de changelog requerem que o backend Laravel esteja rodando **antes** de executar a suíte:
+
+```bash
+# Terminal 1: Iniciar o backend
+php artisan serve --host=127.0.0.1 --port=8000
+
+# Terminal 2: Executar os testes
+npm run test:changelog
+```
+
+**Variáveis de ambiente importantes:**
+- `PLAYWRIGHT_BASE_URL` — URL do backend (padrão: `http://localhost:8000`)
+- `PLAYWRIGHT_SKIP_WEBSERVER=true` — Indica que o servidor deve ser iniciado manualmente
+
+**Erros comuns:**
+- `net::ERR_CONNECTION_REFUSED` → Backend não está rodando
+- `Timeout 10000ms exceeded` → Backend lento ou indisponível
+- `Worker teardown timeout` → Testes travaram aguardando resposta
+
+**Health Check automático:**
+O setup (`auth.setup.ts`) verifica automaticamente se o backend está acessível em `/login` antes de prosseguir. Se falhar, uma mensagem clara será exibida com instruções.
+
+---
+
 ## 🐛 Troubleshooting
 
 ### Testes flaky (intermitentes)

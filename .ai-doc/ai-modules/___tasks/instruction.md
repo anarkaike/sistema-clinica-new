@@ -116,10 +116,15 @@ Após criar o arquivo:
 1.  Confirme a criação para o usuário com o link do arquivo.
 2.  Pergunte: *"Deseja que eu comece a executar o primeiro item do checklist agora?"*
 
+### 7. 🧼 Pós-Conclusão e Sincronização
+
+1.  Ao concluir a task e sincronizá-la com o ClickUp (card criado/atualizado, evidências anexadas), **remova o arquivo local correspondente de `.ai-doc/data/tasks/`**.
+2.  Registre essa remoção no comentário final do ClickUp e (se aplicável) nas seções de histórico da task-mãe/analysis.
+3.  Mantenha somente tasks ativas em disco; tasks concluídas devem existir apenas como histórico no ClickUp/sistemas externos.
 
 ## 📜 Histórico de Alterações
 
 | Data | Autor | Descrição |
 | :--- | :--- | :--- |
 | 2025-12-30 | AI System | Padronização automática de estrutura e metadados. |
-
+| 2026-01-07 | AI-JAY | Regra adicionada: remover arquivos locais após sincronizar tasks concluídas com o ClickUp. |

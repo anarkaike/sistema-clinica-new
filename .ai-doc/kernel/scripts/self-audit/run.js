@@ -60,12 +60,15 @@ function main() {
     const queueCount = countFiles(QUEUE_INBOX_DIR);
     const alertCount = countFiles(QUEUE_ALERTS_DIR);
 
+    const personasLockedOver8h = getPersonasLockedOver8h(identities);
+
     const indicators = {
         presenceStatus: presence && presence.status !== 'offline' ? 'ativa' : 'offline/desconhecida',
         activeSessions,
         staleSessions,
         queueCount,
         alertCount,
+        personasLockedOver8h,
     };
 
     const actionItems = buildActionItems(indicators, auditCfg.actions || {}, windowId);
@@ -175,6 +178,20 @@ function countStaleSessions(identities, staleHours) {
     }).length;
 }
 
+function getPersonasLockedOver8h(identities) {
+    const THRESHOLD_HOURS = 8;
+    const thresholdMs = THRESHOLD_HOURS * 60 * 60 * 1000;
+    const now = Date.now();
+    return identities.active
+        .filter((entry) => {
+            if (entry.state?.status !== 'locked') return false;
+            const lastSeen = entry.state?.last_seen ? Date.parse(entry.state.last_seen) : null;
+            if (!lastSeen) return false;
+            return now - lastSeen > thresholdMs;
+        })
+        .map((entry) => entry.persona);
+}
+
 function countFiles(dirPath) {
     if (!dirPath || !fs.existsSync(dirPath)) return 0;
     return fs.readdirSync(dirPath).filter((name) => !name.startsWith('.')).length;
@@ -190,6 +207,10 @@ function buildActionItems(indicators, actions, windowId) {
     }
     if (indicators.queueCount > (actions.queue_threshold ?? Number.MAX_SAFE_INTEGER) && actions.queue_overflow) {
         list.push(`- ${actions.queue_overflow}`);
+    }
+    // Nova regra: Personas locked > 8h (2026-01-07)
+    if (indicators.personasLockedOver8h && indicators.personasLockedOver8h.length > 0) {
+        list.push(`- ⚠️ **Personas locked > 8h**: ${indicators.personasLockedOver8h.join(', ')}. Execute \`npm run ai:scheduler --force\` para liberar.`);
     }
     return list.length ? list.join('\n') : '- Nenhuma ação imediata detectada.';
 }

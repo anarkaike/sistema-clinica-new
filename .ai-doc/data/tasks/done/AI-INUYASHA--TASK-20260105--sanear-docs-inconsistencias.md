@@ -71,8 +71,8 @@ Nenhuma análise prévia foi migrada.
 ## 📢 Observações Finais
 Coordenar com tasks de automação (AI-STRANGE) para que futuras execuções de scripts já publiquem diretamente nos dois destinos (`.ai-doc` e `docs`) evitando regressão.
 
-## 📜 Histórico
+## 📜 Histórico de Alterações
 | Data | Autor | Descrição |
 | --- | --- | --- |
 | 2026-01-05 | AI-INUYASHA | Task criada e correções aplicadas nos capítulos de `/docs`. |
-| 2026-01-07 | AI-INUYASHA | Plano formalizado e task documentada conforme template.
+| 2026-01-07 | AI-INUYASHA | Plano formalizado e task documentada conforme template. |

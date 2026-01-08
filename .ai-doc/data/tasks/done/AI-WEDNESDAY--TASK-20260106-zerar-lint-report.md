@@ -29,7 +29,7 @@ Executar rapidamente o comando `npm run ai:lint` para limpar os avisos restantes
 - `npm run ai:lint` executado em 2026-01-06 19:50 BRT → relatório sem avisos.
 - Arquivos de tasks arquivadas corrigidos (status `done`), eliminando pendências apontadas pelo linter.
 
-## 📜 Histórico
+## 📜 Histórico de Alterações
 | Data | Autor | Descrição |
 | --- | --- | --- |
 | 2026-01-06 | AI-WEDNESDAY | Insight automático apontando lint pendente. |

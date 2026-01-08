@@ -6,6 +6,14 @@ use Orion\Facades\Orion;
 // Health check endpoint without tenant middleware
 Route::get('ping', fn () => response()->json(['ok' => true, 'timestamp' => now()->toISOString()]));
 
+// Webhooks (sem autenticação - validação por assinatura)
+Route::post('webhooks/mercadopago', \App\Http\Controllers\Api\Webhooks\MercadoPagoWebhookController::class)
+    ->withoutMiddleware([
+        \App\Http\Middleware\EnsureAuthenticated::class,
+        'auth:sanctum',
+        \App\Http\Middleware\TenantRequestContext::class,
+    ]);
+
 // Restrições globais de parâmetros para evitar SQL injection em IDs
 Route::pattern('api_key', '[0-9]+');
 Route::pattern('api_key_id', '[0-9]+');
@@ -169,7 +177,7 @@ Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(functio
     Orion::resource('appointment-integrations', \App\Http\Controllers\Api\AppointmentIntegrationController::class);
     Orion::resource('appointments', \App\Http\Controllers\Api\AppointmentController::class);
     Orion::resource('business-unit-hours', \App\Http\Controllers\Api\BusinessUnitHourController::class);
-    
+
     Route::get('business-units/sync', [\App\Http\Controllers\Api\BusinessUnitController::class, 'sync']);
     Orion::resource('business-units', \App\Http\Controllers\Api\BusinessUnitController::class);
 
@@ -211,10 +219,10 @@ Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(functio
 
     Orion::resource('services', \App\Http\Controllers\Api\ServiceController::class);
     Orion::resource('users', \App\Http\Controllers\Api\UserController::class);
-    
+
     Route::get('roles/sync', [\App\Http\Controllers\Api\RoleController::class, 'sync']);
     Orion::resource('roles', \App\Http\Controllers\Api\RoleController::class);
-    
+
     Route::get('patients/sync', [\App\Http\Controllers\Api\PatientController::class, 'sync']);
     Orion::resource('patients', \App\Http\Controllers\Api\PatientController::class);
     Orion::resource('sessions', \App\Http\Controllers\Api\SessionController::class);

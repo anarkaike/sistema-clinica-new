@@ -9,6 +9,7 @@ const TEMPLATE_FILE = path.join(PROJECT_ROOT, '.ai-doc/ai-modules/___reports/tem
 const OUTPUT_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/reports/dashboard-report.md');
 const PUBLIC_OUTPUT_FILE = path.join(PROJECT_ROOT, 'docs/99--metrics/dashboard.md');
 const AUTO_CONSCIOUS_LOG = path.join(PROJECT_ROOT, '.ai-doc/data/reports/auto-consciousness-log.md');
+const IDENTITIES_FILE = path.join(PROJECT_ROOT, '.ai-doc/data/identity/identities.json');
 
 function ensureDir(filePath) {
     const dir = path.dirname(filePath);
@@ -188,6 +189,55 @@ ${entry.body.split('\n').slice(0, 3).join('\n')}
         .join('\n');
 }
 
+function getPersonaMetrics() {
+    if (!fs.existsSync(IDENTITIES_FILE)) {
+        return { idle: 0, locked: 0, total: 0, lockedOver8h: [] };
+    }
+    try {
+        const identities = JSON.parse(fs.readFileSync(IDENTITIES_FILE, 'utf-8'));
+        const active = identities.active || [];
+        const now = Date.now();
+        const THRESHOLD_MS = 8 * 60 * 60 * 1000;
+
+        let idle = 0;
+        let locked = 0;
+        const lockedOver8h = [];
+
+        active.forEach((entry) => {
+            const status = entry.state?.status || 'idle';
+            if (status === 'locked') {
+                locked++;
+                const lastSeen = entry.state?.last_seen ? Date.parse(entry.state.last_seen) : null;
+                if (lastSeen && (now - lastSeen) > THRESHOLD_MS) {
+                    lockedOver8h.push(entry.persona);
+                }
+            } else {
+                idle++;
+            }
+        });
+
+        return { idle, locked, total: active.length, lockedOver8h };
+    } catch {
+        return { idle: 0, locked: 0, total: 0, lockedOver8h: [] };
+    }
+}
+
+function buildPersonaPie(metrics) {
+    if (metrics.total === 0) return 'No persona data';
+    return `\`\`\`mermaid
+pie title Personas: Idle vs Locked
+  "Idle" : ${metrics.idle}
+  "Locked" : ${metrics.locked}
+\`\`\``;
+}
+
+function formatPersonaAlerts(metrics) {
+    if (metrics.lockedOver8h.length === 0) {
+        return '- ✅ Nenhuma persona travada há mais de 8h.';
+    }
+    return `- ⚠️ **Personas locked > 8h**: ${metrics.lockedOver8h.join(', ')}. Execute \`npm run ai:scheduler --force\` para liberar.`;
+}
+
 function main() {
     console.log('📊 Gerando dashboard da fila única...');
     if (!fs.existsSync(TEMPLATE_FILE)) {
@@ -201,6 +251,7 @@ function main() {
     const ownerCounts = groupCounts(tasks, 'owner', 'Sem owner');
 
     const autoConsciousMetrics = parseAutoConsciousLog();
+    const personaMetrics = getPersonaMetrics();
 
     const context = {
         REPORT_TITLE: 'Dashboard da Fila Única',
@@ -210,13 +261,13 @@ function main() {
         ENVIRONMENT_INFO: process.env.NODE_ENV || 'local',
         ACTIVE_TASKS_COUNT: tasks.length,
         GENERATOR_SCRIPT: 'kernel/scripts/reports/generate-dashboard.js',
-        CONTEXT_ALERTS: formatAlerts(tasks),
-        EXECUTIVE_SUMMARY: `- **Tasks ativas**: ${tasks.length}\n- **Owners ativos**: ${Object.keys(ownerCounts).length}\n- **Status principais**: ${Object.entries(statusCounts).map(([k, v]) => `${k} (${v})`).join(', ') || 'N/A'}`,
-        MERMAID_CHARTS: buildMermaidPie(statusCounts),
+        CONTEXT_ALERTS: formatAlerts(tasks) + '\n' + formatPersonaAlerts(personaMetrics),
+        EXECUTIVE_SUMMARY: `- **Tasks ativas**: ${tasks.length}\n- **Owners ativos**: ${Object.keys(ownerCounts).length}\n- **Status principais**: ${Object.entries(statusCounts).map(([k, v]) => `${k} (${v})`).join(', ') || 'N/A'}\n- **Personas**: ${personaMetrics.idle} idle, ${personaMetrics.locked} locked`,
+        MERMAID_CHARTS: buildMermaidPie(statusCounts) + '\n\n' + buildPersonaPie(personaMetrics),
         AUTO_CONSCIOUS_SUMMARY: formatAutoConsciousSummary(autoConsciousMetrics),
         AUTO_CONSCIOUS_DETAILS: formatAutoConsciousDetails(autoConsciousMetrics),
         DETAILED_CONTENT: formatDetailed(tasks),
-        RAW_LOGS: JSON.stringify({ statusCounts, ownerCounts }, null, 2),
+        RAW_LOGS: JSON.stringify({ statusCounts, ownerCounts, personaMetrics }, null, 2),
     };
 
     const rendered = renderTemplate(template, context);

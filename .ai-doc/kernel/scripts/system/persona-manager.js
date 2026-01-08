@@ -184,22 +184,51 @@ function selectPersona({ active, windowState, windowId, preferPersona, resumePre
 
 function cleanupStaleLocks(active, windows, log) {
     const released = [];
+    const now = Date.now();
+    const STALE_HOURS = 8; // Limite de horas para considerar lock stale
+
     active.forEach((entry) => {
         const state = entry.state || {};
         if (state.status !== 'locked') return;
+
+        // Caso 1: Lock sem window_id
         if (!state.window_id) {
             entry.state = makeIdleState(state);
             released.push(entry.persona);
             log.push(`🔄 Persona ${entry.persona} estava locked sem window_id. Marcada como idle.`);
             return;
         }
+
+        // Caso 2: Arquivo de janela não existe (lock órfão)
+        const windowStatePath = path.join(WINDOWS_DIR, `${state.window_id.replace(/[^a-z0-9-_]/gi, '_')}.json`);
+        if (!fs.existsSync(windowStatePath)) {
+            entry.state = makeIdleState(state);
+            released.push(entry.persona);
+            log.push(`🔄 Persona ${entry.persona} estava locked, mas arquivo da janela ${state.window_id} não existe. Marcada como idle.`);
+            return;
+        }
+
+        // Caso 3: Janela existe mas não confirma o lock
         const windowState = windows[state.window_id];
         if (!windowState || windowState.active_session?.persona !== entry.persona) {
             entry.state = makeIdleState(state);
             released.push(entry.persona);
             log.push(`🔄 Persona ${entry.persona} estava locked, mas a janela ${state.window_id} não confirma o lock.`);
+            return;
+        }
+
+        // Caso 4: Lock muito antigo (> STALE_HOURS)
+        const lastSeen = state.last_seen ? Date.parse(state.last_seen) : null;
+        if (lastSeen) {
+            const hoursLocked = (now - lastSeen) / (1000 * 60 * 60);
+            if (hoursLocked > STALE_HOURS) {
+                entry.state = makeIdleState(state);
+                released.push(entry.persona);
+                log.push(`🔄 Persona ${entry.persona} estava locked há ${hoursLocked.toFixed(1)}h (limite ${STALE_HOURS}h). Marcada como idle.`);
+            }
         }
     });
+
     if (released.length) {
         writeJson(IDENTITIES_FILE, { active, archived: [] });
     }

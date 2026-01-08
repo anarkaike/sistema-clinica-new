@@ -17,3 +17,7 @@ source: .ai-doc/data/reports/lint-report.md
 
 ## Evidências
 - Origem: .ai-doc/data/reports/lint-report.md
+
+## 📜 Histórico de Alterações
+- 2026-01-07 — AI-JAY — Análise automática criada a partir do health check de lint.
+- 2026-01-07 — AI-JAY — Template normalizado com histórico para cumprir lint report.

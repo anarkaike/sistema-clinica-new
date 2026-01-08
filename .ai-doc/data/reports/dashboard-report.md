@@ -1,33 +1,39 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 07/01/2026, 16:57:17
+**Gerado em:** 07/01/2026, 22:55:03
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
-**Tasks em Progresso:** 10
+**Tasks em Progresso:** 2
 
 > Este painel é gerado automaticamente pelo script `kernel/scripts/reports/generate-dashboard.js`.
 
 ---
 
 ## ⚠️ Alertas e Contexto
-- ❓ 2 tasks sem owner definido (campo `owner`).
+- ✅ Nenhum alerta crítico.
+- ✅ Nenhuma persona travada há mais de 8h.
 
 ---
 
 ## 📊 Resumo Executivo
-- **Tasks ativas**: 10
-- **Owners ativos**: 4
-- **Status principais**: in_progress (5), unknown (2), done (3)
+- **Tasks ativas**: 2
+- **Owners ativos**: 2
+- **Status principais**: in_progress (2)
+- **Personas**: 6 idle, 0 locked
 
 ---
 
 ## 📈 Gráficos e Métricas
 ```mermaid
 pie title Distribuição por Status
-  "in_progress" : 5
-  "unknown" : 2
-  "done" : 3
+  "in_progress" : 2
+```
+
+```mermaid
+pie title Personas: Idle vs Locked
+  "Idle" : 6
+  "Locked" : 0
 ```
 
 ---
@@ -70,53 +76,17 @@ pie title Distribuição por Status
 ---
 
 ## 📝 Detalhamento das Entregas
-### AI-JAY--TASK-20260107-zerar-lint-report
+### AI-JAY--TASK-20260107--playwright-changelog
 - Status: **in_progress**
-- Owner: AI-JAY (Auto) | Prioridade: high
-- Atualizado em: 07/01/2026, 16:56:50
-- Arquivo: `AI-JAY--TASK-20260107-zerar-lint-report.md`
-
-### AI-ORIONZEN--TASK-20260105--orquestracao-coracoes
-- Status: **unknown**
-- Owner: N/A
-- Atualizado em: 07/01/2026, 03:39:51
-- Arquivo: `AI-ORIONZEN--TASK-20260105--orquestracao-coracoes.md`
-
-### AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup
-- Status: **unknown**
-- Owner: N/A
-- Atualizado em: 07/01/2026, 03:39:50
-- Arquivo: `AI-ORIONZEN--TASK-20260105-integracao-mcp-clickup.md`
+- Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
+- Atualizado em: 07/01/2026, 22:04:58
+- Arquivo: `AI-JAY--TASK-20260107--playwright-changelog.md`
 
 ### AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend
 - Status: **in_progress**
 - Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-ai-kernel-hardening
-- Atualizado em: 07/01/2026, 02:12:57
+- Atualizado em: 07/01/2026, 20:55:46
 - Arquivo: `AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md`
-
-### AI-ORIONZEN--TASK-20260106--orquestracao-coracoes
-- Status: **done**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 07/01/2026, 02:09:50
-- Arquivo: `AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md`
-
-### AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup
-- Status: **done**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 07/01/2026, 02:03:49
-- Arquivo: `AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md`
-
-### AI-ORIONZEN--TASK-20260106--docs-paths-ssot
-- Status: **done**
-- Owner: AI-ORIONZEN (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 07/01/2026, 02:01:59
-- Arquivo: `AI-ORIONZEN--TASK-20260106--docs-paths-ssot.md`
-
-### AI-JAY--TASK-20260107--playwright-changelog
-- Status: **in_progress**
-- Owner: AI-JAY (Junio Vitorino) | Prioridade: high | Epic: EPIC-2026-WAVE-1-AI-GAARA
-- Atualizado em: 07/01/2026, 01:58:59
-- Arquivo: `AI-JAY--TASK-20260107--playwright-changelog.md`
 
 
 ---
@@ -125,15 +95,17 @@ pie title Distribuição por Status
 RAW_LOGS:
 {
   "statusCounts": {
-    "in_progress": 5,
-    "unknown": 2,
-    "done": 3
+    "in_progress": 2
   },
   "ownerCounts": {
-    "AI-JAY (Junio Vitorino)": 2,
-    "AI-JAY (Auto)": 1,
-    "Sem owner": 2,
-    "AI-ORIONZEN (Junio Vitorino)": 5
+    "AI-JAY (Junio Vitorino)": 1,
+    "AI-ORIONZEN (Junio Vitorino)": 1
+  },
+  "personaMetrics": {
+    "idle": 6,
+    "locked": 0,
+    "total": 6,
+    "lockedOver8h": []
   }
 }
 -->
