@@ -9,6 +9,12 @@ summary: "Mapeamento e proposta de reorganizacao em bounded contexts para Agenda
 
 # Diagnostico – Bounded Contexts (Agenda e Financeiro)
 
+## 🔬 Análise Técnica Detalhada
+- **Escopo avaliado:** domínios Agenda e Financeiro comparados sob o prisma Domain/Application/Infrastructure, utilizando inventário de controllers, services, repositories, observers e sensores proativos.
+- **Método:** leitura de código (`routes/api.php`, `app/Http/Controllers/Api/*`, `app/Services/*`, `app/Repositories/*`), revisões das migrations e correlação com sensores (`ai:sensors`, lint, dashboards) para medir impacto arquitetural.
+- **Diagnóstico:** identificada ausência de Command Bus e Event Outbox nos dois domínios; Agenda já recebeu piloto parcial (commands/handlers/eventos) enquanto Financeiro permanece acoplado a controllers + repositórios genéricos. SyncService centralizado gera acoplamento e falta de contratos claros.
+- **Recomendação:** aplicar o blueprint usado na Agenda ao Financeiro (VOs, Commands/Handlers, eventos) com rollout em ondas; introduzir Outbox + métricas para liberar sensores automatizados e desbloquear Command Bus global.
+
 ## 1. Objetivo
 Mapear entidades/processos dos domínios Agenda e Financeiro, identificar gargalos atuais e propor uma arquitetura Domain/Application/Infrastructure que prepare o terreno para Command Bus, Event Outbox e Query Layer padronizado.
 
@@ -174,7 +180,7 @@ App/
 
 *   Análise concluída. Verifique o histórico ou tarefas geradas.
 
-## 📜 Histórico
+## 📜 Histórico de Alterações
 | Data | Autor | Descrição |
 | --- | --- | --- |
 | 2026-01-06 | AI-JAY | Análise criada a partir do plano de higienização do kernel (Agenda + Financeiro). |

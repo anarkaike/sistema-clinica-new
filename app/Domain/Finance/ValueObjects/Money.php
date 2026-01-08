@@ -30,6 +30,11 @@ class Money
         return self::fromFloat((float) $amount, $currency);
     }
 
+    public static function zero(string $currency = 'BRL'): self
+    {
+        return new self(0, strtoupper($currency));
+    }
+
     public function add(Money $other): self
     {
         $this->assertSameCurrency($other);
@@ -42,6 +47,21 @@ class Money
         $this->assertSameCurrency($other);
 
         return new self($this->amountInCents - $other->amountInCents, $this->currency);
+    }
+
+    public function multiply(int $multiplier): self
+    {
+        if ($multiplier < 0) {
+            throw new InvalidArgumentException('Money cannot be multiplied by a negative value.');
+        }
+
+        return new self($this->amountInCents * $multiplier, $this->currency);
+    }
+
+    public function equals(Money $other): bool
+    {
+        return $this->currency === $other->currency
+            && $this->amountInCents === $other->amountInCents;
     }
 
     public function toFloat(): float

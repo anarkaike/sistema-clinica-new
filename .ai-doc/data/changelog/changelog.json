@@ -1,6 +1,111 @@
 {
-  "current_version": "1.5.0",
+  "current_version": "1.6.0",
   "versions": [
+    {
+      "version": "1.6.0",
+      "type": "feature",
+      "name": "Integração Global Mercado Pago · Multi-Tenant Payment Gateway",
+      "description": "<p>Implementação completa da integração com Mercado Pago, suportando modelo multi-tenant para cobranças do SaaS e dos tenants.</p><ul><li><strong>SDK:</strong> <code>mercadopago/dx-php</code> v3.8 instalado e configurado.</li><li><strong>Multi-tenant:</strong> Resolução automática de credenciais (global via .env ou por tenant via <code>business_integrations</code>).</li><li><strong>Serviços:</strong> <code>MercadoPagoClient</code>, <code>MercadoPagoService</code> e <code>MercadoPagoGateway</code> implementando <code>PaymentGatewayInterface</code>.</li><li><strong>Webhooks:</strong> Endpoint <code>POST /api/webhooks/mercadopago</code> com validação de assinatura HMAC-SHA256.</li><li><strong>DTOs:</strong> <code>PaymentRequestData</code>, <code>PaymentResponseData</code>, <code>PreferenceData</code>, <code>WebhookPayloadData</code>.</li><li><strong>Testes:</strong> 14 testes (8 unitários + 6 feature) cobrindo resolução de credenciais e webhooks.</li><li><strong>Documentação:</strong> Guia completo em <code>docs/40--tech-manual/50--integrations/mercadopago.md</code>.</li></ul>",
+      "date": "2026-01-07T23:00:00Z",
+      "modules": [
+        {
+          "name": "Integrations",
+          "files": [
+            {
+              "name": "MercadoPagoClient.php",
+              "description": "Cliente com resolução de credenciais multi-tenant.",
+              "path": "app/Services/Integrations/MercadoPago/MercadoPagoClient.php"
+            },
+            {
+              "name": "MercadoPagoService.php",
+              "description": "Serviço de alto nível para pagamentos e preferências.",
+              "path": "app/Services/Integrations/MercadoPago/MercadoPagoService.php"
+            },
+            {
+              "name": "MercadoPagoGateway.php",
+              "description": "Gateway implementando PaymentGatewayInterface.",
+              "path": "app/Infrastructure/Finance/Gateways/MercadoPagoGateway.php"
+            },
+            {
+              "name": "MercadoPagoWebhookController.php",
+              "description": "Controller para recebimento de webhooks.",
+              "path": "app/Http/Controllers/Api/Webhooks/MercadoPagoWebhookController.php"
+            },
+            {
+              "name": "BusinessIntegration.php",
+              "description": "Model para credenciais por tenant.",
+              "path": "app/Models/BusinessIntegration.php"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "AI-JAY",
+          "role": "AI Assistant"
+        },
+        {
+          "name": "Junio de Almeida Vitorino",
+          "role": "Maintainer",
+          "email": "junio@gmail.com"
+        }
+      ]
+    },
+    {
+      "version": "1.5.6",
+      "type": "feature",
+      "name": "Piloto Financeiro · Infraestrutura Completa + Testes",
+      "description": "<p>Finalizamos a implementação do piloto Financeiro com infraestrutura robusta, gateway de pagamento, telemetria e cobertura de testes.</p><ul><li><strong>Gateway:</strong> <code>NullPaymentGateway</code> implementado como referência para integrações futuras com adquirentes.</li><li><strong>Repositórios:</strong> <code>EloquentTransactionsRepository</code> agora persiste <code>payment_metadata</code> (jsonb) com payload do gateway.</li><li><strong>Telemetria:</strong> Handlers <code>RegisterSaleHandler</code> e <code>CapturePaymentHandler</code> registram métricas via <code>InsightsRecorder</code>.</li><li><strong>Testes:</strong> Suíte unitária para VOs (<code>Money</code>, <code>PaymentMethod</code>) e handlers (26 testes passando).</li><li><strong>Migration:</strong> Coluna <code>payment_metadata</code> adicionada à tabela <code>transactions</code>.</li></ul>",
+      "date": "2026-01-07T22:00:00Z",
+      "modules": [
+        {
+          "name": "Financeiro",
+          "files": [
+            {
+              "name": "NullPaymentGateway.php",
+              "description": "Gateway de referência para captura de pagamentos.",
+              "path": "app/Infrastructure/Finance/Gateways/NullPaymentGateway.php"
+            },
+            {
+              "name": "CapturePaymentHandler.php",
+              "description": "Handler com integração de gateway e telemetria.",
+              "path": "app/Application/Finance/Handlers/CapturePaymentHandler.php"
+            },
+            {
+              "name": "RegisterSaleHandler.php",
+              "description": "Handler com telemetria de vendas.",
+              "path": "app/Application/Finance/Handlers/RegisterSaleHandler.php"
+            },
+            {
+              "name": "EloquentTransactionsRepository.php",
+              "description": "Repositório com suporte a payment_metadata.",
+              "path": "app/Infrastructure/Finance/Persistence/EloquentTransactionsRepository.php"
+            },
+            {
+              "name": "MoneyTest.php / PaymentMethodTest.php",
+              "description": "Testes unitários para Value Objects.",
+              "path": "tests/Unit/Domain/Finance/"
+            },
+            {
+              "name": "RegisterSaleHandlerTest.php / CapturePaymentHandlerTest.php",
+              "description": "Testes unitários para handlers.",
+              "path": "tests/Unit/Application/Finance/"
+            }
+          ]
+        }
+      ],
+      "involved": [
+        {
+          "name": "AI-JAY",
+          "role": "AI Assistant"
+        },
+        {
+          "name": "Junio de Almeida Vitorino",
+          "role": "Maintainer",
+          "email": "junio@gmail.com"
+        }
+      ]
+    },
     {
       "version": "1.5.5",
       "type": "feature",

@@ -67,7 +67,7 @@ clickup_url: https://app.clickup.com/t/868gxmmgp
   - O manager redirecionou winds-1 para AI-JAY automaticamente, confirmando prevenção de colisão.
   - Novas entradas registradas em `.ai-doc/data/identity/manager-log.md` (timestamps `2026-01-06T18:40:38.613Z` e `2026-01-06T18:40:53.674Z`).
 
-## 🧾 Histórico
+## 📜 Histórico de Alterações
 | Data | Autor | Alteração |
 | --- | --- | --- |
 | 2026-01-05 | AI-ORIONZEN | Task criada + script/persona-manager implementado. |

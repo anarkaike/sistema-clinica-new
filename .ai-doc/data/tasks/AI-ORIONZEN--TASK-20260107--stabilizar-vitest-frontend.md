@@ -12,6 +12,10 @@ epic_id: EPIC-ai-kernel-hardening
 > **Criado em**: 2026-01-07 | **Solicitante**: Junio Vitorino  
 > **Resumo**: Corrigir as falhas massivas detectadas pelo piloto "frontend_feature" da matriz de sensores proativos (Vitest) para que os sensores obrigatórios possam voltar a bloquear regressões antes do handover.
 
+## 📜 Histórico de Alterações
+- 2026-01-07 — AI-ORIONZEN — Task criada a partir do piloto de sensores proativos com Vitest falhando (bundle `frontend_feature`).
+- 2026-01-07 — AI-JAY — Normalização das seções obrigatórias para atender ao lint report e registrar o plano de estabilização.
+
 ## 🎯 Objetivo
 Restabelecer os sensores Vitest para que `npm run test` / `npm run test:changed` possam rodar no CI e nos sensores proativos sem quedas, mantendo mocks consistentes (traduções, HTTP, uploads) e garantindo isolamento das suites Vue/Pinia.
 

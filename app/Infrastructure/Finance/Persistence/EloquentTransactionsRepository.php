@@ -57,13 +57,18 @@ class EloquentTransactionsRepository implements TransactionsRepository
         return (int) $transaction->getKey();
     }
 
-    public function markAsCaptured(int $transactionId, ?string $externalReference = null): void
+    public function markAsCaptured(
+        int $transactionId,
+        ?string $externalReference = null,
+        array $gatewayPayload = []
+    ): void
     {
         $this->transactions->newQuery()
             ->whereKey($transactionId)
             ->update([
                 'external_payment_id' => $externalReference,
                 'status_lookup_id' => $this->resolveCapturedStatus(),
+                'payment_metadata' => $gatewayPayload,
                 'updated_at' => now(),
             ]);
     }

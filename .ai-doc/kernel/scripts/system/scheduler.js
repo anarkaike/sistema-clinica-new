@@ -46,6 +46,37 @@ function main() {
         reports.push(report.message);
     });
 
+    // Auto-unlock personas detectadas (stale locks) – Nova lógica 2026-01-07
+    if (personaReports.length) {
+        try {
+            const identities = JSON.parse(fs.readFileSync(IDENTITIES_FILE, 'utf-8'));
+            const nowIso = new Date().toISOString();
+            let changed = false;
+            personaReports.forEach((rep) => {
+                const entry = identities.active?.find((e) => e.persona === rep.persona);
+                if (entry && entry.state?.status === 'locked') {
+                    entry.state = {
+                        status: 'idle',
+                        window_id: null,
+                        session_id: null,
+                        assigned_at: null,
+                        last_seen: nowIso,
+                        last_session: entry.state.session_id
+                            ? { window_id: entry.state.window_id, session_id: entry.state.session_id, released_at: nowIso }
+                            : entry.state.last_session || null,
+                    };
+                    changed = true;
+                    console.log(`🔓 Persona ${rep.persona} desbloqueada automaticamente.`);
+                }
+            });
+            if (changed) {
+                fs.writeFileSync(IDENTITIES_FILE, `${JSON.stringify(identities, null, 2)}\n`);
+            }
+        } catch (err) {
+            console.warn(`⚠️ Falha ao auto-unlock personas: ${err.message}`);
+        }
+    }
+
     if (!reports.length) {
         console.log('✅ Scheduler: nenhuma hipótese gerou ação.');
         return;

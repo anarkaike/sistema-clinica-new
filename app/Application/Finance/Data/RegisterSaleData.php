@@ -2,6 +2,8 @@
 
 namespace App\Application\Finance\Data;
 
+use App\Application\Finance\Data\RegisterSaleItemData;
+use App\Domain\Finance\Entities\SaleAggregate;
 use App\Domain\Finance\ValueObjects\InstallmentPlan;
 use App\Domain\Finance\ValueObjects\Money;
 use App\Domain\Finance\ValueObjects\PaymentMethod;
@@ -71,5 +73,33 @@ class RegisterSaleData extends Data
             'notes' => $this->notes,
             'created_by' => $this->createdBy,
         ];
+    }
+
+    /**
+     * @return RegisterSaleItemData[]
+     */
+    public function items(): array
+    {
+        return $this->items;
+    }
+
+    public function toAggregate(): SaleAggregate
+    {
+        return new SaleAggregate(
+            businessId: $this->businessId,
+            businessUnitId: $this->businessUnitId,
+            userPatientId: $this->userPatientId,
+            totalAmount: $this->totalAmount,
+            discountAmount: $this->discountAmount,
+            finalAmount: $this->finalAmount,
+            paymentMethod: $this->paymentMethod,
+            installmentPlan: $this->installmentPlan,
+            items: array_map(
+                fn (RegisterSaleItemData $item) => $item->toEntity(),
+                $this->items
+            ),
+            notes: $this->notes,
+            createdBy: $this->createdBy,
+        );
     }
 }

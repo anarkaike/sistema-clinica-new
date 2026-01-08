@@ -1,7 +1,7 @@
 # 📊 Relatório de Qualidade da Documentação
 
 > **Gerado Automaticamente por:** `scripts/lint-docs.js`
-> **Data:** 2026-01-07 02:36:18
+> **Data:** 2026-01-07 22:17:07
 > **Executor:** junio
 
 ---
@@ -14,7 +14,7 @@
 | **Tasks Ativas** | N/A |
 | **Ambiente** | darwin |
 
-> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 24 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
+> 🔴 **AÇÃO NECESSÁRIA**: Foram encontrados 1 erros críticos. Verifique se os arquivos possuem o metadado `type` definido.
 
 
 
@@ -24,7 +24,7 @@
 
 | Arquivos Analisados | Com Problemas | 🔴 Erros | 🟡 Avisos |
 | :---: | :---: | :---: | :---: |
-| **42** | **22** | **24** | **3** |
+| **34** | **1** | **1** | **0** |
 
 
 ---
@@ -35,8 +35,8 @@
 
 ```mermaid
 pie title Qualidade dos Docs
-    "Conforme" : 20
-    "Com Violações" : 22
+    "Conforme" : 33
+    "Com Violações" : 1
 ```
 
 
@@ -48,218 +48,15 @@ pie title Qualidade dos Docs
 ### 🚨 Top 20 Arquivos Críticos
 
 <details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md</b> [task] (2 E, 0 A)</summary>
+<summary>🔴 <b>ai-instructions.md</b> [kernel-instructions] (1 E, 0 A)</summary>
 
-*Local: `data/tasks/done/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md`*
+*Local: `ai-instructions.md`*
 
 **Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [T003] **Objetivo Definido**: Deve ter seção de Objetivo/Goal/Descrição
+- [K002] **Tamanho máximo excedido**: O arquivo deve ter no máximo 5 KB (atual: 11.76 KB).
 
 </details>
 
-<details>
-<summary>🔴 <b>AI-JAY--ANALYSIS-20260106-bounded-contexts.md</b> [analysis] (2 E, 0 A)</summary>
-
-*Local: `data/analysis/AI-JAY--ANALYSIS-20260106-bounded-contexts.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-- [A002] **Análise Profunda**: Deve conter a análise técnica
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md</b> [task] (1 E, 1 A)</summary>
-
-*Local: `data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-**Avisos:**
-- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md</b> [task] (1 E, 0 A)</summary>
-
-*Local: `data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md</b> [task] (1 E, 0 A)</summary>
-
-*Local: `data/tasks/done/AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-JAY--TASK-20260105-zerar-lint-report.md</b> [auto-consciousness] (1 E, 0 A)</summary>
-
-*Local: `data/tasks/done/AI-JAY--TASK-20260105-zerar-lint-report.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md</b> [task] (1 E, 1 A)</summary>
-
-*Local: `data/tasks/done/AI-JAY--TASK-20260106--kernel-higienizacao-operacional.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-**Avisos:**
-- [T004] **Plano de Implementação**: Deve ter seção de Plano/Plan/Implementação
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260105--persona-manager.md</b> [task] (1 E, 0 A)</summary>
-
-*Local: `data/tasks/done/AI-ORIONZEN--TASK-20260105--persona-manager.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260105--qualidade-proativa.md</b> [task] (1 E, 1 A)</summary>
-
-*Local: `data/tasks/done/AI-ORIONZEN--TASK-20260105--qualidade-proativa.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-**Avisos:**
-- [T002] **Seção de Contexto**: Deve ter seção "## Contexto" ou similar
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--auditoria-operacional-wave-1.md</b> [task] (1 E, 0 A)</summary>
-
-*Local: `data/tasks/done/AI-ORIONZEN--TASK-20260106--auditoria-operacional-wave-1.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md</b> [task] (1 E, 0 A)</summary>
-
-*Local: `data/tasks/done/AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md</b> [task] (1 E, 0 A)</summary>
-
-*Local: `data/tasks/done/AI-ORIONZEN--TASK-20260106--expansao-sensores-proativos.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md</b> [auto-consciousness] (1 E, 0 A)</summary>
-
-*Local: `data/tasks/done/AI-WEDNESDAY--TASK-20260106-zerar-lint-report.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-JAY--ANALYSIS-20260105-health-check-lint.md</b> [auto-consciousness] (1 E, 0 A)</summary>
-
-*Local: `data/analysis/AI-JAY--ANALYSIS-20260105-health-check-lint.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>AI-WEDNESDAY--ANALYSIS-20260106-health-check-lint.md</b> [auto-consciousness] (1 E, 0 A)</summary>
-
-*Local: `data/analysis/AI-WEDNESDAY--ANALYSIS-20260106-health-check-lint.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>20260106-path-audit.md</b> [analysis-finding] (1 E, 0 A)</summary>
-
-*Local: `data/analysis/findings/20260106-path-audit.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>analysis--path-audit-2026-01-06T22-13-58-050Z.md</b> [analysis-finding] (1 E, 0 A)</summary>
-
-*Local: `data/analysis/findings/analysis--path-audit-2026-01-06T22-13-58-050Z.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>05.md</b> [scrum-daily] (1 E, 0 A)</summary>
-
-*Local: `data/scrum/daily/2026/01/05.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>06.md</b> [scrum-daily] (1 E, 0 A)</summary>
-
-*Local: `data/scrum/daily/2026/01/06.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-<details>
-<summary>🔴 <b>01.md</b> [scrum-monthly] (1 E, 0 A)</summary>
-
-*Local: `data/scrum/monthly/2026/01.md`*
-
-**Erros:**
-- [G002] **Histórico de Alterações**: Deve conter seção "## 📜 Histórico de Alterações"
-
-</details>
-
-
-> *...e mais 2 arquivos com problemas menores.*
 
 
 ---
@@ -272,92 +69,22 @@ pie title Qualidade dos Docs
 ```json
 {
   "summary": {
-    "errorCount": 24,
-    "warningCount": 3
+    "errorCount": 1,
+    "warningCount": 0
   },
   "topViolations": [
     {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-      "filename": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
+      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/ai-instructions.md",
+      "filename": "ai-instructions.md",
       "violations": [
         {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
+          "ruleId": "K002",
+          "name": "Tamanho máximo excedido",
           "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        },
-        {
-          "ruleId": "T003",
-          "name": "Objetivo Definido",
-          "level": "error",
-          "desc": "Deve ter seção de Objetivo/Goal/Descrição"
+          "desc": "O arquivo deve ter no máximo 5 KB (atual: 11.76 KB)."
         }
       ],
-      "type": "task"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/analysis/AI-JAY--ANALYSIS-20260106-bounded-contexts.md",
-      "filename": "AI-JAY--ANALYSIS-20260106-bounded-contexts.md",
-      "violations": [
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        },
-        {
-          "ruleId": "A002",
-          "name": "Análise Profunda",
-          "level": "error",
-          "desc": "Deve conter a análise técnica"
-        }
-      ],
-      "type": "analysis"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-      "filename": "AI-ORIONZEN--TASK-20260106--docs-ia-playbook.md",
-      "violations": [
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        },
-        {
-          "ruleId": "T002",
-          "name": "Seção de Contexto",
-          "level": "warning",
-          "desc": "Deve ter seção \"## Contexto\" ou similar"
-        }
-      ],
-      "type": "task"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-      "filename": "AI-ORIONZEN--TASK-20260107--stabilizar-vitest-frontend.md",
-      "violations": [
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        }
-      ],
-      "type": "task"
-    },
-    {
-      "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/done/AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
-      "filename": "AI-INUYASHA--TASK-20260105--sanear-docs-inconsistencias.md",
-      "violations": [
-        {
-          "ruleId": "G002",
-          "name": "Histórico de Alterações",
-          "level": "error",
-          "desc": "Deve conter seção \"## 📜 Histórico de Alterações\""
-        }
-      ],
-      "type": "task"
+      "type": "kernel-instructions"
     }
   ]
 }

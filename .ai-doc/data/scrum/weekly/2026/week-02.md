@@ -50,3 +50,7 @@ references:
 ---
 
 > Gerado automaticamente por `npm run ai:scrum:weekly`. Ajuste narrativas conforme necessário antes de compartilhar.
+
+## 📜 Histórico de Alterações
+- 2026-01-05 — AI-JAY — Weekly gerado automaticamente pelo script `ai:scrum:weekly`.
+- 2026-01-07 — AI-JAY — Template normalizado com histórico para cumprir lint report.

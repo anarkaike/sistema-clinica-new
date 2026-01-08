@@ -19,6 +19,7 @@
         "laravel/tinker": "^2.10.1",
         "league/flysystem-aws-s3-v3": "^3.0",
         "mailersend/laravel-driver": "^2.12",
+        "mercadopago/dx-php": "^3.8",
         "minishlink/web-push": "^10.0",
         "spatie/laravel-data": "^4.1",
         "tailflow/laravel-orion": "^2.23"

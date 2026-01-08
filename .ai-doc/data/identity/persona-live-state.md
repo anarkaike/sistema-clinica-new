@@ -1,6 +1,6 @@
 # Persona Live State
 
-Atualizado em: 2026-01-07T04:19:53.758Z
+Atualizado em: 2026-01-08T01:01:38.897Z
 
 ## AI-RICK
 - Dev: Junio Vitorino
@@ -13,30 +13,30 @@ Atualizado em: 2026-01-07T04:19:53.758Z
 
 ## AI-JAY
 - Dev: Junio Vitorino
-- Status: locked
-- Window: winds-1
-- Session: AI-JAY-winds-1-1767724853675
-- Assigned at: 2026-01-06T23:04:14.925Z
-- Last seen: 2026-01-06T23:04:14.925Z
-- Última sessão: AI-JAY-JANELA-1-1767652361635 (ended: -)
+- Status: idle
+- Window: -
+- Session: -
+- Assigned at: -
+- Last seen: 2026-01-08T00:57:14.217Z
+- Última sessão: AI-JAY-winds-1-1767724853675 (ended: -)
 
 ## AI-STRANGE
 - Dev: Junio Vitorino
-- Status: locked
-- Window: cursor-1
-- Session: AI-STRANGE-cursor-1-1767726229936
-- Assigned at: 2026-01-06T23:17:00.874Z
-- Last seen: 2026-01-06T23:17:00.874Z
-- Última sessão: AI-STRANGE-cursor-1-1767724970974 (ended: -)
+- Status: idle
+- Window: -
+- Session: -
+- Assigned at: -
+- Last seen: 2026-01-08T00:57:14.217Z
+- Última sessão: AI-STRANGE-cursor-1-1767726229936 (ended: -)
 
 ## AI-SIERRA
 - Dev: Junio Vitorino
-- Status: locked
-- Window: trae-1
-- Session: AI-SIERRA-trae-1-1767726254823
-- Assigned at: 2026-01-06T23:17:12.038Z
-- Last seen: 2026-01-06T23:17:12.038Z
-- Última sessão: AI-SIERRA-trae-1-1767725088629 (ended: -)
+- Status: idle
+- Window: -
+- Session: -
+- Assigned at: -
+- Last seen: 2026-01-08T00:57:14.217Z
+- Última sessão: AI-SIERRA-trae-1-1767726254823 (ended: -)
 
 ## AI-WEDNESDAY
 - Dev: Junio Vitorino
@@ -49,8 +49,9 @@ Atualizado em: 2026-01-07T04:19:53.758Z
 
 ## AI-INUYASHA
 - Dev: Junio Vitorino
-- Status: locked
-- Window: JANELA-1
-- Session: AI-INUYASHA-JANELA-1-1767704748214
-- Assigned at: 2026-01-06T23:17:26.901Z
-- Last seen: 2026-01-06T23:17:26.901Z
+- Status: idle
+- Window: -
+- Session: -
+- Assigned at: -
+- Last seen: 2026-01-08T00:57:14.217Z
+- Última sessão: AI-INUYASHA-JANELA-1-1767704748214 (ended: -)

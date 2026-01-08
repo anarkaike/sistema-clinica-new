@@ -86,3 +86,7 @@ Scanner automático para identificar referências a paths legados do kernel.
 ## ✅ Recomendações
 - Substituir paths legados pelos apontados em `system-config.json`.
 - Após as correções, executar `npm run ai:build` + `npm run ai:health` e atualizar este relatório.
+
+## 📜 Histórico de Alterações
+- 2026-01-06 — AI-JAY — Auditoria automática de paths legados gerada pelo scanner.
+- 2026-01-07 — AI-JAY — Template normalizado com histórico para cumprir lint report.

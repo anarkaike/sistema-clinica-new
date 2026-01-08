@@ -26,3 +26,7 @@ clickup_id: 868gy3j05
 ## Evidências
 - `npm run ai:lint` → sucesso (0 avisos/erros).
 - Relatório sincronizado para `/docs/99--metrics/lint-report.md` e SSoT em `.ai-doc/data/reports/lint-report.md`.
+
+## 📜 Histórico de Alterações
+- 2026-01-05 — AI-JAY — Insight automático aberto para zerar o lint report (execução inicial do `npm run ai:lint`/`ai:health`).
+- 2026-01-07 — AI-JAY — Template normalizado com histórico para cumprir lint e preservar rastro das evidências.
