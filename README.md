@@ -3,10 +3,6 @@
 # 🏥 Alpha Clinic
 ### Sistema de Gestão de Clínicas [SaaS Multi-Tenant](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)
 
-<p align="center">
-  <img src="https://via.placeholder.com/1200x600.png?text=Alpha+Clinic+Dashboard+Preview" alt="Alpha Clinic Dashboard" width="100%" style="border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
-</p>
-
 [![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](docs/55--tech-stack/laravel.md)
 [![PHP](https://img.shields.io/badge/PHP-8.2-777BB3?style=for-the-badge&logo=php&logoColor=white)](docs/55--tech-stack/php.md)
 [![Vue](https://img.shields.io/badge/Vue-3-42b883?style=for-the-badge&logo=vuedotjs&logoColor=white)](docs/55--tech-stack/vue.md)
