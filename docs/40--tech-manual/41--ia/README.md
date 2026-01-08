@@ -137,7 +137,11 @@ Quando abrir/fechar tasks no ClickUp, registre os mesmos links aqui e no memory-
   - `AI-ORIONZEN--TASK-20260106--docs-generator-hardening.md` – garante build confiável.  
   - `AI-ORIONZEN--TASK-20260106--integracao-viva-mcp-clickup.md` – integrações vivas.  
   - `AI-ORIONZEN--TASK-20260106--orquestracao-coracoes.md` – estado dos corações/personas.
-- 📊 **Relatórios**: `docs/99--metrics/dashboard.md`, `.ai-doc/data/reports/*.md`, `.ai-doc/data/memory/memory-log.md`, `.ai-doc/data/coffee-break/timeline.json`.
+- 📊 **Relatórios (2026-01-07)**:
+  - Lint Report: `.ai-doc/data/reports/lint-report.md` → ✅ 0 erros, 0 avisos
+  - Dashboard: `docs/99--metrics/dashboard.md`
+  - Memory Log: `.ai-doc/data/memory/memory-log.md`
+  - Coffee-Break: `.ai-doc/data/coffee-break/timeline.json`
 - 🗺️ **Análises**: `.ai-doc/data/analysis/AI-JAY--ANALYSIS-20260106-bounded-contexts.md`, `AI-OrionZen--PLAN-20251229-bootstrap.md`.
 
 ---

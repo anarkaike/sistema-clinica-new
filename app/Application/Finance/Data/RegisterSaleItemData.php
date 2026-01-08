@@ -3,6 +3,7 @@
 namespace App\Application\Finance\Data;
 
 use App\Domain\Finance\ValueObjects\Money;
+use App\Domain\Finance\Entities\SaleItem as SaleItemEntity;
 use Spatie\LaravelData\Data;
 
 class RegisterSaleItemData extends Data
@@ -36,5 +37,16 @@ class RegisterSaleItemData extends Data
             'total_price' => $this->totalPrice->toFloat(),
             'notes' => $this->notes,
         ];
+    }
+
+    public function toEntity(): SaleItemEntity
+    {
+        return new SaleItemEntity(
+            serviceId: $this->serviceId,
+            quantity: $this->quantity,
+            unitPrice: $this->unitPrice,
+            totalPrice: $this->totalPrice,
+            notes: $this->notes,
+        );
     }
 }

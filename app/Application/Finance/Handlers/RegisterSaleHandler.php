@@ -7,57 +7,49 @@ use App\Domain\Finance\Contracts\SalesRepository;
 use App\Domain\Finance\Events\SaleRegistered;
 use App\Events\ModelChanged;
 use App\Models\Sale;
+use App\Services\Telemetry\InsightsRecorder;
 use Illuminate\Contracts\Events\Dispatcher;
 
 class RegisterSaleHandler
 {
     public function __construct(
         protected SalesRepository $sales,
-        protected ?Dispatcher $events = null
+        protected ?Dispatcher $events = null,
+        protected ?InsightsRecorder $insights = null
     ) {
     }
 
     public function handle(RegisterSaleCommand $command): int
     {
-        $payload = $command->data->toPayload();
-
-        $salePayload = $this->buildSalePayload($payload);
-        $itemsPayload = $payload['items'];
-        $transactionPayload = $this->buildTransactionPayload($payload);
+        $aggregate = $command->data->toAggregate();
 
         $saleId = $this->sales->createSaleAggregate(
-            $salePayload,
-            $itemsPayload,
-            $transactionPayload
+            $aggregate->salePayload(),
+            $aggregate->itemsPayload(),
+            $aggregate->transactionPayload()
         );
 
         $this->dispatchEvents($saleId);
+        $this->recordInsights($saleId, $aggregate);
 
         return $saleId;
     }
 
-    protected function buildSalePayload(array $payload): array
+    protected function recordInsights(int $saleId, \App\Domain\Finance\Entities\SaleAggregate $aggregate): void
     {
-        return [
-            'business_id' => $payload['business_id'],
-            'business_unit_id' => $payload['business_unit_id'],
-            'user_patient_id' => $payload['user_patient_id'],
-            'total_amount' => $payload['total_amount'],
-            'discount_amount' => $payload['discount_amount'],
-            'final_amount' => $payload['final_amount'],
-            'notes' => $payload['notes'],
-            'created_by' => $payload['created_by'],
-        ];
-    }
-
-    protected function buildTransactionPayload(array $payload): array
-    {
-        return [
-            'amount' => $payload['final_amount'],
-            'payment_method' => $payload['payment_method'],
-            'payment_metadata' => $payload['payment_metadata'],
-            'installment_plan' => $payload['installment_plan'],
-        ];
+        $this->insights?->record(
+            source: 'finance_sales',
+            type: 'sale_registered',
+            severity: 'info',
+            message: sprintf('Sale #%d registered — final amount: %.2f', $saleId, $aggregate->finalAmount->toFloat()),
+            metadata: [
+                'sale_id' => $saleId,
+                'business_id' => $aggregate->businessId,
+                'final_amount' => $aggregate->finalAmount->toFloat(),
+                'items_count' => count($aggregate->items),
+                'payment_method' => $aggregate->paymentMethod->method,
+            ]
+        );
     }
 
     protected function dispatchEvents(int $saleId): void
