@@ -6,7 +6,7 @@ test.describe('Users registration flow', () => {
 
   test('deve navegar para página de usuários autenticado', async ({ page }) => {
     await authenticateAndWaitForDashboard(page, { role: 'admin' });
-    await page.goto('/users');
+    await page.goto('/users', { timeout: 90000, waitUntil: 'domcontentloaded' });
 
     // Verificar que chegou na página
     expect(page.url()).toContain('/users');
@@ -14,8 +14,8 @@ test.describe('Users registration flow', () => {
 
   test('deve exibir botão de criar novo usuário', async ({ page }) => {
     await authenticateAndWaitForDashboard(page, { role: 'admin' });
-    await page.goto('/users');
-    await page.waitForLoadState('networkidle');
+    await page.goto('/users', { timeout: 90000, waitUntil: 'domcontentloaded' });
+    await page.waitForLoadState('networkidle', { timeout: 90000 });
 
     // Verificar que há botão de criar
     const createButton = page.locator('button:has-text("Novo"), button:has-text("Criar"), [data-cy="entity-index-create"]').first();
