@@ -68,7 +68,7 @@ export default {
     endDate: 'Fecha final'
   },
   app: { title: 'ClinicaCare', welcome: '¡Bienvenido!' },
-  filters: { title: 'Filtros', clearAll: 'Limpiar filtros', clear: 'Limpiar', searchPlaceholder: 'Buscar...', noneActive: 'No hay filtros activos', selectCategoryHint: 'Seleccione una categoría a la derecha para empezar', summary: 'Resumen' },
+  filters: { title: 'Filtros', clearAll: 'Limpiar filtros', clear: 'Limpiar', searchPlaceholder: 'Buscar...', noneActive: 'Sin filtros activos', selectCategoryHint: 'Selecciona una categoría para comenzar', summary: 'Resumen', period: 'Período', dermatology: 'Dermatología', aesthetic: 'Estética', select: 'Seleccionar' },
   avatar: { profile: 'Perfil', settings: 'Configuración', logout: 'Salir' },
   appearance: { light: 'Claro', dark: 'Oscuro' },
   auth: {
@@ -233,7 +233,83 @@ export default {
     transactions: 'Transacciones',
     roles: 'Roles'
   },
-  profile: { title: 'Perfil', userData: 'Datos del Usuario', name: 'Nombre', email: 'Correo' },
+  profile: {
+    title: 'Perfil',
+    subtitle: 'Ajusta las preferencias y seguridad de tu cuenta',
+    labels: { notAvailable: 'No disponible' },
+    overview: {
+      title: 'Resumen de la cuenta',
+      lastAccess: 'Último acceso',
+      memberSince: 'Miembro desde',
+      currentPlan: 'Plan actual',
+      currentBusiness: 'Empresa',
+      roleFallback: 'Colaborador',
+      trialPlan: 'Período de prueba'
+    },
+    session: {
+      title: 'Datos de la sesión',
+      subtitleEmpty: 'Sin tenant seleccionado',
+      refresh: 'Actualizar contexto',
+      forceRefresh: 'Forzar sincronización',
+      business: 'Empresa',
+      unit: 'Unidad',
+      permissions: 'Permisos',
+      statusLabel: 'Estado: {status}',
+      lastSync: 'Última sincronización: {date}',
+      neverSynced: 'Nunca sincronizado',
+      unknownBusiness: 'Empresa sin nombre'
+    },
+    security: {
+      title: 'Seguridad y acceso',
+      lastPasswordChange: 'Último cambio de contraseña',
+      activeSessions: 'Sesiones activas',
+      activeSessionsDescription: 'Sesiones web e integraciones',
+      changePassword: 'Cambiar contraseña',
+      revokeSessions: 'Revocar sesiones'
+    },
+    preferences: {
+      title: 'Preferencias personales',
+      subtitle: 'Idioma, densidad y tema',
+      appearanceLabel: 'Modo de apariencia',
+      appearance: {
+        options: {
+          system: 'Seguir el sistema',
+          light: 'Claro',
+          dark: 'Oscuro'
+        }
+      },
+      densityLabel: 'Densidad del layout',
+      density: {
+        compact: 'Compacto (listas y tablas ajustadas)',
+        cozy: 'Cómodo (espaciado estándar)'
+      },
+      toggleDensity: 'Alternar densidad',
+      localeLabel: 'Idioma de la interfaz',
+      localeHint: 'Se aplica a todo el producto'
+    },
+    notifications: {
+      title: 'Notificaciones',
+      subtitle: 'Controla alertas por correo y push',
+      items: {
+        security: 'Alertas de seguridad',
+        securityDesc: 'Intentos de inicio de sesión, contraseña y cambios de MFA.',
+        product: 'Novedades del producto',
+        productDesc: 'Actualizaciones de roadmap y lanzamientos.',
+        reminders: 'Recordatorios operativos',
+        remindersDesc: 'Avisos diarios sobre agendas y pacientes.',
+        marketing: 'Tips de marketing',
+        marketingDesc: 'Playbooks de crecimiento y facturación.'
+      }
+    },
+    integrations: {
+      title: 'Integraciones y tokens',
+      subtitle: 'Administra tokens personales y llaves',
+      graphqlDesc: 'Token para uso personal en el GraphQL Playground.',
+      webhookDesc: 'Firma utilizada para validar webhooks.',
+      copyToken: 'Copiar token',
+      emptyState: 'Genera un token para integrar automatizaciones o BI externo.'
+    }
+  },
   patients: {
     title: 'Pacientes',
     subtitle: 'Gestiona el registro e historial de tus pacientes',
@@ -307,13 +383,17 @@ export default {
       status: 'Estado',
       profile: 'Perfil',
       searchProfiles: 'Buscar perfiles',
-      admin: 'Administrador',
+      admin: 'Admin',
       operator: 'Operador',
       reception: 'Recepción',
       createdAt: 'Creado el',
-      createdPeriod: 'Período de creación',
+      createdPeriod: 'Periodo de creación',
       accessTime: 'Hora de acceso',
       accessTimeRange: 'Rango de acceso'
+    },
+    empty: {
+      title: 'No hay usuarios registrados',
+      description: 'Invita a tu equipo creando el primer usuario.'
     },
     createTitle: 'Crear Usuario',
     createSubtitle: 'Crear un nuevo usuario',
@@ -769,18 +849,47 @@ export default {
       cancelled: 'Canceladas',
       rescheduled: 'Reprogramadas'
     },
-    lineTitle: 'Ingresos por Mes',
-    lineSubtitle: 'Evolución mensual',
-    donutTitle: 'Servicios',
-    donutSubtitle: 'Distribución de servicios',
-    barTitle: 'Citas por Día',
-    barSubtitle: 'Confirmadas y No-Show por día',
-    points: 'pt',
+    tabs: {
+      title: 'Playground de Pestañas',
+      subtitle: 'Configura variaciones de navegación',
+      centered: 'centrada',
+      animated: 'animada',
+      count: 'Cantidad',
+      disableTab2: 'Deshabilitar pestaña 2',
+      tab: 'Pestaña',
+      content: 'Contenido',
+      presetDashboard: 'Panel',
+      presetCardVertical: 'Tarjeta vertical',
+      presetMany: 'Muchas pestañas',
+      presetCentered: 'Línea centrada'
+    },
+    tags: {
+      title: 'Playground de Tags & Badges',
+      subtitle: 'Personaliza ejemplos visuales',
+      tagText: 'Texto de la etiqueta',
+      closable: 'cerrable',
+      dot: 'punto',
+      count: 'conteo',
+      overflowCount: 'límite extra',
+      previewTag: 'Etiqueta de ejemplo',
+      previewBadge: 'Badge de ejemplo',
+      badgeTarget: 'Objetivo del badge',
+      status: 'Estado',
+      presetSuccess: 'Éxito',
+      presetWarningDot: 'Aviso con punto',
+      presetCounter: 'Contador 120/99'
+    },
+    lineTitle: 'Ingresos vs Citas',
+    lineSubtitle: 'Evolución mensual de ingresos y procedimientos',
+    donutTitle: 'Procedimientos más realizados (cantidad)',
+    donutSubtitle: 'Distribución por tipo de procedimiento',
+    barTitle: 'Citas de la semana',
+    barSubtitle: 'Confirmadas vs No-Show por día',
+    points: 'pts',
     upTo: 'hasta',
     forecast: 'proyección',
     mobile: { normal: 'Normal', compact: 'Compacto' }
-  }
-  ,
+  },
   dashboardV2: {
     viewType: 'Tipo de visualización',
     perPatient: 'por paciente',
@@ -791,20 +900,20 @@ export default {
     emptyTitle: '¡Nada por aquí!',
     emptyDesc: 'Sin cumpleaños en este período',
     financeBalance: 'Balance Financiero',
-    financeBalanceSubtitle: 'Resumen financiero mensual',
+    financeBalanceSubtitle: 'Resumen anual de entradas y salidas',
     currentBalance: 'Saldo Actual',
     income: 'Ingresos',
     expenses: 'Gastos',
     balance: 'Saldo',
     cashflowTitle: 'Flujo de Caja',
-    cashflowSubtitle: 'Entradas y salidas mensuales',
-    donutTitle: 'Distribución por Categoría',
-    donutSubtitle: 'Procedimientos más realizados',
+    cashflowSubtitle: 'Resumen anual del flujo',
+    donutTitle: 'Procedimientos más realizados',
+    donutSubtitle: 'Análisis detallado por tipo',
     lastAppointments: 'Citas Recientes',
-    lastAppointmentsSubtitle: 'Sigue las últimas citas',
+    lastAppointmentsSubtitle: 'Sigue el estado y valores de cada cita',
+    unknown: 'Desconocido',
     viewFull: 'Vista Completa',
-    viewCompact: 'Vista Compacta',
-    unknown: 'Desconocido'
+    viewCompact: 'Vista Compacta'
   },
   settings: {
     title: 'Configuración',

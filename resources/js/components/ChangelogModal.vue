@@ -365,8 +365,11 @@ interface ChangelogVersion {
   }>
 }
 
+import type { ChangelogResponse } from '@types/changelog'
+
 const props = defineProps<{
   autoOpen?: boolean
+  initialData?: ChangelogResponse | null
 }>()
 
 const emit = defineEmits<{
@@ -375,7 +378,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const loading = ref(false)
+const loading = ref(true)
 const error = ref<string | null>(null)
 const unviewedVersions = ref<ChangelogVersion[]>([])
 const hasDuplicates = ref(false)
@@ -753,6 +756,48 @@ async function ensureAuthStoreReady(): Promise<void> {
   }
 }
 
+const hydrateFromData = (data: ChangelogResponse | null, { markViewed = false }: { markViewed?: boolean } = {}) => {
+  if (!data) {
+    unviewedVersions.value = []
+    hasDuplicates.value = false
+    duplicateVersions.value = []
+    duplicateWarning.value = null
+    return
+  }
+
+  hasDuplicates.value = data.has_duplicates ?? false
+  duplicateVersions.value = data.duplicate_versions ?? []
+  duplicateWarning.value = data.duplicate_warning ?? null
+
+  const targetList = data.has_unviewed && Array.isArray(data.unviewed_versions) && data.unviewed_versions.length > 0
+    ? data.unviewed_versions
+    : (Array.isArray(data.versions) ? data.versions : [])
+
+  unviewedVersions.value = targetList
+
+  if (!markViewed) {
+    return
+  }
+
+  if (data.has_unviewed && data.unviewed_versions?.length) {
+    const versionsToMark = data.unviewed_versions.map((v: ChangelogVersion) => v.version)
+    markVersionsAsViewed(versionsToMark)
+  }
+}
+
+const markVersionsAsViewed = async (versions: string[]) => {
+  if (!versions.length) {
+    return
+  }
+
+  try {
+    await postJSON('/v1/changelog/mark-multiple-viewed', { versions })
+    console.log('✅ Versões marcadas como vistas:', versions)
+  } catch (err) {
+    console.error('❌ Erro ao marcar versões como vistas:', err)
+  }
+}
+
 const fetchChangelog = async () => {
   // Evitar múltiplas chamadas simultâneas
   if (isFetching) {
@@ -778,50 +823,12 @@ const fetchChangelog = async () => {
     console.log('Changelog data:', data)
 
     if (data) {
-      // Armazena informações sobre duplicatas
-      hasDuplicates.value = data.has_duplicates ?? false
-      duplicateVersions.value = data.duplicate_versions ?? []
-      duplicateWarning.value = data.duplicate_warning ?? null
+      hydrateFromData(data, { markViewed: true })
 
-      // Se não há versões não vistas, mostra todas as versões (para quando o usuário abre manualmente)
-      if (data.has_unviewed && data.unviewed_versions && data.unviewed_versions.length > 0) {
-        // PRIMEIRO: Marca todas as versões não vistas como vistas ANTES de exibir
-        // Isso garante que na próxima abertura do modal, elas não aparecerão novamente
-        const versionsToMark = data.unviewed_versions.map((v: ChangelogVersion) => v.version)
-
-        try {
-          // Marca todas as versões como vistas de uma vez via API
-          await postJSON('/v1/changelog/mark-multiple-viewed', { versions: versionsToMark })
-          console.log('✅ Versões marcadas como vistas:', versionsToMark)
-        } catch (err) {
-          console.error('❌ Erro ao marcar versões como vistas:', err)
-          // Continua mesmo se falhar, para não bloquear a exibição
-        }
-
-        // Define as versões para exibir
-        unviewedVersions.value = data.unviewed_versions
-
-        // Incrementa contador de aberturas e carrega dados de status para cada versão
-        // Isso atualiza o estado local com os dados mais recentes (incluindo is_opened)
-        await Promise.all(unviewedVersions.value.map(async (version) => {
-          // Incrementa contador de aberturas (isso também atualiza is_opened)
-          await incrementOpenCount(version.version)
-          // Depois carrega os dados atualizados
-          await loadVersionData(version.version)
-        }))
-      } else if (data.versions && data.versions.length > 0) {
-        // Mostra todas as versões se não há versões não vistas (abertura manual)
-        // Neste caso, não marca automaticamente como visto, pois o usuário já viu tudo
-        unviewedVersions.value = data.versions
-
-        // Ainda assim, incrementa o contador para rastrear aberturas
-        await Promise.all(unviewedVersions.value.map(async (version) => {
-          await incrementOpenCount(version.version)
-          await loadVersionData(version.version)
-        }))
-      } else {
-        unviewedVersions.value = []
-      }
+      await Promise.all(unviewedVersions.value.map(async (version) => {
+        await incrementOpenCount(version.version)
+        await loadVersionData(version.version)
+      }))
     } else {
       unviewedVersions.value = []
     }
@@ -1423,21 +1430,6 @@ const submitFeedback = async (version: string) => {
   }
 }
 
-const markVersionsAsViewed = async () => {
-  if (unviewedVersions.value.length === 0) {
-    return
-  }
-
-  const versions = unviewedVersions.value.map((v) => v.version)
-
-  try {
-    await postJSON('/v1/changelog/mark-multiple-viewed', { versions })
-    emit('versionsViewed', versions)
-  } catch (err) {
-    console.error('Erro ao marcar versões como vistas:', err)
-  }
-}
-
 const getVersionTypeClass = (type: string) => {
   const classes: Record<string, string> = {
     production: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
@@ -1571,6 +1563,11 @@ onMounted(() => {
   // Lê versões expandidas da URL
   expandedVersions.value = readExpandedFromUrl()
 
+  if (props.initialData) {
+    hydrateFromData(props.initialData, { markViewed: false })
+    loading.value = false
+  }
+
   fetchChangelog().then(() => {
     // Aplica versões expandidas da URL ao localStorage dos cards
     if (expandedVersions.value.size > 0) {
@@ -1669,7 +1666,7 @@ watch(unviewedVersions, (newVersions, oldVersions) => {
 }, { deep: false }) // Mudar para false para evitar watch profundo desnecessário
 
 defineExpose({
-  markVersionsAsViewed,
+  markVersionsAsViewed: () => markVersionsAsViewed(unviewedVersions.value.map(v => v.version)),
   fetchChangelog,
   unviewedVersions,
 })

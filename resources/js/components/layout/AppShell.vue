@@ -37,8 +37,15 @@
         </div>
       </main>
 
-      <FooterBar :style="footerStyle" :actions="_footerActions" :infos="footerInfos">
-        <template #footer-content><slot name="footer-content" /></template>
+      <FooterBar
+        :style="footerStyle"
+        :actions="_footerActions"
+        :infos="resolvedFooterInfos"
+        :text-short="resolvedFooterText"
+      >
+        <template v-if="hasFooterContentSlot" #footer-content>
+          <slot name="footer-content" />
+        </template>
         <template #footer-actions><slot name="footer-actions" /></template>
       </FooterBar>
 
@@ -49,7 +56,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted, useSlots } from 'vue'
 import Sidebar from './Sidebar.vue'
 import HeaderBar from './HeaderBar.vue'
 import Icon from '../ui/Icon.vue'
@@ -60,11 +67,15 @@ import FooterBar from '@components/layout/FooterBar.vue'
 import AppGlobalModal from '@/components/ui/AppGlobalModal.vue'
 import { useChangelog } from '@composables/useChangelog'
 import BusinessInfoBar from '@/modules/auth/components/BusinessInfoBar.vue'
+import { getActivePinia } from 'pinia'
+import { useAuthStore } from '@stores/auth'
 
 const page = usePage()
 const { t } = useI18n()
 const user = computed(() => page?.props?.auth?.user || { name: t('common.user') })
 const { checkAndOpenIfNeeded } = useChangelog()
+const pinia = getActivePinia()
+const authStore = pinia ? useAuthStore() : null
 
 function goAction(action) {
   if (action.href) router.visit(action.href)
@@ -93,6 +104,68 @@ const defaultActions = ref([
 ])
 
 const _footerActions = computed(() => props.footerActions.length ? [...defaultActions.value, ...props.footerActions] : defaultActions.value)
+
+const defaultFooterInfos = computed(() => {
+  const currentPath = typeof window !== 'undefined' ? window.location.pathname : ''
+  if (/^\/dashboard/.test(currentPath) || /^\/relatorios/.test(currentPath) || /^\/metricas/.test(currentPath)) {
+    return [
+      { label: '200 agendamentos', value: 'appointment_total', props: { class: '!text-blue-500 !bg-blue-50' } },
+      { label: '150 confirmados', value: 'appointment_confirmed', props: { class: '!text-green-500 !bg-green-50' } },
+      { label: '45 no-show', value: 'appointment_no_show', props: { class: '!text-amber-500 !bg-amber-50' } },
+    ]
+  }
+  if (/^\/agenda/.test(currentPath) || /^\/comandas/.test(currentPath) || /^\/pacientes/.test(currentPath)) {
+    return [
+      { label: '32 em andamento', value: 'flow_active', props: { class: '!text-indigo-500 !bg-indigo-50' } },
+      { label: '18 completados', value: 'flow_done', props: { class: '!text-emerald-500 !bg-emerald-50' } },
+      { label: '4 pendentes', value: 'flow_pending', props: { class: '!text-orange-500 !bg-orange-50' } },
+    ]
+  }
+  if (/^\/documentos/.test(currentPath) || /^\/configuracoes/.test(currentPath) || /^\/procedimentos/.test(currentPath)) {
+    return [
+      { label: '12 rascunhos', value: 'docs_draft', props: { class: '!text-slate-500 !bg-slate-50' } },
+      { label: '5 publicados', value: 'docs_live', props: { class: '!text-teal-500 !bg-teal-50' } },
+      { label: '2 revisões', value: 'docs_review', props: { class: '!text-purple-500 !bg-purple-50' } },
+    ]
+  }
+  if (/^\/profile/.test(currentPath)) {
+    return [
+      { label: 'Usuário: Demo Admin', value: 'profile_user', props: { class: '!text-violet-500 !bg-violet-50' } },
+      { label: 'Plano: Trial', value: 'profile_plan', props: { class: '!text-pink-500 !bg-pink-50' } },
+      { label: 'Sessão: ativa', value: 'profile_session', props: { class: '!text-emerald-500 !bg-emerald-50' } },
+    ]
+  }
+  return [
+    { label: 'Ambiente Demo', value: 'env_demo', props: { class: '!text-neutral-600 !bg-neutral-100' } },
+    { label: 'Status: Estável', value: 'env_status', props: { class: '!text-green-600 !bg-green-50' } },
+  ]
+})
+
+const defaultFooterText = computed(() => {
+  const currentPath = typeof window !== 'undefined' ? window.location.pathname : ''
+  if (/^\/dashboard/.test(currentPath) || /^\/relatorios/.test(currentPath) || /^\/metricas/.test(currentPath)) {
+    return 'Base demonstrativa · Última atualização às 09:00'
+  }
+  if (/^\/agenda/.test(currentPath) || /^\/comandas/.test(currentPath) || /^\/pacientes/.test(currentPath)) {
+    return 'Fluxo operacional em modo sandbox'
+  }
+  if (/^\/documentos/.test(currentPath) || /^\/configuracoes/.test(currentPath) || /^\/procedimentos/.test(currentPath)) {
+    return 'Ambiente de configuração seguro · Dados fictícios'
+  }
+  if (/^\/profile/.test(currentPath)) {
+    return 'Informações fictícias para navegação UI'
+  }
+  return 'Conteúdo ilustrativo · Nenhum dado real carregado'
+})
+
+const resolvedFooterInfos = computed(() => {
+  if (props.footerInfos && props.footerInfos.length) return props.footerInfos
+  return defaultFooterInfos.value
+})
+
+const slots = useSlots()
+const hasFooterContentSlot = computed(() => typeof slots['footer-content'] === 'function')
+const resolvedFooterText = computed(() => hasFooterContentSlot.value ? '' : defaultFooterText.value)
 
 
 const STORAGE_KEY = 'ui:sidebarCollapsed'
@@ -187,7 +260,15 @@ const bodyPositionStyle = computed(() => {
 })
 const mainStyle = computed(() => ({ paddingTop: isDesktop.value ? '57px' : '62px' }))
 
-function onLogout() {
+async function onLogout() {
+  if (authStore?.logout) {
+    try {
+      await authStore.logout()
+      return
+    } catch (error) {
+      console.error('[AppShell] logout via store failed, falling back to Inertia logout', error)
+    }
+  }
   router.post('/logout')
 }
 

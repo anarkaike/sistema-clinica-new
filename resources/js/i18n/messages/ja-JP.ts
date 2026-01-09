@@ -73,7 +73,84 @@ const jaJP: MessageSchema = {
     title: 'アプリケーション名',
     welcome: 'ようこそ',
   },
-  filters: { title: 'フィルター', clearAll: 'フィルターをクリア', clear: 'クリア', searchPlaceholder: '検索...', noneActive: '有効なフィルターはありません', selectCategoryHint: '右側のカテゴリを選択して開始してください', summary: '概要', period: '期間', dermatology: '皮膚科', aesthetic: '美容', select: '選択' },
+  filters: { title: 'フィルター', clearAll: 'すべてクリア', clear: 'クリア', searchPlaceholder: '検索...', noneActive: 'アクティブなフィルターなし', selectCategoryHint: 'カテゴリを選択して開始', summary: 'サマリー', period: '期間', dermatology: '皮膚科', aesthetic: '審美', select: '選択' },
+  profile: {
+    title: 'プロフィール',
+    subtitle: '個人設定とセキュリティを管理',
+    labels: { notAvailable: '未設定' },
+    overview: {
+      title: 'アカウント概要',
+      lastAccess: '最終アクセス',
+      memberSince: '利用開始',
+      currentPlan: '現在のプラン',
+      currentBusiness: 'クリニック',
+      roleFallback: 'メンバー',
+      trialPlan: 'トライアル期間'
+    },
+    session: {
+      title: 'セッション情報',
+      subtitleEmpty: 'テナント未選択',
+      refresh: 'コンテキスト更新',
+      forceRefresh: '強制同期',
+      business: '事業',
+      unit: 'ユニット',
+      permissions: '権限',
+      statusLabel: 'ステータス: {status}',
+      lastSync: '最終同期: {date}',
+      neverSynced: '同期履歴なし',
+      unknownBusiness: '名称未設定の事業'
+    },
+    security: {
+      title: 'セキュリティとアクセス',
+      lastPasswordChange: '最後のパスワード変更',
+      activeSessions: 'アクティブセッション',
+      activeSessionsDescription: 'Web と連携のセッション',
+      changePassword: 'パスワード変更',
+      revokeSessions: 'セッション失効'
+    },
+    preferences: {
+      title: '個人設定',
+      subtitle: '言語・密度・テーマ',
+      appearanceLabel: '表示モード',
+      appearance: {
+        options: {
+          system: 'システムに合わせる',
+          light: 'ライト',
+          dark: 'ダーク'
+        }
+      },
+      densityLabel: 'レイアウト密度',
+      density: {
+        compact: 'コンパクト（一覧を詰めて表示）',
+        cozy: 'スタンダード（標準の余白）'
+      },
+      toggleDensity: '密度を切替',
+      localeLabel: 'インターフェース言語',
+      localeHint: 'プラットフォーム全体に適用'
+    },
+    notifications: {
+      title: '通知',
+      subtitle: 'メール / プッシュ通知を制御',
+      items: {
+        security: 'セキュリティ通知',
+        securityDesc: 'ログイン・パスワード・MFA 変更の警告。',
+        product: 'プロダクト情報',
+        productDesc: 'ロードマップやリリースのお知らせ。',
+        reminders: '業務リマインダー',
+        remindersDesc: '予定・患者に関する日次通知。',
+        marketing: 'マーケティング Tips',
+        marketingDesc: '売上・成長のためのプレイブック。'
+      }
+    },
+    integrations: {
+      title: '連携とトークン',
+      subtitle: '個人トークン・キーを管理',
+      graphqlDesc: 'GraphQL Playground 用の個人トークン。',
+      webhookDesc: '受信 Webhook を検証する署名。',
+      copyToken: 'トークンをコピー',
+      emptyState: '自動化や外部 BI 用にトークンを発行しましょう。'
+    }
+  },
   avatar: { profile: 'プロフィール', settings: '設定', logout: 'ログアウト' },
   appearance: { light: 'ライト', dark: 'ダーク' },
   auth: {
@@ -283,7 +360,38 @@ const jaJP: MessageSchema = {
     transactions: '取引',
     roles: '役割'
   },
-  profile: { title: 'プロフィール', userData: 'ユーザーデータ', name: '氏名', email: 'メール' },
+  profile: {
+    title: 'プロフィール',
+    subtitle: 'アカウントの設定とセキュリティを調整',
+    labels: { notAvailable: '利用不可' },
+    overview: {
+      title: 'アカウント概要',
+      lastAccess: '最終アクセス',
+      memberSince: 'メンバー登録日',
+      currentPlan: '現在のプラン',
+      currentBusiness: '所属組織',
+      roleFallback: 'メンバー',
+      trialPlan: 'トライアル期間'
+    },
+    session: {
+      title: 'セッション情報',
+      subtitleEmpty: 'テナントが選択されていません',
+      refresh: 'コンテキストを更新',
+      forceRefresh: '強制同期',
+      business: '組織',
+      unit: 'ユニット',
+      subtitleEmpty: '紐づく組織がありません',
+      refresh: 'セッションを更新',
+      business: '事業名',
+      unit: '拠点',
+      permissions: '権限',
+      statusLabel: 'ステータス: {status}',
+      lastSync: '最終同期: {date}',
+      forceRefresh: '今すぐ同期',
+      unknownBusiness: '不明な事業',
+      neverSynced: '未同期',
+    },
+  },
   patients: {
     title: '患者',
     subtitle: '患者の登録と履歴を管理',
@@ -500,7 +608,7 @@ const jaJP: MessageSchema = {
   },
   dashboard: {
     title: 'ダッシュボード',
-    subtitle: '指標とパフォーマンスの概要',
+    subtitle: '美容クリニックの全体指標',
     cards: {
       monthlyRevenue: '月次売上',
       appointments: '予約',
@@ -514,12 +622,42 @@ const jaJP: MessageSchema = {
       cancelled: 'キャンセル',
       rescheduled: '再予約'
     },
-    lineTitle: '月別売上',
-    lineSubtitle: '月次推移',
-    donutTitle: 'サービス',
-    donutSubtitle: 'サービスの内訳',
-    barTitle: '日別予約数',
-    barSubtitle: '確定・未来院/日',
+    tabs: {
+      title: 'タブ・プレイグラウンド',
+      subtitle: 'タブのバリエーションを設定',
+      centered: '中央揃え',
+      animated: 'アニメーション',
+      count: 'タブ数',
+      disableTab2: 'タブ2を無効化',
+      tab: 'タブ',
+      content: 'コンテンツ',
+      presetDashboard: 'ダッシュボード',
+      presetCardVertical: '縦型カード',
+      presetMany: '多数のタブ',
+      presetCentered: '中央ライン'
+    },
+    tags: {
+      title: 'タグ & バッジ・プレイグラウンド',
+      subtitle: '視覚サンプルをカスタマイズ',
+      tagText: 'タグテキスト',
+      closable: '閉じるボタン',
+      dot: 'ドット',
+      count: 'カウント',
+      overflowCount: '上限値',
+      previewTag: 'タグ例',
+      previewBadge: 'バッジ例',
+      badgeTarget: 'バッジ対象',
+      status: 'ステータス',
+      presetSuccess: '成功',
+      presetWarningDot: '警告ドット',
+      presetCounter: 'カウンター 120/99'
+    },
+    lineTitle: '売上 vs 予約',
+    lineSubtitle: '売上と施術数の月次推移',
+    donutTitle: '最多実施の施術（件数）',
+    donutSubtitle: '施術タイプ別の内訳',
+    barTitle: '今週の予約',
+    barSubtitle: '日別の確定 vs 未来院',
     points: 'pt',
     upTo: '最大',
     forecast: '予測',

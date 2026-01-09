@@ -3,74 +3,74 @@ const deDE: MessageSchema = {
   entities: {
     business: {
       name: {
-        label:        'Firmenname',
-        placeholder:  'Clinica Care GmbH'
+        label: 'Firmenname',
+        placeholder: 'Clinica Care GmbH'
       }
     },
     marketVertical: {
-      label:        'Markt',
-      placeholder:  'Markt auswählen'
+      label: 'Markt',
+      placeholder: 'Markt auswählen'
     },
     user: {
       name: {
-        label:        'Vollständiger Name',
-        placeholder:  'Max Mustermann'
+        label: 'Vollständiger Name',
+        placeholder: 'Max Mustermann'
       },
       email: {
-        label:        'E‑Mail',
-        placeholder:  'E‑Mail',
+        label: 'E‑Mail',
+        placeholder: 'E‑Mail',
       },
       password: {
-        label:        'Passwort',
-        placeholder:  '••••••',
+        label: 'Passwort',
+        placeholder: '••••••',
       },
       passwordConfirmation: {
-        label:        'Passwort wiederholen',
-        placeholder:  '••••••',
+        label: 'Passwort wiederholen',
+        placeholder: '••••••',
       },
       role: {
-        label:        'Rolle',
-        placeholder:  'Rolle auswählen'
+        label: 'Rolle',
+        placeholder: 'Rolle auswählen'
       }
     }
   },
   period: {
-    today:        'Heute',
-    yesterday:    'Gestern',
+    today: 'Heute',
+    yesterday: 'Gestern',
     beforeYesterday: 'Vorgestern',
     dayBeforeYesterday: 'Vorgestern',
-    oneDay:       '1 Tag',
-    last3Days:    'Letzten 3 Tage',
-    threeDays:    '3 Tage',
-    last5Days:    'Letzten 5 Tage',
-    fiveDays:     '5 Tage',
-    last7Days:    'Letzten 7 Tage',
-    sevenDays:    '7 Tage',
-    thisWeek:     'Diese Woche',
-    lastWeek:     'Letzte Woche',
-    twoWeeksAgo:  'Vorletzte Woche',
-    monSun:       'Mo bis So',
-    last15Days:   'Letzten 15 Tage',
-    fifteenDays:  '15 Tage',
-    last30Days:   'Letzten 30 Tage',
-    thirtyDays:   '30 Tage',
-    last60Days:   'Letzten 60 Tage',
-    sixtyDays:    '60 Tage',
-    last90Days:   'Letzten 90 Tage',
-    ninetyDays:   '90 Tage',
-    thisMonth:    'Diesen Monat',
-    lastMonth:    'Letzten Monat',
+    oneDay: '1 Tag',
+    last3Days: 'Letzten 3 Tage',
+    threeDays: '3 Tage',
+    last5Days: 'Letzten 5 Tage',
+    fiveDays: '5 Tage',
+    last7Days: 'Letzten 7 Tage',
+    sevenDays: '7 Tage',
+    thisWeek: 'Diese Woche',
+    lastWeek: 'Letzte Woche',
+    twoWeeksAgo: 'Vorletzte Woche',
+    monSun: 'Mo bis So',
+    last15Days: 'Letzten 15 Tage',
+    fifteenDays: '15 Tage',
+    last30Days: 'Letzten 30 Tage',
+    thirtyDays: '30 Tage',
+    last60Days: 'Letzten 60 Tage',
+    sixtyDays: '60 Tage',
+    last90Days: 'Letzten 90 Tage',
+    ninetyDays: '90 Tage',
+    thisMonth: 'Diesen Monat',
+    lastMonth: 'Letzten Monat',
     twoMonthsAgo: 'Vorletzten Monat',
-    firstLast:    '1. bis letzter Tag',
-    thisYear:     'Dieses Jahr',
-    janDec:       'Jan bis Dez',
-    select:       'Zeitraum auswählen',
-    startDate:    'Startdatum',
-    endDate:      'Enddatum'
+    firstLast: '1. bis letzter Tag',
+    thisYear: 'Dieses Jahr',
+    janDec: 'Jan bis Dez',
+    select: 'Zeitraum auswählen',
+    startDate: 'Startdatum',
+    endDate: 'Enddatum'
   },
   app: {
-    title:        'Anwendungsname',
-    welcome:      'Willkommen',
+    title: 'Anwendungsname',
+    welcome: 'Willkommen',
   },
   time: {
     selectTime: 'Uhrzeit auswählen',
@@ -79,22 +79,99 @@ const deDE: MessageSchema = {
   date: {
     selectLabel: 'Datum auswählen'
   },
-  filters: { title: 'Filter', clearAll: 'Filter löschen', clear: 'Löschen', searchPlaceholder: 'Suchen...', noneActive: 'Keine aktiven Filter', selectCategoryHint: 'Wählen Sie rechts eine Kategorie aus, um zu beginnen', summary: 'Zusammenfassung', period: 'Zeitraum', dermatology: 'Dermatologie', aesthetic: 'Ästhetik', select: 'Auswählen' },
+  filters: { title: 'Filter', clearAll: 'Filter löschen', clear: 'Löschen', searchPlaceholder: 'Suchen...', noneActive: 'Keine aktiven Filter', selectCategoryHint: 'Wähle eine Kategorie aus, um zu beginnen', summary: 'Zusammenfassung', period: 'Zeitraum', dermatology: 'Dermatologie', aesthetic: 'Ästhetik', select: 'Auswählen' },
+  profile: {
+    title: 'Profil',
+    subtitle: 'Passe persönliche Einstellungen und Sicherheit an',
+    labels: { notAvailable: 'Nicht verfügbar' },
+    overview: {
+      title: 'Kontoübersicht',
+      lastAccess: 'Letzter Zugriff',
+      memberSince: 'Mitglied seit',
+      currentPlan: 'Aktueller Plan',
+      currentBusiness: 'Unternehmen',
+      roleFallback: 'Mitglied',
+      trialPlan: 'Testphase'
+    },
+    session: {
+      title: 'Sitzungsdaten',
+      subtitleEmpty: 'Kein Mandant ausgewählt',
+      refresh: 'Kontext aktualisieren',
+      forceRefresh: 'Synchronisierung erzwingen',
+      business: 'Unternehmen',
+      unit: 'Geschäftseinheit',
+      permissions: 'Berechtigungen',
+      statusLabel: 'Status: {status}',
+      lastSync: 'Letzte Synchronisierung: {date}',
+      neverSynced: 'Noch nie synchronisiert',
+      unknownBusiness: 'Unbenanntes Unternehmen'
+    },
+    security: {
+      title: 'Sicherheit & Zugriff',
+      lastPasswordChange: 'Letzter Passwortwechsel',
+      activeSessions: 'Aktive Sitzungen',
+      activeSessionsDescription: 'Sitzungen im Web und in Integrationen',
+      changePassword: 'Passwort ändern',
+      revokeSessions: 'Sitzungen widerrufen'
+    },
+    preferences: {
+      title: 'Persönliche Präferenzen',
+      subtitle: 'Sprache, Dichte und Theme',
+      appearanceLabel: 'Darstellungsmodus',
+      appearance: {
+        options: {
+          system: 'System folgen',
+          light: 'Hell',
+          dark: 'Dunkel'
+        }
+      },
+      densityLabel: 'Layoutdichte',
+      density: {
+        compact: 'Kompakt (engere Listen und Tabellen)',
+        cozy: 'Komfortabel (Standardabstand)'
+      },
+      toggleDensity: 'Dichte wechseln',
+      localeLabel: 'Oberflächensprache',
+      localeHint: 'Gilt für die gesamte Plattform'
+    },
+    notifications: {
+      title: 'Benachrichtigungen',
+      subtitle: 'E-Mail- und Push-Hinweise steuern',
+      items: {
+        security: 'Sicherheitswarnungen',
+        securityDesc: 'Loginversuche, Passwort- und MFA-Änderungen.',
+        product: 'Produktnews',
+        productDesc: 'Roadmap-Updates, Release Notes und Beta-Funktionen.',
+        reminders: 'Operative Erinnerungen',
+        remindersDesc: 'Tägliche Hinweise zu Terminen und Patienten.',
+        marketing: 'Marketing-Tipps',
+        marketingDesc: 'Wachstums- und Umsatz-Playbooks.'
+      }
+    },
+    integrations: {
+      title: 'Integrationen & Tokens',
+      subtitle: 'Persönliche Tokens und Schlüssel verwalten',
+      graphqlDesc: 'Zugriffstoken für die Nutzung im GraphQL Playground.',
+      webhookDesc: 'Signatur zur Validierung eingehender Webhooks.',
+      copyToken: 'Token kopieren',
+      emptyState: 'Erstelle ein Token für Automatisierungen oder externe BI.'
+    }
+  },
   avatar: { profile: 'Profil', settings: 'Einstellungen', logout: 'Abmelden' },
   appearance: { light: 'Hell', dark: 'Dunkel' },
   auth: {
-    login:        'Anmelden',
-    register:     'Registrieren',
-    username:     'Benutzername',
-    password:     'Passwort',
+    login: 'Anmelden',
+    register: 'Registrieren',
+    username: 'Benutzername',
+    password: 'Passwort',
     registerBusiness: 'Registrieren',
-    backToLogin:  'Zurück zur Anmeldung',
-    unitEmail:    'Einheit E-Mail',
-    yourName:     'Ihr Name',
-    seuEmail:     'Ihre E-Mail',
+    backToLogin: 'Zurück zur Anmeldung',
+    unitEmail: 'Einheit E-Mail',
+    yourName: 'Ihr Name',
+    seuEmail: 'Ihre E-Mail',
     passwordConfirm: 'Passwort bestätigen',
-    sendResetLink:   'Passwort zurücksetzen',
-    forgotPassword:  'Passwort vergessen',
+    sendResetLink: 'Passwort zurücksetzen',
+    forgotPassword: 'Passwort vergessen',
     creatingSession: 'Sitzung wird erstellt...'
   },
 
@@ -188,46 +265,46 @@ const deDE: MessageSchema = {
     no_records: 'Keine Einträge gefunden',
     click_create_to_start: 'Klicken Sie auf Erstellen, um zu beginnen',
     searchPlaceholder: 'Termine und Zeiten suchen...',
-    user:           'Benutzer',
-    cancel:         'Abbrechen',
-    save:           'Speichern',
-    sync:           'Synchronisieren',
-    update:         'Aktualisieren',
+    user: 'Benutzer',
+    cancel: 'Abbrechen',
+    save: 'Speichern',
+    sync: 'Synchronisieren',
+    update: 'Aktualisieren',
     generateReport: 'Bericht erstellen',
-    lastSync:       'Letzte Synchronisation',
-    today:          'Heute',
-    create:         'Erstellen',
-    edit:           'Bearbeiten',
-    delete:         'Löschen',
-    submit:         'Absenden',
-    all:            'Alle',
-    confirm:        'Bestätigen',
+    lastSync: 'Letzte Synchronisation',
+    today: 'Heute',
+    create: 'Erstellen',
+    edit: 'Bearbeiten',
+    delete: 'Löschen',
+    submit: 'Absenden',
+    all: 'Alle',
+    confirm: 'Bestätigen',
     confirmQuestion: 'Sind Sie sicher, dass Sie diese Aktion ausführen möchten?',
     confirmDelete: 'Sind Sie sicher, dass Sie dieses Element löschen möchten?',
     confirmDeletePermanent: 'Möchten Sie wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.',
     show: 'Anzeigen',
-    clear:          'Löschen',
-    apply:          'Anwenden',
-    add:            'Hinzufügen',
-    close:          'Schließen',
+    clear: 'Löschen',
+    apply: 'Anwenden',
+    add: 'Hinzufügen',
+    close: 'Schließen',
     view: 'Ansehen',
     analyze: 'Analysieren',
     remove: 'Entfernen',
     currency: '€',
-    loading:        'Wird geladen...',
-    noResults:      'Keine Ergebnisse gefunden',
-    unavailable:    'Nicht verfügbar',
-    alpha:          'Alpha',
-    beta:           'Beta',
-    gamma:          'Gamma',
-    delta:          'Delta',
-    monthsShort:    ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],
-    weekdaysShort:  ['So','Mo','Di','Mi','Do','Fr','Sa'],
+    loading: 'Wird geladen...',
+    noResults: 'Keine Ergebnisse gefunden',
+    unavailable: 'Nicht verfügbar',
+    alpha: 'Alpha',
+    beta: 'Beta',
+    gamma: 'Gamma',
+    delta: 'Delta',
+    monthsShort: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+    weekdaysShort: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
     statusLabels: {
-      confirmed:  'Bestätigt',
-      noShow:     'Nicht erschienen',
-      pending:    'Ausstehend',
-      cancelled:  'Abgesagt',
+      confirmed: 'Bestätigt',
+      noShow: 'Nicht erschienen',
+      pending: 'Ausstehend',
+      cancelled: 'Abgesagt',
       rescheduled: 'Verschoben'
     },
     finance: {
@@ -236,17 +313,17 @@ const deDE: MessageSchema = {
       balance: 'Saldo'
     },
     procedures: {
-      botox:                    'Botox',
-      preenchimento:            'Filler',
-      lipo:                     'Lipo',
-      limpeza:                  'Reinigung',
-      drenagemLinfatica:        'Lymphdrainage',
-      massagemRelaxante:        'Entspannungsmassage',
-      limpezaPele:              'Hautreinigung',
-      modeladora360:            'Modeladora 360',
+      botox: 'Botox',
+      preenchimento: 'Filler',
+      lipo: 'Lipo',
+      limpeza: 'Reinigung',
+      drenagemLinfatica: 'Lymphdrainage',
+      massagemRelaxante: 'Entspannungsmassage',
+      limpezaPele: 'Hautreinigung',
+      modeladora360: 'Modeladora 360',
       drenagemRedutoraTermoterapia: 'Reduzierende Drainage mit Thermotherapie',
-      consultaPreventiva:       'Präventive Beratung',
-      consultaPreventivaPele:   'Präventive Hautberatung'
+      consultaPreventiva: 'Präventive Beratung',
+      consultaPreventivaPele: 'Präventive Hautberatung'
     },
     footerStats: {
       appointmentTotal: '{count} Termine',
@@ -299,7 +376,83 @@ const deDE: MessageSchema = {
     transactions: 'Transaktionen',
     roles: 'Rollen'
   },
-  profile: { title: 'Profil', userData: 'Benutzerdaten', name: 'Name', email: 'E‑Mail' },
+  profile: {
+    title: 'Profil',
+    subtitle: 'Kontoeinstellungen und Sicherheit anpassen',
+    labels: { notAvailable: 'Nicht verfügbar' },
+    overview: {
+      title: 'Kontoüberblick',
+      lastAccess: 'Letzter Zugriff',
+      memberSince: 'Mitglied seit',
+      currentPlan: 'Aktueller Plan',
+      currentBusiness: 'Unternehmen',
+      roleFallback: 'Mitglied',
+      trialPlan: 'Testphase'
+    },
+    session: {
+      title: 'Sitzungsdaten',
+      subtitleEmpty: 'Kein Mandant ausgewählt',
+      refresh: 'Kontext aktualisieren',
+      forceRefresh: 'Synchronisierung erzwingen',
+      business: 'Unternehmen',
+      unit: 'Einheit',
+      permissions: 'Berechtigungen',
+      statusLabel: 'Status: {status}',
+      lastSync: 'Letzte Synchronisierung: {date}',
+      neverSynced: 'Noch nie synchronisiert',
+      unknownBusiness: 'Unbenanntes Unternehmen'
+    },
+    security: {
+      title: 'Sicherheit & Zugriff',
+      lastPasswordChange: 'Letzte Passwortänderung',
+      activeSessions: 'Aktive Sitzungen',
+      activeSessionsDescription: 'Web-Sitzungen und Integrationen',
+      changePassword: 'Passwort ändern',
+      revokeSessions: 'Sitzungen widerrufen'
+    },
+    preferences: {
+      title: 'Persönliche Präferenzen',
+      subtitle: 'Sprache, Dichte und Thema',
+      appearanceLabel: 'Darstellungsmodus',
+      appearance: {
+        options: {
+          system: 'System folgen',
+          light: 'Hell',
+          dark: 'Dunkel'
+        }
+      },
+      densityLabel: 'Layout-Dichte',
+      density: {
+        compact: 'Kompakt (enge Listen und Tabellen)',
+        cozy: 'Komfortabel (Standardabstand)'
+      },
+      toggleDensity: 'Dichte wechseln',
+      localeLabel: 'Sprache der Oberfläche',
+      localeHint: 'Gilt für das gesamte Produkt'
+    },
+    notifications: {
+      title: 'Benachrichtigungen',
+      subtitle: 'E-Mail- und Push-Hinweise steuern',
+      items: {
+        security: 'Sicherheitswarnungen',
+        securityDesc: 'Anmeldeversuche, Passwörter und MFA-Änderungen.',
+        product: 'Produktneuigkeiten',
+        productDesc: 'Roadmap-Updates und Releases.',
+        reminders: 'Operative Erinnerungen',
+        remindersDesc: 'Tägliche Hinweise zu Terminen und Patienten.',
+        marketing: 'Marketing-Tipps',
+        marketingDesc: 'Playbooks für Wachstum und Umsatz.'
+      }
+    },
+    integrations: {
+      title: 'Integrationen & Tokens',
+      subtitle: 'Persönliche Tokens und Schlüssel verwalten',
+      graphqlDesc: 'Token für die Nutzung im GraphQL Playground.',
+      webhookDesc: 'Signatur zur Validierung von Webhooks.',
+      copyToken: 'Token kopieren',
+      emptyState: 'Erstellen Sie ein Token, um Automatisierungen oder externes BI anzubinden.'
+    }
+  },
   patients: {
     title: 'Patienten',
     subtitle: 'Patientenregister und ‑historie verwalten',
@@ -577,12 +730,42 @@ const deDE: MessageSchema = {
       cancelled: 'Abgesagt',
       rescheduled: 'Verschoben'
     },
-    lineTitle: 'Umsatz nach Monat',
-    lineSubtitle: 'Monatliche Entwicklung',
-    donutTitle: 'Leistungen',
-    donutSubtitle: 'Verteilung der Leistungen',
-    barTitle: 'Termine pro Tag',
-    barSubtitle: 'Bestätigt und Nicht erschienen pro Tag',
+    tabs: {
+      title: 'Tabs-Playground',
+      subtitle: 'Varianten der Navigation konfigurieren',
+      centered: 'zentriert',
+      animated: 'animiert',
+      count: 'Anzahl',
+      disableTab2: 'Tab 2 deaktivieren',
+      tab: 'Tab',
+      content: 'Inhalt',
+      presetDashboard: 'Dashboard',
+      presetCardVertical: 'Vertikale Karte',
+      presetMany: 'Viele Tabs',
+      presetCentered: 'Zentrierte Linie'
+    },
+    tags: {
+      title: 'Tag- & Badge-Playground',
+      subtitle: 'Visuelle Beispiele anpassen',
+      tagText: 'Tag-Text',
+      closable: 'schließbar',
+      dot: 'Punkt',
+      count: 'Zähler',
+      overflowCount: 'Überlauf',
+      previewTag: 'Tag-Vorschau',
+      previewBadge: 'Badge-Vorschau',
+      badgeTarget: 'Badge-Ziel',
+      status: 'Status',
+      presetSuccess: 'Erfolg',
+      presetWarningDot: 'Warnung mit Punkt',
+      presetCounter: 'Zähler 120/99'
+    },
+    lineTitle: 'Umsatz vs. Termine',
+    lineSubtitle: 'Monatliche Entwicklung von Umsatz und Verfahren',
+    donutTitle: 'Meist durchgeführte Verfahren (Anzahl)',
+    donutSubtitle: 'Verteilung nach Verfahrenstyp',
+    barTitle: 'Termine der Woche',
+    barSubtitle: 'Bestätigt vs. Nicht erschienen pro Tag',
     points: 'Pkt',
     upTo: 'bis',
     forecast: 'Prognose',
@@ -598,20 +781,20 @@ const deDE: MessageSchema = {
     emptyTitle: 'Hier gibt es nichts!',
     emptyDesc: 'Keine Geburtstage in diesem Zeitraum',
     financeBalance: 'Finanzieller Saldo',
-    financeBalanceSubtitle: 'Monatliche Finanzübersicht',
+    financeBalanceSubtitle: 'Jährliche Übersicht über Ein- und Ausgänge',
     currentBalance: 'Aktueller Saldo',
     income: 'Einnahmen',
     expenses: 'Ausgaben',
     balance: 'Saldo',
     cashflowTitle: 'Cashflow',
-    cashflowSubtitle: 'Monatliche Ein- und Ausgänge',
-    donutTitle: 'Verteilung nach Kategorie',
-    donutSubtitle: 'Meist durchgeführte Verfahren',
+    cashflowSubtitle: 'Jährliche Cashflow-Zusammenfassung',
+    donutTitle: 'Meist durchgeführte Verfahren',
+    donutSubtitle: 'Detaillierte Analyse nach Typ',
     lastAppointments: 'Letzte Termine',
-    lastAppointmentsSubtitle: 'Verfolgen Sie die letzten Termine',
-    viewFull: 'Komplette Ansicht',
-    viewCompact: 'Kompakte Ansicht',
-    unknown: 'Unbekannt'
+    lastAppointmentsSubtitle: 'Status und Werte der Termine',
+    unknown: 'Unbekannt',
+    viewFull: 'Volle Ansicht',
+    viewCompact: 'Kompakte Ansicht'
   },
   settings: {
     title: 'Einstellungen',
