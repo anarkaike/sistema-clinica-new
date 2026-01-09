@@ -1,6 +1,20 @@
 export default {
   validation: {
-    minChars: 'Mínimo de {count} caracteres'
+    required: 'Campo obrigatório',
+    required_fields: 'Preencha os campos obrigatórios',
+    invalid: 'Valor inválido',
+    requiredField: '{field} é obrigatório',
+    invalidType: 'Tipo inválido',
+    invalidString: 'Texto inválido',
+    invalidNumber: 'Número inválido',
+    email: 'E-mail inválido',
+    url: 'URL inválida',
+    minChars: 'Mínimo de {count} caracteres',
+    maxChars: 'Máximo de {count} caracteres',
+    minItems: 'Selecione pelo menos {count} itens',
+    maxItems: 'Selecione no máximo {count} itens',
+    tooSmall: 'Valor muito pequeno',
+    tooBig: 'Valor muito grande'
   },
   pagination: {
     page: 'Página',
@@ -324,6 +338,24 @@ export default {
     userData: 'Dados do Usuário',
     name: 'Nome',
     email: 'E-mail'
+  },
+  dashboard: {
+    title: 'Dashboard',
+    subtitle: 'Visão geral da sua clínica estética',
+    points: 'pontos',
+    cards: {
+      monthlyRevenue: 'Faturamento mensal',
+      appointments: 'Atendimentos',
+      averageTicket: 'Ticket médio',
+      nps: 'NPS',
+      confirmed: 'Confirmados',
+      pending: 'Pendentes',
+      cancelled: 'Cancelados',
+      rescheduled: 'Reagendados',
+      noShow: 'No-show',
+      conversionRate: 'Taxa de conversão',
+      newPatients: 'Novos pacientes'
+    }
   },
   patients: {
     title: 'Pacientes',

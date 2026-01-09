@@ -14,7 +14,7 @@ class AiLogsCommand extends Command
                             {--startTime= : Data/hora inicial (YYYY-MM-DD HH:MM:SS ou ISO8601)}
                             {--endTime= : Data/hora final}
                             {--limit=500 : Número máximo de entradas analisadas}
-                            {--source=all : Fonte específica (frontend|backend|database|all)}';
+                            {--source=backend : Fonte específica (frontend|backend|database|all)}';
 
     protected $description = 'Executa o AiLogProcessor via CLI e retorna o JSON de insights.';
 
@@ -22,9 +22,15 @@ class AiLogsCommand extends Command
     {
         $tool = app(AiLogProcessor::class);
 
-        $sources = $this->option('source');
-        $sources = $sources === 'all' ? ['frontend', 'backend', 'database'] : explode(',', $sources);
-        $sources = array_map(fn ($source) => trim(strtolower($source)), $sources);
+        $sourcesOption = $this->option('source');
+        if ($sourcesOption === 'all') {
+            $sources = ['frontend', 'backend', 'database'];
+        } else {
+            $sources = array_map(
+                fn ($source) => trim(strtolower($source)),
+                explode(',', (string) $sourcesOption)
+            );
+        }
 
         $payload = [
             'levels' => $this->option('levels'),
