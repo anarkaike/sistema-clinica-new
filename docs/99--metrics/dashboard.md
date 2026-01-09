@@ -1,25 +1,25 @@
 # Dashboard da Fila Única
 
-**Gerado em:** 08/01/2026, 04:36:10
+**Gerado em:** 09/01/2026, 01:53:47
 **Executor:** junio
 **Branch:** master
 **Ambiente:** local
-**Tasks em Progresso:** 3
+**Tasks em Progresso:** 4
 
 > Este painel é gerado automaticamente pelo script `kernel/scripts/reports/generate-dashboard.js`.
 
 ---
 
 ## ⚠️ Alertas e Contexto
-- ❓ 1 tasks sem owner definido (campo `owner`).
-- ✅ Nenhuma persona travada há mais de 8h.
+- ❓ 2 tasks sem owner definido (campo `owner`).
+- ⚠️ **Personas locked > 8h**: AI-JAY, AI-STRANGE, AI-SIERRA, AI-INUYASHA. Execute `npm run ai:scheduler --force` para liberar.
 
 ---
 
 ## 📊 Resumo Executivo
-- **Tasks ativas**: 3
+- **Tasks ativas**: 4
 - **Owners ativos**: 3
-- **Status principais**: in_progress (2), unknown (1)
+- **Status principais**: in_progress (1), unknown (2), done (1)
 - **Personas**: 2 idle, 4 locked
 
 ---
@@ -27,8 +27,9 @@
 ## 📈 Gráficos e Métricas
 ```mermaid
 pie title Distribuição por Status
-  "in_progress" : 2
-  "unknown" : 1
+  "in_progress" : 1
+  "unknown" : 2
+  "done" : 1
 ```
 
 ```mermaid
@@ -77,10 +78,16 @@ pie title Personas: Idle vs Locked
 ---
 
 ## 📝 Detalhamento das Entregas
+### AI-INUYASHA--TASK-20260108--corrigir-paths-kernel
+- Status: **unknown**
+- Owner: N/A
+- Atualizado em: 09/01/2026, 01:18:58
+- Arquivo: `AI-INUYASHA--TASK-20260108--corrigir-paths-kernel.md`
+
 ### AI-WINDSURF--TASK-20260108--cypress-login-fix
-- Status: **in_progress**
+- Status: **done**
 - Owner: AI-JAY | Prioridade: high | Epic: cypress
-- Atualizado em: 08/01/2026, 03:24:21
+- Atualizado em: 08/01/2026, 06:33:09
 - Arquivo: `AI-WINDSURF--TASK-20260108--cypress-login-fix.md`
 
 ### AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite
@@ -102,19 +109,25 @@ pie title Personas: Idle vs Locked
 RAW_LOGS:
 {
   "statusCounts": {
-    "in_progress": 2,
-    "unknown": 1
+    "in_progress": 1,
+    "unknown": 2,
+    "done": 1
   },
   "ownerCounts": {
     "AI-INUYASHA (Junio Vitorino)": 1,
-    "Sem owner": 1,
+    "Sem owner": 2,
     "AI-JAY": 1
   },
   "personaMetrics": {
     "idle": 2,
     "locked": 4,
     "total": 6,
-    "lockedOver8h": []
+    "lockedOver8h": [
+      "AI-JAY",
+      "AI-STRANGE",
+      "AI-SIERRA",
+      "AI-INUYASHA"
+    ]
   }
 }
 -->
