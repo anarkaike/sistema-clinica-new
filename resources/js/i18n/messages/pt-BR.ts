@@ -157,6 +157,33 @@ export default {
     creatingSession: 'Criando sessão...'
   },
   app: { title: 'ClinicaCare', welcome: 'Bem-vindo!', footer: 'ClinicaCare 2023' },
+  menu: {
+    dashboard: 'Dashboard',
+    general: 'Geral',
+    dashboardV2: 'Dashboard V2',
+    metrics: 'Métricas Operacionais',
+    finance: 'Financeiro',
+    reports: 'Relatórios',
+    patientExperience: 'Experiência do Paciente',
+    agenda: 'Agenda',
+    orders: 'Comandas',
+    patients: 'Pacientes',
+    docs: 'Documentos',
+    settings: 'Configurações',
+    settingsGeneral: 'Geral',
+    settingsPackages: 'Pacotes',
+    settingsProcedures: 'Procedimentos',
+    servicePackages: 'Pacotes de Serviços',
+    settingsServices: 'Serviços',
+    settingsUsers: 'Usuários',
+    settingsApi: 'Referência da API',
+    components: 'Componentes',
+    apiDocs: 'Docs da API',
+    themeBuilder: 'Construtor de Tema',
+    sales: 'Vendas',
+    transactions: 'Transações',
+    roles: 'Perfis'
+  },
   time: { selectTime: 'Selecionar horário', rangeLabel: 'Intervalo de Horário' },
   date: { selectLabel: 'Selecionar data' },
   filters: { title: 'Filtros', clearAll: 'Limpar filtros', clear: 'Limpar', searchPlaceholder: 'Buscar...', noneActive: 'Nenhum filtro ativo', selectCategoryHint: 'Selecione uma categoria ao lado para começar', summary: 'Resumo', period: 'Período', dermatology: 'Dermatologia', aesthetic: 'Estética', select: 'Selecionar' },
@@ -1089,6 +1116,7 @@ export default {
   // ... (rest of the code remains the same)
 
   common: {
+    actions: 'Ações',
     name: 'Nome',
     image: 'Imagem',
     color: 'Cor',
