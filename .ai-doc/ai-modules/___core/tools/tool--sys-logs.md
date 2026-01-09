@@ -24,6 +24,7 @@ Guia operacional para coletar, filtrar e analisar logs (frontend, backend e banc
 | Ferramenta | Quando usar |
 | --- | --- |
 | `php artisan ai:logs` | Inspeção rápida via terminal reaproveitando o `AiLogProcessor`. |
+| `php artisan logs:prune` | Remove arquivos de log antigos segundo as variáveis `LOG_RETENTION_*`. |
 | MCP `ai-log-processor` | Quando estiver no IDE/agent e precisar do resumo automático (observa limites de IA). |
 | `storage/logs/*.log` | Consulta detalhada manual (tail, grep etc.). |
 
@@ -68,9 +69,9 @@ Saída: JSON bonito contendo `analysis`, `sources` e `meta`. Use `jq` para filtr
 
 | Fonte | Keep days (env) | Serviço |
 | --- | --- | --- |
-| Frontend | `AI_LOG_KEEP_DAYS_BROWSER` | `LogCleanupService::cleanBrowserLogs` |
-| Backend | `AI_LOG_KEEP_DAYS_BACKEND` | limpeza automática em `AiLogProcessor::cleanSourceLogs` |
-| Database | `AI_LOG_KEEP_DAYS_DATABASE` | idem |
+| Frontend | `LOG_RETENTION_FRONTEND_HOURS` | `LogCleanupService::cleanBrowserLogs` |
+| Backend | `LOG_RETENTION_BACKEND_HOURS` | `logs:prune` / `AiLogProcessor::cleanSourceLogs` |
+| Database | `LOG_RETENTION_DATABASE_HOURS` | idem |
 
 Execute periodicamente `php artisan ai:logs --source=backend --limit=50 | jq '.meta.global'` para ver se houve truncamento/deduplicação excessiva.
 
@@ -82,5 +83,18 @@ Execute periodicamente `php artisan ai:logs --source=backend --limit=50 | jq '.m
 2. Se a IA responder `empty_ai_response`, revisar `storage/logs/laravel.log` manualmente.
 3. Ajustar `.env` (`LOG_CHANNEL=daily`, `DB_URL` etc.) conforme insights.
 4. Repetir comando e anexar JSON no ticket/changelog.
+
+---
+
+## ⚡ Exemplos rápidos
+
+| Cenário | Comando |
+| --- | --- |
+| Falhas de autenticação backend | `php artisan ai:logs --source=backend --messageContains="AuthController" --limit=200 \| jq '.sources.backend.ai_processed'` |
+| Erros de UI no navegador | `php artisan ai:logs --source=frontend --levels=error,warn --limit=150 \| jq '.sources.frontend.raw_logs[:10]'` |
+| Diagnóstico de queries lentas | `php artisan ai:logs --source=database --levels=info --messageContains="[DB] Query" --startTime="$(date -u -v-15M '+%F %T')" \| jq '.sources.database.ai_processed.analysis'` |
+| Varredura completa com resumo global | `php artisan ai:logs --source=all --levels=error,warning,info --limit=300 \| jq '.analysis'` |
+
+> Use `$(date -u -v-15M '+%F %T')` (macOS) ou `$(date -u --date='-15 minutes' '+%F %T')` (Linux) para gerar janelas dinâmicas.
 
 Use este tool antes de abrir incidentes para garantir trace preciso e completo. 🚀

@@ -215,66 +215,68 @@ class AppServiceProvider extends ServiceProvider
 
         // Sobrescrever a rota do Laravel Boost para processamento de logs com IA
         if (config('ai.enabled')) {
-            \Illuminate\Support\Facades\Route::middleware(['api', 'throttle:60,1'])
-                ->post('/_boost/browser-logs', function (\Illuminate\Http\Request $request) {
-                    $token = $request->header('X-Boost-Token');
-                    $expectedToken = config('ai.log_processor.token');
-                    if ($expectedToken && ! hash_equals($expectedToken, (string) $token)) {
-                        return response()->json([
-                            'status' => 'error',
-                            'message' => 'Token inválido para acesso ao endpoint _boost/browser-logs.',
-                        ], 401);
-                    }
+            \Illuminate\Support\Facades\Route::post('/_boost/browser-logs', function (\Illuminate\Http\Request $request) {
+                $logs = $request->input('logs', []);
+                $logger = \Illuminate\Support\Facades\Log::channel('browser');
 
-                    $cleanupService = app(\App\Services\Logs\LogCleanupService::class);
-                    $keepDays = (int) config('ai.log_processor.keep_days.frontend', 2);
-                    $cleanupService->cleanBrowserLogs($keepDays);
+                foreach ($logs as $log) {
+                    $level = match ($log['type'] ?? 'info') {
+                        'warn' => 'warning',
+                        'log', 'table' => 'debug',
+                        'window_error', 'uncaught_error', 'unhandled_rejection' => 'error',
+                        default => $log['type'],
+                    };
 
-                    $browserLogs = $request->input('logs', []);
-                    foreach ($browserLogs as $log) {
-                        $message = $log['message'] ?? '';
-                        if (empty($message) && ! empty($log['data'])) {
-                            $message = is_array($log['data']) ? implode(' ', array_map(fn ($item) => is_string($item) ? $item : json_encode($item), $log['data'])) : $log['data'];
-                        }
-                        \Illuminate\Support\Facades\Log::channel('browser')->info($message, $log['context'] ?? $log);
-                    }
+                    $message = $this->buildBrowserLogMessageFromData($log['data'] ?? []);
 
-                    $aiLogProcessor = app(\App\Mcp\Tools\AiLogProcessor::class);
-                    $mcpRequest = new McpRequest($request->all());
-                    $response = $aiLogProcessor->handle($mcpRequest);
+                    $logger->write(
+                        level: $level,
+                        message: $message,
+                        context: [
+                            'url' => $log['url'] ?? null,
+                            'user_agent' => $log['userAgent'] ?? null,
+                            'timestamp' => $log['timestamp'] ?? now()->toIso8601String(),
+                        ]
+                    );
+                }
 
-                    return response($response->content());
-                });
+                return response()->json(['status' => 'logged']);
+            })->name('boost.browser-logs')->withoutMiddleware(\App\Http\Middleware\VerifyCsrfToken::class);
 
             \Illuminate\Support\Facades\Route::middleware(['api', 'throttle:30,1'])
-                ->get('/_boost/browser-logs/stream', function (\Illuminate\Http\Request $request) {
+                ->get('/browser-logs/stream', function (\Illuminate\Http\Request $request) {
                     $token = $request->header('X-Boost-Token');
                     $expectedToken = config('ai.log_processor.token');
                     if ($expectedToken && ! hash_equals($expectedToken, (string) $token)) {
                         return response()->json([
                             'status' => 'error',
-                            'message' => 'Token inválido para acesso ao endpoint _boost/browser-logs/stream.',
+                            'message' => 'Token inválido para acesso ao endpoint /browser-logs/stream.',
                         ], 401);
                     }
 
                     $aiLogProcessor = app(\App\Mcp\Tools\AiLogProcessor::class);
-                    $mcpRequest = new McpRequest($request->all());
-                    $toolResponse = $aiLogProcessor->handle($mcpRequest);
-                    $payload = json_decode($toolResponse->content(), true) ?? [];
+                    $payload = [
+                        'levels' => $request->get('levels'),
+                        'message_contains' => $request->get('message_contains'),
+                        'start_time' => $request->get('start_time'),
+                        'end_time' => $request->get('end_time'),
+                        'limit' => $request->get('limit'),
+                    ];
 
-                    return response()->stream(function () use ($payload) {
-                        $analysis = json_encode($payload['analysis'] ?? [], JSON_UNESCAPED_UNICODE);
-                        $sources = json_encode($payload['sources'] ?? [], JSON_UNESCAPED_UNICODE);
-                        $meta = json_encode($payload['meta'] ?? [], JSON_UNESCAPED_UNICODE);
+                    $toolResponse = $aiLogProcessor->handle(new McpRequest($payload));
+                    $decoded = json_decode($toolResponse->content(), true) ?? [];
 
-                        echo "event: analysis\n";
-                        echo "data: {$analysis}\n\n";
+                    return response()->stream(function () use ($decoded) {
+                        $chunks = [
+                            'analysis' => $decoded['analysis'] ?? [],
+                            'sources' => $decoded['sources'] ?? [],
+                            'meta' => $decoded['meta'] ?? [],
+                        ];
 
-                        echo "event: sources\n";
-                        echo "data: {$sources}\n\n";
-
-                        echo "event: meta\n";
-                        echo "data: {$meta}\n\n";
+                        foreach ($chunks as $event => $data) {
+                            echo "event: {$event}\n";
+                            echo 'data: '.json_encode($data, JSON_UNESCAPED_UNICODE)."\n\n";
+                        }
 
                         echo "event: done\n";
                         echo "data: {}\n\n";
@@ -286,7 +288,7 @@ class AppServiceProvider extends ServiceProvider
                         'Cache-Control' => 'no-cache',
                         'X-Accel-Buffering' => 'no',
                     ]);
-                });
+                })->name('browser-logs.stream')->withoutMiddleware(\App\Http\Middleware\VerifyCsrfToken::class);
         }
     }
 
@@ -306,5 +308,23 @@ class AppServiceProvider extends ServiceProvider
                 default => new MailersendSdkProvider(),
             };
         });
+    }
+
+    private function buildBrowserLogMessageFromData(array $data): string
+    {
+        $messages = [];
+
+        foreach ($data as $value) {
+            $messages[] = match (true) {
+                is_array($value) => $this->buildBrowserLogMessageFromData($value),
+                is_string($value), is_numeric($value) => (string) $value,
+                is_bool($value) => $value ? 'true' : 'false',
+                is_null($value) => 'null',
+                is_object($value) => json_encode($value),
+                default => $value,
+            };
+        }
+
+        return implode(' ', array_filter($messages, fn ($message) => $message !== ''));
     }
 }

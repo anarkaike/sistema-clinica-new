@@ -28,6 +28,12 @@ export default {
       }
     }
   },
+  stat: {
+    vsPrevMonth: 'vs mês anterior',
+    noChange: 'Sem variação',
+    improved: 'Melhorou em relação ao período anterior',
+    worsened: 'Piorou em relação ao período anterior'
+  },
   roles: {
     title: 'Perfis',
     subtitle: 'Gerencie perfis e permissões',
@@ -154,6 +160,83 @@ export default {
   time: { selectTime: 'Selecionar horário', rangeLabel: 'Intervalo de Horário' },
   date: { selectLabel: 'Selecionar data' },
   filters: { title: 'Filtros', clearAll: 'Limpar filtros', clear: 'Limpar', searchPlaceholder: 'Buscar...', noneActive: 'Nenhum filtro ativo', selectCategoryHint: 'Selecione uma categoria ao lado para começar', summary: 'Resumo', period: 'Período', dermatology: 'Dermatologia', aesthetic: 'Estética', select: 'Selecionar' },
+  profile: {
+    title: 'Perfil',
+    subtitle: 'Ajuste preferências e segurança da sua conta',
+    labels: { notAvailable: 'Não disponível' },
+    overview: {
+      title: 'Visão geral da conta',
+      lastAccess: 'Último acesso',
+      memberSince: 'Membro desde',
+      currentPlan: 'Plano atual',
+      currentBusiness: 'Empresa',
+      roleFallback: 'Colaborador',
+      trialPlan: 'Período de teste'
+    },
+    session: {
+      title: 'Dados da sessão',
+      subtitleEmpty: 'Nenhum tenant selecionado',
+      refresh: 'Atualizar contexto',
+      forceRefresh: 'Forçar sincronização',
+      business: 'Empresa',
+      unit: 'Unidade',
+      permissions: 'Permissões',
+      statusLabel: 'Status: {status}',
+      lastSync: 'Última sincronização: {date}',
+      neverSynced: 'Nunca sincronizado',
+      unknownBusiness: 'Empresa sem nome'
+    },
+    security: {
+      title: 'Segurança e acesso',
+      lastPasswordChange: 'Última troca de senha',
+      activeSessions: 'Sessões ativas',
+      activeSessionsDescription: 'Sessões na web e integrações',
+      changePassword: 'Alterar senha',
+      revokeSessions: 'Revogar sessões'
+    },
+    preferences: {
+      title: 'Preferências pessoais',
+      subtitle: 'Idioma, densidade e tema',
+      appearanceLabel: 'Modo de aparência',
+      appearance: {
+        options: {
+          system: 'Seguir sistema',
+          light: 'Claro',
+          dark: 'Escuro'
+        }
+      },
+      densityLabel: 'Densidade do layout',
+      density: {
+        compact: 'Compacto (listas e tabelas enxutas)',
+        cozy: 'Confortável (espaçamento padrão)'
+      },
+      toggleDensity: 'Alternar densidade',
+      localeLabel: 'Idioma da interface',
+      localeHint: 'Aplica ao produto completo'
+    },
+    notifications: {
+      title: 'Notificações',
+      subtitle: 'Controle alertas por e-mail e push',
+      items: {
+        security: 'Alertas de segurança',
+        securityDesc: 'Tentativas de login, senha e mudanças de MFA.',
+        product: 'Novidades do produto',
+        productDesc: 'Atualizações de roadmap e versões.',
+        reminders: 'Lembretes operacionais',
+        remindersDesc: 'Avisos diários sobre agendas e pacientes.',
+        marketing: 'Dicas de marketing',
+        marketingDesc: 'Playbooks de crescimento e faturamento.'
+      }
+    },
+    integrations: {
+      title: 'Integrações e tokens',
+      subtitle: 'Gerencie tokens pessoais e chaves',
+      graphqlDesc: 'Token para uso pessoal no GraphQL Playground.',
+      webhookDesc: 'Assinatura usada para validar webhooks.',
+      copyToken: 'Copiar token',
+      emptyState: 'Gere um token para integrar automações ou BI externo.'
+    }
+  },
   avatar: { profile: 'Perfil', settings: 'Configurações', logout: 'Sair' },
   appearance: { light: 'Claro', dark: 'Escuro' },
   settings: {
@@ -335,27 +418,162 @@ export default {
   },
   profile: {
     title: 'Perfil',
-    userData: 'Dados do Usuário',
-    name: 'Nome',
-    email: 'E-mail'
+    subtitle: 'Ajuste preferências e segurança da sua conta',
+    labels: { notAvailable: 'Não disponível' },
+    overview: {
+      title: 'Visão geral da conta',
+      lastAccess: 'Último acesso',
+      memberSince: 'Membro desde',
+      currentPlan: 'Plano atual',
+      currentBusiness: 'Empresa',
+      roleFallback: 'Colaborador',
+      trialPlan: 'Período de teste'
+    },
+    session: {
+      title: 'Dados da sessão',
+      subtitleEmpty: 'Nenhum tenant selecionado',
+      refresh: 'Atualizar contexto',
+      forceRefresh: 'Forçar sincronização',
+      business: 'Empresa',
+      unit: 'Unidade',
+      permissions: 'Permissões',
+      statusLabel: 'Status: {status}',
+      lastSync: 'Última sincronização: {date}',
+      neverSynced: 'Nunca sincronizado',
+      unknownBusiness: 'Empresa sem nome'
+    },
+    security: {
+      title: 'Segurança e acesso',
+      lastPasswordChange: 'Última troca de senha',
+      activeSessions: 'Sessões ativas',
+      activeSessionsDescription: 'Sessões web e integrações',
+      changePassword: 'Alterar senha',
+      revokeSessions: 'Revogar sessões'
+    },
+    preferences: {
+      title: 'Preferências pessoais',
+      subtitle: 'Idioma, densidade e tema',
+      appearanceLabel: 'Modo de aparência',
+      appearance: {
+        options: {
+          system: 'Seguir sistema',
+          light: 'Claro',
+          dark: 'Escuro'
+        }
+      },
+      densityLabel: 'Densidade do layout',
+      density: {
+        compact: 'Compacta (listas e tabelas mais justas)',
+        cozy: 'Confortável (espaçamento padrão)'
+      },
+      toggleDensity: 'Alternar densidade',
+      localeLabel: 'Idioma da interface',
+      localeHint: 'Vale para todo o produto'
+    },
+    notifications: {
+      title: 'Notificações',
+      subtitle: 'Controle alertas por e-mail e push',
+      items: {
+        security: 'Alertas de segurança',
+        securityDesc: 'Tentativas de login, senha e alterações de MFA.',
+        product: 'Novidades do produto',
+        productDesc: 'Atualizações de roadmap e lançamentos.',
+        reminders: 'Lembretes operacionais',
+        remindersDesc: 'Avisos diários sobre agendas e pacientes.',
+        marketing: 'Dicas de marketing',
+        marketingDesc: 'Playbooks de crescimento e faturamento.'
+      }
+    },
+    integrations: {
+      title: 'Integrações e tokens',
+      subtitle: 'Gerencie tokens pessoais e chaves',
+      graphqlDesc: 'Token para uso pessoal no GraphQL Playground.',
+      webhookDesc: 'Assinatura usada para validar webhooks.',
+      copyToken: 'Copiar token',
+      emptyState: 'Gere um token para integrar automações ou BI externo.'
+    }
   },
   dashboard: {
     title: 'Dashboard',
     subtitle: 'Visão geral da sua clínica estética',
-    points: 'pontos',
     cards: {
       monthlyRevenue: 'Faturamento mensal',
       appointments: 'Atendimentos',
       averageTicket: 'Ticket médio',
       nps: 'NPS',
       confirmed: 'Confirmados',
-      pending: 'Pendentes',
-      cancelled: 'Cancelados',
-      rescheduled: 'Reagendados',
       noShow: 'No-show',
       conversionRate: 'Taxa de conversão',
-      newPatients: 'Novos pacientes'
-    }
+      newPatients: 'Novos pacientes',
+      pending: 'Pendentes',
+      cancelled: 'Cancelados',
+      rescheduled: 'Reagendados'
+    },
+    tabs: {
+      title: 'Playground de Abas',
+      subtitle: 'Configure variações de navegação',
+      centered: 'centralizada',
+      animated: 'animada',
+      count: 'Quantidade',
+      disableTab2: 'Desabilitar aba 2',
+      tab: 'Aba',
+      content: 'Conteúdo',
+      presetDashboard: 'Dashboard',
+      presetCardVertical: 'Card vertical',
+      presetMany: 'Muitas abas',
+      presetCentered: 'Linha centralizada'
+    },
+    tags: {
+      title: 'Playground de Tags & Badges',
+      subtitle: 'Personalize exemplos visuais',
+      tagText: 'Texto da tag',
+      closable: 'fechável',
+      dot: 'ponto',
+      count: 'contagem',
+      overflowCount: 'limite extra',
+      previewTag: 'Tag de exemplo',
+      previewBadge: 'Badge de exemplo',
+      badgeTarget: 'Alvo do badge',
+      status: 'Status',
+      presetSuccess: 'Sucesso',
+      presetWarningDot: 'Aviso com ponto',
+      presetCounter: 'Contador 120/99'
+    },
+    lineTitle: 'Receita vs Agendamentos',
+    lineSubtitle: 'Evolução mensal de receita e procedimentos',
+    donutTitle: 'Procedimentos mais realizados (quantidade)',
+    donutSubtitle: 'Distribuição por tipo de procedimento',
+    barTitle: 'Agendamentos da semana',
+    barSubtitle: 'Confirmados vs No-show por dia',
+    points: 'pts',
+    upTo: 'até',
+    forecast: 'projeção',
+    mobile: { normal: 'Normal', compact: 'Compacto' }
+  },
+  dashboardV2: {
+    viewType: 'Tipo de visualização',
+    perPatient: 'por paciente',
+    lineTitle: 'Evolução de Receita e Agendamentos',
+    lineSubtitle: 'Detalhe dos últimos 6 meses',
+    nextBirthdays: 'Próximos aniversários',
+    nextBirthdaysSubtitle: 'Lista de aniversariantes em breve',
+    emptyTitle: 'Nada por aqui!',
+    emptyDesc: 'Nenhum aniversário neste período',
+    financeBalance: 'Balanço financeiro',
+    financeBalanceSubtitle: 'Resumo anual de entradas e saídas',
+    currentBalance: 'Saldo atual',
+    income: 'Receitas',
+    expenses: 'Despesas',
+    balance: 'Saldo',
+    cashflowTitle: 'Fluxo de caixa',
+    cashflowSubtitle: 'Resumo anual de fluxo',
+    donutTitle: 'Procedimentos mais realizados',
+    donutSubtitle: 'Análise detalhada por tipo',
+    lastAppointments: 'Últimos atendimentos',
+    lastAppointmentsSubtitle: 'Status e valores dos atendimentos',
+    unknown: 'Indefinido',
+    viewFull: 'Ver completo',
+    viewCompact: 'Ver compacto'
   },
   patients: {
     title: 'Pacientes',
@@ -421,257 +639,6 @@ export default {
     deleteConfirmMessage: 'Tem certeza que deseja excluir o paciente "{name}"? Esta ação não pode ser desfeita.',
     deleteFailed: 'Falha ao excluir paciente'
   },
-  components: {
-    catalog: {
-      title: 'Catálogo de Componentes',
-      subtitle: 'Visão geral dos componentes de UI',
-      tabs: {
-        buttons: 'Botões',
-        modals: 'Modais',
-        form: 'Formulários',
-        avatar: 'Avatar',
-        tabs: 'Abas',
-        tagsBadges: 'Tags e Badges',
-        notifications: 'Notificações',
-        collapse: 'Colapso',
-        stats: 'Estatísticas',
-        charts: 'Gráficos',
-        icons: 'Ícones'
-      }
-    },
-    buttons: {
-      title: 'Botões',
-      subtitle: 'Variações de botões e estados',
-      paletteTitle: 'Paleta de Cores ({appearance})',
-      paletteSubtitle: 'Variações de cores para o estilo {appearance}',
-      specialized: {
-        title: 'Botões com funcionalidades especiais',
-        subtitle: 'Botões que permitem seleções de data, período de datas, horário, intervalido de horário, seletor de opções única e múltiplas',
-        singleSelection: 'Seleção Única',
-        multipleSelection: 'Seleção Múltipla',
-        types: {
-          consultation: 'Consulta',
-          procedure: 'Procedimento'
-        },
-        categories: {
-          promotions: 'Promoções',
-          news: 'Novidades',
-          aesthetic: 'Estéticos',
-          surgical: 'Cirúrgicos',
-          dermatological: 'Dermatológicos'
-        }
-      },
-      default: {
-        title: 'Aparência de botões padronizados por função',
-        subtitle: 'Estilos padrões para botões com funcionalidades específicas',
-        register: 'Cadastrar',
-        update: 'Atualizar',
-        primary: 'Primário',
-        secondary: 'Secundário',
-        confirm: 'Confirmar',
-        info: 'Informação',
-        warning: 'Aviso'
-      }
-    },
-    modals: {
-      title: 'Modais',
-      subtitle: 'Encapsulamentos e variações de Modal/Drawer',
-      quickRegister: 'Cadastro Rápido',
-      variants: {
-        card: {
-          title: 'Variações de Modais/Drawers',
-          subtitle: 'Demonstração de tamanhos, cabeçalho, footer e placements'
-        },
-        buttons: {
-          modalApi: 'Modal API',
-          drawerApi: 'Drawer API'
-        },
-        items: {
-          xsIcon: { label: 'Modal XS (ícone)', title: 'Modal XS', subtitle: 'Com ícone' },
-          sm: { label: 'Modal SM', title: 'Modal SM' },
-          mdSubActions: { label: 'Modal MD (sub+actions)', title: 'MD Completo', subtitle: 'Com subtítulo' },
-          lgMaskOff: { label: 'Modal LG mask off', title: 'LG' },
-          xlClosableOff: { label: 'Modal XL closable off', title: 'XL' },
-          fullLong: { label: 'Modal FULL', title: 'Tela Cheia' },
-          mdFooterCustom: { label: 'Modal MD footer custom', title: 'Rodapé custom' },
-          mdNoFooter: { label: 'Modal MD sem footer', title: 'Sem rodapé' },
-          drawerRightSm: { label: 'Drawer Right SM', title: 'Drawer Direita' },
-          drawerLeftSm: { label: 'Drawer Left SM', title: 'Drawer Esquerda' },
-          drawerTopMd: { label: 'Drawer Top MD', title: 'Drawer Topo' },
-          drawerBottomMd: { label: 'Drawer Bottom MD mask off', title: 'Drawer Fundo' },
-          drawerRightLg: { label: 'Drawer Right LG (actions)', title: 'Drawer Ações' },
-          mdSubtitleOnly: { label: 'Modal MD (sub)', title: 'MD Sub', subtitle: 'Apenas subtítulo' },
-          smNoIcon: { label: 'Modal SM (sem ícone)', title: 'SM Sem Ícone' }
-        },
-        table: {
-          title: 'Resumo das Variações',
-          subtitle: 'Tabela de props usadas em cada exemplo',
-          columns: {
-            key: 'Chave',
-            type: 'Tipo',
-            size: 'Tamanho',
-            placement: 'Posição',
-            title: 'Título',
-            subtitle: 'Subtítulo',
-            icon: 'Ícone',
-            actions: 'Ações',
-            footer: 'Rodapé',
-            closable: 'Fechável',
-            maskClosable: 'Máscara Fechável'
-          },
-          values: {
-            yes: 'sim',
-            no: 'não',
-            default: 'padrão'
-          }
-        },
-        customFooter: {
-          text: 'Rodapé customizado',
-          cancel: 'Cancelar',
-          save: 'Salvar',
-          actions: 'Ações'
-        },
-        api: {
-          modal: {
-            label: 'Digite algo',
-            placeholder: 'Texto',
-            title: 'Modal API',
-            subtitle: 'Aberto via composable',
-            close: 'Fechar'
-          },
-          drawer: {
-            label: 'Conteúdo',
-            placeholder: 'Texto',
-            title: 'Drawer API',
-            subtitle: 'Direita',
-            close: 'Fechar'
-          }
-        }
-      }
-    },
-    notifications: {
-      titleHeader: 'Notificações',
-      subtitleHeader: 'Exemplos e presets de mensagens',
-      types: 'Tipos',
-      typesSubtitle: 'Sucesso, erro, aviso, informação',
-      positions: 'Posições',
-      positionsSubtitle: 'Cantos da tela',
-      duration: 'Duração',
-      durationSubtitle: 'Tempo de exibição automática',
-      auto4s: 'Auto 4s',
-      long10s: 'Longo 10s',
-      noAutoClose: 'Sem fechamento automático',
-      closableStyle: 'Fechável e Estilo',
-      closableStyleSubtitle: 'Mensagens com X e estilo customizado',
-      closable: 'Fechável',
-      styled: 'Estilizado',
-      updateByKey: 'Atualizar por chave',
-      updateContent: 'Atualiza conteúdo de uma notificação aberta',
-      open: 'Abrir',
-      update: 'Atualizar',
-      multiple: 'Múltiplas',
-      batch: 'Lote',
-      open5: 'Abrir 5',
-      open5Long: 'Abrir 5 (longas)',
-      messageOf: 'Mensagem de {type}',
-      positionOf: 'Posição: {pos}',
-      content: 'Conteúdo de exemplo',
-      durationOf: 'Duração: {d}s',
-      closeableDesc: 'Pode ser fechada pelo usuário',
-      customStyle: 'Com estilo personalizado',
-      loading: 'Carregando...',
-      wait: 'Aguarde...',
-      done: 'Concluído',
-      updated: 'Atualizado',
-      saved: 'Salvo com sucesso',
-      savedDesc: 'As alterações foram persistidas',
-      serverError: 'Erro no servidor',
-      tryLater: 'Tente novamente mais tarde',
-      tip: 'Dica',
-      useFilters: 'Use os filtros para refinar a busca',
-      warning: 'Atenção',
-      pendingConfig: 'Configurações pendentes',
-      deleted: 'Removido',
-      deletedDesc: 'Registro removido com sucesso',
-      confirmSave: 'Confirmar salvamento?'
-    },
-    cards: {
-      monthSales: 'Vendas do mês',
-      content: 'Conteúdo do card'
-    },
-    charts: {
-      headerTitle: 'Gráficos',
-      headerSubtitle: 'Variações e tipos de gráficos reutilizáveis do sistema',
-      lineTitle: 'Gráfico de Linha',
-      donutRightTitle: 'Gráfico de Donut (direita)',
-      barTitle: 'Gráfico de Barras',
-      mixedTitle: 'Gráfico Misto (linha + barras)',
-      areaTitle: 'Gráfico de Área',
-      radialTitle: 'Gráfico Radial',
-      heatmapTitle: 'Heatmap de Tráfego (semana × horas)',
-      radarTitle: 'Gráfico Radar',
-      histogramTitle: 'Distribuição de Idade',
-      scatterTitle: 'Gráfico Scatter',
-      bubbleTitle: 'Gráfico Bubble',
-      treemapTitle: 'Treemap de Receita',
-      boxplotTitle: 'BoxPlot de Procedimentos',
-      timelineTitle: 'Timeline de Ocupação',
-      gaugeTitle: 'Meta de Receita (Mês)',
-      waterfallTitle: 'Receita – Contribuições',
-      candleTitle: 'Preço Médio por Dia',
-      annotations: {
-        revenueGoal4000: 'Meta Receita 4000',
-        octoberCampaign: 'Campanha Outubro',
-        peakIncomeAlert: 'Alerta pico de entradas',
-        novemberCampaign: 'Campanha Novembro',
-        appointmentsGoal100: 'Meta Agendamentos 100',
-        blackFriday: 'Black Friday',
-        maintenanceWindow: 'Janela de manutenção'
-      },
-      series: {
-        consultations: 'Consultas',
-        procedures: 'Procedimentos',
-        revenue: 'Receita',
-        appointments: 'Agendamentos',
-        completed: 'Concluído',
-        planned: 'Planejado',
-        actual: 'Realizado',
-        deltaRevenue: 'Δ Receita',
-        patients: 'Pacientes'
-      },
-      labels: {
-        aesthetics: 'Estética',
-        health: 'Saúde',
-        marketing: 'Marketing',
-        finance: 'Finanças',
-        operations: 'Operação',
-        consulta: 'Consulta',
-        procedimento: 'Procedimento',
-        retorno: 'Retorno',
-        appointment: 'Atendimento',
-        room1: 'Sala 1',
-        room2: 'Sala 2',
-        room3: 'Sala 3'
-      },
-      waterfallCategories: {
-        base: 'Base',
-        promotions: 'Promoções',
-        noShow: 'No-Show',
-        upSell: 'Up-sell',
-        cancellations: 'Cancelamentos',
-        campaigns: 'Campanhas',
-        adjustments: 'Ajustes'
-      }
-    },
-    form: {
-      selectFile: 'Selecionar',
-      draggerClickOrDrag: 'Clique ou arraste o arquivo para esta área',
-      draggerHint: 'Suporta upload único ou múltiplo',
-      preview: 'Prévia',
-      confirmDeleteTitle: 'Tem certeza?',
-      confirmDeleteMessage: 'Deseja remover esta imagem permanentemente?'
-    }
-  },
   users: {
     title: 'Usuários',
     subtitle: 'Gerencie contas e papéis',
@@ -690,6 +657,10 @@ export default {
       createdPeriod: 'Período de criação',
       accessTime: 'Hora de acesso',
       accessTimeRange: 'Faixa de acesso'
+    },
+    empty: {
+      title: 'Nenhum usuário cadastrado',
+      description: 'Convide sua equipe criando o primeiro usuário.'
     },
     createTitle: 'Criar Usuário',
     createSubtitle: 'Criar um novo usuário',
@@ -1000,9 +971,9 @@ export default {
     },
     colorFields: { background: 'Fundo:', text: 'Texto:', border: 'Borda:', shadow: 'Sombra:', title: 'Título:', subtitle: 'Subtítulo:', icon: 'Ícone Principal:', emphasis: 'Ênfase:' }
   },
-  finance: {
-    title: 'Métricas Financeiras',
-    subtitle: 'Acompanhe o desempenho financeiro da clínica',
+  metrics: {
+    title: 'Métricas operacionais',
+    subtitle: 'Monitore o desempenho operacional da clínica',
     cards: {
       totalRevenue: 'Faturamento Total',
       recurringRevenue: 'Receita Recorrente',
@@ -1217,11 +1188,6 @@ export default {
     lastYear: 'Ano passado',
     customRange: 'Período personalizado',
     monthsShort: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
-    stat: {
-      vsPrevMonth: 'vs mês anterior',
-      noChange: 'Sem variação',
-      improved: 'Melhorou'
-    },
     dashboardV2: {
       emptyTitle: 'Sem dados por enquanto',
       emptyDesc: 'Conecte suas fontes de dados para ver os indicadores do dashboard.',
@@ -1244,7 +1210,8 @@ export default {
     },
     dashboard: {
       mobile: {
-        normal: 'Normal'
+        normal: 'Normal',
+        compact: 'Compacto'
       },
       upTo: 'Até',
       forecast: 'Previsão',

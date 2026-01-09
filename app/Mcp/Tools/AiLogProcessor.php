@@ -306,6 +306,8 @@ class AiLogProcessor extends Tool
                     $logFiles = array_merge($logFiles, glob("{$logPath}/browser-{$lvl}-*.log") ?: []);
                     $logFiles[] = "{$logPath}/browser-{$lvl}.log";
                 }
+                // Sempre incluir o arquivo base browser.log para garantir compatibilidade com logs genéricos
+                $logFiles[] = "{$logPath}/browser.log";
                 break;
             case 'backend':
             case 'database':
@@ -507,33 +509,19 @@ class AiLogProcessor extends Tool
 
     protected function cleanSourceLogs(string $source): void
     {
-        $keepDays = (int) data_get(config('ai.log_processor.keep_days'), $source, 0);
-        if ($keepDays <= 0) {
+        $retention = config('log_retention', []);
+        $hours = (int) data_get($retention, "{$source}_hours", 48);
+        if ($hours <= 0) {
             return;
         }
 
-        if ($source === 'frontend') {
-            app(LogCleanupService::class)->cleanBrowserLogs($keepDays);
-            return;
-        }
+        $cleanupService = app(LogCleanupService::class);
 
-        $logPath = storage_path('logs');
-        $pattern = match ($source) {
-            'backend', 'database' => 'laravel-*.log',
+        match ($source) {
+            'frontend' => $cleanupService->cleanBrowserLogs($hours),
+            'backend' => $cleanupService->cleanBackendLogs($hours),
+            'database' => $cleanupService->cleanDatabaseLogs($hours),
             default => null,
         };
-
-        if (! $pattern) {
-            return;
-        }
-
-        $threshold = Carbon::now()->subDays($keepDays)->startOfDay()->getTimestamp();
-        $files = glob($logPath . DIRECTORY_SEPARATOR . $pattern) ?: [];
-        foreach ($files as $file) {
-            $lastModified = @filemtime($file) ?: 0;
-            if ($lastModified < $threshold) {
-                File::delete($file);
-            }
-        }
     }
 }

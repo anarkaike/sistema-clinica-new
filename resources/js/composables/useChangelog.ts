@@ -1,7 +1,13 @@
 import { ref, onMounted } from 'vue'
 import { useModal } from './useModal'
 import ChangelogModal from '@/components/ChangelogModal.vue'
-import { getJSON, postJSON } from '@services/http'
+import {
+  loadChangelog,
+  getCachedChangelog,
+  computeChangelogSignature,
+  getLastViewedSignature,
+  setLastViewedSignature,
+} from '@services/changelogCache'
 
 interface ChangelogVersion {
   version: string
@@ -27,7 +33,7 @@ const MODAL_CLOSE_COOLDOWN = 5000 // 5 segundos após fechar o modal, não reabr
 export function useChangelog() {
   const { openModal, closeModal } = useModal()
 
-  const checkChangelog = async () => {
+  const checkChangelog = async (options: { force?: boolean } = {}) => {
     // Evita múltiplas verificações simultâneas
     if (isChecking) {
       console.log('[Changelog] Verificação já em andamento, ignorando...')
@@ -46,24 +52,32 @@ export function useChangelog() {
     loading.value = true
 
     try {
-      const response = await getJSON('/v1/changelog')
-      
-      // A API retorna { success: true, data: { ... } }
-      const data = response?.data || response
+      let data = getCachedChangelog()
+      if (!data || options.force) {
+        data = await loadChangelog({ force: options.force })
+      }
 
       // Validação rigorosa: só considera como não visto se realmente houver versões não vistas
-      const hasUnviewedVersions = data?.has_unviewed === true && 
-                                  data?.unviewed_count > 0 && 
-                                  Array.isArray(data?.unviewed_versions) && 
-                                  data.unviewed_versions.length > 0
+      const hasUnviewedVersions = data?.has_unviewed === true &&
+        data?.unviewed_count > 0 &&
+        Array.isArray(data?.unviewed_versions) &&
+        data.unviewed_versions.length > 0
 
       if (hasUnviewedVersions) {
-        hasUnviewed.value = true
-        unviewedCount.value = data.unviewed_count || 0
-        console.log('[Changelog] Versões não vistas detectadas:', {
-          count: unviewedCount.value,
-          versions: data.unviewed_versions.map((v: any) => v.version)
-        })
+        const signature = computeChangelogSignature(data)
+        const lastViewedSignature = getLastViewedSignature()
+        if (!signature || signature === lastViewedSignature) {
+          hasUnviewed.value = false
+          unviewedCount.value = 0
+          console.log('[Changelog] Versões já vistas anteriormente. Modal não será aberto.')
+        } else {
+          hasUnviewed.value = true
+          unviewedCount.value = data.unviewed_count || 0
+          console.log('[Changelog] Versões não vistas detectadas:', {
+            count: unviewedCount.value,
+            versions: data.unviewed_versions.map((v: any) => v.version)
+          })
+        }
       } else {
         hasUnviewed.value = false
         unviewedCount.value = 0
@@ -85,6 +99,7 @@ export function useChangelog() {
     if (now - modalClosedTime < MODAL_CLOSE_COOLDOWN) {
       console.log('[Changelog] Modal foi fechado recentemente, não reabrindo automaticamente')
       return
+      return
     }
 
     // Atualiza URL para indicar que o modal está aberto
@@ -96,6 +111,12 @@ export function useChangelog() {
       console.error('Erro ao atualizar URL:', err)
     }
 
+    const initialData = getCachedChangelog()
+
+    // Atualiza a assinatura de últimas versões vistas ao abrir o modal
+    const signature = computeChangelogSignature(initialData)
+    setLastViewedSignature(signature)
+
     openModal({
       component: ChangelogModal,
       title: 'Changelog',
@@ -103,6 +124,9 @@ export function useChangelog() {
       icon: 'Sparkles',
       size: 'xl',
       variant: 'modal',
+      props: {
+        initialData,
+      },
     })
   }
 
@@ -128,9 +152,9 @@ export function useChangelog() {
     const shouldOpenFromUrl = checkUrlForChangelog()
 
     // Validação rigorosa: só abre se realmente houver versões não vistas
-    const hasUnviewedVersions = hasUnviewed.value === true && 
-                                unviewedCount.value > 0 &&
-                                !loading.value
+    const hasUnviewedVersions = hasUnviewed.value === true &&
+      unviewedCount.value > 0 &&
+      !loading.value
 
     console.log('[Changelog] Verificação de abertura automática:', {
       hasUnviewed: hasUnviewed.value,

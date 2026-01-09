@@ -80,7 +80,84 @@ const zhCN: MessageSchema = {
   date: {
     selectLabel: '选择日期'
   },
-  filters: { title: '筛选', clearAll: '清除筛选', clear: '清除', searchPlaceholder: '搜索...', noneActive: '没有活动的筛选', selectCategoryHint: '请在右侧选择一个类别开始', summary: '摘要', period: '期间', dermatology: '皮肤科', aesthetic: '美容', select: '选择' },
+  filters: { title: '筛选器', clearAll: '清除所有', clear: '清除', searchPlaceholder: '搜索...', noneActive: '无活动筛选', selectCategoryHint: '选择一个分类开始', summary: '概览', period: '周期', dermatology: '皮肤科', aesthetic: '医美', select: '选择' },
+  profile: {
+    title: '个人资料',
+    subtitle: '自定义偏好与安全设置',
+    labels: { notAvailable: '暂无' },
+    overview: {
+      title: '账号总览',
+      lastAccess: '最近访问',
+      memberSince: '加入时间',
+      currentPlan: '当前套餐',
+      currentBusiness: '诊所',
+      roleFallback: '成员',
+      trialPlan: '试用期'
+    },
+    session: {
+      title: '会话信息',
+      subtitleEmpty: '尚未选择租户',
+      refresh: '刷新上下文',
+      forceRefresh: '强制同步',
+      business: '机构',
+      unit: '分部',
+      permissions: '权限',
+      statusLabel: '状态：{status}',
+      lastSync: '上次同步：{date}',
+      neverSynced: '尚未同步',
+      unknownBusiness: '未命名机构'
+    },
+    security: {
+      title: '安全与访问',
+      lastPasswordChange: '最近一次修改密码',
+      activeSessions: '活动会话',
+      activeSessionsDescription: 'Web 与集成的登录会话',
+      changePassword: '修改密码',
+      revokeSessions: '注销其他会话'
+    },
+    preferences: {
+      title: '个性化设置',
+      subtitle: '语言、密度与主题',
+      appearanceLabel: '外观模式',
+      appearance: {
+        options: {
+          system: '跟随系统',
+          light: '浅色',
+          dark: '深色'
+        }
+      },
+      densityLabel: '布局密度',
+      density: {
+        compact: '紧凑（表格更密集）',
+        cozy: '舒适（标准间距）'
+      },
+      toggleDensity: '切换密度',
+      localeLabel: '界面语言',
+      localeHint: '应用于整个平台'
+    },
+    notifications: {
+      title: '通知',
+      subtitle: '控制邮件/推送提醒',
+      items: {
+        security: '安全提醒',
+        securityDesc: '登录、密码与多因子验证的变更提醒。',
+        product: '产品动态',
+        productDesc: 'Roadmap 与版本更新、抢先体验等。',
+        reminders: '运营提醒',
+        remindersDesc: '每日行程与客户提醒。',
+        marketing: '营销建议',
+        marketingDesc: '增长与营收策略手册。'
+      }
+    },
+    integrations: {
+      title: '集成与 Token',
+      subtitle: '管理个人 Token 与秘钥',
+      graphqlDesc: '用于 GraphQL Playground 的个人 Token。',
+      webhookDesc: '验证入站 Webhook 的签名。',
+      copyToken: '复制 Token',
+      emptyState: '可生成 Token 以接入自动化或外部 BI。'
+    }
+  },
   avatar: { profile: '个人资料', settings: '设置', logout: '退出登录' },
   appearance: { light: '浅色', dark: '深色' },
   auth: {
@@ -112,7 +189,7 @@ const zhCN: MessageSchema = {
     searchPlaceholder: '搜索预约和时间...',
     user: '用户',
     cancel: '取消',
-          save: '保存',
+    save: '保存',
     sync: '同步',
     update: '更新',
     generateReport: '生成报告',
@@ -222,7 +299,28 @@ const zhCN: MessageSchema = {
     transactions: '交易',
     roles: '角色'
   },
-  profile: { title: '个人资料', userData: '用户资料', name: '姓名', email: '邮箱' },
+  profile: {
+    title: '档案',
+    userData: '用户资料',
+    name: '姓名',
+    email: '邮箱',
+    labels: {
+      notAvailable: '不可用',
+    },
+    session: {
+      title: '会话信息',
+      subtitleEmpty: '未关联任何机构',
+      refresh: '刷新会话',
+      business: '机构',
+      unit: '单位',
+      permissions: '权限',
+      statusLabel: '状态：{status}',
+      lastSync: '上次同步：{date}',
+      forceRefresh: '立即同步',
+      unknownBusiness: '未知机构',
+      neverSynced: '从未同步',
+    },
+  },
   patients: {
     title: '患者',
     subtitle: '管理患者登记与历史',

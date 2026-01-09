@@ -72,7 +72,84 @@ const frFR: MessageSchema = {
     title: "Nom de l'application",
     welcome: 'Bienvenue',
   },
-  filters: { title: 'Filtres', clearAll: 'Effacer les filtres', clear: 'Effacer', searchPlaceholder: 'Rechercher...', noneActive: 'Aucun filtre actif', selectCategoryHint: 'Sélectionnez une catégorie à droite pour commencer', summary: 'Résumé', period: 'Période', dermatology: 'Dermatologie', aesthetic: 'Esthétique', select: 'Sélectionner' },
+  filters: { title: 'Filtres', clearAll: 'Effacer les filtres', clear: 'Effacer', searchPlaceholder: 'Rechercher...', noneActive: 'Aucun filtre actif', selectCategoryHint: 'Choisissez une catégorie pour commencer', summary: 'Résumé', period: 'Période', dermatology: 'Dermatologie', aesthetic: 'Esthétique', select: 'Sélectionner' },
+  profile: {
+    title: 'Profil',
+    subtitle: 'Personnalisez vos préférences et votre sécurité',
+    labels: { notAvailable: 'Indisponible' },
+    overview: {
+      title: 'Vue d’ensemble du compte',
+      lastAccess: 'Dernier accès',
+      memberSince: 'Membre depuis',
+      currentPlan: 'Offre actuelle',
+      currentBusiness: 'Clinique',
+      roleFallback: 'Membre',
+      trialPlan: 'Période d’essai'
+    },
+    session: {
+      title: 'Données de session',
+      subtitleEmpty: 'Aucun tenant sélectionné',
+      refresh: 'Actualiser le contexte',
+      forceRefresh: 'Forcer la synchronisation',
+      business: 'Entreprise',
+      unit: 'Unité',
+      permissions: 'Permissions',
+      statusLabel: 'Statut : {status}',
+      lastSync: 'Dernière synchro : {date}',
+      neverSynced: 'Jamais synchronisé',
+      unknownBusiness: 'Entreprise sans nom'
+    },
+    security: {
+      title: 'Sécurité & accès',
+      lastPasswordChange: 'Dernier changement de mot de passe',
+      activeSessions: 'Sessions actives',
+      activeSessionsDescription: 'Sessions web et intégrations',
+      changePassword: 'Modifier le mot de passe',
+      revokeSessions: 'Révoquer les sessions'
+    },
+    preferences: {
+      title: 'Préférences personnelles',
+      subtitle: 'Langue, densité et thème',
+      appearanceLabel: 'Mode d’apparence',
+      appearance: {
+        options: {
+          system: 'Suivre le système',
+          light: 'Clair',
+          dark: 'Sombre'
+        }
+      },
+      densityLabel: 'Densité de mise en page',
+      density: {
+        compact: 'Compact (listes et tableaux resserrés)',
+        cozy: 'Confortable (espacement standard)'
+      },
+      toggleDensity: 'Changer la densité',
+      localeLabel: 'Langue de l’interface',
+      localeHint: 'S’applique à toute la plateforme'
+    },
+    notifications: {
+      title: 'Notifications',
+      subtitle: 'Contrôlez les alertes e-mail/push',
+      items: {
+        security: 'Alertes de sécurité',
+        securityDesc: 'Connexions, mots de passe et changements MFA.',
+        product: 'Nouveautés produit',
+        productDesc: 'Roadmap, notes de version et accès anticipés.',
+        reminders: 'Rappels opérationnels',
+        remindersDesc: 'Alertes quotidiennes sur agendas et patients.',
+        marketing: 'Conseils marketing',
+        marketingDesc: 'Playbooks de croissance et de revenus.'
+      }
+    },
+    integrations: {
+      title: 'Intégrations & tokens',
+      subtitle: 'Gérez vos tokens personnels et clés',
+      graphqlDesc: 'Token personnel pour GraphQL Playground.',
+      webhookDesc: 'Signature utilisée pour valider les webhooks.',
+      copyToken: 'Copier le token',
+      emptyState: 'Générez un token pour vos automatisations ou BI externe.'
+    }
+  },
   avatar: { profile: 'Profil', settings: 'Paramètres', logout: 'Déconnexion' },
   appearance: { light: 'Clair', dark: 'Sombre' },
   auth: {
@@ -214,7 +291,83 @@ const frFR: MessageSchema = {
     transactions: 'Transactions',
     roles: 'Rôles'
   },
-  profile: { title: 'Profil', userData: 'Données Utilisateur', name: 'Nom', email: 'E‑mail' },
+  profile: {
+    title: 'Profil',
+    subtitle: 'Personnalisez les préférences et la sécurité de votre compte',
+    labels: { notAvailable: 'Non disponible' },
+    overview: {
+      title: 'Vue d’ensemble du compte',
+      lastAccess: 'Dernier accès',
+      memberSince: 'Membre depuis',
+      currentPlan: 'Forfait actuel',
+      currentBusiness: 'Organisation',
+      roleFallback: 'Membre',
+      trialPlan: 'Période d’essai'
+    },
+    session: {
+      title: 'Données de session',
+      subtitleEmpty: 'Aucun tenant sélectionné',
+      refresh: 'Actualiser le contexte',
+      forceRefresh: 'Forcer la synchronisation',
+      business: 'Organisation',
+      unit: 'Unité',
+      permissions: 'Permissions',
+      statusLabel: 'Statut : {status}',
+      lastSync: 'Dernière synchronisation : {date}',
+      neverSynced: 'Jamais synchronisé',
+      unknownBusiness: 'Organisation sans nom'
+    },
+    security: {
+      title: 'Sécurité & accès',
+      lastPasswordChange: 'Dernier changement de mot de passe',
+      activeSessions: 'Sessions actives',
+      activeSessionsDescription: 'Sessions web et intégrations',
+      changePassword: 'Modifier le mot de passe',
+      revokeSessions: 'Révoquer les sessions'
+    },
+    preferences: {
+      title: 'Préférences personnelles',
+      subtitle: 'Langue, densité et thème',
+      appearanceLabel: 'Mode d’apparence',
+      appearance: {
+        options: {
+          system: 'Suivre le système',
+          light: 'Clair',
+          dark: 'Sombre'
+        }
+      },
+      densityLabel: 'Densité de mise en page',
+      density: {
+        compact: 'Compact (listes et tableaux serrés)',
+        cozy: 'Confortable (espacement standard)'
+      },
+      toggleDensity: 'Changer la densité',
+      localeLabel: 'Langue de l’interface',
+      localeHint: 'S’applique à tout le produit'
+    },
+    notifications: {
+      title: 'Notifications',
+      subtitle: 'Gérez les alertes e-mail et push',
+      items: {
+        security: 'Alertes de sécurité',
+        securityDesc: 'Tentatives de connexion, mot de passe et changements MFA.',
+        product: 'Actualités produit',
+        productDesc: 'Roadmap et notes de version.',
+        reminders: 'Rappels opérationnels',
+        remindersDesc: 'Messages quotidiens sur agendas et patients.',
+        marketing: 'Conseils marketing',
+        marketingDesc: 'Playbooks de croissance et de chiffre d’affaires.'
+      }
+    },
+    integrations: {
+      title: 'Intégrations & tokens',
+      subtitle: 'Gérez vos tokens personnels et clés',
+      graphqlDesc: 'Token personnel pour GraphQL Playground.',
+      webhookDesc: 'Signature utilisée pour valider les webhooks.',
+      copyToken: 'Copier le token',
+      emptyState: 'Générez un token pour vos automatisations ou votre BI externe.'
+    }
+  },
   patients: {
     title: 'Patients',
     subtitle: 'Gérer le registre et l’historique des patients',
@@ -569,12 +722,42 @@ const frFR: MessageSchema = {
       cancelled: 'Annulés',
       rescheduled: 'Replanifiés'
     },
-    lineTitle: 'Revenus par Mois',
-    lineSubtitle: 'Évolution mensuelle',
-    donutTitle: 'Services',
-    donutSubtitle: 'Répartition des services',
-    barTitle: 'Rendez-vous par Jour',
-    barSubtitle: 'Confirmés et Absences par jour',
+    tabs: {
+      title: 'Playground des onglets',
+      subtitle: 'Configurer les variations de navigation',
+      centered: 'centré',
+      animated: 'animé',
+      count: 'Quantité',
+      disableTab2: 'Désactiver l’onglet 2',
+      tab: 'Onglet',
+      content: 'Contenu',
+      presetDashboard: 'Tableau de bord',
+      presetCardVertical: 'Carte verticale',
+      presetMany: 'Plusieurs onglets',
+      presetCentered: 'Ligne centrée'
+    },
+    tags: {
+      title: 'Playground des Tags & Badges',
+      subtitle: 'Personnaliser les exemples visuels',
+      tagText: 'Texte du tag',
+      closable: 'fermeture',
+      dot: 'point',
+      count: 'compteur',
+      overflowCount: 'limite supplémentaire',
+      previewTag: 'Tag de démonstration',
+      previewBadge: 'Badge de démonstration',
+      badgeTarget: 'Cible du badge',
+      status: 'Statut',
+      presetSuccess: 'Succès',
+      presetWarningDot: 'Alerte avec point',
+      presetCounter: 'Compteur 120/99'
+    },
+    lineTitle: 'Revenus vs Rendez-vous',
+    lineSubtitle: 'Évolution mensuelle des revenus et procédures',
+    donutTitle: 'Procédures les plus réalisées (quantité)',
+    donutSubtitle: 'Répartition par type de procédure',
+    barTitle: 'Rendez-vous de la semaine',
+    barSubtitle: 'Confirmés vs Absences par jour',
     points: 'pts',
     upTo: 'jusqu’à',
     forecast: 'prévision',
@@ -590,20 +773,20 @@ const frFR: MessageSchema = {
     emptyTitle: 'Rien ici !',
     emptyDesc: 'Aucun anniversaire sur cette période',
     financeBalance: 'Bilan financier',
-    financeBalanceSubtitle: 'Résumé financier mensuel',
+    financeBalanceSubtitle: 'Résumé annuel des entrées et sorties',
     currentBalance: 'Solde actuel',
     income: 'Recettes',
     expenses: 'Dépenses',
     balance: 'Solde',
     cashflowTitle: 'Flux de trésorerie',
-    cashflowSubtitle: 'Entrées et sorties mensuelles',
-    donutTitle: 'Répartition par catégorie',
-    donutSubtitle: 'Procédures les plus réalisées',
+    cashflowSubtitle: 'Synthèse annuelle du flux',
+    donutTitle: 'Procédures les plus réalisées',
+    donutSubtitle: 'Analyse détaillée par type',
     lastAppointments: 'Derniers rendez-vous',
-    lastAppointmentsSubtitle: 'Suivez les derniers rendez-vous',
+    lastAppointmentsSubtitle: 'Suivez le statut et la valeur de chaque rendez-vous',
+    unknown: 'Inconnu',
     viewFull: 'Vue complète',
-    viewCompact: 'Vue compacte',
-    unknown: 'Inconnu'
+    viewCompact: 'Vue compacte'
   },
   settings: {
     title: 'Paramètres',
@@ -651,7 +834,7 @@ const frFR: MessageSchema = {
     timezone: 'Fuseau Horaire',
     timezones: { sao_paulo_utc3: 'São Paulo (UTC-3)' },
     address: 'Adresse',
-      openingHours: 'Heures d\'Ouverture',
+    openingHours: 'Heures d\'Ouverture',
     repeatHours: 'Répéter les horaires',
     replicateSchedule: 'Répliquer à tous les jours',
     scheduleReplicated: 'Horaires répliqués à tous les jours',

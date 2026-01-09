@@ -76,7 +76,87 @@ export default {
   report: { label: 'Report' },
   time: { selectTime: 'Select time', rangeLabel: 'Time Range' },
   date: { selectLabel: 'Select date' },
+  profile: {
+    title: 'Profile',
+    subtitle: 'Customize your preferences and security details',
+    labels: {
+      notAvailable: 'Not available'
+    },
+    overview: {
+      title: 'Account overview',
+      lastAccess: 'Last access',
+      memberSince: 'Member since',
+      currentPlan: 'Current plan',
+      currentBusiness: 'Business',
+      roleFallback: 'Member',
+      trialPlan: 'Trial period'
+    },
+    session: {
+      title: 'Session data',
+      subtitleEmpty: 'No tenant selected',
+      refresh: 'Refresh context',
+      forceRefresh: 'Force sync',
+      business: 'Business',
+      unit: 'Business unit',
+      permissions: 'Permissions',
+      statusLabel: 'Status: {status}',
+      lastSync: 'Last sync: {date}',
+      neverSynced: 'Never synchronized',
+      unknownBusiness: 'Unnamed business'
+    },
+    security: {
+      title: 'Security & Access',
+      lastPasswordChange: 'Last password change',
+      activeSessions: 'Active sessions',
+      activeSessionsDescription: 'Sessions on web and integrations',
+      changePassword: 'Change password',
+      revokeSessions: 'Revoke others'
+    },
+    preferences: {
+      title: 'Personal preferences',
+      subtitle: 'Language, density and theme',
+      appearanceLabel: 'Appearance mode',
+      appearance: {
+        options: {
+          system: 'Follow system',
+          light: 'Light',
+          dark: 'Dark'
+        }
+      },
+      densityLabel: 'Layout density',
+      density: {
+        compact: 'Compact (lists and tables tighter)',
+        cozy: 'Comfortable (default spacing)'
+      },
+      toggleDensity: 'Toggle density',
+      localeLabel: 'Interface language',
+      localeHint: 'Applies to the entire platform'
+    },
+    notifications: {
+      title: 'Notifications',
+      subtitle: 'Control email/push alerts',
+      items: {
+        security: 'Security alerts',
+        securityDesc: 'Login attempts, password updates and MFA changes.',
+        product: 'Product news',
+        productDesc: 'Roadmap updates, release notes and early features.',
+        reminders: 'Operational reminders',
+        remindersDesc: 'Daily reminders about agendas and patients.',
+        marketing: 'Marketing tips',
+        marketingDesc: 'Growth tips and revenue playbooks.'
+      }
+    },
+    integrations: {
+      title: 'Integrations & tokens',
+      subtitle: 'Manage personal tokens and keys',
+      graphqlDesc: 'Access token for personal use in GraphQL Playground.',
+      webhookDesc: 'Signature used to validate incoming webhook events.',
+      copyToken: 'Copy token',
+      emptyState: 'Generate a token to integrate automations or external BI.'
+    }
+  },
   common: {
+    actions: 'Actions',
     name: 'Name',
     image: 'Image',
     color: 'Color',
@@ -166,15 +246,27 @@ export default {
     minItems: 'Select at least {count} items', maxItems: 'Select at most {count} items', tooSmall: 'Value below minimum', tooBig: 'Value above maximum'
   },
   menu: {
-    dashboard: 'Dashboard', general: 'General', dashboardV2: 'Dashboard V2', metrics: 'Operational Metrics',
-    finance: 'Finance', reports: 'Reports', patientExperience: 'Patient Experience', agenda: {
-      title: 'Schedule',
-      recentAppointmentsCount: '{count} recent appointments'
-    },
-    orders: 'Orders', patients: 'Patients', docs: 'Documents', settings: 'Settings', settingsGeneral: 'General',
-    settingsPackages: 'Packages', settingsProcedures: 'Procedures',
-    servicePackages: 'Service Packages', settingsServices: 'Services',
-    settingsUsers: 'Users', settingsApi: 'API Reference', components: 'Components', apiDocs: 'API Docs',
+    dashboard: 'Dashboard',
+    general: 'General',
+    dashboardV2: 'Dashboard V2',
+    metrics: 'Operational Metrics',
+    finance: 'Finance',
+    reports: 'Reports',
+    patientExperience: 'Patient Experience',
+    agenda: 'Agenda',
+    orders: 'Orders',
+    patients: 'Patients',
+    docs: 'Documents',
+    settings: 'Settings',
+    settingsGeneral: 'General',
+    settingsPackages: 'Packages',
+    settingsProcedures: 'Procedures',
+    servicePackages: 'Service Packages',
+    settingsServices: 'Services',
+    settingsUsers: 'Users',
+    settingsApi: 'API Reference',
+    components: 'Components',
+    apiDocs: 'API Docs',
     themeBuilder: 'Theme Builder',
     sales: 'Sales',
     transactions: 'Transactions',
@@ -303,28 +395,138 @@ export default {
     deleteConfirmMessage: 'Are you sure you want to delete patient "{name}"? This action cannot be undone.',
     deleteFailed: 'Failed to delete patient'
   },
-  profile: { title: 'Profile', userData: 'User Data', name: 'Name', email: 'Email' },
+  profile: {
+    title: 'Profile',
+    subtitle: 'Adjust account preferences and security',
+    labels: { notAvailable: 'Not available' },
+    overview: {
+      title: 'Account overview',
+      lastAccess: 'Last access',
+      memberSince: 'Member since',
+      currentPlan: 'Current plan',
+      currentBusiness: 'Business',
+      roleFallback: 'Member',
+      trialPlan: 'Trial period'
+    },
+    session: {
+      title: 'Session data',
+      subtitleEmpty: 'No tenant selected',
+      refresh: 'Refresh context',
+      forceRefresh: 'Force sync',
+      business: 'Business',
+      unit: 'Unit',
+      permissions: 'Permissions',
+      statusLabel: 'Status: {status}',
+      lastSync: 'Last sync: {date}',
+      neverSynced: 'Never synced',
+      unknownBusiness: 'Unnamed business'
+    },
+    security: {
+      title: 'Security and access',
+      lastPasswordChange: 'Last password change',
+      activeSessions: 'Active sessions',
+      activeSessionsDescription: 'Web sessions and integrations',
+      changePassword: 'Change password',
+      revokeSessions: 'Revoke sessions'
+    },
+    preferences: {
+      title: 'Personal preferences',
+      subtitle: 'Language, density and theme',
+      appearanceLabel: 'Appearance mode',
+      appearance: {
+        options: {
+          system: 'Follow system',
+          light: 'Light',
+          dark: 'Dark'
+        }
+      },
+      densityLabel: 'Layout density',
+      density: {
+        compact: 'Compact (tight lists and tables)',
+        cozy: 'Comfortable (default spacing)'
+      },
+      toggleDensity: 'Toggle density',
+      localeLabel: 'Interface language',
+      localeHint: 'Applies to the entire product'
+    },
+    notifications: {
+      title: 'Notifications',
+      subtitle: 'Control email and push alerts',
+      items: {
+        security: 'Security alerts',
+        securityDesc: 'Login attempts, password and MFA changes.',
+        product: 'Product updates',
+        productDesc: 'Roadmap news and releases.',
+        reminders: 'Operational reminders',
+        remindersDesc: 'Daily notices about schedules and patients.',
+        marketing: 'Marketing tips',
+        marketingDesc: 'Growth and revenue playbooks.'
+      }
+    },
+    integrations: {
+      title: 'Integrations and tokens',
+      subtitle: 'Manage personal tokens and keys',
+      graphqlDesc: 'Token for personal use in the GraphQL Playground.',
+      webhookDesc: 'Signature used to validate webhooks.',
+      copyToken: 'Copy token',
+      emptyState: 'Generate a token to connect automations or external BI.'
+    }
+  },
   dashboard: {
-    title: 'Dashboard', subtitle: 'Overview of your aesthetic clinic',
+    title: 'Dashboard',
+    subtitle: 'Overview of your aesthetic clinic',
     cards: {
-      monthlyRevenue: 'Monthly Revenue', appointments: 'Appointments', averageTicket: 'Average Ticket',
-      nps: 'NPS Score', confirmed: 'Confirmed', noShow: 'No-Show', conversionRate: 'Conversion Rate', newPatients: 'New Patients',
-      pending: 'Pending', cancelled: 'Canceled', rescheduled: 'Rescheduled'
+      monthlyRevenue: 'Monthly Revenue',
+      appointments: 'Appointments',
+      averageTicket: 'Average Ticket',
+      nps: 'NPS Score',
+      confirmed: 'Confirmed',
+      noShow: 'No-Show',
+      conversionRate: 'Conversion Rate',
+      newPatients: 'New Patients',
+      pending: 'Pending',
+      cancelled: 'Canceled',
+      rescheduled: 'Rescheduled'
     },
     tabs: {
-      title: 'Tabs Playground', subtitle: 'Configure Tabs', centered: 'centered', animated: 'animated',
-      count: 'Quantity', disableTab2: 'Disable Tab 2', tab: 'Tab', content: 'Content',
-      presetDashboard: 'Dashboard', presetCardVertical: 'Card Vertical', presetMany: 'Many tabs', presetCentered: 'Centered line'
+      title: 'Tabs Playground',
+      subtitle: 'Configure Tabs',
+      centered: 'centered',
+      animated: 'animated',
+      count: 'Quantity',
+      disableTab2: 'Disable Tab 2',
+      tab: 'Tab',
+      content: 'Content',
+      presetDashboard: 'Dashboard',
+      presetCardVertical: 'Card Vertical',
+      presetMany: 'Many tabs',
+      presetCentered: 'Centered line'
     },
     tags: {
-      title: 'Tags & Badges Playground', subtitle: 'Customize', tagText: 'Tag text', closable: 'closable', dot: 'dot',
-      count: 'count', overflowCount: 'overflowCount', previewTag: 'Preview Tag', previewBadge: 'Preview Badge', badgeTarget: 'Badge target', status: 'Status',
-      presetSuccess: 'Success', presetWarningDot: 'Warning dot', presetCounter: 'Counter 120/99'
+      title: 'Tags & Badges Playground',
+      subtitle: 'Customize',
+      tagText: 'Tag text',
+      closable: 'closable',
+      dot: 'dot',
+      count: 'count',
+      overflowCount: 'overflowCount',
+      previewTag: 'Preview Tag',
+      previewBadge: 'Preview Badge',
+      badgeTarget: 'Badge target',
+      status: 'Status',
+      presetSuccess: 'Success',
+      presetWarningDot: 'Warning dot',
+      presetCounter: 'Counter 120/99'
     },
-    lineTitle: 'Revenue vs Appointments', lineSubtitle: 'Monthly evolution of revenue and number of procedures',
-    donutTitle: 'Most Performed Procedures (count)', donutSubtitle: 'Distribution by procedure type',
-    barTitle: 'Appointments of the Week', barSubtitle: 'Confirmed vs No-Show per day',
-    points: 'pts', upTo: 'up to', forecast: 'forecast',
+    lineTitle: 'Revenue vs Appointments',
+    lineSubtitle: 'Monthly evolution of revenue and number of procedures',
+    donutTitle: 'Most Performed Procedures (count)',
+    donutSubtitle: 'Distribution by procedure type',
+    barTitle: 'Appointments of the Week',
+    barSubtitle: 'Confirmed vs No-Show per day',
+    points: 'pts',
+    upTo: 'up to',
+    forecast: 'forecast',
     mobile: { normal: 'Normal', compact: 'Compact' }
   },
   dashboardV2: {
@@ -336,13 +538,21 @@ export default {
     nextBirthdaysSubtitle: 'List of upcoming birthdays',
     emptyTitle: 'Nothing here!',
     emptyDesc: 'No birthdays in this period',
-    financeBalance: 'Financial Balance', financeBalanceSubtitle: 'Annual financial balance summary',
-    currentBalance: 'Current Balance', income: 'Income', expenses: 'Expenses', balance: 'Balance',
-    cashflowTitle: 'Cash flow', cashflowSubtitle: 'Annual cash flow summary',
-    donutTitle: 'Most Performed Procedures', donutSubtitle: 'Detailed analysis by procedure type',
-    lastAppointments: 'Last appointments', lastAppointmentsSubtitle: 'Track status and values of each appointment',
+    financeBalance: 'Financial Balance',
+    financeBalanceSubtitle: 'Annual financial balance summary',
+    currentBalance: 'Current Balance',
+    income: 'Income',
+    expenses: 'Expenses',
+    balance: 'Balance',
+    cashflowTitle: 'Cash flow',
+    cashflowSubtitle: 'Annual cash flow summary',
+    donutTitle: 'Most Performed Procedures',
+    donutSubtitle: 'Detailed analysis by procedure type',
+    lastAppointments: 'Last appointments',
+    lastAppointmentsSubtitle: 'Track status and values of each appointment',
     unknown: 'Unknown',
-    viewFull: 'Full View', viewCompact: 'Compact View'
+    viewFull: 'Full View',
+    viewCompact: 'Compact View'
   },
   agenda: {
     title: 'Schedule', subtitle: 'Manage appointments and available times', newAppointment: '+ New Appointment',
@@ -491,6 +701,10 @@ export default {
       createdPeriod: 'Creation period',
       accessTime: 'Access time',
       accessTimeRange: 'Access time range'
+    },
+    empty: {
+      title: 'No users found',
+      description: 'Invite your team by creating the first user.'
     },
     emptyState: {
       title: 'No procedures registered',

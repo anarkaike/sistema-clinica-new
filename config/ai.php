@@ -65,11 +65,6 @@ return [
         'max_chars' => env('AI_LOG_PROCESSOR_MAX_CHARS', 12000),
         'default_levels' => explode(',', env('AI_LOG_PROCESSOR_LEVELS', 'error,warning')),
         'token' => env('AI_LOG_PROCESSOR_TOKEN'),
-        'keep_days' => [
-            'frontend' => env('AI_LOG_KEEP_DAYS_BROWSER', 2),
-            'backend' => env('AI_LOG_KEEP_DAYS_BACKEND', 5),
-            'database' => env('AI_LOG_KEEP_DAYS_DATABASE', 5),
-        ],
     ],
 
     /*

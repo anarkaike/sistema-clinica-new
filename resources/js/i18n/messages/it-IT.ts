@@ -72,7 +72,84 @@ const itIT: MessageSchema = {
     title: 'Nome Applicazione',
     welcome: 'Benvenuto',
   },
-  filters: { title: 'Filtri', clearAll: 'Pulisci filtri', clear: 'Pulisci', searchPlaceholder: 'Cerca...', noneActive: 'Nessun filtro attivo', selectCategoryHint: 'Seleziona una categoria a destra per iniziare', summary: 'Riepilogo', period: 'Periodo', dermatology: 'Dermatologia', aesthetic: 'Estetica', select: 'Seleziona' },
+  filters: { title: 'Filtri', clearAll: 'Pulisci filtri', clear: 'Pulisci', searchPlaceholder: 'Cerca...', noneActive: 'Nessun filtro attivo', selectCategoryHint: 'Seleziona una categoria per iniziare', summary: 'Riepilogo', period: 'Periodo', dermatology: 'Dermatologia', aesthetic: 'Estetica', select: 'Seleziona' },
+  profile: {
+    title: 'Profilo',
+    subtitle: 'Personalizza preferenze e sicurezza',
+    labels: { notAvailable: 'Non disponibile' },
+    overview: {
+      title: 'Panoramica account',
+      lastAccess: 'Ultimo accesso',
+      memberSince: 'Membro dal',
+      currentPlan: 'Piano attuale',
+      currentBusiness: 'Clinica',
+      roleFallback: 'Membro',
+      trialPlan: 'Periodo di prova'
+    },
+    session: {
+      title: 'Dati della sessione',
+      subtitleEmpty: 'Nessun tenant selezionato',
+      refresh: 'Aggiorna contesto',
+      forceRefresh: 'Forza sincronizzazione',
+      business: 'Azienda',
+      unit: 'Unità',
+      permissions: 'Permessi',
+      statusLabel: 'Stato: {status}',
+      lastSync: 'Ultima sincronizzazione: {date}',
+      neverSynced: 'Mai sincronizzato',
+      unknownBusiness: 'Azienda senza nome'
+    },
+    security: {
+      title: 'Sicurezza e accesso',
+      lastPasswordChange: 'Ultimo cambio password',
+      activeSessions: 'Sessioni attive',
+      activeSessionsDescription: 'Sessioni sul web e integrazioni',
+      changePassword: 'Modifica password',
+      revokeSessions: 'Revoca sessioni'
+    },
+    preferences: {
+      title: 'Preferenze personali',
+      subtitle: 'Lingua, densità e tema',
+      appearanceLabel: 'Modalità di visualizzazione',
+      appearance: {
+        options: {
+          system: 'Segui sistema',
+          light: 'Chiaro',
+          dark: 'Scuro'
+        }
+      },
+      densityLabel: 'Densità layout',
+      density: {
+        compact: 'Compatta (liste e tabelle ridotte)',
+        cozy: 'Confortevole (spaziatura standard)'
+      },
+      toggleDensity: 'Cambia densità',
+      localeLabel: 'Lingua interfaccia',
+      localeHint: 'Si applica a tutta la piattaforma'
+    },
+    notifications: {
+      title: 'Notifiche',
+      subtitle: 'Gestisci avvisi email/push',
+      items: {
+        security: 'Avvisi di sicurezza',
+        securityDesc: 'Accessi, password e modifiche MFA.',
+        product: 'Novità prodotto',
+        productDesc: 'Roadmap, release e accessi anticipati.',
+        reminders: 'Promemoria operativi',
+        remindersDesc: 'Avvisi quotidiani su agende e pazienti.',
+        marketing: 'Suggerimenti marketing',
+        marketingDesc: 'Playbook di crescita e fatturato.'
+      }
+    },
+    integrations: {
+      title: 'Integrazioni e token',
+      subtitle: 'Gestisci token personali e chiavi',
+      graphqlDesc: 'Token personale per GraphQL Playground.',
+      webhookDesc: 'Firma per convalidare i webhook in ingresso.',
+      copyToken: 'Copia token',
+      emptyState: 'Genera un token per automazioni o BI esterna.'
+    }
+  },
   avatar: { profile: 'Profilo', settings: 'Impostazioni', logout: 'Esci' },
   appearance: { light: 'Chiaro', dark: 'Scuro' },
   auth: {
@@ -290,7 +367,83 @@ const itIT: MessageSchema = {
     transactions: 'Transazioni',
     roles: 'Ruoli'
   },
-  profile: { title: 'Profilo', userData: 'Dati Utente', name: 'Nome', email: 'E‑mail' },
+  profile: {
+    title: 'Profilo',
+    subtitle: 'Personalizza preferenze e sicurezza dell’account',
+    labels: { notAvailable: 'Non disponibile' },
+    overview: {
+      title: 'Panoramica account',
+      lastAccess: 'Ultimo accesso',
+      memberSince: 'Membro dal',
+      currentPlan: 'Piano attuale',
+      currentBusiness: 'Azienda',
+      roleFallback: 'Membro',
+      trialPlan: 'Periodo di prova'
+    },
+    session: {
+      title: 'Dati della sessione',
+      subtitleEmpty: 'Nessun tenant selezionato',
+      refresh: 'Aggiorna contesto',
+      forceRefresh: 'Forza sincronizzazione',
+      business: 'Azienda',
+      unit: 'Unità',
+      permissions: 'Permessi',
+      statusLabel: 'Stato: {status}',
+      lastSync: 'Ultima sincronizzazione: {date}',
+      neverSynced: 'Mai sincronizzato',
+      unknownBusiness: 'Azienda senza nome'
+    },
+    security: {
+      title: 'Sicurezza e accessi',
+      lastPasswordChange: 'Ultimo cambio password',
+      activeSessions: 'Sessioni attive',
+      activeSessionsDescription: 'Sessioni web e integrazioni',
+      changePassword: 'Cambia password',
+      revokeSessions: 'Revoca sessioni'
+    },
+    preferences: {
+      title: 'Preferenze personali',
+      subtitle: 'Lingua, densità e tema',
+      appearanceLabel: 'Modalità di visualizzazione',
+      appearance: {
+        options: {
+          system: 'Segui il sistema',
+          light: 'Chiaro',
+          dark: 'Scuro'
+        }
+      },
+      densityLabel: 'Densità layout',
+      density: {
+        compact: 'Compatta (liste e tabelle strette)',
+        cozy: 'Confortevole (spaziatura predefinita)'
+      },
+      toggleDensity: 'Alterna densità',
+      localeLabel: 'Lingua dell’interfaccia',
+      localeHint: 'Si applica a tutto il prodotto'
+    },
+    notifications: {
+      title: 'Notifiche',
+      subtitle: 'Controlla avvisi email e push',
+      items: {
+        security: 'Avvisi di sicurezza',
+        securityDesc: 'Tentativi di login, password e modifiche MFA.',
+        product: 'Novità prodotto',
+        productDesc: 'Aggiornamenti roadmap e release.',
+        reminders: 'Promemoria operativi',
+        remindersDesc: 'Avvisi quotidiani su agende e pazienti.',
+        marketing: 'Suggerimenti marketing',
+        marketingDesc: 'Playbook di crescita e fatturato.'
+      }
+    },
+    integrations: {
+      title: 'Integrazioni e token',
+      subtitle: 'Gestisci token personali e chiavi',
+      graphqlDesc: 'Token per uso personale nel GraphQL Playground.',
+      webhookDesc: 'Firma utilizzata per validare i webhook.',
+      copyToken: 'Copia token',
+      emptyState: 'Genera un token per automazioni o BI esterni.'
+    }
+  },
   patients: {
     title: 'Pazienti',
     subtitle: 'Gestisci registro e cronologia dei pazienti',
@@ -507,7 +660,7 @@ const itIT: MessageSchema = {
   },
   dashboard: {
     title: 'Dashboard',
-    subtitle: 'Panoramica di metriche e prestazioni',
+    subtitle: 'Panoramica della tua clinica estetica',
     cards: {
       monthlyRevenue: 'Ricavi Mensili',
       appointments: 'Appuntamenti',
@@ -521,12 +674,42 @@ const itIT: MessageSchema = {
       cancelled: 'Annullati',
       rescheduled: 'Riprogrammati'
     },
-    lineTitle: 'Ricavi per Mese',
-    lineSubtitle: 'Evoluzione mensile',
-    donutTitle: 'Servizi',
-    donutSubtitle: 'Distribuzione dei servizi',
-    barTitle: 'Appuntamenti per Giorno',
-    barSubtitle: 'Confermati e Assenti per giorno',
+    tabs: {
+      title: 'Playground delle schede',
+      subtitle: 'Configura varianti di navigazione',
+      centered: 'centrata',
+      animated: 'animata',
+      count: 'Quantità',
+      disableTab2: 'Disabilita scheda 2',
+      tab: 'Scheda',
+      content: 'Contenuto',
+      presetDashboard: 'Dashboard',
+      presetCardVertical: 'Card verticale',
+      presetMany: 'Molte schede',
+      presetCentered: 'Linea centrata'
+    },
+    tags: {
+      title: 'Playground di Tag & Badge',
+      subtitle: 'Personalizza esempi visivi',
+      tagText: 'Testo del tag',
+      closable: 'chiudibile',
+      dot: 'punto',
+      count: 'conteggio',
+      overflowCount: 'limite extra',
+      previewTag: 'Tag di esempio',
+      previewBadge: 'Badge di esempio',
+      badgeTarget: 'Target del badge',
+      status: 'Stato',
+      presetSuccess: 'Successo',
+      presetWarningDot: 'Avviso con punto',
+      presetCounter: 'Contatore 120/99'
+    },
+    lineTitle: 'Ricavi vs Appuntamenti',
+    lineSubtitle: 'Evoluzione mensile di ricavi e procedure',
+    donutTitle: 'Procedure più eseguite (quantità)',
+    donutSubtitle: 'Distribuzione per tipo di procedura',
+    barTitle: 'Appuntamenti della settimana',
+    barSubtitle: 'Confermati vs Assenti al giorno',
     points: 'pt',
     upTo: 'fino a',
     forecast: 'previsione',
@@ -536,23 +719,23 @@ const itIT: MessageSchema = {
     viewType: 'Tipo di visualizzazione',
     perPatient: 'per paziente',
     lineTitle: 'Evoluzione di Ricavi e Appuntamenti',
-    lineSubtitle: 'Analisi dettagliata degli ultimi 6 mesi',
+    lineSubtitle: 'Dettaglio degli ultimi 6 mesi',
     nextBirthdays: 'Prossimi Compleanni',
-    nextBirthdaysSubtitle: 'Elenco dei compleanni prossimi',
+    nextBirthdaysSubtitle: 'Elenco dei compleanni in arrivo',
     emptyTitle: 'Niente qui!',
     emptyDesc: 'Nessun compleanno in questo periodo',
     financeBalance: 'Bilancio Finanziario',
-    financeBalanceSubtitle: 'Riepilogo finanziario mensile',
+    financeBalanceSubtitle: 'Riepilogo annuale di entrate e uscite',
     currentBalance: 'Saldo Attuale',
     income: 'Entrate',
     expenses: 'Uscite',
     balance: 'Saldo',
     cashflowTitle: 'Flusso di Cassa',
-    cashflowSubtitle: 'Entrate e uscite mensili',
-    donutTitle: 'Distribuzione per Categoria',
-    donutSubtitle: 'Procedure più eseguite',
+    cashflowSubtitle: 'Sintesi annuale del flusso',
+    donutTitle: 'Procedure più eseguite',
+    donutSubtitle: 'Analisi dettagliata per tipo',
     lastAppointments: 'Ultimi appuntamenti',
-    lastAppointmentsSubtitle: 'Segui gli ultimi appuntamenti',
+    lastAppointmentsSubtitle: 'Stato e valori degli appuntamenti',
     viewFull: 'Vista Completa',
     viewCompact: 'Vista Compatta',
     unknown: 'Sconosciuto'
