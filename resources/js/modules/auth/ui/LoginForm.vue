@@ -147,6 +147,19 @@ async function submit()   {
   }
 }
 
+function resolveBackendUrl() {
+  const envUrl = (import.meta.env as any)?.VITE_BACKEND_URL
+  if (typeof envUrl === 'string' && envUrl.trim().length > 0) {
+    return envUrl.replace(/\/$/, '')
+  }
+  if (typeof window !== 'undefined') {
+    const origin = window.location.origin
+    if (origin.includes(':5173')) return origin.replace(':5173', ':8000')
+    return origin
+  }
+  return 'http://localhost:8000'
+}
+
 async function createWebSession(email: string, password: string, slug?: string) {
   try {
     function getCookie(name: string) {
@@ -155,12 +168,14 @@ async function createWebSession(email: string, password: string, slug?: string) 
       if (parts.length === 2) return parts.pop()!.split(';').shift() || ''
       return ''
     }
-    await fetch('/sanctum/csrf-cookie', { method: 'GET', credentials: 'same-origin' })
+    const backendUrl = resolveBackendUrl()
+    const baseHeaders = { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+    await fetch(`${backendUrl}/sanctum/csrf-cookie`, { method: 'GET', credentials: 'include', headers: baseHeaders })
     const xsrf = typeof document !== 'undefined' ? decodeURIComponent(getCookie('XSRF-TOKEN')) : ''
-    await fetch('/login', {
+    await fetch(`${backendUrl}/login`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf || '', 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
-      credentials: 'same-origin',
+      headers: { ...baseHeaders, 'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf || '' },
+      credentials: 'include',
       body: JSON.stringify({ username: email, password, slug })
     })
   } catch (e) {
