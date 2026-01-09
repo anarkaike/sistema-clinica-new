@@ -46,14 +46,6 @@ const emit = defineEmits(['edit-click', 'delete-click', 'view-click', 'dashboard
 const expanded = ref({})
 const { t } = useI18n()
 
-watch(() => props.businessId, (bid) => {
-  console.log('[ListUsers] businessId changed:', bid)
-}, { immediate: true })
-
-watch(items, (list) => {
-  console.log('[ListUsers] items updated:', list.length)
-}, { immediate: true, deep: true })
-
 const editClick = (u) => emit('edit-click', u)
 const deleteClick = (u) => emit('delete-click', u)
 const viewClick = (u) => emit('view-click', u)
@@ -76,6 +68,14 @@ const { items } = useFilteredPagedList(records, {
   matchFn: userMatches,
   scopeFn: (arr, bid) => scopeByBusiness(arr, bid)
 })
+
+watch(() => props.businessId, (bid) => {
+  console.log('[ListUsers] businessId changed:', bid)
+}, { immediate: true })
+
+watch(items, (list) => {
+  console.log('[ListUsers] items updated:', list.length)
+}, { immediate: true, deep: true })
 
 watch([() => props.businessId, params], () => { try { query.refetch?.() } catch {} }, { immediate: true })
 </script>

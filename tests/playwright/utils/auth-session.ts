@@ -165,12 +165,13 @@ export async function ensureAuthenticated(
 
   // Realizar login
   try {
-    await login(
-      page,
-      finalCredentials.email,
-      finalCredentials.password,
-      finalCredentials.slug
-    );
+    await login(page, {
+      credentials: {
+        email: finalCredentials.email,
+        password: finalCredentials.password
+      },
+      slug: finalCredentials.slug
+    });
 
     // Aguardar navegação completa em vez de waits fixos
     const urlPattern = /\/(dashboard|services|pacientes|users)/;

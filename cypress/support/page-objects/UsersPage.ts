@@ -479,7 +479,8 @@ export class UsersPage extends BasePage {
      * Verifica stats cards
      */
     assertStatsCardsVisible(): void {
-        cy.get(this.selectors.statsCard).should('have.length.at.least', 1);
+        cy.contains(/Usuários Ativos/i, { timeout: 20000 }).should('exist');
+        cy.contains(/Usuários Inativos/i, { timeout: 20000 }).should('exist');
     }
 
     /**
