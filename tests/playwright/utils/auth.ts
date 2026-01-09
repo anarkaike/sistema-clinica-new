@@ -11,10 +11,15 @@ import { promises as fs } from 'fs';
  */
 export async function login(
   page: Page,
-  email: string,
-  password: string,
-  slug?: string
+  options: {
+    credentials: { email: string; password: string };
+    slug?: string;
+    onDashboard?: () => Promise<void>;
+    onError?: (error: any) => Promise<void>;
+  }
 ): Promise<void> {
+  const { credentials, slug } = options;
+  const { email, password } = credentials;
   console.log(`[AUTH] Starting login for email: ${email}, slug: ${slug || 'none'}`);
 
   const loginUrl = slug ? `/${slug}/login` : '/login';

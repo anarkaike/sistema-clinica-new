@@ -115,7 +115,7 @@ export default defineConfig({
                     // Otimizações de performance para Chrome
                     launchOptions.args.push('--disable-dev-shm-usage');
                     launchOptions.args.push('--disable-gpu');
-                    launchOptions.args.push('--no-sandbox');
+                    // --no-sandbox não é suportado no macOS 25.2+, removido
                     launchOptions.args.push('--disable-extensions');
 
                     // Reutilizar perfil do Chrome do desenvolvedor (se configurado)

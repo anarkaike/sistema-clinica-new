@@ -60,8 +60,8 @@ export class LoginPage {
   /**
    * Retorna o locator do link "Esqueci a senha"
    */
-  get forgotPasswordLink(): Locator {
-    return this.page.locator('[data-cy="login-forgot-password"]');
+  private get forgotPasswordLink(): Locator {
+    return this.page.locator('[data-cy="login-forgot-password"], a:has-text("Esqueceu a senha?"), a:has-text("Forgot password?")').first();
   }
 
   /**
@@ -139,7 +139,7 @@ export class LoginPage {
    * Clica no link "Esqueci a senha"
    */
   async clickForgotPasswordLink(): Promise<void> {
-    await this.forgotPasswordLink.click();
+    await this.forgotPasswordLink.click({ timeout: 10000 });
     await waitForInertiaNavigation(this.page);
   }
 
@@ -196,4 +196,3 @@ export class LoginPage {
     return null;
   }
 }
-
