@@ -22,6 +22,7 @@ export default defineConfig({
     isolate: true, // Isolamento para evitar conflitos com mocks
     // Configuração de cobertura otimizada
     coverage: {
+      provider: 'istanbul',
       enabled: !!process.env.COVERAGE,
       reporter: ['text', 'json', 'html'],
       exclude: [

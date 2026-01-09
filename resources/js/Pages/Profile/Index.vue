@@ -21,14 +21,14 @@
     <template #body-content>
       <div class="col-span-12 xl:col-span-4 space-y-3">
         <Card :title="t('profile.overview.title')" appearance="solid" variant="violet">
-          <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-4 profile-overview-card">
             <div class="flex items-center gap-4">
               <div class="h-16 w-16 rounded-full bg-violet-100 text-violet-700 flex items-center justify-center text-2xl font-semibold">
                 {{ userInitials }}
               </div>
               <div class="min-w-0">
                 <p class="text-lg font-semibold truncate">{{ displayName }}</p>
-                <p class="text-sm text-neutral-500 truncate">{{ displayEmail }}</p>
+                <p class="text-sm text-white/80 truncate">{{ displayEmail }}</p>
                 <div class="flex flex-wrap gap-1 mt-2">
                   <span class="badge badge--outline">
                     {{ roleLabel }}
@@ -237,6 +237,7 @@ import Card from '@components/ui/Card.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
 import Icon from '@components/ui/Icon.vue'
+import TooltipInfo from '@components/ui/TooltipInfo.vue'
 import { useLayoutDensity } from '@composables/layoutDensity'
 import { useAuthStore } from '@stores/auth'
 import { useThemeStore } from '@stores/theme'
@@ -355,6 +356,12 @@ const notificationList = computed(() => [
   }
 ])
 
+function tooltip(key) {
+  return {
+    title: t(`profile.tooltips.${key}.title`),
+    description: t(`profile.tooltips.${key}.description`)
+  }
+}
 const integrationList = computed(() => [
   {
     name: 'GraphQL Personal Token',
@@ -440,6 +447,21 @@ onMounted(() => {
 }
 .badge--green {
   @apply border-emerald-200 text-emerald-700 bg-emerald-50;
+}
+.profile-overview-card {
+  @apply text-white;
+}
+.profile-overview-card .info-line__label {
+  @apply text-[11px] tracking-wide uppercase text-white/60;
+}
+.profile-overview-card .info-line__value {
+  @apply text-sm font-semibold text-white;
+}
+.profile-overview-card .badge--outline {
+  @apply border-white/30 text-white bg-white/10;
+}
+.profile-overview-card .badge--green {
+  @apply border-emerald-200/50 text-emerald-50 bg-emerald-600/70;
 }
 .info-line {
   @apply flex flex-col;

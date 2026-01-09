@@ -82,7 +82,7 @@ if (typeof globalThis.Intl === 'undefined') {
 }
 
 if (!Intl.DateTimeFormat) {
-  Intl.DateTimeFormat = class {
+  const MockDateTimeFormat = class {
     constructor(locale?: string, options?: any) {
       this.locale = locale || 'en'
       this.options = options || {}
@@ -105,11 +105,17 @@ if (!Intl.DateTimeFormat) {
         now: () => Date.now()
       }
     }
-  } as Intl.DateTimeFormat as any
+  }
+
+  Object.defineProperty(Intl, 'DateTimeFormat', {
+    configurable: true,
+    writable: true,
+    value: MockDateTimeFormat as unknown as typeof Intl.DateTimeFormat
+  })
 }
 
 if (!Intl.NumberFormat) {
-  Intl.NumberFormat = class {
+  const MockNumberFormat = class {
     constructor(locale?: string, options?: any) {
       this.locale = locale || 'en'
       this.options = options || {}
@@ -125,11 +131,17 @@ if (!Intl.NumberFormat) {
         numberingSystem: 'latn'
       }
     }
-  } as Intl.NumberFormat as any
+  }
+
+  Object.defineProperty(Intl, 'NumberFormat', {
+    configurable: true,
+    writable: true,
+    value: MockNumberFormat as unknown as typeof Intl.NumberFormat
+  })
 }
 
 if (!Intl.RelativeTimeFormat) {
-  Intl.RelativeTimeFormat = class {
+  const MockRelativeTimeFormat = class {
     constructor(locale?: string, options?: any) {
       this.locale = locale
       this.options = options
@@ -142,7 +154,20 @@ if (!Intl.RelativeTimeFormat) {
     formatToParts(value: number, unit: Intl.RelativeTimeFormatUnit) {
       return [{ type: 'literal', value: this.format(value, unit) }]
     }
-  } as Intl.RelativeTimeFormat as any
+    resolvedOptions() {
+      return {
+        locale: this.locale,
+        numberingSystem: 'latn',
+        style: this.options?.style || 'long'
+      }
+    }
+  }
+
+  Object.defineProperty(Intl, 'RelativeTimeFormat', {
+    configurable: true,
+    writable: true,
+    value: MockRelativeTimeFormat as unknown as typeof Intl.RelativeTimeFormat
+  })
 }
 
 // Mock global de IndexedDB para ambiente de teste (jsdom não tem IndexedDB nativo)
