@@ -37,10 +37,10 @@
       />
     </template>
     <template #pre-body-content>
-      <StatCard class="col-span-12 md:col-span-3" title="Usuários Ativos" delta-sufix=" usuários inativos" :value="20" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard class="col-span-12 md:col-span-3" title="Usuários Inativos" delta-sufix=" usuários inativos" :value="5" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard class="col-span-12 md:col-span-3" title="Profissionais" delta-sufix=" usuários inativos" :value="15" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard class="col-span-12 md:col-span-3" title="Recepcionistas" delta-sufix=" usuários inativos" :value="3" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Usuários Ativos" delta-sufix=" usuários inativos" :value="usersStats.ativos" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Usuários Inativos" delta-sufix=" usuários inativos" :value="usersStats.inativos" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Profissionais" delta-sufix=" usuários inativos" :value="usersStats.profissionais" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Recepcionistas" delta-sufix=" usuários inativos" :value="usersStats.recepcionistas" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <div class="card-lg" data-cy="users-list-wrapper">
@@ -114,18 +114,34 @@ const { filterCounts }                    = useFilterCounts({
 // 📊 Estatísticas Dinâmicas dos Usuários
 const usersStats = computed(() => {
   const allUsers = Array.from(records.value.values())
-  const businessUsers = allUsers.filter(user => user.business_id === businessId.value)
+
+  // Filtrar usuários pelo business atual
+  const businessUsers = allUsers.filter(user => {
+    // Verificar diferentes possíveis estruturas de business_id
+    return user.business_id === businessId.value ||
+           user.businessId === businessId.value ||
+           user.membership?.business_id === businessId.value
+  })
 
   const ativos = businessUsers.filter(user => user.is_active !== false).length
   const inativos = businessUsers.filter(user => user.is_active === false).length
-  const profissionais = businessUsers.filter(user =>
-    user.role?.toLowerCase().includes('profissional') ||
-    user.role?.toLowerCase().includes('professional')
-  ).length
-  const recepcionistas = businessUsers.filter(user =>
-    user.role?.toLowerCase().includes('recepcionista') ||
-    user.role?.toLowerCase().includes('receptionist')
-  ).length
+
+  // Verificar roles em diferentes campos possíveis
+  const profissionais = businessUsers.filter(user => {
+    const role = user.role || user.membership?.role || ''
+    return typeof role === 'string' && (
+      role.toLowerCase().includes('profissional') ||
+      role.toLowerCase().includes('professional')
+    )
+  }).length
+
+  const recepcionistas = businessUsers.filter(user => {
+    const role = user.role || user.membership?.role || ''
+    return typeof role === 'string' && (
+      role.toLowerCase().includes('recepcionista') ||
+      role.toLowerCase().includes('receptionist')
+    )
+  }).length
 
   return {
     ativos,
