@@ -7,9 +7,9 @@ const envWorkerCount = process.env.PLAYWRIGHT_WORKERS
   ? Math.max(1, Number.parseInt(process.env.PLAYWRIGHT_WORKERS, 10) || 1)
   : undefined;
 // Workers configuráveis: agora suportamos paralelização com Postgres
-// SQLite: 1 worker (não suporta concorrência)
-// Postgres: 2-4 workers (suporta múltiplas conexões com transactions)
-const defaultWorkers = envWorkerCount || (process.env.DB_CONNECTION === 'pgsql' ? 2 : 1);
+// Como migramos para Postgres local, sempre usar 2 workers por padrão
+// Para ajustar, use PLAYWRIGHT_WORKERS=N
+const defaultWorkers = envWorkerCount || 2;
 const serverHost = process.env.PLAYWRIGHT_SERVER_HOST || 'localhost';
 const serverPort = Number.parseInt(process.env.PLAYWRIGHT_SERVER_PORT || '8000', 10);
 const serverUrl = `http://${serverHost}:${serverPort}`;

@@ -147,8 +147,18 @@ async function submit()   {
         await Promise.all([bizStore.persistNow(), buStore.persistNow()].map(p => p.catch(() => {})))
       } catch {}
       error.value = ''
-      await createWebSession(form.email, form.password, props.slug)
-      router.visit('/dashboard')
+      // Criar sessão web e navegar para dashboard
+      const webSessionCreated = await createWebSession(form.email, form.password, props.slug)
+      if (webSessionCreated) {
+        // Se createWebSession seguiu o redirect, não precisamos fazer nada
+        // Caso contrário, forçar navegação
+        if (window.location.pathname !== '/dashboard') {
+          router.visit('/dashboard')
+        }
+      } else {
+        // Fallback: sempre tentar navegar
+        router.visit('/dashboard')
+      }
     } else {
       error.value = t('auth.loginFailed') as string
     }
@@ -170,7 +180,7 @@ function resolveBackendUrl() {
   return 'http://localhost:8000'
 }
 
-async function createWebSession(email: string, password: string, slug?: string) {
+async function createWebSession(email: string, password: string, slug?: string): Promise<boolean> {
   try {
     function getCookie(name: string) {
       const value = `; ${document.cookie}`
@@ -182,14 +192,23 @@ async function createWebSession(email: string, password: string, slug?: string) 
     const baseHeaders = { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
     await fetch(`${backendUrl}/sanctum/csrf-cookie`, { method: 'GET', credentials: 'include', headers: baseHeaders })
     const xsrf = typeof document !== 'undefined' ? decodeURIComponent(getCookie('XSRF-TOKEN')) : ''
-    await fetch(`${backendUrl}/login`, {
+    const response = await fetch(`${backendUrl}/login`, {
       method: 'POST',
       headers: { ...baseHeaders, 'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf || '' },
       credentials: 'include',
+      redirect: 'manual', // Não seguir redirects automaticamente
       body: JSON.stringify({ username: email, password, slug })
     })
+
+    // Verificar se houve redirect (302)
+    if (response.type === 'opaqueredirect' || response.status === 302) {
+      return true // Sessão web criada com sucesso
+    }
+
+    return response.ok
   } catch (e) {
     console.error('[LoginForm] Erro em createWebSession:', e)
+    return false
   }
 }
 </script>
