@@ -144,52 +144,11 @@ export async function createMembership(
       return membership;
     }
   } catch (error) {
-    // Fallback: usar tinker
-  }
-
-  // Fallback: usar tinker
-  const phpCode = `
-    use App\\Models\\Membership;
-    use App\\Models\\Role;
-    \$role = Role::first() ?? Role::factory()->create();
-    \$membership = Membership::factory()->create([
-      'user_id' => ${userId},
-      'business_id' => ${businessId},
-      'business_unit_id' => ${options.business_unit_id || 'null'},
-      'role_id' => ${options.role_id || '$role->role_id'},
-      'status' => 'active',
-    ]);
-    echo json_encode([
-      'membership_id' => \$membership->membership_id,
-      'user_id' => \$membership->user_id,
-      'business_id' => \$membership->business_id,
-      'business_unit_id' => \$membership->business_unit_id,
-      'role_id' => \$membership->role_id,
-    ]);
-  `;
-
-  const { execSync } = await import('child_process');
-  try {
-    // Usar artisan tinker diretamente (sem Docker)
-    const result = execSync(
-      `php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
-      { cwd: process.cwd(), encoding: 'utf-8', env: { ...process.env } }
-    );
-
-    // Extrair JSON da saída (pode ter output extra do tinker)
-    const jsonMatch = result.match(/\{[^}]+\}/);
-    if (!jsonMatch) {
-      throw new Error('Não foi possível extrair JSON da saída do tinker');
-    }
-    const membership = JSON.parse(jsonMatch[0]);
-    if (cleanup && membership?.membership_id) {
-      cleanup.register('memberships', membership.membership_id);
-    }
-    return membership;
-  } catch (error: any) {
-    logger.warn(`Erro ao criar membership via tinker: ${error.message}`);
+    logger.warn(`[TENANT] Falha ao criar membership via API: ${error instanceof Error ? error.message : String(error)}`);
     throw error;
   }
+
+  throw new Error('Não foi possível criar membership via rota de teste');
 }
 
 /**

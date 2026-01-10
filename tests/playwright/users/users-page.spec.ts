@@ -18,18 +18,19 @@ test.describe('Gestão completa de usuários na plataforma', () => {
         // Navigate to /users with retry
         let attempts = 0;
         while (attempts < 3) {
-            await page.goto('http://localhost:8000/users', { waitUntil: 'networkidle', timeout: 30000 });
-            await page.waitForTimeout(2000);
+            await page.goto('http://localhost:8000/users', { waitUntil: 'domcontentloaded', timeout: 15000 });
 
-            const currentUrl = page.url();
-            if (currentUrl.includes('/users')) {
+            // Aguardar URL mudar ou título aparecer
+            try {
+                await page.waitForURL('**/users', { timeout: 5000 });
                 break;
+            } catch {
+                attempts++;
             }
-            attempts++;
         }
 
-        // Wait for page to fully load
-        await page.waitForTimeout(1500);
+        // Aguardar página estar pronta (título visível)
+        await expect(page.locator('text=/Usuários|Users/i')).toBeVisible({ timeout: 10000 });
     });
 
     test.describe('Carregamento inicial e elementos estruturais da página', () => {
@@ -130,10 +131,10 @@ test.describe('Gestão completa de usuários na plataforma', () => {
             if (itemCount > 1) {
                 const nextBtn = page.locator('.ant-pagination-item-link[aria-label*="next"], [class*="pagination-next"]');
                 await nextBtn.click();
-                await page.waitForTimeout(1000);
 
+                // Aguardar página 2 ficar ativa
                 const page2 = page.locator('.ant-pagination-item-2, .ant-pagination-item[title="2"]');
-                await expect(page2).toHaveClass(/active/);
+                await expect(page2).toHaveClass(/active/, { timeout: 5000 });
             }
         });
 
@@ -147,8 +148,7 @@ test.describe('Gestão completa de usuários na plataforma', () => {
             const option10 = page.locator('.ant-select-item-option-content:has-text("10"), [class*="option"]:has-text("10")');
             await option10.click();
 
-            await page.waitForTimeout(1000);
-
+            // Aguardar texto de paginação atualizar
             const pageText = page.locator('text=/Página \\d+ de \\d+|page|página/i');
             await expect(pageText).toBeVisible({ timeout: 10000 });
         });
@@ -188,14 +188,12 @@ test.describe('Gestão completa de usuários na plataforma', () => {
                 const modal = page.locator('.ant-modal, .ant-drawer');
                 await expect(modal).toBeVisible({ timeout: 5000 });
 
-                await page.waitForTimeout(1000);
-
                 const cancelBtn = page.locator('.ant-modal-close, [data-cy="modal-cancel"]').first();
+                await expect(cancelBtn).toBeVisible({ timeout: 3000 });
                 await cancelBtn.click({ force: true });
 
-                await page.waitForTimeout(1000);
-
-                await expect(modal).not.toBeVisible();
+                // Aguardar modal fechar (animação)
+                await expect(modal).not.toBeVisible({ timeout: 3000 });
             }
         });
     });

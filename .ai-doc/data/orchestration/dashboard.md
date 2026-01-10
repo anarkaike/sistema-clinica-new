@@ -1,7 +1,7 @@
 ---
 title: Painel de Batimentos — Orquestração de Corações
 version: 0.2.0
-updated_at: 2026-01-10T04:59:22.310Z
+updated_at: 2026-01-10T06:52:13.293Z
 ---
 
 # 📊 Dashboard — Estado dos Corações

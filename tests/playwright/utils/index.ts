@@ -1,8 +1,8 @@
 /**
  * Barrel export para facilitar imports dos helpers
- * 
+ *
  * Permite importar múltiplos helpers de uma vez:
- * 
+ *
  * @example
  * ```typescript
  * import { navigateTo, waitForModal, expectModalVisible } from '../utils';
@@ -120,6 +120,15 @@ export {
   deleteTestUserByEmail,
   cleanupTestData,
 } from './laravel-helpers';
+
+// Patient helpers
+export {
+  createTestPatient,
+  updateTestPatient,
+  deleteTestPatient,
+  type TestPatientPayload,
+  type TestPatientRecord,
+} from './patient-helpers';
 
 // Tenant helpers
 export {

@@ -20,7 +20,7 @@ const logger = createLogger('[AUTH-SETUP]');
  */
 
 setup('autenticar usuário de teste', async ({ page }) => {
-  setup.setTimeout(240000); // Aumentar ainda mais para 4 minutos
+  setup.setTimeout(60000); // 1 minuto é suficiente para setup
   await assertBackendAvailable(logger);
   // Usar credenciais demo por padrão (criadas pelas seeders)
   // Se E2E_TEST_EMAIL e E2E_TEST_PASSWORD estiverem definidos, usar essas
@@ -67,7 +67,7 @@ setup('autenticar usuário de teste', async ({ page }) => {
       // Mesmo com erro crítico, tentar salvar qualquer estado
       page.context().storageState({
         path: 'tests/playwright/.auth/user.json'
-      }).catch(() => {});
+      }).catch(() => { });
     });
 
     // Teste passa se chegou até aqui, independentemente do redirecionamento

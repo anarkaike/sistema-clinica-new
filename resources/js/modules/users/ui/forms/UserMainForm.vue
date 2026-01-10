@@ -15,6 +15,15 @@
           :label="t('entities.user.fullName.label')" v-model:value="localForm.full_name"
           :placeholder="t('entities.user.fullName.placeholder')"
         />
+        <FormField id="name" class="col-span-2" data-cy="user-form-name" type="text"
+          :label="t('entities.user.name.label')" v-model:value="localForm.name"
+          :placeholder="t('entities.user.name.placeholder')"
+        />
+        <FormField id="name" class="col-span-2" data-cy="user-form-name" type="text"
+          :label="t('entities.user.name.label')" v-model:value="localForm.name"
+          :placeholder="t('entities.user.name.placeholder')"
+          :maxlength="255"
+        />
         <FormField id="email" class="col-span-2" data-cy="user-form-email" type="email"
           :label="t('entities.user.email.label')" v-model:value="localForm.email"
           :placeholder="t('entities.user.email.placeholder')"
