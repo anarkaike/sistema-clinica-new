@@ -1344,63 +1344,63 @@ const enUS: MessageSchema = {
     theme: {
       buttons: {
         info: 'Info',
-        standardAppearance: 'Aparência padrão por função',
-        standardSubtitle: 'Estilos padrão para botões com funções específicas',
-        primary: 'Primário',
-        secondary: 'Secundário',
-        confirm: 'Confirmar',
-        warning: 'Alerta',
-        specialTitle: 'Botões com funcionalidades especiais',
-        specialSubtitle: 'Botões que permitem seleções e várias opções',
-        singleSelect: 'Seleção única',
-        multiSelect: 'Seleção múltipla'
+        standardAppearance: 'Default appearance by function',
+        standardSubtitle: 'Default styles for buttons with specific actions',
+        primary: 'Primary',
+        secondary: 'Secondary',
+        confirm: 'Confirm',
+        warning: 'Warning',
+        specialTitle: 'Buttons with special functionality',
+        specialSubtitle: 'Buttons that allow selections and multiple options',
+        singleSelect: 'Single selection',
+        multiSelect: 'Multi-selection'
       },
       gradient: {
-        result: 'Resultado:',
-        brightness: 'Brilho:',
-        saturation: 'Saturação:',
-        background: 'Fundo do degradê:',
-        addPointTitle: 'Adicionar novo ponto?',
-        addPointContent: 'Deseja adicionar um ponto em {percent}%?',
-        add: 'Adicionar',
-        deletePointTitle: 'Remover ponto?',
-        deletePointContent: 'Deseja remover o ponto em {percent}%?',
-        customizeFromBase: 'Personalizar a partir da cor base',
-        baseColor: 'Cor base:',
-        darken: 'Escurecer:',
-        lighten: 'Clarear:',
-        saturate: 'Saturar:',
-        desaturate: 'Dessaturar:'
+        result: 'Result:',
+        brightness: 'Brightness:',
+        saturation: 'Saturation:',
+        background: 'Gradient background:',
+        addPointTitle: 'Add new point?',
+        addPointContent: 'Do you want to add a point at {percent}%?',
+        add: 'Add',
+        deletePointTitle: 'Remove point?',
+        deletePointContent: 'Remove the point at {percent}%?',
+        customizeFromBase: 'Customize from base color',
+        baseColor: 'Base color:',
+        darken: 'Darken:',
+        lighten: 'Lighten:',
+        saturate: 'Saturate:',
+        desaturate: 'Desaturate:'
       },
       types: {
-        consultation: 'Consulta',
-        procedure: 'Procedimento'
+        consultation: 'Consultation',
+        procedure: 'Procedure'
       },
       categories: {
-        promotions: 'Promoções',
-        news: 'Novidades',
-        aesthetic: 'Estética',
-        surgery: 'Cirurgia',
-        derm: 'Dermatologia'
+        promotions: 'Promotions',
+        news: 'News',
+        aesthetic: 'Aesthetic',
+        surgery: 'Surgery',
+        derm: 'Dermatology'
       },
       appearance: {
-        light: 'Claro',
-        dark: 'Escuro',
-        highContrast: 'Alto Contraste',
-        christmas: 'Natal',
-        newYear: 'Ano Novo'
+        light: 'Light',
+        dark: 'Dark',
+        highContrast: 'High Contrast',
+        christmas: 'Christmas',
+        newYear: 'New Year'
       }
     },
     metrics: {
       cards: {
-        totalRevenue: 'Faturamento Total',
-        recurringRevenue: 'Receita Recorrente',
-        averageTicket: 'Ticket Médio',
-        growth: 'Crescimento',
-        newRevenue: 'Receita Nova',
-        conversion: 'Conversão',
-        pendingValue: 'Valor Pendente',
-        profitMargin: 'Margem de Lucro',
+        totalRevenue: 'Total Revenue',
+        recurringRevenue: 'Recurring Revenue',
+        averageTicket: 'Average Ticket',
+        growth: 'Growth',
+        newRevenue: 'New Revenue',
+        conversion: 'Conversion',
+        pendingValue: 'Pending Amount',
+        profitMargin: 'Profit Margin',
         totalAppointments: 'Total Appointments',
         confirmationRate: 'Confirmation Rate',
         noShowRate: 'No-Show Rate',
@@ -1410,17 +1410,17 @@ const enUS: MessageSchema = {
         occupancyRate: 'Occupancy Rate',
         avgTimePerConsult: 'Average Time/Consult'
       },
-      donutTitle: 'Métodos de Pagamento',
-      donutSubtitle: 'Distribuição por método',
-      recentTransactions: 'Transações Recentes',
-      recentSubtitle: 'Últimos movimentos',
-      seeAll: 'Ver todos',
-      patient: 'Paciente',
+      donutTitle: 'Payment Methods',
+      donutSubtitle: 'Distribution by method',
+      recentTransactions: 'Recent Transactions',
+      recentSubtitle: 'Latest movements',
+      seeAll: 'See all',
+      patient: 'Patient',
       series: {
-        recurring: 'Recorrente',
-        new: 'Nova',
-        revenue: 'Faturamento',
-        sessions: 'Sessões',
+        recurring: 'Recurring',
+        new: 'New',
+        revenue: 'Revenue',
+        sessions: 'Sessions',
         appointments: 'Appointments',
         confirmed: 'Confirmed',
         noShow: 'No-Show',
@@ -1428,60 +1428,60 @@ const enUS: MessageSchema = {
         rescheduled: 'Reschedules'
       },
       paymentMethods: {
-        credit_card: 'Cartão de Crédito',
+        credit_card: 'Credit Card',
         pix: 'Pix'
       },
       deltaSuffix: 'p.p. vs previous week',
       recentAppointments: 'Recent Appointments',
-      title: 'Métricas operacionais',
-      subtitle: 'Monitore o desempenho operacional da clínica',
-      areaTitle: 'Receita Recorrente vs Nova',
-      areaSubtitle: 'Evolução por tipo',
-      barTitle: 'Receita por Procedimento',
-      barSubtitle: 'Receita e sessões por tipo'
+      title: 'Operational metrics',
+      subtitle: 'Monitor the clinic’s operational performance',
+      areaTitle: 'Recurring vs New Revenue',
+      areaSubtitle: 'Evolution by type',
+      barTitle: 'Revenue by Procedure',
+      barSubtitle: 'Revenue and sessions by type'
     },
     experience: {
       actions: {
         feedback: 'Feedback',
-        npsSurvey: 'Pesquisa NPS'
+        npsSurvey: 'NPS Survey'
       },
       item: {
-        patient: 'Paciente'
+        patient: 'Patient'
       },
-      title: 'Experiência do Paciente',
-      subtitle: 'Métricas de satisfação e relacionamento com pacientes',
+      title: 'Patient Experience',
+      subtitle: 'Satisfaction metrics and patient relationships',
       cards: {
-        npsScore: 'Pontuação NPS',
-        returnRate: 'Taxa de Retorno',
-        averageRating: 'Avaliação Média',
-        recommendations: 'Recomendações',
-        newPatients: 'Novos Pacientes',
-        responseTime: 'Tempo de Resposta',
-        complaints: 'Reclamações',
-        loyalty: 'Fidelização'
+        npsScore: 'NPS Score',
+        returnRate: 'Return Rate',
+        averageRating: 'Average Rating',
+        recommendations: 'Recommendations',
+        newPatients: 'New Patients',
+        responseTime: 'Response Time',
+        complaints: 'Complaints',
+        loyalty: 'Loyalty'
       },
-      deltaSuffix: 'pontos',
-      metricsUnavailable: 'métrica indisponível',
-      lineTitle: 'Evolução do NPS',
-      lineSubtitle: 'Score NPS mensal de satisfação',
-      donutTitle: 'Origem dos Pacientes',
-      donutSubtitle: 'Como os pacientes nos encontram',
+      deltaSuffix: 'points',
+      metricsUnavailable: 'metric unavailable',
+      lineTitle: 'NPS Evolution',
+      lineSubtitle: 'Monthly satisfaction NPS score',
+      donutTitle: 'Patient Origin',
+      donutSubtitle: 'How patients find us',
       categorySatisfaction: {
-        title: 'Satisfação por Categoria',
-        subtitle: 'Distribuição de satisfação por categoria',
-        emptyText: 'Estrutura disponível aguardando categorização de feedbacks',
-        linkNote: 'As categorias de satisfação ainda não possuem dados estruturados. Ver estudos em: {path}.'
+        title: 'Satisfaction by Category',
+        subtitle: 'Satisfaction distribution by category',
+        emptyText: 'Structure available while waiting for feedback categorization',
+        linkNote: 'Satisfaction categories do not yet have structured data. See studies at: {path}.'
       },
       recentFeedbacks: {
-        title: 'Feedbacks Recentes',
-        subtitle: 'Últimos feedbacks de satisfação'
+        title: 'Recent Feedback',
+        subtitle: 'Latest satisfaction feedback'
       },
-      seeAll: 'Ver Todos',
+      seeAll: 'See All',
       badge: {
-        procedure: 'Procedimento'
+        procedure: 'Procedure'
       },
       feedback: {
-        sampleExcellentResults: 'Experiência excelente, resultados perceptíveis.'
+        sampleExcellentResults: 'Excellent experience, noticeable results.'
       }
     },
     lookups: {
@@ -1490,21 +1490,21 @@ const enUS: MessageSchema = {
         completed: 'Completed',
         canceled: 'Canceled',
         no_show: 'No-Show',
-        confirmed: 'Confirmado',
-        pending: 'Pendente'
+        confirmed: 'Confirmed',
+        pending: 'Pending'
       },
       patient_origin: {
         google_ads: 'Google Ads',
         instagram: 'Instagram',
         facebook: 'Facebook',
         whatsapp: 'WhatsApp',
-        events: 'Eventos',
-        indication: 'Indicações',
-        google_search: 'Google/Pesquisa',
-        social_media: 'Redes Sociais',
-        partnerships: 'Parcerias',
-        website: 'Site',
-        others: 'Outros'
+        events: 'Events',
+        indication: 'Referrals',
+        google_search: 'Google/Search',
+        social_media: 'Social Media',
+        partnerships: 'Partnerships',
+        website: 'Website',
+        others: 'Others'
       },
       status: {
         active: 'Active',
@@ -1570,48 +1570,48 @@ const enUS: MessageSchema = {
         inactive: 'Inactive'
       },
       user_status: {
-        active: 'Ativo',
-        inactive: 'Inativo'
+        active: 'Active',
+        inactive: 'Inactive'
       }
     },
     reports: {
       procedures: {
         botox: 'Botox',
         modeladora360: 'Modeladora 360',
-        consultaPreventiva: 'Consulta Preventiva',
-        limpezaPele: 'Limpeza de Pele',
-        drenagemLinfatica: 'Drenagem Linfática',
-        massagemRelaxante: 'Massagem Relaxante'
+        consultaPreventiva: 'Preventive Consultation',
+        limpezaPele: 'Skin Cleaning',
+        drenagemLinfatica: 'Lymphatic Drainage',
+        massagemRelaxante: 'Relaxing Massage'
       },
       paymentMethods: {
         pix: 'Pix',
-        credit_card: 'Cartão de Crédito'
+        credit_card: 'Credit Card'
       },
       topBadge: 'Top',
-      exportPdf: 'Exportar PDF',
-      title: 'Relatórios',
-      subtitle: 'Análises e exportações',
+      exportPdf: 'Export PDF',
+      title: 'Reports',
+      subtitle: 'Analysis and exports',
       cards: {
-        totalRevenue: 'Receita Total',
-        appointments: 'Agendamentos',
-        newPatients: 'Novos Pacientes',
-        averageTicket: 'Ticket Médio'
+        totalRevenue: 'Total Revenue',
+        appointments: 'Appointments',
+        newPatients: 'New Patients',
+        averageTicket: 'Average Ticket'
       },
-      areaTitle: 'Receita Mensal',
-      areaSubtitle: 'Evolução por mês',
-      donutTitle: 'Procedimentos',
-      donutSubtitle: 'Distribuição de procedimentos',
-      topProcedures: 'Top Procedimentos',
-      topProceduresSubtitle: 'Mais realizados',
-      barTitle: 'Quantidade por Mês',
-      barSubtitle: 'Total mensal',
+      areaTitle: 'Monthly Revenue',
+      areaSubtitle: 'Month-by-month evolution',
+      donutTitle: 'Procedures',
+      donutSubtitle: 'Procedure distribution',
+      topProcedures: 'Top Procedures',
+      topProceduresSubtitle: 'Most performed',
+      barTitle: 'Quantity per Month',
+      barSubtitle: 'Monthly total',
       series: {
-        revenue: 'Faturamento',
-        sessions: 'Sessões',
-        recurring: 'Recorrente',
-        new: 'Nova'
+        revenue: 'Revenue',
+        sessions: 'Sessions',
+        recurring: 'Recurring',
+        new: 'New'
       },
-      performedCount: '{count} procedimentos realizados'
+      performedCount: '{count} procedures performed'
     },
     Commons: {
       button: {
@@ -1636,30 +1636,30 @@ const enUS: MessageSchema = {
         inicial_circular: 'Circular initial',
         imagem_grande: 'Large image',
         emoji_pequeno: 'Small emoji',
-        aplicar: 'Aplicar',
-        editar: 'Editar',
-        ver: 'Ver',
-        salvar: 'Salvar',
-        restaurar_padroes: 'Restaurar Padrões'
+        aplicar: 'Apply',
+        editar: 'Edit',
+        ver: 'View',
+        salvar: 'Save',
+        restaurar_padroes: 'Restore Defaults'
       },
-      nextBirthdays: 'Próximos aniversários',
-      nextBirthdaysSubtitle: 'Pacientes que fazem aniversário em breve',
-      financeBalance: 'Balanço financeiro',
-      financeBalanceSubtitle: 'Entradas e saídas consolidadas',
-      cashflowTitle: 'Fluxo de caixa',
-      cashflowSubtitle: 'Receitas e despesas',
-      emptyTitle: 'Sem dados por enquanto',
-      emptyDesc: 'Conecte suas fontes de dados para ver os indicadores do dashboard.',
-      currentBalance: 'Saldo atual',
-      income: 'Receitas',
-      expenses: 'Despesas',
-      perPatient: 'Por paciente',
-      lastAppointments: 'Últimos atendimentos',
-      lastAppointmentsSubtitle: 'Veja rapidamente os atendimentos mais recentes',
-      lineTitle: 'Evolução diária',
-      lineSubtitle: 'Indicadores diários',
-      donutTitle: 'Distribuição',
-      donutSubtitle: 'Composição por categoria',
+      nextBirthdays: 'Upcoming birthdays',
+      nextBirthdaysSubtitle: 'Patients with birthdays coming soon',
+      financeBalance: 'Financial balance',
+      financeBalanceSubtitle: 'Consolidated inflows and outflows',
+      cashflowTitle: 'Cash flow',
+      cashflowSubtitle: 'Income and expenses',
+      emptyTitle: 'No data for now',
+      emptyDesc: 'Connect your data sources to see dashboard indicators.',
+      currentBalance: 'Current balance',
+      income: 'Income',
+      expenses: 'Expenses',
+      perPatient: 'Per patient',
+      lastAppointments: 'Latest appointments',
+      lastAppointmentsSubtitle: 'Quick view of the most recent appointments',
+      lineTitle: 'Daily evolution',
+      lineSubtitle: 'Daily indicators',
+      donutTitle: 'Distribution',
+      donutSubtitle: 'Breakdown by category',
       text: {
         recomendacoes_pre_sessao: 'Pre-Session Recommendations',
         recomendacoes_pos_sessao: 'Post-Session Recommendations',
@@ -1671,30 +1671,30 @@ const enUS: MessageSchema = {
         resultado_1: 'Result 1',
         resultado_2: 'Result 2',
         plano_ativo: 'Active Plan:',
-        carregando: 'Carregando',
+        carregando: 'Loading',
         preview: 'Preview',
-        erro_simples: 'Erro simples',
-        erro_multiplo: 'Erro multiplo',
+        erro_simples: 'Simple error',
+        erro_multiplo: 'Multiple error',
         upload: 'Upload',
         tag: 'Tag',
-        sucesso: 'Sucesso',
-        processando: 'Processando',
-        erro: 'Erro',
-        aviso: 'Aviso',
-        nenhuma_camada: 'Nenhuma camada',
-        duplicar_camada: 'Duplicar camada',
-        copiar_estilo: 'Copiar estilo',
-        colar_estilo: 'Colar estilo',
-        visibilidade: 'Visibilidade',
-        excluir_camada: 'Excluir camada',
-        escuro: 'Escuro',
-        claro: 'Claro',
-        nome_completo: 'Nome completo',
-        telefone: 'Telefone',
-        profissionais_associados: 'Profissionais associados',
-        nenhum_profissional_associado: 'Nenhum profissional associado',
-        recomendacoes_pre_venda: 'Recomendacoes pre venda',
-        recomendacoes_pos_venda: 'Recomendacoes pos venda',
+        sucesso: 'Success',
+        processando: 'Processing',
+        erro: 'Error',
+        aviso: 'Warning',
+        nenhuma_camada: 'No layer',
+        duplicar_camada: 'Duplicate layer',
+        copiar_estilo: 'Copy style',
+        colar_estilo: 'Paste style',
+        visibilidade: 'Visibility',
+        excluir_camada: 'Delete layer',
+        escuro: 'Dark',
+        claro: 'Light',
+        nome_completo: 'Full name',
+        telefone: 'Phone',
+        profissionais_associados: 'Associated professionals',
+        nenhum_profissional_associado: 'No associated professionals',
+        recomendacoes_pre_venda: 'Pre-sale recommendations',
+        recomendacoes_pos_venda: 'Post-sale recommendations',
         no_professionals: 'No professionals'
       },
       heading: {
