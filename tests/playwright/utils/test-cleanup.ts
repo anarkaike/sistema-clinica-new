@@ -41,6 +41,7 @@ export interface TestResource {
  */
 export class TestCleanup {
   private resources: TestResource[] = [];
+  private authToken?: string;
 
   /**
    * Registra um recurso para limpeza
@@ -61,6 +62,13 @@ export class TestCleanup {
     deleteEndpoint?: string
   ): void {
     this.resources.push({ type, id, deleteEndpoint });
+  }
+
+  /**
+   * Define o token de autenticação a ser usado durante o cleanup
+   */
+  setAuthToken(token: string | undefined | null): void {
+    this.authToken = token ?? undefined;
   }
 
   /**
@@ -105,10 +113,15 @@ export class TestCleanup {
           resource.deleteEndpoint ||
           `${API_BASE_URL}/test/${resource.type}/${resource.id}`;
 
+        const headers: Record<string, string> = {
+          Accept: 'application/json',
+        };
+        if (this.authToken) {
+          headers.Authorization = `Bearer ${this.authToken}`;
+        }
+
         const response = await request.delete(endpoint, {
-          headers: {
-            Accept: 'application/json',
-          },
+          headers,
         });
 
         if (!response.ok() && response.status() !== 404) {
@@ -157,8 +170,12 @@ export class TestCleanup {
     for (const resource of resourcesToClean) {
       try {
         const endpoint = `${API_BASE_URL}/test/${resource.type}/${resource.id}`;
+        const headers: Record<string, string> = { Accept: 'application/json' };
+        if (this.authToken) {
+          headers.Authorization = `Bearer ${this.authToken}`;
+        }
         await request.delete(endpoint, {
-          headers: { Accept: 'application/json' },
+          headers,
         });
         this.unregister(resource.type, resource.id);
       } catch (error: any) {

@@ -1,0 +1,7 @@
+# Ignorar arquivos temporários de auth
+*.tmp
+*.lock
+
+# Manter apenas os storageStates versionados
+!demo-*.json
+!.seeded
