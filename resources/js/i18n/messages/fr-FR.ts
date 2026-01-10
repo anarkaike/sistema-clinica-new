@@ -1009,8 +1009,27 @@ const frFR: MessageSchema = {
     selectTime: 'Sélectionner l’heure',
     rangeLabel: 'Intervalle horaire'
   },
-  date: {
-    selectLabel: 'Sélectionner la date'
+  date: { selectLabel: 'Sélectionner une date' },
+  common: {
+    density: {
+      title: 'Densité de mise en page',
+      compact: {
+        title: 'Compact',
+        description: 'Plus d’informations dans moins d’espace'
+      },
+      normal: {
+        title: 'Normal',
+        description: 'Équilibre entre contenu et espacement'
+      },
+      spacious: {
+        title: 'Spacieux',
+        description: 'Plus d’air entre les éléments'
+      },
+      auto: {
+        title: 'Automatique',
+        description: 'Utilise la préférence de votre profil'
+      }
+    }
   },
   themeBuilder: {
     tabs: {

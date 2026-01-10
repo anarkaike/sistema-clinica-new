@@ -462,6 +462,7 @@ export default {
   },
   report: { label: 'Relatório' },
   common: {
+    lastSync: 'Última sincronização',
     density: {
       title: 'Densidade do Layout',
       compact: {

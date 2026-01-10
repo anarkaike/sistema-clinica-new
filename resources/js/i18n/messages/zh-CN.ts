@@ -80,6 +80,27 @@ const zhCN: MessageSchema = {
   date: {
     selectLabel: '选择日期'
   },
+  common: {
+    density: {
+      title: '布局密度',
+      compact: {
+        title: '紧凑',
+        description: '在更小空间呈现更多信息'
+      },
+      normal: {
+        title: '标准',
+        description: '内容与留白保持平衡'
+      },
+      spacious: {
+        title: '宽松',
+        description: '元素之间留出更多空间'
+      },
+      auto: {
+        title: '自动',
+        description: '使用个人资料偏好'
+      }
+    }
+  },
   filters: { title: '筛选器', clearAll: '清除所有', clear: '清除', searchPlaceholder: '搜索...', noneActive: '无活动筛选', selectCategoryHint: '选择一个分类开始', summary: '概览', period: '周期', dermatology: '皮肤科', aesthetic: '医美', select: '选择' },
   profile: {
     title: '个人资料',

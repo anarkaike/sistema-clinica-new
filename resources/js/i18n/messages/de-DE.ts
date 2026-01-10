@@ -79,7 +79,40 @@ const deDE: MessageSchema = {
   date: {
     selectLabel: 'Datum auswählen'
   },
-  filters: { title: 'Filter', clearAll: 'Filter löschen', clear: 'Löschen', searchPlaceholder: 'Suchen...', noneActive: 'Keine aktiven Filter', selectCategoryHint: 'Wähle eine Kategorie aus, um zu beginnen', summary: 'Zusammenfassung', period: 'Zeitraum', dermatology: 'Dermatologie', aesthetic: 'Ästhetik', select: 'Auswählen' },
+  common: {
+    density: {
+      title: 'Layoutdichte',
+      compact: {
+        title: 'Kompakt',
+        description: 'Mehr Informationen auf weniger Raum anzeigen'
+      },
+      normal: {
+        title: 'Normal',
+        description: 'Ausgewogenheit zwischen Inhalt und Abstand'
+      },
+      spacious: {
+        title: 'Weit',
+        description: 'Mehr Luft zwischen den Elementen'
+      },
+      auto: {
+        title: 'Automatisch',
+        description: 'Verwendet deine Profileinstellung'
+      }
+    }
+  },
+  filters: {
+    title: 'Filter',
+    clearAll: 'Filter löschen',
+    clear: 'Löschen',
+    searchPlaceholder: 'Suchen...',
+    noneActive: 'Keine aktiven Filter',
+    selectCategoryHint: 'Wähle eine Kategorie aus, um zu beginnen',
+    summary: 'Zusammenfassung',
+    period: 'Zeitraum',
+    dermatology: 'Dermatologie',
+    aesthetic: 'Ästhetik',
+    select: 'Auswählen'
+  },
   profile: {
     title: 'Profil',
     subtitle: 'Passe persönliche Einstellungen und Sicherheit an',

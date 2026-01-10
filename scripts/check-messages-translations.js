@@ -12,10 +12,10 @@ const ts = require('typescript');
 
 const messagesDir = path.resolve(__dirname, '../resources/js/i18n/messages');
 
-function loadTsObject(filePath) {
-    const source = fs.readFileSync(filePath, 'utf8');
-    const transpiled = ts.transpileModule(source, {
-        compilerOptions: {
+function loadTsModule(filePath) {
+  const source = fs.readFileSync(filePath, 'utf8');
+  const transpiled = ts.transpileModule(source, {
+    compilerOptions: {
             module: ts.ModuleKind.CommonJS,
             target: ts.ScriptTarget.ES2019,
             jsx: ts.JsxEmit.Preserve,
@@ -25,28 +25,14 @@ function loadTsObject(filePath) {
     }).outputText;
 
     const script = new vm.Script(transpiled, { filename: filePath });
-
-    const fileDir = path.dirname(filePath);
-    const localRequire = (modulePath) => {
-        if (modulePath.startsWith('.')) {
-            const resolved = require.resolve(path.resolve(fileDir, modulePath));
-            return require(resolved);
-        }
-        try {
-            return require(modulePath);
-        } catch {
-            return {};
-        }
-    };
-    localRequire.resolve = (modulePath) => require.resolve(modulePath, { paths: [fileDir] });
-
-    const sandbox = {
-        module: { exports: {} },
-        exports: {},
-        require: localRequire,
-    };
-    script.runInNewContext(sandbox);
-    return sandbox.module.exports;
+  const module = { exports: {} };
+  const sandbox = {
+    module,
+    exports: module.exports,
+    require,
+  };
+  script.runInNewContext(sandbox);
+  return module.exports && module.exports.default ? module.exports.default : module.exports;
 }
 
 function flattenStrings(node, prefix = [], out = new Map()) {
@@ -93,8 +79,8 @@ function main() {
     const allKeys = new Set();
 
     for (const file of files) {
-        const localeId = file.replace(/\.ts$/, '');
-        const localeObject = loadTsObject(path.join(messagesDir, file));
+    const localeId = file.replace(/\.ts$/, '');
+    const localeObject = loadTsModule(path.join(messagesDir, file));
         const flattened = flattenStrings(localeObject);
         localeMaps.set(localeId, flattened);
         for (const key of flattened.keys()) {
