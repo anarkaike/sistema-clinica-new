@@ -23,6 +23,33 @@ Manual de setup e manutenção do Windsurf no contexto do projeto.
 - Em caso de falha de conexão, rodar `node .ai-doc/kernel/watch.cjs` (se aplicável) e verificar logs.  
 - Scripts mais usados: `node .ai-doc/kernel/scripts/reports/analyze-project.js` e `node .ai-doc/kernel/scripts/system/update-ai-rules.js`.
 
+## 🌍 Sistema i18n (Traduções)
+
+**IMPORTANTE:** Windsurf tem acesso a scripts completos de gerenciamento de traduções.
+
+### Quando usar:
+- ✅ Usuário reporta texto literal aparecendo na interface (ex: "sales.titlePage")
+- ✅ Ao adicionar novos componentes/páginas com textos
+- ✅ Antes de fazer deploy de novas features
+
+### Fluxo automático:
+```bash
+# Detectar e corrigir chaves faltantes
+node scripts/find-missing-i18n-keys.js
+node scripts/add-all-missing-keys.js
+node scripts/translate-placeholders-to-pt.js
+node scripts/complete-translations.js
+node scripts/check-messages-translations.js
+```
+
+### Regras:
+1. **pt-BR é a fonte** - Sempre adicione chaves lá primeiro
+2. **Use os scripts** - Nunca edite múltiplos idiomas manualmente
+3. **Valide sempre** - Execute `check-messages-translations.js` após mudanças
+
+📖 **Documentação:** `.ai-doc/ai-modules/___i18n/instruction.md`  
+📖 **Guia rápido:** `scripts/README-i18n.md`
+
 ## 🧪 Troubleshooting
 | Sintoma | Causa provável | Correção |
 | --- | --- | --- |

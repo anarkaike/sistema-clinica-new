@@ -17,7 +17,8 @@
     "___queue",
     "___templates",
     "___mcp",
-    "___autopriority"
+    "___autopriority",
+    "___i18n"
   ],
   "ide_integrations": [
     "___windsurf",

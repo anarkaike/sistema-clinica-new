@@ -31,5 +31,32 @@ Consulte os tools desta pasta conforme a necessidade:
 | `tool--sys-gen-structure.md` | Regenerar `/docs` | Sempre que a estrutura publicada estiver desatualizada |
 | `tool--sys-migrate-refs.md` | Migrar referências/links | Após renomeações de templates ou actions |
 | `tool--sys-migrate-tpl.md` | Ajustar `type` nos MDs | Para padronizar arquivos legados e permitir lint automático |
+| **`___i18n`** | **Sistema de traduções** | **Quando encontrar chaves literais na UI ou adicionar novos textos** |
 
 > Consulte `tools/README.md` para detalhes adicionais e scripts associados a cada ação.
+
+## 🌍 Módulo i18n (Internacionalização)
+
+**IMPORTANTE:** Sempre que trabalhar com textos da interface, use o módulo `___i18n`.
+
+### Quando usar:
+- ✅ Encontrar texto literal (ex: "sales.titlePage") na interface
+- ✅ Adicionar novos componentes com textos
+- ✅ Criar novas páginas ou features
+- ✅ Validar traduções antes de deploy
+
+### Scripts principais:
+```bash
+# Detectar chaves faltantes
+node scripts/find-missing-i18n-keys.js
+
+# Adicionar e traduzir automaticamente
+node scripts/add-all-missing-keys.js
+node scripts/translate-placeholders-to-pt.js
+node scripts/complete-translations.js
+
+# Validar resultado
+node scripts/check-messages-translations.js
+```
+
+📖 **Documentação completa:** `.ai-doc/ai-modules/___i18n/instruction.md`

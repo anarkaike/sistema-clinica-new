@@ -7,6 +7,33 @@ description: Passo a passo para manter o Cursor sincronizado com o AI Kernel.
 # 🖱️ Cursor IDE Module
 Fluxo de manutenção da integração entre o Cursor e o `.ai-doc`.
 
+## 🌍 Sistema i18n (Traduções)
+
+**IMPORTANTE:** Cursor tem acesso a scripts completos de gerenciamento de traduções.
+
+### Quando usar:
+- ✅ Usuário reporta texto literal aparecendo na interface (ex: "sales.titlePage")
+- ✅ Ao adicionar novos componentes/páginas com textos
+- ✅ Antes de fazer deploy de novas features
+
+### Fluxo automático:
+```bash
+# Detectar e corrigir chaves faltantes
+node scripts/find-missing-i18n-keys.js
+node scripts/add-all-missing-keys.js
+node scripts/translate-placeholders-to-pt.js
+node scripts/complete-translations.js
+node scripts/check-messages-translations.js
+```
+
+### Regras:
+1. **pt-BR é a fonte** - Sempre adicione chaves lá primeiro
+2. **Use os scripts** - Nunca edite múltiplos idiomas manualmente
+3. **Valide sempre** - Execute `check-messages-translations.js` após mudanças
+
+📖 **Documentação:** `.ai-doc/ai-modules/___i18n/instruction.md`  
+📖 **Guia rápido:** `scripts/README-i18n.md` o `.ai-doc`.
+
 ## ✅ Checklist Inicial
 1. Rodar `npm run ai:list-ids` quando abrir o chat sem contexto e perguntar qual identidade usar (regra do usuário).
 2. Executar `node .ai-doc/kernel/scripts/system/update-ai-rules.js` para copiar o conteúdo de `ai-instructions.md` para `.cursorrules`.
