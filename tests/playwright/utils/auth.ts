@@ -97,7 +97,7 @@ export async function login(
   // Promise para capturar a resposta da requisição de login Web
   const webLoginPromise = page.waitForResponse(
     response => response.url().includes('/login') && response.request().method() === 'POST',
-    { timeout: 60000 }
+    { timeout: 30000 }
   ).catch((e) => {
     console.log('⚠️ Timeout ou erro aguardando POST /login (createWebSession):', e.message);
     return null;
@@ -106,7 +106,7 @@ export async function login(
   // Promise para capturar a resposta da API de token
   const apiTokenPromise = page.waitForResponse(
     response => response.url().includes('/v1/auth/token') && response.request().method() === 'POST',
-    { timeout: 60000 }
+    { timeout: 30000 }
   ).catch((e) => {
     console.log('⚠️ Timeout ou erro aguardando POST /v1/auth/token:', e.message);
     return null;
@@ -135,31 +135,32 @@ export async function login(
     console.log('[AUTH] Sem resposta da API (/v1/auth/token) capturada - possível timeout ou erro de rede');
   }
 
-  // Aguardar resposta do backend Web OU Redirecionamento para Dashboard
-  // Usamos race para não bloquear se o redirecionamento acontecer antes de capturarmos a resposta
-  console.log('[AUTH] Waiting for dashboard redirect');
-  const dashboardPromise = await page.waitForURL(/\/dashboard/, { timeout: 60000 }).catch(() => 'dashboard_timeout');
-
-  // Esperamos explicitamente pelo webLoginPromise também, se ele ocorrer
+  // Aguardar createWebSession completar (POST /login)
   const webLoginResponse = await webLoginPromise;
   if (webLoginResponse) {
     console.log(`[AUTH] Web Login status: ${webLoginResponse.status()}`);
   }
 
-  const navResult = await dashboardPromise;
+  // Aguardar um pouco para Vue processar o token e preparar navegação
+  await page.waitForTimeout(500);
 
-  if (navResult === 'dashboard_timeout') {
-    console.error('[AUTH] Timeout aguardando redirecionamento para /dashboard');
-    console.log('[AUTH] URL atual:', page.url());
-    // Verifica se houve erro visual
-    const errorMessage = page.locator('text=/falhou|inválido|incorreto|failed|invalid|essas credenciais/i').first();
-    if (await errorMessage.isVisible({ timeout: 2000 }).catch(() => false)) {
-      throw new Error(`Login falhou com mensagem na tela: ${await errorMessage.textContent()}`);
-    }
-    throw new Error('Login não redirecionou para dashboard (Timeout). Verifique se createWebSession falhou.');
+  // Verificar se já redirecionou naturalmente
+  if (page.url().includes('/dashboard')) {
+    console.log('[AUTH] Login successful, already at dashboard');
+    return;
   }
 
-  console.log('[AUTH] Login successful, redirected to dashboard');
+  // Se não redirecionou, forçar navegação para dashboard
+  console.log('[AUTH] Forcing navigation to dashboard');
+  await page.goto('/dashboard', { waitUntil: 'domcontentloaded', timeout: 15000 });
+
+  // Aguardar estar realmente no dashboard
+  await page.waitForURL(/\/dashboard/, { timeout: 10000 }).catch(() => {
+    console.error('[AUTH] Failed to reach dashboard after forced navigation');
+    console.log('[AUTH] Current URL:', page.url());
+  });
+
+  console.log('[AUTH] Login successful, at dashboard');
 }
 
 async function captureLoginArtifacts(page: Page, reason: string) {

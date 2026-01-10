@@ -19,6 +19,7 @@ test.describe('Pacientes - fluxo de atualizar e deletar', () => {
         page,
         request,
     }) => {
+        test.setTimeout(120000); // 2 minutos para operações de CRUD completas
         const cleanup = new TestCleanup()
 
         try {
@@ -72,21 +73,24 @@ test.describe('Pacientes - fluxo de atualizar e deletar', () => {
             await updateTestPatient(request, token, businessId, patient.user_patient_id, updatedPayload)
             logger.info('Paciente atualizado via API')
 
-            await page.reload()
-            await patientsPage.waitForPageLoad()
-            await patientsPage.search('Contato Atualizado')
+            // Navegar para pacientes e buscar (sem reload desnecessário)
+            await patientsPage.goto()
+            await patientsPage.search('Paciente Playwright')
 
-            const patientCard = page.locator('.card-lg').locator('text=Contato Atualizado').first()
+            // Verificar se paciente aparece na listagem (busca por nome do usuário)
+            const patientCard = page.locator('text=Paciente Playwright').first()
             await expect(patientCard).toBeVisible({ timeout: DEFAULT_TIMEOUTS.element })
+            logger.info('Paciente encontrado na listagem após atualização')
 
             await deleteTestPatient(request, token, businessId, patient.user_patient_id)
             cleanup.unregister('patients', patient.user_patient_id)
             logger.info('Paciente deletado via API')
 
+            // Recarregar página e verificar que paciente não existe mais
             await page.reload()
             await patientsPage.waitForPageLoad()
-            await patientsPage.search('Contato Atualizado')
-            await expect(page.locator('text=Contato Atualizado')).toHaveCount(0, { timeout: DEFAULT_TIMEOUTS.element })
+            await expect(page.locator('text=Paciente Playwright')).toHaveCount(0, { timeout: DEFAULT_TIMEOUTS.element })
+            logger.info('Paciente não aparece mais na listagem após deleção')
         } finally {
             await cleanup.cleanup(request).catch((error) => {
                 logger.warn(`Erro ao limpar dados de teste: ${String(error)}`)

@@ -29,7 +29,7 @@ export async function createTestUser(
       headers: {
         'Accept': 'application/json',
       },
-      timeout: 15000, // Timeout reduzido - se API demora mais, há problema
+      timeout: 30000, // Timeout aumentado para operações de setup com observers/eventos
     });
 
     if (!response.ok()) {

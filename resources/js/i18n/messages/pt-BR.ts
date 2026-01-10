@@ -991,7 +991,12 @@ const ptBR: MessageSchema = {
       averageSpend: 'Gasto Médio'
     },
     filters: {
-      origin: 'Origem'
+      origin: 'Origem',
+      status: 'Status'
+    },
+    status: {
+      active: 'Ativo',
+      inactive: 'Inativo'
     },
     fields: {
       userId: 'Usuário',

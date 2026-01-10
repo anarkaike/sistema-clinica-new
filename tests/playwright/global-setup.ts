@@ -97,55 +97,55 @@ async function waitForService(name: string, url: string, maxRetries = MAX_RETRIE
 async function runSeedsIfNeeded(): Promise<void> {
     console.log('🌱 [GLOBAL-SETUP] Verificando seeders...');
 
-    // Verificar se já rodamos seeders nesta sessão
-    if (existsSync(SEEDED_FLAG)) {
-        const flagContent = readFileSync(SEEDED_FLAG, 'utf-8');
-        const flagData = JSON.parse(flagContent);
-        const hoursSinceSeeded = (Date.now() - flagData.timestamp) / (1000 * 60 * 60);
-
-        // Se seeders rodaram há menos de 24h, pular
-        if (hoursSinceSeeded < 24) {
-            console.log('✅ [GLOBAL-SETUP] Seeders já executados recentemente (flag encontrada)');
-            return;
-        }
-    }
-
     try {
-        // Verificar se usuário demo existe via API
+        // PRIMEIRO: Verificar se dados existem no backend
         const response = await fetch(`${BACKEND_URL}/api/health`, {
             method: 'GET',
             headers: { 'Accept': 'application/json' },
         }).catch(() => null);
 
-        // Se API de health não existe ou retorna erro, rodar seeds
-        if (!response || !response.ok) {
-            console.log('🌱 [GLOBAL-SETUP] Executando InitialAccessSeeder...');
-            execSync('php artisan db:seed --class=InitialAccessSeeder --force', {
-                cwd: PROJECT_ROOT,
-                stdio: 'pipe',
-            });
+        const backendHealthy = response && response.ok;
 
-            console.log('🌱 [GLOBAL-SETUP] Executando UsersDemoSeeder...');
-            execSync('php artisan db:seed --class=UsersDemoSeeder --force', {
-                cwd: PROJECT_ROOT,
-                stdio: 'pipe',
-            });
-
-            // Salvar flag de seeders executados
-            writeFileSync(SEEDED_FLAG, JSON.stringify({
-                timestamp: Date.now(),
-                date: new Date().toISOString(),
-            }));
-
-            console.log('✅ [GLOBAL-SETUP] Seeders executados com sucesso');
-        } else {
-            // Backend saudável, salvar flag mesmo assim
-            writeFileSync(SEEDED_FLAG, JSON.stringify({
-                timestamp: Date.now(),
-                date: new Date().toISOString(),
-            }));
-            console.log('✅ [GLOBAL-SETUP] Backend saudável, seeders já executados');
+        // SEGUNDO: Verificar flag de execução recente
+        let flagValid = false;
+        if (existsSync(SEEDED_FLAG)) {
+            try {
+                const flagContent = readFileSync(SEEDED_FLAG, 'utf-8');
+                const flagData = JSON.parse(flagContent);
+                const hoursSinceSeeded = (Date.now() - flagData.timestamp) / (1000 * 60 * 60);
+                flagValid = hoursSinceSeeded < 24;
+            } catch {
+                // Flag corrompida, ignorar
+                flagValid = false;
+            }
         }
+
+        // Se backend saudável E flag válida, pular seeders
+        if (backendHealthy && flagValid) {
+            console.log('✅ [GLOBAL-SETUP] Seeders já executados (backend saudável + flag válida)');
+            return;
+        }
+
+        // Caso contrário, executar seeders
+        console.log('🌱 [GLOBAL-SETUP] Executando InitialAccessSeeder...');
+        execSync('php artisan db:seed --class=InitialAccessSeeder --force', {
+            cwd: PROJECT_ROOT,
+            stdio: 'pipe',
+        });
+
+        console.log('🌱 [GLOBAL-SETUP] Executando UsersDemoSeeder...');
+        execSync('php artisan db:seed --class=UsersDemoSeeder --force', {
+            cwd: PROJECT_ROOT,
+            stdio: 'pipe',
+        });
+
+        // Salvar flag de seeders executados
+        writeFileSync(SEEDED_FLAG, JSON.stringify({
+            timestamp: Date.now(),
+            date: new Date().toISOString(),
+        }));
+
+        console.log('✅ [GLOBAL-SETUP] Seeders executados com sucesso');
     } catch (error: any) {
         console.warn(`⚠️ [GLOBAL-SETUP] Erro ao executar seeders: ${error?.message}`);
         console.warn('   Continuando sem seeders - testes podem falhar se usuários demo não existirem');
