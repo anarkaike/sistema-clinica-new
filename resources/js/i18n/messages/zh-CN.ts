@@ -81,6 +81,7 @@ const zhCN: MessageSchema = {
     selectLabel: '选择日期'
   },
   common: {
+    lastSync: '最后同步',
     density: {
       title: '布局密度',
       compact: {

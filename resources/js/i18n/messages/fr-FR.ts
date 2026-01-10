@@ -1011,6 +1011,7 @@ const frFR: MessageSchema = {
   },
   date: { selectLabel: 'Sélectionner une date' },
   common: {
+    lastSync: 'Dernière synchronisation',
     density: {
       title: 'Densité de mise en page',
       compact: {
