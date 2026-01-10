@@ -10,111 +10,142 @@
         imageVariant="circle"
         class="col-span-full flex justify-center"
       />
-      <div class="flex-1 md:grid md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
-        <FormField id="full_name" class="col-span-2" data-cy="user-form-full-name" type="text"
-          :label="t('entities.user.fullName.label')" v-model:value="localForm.full_name"
-          :placeholder="t('entities.user.fullName.placeholder')"
-          :error="getFieldError('full_name').value"
-        />
-        <FormField id="email" class="col-span-2" data-cy="user-form-email" type="email"
-          :label="t('entities.user.email.label')" v-model:value="localForm.email"
-          :placeholder="t('entities.user.email.placeholder')"
-          :error="getFieldError('email').value"
-        />
-        <FormField
-          name="phone"
-          :id="formId('phone')"
-          :label="t('Phone')"
-          v-model:value="localForm.phone"
-          type="phone"
-          :phoneMask="'br_full'"
-          :placeholder="t('Enter phone')"
-          :theme="theme"
-          class="col-span-12 sm:col-span-6"
-          :error="getFieldError('phone').value"
-        />
-                <FormField
-          id="status"
-          data-cy="user-form-status"
-          :label="t('entities.user.status.label')"
-          type="select"
-          v-model:value="displayStatus"
-          :options="statusOptions"
-          :error="getFieldError('status').value"
-        />
-        <FormField
-          id="role"
-          data-cy="user-form-role"
-          :label="t('entities.user.role.label')"
-          type="select"
-          v-model:value="localForm.role"
-          :options="roleOptions"
-          :placeholder="t('entities.user.role.placeholder')"
-          :error="getFieldError('role').value"
-        />
-        <FormField
-          id="cpf"
-          data-cy="user-form-cpf"
-          :label="t('entities.user.cpf.label')"
-          type="cpfcnpj"
-          v-model:value="localForm.cpf"
-          :placeholder="t('entities.user.cpf.placeholder')"
-          :error="getFieldError('cpf').value"
-        />
-        <FormField
-          id="birth_date"
-          data-cy="user-form-birth-date"
-          :label="t('entities.user.birthDate.label')"
-          type="date"
-          v-model:value="localForm.birth_date"
-          :error="getFieldError('birth_date').value"
-        />
+      <div class="flex-1 space-y-3">
+        <!-- Nome e Email -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <FormField id="full_name" data-cy="user-form-full-name" type="text"
+            :label="t('entities.user.fullName.label')" v-model:value="localForm.full_name"
+            :placeholder="t('entities.user.fullName.placeholder')"
+            :error="getFieldError('full_name').value"
+          />
+          <FormField id="email" data-cy="user-form-email" type="email"
+            :label="t('entities.user.email.label')" v-model:value="localForm.email"
+            :placeholder="t('entities.user.email.placeholder')"
+            theme="light"
+            :error="getFieldError('email').value"
+          />
+        </div>
+
+        <!-- Telefone, CPF, Perfil e Status na mesma linha -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <FormField
+            id="phone"
+            name="phone"
+            :label="t('Phone')"
+            v-model:value="localForm.phone"
+            type="phone"
+            :phoneMask="'br'"
+            :placeholder="t('Enter phone')"
+            theme="light"
+            :error="getFieldError('phone').value"
+          />
+          <FormField
+            id="cpf"
+            data-cy="user-form-cpf"
+            :label="t('entities.user.cpf.label')"
+            type="cpfcnpj"
+            v-model:value="localForm.cpf"
+            :placeholder="t('entities.user.cpf.placeholder')"
+            theme="light"
+            :error="getFieldError('cpf').value"
+          />
+          <FormField
+            id="role"
+            data-cy="user-form-role"
+            :label="t('entities.user.role.label')"
+            type="select"
+            v-model:value="localForm.role"
+            :options="roleOptions"
+            :placeholder="t('entities.user.role.placeholder')"
+            :error="getFieldError('role').value"
+          />
+          <FormField
+            id="status"
+            data-cy="user-form-status"
+            :label="t('entities.user.status.label')"
+            type="select"
+            v-model:value="displayStatus"
+            :options="statusOptions"
+            :error="getFieldError('status').value"
+          />
+        </div>
+
+        <!-- Data de Nascimento, Senha e Repetir Senha na mesma linha -->
+        <div class="grid grid-cols-3 gap-3">
+          <FormField
+            id="birth_date"
+            data-cy="user-form-birth-date"
+            :label="t('entities.user.birthDate.label')"
+            type="date"
+            v-model:value="localForm.birth_date"
+            theme="light"
+            :error="getFieldError('birth_date').value"
+          />
+          <FormField
+            v-if="!editingEntity"
+            id="password"
+            data-cy="user-form-password"
+            :label="t('entities.user.password.label')"
+            type="password"
+            v-model:value="localForm.password"
+            :placeholder="t('entities.user.password.placeholder')"
+            theme="light"
+            autocomplete="new-password"
+            :error="getFieldError('password').value"
+          />
+          <FormField
+            v-else
+            id="password"
+            data-cy="user-form-password"
+            :label="t('entities.user.password.label')"
+            type="password"
+            v-model:value="localForm.password"
+            :placeholder="t('entities.user.passwordChange.placeholder')"
+            theme="light"
+            autocomplete="new-password"
+          />
+          <FormField
+            v-if="!editingEntity"
+            id="password_confirmation"
+            data-cy="user-form-password-confirmation"
+            :label="t('entities.user.passwordConfirmation.label')"
+            type="password"
+            v-model:value="localForm.password_confirmation"
+            :placeholder="t('entities.user.passwordConfirmation.placeholder')"
+            theme="light"
+            autocomplete="new-password"
+            :error="getFieldError('password_confirmation').value"
+          />
+          <FormField
+            v-else
+            id="password_confirmation"
+            data-cy="user-form-password-confirmation"
+            :label="t('entities.user.passwordConfirmation.label')"
+            type="password"
+            v-model:value="localForm.password_confirmation"
+            :placeholder="t('entities.user.passwordConfirmation.placeholder')"
+            theme="light"
+            autocomplete="new-password"
+          />
+        </div>
       </div>
-    </div>
-    <div v-if="!editingEntity" class="mt-3 grid grid-cols-2 gap-3">
-      <FormField
-        id="password"
-        data-cy="user-form-password"
-        :label="t('entities.user.password.label')"
-        type="password"
-        v-model:value="localForm.password"
-        :placeholder="t('entities.user.password.placeholder')"
-        autocomplete="new-password"
-        :error="getFieldError('password').value"
-      />
-      <FormField
-        id="password_confirmation"
-        data-cy="user-form-password-confirmation"
-        :label="t('entities.user.passwordConfirmation.label')"
-        type="password"
-        v-model:value="localForm.password_confirmation"
-        :placeholder="t('entities.user.passwordConfirmation.placeholder')"
-        autocomplete="new-password"
-        :error="getFieldError('password_confirmation').value"
-      />
-    </div>
-    <div v-else class="mt-3 grid grid-cols-2 gap-3">
-      <FormField
-        id="password"
-        data-cy="user-form-password"
-        :label="t('entities.user.password.label')"
-        type="password"
-        v-model:value="localForm.password"
-        :placeholder="t('entities.user.passwordChange.placeholder')"
-        autocomplete="new-password"
-      />
-      <FormField
-        id="password_confirmation"
-        data-cy="user-form-password-confirmation"
-        :label="t('entities.user.passwordConfirmation.label')"
-        type="password"
-        v-model:value="localForm.password_confirmation"
-        :placeholder="t('entities.user.passwordConfirmation.placeholder')"
-        autocomplete="new-password"
-      />
     </div>
   </div>
 </template>
+
+<style scoped>
+/* Corrigir apenas duplicação do campo telefone */
+:deep(input#form_item_phone) {
+  display: none !important;
+}
+
+/* Corrigir altura e largura APENAS das senhas */
+:deep(.grid.grid-cols-3 input[type="password"]) {
+  height: 32px !important;
+  min-height: 32px !important;
+  width: 100% !important;
+}
+</style>
 
 <script lang="ts" setup>
 import { ref, computed, watch, inject } from 'vue'
