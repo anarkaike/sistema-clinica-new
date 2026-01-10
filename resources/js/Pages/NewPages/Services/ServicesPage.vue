@@ -64,6 +64,7 @@ import ListServices from '@modules/services/ui/ListServices.vue'
 import ServiceForm from '@modules/services/ui/ServiceForm.vue'
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { router } from '@inertiajs/vue3'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useServicesCatalog } from '@modules/services/catalog/services.store'
@@ -186,7 +187,7 @@ const handleEditService = (service: Service) => {
 
 const handleDeleteService = (service: Service) => {
   if (confirm('Tem certeza que deseja excluir este serviço?')) {
-    Inertia.delete(route('services.destroy', service.id), {
+    router.delete(`/services/${service.id}`, {
       onSuccess: () => {
         // Refresh the list
         onSyncNow()

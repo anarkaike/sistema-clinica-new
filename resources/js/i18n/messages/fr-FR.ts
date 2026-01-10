@@ -248,7 +248,7 @@ const frFR: MessageSchema = {
     }
   },
   report: { label: 'Rapport' },
-  validation: {
+  navigation: {
     required: 'Champ obligatoire',
     required_fields: 'Veuillez remplir les champs obligatoires',
     invalid: 'Valeur invalide',
@@ -263,7 +263,28 @@ const frFR: MessageSchema = {
     minItems: 'Sélectionnez au moins {count} éléments',
     maxItems: 'Sélectionnez au maximum {count} éléments',
     tooSmall: 'Valeur trop petite',
-    tooBig: 'Valeur trop grande',
+    tooBig: 'Valeur trop grande'
+  },
+  common: {
+    density: {
+      title: 'Densité de mise en page',
+      compact: {
+        title: 'Compact',
+        description: 'Plus d’informations dans moins d’espace'
+      },
+      normal: {
+        title: 'Normal',
+        description: 'Équilibre entre contenu et espacement'
+      },
+      spacious: {
+        title: 'Spacieux',
+        description: 'Plus d’air entre les éléments'
+      },
+      auto: {
+        title: 'Automatique',
+        description: 'Utilise la préférence de votre profil'
+      }
+    }
   },
   menu: {
     dashboard: 'Tableau de bord',
@@ -366,6 +387,82 @@ const frFR: MessageSchema = {
       webhookDesc: 'Signature utilisée pour valider les webhooks.',
       copyToken: 'Copier le token',
       emptyState: 'Générez un token pour vos automatisations ou votre BI externe.'
+    },
+    tooltips: {
+      refreshButton: {
+        title: 'Actualiser le contexte',
+        description: 'Synchronisez les données du tenant avant d’inspecter la page.'
+      },
+      overviewRole: {
+        title: 'Niveau d’accès',
+        description: 'Affiche le profil utilisateur et les autorisations associées.'
+      },
+      overviewStatus: {
+        title: 'Statut de l’abonnement',
+        description: 'Indique si l’utilisateur est actif, en attente ou suspendu.'
+      },
+      overviewLastAccess: {
+        title: 'Dernière connexion',
+        description: 'Date et heure locales de la dernière authentification.'
+      },
+      overviewMemberSince: {
+        title: 'Membre depuis',
+        description: 'Moment où l’utilisateur a rejoint ce compte.'
+      },
+      overviewCurrentPlan: {
+        title: 'Plan actuel',
+        description: 'Plan ou période d’essai liée à l’entreprise.'
+      },
+      overviewBusiness: {
+        title: 'Entreprise par défaut',
+        description: 'Tenant actuellement lié à votre session.'
+      },
+      sessionBusiness: {
+        title: 'Contexte entreprise',
+        description: 'Données chargées pour cette entreprise durant la session.'
+      },
+      sessionUnit: {
+        title: 'Unité / site',
+        description: 'Lieu opérationnel qui définit le contexte de travail.'
+      },
+      sessionPermissions: {
+        title: 'Périmètre des droits',
+        description: 'Profil et statut appliqués aux actions de la session.'
+      },
+      forceRefresh: {
+        title: 'Forcer la synchronisation',
+        description: 'Met immédiatement à jour le contexte et les droits.'
+      },
+      changePassword: {
+        title: 'Modifier le mot de passe',
+        description: 'Ouvre la section sécurité pour mettre à jour la clé.'
+      },
+      revokeSessions: {
+        title: 'Révoquer les sessions',
+        description: 'Ferme les autres sessions actives et intégrations connectées.'
+      },
+      localeSelect: {
+        title: 'Langue de l’interface',
+        description: 'Définit la langue des menus, boutons et notifications.'
+      },
+      notifications: {
+        security: {
+          title: 'Alertes de sécurité',
+          description: 'Recevez des avis sur les connexions, MFA et changements de mot de passe.'
+        },
+        product: {
+          title: 'Actualités produit',
+          description: 'Restez informé des lancements et mises à jour de roadmap.'
+        },
+        reminders: {
+          title: 'Rappels opérationnels',
+          description: 'Activez des rappels quotidiens pour agendas et patients.'
+        },
+        marketing: {
+          title: 'Conseils marketing',
+          description: 'Idées pour les campagnes, l’acquisition et la croissance.'
+        }
+      }
     }
   },
   patients: {

@@ -151,6 +151,33 @@ const itIT: MessageSchema = {
     }
   },
   avatar: { profile: 'Profilo', settings: 'Impostazioni', logout: 'Esci' },
+  menu: {
+    dashboard: 'Dashboard',
+    general: 'Generale',
+    dashboardV2: 'Dashboard V2',
+    metrics: 'Metriche Operative',
+    finance: 'Finanza',
+    reports: 'Report',
+    patientExperience: 'Esperienza Paziente',
+    agenda: 'Agenda',
+    orders: 'Ordini',
+    patients: 'Pazienti',
+    docs: 'Documenti',
+    settings: 'Impostazioni',
+    settingsGeneral: 'Generale',
+    settingsPackages: 'Pacchetti',
+    settingsProcedures: 'Procedure',
+    servicePackages: 'Pacchetti di Servizi',
+    settingsServices: 'Servizi',
+    settingsUsers: 'Utenti',
+    settingsApi: 'Riferimento API',
+    components: 'Componenti',
+    apiDocs: 'Documentazione API',
+    themeBuilder: 'Generatore di Temi',
+    sales: 'Vendite',
+    transactions: 'Transazioni',
+    roles: 'Ruoli'
+  },
   appearance: { light: 'Chiaro', dark: 'Scuro' },
   auth: {
     login: 'Accedi',
@@ -168,6 +195,7 @@ const itIT: MessageSchema = {
     creatingSession: 'Creazione della sessione...'
   },
   common: {
+    actions: 'Azioni',
     name: 'Nome',
     image: 'Immagine',
     color: 'Colore',
@@ -270,7 +298,24 @@ const itIT: MessageSchema = {
     minItems: 'Seleziona almeno {count} elementi',
     maxItems: 'Seleziona al massimo {count} elementi',
     tooSmall: 'Valore troppo piccolo',
-    tooBig: 'Valore troppo grande',
+    tooBig: 'Valore troppo grande'
+  },
+  navigation: {
+    required: 'Campo obbligatorio',
+    required_fields: 'Compila i campi obbligatori',
+    invalid: 'Valore non valido',
+    requiredField: '{field} è obbligatorio',
+    invalidType: 'Tipo non valido',
+    invalidString: 'Stringa non valida',
+    invalidNumber: 'Numero non valido',
+    email: 'Indirizzo email non valido',
+    url: 'URL non valido',
+    minChars: 'Minimo {count} caratteri richiesti',
+    maxChars: 'Massimo {count} caratteri consentiti',
+    minItems: 'Seleziona almeno {count} elementi',
+    maxItems: 'Seleziona al massimo {count} elementi',
+    tooSmall: 'Valore troppo piccolo',
+    tooBig: 'Valore troppo grande'
   },
   components: {
     catalog: {
@@ -442,6 +487,82 @@ const itIT: MessageSchema = {
       webhookDesc: 'Firma utilizzata per validare i webhook.',
       copyToken: 'Copia token',
       emptyState: 'Genera un token per automazioni o BI esterni.'
+    },
+    tooltips: {
+      refreshButton: {
+        title: 'Aggiorna contesto',
+        description: 'Sincronizza i dati del tenant corrente prima di analizzare la pagina.'
+      },
+      overviewRole: {
+        title: 'Livello di accesso',
+        description: 'Mostra il profilo utente e le autorizzazioni concesse.'
+      },
+      overviewStatus: {
+        title: 'Stato dell’abbonamento',
+        description: 'Indica se la licenza è attiva, in attesa o sospesa.'
+      },
+      overviewLastAccess: {
+        title: 'Ultimo accesso',
+        description: 'Data e ora locale dell’ultima autenticazione.'
+      },
+      overviewMemberSince: {
+        title: 'Membro dal',
+        description: 'Quando l’utente è stato aggiunto a questo account.'
+      },
+      overviewCurrentPlan: {
+        title: 'Piano attuale',
+        description: 'Mostra l’abbonamento o il periodo di prova dell’azienda.'
+      },
+      overviewBusiness: {
+        title: 'Azienda predefinita',
+        description: 'Tenant attualmente collegato alla tua sessione.'
+      },
+      sessionBusiness: {
+        title: 'Contesto aziendale',
+        description: 'Dati caricati per questa azienda nella sessione.'
+      },
+      sessionUnit: {
+        title: 'Unità / sede',
+        description: 'Sede operativa che definisce il contesto di lavoro.'
+      },
+      sessionPermissions: {
+        title: 'Ambito dei permessi',
+        description: 'Profilo e stato applicati alle azioni della sessione.'
+      },
+      forceRefresh: {
+        title: 'Forza sincronizzazione',
+        description: 'Aggiorna immediatamente contesto e permessi.'
+      },
+      changePassword: {
+        title: 'Cambia password',
+        description: 'Apri le impostazioni di sicurezza per aggiornare la password.'
+      },
+      revokeSessions: {
+        title: 'Revoca sessioni',
+        description: 'Chiude altre sessioni attive e integrazioni autorizzate.'
+      },
+      localeSelect: {
+        title: 'Lingua dell’interfaccia',
+        description: 'Scegli la lingua di menu, pulsanti e notifiche.'
+      },
+      notifications: {
+        security: {
+          title: 'Avvisi di sicurezza',
+          description: 'Ricevi notifiche su login, MFA e cambi password.'
+        },
+        product: {
+          title: 'Novità prodotto',
+          description: 'Rimani aggiornato su release e roadmap.'
+        },
+        reminders: {
+          title: 'Promemoria operativi',
+          description: 'Abilita promemoria quotidiani su agende e pazienti.'
+        },
+        marketing: {
+          title: 'Suggerimenti marketing',
+          description: 'Idee per campagne, acquisizione e crescita dei ricavi.'
+        }
+      }
     }
   },
   patients: {

@@ -1,4 +1,4 @@
-import { getEntityFieldOptions } from '@common/data/lookups';
+import { getEntityFieldOptions } from '@modules/lookups/entity';
 
 export const getProductLookupOptions = () =>
   getEntityFieldOptions({

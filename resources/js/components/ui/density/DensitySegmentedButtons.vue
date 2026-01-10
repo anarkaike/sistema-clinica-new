@@ -36,28 +36,73 @@ const handleSelect = (value: DensitySetting) => {
 
 <style scoped>
 .density-segmented {
-  @apply flex gap-2 flex-wrap;
+  display: inline-flex;
+  border: 1px solid rgba(226, 232, 240, 1);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(226, 232, 240, 0.5);
+  overflow: hidden;
 }
 
 .density-segmented__button {
-  @apply flex items-center gap-2 px-4 py-2.5 rounded-lg border border-neutral-200 bg-white;
-  @apply text-sm font-medium text-neutral-700 transition-all duration-200;
-  @apply hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700;
-  @apply focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2;
-  @apply dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300;
-  @apply dark:hover:border-violet-600 dark:hover:bg-violet-950 dark:hover:text-violet-300;
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 110px;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.density-segmented__button + .density-segmented__button {
+  border-left: 1px solid rgba(226, 232, 240, 1);
+}
+
+.density-segmented__button:focus-visible {
+  outline: 2px solid rgba(124, 58, 237, 0.35);
+  outline-offset: 2px;
 }
 
 .density-segmented__button--active {
-  @apply border-violet-500 bg-violet-100 text-violet-700 shadow-sm;
-  @apply dark:border-violet-500 dark:bg-violet-950 dark:text-violet-300;
+  background: linear-gradient(120deg, #7c3aed, #8b5cf6);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(124, 58, 237, 0.35);
 }
 
 .density-segmented__icon {
-  @apply w-4 h-4;
+  width: 1rem;
+  height: 1rem;
 }
 
 .density-segmented__label {
-  @apply whitespace-nowrap;
+  white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  .density-segmented {
+    border-color: rgba(30, 41, 59, 1);
+    background: rgba(15, 23, 42, 0.85);
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.9);
+  }
+
+  .density-segmented__button {
+    color: #94a3b8;
+  }
+
+  .density-segmented__button + .density-segmented__button {
+    border-color: rgba(30, 41, 59, 1);
+  }
+
+  .density-segmented__button--active {
+    background: linear-gradient(120deg, #6d28d9, #7c3aed);
+    box-shadow: 0 8px 18px rgba(109, 40, 217, 0.4);
+  }
 }
 </style>

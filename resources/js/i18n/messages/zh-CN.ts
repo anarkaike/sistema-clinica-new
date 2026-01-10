@@ -159,6 +159,33 @@ const zhCN: MessageSchema = {
     }
   },
   avatar: { profile: '个人资料', settings: '设置', logout: '退出登录' },
+  menu: {
+    dashboard: '仪表盘',
+    general: '通用',
+    dashboardV2: '仪表盘 V2',
+    metrics: '运营指标',
+    finance: '财务',
+    reports: '报告',
+    patientExperience: '患者体验',
+    agenda: '日程',
+    orders: '订单',
+    patients: '患者',
+    docs: '文档',
+    settings: '设置',
+    settingsGeneral: '通用',
+    settingsPackages: '套餐',
+    settingsProcedures: '程序',
+    servicePackages: '服务套餐',
+    settingsServices: '服务',
+    settingsUsers: '用户',
+    settingsApi: 'API参考',
+    components: '组件',
+    apiDocs: 'API文档',
+    themeBuilder: '主题构建器',
+    sales: '销售',
+    transactions: '交易',
+    roles: '角色'
+  },
   appearance: { light: '浅色', dark: '深色' },
   auth: {
     login: '登录',
@@ -175,6 +202,7 @@ const zhCN: MessageSchema = {
     forgotPassword: '我忘了密碼。'
   },
   common: {
+    actions: '操作',
     name: '名称',
     image: '图像',
     color: '颜色',
@@ -253,11 +281,11 @@ const zhCN: MessageSchema = {
     }
   },
   report: { label: '报告' },
-  validation: {
+  navigation: {
     required: '必填项',
     required_fields: '请填写必填字段',
     invalid: '无效的值',
-    requiredField: '{field}是必填项',
+    requiredField: '{field} 为必填项',
     invalidType: '无效的类型',
     invalidString: '无效的字符串',
     invalidNumber: '无效的数字',
@@ -268,7 +296,7 @@ const zhCN: MessageSchema = {
     minItems: '至少选择{count}个项目',
     maxItems: '最多选择{count}个项目',
     tooSmall: '值太小',
-    tooBig: '值太大',
+    tooBig: '值过大'
   },
   menu: {
     dashboard: '仪表盘',
@@ -278,10 +306,7 @@ const zhCN: MessageSchema = {
     finance: '财务',
     reports: '报告',
     patientExperience: '患者体验',
-    agenda: {
-      title: '日程',
-      recentAppointmentsCount: '{count} 最近预约'
-    },
+    agenda: '日程',
     orders: '订单',
     patients: '患者',
     settings: '设置',
@@ -301,25 +326,156 @@ const zhCN: MessageSchema = {
   },
   profile: {
     title: '档案',
-    userData: '用户资料',
-    name: '姓名',
-    email: '邮箱',
-    labels: {
-      notAvailable: '不可用',
+    subtitle: '调整账号偏好与安全设置',
+    labels: { notAvailable: '不可用' },
+    overview: {
+      title: '账号概览',
+      lastAccess: '最近访问',
+      memberSince: '加入日期',
+      currentPlan: '当前方案',
+      currentBusiness: '所属机构',
+      roleFallback: '成员',
+      trialPlan: '试用期'
     },
     session: {
       title: '会话信息',
       subtitleEmpty: '未关联任何机构',
       refresh: '刷新会话',
+      forceRefresh: '立即同步',
       business: '机构',
       unit: '单位',
       permissions: '权限',
       statusLabel: '状态：{status}',
       lastSync: '上次同步：{date}',
-      forceRefresh: '立即同步',
       unknownBusiness: '未知机构',
-      neverSynced: '从未同步',
+      neverSynced: '从未同步'
     },
+    security: {
+      title: '安全与访问',
+      lastPasswordChange: '最近修改密码',
+      activeSessions: '活跃会话',
+      activeSessionsDescription: '网页与集成中的活跃会话',
+      changePassword: '修改密码',
+      revokeSessions: '撤销会话'
+    },
+    preferences: {
+      title: '个人偏好',
+      subtitle: '语言、密度与主题',
+      appearanceLabel: '外观模式',
+      appearance: {
+        options: {
+          system: '跟随系统',
+          light: '浅色',
+          dark: '深色'
+        }
+      },
+      densityLabel: '布局密度',
+      density: {
+        compact: '紧凑（列表与表格更紧凑）',
+        cozy: '舒适（默认间距）'
+      },
+      toggleDensity: '切换密度',
+      localeLabel: '界面语言',
+      localeHint: '适用于整个产品'
+    },
+    notifications: {
+      title: '通知',
+      subtitle: '管理邮件与推送提醒',
+      items: {
+        security: '安全提醒',
+        securityDesc: '登录尝试、密码与 MFA 变更。',
+        product: '产品动态',
+        productDesc: '版本发布与路线图更新。',
+        reminders: '运营提醒',
+        remindersDesc: '关于日程与患者的日常提醒。',
+        marketing: '营销建议',
+        marketingDesc: '增长与营收相关的操作手册。'
+      }
+    },
+    integrations: {
+      title: '集成与令牌',
+      subtitle: '管理个人令牌与密钥',
+      graphqlDesc: 'GraphQL Playground 的个人访问令牌。',
+      webhookDesc: '用于验证 Webhook 的签名。',
+      copyToken: '复制令牌',
+      emptyState: '生成令牌以集成自动化或外部 BI。'
+    },
+    tooltips: {
+      refreshButton: {
+        title: '刷新上下文',
+        description: '在检查页面前同步当前机构数据。'
+      },
+      overviewRole: {
+        title: '访问级别',
+        description: '显示用户角色与授予的权限。'
+      },
+      overviewStatus: {
+        title: '订阅状态',
+        description: '指示当前席位是启用、待定还是停用。'
+      },
+      overviewLastAccess: {
+        title: '最近登录',
+        description: '本地时间的最近访问记录。'
+      },
+      overviewMemberSince: {
+        title: '加入时间',
+        description: '用户加入此账户的日期。'
+      },
+      overviewCurrentPlan: {
+        title: '当前方案',
+        description: '展示机构所绑定的订阅或试用。'
+      },
+      overviewBusiness: {
+        title: '默认机构',
+        description: '当前会话关联的租户。'
+      },
+      sessionBusiness: {
+        title: '机构上下文',
+        description: '本次会话加载的机构数据。'
+      },
+      sessionUnit: {
+        title: '单位/网点',
+        description: '决定运营上下文的地理或组织位置。'
+      },
+      sessionPermissions: {
+        title: '权限范围',
+        description: '适用于本次会话操作的角色与状态。'
+      },
+      forceRefresh: {
+        title: '立即同步',
+        description: '立刻刷新上下文与权限。'
+      },
+      changePassword: {
+        title: '修改密码',
+        description: '打开安全设置更新登录密码。'
+      },
+      revokeSessions: {
+        title: '撤销会话',
+        description: '关闭其他活跃会话与已授权的集成。'
+      },
+      localeSelect: {
+        title: '界面语言',
+        description: '选择菜单、按钮与通知显示的语言。'
+      },
+      notifications: {
+        security: {
+          title: '安全提醒',
+          description: '收到有关登录、MFA 和密码变更的通知。'
+        },
+        product: {
+          title: '产品动态',
+          description: '了解版本发布与路线图更新。'
+        },
+        reminders: {
+          title: '运营提醒',
+          description: '启用关于日程、患者和日常任务的提醒。'
+        },
+        marketing: {
+          title: '营销建议',
+          description: '获取活动、获客和营收增长的灵感。'
+        }
+      }
+    }
   },
   patients: {
     title: '患者',

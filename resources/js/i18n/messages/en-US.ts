@@ -76,6 +76,27 @@ export default {
   report: { label: 'Report' },
   time: { selectTime: 'Select time', rangeLabel: 'Time Range' },
   date: { selectLabel: 'Select date' },
+  common: {
+    density: {
+      title: 'Layout Density',
+      compact: {
+        title: 'Compact',
+        description: 'Show more information in less space'
+      },
+      normal: {
+        title: 'Standard',
+        description: 'Balanced spacing for most layouts'
+      },
+      spacious: {
+        title: 'Spacious',
+        description: 'More breathing room between elements'
+      },
+      auto: {
+        title: 'Automatic',
+        description: 'Uses your profile preference'
+      }
+    }
+  },
   profile: {
     title: 'Profile',
     subtitle: 'Customize your preferences and security details',
@@ -395,6 +416,27 @@ export default {
     deleteConfirmMessage: 'Are you sure you want to delete patient "{name}"? This action cannot be undone.',
     deleteFailed: 'Failed to delete patient'
   },
+  common: {
+    density: {
+      title: 'Layout Density',
+      compact: {
+        title: 'Compact',
+        description: 'More information in less space'
+      },
+      normal: {
+        title: 'Normal',
+        description: 'Balance between content and spacing'
+      },
+      spacious: {
+        title: 'Spacious',
+        description: 'More space between elements'
+      },
+      auto: {
+        title: 'Auto',
+        description: 'Uses your profile preference'
+      }
+    }
+  },
   profile: {
     title: 'Profile',
     subtitle: 'Adjust account preferences and security',
@@ -470,6 +512,82 @@ export default {
       webhookDesc: 'Signature used to validate webhooks.',
       copyToken: 'Copy token',
       emptyState: 'Generate a token to connect automations or external BI.'
+    },
+    tooltips: {
+      refreshButton: {
+        title: 'Refresh context',
+        description: 'Sync the current tenant data before reviewing the page.'
+      },
+      overviewRole: {
+        title: 'Access level',
+        description: 'Shows the user profile and granted permissions.'
+      },
+      overviewStatus: {
+        title: 'Subscription status',
+        description: 'Indicates whether this seat is active, pending or suspended.'
+      },
+      overviewLastAccess: {
+        title: 'Last login',
+        description: 'Local date and time of the most recent access.'
+      },
+      overviewMemberSince: {
+        title: 'Member since',
+        description: 'When the user first joined this account.'
+      },
+      overviewCurrentPlan: {
+        title: 'Current plan',
+        description: 'Displays the subscription or trial linked to the business.'
+      },
+      overviewBusiness: {
+        title: 'Default business',
+        description: 'Tenant currently attached to your session.'
+      },
+      sessionBusiness: {
+        title: 'Business context',
+        description: 'Data loaded from this business for the session.'
+      },
+      sessionUnit: {
+        title: 'Unit / location',
+        description: 'Branch or location defining the operational context.'
+      },
+      sessionPermissions: {
+        title: 'Permission scope',
+        description: 'Profile and status applied to this session’s actions.'
+      },
+      forceRefresh: {
+        title: 'Force sync',
+        description: 'Immediately refreshes context and permissions.'
+      },
+      changePassword: {
+        title: 'Change password',
+        description: 'Opens the security settings to update your password.'
+      },
+      revokeSessions: {
+        title: 'Revoke sessions',
+        description: 'Ends other active sessions and authenticated integrations.'
+      },
+      localeSelect: {
+        title: 'Interface language',
+        description: 'Choose how menus, buttons and notifications appear.'
+      },
+      notifications: {
+        security: {
+          title: 'Security alerts',
+          description: 'Receive notices about logins, MFA and password changes.'
+        },
+        product: {
+          title: 'Product updates',
+          description: 'Stay informed about launches and roadmap news.'
+        },
+        reminders: {
+          title: 'Operational reminders',
+          description: 'Enable reminders for schedules, patients and routines.'
+        },
+        marketing: {
+          title: 'Marketing tips',
+          description: 'Ideas to boost campaigns, acquisition and revenue.'
+        }
+      }
     }
   },
   dashboard: {
