@@ -34,7 +34,7 @@ const ptBR: MessageSchema = {
     CardsTab: {
       CardColor: {
         text: {
-          conteudo_do_card: 'Conteudo do card'
+          conteudo_do_card: 'Conteúdo do card'
         }
       }
     },
@@ -48,8 +48,8 @@ const ptBR: MessageSchema = {
     FormTab: {
       UploadProgressExamples: {
         text: {
-          simulacao_de_progresso: 'Simulacao de progresso',
-          progresso_com_multiple: 'Progresso com multiple'
+          simulacao_de_progresso: 'Simulação de progresso',
+          progresso_com_multiple: 'Progresso com múltiplos'
         }
       }
     }
@@ -101,7 +101,7 @@ const ptBR: MessageSchema = {
       amount: 'Amount',
       paymentMethod: 'Payment Method',
       quantity: 'Quantity',
-      price: 'Price',
+      price: 'Preço',
       professionals: 'Professionals',
       preSaleRecommendations: 'Pre sale recommendations',
       postSaleRecommendations: 'Post sale recommendations'
@@ -117,14 +117,14 @@ const ptBR: MessageSchema = {
     finalTotal: 'Final Total',
     paymentsTotal: 'Payments Total',
     balance: 'Balance',
-    newSale: 'New sale',
-    creatingNewSale: 'Creating new sale',
-    editSale: 'Edit sale',
-    editingSale: 'Editing sale',
+    newSale: 'Nova venda',
+    creatingNewSale: 'Criando nova venda',
+    editSale: 'Editar venda',
+    editingSale: 'Editando venda',
     filters: {
       status: 'Status',
-      createdAt: 'Created at',
-      createdPeriod: 'Created period'
+      createdAt: 'Criado em',
+      createdPeriod: 'Período de criação'
     },
     tooltips: {
       saleValue: 'Sale value'
@@ -488,7 +488,7 @@ const ptBR: MessageSchema = {
     },
     title: 'Settings',
     subtitle: 'Manage your business settings',
-    saveChanges: 'Save Changes',
+    saveChanges: 'Salvar alterações',
     domain: 'Company Domain',
     loginScreenPreview: 'Login Screen Preview',
     brandIdentity: 'Business Identity',
@@ -526,7 +526,7 @@ const ptBR: MessageSchema = {
     clinicInfo: 'Business Information',
     unitName: 'Unit Name',
     contactEmail: 'Contact Email',
-    phone: 'Phone',
+    phone: 'Telefone',
     timezone: 'Timezone',
     timezones: {
       sao_paulo_utc3: 'São Paulo (UTC-3)'
@@ -561,7 +561,7 @@ const ptBR: MessageSchema = {
       title: 'Anamnesis',
       subtitle: 'Manage anamnesis questions for your patients',
       tabs: {
-        active: 'Active',
+        active: 'Ativo',
         global: 'Global',
         business: 'Business',
         unit: 'Unit'
@@ -607,22 +607,22 @@ const ptBR: MessageSchema = {
       selectLabel: '日付を選択'
     },
     procedures: {
-      title: 'Title',
-      subtitle: 'Subtitle',
+      title: 'Título',
+      subtitle: 'Subtítulo',
       newCategory: 'New category',
-      category: 'Category',
-      count: 'Count',
-      active: 'Active',
-      actions: 'Actions',
-      badgeActive: 'Badge active',
-      badgeInactive: 'Badge inactive',
-      procedures: 'Procedures'
+      category: 'Categoria',
+      count: 'Contagem',
+      active: 'Ativo',
+      actions: 'Ações',
+      badgeActive: 'Emblema ativo',
+      badgeInactive: 'Emblema inativo',
+      procedures: 'Procedimentos'
     },
-    notificationMatrix: 'Notification matrix',
-    notificationEvent: 'Notification event',
-    channelEmail: 'Channel email',
-    channelWhatsapp: 'Channel whatsapp',
-    channelPush: 'Channel push'
+    notificationMatrix: 'Matriz de notificações',
+    notificationEvent: 'Evento de notificação',
+    channelEmail: 'Canal e-mail',
+    channelWhatsapp: 'Canal WhatsApp',
+    channelPush: 'Canal push'
   },
   period: {
     today: 'Hoje',
@@ -854,21 +854,21 @@ const ptBR: MessageSchema = {
       saturday: '[MISSING]',
       sunday: '[MISSING]'
     },
-    error: 'Error',
-    yes: 'Yes',
-    no: 'No',
-    copy: 'Copy',
+    error: 'Erro',
+    yes: 'Sim',
+    no: 'Não',
+    copy: 'Copiar',
     prev: 'Prev',
     page: 'Page',
     of: 'Of',
     next: 'Next',
-    filter: 'Filter',
+    filter: 'Filtrar',
     collapse: 'Collapse',
     expand: 'Expand',
-    upload: 'Upload',
+    upload: 'Enviar',
     none: 'None',
     by: 'By',
-    saveChanges: 'Save changes'
+    saveChanges: 'Salvar alterações'
   },
   navigation: {
     required: 'Campo obrigatório',
@@ -932,7 +932,7 @@ const ptBR: MessageSchema = {
       tagText: 'Tag text',
       closable: 'closable',
       dot: 'dot',
-      count: 'count',
+      count: 'Contagem',
       overflowCount: 'overflowCount',
       previewTag: 'Preview Tag',
       previewBadge: 'Preview Badge',
@@ -1170,7 +1170,7 @@ const ptBR: MessageSchema = {
     },
     name: 'Name',
     email: 'Email',
-    phone: 'Phone',
+    phone: 'Telefone',
     role: 'Role',
     labels: {
       notAvailable: '[MISSING]'
@@ -1377,13 +1377,13 @@ const ptBR: MessageSchema = {
       title: 'No users found',
       description: 'Invite your team by creating the first user.'
     },
-    categories: 'Categories',
-    description: 'Description',
-    duration: 'Duration',
-    price: 'Price',
-    pricePromotional: 'Price promotional',
-    active: 'Active',
-    packageOnly: 'Package only'
+    categories: 'Categorias',
+    description: 'Descrição',
+    duration: 'Duração',
+    price: 'Preço',
+    pricePromotional: 'Preço promocional',
+    active: 'Ativo',
+    packageOnly: 'Apenas pacote'
   },
   Charts: {
     Tests: {
@@ -1728,21 +1728,21 @@ const ptBR: MessageSchema = {
       others: 'Outros'
     },
     status: {
-      active: 'Active',
-      inactive: 'Inactive',
+      active: 'Ativo',
+      inactive: 'Inativo',
       draft: 'Draft'
     },
     role_status: {
-      active: 'Active',
-      inactive: 'Inactive'
+      active: 'Ativo',
+      inactive: 'Inativo'
     },
     service_status: {
-      active: 'Active',
-      inactive: 'Inactive'
+      active: 'Ativo',
+      inactive: 'Inativo'
     },
     service_category_status: {
-      active: 'Active',
-      inactive: 'Inactive'
+      active: 'Ativo',
+      inactive: 'Inativo'
     },
     transaction_status: {
       pending: 'Pending',
@@ -1751,12 +1751,12 @@ const ptBR: MessageSchema = {
       refunded: 'Refunded'
     },
     plan_status: {
-      active: 'Active',
-      inactive: 'Inactive'
+      active: 'Ativo',
+      inactive: 'Inativo'
     },
     module_status: {
-      active: 'Active',
-      inactive: 'Inactive'
+      active: 'Ativo',
+      inactive: 'Inativo'
     },
     notification_status: {
       unread: 'Unread',
@@ -1783,12 +1783,12 @@ const ptBR: MessageSchema = {
       unavailable: 'Unavailable'
     },
     package_status: {
-      active: 'Active',
-      inactive: 'Inactive'
+      active: 'Ativo',
+      inactive: 'Inativo'
     },
     item_status: {
-      active: 'Active',
-      inactive: 'Inactive'
+      active: 'Ativo',
+      inactive: 'Inativo'
     }
   },
   reports: {
@@ -1889,10 +1889,10 @@ const ptBR: MessageSchema = {
       resultado_2: 'Result 2',
       plano_ativo: 'Active Plan:',
       carregando: 'Carregando',
-      preview: 'Preview',
+      preview: 'Visualizar',
       erro_simples: 'Erro simples',
-      erro_multiplo: 'Erro multiplo',
-      upload: 'Upload',
+      erro_multiplo: 'Erro múltiplo',
+      upload: 'Enviar',
       tag: 'Tag',
       sucesso: 'Sucesso',
       processando: 'Processando',
@@ -1935,7 +1935,7 @@ const ptBR: MessageSchema = {
     },
     label: {
       quantidade: 'Quantidade',
-      preco_unitario: 'Preco unitario',
+      preco_unitario: 'Preço unitário',
       valor: 'Valor',
       status: 'Status',
       mesclagem: 'Mesclagem',
@@ -1973,7 +1973,7 @@ const ptBR: MessageSchema = {
     patient: 'Patient',
     series: {
       recurring: 'Recurring',
-      new: 'New',
+      new: 'Novo',
       revenue: 'Revenue',
       sessions: 'Sessions'
     },
@@ -2118,7 +2118,7 @@ const ptBR: MessageSchema = {
         title: 'Standard button appearance by function',
         subtitle: 'Standard styles for buttons with specific functionalities',
         register: 'Register',
-        update: 'Update',
+        update: 'Atualizar',
         primary: 'Primary',
         secondary: 'Secondary',
         confirm: 'Confirm',
@@ -2133,7 +2133,7 @@ const ptBR: MessageSchema = {
       typesSubtitle: 'Success, error, warning, info',
       positions: 'Positions',
       positionsSubtitle: 'Screen corners',
-      duration: 'Duration',
+      duration: 'Duração',
       durationSubtitle: 'Auto close time',
       auto4s: 'Auto 4s',
       long10s: 'Long 10s',
@@ -2145,7 +2145,7 @@ const ptBR: MessageSchema = {
       updateByKey: 'Update by key',
       updateContent: 'Update content of open notification',
       open: 'Open',
-      update: 'Update',
+      update: 'Atualizar',
       multiple: 'Multiple',
       batch: 'Batch',
       open5: 'Open 5',
@@ -2159,7 +2159,7 @@ const ptBR: MessageSchema = {
       loading: 'Loading...',
       wait: 'Please wait...',
       done: 'Done',
-      updated: 'Updated',
+      updated: 'Atualizado',
       saved: 'Saved successfully',
       savedDesc: 'Changes persisted',
       serverError: 'Server error',
@@ -2174,12 +2174,12 @@ const ptBR: MessageSchema = {
       playgroundTitle: 'Notifications Playground',
       playgroundSubtitle: 'Configure and open',
       long: 'Long',
-      category: 'Category',
+      category: 'Categoria',
       subcategory: 'Subcategory',
-      actions: 'Actions',
+      actions: 'Ações',
       open3: 'Open 3',
-      title: 'Title',
-      description: 'Description',
+      title: 'Título',
+      description: 'Descrição',
       presetSuccess: 'Save success',
       presetError: 'Server error',
       presetInfo: 'Informative tip',
@@ -2189,7 +2189,7 @@ const ptBR: MessageSchema = {
       selectFile: 'Select',
       draggerClickOrDrag: 'Click or drag file to this area',
       draggerHint: 'Support for single or bulk upload',
-      preview: 'Preview',
+      preview: 'Visualizar',
       confirmDeleteTitle: 'Are you sure?',
       confirmDeleteMessage: 'Do you want to remove this image permanently?',
       validation: 'Validation',
@@ -2211,8 +2211,8 @@ const ptBR: MessageSchema = {
       dependenciesTitle: 'Form Dependencies',
       dependenciesSubtitle: 'Conditional fields and dynamic rules',
       hasPet: 'Has a pet?',
-      yes: 'Yes',
-      no: 'No',
+      yes: 'Sim',
+      no: 'Não',
       petName: 'Pet name',
       errorPetName: 'Enter the pet name',
       petNamePlaceholder: 'e.g., Rex',
@@ -2244,7 +2244,7 @@ const ptBR: MessageSchema = {
       count10: 'Count=10',
       switchAdvancedTitle: 'Advanced Switch',
       switchAdvancedSubtitle: 'States and loading',
-      loading: 'Loading',
+      loading: 'Carregando',
       disabled: 'Disabled',
       sizeSmall: 'Size small',
       withLabels: 'With labels',
@@ -2294,7 +2294,7 @@ const ptBR: MessageSchema = {
       sliderBasic: 'Basic slider',
       sliderRange: 'Slider range',
       sliderWithMarks: 'Slider with marks',
-      uploadTitle: 'Upload',
+      uploadTitle: 'Enviar',
       uploadSubtitle: 'Upload variations',
       uploadSimple: 'Simple upload (button)',
       uploadMultiple: 'Multiple upload',
@@ -2356,7 +2356,7 @@ const ptBR: MessageSchema = {
         subtitle: 'Custom Dropdown',
         extraAction: 'Dropdown with extra action',
         newItemPlaceholder: 'New item',
-        add: 'Add',
+        add: 'Adicionar',
         infoContent: 'Dropdown with info content',
         selectItem: 'Select an item',
         endMenu: 'End of menu'
@@ -2365,7 +2365,7 @@ const ptBR: MessageSchema = {
         title: 'Advanced Select',
         subtitle: 'Remote filters and states',
         remoteFilter: 'Remote filter',
-        loading: 'Loading',
+        loading: 'Carregando',
         none: 'No result',
         errorState: 'Error state',
         fieldWithError: 'Field with error',
@@ -2408,16 +2408,16 @@ const ptBR: MessageSchema = {
       uploadPreviewSubtitle: 'Image preview',
       pictureListWithPreview: 'Picture list with preview',
       pictureCardWithPreview: 'Picture card with preview',
-      uploadPreview: 'Preview',
+      uploadPreview: 'Visualizar',
       formLayout: {
         title: 'Form Layouts',
         subtitle: 'Horizontal and inline',
         horizontal: 'Horizontal',
         inline: 'Inline',
-        search: 'Search',
-        filter: 'Filter',
-        active: 'Active',
-        inactive: 'Inactive'
+        search: 'Buscar',
+        filter: 'Filtrar',
+        active: 'Ativo',
+        inactive: 'Inativo'
       },
       transfer: {
         title: 'Transfer',
@@ -2451,7 +2451,7 @@ const ptBR: MessageSchema = {
         basic: 'Basic',
         multiple: 'Multiple',
         checkable: 'Checkable',
-        search: 'Search',
+        search: 'Buscar',
         labelInValue: 'Label In Value',
         advancedTitle: 'Advanced TreeSelect',
         advancedSubtitle: 'Advanced tree',
@@ -2472,12 +2472,12 @@ const ptBR: MessageSchema = {
         input: 'Input',
         select: 'Select',
         toggle: 'Toggle',
-        upload: 'Upload',
+        upload: 'Enviar',
         placeholder: 'Placeholder',
         min: 'Min',
         max: 'Max',
         step: 'Step',
-        preview: 'Preview',
+        preview: 'Visualizar',
         choose: 'Choose',
         accept: 'Accept',
         adjustProps: 'Adjust props'
@@ -2574,25 +2574,25 @@ const ptBR: MessageSchema = {
             type: 'Type',
             size: 'Size',
             placement: 'Placement',
-            title: 'Title',
-            subtitle: 'Subtitle',
+            title: 'Título',
+            subtitle: 'Subtítulo',
             icon: 'Icon',
-            actions: 'Actions',
+            actions: 'Ações',
             footer: 'Footer',
             closable: 'Closable',
             maskClosable: 'Mask Closable'
           },
           values: {
-            yes: 'yes',
-            no: 'no',
+            yes: 'Sim',
+            no: 'Não',
             default: 'default'
           }
         },
         customFooter: {
           text: 'Custom footer',
-          cancel: 'Cancel',
-          save: 'Save',
-          actions: 'Actions'
+          cancel: 'Cancelar',
+          save: 'Salvar',
+          actions: 'Ações'
         },
         api: {
           modal: {
@@ -2627,28 +2627,28 @@ const ptBR: MessageSchema = {
       bordered: 'bordered',
       panelsPlaceholder: 'panels',
       expandIcon: 'expandIcon custom',
-      active: 'Active',
+      active: 'Ativo',
       openAll: 'Open all',
       closeAll: 'Close all',
       open23: 'Open 2 and 3',
       panel: 'Panel',
       content: 'Content',
-      titleHeader: 'Title header',
-      subtitleHeader: 'Subtitle header',
-      standard: 'Standard',
-      multipleOpen: 'Multiple open',
-      accordionHeader: 'Accordion header',
-      onlyOneOpen: 'Only one open',
-      nested: 'Nested',
-      nestedInside: 'Nested inside',
-      noBorder: 'No border',
-      customIcon: 'Custom icon',
-      dynamic: 'Dynamic',
-      tenPanels: 'Ten panels',
-      actives: 'Actives',
-      customStyle: 'Custom style',
-      twoLayers: 'Two layers',
-      doubleNested: 'Double nested'
+      titleHeader: 'Título do cabeçalho',
+      subtitleHeader: 'Subtítulo do cabeçalho',
+      standard: 'Padrão',
+      multipleOpen: 'Múltiplos abertos',
+      accordionHeader: 'Cabeçalho do acordeão',
+      onlyOneOpen: 'Apenas um aberto',
+      nested: 'Aninhado',
+      nestedInside: 'Aninhado dentro',
+      noBorder: 'Sem borda',
+      customIcon: 'Ícone personalizado',
+      dynamic: 'Dinâmico',
+      tenPanels: 'Dez painéis',
+      actives: 'Ativos',
+      customStyle: 'Estilo personalizado',
+      twoLayers: 'Duas camadas',
+      doubleNested: 'Duplamente aninhado'
     },
     cardsTab: {
       title: 'Cards & Statistics',
@@ -2662,10 +2662,10 @@ const ptBR: MessageSchema = {
       paletteTitle: 'Appearance {appearance}',
       paletteSubtitle: 'More intense appearance with visual highlight',
       monthSales: 'Monthly sales',
-      examples: 'Examples',
-      softSubtitle: 'Soft subtitle',
-      headerVsBody: 'Header vs body',
-      headerVsBodySubtitle: 'Header vs body subtitle'
+      examples: 'Exemplos',
+      softSubtitle: 'Subtítulo suave',
+      headerVsBody: 'Cabeçalho vs corpo',
+      headerVsBodySubtitle: 'Subtítulo cabeçalho vs corpo'
     },
     charts: {
       headerTitle: 'Charts',
@@ -2698,7 +2698,7 @@ const ptBR: MessageSchema = {
       },
       series: {
         consultations: 'Consultations',
-        procedures: 'Procedures',
+        procedures: 'Procedimentos',
         revenue: 'Revenue',
         appointments: 'Appointments',
         completed: 'Completed',
@@ -2738,17 +2738,17 @@ const ptBR: MessageSchema = {
       copied: 'Copied: {name}'
     },
     dashboard: {
-      appearanceSoft: 'Appearance soft',
-      appearanceSolid: 'Appearance solid',
-      appearanceOutline: 'Appearance outline',
-      appearanceGhost: 'Appearance ghost'
+      appearanceSoft: 'Aparência suave',
+      appearanceSolid: 'Aparência sólida',
+      appearanceOutline: 'Aparência contorno',
+      appearanceGhost: 'Aparência fantasma'
     },
     tabs: {
-      title: 'Title',
-      subtitle: 'Subtitle',
+      title: 'Título',
+      subtitle: 'Subtítulo',
       centered: 'Centered',
       animated: 'Animated',
-      count: 'Count',
+      count: 'Contagem',
       disableTab2: 'Disable tab2',
       tab: 'Tab',
       content: 'Content',
@@ -2758,12 +2758,12 @@ const ptBR: MessageSchema = {
       presetCentered: 'Preset centered'
     },
     tags: {
-      title: 'Title',
-      subtitle: 'Subtitle',
+      title: 'Título',
+      subtitle: 'Subtítulo',
       tagText: 'Tag text',
       closable: 'Closable',
       dot: 'Dot',
-      count: 'Count',
+      count: 'Contagem',
       overflowCount: 'Overflow count',
       previewTag: 'Preview tag',
       previewBadge: 'Preview badge',
@@ -2795,7 +2795,7 @@ const ptBR: MessageSchema = {
       distribution: 'Distribution'
     },
     candlestick: {
-      price: 'Price'
+      price: 'Preço'
     },
     timeline: {
       events: 'Events'
@@ -2810,35 +2810,35 @@ const ptBR: MessageSchema = {
     listSubtitle: 'Initial structure for filters and table.'
   },
   appointments: {
-    createTitle: 'Create title',
-    createSubtitle: 'Create subtitle',
+    createTitle: 'Criar título',
+    createSubtitle: 'Criar subtítulo',
     fields: {
-      startTime: 'Start time',
-      endTime: 'End time',
-      userPatientId: 'User patient id',
-      userId: 'User id',
-      serviceId: 'Service id',
-      notesPublic: 'Notes public',
-      notesPrivate: 'Notes private'
+      startTime: 'Hora de início',
+      endTime: 'Hora de término',
+      userPatientId: 'ID do paciente',
+      userId: 'ID do usuário',
+      serviceId: 'ID do serviço',
+      notesPublic: 'Observações públicas',
+      notesPrivate: 'Observações privadas'
     },
-    created: 'Created',
-    saveFailed: 'Save failed',
-    editTitle: 'Edit title',
-    editSubtitle: 'Edit subtitle',
-    updated: 'Updated',
-    title: 'Title',
-    subtitle: 'Subtitle',
-    searchPlaceholder: 'Search placeholder'
+    created: 'Criado',
+    saveFailed: 'Falha ao salvar',
+    editTitle: 'Editar título',
+    editSubtitle: 'Editar subtítulo',
+    updated: 'Atualizado',
+    title: 'Título',
+    subtitle: 'Subtítulo',
+    searchPlaceholder: 'Digite para buscar'
   },
   api_keys: {
-    newApiKey: 'New api key',
-    editApiKey: 'Edit api key',
-    editingApiKey: 'Editing api key',
-    creatingNewApiKey: 'Creating new api key',
-    secretCreated: 'Secret created',
-    secretCreatedDescription: 'Secret created description',
-    copySecret: 'Copy secret',
-    secretWarning: 'Secret warning',
+    newApiKey: 'Nova chave API',
+    editApiKey: 'Editar chave API',
+    editingApiKey: 'Editando chave API',
+    creatingNewApiKey: 'Criando nova chave API',
+    secretCreated: 'Segredo criado',
+    secretCreatedDescription: 'Guarde este segredo em local seguro. Ele não será exibido novamente.',
+    copySecret: 'Copiar segredo',
+    secretWarning: 'Aviso de segredo',
     form: {
       name: 'Name',
       namePlaceholder: 'Name placeholder',
@@ -2849,8 +2849,8 @@ const ptBR: MessageSchema = {
     scopes: 'Scopes',
     emptyState: {
       actionButton: 'Action button',
-      title: 'Title',
-      description: 'Description'
+      title: 'Título',
+      description: 'Descrição'
     },
     revoked: 'Revoked'
   },
@@ -2900,7 +2900,7 @@ const ptBR: MessageSchema = {
       CardsTab: {
         CardColor: {
           text: {
-            conteudo_do_card: 'Conteudo do card'
+            conteudo_do_card: 'Conteúdo do card'
           }
         }
       },
@@ -2923,12 +2923,12 @@ const ptBR: MessageSchema = {
     token: 'Token'
   },
   userProfessionals: {
-    specialization: 'Specialization',
-    licenseNumber: 'License number',
-    bio: 'Bio'
+    specialization: 'Especialização',
+    licenseNumber: 'Número de registro',
+    bio: 'Biografia'
   },
-  Phone: 'Phone',
-  'Enter phone': 'Enter phone'
+  Phone: 'Telefone',
+  'Enter phone': 'Digite o telefone'
 };
 
 export default ptBR;
