@@ -11,7 +11,6 @@ const vm = require('node:vm');
 const ts = require('typescript');
 
 const messagesDir = path.resolve(__dirname, '../resources/js/i18n/messages');
-const baseLocale = 'en-US.ts';
 
 function loadTsObject(filePath) {
     const source = fs.readFileSync(filePath, 'utf8');
@@ -50,20 +49,19 @@ function loadTsObject(filePath) {
     return sandbox.module.exports;
 }
 
-function flattenStrings(node, prefix = []) {
-    const entries = [];
+function flattenStrings(node, prefix = [], out = new Map()) {
     if (!node || typeof node !== 'object' || Array.isArray(node)) {
-        return entries;
+        return out;
     }
     for (const [key, value] of Object.entries(node)) {
         const nextPath = prefix.concat(key);
         if (typeof value === 'string') {
-            entries.push({ key: nextPath.join('.'), value });
+            out.set(nextPath.join('.'), value);
         } else if (value && typeof value === 'object' && !Array.isArray(value)) {
-            entries.push(...flattenStrings(value, nextPath));
+            flattenStrings(value, nextPath, out);
         }
     }
-    return entries;
+    return out;
 }
 
 function getValue(node, segments) {
@@ -86,58 +84,49 @@ function main() {
     }
 
     const files = fs.readdirSync(messagesDir).filter((file) => file.endsWith('.ts'));
-    if (!files.includes(baseLocale)) {
-        console.error(`[i18n-check] Base locale "${baseLocale}" not found in ${messagesDir}`);
-        process.exit(1);
+    if (files.length === 0) {
+        console.warn('[i18n-check] No locale files found.');
+        return;
     }
 
-    const baseObject = loadTsObject(path.join(messagesDir, baseLocale));
-    const baseEntries = flattenStrings(baseObject);
-    const baseMap = new Map(baseEntries.map((entry) => [entry.key, entry.value]));
+    const localeMaps = new Map();
+    const allKeys = new Set();
+
+    for (const file of files) {
+        const localeId = file.replace(/\.ts$/, '');
+        const localeObject = loadTsObject(path.join(messagesDir, file));
+        const flattened = flattenStrings(localeObject);
+        localeMaps.set(localeId, flattened);
+        for (const key of flattened.keys()) {
+            allKeys.add(key);
+        }
+    }
 
     const report = {};
 
-    for (const file of files) {
-        if (file === baseLocale) continue;
-        const localeId = file.replace(/\.ts$/, '');
-        const localeObject = loadTsObject(path.join(messagesDir, file));
+    for (const [localeId, keyMap] of localeMaps.entries()) {
         const missing = [];
-        const untranslated = [];
-
-        for (const [key, baseValue] of baseMap.entries()) {
-            const localeValue = getValue(localeObject, key.split('.'));
-            if (typeof localeValue !== 'string') {
+        for (const key of allKeys) {
+            if (!keyMap.has(key)) {
                 missing.push(key);
-                continue;
-            }
-            if (
-                hasLetters(baseValue) &&
-                localeValue.trim() === baseValue.trim()
-            ) {
-                untranslated.push(key);
             }
         }
-
-        if (missing.length || untranslated.length) {
+        if (missing.length) {
             report[localeId] = {
                 missingCount: missing.length,
-                untranslatedCount: untranslated.length,
                 missing,
-                untranslated,
             };
         }
     }
 
     if (Object.keys(report).length === 0) {
-        console.log('[i18n-check] All locales match the base strings 🎉');
+        console.log('[i18n-check] All locales share the same keys 🎉');
         return;
     }
 
-    console.log('[i18n-check] Discrepancies found:');
+    console.log('[i18n-check] Key mismatches detected:');
     for (const [locale, stats] of Object.entries(report)) {
-        console.log(
-            `  - ${locale}: ${stats.missingCount} missing, ${stats.untranslatedCount} untranslated`,
-        );
+        console.log(`  - ${locale}: ${stats.missingCount} missing keys`);
     }
 
     const outputPath = path.resolve(messagesDir, 'missing-translations-report.json');

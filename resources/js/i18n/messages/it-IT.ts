@@ -283,6 +283,27 @@ const itIT: MessageSchema = {
   date: {
     selectLabel: 'Seleziona data'
   },
+  common: {
+    density: {
+      title: 'Densità del layout',
+      compact: {
+        title: 'Compatta',
+        description: 'Più informazioni nello stesso spazio'
+      },
+      normal: {
+        title: 'Normale',
+        description: 'Equilibrio tra contenuto e spaziatura'
+      },
+      spacious: {
+        title: 'Ampia',
+        description: 'Più aria tra gli elementi'
+      },
+      auto: {
+        title: 'Automatica',
+        description: 'Usa la preferenza del tuo profilo'
+      }
+    }
+  },
   validation: {
     required: 'Campo obbligatorio',
     required_fields: 'Compila i campi obbligatori',
