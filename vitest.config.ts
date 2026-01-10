@@ -18,7 +18,6 @@ export default defineConfig({
     exclude: ['**/node_modules/**', '**/playwright/**'],
 
     // Otimizações de desempenho
-    threads: true, // Execução em paralelo
     isolate: true, // Isolamento para evitar conflitos com mocks
     // Configuração de cobertura otimizada
     coverage: {
@@ -37,11 +36,12 @@ export default defineConfig({
       ],
       clean: true,
       cleanOnRerun: true,
-      skipFull: true,
-      lines: 0,
-      functions: 0,
-      branches: 0,
-      statements: 0
+      thresholds: {
+        lines: 0,
+        functions: 0,
+        branches: 0,
+        statements: 0
+      }
     },
 
     // Exclusões para watch mode

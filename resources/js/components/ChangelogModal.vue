@@ -365,7 +365,7 @@ interface ChangelogVersion {
   }>
 }
 
-import type { ChangelogResponse } from '@types/changelog'
+import type { ChangelogResponse } from '@/types/changelog'
 
 const props = defineProps<{
   autoOpen?: boolean

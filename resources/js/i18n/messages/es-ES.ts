@@ -114,6 +114,7 @@ export default {
     creatingSession: 'Creando sesión...'
   },
   common: {
+    lastSync: 'Última sincronización',
     actions: 'Acciones',
     name: 'Nombre',
     image: 'Imagen',

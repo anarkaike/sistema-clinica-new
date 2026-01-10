@@ -53,12 +53,17 @@ const handleSelect = (value: DensitySetting) => {
   min-width: 110px;
   padding: 0.5rem 1rem;
   border: none;
-  background: transparent;
+  background-color: transparent;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #6b7280;
+  color: #475467;
   cursor: pointer;
   transition: color 0.2s ease, background 0.2s ease;
+}
+
+.density-segmented__button:not(.density-segmented__button--active) {
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(226, 232, 240, 1);
 }
 
 .density-segmented__button + .density-segmented__button {
@@ -93,11 +98,17 @@ const handleSelect = (value: DensitySetting) => {
   }
 
   .density-segmented__button {
-    color: #94a3b8;
+    color: #cbd5f5;
   }
 
   .density-segmented__button + .density-segmented__button {
     border-color: rgba(30, 41, 59, 1);
+  }
+
+  .density-segmented__button:not(.density-segmented__button--active) {
+    background-color: rgba(15, 23, 42, 0.85);
+    box-shadow: inset 0 0 0 1px rgba(51, 65, 85, 0.85);
+    color: #a5b4fc;
   }
 
   .density-segmented__button--active {

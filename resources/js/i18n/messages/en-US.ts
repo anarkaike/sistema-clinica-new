@@ -77,6 +77,7 @@ export default {
   time: { selectTime: 'Select time', rangeLabel: 'Time Range' },
   date: { selectLabel: 'Select date' },
   common: {
+    lastSync: 'Last sync',
     density: {
       title: 'Layout Density',
       compact: {
