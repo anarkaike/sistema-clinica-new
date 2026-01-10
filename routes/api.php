@@ -137,6 +137,11 @@ Route::middleware(['api'])->group(function () {
 
     Route::post('browser-logs', [\App\Http\Controllers\BrowserLogController::class, 'store']);
 
+    // AI Translation endpoint (local/testing only)
+    if (app()->environment(['local', 'testing'])) {
+        Route::post('ai/translate', [\App\Http\Controllers\Api\AiTranslateController::class, 'translate']);
+    }
+
     // Recursos públicos necessários para registro (apenas listagem e consulta)
     Route::prefix('v1')->group(function () {
         Orion::resource('market-verticals', \App\Http\Controllers\Api\MarketVerticalController::class)->only(['index', 'show']);

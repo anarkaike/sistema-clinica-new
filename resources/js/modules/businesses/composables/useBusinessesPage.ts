@@ -4,7 +4,7 @@ import { pinia } from '@/stores'
 import { currentBusiness } from '@modules/auth/domain/model'
 import { autoModules } from '@modules/auto/entities'
 import { storeToRefs } from 'pinia'
-import { useBusinessById } from '../data/queries' 
+import { useBusinessById } from '../data/queries'
 
 export function useBusinessesPage() {
   const auth = useAuthStore(pinia)
@@ -15,10 +15,10 @@ export function useBusinessesPage() {
   const { records: bizRecords } = storeToRefs(businessesCatalog)
 
   onMounted(async () => {
-    try { await businessesCatalog.hydrate() } catch {}
+    try { await businessesCatalog.hydrate() } catch { }
   })
 
-  const businessQuery = useBusinessById(businessId)
+  const businessQuery = useBusinessById(businessId.value, businessId.value)
 
   const generalLoading = computed(() => {
     const loading = !!(businessQuery.isLoading?.value || businessQuery.isFetching?.value)

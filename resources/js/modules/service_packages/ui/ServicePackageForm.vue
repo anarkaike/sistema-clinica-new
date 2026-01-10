@@ -164,13 +164,15 @@ const submit = async () => {
       
       // Remove itens existentes primeiro (se estiver editando)
       if (editingEntity.value) {
-        const { useDeleteServicePackageItem, useListServicePackageItems } = await import('@modules/service_package_items/data/queries')
-        const listQuery = useListServicePackageItems(savedPackageId)
+        const { useRemoveServicePackageItem, useListServicePackageItems } = await import('@modules/service_package_items/data/queries')
+        const businessId = auth.business?.business_id || 0
+        const listQuery = useListServicePackageItems(businessId, { service_package_id: savedPackageId })
         const currentItems = await listQuery.refetch?.()
-        const currentIds = currentItems?.data?.map((i: any) => i.id) || []
+        const currentRows = Array.isArray(currentItems?.data?.rows) ? currentItems.data.rows : []
+        const currentIds = currentRows.map((i: any) => i.id) || []
         const newIds = packageItems.value.map((i: any) => i.id).filter((id: any) => id > 0)
         const toDelete = currentIds.filter((id: any) => !newIds.includes(id))
-        const deleteMutation = useDeleteServicePackageItem()
+        const deleteMutation = useRemoveServicePackageItem()
         for (const id of toDelete) {
           await deleteMutation.mutateAsync(id)
         }

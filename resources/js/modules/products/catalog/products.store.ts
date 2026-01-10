@@ -1,7 +1,4 @@
 import { createCatalogStore } from '@common/catalog/catalogFactory';
-import { productKeys } from '../data/keys';
+import { keyToString } from '@utils/keys';
 
-export const useProductCatalog = createCatalogStore({
-  entity: 'products',
-  keys: productKeys,
-});
+export const useProductCatalog = createCatalogStore<any>('products', 'catalog.products', keyToString);

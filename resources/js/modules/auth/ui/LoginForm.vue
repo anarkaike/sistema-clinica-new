@@ -45,8 +45,18 @@ const props       = defineProps<{
 }>()
 
 const formRef     = ref()
-const form        = reactive({ email: '', password: '' })
-const localErrors = ref({})
+interface LoginFormState {
+  email: string
+  password: string
+}
+
+interface LoginFormErrors {
+  email?: string
+  password?: string
+}
+
+const form        = reactive<LoginFormState>({ email: '', password: '' })
+const localErrors = ref<LoginFormErrors>({})
 const loading     = ref(false)
 const error       = ref('')
 const rules       = computed(() => ({
