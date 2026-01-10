@@ -2035,7 +2035,7 @@
     ]
   },
   "fr-FR": {
-    "missingCount": 961,
+    "missingCount": 960,
     "missing": [
       "common.actions",
       "common.name",
@@ -2056,7 +2056,6 @@
       "common.sync",
       "common.update",
       "common.generateReport",
-      "common.lastSync",
       "common.today",
       "common.create",
       "common.edit",

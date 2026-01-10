@@ -195,6 +195,7 @@ const itIT: MessageSchema = {
     creatingSession: 'Creazione della sessione...'
   },
   common: {
+    lastSync: 'Ultima sincronizzazione',
     actions: 'Azioni',
     name: 'Nome',
     image: 'Immagine',

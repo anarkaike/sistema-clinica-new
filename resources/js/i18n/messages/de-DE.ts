@@ -80,6 +80,7 @@ const deDE: MessageSchema = {
     selectLabel: 'Datum auswählen'
   },
   common: {
+    lastSync: 'Letzte Synchronisierung',
     density: {
       title: 'Layoutdichte',
       compact: {

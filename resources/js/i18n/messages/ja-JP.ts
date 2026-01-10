@@ -196,6 +196,7 @@ const jaJP: MessageSchema = {
     creatingSession: 'セッションを作成しています...'
   },
   common: {
+    lastSync: '最終同期',
     actions: 'アクション',
     name: '名前',
     image: '画像',
