@@ -27,7 +27,7 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
     per_page: 100,
     filters: {}
   }))
-  
+
   // Pass the Ref directly to support reactivity when businessId changes (e.g. after login/hydration)
   const rolesQuery = useListRoles(props.businessId, rolesParams)
   const rolesStore = useRolesCatalog(pinia)
@@ -47,7 +47,7 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
     // Fallback to query data
     const queryData = rolesQuery.data?.value
     // entityQueriesFactory returns { rows: items, ... }
-    const queryRows = queryData?.rows || queryData?.items || []
+    const queryRows = queryData?.rows || []
 
     if (Array.isArray(queryRows) && queryRows.length > 0) {
       return queryRows.map((role: any) => ({
@@ -56,7 +56,7 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
         id: role.id || role.role_id,
       }))
     }
-    
+
     return []
   })
 
@@ -64,7 +64,7 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
   const roleFilter = computed(() => {
     const options = roleOptions.value
     console.log('[useUserFilters] roleOptions updated:', options.length)
-    
+
     // We create the filter config manually or use factory and override options
     // Since factory.createStaticFilter returns a computed, we can use it but we need to pass current options
     return factory.createStaticFilter({

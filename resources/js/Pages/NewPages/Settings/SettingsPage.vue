@@ -5,7 +5,7 @@
     class="card-container"
     :subtitle="t('settings.subtitle')"
     :useGridLayout="true"
-    :layoutDensity="layoutDensity.mobileView"
+    :layoutDensity="layoutDensity.density"
     :footerInfos="footerInfos"
     >
 
@@ -34,6 +34,7 @@
       <div class="inline-flex items-center gap-2">
         {{ console.log('Debugging businessUnitsPage:', businessUnitsPage) }}
         {{ console.log('Debugging businessUnitsPage.businessUnitOptions:', businessUnitsPage.businessUnitOptions) }}
+        <DensityPopoverButton />
         <a-select
           v-model:value="businessUnitsPage.selectedBusinessUnitId"
           :options="businessUnitsPage.businessUnitOptions"
@@ -60,16 +61,16 @@
         <CompanySettingsTab ref="companyTabRef" v-else-if="tab==='empresa'" class="space-y-6"
           :businessUnit="businessUnitsPage.selectedBusinessUnit" :saving="saving" @save="onSave"
         />
-        <NotificationsSettingsTab ref="notificationsTabRef" v-else-if="tab==='notificacoes'" class="space-y-6" 
-          :businessUnit="businessUnitsPage.selectedBusinessUnit" 
+        <NotificationsSettingsTab ref="notificationsTabRef" v-else-if="tab==='notificacoes'" class="space-y-6"
+          :businessUnit="businessUnitsPage.selectedBusinessUnit"
         />
-        <ProceduresCategorySettingsTab  v-else-if="tab==='procedimentos'" class="space-y-6" 
-          :businessUnit="businessUnitsPage.selectedBusinessUnit" 
+        <ProceduresCategorySettingsTab  v-else-if="tab==='procedimentos'" class="space-y-6"
+          :businessUnit="businessUnitsPage.selectedBusinessUnit"
         />
-        <ApiKeysSettingsTab v-else-if="tab==='api'" class="space-y-6" 
-          :businessUnit="businessUnitsPage.selectedBusinessUnit" 
+        <ApiKeysSettingsTab v-else-if="tab==='api'" class="space-y-6"
+          :businessUnit="businessUnitsPage.selectedBusinessUnit"
         />
-        <AnamnesisSettingsTab  v-else-if="tab==='anamnesis'" class="space-y-6" 
+        <AnamnesisSettingsTab  v-else-if="tab==='anamnesis'" class="space-y-6"
           :businessUnit="businessUnitsPage.selectedBusinessUnit"
         />
       </div>
@@ -93,6 +94,7 @@ import NotificationsSettingsTab from './tabs/NotificationsSettingsTab.vue'
 import ProceduresCategorySettingsTab from './tabs/ProceduresCategorySettingsTab.vue'
 import ApiKeysSettingsTab from './tabs/ApiKeysSettingsTab.vue'
 import AnamnesisSettingsTab from './tabs/AnamnesisSettingsTab.vue'
+import DensityPopoverButton from '@components/ui/density/DensityPopoverButton.vue'
 import { useUrlParams } from '@composables/useUrlParams'
 
 import { useSettingsPage } from '@/modules/ui/composables/useSettingsPage'
@@ -112,7 +114,7 @@ const tabs = [
   { label: t('settings.tabs.company'),            value: 'empresa',       icon: 'Building'      },
   { label: t('settings.tabs.notifications'),      value: 'notificacoes',  icon: 'Bell'          },
   { label: t('settings.tabs.proceduresCategory'), value: 'procedimentos', icon: 'Scissors'      },
-  { label: t('settings.tabs.apiKeys'),            value: 'api',           icon: 'KeyRound'      }, 
+  { label: t('settings.tabs.apiKeys'),            value: 'api',           icon: 'KeyRound'      },
   { label: t('settings.tabs.anamnesis'),          value: 'anamnesis',     icon: 'ClipboardList' }
 ]
 const validTabs = tabs.map(x => x.value)

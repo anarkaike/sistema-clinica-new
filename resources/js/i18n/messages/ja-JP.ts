@@ -152,6 +152,33 @@ const jaJP: MessageSchema = {
     }
   },
   avatar: { profile: 'プロフィール', settings: '設定', logout: 'ログアウト' },
+  menu: {
+    dashboard: 'ダッシュボード',
+    general: '一般',
+    dashboardV2: 'ダッシュボード V2',
+    metrics: '業務指標',
+    finance: '財務',
+    reports: 'レポート',
+    patientExperience: '患者体験',
+    agenda: 'アジェンダ',
+    orders: '注文',
+    patients: '患者',
+    docs: 'ドキュメント',
+    settings: '設定',
+    settingsGeneral: '一般',
+    settingsPackages: 'パッケージ',
+    settingsProcedures: '手順',
+    servicePackages: 'サービスパッケージ',
+    settingsServices: 'サービス',
+    settingsUsers: 'ユーザー',
+    settingsApi: 'APIリファレンス',
+    components: 'コンポーネント',
+    apiDocs: 'APIドキュメント',
+    themeBuilder: 'テーマビルダー',
+    sales: '販売',
+    transactions: '取引',
+    roles: '役割'
+  },
   appearance: { light: 'ライト', dark: 'ダーク' },
   auth: {
     login: 'ログイン',
@@ -169,6 +196,7 @@ const jaJP: MessageSchema = {
     creatingSession: 'セッションを作成しています...'
   },
   common: {
+    actions: 'アクション',
     name: '名前',
     image: '画像',
     color: '色',
@@ -245,13 +273,32 @@ const jaJP: MessageSchema = {
       confirmedTotal: '{count} 件の確認済み',
       noShowTotal: '{count} 件のノーショー',
       canceledTotal: '{count} 件のキャンセル'
+    },
+    density: {
+      title: 'レイアウト密度',
+      compact: {
+        title: 'コンパクト',
+        description: 'より少ないスペースに多くの情報を表示'
+      },
+      normal: {
+        title: '標準',
+        description: 'コンテンツと余白のバランス'
+      },
+      spacious: {
+        title: 'ゆったり',
+        description: '要素間に十分なスペース'
+      },
+      auto: {
+        title: '自動',
+        description: 'プロフィール設定を使用'
+      }
     }
   },
   report: { label: 'レポート' },
-  validation: {
+  navigation: {
     required: '必須項目です',
     required_fields: '必須項目を入力してください',
-    invalid: '無効な値',
+    invalid: '無効な値です',
     requiredField: '{field} は必須です',
     invalidType: '無効な型',
     invalidString: '無効な文字列',
@@ -263,7 +310,7 @@ const jaJP: MessageSchema = {
     minItems: '少なくとも{count}項目を選択してください',
     maxItems: '最大{count}項目まで選択できます',
     tooSmall: '値が小さすぎます',
-    tooBig: '値が大きすぎます',
+    tooBig: '値が大きすぎます'
   },
   components: {
     catalog: {
@@ -360,6 +407,27 @@ const jaJP: MessageSchema = {
     transactions: '取引',
     roles: '役割'
   },
+  patients: {
+    title: '患者',
+    subtitle: '患者登録と履歴を管理',
+    searchPlaceholder: '患者を検索...',
+    newPatient: '新規患者',
+    createTitle: '患者を作成',
+    createSubtitle: '新しい患者を作成',
+    editTitle: '患者を編集',
+    editSubtitle: '患者データを更新',
+    fields: { name: '名前', email: 'メール', phone: '電話', birthDate: '生年月日' },
+    placeholders: { name: '山田太郎' },
+    created: '患者が正常に作成されました',
+    updated: '患者が正常に更新されました',
+    saveFailed: '保存に失敗しました',
+    filters: {
+      status: 'ステータス',
+      origin: '起源',
+      createdAt: '作成日',
+      createdPeriod: '作成期間'
+    }
+  },
   profile: {
     title: 'プロフィール',
     subtitle: 'アカウントの設定とセキュリティを調整',
@@ -380,17 +448,96 @@ const jaJP: MessageSchema = {
       forceRefresh: '強制同期',
       business: '組織',
       unit: 'ユニット',
-      subtitleEmpty: '紐づく組織がありません',
-      refresh: 'セッションを更新',
-      business: '事業名',
-      unit: '拠点',
       permissions: '権限',
       statusLabel: 'ステータス: {status}',
       lastSync: '最終同期: {date}',
-      forceRefresh: '今すぐ同期',
       unknownBusiness: '不明な事業',
-      neverSynced: '未同期',
+      neverSynced: '未同期'
     },
+    integrations: {
+      title: '統合とトークン',
+      subtitle: '個人用トークンとキーを管理',
+      graphqlDesc: 'GraphQL Playground で使えるパーソナルトークン。',
+      webhookDesc: 'Webhook を検証するための署名。',
+      copyToken: 'トークンをコピー',
+      emptyState: '自動化や外部 BI 連携用のトークンを生成してください。'
+    },
+    tooltips: {
+      refreshButton: {
+        title: 'コンテキストを更新',
+        description: 'ページを確認する前に現在のテナント情報を同期します。'
+      },
+      overviewRole: {
+        title: 'アクセスレベル',
+        description: 'ユーザープロファイルと付与されている権限を表示します。'
+      },
+      overviewStatus: {
+        title: '契約ステータス',
+        description: 'このライセンスが有効・保留・停止のどれかを示します。'
+      },
+      overviewLastAccess: {
+        title: '最終ログイン',
+        description: 'ローカル時刻での直近アクセス日時です。'
+      },
+      overviewMemberSince: {
+        title: '参加日',
+        description: 'ユーザーがこのアカウントに追加された日時。'
+      },
+      overviewCurrentPlan: {
+        title: '利用プラン',
+        description: '組織に紐づく契約プランまたはトライアルを表示します。'
+      },
+      overviewBusiness: {
+        title: '既定の組織',
+        description: '現在のセッションに紐づいているテナント。'
+      },
+      sessionBusiness: {
+        title: '組織コンテキスト',
+        description: 'このセッションでロードされた組織データ。'
+      },
+      sessionUnit: {
+        title: 'ユニット／拠点',
+        description: '業務コンテキストを定義するロケーション。'
+      },
+      sessionPermissions: {
+        title: '権限スコープ',
+        description: 'セッションの操作に適用される役割とステータス。'
+      },
+      forceRefresh: {
+        title: '即時同期',
+        description: 'コンテキストと権限をすぐに更新します。'
+      },
+      changePassword: {
+        title: 'パスワードを変更',
+        description: 'セキュリティ設定を開いてパスワードを更新します。'
+      },
+      revokeSessions: {
+        title: 'セッションを無効化',
+        description: '他のアクティブセッションや連携認証を終了します。'
+      },
+      localeSelect: {
+        title: 'インターフェース言語',
+        description: 'メニューや通知が表示される言語を選択します。'
+      },
+      notifications: {
+        security: {
+          title: 'セキュリティ通知',
+          description: 'ログイン、MFA、パスワード変更に関するアラート。'
+        },
+        product: {
+          title: '製品アップデート',
+          description: 'リリースやロードマップの情報を受け取ります。'
+        },
+        reminders: {
+          title: '運用リマインダー',
+          description: '予定や患者に関する日次リマインダーを有効化します。'
+        },
+        marketing: {
+          title: 'マーケティングヒント',
+          description: 'キャンペーンや収益成長のアイデアを提供します。'
+        }
+      }
+    }
   },
   patients: {
     title: '患者',

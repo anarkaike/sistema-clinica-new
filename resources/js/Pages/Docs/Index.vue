@@ -54,6 +54,7 @@ import ListDocs from '@modules/docs/ui/ListDocs.vue'
 import DocForm from '@modules/docs/ui/DocForm.vue'
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { router } from '@inertiajs/vue3'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useDocsCatalog } from '@modules/docs/catalog/docs.store'
@@ -127,7 +128,7 @@ const handleEditDoc = (doc: Doc) => {
 
 const handleDeleteDoc = (doc: Doc) => {
   if (confirm('Tem certeza que deseja excluir este documento?')) {
-    Inertia.delete(route('docs.destroy', doc.id), {
+    router.delete(`/docs/${doc.id}`, {
       onSuccess: () => {
         // Refresh the list
         onSyncNow()

@@ -1,17 +1,16 @@
 import { createEntityQueries } from '@common/queries/entityQueriesFactory';
 import { productKeys } from './keys';
-import { listProducts, getProduct, createProduct, updateProduct, removeProduct, syncProducts } from './api';
+import { listProducts, getProduct, createProduct, updateProduct, removeProduct } from './api';
 import { useProductCatalog } from '../catalog/products.store';
 
 export const productQueries = createEntityQueries({
   keys: productKeys,
   api: {
     list: listProducts,
-    get: getProduct,
+    getById: getProduct,
     create: createProduct,
     update: updateProduct,
     remove: removeProduct,
-    sync: syncProducts,
   },
   useCatalog: useProductCatalog,
   placeholderFilter: (item, term) => {

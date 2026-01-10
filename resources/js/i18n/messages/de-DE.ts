@@ -158,6 +158,33 @@ const deDE: MessageSchema = {
     }
   },
   avatar: { profile: 'Profil', settings: 'Einstellungen', logout: 'Abmelden' },
+  menu: {
+    dashboard: 'Dashboard',
+    general: 'Allgemein',
+    dashboardV2: 'Dashboard V2',
+    metrics: 'Betriebskennzahlen',
+    finance: 'Finanzen',
+    reports: 'Berichte',
+    patientExperience: 'Patientenerfahrung',
+    agenda: 'Agenda',
+    orders: 'Bestellungen',
+    patients: 'Patienten',
+    docs: 'Dokumente',
+    settings: 'Einstellungen',
+    settingsGeneral: 'Allgemein',
+    settingsPackages: 'Pakete',
+    settingsProcedures: 'Verfahren',
+    servicePackages: 'Servicepakete',
+    settingsServices: 'Dienste',
+    settingsUsers: 'Benutzer',
+    settingsApi: 'API-Referenz',
+    components: 'Komponenten',
+    apiDocs: 'API-Dokumentation',
+    themeBuilder: 'Theme-Builder',
+    sales: 'Verkäufe',
+    transactions: 'Transaktionen',
+    roles: 'Rollen'
+  },
   appearance: { light: 'Hell', dark: 'Dunkel' },
   auth: {
     login: 'Anmelden',
@@ -174,7 +201,6 @@ const deDE: MessageSchema = {
     forgotPassword: 'Passwort vergessen',
     creatingSession: 'Sitzung wird erstellt...'
   },
-
   components: {
     catalog: {
       title: 'Komponentenkatalog',
@@ -253,6 +279,7 @@ const deDE: MessageSchema = {
     }
   },
   common: {
+    actions: 'Aktionen',
     name: 'Name',
     image: 'Bild',
     color: 'Farbe',
@@ -330,6 +357,25 @@ const deDE: MessageSchema = {
       confirmedTotal: '{count} bestätigt',
       noShowTotal: '{count} nicht erschienen',
       canceledTotal: '{count} storniert'
+    },
+    density: {
+      title: 'Layoutdichte',
+      compact: {
+        title: 'Kompakt',
+        description: 'Mehr Informationen auf weniger Platz'
+      },
+      normal: {
+        title: 'Normal',
+        description: 'Balance zwischen Inhalt und Freiraum'
+      },
+      spacious: {
+        title: 'Weit',
+        description: 'Mehr Luft zwischen den Elementen'
+      },
+      auto: {
+        title: 'Automatisch',
+        description: 'Verwendet deine Profileinstellung'
+      }
     }
   },
   report: { label: 'Bericht' },
@@ -350,107 +396,118 @@ const deDE: MessageSchema = {
     tooSmall: 'Wert zu klein',
     tooBig: 'Wert zu groß',
   },
-  menu: {
-    dashboard: 'Dashboard',
-    general: 'Allgemein',
-    dashboardV2: 'Dashboard V2',
-    metrics: 'Betriebsmetriken',
-    finance: 'Finanzen',
-    reports: 'Berichte',
-    patientExperience: 'Patientenerfahrung',
-    agenda: 'Terminkalender',
-    orders: 'Bestellungen',
-    patients: 'Patienten',
-    settings: 'Einstellungen',
-    settingsGeneral: 'Allgemeine Einstellungen',
-    settingsPackages: 'Pakete',
-    settingsProcedures: 'Verfahren',
-    servicePackages: 'Dienstleistungspakete',
-    settingsServices: 'Dienstleistungen',
-    settingsUsers: 'Benutzer',
-    settingsApi: 'API-Referenz',
-    components: 'Komponenten',
-    apiDocs: 'API-Dokumentation',
-    themeBuilder: 'Design-Generator',
-    sales: 'Verkäufe',
-    transactions: 'Transaktionen',
-    roles: 'Rollen'
+  navigation: {
+    required: 'Pflichtfeld',
+    required_fields: 'Bitte fülle die Pflichtfelder aus',
+    invalid: 'Ungültiger Wert',
+    requiredField: '{field} ist erforderlich',
+    invalidType: 'Ungültiger Typ',
+    invalidString: 'Ungültige Zeichenkette',
+    invalidNumber: 'Ungültige Nummer',
+    email: 'Ungültige E-Mail-Adresse',
+    url: 'Ungültige URL',
+    minChars: 'Mindestens {count} Zeichen erforderlich',
+    maxChars: 'Höchstens {count} Zeichen erlaubt',
+    minItems: 'Mindestens {count} Elemente auswählen',
+    maxItems: 'Höchstens {count} Elemente auswählen',
+    tooSmall: 'Wert zu klein',
+    tooBig: 'Wert zu groß'
   },
-  profile: {
-    title: 'Profil',
-    subtitle: 'Kontoeinstellungen und Sicherheit anpassen',
-    labels: { notAvailable: 'Nicht verfügbar' },
-    overview: {
-      title: 'Kontoüberblick',
-      lastAccess: 'Letzter Zugriff',
-      memberSince: 'Mitglied seit',
-      currentPlan: 'Aktueller Plan',
-      currentBusiness: 'Unternehmen',
-      roleFallback: 'Mitglied',
-      trialPlan: 'Testphase'
+  patients: {
+    title: 'Patienten',
+    subtitle: 'Patientenregistrierung und -historie verwalten',
+    searchPlaceholder: 'Patienten suchen...',
+    newPatient: 'Neuer Patient',
+    createTitle: 'Patient erstellen',
+    createSubtitle: 'Neuen Patienten erstellen',
+    editTitle: 'Patient bearbeiten',
+    editSubtitle: 'Patientendaten aktualisieren',
+    fields: { name: 'Name', email: 'E‑Mail', phone: 'Telefon', birthDate: 'Geburtsdatum' },
+    placeholders: { name: 'Max Mustermann' },
+    created: 'Patient erfolgreich erstellt',
+    updated: 'Patient erfolgreich aktualisiert',
+    saveFailed: 'Speichern fehlgeschlagen',
+    filters: {
+      status: 'Status',
+      origin: 'Herkunft',
+      createdAt: 'Erstellt am',
+      createdPeriod: 'Erstellungszeitraum'
     },
-    session: {
-      title: 'Sitzungsdaten',
-      subtitleEmpty: 'Kein Mandant ausgewählt',
-      refresh: 'Kontext aktualisieren',
-      forceRefresh: 'Synchronisierung erzwingen',
-      business: 'Unternehmen',
-      unit: 'Einheit',
-      permissions: 'Berechtigungen',
-      statusLabel: 'Status: {status}',
-      lastSync: 'Letzte Synchronisierung: {date}',
-      neverSynced: 'Noch nie synchronisiert',
-      unknownBusiness: 'Unbenanntes Unternehmen'
-    },
-    security: {
-      title: 'Sicherheit & Zugriff',
-      lastPasswordChange: 'Letzte Passwortänderung',
-      activeSessions: 'Aktive Sitzungen',
-      activeSessionsDescription: 'Web-Sitzungen und Integrationen',
-      changePassword: 'Passwort ändern',
-      revokeSessions: 'Sitzungen widerrufen'
-    },
-    preferences: {
-      title: 'Persönliche Präferenzen',
-      subtitle: 'Sprache, Dichte und Thema',
-      appearanceLabel: 'Darstellungsmodus',
-      appearance: {
-        options: {
-          system: 'System folgen',
-          light: 'Hell',
-          dark: 'Dunkel'
+    tooltips: {
+      refreshButton: {
+        title: 'Kontext aktualisieren',
+        description: 'Synchronisieren Sie die aktuellen Mandantendaten, bevor Sie die Seite prüfen.'
+      },
+      overviewRole: {
+        title: 'Zugriffsebene',
+        description: 'Zeigt das Benutzerprofil und die zugewiesenen Berechtigungen.'
+      },
+      overviewStatus: {
+        title: 'Abo-Status',
+        description: 'Gibt an, ob dieser Sitzplatz aktiv, ausstehend oder gesperrt ist.'
+      },
+      overviewLastAccess: {
+        title: 'Letzte Anmeldung',
+        description: 'Lokales Datum und Uhrzeit des letzten Zugriffs.'
+      },
+      overviewMemberSince: {
+        title: 'Mitglied seit',
+        description: 'Zeitpunkt, an dem der Benutzer dem Konto beigetreten ist.'
+      },
+      overviewCurrentPlan: {
+        title: 'Aktueller Plan',
+        description: 'Zeigt das Abonnement oder die Testphase des Unternehmens.'
+      },
+      overviewBusiness: {
+        title: 'Standardunternehmen',
+        description: 'Mandant, der mit Ihrer aktuellen Sitzung verknüpft ist.'
+      },
+      sessionBusiness: {
+        title: 'Unternehmenskontext',
+        description: 'Geladene Daten des Unternehmens für diese Sitzung.'
+      },
+      sessionUnit: {
+        title: 'Standort/Einheit',
+        description: 'Standort, der den operativen Kontext definiert.'
+      },
+      sessionPermissions: {
+        title: 'Berechtigungsbereich',
+        description: 'Profil und Status, die auf Aktionen dieser Sitzung angewendet werden.'
+      },
+      forceRefresh: {
+        title: 'Synchronisierung erzwingen',
+        description: 'Aktualisiert Kontext und Berechtigungen sofort.'
+      },
+      changePassword: {
+        title: 'Passwort ändern',
+        description: 'Öffnet die Sicherheitseinstellungen zur Aktualisierung des Passworts.'
+      },
+      revokeSessions: {
+        title: 'Sitzungen widerrufen',
+        description: 'Beendet andere aktive Sitzungen und authentifizierte Integrationen.'
+      },
+      localeSelect: {
+        title: 'Sprache der Oberfläche',
+        description: 'Wählen Sie, in welcher Sprache Menüs und Meldungen erscheinen.'
+      },
+      notifications: {
+        security: {
+          title: 'Sicherheitswarnungen',
+          description: 'Erhalten Sie Hinweise zu Logins, MFA und Passwortänderungen.'
+        },
+        product: {
+          title: 'Produktneuigkeiten',
+          description: 'Bleiben Sie über Releases und Roadmap-Updates informiert.'
+        },
+        reminders: {
+          title: 'Operative Erinnerungen',
+          description: 'Aktivieren Sie Hinweise für Termine, Patienten und tägliche Aufgaben.'
+        },
+        marketing: {
+          title: 'Marketing-Tipps',
+          description: 'Ideen für Kampagnen, Neukunden und Umsatzwachstum.'
         }
-      },
-      densityLabel: 'Layout-Dichte',
-      density: {
-        compact: 'Kompakt (enge Listen und Tabellen)',
-        cozy: 'Komfortabel (Standardabstand)'
-      },
-      toggleDensity: 'Dichte wechseln',
-      localeLabel: 'Sprache der Oberfläche',
-      localeHint: 'Gilt für das gesamte Produkt'
-    },
-    notifications: {
-      title: 'Benachrichtigungen',
-      subtitle: 'E-Mail- und Push-Hinweise steuern',
-      items: {
-        security: 'Sicherheitswarnungen',
-        securityDesc: 'Anmeldeversuche, Passwörter und MFA-Änderungen.',
-        product: 'Produktneuigkeiten',
-        productDesc: 'Roadmap-Updates und Releases.',
-        reminders: 'Operative Erinnerungen',
-        remindersDesc: 'Tägliche Hinweise zu Terminen und Patienten.',
-        marketing: 'Marketing-Tipps',
-        marketingDesc: 'Playbooks für Wachstum und Umsatz.'
       }
-    },
-    integrations: {
-      title: 'Integrationen & Tokens',
-      subtitle: 'Persönliche Tokens und Schlüssel verwalten',
-      graphqlDesc: 'Token für die Nutzung im GraphQL Playground.',
-      webhookDesc: 'Signatur zur Validierung von Webhooks.',
-      copyToken: 'Token kopieren',
-      emptyState: 'Erstellen Sie ein Token, um Automatisierungen oder externes BI anzubinden.'
     }
   },
   patients: {

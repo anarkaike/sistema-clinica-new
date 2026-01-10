@@ -7,15 +7,17 @@
     :layoutDensity="layoutDensity.density"
   >
     <template #header-actions>
-      <GlobalButton
-        size="sm"
-        color="neutral"
-        appearance="soft"
-        icon="RefreshCw"
-        :loading="loadingContext"
-        :label="t('profile.session.refresh')"
-        @click="refreshContext"
-      />
+      <TooltipInfo v-bind="tooltip('refreshButton')" placement="bottomRight">
+        <GlobalButton
+          size="sm"
+          color="neutral"
+          appearance="soft"
+          icon="RefreshCw"
+          :loading="loadingContext"
+          :label="t('profile.session.refresh')"
+          @click="refreshContext"
+        />
+      </TooltipInfo>
     </template>
 
     <template #body-content>
@@ -30,32 +32,44 @@
                 <p class="text-lg font-semibold truncate">{{ displayName }}</p>
                 <p class="text-sm text-white/80 truncate">{{ displayEmail }}</p>
                 <div class="flex flex-wrap gap-1 mt-2">
-                  <span class="badge badge--outline">
-                    {{ roleLabel }}
-                  </span>
-                  <span class="badge badge--green" v-if="membershipStatus">
-                    {{ membershipStatus }}
-                  </span>
+                  <TooltipInfo v-bind="tooltip('overviewRole')">
+                    <span class="badge badge--outline">
+                      {{ roleLabel }}
+                    </span>
+                  </TooltipInfo>
+                  <TooltipInfo v-if="membershipStatus" v-bind="tooltip('overviewStatus')">
+                    <span class="badge badge--green">
+                      {{ membershipStatus }}
+                    </span>
+                  </TooltipInfo>
                 </div>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-3 text-sm">
-              <div class="info-line">
-                <span class="info-line__label">{{ t('profile.overview.lastAccess') }}</span>
-                <span class="info-line__value">{{ lastAccessLabel }}</span>
-              </div>
-              <div class="info-line">
-                <span class="info-line__label">{{ t('profile.overview.memberSince') }}</span>
-                <span class="info-line__value">{{ membershipSinceLabel }}</span>
-              </div>
-              <div class="info-line">
-                <span class="info-line__label">{{ t('profile.overview.currentPlan') }}</span>
-                <span class="info-line__value">{{ currentPlanLabel }}</span>
-              </div>
-              <div class="info-line">
-                <span class="info-line__label">{{ t('profile.overview.currentBusiness') }}</span>
-                <span class="info-line__value truncate">{{ businessName }}</span>
-              </div>
+              <TooltipInfo v-bind="tooltip('overviewLastAccess')" :block="true">
+                <div class="info-line">
+                  <span class="info-line__label">{{ t('profile.overview.lastAccess') }}</span>
+                  <span class="info-line__value">{{ lastAccessLabel }}</span>
+                </div>
+              </TooltipInfo>
+              <TooltipInfo v-bind="tooltip('overviewMemberSince')" :block="true">
+                <div class="info-line">
+                  <span class="info-line__label">{{ t('profile.overview.memberSince') }}</span>
+                  <span class="info-line__value">{{ membershipSinceLabel }}</span>
+                </div>
+              </TooltipInfo>
+              <TooltipInfo v-bind="tooltip('overviewCurrentPlan')" :block="true">
+                <div class="info-line">
+                  <span class="info-line__label">{{ t('profile.overview.currentPlan') }}</span>
+                  <span class="info-line__value">{{ currentPlanLabel }}</span>
+                </div>
+              </TooltipInfo>
+              <TooltipInfo v-bind="tooltip('overviewBusiness')" :block="true">
+                <div class="info-line">
+                  <span class="info-line__label">{{ t('profile.overview.currentBusiness') }}</span>
+                  <span class="info-line__value truncate">{{ businessName }}</span>
+                </div>
+              </TooltipInfo>
             </div>
           </div>
         </Card>
@@ -63,36 +77,44 @@
         <Card :title="t('profile.session.title')" :subtitle="sessionSubtitle">
           <div class="space-y-4">
             <div class="grid grid-cols-1 gap-3">
-              <div class="session-card">
-                <Icon name="Building2" class="w-4 h-4 text-blue-500" />
-                <div>
-                  <p class="text-xs text-neutral-500">{{ t('profile.session.business') }}</p>
-                  <p class="text-sm font-medium">{{ businessName }}</p>
-                  <p class="text-xs text-neutral-400">{{ businessSlug }}</p>
+              <TooltipInfo v-bind="tooltip('sessionBusiness')" :block="true">
+                <div class="session-card">
+                  <Icon name="Building2" class="w-4 h-4 text-blue-500" />
+                  <div>
+                    <p class="text-xs text-neutral-500">{{ t('profile.session.business') }}</p>
+                    <p class="text-sm font-medium">{{ businessName }}</p>
+                    <p class="text-xs text-neutral-400">{{ businessSlug }}</p>
+                  </div>
                 </div>
-              </div>
-              <div class="session-card" v-if="businessUnitName">
-                <Icon name="Store" class="w-4 h-4 text-amber-500" />
-                <div>
-                  <p class="text-xs text-neutral-500">{{ t('profile.session.unit') }}</p>
-                  <p class="text-sm font-medium">{{ businessUnitName }}</p>
-                  <p class="text-xs text-neutral-400">{{ businessUnitTimezone }}</p>
+              </TooltipInfo>
+              <TooltipInfo v-if="businessUnitName" v-bind="tooltip('sessionUnit')" :block="true">
+                <div class="session-card">
+                  <Icon name="Store" class="w-4 h-4 text-amber-500" />
+                  <div>
+                    <p class="text-xs text-neutral-500">{{ t('profile.session.unit') }}</p>
+                    <p class="text-sm font-medium">{{ businessUnitName }}</p>
+                    <p class="text-xs text-neutral-400">{{ businessUnitTimezone }}</p>
+                  </div>
                 </div>
-              </div>
-              <div class="session-card">
-                <Icon name="ShieldCheck" class="w-4 h-4 text-emerald-500" />
-                <div>
-                  <p class="text-xs text-neutral-500">{{ t('profile.session.permissions') }}</p>
-                  <p class="text-sm font-medium capitalize">{{ roleLabel }}</p>
-                  <p class="text-xs text-neutral-400">{{ t('profile.session.statusLabel', { status: membershipStatus || 'active' }) }}</p>
+              </TooltipInfo>
+              <TooltipInfo v-bind="tooltip('sessionPermissions')" :block="true">
+                <div class="session-card">
+                  <Icon name="ShieldCheck" class="w-4 h-4 text-emerald-500" />
+                  <div>
+                    <p class="text-xs text-neutral-500">{{ t('profile.session.permissions') }}</p>
+                    <p class="text-sm font-medium capitalize">{{ roleLabel }}</p>
+                    <p class="text-xs text-neutral-400">{{ t('profile.session.statusLabel', { status: membershipStatus || 'active' }) }}</p>
+                  </div>
                 </div>
-              </div>
+              </TooltipInfo>
             </div>
             <div class="flex items-center justify-between text-xs text-neutral-500">
               <span>{{ t('profile.session.lastSync', { date: lastSyncLabel }) }}</span>
-              <button class="text-xs font-semibold text-violet-600 hover:underline" @click="refreshContext">
-                {{ t('profile.session.forceRefresh') }}
-              </button>
+              <TooltipInfo v-bind="tooltip('forceRefresh')">
+                <button class="text-xs font-semibold text-violet-600 hover:underline" @click="refreshContext">
+                  {{ t('profile.session.forceRefresh') }}
+                </button>
+              </TooltipInfo>
             </div>
           </div>
         </Card>
@@ -108,22 +130,26 @@
               <span class="info-line__value">{{ activeSessionsLabel }}</span>
             </div>
             <div class="flex flex-wrap gap-2">
-              <GlobalButton
-                size="sm"
-                color="violet"
-                icon="KeyRound"
-                appearance="soft"
-                :label="t('profile.security.changePassword')"
-                @click="goToPasswordPage"
-              />
-              <GlobalButton
-                size="sm"
-                color="neutral"
-                appearance="ghost"
-                icon="ShieldOff"
-                :label="t('profile.security.revokeSessions')"
-                @click="revokeSessions"
-              />
+              <TooltipInfo v-bind="tooltip('changePassword')">
+                <GlobalButton
+                  size="sm"
+                  color="violet"
+                  icon="KeyRound"
+                  appearance="soft"
+                  :label="t('profile.security.changePassword')"
+                  @click="goToPasswordPage"
+                />
+              </TooltipInfo>
+              <TooltipInfo v-bind="tooltip('revokeSessions')">
+                <GlobalButton
+                  size="sm"
+                  color="neutral"
+                  appearance="ghost"
+                  icon="ShieldOff"
+                  :label="t('profile.security.revokeSessions')"
+                  @click="revokeSessions"
+                />
+              </TooltipInfo>
             </div>
           </div>
         </Card>
@@ -147,30 +173,22 @@
               </div>
             </div>
 
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-              <div>
-                <p class="text-xs text-neutral-500">{{ t('profile.preferences.densityLabel') }}</p>
-                <p class="text-sm font-medium">{{ densityLabel }}</p>
-              </div>
-              <GlobalButton
-                size="sm"
-                color="neutral"
-                appearance="soft"
-                icon="Rows"
-                :label="t('profile.preferences.toggleDensity')"
-                @click="layoutDensity.toggle"
-              />
+            <div>
+              <p class="text-xs text-neutral-500 mb-3">{{ t('profile.preferences.densityLabel') }}</p>
+              <DensitySegmentedButtons />
             </div>
 
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div class="flex-1">
                 <p class="text-xs text-neutral-500 mb-1">{{ t('profile.preferences.localeLabel') }}</p>
-                <a-select
-                  v-model:value="localeValue"
-                  :options="localeOptions"
-                  style="min-width: 220px"
-                  :dropdown-match-select-width="false"
-                />
+                <TooltipInfo v-bind="tooltip('localeSelect')" :block="true" placement="bottom">
+                  <a-select
+                    v-model:value="localeValue"
+                    :options="localeOptions"
+                    style="min-width: 220px"
+                    :dropdown-match-select-width="false"
+                  />
+                </TooltipInfo>
               </div>
               <div class="text-xs text-neutral-400 md:text-right">
                 {{ t('profile.preferences.localeHint') }}
@@ -190,10 +208,12 @@
                 <p class="text-sm font-medium">{{ pref.label }}</p>
                 <p class="text-xs text-neutral-500">{{ pref.description }}</p>
               </div>
-              <ToggleSwitch
-                :model-value="notificationPrefs[pref.key]"
-                @update:model-value="value => updateNotification(pref.key, value)"
-              />
+              <TooltipInfo v-bind="tooltip(`notifications.${pref.key}`)">
+                <ToggleSwitch
+                  :model-value="notificationPrefs[pref.key]"
+                  @update:model-value="value => updateNotification(pref.key, value)"
+                />
+              </TooltipInfo>
             </div>
           </div>
         </Card>
@@ -238,15 +258,16 @@ import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
 import Icon from '@components/ui/Icon.vue'
 import TooltipInfo from '@components/ui/TooltipInfo.vue'
-import { useLayoutDensity } from '@composables/layoutDensity'
+import { useDensityProvider } from '@composables/layoutDensity'
 import { useAuthStore } from '@stores/auth'
 import { useThemeStore } from '@stores/theme'
 import { useLocaleStore } from '@stores/locale'
 import { getSessionContext } from '@/modules/auth/data/api'
+import DensitySegmentedButtons from '@components/ui/density/DensitySegmentedButtons.vue'
 
 const { t } = useI18n()
 const page = usePage()
-const layoutDensity = useLayoutDensity('ui:profileLayoutDensity', 'normal')
+const layoutDensity = useDensityProvider('ui:profileLayoutDensity', 'auto')
 
 const pinia = getActivePinia()
 const authStore = pinia ? useAuthStore() : null
@@ -316,12 +337,6 @@ const appearance = computed(() => themeStore?.appearance || 'system')
 function setAppearance(mode) {
   if (themeStore) themeStore.setAppearance(mode)
 }
-
-const densityLabel = computed(() =>
-  layoutDensity.density.value === 'compact'
-    ? t('profile.preferences.density.compact')
-    : t('profile.preferences.density.cozy')
-)
 
 const localeValue = computed({
   get: () => (localeStore ? localeStore.current : 'pt-BR'),

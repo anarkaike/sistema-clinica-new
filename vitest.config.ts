@@ -35,11 +35,9 @@ export default defineConfig({
         '**/*.test.ts',
         '**/test-utils/**'
       ],
-      all: false,
       clean: true,
       cleanOnRerun: true,
       skipFull: true,
-      perFile: false,
       lines: 0,
       functions: 0,
       branches: 0,

@@ -1,5 +1,5 @@
 import { getJSON } from '@services/http'
-import type { ChangelogResponse } from '@types/changelog'
+import type { ChangelogResponse } from '@/types/changelog'
 
 const CACHE_KEY = 'changelog:data'
 const CACHE_TIMESTAMP_KEY = 'changelog:data:timestamp'

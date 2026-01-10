@@ -93,7 +93,7 @@ const props = defineProps({
     default: () => []
   },
   useGridLayout: { type: Boolean, default: false },
-  layoutDensity: { type: String, default: 'normal' }, // 'normal' | 'compact'
+  layoutDensity: { type: String, default: 'normal' }, // 'compact' | 'normal' | 'spacious'
   contentClass: { type: Object, default: null }
 })
 const defaultActions = ref([
@@ -223,16 +223,17 @@ const contentShift = computed(() => {
 })
 
 const contentClass = ref({
-  normal: { class: 'grid grid-cols-12' },
-  compact: { class: 'grid grid-cols-12' }
+  compact: { class: 'grid grid-cols-12 gap-3' },
+  normal: { class: 'grid grid-cols-12 gap-4' },
+  spacious: { class: 'grid grid-cols-12 gap-6' }
 })
 
 const bodyContentClass = computed(() => {
   if (!props.useGridLayout) return 'space-y-0 text-left'
-  const isCompact = props.layoutDensity === 'compact'
+  const density = props.layoutDensity || 'normal'
   const presets = props.contentClass || contentClass.value
-  const preset = presets[isCompact ? 'compact' : 'normal']
-  return preset?.class || (isCompact ? 'grid grid-cols-12' : 'grid grid-cols-12')
+  const preset = presets[density]
+  return preset?.class || 'grid grid-cols-12 gap-4'
 })
 
 const footerStyle = computed(() => {

@@ -47,37 +47,51 @@ const businessId = computed(() => Number(auth?.user?.business_id || 0))
 const createMutation = useCreateSale()
 const updateMutation = useUpdateSale()
 
-const form = ref<Sale>({
-  id:                           Number(editingEntity.value?.id) || 0,
-  business_id:                  Number(editingEntity.value?.business_id) || businessId.value || 0,
-  name:                         editingEntity.value?.name || '',
-  description:                  editingEntity.value?.description || null,
-  price:                        editingEntity.value?.price || 0,
-  is_active:                    editingEntity.value?.is_active || false,
-  pre_sale_recommendations:     editingEntity.value?.pre_sale_recommendations || '',
-  pos_sale_recommendations:     editingEntity.value?.pos_sale_recommendations || '',
-  professionals:                editingEntity.value?.professionals || [],
+const buildDefaultSale = (overrides: Partial<Sale> = {}): Sale => ({
+  id: 0,
+  business_id: businessId.value || 0,
+  name: '',
+  description: null,
+  image: null,
+  price: 0,
+  total_amount: 0,
+  discount_amount: 0,
+  final_amount: 0,
+  status: 'draft',
+  is_active: false,
+  notes: null,
+  pre_sale_recommendations: '',
+  pos_sale_recommendations: '',
+  professionals: [],
+  ...overrides,
 })
+
+const form = ref<Sale>(buildDefaultSale({
+  id: Number(editingEntity.value?.id) || 0,
+  business_id: Number(editingEntity.value?.business_id) || businessId.value || 0,
+  name: editingEntity.value?.name || '',
+  description: editingEntity.value?.description ?? null,
+  image: editingEntity.value?.image ?? null,
+  price: editingEntity.value?.price ?? 0,
+  total_amount: editingEntity.value?.total_amount ?? 0,
+  discount_amount: editingEntity.value?.discount_amount ?? 0,
+  final_amount: editingEntity.value?.final_amount ?? 0,
+  status: editingEntity.value?.status ?? 'draft',
+  is_active: editingEntity.value?.is_active ?? false,
+  pre_sale_recommendations: editingEntity.value?.pre_sale_recommendations ?? '',
+  pos_sale_recommendations: editingEntity.value?.pos_sale_recommendations ?? '',
+  professionals: editingEntity.value?.professionals ?? [],
+}))
 
 watch(editingEntity, (sale) => {
   if (sale) {
-    form.value = {
+    form.value = buildDefaultSale({
       ...(sale as any),
       id: Number((sale as any)?.id ?? 0),
       business_id: Number((sale as any)?.business_id ?? businessId.value ?? 0),
-    } as Sale
+    })
   } else {
-    form.value = {
-      id: 0,
-      business_id: businessId.value || 0,
-      name: '',
-      description: null,
-      price: 0,
-      is_active: false,
-      pre_sale_recommendations: '',
-      pos_sale_recommendations: '',
-      professionals: [],
-    } as Sale
+    form.value = buildDefaultSale()
   }
 }, { immediate: true })
 

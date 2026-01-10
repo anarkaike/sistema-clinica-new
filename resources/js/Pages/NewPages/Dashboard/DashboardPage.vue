@@ -1,5 +1,5 @@
 <template>
-  <AppShell 
+  <AppShell
     title-icon="LayoutDashboard"
     :title="t('dashboard.title')"
     :subtitle="t('dashboard.subtitle')"
@@ -11,21 +11,12 @@
       { label: '45 no-show', value: 'appointment_no-show', props: { class: '!text-amber-500 !bg-amber-50' } },
       { label: '5 cancelados', value: 'appointment_canceled', props: { class: '!text-orange-500 !bg-orange-50' } }
     ]"
-  > 
+  >
     <template #header-actions>
       <PeriodPickerButton v-model="period" />
       <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" />
       <GlobalButton :label="t('common.generateReport')" icon="FileDown" color="violet" appearance="solid" size="md" />
-      <GlobalButton
-        class=""
-        :label="mobileView!=='compact' ? t('dashboard.mobile.normal') : t('dashboard.mobile.compact')"
-        :icon="mobileView!=='compact' ? 'Rows' : 'Grid2X2'"
-        color="neutral"
-        appearance="soft"
-        size="md"
-        @click="toggleMobileView"
-        :class="mobileView==='compact' ? '!text-slate-400' : '!text-blue-600'"
-      />
+      <DensityPopoverButton />
     </template>
     <template #body-content>
       <StatCard :class="cardMiniClass" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
@@ -36,7 +27,7 @@
       <StatCard :class="cardMiniClass" :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="'pt'" icon="TrendingUp" variant="violet" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
-      
+
       <ChartCardLine :class="cardMinMaxClass" :title="t('dashboard.lineTitle')" :subtitle="t('dashboard.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
       <ChartCardDonut :class="cardMinClass" :title="t('dashboard.donutTitle')" :subtitle="t('dashboard.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
 
@@ -61,7 +52,8 @@ import { usePage } from '@inertiajs/vue3'
 import { useAuthStore } from '@stores/auth'
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useLayoutDensity, useDensityClasses, gridCols, useGridCards } from '@composables/layoutDensity'
+import { useDensityProvider, useDensityClasses, gridCols, useGridCards } from '@composables/layoutDensity'
+import DensityPopoverButton from '@components/ui/density/DensityPopoverButton.vue'
 
 const defaultMessages: Record<string, string> = {
   'dashboard.title': 'Dashboard',
@@ -129,8 +121,8 @@ const checkMobile = () => {
 }
 const donutLegendPosition = computed(() => (isMobile.value ? 'bottom' : 'bottom'))
 
-const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
-const toggleMobileView = toggle
+const controller = useDensityProvider('ui:dashboardLayoutDensity', 'auto')
+const mobileView = controller.density
 
 const cards = useGridCards(mobileView)
 const cardMiniClass = cards.mini

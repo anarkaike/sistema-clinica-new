@@ -69,7 +69,34 @@ export default {
   },
   app: { title: 'ClinicaCare', welcome: '¡Bienvenido!' },
   filters: { title: 'Filtros', clearAll: 'Limpiar filtros', clear: 'Limpiar', searchPlaceholder: 'Buscar...', noneActive: 'Sin filtros activos', selectCategoryHint: 'Selecciona una categoría para comenzar', summary: 'Resumen', period: 'Período', dermatology: 'Dermatología', aesthetic: 'Estética', select: 'Seleccionar' },
-  avatar: { profile: 'Perfil', settings: 'Configuración', logout: 'Salir' },
+  avatar: { profile: 'Perfil', settings: 'Configuración', logout: 'Cerrar sesión' },
+  menu: {
+    dashboard: 'Dashboard',
+    general: 'General',
+    dashboardV2: 'Dashboard V2',
+    metrics: 'Métricas Operacionales',
+    finance: 'Finanzas',
+    reports: 'Informes',
+    patientExperience: 'Experiencia del Paciente',
+    agenda: 'Agenda',
+    orders: 'Pedidos',
+    patients: 'Pacientes',
+    docs: 'Documentos',
+    settings: 'Configuración',
+    settingsGeneral: 'General',
+    settingsPackages: 'Paquetes',
+    settingsProcedures: 'Procedimientos',
+    servicePackages: 'Paquetes de Servicios',
+    settingsServices: 'Servicios',
+    settingsUsers: 'Usuarios',
+    settingsApi: 'Referencia de API',
+    components: 'Componentes',
+    apiDocs: 'Docs de API',
+    themeBuilder: 'Constructor de Temas',
+    sales: 'Ventas',
+    transactions: 'Transacciones',
+    roles: 'Roles'
+  },
   appearance: { light: 'Claro', dark: 'Oscuro' },
   auth: {
     login: 'Iniciar sesión',
@@ -87,6 +114,7 @@ export default {
     creatingSession: 'Creando sesión...'
   },
   common: {
+    actions: 'Acciones',
     name: 'Nombre',
     image: 'Imagen',
     color: 'Color',
@@ -187,6 +215,25 @@ export default {
       confirmedTotal: '{count} confirmadas',
       noShowTotal: '{count} no-show',
       canceledTotal: '{count} canceladas'
+    },
+    density: {
+      title: 'Densidad del diseño',
+      compact: {
+        title: 'Compacto',
+        description: 'Más información en menos espacio'
+      },
+      normal: {
+        title: 'Normal',
+        description: 'Equilibrio entre contenido y espaciado'
+      },
+      spacious: {
+        title: 'Espacioso',
+        description: 'Más aire entre los elementos'
+      },
+      auto: {
+        title: 'Automático',
+        description: 'Usa la preferencia de tu perfil'
+      }
     }
   },
   report: { label: 'Informe' },
@@ -206,6 +253,44 @@ export default {
     maxItems: 'Seleccione como máximo {count} elementos',
     tooSmall: 'Valor por debajo del mínimo',
     tooBig: 'Valor por encima del máximo'
+  },
+  common: {
+    density: {
+      title: 'Densidad del diseño',
+      compact: {
+        title: 'Compacto',
+        description: 'Más información en menos espacio'
+      },
+      normal: {
+        title: 'Normal',
+        description: 'Equilibrio entre contenido y espaciado'
+      },
+      spacious: {
+        title: 'Espacioso',
+        description: 'Más aire entre los elementos'
+      },
+      auto: {
+        title: 'Automático',
+        description: 'Usa la preferencia de tu perfil'
+      }
+    }
+  },
+  navigation: {
+    required: 'Campo obligatorio',
+    required_fields: 'Completa los campos obligatorios',
+    invalid: 'Valor inválido',
+    requiredField: '{field} es obligatorio',
+    invalidType: 'Tipo no válido',
+    invalidString: 'Texto no válido',
+    invalidNumber: 'Número no válido',
+    email: 'Correo electrónico no válido',
+    url: 'URL no válida',
+    minChars: 'Mínimo de {count} caracteres',
+    maxChars: 'Máximo de {count} caracteres',
+    minItems: 'Seleccione al menos {count} elementos',
+    maxItems: 'Seleccione como máximo {count} elementos',
+    tooSmall: 'Valor por debajo del mínimo',
+    tooBig: 'Valor demasiado grande'
   },
   menu: {
     dashboard: 'Panel',
@@ -303,13 +388,90 @@ export default {
     },
     integrations: {
       title: 'Integraciones y tokens',
-      subtitle: 'Administra tokens personales y llaves',
-      graphqlDesc: 'Token para uso personal en el GraphQL Playground.',
+      subtitle: 'Gestiona tokens personales y llaves',
+      graphqlDesc: 'Token para uso personal en GraphQL Playground.',
       webhookDesc: 'Firma utilizada para validar webhooks.',
       copyToken: 'Copiar token',
       emptyState: 'Genera un token para integrar automatizaciones o BI externo.'
+    },
+    tooltips: {
+      refreshButton: {
+        title: 'Actualizar contexto',
+        description: 'Sincroniza los datos del tenant actual antes de revisar la página.'
+      },
+      overviewRole: {
+        title: 'Nivel de acceso',
+        description: 'Muestra el perfil y los permisos asignados al usuario.'
+      },
+      overviewStatus: {
+        title: 'Estado de la suscripción',
+        description: 'Indica si el asiento está activo, pendiente o suspendido.'
+      },
+      overviewLastAccess: {
+        title: 'Último inicio de sesión',
+        description: 'Fecha y hora local del acceso más reciente.'
+      },
+      overviewMemberSince: {
+        title: 'Miembro desde',
+        description: 'Momento en que el usuario ingresó a la cuenta.'
+      },
+      overviewCurrentPlan: {
+        title: 'Plan actual',
+        description: 'Muestra el plan o período de prueba asociado al negocio.'
+      },
+      overviewBusiness: {
+        title: 'Empresa predeterminada',
+        description: 'Tenant vinculado a tu sesión actual.'
+      },
+      sessionBusiness: {
+        title: 'Contexto de la empresa',
+        description: 'Datos cargados del business para esta sesión.'
+      },
+      sessionUnit: {
+        title: 'Unidad / filial',
+        description: 'Ubicación que define el contexto operativo.'
+      },
+      sessionPermissions: {
+        title: 'Alcance de permisos',
+        description: 'Perfil y estado aplicados a las acciones de esta sesión.'
+      },
+      forceRefresh: {
+        title: 'Forzar sincronización',
+        description: 'Actualiza inmediatamente el contexto y los permisos.'
+      },
+      changePassword: {
+        title: 'Cambiar contraseña',
+        description: 'Abre la configuración de seguridad para actualizar la clave.'
+      },
+      revokeSessions: {
+        title: 'Revocar sesiones',
+        description: 'Cierra otras sesiones activas e integraciones autenticadas.'
+      },
+      localeSelect: {
+        title: 'Idioma de la interfaz',
+        description: 'Elige cómo se mostrarán menús, botones y notificaciones.'
+      },
+      notifications: {
+        security: {
+          title: 'Alertas de seguridad',
+          description: 'Recibe avisos sobre inicios de sesión, MFA y cambios de contraseña.'
+        },
+        product: {
+          title: 'Novedades del producto',
+          description: 'Mantente al día con lanzamientos y actualizaciones clave.'
+        },
+        reminders: {
+          title: 'Recordatorios operativos',
+          description: 'Activa recordatorios sobre agendas, pacientes y tareas diarias.'
+        },
+        marketing: {
+          title: 'Consejos de marketing',
+          description: 'Ideas para campañas, adquisición y crecimiento de ingresos.'
+        }
+      }
     }
   },
+
   patients: {
     title: 'Pacientes',
     subtitle: 'Gestiona el registro e historial de tus pacientes',
