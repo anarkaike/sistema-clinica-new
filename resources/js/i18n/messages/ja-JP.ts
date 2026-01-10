@@ -1,885 +1,263 @@
 import { MessageSchema } from '../index';
 
 const jaJP: MessageSchema = {
+  Components: {
+    CardAppearanceMatrix: {
+      text: {
+        conteudo_de_exemplo: 'サンプルコンテンツ'
+      }
+    },
+    CardsTab: {
+      CardColor: {
+        text: {
+          conteudo_do_card: 'Conteudo do card'
+        }
+      }
+    },
+    CollapseTab: {
+      CollapseTab: {
+        text: {
+          background_f7f7f7_border_radius: 'Background f7f7f7 border radius'
+        }
+      }
+    },
+    FormTab: {
+      UploadProgressExamples: {
+        text: {
+          simulacao_de_progresso: 'Simulacao de progresso',
+          progresso_com_multiple: 'Progresso com multiple'
+        }
+      }
+    }
+  },
+  roles: {
+    placeholders: {
+      slug: 'admin',
+      roleName: 'Admin',
+      description: 'Descrição do perfil'
+    },
+    slug: 'Slug',
+    searchPlaceholder: 'Search roles...',
+    newRole: 'New Role',
+    created: 'Role created successfully',
+    updated: 'Role updated successfully',
+    saveFailed: 'Failed to save',
+    invalidData: 'Invalid data',
+    title: 'Perfis',
+    subtitle: 'Gerencie perfis e permissões',
+    createTitle: 'Criar Perfil',
+    createSubtitle: 'Cadastrar um novo perfil',
+    editTitle: 'Editar Perfil',
+    editSubtitle: 'Atualizar perfil',
+    roleName: 'Nome do Perfil',
+    description: 'Descrição'
+  },
+  sales: {
+    fields: {
+      status: 'ステータス',
+      date: 'Date',
+      amount: 'Amount',
+      paymentMethod: 'Payment Method',
+      quantity: 'Quantity',
+      final: 'Valor Final',
+      total: 'Total',
+      discount: 'Desconto',
+      notes: 'Observações',
+      price: 'Price',
+      professionals: 'Professionals',
+      preSaleRecommendations: 'Pre sale recommendations',
+      postSaleRecommendations: 'Post sale recommendations'
+    },
+    searchPlaceholder: 'Search sales by status or notes...',
+    registerPayment: 'Register payment',
+    created: 'Sale created successfully',
+    updated: 'Sale updated successfully',
+    saveFailed: 'Failed to save',
+    summaryTitle: 'Summary',
+    itemsTotal: 'Items Total',
+    discount: 'Discount',
+    finalTotal: 'Final Total',
+    paymentsTotal: 'Payments Total',
+    balance: 'Balance',
+    title: 'Vendas',
+    subtitle: 'Gerencie vendas e recibos',
+    createTitle: 'Registrar Venda',
+    createSubtitle: 'Cadastrar uma nova venda',
+    editTitle: 'Editar Venda',
+    editSubtitle: 'Atualizar dados da venda',
+    titlePage: 'Vendas',
+    subtitlePage: 'Gerencie vendas e recibos',
+    newSale: 'New sale',
+    creatingNewSale: 'Creating new sale',
+    editSale: 'Edit sale',
+    editingSale: 'Editing sale',
+    filters: {
+      status: 'Status',
+      createdAt: 'Created at',
+      createdPeriod: 'Created period'
+    },
+    tooltips: {
+      saleValue: 'Sale value'
+    }
+  },
   entities: {
-    business: {
+    service: {
+      name: '手順',
+      title: '手順',
+      subtitle: '手順',
+      titlePage: '手順',
+      subtitlePage: '手順'
+    },
+    user: {
+      password: {
+        placeholder: '••••••',
+        label: 'Senha'
+      },
+      passwordChange: {
+        placeholder: '変更しない場合は空白のままにしてください'
+      },
+      passwordConfirmation: {
+        placeholder: '••••••',
+        label: 'Repetir Senha'
+      },
+      phone: {
+        label: '電話',
+        placeholder: '(00) 00000-0000'
+      },
+      fullName: {
+        label: 'フルネーム',
+        placeholder: 'ユーザーのフルネーム'
+      },
+      cpf: {
+        label: 'CPF',
+        placeholder: '000.000.000-00'
+      },
+      birthDate: {
+        label: '生年月日'
+      },
+      avatar: {
+        label: 'プロフィール写真'
+      },
+      status: {
+        label: 'ステータス'
+      },
+      roles: {
+        createTitle: 'プロフィールを作成',
+        createSubtitle: '新しいプロフィールを登録',
+        editTitle: 'プロフィールを編集',
+        editSubtitle: 'プロフィールを更新',
+        roleName: 'プロフィール名',
+        slug: 'スラッグ',
+        description: '説明',
+        placeholders: {
+          roleName: '管理者',
+          slug: 'admin',
+          description: 'Descrição do perfil'
+        }
+      },
+      role: {
+        label: 'Perfil',
+        placeholder: 'Selecione o perfil'
+      },
       name: {
-        label: '会社名',
-        placeholder: 'Clinica Care 株式会社'
+        label: 'Nome',
+        placeholder: 'Tomares Fernanes'
+      },
+      email: {
+        label: 'E-mail',
+        placeholder: 'E-mail Profissional'
       }
     },
     marketVertical: {
-      label: '市場',
-      placeholder: '市場を選択'
+      label: 'Mercado',
+      placeholder: 'Selecione o mercado'
     },
-    user: {
+    business: {
       name: {
-        label: '氏名',
-        placeholder: '山田 太郎'
-      },
-      email: {
-        label: 'メールアドレス',
-        placeholder: 'メールアドレス',
-      },
-      password: {
-        label: 'パスワード',
-        placeholder: '••••••',
-      },
-      passwordConfirmation: {
-        label: 'パスワードの確認',
-        placeholder: '••••••',
-      },
-      role: {
-        label: '役割',
-        placeholder: '役割を選択'
+        label: 'Empresa',
+        placeholder: 'Clinica Care Ltda.'
       }
     }
   },
-  period: {
-    today: '今日',
-    yesterday: '昨日',
-    beforeYesterday: '一昨日',
-    dayBeforeYesterday: '一昨日',
-    oneDay: '1日',
-    last3Days: '過去3日間',
-    threeDays: '3日間',
-    last5Days: '過去5日間',
-    fiveDays: '5日間',
-    last7Days: '過去7日間',
-    sevenDays: '7日間',
-    thisWeek: '今週',
-    lastWeek: '先週',
-    twoWeeksAgo: '2週間前',
-    monSun: '月〜日',
-    last15Days: '過去15日間',
-    fifteenDays: '15日間',
-    last30Days: '過去30日間',
-    thirtyDays: '30日間',
-    last60Days: '過去60日間',
-    sixtyDays: '60日間',
-    last90Days: '過去90日間',
-    ninetyDays: '90日間',
-    thisMonth: '今月',
-    lastMonth: '先月',
-    twoMonthsAgo: '2ヶ月前',
-    firstLast: '1日から末日まで',
-    thisYear: '今年',
-    janDec: '1月〜12月',
-    select: '期間を選択',
-    startDate: '開始日',
-    endDate: '終了日'
+  auth: {
+    resetPassword: 'Redefinir senha',
+    registerSuccess: 'Registrado com sucesso!',
+    loginFailed: 'Falha no login. Verifique suas credenciais.',
+    yourEmail: 'Your Email',
+    seuEmail: 'Ihre E-Mail',
+    username: 'Username',
+    password: 'Password',
+    unitEmail: 'Unit Email',
+    yourName: 'Your Name',
+    passwordConfirm: 'Confirm Password',
+    login: 'Entrar',
+    registerBusiness: 'Registrar',
+    backToLogin: 'Voltar ao login',
+    register: 'Cadastre-se',
+    forgotPassword: 'Esqueci minha senha',
+    sendResetLink: 'Enviar link de reset de senha',
+    creatingSession: 'Criando sessão...',
+    resetLinkSent: 'Reset link sent',
+    resetLinkError: 'Reset link error'
   },
   app: {
-    title: 'アプリケーション名',
-    welcome: 'ようこそ',
+    footer: 'ClinicaCare 2023',
+    title: 'ClinicaCare',
+    welcome: 'Bem-vindo!'
   },
-  filters: { title: 'フィルター', clearAll: 'すべてクリア', clear: 'クリア', searchPlaceholder: '検索...', noneActive: 'アクティブなフィルターなし', selectCategoryHint: 'カテゴリを選択して開始', summary: 'サマリー', period: '期間', dermatology: '皮膚科', aesthetic: '審美', select: '選択' },
-  profile: {
-    title: 'プロフィール',
-    subtitle: '個人設定とセキュリティを管理',
-    labels: { notAvailable: '未設定' },
-    overview: {
-      title: 'アカウント概要',
-      lastAccess: '最終アクセス',
-      memberSince: '利用開始',
-      currentPlan: '現在のプラン',
-      currentBusiness: 'クリニック',
-      roleFallback: 'メンバー',
-      trialPlan: 'トライアル期間'
+  appearance: {
+    colors: {
+      red: 'Red',
+      orange: 'Orange',
+      amber: 'Amber',
+      yellow: 'Yellow',
+      lime: 'Lime',
+      green: 'Green',
+      emerald: 'Emerald',
+      teal: 'Teal',
+      cyan: 'Cyan',
+      sky: 'Sky',
+      blue: 'Blue',
+      indigo: 'Indigo',
+      violet: 'Violet',
+      purple: 'Purple',
+      fuchsia: 'Fuchsia',
+      pink: 'Pink',
+      rose: 'Rose',
+      slate: 'Slate',
+      gray: 'Gray',
+      zinc: 'Zinc',
+      neutral: 'Neutral',
+      stone: 'Stone'
     },
-    session: {
-      title: 'セッション情報',
-      subtitleEmpty: 'テナント未選択',
-      refresh: 'コンテキスト更新',
-      forceRefresh: '強制同期',
-      business: '事業',
-      unit: 'ユニット',
-      permissions: '権限',
-      statusLabel: 'ステータス: {status}',
-      lastSync: '最終同期: {date}',
-      neverSynced: '同期履歴なし',
-      unknownBusiness: '名称未設定の事業'
-    },
-    security: {
-      title: 'セキュリティとアクセス',
-      lastPasswordChange: '最後のパスワード変更',
-      activeSessions: 'アクティブセッション',
-      activeSessionsDescription: 'Web と連携のセッション',
-      changePassword: 'パスワード変更',
-      revokeSessions: 'セッション失効'
-    },
-    preferences: {
-      title: '個人設定',
-      subtitle: '言語・密度・テーマ',
-      appearanceLabel: '表示モード',
-      appearance: {
-        options: {
-          system: 'システムに合わせる',
-          light: 'ライト',
-          dark: 'ダーク'
-        }
-      },
-      densityLabel: 'レイアウト密度',
-      density: {
-        compact: 'コンパクト（一覧を詰めて表示）',
-        cozy: 'スタンダード（標準の余白）'
-      },
-      toggleDensity: '密度を切替',
-      localeLabel: 'インターフェース言語',
-      localeHint: 'プラットフォーム全体に適用'
-    },
-    notifications: {
-      title: '通知',
-      subtitle: 'メール / プッシュ通知を制御',
-      items: {
-        security: 'セキュリティ通知',
-        securityDesc: 'ログイン・パスワード・MFA 変更の警告。',
-        product: 'プロダクト情報',
-        productDesc: 'ロードマップやリリースのお知らせ。',
-        reminders: '業務リマインダー',
-        remindersDesc: '予定・患者に関する日次通知。',
-        marketing: 'マーケティング Tips',
-        marketingDesc: '売上・成長のためのプレイブック。'
-      }
-    },
-    integrations: {
-      title: '連携とトークン',
-      subtitle: '個人トークン・キーを管理',
-      graphqlDesc: 'GraphQL Playground 用の個人トークン。',
-      webhookDesc: '受信 Webhook を検証する署名。',
-      copyToken: 'トークンをコピー',
-      emptyState: '自動化や外部 BI 用にトークンを発行しましょう。'
-    }
-  },
-  avatar: { profile: 'プロフィール', settings: '設定', logout: 'ログアウト' },
-  menu: {
-    dashboard: 'ダッシュボード',
-    general: '一般',
-    dashboardV2: 'ダッシュボード V2',
-    metrics: '業務指標',
-    finance: '財務',
-    reports: 'レポート',
-    patientExperience: '患者体験',
-    agenda: 'アジェンダ',
-    orders: '注文',
-    patients: '患者',
-    docs: 'ドキュメント',
-    settings: '設定',
-    settingsGeneral: '一般',
-    settingsPackages: 'パッケージ',
-    settingsProcedures: '手順',
-    servicePackages: 'サービスパッケージ',
-    settingsServices: 'サービス',
-    settingsUsers: 'ユーザー',
-    settingsApi: 'APIリファレンス',
-    components: 'コンポーネント',
-    apiDocs: 'APIドキュメント',
-    themeBuilder: 'テーマビルダー',
-    sales: '販売',
-    transactions: '取引',
-    roles: '役割'
-  },
-  appearance: { light: 'ライト', dark: 'ダーク' },
-  auth: {
-    login: 'ログイン',
-    register: '登録',
-    username: 'ユーザー名',
-    password: 'パスワード',
-    registerBusiness: '事業を登録',
-    backToLogin: 'ログインに戻る',
-    unitEmail: 'ユニットメール',
-    yourName: 'お名前',
-    seuEmail: 'メールアドレス',
-    passwordConfirm: 'パスワード確認',
-    sendResetLink: 'パスワードをリセットする',
-    forgotPassword: 'パスワードを忘れた場合はこちら',
-    creatingSession: 'セッションを作成しています...'
-  },
-  common: {
-    lastSync: '最終同期',
-    actions: 'アクション',
-    name: '名前',
-    image: '画像',
-    color: '色',
-    icon: 'アイコン',
-    description: '説明',
-    active: '有効',
-    inactive: '無効',
-    total_records: '合計: {count} 件',
-    loading_data: 'データを読み込み中...',
-    no_records: 'データがありません',
-    click_create_to_start: '作成をクリックして開始',
-    searchPlaceholder: '予定と時間を検索...',
-    user: 'ユーザー',
-    cancel: 'キャンセル',
-    save: '保存',
-    sync: '同期',
-    update: '更新',
-    generateReport: 'レポートを生成',
-    lastSync: '最終同期',
-    today: '今日',
-    create: '作成',
-    edit: '編集',
-    delete: '削除',
-    submit: '送信',
-    all: 'すべて',
-    confirmQuestion: 'この操作を実行してもよろしいですか？',
-    confirmDelete: 'この項目を削除してもよろしいですか？',
-    confirmDeletePermanent: '本当に削除しますか？この操作は元に戻せません。',
-    show: '表示',
-    clear: 'クリア',
-    apply: '適用',
-    add: '追加',
-    close: '閉じる',
-    view: '表示',
-    analyze: '分析',
-    remove: '削除',
-    currency: '¥',
-    loading: '読み込み中...',
-    noResults: '結果が見つかりません',
-    unavailable: '利用不可',
-    alpha: 'アルファ',
-    beta: 'ベータ',
-    gamma: 'ガンマ',
-    delta: 'デルタ',
-    monthsShort: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
-    weekdaysShort: ['日', '月', '火', '水', '木', '金', '土'],
-    statusLabels: {
-      confirmed: '確定',
-      noShow: '未来院',
-      pending: '保留中',
-      cancelled: 'キャンセル',
-      rescheduled: '再予約'
-    },
-    finance: {
-      income: '収入',
-      expenses: '支出',
-      balance: '残高'
-    },
-    procedures: {
-      botox: 'ボトックス',
-      preenchimento: 'フィラー',
-      lipo: 'リポ',
-      limpeza: 'クリーニング',
-      drenagemLinfatica: 'リンパドレナージ',
-      massagemRelaxante: 'リラクゼーションマッサージ',
-      limpezaPele: 'スキンクリーニング',
-      modeladora360: 'モデルドーラ 360',
-      drenagemRedutoraTermoterapia: '温熱療法による減量ドレナージ',
-      consultaPreventiva: '予防相談',
-      consultaPreventivaPele: '皮膚の予防相談'
-    },
-    footerStats: {
-      appointmentTotal: '{count} 件の予約',
-      confirmedTotal: '{count} 件の確認済み',
-      noShowTotal: '{count} 件のノーショー',
-      canceledTotal: '{count} 件のキャンセル'
-    },
-    density: {
-      title: 'レイアウト密度',
-      compact: {
-        title: 'コンパクト',
-        description: 'より少ないスペースに多くの情報を表示'
-      },
-      normal: {
-        title: '標準',
-        description: 'コンテンツと余白のバランス'
-      },
-      spacious: {
-        title: 'ゆったり',
-        description: '要素間に十分なスペース'
-      },
-      auto: {
-        title: '自動',
-        description: 'プロフィール設定を使用'
-      }
-    }
-  },
-  report: { label: 'レポート' },
-  navigation: {
-    required: '必須項目です',
-    required_fields: '必須項目を入力してください',
-    invalid: '無効な値です',
-    requiredField: '{field} は必須です',
-    invalidType: '無効な型',
-    invalidString: '無効な文字列',
-    invalidNumber: '無効な数字',
-    email: '無効なメールアドレス',
-    url: '無効なURL',
-    minChars: '最低{count}文字必要です',
-    maxChars: '最大{count}文字まで',
-    minItems: '少なくとも{count}項目を選択してください',
-    maxItems: '最大{count}項目まで選択できます',
-    tooSmall: '値が小さすぎます',
-    tooBig: '値が大きすぎます'
-  },
-  components: {
-    catalog: {
-      title: 'コンポーネントカタログ',
-      subtitle: 'UIコンポーネントの概要',
-      tabs: {
-        buttons: 'ボタン',
-        modals: 'モーダル',
-        form: 'フォーム',
-        avatar: 'アバター',
-        tabs: 'タブ',
-        tagsBadges: 'タグ＆バッジ',
-        notifications: '通知',
-        collapse: '折りたたみ',
-        stats: '統計',
-        charts: 'チャート',
-        icons: 'アイコン'
-      }
-    },
-    buttons: {
-      title: 'ボタン',
-      subtitle: 'ボタンのバリエーションと状態'
-    },
-    notifications: {
-      titleHeader: '通知',
-      subtitleHeader: '例とプリセット',
-      types: '種類',
-      typesSubtitle: '成功・エラー・警告・情報',
-      positions: '位置',
-      positionsSubtitle: '画面の角',
-      duration: '表示時間',
-      durationSubtitle: '自動クローズ時間',
-      auto4s: '自動 4秒',
-      long10s: '長め 10秒',
-      noAutoClose: '自動クローズなし',
-      closableStyle: 'クローズ可とスタイル',
-      closableStyleSubtitle: '×とカスタムスタイルのメッセージ',
-      closable: 'クローズ可',
-      styled: 'スタイル付き',
-      updateByKey: 'キーで更新',
-      updateContent: '開いた通知の内容を更新',
-      open: '開く',
-      update: '更新',
-      multiple: '複数',
-      batch: 'バッチ',
-      open5: '5件開く',
-      open5Long: '5件開く（長め）',
-      messageOf: '{type}のメッセージ',
-      positionOf: '位置: {pos}',
-      content: 'サンプルコンテンツ',
-      durationOf: '表示時間: {d}秒',
-      closeableDesc: 'ユーザーが閉じられます',
-      customStyle: 'カスタムスタイルあり',
-      loading: '読み込み中...',
-      wait: 'お待ちください...',
-      done: '完了',
-      updated: '更新しました',
-      saved: '保存に成功',
-      savedDesc: '変更を保存しました',
-      serverError: 'サーバーエラー',
-      tryLater: '後でもう一度お試しください',
-      tip: 'ヒント',
-      useFilters: 'フィルターで検索を絞り込む',
-      warning: '注意',
-      pendingConfig: '未設定の項目あり',
-      deleted: '削除しました',
-      deletedDesc: 'レコードを削除しました',
-      confirmSave: '保存を確認しますか？'
-    }
-  },
-  menu: {
-    dashboard: 'ダッシュボード',
-    general: '一般',
-    dashboardV2: 'ダッシュボード V2',
-    metrics: '運用メトリクス',
-    finance: '財務',
-    reports: 'レポート',
-    patientExperience: '患者様の体験',
-    agenda: 'スケジュール',
-    orders: 'オーダー',
-    patients: '患者様',
-    settings: '設定',
-    settingsGeneral: '一般設定',
-    settingsPackages: 'パッケージ',
-    settingsProcedures: '処置',
-    servicePackages: 'サービスパッケージ',
-    settingsServices: 'サービス',
-    settingsUsers: 'ユーザー',
-    settingsApi: 'APIリファレンス',
-    components: 'コンポーネント',
-    apiDocs: 'APIドキュメント',
-    themeBuilder: 'テーマビルダー',
-    sales: '販売',
-    transactions: '取引',
-    roles: '役割'
-  },
-  patients: {
-    title: '患者',
-    subtitle: '患者登録と履歴を管理',
-    searchPlaceholder: '患者を検索...',
-    newPatient: '新規患者',
-    createTitle: '患者を作成',
-    createSubtitle: '新しい患者を作成',
-    editTitle: '患者を編集',
-    editSubtitle: '患者データを更新',
-    fields: { name: '名前', email: 'メール', phone: '電話', birthDate: '生年月日' },
-    placeholders: { name: '山田太郎' },
-    created: '患者が正常に作成されました',
-    updated: '患者が正常に更新されました',
-    saveFailed: '保存に失敗しました',
-    filters: {
-      status: 'ステータス',
-      origin: '起源',
-      createdAt: '作成日',
-      createdPeriod: '作成期間'
-    }
-  },
-  profile: {
-    title: 'プロフィール',
-    subtitle: 'アカウントの設定とセキュリティを調整',
-    labels: { notAvailable: '利用不可' },
-    overview: {
-      title: 'アカウント概要',
-      lastAccess: '最終アクセス',
-      memberSince: 'メンバー登録日',
-      currentPlan: '現在のプラン',
-      currentBusiness: '所属組織',
-      roleFallback: 'メンバー',
-      trialPlan: 'トライアル期間'
-    },
-    session: {
-      title: 'セッション情報',
-      subtitleEmpty: 'テナントが選択されていません',
-      refresh: 'コンテキストを更新',
-      forceRefresh: '強制同期',
-      business: '組織',
-      unit: 'ユニット',
-      permissions: '権限',
-      statusLabel: 'ステータス: {status}',
-      lastSync: '最終同期: {date}',
-      unknownBusiness: '不明な事業',
-      neverSynced: '未同期'
-    },
-    integrations: {
-      title: '統合とトークン',
-      subtitle: '個人用トークンとキーを管理',
-      graphqlDesc: 'GraphQL Playground で使えるパーソナルトークン。',
-      webhookDesc: 'Webhook を検証するための署名。',
-      copyToken: 'トークンをコピー',
-      emptyState: '自動化や外部 BI 連携用のトークンを生成してください。'
-    },
-    tooltips: {
-      refreshButton: {
-        title: 'コンテキストを更新',
-        description: 'ページを確認する前に現在のテナント情報を同期します。'
-      },
-      overviewRole: {
-        title: 'アクセスレベル',
-        description: 'ユーザープロファイルと付与されている権限を表示します。'
-      },
-      overviewStatus: {
-        title: '契約ステータス',
-        description: 'このライセンスが有効・保留・停止のどれかを示します。'
-      },
-      overviewLastAccess: {
-        title: '最終ログイン',
-        description: 'ローカル時刻での直近アクセス日時です。'
-      },
-      overviewMemberSince: {
-        title: '参加日',
-        description: 'ユーザーがこのアカウントに追加された日時。'
-      },
-      overviewCurrentPlan: {
-        title: '利用プラン',
-        description: '組織に紐づく契約プランまたはトライアルを表示します。'
-      },
-      overviewBusiness: {
-        title: '既定の組織',
-        description: '現在のセッションに紐づいているテナント。'
-      },
-      sessionBusiness: {
-        title: '組織コンテキスト',
-        description: 'このセッションでロードされた組織データ。'
-      },
-      sessionUnit: {
-        title: 'ユニット／拠点',
-        description: '業務コンテキストを定義するロケーション。'
-      },
-      sessionPermissions: {
-        title: '権限スコープ',
-        description: 'セッションの操作に適用される役割とステータス。'
-      },
-      forceRefresh: {
-        title: '即時同期',
-        description: 'コンテキストと権限をすぐに更新します。'
-      },
-      changePassword: {
-        title: 'パスワードを変更',
-        description: 'セキュリティ設定を開いてパスワードを更新します。'
-      },
-      revokeSessions: {
-        title: 'セッションを無効化',
-        description: '他のアクティブセッションや連携認証を終了します。'
-      },
-      localeSelect: {
-        title: 'インターフェース言語',
-        description: 'メニューや通知が表示される言語を選択します。'
-      },
-      notifications: {
-        security: {
-          title: 'セキュリティ通知',
-          description: 'ログイン、MFA、パスワード変更に関するアラート。'
-        },
-        product: {
-          title: '製品アップデート',
-          description: 'リリースやロードマップの情報を受け取ります。'
-        },
-        reminders: {
-          title: '運用リマインダー',
-          description: '予定や患者に関する日次リマインダーを有効化します。'
-        },
-        marketing: {
-          title: 'マーケティングヒント',
-          description: 'キャンペーンや収益成長のアイデアを提供します。'
-        }
-      }
-    }
-  },
-  patients: {
-    title: '患者',
-    subtitle: '患者の登録と履歴を管理',
-    createTitle: '+ 新規患者',
-    tabs: { list: '患者一覧', recentProcedures: '最近の施術' },
-    metrics: { totalPatients: '患者総数', activePatients: 'アクティブ患者', totalSpend: '合計支出', averageSpend: '平均支出' },
-    searchPlaceholder: '氏名・メール・電話で患者を検索...',
-    filters: { origin: '起源' }
-  },
-  users: {
-    title: 'ユーザー',
-    subtitle: 'アカウントと役割を管理',
-    newUser: '+ 新規ユーザー',
-    searchPlaceholder: '氏名・メール・電話でユーザーを検索...',
-    filters: {
-      status: 'ステータス',
-      profile: 'プロフィール',
-      searchProfiles: 'プロフィールを検索',
-      admin: '管理者',
-      operator: 'オペレーター',
-      reception: '受付',
-      createdAt: '作成日',
-      createdPeriod: '作成期間',
-      accessTime: 'アクセス時間',
-      accessTimeRange: 'アクセス範囲'
-    },
-    createTitle: 'ユーザー作成',
-    createSubtitle: '新規ユーザーを作成',
-    editTitle: 'ユーザー編集',
-    editSubtitle: 'ユーザーデータを更新',
-    fields: { name: '氏名', email: 'メール', phone: '電話', role: '役割' },
-    placeholders: { name: '山田 太郎', role: 'admin' },
-    selectUser: 'ユーザーを選択',
-    created: 'ユーザーを作成しました',
-    updated: 'ユーザーを更新しました',
-    saveFailed: '保存に失敗しました'
-  },
-  services: {
-    title: 'サービス',
-    subtitle: 'サービスと施術を管理',
-    newService: '+ 新規サービス',
-    searchPlaceholder: 'サービスを検索...',
-    createTitle: 'サービス作成',
-    createSubtitle: '新規サービスを作成',
-    editTitle: 'サービス編集',
-    editSubtitle: 'サービスを更新',
-    status: 'ステータス',
-    fields: { name: '名称', description: '説明', duration: '所要時間', price: '価格', pricePromotional: 'プロモーション価格', active: '有効', packageOnly: 'パッケージのみ', status: 'ステータス', category: 'カテゴリー', image: '画像', minSessions: '最小セッション数', maxSessions: '予想セッション数', preSessionRecommendations: 'セッション前の推奨事項', postSessionRecommendations: 'セッション後の推奨事項', professionals: 'このサービスを提供する専門家は？' },
-    registeredNewProcedure: '新しい手順を登録 "<b>{name}</b>"',
-    newProcedure: '新しい手順',
-    tooltips: {
-      procedureValue: '手順の価値',
-      procedureDuration: '手順の所要時間',
-      recommendedSessions: '治療の推奨/予想セッション数',
-      additionalForPackages: '治療パッケージ用の追加手順'
-    },
-    sessions: {
-      upTo: '約{count}セッションまで',
-      atLeast: '少なくとも{count}セッション',
-      range: '{min}から{max}セッション',
-      multiple: '{count}セッション',
-      single: '{count}セッション'
-    },
-    placeholders: { name: 'リンパドレナージ' },
-    categoryPlaceholder: 'カテゴリー',
-    selectService: 'サービスを選択',
-    created: 'サービスを作成しました',
-    updated: 'サービスを更新しました',
-    saveFailed: '保存に失敗しました',
-    filters: {
-      status: 'ステータス',
-      profile: 'プロフィール',
-      searchProfiles: 'プロフィールを検索',
-      admin: '管理者',
-      operator: 'オペレーター',
-      reception: '受付',
-      createdAt: '作成日',
-      createdPeriod: '作成期間',
-      accessTime: 'アクセス時間',
-      accessTimeRange: 'アクセス時間範囲'
-    },
-    emptyState: {
-      title: '登録された手順がありません',
-      description: '最初の手順を登録して、サービスの整理を始めましょう。価格、所要時間、セッションなどを一箇所で管理できます。',
-      actionButton: '最初の手順を登録'
-    }
-  },
-  servicePackages: {
-    title: 'サービスパッケージ',
-    subtitle: 'サービスパッケージと手順を管理',
-    titlePage: 'サービスパッケージ管理',
-    subtitlePage: 'サービスパッケージと手順を管理',
-    stats: {
-      totalPackages: '合計パッケージ',
-      topPackages: 'トップパッケージ',
-      topScheduled: '最も予定された',
-      topForgotten: '最も忘れられた',
-      deltaSuffix: '非アクティブユーザー'
-    },
-    newPackage: '新しいパッケージ',
-    searchPlaceholder: '名前または説明でパッケージを検索...',
-    createTitle: 'パッケージを作成',
-    createSubtitle: '新しいサービスパッケージを作成',
-    creatingNewPackage: '新しいサービスパッケージを作成中',
-    creatingNewService: '新しい手順を作成中',
-    editTitle: 'パッケージを編集',
-    editSubtitle: 'サービスパッケージを更新',
-    editPackage: 'パッケージを編集',
-    editingPackage: 'サービスパッケージを編集中',
-    status: 'ステータス',
-    itemsLabel: 'アイテム',
-    addService: '追加',
-    addNewService: '新しい手順を登録',
-    noDescription: '説明が提供されていません。',
-    fields: {
-      name: '名前',
-      description: '説明',
-      totalPrice: '合計価格',
-      discount: '割引',
-      status: 'ステータス',
-      service: '手順'
-    },
-    items: {
-      title: 'パッケージアイテム',
-      empty: 'パッケージにアイテムが追加されていません',
-      addPrompt: 'パッケージに手順を追加:',
-      addButton: 'アイテムを追加',
-      itemTotal: 'アイテム合計',
-      item: 'アイテム',
-      items: 'アイテム',
-      unknownService: '不明な手順',
-      fields: {
-        service: '手順',
-        price: '価格',
-        sessions: '含まれるセッション',
-        subtotal: '小計'
-      }
-    },
-    registeredNewPackage: '新しいパッケージ「<b>{name}</b>」を登録',
-    tooltips: {
-      packageValue: 'パッケージ価値',
-      discountAmount: '割引額',
-      itemsCount: 'パッケージ内のアイテム数'
-    },
-    filters: {
-      status: 'ステータス',
-      createdAt: '作成日',
-      createdPeriod: '作成期間'
-    },
-    emptyState: {
-      title: '登録されたパッケージがありません',
-      description: '最初のパッケージを登録して、サービスパッケージの整理を始めましょう。価値、割引、アイテムを一箇所で管理できます。',
-      actionButton: '最初のパッケージを登録'
-    },
-    placeholders: { name: 'プロモーションパッケージ' },
-    created: 'パッケージが正常に作成されました',
-    updated: 'パッケージが正常に更新されました',
-    saveFailed: '保存に失敗しました'
-  },
-  agenda: {
-    title: 'スケジュール', subtitle: '予約と空き状況を管理', newAppointment: '+ 新規予約',
-    calendar: 'カレンダー', dayOccupancy: '当日の稼働', status: 'ステータス', viewDay: '日表示', viewWeek: '週表示', viewList: '予約一覧',
-    summary: '概要', professional: '担当者', searchProfessionals: '担当者を検索...', category: 'カテゴリ', procedure: '施術',
-    searchProcedures: '施術を検索...', period: '期間', thisWeek: '今週', thisMonth: '今月', todayPill: '今日'
-  },
-  experience: {
-    title: '患者体験',
-    subtitle: '満足度と患者関係の指標',
-    actions: { feedback: 'フィードバック', npsSurvey: 'NPS調査' },
-    cards: {
-      npsScore: 'NPSスコア',
-      returnRate: '再来率',
-      averageRating: '平均評価',
-      recommendations: '推薦',
-      newPatients: '新規患者',
-      responseTime: '応答時間',
-      complaints: '苦情',
-      loyalty: 'ロイヤリティ'
-    },
-    deltaSuffix: 'ポイント',
-    metricsUnavailable: 'メトリクス利用不可',
-    lineTitle: 'NPSの推移',
-    lineSubtitle: '満足度の月次NPSスコア',
-    donutTitle: '患者の来院経路',
-    donutSubtitle: '患者が当院を見つける方法',
-    categorySatisfaction: {
-      title: 'カテゴリ別満足度',
-      subtitle: 'カテゴリ別満足度の分布',
-      emptyText: 'フィードバックの分類待ちのため構造のみ利用可能',
-      linkNote: '満足度カテゴリにはまだ構造化データがありません。参照: {path}。'
-    },
-    recentFeedbacks: { title: '最近のフィードバック', subtitle: '満足度フィードバックの最新一覧' },
-    seeAll: 'すべて表示',
-    item: { patient: '患者' },
-    badge: { procedure: '施術' },
-    feedback: {
-      sampleExcellentResults: '素晴らしい体験、目に見える結果。'
-    }
-  },
-  lookups: {
-    patient_origin: {
-      indication: '紹介',
-      google_ads: 'Google広告',
-      google_search: 'Google/検索',
-      social_media: 'ソーシャルメディア',
-      instagram: 'Instagram',
-      facebook: 'Facebook',
-      whatsapp: 'WhatsApp',
-      events: 'イベント',
-      partnerships: '提携',
-      website: 'ウェブサイト',
-      others: 'その他'
-    }
-  },
-  dashboard: {
-    title: 'ダッシュボード',
-    subtitle: '美容クリニックの全体指標',
-    cards: {
-      monthlyRevenue: '月次売上',
-      appointments: '予約',
-      averageTicket: '平均単価',
-      nps: 'NPS スコア',
-      confirmed: '確定',
-      noShow: '未来院',
-      conversionRate: '転換率',
-      newPatients: '新規患者',
-      pending: '保留中',
-      cancelled: 'キャンセル',
-      rescheduled: '再予約'
-    },
-    tabs: {
-      title: 'タブ・プレイグラウンド',
-      subtitle: 'タブのバリエーションを設定',
-      centered: '中央揃え',
-      animated: 'アニメーション',
-      count: 'タブ数',
-      disableTab2: 'タブ2を無効化',
-      tab: 'タブ',
-      content: 'コンテンツ',
-      presetDashboard: 'ダッシュボード',
-      presetCardVertical: '縦型カード',
-      presetMany: '多数のタブ',
-      presetCentered: '中央ライン'
-    },
-    tags: {
-      title: 'タグ & バッジ・プレイグラウンド',
-      subtitle: '視覚サンプルをカスタマイズ',
-      tagText: 'タグテキスト',
-      closable: '閉じるボタン',
-      dot: 'ドット',
-      count: 'カウント',
-      overflowCount: '上限値',
-      previewTag: 'タグ例',
-      previewBadge: 'バッジ例',
-      badgeTarget: 'バッジ対象',
-      status: 'ステータス',
-      presetSuccess: '成功',
-      presetWarningDot: '警告ドット',
-      presetCounter: 'カウンター 120/99'
-    },
-    lineTitle: '売上 vs 予約',
-    lineSubtitle: '売上と施術数の月次推移',
-    donutTitle: '最多実施の施術（件数）',
-    donutSubtitle: '施術タイプ別の内訳',
-    barTitle: '今週の予約',
-    barSubtitle: '日別の確定 vs 未来院',
-    points: 'pt',
-    upTo: '最大',
-    forecast: '予測',
-    mobile: { normal: '標準', compact: 'コンパクト' }
-  },
-  dashboardV2: {
-    viewType: '表示タイプ',
-    perPatient: '患者あたり',
-    lineTitle: '売上と予約の推移',
-    lineSubtitle: '直近6ヶ月の詳細分析',
-    nextBirthdays: '近日の誕生日',
-    nextBirthdaysSubtitle: '近い誕生日の一覧',
-    emptyTitle: '何もありません！',
-    emptyDesc: 'この期間に誕生日はありません',
-    financeBalance: '財務収支',
-    financeBalanceSubtitle: '月次の財務概要',
-    currentBalance: '現在残高',
-    income: '収入',
-    expenses: '支出',
-    balance: '残高',
-    cashflowTitle: 'キャッシュフロー',
-    cashflowSubtitle: '月次の入出金',
-    donutTitle: 'カテゴリー別内訳',
-    donutSubtitle: '実施件数の多い手技',
-    lastAppointments: '最近の予約',
-    lastAppointmentsSubtitle: '直近の予約を確認',
-    viewFull: 'フルビュー',
-    viewCompact: 'コンパクトビュー',
-    unknown: '不明'
+    light: 'Claro',
+    dark: 'Escuro'
   },
   settings: {
-    title: '設定',
-    subtitle: 'クリニックのアイデンティティと設定をカスタマイズ',
-    saveChanges: '変更を保存',
-    domain: '企業ドメイン',
-    tabs: {
-      general: '一般',
-      company: '事業情報',
-      notifications: '通知',
-      proceduresCategory: '施術カテゴリ',
-      apiKeys: 'APIキー',
-      anamnesis: '問診'
-    },
-    proceduresCategory: {
-      create_button: '+ 新規作成',
-      create_title: '新しいカテゴリー',
-      create_subtitle: '施術カテゴリを新規作成します',
-      edit_title: 'カテゴリーを編集',
-      edit_subtitle: 'カテゴリー情報を更新します'
-    },
-    loginScreenPreview: 'ログイン画面のプレビュー',
-    brandIdentity: 'ブランドアイデンティティ',
-    corporateName: '法人名',
-    brandColors: 'ブランドカラー',
     color: {
-      brand: 'ブランドカラー',
-      primary: 'プライマリ',
-      secondary: 'セカンダリ',
-      highlight: 'ハイライト',
-      textGeneral: 'テキスト（一般）',
-      textSoft: 'テキスト（ソフト）',
-      brandGradient: 'ブランドグラデーション',
-      bgLogin: 'ログイン背景（グラデーション）'
+      gradientOpacity: 'Gradient Opacity',
+      blendMode: 'Blend Mode',
+      blendModes: {
+        normal: 'Normal',
+        overlay: 'Overlay',
+        multiply: 'Multiply',
+        screen: 'Screen',
+        'soft-light': 'Soft Light',
+        'hard-light': 'Hard Light',
+        darken: 'Darken',
+        lighten: 'Lighten',
+        'color-dodge': 'Color Dodge',
+        'color-burn': 'Color Burn'
+      },
+      brand: 'Brand Color',
+      primary: 'Primary Color',
+      secondary: 'Secondary Color',
+      highlight: 'Highlight Color',
+      textGeneral: 'General Text Color',
+      textSoft: 'Soft Text Color',
+      brandGradient: 'Brand Gradient',
+      bgLogin: 'Login Background Gradient'
     },
-    brandImages: 'ブランド画像',
-    image: {
-      logo: 'ロゴ',
-      loginBackground: 'ログイン画面の背景'
-    },
-    clinicInfo: 'クリニック情報',
-    unitName: '拠点名',
-    contactEmail: '連絡用メール',
-    phone: '電話番号',
-    timezone: 'タイムゾーン',
     time: {
       selectTime: '時間を選択',
       rangeLabel: '時間範囲'
@@ -887,293 +265,2502 @@ const jaJP: MessageSchema = {
     date: {
       selectLabel: '日付を選択'
     },
-    timezones: { sao_paulo_utc3: 'サンパウロ (UTC-3)' },
-    address: '住所',
-    openingHours: '営業時間',
-    repeatHours: '営業時間の繰り返し',
-    replicateSchedule: 'すべての日に複製',
-    scheduleReplicated: 'スケジュールをすべての日に複製しました',
-    days: {
-      segunda: '月曜日',
-      terça: '火曜日',
-      quarta: '水曜日',
-      quinta: '木曜日',
-      sexta: '金曜日',
-      sabado: '土曜日',
-      domingo: '日曜日'
+    image: {
+      logo: 'Logo',
+      loginBackground: 'Login Screen Background'
     },
-    open: '開店',
-    close: '閉店',
-    closed: '休業',
-    notificationPrefs: '通知設定',
-    alertEmail: 'メール通知',
-    alertEmailDesc: '重要なイベントのメール通知を受け取る。',
-    alertMessage: 'メッセージ通知',
-    alertMessageDesc: 'WhatsApp/SMSで通知を受け取る。',
-    alertReminders: '予約リマインダー',
-    alertRemindersDesc: '予約の自動リマインダーを送信。',
-    alertMarketing: 'マーケティング通知',
-    alertMarketingDesc: '患者向けのキャンペーンやプロモーションを受け取る。',
+    timezones: {
+      sao_paulo_utc3: 'São Paulo (UTC-3)'
+    },
     anamnesis: {
-      title: '問診',
-      subtitle: '患者の問診質問を管理',
       tabs: {
-        active: 'アクティブ',
-        global: 'グローバル',
-        business: '事業',
-        unit: 'ユニット'
+        global: 'Global',
+        active: 'Active',
+        business: 'Business',
+        unit: 'Unit'
       },
+      optional: 'Optional',
+      types: {
+        text: 'Text',
+        longText: 'Long Text',
+        yesNo: 'Yes/No',
+        singleSelect: 'Single Select',
+        multipleSelect: 'Multiple Select'
+      },
+      title: 'Anamnesis',
+      subtitle: 'Manage anamnesis questions for your patients',
       active: {
-        title: 'アクティブな質問',
-        subtitle: '現在使用中の質問',
-        empty: 'アクティブな質問が見つかりません'
+        title: 'Active Questions',
+        subtitle: 'Questions currently being used',
+        empty: 'No active questions found'
       },
       global: {
-        title: 'グローバル質問',
-        subtitle: 'システム全体で利用可能な質問',
-        empty: 'グローバル質問が見つかりません'
+        title: 'Global Questions',
+        subtitle: 'Questions available globally in the system',
+        empty: 'No global questions found'
       },
       business: {
-        title: '事業質問',
-        subtitle: 'この事業に固有の質問',
-        comingSoon: '近日公開'
+        title: 'Business Questions',
+        subtitle: 'Questions specific to this business',
+        comingSoon: 'Coming soon'
       },
       unit: {
-        title: 'ユニット質問',
-        subtitle: 'このユニットに固有の質問',
-        comingSoon: '近日公開'
+        title: 'Unit Questions',
+        subtitle: 'Questions specific to this unit',
+        comingSoon: 'Coming soon'
       },
-      required: '必須',
-      optional: '任意',
-      options: 'オプション',
-      types: {
-        text: 'テキスト',
-        longText: '長文テキスト',
-        yesNo: 'はい/いいえ',
-        singleSelect: '単一選択',
-        multipleSelect: '複数選択'
+      required: 'Required',
+      options: 'options',
+      activateForBusiness: 'Activate for Business',
+      activateForUnit: 'Activate for Unit'
+    },
+    tabs: {
+      general: 'General',
+      company: 'Company',
+      notifications: 'Notifications',
+      apiKeys: 'API Keys',
+      anamnesis: 'Anamnesis',
+      proceduresCategory: 'Categorias de Procedimentos'
+    },
+    title: 'Settings',
+    subtitle: 'Manage your business settings',
+    saveChanges: 'Save Changes',
+    domain: 'Company Domain',
+    loginScreenPreview: 'Login Screen Preview',
+    brandIdentity: 'Business Identity',
+    corporateName: 'Corporate Name',
+    brandColors: 'Brand Colors',
+    brandImages: 'Brand Images',
+    clinicInfo: 'Business Information',
+    unitName: 'Unit Name',
+    contactEmail: 'Contact Email',
+    phone: 'Phone',
+    timezone: 'Timezone',
+    address: 'Full Address',
+    openingHours: 'Opening Hours',
+    repeatHours: 'Repeat hours',
+    replicateSchedule: 'Replicate to all days',
+    scheduleReplicated: 'Schedule replicated to all days',
+    days: {
+      segunda: 'monday',
+      'terça': 'tuesday',
+      quarta: 'wednesday',
+      quinta: 'thursday',
+      sexta: 'friday',
+      sabado: 'saturday',
+      domingo: 'sunday'
+    },
+    open: 'Open',
+    close: 'Close',
+    closed: 'Closed',
+    notificationPrefs: 'Notification Preferences',
+    alertEmail: 'Email Alerts',
+    alertEmailDesc: 'Receive important notifications by email',
+    alertMessage: 'Message Alerts',
+    alertMessageDesc: 'Receive urgent notifications by WhatsApp',
+    alertReminders: 'Appointment Reminders',
+    alertRemindersDesc: 'Send automatic reminders to patients',
+    alertMarketing: 'Marketing Emails',
+    alertMarketingDesc: 'Receive tips and news about aesthetics',
+    proceduresCategory: {
+      create_button: 'Cadastrar novo',
+      create_title: 'Nova categoria de procedimento',
+      create_subtitle: 'Organize seus procedimentos por categoria',
+      edit_title: 'Editar categoria de procedimento',
+      edit_subtitle: 'Atualize as informações da categoria'
+    },
+    procedures: {
+      title: 'Title',
+      subtitle: 'Subtitle',
+      newCategory: 'New category',
+      category: 'Category',
+      count: 'Count',
+      active: 'Active',
+      actions: 'Actions',
+      badgeActive: 'Badge active',
+      badgeInactive: 'Badge inactive',
+      procedures: 'Procedures'
+    },
+    notificationMatrix: 'Notification matrix',
+    notificationEvent: 'Notification event',
+    channelEmail: 'Channel email',
+    channelWhatsapp: 'Channel whatsapp',
+    channelPush: 'Channel push'
+  },
+  period: {
+    periodPicker: {
+      today: 'Hoje',
+      yesterday: 'Ontem',
+      last7Days: 'Últimos 7 dias',
+      last30Days: 'Últimos 30 dias',
+      thisWeek: 'Esta semana',
+      lastWeek: 'Semana passada',
+      thisMonth: 'Este mês',
+      lastMonth: 'Mês passado',
+      thisYear: 'Este ano',
+      lastYear: 'Ano passado',
+      customRange: 'Período personalizado',
+      days: 'dias',
+      day: 'dia',
+      week: 'semana',
+      month: 'mês',
+      year: 'ano',
+      selectDate: 'Selecione a data',
+      startDate: 'Data inicial',
+      endDate: 'Data final',
+      apply: 'Aplicar',
+      cancel: 'Cancelar',
+      from: 'De',
+      to: 'Até',
+      range: 'Intervalo',
+      custom: 'Personalizado',
+      now: 'Agora',
+      selectTime: 'Selecionar hora',
+      timeSelect: 'Selecionar hora',
+      dateSelect: 'Selecionar data',
+      weekNumber: 'Semana {0}',
+      clear: 'Limpar',
+      ok: 'OK',
+      monthSelect: 'Escolha um mês',
+      yearSelect: 'Escolha um ano',
+      decadeSelect: 'Escolha uma década',
+      yearFormat: 'YYYY',
+      monthFormat: 'MMMM',
+      dateFormat: 'D/M/YYYY',
+      dayFormat: 'D',
+      dateTimeFormat: 'D/M/YYYY HH:mm:ss',
+      monthBeforeYear: true,
+      previousMonth: 'Mês anterior (PageUp)',
+      nextMonth: 'Próximo mês (PageDown)',
+      previousYear: 'Ano anterior (Control + esquerda)',
+      nextYear: 'Próximo ano (Control + direita)',
+      previousDecade: 'Década anterior',
+      nextDecade: 'Próxima década',
+      previousCentury: 'Século anterior',
+      nextCentury: 'Próximo século',
+      placeholder: 'Selecione a data',
+      todayButton: 'Hoje',
+      nowButton: 'Agora',
+      okButton: 'OK',
+      timePicker: {
+        placeholder: 'Selecionar hora',
+        now: 'Agora',
+        ok: 'OK',
+        timeSelect: 'Selecionar hora',
+        timeFormat: 'HH:mm',
+        hour: 'Hora',
+        minute: 'Minuto',
+        second: 'Segundo',
+        am: 'AM',
+        pm: 'PM',
+        rangePlaceholder: ["Hora inicial","Hora final"]
       },
-      activateForBusiness: '事業で有効化',
-      activateForUnit: 'ユニットで有効化'
+      shortWeekDays: ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],
+      shortMonths: ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],
+      rangePlaceholder: ["Data inicial","Data final"]
+    },
+    thisWeek: 'Esta Semana',
+    today: 'Hoje',
+    yesterday: 'Ontem',
+    beforeYesterday: 'Antes de Ontem',
+    dayBeforeYesterday: 'Antes de Ontem',
+    oneDay: '1 dia',
+    last3Days: 'Últimos 3 dias',
+    threeDays: '3 dias',
+    last5Days: 'Últimos 5 dias',
+    fiveDays: '5 dias',
+    last7Days: 'Últimos 7 dias',
+    sevenDays: '7 dias',
+    lastWeek: 'Semana Passada',
+    twoWeeksAgo: 'Semana Retrasada',
+    monSun: 'Seg à Dom',
+    last15Days: 'Últimos 15 dias',
+    fifteenDays: '15 dias',
+    last30Days: 'Últimos 30 dias',
+    thirtyDays: '30 dias',
+    last60Days: 'Últimos 60 dias',
+    sixtyDays: '60 dias',
+    last90Days: 'Últimos 90 dias',
+    ninetyDays: '90 dias',
+    thisMonth: 'Este Mês',
+    lastMonth: 'Mês Passado',
+    twoMonthsAgo: 'Mês Retrasado',
+    firstLast: '1º ao último dia',
+    thisYear: 'Este Ano',
+    janDec: 'Jan a Dez',
+    select: 'Selecionar período',
+    startDate: 'Data inicial',
+    endDate: 'Data final'
+  },
+  common: {
+    confirm: 'Bestätigen',
+    created_successfully: '[MISSING]',
+    updated_successfully: '[MISSING]',
+    deleted_successfully: '[MISSING]',
+    error_occurred: '[MISSING]',
+    select: '[MISSING]',
+    weekdaysFull: {
+      monday: '[MISSING]',
+      tuesday: '[MISSING]',
+      wednesday: '[MISSING]',
+      thursday: '[MISSING]',
+      friday: '[MISSING]',
+      saturday: '[MISSING]',
+      sunday: '[MISSING]'
+    },
+    procedures: {
+      laser: '[MISSING]',
+      microagulhamento: '[MISSING]',
+      peeling: '[MISSING]',
+      fiosPDO: '[MISSING]',
+      bioestimulador: '[MISSING]',
+      criolipolise: '[MISSING]',
+      harmonizacao: '[MISSING]',
+      depilacaoLaser: '[MISSING]',
+      mesoterapia: '[MISSING]',
+      botox: 'Botox',
+      preenchimento: 'Filler',
+      lipo: 'Lipo',
+      limpeza: 'Reinigung',
+      drenagemLinfatica: 'Lymphdrainage',
+      massagemRelaxante: 'Entspannungsmassage',
+      limpezaPele: 'Hautreinigung',
+      modeladora360: 'Modeladora 360',
+      drenagemRedutoraTermoterapia: 'Reduzierende Drainage mit Thermotherapie',
+      consultaPreventiva: 'Präventive Beratung',
+      consultaPreventivaPele: 'Präventive Hautberatung'
+    },
+    density: {
+      normal: {
+        title: 'Normal',
+        description: 'Equilíbrio entre conteúdo e espaçamento'
+      },
+      title: 'Densidade do Layout',
+      compact: {
+        title: 'Compacto',
+        description: 'Mais informações em menos espaço'
+      },
+      spacious: {
+        title: 'Espaçoso',
+        description: 'Mais espaço entre elementos'
+      },
+      auto: {
+        title: 'Automático',
+        description: 'Usa a preferência do seu perfil'
+      }
+    },
+    actions: 'Aktionen',
+    name: 'Name',
+    image: 'Bild',
+    color: 'Farbe',
+    icon: 'Symbol',
+    description: 'Beschreibung',
+    active: 'Aktiv',
+    inactive: 'Inaktiv',
+    total_records: 'Gesamt: {count} Einträge',
+    loading_data: 'Daten werden geladen...',
+    no_records: 'Keine Einträge gefunden',
+    click_create_to_start: 'Klicken Sie auf Erstellen, um zu beginnen',
+    searchPlaceholder: 'Termine und Zeiten suchen...',
+    user: 'Benutzer',
+    cancel: 'Abbrechen',
+    save: 'Speichern',
+    sync: 'Synchronisieren',
+    update: 'Aktualisieren',
+    generateReport: 'Bericht erstellen',
+    lastSync: 'Letzte Synchronisation',
+    today: 'Heute',
+    create: 'Erstellen',
+    edit: 'Bearbeiten',
+    delete: 'Löschen',
+    submit: 'Absenden',
+    all: 'Alle',
+    confirmQuestion: 'Sind Sie sicher, dass Sie diese Aktion ausführen möchten?',
+    confirmDelete: 'Sind Sie sicher, dass Sie dieses Element löschen möchten?',
+    confirmDeletePermanent: 'Möchten Sie wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.',
+    show: 'Anzeigen',
+    clear: 'Löschen',
+    apply: 'Anwenden',
+    add: 'Hinzufügen',
+    close: 'Schließen',
+    view: 'Ansehen',
+    analyze: 'Analysieren',
+    remove: 'Entfernen',
+    currency: '€',
+    loading: 'Wird geladen...',
+    noResults: 'Keine Ergebnisse gefunden',
+    unavailable: 'Nicht verfügbar',
+    alpha: 'Alpha',
+    beta: 'Beta',
+    gamma: 'Gamma',
+    delta: 'Delta',
+    statusLabels: {
+      confirmed: 'Bestätigt',
+      noShow: 'Nicht erschienen',
+      pending: 'Ausstehend',
+      cancelled: 'Abgesagt',
+      rescheduled: 'Verschoben'
+    },
+    finance: {
+      income: 'Einnahmen',
+      expenses: 'Ausgaben',
+      balance: 'Saldo'
+    },
+    footerStats: {
+      appointmentTotal: '{count} Termine',
+      confirmedTotal: '{count} bestätigt',
+      noShowTotal: '{count} nicht erschienen',
+      canceledTotal: '{count} storniert'
+    },
+    monthsShort: ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],
+    weekdaysShort: ["So","Mo","Di","Mi","Do","Fr","Sa"],
+    error: 'Error',
+    yes: 'Yes',
+    no: 'No',
+    copy: 'Copy',
+    prev: 'Prev',
+    page: 'Page',
+    of: 'Of',
+    next: 'Next',
+    filter: 'Filter',
+    collapse: 'Collapse',
+    expand: 'Expand',
+    upload: 'Upload',
+    none: 'None',
+    by: 'By',
+    saveChanges: 'Save changes'
+  },
+  patients: {
+    fields: {
+      cpf: 'CPF',
+      addressNumber: 'Número',
+      addressComplement: 'Complemento',
+      addressState: 'Estado',
+      userId: 'Usuário',
+      email: 'E-mail',
+      phone: 'Telefone',
+      emergencyContactName: 'Nome do Contato de Emergência',
+      emergencyContactPhone: 'Telefone do Contato de Emergência',
+      origin: 'Origem',
+      originLookup: 'Origem (Lookup)',
+      addressStreet: 'Rua',
+      addressNeighborhood: 'Bairro',
+      addressCity: 'Cidade',
+      addressZipCode: 'CEP',
+      notesPublic: 'Observações Públicas',
+      notesPrivate: 'Observações Privadas'
+    },
+    placeholders: {
+      emergencyContactPhone: '(00) 00000-0000',
+      addressNumber: '123',
+      addressZipCode: '00000-000',
+      selectUser: 'Selecione um usuário',
+      origin: 'Ex: Indicação, Site, etc.',
+      selectOrigin: 'Selecione a origem',
+      emergencyContactName: 'Nome do contato',
+      addressStreet: 'Rua, Avenida, etc.',
+      addressComplement: 'Apto, Bloco, etc.',
+      addressNeighborhood: 'Nome do bairro',
+      addressCity: 'Nome da cidade',
+      addressState: 'UF',
+      notesPublic: 'Observações visíveis para o paciente',
+      notesPrivate: 'Observações apenas para a equipe'
+    },
+    title: 'Pacientes',
+    editTitle: 'Editar Paciente',
+    tabs: {
+      list: 'Lista de Pacientes',
+      recentProcedures: 'Procedimentos Recentes'
+    },
+    metrics: {
+      totalPatients: 'Total de Pacientes',
+      totalSpend: 'Gasto Total',
+      activePatients: 'Pacientes Ativos',
+      averageSpend: 'Gasto Médio'
+    },
+    subtitle: 'Gerencie o cadastro e histórico dos seus pacientes',
+    createTitle: 'Novo Paciente',
+    createSubtitle: 'Cadastrar um novo paciente',
+    editSubtitle: 'Atualizar dados do paciente',
+    searchPlaceholder: 'Buscar pacientes por nome, email, telefone...',
+    filters: {
+      origin: 'Origem'
+    },
+    sections: {
+      userData: 'Dados do Usuário',
+      emergencyContact: 'Contato de Emergência',
+      origin: 'Origem',
+      address: 'Endereço',
+      notes: 'Observações'
+    },
+    messages: {
+      userCannotBeChanged: 'O usuário não pode ser alterado após a criação'
+    },
+    created: 'Paciente criado com sucesso',
+    updated: 'Paciente atualizado com sucesso',
+    saveFailed: 'Falha ao salvar paciente',
+    loadFailed: 'Falha ao carregar paciente',
+    deleteConfirmTitle: 'Confirmar Exclusão',
+    deleteConfirmMessage: 'Tem certeza que deseja excluir o paciente "{name}"? Esta ação não pode ser desfeita.',
+    deleteFailed: 'Falha ao excluir paciente'
+  },
+  users: {
+    placeholders: {
+      role: 'admin',
+      name: 'Fulano da Silva'
+    },
+    registeredNewUser: 'Cadastrado Novo Usuário "<b>{name}</b>"',
+    tooltips: {
+      email: 'E-mail do usuário',
+      phone: 'Telefone de contato',
+      refreshButton: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      overviewRole: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      overviewStatus: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      overviewLastAccess: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      overviewMemberSince: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      overviewCurrentPlan: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      overviewBusiness: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      sessionBusiness: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      sessionUnit: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      sessionPermissions: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      forceRefresh: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      changePassword: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      revokeSessions: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      localeSelect: {
+        title: '[MISSING]',
+        description: '[MISSING]'
+      },
+      notifications: {
+        security: {
+          title: '[MISSING]',
+          description: '[MISSING]'
+        },
+        product: {
+          title: '[MISSING]',
+          description: '[MISSING]'
+        },
+        reminders: {
+          title: '[MISSING]',
+          description: '[MISSING]'
+        },
+        marketing: {
+          title: '[MISSING]',
+          description: '[MISSING]'
+        }
+      }
+    },
+    name: 'Name',
+    email: 'Email',
+    phone: 'Phone',
+    role: 'Role',
+    labels: {
+      notAvailable: '[MISSING]'
+    },
+    overview: {
+      title: '[MISSING]',
+      lastAccess: '[MISSING]',
+      memberSince: '[MISSING]',
+      currentPlan: '[MISSING]',
+      currentBusiness: '[MISSING]',
+      roleFallback: '[MISSING]',
+      trialPlan: '[MISSING]'
+    },
+    session: {
+      title: '[MISSING]',
+      subtitleEmpty: '[MISSING]',
+      refresh: '[MISSING]',
+      forceRefresh: '[MISSING]',
+      business: '[MISSING]',
+      unit: '[MISSING]',
+      permissions: '[MISSING]',
+      statusLabel: '[MISSING]',
+      lastSync: '[MISSING]',
+      neverSynced: '[MISSING]',
+      unknownBusiness: '[MISSING]'
+    },
+    security: {
+      title: '[MISSING]',
+      lastPasswordChange: '[MISSING]',
+      activeSessions: '[MISSING]',
+      activeSessionsDescription: '[MISSING]',
+      changePassword: '[MISSING]',
+      revokeSessions: '[MISSING]'
+    },
+    preferences: {
+      title: '[MISSING]',
+      subtitle: '[MISSING]',
+      appearanceLabel: '[MISSING]',
+      appearance: {
+        options: {
+          system: '[MISSING]',
+          light: '[MISSING]',
+          dark: '[MISSING]'
+        }
+      },
+      densityLabel: '[MISSING]',
+      density: {
+        compact: '[MISSING]',
+        cozy: '[MISSING]'
+      },
+      toggleDensity: '[MISSING]',
+      localeLabel: '[MISSING]',
+      localeHint: '[MISSING]'
+    },
+    notifications: {
+      title: '[MISSING]',
+      subtitle: '[MISSING]',
+      items: {
+        security: '[MISSING]',
+        securityDesc: '[MISSING]',
+        product: '[MISSING]',
+        productDesc: '[MISSING]',
+        reminders: '[MISSING]',
+        remindersDesc: '[MISSING]',
+        marketing: '[MISSING]',
+        marketingDesc: '[MISSING]'
+      }
+    },
+    integrations: {
+      title: '[MISSING]',
+      subtitle: '[MISSING]',
+      graphqlDesc: '[MISSING]',
+      webhookDesc: '[MISSING]',
+      copyToken: '[MISSING]',
+      emptyState: '[MISSING]'
+    },
+    filters: {
+      status: 'Status',
+      admin: 'Admin',
+      profile: 'Perfil',
+      searchProfiles: 'Buscar perfis',
+      operator: 'Operador',
+      reception: 'Recepção',
+      createdAt: 'Criado em',
+      createdPeriod: 'Período de criação',
+      accessTime: 'Hora de acesso',
+      accessTimeRange: 'Faixa de acesso'
+    },
+    titlePage: 'Gestão de Usuários',
+    subtitlePage: 'Gerencie contas e papéis de usuários',
+    newUser: 'Novo Usuário',
+    searchPlaceholder: 'Buscar usuários por nome, e‑mail, telefone...',
+    empty: {
+      title: 'Nenhum usuário cadastrado',
+      description: 'Convide sua equipe criando o primeiro usuário.'
+    },
+    createTitle: 'Criar Usuário',
+    createSubtitle: 'Criar um novo usuário',
+    editTitle: 'Editar Usuário',
+    editSubtitle: 'Atualizar dados do usuário',
+    editUser: 'Editar Usuário',
+    editingUser: 'Editando um usuário',
+    fields: {
+      name: 'Nome',
+      email: 'E‑mail',
+      phone: 'Phone',
+      role: 'Papel'
+    },
+    selectUser: 'Selecionar usuário',
+    created: 'Usuário criado com sucesso',
+    updated: 'Usuário atualizado com sucesso',
+    saveFailed: 'Falha ao salvar',
+    title: 'Usuários',
+    subtitle: 'Gerencie contas e papéis'
+  },
+  docs: {
+    title: 'Documentos',
+    subtitle: 'Gerencie documentos e taxonomias',
+    newDoc: 'Novo Documento',
+    searchPlaceholder: 'Buscar documentos...',
+    createTitle: 'Criar Documento',
+    editTitle: 'Editar Documento',
+    fields: {
+      title: 'Título',
+      titlePlaceholder: 'Digite o título do documento',
+      content: 'Conteúdo',
+      contentPlaceholder: 'Digite o conteúdo do documento',
+      excerpt: 'Resumo',
+      excerptPlaceholder: 'Digite um resumo do documento (máx. 500 caracteres)'
+    },
+    emptyState: {
+      title: 'Nenhum documento encontrado',
+      description: 'Comece a organizar seus documentos criando o primeiro documento. Gerencie visibilidade, acesso e taxonomias em um só lugar.',
+      actionButton: 'Criar primeiro documento'
+    },
+    access: {
+      title: 'Controle de Acesso',
+      visibilityLevel: 'Nível de Visibilidade',
+      publicToken: 'Token Público',
+      publicTokenDescription: 'Use este token para compartilhar o documento via link público',
+      noTokenGenerated: 'Nenhum token gerado ainda',
+      linkedUsers: 'Usuários Vinculados',
+      unknownRole: 'Papel desconhecido',
+      levels: {
+        private: 'Privado',
+        unit: 'Unidade',
+        business: 'Business',
+        publicLink: 'Link Público'
+      }
+    },
+    participants: {
+      title: 'Participantes',
+      selectUser: 'Selecionar Usuário',
+      selectRole: 'Selecionar Papel',
+      add: 'Adicionar Participante',
+      currentParticipants: 'Participantes Atuais',
+      noParticipants: 'Nenhum participante vinculado',
+      unknownRole: 'Papel desconhecido'
+    },
+    settings: {
+      title: 'Configurações'
+    },
+    tooltips: {
+      participants: 'Número de participantes vinculados ao documento',
+      accessControl: 'Nível de controle de acesso do documento'
     }
   },
-  stat: {
-    vsPrevMonth: '前月比',
-    noChange: '変化なし',
-    improved: '前期間より改善',
-    worsened: '前期間より悪化'
+  services: {
+    creatingNewService: 'Criando um novo procedimento',
+    editService: 'Editar Procedimento',
+    editingService: 'Editando um procedimento',
+    empty: {
+      title: 'No users found',
+      description: 'Invite your team by creating the first user.'
+    },
+    status: 'Status',
+    fields: {
+      status: 'Status',
+      name: 'Nome',
+      category: 'Categoria',
+      description: 'Descrição',
+      duration: 'Duração (em minutos)',
+      price: 'Preço',
+      pricePromotional: 'Preço Promocional',
+      active: 'Ativo',
+      packageOnly: 'Só em pacote',
+      image: 'Imagem',
+      minSessions: 'Mínimo de Sessões',
+      maxSessions: 'Previsão de Sessões',
+      preSessionRecommendations: 'Recomendações Pré-Sessão',
+      postSessionRecommendations: 'Recomendações Pós-Sessão',
+      professionals: 'Quais profissionais atendem este serviço?'
+    },
+    filters: {
+      status: 'Status',
+      admin: 'Admin',
+      profile: 'Perfil',
+      operator: 'Operador',
+      searchProfiles: 'Buscar perfis',
+      reception: 'Recepção',
+      createdAt: 'Criado em',
+      createdPeriod: 'Período de criação',
+      accessTime: 'Hora de acesso',
+      accessTimeRange: 'Faixa de acesso'
+    },
+    categoryPlaceholder: 'Categoria',
+    title: 'Serviços',
+    subtitle: 'Gerencie serviços e procedimentos',
+    newService: 'Novo',
+    searchPlaceholder: 'Buscar serviços...',
+    createTitle: 'Criar Serviço',
+    createSubtitle: 'Criar um novo serviço',
+    editTitle: 'Editar Serviço',
+    editSubtitle: 'Atualizar serviço',
+    registeredNewProcedure: 'Cadastrado Novo Procedimento "<b>{name}</b>"',
+    newProcedure: 'Novo Procedimento',
+    tooltips: {
+      procedureValue: 'Valor do procedimento',
+      procedureDuration: 'Duração do Procedimento',
+      recommendedSessions: 'Quantidades de Sessões Recomendadas/Previstas para o Tratamento',
+      additionalForPackages: 'Procedimento adicional para pacotes de tratamento'
+    },
+    sessions: {
+      upTo: 'Até umas {count} sessões',
+      atLeast: 'Pelo menos {count} sessões',
+      range: '{min} à {max} sessões',
+      multiple: '{count} sessões',
+      single: '{count} sessão'
+    },
+    placeholders: {
+      name: 'Drenagem linfática'
+    },
+    selectService: 'Selecionar serviço',
+    created: 'Serviço criado com sucesso',
+    updated: 'Serviço atualizado com sucesso',
+    saveFailed: 'Falha ao salvar',
+    emptyState: {
+      title: 'Nenhum procedimento cadastrado',
+      description: 'Comece a organizar seus serviços cadastrando o primeiro procedimento. Gerencie valores, durações, sessões e muito mais em um só lugar.',
+      actionButton: 'Cadastrar primeiro procedimento'
+    },
+    categories: 'Categories',
+    description: 'Description',
+    duration: 'Duration',
+    price: 'Price',
+    pricePromotional: 'Price promotional',
+    active: 'Active',
+    packageOnly: 'Package only'
   },
-  themeBuilder: {
-    tabs: {
-      full: '完全なテーマ',
-      filtered: 'パレットと外観でフィルタリング',
-    },
-    title: 'テーマビルダー',
-    themeLabel: 'テーマ',
-    paletteLabel: 'カラーパレット:',
-    appearanceLabel: '外観',
-    bg1: '背景1',
-    bg2: '背景2',
-    bg3: '背景3',
-    copyJson: 'JSONをコピー',
-    copied: 'コピーしました！',
-    globalAppearance: 'グローバル外観',
-    allPalettes: 'すべて',
-    applyAdjustments: '調整を適用',
-    appearances: {
-      solid: 'ソリッド',
-      outline: 'アウトライン',
-      soft: 'ソフト',
-      ghost: 'ゴースト',
-      light: 'ライト',
-      dark: 'ダーク',
-      highContrast: 'ハイコントラスト',
-      christmas: 'クリスマス',
-      newYear: '新年',
-    },
-    componentExamples: {
-      subtitle: 'テーマコンポーネントのプレビューテスト',
-      cardTitle: 'カードタイトル',
-      cardSubtitle: 'カードサブタイトル',
-      cardContent: 'カードコンテンツ',
-      cardOtherContent: 'その他のカードコンテンツ',
-    },
-    main: {
-      name: 'テーマ名:',
-      description: 'テーマの説明',
-      status: 'テーマのステータス:',
-      active: '有効',
-      inactive: '無効',
-      primary: 'プライマリカラー:',
-      secondary: 'セカンダリカラー:',
-      bright: '明るい色:',
-      background: '背景色:',
-      reset: 'リセット',
-    },
-    colorFields: {
-      background: '背景:',
-      text: 'テキスト:',
-      border: 'ボーダー:',
-      shadow: 'シャドウ:',
-      title: 'タイトル:',
-      subtitle: 'サブタイトル:',
-      icon: 'メインアイコン:',
-      emphasis: '強調:',
-    },
+  Charts: {
+    Tests: {
+      ChartCardMixed: {
+        spec: {
+          heading: {
+            fluxo_de_caixa: 'Fluxo de caixa'
+          }
+        }
+      }
+    }
   },
-  finance: {
-    title: '財務メトリクス',
-    subtitle: 'クリニックの財務パフォーマンスを追跡',
-    cards: {
-      totalRevenue: '総売上',
-      recurringRevenue: '継続収益',
-      averageTicket: '平均単価',
-      growth: '成長率',
-      newRevenue: '新規収益',
-      conversion: 'コンバージョン',
-      pendingValue: '未決金額',
-      profitMargin: '利益率'
+  servicePackages: {
+    fields: {
+      active: 'Ativo',
+      status: 'Status',
+      name: 'Nome',
+      description: 'Descrição',
+      totalPrice: 'Preço Total',
+      discount: 'Desconto',
+      service: 'Procedimento',
+      items: 'Items'
     },
-    areaTitle: '継続収益 vs 新規収益',
-    areaSubtitle: 'タイプ別の推移',
-    donutTitle: '支払い方法',
-    donutSubtitle: '支払い方法の内訳',
-    barTitle: '施術別売上',
-    barSubtitle: 'タイプ別の売上とセッション',
-    recentTransactions: '最近の取引',
-    recentSubtitle: '最新の動き',
-    seeAll: 'すべて表示',
-    patient: '患者',
-    series: { recurring: '継続', new: '新規', revenue: '売上', sessions: 'セッション' },
-    paymentMethods: { credit_card: 'クレジットカード', pix: 'Pix' }
+    status: 'Status',
+    filters: {
+      status: 'Status',
+      createdAt: 'Criado em',
+      createdPeriod: 'Período de criação'
+    },
+    items: {
+      item: 'item',
+      fields: {
+        subtotal: 'Subtotal',
+        service: 'Procedimento',
+        price: 'Preço',
+        sessions: 'Sessões Incluídas'
+      },
+      title: 'Itens do Pacote',
+      empty: 'Nenhum item adicionado ao pacote',
+      addPrompt: 'Adicionar um procedimento ao pacote:',
+      addButton: 'Adicionar Item',
+      itemTotal: 'Total do item',
+      items: 'itens',
+      unknownService: 'Procedimento desconhecido'
+    },
+    newPackage: 'New Package',
+    title: 'Pacotes de Serviços',
+    subtitle: 'Gerencie pacotes de serviços e procedimentos',
+    titlePage: 'Gestão de Pacotes de Serviços',
+    subtitlePage: 'Gerencie pacotes de serviços e procedimentos',
+    stats: {
+      totalPackages: 'Pacotes Totais',
+      topPackages: 'Top Pacotes',
+      topScheduled: 'Mais Agendados',
+      topForgotten: 'Mais Esquecidos',
+      deltaSuffix: 'usuários inativos'
+    },
+    searchPlaceholder: 'Buscar pacotes por nome ou descrição...',
+    createTitle: 'Criar Pacote',
+    createSubtitle: 'Criar um novo pacote de serviços',
+    creatingNewPackage: 'Criando um novo pacote de serviços',
+    creatingNewService: 'Criando um novo procedimento',
+    editTitle: 'Editar Pacote',
+    editSubtitle: 'Atualizar pacote de serviços',
+    editPackage: 'Editar Pacote',
+    editingPackage: 'Editando um pacote de serviços',
+    itemsLabel: 'Itens',
+    addService: 'Adicionar',
+    addNewService: 'Cadastrar novo procedimento',
+    noDescription: 'Nenhuma descrição fornecida.',
+    registeredNewPackage: 'Cadastrado Novo Pacote "<b>{name}</b>"',
+    tooltips: {
+      packageValue: 'Valor do pacote',
+      discountAmount: 'Valor do desconto',
+      itemsCount: 'Quantidade de itens no pacote'
+    },
+    placeholders: {
+      name: 'Pacote Promo'
+    },
+    created: 'Pacote criado com sucesso',
+    updated: 'Pacote atualizado com sucesso',
+    saveFailed: 'Falha ao salvar',
+    emptyState: {
+      title: 'Nenhum pacote cadastrado',
+      description: 'Comece a organizar seus pacotes de serviços cadastrando o primeiro pacote. Gerencie valores, descontos e itens em um só lugar.',
+      actionButton: 'Cadastrar primeiro pacote'
+    }
   },
-  reports: {
-    title: 'レポート',
-    subtitle: '分析とエクスポート',
-    exportPdf: 'PDFをエクスポート',
-    cards: {
-      totalRevenue: '総売上',
-      appointments: '予約',
-      newPatients: '新規患者',
-      averageTicket: '平均単価'
+  agenda: {
+    statusNoShow: 'No-Show',
+    recentAppointmentsCount: '{count} agendamentos recentes',
+    status: 'Status',
+    title: 'Agenda',
+    period: 'Período',
+    category: 'Categoria',
+    subtitle: 'Gerencie seus compromissos e disponibilidades',
+    newAppointment: '+ Novo Agendamento',
+    calendar: 'Calendário',
+    dayOccupancy: 'Ocupação do Dia',
+    viewDay: 'Visualização do Dia',
+    viewWeek: 'Visualização da Semana',
+    viewList: 'Lista de Agendamentos',
+    summary: 'Resumo',
+    professional: 'Profissional',
+    searchProfessionals: 'Buscar profissionais...',
+    procedure: 'Procedimento',
+    searchProcedures: 'Buscar procedimentos...',
+    thisWeek: 'Esta Semana',
+    thisMonth: 'Este Mês',
+    todayPill: 'Hoje',
+    statusPending: 'Pendente',
+    statusConfirmed: 'Confirmado',
+    statusRescheduled: 'Reagendado',
+    statusDone: 'Concluído',
+    statusCanceled: 'Cancelado'
+  },
+  theme: {
+    buttons: {
+      info: 'Info',
+      standardAppearance: 'Aparência padrão por função',
+      standardSubtitle: 'Estilos padrão para botões com funções específicas',
+      primary: 'Primário',
+      secondary: 'Secundário',
+      confirm: 'Confirmar',
+      warning: 'Alerta',
+      specialTitle: 'Botões com funcionalidades especiais',
+      specialSubtitle: 'Botões que permitem seleções e várias opções',
+      singleSelect: 'Seleção única',
+      multiSelect: 'Seleção múltipla'
     },
-    areaTitle: '月次売上',
-    areaSubtitle: '月別推移',
-    donutTitle: '手技',
-    donutSubtitle: '手技の内訳',
-    topProcedures: 'トップ手技',
-    topProceduresSubtitle: '実施件数が多い',
-    barTitle: '月別件数',
-    barSubtitle: '月合計',
-    procedures: {
-      modeladora360: 'ボディモデリング360',
-      limpezaPele: 'フェイシャルクレンジング',
-      massagemRelaxante: 'リラクゼーションマッサージ',
-      drenagemLinfatica: 'リンパドレナージュ',
-      consultaPreventiva: '予防相談'
+    gradient: {
+      result: 'Resultado:',
+      brightness: 'Brilho:',
+      saturation: 'Saturação:',
+      background: 'Fundo do degradê:',
+      addPointTitle: 'Adicionar novo ponto?',
+      addPointContent: 'Deseja adicionar um ponto em {percent}%?',
+      add: 'Adicionar',
+      deletePointTitle: 'Remover ponto?',
+      deletePointContent: 'Deseja remover o ponto em {percent}%?',
+      customizeFromBase: 'Personalizar a partir da cor base',
+      baseColor: 'Cor base:',
+      darken: 'Escurecer:',
+      lighten: 'Clarear:',
+      saturate: 'Saturar:',
+      desaturate: 'Dessaturar:'
     },
-    series: { revenue: '売上', sessions: 'セッション', recurring: '継続', new: '新規' },
-    paymentMethods: { credit_card: 'クレジットカード', pix: 'Pix' },
-    topBadge: 'トップ',
-    performedCount: '{count} 件実施'
+    types: {
+      consultation: 'Consulta',
+      procedure: 'Procedimento'
+    },
+    categories: {
+      promotions: 'Promoções',
+      news: 'Novidades',
+      aesthetic: 'Estética',
+      surgery: 'Cirurgia',
+      derm: 'Dermatologia'
+    },
+    appearance: {
+      light: 'Claro',
+      dark: 'Escuro',
+      highContrast: 'Alto Contraste',
+      christmas: 'Natal',
+      newYear: 'Ano Novo'
+    }
   },
   metrics: {
-    title: '運用メトリクス',
-    subtitle: 'クリニックの運用パフォーマンスを追跡',
     cards: {
-      totalAppointments: '総予約数',
-      confirmationRate: '確認率',
-      noShowRate: '未来院率',
-      reschedules: '再予約件数',
-      cancellations: 'キャンセル件数',
-      newPatients: '新規患者数',
-      occupancyRate: '稼働率',
-      avgTimePerConsult: '平均時間/診察'
+      totalRevenue: 'Faturamento Total',
+      recurringRevenue: 'Receita Recorrente',
+      averageTicket: 'Ticket Médio',
+      growth: 'Crescimento',
+      newRevenue: 'Receita Nova',
+      conversion: 'Conversão',
+      pendingValue: 'Valor Pendente',
+      profitMargin: 'Margem de Lucro',
+      totalAppointments: 'Total Appointments',
+      confirmationRate: 'Confirmation Rate',
+      noShowRate: 'No-Show Rate',
+      reschedules: 'Reschedules',
+      cancellations: 'Cancellations',
+      newPatients: 'New Patients',
+      occupancyRate: 'Occupancy Rate',
+      avgTimePerConsult: 'Average Time/Consult'
     },
-    deltaSuffix: 'p.p. 前週比',
-    areaTitle: '週間推移',
-    areaSubtitle: '週次の予約推移',
-    barTitle: '時間帯別分布',
-    barSubtitle: '時間帯別の予約',
-    recentAppointments: '最近の予約',
+    donutTitle: 'Métodos de Pagamento',
+    donutSubtitle: 'Distribuição por método',
+    recentTransactions: 'Transações Recentes',
+    recentSubtitle: 'Últimos movimentos',
+    seeAll: 'Ver todos',
+    patient: 'Paciente',
     series: {
-      appointments: '予約',
-      confirmed: '確認済み',
-      noShow: '未来院',
-      cancelled: 'キャンセル',
-      rescheduled: '再予約'
+      recurring: 'Recorrente',
+      new: 'Nova',
+      revenue: 'Faturamento',
+      sessions: 'Sessões',
+      appointments: 'Appointments',
+      confirmed: 'Confirmed',
+      noShow: 'No-Show',
+      cancelled: 'Cancellations',
+      rescheduled: 'Reschedules'
+    },
+    paymentMethods: {
+      credit_card: 'Cartão de Crédito',
+      pix: 'Pix'
+    },
+    deltaSuffix: 'p.p. vs previous week',
+    recentAppointments: 'Recent Appointments',
+    title: 'Métricas operacionais',
+    subtitle: 'Monitore o desempenho operacional da clínica',
+    areaTitle: 'Receita Recorrente vs Nova',
+    areaSubtitle: 'Evolução por tipo',
+    barTitle: 'Receita por Procedimento',
+    barSubtitle: 'Receita e sessões por tipo'
+  },
+  lookups: {
+    appointment_status: {
+      rescheduled: 'Rescheduled',
+      completed: 'Completed',
+      canceled: 'Canceled',
+      no_show: 'No-Show',
+      confirmed: 'Confirmado',
+      pending: 'Pendente'
+    },
+    patient_origin: {
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      whatsapp: 'WhatsApp',
+      google_ads: 'Google Ads',
+      events: 'Eventos',
+      indication: 'Indicações',
+      google_search: 'Google/Pesquisa',
+      social_media: 'Redes Sociais',
+      partnerships: 'Parcerias',
+      website: 'Site',
+      others: 'Outros'
+    },
+    status: {
+      active: 'Active',
+      inactive: 'Inactive',
+      draft: 'Draft'
+    },
+    role_status: {
+      active: 'Active',
+      inactive: 'Inactive'
+    },
+    service_status: {
+      active: 'Active',
+      inactive: 'Inactive'
+    },
+    service_category_status: {
+      active: 'Active',
+      inactive: 'Inactive'
+    },
+    transaction_status: {
+      pending: 'Pending',
+      paid: 'Paid',
+      failed: 'Failed',
+      refunded: 'Refunded'
+    },
+    plan_status: {
+      active: 'Active',
+      inactive: 'Inactive'
+    },
+    module_status: {
+      active: 'Active',
+      inactive: 'Inactive'
+    },
+    notification_status: {
+      unread: 'Unread',
+      read: 'Read'
+    },
+    notification_category: {
+      appointments: 'Schedule',
+      financial: 'Finance',
+      system: 'System',
+      compliance: 'Compliance'
+    },
+    notification_subcategory: {
+      generic: 'Generic',
+      'booking-created': 'Booking created',
+      'booking-updated': 'Booking updated',
+      'booking-cancelled': 'Booking cancelled',
+      'payment-received': 'Payment received',
+      'invoice-overdue': 'Invoice overdue',
+      'system-alert': 'System alert',
+      'security-warning': 'Security warning'
+    },
+    schedule_status: {
+      available: 'Available',
+      unavailable: 'Unavailable'
+    },
+    package_status: {
+      active: 'Active',
+      inactive: 'Inactive'
+    },
+    item_status: {
+      active: 'Active',
+      inactive: 'Inactive'
+    },
+    user_status: {
+      active: 'Ativo',
+      inactive: 'Inativo'
     }
   },
-  roles: {
-    title: '役割',
-    subtitle: 'アクセス役割を管理',
-    searchPlaceholder: '役割を検索...',
-    newRole: '新しい役割',
-    createTitle: '役割を作成',
-    createSubtitle: '新しいアクセス役割を作成',
-    editTitle: '役割を編集',
-    editSubtitle: 'アクセス役割を更新',
-    roleName: '役割名',
-    slug: 'スラッグ',
-    description: '説明',
-    placeholders: { roleName: '管理者', slug: 'admin', description: '管理権限' },
-    created: '役割が正常に作成されました',
-    updated: '役割が正常に更新されました',
-    saveFailed: '保存に失敗しました',
-    invalidData: '無効なデータ'
+  reports: {
+    procedures: {
+      botox: 'Botox',
+      modeladora360: 'Modeladora 360',
+      consultaPreventiva: 'Consulta Preventiva',
+      limpezaPele: 'Limpeza de Pele',
+      drenagemLinfatica: 'Drenagem Linfática',
+      massagemRelaxante: 'Massagem Relaxante'
+    },
+    paymentMethods: {
+      pix: 'Pix',
+      credit_card: 'Cartão de Crédito'
+    },
+    topBadge: 'Top',
+    exportPdf: 'Exportar PDF',
+    title: 'Relatórios',
+    subtitle: 'Análises e exportações',
+    cards: {
+      totalRevenue: 'Receita Total',
+      appointments: 'Agendamentos',
+      newPatients: 'Novos Pacientes',
+      averageTicket: 'Ticket Médio'
+    },
+    areaTitle: 'Receita Mensal',
+    areaSubtitle: 'Evolução por mês',
+    donutTitle: 'Procedimentos',
+    donutSubtitle: 'Distribuição de procedimentos',
+    topProcedures: 'Top Procedimentos',
+    topProceduresSubtitle: 'Mais realizados',
+    barTitle: 'Quantidade por Mês',
+    barSubtitle: 'Total mensal',
+    series: {
+      revenue: 'Faturamento',
+      sessions: 'Sessões',
+      recurring: 'Recorrente',
+      new: 'Nova'
+    },
+    performedCount: '{count} procedimentos realizados'
   },
-  pagination: { page: 'ページ', of: 'の', itemsPerPage: '1ページあたりの件数:', prev: '前へ', next: '次へ' },
   Commons: {
+    nextBirthdays: 'Próximos aniversários',
+    nextBirthdaysSubtitle: 'Pacientes que fazem aniversário em breve',
+    financeBalance: 'Balanço financeiro',
+    financeBalanceSubtitle: 'Entradas e saídas consolidadas',
+    cashflowTitle: 'Fluxo de caixa',
+    cashflowSubtitle: 'Receitas e despesas',
+    emptyTitle: 'Sem dados por enquanto',
+    emptyDesc: 'Conecte suas fontes de dados para ver os indicadores do dashboard.',
+    currentBalance: 'Saldo atual',
+    income: 'Receitas',
+    expenses: 'Despesas',
+    perPatient: 'Por paciente',
+    lastAppointments: 'Últimos atendimentos',
+    lastAppointmentsSubtitle: 'Veja rapidamente os atendimentos mais recentes',
+    lineTitle: 'Evolução diária',
+    lineSubtitle: 'Indicadores diários',
+    donutTitle: 'Distribuição',
+    donutSubtitle: 'Composição por categoria',
     button: {
-      aplicar: '適用',
-      editar: '編集',
-      ver: '表示',
-      salvar: '保存',
-      restaurar_padroes: 'デフォルトに戻す',
-      gradiente: 'グラデーション',
-      cor_solida: '単色',
-      copiar_json: 'JSONをコピー',
-      exportar_css: 'CSSをエクスポート',
-      fechar: '閉じる',
-      horizontal: '水平',
-      vertical: '垂直',
-      enviar: '送信',
-      enviar_multiplos: '複数送信',
-      inbox: '受信トレイ',
-      zero: 'ゼロ',
-      overflow_10: 'オーバーフロー 10',
-      overflow_99: 'オーバーフロー 99',
-      notificacoes: '通知',
-      offset: 'オフセット',
-      custom_color: 'カスタムカラー',
-      adicionar_item: '項目を追加',
-      perfil_square: '正方形プロフィール',
-      inicial_circular: '円形イニシャル',
-      imagem_grande: '大きな画像',
-      emoji_pequeno: '小さな絵文字'
+      horizontal: 'Horizontal',
+      gradiente: 'Gradient',
+      cor_solida: 'Solid Color',
+      copiar_json: 'Copy JSON',
+      exportar_css: 'Export CSS',
+      fechar: 'Close',
+      vertical: 'Vertical',
+      enviar: 'Send',
+      enviar_multiplos: 'Send multiple',
+      inbox: 'Inbox',
+      zero: 'Zero',
+      overflow_10: 'Overflow 10',
+      overflow_99: 'Overflow 99',
+      notificacoes: 'Notifications',
+      offset: 'Offset',
+      custom_color: 'Custom color',
+      adicionar_item: 'Add item',
+      perfil_square: 'Square profile',
+      inicial_circular: 'Circular initial',
+      imagem_grande: 'Large image',
+      emoji_pequeno: 'Small emoji',
+      aplicar: 'Aplicar',
+      editar: 'Editar',
+      ver: 'Ver',
+      salvar: 'Salvar',
+      restaurar_padroes: 'Restaurar Padrões'
     },
     text: {
-      recomendacoes_pre_sessao: 'セッション前の推奨事項',
-      recomendacoes_pos_sessao: 'セッション後の推奨事項',
-      profissionais: '専門家',
-      sem_detalhes: '詳細なし',
-      tema_claro: 'ライトテーマ',
-      tema_escuro: 'ダークテーマ',
-      resultado: '結果',
-      resultado_1: '結果 1',
-      resultado_2: '結果 2',
-      plano_ativo: 'アクティブプラン:'
+      recomendacoes_pre_sessao: 'Pre-Session Recommendations',
+      recomendacoes_pos_sessao: 'Post-Session Recommendations',
+      profissionais: 'Professionals',
+      sem_detalhes: 'No details',
+      tema_claro: 'Light theme',
+      tema_escuro: 'Dark theme',
+      resultado: 'Result',
+      resultado_1: 'Result 1',
+      resultado_2: 'Result 2',
+      plano_ativo: 'Active Plan:',
+      carregando: 'Carregando',
+      preview: 'Preview',
+      erro_simples: 'Erro simples',
+      erro_multiplo: 'Erro multiplo',
+      upload: 'Upload',
+      tag: 'Tag',
+      sucesso: 'Sucesso',
+      processando: 'Processando',
+      erro: 'Erro',
+      aviso: 'Aviso',
+      nenhuma_camada: 'Nenhuma camada',
+      duplicar_camada: 'Duplicar camada',
+      copiar_estilo: 'Copiar estilo',
+      colar_estilo: 'Colar estilo',
+      visibilidade: 'Visibilidade',
+      excluir_camada: 'Excluir camada',
+      escuro: 'Escuro',
+      claro: 'Claro',
+      nome_completo: 'Nome completo',
+      telefone: 'Telefone',
+      profissionais_associados: 'Profissionais associados',
+      nenhum_profissional_associado: 'Nenhum profissional associado',
+      recomendacoes_pre_venda: 'Recomendacoes pre venda',
+      recomendacoes_pos_venda: 'Recomendacoes pos venda',
+      no_professionals: 'No professionals'
     },
     heading: {
-      resultado_final: '最終結果'
+      resultado_final: 'Final Result',
+      modal_xs: 'Modal xs',
+      modal_sm: 'Modal sm',
+      md_completo: 'Md completo',
+      tela_cheia: 'Tela cheia',
+      rodape_custom: 'Rodape custom',
+      sem_rodape: 'Sem rodape',
+      drawer_direita: 'Drawer direita',
+      drawer_esquerda: 'Drawer esquerda',
+      drawer_topo: 'Drawer topo',
+      drawer_fundo: 'Drawer fundo',
+      drawer_acoes: 'Drawer acoes',
+      md_sub: 'Md sub',
+      modal_api: 'Modal api',
+      drawer_api: 'Drawer api',
+      layout: 'Layout',
+      efeitos: 'Efeitos'
+    },
+    label: {
+      quantidade: 'Quantidade',
+      preco_unitario: 'Preco unitario',
+      valor: 'Valor',
+      status: 'Status',
+      mesclagem: 'Mesclagem',
+      hex_code: 'Hex code'
+    },
+    placeholder: {
+      repetir: 'Repetir'
     }
   },
+  finance: {
+    income: 'Entradas',
+    expenses: 'Saídas',
+    balance: 'Saldo',
+    paymentMethods: {
+      pix: 'Pix',
+      credit_card: 'Credit Card'
+    },
+    patient: 'Patient',
+    title: 'Financial Metrics',
+    subtitle: 'Track your clinic financial performance',
+    cards: {
+      totalRevenue: 'Total Revenue',
+      recurringRevenue: 'Recurring Revenue',
+      averageTicket: 'Average Ticket',
+      growth: 'Growth',
+      newRevenue: 'New Revenue',
+      conversion: 'Conversion',
+      pendingValue: 'Pending Value',
+      profitMargin: 'Profit Margin'
+    },
+    areaTitle: 'Recurring vs New Revenue',
+    areaSubtitle: 'Monthly evolution by type',
+    donutTitle: 'Payment Methods',
+    donutSubtitle: 'Distribution by payment method',
+    barTitle: 'Revenue by Procedure',
+    barSubtitle: 'Revenue and sessions by type',
+    recentTransactions: 'Recent Transactions',
+    recentSubtitle: 'Latest movements',
+    seeAll: 'See All',
+    series: {
+      recurring: 'Recurring',
+      new: 'New',
+      revenue: 'Revenue',
+      sessions: 'Sessions'
+    }
+  },
+  weekdaysFull: {
+    monday: 'Segunda-feira',
+    tuesday: 'Terça-feira',
+    wednesday: 'Quarta-feira',
+    thursday: 'Quinta-feira',
+    friday: 'Sexta-feira',
+    saturday: 'Sábado',
+    sunday: 'Domingo'
+  },
+  statusLabels: {
+    confirmed: 'Confirmados',
+    noShow: 'No-Show',
+    pending: 'Pendentes',
+    cancelled: 'Cancelados',
+    rescheduled: 'Reagendados'
+  },
+  procedures: {
+    botox: 'Botox',
+    preenchimento: 'Preenchimento',
+    lipo: 'Lipo',
+    limpeza: 'Limpeza',
+    modeladora360: 'Modeladora 360',
+    drenagemRedutoraTermoterapia: 'Drenagem Redutora com Termoterapia',
+    laser: 'Laser',
+    microagulhamento: 'Microagulhamento',
+    peeling: 'Peeling',
+    fiosPDO: 'Fios de PDO',
+    bioestimulador: 'Bioestimulador',
+    criolipolise: 'Criolipólise',
+    harmonizacao: 'Harmonização',
+    depilacaoLaser: 'Depilação a Laser',
+    mesoterapia: 'Mesoterapia',
+    drenagemLinfatica: 'Drenagem Linfática',
+    massagemRelaxante: 'Massagem Relaxante',
+    limpezaPele: 'Limpeza de Pele',
+    consultaPreventiva: 'Consulta Preventiva',
+    consultaPreventivaPele: 'Consulta Preventiva de Pele'
+  },
+  footerStats: {
+    appointmentTotal: '{count} agendamentos',
+    confirmedTotal: '{count} confirmados',
+    noShowTotal: '{count} no-show',
+    canceledTotal: '{count} cancelados'
+  },
+  components: {
+    buttons: {
+      paletteTitle: 'Color Palette ({appearance})',
+      paletteSubtitle: 'Color variations for {appearance} style',
+      specialized: {
+        title: 'Buttons with special features',
+        subtitle: 'Buttons that allow selection of date, date range, time, time range, single and multiple option selector',
+        singleSelection: 'Single Selection',
+        multipleSelection: 'Multiple Selection',
+        types: {
+          consultation: 'Consultation',
+          procedure: 'Procedure'
+        },
+        categories: {
+          promotions: 'Promotions',
+          news: 'News',
+          aesthetic: 'Aesthetic',
+          surgical: 'Surgical',
+          dermatological: 'Dermatological'
+        }
+      },
+      default: {
+        title: 'Standard button appearance by function',
+        subtitle: 'Standard styles for buttons with specific functionalities',
+        register: 'Register',
+        update: 'Update',
+        primary: 'Primary',
+        secondary: 'Secondary',
+        confirm: 'Confirm',
+        info: 'Info',
+        warning: 'Warning'
+      },
+      title: 'Buttons',
+      subtitle: 'Button variations and states'
+    },
+    notifications: {
+      playgroundTitle: 'Notifications Playground',
+      playgroundSubtitle: 'Configure and open',
+      long: 'Long',
+      category: 'Category',
+      subcategory: 'Subcategory',
+      actions: 'Actions',
+      open3: 'Open 3',
+      title: 'Title',
+      description: 'Description',
+      presetSuccess: 'Save success',
+      presetError: 'Server error',
+      presetInfo: 'Informative tip',
+      presetWarning: 'Persistent warning',
+      auto4s: 'Auto 4s',
+      batch: 'Batch',
+      positionOf: 'Position: {pos}',
+      titleHeader: 'Notifications',
+      subtitleHeader: 'Examples and presets',
+      types: 'Types',
+      typesSubtitle: 'Success, error, warning, info',
+      positions: 'Positions',
+      positionsSubtitle: 'Screen corners',
+      duration: 'Duration',
+      durationSubtitle: 'Auto close time',
+      long10s: 'Long 10s',
+      noAutoClose: 'No auto close',
+      closableStyle: 'Closable & Style',
+      closableStyleSubtitle: 'Messages with X and custom style',
+      closable: 'Closable',
+      styled: 'Styled',
+      updateByKey: 'Update by key',
+      updateContent: 'Update content of open notification',
+      open: 'Open',
+      update: 'Update',
+      multiple: 'Multiple',
+      open5: 'Open 5',
+      open5Long: 'Open 5 (long)',
+      messageOf: 'Message of {type}',
+      content: 'Sample content',
+      durationOf: 'Duration: {d}s',
+      closeableDesc: 'User can close',
+      customStyle: 'With custom style',
+      loading: 'Loading...',
+      wait: 'Please wait...',
+      done: 'Done',
+      updated: 'Updated',
+      saved: 'Saved successfully',
+      savedDesc: 'Changes persisted',
+      serverError: 'Server error',
+      tryLater: 'Try again later',
+      tip: 'Tip',
+      useFilters: 'Use filters to refine search',
+      warning: 'Attention',
+      pendingConfig: 'Pending configurations',
+      deleted: 'Deleted',
+      deletedDesc: 'Record deleted successfully',
+      confirmSave: 'Confirm save?'
+    },
+    form: {
+      selectFile: 'Select',
+      draggerClickOrDrag: 'Click or drag file to this area',
+      draggerHint: 'Support for single or bulk upload',
+      preview: 'Preview',
+      confirmDeleteTitle: 'Are you sure?',
+      confirmDeleteMessage: 'Do you want to remove this image permanently?',
+      validation: 'Validation',
+      validationSubtitle: 'Form, rules and states',
+      name: 'Name',
+      yourName: 'Your name',
+      email: 'Email',
+      emailPlaceholder: 'email@example.com',
+      age: 'Age',
+      errorName: 'Enter the name',
+      errorEmail: 'Invalid email',
+      errorAge: 'Invalid age',
+      feedbackTitle: 'Form Feedback',
+      feedbackSubtitle: 'help and validateStatus',
+      user: 'User',
+      ok: 'Ok',
+      min3: 'Minimum 3 characters',
+      emailSuggested: 'Suggested email format: name@domain',
+      dependenciesTitle: 'Form Dependencies',
+      dependenciesSubtitle: 'Conditional fields and dynamic rules',
+      hasPet: 'Has a pet?',
+      yes: 'Yes',
+      no: 'No',
+      petName: 'Pet name',
+      errorPetName: 'Enter the pet name',
+      petNamePlaceholder: 'e.g., Rex',
+      petAge: 'Pet age',
+      errorPetAge: 'Enter the age',
+      advancedTitle: 'Advanced Validation',
+      advancedSubtitle: 'Validate and feedback',
+      password: 'Password',
+      validate: 'Validate',
+      errorUser: 'Enter the user',
+      errorPassMin6: 'Minimum 6 characters',
+      formValid: 'Form valid',
+      fixErrors: 'Fix the errors',
+      uploadBeforeTitle: 'Upload Before',
+      uploadBeforeSubtitle: 'Validations before upload',
+      onlyImagesUnder2mb: 'Only images under 2MB',
+      onlyPdf: 'Only PDF',
+      errorNotImage: 'File is not an image',
+      errorImageTooBig: 'Image bigger than 2MB',
+      errorOnlyPdf: 'Only PDF',
+      rateAdvancedTitle: 'Advanced Rate',
+      rateAdvancedSubtitle: 'Tooltips and count',
+      tooltipsCustom: 'Custom tooltips',
+      rateWorst: 'worst',
+      rateBad: 'bad',
+      rateOk: 'ok',
+      rateGood: 'good',
+      rateExcellent: 'excellent',
+      count10: 'Count=10',
+      switchAdvancedTitle: 'Advanced Switch',
+      switchAdvancedSubtitle: 'States and loading',
+      loading: 'Loading',
+      disabled: 'Disabled',
+      sizeSmall: 'Size small',
+      withLabels: 'With labels',
+      inputTitle: 'Input',
+      inputSubtitle: 'Input, Number, Date/Time and AutoComplete',
+      text: 'Text',
+      textPlaceholder: 'Type',
+      textarea: 'Textarea',
+      describePlaceholder: 'Describe',
+      number: 'Number',
+      date: 'Date',
+      datetime: 'Date/Time',
+      time: 'Time',
+      autocomplete: 'AutoComplete',
+      autocompleteSubtitle: 'Assisted search',
+      basic: 'Basic',
+      manyOptions: 'With many options',
+      noOptionsFree: 'No options (free)',
+      typeFreely: 'Type freely',
+      placeholderCustom: 'Custom placeholder',
+      searchTechnologies: 'Search technologies',
+      toggleTitle: 'Toggle',
+      toggleSubtitle: 'Checkbox and Switch',
+      checkboxBasic: 'Basic checkbox',
+      acceptTerms: 'Accept terms',
+      checkboxDisabled: 'Disabled checkbox',
+      option: 'Option',
+      switchBasic: 'Basic switch',
+      switchWithLabels: 'Switch with labels',
+      on: 'On',
+      off: 'Off',
+      switchSmall: 'Small switch',
+      choiceTitle: 'Choice',
+      choiceSubtitle: 'Radio and Checkbox Group',
+      radioHorizontal: 'Horizontal radio',
+      radioVertical: 'Vertical radio',
+      radioButtons: 'Radio with buttons',
+      checkboxGroup: 'Checkbox Group',
+      checkboxGroupVertical: 'Checkbox Group (vertical)',
+      optionA: 'Option A',
+      optionB: 'Option B',
+      optionC: 'Option C',
+      scaleTitle: 'Scale',
+      scaleSubtitle: 'Rate and Slider',
+      rateBasic: 'Basic rate',
+      rateAllowHalf: 'Rate allow half',
+      sliderBasic: 'Basic slider',
+      sliderRange: 'Slider range',
+      sliderWithMarks: 'Slider with marks',
+      uploadTitle: 'Upload',
+      uploadSubtitle: 'Upload variations',
+      uploadSimple: 'Simple upload (button)',
+      uploadMultiple: 'Multiple upload',
+      uploadPictureCard: 'Upload picture-card',
+      uploadWithAccept: 'Upload with accept',
+      uploadWithMaxCount: 'Upload with maxCount',
+      selectMaxTag: {
+        title: 'Select maxTag',
+        subtitle: 'Tag limits',
+        count2: 'maxTagCount=2',
+        textLength4: 'maxTagTextLength=4',
+        placeholder: 'maxTagPlaceholder',
+        more: '+ more'
+      },
+      selectResponsive: {
+        title: 'Responsive Select',
+        subtitle: 'Width controlled by container',
+        container: 'Responsive container',
+        fullWidth: 'Full width'
+      },
+      selectVirtual: {
+        title: 'Select width & virtual',
+        subtitle: 'dropdownMatchSelectWidth and virtual',
+        noMatchWidth: 'dropdownMatchSelectWidth=false',
+        noVirtual: 'virtual=false',
+        item: 'Item'
+      },
+      selectTag: {
+        title: 'Select tag render',
+        subtitle: 'Tag customization',
+        multipleRender: 'Multiple render',
+        removable: 'Removable tags'
+      },
+      selectLabelInValue: {
+        title: 'Select labelInValue',
+        subtitle: 'Values with coupled label',
+        single: 'Single with labelInValue',
+        multiple: 'Multiple with labelInValue',
+        searchLabel: 'Search by label',
+        searchValue: 'Search by value',
+        allowClear: 'With allowClear'
+      },
+      select: {
+        title: 'Select',
+        subtitle: 'Select, TreeSelect and Cascader',
+        simple: 'Simple Select',
+        multiple: 'Multiple Select',
+        tags: 'Tags Select',
+        tree: 'TreeSelect',
+        cascader: 'Cascader',
+        placeholder: 'Choose',
+        multiPlaceholder: 'Multi',
+        tagsPlaceholder: 'Tags',
+        treePlaceholder: 'Tree',
+        cascaderPlaceholder: 'Cascade'
+      },
+      selectDropdown: {
+        title: 'Select dropdownRender',
+        subtitle: 'Custom Dropdown',
+        extraAction: 'Dropdown with extra action',
+        newItemPlaceholder: 'New item',
+        add: 'Add',
+        infoContent: 'Dropdown with info content',
+        selectItem: 'Select an item',
+        endMenu: 'End of menu'
+      },
+      selectAdvanced: {
+        title: 'Advanced Select',
+        subtitle: 'Remote filters and states',
+        remoteFilter: 'Remote filter',
+        loading: 'Loading',
+        none: 'No result',
+        errorState: 'Error state',
+        fieldWithError: 'Field with error',
+        warningState: 'Warning state',
+        fieldWithWarning: 'Field with warning',
+        inputWithAddons: 'Input with addons',
+        site: 'Site',
+        inputWithPrefixSuffix: 'Input with prefix/suffix',
+        value: 'Value'
+      },
+      datesTitle: 'Dates',
+      datesSubtitle: 'Date, Time and Range Input',
+      dateDay: 'Date (Day)',
+      range: 'Range',
+      week: 'Week',
+      month: 'Month',
+      quarter: 'Quarter',
+      year: 'Year',
+      dateAdvancedTitle: 'Advanced Dates',
+      dateAdvancedSubtitle: 'Dates with rules and presets',
+      dateDisabledWeekends: 'Date (Weekends disabled)',
+      datetimeDisabledTime: 'Date and Time (Disabled times)',
+      rangeQuickPresets: 'Range with Presets',
+      yearDisabledPast: 'Year (Past disabled)',
+      last30Days: 'Last 30 days',
+      timeTitle: 'Time',
+      timeSubtitle: 'Time Input',
+      timeBasic: 'Basic time',
+      withSeconds: 'With seconds',
+      twelveHours: '12 Hours',
+      minuteStep: 'Minute step',
+      uploadDraggerTitle: 'Upload Dragger',
+      uploadDraggerSubtitle: 'Drag and drop area',
+      draggerSimple: 'Simple Dragger',
+      draggerMultiple: 'Multiple Dragger',
+      draggerWithAccept: 'Dragger with accept',
+      draggerWithMaxCount: 'Dragger with maxCount',
+      draggerWithPictureList: 'Dragger with picture list',
+      uploadPreviewTitle: 'Upload Preview',
+      uploadPreviewSubtitle: 'Image preview',
+      pictureListWithPreview: 'Picture list with preview',
+      pictureCardWithPreview: 'Picture card with preview',
+      uploadPreview: 'Preview',
+      formLayout: {
+        title: 'Form Layouts',
+        subtitle: 'Horizontal and inline',
+        horizontal: 'Horizontal',
+        inline: 'Inline',
+        search: 'Search',
+        filter: 'Filter',
+        active: 'Active',
+        inactive: 'Inactive'
+      },
+      transfer: {
+        title: 'Transfer',
+        subtitle: 'Move items between lists',
+        disabledItems: 'Transfer with disabled items',
+        noSearch: 'Transfer without search',
+        manyItems: 'Transfer with many items',
+        customTitles: 'Transfer custom titles',
+        source: 'Source',
+        target: 'Target',
+        available: 'Available',
+        selected: 'Selected'
+      },
+      cascader: {
+        title: 'Cascader',
+        subtitle: 'Cascade selection',
+        basic: 'Basic',
+        withSearch: 'With search',
+        disabled: 'Disabled',
+        clear: 'Clear',
+        expandOnHover: 'Expand on hover',
+        advancedTitle: 'Advanced Cascader',
+        advancedSubtitle: 'Advanced selection',
+        changeOnSelect: 'Change on select',
+        showSearchFilter: 'Show search filter',
+        displayRenderCustom: 'Display render custom'
+      },
+      treeSelect: {
+        title: 'TreeSelect',
+        subtitle: 'Tree selection',
+        basic: 'Basic',
+        multiple: 'Multiple',
+        checkable: 'Checkable',
+        search: 'Search',
+        labelInValue: 'Label In Value',
+        advancedTitle: 'Advanced TreeSelect',
+        advancedSubtitle: 'Advanced tree',
+        showLine: 'Show line',
+        treeDefaultExpandAll: 'Expand all by default',
+        treeNodeFilterTitle: 'Filter by title',
+        dropdownStyleCustom: 'Custom dropdown style'
+      },
+      sliderAdvanced: {
+        title: 'Advanced Slider',
+        subtitle: 'Slider variations',
+        vertical: 'Vertical',
+        reverse: 'Reverse'
+      },
+      formPlayground: {
+        title: 'Fields Playground',
+        subtitle: 'Adjust props and visualize',
+        input: 'Input',
+        select: 'Select',
+        toggle: 'Toggle',
+        upload: 'Upload',
+        placeholder: 'Placeholder',
+        min: 'Min',
+        max: 'Max',
+        step: 'Step',
+        preview: 'Preview',
+        choose: 'Choose',
+        accept: 'Accept',
+        adjustProps: 'Adjust props'
+      },
+      formTab: {
+        title: 'Form',
+        subtitle: 'Global fields collection'
+      },
+      status: 'Status'
+    },
+    modals: {
+      title: 'Modals',
+      subtitle: 'Encapsulations and Modal/Drawer variations',
+      quickRegister: 'Quick Register',
+      variants: {
+        card: {
+          title: 'Modal/Drawer variations',
+          subtitle: 'Demonstration of sizes, header, footer and placements'
+        },
+        buttons: {
+          modalApi: 'Modal API',
+          drawerApi: 'Drawer API'
+        },
+        items: {
+          xsIcon: {
+            label: 'Modal XS (icon)',
+            title: 'Modal XS',
+            subtitle: 'With icon'
+          },
+          sm: {
+            label: 'Modal SM',
+            title: 'Modal SM'
+          },
+          mdSubActions: {
+            label: 'Modal MD (sub+actions)',
+            title: 'MD Complete',
+            subtitle: 'With subtitle'
+          },
+          lgMaskOff: {
+            label: 'Modal LG mask off',
+            title: 'LG'
+          },
+          xlClosableOff: {
+            label: 'Modal XL closable off',
+            title: 'XL'
+          },
+          fullLong: {
+            label: 'Modal FULL',
+            title: 'Full Screen'
+          },
+          mdFooterCustom: {
+            label: 'Modal MD footer custom',
+            title: 'Footer custom'
+          },
+          mdNoFooter: {
+            label: 'Modal MD no footer',
+            title: 'No footer'
+          },
+          drawerRightSm: {
+            label: 'Drawer Right SM',
+            title: 'Drawer Right'
+          },
+          drawerLeftSm: {
+            label: 'Drawer Left SM',
+            title: 'Drawer Left'
+          },
+          drawerTopMd: {
+            label: 'Drawer Top MD',
+            title: 'Drawer Top'
+          },
+          drawerBottomMd: {
+            label: 'Drawer Bottom MD mask off',
+            title: 'Drawer Bottom'
+          },
+          drawerRightLg: {
+            label: 'Drawer Right LG (actions)',
+            title: 'Drawer Actions'
+          },
+          mdSubtitleOnly: {
+            label: 'Modal MD (sub)',
+            title: 'MD Sub',
+            subtitle: 'Subtitle only'
+          },
+          smNoIcon: {
+            label: 'Modal SM (no icon)',
+            title: 'SM No Icon'
+          }
+        },
+        table: {
+          title: 'Variations Summary',
+          subtitle: 'Table of props used in each example',
+          columns: {
+            key: 'Key',
+            type: 'Type',
+            size: 'Size',
+            placement: 'Placement',
+            title: 'Title',
+            subtitle: 'Subtitle',
+            icon: 'Icon',
+            actions: 'Actions',
+            footer: 'Footer',
+            closable: 'Closable',
+            maskClosable: 'Mask Closable'
+          },
+          values: {
+            yes: 'yes',
+            no: 'no',
+            default: 'default'
+          }
+        },
+        customFooter: {
+          text: 'Custom footer',
+          cancel: 'Cancel',
+          save: 'Save',
+          actions: 'Actions'
+        },
+        api: {
+          modal: {
+            label: 'Type something',
+            placeholder: 'Text',
+            title: 'Modal API',
+            subtitle: 'Opened via composable',
+            close: 'Close'
+          },
+          drawer: {
+            label: 'Content',
+            placeholder: 'Text',
+            title: 'Drawer API',
+            subtitle: 'Right',
+            close: 'Close'
+          }
+        }
+      },
+      newUserModal: 'New user modal',
+      newUserDrawer: 'New user drawer',
+      openViaApi: 'Open via api',
+      newUser: 'New user',
+      formDemo: 'Form demo',
+      drawerDemo: 'Drawer demo',
+      programmaticApi: 'Programmatic api',
+      api: 'Api'
+    },
+    collapse: {
+      title: 'Collapse Playground',
+      subtitle: 'Configure and preview',
+      accordion: 'accordion',
+      bordered: 'bordered',
+      panelsPlaceholder: 'panels',
+      expandIcon: 'expandIcon custom',
+      active: 'Active',
+      openAll: 'Open all',
+      closeAll: 'Close all',
+      open23: 'Open 2 and 3',
+      panel: 'Panel',
+      content: 'Content',
+      titleHeader: 'Title header',
+      subtitleHeader: 'Subtitle header',
+      standard: 'Standard',
+      multipleOpen: 'Multiple open',
+      accordionHeader: 'Accordion header',
+      onlyOneOpen: 'Only one open',
+      nested: 'Nested',
+      nestedInside: 'Nested inside',
+      noBorder: 'No border',
+      customIcon: 'Custom icon',
+      dynamic: 'Dynamic',
+      tenPanels: 'Ten panels',
+      actives: 'Actives',
+      customStyle: 'Custom style',
+      twoLayers: 'Two layers',
+      doubleNested: 'Double nested'
+    },
+    cardsTab: {
+      title: 'Cards & Statistics',
+      subtitle: 'Variations and types of reusable statistics cards'
+    },
+    cards: {
+      headerGridSubtitle: 'All appearance combinations between body and header',
+      example: 'Example',
+      content: 'Content',
+      paletteCombos: 'Combinations over color palette',
+      paletteTitle: 'Appearance {appearance}',
+      paletteSubtitle: 'More intense appearance with visual highlight',
+      monthSales: 'Monthly sales',
+      examples: 'Examples',
+      softSubtitle: 'Soft subtitle',
+      headerVsBody: 'Header vs body',
+      headerVsBodySubtitle: 'Header vs body subtitle'
+    },
+    charts: {
+      headerTitle: 'Charts',
+      headerSubtitle: 'Reusable chart types and variations',
+      lineTitle: 'Line Chart',
+      donutRightTitle: 'Donut Chart (right)',
+      barTitle: 'Bar Chart',
+      mixedTitle: 'Mixed Chart (line + bars)',
+      areaTitle: 'Area Chart',
+      radialTitle: 'Radial Chart',
+      heatmapTitle: 'Traffic Heatmap (week × hours)',
+      radarTitle: 'Radar Chart',
+      histogramTitle: 'Age Distribution',
+      scatterTitle: 'Scatter Chart',
+      bubbleTitle: 'Bubble Chart',
+      treemapTitle: 'Revenue Treemap',
+      boxplotTitle: 'Procedures BoxPlot',
+      timelineTitle: 'Occupancy Timeline',
+      gaugeTitle: 'Revenue Goal (Month)',
+      waterfallTitle: 'Revenue – Contributions',
+      candleTitle: 'Average Price per Day',
+      annotations: {
+        revenueGoal4000: 'Revenue Goal 4000',
+        octoberCampaign: 'October Campaign',
+        peakIncomeAlert: 'Peak income alert',
+        novemberCampaign: 'November Campaign',
+        appointmentsGoal100: 'Appointments Goal 100',
+        blackFriday: 'Black Friday',
+        maintenanceWindow: 'Maintenance window'
+      },
+      series: {
+        consultations: 'Consultations',
+        procedures: 'Procedures',
+        revenue: 'Revenue',
+        appointments: 'Appointments',
+        completed: 'Completed',
+        planned: 'Planned',
+        actual: 'Actual',
+        deltaRevenue: 'Δ Revenue',
+        patients: 'Patients'
+      },
+      labels: {
+        aesthetics: 'Aesthetics',
+        health: 'Health',
+        marketing: 'Marketing',
+        finance: 'Finance',
+        operations: 'Operations',
+        consulta: 'Consultation',
+        procedimento: 'Procedure',
+        retorno: 'Return',
+        appointment: 'Appointment',
+        room1: 'Room 1',
+        room2: 'Room 2',
+        room3: 'Room 3'
+      },
+      waterfallCategories: {
+        base: 'Base',
+        promotions: 'Promotions',
+        noShow: 'No-Show',
+        upSell: 'Up-sell',
+        cancellations: 'Cancellations',
+        campaigns: 'Campaigns',
+        adjustments: 'Adjustments'
+      }
+    },
+    icons: {
+      title: 'Icons',
+      subtitle: 'Variations and types of reusable system icons',
+      search: 'Search icon...',
+      copied: 'Copied: {name}'
+    },
+    catalog: {
+      tabs: {
+        buttons: 'Buttons',
+        avatar: 'Avatar',
+        tabs: 'Tabs',
+        tagsBadges: 'Tags & Badges',
+        icons: 'Icons',
+        modals: 'Modals',
+        form: 'Forms',
+        notifications: 'Notifications',
+        collapse: 'Collapse',
+        stats: 'Statistics',
+        charts: 'Charts'
+      },
+      title: 'Component Catalog',
+      subtitle: 'UI Components Overview'
+    },
+    dashboard: {
+      appearanceSoft: 'Appearance soft',
+      appearanceSolid: 'Appearance solid',
+      appearanceOutline: 'Appearance outline',
+      appearanceGhost: 'Appearance ghost'
+    },
+    tabs: {
+      title: 'Title',
+      subtitle: 'Subtitle',
+      centered: 'Centered',
+      animated: 'Animated',
+      count: 'Count',
+      disableTab2: 'Disable tab2',
+      tab: 'Tab',
+      content: 'Content',
+      presetDashboard: 'Preset dashboard',
+      presetCardVertical: 'Preset card vertical',
+      presetMany: 'Preset many',
+      presetCentered: 'Preset centered'
+    },
+    tags: {
+      title: 'Title',
+      subtitle: 'Subtitle',
+      tagText: 'Tag text',
+      closable: 'Closable',
+      dot: 'Dot',
+      count: 'Count',
+      overflowCount: 'Overflow count',
+      previewTag: 'Preview tag',
+      previewBadge: 'Preview badge',
+      badgeTarget: 'Badge target',
+      status: 'Status',
+      presetSuccess: 'Preset success',
+      presetWarningDot: 'Preset warning dot',
+      presetCounter: 'Preset counter'
+    }
+  },
+  transactions: {
+    title: 'Transactions',
+    subtitle: 'Manage sale payments and receipts',
+    searchPlaceholder: 'Search transactions by method or status...'
+  },
+  recentAppointmentsCount: '{count} appointments',
+  charts: {
+    waterfall: {
+      contributions: 'Contributions'
+    },
+    histogram: {
+      distribution: 'Distribution'
+    },
+    candlestick: {
+      price: 'Price'
+    },
+    timeline: {
+      events: 'Events'
+    },
+    common: {
+      series: 'Series {idx}'
+    }
+  },
+  orders: {
+    title: 'Orders',
+    listTitle: 'Orders List',
+    listSubtitle: 'Initial structure for filters and table.'
+  },
+  menu: {
+    dashboard: 'Dashboard',
+    dashboardV2: 'Dashboard V2',
+    agenda: 'Agenda',
+    patients: 'Pacientes',
+    components: 'Componentes',
+    general: 'Geral',
+    metrics: 'Métricas Operacionais',
+    finance: 'Financeiro',
+    reports: 'Relatórios',
+    patientExperience: 'Experiência do Paciente',
+    orders: 'Comandas',
+    docs: 'Documentos',
+    settings: 'Configurações',
+    settingsGeneral: 'Geral',
+    settingsPackages: 'Pacotes',
+    settingsProcedures: 'Procedimentos',
+    servicePackages: 'Pacotes de Serviços',
+    settingsServices: 'Serviços',
+    settingsUsers: 'Usuários',
+    settingsApi: 'Referência da API',
+    apiDocs: 'Docs da API',
+    themeBuilder: 'Construtor de Tema',
+    sales: 'Vendas',
+    transactions: 'Transações',
+    roles: 'Perfis'
+  },
+  profile: {
+    session: {
+      statusLabel: 'Status: {status}',
+      business: 'Empresa',
+      neverSynced: 'Nunca sincronizado',
+      title: 'Dados da sessão',
+      subtitleEmpty: 'Nenhum tenant selecionado',
+      refresh: 'Atualizar contexto',
+      forceRefresh: 'Forçar sincronização',
+      unit: 'Unidade',
+      permissions: 'Permissões',
+      lastSync: 'Última sincronização: {date}',
+      unknownBusiness: 'Empresa sem nome'
+    },
+    tooltips: {
+      refreshButton: {
+        title: 'Atualizar contexto',
+        description: 'Sincronize os dados do tenant atual antes de revisar a página.'
+      },
+      overviewRole: {
+        title: 'Nível de acesso',
+        description: 'Mostra o perfil e as permissões associadas ao usuário.'
+      },
+      overviewStatus: {
+        title: 'Status da assinatura',
+        description: 'Indica se o assento está ativo, pendente ou suspenso.'
+      },
+      overviewLastAccess: {
+        title: 'Último login',
+        description: 'Data e hora local do acesso mais recente.'
+      },
+      overviewMemberSince: {
+        title: 'Membro desde',
+        description: 'Momento em que o usuário entrou na conta.'
+      },
+      overviewCurrentPlan: {
+        title: 'Plano atual',
+        description: 'Exibe o plano ou período de teste associado ao business.'
+      },
+      overviewBusiness: {
+        title: 'Empresa padrão',
+        description: 'Tenant que está vinculado à sua sessão atual.'
+      },
+      sessionBusiness: {
+        title: 'Contexto da empresa',
+        description: 'Dados carregados do business para esta sessão.'
+      },
+      sessionUnit: {
+        title: 'Unidade/filial',
+        description: 'Local ou unidade que define o contexto operacional.'
+      },
+      sessionPermissions: {
+        title: 'Escopo de permissões',
+        description: 'Perfil e status aplicados às ações desta sessão.'
+      },
+      forceRefresh: {
+        title: 'Forçar sincronização',
+        description: 'Atualiza imediatamente o contexto e permissões.'
+      },
+      changePassword: {
+        title: 'Alterar senha',
+        description: 'Leva para as configurações de segurança para atualizar a senha.'
+      },
+      revokeSessions: {
+        title: 'Encerrar sessões',
+        description: 'Revoga outras sessões ativas e integrações autenticadas.'
+      },
+      localeSelect: {
+        title: 'Idioma da interface',
+        description: 'Escolha como menus, botões e notificações serão exibidos.'
+      },
+      notifications: {
+        security: {
+          title: 'Alertas de segurança',
+          description: 'Receba avisos sobre logins, MFA e redefinições de senha.'
+        },
+        product: {
+          title: 'Novidades do produto',
+          description: 'Fique por dentro de lançamentos e atualizações importantes.'
+        },
+        reminders: {
+          title: 'Lembretes operacionais',
+          description: 'Habilite lembretes sobre agendas, pacientes e tarefas diárias.'
+        },
+        marketing: {
+          title: 'Dicas de marketing',
+          description: 'Sugestões para campanhas, aquisição e aumento de receita.'
+        }
+      }
+    },
+    title: 'Perfil',
+    overview: {
+      currentBusiness: 'Empresa',
+      roleFallback: 'Colaborador',
+      title: 'Visão geral da conta',
+      lastAccess: 'Último acesso',
+      memberSince: 'Membro desde',
+      currentPlan: 'Plano atual',
+      trialPlan: 'Período de teste'
+    },
+    preferences: {
+      appearance: {
+        options: {
+          light: 'Claro',
+          system: 'Seguir sistema',
+          dark: 'Escuro'
+        }
+      },
+      title: 'Preferências pessoais',
+      subtitle: 'Idioma, densidade e tema',
+      appearanceLabel: 'Modo de aparência',
+      densityLabel: 'Densidade do layout',
+      density: {
+        compact: 'Compacto (listas e tabelas enxutas)',
+        cozy: 'Confortável (espaçamento padrão)'
+      },
+      toggleDensity: 'Alternar densidade',
+      localeLabel: 'Idioma da interface',
+      localeHint: 'Aplica ao produto completo'
+    },
+    integrations: {
+      copyToken: 'Copiar token',
+      title: 'Integrações e tokens',
+      subtitle: 'Gerencie tokens pessoais e chaves',
+      graphqlDesc: 'Token para uso pessoal no GraphQL Playground.',
+      webhookDesc: 'Assinatura usada para validar webhooks.',
+      emptyState: 'Gere um token para integrar automações ou BI externo.'
+    },
+    subtitle: 'Ajuste preferências e segurança da sua conta',
+    labels: {
+      notAvailable: 'Não disponível'
+    },
+    security: {
+      title: 'Segurança e acesso',
+      lastPasswordChange: 'Última troca de senha',
+      activeSessions: 'Sessões ativas',
+      activeSessionsDescription: 'Sessões na web e integrações',
+      changePassword: 'Alterar senha',
+      revokeSessions: 'Revogar sessões'
+    },
+    notifications: {
+      title: 'Notificações',
+      subtitle: 'Controle alertas por e-mail e push',
+      items: {
+        security: 'Alertas de segurança',
+        securityDesc: 'Tentativas de login, senha e mudanças de MFA.',
+        product: 'Novidades do produto',
+        productDesc: 'Atualizações de roadmap e versões.',
+        reminders: 'Lembretes operacionais',
+        remindersDesc: 'Avisos diários sobre agendas e pacientes.',
+        marketing: 'Dicas de marketing',
+        marketingDesc: 'Playbooks de crescimento e faturamento.'
+      }
+    }
+  },
+  dashboard: {
+    mobile: {
+      normal: 'Normal',
+      compact: 'Compacto'
+    },
+    title: 'Dashboard',
+    tabs: {
+      tab: 'Tab',
+      presetDashboard: 'Dashboard',
+      title: 'Tabs Playground',
+      subtitle: 'Configure Tabs',
+      centered: 'centered',
+      animated: 'animated',
+      count: 'Quantity',
+      disableTab2: 'Disable Tab 2',
+      content: 'Content',
+      presetCardVertical: 'Card Vertical',
+      presetMany: 'Many tabs',
+      presetCentered: 'Centered line'
+    },
+    tags: {
+      status: 'Status',
+      title: 'Tags & Badges Playground',
+      subtitle: 'Customize',
+      tagText: 'Tag text',
+      closable: 'closable',
+      dot: 'dot',
+      count: 'count',
+      overflowCount: 'overflowCount',
+      previewTag: 'Preview Tag',
+      previewBadge: 'Preview Badge',
+      badgeTarget: 'Badge target',
+      presetSuccess: 'Success',
+      presetWarningDot: 'Warning dot',
+      presetCounter: 'Counter 120/99'
+    },
+    cards: {
+      averageTicket: 'Average Ticket',
+      confirmed: 'Confirmados',
+      pending: 'Pendentes',
+      cancelled: 'Cancelados',
+      rescheduled: 'Reagendados',
+      monthlyRevenue: 'Faturamento mensal',
+      appointments: 'Atendimentos',
+      nps: 'NPS',
+      noShow: 'No-show',
+      conversionRate: 'Taxa de conversão',
+      newPatients: 'Novos pacientes'
+    },
+    subtitle: 'Overview of your aesthetic clinic',
+    lineTitle: 'Revenue vs Appointments',
+    lineSubtitle: 'Monthly evolution of revenue and number of procedures',
+    donutTitle: 'Most Performed Procedures (count)',
+    donutSubtitle: 'Distribution by procedure type',
+    upTo: 'Até',
+    forecast: 'Previsão',
+    points: 'Pontos',
+    barTitle: 'Resumo mensal',
+    barSubtitle: 'Indicadores por mês'
+  },
+  dashboardV2: {
+    balance: 'Saldo',
+    perPatient: 'por paciente',
+    viewType: 'Tipo de visualização',
+    lineTitle: 'Evolução de Receita e Agendamentos',
+    lineSubtitle: 'Detalhe dos últimos 6 meses',
+    nextBirthdays: 'Próximos aniversários',
+    nextBirthdaysSubtitle: 'Lista de aniversariantes em breve',
+    emptyTitle: 'Nada por aqui!',
+    emptyDesc: 'Nenhum aniversário neste período',
+    financeBalance: 'Balanço financeiro',
+    financeBalanceSubtitle: 'Resumo anual de entradas e saídas',
+    currentBalance: 'Saldo atual',
+    income: 'Receitas',
+    expenses: 'Despesas',
+    cashflowTitle: 'Fluxo de caixa',
+    cashflowSubtitle: 'Resumo anual de fluxo',
+    donutTitle: 'Procedimentos mais realizados',
+    donutSubtitle: 'Análise detalhada por tipo',
+    lastAppointments: 'Últimos atendimentos',
+    lastAppointmentsSubtitle: 'Status e valores dos atendimentos',
+    unknown: 'Indefinido',
+    viewFull: 'Ver completo',
+    viewCompact: 'Ver compacto'
+  },
+  experience: {
+    actions: {
+      feedback: 'Feedback',
+      npsSurvey: 'Pesquisa NPS'
+    },
+    item: {
+      patient: 'Paciente'
+    },
+    title: 'Experiência do Paciente',
+    subtitle: 'Métricas de satisfação e relacionamento com pacientes',
+    cards: {
+      npsScore: 'Pontuação NPS',
+      returnRate: 'Taxa de Retorno',
+      averageRating: 'Avaliação Média',
+      recommendations: 'Recomendações',
+      newPatients: 'Novos Pacientes',
+      responseTime: 'Tempo de Resposta',
+      complaints: 'Reclamações',
+      loyalty: 'Fidelização'
+    },
+    deltaSuffix: 'pontos',
+    metricsUnavailable: 'métrica indisponível',
+    lineTitle: 'Evolução do NPS',
+    lineSubtitle: 'Score NPS mensal de satisfação',
+    donutTitle: 'Origem dos Pacientes',
+    donutSubtitle: 'Como os pacientes nos encontram',
+    categorySatisfaction: {
+      title: 'Satisfação por Categoria',
+      subtitle: 'Distribuição de satisfação por categoria',
+      emptyText: 'Estrutura disponível aguardando categorização de feedbacks',
+      linkNote: 'As categorias de satisfação ainda não possuem dados estruturados. Ver estudos em: {path}.'
+    },
+    recentFeedbacks: {
+      title: 'Feedbacks Recentes',
+      subtitle: 'Últimos feedbacks de satisfação'
+    },
+    seeAll: 'Ver Todos',
+    badge: {
+      procedure: 'Procedimento'
+    },
+    feedback: {
+      sampleExcellentResults: 'Experiência excelente, resultados perceptíveis.'
+    }
+  },
+  navigation: {
+    required: 'Campo obrigatório',
+    required_fields: 'Preencha os campos obrigatórios',
+    invalid: 'Valor inválido',
+    requiredField: '{field} é obrigatório',
+    invalidType: 'Tipo inválido',
+    invalidString: 'Texto inválido',
+    invalidNumber: 'Número inválido',
+    email: 'E-mail inválido',
+    url: 'URL inválida',
+    minChars: 'Mínimo de {count} caracteres',
+    maxChars: 'Máximo de {count} caracteres',
+    minItems: 'Selecione pelo menos {count} itens',
+    maxItems: 'Selecione no máximo {count} itens',
+    tooSmall: 'Valor muito pequeno',
+    tooBig: 'Valor muito grande'
+  },
+  weekdaysShort: ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],
   Ui: {
     SearchBar: {
       heading: {
-        resultado_da_busca: '検索結果'
+        resultado_da_busca: 'Search results'
       }
     }
+  },
+  validation: {
+    minChars: 'Mínimo de {count} caracteres',
+    maxChars: 'Máximo de {count} caracteres',
+    required: 'Campo obrigatório',
+    required_fields: 'Preencha os campos obrigatórios',
+    invalid: 'Valor inválido',
+    requiredField: '{field} é obrigatório',
+    invalidType: 'Tipo inválido',
+    invalidString: 'Texto inválido',
+    invalidNumber: 'Número inválido',
+    email: 'E-mail inválido',
+    url: 'URL inválida',
+    minItems: 'Selecione pelo menos {count} itens',
+    maxItems: 'Selecione no máximo {count} itens',
+    tooSmall: 'Valor muito pequeno',
+    tooBig: 'Valor muito grande'
+  },
+  pagination: {
+    page: 'Página',
+    of: 'de',
+    prev: 'Anterior',
+    itemsPerPage: 'Itens por página',
+    next: 'Próximo'
+  },
+  filters: {
+    title: 'Filtros',
+    searchPlaceholder: 'Buscar...',
+    period: 'Período',
+    aesthetic: 'Estética',
+    dermatology: 'Dermatologia',
+    clearAll: 'Limpar filtros',
+    clear: 'Limpar',
+    noneActive: 'Nenhum filtro ativo',
+    selectCategoryHint: 'Selecione uma categoria ao lado para começar',
+    summary: 'Resumo',
+    select: 'Selecionar'
+  },
+  avatar: {
+    profile: 'Perfil',
+    settings: 'Configurações',
+    logout: 'Sair'
+  },
+  themeBuilder: {
+    tabs: {
+      full: 'Tema completo',
+      filtered: 'Por paleta e aparência'
+    },
+    themeLabel: 'Tema',
+    copyJson: 'Copiar JSON',
+    allPalettes: 'Todas',
+    applyAdjustments: 'Aplicar Ajustes',
+    appearances: {
+      light: 'Claro',
+      highContrast: 'Alto Contraste',
+      solid: 'Sólido',
+      outline: 'Contorno',
+      soft: 'Suave',
+      ghost: 'Fantasma',
+      dark: 'Escuro',
+      christmas: 'Natal',
+      newYear: 'Ano Novo'
+    },
+    colorFields: {
+      text: 'Texto:',
+      shadow: 'Sombra:',
+      title: 'Título:',
+      subtitle: 'Subtítulo:',
+      background: 'Fundo:',
+      border: 'Borda:',
+      icon: 'Ícone Principal:',
+      emphasis: 'Ênfase:'
+    },
+    title: 'Construtor de Tema',
+    paletteLabel: 'Paleta de Cores:',
+    appearanceLabel: 'Aparência',
+    bg1: 'Fundo 1',
+    bg2: 'Fundo 2',
+    bg3: 'Fundo 3',
+    copied: 'Copiado!',
+    globalAppearance: 'Aparência Global',
+    componentExamples: {
+      subtitle: 'Testes de visualização de componentes do tema',
+      cardTitle: 'Título do Card',
+      cardSubtitle: 'Subtítulo do Card',
+      cardContent: 'Conteúdo do Card',
+      cardOtherContent: 'Outro conteúdo do Card'
+    },
+    main: {
+      name: 'Nome do Tema:',
+      description: 'Descrição do tema',
+      status: 'Status do Tema:',
+      active: 'Ativo',
+      inactive: 'Inativo',
+      primary: 'Cor Primária:',
+      secondary: 'Cor Secundária:',
+      bright: 'Cor de Destaque:',
+      background: 'Cor de Fundo:',
+      reset: 'Redefinir'
+    }
+  },
+  stat: {
+    vsPrevMonth: 'vs mês anterior',
+    noChange: 'Sem variação',
+    improved: 'Melhorou em relação ao período anterior',
+    worsened: 'Piorou em relação ao período anterior'
+  },
+  time: {
+    selectTime: 'Selecionar horário',
+    rangeLabel: 'Intervalo de Horário'
+  },
+  date: {
+    selectLabel: 'Selecionar data'
+  },
+  report: {
+    label: 'Relatório'
+  },
+  business_units: {
+    title: 'Unidade'
   },
   Modules: {
     Services: {
@@ -1181,9 +2768,22 @@ const jaJP: MessageSchema = {
         Forms: {
           ServiceRecommendationsLine: {
             text: {
-              sem_recomendacoes_pre_pos: 'セッション前後の推奨事項なし',
-              sem_recomendacoes_pre_sessao: 'セッション前の推奨事項なし',
-              sem_recomendacoes_pos_sessao: 'セッション後の推奨事項なし'
+              sem_recomendacoes_pre_pos: 'Sem Recomendações Pré/Pós Sessão',
+              sem_recomendacoes_pre_sessao: 'Sem Recomendações Pré Sessão',
+              sem_recomendacoes_pos_sessao: 'Sem Recomendações Pós Sessão'
+            }
+          }
+        }
+      }
+    },
+    Sales: {
+      Ui: {
+        Forms: {
+          SaleRecommendationsLine: {
+            text: {
+              sem_recomendacoes_pre_pos: 'Sem recomendacoes pre pos',
+              sem_recomendacoes_pre_venda: 'Sem recomendacoes pre venda',
+              sem_recomendacoes_pos_venda: 'Sem recomendacoes pos venda'
             }
           }
         }
@@ -1194,21 +2794,141 @@ const jaJP: MessageSchema = {
     Settings: {
       SettingsPage: {
         text: {
-          periodo_de_teste: '試用期間'
+          periodo_de_teste: 'Período de Teste'
         }
       },
       Tabs: {
         GeneralSettingsTab: {
           label: {
-            fundo_do_login: 'ログイン背景'
+            fundo_do_login: 'Fundo do Login'
           }
         },
         CompanySettingsTab: {
-          confirmDeletePeriod: '期間 {start} - {end} を削除してもよろしいですか？'
+          confirmDeletePeriod: 'Tem certeza que deseja excluir o período {start} - {end}?'
         }
       }
     }
-  }
+  },
+  appointments: {
+    createTitle: 'Create title',
+    createSubtitle: 'Create subtitle',
+    fields: {
+      startTime: 'Start time',
+      endTime: 'End time',
+      userPatientId: 'User patient id',
+      userId: 'User id',
+      serviceId: 'Service id',
+      notesPublic: 'Notes public',
+      notesPrivate: 'Notes private'
+    },
+    created: 'Created',
+    saveFailed: 'Save failed',
+    editTitle: 'Edit title',
+    editSubtitle: 'Edit subtitle',
+    updated: 'Updated',
+    title: 'Title',
+    subtitle: 'Subtitle',
+    searchPlaceholder: 'Search placeholder'
+  },
+  api_keys: {
+    newApiKey: 'New api key',
+    editApiKey: 'Edit api key',
+    editingApiKey: 'Editing api key',
+    creatingNewApiKey: 'Creating new api key',
+    secretCreated: 'Secret created',
+    secretCreatedDescription: 'Secret created description',
+    copySecret: 'Copy secret',
+    secretWarning: 'Secret warning',
+    form: {
+      name: 'Name',
+      namePlaceholder: 'Name placeholder',
+      expiresAt: 'Expires at',
+      expiresAtHelp: 'Expires at help'
+    },
+    fullApiKey: 'Full api key',
+    scopes: 'Scopes',
+    emptyState: {
+      actionButton: 'Action button',
+      title: 'Title',
+      description: 'Description'
+    },
+    revoked: 'Revoked'
+  },
+  Sales: {
+    Edit: {
+      text: {
+        itens_da_venda: 'Itens da venda'
+      }
+    }
+  },
+  ThemeBuilder: {
+    Components: {
+      BackgroundPicker: {
+        text: {
+          cria_uma_copia_exata: 'Cria uma copia exata',
+          camada_e_a_insere: 'Camada e a insere',
+          copia_as_configuracoes_desta: 'Copia as configuracoes desta',
+          para_a_area_de: 'Para a area de',
+          aplica_o_estilo_copiado: 'Aplica o estilo copiado',
+          camada_substituindo_configuracoes: 'Camada substituindo configuracoes',
+          mover_para_cima: 'Mover para cima',
+          move_esta_camada_para: 'Move esta camada para',
+          superior_alterando_a_renderizacao: 'Superior alterando a renderizacao',
+          mover_para_baixo: 'Mover para baixo',
+          inferior_alterando_a_renderizacao: 'Inferior alterando a renderizacao',
+          alterna_a_exibicao_desta: 'Alterna a exibicao desta',
+          no_resultado_final: 'No resultado final',
+          remove_permanentemente_esta: 'Remove permanentemente esta',
+          camada_da_composicao: 'Camada da composicao',
+          nenhuma_camada_adicionada: 'Nenhuma camada adicionada',
+          clique_para_enviar: 'Clique para enviar',
+          selecione_uma_camada_para: 'Selecione uma camada para',
+          use_o_menu_lateral: 'Use o menu lateral',
+          voce_tem_certeza_que: 'Voce tem certeza que',
+          esta_acao_nao_pode: 'Esta acao nao pode',
+          voce_esta_prestes_a: 'Voce esta prestes a'
+        },
+        heading: {
+          resumo_das_camadas: 'Resumo das camadas'
+        },
+        label: {
+          arquivo_de_imagem: 'Arquivo de imagem',
+          seletor_de_cor: 'Seletor de cor',
+          editor_de_gradiente: 'Editor de gradiente'
+        }
+      },
+      CardsTab: {
+        CardColor: {
+          text: {
+            conteudo_do_card: 'Conteudo do card'
+          }
+        }
+      },
+      Components2: {
+        ComponentExamples: {
+          text: {
+            configuracao_padrao_do_componente: 'Configuracao padrao do componente'
+          }
+        }
+      },
+      GradientPicker: {
+        text: {
+          transparencia_do_ponto: 'Transparencia do ponto',
+          preview_do_gradiente: 'Preview do gradiente'
+        }
+      }
+    }
+  },
+  passwords: {
+    token: 'Token'
+  },
+  userProfessionals: {
+    specialization: 'Specialization',
+    licenseNumber: 'License number',
+    bio: 'Bio'
+  },
+  Phone: 'Phone',
+  'Enter phone': 'Enter phone'
 };
 
 export default jaJP;

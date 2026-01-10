@@ -332,40 +332,7 @@ import FormField from '@components/forms/FormField.vue'
 import FieldInput from '@components/forms/FieldInput.vue'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
-
-interface ChangelogImage {
-  name: string
-  description: string
-  image: string
-}
-
-interface ChangelogModule {
-  name: string
-  files?: Array<{
-    name: string
-    description: string
-    path: string
-  }>
-}
-
-interface ChangelogVersion {
-  version: string
-  type: string
-  name: string
-  description: string
-  image?: string
-  images?: ChangelogImage[] | string[]
-  date: string
-  modules?: ChangelogModule[] | string[]
-  screens?: ChangelogImage[]
-  involved?: Array<{
-    name: string
-    role: string
-    email?: string
-  }>
-}
-
-import type { ChangelogResponse } from '@/types/changelog'
+import type { ChangelogResponse, ChangelogVersion, ChangelogImage, ChangelogModule } from '@/types/changelog'
 
 const props = defineProps<{
   autoOpen?: boolean

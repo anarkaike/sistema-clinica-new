@@ -1,0 +1,13 @@
+{
+  "locale": "de-DE",
+  "languageName": "German (Germany)",
+  "chunkNumber": 21,
+  "totalChunks": 21,
+  "keysInChunk": 4,
+  "translations": {
+    "users.tooltips.notifications.reminders.title": "[MISSING]",
+    "users.tooltips.notifications.reminders.description": "[MISSING]",
+    "users.tooltips.notifications.marketing.title": "[MISSING]",
+    "users.tooltips.notifications.marketing.description": "[MISSING]"
+  }
+}

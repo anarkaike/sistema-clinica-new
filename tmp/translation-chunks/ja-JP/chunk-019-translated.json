@@ -1,0 +1,16 @@
+{
+  "locale": "ja-JP",
+  "languageName": "Japanese (Japan)",
+  "chunkNumber": 19,
+  "totalChunks": 19,
+  "keysInChunk": 7,
+  "translations": {
+    "users.tooltips.notifications.security.description": "[MISSING]",
+    "users.tooltips.notifications.product.title": "[MISSING]",
+    "users.tooltips.notifications.product.description": "[MISSING]",
+    "users.tooltips.notifications.reminders.title": "[MISSING]",
+    "users.tooltips.notifications.reminders.description": "[MISSING]",
+    "users.tooltips.notifications.marketing.title": "[MISSING]",
+    "users.tooltips.notifications.marketing.description": "[MISSING]"
+  }
+}

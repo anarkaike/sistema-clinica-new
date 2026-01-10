@@ -1,0 +1,26 @@
+{
+  "locale": "es-ES",
+  "languageName": "Spanish (Spain)",
+  "chunkNumber": 20,
+  "totalChunks": 20,
+  "keysInChunk": 17,
+  "translations": {
+    "users.tooltips.sessionPermissions.description": "[MISSING]",
+    "users.tooltips.forceRefresh.title": "[MISSING]",
+    "users.tooltips.forceRefresh.description": "[MISSING]",
+    "users.tooltips.changePassword.title": "[MISSING]",
+    "users.tooltips.changePassword.description": "[MISSING]",
+    "users.tooltips.revokeSessions.title": "[MISSING]",
+    "users.tooltips.revokeSessions.description": "[MISSING]",
+    "users.tooltips.localeSelect.title": "[MISSING]",
+    "users.tooltips.localeSelect.description": "[MISSING]",
+    "users.tooltips.notifications.security.title": "[MISSING]",
+    "users.tooltips.notifications.security.description": "[MISSING]",
+    "users.tooltips.notifications.product.title": "[MISSING]",
+    "users.tooltips.notifications.product.description": "[MISSING]",
+    "users.tooltips.notifications.reminders.title": "[MISSING]",
+    "users.tooltips.notifications.reminders.description": "[MISSING]",
+    "users.tooltips.notifications.marketing.title": "[MISSING]",
+    "users.tooltips.notifications.marketing.description": "[MISSING]"
+  }
+}

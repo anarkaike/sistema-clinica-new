@@ -1,0 +1,1447 @@
+[
+  {
+    "key": "appointments.createTitle",
+    "usedIn": [
+      "Pages/Appointments/Create.vue",
+      "Pages/Appointments/Index.vue"
+    ]
+  },
+  {
+    "key": "appointments.createSubtitle",
+    "usedIn": [
+      "Pages/Appointments/Create.vue"
+    ]
+  },
+  {
+    "key": "appointments.fields.startTime",
+    "usedIn": [
+      "Pages/Appointments/Create.vue",
+      "Pages/Appointments/Edit.vue"
+    ]
+  },
+  {
+    "key": "appointments.fields.endTime",
+    "usedIn": [
+      "Pages/Appointments/Create.vue",
+      "Pages/Appointments/Edit.vue"
+    ]
+  },
+  {
+    "key": "appointments.fields.userPatientId",
+    "usedIn": [
+      "Pages/Appointments/Create.vue",
+      "Pages/Appointments/Edit.vue"
+    ]
+  },
+  {
+    "key": "appointments.fields.userId",
+    "usedIn": [
+      "Pages/Appointments/Create.vue",
+      "Pages/Appointments/Edit.vue"
+    ]
+  },
+  {
+    "key": "appointments.fields.serviceId",
+    "usedIn": [
+      "Pages/Appointments/Create.vue",
+      "Pages/Appointments/Edit.vue"
+    ]
+  },
+  {
+    "key": "appointments.fields.notesPublic",
+    "usedIn": [
+      "Pages/Appointments/Create.vue",
+      "Pages/Appointments/Edit.vue"
+    ]
+  },
+  {
+    "key": "appointments.fields.notesPrivate",
+    "usedIn": [
+      "Pages/Appointments/Create.vue",
+      "Pages/Appointments/Edit.vue"
+    ]
+  },
+  {
+    "key": "appointments.created",
+    "usedIn": [
+      "Pages/Appointments/Create.vue"
+    ]
+  },
+  {
+    "key": "appointments.saveFailed",
+    "usedIn": [
+      "Pages/Appointments/Create.vue",
+      "Pages/Appointments/Edit.vue"
+    ]
+  },
+  {
+    "key": "appointments.editTitle",
+    "usedIn": [
+      "Pages/Appointments/Edit.vue"
+    ]
+  },
+  {
+    "key": "appointments.editSubtitle",
+    "usedIn": [
+      "Pages/Appointments/Edit.vue"
+    ]
+  },
+  {
+    "key": "appointments.updated",
+    "usedIn": [
+      "Pages/Appointments/Edit.vue"
+    ]
+  },
+  {
+    "key": "appointments.title",
+    "usedIn": [
+      "Pages/Appointments/Index.vue"
+    ]
+  },
+  {
+    "key": "appointments.subtitle",
+    "usedIn": [
+      "Pages/Appointments/Index.vue"
+    ]
+  },
+  {
+    "key": "appointments.searchPlaceholder",
+    "usedIn": [
+      "Pages/Appointments/Index.vue"
+    ]
+  },
+  {
+    "key": "common.error",
+    "usedIn": [
+      "Pages/NewPage/Patients/PatientsPage.vue"
+    ]
+  },
+  {
+    "key": "sales.newSale",
+    "usedIn": [
+      "Pages/NewPages/Sales/SalesPage.vue",
+      "modules/sales/ui/forms/SaleMainLine.vue"
+    ]
+  },
+  {
+    "key": "sales.creatingNewSale",
+    "usedIn": [
+      "Pages/NewPages/Sales/SalesPage.vue"
+    ]
+  },
+  {
+    "key": "sales.editSale",
+    "usedIn": [
+      "Pages/NewPages/Sales/SalesPage.vue"
+    ]
+  },
+  {
+    "key": "sales.editingSale",
+    "usedIn": [
+      "Pages/NewPages/Sales/SalesPage.vue"
+    ]
+  },
+  {
+    "key": "sales.filters.status",
+    "usedIn": [
+      "Pages/NewPages/Sales/SalesPage.vue"
+    ]
+  },
+  {
+    "key": "sales.filters.createdAt",
+    "usedIn": [
+      "Pages/NewPages/Sales/SalesPage.vue"
+    ]
+  },
+  {
+    "key": "sales.filters.createdPeriod",
+    "usedIn": [
+      "Pages/NewPages/Sales/SalesPage.vue"
+    ]
+  },
+  {
+    "key": "services.categories",
+    "usedIn": [
+      "Pages/NewPages/Services/ServicesPage.vue"
+    ]
+  },
+  {
+    "key": "settings.procedures.title",
+    "usedIn": [
+      "Pages/NewPages/Settings/Procedimentos.vue"
+    ]
+  },
+  {
+    "key": "settings.procedures.subtitle",
+    "usedIn": [
+      "Pages/NewPages/Settings/Procedimentos.vue"
+    ]
+  },
+  {
+    "key": "settings.procedures.newCategory",
+    "usedIn": [
+      "Pages/NewPages/Settings/Procedimentos.vue"
+    ]
+  },
+  {
+    "key": "settings.procedures.category",
+    "usedIn": [
+      "Pages/NewPages/Settings/Procedimentos.vue"
+    ]
+  },
+  {
+    "key": "settings.procedures.count",
+    "usedIn": [
+      "Pages/NewPages/Settings/Procedimentos.vue"
+    ]
+  },
+  {
+    "key": "settings.procedures.active",
+    "usedIn": [
+      "Pages/NewPages/Settings/Procedimentos.vue"
+    ]
+  },
+  {
+    "key": "settings.procedures.actions",
+    "usedIn": [
+      "Pages/NewPages/Settings/Procedimentos.vue"
+    ]
+  },
+  {
+    "key": "settings.procedures.badgeActive",
+    "usedIn": [
+      "Pages/NewPages/Settings/Procedimentos.vue"
+    ]
+  },
+  {
+    "key": "settings.procedures.badgeInactive",
+    "usedIn": [
+      "Pages/NewPages/Settings/Procedimentos.vue"
+    ]
+  },
+  {
+    "key": "settings.procedures.procedures",
+    "usedIn": [
+      "Pages/NewPages/Settings/Procedimentos.vue"
+    ]
+  },
+  {
+    "key": "api_keys.newApiKey",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/ApiKeysSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "api_keys.editApiKey",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/ApiKeysSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "api_keys.editingApiKey",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/ApiKeysSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "api_keys.creatingNewApiKey",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/ApiKeysSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "api_keys.secretCreated",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/ApiKeysSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "api_keys.secretCreatedDescription",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/ApiKeysSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "api_keys.copySecret",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/ApiKeysSettingsTab.vue",
+      "modules/api_keys/ui/ListApiKeys.vue"
+    ]
+  },
+  {
+    "key": "api_keys.secretWarning",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/ApiKeysSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "common.yes",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/GeneralSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "common.no",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/GeneralSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "settings.notificationMatrix",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/NotificationsSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "settings.notificationEvent",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/NotificationsSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "settings.channelEmail",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/NotificationsSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "settings.channelWhatsapp",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/NotificationsSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "settings.channelPush",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/NotificationsSettingsTab.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.carregando",
+    "usedIn": [
+      "Pages/NewPages/Settings/tabs/anamnesis/ActiveQuestionsTab.vue",
+      "Pages/NewPages/Settings/tabs/anamnesis/GlobalQuestionsTab.vue"
+    ]
+  },
+  {
+    "key": "Sales.Edit.text.itens_da_venda",
+    "usedIn": [
+      "Pages/Sales/Edit.vue"
+    ]
+  },
+  {
+    "key": "Commons.label.quantidade",
+    "usedIn": [
+      "Pages/Sales/Edit.vue"
+    ]
+  },
+  {
+    "key": "Commons.label.preco_unitario",
+    "usedIn": [
+      "Pages/Sales/Edit.vue"
+    ]
+  },
+  {
+    "key": "Commons.label.valor",
+    "usedIn": [
+      "Pages/Sales/Edit.vue"
+    ]
+  },
+  {
+    "key": "Commons.label.status",
+    "usedIn": [
+      "Pages/Sales/Edit.vue",
+      "components/patients/PatientDetails.vue"
+    ]
+  },
+  {
+    "key": "services.description",
+    "usedIn": [
+      "Pages/Services/Create.vue"
+    ]
+  },
+  {
+    "key": "services.duration",
+    "usedIn": [
+      "Pages/Services/Create.vue"
+    ]
+  },
+  {
+    "key": "services.price",
+    "usedIn": [
+      "Pages/Services/Create.vue"
+    ]
+  },
+  {
+    "key": "services.pricePromotional",
+    "usedIn": [
+      "Pages/Services/Create.vue"
+    ]
+  },
+  {
+    "key": "services.active",
+    "usedIn": [
+      "Pages/Services/Create.vue"
+    ]
+  },
+  {
+    "key": "services.packageOnly",
+    "usedIn": [
+      "Pages/Services/Create.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.preview",
+    "usedIn": [
+      "Pages/components/AvatarTab/AvatarPlayground.vue"
+    ]
+  },
+  {
+    "key": "Components.CardsTab.CardColor.text.conteudo_do_card",
+    "usedIn": [
+      "Pages/components/CardsTab/CardColor.vue"
+    ]
+  },
+  {
+    "key": "components.cards.examples",
+    "usedIn": [
+      "Pages/components/CardsTab/Cards.vue"
+    ]
+  },
+  {
+    "key": "components.cards.softSubtitle",
+    "usedIn": [
+      "Pages/components/CardsTab/Cards.vue"
+    ]
+  },
+  {
+    "key": "components.cards.headerVsBody",
+    "usedIn": [
+      "Pages/components/CardsTab/Cards.vue"
+    ]
+  },
+  {
+    "key": "components.cards.headerVsBodySubtitle",
+    "usedIn": [
+      "Pages/components/CardsTab/Cards.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.titleHeader",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.subtitleHeader",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.standard",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.multipleOpen",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.accordionHeader",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.onlyOneOpen",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.nested",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.nestedInside",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.noBorder",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.customIcon",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.dynamic",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.tenPanels",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.actives",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.customStyle",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.twoLayers",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.collapse.doubleNested",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "Components.CollapseTab.CollapseTab.text.background_f7f7f7_border_radius",
+    "usedIn": [
+      "Pages/components/CollapseTab/CollapseTab.vue"
+    ]
+  },
+  {
+    "key": "components.dashboard.appearanceSoft",
+    "usedIn": [
+      "Pages/components/DashboardTab.vue"
+    ]
+  },
+  {
+    "key": "components.dashboard.appearanceSolid",
+    "usedIn": [
+      "Pages/components/DashboardTab.vue"
+    ]
+  },
+  {
+    "key": "components.dashboard.appearanceOutline",
+    "usedIn": [
+      "Pages/components/DashboardTab.vue"
+    ]
+  },
+  {
+    "key": "components.dashboard.appearanceGhost",
+    "usedIn": [
+      "Pages/components/DashboardTab.vue"
+    ]
+  },
+  {
+    "key": "components.form.status",
+    "usedIn": [
+      "Pages/components/FormTab/FormLayoutExamples.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.erro_simples",
+    "usedIn": [
+      "Pages/components/FormTab/UploadErrorExamples.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.erro_multiplo",
+    "usedIn": [
+      "Pages/components/FormTab/UploadErrorExamples.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.upload",
+    "usedIn": [
+      "Pages/components/FormTab/UploadExamples.vue",
+      "Pages/components/FormTab/UploadPreviewExamples.vue"
+    ]
+  },
+  {
+    "key": "Components.FormTab.UploadProgressExamples.text.simulacao_de_progresso",
+    "usedIn": [
+      "Pages/components/FormTab/UploadProgressExamples.vue"
+    ]
+  },
+  {
+    "key": "Components.FormTab.UploadProgressExamples.text.progresso_com_multiple",
+    "usedIn": [
+      "Pages/components/FormTab/UploadProgressExamples.vue"
+    ]
+  },
+  {
+    "key": "components.modals.newUserModal",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalExamplesCard.vue"
+    ]
+  },
+  {
+    "key": "components.modals.newUserDrawer",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalExamplesCard.vue"
+    ]
+  },
+  {
+    "key": "components.modals.openViaApi",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalExamplesCard.vue"
+    ]
+  },
+  {
+    "key": "components.modals.newUser",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalExamplesCard.vue"
+    ]
+  },
+  {
+    "key": "components.modals.formDemo",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalExamplesCard.vue"
+    ]
+  },
+  {
+    "key": "components.modals.drawerDemo",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalExamplesCard.vue"
+    ]
+  },
+  {
+    "key": "components.modals.programmaticApi",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalExamplesCard.vue"
+    ]
+  },
+  {
+    "key": "components.modals.api",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalExamplesCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.modal_xs",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.modal_sm",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.md_completo",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.tela_cheia",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.rodape_custom",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.sem_rodape",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.drawer_direita",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.drawer_esquerda",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.drawer_topo",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.drawer_fundo",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.drawer_acoes",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.md_sub",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.modal_api",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.drawer_api",
+    "usedIn": [
+      "Pages/components/ModalsTab/ModalVariantsCard.vue"
+    ]
+  },
+  {
+    "key": "components.tabs.title",
+    "usedIn": [
+      "Pages/components/TabsTab/TabsPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tabs.subtitle",
+    "usedIn": [
+      "Pages/components/TabsTab/TabsPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tabs.centered",
+    "usedIn": [
+      "Pages/components/TabsTab/TabsPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tabs.animated",
+    "usedIn": [
+      "Pages/components/TabsTab/TabsPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tabs.count",
+    "usedIn": [
+      "Pages/components/TabsTab/TabsPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tabs.disableTab2",
+    "usedIn": [
+      "Pages/components/TabsTab/TabsPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tabs.tab",
+    "usedIn": [
+      "Pages/components/TabsTab/TabsPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tabs.content",
+    "usedIn": [
+      "Pages/components/TabsTab/TabsPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tabs.presetDashboard",
+    "usedIn": [
+      "Pages/components/TabsTab/TabsPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tabs.presetCardVertical",
+    "usedIn": [
+      "Pages/components/TabsTab/TabsPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tabs.presetMany",
+    "usedIn": [
+      "Pages/components/TabsTab/TabsPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tabs.presetCentered",
+    "usedIn": [
+      "Pages/components/TabsTab/TabsPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.title",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.subtitle",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.tagText",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.closable",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.dot",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.count",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.overflowCount",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.previewTag",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.tag",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.previewBadge",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.badgeTarget",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.status",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.presetSuccess",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.presetWarningDot",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "components.tags.presetCounter",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesPlayground.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.sucesso",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesTab.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.processando",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesTab.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.erro",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesTab.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.aviso",
+    "usedIn": [
+      "Pages/components/TagsBadgesTab/TagsBadgesTab.vue"
+    ]
+  },
+  {
+    "key": "common.copy",
+    "usedIn": [
+      "components/Docs/DocAccessManager.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.nenhuma_camada",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.duplicar_camada",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.cria_uma_copia_exata",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.camada_e_a_insere",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.copiar_estilo",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.copia_as_configuracoes_desta",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.para_a_area_de",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.colar_estilo",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.aplica_o_estilo_copiado",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.camada_substituindo_configuracoes",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.mover_para_cima",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.move_esta_camada_para",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.superior_alterando_a_renderizacao",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.mover_para_baixo",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.inferior_alterando_a_renderizacao",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.visibilidade",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.alterna_a_exibicao_desta",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.no_resultado_final",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.excluir_camada",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.remove_permanentemente_esta",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.camada_da_composicao",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.heading.resumo_das_camadas",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.nenhuma_camada_adicionada",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "Commons.label.mesclagem",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.label.arquivo_de_imagem",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.clique_para_enviar",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.layout",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "Commons.placeholder.repetir",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "Commons.heading.efeitos",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.escuro",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.claro",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.label.seletor_de_cor",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "Commons.label.hex_code",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.label.editor_de_gradiente",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.selecione_uma_camada_para",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.use_o_menu_lateral",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.voce_tem_certeza_que",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.esta_acao_nao_pode",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.BackgroundPicker.text.voce_esta_prestes_a",
+    "usedIn": [
+      "components/ThemeBuilder/components/BackgroundPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.CardsTab.CardColor.text.conteudo_do_card",
+    "usedIn": [
+      "components/ThemeBuilder/components/CardsTab/CardColor.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.Components2.ComponentExamples.text.configuracao_padrao_do_componente",
+    "usedIn": [
+      "components/ThemeBuilder/components/Components2/ComponentExamples.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.GradientPicker.text.transparencia_do_ponto",
+    "usedIn": [
+      "components/ThemeBuilder/components/GradientPicker.vue"
+    ]
+  },
+  {
+    "key": "ThemeBuilder.Components.GradientPicker.text.preview_do_gradiente",
+    "usedIn": [
+      "components/ThemeBuilder/components/GradientPicker.vue"
+    ]
+  },
+  {
+    "key": "common.prev",
+    "usedIn": [
+      "components/forms/UserSelect.vue"
+    ]
+  },
+  {
+    "key": "common.page",
+    "usedIn": [
+      "components/forms/UserSelect.vue"
+    ]
+  },
+  {
+    "key": "common.of",
+    "usedIn": [
+      "components/forms/UserSelect.vue"
+    ]
+  },
+  {
+    "key": "common.next",
+    "usedIn": [
+      "components/forms/UserSelect.vue"
+    ]
+  },
+  {
+    "key": "common.filter",
+    "usedIn": [
+      "components/layout/HeaderBar.vue"
+    ]
+  },
+  {
+    "key": "common.collapse",
+    "usedIn": [
+      "components/lists/ListCardItem.vue"
+    ]
+  },
+  {
+    "key": "common.expand",
+    "usedIn": [
+      "components/lists/ListCardItem.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.nome_completo",
+    "usedIn": [
+      "components/patients/PatientDetails.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.telefone",
+    "usedIn": [
+      "components/patients/PatientDetails.vue"
+    ]
+  },
+  {
+    "key": "common.upload",
+    "usedIn": [
+      "components/ui/UploadBox.vue"
+    ]
+  },
+  {
+    "key": "common.none",
+    "usedIn": [
+      "components/ui/UploadBox.vue"
+    ]
+  },
+  {
+    "key": "api_keys.form.name",
+    "usedIn": [
+      "modules/api_keys/ui/ApiKeyForm.vue",
+      "modules/api_keys/ui/ListApiKeys.vue"
+    ]
+  },
+  {
+    "key": "api_keys.form.namePlaceholder",
+    "usedIn": [
+      "modules/api_keys/ui/ApiKeyForm.vue"
+    ]
+  },
+  {
+    "key": "api_keys.form.expiresAt",
+    "usedIn": [
+      "modules/api_keys/ui/ApiKeyForm.vue",
+      "modules/api_keys/ui/ListApiKeys.vue"
+    ]
+  },
+  {
+    "key": "api_keys.form.expiresAtHelp",
+    "usedIn": [
+      "modules/api_keys/ui/ApiKeyForm.vue"
+    ]
+  },
+  {
+    "key": "api_keys.fullApiKey",
+    "usedIn": [
+      "modules/api_keys/ui/ListApiKeys.vue"
+    ]
+  },
+  {
+    "key": "api_keys.scopes",
+    "usedIn": [
+      "modules/api_keys/ui/ListApiKeys.vue"
+    ]
+  },
+  {
+    "key": "api_keys.emptyState.actionButton",
+    "usedIn": [
+      "modules/api_keys/ui/ListApiKeys.vue"
+    ]
+  },
+  {
+    "key": "api_keys.emptyState.title",
+    "usedIn": [
+      "modules/api_keys/ui/ListApiKeys.vue"
+    ]
+  },
+  {
+    "key": "api_keys.emptyState.description",
+    "usedIn": [
+      "modules/api_keys/ui/ListApiKeys.vue"
+    ]
+  },
+  {
+    "key": "api_keys.revoked",
+    "usedIn": [
+      "modules/api_keys/ui/ListApiKeys.vue"
+    ]
+  },
+  {
+    "key": "auth.resetLinkSent",
+    "usedIn": [
+      "modules/auth/ui/ForgotPasswordForm.vue"
+    ]
+  },
+  {
+    "key": "auth.resetLinkError",
+    "usedIn": [
+      "modules/auth/ui/ForgotPasswordForm.vue",
+      "modules/auth/ui/RegisterNewPasswordForm.vue"
+    ]
+  },
+  {
+    "key": "passwords.token",
+    "usedIn": [
+      "modules/auth/ui/RegisterNewPasswordForm.vue"
+    ]
+  },
+  {
+    "key": "common.by",
+    "usedIn": [
+      "modules/docs/ui/ListDocs.vue"
+    ]
+  },
+  {
+    "key": "sales.tooltips.saleValue",
+    "usedIn": [
+      "modules/sales/ui/forms/SaleMainLine.vue"
+    ]
+  },
+  {
+    "key": "sales.fields.price",
+    "usedIn": [
+      "modules/sales/ui/forms/SaleMainLine.vue"
+    ]
+  },
+  {
+    "key": "sales.fields.professionals",
+    "usedIn": [
+      "modules/sales/ui/forms/SaleProfessionalsForm.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.profissionais_associados",
+    "usedIn": [
+      "modules/sales/ui/forms/SaleProfessionalsLine.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.nenhum_profissional_associado",
+    "usedIn": [
+      "modules/sales/ui/forms/SaleProfessionalsLine.vue"
+    ]
+  },
+  {
+    "key": "sales.fields.preSaleRecommendations",
+    "usedIn": [
+      "modules/sales/ui/forms/SaleRecommendationsForm.vue"
+    ]
+  },
+  {
+    "key": "sales.fields.postSaleRecommendations",
+    "usedIn": [
+      "modules/sales/ui/forms/SaleRecommendationsForm.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.recomendacoes_pre_venda",
+    "usedIn": [
+      "modules/sales/ui/forms/SaleRecommendationsLine.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.recomendacoes_pos_venda",
+    "usedIn": [
+      "modules/sales/ui/forms/SaleRecommendationsLine.vue"
+    ]
+  },
+  {
+    "key": "Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pre_pos",
+    "usedIn": [
+      "modules/sales/ui/forms/SaleRecommendationsLine.vue"
+    ]
+  },
+  {
+    "key": "Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pre_venda",
+    "usedIn": [
+      "modules/sales/ui/forms/SaleRecommendationsLine.vue"
+    ]
+  },
+  {
+    "key": "Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pos_venda",
+    "usedIn": [
+      "modules/sales/ui/forms/SaleRecommendationsLine.vue"
+    ]
+  },
+  {
+    "key": "servicePackages.fields.items",
+    "usedIn": [
+      "modules/service_packages/ui/forms/ServicePackageMainLine.vue"
+    ]
+  },
+  {
+    "key": "Commons.text.no_professionals",
+    "usedIn": [
+      "modules/services/ui/forms/ServiceProfessionalsLine.vue"
+    ]
+  },
+  {
+    "key": "userProfessionals.specialization",
+    "usedIn": [
+      "modules/user_professionals/ui/UserProfessionalForm.vue"
+    ]
+  },
+  {
+    "key": "userProfessionals.licenseNumber",
+    "usedIn": [
+      "modules/user_professionals/ui/UserProfessionalForm.vue"
+    ]
+  },
+  {
+    "key": "userProfessionals.bio",
+    "usedIn": [
+      "modules/user_professionals/ui/UserProfessionalForm.vue"
+    ]
+  },
+  {
+    "key": "common.saveChanges",
+    "usedIn": [
+      "modules/user_professionals/ui/UserProfessionalForm.vue"
+    ]
+  },
+  {
+    "key": "Phone",
+    "usedIn": [
+      "modules/users/ui/forms/UserMainForm.vue"
+    ]
+  },
+  {
+    "key": "Enter phone",
+    "usedIn": [
+      "modules/users/ui/forms/UserMainForm.vue"
+    ]
+  }
+]

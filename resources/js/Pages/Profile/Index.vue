@@ -28,13 +28,17 @@
               <div class="h-16 w-16 rounded-full bg-violet-100 text-violet-700 flex items-center justify-center text-2xl font-semibold">
                 {{ userInitials }}
               </div>
-              <div class="min-w-0">
-                <p class="text-lg font-semibold truncate">{{ displayName }}</p>
+              <div class="min-w-0 space-y-1">
+                <div class="profile-overview-card__name">
+                  <span class="profile-overview-card__name-text">
+                    {{ displayName }}<template v-if="showSpecialtyInName"> — {{ specialtyLabel }}</template>
+                  </span>
+                </div>
                 <p class="text-sm text-white/80 truncate">{{ displayEmail }}</p>
                 <div class="flex flex-wrap gap-1 mt-2">
                   <TooltipInfo v-bind="tooltip('overviewRole')">
-                    <span class="badge badge--outline">
-                      {{ roleLabel }}
+                    <span class="badge badge--role">
+                      {{ roleBadgeText }}
                     </span>
                   </TooltipInfo>
                   <TooltipInfo v-if="membershipStatus" v-bind="tooltip('overviewStatus')">
@@ -319,6 +323,17 @@ const userInitials = computed(() => {
 })
 
 const roleLabel = computed(() => membership.value?.role || t('profile.overview.roleFallback'))
+const specialtyLabel = computed(() => {
+  const stars = membership.value?.specialization || membership.value?.specialty || membership.value?.meta?.specialty
+  return stars || ''
+})
+const showSpecialtyInName = computed(() => membership.value?.role === 'professional' && !!specialtyLabel.value)
+const roleBadgeText = computed(() => {
+  if (membership.value?.role === 'professional' && specialtyLabel.value) {
+    return `${roleLabel.value} — ${specialtyLabel.value}`
+  }
+  return roleLabel.value
+})
 const membershipStatus = computed(() => membership.value?.status || 'active')
 const businessName = computed(() => business.value?.name || t('profile.session.unknownBusiness'))
 const businessSlug = computed(() => business.value?.slug || business.value?.domain || '—')
@@ -460,6 +475,13 @@ onMounted(() => {
 .badge--outline {
   @apply border-violet-200 text-violet-600 bg-violet-50;
 }
+.badge--role {
+  border: 1px solid rgba(226, 232, 240, 1);
+  background-color: #ffffff;
+  color: #5b21b6;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(91, 33, 182, 0.15);
+}
 .badge--green {
   @apply border-emerald-200 text-emerald-700 bg-emerald-50;
 }
@@ -477,6 +499,23 @@ onMounted(() => {
 }
 .profile-overview-card .badge--green {
   @apply border-emerald-200/50 text-emerald-50 bg-emerald-600/70;
+}
+.profile-overview-card__name {
+  display: inline-flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+  max-width: 100%;
+}
+.profile-overview-card__name-text {
+  font-weight: 600;
+  color: #5b21b6;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .info-line {
   @apply flex flex-col;

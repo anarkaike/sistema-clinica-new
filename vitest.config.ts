@@ -44,14 +44,6 @@ export default defineConfig({
       }
     },
 
-    // Exclusões para watch mode
-    watchExclude: [
-      '**/node_modules/**',
-      '**/dist/**',
-      '**/.git/**',
-      '**/.idea/**',
-    ],
-
     // Relatórios mínimos para execução rápida
     reporters: process.env.CI ? 'dot' : 'default',
     silent: false,
