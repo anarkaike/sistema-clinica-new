@@ -1,10 +1,10 @@
 <template>
-  <Card 
+  <Card
     :appearance="cardAppearance"
     :headerAppearance="cardHeaderAppearance"
     :variant="cardVariant"
     :class="[
-      'transition-all duration-300 ease-in-out',
+      !disableAnimation ? 'transition-all duration-300 ease-in-out' : '',
       deleting ? 'deleting-item' : ''
     ]"
     :style="[
@@ -13,7 +13,7 @@
     ]"
   >
     <div class="space-y-2">
-      <div 
+      <div
         class="flex items-center justify-between gap-3 cursor-pointer flex-col md:flex-row"
         role="button" tabindex="0" :aria-expanded="expandedState" :aria-controls="expandedId"
         @click="toggle" @keydown.enter.prevent="toggle" @keydown.space.prevent="toggle"
@@ -51,9 +51,9 @@ import ViewButton from '@components/ui/buttons/ViewButton.vue'
 import { ref, watch, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
-const props = defineProps({ 
-  expanded: { type: Boolean, default: false }, 
-  actionsClass: { type: String, default: '' }, 
+const props = defineProps({
+  expanded: { type: Boolean, default: false },
+  actionsClass: { type: String, default: '' },
   expandedClass: { type: String, default: '' },
   disabled: { type: Boolean, default: false },
   loading: { type: Boolean, default: false },
@@ -63,7 +63,8 @@ const props = defineProps({
   cardVariant: { type: String, default: 'default' },
   expandedScale: { type: Number, default: 1.003 },
   expandedShadowBlur: { type: Number, default: 8 },
-  expandedShadowAlpha: { type: Number, default: 0.12 }
+  expandedShadowAlpha: { type: Number, default: 0.12 },
+  disableAnimation: { type: Boolean, default: false }
 })
 const emit = defineEmits(['update:expanded'])
 const expandedState = ref(props.expanded)

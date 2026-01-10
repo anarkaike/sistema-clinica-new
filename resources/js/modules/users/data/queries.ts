@@ -3,6 +3,10 @@ import { listUsers, listUsersNoCache, getUserById, createUser, updateUser, remov
 import { useUsersCatalog } from '../catalog/users.store'
 import type { User } from '../domain/model'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
+import { useMutation } from '@tanstack/vue-query'
+import { CreateUserInputFrontend, UpdateUserInputFrontend } from '../domain/validation'
+import { ZodError } from 'zod'
+import { translateZodError } from '@/common/i18n/zod'
 
 const q = createEntityQueries<User>({
   keys: usersKeys,
@@ -36,9 +40,55 @@ export const useListUsers = q.useList
 
 export const useUserById = q.useById
 
-export const useCreateUser = q.useCreate
+// Customizar useCreateUser para validar com Zod antes de enviar
+export function useCreateUser() {
+  const store = useUsersCatalog()
+  return useMutation({
+    mutationFn: async (payload: any) => {
+      // Validar payload com Zod antes de enviar
+      try {
+        CreateUserInputFrontend.parse(payload)
+      } catch (error) {
+        if (error instanceof ZodError) {
+          // Lançar erro Zod para ser capturado pelo onError
+          throw error
+        }
+        throw error
+      }
 
-export const useUpdateUser = q.useUpdate
+      // Se validação passou, criar usuário
+      return await createUser(payload)
+    },
+    onSuccess(entity) {
+      store.upsert(entity)
+    }
+  })
+}
+
+// Customizar useUpdateUser para validar com Zod antes de enviar
+export function useUpdateUser() {
+  const store = useUsersCatalog()
+  return useMutation({
+    mutationFn: async ({ id, payload }: { id: number; payload: any }) => {
+      // Validar payload com Zod antes de enviar
+      try {
+        UpdateUserInputFrontend.parse(payload)
+      } catch (error) {
+        if (error instanceof ZodError) {
+          // Lançar erro Zod para ser capturado pelo onError
+          throw error
+        }
+        throw error
+      }
+
+      // Se validação passou, atualizar usuário
+      return await updateUser(id, payload)
+    },
+    onSuccess(entity) {
+      store.upsert(entity)
+    }
+  })
+}
 
 export const useRemoveUser = q.useRemove
 

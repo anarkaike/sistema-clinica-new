@@ -17,6 +17,12 @@ export {
   reloadPage,
 } from './navigation';
 
+// API Authentication helpers (bypass frontend)
+export {
+  authenticateViaAPI,
+  authenticateWithRole,
+} from './api-auth';
+
 // Wait helpers
 export {
   waitForModal,

@@ -261,6 +261,23 @@ const inputProps = computed(() => {
   border-width: 2px !important;
 }
 
+/* Texto vermelho nos campos com erro */
+.field-error :deep(.ant-input),
+.field-error :deep(.ant-input-affix-wrapper input),
+.field-error :deep(.ant-input-number input),
+.field-error :deep(.ant-picker input),
+.field-error :deep(.ant-select .ant-select-selection-item),
+.field-error :deep(.ant-select .ant-select-selection-placeholder),
+.field-error :deep(.ant-textarea) {
+  color: #ff4d4f !important;
+}
+
+/* Label vermelho quando há erro */
+.field-error :deep(.ant-form-item-label > label) {
+  color: #ff4d4f !important;
+  font-weight: 600 !important;
+}
+
 .field-error :deep(.ant-input:focus),
 .field-error :deep(.ant-input-affix-wrapper:focus),
 .field-error :deep(.ant-input-affix-wrapper:focus-within),
@@ -278,10 +295,14 @@ const inputProps = computed(() => {
   box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2) !important;
 }
 
-/* Mensagem de erro */
+/* Mensagem de erro - mais visível */
 :deep(.ant-form-item-explain-error) {
   color: #ff4d4f !important;
   font-size: 0.875rem !important;
+  font-weight: 600 !important;
   margin-top: 0.25rem !important;
+  padding: 0.25rem 0.5rem !important;
+  background-color: rgba(255, 77, 79, 0.1) !important;
+  border-radius: 4px !important;
 }
 </style>

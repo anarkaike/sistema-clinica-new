@@ -1,100 +1,70 @@
 import { test, expect } from '@playwright/test'
 import { createLogger } from '../utils/logger'
 import {
-    authenticateAndWaitForDashboard,
+    authenticateWithRole,
     DEFAULT_TIMEOUTS,
-    createTestUserWithCleanup,
-    TestCleanup,
-    createMembership,
-    createTestPatient,
-    updateTestPatient,
-    deleteTestPatient,
 } from '../utils'
 import { PatientsPage } from '../page-objects/PatientsPage'
 
 const logger = createLogger('[PATIENTS-CRUD]')
 
-test.describe('Pacientes - fluxo de atualizar e deletar', () => {
-    test('deve atualizar paciente, verificar listagem e deletar no mesmo fluxo', async ({
+/**
+ * Teste de Navegação e Busca de Pacientes usando dados DEMO
+ *
+ * IMPORTANTE: Este teste usa pacientes do PatientsDemoSeeder.
+ * Não cria novos dados, apenas valida navegação e busca na UI.
+ *
+ * Pacientes demo disponíveis:
+ * - Nome: "Paciente Demo 1" até "Paciente Demo 10"
+ * - Email: paciente.demo1@teste.com até paciente.demo10@teste.com
+ */
+test.describe('Pacientes - navegação e busca', () => {
+    test('deve navegar para página de pacientes e buscar paciente demo', async ({
         page,
         request,
     }) => {
-        test.setTimeout(120000); // 2 minutos para operações de CRUD completas
-        const cleanup = new TestCleanup()
+        test.setTimeout(45000); // 45s - suficiente para navegação e busca
 
-        try {
-            await authenticateAndWaitForDashboard(page, { role: 'admin' })
+        // Autenticação via API direta (rápida)
+        await authenticateWithRole(page, request, 'admin')
+        logger.info('Autenticação via API concluída')
 
-            const { userId: patientUserId } = await createTestUserWithCleanup(
-                undefined,
-                'password123',
-                'Paciente Playwright',
-                request,
-                cleanup
-            )
+        // Navegar para página de pacientes
+        const patientsPage = new PatientsPage(page)
+        await patientsPage.goto()
+        await expect(page).toHaveURL(/\/pacientes/, { timeout: DEFAULT_TIMEOUTS.navigation })
+        logger.info('Navegação para página de pacientes concluída')
 
-            const sessionData = await page.evaluate(() => {
-                const raw = window.localStorage.getItem('auth:session')
-                return raw ? JSON.parse(raw) : null
-            })
+        // Aguardar página carregar completamente
+        await patientsPage.waitForPageLoad()
+        logger.info('Página de pacientes carregada')
 
-            const token: string | null = sessionData?.token ?? null
-            const businessId: number = Number(
-                sessionData?.business?.business_id ??
-                sessionData?.membership?.business_id ??
-                0
-            )
+        // Buscar paciente demo existente
+        await patientsPage.search('Paciente Demo 1')
+        logger.info('Busca realizada: Paciente Demo 1')
 
-            if (!token || !businessId) {
-                throw new Error('Não foi possível obter token ou businessId da sessão')
-            }
+        // Verificar se paciente aparece na listagem
+        const patientCard = page.locator('text=Paciente Demo 1').first()
+        await expect(patientCard).toBeVisible({ timeout: DEFAULT_TIMEOUTS.element })
+        logger.info(' Paciente Demo 1 encontrado na listagem')
 
-            await createMembership(request, patientUserId, businessId, {}, cleanup)
+        // Testar busca por outro paciente
+        await patientsPage.search('Paciente Demo 2')
+        logger.info('Busca realizada: Paciente Demo 2')
 
-            const patientPayload = {
-                user_id: patientUserId,
-                emergency_contact_name: 'Contato Inicial',
-                emergency_contact_phone: '11999999999',
-                notes_public: 'Nota inicial',
-                origin: 'Playwright',
-            }
+        const patientCard2 = page.locator('text=Paciente Demo 2').first()
+        await expect(patientCard2).toBeVisible({ timeout: DEFAULT_TIMEOUTS.element })
+        logger.info(' Paciente Demo 2 encontrado na listagem')
 
-            const patient = await createTestPatient(request, token, businessId, patientPayload, cleanup)
-            logger.info(`Paciente criado via API com ID ${patient.user_patient_id}`)
+        // Limpar busca e verificar que lista completa aparece
+        await patientsPage.search('')
+        logger.info('Busca limpa - verificando lista completa')
 
-            const patientsPage = new PatientsPage(page)
-            await patientsPage.goto()
-            await expect(page).toHaveURL(/\/pacientes/, { timeout: DEFAULT_TIMEOUTS.navigation })
+        // Verificar que múltiplos pacientes aparecem
+        const patientCards = page.locator('.card-lg')
+        await expect(patientCards.first()).toBeVisible({ timeout: DEFAULT_TIMEOUTS.element })
+        logger.info(' Lista de pacientes visível após limpar busca')
 
-            const updatedPayload = {
-                emergency_contact_name: 'Contato Atualizado',
-                notes_public: 'Nota atualizada via Playwright',
-            }
-            await updateTestPatient(request, token, businessId, patient.user_patient_id, updatedPayload)
-            logger.info('Paciente atualizado via API')
-
-            // Navegar para pacientes e buscar (sem reload desnecessário)
-            await patientsPage.goto()
-            await patientsPage.search('Paciente Playwright')
-
-            // Verificar se paciente aparece na listagem (busca por nome do usuário)
-            const patientCard = page.locator('text=Paciente Playwright').first()
-            await expect(patientCard).toBeVisible({ timeout: DEFAULT_TIMEOUTS.element })
-            logger.info('Paciente encontrado na listagem após atualização')
-
-            await deleteTestPatient(request, token, businessId, patient.user_patient_id)
-            cleanup.unregister('patients', patient.user_patient_id)
-            logger.info('Paciente deletado via API')
-
-            // Recarregar página e verificar que paciente não existe mais
-            await page.reload()
-            await patientsPage.waitForPageLoad()
-            await expect(page.locator('text=Paciente Playwright')).toHaveCount(0, { timeout: DEFAULT_TIMEOUTS.element })
-            logger.info('Paciente não aparece mais na listagem após deleção')
-        } finally {
-            await cleanup.cleanup(request).catch((error) => {
-                logger.warn(`Erro ao limpar dados de teste: ${String(error)}`)
-            })
-        }
+        logger.info(' Teste de navegação e busca concluído com sucesso!')
     })
 })

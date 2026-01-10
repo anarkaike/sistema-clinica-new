@@ -33,16 +33,7 @@
           class="col-span-12 sm:col-span-6"
           :error="getFieldError('phone').value"
         />
-        <FormField
-          name="email"
-          id="email"
-          data-cy="user-form-email"
-          :label="t('entities.user.email.label')"
-          type="email"
-          v-model:value="localForm.email"
-          :placeholder="t('entities.user.email.placeholder')"
-        />
-        <FormField
+                <FormField
           id="status"
           data-cy="user-form-status"
           :label="t('entities.user.status.label')"
@@ -134,6 +125,7 @@ import { useBusinessId } from '@/modules/business/composables/useBusinessId'
 import { useListLookups } from '@/modules/lookups/data/queries'
 import type { FormErrorsState } from '@/composables/useFormErrors'
 import { useUserStatusOptions } from '@/modules/users/data/lookups'
+import { useRolesCatalog } from '@/modules/roles/catalog/roles.store'
 import { storeToRefs } from 'pinia'
 import { pinia } from '@/stores'
 import { useAuthStore } from '@stores/auth'
@@ -213,7 +205,7 @@ const roleOptions = computed(() => {
         return role.slug && role.role_name
       })
       .map((role: any) => ({
-        value: role.slug,
+        value: role.id || role.role_id,
         label: role.role_name,
         id: role.id || role.role_id,
         description: role.description
@@ -235,7 +227,7 @@ const roleOptions = computed(() => {
         return role?.slug && role?.role_name
       })
       .map((role: any) => ({
-        value: role.slug,
+        value: role.id || role.role_id,
         label: role.role_name,
         id: role.id || role.role_id,
         description: role.description

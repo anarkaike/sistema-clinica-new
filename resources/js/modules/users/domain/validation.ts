@@ -42,7 +42,8 @@ export const UserSchema = z.object({
   membership: MembershipSchema,
 })
 
-export const CreateUserInput = z.object({
+// Schema para validação frontend (antes de remover password_confirmation)
+export const CreateUserInputFrontend = z.object({
   business_id: z.number(),
   name: z.string().min(1),
   email: z.string().email(),
@@ -52,15 +53,31 @@ export const CreateUserInput = z.object({
   full_name: z.string().optional(),
   cpf: z.string().optional(),
   birth_date: z.string().optional(),
-  avatar_url: z.string().optional(),
+  avatar_url: z.string().optional().nullable(),
   is_active: z.boolean().optional(),
-  role: z.string().optional()
+  role: z.union([z.string(), z.number()]).optional()
 }).refine((data) => data.password === data.password_confirmation, {
   message: 'As senhas não coincidem',
   path: ['password_confirmation']
 })
 
-export const UpdateUserInput = z.object({
+// Schema para validação backend (após remover password_confirmation)
+export const CreateUserInput = z.object({
+  business_id: z.number(),
+  name: z.string().min(1),
+  email: z.string().email(),
+  password: z.string().min(8),
+  phone: z.string().optional(),
+  full_name: z.string().optional(),
+  cpf: z.string().optional(),
+  birth_date: z.string().optional(),
+  avatar_url: z.string().optional(),
+  is_active: z.boolean().optional(),
+  role: z.union([z.string(), z.number()]).optional()
+})
+
+// Schema para validação frontend (antes de remover password_confirmation)
+export const UpdateUserInputFrontend = z.object({
   name: z.string().min(1).optional(),
   email: z.string().email().optional(),
   password: z.string().min(8).optional(),
@@ -69,9 +86,9 @@ export const UpdateUserInput = z.object({
   full_name: z.string().optional(),
   cpf: z.string().optional(),
   birth_date: z.string().optional(),
-  avatar_url: z.string().optional(),
+  avatar_url: z.string().optional().nullable(),
   is_active: z.boolean().optional(),
-  role: z.string().optional()
+  role: z.union([z.string(), z.number()]).optional()
 }).refine((data) => {
   if (data.password || data.password_confirmation) {
     return data.password === data.password_confirmation
@@ -80,4 +97,18 @@ export const UpdateUserInput = z.object({
 }, {
   message: 'As senhas não coincidem',
   path: ['password_confirmation']
+})
+
+// Schema para validação backend (após remover password_confirmation)
+export const UpdateUserInput = z.object({
+  name: z.string().min(1).optional(),
+  email: z.string().email().optional(),
+  password: z.string().min(8).optional(),
+  phone: z.string().optional(),
+  full_name: z.string().optional(),
+  cpf: z.string().optional(),
+  birth_date: z.string().optional(),
+  avatar_url: z.string().optional(),
+  is_active: z.boolean().optional(),
+  role: z.union([z.string(), z.number()]).optional()
 })

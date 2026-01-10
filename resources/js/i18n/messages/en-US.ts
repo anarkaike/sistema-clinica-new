@@ -1698,42 +1698,42 @@ const enUS: MessageSchema = {
         no_professionals: 'No professionals'
       },
       heading: {
-        resultado_final: 'Final Result',
-        modal_xs: 'Modal xs',
-        modal_sm: 'Modal sm',
-        md_completo: 'Md completo',
-        tela_cheia: 'Tela cheia',
-        rodape_custom: 'Rodape custom',
-        sem_rodape: 'Sem rodape',
-        drawer_direita: 'Drawer direita',
-        drawer_esquerda: 'Drawer esquerda',
-        drawer_topo: 'Drawer topo',
-        drawer_fundo: 'Drawer fundo',
-        drawer_acoes: 'Drawer acoes',
-        md_sub: 'Md sub',
-        modal_api: 'Modal api',
-        drawer_api: 'Drawer api',
+        resultado_final: 'Final result',
+        modal_xs: 'Modal XS',
+        modal_sm: 'Modal SM',
+        md_completo: 'Full modal (MD)',
+        tela_cheia: 'Fullscreen',
+        rodape_custom: 'Custom footer',
+        sem_rodape: 'No footer',
+        drawer_direita: 'Right drawer',
+        drawer_esquerda: 'Left drawer',
+        drawer_topo: 'Top drawer',
+        drawer_fundo: 'Bottom drawer',
+        drawer_acoes: 'Action drawer',
+        md_sub: 'Modal body (sub)',
+        modal_api: 'Modal API',
+        drawer_api: 'Drawer API',
         layout: 'Layout',
-        efeitos: 'Efeitos'
+        efeitos: 'Effects'
       },
       label: {
-        quantidade: 'Quantidade',
-        preco_unitario: 'Preco unitario',
-        valor: 'Valor',
+        quantidade: 'Quantity',
+        preco_unitario: 'Unit price',
+        valor: 'Amount',
         status: 'Status',
-        mesclagem: 'Mesclagem',
+        mesclagem: 'Blend mode',
         hex_code: 'Hex code'
       },
       placeholder: {
-        repetir: 'Repetir'
+        repetir: 'Repeat'
       }
     },
     finance: {
-      income: 'Entradas',
-      expenses: 'Saídas',
-      balance: 'Saldo',
+      income: 'Income',
+      expenses: 'Expenses',
+      balance: 'Balance',
       title: 'Financial Metrics',
-      subtitle: 'Track your clinic financial performance',
+      subtitle: 'Track your clinic’s financial performance',
       cards: {
         totalRevenue: 'Total Revenue',
         recurringRevenue: 'Recurring Revenue',
@@ -1765,50 +1765,50 @@ const enUS: MessageSchema = {
         pix: 'Pix'
       }
     },
-    weekdaysShort: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    weekdaysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     weekdaysFull: {
-      monday: 'Segunda-feira',
-      tuesday: 'Terça-feira',
-      wednesday: 'Quarta-feira',
-      thursday: 'Quinta-feira',
-      friday: 'Sexta-feira',
-      saturday: 'Sábado',
-      sunday: 'Domingo'
+      monday: 'Monday',
+      tuesday: 'Tuesday',
+      wednesday: 'Wednesday',
+      thursday: 'Thursday',
+      friday: 'Friday',
+      saturday: 'Saturday',
+      sunday: 'Sunday'
     },
     statusLabels: {
-      confirmed: 'Confirmados',
+      confirmed: 'Confirmed',
       noShow: 'No-Show',
-      pending: 'Pendentes',
-      cancelled: 'Cancelados',
-      rescheduled: 'Reagendados'
+      pending: 'Pending',
+      cancelled: 'Cancelled',
+      rescheduled: 'Rescheduled'
     },
     procedures: {
       botox: 'Botox',
-      preenchimento: 'Preenchimento',
+      preenchimento: 'Fillers',
       lipo: 'Lipo',
-      limpeza: 'Limpeza',
+      limpeza: 'Cleaning',
       modeladora360: 'Modeladora 360',
-      drenagemRedutoraTermoterapia: 'Drenagem Redutora com Termoterapia',
+      drenagemRedutoraTermoterapia: 'Slimming Drainage with Thermotherapy',
       laser: 'Laser',
-      microagulhamento: 'Microagulhamento',
+      microagulhamento: 'Microneedling',
       peeling: 'Peeling',
-      fiosPDO: 'Fios de PDO',
-      bioestimulador: 'Bioestimulador',
-      criolipolise: 'Criolipólise',
-      harmonizacao: 'Harmonização',
-      depilacaoLaser: 'Depilação a Laser',
-      mesoterapia: 'Mesoterapia',
-      drenagemLinfatica: 'Drenagem Linfática',
-      massagemRelaxante: 'Massagem Relaxante',
-      limpezaPele: 'Limpeza de Pele',
-      consultaPreventiva: 'Consulta Preventiva',
-      consultaPreventivaPele: 'Consulta Preventiva de Pele'
+      fiosPDO: 'PDO Threads',
+      bioestimulador: 'Biostimulator',
+      criolipolise: 'Cryolipolysis',
+      harmonizacao: 'Facial Harmonization',
+      depilacaoLaser: 'Laser Hair Removal',
+      mesoterapia: 'Mesotherapy',
+      drenagemLinfatica: 'Lymphatic Drainage',
+      massagemRelaxante: 'Relaxing Massage',
+      limpezaPele: 'Skin Cleaning',
+      consultaPreventiva: 'Preventive Consultation',
+      consultaPreventivaPele: 'Skin Preventive Consultation'
     },
     footerStats: {
-      appointmentTotal: '{count} agendamentos',
-      confirmedTotal: '{count} confirmados',
-      noShowTotal: '{count} no-show',
-      canceledTotal: '{count} cancelados'
+      appointmentTotal: '{count} appointments',
+      confirmedTotal: '{count} confirmed',
+      noShowTotal: '{count} no-shows',
+      canceledTotal: '{count} cancelled'
     },
     components: {
       catalog: {
