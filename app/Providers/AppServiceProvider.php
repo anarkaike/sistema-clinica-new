@@ -200,16 +200,16 @@ class AppServiceProvider extends ServiceProvider
             } catch (\Throwable $e) {
             }
 
-            try {
+            // Log de queries lentas (apenas em debug e não em testing)
+            if (config('app.debug') && !app()->environment('testing')) {
                 DB::listen(function ($query) {
+                    $time = $query->time;
                     $sql = $query->sql;
-                    $time = $query->time; // ms
                     $bindings = $query->bindings;
                     if ($time >= 50) { // só logar queries mais lentas
                         Log::debug('[DB] Query', ['sql' => $sql, 'bindings' => $bindings, 'time_ms' => $time]);
                     }
                 });
-            } catch (\Throwable $e) {
             }
         }
 

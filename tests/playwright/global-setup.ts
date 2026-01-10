@@ -1,9 +1,10 @@
 import { execSync } from 'child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'fs';
+import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'fs';
 import path from 'path';
 
 const PROJECT_ROOT = process.cwd();
 const AUTH_DIR = path.join(PROJECT_ROOT, 'tests/playwright/.auth');
+const SEEDED_FLAG = path.join(AUTH_DIR, '.seeded');
 const BACKEND_URL = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:8000';
 const VITE_URL = 'http://127.0.0.1:5173';
 const MAX_RETRIES = 10;
@@ -28,8 +29,11 @@ export default async function globalSetup() {
     await waitForService('Backend Laravel', `${BACKEND_URL}/login`);
 
     // 3. Aguardar Vite dev server (se não estiver em modo produção)
-    if (!process.env.PLAYWRIGHT_SKIP_VITE) {
+    // Por padrão, pular Vite em testes para usar assets compilados (mais rápido)
+    if (process.env.PLAYWRIGHT_USE_VITE === 'true') {
         await waitForService('Vite Dev Server', VITE_URL, 5);
+    } else {
+        console.log('⚡ [GLOBAL-SETUP] Pulando Vite - usando assets compilados para performance');
     }
 
     // 4. Executar seeders se solicitado ou se não houver usuários demo
@@ -93,6 +97,19 @@ async function waitForService(name: string, url: string, maxRetries = MAX_RETRIE
 async function runSeedsIfNeeded(): Promise<void> {
     console.log('🌱 [GLOBAL-SETUP] Verificando seeders...');
 
+    // Verificar se já rodamos seeders nesta sessão
+    if (existsSync(SEEDED_FLAG)) {
+        const flagContent = readFileSync(SEEDED_FLAG, 'utf-8');
+        const flagData = JSON.parse(flagContent);
+        const hoursSinceSeeded = (Date.now() - flagData.timestamp) / (1000 * 60 * 60);
+
+        // Se seeders rodaram há menos de 24h, pular
+        if (hoursSinceSeeded < 24) {
+            console.log('✅ [GLOBAL-SETUP] Seeders já executados recentemente (flag encontrada)');
+            return;
+        }
+    }
+
     try {
         // Verificar se usuário demo existe via API
         const response = await fetch(`${BACKEND_URL}/api/health`, {
@@ -114,8 +131,19 @@ async function runSeedsIfNeeded(): Promise<void> {
                 stdio: 'pipe',
             });
 
+            // Salvar flag de seeders executados
+            writeFileSync(SEEDED_FLAG, JSON.stringify({
+                timestamp: Date.now(),
+                date: new Date().toISOString(),
+            }));
+
             console.log('✅ [GLOBAL-SETUP] Seeders executados com sucesso');
         } else {
+            // Backend saudável, salvar flag mesmo assim
+            writeFileSync(SEEDED_FLAG, JSON.stringify({
+                timestamp: Date.now(),
+                date: new Date().toISOString(),
+            }));
             console.log('✅ [GLOBAL-SETUP] Backend saudável, seeders já executados');
         }
     } catch (error: any) {

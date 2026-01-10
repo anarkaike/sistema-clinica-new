@@ -104,20 +104,31 @@ export async function navigateTo(
  */
 export async function waitForInertiaNavigation(
   page: Page,
-  timeout = 5_000
+  timeout: number = 5000
 ): Promise<void> {
   try {
-    // Aguardar indicador de loading do Inertia desaparecer
+    // Aguardar que o Inertia termine de processar a navegação
+    // Verificar múltiplos sinais de que a página está pronta
     await page.waitForFunction(
       () => {
-        const loading = document.querySelector('[data-inertia-loading]');
-        const nprogress = document.querySelector('#nprogress');
-        return loading === null && nprogress === null;
+        // Verificar se axios está autenticado (sinal de app hidratado)
+        const hasAuth = !!(window as any).axios?.defaults?.headers?.common?.Authorization;
+        // Verificar se Vue está montado
+        const hasVue = document.querySelector('[data-v-app]') !== null ||
+          document.querySelector('#app') !== null;
+        // Verificar se não há loading spinner
+        const noLoading = document.querySelector('[data-loading="true"]') === null;
+
+        return hasAuth && hasVue && noLoading;
       },
-      { timeout }
-    );
-  } catch {
-    // Se não houver indicador de loading, continuar
+      { timeout: Math.min(timeout, 10000) } // Máximo 10s
+    ).catch(() => {
+      // Fallback: aguardar pelo menos que o DOM esteja pronto
+      return page.waitForLoadState('domcontentloaded', { timeout: 3000 });
+    });
+  } catch (error) {
+    // Se timeout, continuar mesmo assim
+    // Alguns testes podem não usar Inertia
   }
 
   // Aguardar DOM estar estabilizado (mais rápido que networkidle)

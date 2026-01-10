@@ -6,10 +6,10 @@ const isCI = !!process.env.CI;
 const envWorkerCount = process.env.PLAYWRIGHT_WORKERS
   ? Math.max(1, Number.parseInt(process.env.PLAYWRIGHT_WORKERS, 10) || 1)
   : undefined;
-// IMPORTANTE: Usar 1 worker por padrão para evitar sobrecarga do servidor
-// O backend Laravel não suporta bem múltiplas conexões simultâneas em ambiente de teste
-// Para rodar com mais workers, defina PLAYWRIGHT_WORKERS=N
-const defaultWorkers = envWorkerCount || 1;
+// Workers configuráveis: agora suportamos paralelização com Postgres
+// SQLite: 1 worker (não suporta concorrência)
+// Postgres: 2-4 workers (suporta múltiplas conexões com transactions)
+const defaultWorkers = envWorkerCount || (process.env.DB_CONNECTION === 'pgsql' ? 2 : 1);
 const serverHost = process.env.PLAYWRIGHT_SERVER_HOST || 'localhost';
 const serverPort = Number.parseInt(process.env.PLAYWRIGHT_SERVER_PORT || '8000', 10);
 const serverUrl = `http://${serverHost}:${serverPort}`;
@@ -76,8 +76,20 @@ export default defineConfig({
     video: 'retain-on-failure',
 
     // Usar Chrome instalado (não a versão do Playwright)
-    // Isso permite reutilizar sessões do navegador normal
     channel: process.env.PLAYWRIGHT_USE_CHROME !== 'false' ? 'chrome' : undefined,
+
+    // Headless por padrão para performance (pode desabilitar com PLAYWRIGHT_HEADLESS=false)
+    headless: process.env.PLAYWRIGHT_HEADLESS !== 'false',
+
+    // Args do Chrome para otimizar performance
+    launchOptions: {
+      args: [
+        '--disable-animations',
+        '--disable-background-timer-throttling',
+        '--disable-backgrounding-occluded-windows',
+        '--disable-renderer-backgrounding',
+      ],
+    },
   },
 
   // Configurar projetos para diferentes navegadores

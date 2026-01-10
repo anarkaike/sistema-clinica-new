@@ -6,7 +6,7 @@
 
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n'
-import { watch, ref, Ref, computed } from 'vue'
+import { watch, ref, Ref, computed, provide } from 'vue'
 import { User } from '../domain/model'
 import { useEditingEntity } from '@composables/useEditingEntity'
 import UserMainForm from './forms/UserMainForm.vue'
@@ -16,10 +16,20 @@ import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useCreateUser, useUpdateUser } from '../data/queries'
 import { storeToRefs } from 'pinia'
+import { useFormErrors } from '@/composables/useFormErrors'
+
+const props = defineProps({
+  editingEntity: { type: Object, default: null },
+})
+const emit = defineEmits(['close'])
+
+const formErrors = useFormErrors()
+
+// Prover formErrors para componentes filhos
+provide('formErrors', formErrors)
 
 const { t } = useI18n()
 const { editingEntity, clearEditingEntity } = useEditingEntity()
-const emit = defineEmits(['close'])
 const activeFormTab: Ref<string[]> = ref(['main'])
 const activeClass = (tab: string) => (activeFormTab.value || []).includes(tab) ? '!font-bold' : ''
 
@@ -88,6 +98,16 @@ const submit = () => {
     business_id: businessId.value || 0, // Necessário para criar membership
   }
 
+  if (typeof payload.full_name === 'string' && (!payload.name || payload.name.trim().length === 0)) {
+    const trimmed = payload.full_name.trim()
+    payload.name = trimmed ? trimmed.split(/\s+/)[0] : ''
+  }
+
+  if (typeof payload.cpf === 'string') {
+    const digitsOnly = payload.cpf.replace(/\D/g, '')
+    payload.cpf = digitsOnly.length ? digitsOnly : null
+  }
+
   // Remove password_confirmation do payload (não é enviado ao backend)
   delete payload.password_confirmation
 
@@ -95,6 +115,9 @@ const submit = () => {
   if (editingEntity.value && !payload.password) {
     delete payload.password
   }
+
+  // Limpar erros anteriores antes de submeter
+  formErrors.clearAll()
 
   if (editingEntity.value) {
     updateMutation.mutate(
@@ -104,6 +127,9 @@ const submit = () => {
           emit('close')
           clearEditingEntity()
         },
+        onError: (error) => {
+          formErrors.fromApiError(error)
+        }
       }
     )
   } else {
@@ -112,6 +138,9 @@ const submit = () => {
         emit('close')
         clearEditingEntity()
       },
+      onError: (error) => {
+        formErrors.fromApiError(error)
+      }
     })
   }
 }

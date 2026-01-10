@@ -1,5 +1,11 @@
 <template>
-  <a-form-item :name="name" v-bind="$attrs" :class="{'text-center': type === 'image' || type === 'icon', 'rating-10-form-item': type === 'rating-10'}">
+  <a-form-item
+    :name="name"
+    v-bind="$attrs"
+    :class="{'text-center': type === 'image' || type === 'icon', 'rating-10-form-item': type === 'rating-10'}"
+    :validate-status="error ? 'error' : undefined"
+    :help="error"
+  >
     <FormLabel
       v-if="type !== 'gradient' && type !== 'switch' && type !== 'checkbox'"
       :for-id="id"
@@ -7,7 +13,7 @@
       :theme="theme"
       :class="type === 'rating-10' ? 'rating-10-label' : ''"
     />
-    <div :class="[themeClass, (type === 'switch' || type === 'checkbox') ? 'switch-field-wrapper' : '']">
+    <div :class="[themeClass, (type === 'switch' || type === 'checkbox') ? 'switch-field-wrapper' : '', error ? 'field-error' : '']">
       <template v-if="type === 'image'">
         <ImageUploadField v-model:value="model" :id="id" :variant="imageVariant" />
       </template>
@@ -84,6 +90,7 @@ const props = defineProps({
   rows: { type: Number, default: 3 },
   labelPosition: { type: String, default: null, validator: (value: string | null) => !value || ['top', 'bottom', 'left', 'right'].includes(value) },
   phoneMask: { type: String, default: 'br' },
+  error: { type: String, default: undefined },
 })
 const emit = defineEmits(['update:value','change'])
 
@@ -240,5 +247,41 @@ const inputProps = computed(() => {
 
 .rating-10-form-item :deep(.ant-form-item-control) {
   line-height: 1.2;
+}
+
+/* Estilos para campos com erro - destaque visual global */
+.field-error :deep(.ant-input),
+.field-error :deep(.ant-input-affix-wrapper),
+.field-error :deep(.ant-input-number),
+.field-error :deep(.ant-picker),
+.field-error :deep(.ant-select .ant-select-selector),
+.field-error :deep(.ant-cascader-picker),
+.field-error :deep(.ant-textarea) {
+  border-color: #ff4d4f !important;
+  border-width: 2px !important;
+}
+
+.field-error :deep(.ant-input:focus),
+.field-error :deep(.ant-input-affix-wrapper:focus),
+.field-error :deep(.ant-input-affix-wrapper:focus-within),
+.field-error :deep(.ant-input-affix-wrapper-focused),
+.field-error :deep(.ant-input-number:focus),
+.field-error :deep(.ant-input-number-focused),
+.field-error :deep(.ant-picker:focus),
+.field-error :deep(.ant-picker-focused),
+.field-error :deep(.ant-select:focus .ant-select-selector),
+.field-error :deep(.ant-select-focused .ant-select-selector),
+.field-error :deep(.ant-cascader-picker:focus),
+.field-error :deep(.ant-cascader-picker-focused),
+.field-error :deep(.ant-textarea:focus) {
+  border-color: #ff4d4f !important;
+  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2) !important;
+}
+
+/* Mensagem de erro */
+:deep(.ant-form-item-explain-error) {
+  color: #ff4d4f !important;
+  font-size: 0.875rem !important;
+  margin-top: 0.25rem !important;
 }
 </style>

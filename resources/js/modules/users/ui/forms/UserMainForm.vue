@@ -14,19 +14,12 @@
         <FormField id="full_name" class="col-span-2" data-cy="user-form-full-name" type="text"
           :label="t('entities.user.fullName.label')" v-model:value="localForm.full_name"
           :placeholder="t('entities.user.fullName.placeholder')"
-        />
-        <FormField id="name" class="col-span-2" data-cy="user-form-name" type="text"
-          :label="t('entities.user.name.label')" v-model:value="localForm.name"
-          :placeholder="t('entities.user.name.placeholder')"
-        />
-        <FormField id="name" class="col-span-2" data-cy="user-form-name" type="text"
-          :label="t('entities.user.name.label')" v-model:value="localForm.name"
-          :placeholder="t('entities.user.name.placeholder')"
-          :maxlength="255"
+          :error="getFieldError('full_name').value"
         />
         <FormField id="email" class="col-span-2" data-cy="user-form-email" type="email"
           :label="t('entities.user.email.label')" v-model:value="localForm.email"
           :placeholder="t('entities.user.email.placeholder')"
+          :error="getFieldError('email').value"
         />
         <FormField
           name="phone"
@@ -38,6 +31,7 @@
           :placeholder="t('Enter phone')"
           :theme="theme"
           class="col-span-12 sm:col-span-6"
+          :error="getFieldError('phone').value"
         />
         <FormField
           name="email"
@@ -55,6 +49,7 @@
           type="select"
           v-model:value="displayStatus"
           :options="statusOptions"
+          :error="getFieldError('status').value"
         />
         <FormField
           id="role"
@@ -64,6 +59,7 @@
           v-model:value="localForm.role"
           :options="roleOptions"
           :placeholder="t('entities.user.role.placeholder')"
+          :error="getFieldError('role').value"
         />
         <FormField
           id="cpf"
@@ -72,6 +68,7 @@
           type="cpfcnpj"
           v-model:value="localForm.cpf"
           :placeholder="t('entities.user.cpf.placeholder')"
+          :error="getFieldError('cpf').value"
         />
         <FormField
           id="birth_date"
@@ -79,6 +76,7 @@
           :label="t('entities.user.birthDate.label')"
           type="date"
           v-model:value="localForm.birth_date"
+          :error="getFieldError('birth_date').value"
         />
       </div>
     </div>
@@ -91,6 +89,7 @@
         v-model:value="localForm.password"
         :placeholder="t('entities.user.password.placeholder')"
         autocomplete="new-password"
+        :error="getFieldError('password').value"
       />
       <FormField
         id="password_confirmation"
@@ -100,6 +99,7 @@
         v-model:value="localForm.password_confirmation"
         :placeholder="t('entities.user.passwordConfirmation.placeholder')"
         autocomplete="new-password"
+        :error="getFieldError('password_confirmation').value"
       />
     </div>
     <div v-else class="mt-3 grid grid-cols-2 gap-3">
@@ -126,13 +126,13 @@
 </template>
 
 <script lang="ts" setup>
-import FormField from '@components/forms/FormField.vue'
-import { computed } from 'vue'
+import { ref, computed, watch, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { User } from '@modules/users/domain/model'
-import { useUserStatusOptions } from '@modules/users/data/lookups'
-import { useListRoles } from '@modules/roles/data/queries'
-import { useRolesCatalog } from '@modules/roles/catalog/roles.store'
+import FormField from '@components/forms/FormField.vue'
+import { useListRoles } from '@/modules/roles/data/queries'
+import { useBusinessId } from '@/modules/business/composables/useBusinessId'
+import { useListLookups } from '@/modules/lookups/data/queries'
+import type { FormErrorsState } from '@/composables/useFormErrors'
 import { storeToRefs } from 'pinia'
 import { pinia } from '@/stores'
 import { useAuthStore } from '@stores/auth'
@@ -142,6 +142,22 @@ const { t } = useI18n()
 const { editingEntity } = useEditingEntity()
 
 const formId = (id: string) => `user-form-${id}`
+
+// Injetar formErrors do componente pai
+const formErrors = inject<FormErrorsState>('formErrors', {
+  errors: ref(new Map()),
+  hasErrors: ref(false),
+  getError: () => undefined,
+  setError: () => {},
+  setErrors: () => {},
+  clearError: () => {},
+  clearAll: () => {},
+  fromZodError: () => {},
+  fromApiError: () => {}
+})
+
+// Computed para obter erros de cada campo
+const getFieldError = (field: string) => computed(() => formErrors.getError(field))
 
 const props = defineProps<{
   modelValue: User
