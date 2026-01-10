@@ -5,7 +5,7 @@
     class="card-container"
     :subtitle="t('settings.subtitle')"
     :useGridLayout="true"
-    :layoutDensity="layoutDensity.density"
+    :layoutDensity="layoutDensityValue"
     :footerInfos="footerInfos"
     >
 
@@ -32,8 +32,6 @@
         </a-select>
       </div>
       <div class="inline-flex items-center gap-2">
-        {{ console.log('Debugging businessUnitsPage:', businessUnitsPage) }}
-        {{ console.log('Debugging businessUnitsPage.businessUnitOptions:', businessUnitsPage.businessUnitOptions) }}
         <DensityPopoverButton />
         <a-select
           v-model:value="businessUnitsPage.selectedBusinessUnitId"
@@ -129,18 +127,13 @@ watch(tab, (key) => {
   }
 });
 
-const debugBusinessUnitOptions = computed(() => {
-  console.log('Type of businessUnitsPage.businessUnitOptions:', typeof businessUnitsPage.businessUnitOptions);
-  console.log('Value of businessUnitsPage.businessUnitOptions:', businessUnitsPage.businessUnitOptions);
-  return businessUnitsPage.businessUnitOptions;
-});
-
 const currentTab          = computed(() => tabs.find(x => x.value === tab.value) || tabs[0])
 const showSaveButton      = computed(() => tab.value !== 'procedimentos' && tab.value !== 'api')
 const generalTabRef       = ref()
 const companyTabRef       = ref()
 const notificationsTabRef = ref()
 const saving              = ref(false)
+const layoutDensityValue  = computed(() => layoutDensity.density.value)
 
 async function onSave(){
   if (saving.value) return

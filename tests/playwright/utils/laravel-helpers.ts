@@ -29,7 +29,7 @@ export async function createTestUser(
       headers: {
         'Accept': 'application/json',
       },
-      timeout: 30000, // Increased timeout
+      timeout: 15000, // Timeout reduzido - se API demora mais, há problema
     });
 
     if (!response.ok()) {
@@ -83,21 +83,9 @@ export async function deleteTestUserByEmail(email: string, request: APIRequestCo
 }
 
 /**
- * Limpa dados de teste anteriores
+ * Limpa dados de teste anteriores via rota de teste
+ * @deprecated Use TestCleanup.cleanup() ou rotas de teste específicas
  */
 export async function cleanupTestData(table: string, condition: string): Promise<void> {
-  try {
-    const phpCode = `
-      use Illuminate\\Support\\Facades\\DB;
-      DB::table('${table}')->whereRaw('${condition.replace(/'/g, "\\'")}')->delete();
-      echo "cleaned";
-    `;
-
-    await execAsync(
-      `php artisan tinker --execute="${phpCode.replace(/"/g, '\\"')}"`,
-      { cwd: process.cwd() }
-    );
-  } catch (error: any) {
-    logger.warn(`Erro ao limpar dados de teste: ${error.message}`);
-  }
+  logger.warn('cleanupTestData está deprecated. Use TestCleanup.cleanup() ou rotas de teste específicas.');
 }

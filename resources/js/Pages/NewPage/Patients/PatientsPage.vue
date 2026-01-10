@@ -1,5 +1,6 @@
 <template>
   <EntityIndexPage
+    ref="entityIndexPageRef"
     :title="t('patients.title')"
     :subtitle="t('patients.subtitle')"
     :pages="pages"
@@ -12,11 +13,15 @@
     v-model:page="page"
     v-model:pageSize="pageSize"
     v-model:filters="filters"
+    v-model:editingEntity="editingEntity"
+    :formComponent="PatientFormModal"
+    :formModalTitle="t('patients.createTitle')"
+    :formModalSubtitle="t('components.modals.quickRegister')"
+    :formModalEditTitle="t('patients.editTitle')"
+    :formModalEditSubtitle="t('patients.editSubtitle')"
+    :createButtonLabel="t('patients.createTitle')"
   >
     <template #header-actions>
-      <CreateUpdateButton :label="t('patients.createTitle')" icon="Plus" @click="onCreatePatient" />
-    </template>
-    <template #toolbar>
       <FiltersButton :categories="patientFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="pf"
         :counts="filterCounts" />
     </template>
@@ -28,7 +33,8 @@
         :page="page"
         :per_page="per_page"
         :filters="filters"
-        @delete-click="onDeletePatient"
+        @edit-click="handleEditPatient"
+        @delete-click="handleDeletePatient"
       />
     </template>
   </EntityIndexPage>
@@ -36,10 +42,11 @@
 
 <script setup lang="ts">
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
-import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
 import ListPatients from '@modules/patients/ui/ListPatients.vue'
+import PatientFormModal from '@modules/patients/ui/PatientFormModal.vue'
 import { ref, computed, watch } from 'vue'
+import type { Ref } from 'vue'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { usePatientsCatalog } from '@modules/patients/catalog/patients.store'
@@ -48,18 +55,20 @@ import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
 import { useEntityIndex } from '@common/lists/useEntityIndex'
 import { patientsKeys } from '@modules/patients/data/keys'
 import { resyncStalePatients, useRemovePatient } from '@modules/patients/data/queries'
-import { router } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
 import { patientMatches, scopeByBusiness } from '@modules/patients/utils/filter'
 import { useLookupsByType } from '@modules/lookups/data/queries'
 import { Modal } from 'ant-design-vue'
 import type { FilterCategory } from '@/common/filters/types/FilterCategory'
+import type { Patient } from '@modules/patients/domain/model'
 
 const { t } = useI18n()
 const search = ref('')
 const page = ref(1)
 const pageSize = ref(10)
 const filters = ref({})
+const editingEntity = ref<Patient | null>(null)
+const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null)
 
 const syncing = ref(false)
 const auth = useAuthStore(pinia)
@@ -96,7 +105,19 @@ const patientFilterCategories = computed<FilterCategory[]>(() => [
     options: patientOrigin.data?.value || [],
     field: 'origin_id',
   },
-])
+  {
+    key: 'status',
+    label: t('patients.filters.status'),
+    icon: 'Tag',
+    type: 'options',
+    selection: 'single',
+    options: [
+      { value: 'ativo', label: t('patients.status.active') },
+      { value: 'inativo', label: t('patients.status.inactive') },
+    ],
+    field: 'status',
+  },
+]);
 
 const filterCounts = computed(() => {
   const sumKey = patientsKeys.summary(businessId.value, { search: search.value, filters: filters.value })
@@ -128,11 +149,12 @@ const filterCounts = computed(() => {
 
 const removeMutation = useRemovePatient()
 
-function onCreatePatient() {
-  router.visit('/patients/create')
+const handleEditPatient = (patient: Patient) => {
+  editingEntity.value = patient
+  entityIndexPageRef.value?.openEditModal(patient)
 }
 
-function onDeletePatient(patient: any) {
+function handleDeletePatient(patient: any) {
   Modal.confirm({
     title: t('patients.deleteConfirmTitle'),
     content: t('patients.deleteConfirmMessage', { name: patient.name || patient.full_name }),
@@ -142,8 +164,7 @@ function onDeletePatient(patient: any) {
     onOk: async () => {
       try {
         await removeMutation.mutateAsync(patient.id)
-        // Recarrega a lista
-        router.reload()
+        await onSyncNow()
       } catch (err: any) {
         Modal.error({
           title: t('common.error'),

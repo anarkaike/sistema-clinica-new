@@ -2,11 +2,26 @@ import { createEntityApi } from '@common/api/entityApiFactory'
 import type { MarketVertical } from '../domain/model'
 import { MarketVerticalSchema, CreateMarketVerticalInput, UpdateMarketVerticalInput } from '../domain/validation'
 
+function normalizeMarketVertical(entity: any): MarketVertical {
+  const id = entity?.id ?? entity?.market_vertical_id
+  const name = typeof entity?.name === 'string' && entity.name.trim().length
+    ? entity.name
+    : (typeof entity?.key === 'string' && entity.key.trim().length
+      ? entity.key.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim()
+      : `Vertical ${id ?? ''}`.trim())
+
+  return MarketVerticalSchema.parse({
+    ...entity,
+    id,
+    name
+  }) as MarketVertical
+}
+
 const api = createEntityApi({
   basePath: '/v1/market-verticals',
   syncPath: '/v1/market-verticals/sync',
-  normalizeListItem: (e: any) => MarketVerticalSchema.parse({ id: e?.id ?? e?.market_vertical_id, ...e }) as MarketVertical,
-  normalizeById: (e: any) => MarketVerticalSchema.parse({ id: e?.id ?? e?.market_vertical_id, ...e }) as MarketVertical
+  normalizeListItem: normalizeMarketVertical,
+  normalizeById: normalizeMarketVertical
 })
 
 export async function listMarketVerticals(params: { search?: string; page?: number; per_page?: number; filters?: Record<string, any>; business_id?: number }) {

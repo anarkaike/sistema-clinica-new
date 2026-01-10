@@ -42,14 +42,12 @@ test.describe('Login - Testes E2E Completos', () => {
     // Aguardar formulário estar pronto
     await expect(loginPage.emailField).toBeVisible({ timeout: 15000 })
 
-    // Preencher formulário com pequena pausa entre campos
+    // Preencher formulário
     await loginPage.fillEmail(DEMO.email)
-    await page.waitForTimeout(500)
     await loginPage.fillPassword(DEMO.password)
-    await page.waitForTimeout(500)
 
     // Aguardar botão estar habilitado (validação Vue)
-    await expect(loginPage.submitButton).toBeEnabled({ timeout: 30000 })
+    await expect(loginPage.submitButton).toBeEnabled({ timeout: 15000 })
     await loginPage.submitButton.click()
 
     // Aguardar conteúdo do dashboard
@@ -184,22 +182,20 @@ test.describe('Login - Testes E2E Completos', () => {
     // Aguardar formulário estar pronto
     await expect(loginPage.emailField).toBeVisible({ timeout: 15000 })
 
-    // Preencher com pausas
+    // Preencher formulário
     await loginPage.fillEmail(DEMO.email)
-    await page.waitForTimeout(500)
     await loginPage.fillPassword(DEMO.password)
-    await page.waitForTimeout(500)
 
     // Aguardar botão e clicar
-    await expect(loginPage.submitButton).toBeEnabled({ timeout: 30000 })
+    await expect(loginPage.submitButton).toBeEnabled({ timeout: 15000 })
     await loginPage.submitButton.click()
 
     // Aguardar dashboard
-    await expect(page.locator(DASHBOARD_SELECTOR).first()).toBeVisible({ timeout: 45000 })
+    await expect(page.locator(DASHBOARD_SELECTOR).first()).toBeVisible({ timeout: 30000 })
 
     // Recarregar página e verificar que ainda está autenticado
     await page.reload()
-    await expect(page.locator(DASHBOARD_SELECTOR).first()).toBeVisible({ timeout: 30000 })
+    await expect(page.locator(DASHBOARD_SELECTOR).first()).toBeVisible({ timeout: 15000 })
   })
 
   test('deve exibir loading durante processo de login', async ({ page }) => {

@@ -276,7 +276,7 @@ createInertiaApp({
                 }
 
                 // Obtém business_id válido para isolamento
-                const businessId = auth?.business?.business_id ?? auth?.user?.business_id ?? null
+                const businessId = auth?.business?.business_id ?? auth?.user?.business_id ?? 0
                 const userId = auth?.user?.id || 'guest'
                 const fingerprint = `${businessId || 'anon'}:${userId}`
 
@@ -301,11 +301,9 @@ createInertiaApp({
                 const marketCatalog = useMarketVerticalsCatalog(pinia)
 
                 // Define business_id nos catalogs antes de hydration
-                if (businessId) {
-                    usersCatalog.setBusinessId(businessId)
-                    servicesCatalog.setBusinessId(businessId)
-                    marketCatalog.setBusinessId(businessId)
-                }
+                usersCatalog.setBusinessId(businessId)
+                servicesCatalog.setBusinessId(businessId)
+                marketCatalog.setBusinessId(businessId)
 
                 // Aguarda hydration antes de montar app com timeout de segurança
                 const hydrationStart = typeof performance !== 'undefined' ? performance.now() : Date.now()
