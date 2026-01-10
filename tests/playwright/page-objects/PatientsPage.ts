@@ -7,7 +7,7 @@ import { DEFAULT_TIMEOUTS } from '../utils/common-helpers';
  * Page Object para a página de Pacientes (/pacientes)
  */
 export class PatientsPage {
-  constructor(private page: Page) {}
+  constructor(private page: Page) { }
 
   /**
    * Navega para a página de pacientes
@@ -65,7 +65,16 @@ export class PatientsPage {
    */
   getSearchInput(): Locator {
     return this.page.locator(
-      'input[placeholder*="paciente"], input[placeholder*="patient"], [data-cy="search-input"]'
+      [
+        '[data-cy="patients-search-input"]',
+        '[data-cy="search-input"]',
+        'input[placeholder*="paciente" i]',
+        'input[placeholder*="pacientes" i]',
+        'input[placeholder*="patient" i]',
+        'input[placeholder*="patients" i]',
+        'input[placeholder*="buscar" i]',
+        'input[placeholder*="busca" i]',
+      ].join(', ')
     ).first();
   }
 
@@ -94,6 +103,8 @@ export class PatientsPage {
    */
   async search(query: string): Promise<void> {
     const searchInput = this.getSearchInput();
+    await searchInput.waitFor({ state: 'visible', timeout: DEFAULT_TIMEOUTS.element });
+    await searchInput.click();
     await searchInput.fill(query);
     await waitForInertiaNavigation(this.page);
   }
