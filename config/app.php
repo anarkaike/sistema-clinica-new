@@ -43,6 +43,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Disable Model Observers
+    |--------------------------------------------------------------------------
+    |
+    | When true, all Eloquent model observers will be disabled. This is useful
+    | for testing environments where observers can cause performance issues
+    | and unwanted side effects (emails, notifications, cache invalidation).
+    |
+    */
+
+    'disable_model_observers' => (bool) env('DISABLE_MODEL_OBSERVERS', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application URL
     |--------------------------------------------------------------------------
     |

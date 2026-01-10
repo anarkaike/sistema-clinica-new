@@ -136,6 +136,12 @@ class AppServiceProvider extends ServiceProvider
                 \App\Console\Commands\RequeueFinanceOutboxCommand::class,
             ]);
         }
+
+        // Desabilitar observers em ambiente de teste para melhor performance
+        if (config('app.env') === 'testing' && config('app.disable_model_observers', false)) {
+            return; // Pular registro de observers
+        }
+
         // Observers específicos (podem ter lógica customizada)
         \App\Models\AnamnesisAnswer::observe(\App\Observers\AnamnesisAnswerObserver::class);
         \App\Models\AnamnesisQuestionScope::observe(\App\Observers\AnamnesisQuestionScopeObserver::class);
