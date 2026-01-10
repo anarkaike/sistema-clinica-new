@@ -1,0 +1,122 @@
+import { APIRequestContext, Page } from '@playwright/test';
+import { createLogger } from './logger';
+
+const logger = createLogger('[API-AUTH]');
+
+const BASE_URL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:8000';
+
+/**
+ * Autenticação via API direta (bypass do frontend)
+ *
+ * Este helper faz login direto na API do Laravel, obtém o token
+ * e injeta no localStorage do navegador, evitando toda a lentidão
+ * do fluxo de login do frontend (Vue, Inertia, observers, etc).
+ *
+ * Fluxo:
+ * 1. POST /v1/auth/token (API Laravel)
+ * 2. Injeta token no localStorage
+ * 3. Navega para dashboard (já autenticado)
+ */
+export async function authenticateViaAPI(
+    page: Page,
+    request: APIRequestContext,
+    email: string = 'demo.admin@demo.teste',
+    password: string = 'Demo@123'
+): Promise<{ token: string; businessId: number; userId: number }> {
+    logger.info(`Autenticando via API: ${email}`);
+
+    // 1. Login via API (POST /api/v1/auth/token)
+    const loginResponse = await request.post(`${BASE_URL}/api/v1/auth/token`, {
+        data: {
+            email,
+            password,
+        },
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+        },
+        timeout: 30000,
+    });
+
+    if (!loginResponse.ok()) {
+        const errorText = await loginResponse.text();
+        throw new Error(`Falha no login via API: ${loginResponse.status()} - ${errorText}`);
+    }
+
+    const authData = await loginResponse.json();
+    const token = authData.token;
+    const user = authData.user;
+    const business = authData.business;
+    const membership = authData.membership;
+    const userId = user?.id;
+    const businessId = business?.business_id || user?.business_id;
+
+    if (!token || !userId) {
+        throw new Error('Token ou userId não retornado pela API');
+    }
+
+    if (!businessId) {
+        throw new Error('Business ID não encontrado. Verifique se o usuário tem membership.');
+    }
+
+    logger.info(`Token obtido via API - User ID: ${userId}, Business ID: ${businessId}`);
+
+    // 3. Navegar para qualquer página (para ter um contexto de navegador)
+    await page.goto(`${BASE_URL}/login`, { waitUntil: 'domcontentloaded', timeout: 15000 });
+
+    // 4. Injetar dados de autenticação no localStorage
+    await page.evaluate(({ token, user, business, membership }) => {
+        // Formato esperado pelo frontend (auth:session)
+        const sessionData = {
+            token,
+            user,
+            business,
+            membership,
+            authenticated: true,
+        };
+
+        window.localStorage.setItem('auth:session', JSON.stringify(sessionData));
+        window.localStorage.setItem('auth:token', token);
+    }, {
+        token,
+        user,
+        business,
+        membership,
+    });
+
+    logger.info('Dados de autenticação injetados no localStorage');
+
+    // 5. Navegar para dashboard (agora já autenticado)
+    await page.goto(`${BASE_URL}/dashboard`, { waitUntil: 'domcontentloaded', timeout: 15000 });
+    logger.info('Navegação para dashboard concluída');
+
+    // 6. Aguardar app Vue carregar
+    await page.waitForSelector('[data-cy="dashboard"]', { timeout: 10000 }).catch(() => {
+        logger.warn('Dashboard não carregou completamente, mas continuando...');
+    });
+
+    return {
+        token,
+        businessId,
+        userId,
+    };
+}
+
+/**
+ * Autenticação rápida para testes que precisam de role específica
+ */
+export async function authenticateWithRole(
+    page: Page,
+    request: APIRequestContext,
+    role: 'admin' | 'professional' | 'patient' = 'admin'
+): Promise<{ token: string; businessId: number; userId: number }> {
+    // Mapear roles para credenciais demo
+    const credentials = {
+        admin: { email: 'demo.admin@demo.teste', password: 'Demo@123' },
+        professional: { email: 'demo.professional@demo.teste', password: 'Demo@123' },
+        patient: { email: 'paciente.demo1@teste.com', password: 'Demo@123' },
+    };
+
+    const { email, password } = credentials[role];
+    return authenticateViaAPI(page, request, email, password);
+}

@@ -81,6 +81,7 @@ import { useFilterCounts }                from '@composables/useFilterCounts'
 import type { User }                      from '@modules/users/domain/model'
 import { useUserFilters }                 from '@/modules/users/composables/useUserFilters'
 import { useRemoveUser }                  from '@modules/users/data/queries'
+import { computed }                        from 'vue'
 
 const { t }                               = useI18n()
 const search                              = ref('')
@@ -108,6 +109,31 @@ const { filterCounts }                    = useFilterCounts({
   summaryKeyGenerator: (businessId, params) => keyToString(usersKeys.summary(businessId, params)),
   store,
   scopeFunction: scopeByBusiness
+})
+
+// 📊 Estatísticas Dinâmicas dos Usuários
+const usersStats = computed(() => {
+  const allUsers = Array.from(records.value.values())
+  const businessUsers = allUsers.filter(user => user.business_id === businessId.value)
+
+  const ativos = businessUsers.filter(user => user.is_active !== false).length
+  const inativos = businessUsers.filter(user => user.is_active === false).length
+  const profissionais = businessUsers.filter(user =>
+    user.role?.toLowerCase().includes('profissional') ||
+    user.role?.toLowerCase().includes('professional')
+  ).length
+  const recepcionistas = businessUsers.filter(user =>
+    user.role?.toLowerCase().includes('recepcionista') ||
+    user.role?.toLowerCase().includes('receptionist')
+  ).length
+
+  return {
+    ativos,
+    inativos,
+    profissionais,
+    recepcionistas,
+    total: businessUsers.length
+  }
 })
 
 const handleEditUser = (user: User) => {

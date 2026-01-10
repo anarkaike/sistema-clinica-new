@@ -5,6 +5,7 @@
     v-model:expandedMap="expanded"
     :showEditButton="true"
     :showDeleteButton="true"
+    :disableAnimation="true"
     :emptyState="{ title: t('users.empty.title', 'Nenhum usuário encontrado'), description: t('users.empty.description', 'Tente ajustar os filtros ou adicionar um novo usuário.'), icon: 'Users' }"
     @edit-click="editClick"
     @delete-click="deleteClick"

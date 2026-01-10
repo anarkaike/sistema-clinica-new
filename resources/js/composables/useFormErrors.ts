@@ -16,6 +16,8 @@ export interface FormErrorsState {
     clearAll: () => void
     fromZodError: (error: ZodError) => void
     fromApiError: (error: any) => void
+    getAllErrors: () => FieldError[]
+    getErrorSummary: () => string
 }
 
 /**
@@ -93,6 +95,23 @@ export function useFormErrors(): FormErrorsState {
         }
     }
 
+    const getAllErrors = (): FieldError[] => {
+        const allErrors: FieldError[] = []
+        errors.value.forEach((message, field) => {
+            allErrors.push({ field, message })
+        })
+        return allErrors
+    }
+
+    const getErrorSummary = (): string => {
+        const allErrors = getAllErrors()
+        if (allErrors.length === 0) return ''
+
+        return allErrors
+            .map(({ field, message }) => `• ${field}: ${message}`)
+            .join('\n')
+    }
+
     return {
         errors,
         hasErrors,
@@ -102,6 +121,8 @@ export function useFormErrors(): FormErrorsState {
         clearError,
         clearAll,
         fromZodError,
-        fromApiError
+        fromApiError,
+        getAllErrors,
+        getErrorSummary
     }
 }

@@ -10,12 +10,13 @@
         <slot name="empty-actions" />
       </template>
     </EmptyState>
-    <TransitionGroup name="list-item" tag="div" class="space-y-2.5" data-cy="list-items">
+    <TransitionGroup :name="disableAnimation ? '' : 'list-item'" tag="div" class="space-y-2.5" data-cy="list-items">
       <ListCardItem
         v-for="(item, idx) in items"
         :key="getKey(item, idx)"
         :expanded="!!localExpanded[getKey(item, idx)]"
         :deleting="props.deletingIds?.has(getKey(item, idx) as number) ?? false"
+        :disable-animation="props.disableAnimation"
         @update:expanded="val => onChildToggle(getKey(item, idx), val)"
       >
       <template #default>
@@ -68,6 +69,7 @@ interface ListCardProps<T> {
   showDeleteButton?: boolean;
   showViewButton?: boolean;
   showDashboardButton?: boolean;
+  disableAnimation?: boolean;
 }
 
 const props = defineProps<ListCardProps<T>>()

@@ -17,6 +17,7 @@ import { pinia } from '@/stores'
 import { useCreateUser, useUpdateUser } from '../data/queries'
 import { storeToRefs } from 'pinia'
 import { useFormErrors } from '@/composables/useFormErrors'
+import { useValidationNotification } from '@/composables/useValidationNotification'
 
 const props = defineProps({
   editingEntity: { type: Object, default: null },
@@ -24,6 +25,7 @@ const props = defineProps({
 const emit = defineEmits(['close'])
 
 const formErrors = useFormErrors()
+const validationNotification = useValidationNotification()
 
 // Prover formErrors para componentes filhos
 provide('formErrors', formErrors)
@@ -51,12 +53,12 @@ const form = ref<User>({
   business_id: Number(editingEntity.value?.business_id || businessId.value) || 0,
   name: editingEntity.value?.name || '',
   email: editingEntity.value?.email || '',
-  password: null,
-  password_confirmation: null,
+  password: '',
+  password_confirmation: '',
   phone: editingEntity.value?.phone || null,
   full_name: editingEntity.value?.full_name || null,
   cpf: editingEntity.value?.cpf || null,
-  birth_date: editingEntity.value?.birth_date || null,
+  birth_date: editingEntity.value?.birth_date || '',
   avatar_url: editingEntity.value?.avatar_url || null,
   is_active: editingEntity.value?.is_active !== undefined ? editingEntity.value.is_active : true,
   role: editingEntity.value?.role || null,
@@ -68,20 +70,20 @@ watch(editingEntity, (user) => {
     form.value = {
       ...(user as any),
       id: Number((user as any)?.id ?? 0),
-      password: null,
-      password_confirmation: null,
+      password: '',
+      password_confirmation: '',
     } as User
   } else {
     form.value = {
       id: 0,
       name: '',
       email: '',
-      password: null,
-      password_confirmation: null,
+      password: '',
+      password_confirmation: '',
       phone: null,
       full_name: null,
       cpf: null,
-      birth_date: null,
+      birth_date: '',
       avatar_url: null,
       is_active: true,
       role: null,
@@ -128,7 +130,26 @@ const submit = () => {
           clearEditingEntity()
         },
         onError: (error) => {
+          // Verificar se é erro de validação Zod (frontend)
+          if (error?.issues) {
+            formErrors.fromZodError(error)
+            const allErrors = formErrors.getAllErrors()
+            validationNotification.showValidationErrors(allErrors, {
+              title: '❌ Erro de Validação (Frontend)',
+              persistent: true
+            })
+            return
+          }
+
+          // Erro da API (backend)
           formErrors.fromApiError(error)
+          const allErrors = formErrors.getAllErrors()
+          if (allErrors.length > 0) {
+            validationNotification.showValidationErrors(allErrors, {
+              title: '❌ Erro ao Atualizar Usuário (Backend)',
+              persistent: true
+            })
+          }
         }
       }
     )
@@ -139,7 +160,26 @@ const submit = () => {
         clearEditingEntity()
       },
       onError: (error) => {
+        // Verificar se é erro de validação Zod (frontend)
+        if (error?.issues) {
+          formErrors.fromZodError(error)
+          const allErrors = formErrors.getAllErrors()
+          validationNotification.showValidationErrors(allErrors, {
+            title: '❌ Erro de Validação (Frontend)',
+            persistent: true
+          })
+          return
+        }
+
+        // Erro da API (backend)
         formErrors.fromApiError(error)
+        const allErrors = formErrors.getAllErrors()
+        if (allErrors.length > 0) {
+          validationNotification.showValidationErrors(allErrors, {
+            title: '❌ Erro ao Criar Usuário (Backend)',
+            persistent: true
+          })
+        }
       }
     })
   }
