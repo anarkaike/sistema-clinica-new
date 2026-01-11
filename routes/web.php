@@ -124,17 +124,20 @@ Route::post('/login', function () {
     Log::info('Login attempt (Web)', ['username' => request('username'), 'slug' => request('slug')]);
 
     $data = request()->validate([
-        'username' => ['required', 'email'],
-        'password' => ['required', 'string'],
-        'slug' => ['nullable', 'string'],
+        'email' => 'required|email',
+        'password' => 'required',
+        'slug' => 'nullable|string',
     ]);
 
-    $user = User::query()->where('email', $data['username'])->first();
+    // Otimização: Select específico para reduzir overhead
+    $user = User::select('id', 'name', 'email', 'password')
+        ->where('email', $data['email'])
+        ->first();
 
     if (!$user) {
-        Log::warning('Login failed: user not found', ['username' => $data['username']]);
+        Log::warning('Login failed: user not found', ['username' => $data['email']]);
     } elseif (! Hash::check($data['password'], (string) ($user->password))) {
-        Log::warning('Login failed: invalid password', ['username' => $data['username']]);
+        Log::warning('Login failed: invalid password', ['username' => $data['email']]);
     } else {
         Log::info('Login success', ['user_id' => $user->id]);
     }

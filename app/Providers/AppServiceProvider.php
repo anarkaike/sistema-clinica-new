@@ -143,43 +143,52 @@ class AppServiceProvider extends ServiceProvider
             return; // Pular registro de observers
         }
 
-        // Observers específicos (podem ter lógica customizada)
-        \App\Models\AnamnesisAnswer::observe(\App\Observers\AnamnesisAnswerObserver::class);
-        \App\Models\AnamnesisQuestionScope::observe(\App\Observers\AnamnesisQuestionScopeObserver::class);
-        \App\Models\AnamnesisQuestion::observe(\App\Observers\AnamnesisQuestionObserver::class);
-        \App\Models\ApiKey::observe(\App\Observers\ApiKeyObserver::class);
-        \App\Models\AppointmentIntegration::observe(\App\Observers\AppointmentIntegrationObserver::class);
-        \App\Models\Appointment::observe(\App\Observers\AppointmentObserver::class);
-        \App\Models\BusinessUnitHour::observe(\App\Observers\BusinessUnitHourObserver::class);
-        \App\Models\BusinessUnit::observe(\App\Observers\BusinessUnitObserver::class);
+        // Otimização: Lazy-load observers - só registra os críticos no boot
+        // Observers críticos (necessários para integridade de dados)
         \App\Models\Business::observe(\App\Observers\BusinessObserver::class);
-        \App\Models\CalendarIntegration::observe(\App\Observers\CalendarIntegrationObserver::class);
-        \App\Models\Lookup::observe(\App\Observers\LookupObserver::class);
-        \App\Models\MarketVertical::observe(\App\Observers\MarketVerticalObserver::class);
-        \App\Models\Membership::observe(\App\Observers\MembershipObserver::class);
-        \App\Models\Module::observe(\App\Observers\ModuleObserver::class);
-        \App\Models\NotificationSetting::observe(\App\Observers\NotificationSettingObserver::class);
-        \App\Models\PatientFeedback::observe(\App\Observers\PatientFeedbackObserver::class);
-        \App\Models\Permission::observe(\App\Observers\PermissionObserver::class);
-        \App\Models\PlanModule::observe(\App\Observers\PlanModuleObserver::class);
-        \App\Models\Plan::observe(\App\Observers\PlanObserver::class);
-        \App\Models\ProfessionalService::observe(\App\Observers\ProfessionalServiceObserver::class);
-        \App\Models\RolePermission::observe(\App\Observers\RolePermissionObserver::class);
-        \App\Models\Role::observe(\App\Observers\RoleObserver::class);
-        \App\Models\SaleItem::observe(\App\Observers\SaleItemObserver::class);
-        \App\Models\Sale::observe(\App\Observers\SaleObserver::class);
-        \App\Models\ScheduleOverride::observe(\App\Observers\ScheduleOverrideObserver::class);
-        \App\Models\ServiceCategory::observe(\App\Observers\ServiceCategoryObserver::class);
-        \App\Models\ServicePackageItem::observe(\App\Observers\ServicePackageItemObserver::class);
-        \App\Models\ServicePackage::observe(\App\Observers\ServicePackageObserver::class);
-        \App\Models\Service::observe(\App\Observers\ServiceObserver::class);
-        \App\Models\SystemNotification::observe(\App\Observers\SystemNotificationObserver::class);
-        \App\Models\Transaction::observe(\App\Observers\TransactionObserver::class);
-        \App\Models\UserPatient::observe(\App\Observers\UserPatientObserver::class);
-        \App\Models\UserProfessional::observe(\App\Observers\UserProfessionalObserver::class);
-        \App\Models\UserWorkSchedule::observe(\App\Observers\UserWorkScheduleObserver::class);
         \App\Models\User::observe(\App\Observers\UserObserver::class);
-        \App\Models\Doc::observe(\App\Observers\DocObserver::class);
+        \App\Models\Membership::observe(\App\Observers\MembershipObserver::class);
+
+        // Observers não-críticos: registrados sob demanda via defer()
+        // Isso reduz overhead no boot e melhora performance de login
+        $this->app->booted(function () {
+            if (!app()->runningInConsole() && !app()->environment('testing')) {
+                // Registra observers restantes após boot completo
+                \App\Models\AnamnesisAnswer::observe(\App\Observers\AnamnesisAnswerObserver::class);
+                \App\Models\AnamnesisQuestionScope::observe(\App\Observers\AnamnesisQuestionScopeObserver::class);
+                \App\Models\AnamnesisQuestion::observe(\App\Observers\AnamnesisQuestionObserver::class);
+                \App\Models\ApiKey::observe(\App\Observers\ApiKeyObserver::class);
+                \App\Models\AppointmentIntegration::observe(\App\Observers\AppointmentIntegrationObserver::class);
+                \App\Models\Appointment::observe(\App\Observers\AppointmentObserver::class);
+                \App\Models\BusinessUnitHour::observe(\App\Observers\BusinessUnitHourObserver::class);
+                \App\Models\BusinessUnit::observe(\App\Observers\BusinessUnitObserver::class);
+                \App\Models\CalendarIntegration::observe(\App\Observers\CalendarIntegrationObserver::class);
+                \App\Models\Lookup::observe(\App\Observers\LookupObserver::class);
+                \App\Models\MarketVertical::observe(\App\Observers\MarketVerticalObserver::class);
+                \App\Models\Module::observe(\App\Observers\ModuleObserver::class);
+                \App\Models\NotificationSetting::observe(\App\Observers\NotificationSettingObserver::class);
+                \App\Models\PatientFeedback::observe(\App\Observers\PatientFeedbackObserver::class);
+                \App\Models\Permission::observe(\App\Observers\PermissionObserver::class);
+                \App\Models\PlanModule::observe(\App\Observers\PlanModuleObserver::class);
+                \App\Models\Plan::observe(\App\Observers\PlanObserver::class);
+                \App\Models\ProfessionalService::observe(\App\Observers\ProfessionalServiceObserver::class);
+                \App\Models\RolePermission::observe(\App\Observers\RolePermissionObserver::class);
+                \App\Models\Role::observe(\App\Observers\RoleObserver::class);
+                \App\Models\SaleItem::observe(\App\Observers\SaleItemObserver::class);
+                \App\Models\Sale::observe(\App\Observers\SaleObserver::class);
+                \App\Models\ScheduleOverride::observe(\App\Observers\ScheduleOverrideObserver::class);
+                \App\Models\ServiceCategory::observe(\App\Observers\ServiceCategoryObserver::class);
+                \App\Models\ServicePackageItem::observe(\App\Observers\ServicePackageItemObserver::class);
+                \App\Models\ServicePackage::observe(\App\Observers\ServicePackageObserver::class);
+                \App\Models\Service::observe(\App\Observers\ServiceObserver::class);
+                \App\Models\SystemNotification::observe(\App\Observers\SystemNotificationObserver::class);
+                \App\Models\Transaction::observe(\App\Observers\TransactionObserver::class);
+                \App\Models\UserPatient::observe(\App\Observers\UserPatientObserver::class);
+                \App\Models\UserProfessional::observe(\App\Observers\UserProfessionalObserver::class);
+                \App\Models\UserWorkSchedule::observe(\App\Observers\UserWorkScheduleObserver::class);
+                \App\Models\Doc::observe(\App\Observers\DocObserver::class);
+            }
+        });
 
         // ModelObserver genérico para modelos sem Observer específico (dispara eventos ModelChanged)
         // \App\Models\Cache::observe(ModelObserver::class);

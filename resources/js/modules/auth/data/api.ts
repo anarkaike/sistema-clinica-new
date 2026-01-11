@@ -1,7 +1,7 @@
 import { postJSON, getJSON } from '@services/http'
 
-export async function login(p: { username: string; password: string }) {
-  const res = await postJSON('/v1/auth/token', { email: p.username, password: p.password })
+export async function login(p: { email: string; password: string }) {
+  const res = await postJSON('/v1/auth/token', { email: p.email, password: p.password })
   return (res as any)?.data ?? res
 }
 

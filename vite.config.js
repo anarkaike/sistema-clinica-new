@@ -49,6 +49,41 @@ export default defineConfig({
       'dayjs/locale/de'
     ]
   },
+  build: {
+    // Otimização: Code splitting para reduzir bundle inicial
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          // Vendor chunks - bibliotecas grandes separadas
+          'vendor-vue': ['vue', '@inertiajs/vue3'],
+          'vendor-antd': ['ant-design-vue'],
+          'vendor-charts': ['vue3-apexcharts', 'apexcharts'],
+          'vendor-utils': ['dayjs', 'pinia'],
+          // Páginas grandes em chunks separados
+          'pages-agenda': [
+            './resources/js/Pages/Agenda/AgendaPage.vue',
+            './resources/js/Pages/Appointments/AppointmentsPage.vue'
+          ].filter(p => {
+            try { return require.resolve(p); } catch { return false; }
+          }),
+        },
+        // Nomes de chunk mais limpos
+        chunkFileNames: 'js/[name]-[hash].js',
+        entryFileNames: 'js/[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash].[ext]'
+      }
+    },
+    // Aumentar limite de warning para chunks grandes
+    chunkSizeWarningLimit: 1000,
+    // Minificação otimizada
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: true, // Remove console.log em produção
+        drop_debugger: true
+      }
+    }
+  },
   plugins: [
     laravel({
       input: ['resources/js/app.js'],
