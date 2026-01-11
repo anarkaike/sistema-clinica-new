@@ -128,16 +128,19 @@ test.describe('Componentes de Lookup E2E', () => {
   });
 
   test('Lookup filter persists after page reload', async ({ authenticatedPage }) => {
-    await authenticatedPage.goto('/users');
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.goto('/users', { waitUntil: 'domcontentloaded' });
+    await authenticatedPage.waitForLoadState('load', { timeout: 30000 });
 
     // Verifica que a página carregou
     const urlBefore = authenticatedPage.url();
     expect(urlBefore).toContain('/users');
 
+    // Aguarda um pouco para garantir que a página está estável
+    await authenticatedPage.waitForTimeout(1000);
+
     // Recarrega a página
-    await authenticatedPage.reload();
-    await authenticatedPage.waitForLoadState('networkidle');
+    await authenticatedPage.reload({ waitUntil: 'domcontentloaded' });
+    await authenticatedPage.waitForLoadState('load', { timeout: 30000 });
 
     // Verifica que ainda está na página de usuários
     const urlAfter = authenticatedPage.url();
