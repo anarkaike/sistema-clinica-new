@@ -121,18 +121,8 @@ async function submit()   {
       return
     }
     if ((session as any)?.token) {
+      // Otimização: Usar dados da resposta de login diretamente, sem getSessionContext()
       store.setSession(session as any)
-      try {
-        const bid = Number(((session as any)?.business?.business_id) ?? ((session as any)?.user?.business_id) ?? 0) || undefined
-        const ctx = await getSessionContext(bid)
-        const u = (ctx as any)?.user || null
-        const biz = (ctx as any)?.business || null
-        const bu = (ctx as any)?.business_unit || null
-        const mem = (ctx as any)?.membership || null
-        const business = biz && (biz.business_id != null) ? { business_id: Number(biz.business_id), name: biz.name } : undefined
-        const businessUnit = bu && (bu.business_unit_id != null) ? { business_unit_id: Number(bu.business_unit_id), business_id: Number(bu.business_id ?? u?.business_id ?? 0), name: bu.name } : undefined
-        store.setSession({ user: u, business, businessUnit, membership: mem } as any)
-      } catch {}
       try {
         const bizStore = useBusinessesCatalog(pinia)
         const buStore  = useBusinessUnitsCatalog(pinia)

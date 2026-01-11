@@ -182,6 +182,40 @@
               <DensitySegmentedButtons />
             </div>
 
+            <!-- Exemplos de teste do novo FieldChoice segmented -->
+            <div>
+              <p class="text-xs text-neutral-500 mb-2">Teste: Segmented Single Selection</p>
+              <FormField
+                id="test-segmented-single"
+                label="Opções Únicas"
+                type="segmented"
+                :multiple="false"
+                :options="[
+                  { value: 'option1', label: 'Opção 1' },
+                  { value: 'option2', label: 'Opção 2' },
+                  { value: 'option3', label: 'Opção 3' }
+                ]"
+                v-model:value="testSegmentedSingle"
+              />
+            </div>
+
+            <div>
+              <p class="text-xs text-neutral-500 mb-2">Teste: Segmented Multiple Selection</p>
+              <FormField
+                id="test-segmented-multiple"
+                label="Opções Múltiplas"
+                type="segmented"
+                :multiple="true"
+                :options="[
+                  { value: 'multi1', label: 'Multi 1' },
+                  { value: 'multi2', label: 'Multi 2' },
+                  { value: 'multi3', label: 'Multi 3' },
+                  { value: 'multi4', label: 'Multi 4' }
+                ]"
+                v-model:value="testSegmentedMultiple"
+              />
+            </div>
+
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div class="flex-1">
                 <p class="text-xs text-neutral-500 mb-1">{{ t('profile.preferences.localeLabel') }}</p>
@@ -281,6 +315,10 @@ const localeStore = pinia ? useLocaleStore() : null
 const loadingContext = ref(false)
 const context = ref({})
 const lastSyncedAt = ref(null)
+
+// Variáveis de teste para os novos campos segmented
+const testSegmentedSingle = ref('option2')
+const testSegmentedMultiple = ref(['multi1', 'multi3'])
 
 const PREFS_KEY = 'profile:notificationPrefs'
 const notificationPrefs = reactive(loadNotificationPrefs())
