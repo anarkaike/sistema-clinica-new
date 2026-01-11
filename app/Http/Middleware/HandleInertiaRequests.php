@@ -55,16 +55,29 @@ class HandleInertiaRequests extends Middleware
         try {
             $tenant = \App\Services\TenantContext::fromRequest($request);
             $businessId = $tenant->businessId();
-            
+
             if ($businessId) {
-                $business = \App\Models\Business::find($businessId);
-                if ($business) {
-                    $branding = [
-                        'name' => $business->name,
-                        'slug' => $business->slug,
-                        'logo' => $business->images['logo'] ?? null,
-                        'colors' => $business->colors ?? [],
-                    ];
+                // Otimização: Cachear branding em sessão para evitar query em toda página
+                $cachedBranding = $request->session()->get('cached_branding');
+                $cachedBrandingId = $request->session()->get('cached_branding_id');
+
+                // Só busca se não tem cache ou mudou de business
+                if (!$cachedBranding || $cachedBrandingId !== $businessId) {
+                    $business = \App\Models\Business::select('name', 'slug', 'images', 'colors')
+                        ->find($businessId);
+
+                    if ($business) {
+                        $branding = [
+                            'name' => $business->name,
+                            'slug' => $business->slug,
+                            'logo' => $business->images['logo'] ?? null,
+                            'colors' => $business->colors ?? [],
+                        ];
+                        $request->session()->put('cached_branding', $branding);
+                        $request->session()->put('cached_branding_id', $businessId);
+                    }
+                } else {
+                    $branding = $cachedBranding;
                 }
             }
         } catch (\Throwable $e) {
@@ -72,7 +85,7 @@ class HandleInertiaRequests extends Middleware
         }
 
         $user = $request->session()->get('user');
-        
+
         // Inject current business context into user object if available
         if ($user && $branding && isset($businessId) && $businessId) {
             // Ensure user is array

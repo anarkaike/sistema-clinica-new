@@ -36,12 +36,22 @@ class TenantRequestContext
                 \Illuminate\Support\Facades\Config::set('session.cookie', 'sess_business_'.$businessId);
                 $session = $request->session();
                 $session->put('business_id', $businessId);
+
+                // Otimização: Cachear business_locale em sessão para evitar query em toda requisição
                 try {
-                    if (! $session->get('business_locale')) {
-                        $row = \Illuminate\Support\Facades\DB::table('businesses')->select('locale')->where('business_id', $businessId)->first();
+                    $cachedLocale = $session->get('business_locale');
+                    $cachedBusinessId = $session->get('cached_business_locale_id');
+
+                    // Só busca se não tem cache ou mudou de business
+                    if (!$cachedLocale || $cachedBusinessId !== $businessId) {
+                        $row = \Illuminate\Support\Facades\DB::table('businesses')
+                            ->select('locale')
+                            ->where('business_id', $businessId)
+                            ->first();
                         $loc = $row?->locale ?? null;
                         if (is_string($loc) && $loc !== '') {
                             $session->put('business_locale', $loc);
+                            $session->put('cached_business_locale_id', $businessId);
                         }
                     }
                 } catch (\Throwable $e) {
