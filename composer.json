@@ -9,7 +9,7 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.4",
         "inertiajs/inertia-laravel": "^2.0",
         "laravel-lang/lang": "^15.26",
         "laravel-lang/models": "^1.5",
@@ -23,6 +23,7 @@
         "minishlink/web-push": "^10.0",
         "predis/predis": "^3.3",
         "spatie/laravel-data": "^4.1",
+        "spiritix/lada-cache": "^6.0",
         "tailflow/laravel-orion": "^2.23"
     },
     "require-dev": {
@@ -63,11 +64,11 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently --restart-tries -1 --restart-after 2000 -c \"#93c5fd,#c4b5fd,#fbbf24,#f472b6\" \"php artisan serve --host=0.0.0.0 --port=8000\" \"php artisan queue:listen --tries=1\" \"npm run dev -- --host 0.0.0.0 --port 5173\" \"npm run ai:watch\" --names=server,queue,vite,watch --kill-others-on-fail"
+            "npx concurrently --restart-tries -1 --restart-after 2000 -c \"#93c5fd,#c4b5fd,#fbbf24\" \"php artisan serve --host=0.0.0.0 --port=8000\" \"php artisan queue:listen --tries=1\" \"npm run dev -- --host 0.0.0.0 --port 5173\" --names=server,queue,vite --kill-others-on-fail"
         ],
         "dev:test": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently --restart-tries -1 --restart-after 2000 -c \"#93c5fd,#c4b5fd,#fbbf24\" \"php artisan serve --host=0.0.0.0 --port=8000 --env=testing\" \"php artisan queue:listen --tries=1 --env=testing\" \"npm run dev -- --host 0.0.0.0 --port 5173\" --names=server,queue,vite --kill-others-on-fail"
+            "npx concurrently --restart-tries -1 --restart-after 2000 -c \"#93c5fd,#c4b5fd\" \"php artisan serve --host=0.0.0.0 --port=8000 --env=testing\" \"php artisan queue:listen --tries=1 --env=testing\" \"npm run dev -- --host 0.0.0.0 --port 5173\" --names=server,queue,vite --kill-others-on-fail"
         ],
         "dev-backend": [
             "npx concurrently -c \"#93c5fd,#c4b5fd\" \"php artisan serve --host=0.0.0.0 --port=8000\" \"php artisan queue:listen --tries=1\" --names=server,queue --kill-others"
