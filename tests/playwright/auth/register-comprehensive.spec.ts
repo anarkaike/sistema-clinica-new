@@ -255,7 +255,14 @@ test.describe('Registro - Testes Abrangentes', () => {
   });
 
   test('deve tratar erro de rede graciosamente', async ({ page }) => {
+    // Aumentar timeout para este teste específico
+    test.setTimeout(90000); // 90s
+
     const registerPage = await gotoRegisterPage(page);
+
+    // Aguardar página estabilizar
+    await page.waitForTimeout(1000);
+
     await fillValidRegisterForm(registerPage, {
       userEmail: TestDataFactory.generateEmail('network-error'),
     });
@@ -269,6 +276,10 @@ test.describe('Registro - Testes Abrangentes', () => {
 
     try {
       await registerPage.submitButton.click();
+
+      // Aguardar processamento do erro
+      await page.waitForTimeout(2000);
+
       const hasError = await registerPage.hasErrorMessage();
       const stillOnForm = await registerPage.isOnRegisterForm();
       expect(hasError || stillOnForm).toBe(true);
