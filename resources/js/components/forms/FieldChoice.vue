@@ -3,9 +3,12 @@
     <!-- Grupo de botões segmentados (single ou multiple) -->
     <template v-if="type === 'segmented'">
       <div class="segmented-button-group">
-        <button
+        <GlobalButton
           v-for="(opt, index) in options"
           :key="opt.value"
+          :label="opt.label"
+          :icon="opt.icon"
+          :icon-position="opt.iconPosition || 'left'"
           :class="[
             'segmented-button',
             {
@@ -15,10 +18,11 @@
             }
           ]"
           :disabled="opt.disabled"
+          :appearance="isActive(opt.value) ? 'solid' : 'soft'"
+          :color="isActive(opt.value) ? 'primary' : 'neutral'"
+          size="sm"
           @click="handleToggle(opt.value)"
-        >
-          {{ opt.label }}
-        </button>
+        />
       </div>
     </template>
 
@@ -39,6 +43,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useAttrs } from 'vue'
+import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 const attrs = useAttrs()
 const props = defineProps({
   type: { type: String, default: 'radio' }, // 'radio' | 'checkbox' | 'segmented'
@@ -106,51 +111,61 @@ const directionClass = computed(() => props.direction === 'vertical' ? 'flex fle
 
 .segmented-button {
   flex: 1 1 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
+  border-radius: 0 !important;
+  margin: 0 !important;
   min-width: 110px;
-  padding: 0.5rem 1rem;
-  border: none;
-  background-color: transparent;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #475467;
-  cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
-  border-radius: 0;
 }
 
 .segmented-button:first-child {
-  border-top-left-radius: 999px;
-  border-bottom-left-radius: 999px;
+  border-top-left-radius: 999px !important;
+  border-bottom-left-radius: 999px !important;
 }
 
 .segmented-button:last-child {
-  border-top-right-radius: 999px;
-  border-bottom-right-radius: 999px;
-}
-
-.segmented-button:not(.segmented-button--active) {
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  color: #6b7280;
+  border-top-right-radius: 999px !important;
+  border-bottom-right-radius: 999px !important;
 }
 
 .segmented-button + .segmented-button {
   border-left: 1px solid #e5e7eb;
+  margin-left: -1px !important;
 }
 
-.segmented-button:focus-visible {
-  outline: 2px solid rgba(124, 58, 237, 0.35);
-  outline-offset: 2px;
+/* Ajustes para GlobalButton em modo segmented */
+.segmented-button :deep(.ant-btn) {
+  border-radius: 0 !important;
+  border-right: none !important;
+  border-left: 1px solid #e5e7eb !important;
+  margin: 0 !important;
 }
 
-.segmented-button--active {
-  background-color: #7c3aed;
-  color: #ffffff;
-  border: 1px solid #7c3aed;
+.segmented-button:first-child :deep(.ant-btn) {
+  border-top-left-radius: 999px !important;
+  border-bottom-left-radius: 999px !important;
+  border-left: 1px solid #e5e7eb !important;
+}
+
+.segmented-button:last-child :deep(.ant-btn) {
+  border-top-right-radius: 999px !important;
+  border-bottom-right-radius: 999px !important;
+  border-right: 1px solid #e5e7eb !important;
+}
+
+.segmented-button.segmented-button--active :deep(.ant-btn) {
+  background-color: #7c3aed !important;
+  border-color: #7c3aed !important;
+  color: #ffffff !important;
+}
+
+.segmented-button:not(.segmented-button--active) :deep(.ant-btn) {
+  background-color: #ffffff !important;
+  border-color: #e5e7eb !important;
+  color: #6b7280 !important;
+}
+
+.segmented-button:not(.segmented-button--active) :deep(.ant-btn:hover) {
+  background-color: #f8fafc !important;
+  border-color: #d1d5db !important;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -160,24 +175,20 @@ const directionClass = computed(() => props.direction === 'vertical' ? 'flex fle
     box-shadow: none;
   }
 
-  .segmented-button {
-    color: #cbd5f5;
-  }
-
   .segmented-button + .segmented-button {
     border-left: 1px solid #e5e7eb;
   }
 
-  .segmented-button:not(.segmented-button--active) {
-    background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    color: #6b7280;
+  .segmented-button:not(.segmented-button--active) :deep(.ant-btn) {
+    background-color: #ffffff !important;
+    border-color: #e5e7eb !important;
+    color: #6b7280 !important;
   }
 
-  .segmented-button--active {
-    background-color: #7c3aed;
-    color: #ffffff;
-    border: 1px solid #7c3aed;
+  .segmented-button.segmented-button--active :deep(.ant-btn) {
+    background-color: #7c3aed !important;
+    border-color: #7c3aed !important;
+    color: #ffffff !important;
   }
 }
 </style>

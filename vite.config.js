@@ -59,6 +59,8 @@ export default defineConfig({
           'vendor-antd': ['ant-design-vue'],
           'vendor-charts': ['vue3-apexcharts', 'apexcharts'],
           'vendor-utils': ['dayjs', 'pinia'],
+          'vendor-i18n': ['vue-i18n'],
+          'vendor-forms': ['vee-validate', '@vee-validate/zod'],
           // Páginas grandes em chunks separados
           'pages-agenda': [
             './resources/js/Pages/Agenda/AgendaPage.vue',
@@ -70,24 +72,44 @@ export default defineConfig({
         // Nomes de chunk mais limpos
         chunkFileNames: 'js/[name]-[hash].js',
         entryFileNames: 'js/[name]-[hash].js',
-        assetFileNames: 'assets/[name]-[hash].[ext]'
+        assetFileNames: (assetInfo) => {
+          const extType = assetInfo.name.split('.').at(1);
+          if (/png|jpe?g|svg|gif|tiff|bmp|ico/i.test(extType)) {
+            return `images/[name]-[hash][extname]`;
+          }
+          if (/woff|woff2/i.test(extType)) {
+            return `fonts/[name]-[hash][extname]`;
+          }
+          return `assets/[name]-[hash][extname]`;
+        }
       }
     },
     // Aumentar limite de warning para chunks grandes
-    chunkSizeWarningLimit: 1000,
+    chunkSizeWarningLimit: 1500,
     // Minificação otimizada
     minify: 'terser',
     terserOptions: {
       compress: {
         drop_console: true, // Remove console.log em produção
         drop_debugger: true,
-        pure_funcs: ['console.log', 'console.info', 'console.debug']
+        pure_funcs: ['console.log', 'console.info', 'console.debug'],
+        // Otimizações adicionais
+        dead_code: true,
+        unused: true,
+        passes: 2
+      },
+      mangle: {
+        safari10: true
       }
     },
     // Otimização adicional
     cssCodeSplit: true,
     sourcemap: false, // Desabilitar sourcemaps em produção
     reportCompressedSize: false, // Mais rápido
+    // Target moderno para melhor otimização
+    target: 'esnext',
+    // Compactar CSS
+    cssMinify: true,
   },
   plugins: [
     laravel({
