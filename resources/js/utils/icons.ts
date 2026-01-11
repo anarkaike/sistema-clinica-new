@@ -43,7 +43,6 @@ import {
     // Settings & Config
     Settings,
     Sliders,
-    Tool,
     Wrench,
 
     // Files & Documents
@@ -152,7 +151,6 @@ export const icons = {
     // Settings & Config
     Settings,
     Sliders,
-    Tool,
     Wrench,
 
     // Files & Documents
