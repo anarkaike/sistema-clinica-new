@@ -40,6 +40,7 @@
           type="segmented"
           :options="options"
           :multiple="multiple"
+          :icon-only="iconOnly"
           v-bind="attrs"
         />
       </template>
@@ -102,6 +103,7 @@ const props = defineProps({
   phoneMask: { type: String, default: 'br' },
   error: { type: String, default: undefined },
   multiple: { type: Boolean, default: false }, // Para segmented: permite múltipla seleção
+  iconOnly: { type: Boolean, default: false }, // Para segmented: apenas ícones (sem labels)
 })
 const emit = defineEmits(['update:value','change'])
 

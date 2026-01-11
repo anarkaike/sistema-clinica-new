@@ -164,55 +164,32 @@
           <div class="space-y-6">
             <div>
               <p class="text-xs text-neutral-500 mb-2">{{ t('profile.preferences.appearanceLabel') }}</p>
-              <div class="appearance-segmented">
-                <button
-                  v-for="mode in appearanceOptions"
-                  :key="mode"
-                  class="appearance-segmented__button"
-                  :class="{ 'appearance-segmented__button--active': appearance === mode }"
-                  @click="setAppearance(mode)"
-                >
-                  {{ t(`profile.preferences.appearance.options.${mode}`) }}
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <p class="text-xs text-neutral-500 mb-3">{{ t('profile.preferences.densityLabel') }}</p>
-              <DensitySegmentedButtons />
-            </div>
-
-            <!-- Exemplos de teste do novo FieldChoice segmented -->
-            <div>
-              <p class="text-xs text-neutral-500 mb-2">Teste: Segmented Single Selection (com ícones)</p>
               <FormField
-                id="test-segmented-single"
-                label="Opções Únicas"
+                id="appearance-mode"
                 type="segmented"
                 :multiple="false"
-                :options="[
-                  { value: 'option1', label: 'Compacto', icon: 'Minimize' },
-                  { value: 'option2', label: 'Normal', icon: 'Maximize' },
-                  { value: 'option3', label: 'Expandido', icon: 'Expand' }
-                ]"
-                v-model:value="testSegmentedSingle"
+                :options="appearanceOptions.map(mode => ({
+                  value: mode,
+                  label: t(`profile.preferences.appearance.options.${mode}`)
+                }))"
+                v-model:value="appearance"
+                @change="setAppearance"
               />
             </div>
 
             <div>
-              <p class="text-xs text-neutral-500 mb-2">Teste: Segmented Multiple Selection (com ícones)</p>
+              <p class="text-xs text-neutral-500 mb-3">{{ t('profile.preferences.densityLabel') }}</p>
               <FormField
-                id="test-segmented-multiple"
-                label="Opções Múltiplas"
+                id="density-mode"
                 type="segmented"
-                :multiple="true"
-                :options="[
-                  { value: 'multi1', label: 'Notificações', icon: 'Bell' },
-                  { value: 'multi2', label: 'Email', icon: 'Mail' },
-                  { value: 'multi3', label: 'SMS', icon: 'MessageSquare' },
-                  { value: 'multi4', label: 'Push', icon: 'Smartphone' }
-                ]"
-                v-model:value="testSegmentedMultiple"
+                :multiple="false"
+                :options="densityOptions.map(opt => ({
+                  value: opt.value,
+                  label: t(opt.labelKey),
+                  icon: opt.icon
+                }))"
+                :value="densityController?.setting.value"
+                @change="(value) => densityController?.set(value)"
               />
             </div>
 
@@ -296,17 +273,18 @@ import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
 import Icon from '@components/ui/Icon.vue'
 import TooltipInfo from '@components/ui/TooltipInfo.vue'
-import { useDensityProvider } from '@composables/layoutDensity'
+import { useDensityProvider, useDensityContext } from '@composables/layoutDensity'
 import { useAuthStore } from '@stores/auth'
 import { useThemeStore } from '@stores/theme'
 import { useLocaleStore } from '@stores/locale'
 import { getSessionContext } from '@/modules/auth/data/api'
-import DensitySegmentedButtons from '@components/ui/density/DensitySegmentedButtons.vue'
+import { densityOptions } from '@stores/density'
 import FormField from '@components/forms/FormField.vue'
 
 const { t } = useI18n()
 const page = usePage()
 const layoutDensity = useDensityProvider('ui:profileLayoutDensity', 'auto')
+const densityController = useDensityContext()
 
 const pinia = getActivePinia()
 const authStore = pinia ? useAuthStore() : null
@@ -316,10 +294,6 @@ const localeStore = pinia ? useLocaleStore() : null
 const loadingContext = ref(false)
 const context = ref({})
 const lastSyncedAt = ref(null)
-
-// Variáveis de teste para os novos campos segmented
-const testSegmentedSingle = ref('option2')
-const testSegmentedMultiple = ref(['multi1', 'multi3'])
 
 const PREFS_KEY = 'profile:notificationPrefs'
 const notificationPrefs = reactive(loadNotificationPrefs())
@@ -570,98 +544,6 @@ onMounted(() => {
 }
 .session-card {
   @apply flex gap-3 rounded-md border border-neutral-100 bg-white/60 dark:bg-slate-900/40 px-3 py-2 items-start;
-}
-.preference-pill {
-  @apply px-3 py-1.5 text-sm rounded-full border border-neutral-200 text-neutral-600 bg-neutral-50 hover:border-violet-200 hover:text-violet-600 transition;
-}
-.preference-pill--active {
-  @apply bg-violet-600 text-white border-violet-600 shadow-sm;
-}
-
-.appearance-segmented {
-  display: inline-flex;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  box-shadow: none;
-  overflow: hidden;
-}
-
-.appearance-segmented__button {
-  flex: 1 1 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  min-width: 110px;
-  padding: 0.5rem 1rem;
-  border: none;
-  background-color: transparent;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #475467;
-  cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
-  border-radius: 0;
-}
-
-.appearance-segmented__button:first-child {
-  border-top-left-radius: 999px;
-  border-bottom-left-radius: 999px;
-}
-
-.appearance-segmented__button:last-child {
-  border-top-right-radius: 999px;
-  border-bottom-right-radius: 999px;
-}
-
-.appearance-segmented__button:not(.appearance-segmented__button--active) {
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  color: #6b7280;
-}
-
-.appearance-segmented__button + .appearance-segmented__button {
-  border-left: 1px solid #e5e7eb;
-}
-
-.appearance-segmented__button:focus-visible {
-  outline: 2px solid rgba(124, 58, 237, 0.35);
-  outline-offset: 2px;
-}
-
-.appearance-segmented__button--active {
-  background-color: #7c3aed;
-  color: #ffffff;
-  border: 1px solid #7c3aed;
-}
-
-@media (prefers-color-scheme: dark) {
-  .appearance-segmented {
-    border: none;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .appearance-segmented__button {
-    color: #cbd5f5;
-  }
-
-  .appearance-segmented__button + .appearance-segmented__button {
-    border-left: 1px solid #e5e7eb;
-  }
-
-  .appearance-segmented__button:not(.appearance-segmented__button--active) {
-    background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    color: #6b7280;
-  }
-
-  .appearance-segmented__button--active {
-    background-color: #7c3aed;
-    color: #ffffff;
-    border: 1px solid #7c3aed;
-  }
 }
 .integration-item {
   @apply flex items-start justify-between gap-3 border border-neutral-100 rounded-md px-3 py-2;
