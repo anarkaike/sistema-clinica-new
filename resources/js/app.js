@@ -260,18 +260,29 @@ createInertiaApp({
             try {
                 const auth = useAuthStore(pinia)
 
+                // Otimização: Usar dados do Inertia props ao invés de nova requisição
                 // Se autenticado mas sem business/membership completo, busca contexto
                 if (auth.isAuthenticated && (!auth.business?.name || !auth.membership)) {
                     try {
-                        const bid = Number(auth?.user?.business_id ?? auth?.business?.business_id ?? 0) || undefined
-                        const ctx = await getSessionContext(bid)
-                        const u = (ctx || {}).user || null
-                        const biz = (ctx || {}).business || null
-                        const bu = (ctx || {}).business_unit || null
-                        const mem = (ctx || {}).membership || null
-                        const business = biz && (biz.business_id != null) ? { business_id: Number(biz.business_id), name: biz.name } : undefined
-                        const businessUnit = bu && (bu.business_unit_id != null) ? { business_unit_id: Number(bu.business_unit_id), business_id: Number(bu.business_id ?? u?.business_id ?? 0), name: bu.name } : undefined
-                        auth.setSession({ user: u, business, businessUnit, membership: mem })
+                        // Primeiro tenta usar dados já disponíveis via Inertia
+                        const inertiaAuth = props?.initialPage?.props?.auth
+                        if (inertiaAuth?.user && inertiaAuth.user.business_id) {
+                            // Dados já disponíveis, não precisa fazer requisição
+                            const u = inertiaAuth.user
+                            const business = u.business_id ? { business_id: Number(u.business_id), name: u.name } : undefined
+                            auth.setSession({ user: u, business, businessUnit: undefined, membership: undefined })
+                        } else {
+                            // Fallback: busca contexto apenas se realmente necessário
+                            const bid = Number(auth?.user?.business_id ?? auth?.business?.business_id ?? 0) || undefined
+                            const ctx = await getSessionContext(bid)
+                            const u = (ctx || {}).user || null
+                            const biz = (ctx || {}).business || null
+                            const bu = (ctx || {}).business_unit || null
+                            const mem = (ctx || {}).membership || null
+                            const business = biz && (biz.business_id != null) ? { business_id: Number(biz.business_id), name: biz.name } : undefined
+                            const businessUnit = bu && (bu.business_unit_id != null) ? { business_unit_id: Number(bu.business_unit_id), business_id: Number(bu.business_id ?? u?.business_id ?? 0), name: bu.name } : undefined
+                            auth.setSession({ user: u, business, businessUnit, membership: mem })
+                        }
                     } catch { }
                 }
 
@@ -305,30 +316,29 @@ createInertiaApp({
                 servicesCatalog.setBusinessId(businessId)
                 marketCatalog.setBusinessId(businessId)
 
-                // Aguarda hydration antes de montar app com timeout de segurança
-                const hydrationStart = typeof performance !== 'undefined' ? performance.now() : Date.now()
-                const hydrationPromise = Promise.all([
-                    usersCatalog.hydrate(businessId),
-                    servicesCatalog.hydrate(businessId),
-                    marketCatalog.hydrate(businessId)
-                ])
+                // Otimização: Montar app imediatamente, hydration em background
+                app.mount(el)
 
-                const timeoutPromise = new Promise((resolve) => {
-                    setTimeout(() => {
-                        console.warn('[App] Catalog hydration timeout, mounting anyway')
-                        resolve(null)
-                    }, 3000)
-                })
+                // Hydration em background após mount (não bloqueia renderização)
+                setTimeout(() => {
+                    const hydrationStart = typeof performance !== 'undefined' ? performance.now() : Date.now()
 
-                await Promise.race([hydrationPromise, timeoutPromise])
-
-                const hydrationTime = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - hydrationStart
-                if (hydrationTime > 1000) {
-                    console.warn(`[Performance] Catalog hydration took ${hydrationTime.toFixed(2)}ms`)
-                }
+                    Promise.all([
+                        usersCatalog.hydrate(businessId),
+                        servicesCatalog.hydrate(businessId),
+                        marketCatalog.hydrate(businessId)
+                    ]).then(() => {
+                        const hydrationTime = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - hydrationStart
+                        if (hydrationTime > 1000) {
+                            console.warn(`[Performance] Catalog hydration took ${hydrationTime.toFixed(2)}ms`)
+                        }
+                    }).catch((error) => {
+                        console.warn('[App] Catalog hydration failed:', error)
+                    })
+                }, 100)  // Pequeno delay para garantir que o mount complete primeiro
             } catch (error) {
                 console.error('Error initializing app:', error)
-            } finally {
+                // Monta mesmo com erro
                 app.mount(el)
             }
         }

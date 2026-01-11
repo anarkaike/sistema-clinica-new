@@ -37,10 +37,10 @@ const handleSelect = (value: DensitySetting) => {
 <style scoped>
 .density-segmented {
   display: inline-flex;
-  border: 1px solid rgba(226, 232, 240, 1);
+  border: none;
   border-radius: 999px;
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(226, 232, 240, 0.5);
+  background: transparent;
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -59,16 +59,17 @@ const handleSelect = (value: DensitySetting) => {
   color: #475467;
   cursor: pointer;
   transition: color 0.2s ease, background 0.2s ease;
+  border-radius: 999px;
 }
 
 .density-segmented__button:not(.density-segmented__button--active) {
-  background-color: transparent;
-  border: 1px solid #000000;
-  color: #000000;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #6b7280;
 }
 
 .density-segmented__button + .density-segmented__button {
-  border-left: 1px solid #000000;
+  border-left: 1px solid #e5e7eb;
 }
 
 .density-segmented__button:focus-visible {
@@ -93,9 +94,9 @@ const handleSelect = (value: DensitySetting) => {
 
 @media (prefers-color-scheme: dark) {
   .density-segmented {
-    border-color: rgba(30, 41, 59, 1);
-    background: rgba(15, 23, 42, 0.85);
-    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.9);
+    border: none;
+    background: transparent;
+    box-shadow: none;
   }
 
   .density-segmented__button {
@@ -103,13 +104,13 @@ const handleSelect = (value: DensitySetting) => {
   }
 
   .density-segmented__button + .density-segmented__button {
-    border-color: rgba(30, 41, 59, 1);
+    border-left: 1px solid #e5e7eb;
   }
 
   .density-segmented__button:not(.density-segmented__button--active) {
-    background-color: transparent;
-    border: 1px solid #000000;
-    color: #000000;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    color: #6b7280;
   }
 
   .density-segmented__button--active {
