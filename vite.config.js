@@ -80,9 +80,14 @@ export default defineConfig({
     terserOptions: {
       compress: {
         drop_console: true, // Remove console.log em produção
-        drop_debugger: true
+        drop_debugger: true,
+        pure_funcs: ['console.log', 'console.info', 'console.debug']
       }
-    }
+    },
+    // Otimização adicional
+    cssCodeSplit: true,
+    sourcemap: false, // Desabilitar sourcemaps em produção
+    reportCompressedSize: false, // Mais rápido
   },
   plugins: [
     laravel({

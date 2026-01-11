@@ -98,13 +98,13 @@ import frFR from 'ant-design-vue/es/locale/fr_FR';
 import itIT from 'ant-design-vue/es/locale/it_IT';
 import deDE from 'ant-design-vue/es/locale/de_DE';
 import 'ant-design-vue/dist/reset.css';
-import { createApp, h, watch } from 'vue';
+import { createApp, h, watch, defineAsyncComponent } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { pinia } from './stores';
 import { useAuthStore } from './stores/auth';
 import { useThemeStore } from './stores/theme';
-import VueApexCharts from 'vue3-apexcharts'
+// Otimização: Lazy load ApexCharts - só carrega quando necessário
 import '../css/apex-overrides.css'
 import '@vueup/vue-quill/dist/vue-quill.snow.css'
 import { setupVueQuery } from './app/bootstrap/queryClient'
@@ -244,7 +244,11 @@ createInertiaApp({
         }
         app.use(Antd)
         app.use(pinia);
-        app.component('apexchart', VueApexCharts)
+
+        // Otimização: Lazy load ApexCharts component
+        app.component('apexchart', defineAsyncComponent(() =>
+            import('vue3-apexcharts').then(m => m.default)
+        ))
         if (typeof window !== 'undefined') {
             window.Apex = {
                 theme: { monochrome: { enabled: false }, mode: 'light' },
