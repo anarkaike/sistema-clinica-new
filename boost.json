@@ -17,5 +17,7 @@
         "phpstorm",
         "vscode"
     ],
-    "guidelines": []
+    "guidelines": [],
+    "browser_logs": false,
+    "browser_logs_watcher": false
 }

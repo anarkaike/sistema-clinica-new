@@ -34,6 +34,15 @@
           />
         </div>
       </template>
+      <template v-else-if="type === 'segmented'">
+        <FieldChoice
+          v-model:value="model"
+          type="segmented"
+          :options="options"
+          :multiple="multiple"
+          v-bind="attrs"
+        />
+      </template>
       <template v-else>
         <FieldInput
           v-model:value="model"
@@ -65,6 +74,7 @@ import ImageUploadField from './ImageUploadField.vue'
 import IconPickerInput from './IconPickerInput.vue'
 import ColorPickerInput from './ColorPickerInput.vue'
 import FieldScale from './FieldScale.vue'
+import FieldChoice from './FieldChoice.vue'
 
 const attrs = useAttrs()
 
@@ -91,6 +101,7 @@ const props = defineProps({
   labelPosition: { type: String, default: null, validator: (value: string | null) => !value || ['top', 'bottom', 'left', 'right'].includes(value) },
   phoneMask: { type: String, default: 'br' },
   error: { type: String, default: undefined },
+  multiple: { type: Boolean, default: false }, // Para segmented: permite múltipla seleção
 })
 const emit = defineEmits(['update:value','change'])
 
