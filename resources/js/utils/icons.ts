@@ -15,6 +15,7 @@ import {
     ArrowRight,
     MoreVertical,
     MoreHorizontal,
+    GripVertical,
 
     // Actions
     Plus,
@@ -28,11 +29,21 @@ import {
     Copy,
     Check,
     RefreshCcw,
+    ArrowDown,
+    ArrowUp,
+    Clipboard,
+    ClipboardCopy,
+    Droplet,
+    ImagePlus,
+    Layers,
+    Layout,
+    LayoutGrid,
 
     // User & Auth
     User,
     Users,
     UserPlus,
+    UserRound,
     LogIn,
     LogOut,
     Lock,
@@ -44,6 +55,8 @@ import {
     Settings,
     Sliders,
     Wrench,
+    Scissors,
+    ClipboardList,
 
     // Files & Documents
     File,
@@ -76,6 +89,10 @@ import {
     Briefcase,
     CreditCard,
     DollarSign,
+    Store,
+    LayoutDashboard,
+    ReceiptText,
+    CircleDollarSign,
 
     // Status & Indicators
     AlertCircle,
@@ -84,10 +101,12 @@ import {
     CheckCircle,
     XCircle,
     Circle,
+    ShieldCheck,
 
     // Misc
     Eye,
     EyeOff,
+    EyeClosed,
     Star,
     Bookmark,
     Tag,
@@ -100,6 +119,8 @@ import {
     TrendingUp,
     TrendingDown,
     BarChart,
+    BarChart3,
+    LineChart,
     PieChart,
     Globe,
     MapPin,
@@ -107,6 +128,19 @@ import {
     ShoppingCart,
     Percent,
     Hash,
+    Loader,
+    Loader2,
+    Inbox,
+    Moon,
+    Sparkles,
+    Sun,
+    X,
+    ZoomIn,
+    Shapes,
+    HeartHandshake,
+    Rows,
+    Grid2X2,
+    Square,
 } from 'lucide-vue-next'
 
 // Exportar todos os ícones como objeto
@@ -123,6 +157,7 @@ export const icons = {
     ArrowRight,
     MoreVertical,
     MoreHorizontal,
+    GripVertical,
 
     // Actions
     Plus,
@@ -136,11 +171,21 @@ export const icons = {
     Copy,
     Check,
     RefreshCcw,
+    ArrowDown,
+    ArrowUp,
+    Clipboard,
+    ClipboardCopy,
+    Droplet,
+    ImagePlus,
+    Layers,
+    Layout,
+    LayoutGrid,
 
     // User & Auth
     User,
     Users,
     UserPlus,
+    UserRound,
     LogIn,
     LogOut,
     Lock,
@@ -152,6 +197,8 @@ export const icons = {
     Settings,
     Sliders,
     Wrench,
+    Scissors,
+    ClipboardList,
 
     // Files & Documents
     File,
@@ -184,6 +231,10 @@ export const icons = {
     Briefcase,
     CreditCard,
     DollarSign,
+    Store,
+    LayoutDashboard,
+    ReceiptText,
+    CircleDollarSign,
 
     // Status & Indicators
     AlertCircle,
@@ -192,10 +243,12 @@ export const icons = {
     CheckCircle,
     XCircle,
     Circle,
+    ShieldCheck,
 
     // Misc
     Eye,
     EyeOff,
+    EyeClosed,
     Star,
     Bookmark,
     Tag,
@@ -208,6 +261,8 @@ export const icons = {
     TrendingUp,
     TrendingDown,
     BarChart,
+    BarChart3,
+    LineChart,
     PieChart,
     Globe,
     MapPin,
@@ -215,6 +270,19 @@ export const icons = {
     ShoppingCart,
     Percent,
     Hash,
+    Loader,
+    Loader2,
+    Inbox,
+    Moon,
+    Sparkles,
+    Sun,
+    X,
+    ZoomIn,
+    Shapes,
+    HeartHandshake,
+    Rows,
+    Grid2X2,
+    Square,
 }
 
 // Type para autocomplete
