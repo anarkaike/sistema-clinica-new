@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Log;
-use App\Services\BusinessCacheService;
 
 Route::get('/', fn () => redirect('/login'));
 
@@ -23,7 +22,9 @@ $loginPageHandler = function ($slugOrDomain = null) {
     if (session()->has('token')) {
         // Se o usuário já está logado e acessou uma URL de tenant, verificamos se devemos trocar o contexto
         if ($slugOrDomain) {
-            $business = getCachedBusiness($slugOrDomain);
+            $business = \App\Models\Business::where(function ($q) use ($slugOrDomain) {
+                $q->where('slug', $slugOrDomain)->orWhere('domain', $slugOrDomain);
+            })->first();
 
             if ($business) {
                 $userEmail = session('user.email');
@@ -49,25 +50,27 @@ $loginPageHandler = function ($slugOrDomain = null) {
 
     // 0. Prioridade: Parâmetro da Rota (Slug ou Domínio)
     if ($slugOrDomain) {
-        $business = getCachedBusiness($slugOrDomain);
+        $business = \App\Models\Business::where(function ($q) use ($slugOrDomain) {
+            $q->where('slug', $slugOrDomain)->orWhere('domain', $slugOrDomain);
+        })->first();
     }
 
     // 1. Tentar por Header ou Query Param
     if (! $business) {
         if (request()->header('X-Tenant-Slug')) {
-            $business = getCachedBusiness(request()->header('X-Tenant-Slug'));
+            $business = \App\Models\Business::where('slug', request()->header('X-Tenant-Slug'))->first();
         } elseif (request()->header('X-Tenant-Domain')) {
-            $business = getCachedBusinessByDomain(request()->header('X-Tenant-Domain'));
+            $business = \App\Models\Business::where('domain', request()->header('X-Tenant-Domain'))->first();
         } elseif (request()->has('slug')) {
-            $business = getCachedBusiness(request('slug'));
+            $business = \App\Models\Business::where('slug', request('slug'))->first();
         } elseif (request()->has('domain')) {
-            $business = getCachedBusinessByDomain(request('domain'));
+            $business = \App\Models\Business::where('domain', request('domain'))->first();
         }
     }
 
     // 2. Tentar identificar o business pelo domínio (Host)
     if (! $business) {
-        $business = getCachedBusinessByDomain($host);
+        $business = \App\Models\Business::where('domain', $host)->first();
     }
 
     // 3. Se não encontrou, tentar pelo slug (subdomínio)
@@ -78,7 +81,7 @@ $loginPageHandler = function ($slugOrDomain = null) {
         if (count($parts) > 1) {
             $subdomain = $parts[0];
             if ($subdomain !== 'www') {
-                $business = getCachedBusiness($subdomain);
+                $business = \App\Models\Business::where('slug', $subdomain)->first();
             }
         }
     }
@@ -151,7 +154,9 @@ Route::post('/login', function () {
 
     // Se o slug foi enviado, resolvemos o business e setamos na sessão
     if (! empty($data['slug'])) {
-        $business = getCachedBusinessByIdentifier($data['slug']);
+        $business = \App\Models\Business::where(function ($q) use ($data) {
+            $q->where('slug', $data['slug'])->orWhere('domain', $data['slug']);
+        })->first();
 
         if ($business && $user->memberships()->where('business_id', $business->business_id)->exists()) {
             $sessionData['user']['business_id'] = $business->business_id;

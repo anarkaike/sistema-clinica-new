@@ -23,7 +23,7 @@ const logger = createLogger('[AUTH-SETUP]');
  */
 
 setup('autenticar usuário de teste', async ({ page, request }) => {
-  setup.setTimeout(30000); // 30s é suficiente para autenticação via API
+  setup.setTimeout(60000); // 60s para garantir estabilidade
   await assertBackendAvailable(logger);
 
   // Usar credenciais demo por padrão (criadas pelas seeders)

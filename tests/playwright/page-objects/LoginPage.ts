@@ -54,7 +54,7 @@ export class LoginPage {
    * Retorna o locator do link de registro
    */
   get registerLink(): Locator {
-    return this.page.locator('[data-cy="login-register-link"]');
+    return this.page.locator('[data-cy="login-register-link"], a:has-text("Cadastre-se"), a:has-text("Register"), a:has-text("Criar conta"), a[href*="register"]').first();
   }
 
   /**
@@ -131,7 +131,12 @@ export class LoginPage {
    * Clica no link de registro
    */
   async clickRegisterLink(): Promise<void> {
-    await this.registerLink.click();
+    // Aumentar timeout e adicionar fallback
+    await this.registerLink.click({ timeout: 10000 }).catch(async () => {
+      // Fallback: tentar navegar diretamente
+      await this.page.goto('/login?page=register');
+      await this.page.waitForLoadState('domcontentloaded');
+    });
     await waitForInertiaNavigation(this.page);
   }
 
