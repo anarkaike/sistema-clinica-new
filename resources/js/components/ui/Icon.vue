@@ -3,7 +3,8 @@
 </template>
 
 <script setup>
-import * as icons from 'lucide-vue-next'
+// Otimização: Usar importação seletiva de ícones
+import { icons } from '@utils/icons'
 import { computed } from 'vue'
 const props = defineProps({ name: { type: String, required: true } })
 const Resolved = computed(() => icons[props.name] || icons.Circle)
