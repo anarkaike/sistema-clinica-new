@@ -1,4 +1,55 @@
 {
-  "cookies": [],
-  "origins": []
+  "cookies": [
+    {
+      "name": "XSRF-TOKEN",
+      "value": "eyJpdiI6IkZkM05Ncml2U0x1VmI5RlRBWHBnOEE9PSIsInZhbHVlIjoiUFQyMUx5NTMzdTdWZ3RETE5Mb2Q5YThWbXRJc2FVTUpKN09keVVDMTFwWTNYcVpNS0gyK0lqMytlM1JoMld3VEEySGNoeDRPSTdrNHovdXU3UzcxSlV2RDFiVC8vVHdMem1mNE9FSHdnbzNuL1p1K3BsTm5ybjk2bkNvcnBNZmkiLCJtYWMiOiJmNDkxZDZiMDg4OWUwNTc2NWI4MTQ3OTg5NmIxNWE5NDczYzBlM2NjMDRhNmVhNjg4NDIyMTAwNTViMDdjYTZjIiwidGFnIjoiIn0%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1768096946.443452,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "laravel-session",
+      "value": "eyJpdiI6Ikp4a21UOHRtV2t3cUp6RG43ay93MFE9PSIsInZhbHVlIjoieU1wdUZHYnkvNTBBMUsrRnlKSVVYdEIxQVBWSXNTT1dNMU9xdk03RFh1N0w5Q20vbW55bklYeERQOG9uaGZwU3lzSHg3L3F4NUdVbnVRTmN6bWNlMnFlY0g4OXIxLzBzTGFETFkrYkFlcVhKUkcxTy9KdXVHRGtvdmZxRVp1c2siLCJtYWMiOiJkNjE1ZWNkNmM0NTdmNjgzMzUxZDlmYzFiMzMzZjkxMDczNzZkNTkwNmFmOGJkNmU0Zjg5NzVlYzQzNmY0MGQ4IiwidGFnIjoiIn0%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1768096946.443516,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "http://localhost:8000",
+      "localStorage": [
+        {
+          "name": "auth:session",
+          "value": "{\"token\":\"163|IQMaszjwM93Wx58jnPiQgnEEQ6a8NTdwx9tzFRUb76f17a31\",\"user\":{\"id\":490,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":1122,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":1122,\"name\":\"Huels Group 81830271-571b-4949-899b-eea40bb42109\",\"domain\":\"huels-group-81830271-571b-4949-899b-eea40bb42109-d3hr24\",\"slug\":\"huels-group-81830271-571b-4949-899b-eea40bb42109-l759gv\",\"colors\":[],\"images\":[]},\"membership\":{\"membership_id\":138,\"business_id\":1122,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"},\"authenticated\":true}"
+        },
+        {
+          "name": "userLocale",
+          "value": "pt-BR"
+        },
+        {
+          "name": "users",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "services",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "market_verticals",
+          "value": "{\"records\":[],\"order\":[],\"indexes\":[],\"summaries\":[]}"
+        },
+        {
+          "name": "auth:token",
+          "value": "163|IQMaszjwM93Wx58jnPiQgnEEQ6a8NTdwx9tzFRUb76f17a31"
+        }
+      ]
+    }
+  ]
 }
