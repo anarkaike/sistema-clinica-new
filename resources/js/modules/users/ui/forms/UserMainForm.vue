@@ -30,11 +30,11 @@
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
           <FormField
             id="phone"
-            name="phone"
-            :label="t('Phone')"
+            data-cy="user-form-phone"
+            :label="t('entities.user.phone.label')"
             v-model:value="localForm.phone"
             type="phone"
-            :phoneMask="'br'"
+            :phoneMask="'br_full'"
             :placeholder="t('Enter phone')"
             theme="light"
             :error="getFieldError('phone').value"
@@ -134,16 +134,36 @@
 </template>
 
 <style scoped>
-/* Corrigir apenas duplicação do campo telefone */
-:deep(input#form_item_phone) {
-  display: none !important;
-}
 
 /* Corrigir altura e largura APENAS das senhas */
 :deep(.grid.grid-cols-3 input[type="password"]) {
   height: 32px !important;
   min-height: 32px !important;
   width: 100% !important;
+}
+
+/* Solução para bug de autocomplete - campos com fundo branco */
+:deep(input:-webkit-autofill),
+:deep(input:-webkit-autofill:hover),
+:deep(input:-webkit-autofill:focus),
+:deep(input:-webkit-autofill:active) {
+  -webkit-box-shadow: 0 0 0 30px transparent inset !important;
+  -webkit-text-fill-color: #000 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+
+/* Remover fundo branco do telefone, senhas e email */
+:deep(.field-input-light),
+:deep(.field-input-light .ant-input),
+:deep(.ant-input-affix-wrapper.field-input-light) {
+  background-color: transparent !important;
+}
+
+/* Forçar transparência no wrapper do email */
+:deep(.ant-input-affix-wrapper) {
+  background-color: transparent !important;
 }
 </style>
 
@@ -152,15 +172,16 @@ import { ref, computed, watch, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormField from '@components/forms/FormField.vue'
 import { useListRoles } from '@/modules/roles/data/queries'
-import { useBusinessId } from '@/modules/business/composables/useBusinessId'
-import { useListLookups } from '@/modules/lookups/data/queries'
-import type { FormErrorsState } from '@/composables/useFormErrors'
+import { useBusinessesPage } from '@/modules/businesses/composables/useBusinessesPage'
+import { useLookupsByType } from '@/modules/lookups/data/queries'
+import type { FormErrorsState, FieldError } from '@/composables/useFormErrors'
 import { useUserStatusOptions } from '@/modules/users/data/lookups'
 import { useRolesCatalog } from '@/modules/roles/catalog/roles.store'
 import { storeToRefs } from 'pinia'
 import { pinia } from '@/stores'
 import { useAuthStore } from '@stores/auth'
 import { useEditingEntity } from '@composables/useEditingEntity'
+import type { User } from '@/modules/users/domain/model'
 
 const { t } = useI18n()
 const { editingEntity } = useEditingEntity()
@@ -177,7 +198,9 @@ const formErrors = inject<FormErrorsState>('formErrors', {
   clearError: () => {},
   clearAll: () => {},
   fromZodError: () => {},
-  fromApiError: () => {}
+  fromApiError: () => {},
+  getAllErrors: () => [],
+  getErrorSummary: () => ''
 })
 
 // Computed para obter erros de cada campo

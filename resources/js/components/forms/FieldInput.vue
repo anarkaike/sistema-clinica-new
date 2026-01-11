@@ -46,8 +46,9 @@
     :min-width="minWidth"
   />
   <FieldInputPhone
-    v-else-if="type==='phone'"
+    v-else-if="props.type==='phone'"
     v-model:value="model"
+    :id="id"
     :placeholder="placeholder"
     :disabled="disabled"
     :theme="theme"
@@ -74,7 +75,7 @@
     class="inline-block"
   />
   <input v-if="type === 'password'" type="password" :value="model" @input="e => { model = e.target.value; emit('update:value', e.target.value); emit('change', e.target.value) }" :placeholder="compProps.placeholder" :disabled="compProps.disabled" :class="inputClass" @keypress="handleKeypress" @paste="handlePaste" />
-  <component v-else-if="!isSelectWithIcon" :is="compName" v-model:value="model" v-bind="compProps" :class="inputClass" @keypress="handleKeypress" @paste="handlePaste">
+  <component v-else-if="!isSelectWithIcon && type !== 'phone'" :is="compName" v-model:value="model" v-bind="compProps" :class="inputClass" @keypress="handleKeypress" @paste="handlePaste">
     <template v-if="type==='textarea' && rows">
       <slot />
     </template>
@@ -90,7 +91,7 @@
   <div v-else class="relative">
     <Icon v-if="iconLeft" :name="iconLeft" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10" :class="iconClass" />
     <input v-if="type === 'password'" type="password" :value="model" @input="e => { model = e.target.value; emit('update:value', e.target.value); emit('change', e.target.value) }" :placeholder="compProps.placeholder" :disabled="compProps.disabled" :class="[inputClass, 'has-prefix-icon']" @keypress="handleKeypress" @paste="handlePaste" />
-  <component v-else :is="compName" v-model:value="model" v-bind="compProps" :class="[inputClass, 'has-prefix-icon']" @keypress="handleKeypress" @paste="handlePaste" />
+  <component v-else-if="type !== 'phone'" :is="compName" v-model:value="model" v-bind="compProps" :class="[inputClass, 'has-prefix-icon']" @keypress="handleKeypress" @paste="handlePaste" />
   </div>
 </template>
 
@@ -238,6 +239,7 @@ const compName = computed(() => {
     'date-year': 'a-date-picker',
     autocomplete: 'a-auto-complete',
     select: 'a-select',
+    phone: 'a-input', // Evita duplicação, mas não será usado devido ao v-else-if
   }[props.type] || 'a-input')
 })
 const isSelectWithIcon = computed(() => {
