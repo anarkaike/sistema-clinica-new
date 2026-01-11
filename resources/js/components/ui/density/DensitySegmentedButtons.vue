@@ -59,7 +59,17 @@ const handleSelect = (value: DensitySetting) => {
   color: #475467;
   cursor: pointer;
   transition: color 0.2s ease, background 0.2s ease;
-  border-radius: 999px;
+  border-radius: 0;
+}
+
+.density-segmented__button:first-child {
+  border-top-left-radius: 999px;
+  border-bottom-left-radius: 999px;
+}
+
+.density-segmented__button:last-child {
+  border-top-right-radius: 999px;
+  border-bottom-right-radius: 999px;
 }
 
 .density-segmented__button:not(.density-segmented__button--active) {
