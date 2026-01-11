@@ -57,8 +57,15 @@ class AuthController
         $token = $user->createToken('api')->plainTextToken;
         $expiresAt = now()->addHours(8)->getTimestamp();
 
+        // Otimização: Eager loading com select específico para reduzir overhead
         $businessIdHeader = (int) ($request->header('X-Business-Id') ?? 0);
-        $membership = $user->memberships()->with(['business', 'businessUnit', 'role'])
+        $membership = $user->memberships()
+            ->with([
+                'business:business_id,name,domain,slug,colors,images',
+                'businessUnit:business_unit_id,business_id,name,email,timezone',
+                'role:role_id,slug,role_name'
+            ])
+            ->select('membership_id', 'user_id', 'business_id', 'business_unit_id', 'role_id', 'status', 'created_at')
             ->when($businessIdHeader > 0, function ($q) use ($businessIdHeader) {
                 $q->where('business_id', $businessIdHeader);
             })
@@ -146,8 +153,15 @@ class AuthController
             return $this->unauthorizedResponse(__('api.unauthorized'));
         }
 
+        // Otimização: Eager loading com select específico para reduzir overhead
         $businessIdHeader = (int) ($request->header('X-Business-Id') ?? 0);
-        $membership = $user->memberships()->with(['business', 'businessUnit', 'role'])
+        $membership = $user->memberships()
+            ->with([
+                'business:business_id,name,domain,slug,colors,images',
+                'businessUnit:business_unit_id,business_id,name,email,timezone',
+                'role:role_id,slug,role_name'
+            ])
+            ->select('membership_id', 'user_id', 'business_id', 'business_unit_id', 'role_id', 'status', 'created_at')
             ->when($businessIdHeader > 0, function ($q) use ($businessIdHeader) {
                 $q->where('business_id', $businessIdHeader);
             })

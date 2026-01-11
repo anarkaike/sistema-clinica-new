@@ -108,7 +108,7 @@ async function submit()   {
     try { await (formRef.value as any)?.validate() } catch { return }
     let session: any
     try {
-      session = await login({ username: form.email, password: form.password })
+      session = await login({ email: form.email, password: form.password })
     } catch (loginErr: any) {
       // Captura erros da API (401, 422, etc)
       const msg = loginErr?.response?.data?.message || loginErr?.response?.data?.error || loginErr?.message
@@ -197,7 +197,7 @@ async function createWebSession(email: string, password: string, slug?: string):
       headers: { ...baseHeaders, 'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf || '' },
       credentials: 'include',
       redirect: 'manual', // Não seguir redirects automaticamente
-      body: JSON.stringify({ username: email, password, slug })
+      body: JSON.stringify({ email, password, slug })
     })
 
     // Verificar se houve redirect (302)

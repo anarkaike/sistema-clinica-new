@@ -164,12 +164,12 @@
           <div class="space-y-6">
             <div>
               <p class="text-xs text-neutral-500 mb-2">{{ t('profile.preferences.appearanceLabel') }}</p>
-              <div class="flex flex-wrap gap-2">
+              <div class="appearance-segmented">
                 <button
                   v-for="mode in appearanceOptions"
                   :key="mode"
-                  class="preference-pill"
-                  :class="appearance === mode ? 'preference-pill--active' : ''"
+                  class="appearance-segmented__button"
+                  :class="{ 'appearance-segmented__button--active': appearance === mode }"
                   @click="setAppearance(mode)"
                 >
                   {{ t(`profile.preferences.appearance.options.${mode}`) }}
@@ -537,6 +537,92 @@ onMounted(() => {
 }
 .preference-pill--active {
   @apply bg-violet-600 text-white border-violet-600 shadow-sm;
+}
+
+.appearance-segmented {
+  display: inline-flex;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.appearance-segmented__button {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 110px;
+  padding: 0.5rem 1rem;
+  border: none;
+  background-color: transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475467;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+  border-radius: 0;
+}
+
+.appearance-segmented__button:first-child {
+  border-top-left-radius: 999px;
+  border-bottom-left-radius: 999px;
+}
+
+.appearance-segmented__button:last-child {
+  border-top-right-radius: 999px;
+  border-bottom-right-radius: 999px;
+}
+
+.appearance-segmented__button:not(.appearance-segmented__button--active) {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #6b7280;
+}
+
+.appearance-segmented__button + .appearance-segmented__button {
+  border-left: 1px solid #e5e7eb;
+}
+
+.appearance-segmented__button:focus-visible {
+  outline: 2px solid rgba(124, 58, 237, 0.35);
+  outline-offset: 2px;
+}
+
+.appearance-segmented__button--active {
+  background-color: #7c3aed;
+  color: #ffffff;
+  border: 1px solid #7c3aed;
+}
+
+@media (prefers-color-scheme: dark) {
+  .appearance-segmented {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .appearance-segmented__button {
+    color: #cbd5f5;
+  }
+
+  .appearance-segmented__button + .appearance-segmented__button {
+    border-left: 1px solid #e5e7eb;
+  }
+
+  .appearance-segmented__button:not(.appearance-segmented__button--active) {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    color: #6b7280;
+  }
+
+  .appearance-segmented__button--active {
+    background-color: #7c3aed;
+    color: #ffffff;
+    border: 1px solid #7c3aed;
+  }
 }
 .integration-item {
   @apply flex items-start justify-between gap-3 border border-neutral-100 rounded-md px-3 py-2;
