@@ -184,33 +184,33 @@
 
             <!-- Exemplos de teste do novo FieldChoice segmented -->
             <div>
-              <p class="text-xs text-neutral-500 mb-2">Teste: Segmented Single Selection</p>
+              <p class="text-xs text-neutral-500 mb-2">Teste: Segmented Single Selection (com ícones)</p>
               <FormField
                 id="test-segmented-single"
                 label="Opções Únicas"
                 type="segmented"
                 :multiple="false"
                 :options="[
-                  { value: 'option1', label: 'Opção 1' },
-                  { value: 'option2', label: 'Opção 2' },
-                  { value: 'option3', label: 'Opção 3' }
+                  { value: 'option1', label: 'Compacto', icon: 'Minimize' },
+                  { value: 'option2', label: 'Normal', icon: 'Maximize' },
+                  { value: 'option3', label: 'Expandido', icon: 'Expand' }
                 ]"
                 v-model:value="testSegmentedSingle"
               />
             </div>
 
             <div>
-              <p class="text-xs text-neutral-500 mb-2">Teste: Segmented Multiple Selection</p>
+              <p class="text-xs text-neutral-500 mb-2">Teste: Segmented Multiple Selection (com ícones)</p>
               <FormField
                 id="test-segmented-multiple"
                 label="Opções Múltiplas"
                 type="segmented"
                 :multiple="true"
                 :options="[
-                  { value: 'multi1', label: 'Multi 1' },
-                  { value: 'multi2', label: 'Multi 2' },
-                  { value: 'multi3', label: 'Multi 3' },
-                  { value: 'multi4', label: 'Multi 4' }
+                  { value: 'multi1', label: 'Notificações', icon: 'Bell' },
+                  { value: 'multi2', label: 'Email', icon: 'Mail' },
+                  { value: 'multi3', label: 'SMS', icon: 'MessageSquare' },
+                  { value: 'multi4', label: 'Push', icon: 'Smartphone' }
                 ]"
                 v-model:value="testSegmentedMultiple"
               />
@@ -302,6 +302,7 @@ import { useThemeStore } from '@stores/theme'
 import { useLocaleStore } from '@stores/locale'
 import { getSessionContext } from '@/modules/auth/data/api'
 import DensitySegmentedButtons from '@components/ui/density/DensitySegmentedButtons.vue'
+import FormField from '@components/forms/FormField.vue'
 
 const { t } = useI18n()
 const page = usePage()
