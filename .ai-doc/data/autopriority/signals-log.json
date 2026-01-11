@@ -1,13 +1,13 @@
 [
   {
-    "timestamp": "2026-01-10T19:37:42.499Z",
+    "timestamp": "2026-01-11T09:02:05.068Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 67.63,
+        "age_hours": 81.03,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -20,7 +20,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 67.63,
+        "age_hours": 81.03,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -60,14 +60,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T19:42:43.855Z",
+    "timestamp": "2026-01-11T09:07:05.156Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 67.71,
+        "age_hours": 81.12,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -80,7 +80,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 67.71,
+        "age_hours": 81.12,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -120,14 +120,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T19:47:44.424Z",
+    "timestamp": "2026-01-11T09:12:05.230Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 67.8,
+        "age_hours": 81.2,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -140,7 +140,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 67.8,
+        "age_hours": 81.2,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -180,14 +180,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T19:52:46.223Z",
+    "timestamp": "2026-01-11T09:17:05.306Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 67.88,
+        "age_hours": 81.28,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -200,7 +200,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 67.88,
+        "age_hours": 81.28,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -240,14 +240,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T19:57:47.230Z",
+    "timestamp": "2026-01-11T09:22:05.498Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 67.96,
+        "age_hours": 81.37,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -260,7 +260,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 67.96,
+        "age_hours": 81.37,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -300,14 +300,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T20:02:48.273Z",
+    "timestamp": "2026-01-11T09:27:05.675Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 68.05,
+        "age_hours": 81.45,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -320,7 +320,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 68.05,
+        "age_hours": 81.45,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -360,14 +360,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T20:07:49.154Z",
+    "timestamp": "2026-01-11T09:32:05.851Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 68.13,
+        "age_hours": 81.53,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -380,7 +380,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 68.13,
+        "age_hours": 81.53,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -420,14 +420,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T20:12:49.429Z",
+    "timestamp": "2026-01-11T09:37:05.933Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 68.21,
+        "age_hours": 81.62,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -440,7 +440,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 68.21,
+        "age_hours": 81.62,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -480,14 +480,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T20:17:50.077Z",
+    "timestamp": "2026-01-11T09:42:06.002Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 68.3,
+        "age_hours": 81.7,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -500,7 +500,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 68.3,
+        "age_hours": 81.7,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -540,14 +540,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T20:23:18.096Z",
+    "timestamp": "2026-01-11T09:47:06.066Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 68.39,
+        "age_hours": 81.79,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -560,7 +560,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 68.39,
+        "age_hours": 81.79,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -600,14 +600,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T20:28:19.186Z",
+    "timestamp": "2026-01-11T09:52:06.230Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 68.47,
+        "age_hours": 81.87,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -620,7 +620,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 68.47,
+        "age_hours": 81.87,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -660,14 +660,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T20:33:21.144Z",
+    "timestamp": "2026-01-11T09:57:06.323Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 68.56,
+        "age_hours": 81.95,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -680,7 +680,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 68.56,
+        "age_hours": 81.95,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -720,14 +720,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T20:38:21.782Z",
+    "timestamp": "2026-01-11T10:02:06.387Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 68.64,
+        "age_hours": 82.04,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -740,7 +740,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 68.64,
+        "age_hours": 82.04,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -780,14 +780,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T20:43:22.925Z",
+    "timestamp": "2026-01-11T10:07:06.461Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 68.72,
+        "age_hours": 82.12,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -800,7 +800,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 68.72,
+        "age_hours": 82.12,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -840,14 +840,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T20:47:51.230Z",
+    "timestamp": "2026-01-11T10:12:06.541Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 68.8,
+        "age_hours": 82.2,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -860,7 +860,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 68.8,
+        "age_hours": 82.2,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -900,14 +900,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T20:52:51.510Z",
+    "timestamp": "2026-01-11T10:17:06.614Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 68.88,
+        "age_hours": 82.29,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -920,7 +920,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 68.88,
+        "age_hours": 82.29,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -960,14 +960,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T20:57:51.595Z",
+    "timestamp": "2026-01-11T10:22:06.658Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 68.96,
+        "age_hours": 82.37,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -980,7 +980,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 68.96,
+        "age_hours": 82.37,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1020,14 +1020,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T21:02:51.818Z",
+    "timestamp": "2026-01-11T10:27:06.713Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 69.05,
+        "age_hours": 82.45,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1040,7 +1040,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 69.05,
+        "age_hours": 82.45,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1080,14 +1080,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T21:07:51.934Z",
+    "timestamp": "2026-01-11T10:32:06.784Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 69.13,
+        "age_hours": 82.54,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1100,7 +1100,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 69.13,
+        "age_hours": 82.54,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1140,14 +1140,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T21:15:14.720Z",
+    "timestamp": "2026-01-11T10:37:06.825Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 69.25,
+        "age_hours": 82.62,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1160,7 +1160,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 69.25,
+        "age_hours": 82.62,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1200,14 +1200,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T21:29:58.451Z",
+    "timestamp": "2026-01-11T10:42:06.893Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 69.5,
+        "age_hours": 82.7,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1220,7 +1220,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 69.5,
+        "age_hours": 82.7,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1260,14 +1260,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T21:36:17.284Z",
+    "timestamp": "2026-01-11T10:47:06.976Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 69.6,
+        "age_hours": 82.79,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1280,7 +1280,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 69.6,
+        "age_hours": 82.79,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1320,14 +1320,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T21:46:42.855Z",
+    "timestamp": "2026-01-11T10:52:07.033Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 69.78,
+        "age_hours": 82.87,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1340,7 +1340,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 69.78,
+        "age_hours": 82.87,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1380,14 +1380,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T21:51:43.082Z",
+    "timestamp": "2026-01-11T10:57:07.243Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 69.86,
+        "age_hours": 82.95,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1400,7 +1400,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 69.86,
+        "age_hours": 82.95,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1440,14 +1440,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T21:56:43.304Z",
+    "timestamp": "2026-01-11T11:02:07.435Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 69.95,
+        "age_hours": 83.04,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1460,7 +1460,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 69.95,
+        "age_hours": 83.04,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1500,14 +1500,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T22:01:43.517Z",
+    "timestamp": "2026-01-11T11:07:07.514Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 70.03,
+        "age_hours": 83.12,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1520,7 +1520,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 70.03,
+        "age_hours": 83.12,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1560,14 +1560,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T22:06:43.730Z",
+    "timestamp": "2026-01-11T11:12:07.724Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 70.11,
+        "age_hours": 83.2,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1580,7 +1580,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 70.11,
+        "age_hours": 83.2,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1620,14 +1620,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T22:11:44.090Z",
+    "timestamp": "2026-01-11T11:17:07.811Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 70.2,
+        "age_hours": 83.29,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1640,7 +1640,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 70.2,
+        "age_hours": 83.29,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1680,14 +1680,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T22:16:44.305Z",
+    "timestamp": "2026-01-11T11:22:08.033Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 70.28,
+        "age_hours": 83.37,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1700,7 +1700,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 70.28,
+        "age_hours": 83.37,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1740,14 +1740,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T22:21:44.630Z",
+    "timestamp": "2026-01-11T11:27:08.208Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 70.36,
+        "age_hours": 83.45,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1760,7 +1760,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 70.36,
+        "age_hours": 83.45,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1800,14 +1800,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T22:26:44.882Z",
+    "timestamp": "2026-01-11T11:32:08.369Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 70.45,
+        "age_hours": 83.54,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1820,7 +1820,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 70.45,
+        "age_hours": 83.54,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1860,14 +1860,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T22:31:45.091Z",
+    "timestamp": "2026-01-11T11:37:08.542Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 70.53,
+        "age_hours": 83.62,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1880,7 +1880,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 70.53,
+        "age_hours": 83.62,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1920,14 +1920,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T22:36:46.321Z",
+    "timestamp": "2026-01-11T11:42:08.622Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 70.61,
+        "age_hours": 83.7,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -1940,7 +1940,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 70.61,
+        "age_hours": 83.7,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -1980,14 +1980,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T22:41:46.595Z",
+    "timestamp": "2026-01-11T11:47:08.864Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 70.7,
+        "age_hours": 83.79,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2000,7 +2000,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 70.7,
+        "age_hours": 83.79,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2040,14 +2040,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T22:46:46.770Z",
+    "timestamp": "2026-01-11T11:52:09.057Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 70.78,
+        "age_hours": 83.87,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2060,7 +2060,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 70.78,
+        "age_hours": 83.87,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2100,14 +2100,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T22:51:46.858Z",
+    "timestamp": "2026-01-11T11:57:09.174Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 70.86,
+        "age_hours": 83.95,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2120,7 +2120,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 70.86,
+        "age_hours": 83.95,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2160,14 +2160,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T22:56:47.042Z",
+    "timestamp": "2026-01-11T12:02:09.363Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 70.95,
+        "age_hours": 84.04,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2180,7 +2180,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 70.95,
+        "age_hours": 84.04,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2220,14 +2220,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T23:01:47.132Z",
+    "timestamp": "2026-01-11T12:07:09.519Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 71.03,
+        "age_hours": 84.12,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2240,7 +2240,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 71.03,
+        "age_hours": 84.12,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2280,14 +2280,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T23:06:47.312Z",
+    "timestamp": "2026-01-11T12:12:09.588Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 71.11,
+        "age_hours": 84.2,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2300,7 +2300,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 71.11,
+        "age_hours": 84.2,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2340,14 +2340,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T23:11:47.513Z",
+    "timestamp": "2026-01-11T12:17:09.801Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 71.2,
+        "age_hours": 84.29,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2360,7 +2360,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 71.2,
+        "age_hours": 84.29,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2400,14 +2400,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T23:16:47.715Z",
+    "timestamp": "2026-01-11T12:22:09.995Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 71.28,
+        "age_hours": 84.37,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2420,7 +2420,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 71.28,
+        "age_hours": 84.37,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2460,14 +2460,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T23:21:47.888Z",
+    "timestamp": "2026-01-11T12:27:10.206Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 71.36,
+        "age_hours": 84.45,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2480,7 +2480,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 71.36,
+        "age_hours": 84.45,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2520,14 +2520,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T23:26:48.061Z",
+    "timestamp": "2026-01-11T12:32:10.420Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 71.45,
+        "age_hours": 84.54,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2540,7 +2540,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 71.45,
+        "age_hours": 84.54,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2580,14 +2580,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T23:31:48.257Z",
+    "timestamp": "2026-01-11T12:37:10.612Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 71.53,
+        "age_hours": 84.62,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2600,7 +2600,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 71.53,
+        "age_hours": 84.62,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2640,14 +2640,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T23:36:48.448Z",
+    "timestamp": "2026-01-11T12:42:10.801Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 71.61,
+        "age_hours": 84.7,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2660,7 +2660,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 71.61,
+        "age_hours": 84.7,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2700,14 +2700,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T23:41:48.629Z",
+    "timestamp": "2026-01-11T12:47:11.010Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 71.7,
+        "age_hours": 84.79,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2720,7 +2720,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 71.7,
+        "age_hours": 84.79,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2760,14 +2760,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T23:46:48.835Z",
+    "timestamp": "2026-01-11T12:52:11.220Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 71.78,
+        "age_hours": 84.87,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2780,7 +2780,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 71.78,
+        "age_hours": 84.87,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2820,14 +2820,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T23:51:48.930Z",
+    "timestamp": "2026-01-11T12:57:11.432Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 71.86,
+        "age_hours": 84.95,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2840,7 +2840,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 71.86,
+        "age_hours": 84.95,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2880,14 +2880,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-10T23:56:49.117Z",
+    "timestamp": "2026-01-11T13:02:11.620Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 71.95,
+        "age_hours": 85.04,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2900,7 +2900,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 71.95,
+        "age_hours": 85.04,
         "in_queue": false,
         "score": 3,
         "reasons": [
@@ -2940,14 +2940,14 @@
     ]
   },
   {
-    "timestamp": "2026-01-11T00:01:49.325Z",
+    "timestamp": "2026-01-11T13:07:11.821Z",
     "results": [
       {
         "id": "AI-WINDSURF--TASK-20260108--cypress-login-fix",
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-WINDSURF--TASK-20260108--cypress-login-fix.md",
         "priority": "high",
         "status": "done",
-        "age_hours": 72.03,
+        "age_hours": 85.12,
         "in_queue": false,
         "score": 7,
         "reasons": [
@@ -2960,7 +2960,7 @@
         "filePath": "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/.ai-doc/data/tasks/AI-INUYASHA--TASK-20260108--corrigir-falhas-phpunit-transacoes-ativas-sqlite.md",
         "priority": "medium",
         "status": "in_progress",
-        "age_hours": 72.03,
+        "age_hours": 85.12,
         "in_queue": false,
         "score": 3,
         "reasons": [
