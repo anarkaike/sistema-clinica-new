@@ -2,27 +2,25 @@
   <div :class="directionClass">
     <!-- Grupo de botões segmentados (single ou multiple) -->
     <template v-if="type === 'segmented'">
-      <div class="segmented-button-group">
-        <GlobalButton
+      <div class="segmented-button-group" :class="{ 'segmented-button-group--icon-only': iconOnly }">
+        <button
           v-for="(opt, index) in options"
           :key="opt.value"
-          :label="opt.label"
-          :icon="opt.icon"
-          :icon-position="opt.iconPosition || 'left'"
           :class="[
             'segmented-button',
             {
               'segmented-button--active': isActive(opt.value),
               'segmented-button--first': index === 0,
-              'segmented-button--last': index === options.length - 1
+              'segmented-button--last': index === options.length - 1,
+              'segmented-button--icon-only': iconOnly
             }
           ]"
           :disabled="opt.disabled"
-          :appearance="isActive(opt.value) ? 'solid' : 'soft'"
-          :color="isActive(opt.value) ? 'primary' : 'neutral'"
-          size="sm"
           @click="handleToggle(opt.value)"
-        />
+        >
+          <Icon v-if="opt.icon" :name="opt.icon" :size="iconOnly ? 18 : 16" />
+          <span v-if="!iconOnly">{{ opt.label }}</span>
+        </button>
       </div>
     </template>
 
@@ -43,15 +41,17 @@
 <script setup>
 import { computed } from 'vue'
 import { useAttrs } from 'vue'
-import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
+import Icon from '@components/ui/Icon.vue'
+
 const attrs = useAttrs()
 const props = defineProps({
   type: { type: String, default: 'radio' }, // 'radio' | 'checkbox' | 'segmented'
   value: { type: [String, Array], default: null },
-  options: { type: Array, default: () => [] },
+  options: { type: Array, default: () => [] }, // Para segmented com ícones: { value, label, icon }
   direction: { type: String, default: 'horizontal' }, // 'horizontal' | 'vertical'
   buttonStyle: { type: Boolean, default: false },
   multiple: { type: Boolean, default: false }, // Para segmented: permite múltipla seleção
+  iconOnly: { type: Boolean, default: false }, // Para segmented: apenas ícones (sem labels)
 })
 const emit = defineEmits(['update:value','change'])
 
@@ -109,63 +109,74 @@ const directionClass = computed(() => props.direction === 'vertical' ? 'flex fle
   overflow: hidden;
 }
 
+.segmented-button-group--icon-only {
+  border-radius: 8px;
+}
+
 .segmented-button {
   flex: 1 1 0;
-  border-radius: 0 !important;
-  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   min-width: 110px;
+  padding: 0.375rem 0.875rem;
+  border: none;
+  background-color: transparent;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #475467;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+  border-radius: 0;
+}
+
+.segmented-button--icon-only {
+  min-width: 36px;
+  width: 36px;
+  padding: 0.375rem;
+  gap: 0;
 }
 
 .segmented-button:first-child {
-  border-top-left-radius: 999px !important;
-  border-bottom-left-radius: 999px !important;
+  border-top-left-radius: 999px;
+  border-bottom-left-radius: 999px;
 }
 
 .segmented-button:last-child {
-  border-top-right-radius: 999px !important;
-  border-bottom-right-radius: 999px !important;
+  border-top-right-radius: 999px;
+  border-bottom-right-radius: 999px;
+}
+
+.segmented-button--icon-only:first-child {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.segmented-button--icon-only:last-child {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.segmented-button:not(.segmented-button--active) {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #6b7280;
 }
 
 .segmented-button + .segmented-button {
   border-left: 1px solid #e5e7eb;
-  margin-left: -1px !important;
 }
 
-/* Ajustes para GlobalButton em modo segmented */
-.segmented-button :deep(.ant-btn) {
-  border-radius: 0 !important;
-  border-right: none !important;
-  border-left: 1px solid #e5e7eb !important;
-  margin: 0 !important;
+.segmented-button:focus-visible {
+  outline: 2px solid rgba(124, 58, 237, 0.35);
+  outline-offset: 2px;
 }
 
-.segmented-button:first-child :deep(.ant-btn) {
-  border-top-left-radius: 999px !important;
-  border-bottom-left-radius: 999px !important;
-  border-left: 1px solid #e5e7eb !important;
-}
-
-.segmented-button:last-child :deep(.ant-btn) {
-  border-top-right-radius: 999px !important;
-  border-bottom-right-radius: 999px !important;
-  border-right: 1px solid #e5e7eb !important;
-}
-
-.segmented-button.segmented-button--active :deep(.ant-btn) {
-  background-color: #7c3aed !important;
-  border-color: #7c3aed !important;
-  color: #ffffff !important;
-}
-
-.segmented-button:not(.segmented-button--active) :deep(.ant-btn) {
-  background-color: #ffffff !important;
-  border-color: #e5e7eb !important;
-  color: #6b7280 !important;
-}
-
-.segmented-button:not(.segmented-button--active) :deep(.ant-btn:hover) {
-  background-color: #f8fafc !important;
-  border-color: #d1d5db !important;
+.segmented-button--active {
+  background-color: #7c3aed;
+  color: #ffffff;
+  border: 1px solid #7c3aed;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -175,20 +186,24 @@ const directionClass = computed(() => props.direction === 'vertical' ? 'flex fle
     box-shadow: none;
   }
 
+  .segmented-button {
+    color: #cbd5f5;
+  }
+
   .segmented-button + .segmented-button {
     border-left: 1px solid #e5e7eb;
   }
 
-  .segmented-button:not(.segmented-button--active) :deep(.ant-btn) {
-    background-color: #ffffff !important;
-    border-color: #e5e7eb !important;
-    color: #6b7280 !important;
+  .segmented-button:not(.segmented-button--active) {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    color: #6b7280;
   }
 
-  .segmented-button.segmented-button--active :deep(.ant-btn) {
-    background-color: #7c3aed !important;
-    border-color: #7c3aed !important;
-    color: #ffffff !important;
+  .segmented-button--active {
+    background-color: #7c3aed;
+    color: #ffffff;
+    border: 1px solid #7c3aed;
   }
 }
 </style>
