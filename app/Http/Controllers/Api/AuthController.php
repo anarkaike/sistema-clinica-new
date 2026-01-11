@@ -17,6 +17,24 @@ class AuthController
     }
 
     /**
+     * Obtém membership com cache para otimizar performance
+     */
+    private function getCachedMembership($user, int $businessIdHeader = 0): ?\App\Models\Membership
+    {
+        $cacheKey = "user_membership_{$user->id}_{$businessIdHeader}";
+
+        return \Illuminate\Support\Facades\Cache::remember($cacheKey, 180, function () use ($user, $businessIdHeader) {
+            return $user->memberships()->with(['business', 'businessUnit', 'role'])
+                ->when($businessIdHeader > 0, function ($q) use ($businessIdHeader) {
+                    $q->where('business_id', $businessIdHeader);
+                })
+                ->orderBy('created_at', 'desc')
+                ->orderBy('membership_id', 'desc')
+                ->first();
+        });
+    }
+
+    /**
      * Gera um token de acesso para o usuário
      *
      * @return \Illuminate\Http\JsonResponse
@@ -34,7 +52,7 @@ class AuthController
         ]);
 
         $user = $this->userRepository->findByEmail($request->input('email'));
-        
+
         \Illuminate\Support\Facades\Log::info('AuthController: User lookup', [
             'email' => $request->input('email'),
             'found' => $user ? true : false,
@@ -58,13 +76,7 @@ class AuthController
         $expiresAt = now()->addHours(8)->getTimestamp();
 
         $businessIdHeader = (int) ($request->header('X-Business-Id') ?? 0);
-        $membership = $user->memberships()->with(['business', 'businessUnit', 'role'])
-            ->when($businessIdHeader > 0, function ($q) use ($businessIdHeader) {
-                $q->where('business_id', $businessIdHeader);
-            })
-            ->orderBy('created_at', 'desc')
-            ->orderBy('membership_id', 'desc')
-            ->first();
+        $membership = $this->getCachedMembership($user, $businessIdHeader);
 
         $biz = $membership?->business;
         $unit = $membership?->businessUnit;
@@ -147,13 +159,7 @@ class AuthController
         }
 
         $businessIdHeader = (int) ($request->header('X-Business-Id') ?? 0);
-        $membership = $user->memberships()->with(['business', 'businessUnit', 'role'])
-            ->when($businessIdHeader > 0, function ($q) use ($businessIdHeader) {
-                $q->where('business_id', $businessIdHeader);
-            })
-            ->orderBy('created_at', 'desc')
-            ->orderBy('membership_id', 'desc')
-            ->first();
+        $membership = $this->getCachedMembership($user, $businessIdHeader);
 
         $biz = $membership?->business;
         $unit = $membership?->businessUnit;

@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\ParallelTesting;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Mcp\Request as McpRequest;
 use Orion\Contracts\KeyResolver;
@@ -192,27 +193,35 @@ class AppServiceProvider extends ServiceProvider
         \App\Models\PersonalAccessToken::observe(ModelObserver::class);
 
         if (config('app.env') !== 'production') {
-            try {
-                $conn = Config::get('database.connections.pgsql');
-                $driver = Config::get('database.default');
-                if ($driver === 'pgsql') {
-                    $url = $conn['url'] ?? '';
-                    $endpoint = Config::get('database.connections.pgsql.endpoint');
-                    $hasEndpointParam = is_string($url) && str_contains($url, 'options=endpoint%3D');
-                    if (! $hasEndpointParam && ! $endpoint) {
-                        Log::warning('[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.');
+            // Reduzir frequência do DB Health check para não sobrecarregar logs
+            if (app()->environment('local', 'staging')) {
+                try {
+                    $conn = Config::get('database.connections.pgsql');
+                    $driver = Config::get('database.default');
+                    if ($driver === 'pgsql') {
+                        $url = $conn['url'] ?? '';
+                        $endpoint = Config::get('database.connections.pgsql.endpoint');
+                        $hasEndpointParam = is_string($url) && str_contains($url, 'options=endpoint%3D');
+                        if (! $hasEndpointParam && ! $endpoint) {
+                            // Log com cache para evitar repetição excessiva
+                            $cacheKey = 'db_health_warning';
+                            if (!Cache::has($cacheKey)) {
+                                Log::warning('[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.');
+                                Cache::put($cacheKey, true, 300); // 5 minutos
+                            }
+                        }
                     }
+                } catch (\Throwable $e) {
                 }
-            } catch (\Throwable $e) {
             }
 
-            // Log de queries lentas (apenas em debug e não em testing)
+            // Log de queries lentas (apenas em debug e não em testing) com threshold maior
             if (config('app.debug') && !app()->environment('testing')) {
                 DB::listen(function ($query) {
                     $time = $query->time;
                     $sql = $query->sql;
                     $bindings = $query->bindings;
-                    if ($time >= 50) { // só logar queries mais lentas
+                    if ($time >= 100) { // Aumentado para 100ms para reduzir logs
                         Log::debug('[DB] Query', ['sql' => $sql, 'bindings' => $bindings, 'time_ms' => $time]);
                     }
                 });
