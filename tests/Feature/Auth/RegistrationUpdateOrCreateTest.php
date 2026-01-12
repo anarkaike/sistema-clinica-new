@@ -67,8 +67,9 @@ class RegistrationUpdateOrCreateTest extends TestCase
             ['role_name' => 'Paciente']
         );
 
-        $customRole = Role::create([
+        $customRole = Role::firstOrCreate([
             'slug' => 'custom-role',
+        ], [
             'role_name' => 'Custom Role',
         ]);
 

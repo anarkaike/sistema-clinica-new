@@ -28,11 +28,15 @@
     <component :is="isRadio ? 'a-radio-group' : 'a-checkbox-group'" v-model:value="model" v-bind="compProps" v-else>
       <template v-if="isRadio">
         <component :is="buttonStyle ? 'a-radio-button' : 'a-radio'" v-for="opt in options" :key="opt.value" :value="opt.value" :disabled="opt.disabled">
+          <Icon v-if="opt.icon" :name="opt.icon" :size="16" />
           {{ opt.label }}
         </component>
       </template>
       <template v-else>
-        <a-checkbox v-for="opt in options" :key="opt.value" :value="opt.value" :disabled="opt.disabled">{{ opt.label }}</a-checkbox>
+        <a-checkbox v-for="opt in options" :key="opt.value" :value="opt.value" :disabled="opt.disabled">
+          <Icon v-if="opt.icon" :name="opt.icon" :size="16" />
+          {{ opt.label }}
+        </a-checkbox>
       </template>
     </component>
   </div>
@@ -159,7 +163,7 @@ const directionClass = computed(() => props.direction === 'vertical' ? 'flex fle
   border-bottom-right-radius: 8px;
 }
 
-.segmented-button:not(:hover) {
+.segmented-button:not(:hover):not(.segmented-button--active) {
   z-index: 1;
   background-color: rgb(249 250 251);
   border-color: rgb(209 213 219);
@@ -181,9 +185,9 @@ const directionClass = computed(() => props.direction === 'vertical' ? 'flex fle
 }
 
 .segmented-button--active {
-  background-color: #7c3aed;
-  color: #ffffff;
-  border: 1px solid #7c3aed;
+  background-color: #7c3aed !important;
+  color: #ffffff !important;
+  border: 1px solid #7c3aed !important;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -208,9 +212,9 @@ const directionClass = computed(() => props.direction === 'vertical' ? 'flex fle
   }
 
   .segmented-button--active {
-    background-color: #7c3aed;
-    color: #ffffff;
-    border: 1px solid #7c3aed;
+    background-color: #7c3aed !important;
+    color: #ffffff !important;
+    border: 1px solid #7c3aed !important;
   }
 }
 </style>

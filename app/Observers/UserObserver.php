@@ -32,8 +32,9 @@ class UserObserver
                     // Obter role admin padrão
                     $adminRole = \App\Models\Role::where('slug', 'admin')->first();
                     if (!$adminRole) {
-                        $adminRole = \App\Models\Role::create([
+                        $adminRole = \App\Models\Role::firstOrCreate([
                             'slug' => 'admin',
+                        ], [
                             'role_name' => 'Administrador',
                         ]);
                     }

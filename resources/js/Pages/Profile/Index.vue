@@ -183,11 +183,12 @@
                 type="segmented"
                 :multiple="false"
                 :label="t('profile.preferences.densityLabel')"
-                :options="densityOptions.map(opt => ({
-                  value: opt.value,
-                  label: t(opt.labelKey),
-                  icon: opt.icon
-                }))"
+                :options="[
+                  { value: 'compact', label: 'Compacto', icon: 'ChevronDown' },
+                  { value: 'normal', label: 'Normal', icon: 'Menu' },
+                  { value: 'spacious', label: 'Espaçoso', icon: 'Plus' },
+                  { value: 'auto', label: 'Automático', icon: 'Search' }
+                ]"
                 v-model:value="layoutDensity.setting.value"
               />
             </div>

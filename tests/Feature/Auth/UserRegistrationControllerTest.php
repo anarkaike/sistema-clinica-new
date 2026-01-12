@@ -22,7 +22,7 @@ class UserRegistrationControllerTest extends TestCase
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
-        $role = Role::factory()->create(['slug' => 'patient', 'role_name' => 'Paciente']);
+        $role = Role::firstOrCreate(['slug' => 'patient'], ['role_name' => 'Paciente']);
 
         return compact('mv', 'plan', 'business', 'role');
     }
@@ -136,7 +136,7 @@ class UserRegistrationControllerTest extends TestCase
     public function test_store_registers_user_with_role_id(): void
     {
         $ctx = $this->bootTenant();
-        $customRole = Role::factory()->create(['slug' => 'custom-role', 'role_name' => 'Role Customizada']);
+        $customRole = Role::firstOrCreate(['slug' => 'custom-role'], ['role_name' => 'Role Customizada']);
 
         $payload = [
             'name' => 'Novo Usuário',
@@ -159,7 +159,7 @@ class UserRegistrationControllerTest extends TestCase
     public function test_store_registers_user_with_role_slug(): void
     {
         $ctx = $this->bootTenant();
-        $adminRole = Role::factory()->create(['slug' => 'admin', 'role_name' => 'Administrador']);
+        $adminRole = Role::firstOrCreate(['slug' => 'admin'], ['role_name' => 'Administrador']);
 
         $payload = [
             'name' => 'Novo Usuário',
@@ -444,8 +444,8 @@ class UserRegistrationControllerTest extends TestCase
     public function test_store_prioritizes_role_id_over_role_slug(): void
     {
         $ctx = $this->bootTenant();
-        $role1 = Role::factory()->create(['slug' => 'role1']);
-        $role2 = Role::factory()->create(['slug' => 'role2']);
+        $role1 = Role::firstOrCreate(['slug' => 'role1'], ['role_name' => 'Role 1']);
+        $role2 = Role::firstOrCreate(['slug' => 'role2'], ['role_name' => 'Role 2']);
 
         $payload = [
             'name' => 'Novo Usuário',
