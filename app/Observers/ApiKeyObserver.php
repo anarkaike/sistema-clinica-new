@@ -13,10 +13,12 @@ class ApiKeyObserver
      */
     public function saving(ApiKey $apiKey): void
     {
-        // Remove plain_secret completamente para evitar que seja incluído no INSERT
-        // O Resource sempre pode descriptografar secret_hash para exibir a chave
+        // Debug: verificar se plain_secret existe
         if ($apiKey->offsetExists('plain_secret')) {
+            \Log::info('ApiKeyObserver: Removing plain_secret before save');
             $apiKey->offsetUnset('plain_secret');
+        } else {
+            \Log::info('ApiKeyObserver: plain_secret not found');
         }
     }
 

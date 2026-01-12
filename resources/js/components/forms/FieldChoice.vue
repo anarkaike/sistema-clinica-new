@@ -114,21 +114,22 @@ const directionClass = computed(() => props.direction === 'vertical' ? 'flex fle
 }
 
 .segmented-button {
-  flex: 1 1 0;
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  min-width: 110px;
+  gap: 0.375rem;
   padding: 0.375rem 0.875rem;
-  border: none;
-  background-color: transparent;
   font-size: 0.8125rem;
-  font-weight: 600;
-  color: #475467;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid rgb(229 231 235);
+  background-color: rgb(255 255 255);
+  color: rgb(17 24 39);
   cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
-  border-radius: 0;
+  transition: all 0.15s ease-in-out;
+  user-select: none;
 }
 
 .segmented-button--icon-only {
@@ -158,14 +159,20 @@ const directionClass = computed(() => props.direction === 'vertical' ? 'flex fle
   border-bottom-right-radius: 8px;
 }
 
-.segmented-button:not(.segmented-button--active) {
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  color: #6b7280;
+.segmented-button:not(:hover) {
+  z-index: 1;
+  background-color: rgb(249 250 251);
+  border-color: rgb(209 213 219);
+  cursor: pointer;
 }
 
 .segmented-button + .segmented-button {
   border-left: 1px solid #e5e7eb;
+}
+
+.segmented-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .segmented-button:focus-visible {

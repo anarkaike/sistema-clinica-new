@@ -15,6 +15,16 @@ class BusinessRegistrationComprehensiveTest extends TestCase
 {
     use RefreshesPostgresDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+    }
+
     public function test_register_business_with_all_fields_creates_all_entities(): void
     {
         $marketVertical = \App\Models\MarketVertical::factory()->create();

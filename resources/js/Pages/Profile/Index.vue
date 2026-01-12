@@ -163,11 +163,11 @@
         <Card :title="t('profile.preferences.title')" :subtitle="t('profile.preferences.subtitle')">
           <div class="space-y-6">
             <div>
-              <p class="text-xs text-neutral-500 mb-2">{{ t('profile.preferences.appearanceLabel') }}</p>
               <FormField
                 id="appearance-mode"
                 type="segmented"
                 :multiple="false"
+                :label="t('profile.preferences.appearanceLabel')"
                 :options="appearanceOptions.map(mode => ({
                   value: mode,
                   label: t(`profile.preferences.appearance.options.${mode}`)
@@ -178,18 +178,17 @@
             </div>
 
             <div>
-              <p class="text-xs text-neutral-500 mb-3">{{ t('profile.preferences.densityLabel') }}</p>
               <FormField
                 id="density-mode"
                 type="segmented"
                 :multiple="false"
+                :label="t('profile.preferences.densityLabel')"
                 :options="densityOptions.map(opt => ({
                   value: opt.value,
                   label: t(opt.labelKey),
                   icon: opt.icon
                 }))"
-                :value="densityController?.setting.value"
-                @change="(value) => densityController?.set(value)"
+                v-model:value="layoutDensity.setting.value"
               />
             </div>
 
@@ -273,7 +272,7 @@ import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
 import Icon from '@components/ui/Icon.vue'
 import TooltipInfo from '@components/ui/TooltipInfo.vue'
-import { useDensityProvider, useDensityContext } from '@composables/layoutDensity'
+import { useDensityProvider } from '@composables/layoutDensity'
 import { useAuthStore } from '@stores/auth'
 import { useThemeStore } from '@stores/theme'
 import { useLocaleStore } from '@stores/locale'
@@ -284,7 +283,6 @@ import FormField from '@components/forms/FormField.vue'
 const { t } = useI18n()
 const page = usePage()
 const layoutDensity = useDensityProvider('ui:profileLayoutDensity', 'auto')
-const densityController = useDensityContext()
 
 const pinia = getActivePinia()
 const authStore = pinia ? useAuthStore() : null
@@ -360,7 +358,7 @@ const lastSyncLabel = computed(() => (lastSyncedAt.value ? formatDateTime(lastSy
 const lastPasswordChangeLabel = computed(() => formatDateTime(sessionUser.value?.password_changed_at))
 const activeSessionsLabel = computed(() => t('profile.security.activeSessionsDescription'))
 
-const appearanceOptions = ['system', 'light', 'dark']
+const appearanceOptions = ['light', 'dark', 'system']
 const appearance = computed(() => themeStore?.appearance || 'system')
 function setAppearance(mode) {
   if (themeStore) themeStore.setAppearance(mode)

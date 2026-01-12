@@ -9,10 +9,10 @@ const SYSTEM_DEFAULT: DensityFeeling = 'compact'
 
 export const densityOrder: DensityFeeling[] = ['compact', 'normal', 'spacious']
 export const densityOptions = [
-    { value: 'compact', labelKey: 'common.density.compact.title', descriptionKey: 'common.density.compact.description', icon: 'Rows' },
-    { value: 'normal', labelKey: 'common.density.normal.title', descriptionKey: 'common.density.normal.description', icon: 'Grid2X2' },
-    { value: 'spacious', labelKey: 'common.density.spacious.title', descriptionKey: 'common.density.spacious.description', icon: 'Square' },
-    { value: 'auto', labelKey: 'common.density.auto.title', descriptionKey: 'common.density.auto.description', icon: 'Sparkles' }
+    { value: 'compact', labelKey: 'common.density.compact.title', descriptionKey: 'common.density.compact.description', icon: 'ChevronDown' },
+    { value: 'normal', labelKey: 'common.density.normal.title', descriptionKey: 'common.density.normal.description', icon: 'Menu' },
+    { value: 'spacious', labelKey: 'common.density.spacious.title', descriptionKey: 'common.density.spacious.description', icon: 'Plus' },
+    { value: 'auto', labelKey: 'common.density.auto.title', descriptionKey: 'common.density.auto.description', icon: 'Search' }
 ] as const
 
 export function isDensitySetting(value: unknown): value is DensitySetting {

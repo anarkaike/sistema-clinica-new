@@ -5,12 +5,15 @@ test.describe('Gestão completa de usuários na plataforma', () => {
 
     test.beforeEach(async ({ page }) => {
         // Navigate to login
-        await page.goto('http://localhost:8000/login', { waitUntil: 'networkidle' });
+        await page.goto('http://127.0.0.1:8000/login', { waitUntil: 'domcontentloaded' });
 
-        // Fill login form
-        await page.fill('input[type="email"]', 'admin@teste.com');
-        await page.fill('input[type="password"]', 'Demo@123');
-        await page.click('button[type="submit"]');
+        // Wait for login form to be ready
+        await page.waitForSelector('textbox[placeholder="E-mail Profissional"], input[name="email"], input[type="email"]', { timeout: 10000 });
+
+        // Fill login form with correct credentials
+        await page.fill('textbox[placeholder="E-mail Profissional"], input[name="email"], input[type="email"]', 'demo.admin@demo.teste');
+        await page.fill('textbox[placeholder="••••••"], input[name="password"], input[type="password"]', 'password');
+        await page.click('button:has-text("Entrar"), button[type="submit"]');
 
         // Wait for redirect to dashboard
         await page.waitForURL('**/dashboard', { timeout: 30000 });
@@ -18,7 +21,7 @@ test.describe('Gestão completa de usuários na plataforma', () => {
         // Navigate to /users with retry
         let attempts = 0;
         while (attempts < 3) {
-            await page.goto('http://localhost:8000/users', { waitUntil: 'domcontentloaded', timeout: 15000 });
+            await page.goto('http://127.0.0.1:8000/users', { waitUntil: 'domcontentloaded', timeout: 15000 });
 
             // Aguardar URL mudar ou título aparecer
             try {

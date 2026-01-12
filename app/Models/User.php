@@ -10,11 +10,13 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
+use Spiritix\LadaCache\Database\LadaCacheTrait;
 
-class User extends BaseModel
+class User extends Authenticatable
 {
     use HasApiTokens;
     use HasFactory;
+    use LadaCacheTrait;
     use Notifiable;
     use SoftDeletes;
     use SyncScopes;

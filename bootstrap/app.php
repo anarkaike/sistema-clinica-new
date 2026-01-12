@@ -38,7 +38,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\HandleInertiaRequests::class,
         ]);
         $middleware->api(append: [
-            \App\Http\Middleware\TestDatabaseTransaction::class,
+            // \App\Http\Middleware\TestDatabaseTransaction::class, // Desabilitado para testes
             \App\Http\Middleware\TenantRequestContext::class,
             \App\Http\Middleware\LocaleMiddleware::class,
         ]);

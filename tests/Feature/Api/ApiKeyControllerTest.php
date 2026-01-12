@@ -18,6 +18,14 @@ class ApiKeyControllerTest extends TestCase
 {
     use RefreshesPostgresDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Habilitar observers para este teste
+        config(['app.disable_observers' => false]);
+    }
+
     protected function bootTenant(): array
     {
         $mv = MarketVertical::factory()->create();

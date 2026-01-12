@@ -155,6 +155,11 @@ Route::middleware(['api'])->group(function () {
 
 // scaffolded resources
 Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(function () {
+    // Server-Sent Events Routes
+    Route::get('sse/stream', [\App\Http\Controllers\Api\SseController::class, 'stream']);
+    Route::get('sse/dashboard/{businessId}', [\App\Http\Controllers\Api\SseController::class, 'dashboard']);
+    Route::get('sse/appointments/{businessId}', [\App\Http\Controllers\Api\SseController::class, 'appointments']);
+
     Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
     Route::get('api-keys/sync', [\App\Http\Controllers\Api\ApiKeyController::class, 'sync']);
