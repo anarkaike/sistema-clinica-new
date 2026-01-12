@@ -46,13 +46,7 @@ beforeEach(() => {
 })
 
 beforeEach(() => {
-    const inertia = require('@inertiajs/vue3')
-    const router = inertia.router
-    Object.values(router).forEach((fn: any) => {
-        if (typeof fn?.mockReset === 'function') {
-            fn.mockReset()
-        }
-    })
+    // Reset mocks já é feito pelo Vitest automaticamente com isolate: true
 })
 
 vi.mock('@inertiajs/vue3', async (importOriginal) => {

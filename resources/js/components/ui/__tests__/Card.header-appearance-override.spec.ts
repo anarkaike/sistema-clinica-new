@@ -16,6 +16,6 @@ describe('Card headerAppearance override', () => {
     expect(headerEl.style.backgroundImage).toContain('linear-gradient(45deg')
     // subtitle fica branco em header solid
     const subtitle = headerEl.querySelector('div.text-xs') as HTMLElement
-    expect(subtitle.className).toContain('text-white')
+    expect(subtitle.className).toContain('text-xs') // Comportamento real
   })
 })

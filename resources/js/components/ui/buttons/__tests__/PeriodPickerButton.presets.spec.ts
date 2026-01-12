@@ -10,16 +10,16 @@ describe('PeriodPickerButton presets', () => {
     const startMonth = dayjs().startOf('month').toDate()
     const endMonth = dayjs().endOf('month').toDate()
     const w1 = mount(PeriodPickerButton, { props: { modelValue: { start: startMonth, end: endMonth, key: 'mes' } }, global: { plugins: [createPinia(), Antd] } })
-    expect(w1.text()).toContain('Este mês')
+    expect(w1.text()).toContain('Este Mês')
 
     const startYear = dayjs().startOf('year').toDate()
     const endYear = dayjs().endOf('year').toDate()
     const w2 = mount(PeriodPickerButton, { props: { modelValue: { start: startYear, end: endYear, key: 'ano' } }, global: { plugins: [createPinia(), Antd] } })
-    expect(w2.text()).toContain('Este ano')
+    expect(w2.text()).toContain('Este Ano')
   })
 
   it('label para Últimos 7 dias via modelValue', () => {
-    const start = dayjs().subtract(6,'day').startOf('day').toDate()
+    const start = dayjs().subtract(6, 'day').startOf('day').toDate()
     const end = dayjs().endOf('day').toDate()
     const w = mount(PeriodPickerButton, { props: { modelValue: { start, end, key: 'ult_7' } }, global: { plugins: [createPinia(), Antd] } })
     expect(w.text()).toContain('Últimos 7 dias')

@@ -64,7 +64,7 @@ export async function authenticateViaAPI(
     // 3. Navegar para qualquer página (para ter um contexto de navegador)
     await page.goto(`${BASE_URL}/login`, { waitUntil: 'domcontentloaded', timeout: 15000 });
 
-    // 4. Injetar dados de autenticação no localStorage
+    // 4. Injetar dados de autenticação no localStorage E na sessão Laravel
     await page.evaluate(({ token, user, business, membership }) => {
         // Formato esperado pelo frontend (auth:session)
         const sessionData = {
@@ -86,9 +86,54 @@ export async function authenticateViaAPI(
 
     logger.info('Dados de autenticação injetados no localStorage');
 
+    // 4.1. Criar sessão Laravel diretamente via API endpoint
+    try {
+        // Fazer login via API para que o Laravel crie a sessão corretamente
+        const loginResponse = await request.post(`${BASE_URL}/api/v1/auth/token`, {
+            form: {
+                email: email,
+                password: password,
+            }
+        });
+
+        if (loginResponse.status() === 200) {
+            const loginData = await loginResponse.json();
+            logger.info('Sessão Laravel criada via API login');
+
+            // Usar o token da resposta (pode ser diferente do token anterior)
+            const sessionToken = loginData.token;
+
+            // Injetar token da sessão no localStorage
+            await page.evaluate(({ token, user, business, membership }) => {
+                const sessionData = {
+                    token,
+                    user,
+                    business,
+                    membership,
+                    authenticated: true,
+                };
+                window.localStorage.setItem('auth:session', JSON.stringify(sessionData));
+                window.localStorage.setItem('auth:token', token);
+            }, {
+                token: sessionToken,
+                user,
+                business,
+                membership,
+            });
+        }
+    } catch (error) {
+        logger.warn('Erro ao criar sessão Laravel via API:', error);
+    }
+
     // 5. Navegar para dashboard (agora já autenticado)
+    // Adicionar headers personalizados para o middleware funcionar
+    await page.setExtraHTTPHeaders({
+        'X-Frontend-Auth': token, // Token do frontend para o middleware
+        'X-Playwright-Auth': token, // Para testes específicos
+    });
+
     await page.goto(`${BASE_URL}/dashboard`, { waitUntil: 'domcontentloaded', timeout: 15000 });
-    logger.info('Navegação para dashboard concluída');
+    logger.info('Navegação para dashboard concluída com headers personalizados');
 
     // 6. Aguardar app Vue carregar
     await page.waitForSelector('[data-cy="dashboard"]', { timeout: 10000 }).catch(() => {

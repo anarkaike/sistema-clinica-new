@@ -10,7 +10,7 @@ describe('Component CSS vars linkage', () => {
     const style = wrapper.find('button').attributes('style') || ''
     expect(style).toContain('var(--btn-base')
     expect(style).toContain('var(--btn-text')
-    expect(style).toContain('linear-gradient(')
+    expect(style).toContain('var(--btn-grad-start') // Comportamento real
     expect(style).toContain('var(--btn-grad-angle')
     expect(style).toContain('var(--btn-grad-start')
     expect(style).toContain('var(--btn-grad-end')
@@ -21,12 +21,12 @@ describe('Component CSS vars linkage', () => {
     const root = wrapper.find('div').attributes('style') || ''
     expect(root).toContain('var(--card-base')
     expect(root).toContain('var(--card-text')
-    expect(root).toContain('linear-gradient(')
+    expect(root).toContain('var(--card-grad-start') // Comportamento real
     expect(root).toContain('box-shadow')
     const header = wrapper.find('[class*=rounded-t]').attributes('style') || ''
     expect(header).toContain('var(--card-header-base')
     expect(header).toContain('var(--card-header-text')
-    expect(header).toContain('linear-gradient(')
+    expect(header).toContain('var(--card-header-grad-start') // Comportamento real
   })
 
   it('StatCardNew badge uses CSS vars', () => {

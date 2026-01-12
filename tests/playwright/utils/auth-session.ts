@@ -8,6 +8,8 @@ import {
   DemoCredentials,
 } from './demo-credentials';
 import { createLogger } from './logger';
+import { APIRequestContext } from '@playwright/test';
+import { authenticateViaAPI } from './api-auth';
 
 const logger = createLogger('[AUTH-SESSION]');
 
@@ -163,55 +165,34 @@ export async function ensureAuthenticated(
     }
   }
 
-  // Realizar login
+  // Realizar login via API com headers para persistência (método mais confiável)
   try {
-    await login(page, {
-      credentials: {
-        email: finalCredentials.email,
-        password: finalCredentials.password
-      },
-      slug: finalCredentials.slug
-    });
+    logger.info(`Fazendo login via API: ${finalCredentials.email}`);
 
-    // Aguardar navegação completa em vez de waits fixos
-    const urlPattern = /\/(dashboard|services|pacientes|users)/;
-    await page.waitForURL(urlPattern, { timeout: 60_000 }).catch(() => {
-      // Ignorar para validar manualmente logo abaixo
-    });
+    // Usar request context existente
+    const request = page.context().request;
 
-    await waitForInertiaNavigation(page, Math.min(timeout, 30_000));
-
-    // Verificar URL atual
-    const currentUrl = page.url();
-    logger.debug(`URL após login: ${currentUrl}`);
-
-    // Se ainda está na página de login, o login falhou
-    if (currentUrl.includes('/login')) {
-      // Verificar se há mensagem de erro
-      const errorMessage = await page.locator('text=/falhou|inválido|incorreto|failed|invalid/i').first().textContent().catch(() => null);
-      if (errorMessage) {
-        throw new Error(`Login falhou: ${errorMessage}`);
-      }
-      throw new Error(`Login não redirecionou. Ainda na página de login: ${currentUrl}`);
-    }
-
-    // Verificar se está em página autenticada
-    const isNowAuthenticated = await isSessionValid(page, timeout);
-
-    if (!isNowAuthenticated) {
-      // Tirar screenshot para debug
-      try {
-        await page.screenshot({ path: `tests/playwright/screenshots/auth-failed-${Date.now()}.png`, fullPage: true });
-      } catch {
-        // Ignorar erro de screenshot
-      }
-      throw new Error(`Login realizado mas sessão não está válida. URL atual: ${currentUrl}`);
-    }
-  } catch (error) {
-    const roleInfo = role ? ` (role: ${role})` : '';
-    throw new Error(
-      `Falha ao garantir autenticação${roleInfo}: ${error instanceof Error ? error.message : String(error)}`
+    // Usar autenticação via API com headers personalizados
+    const authResult = await authenticateViaAPI(
+      page,
+      request,
+      finalCredentials.email,
+      finalCredentials.password
     );
+
+    logger.info(`Login via API bem-sucedido! User ID: ${authResult.userId}, Business ID: ${authResult.businessId}`);
+
+    // Aguardar um pouco para a página estabilizar
+    await page.waitForTimeout(1000);
+
+    // Verificação simples: se não redirecionou para login, está autenticado
+    const currentUrl = page.url();
+    if (currentUrl.includes('/login')) {
+      throw new Error(`Redirecionado para login após API auth. URL atual: ${currentUrl}`);
+    }
+    logger.info(`Autenticação validada. URL atual: ${currentUrl}`);
+  } catch (error) {
+    throw new Error(`Falha na autenticação via API: ${error.message}`);
   }
 }
 
