@@ -17,8 +17,28 @@ class BusinessRegistrationService
     public function register(array $payload): array
     {
         \Log::info('BusinessRegistrationService::register called with payload:', $payload);
+        \Log::info('Database connection: ' . config('database.default'));
+        \Log::info('Database name: ' . config('database.connections.sqlite.database'));
+
+        // Verificar se já há transação ativa
+        $pdo = DB::getPdo();
+        \Log::info('PDO in transaction before: ' . ($pdo ? $pdo->inTransaction() : 'no PDO'));
+
+        // Se já há transação ativa, não criar outra (SQLite não suporta nested transactions)
+        if ($pdo && $pdo->inTransaction()) {
+            \Log::info('Using existing transaction instead of creating nested one');
+            return $this->createBusinessData($payload);
+        }
 
         return DB::transaction(function () use ($payload) {
+            $pdo = DB::getPdo();
+            \Log::info('PDO in transaction inside: ' . ($pdo ? $pdo->inTransaction() : 'no PDO'));
+            return $this->createBusinessData($payload);
+        });
+    }
+
+    private function createBusinessData(array $payload): array
+    {
             $adminRole = Role::where('slug', 'admin')->first();
             if (! $adminRole) {
                 $adminRole = Role::create([
@@ -107,7 +127,6 @@ class BusinessRegistrationService
                 'membership' => $membership,
                 'role' => $adminRole,
             ];
-        });
     }
 
     protected function normalizeTime(?string $time): ?string

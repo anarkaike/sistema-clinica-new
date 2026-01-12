@@ -25,10 +25,8 @@ trait RefreshesPostgresDatabase
                 RefreshDatabaseState::$migrated = true;
             }
 
-            // Limpar dados após cada teste (sem usar transações que apagam schema)
-            $this->beforeApplicationDestroyed(function () {
-                $this->truncateAllTables();
-            });
+            // Para SQLite: usar transações normais como o RefreshDatabase padrão
+            $this->baseBeginDatabaseTransaction();
 
             return;
         }
@@ -54,34 +52,9 @@ trait RefreshesPostgresDatabase
 
     public function beginDatabaseTransaction(): void
     {
-        $database = $this->app->make('db');
-        $connection = $database->connection();
-
-        // Para SQLite: verificar se já existe transação ativa
+        // Para SQLite: usar comportamento padrão do RefreshDatabase
         if (config('database.default') === 'sqlite') {
-            try {
-                // Tentar iniciar transação APENAS se não houver uma ativa
-                if ($connection->getPdo() && !$connection->getPdo()->inTransaction()) {
-                    $dispatcher = $connection->getEventDispatcher();
-                    $connection->unsetEventDispatcher();
-                    $connection->beginTransaction();
-                    $connection->setEventDispatcher($dispatcher);
-
-                    // Registrar rollback no tearDown
-                    $this->beforeApplicationDestroyed(function () use ($connection) {
-                        if ($connection->getPdo() && $connection->getPdo()->inTransaction()) {
-                            $dispatcher = $connection->getEventDispatcher();
-                            $connection->unsetEventDispatcher();
-                            $connection->rollBack();
-                            $connection->setEventDispatcher($dispatcher);
-                        }
-                    });
-                }
-            } catch (\Exception $e) {
-                // Se falhar (nested transaction), silenciosamente ignorar
-                // O teste rodará sem isolamento de transação, mas funcionará
-            }
-
+            $this->baseBeginDatabaseTransaction();
             return;
         }
 

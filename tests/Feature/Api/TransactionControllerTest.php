@@ -95,9 +95,17 @@ class TransactionControllerTest extends TestCase
             'transaction_date' => now()->toIso8601String(),
         ];
 
+        // Debug: verificar headers antes do request
+        dump('Request headers:', [
+            'Authorization' => 'Bearer ' . $ctx['token'],
+            'X-Business-Id' => (string) $ctx['business']->business_id,
+            'X-Idempotency-Key' => 'test-key-' . uniqid()
+        ]);
+
         $res = $this
             ->withHeader('Authorization', 'Bearer '.$ctx['token'])
             ->withHeader('X-Business-Id', (string) $ctx['business']->business_id)
+            ->withHeader('X-Idempotency-Key', 'test-key-' . uniqid())
             ->postJson('/api/v1/transactions', $payload);
 
         $res->assertStatus(201);

@@ -139,7 +139,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Desabilitar observers em ambiente de teste para melhor performance
-        if (config('app.env') === 'testing' && config('app.disable_model_observers', false)) {
+        if (config('app.env') === 'testing' && !config('app.disable_observers', false)) {
             return; // Pular registro de observers
         }
 

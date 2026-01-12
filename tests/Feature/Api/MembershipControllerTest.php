@@ -15,6 +15,17 @@ class MembershipControllerTest extends TestCase
 {
     use RefreshesPostgresDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Habilitar observers para este teste
+        config(['app.disable_observers' => false]);
+
+        // Registrar manualmente o MembershipObserver
+        \App\Models\Membership::observe(\App\Observers\MembershipObserver::class);
+    }
+
     public function test_index_filters_by_business_id()
     {
         $user = User::factory()->create();
@@ -96,7 +107,7 @@ class MembershipControllerTest extends TestCase
 
         // Test updated event
         Event::fake([ModelChanged::class]);
-        
+
         // Garantir que o status seja diferente para disparar o evento updated
         $newStatus = $membership->status === 'active' ? 'inactive' : 'active';
         $membership->update(['status' => $newStatus]);

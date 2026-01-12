@@ -4,37 +4,116 @@ namespace App\Repositories;
 
 use App\Models\Appointment;
 use App\Repositories\Contracts\AppointmentRepositoryInterface;
+use App\Services\QueryOptimizationService;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Cache;
 
 class AppointmentRepository implements AppointmentRepositoryInterface
 {
     public function all()
     {
-        return Appointment::query()->paginate();
+        return QueryOptimizationService::optimizeAppointmentsQuery(Appointment::query())->paginate();
     }
 
     public function find($id): ?Appointment
     {
-        return Appointment::query()->find($id);
+        $cacheKey = "appointment:{$id}";
+
+        return Cache::remember($cacheKey, 3600, function () use ($id) {
+            return QueryOptimizationService::optimizeAppointmentsQuery(Appointment::query())
+                ->where('appointments.appointment_id', $id)
+                ->first();
+        });
     }
 
     public function create(array $data): Appointment
     {
-        return Appointment::create($data);
+        $appointment = Appointment::create($data);
+
+        // Clear related caches
+        $this->clearAppointmentCaches($appointment->business_id);
+
+        return $appointment;
     }
 
     public function update($id, array $data): bool
     {
-        return Appointment::query()->whereKey($id)->update($data) > 0;
+        $result = Appointment::query()->whereKey($id)->update($data) > 0;
+
+        if ($result) {
+            $appointment = Appointment::find($id);
+            $this->clearAppointmentCaches($appointment->business_id);
+        }
+
+        return $result;
     }
 
     public function delete($id): bool
     {
-        return Appointment::query()->whereKey($id)->delete() > 0;
+        $appointment = Appointment::find($id);
+        $result = Appointment::query()->whereKey($id)->delete() > 0;
+
+        if ($result && $appointment) {
+            $this->clearAppointmentCaches($appointment->business_id);
+        }
+
+        return $result;
     }
 
     public function query(): Builder
     {
-        return Appointment::query();
+        return QueryOptimizationService::optimizeAppointmentsQuery(Appointment::query());
+    }
+
+    /**
+     * Get appointments for a specific business with optimization
+     */
+    public function getForBusiness(int $businessId, int $limit = 50): \Illuminate\Database\Eloquent\Collection
+    {
+        $cacheKey = "business_appointments:{$businessId}:{$limit}";
+
+        return Cache::remember($cacheKey, 300, function () use ($businessId, $limit) {
+            return QueryOptimizationService::optimizeAppointmentsQuery(Appointment::query())
+                ->where('appointments.business_id', $businessId)
+                ->where('start_time', '>=', now()->subDays(30))
+                ->orderBy('start_time', 'desc')
+                ->limit($limit)
+                ->get();
+        });
+    }
+
+    /**
+     * Get upcoming appointments for a business
+     */
+    public function getUpcomingForBusiness(int $businessId, int $hours = 24): \Illuminate\Database\Eloquent\Collection
+    {
+        $cacheKey = "upcoming_appointments:{$businessId}:{$hours}";
+
+        return Cache::remember($cacheKey, 60, function () use ($businessId, $hours) {
+            return QueryOptimizationService::optimizeAppointmentsQuery(Appointment::query())
+                ->where('appointments.business_id', $businessId)
+                ->where('start_time', '>=', now())
+                ->where('start_time', '<=', now()->addHours($hours))
+                ->orderBy('start_time')
+                ->get();
+        });
+    }
+
+    /**
+     * Clear appointment-related caches
+     */
+    private function clearAppointmentCaches(int $businessId): void
+    {
+        $patterns = [
+            "appointment:*",
+            "business_appointments:{$businessId}:*",
+            "upcoming_appointments:{$businessId}:*",
+            "dashboard_stats:{$businessId}",
+            "active_appointments:{$businessId}",
+        ];
+
+        foreach ($patterns as $pattern) {
+            Cache::forget($pattern);
+        }
     }
 }

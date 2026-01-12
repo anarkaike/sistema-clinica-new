@@ -11,6 +11,7 @@ use App\Services\TenantContext;
 use App\Support\SearchBuilder;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class PatientController extends ResourceController
@@ -39,19 +40,22 @@ class PatientController extends ResourceController
 
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
     {
-        $query = parent::buildFetchQueryBase($request, $requestedRelations)->with(['user']);
+        $query = parent::buildFetchQueryBase($request, $requestedRelations);
+
+        // Apply optimized eager loading
+        $query = \App\Services\QueryOptimizationService::optimizePatientsQuery($query);
+
         $ctx = TenantContext::fromRequest($request);
         $businessId = (int) ($ctx->businessId() ?: 0);
+
         if ($businessId) {
-            $query->whereHas('user', function ($q) use ($businessId) {
-                $q->whereExists(function ($sub) use ($businessId) {
-                    $sub->select(DB::raw(1))
-                        ->from('memberships')
-                        ->whereColumn('memberships.user_id', 'users.id')
-                        ->where('memberships.business_id', $businessId);
-                });
-            });
+            // Optimized business filter using JOIN instead of subquery
+            $query->join('users', 'user_patients.user_id', '=', 'users.id')
+                  ->join('memberships', 'users.id', '=', 'memberships.user_id')
+                  ->where('memberships.business_id', $businessId)
+                  ->select('user_patients.*'); // Avoid column conflicts
         }
+
         $term = $request->get('search');
         if ($term) {
             $query->whereHas('user', function ($q) use ($term) {
@@ -70,39 +74,34 @@ class PatientController extends ResourceController
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
 
-        // UserPatient não tem business_id direto, filtra via memberships
-        $changedQuery = UserPatient::query()
-            ->with('user')
-            ->whereHas('user', function ($q) use ($businessId) {
-                $q->whereExists(function ($sub) use ($businessId) {
-                    $sub->select(DB::raw(1))
-                        ->from('memberships')
-                        ->whereColumn('memberships.user_id', 'users.id')
-                        ->where('memberships.business_id', $businessId);
-                });
-            })
-            ->changedSince($since)
-            ->excludeIds($excludeIds);
+        // Cache key for sync results
+        $cacheKey = "patient_sync:{$businessId}:" . md5(serialize($validated));
 
-        $deletedQuery = UserPatient::query()
-            ->select(['user_patients.user_patient_id as id', 'user_patients.deleted_at'])
-            ->whereHas('user', function ($q) use ($businessId) {
-                $q->whereExists(function ($sub) use ($businessId) {
-                    $sub->select(DB::raw(1))
-                        ->from('memberships')
-                        ->whereColumn('memberships.user_id', 'users.id')
-                        ->where('memberships.business_id', $businessId);
-                });
-            })
-            ->onlyDeleted()
-            ->when($since, function ($q) use ($since) {
-                $q->where('user_patients.deleted_at', '>=', $since);
-            });
+        return Cache::remember($cacheKey, 60, function () use ($businessId, $since, $excludeIds) {
+            // Optimized query using JOINs instead of subqueries
+            $changedQuery = \App\Services\QueryOptimizationService::optimizePatientsQuery(UserPatient::query())
+                ->join('users', 'user_patients.user_id', '=', 'users.id')
+                ->join('memberships', 'users.id', '=', 'memberships.user_id')
+                ->where('memberships.business_id', $businessId)
+                ->select('user_patients.*')
+                ->changedSince($since)
+                ->excludeIds($excludeIds);
 
-        return response()->json([
-            'changed' => \App\Http\Resources\PatientResource::collection($changedQuery->get()),
-            'deleted' => $deletedQuery->get(),
-            'serverTime' => Carbon::now()->toIso8601String(),
-        ]);
+            $deletedQuery = UserPatient::query()
+                ->select(['user_patients.user_patient_id as id', 'user_patients.deleted_at'])
+                ->join('users', 'user_patients.user_id', '=', 'users.id')
+                ->join('memberships', 'users.id', '=', 'memberships.user_id')
+                ->where('memberships.business_id', $businessId)
+                ->onlyDeleted()
+                ->when($since, function ($q) use ($since) {
+                    $q->where('user_patients.deleted_at', '>=', $since);
+                });
+
+            return [
+                'changed' => \App\Http\Resources\PatientResource::collection($changedQuery->get()),
+                'deleted' => $deletedQuery->get(),
+                'serverTime' => Carbon::now()->toIso8601String(),
+            ];
+        });
     }
 }
