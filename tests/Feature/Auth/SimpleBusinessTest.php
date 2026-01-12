@@ -9,7 +9,9 @@ class SimpleBusinessTest extends TestCase
 {
     public function test_simple_business_creation(): void
     {
-        // Limpar tabela antes do teste
+        // Limpar tabelas na ordem correta (respeitando foreign keys)
+        \DB::table('memberships')->delete();
+        \DB::table('business_units')->delete();
         \DB::table('businesses')->delete();
 
         $marketVertical = MarketVertical::factory()->create();

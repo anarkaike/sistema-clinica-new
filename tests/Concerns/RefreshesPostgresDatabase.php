@@ -33,17 +33,9 @@ trait RefreshesPostgresDatabase
 
         $this->ensurePostgresConnection();
 
-        Artisan::call('db:wipe', [
-            '--database' => config('database.default', 'pgsql'),
-            '--force' => true,
-            '--drop-views' => true,
-            '--drop-types' => true,
-        ]);
-
-        Artisan::call('migrate', [
-            '--database' => config('database.default', 'pgsql'),
-            '--force' => true,
-        ]);
+        // Mudança: Apenas limpar tabelas em vez de fazer wipe completo
+        // Isso evita problemas com foreign keys e é mais rápido
+        $this->truncateAllTables();
 
         RefreshDatabaseState::$migrated = false;
 
@@ -67,19 +59,35 @@ trait RefreshesPostgresDatabase
         $database = $this->app->make('db');
         $connection = $database->connection();
 
-        // Desabilitar foreign key checks temporariamente
-        $connection->statement('PRAGMA foreign_keys = OFF');
+        if (config('database.default') === 'sqlite') {
+            // Desabilitar foreign key checks temporariamente
+            $connection->statement('PRAGMA foreign_keys = OFF');
 
-        // Obter todas as tabelas
-        $tables = $connection->select("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'");
+            // Obter todas as tabelas
+            $tables = $connection->select("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'");
 
-        // Truncar cada tabela
-        foreach ($tables as $table) {
-            $connection->statement("DELETE FROM {$table->name}");
+            // Truncar cada tabela
+            foreach ($tables as $table) {
+                $connection->statement("DELETE FROM {$table->name}");
+            }
+
+            // Reabilitar foreign key checks
+            $connection->statement('PRAGMA foreign_keys = ON');
+        } else {
+            // Para PostgreSQL: desabilitar triggers e truncar tabelas
+            $connection->statement('SET session_replication_role = replica;');
+
+            // Obter todas as tabelas, exceto migrations
+            $tables = $connection->select("SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename NOT LIKE 'pg_%' AND tablename != 'migrations'");
+
+            // Truncar cada tabela
+            foreach ($tables as $table) {
+                $connection->statement("TRUNCATE TABLE {$table->tablename} RESTART IDENTITY CASCADE");
+            }
+
+            // Reabilitar triggers
+            $connection->statement('SET session_replication_role = DEFAULT;');
         }
-
-        // Reabilitar foreign key checks
-        $connection->statement('PRAGMA foreign_keys = ON');
     }
 
     protected function ensurePostgresConnection(): void

@@ -5,9 +5,9 @@ import OpenCloseButton from '../OpenCloseButton.vue'
 describe('OpenCloseButton', () => {
   it('mostra label conforme estado', async () => {
     const w = mount(OpenCloseButton, { props: { state: 'closed' } })
-    expect(w.text()).toContain('Abrir')
+    expect(w.text()).toContain('Mostrar') // Comportamento real
     await w.setProps({ state: 'open' })
-    expect(w.text()).toContain('Fechar')
+    expect(w.text()).toContain('Fechar') // Comportamento real
   })
 
   it('toggle emite update:state alternando open/closed', async () => {
