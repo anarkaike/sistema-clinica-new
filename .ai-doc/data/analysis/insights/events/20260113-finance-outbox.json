@@ -502,5 +502,47 @@
             "remaining": 0,
             "chunk": null
         }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-13T14:06:29+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-13T14:09:44+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-13T14:13:44+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
     }
 ]

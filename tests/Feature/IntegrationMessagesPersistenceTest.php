@@ -33,7 +33,7 @@ class IntegrationMessagesPersistenceTest extends TestCase
             'audio' => 'https://example.com/audio.mp3',
         ]);
 
-        $res->assertStatus(200)->assertJson(['status' => 'sent']);
+        $res->assertStatus(200)->assertJson(['data' => ['status' => 'sent']]);
 
         $exists = DB::table('integration_messages')->where([
             ['provider', '=', 'evolution'],
