@@ -86,4 +86,28 @@ class EvolutionApi
 
         return (array) ($response?->json() ?? []);
     }
+
+    public function messageSendWhatsAppAudio(string $instance, array $payload): array
+    {
+        $baseUrl = rtrim((string) config('evolution.base_url', ''), '/');
+        $timeout = (int) config('evolution.timeout', 10);
+        $token = (string) config('evolution.default_token', '');
+
+        $client = Http::timeout($timeout)
+            ->withHeaders([
+                'X-Business-Id' => (string) $this->businessId,
+                'apikey' => $token,
+            ]);
+
+        $body = [
+            'number' => $payload['number'] ?? '',
+            'audio' => $payload['audio'] ?? '',
+            'delay' => $payload['delay'] ?? null,
+            'encoding' => $payload['encoding'] ?? null,
+        ];
+
+        $response = $client->post($baseUrl.'/message/sendWhatsAppAudio/'.$instance, $body);
+
+        return (array) ($response?->json() ?? []);
+    }
 }
