@@ -17,41 +17,20 @@ trait RefreshesPostgresDatabase
 
     protected function refreshTestDatabase(): void
     {
-        if (config('database.default') === 'sqlite') {
-            // Para SQLite: migrar apenas na primeira vez
-            if (! RefreshDatabaseState::$migrated) {
-                $this->artisan('migrate:fresh', $this->migrateFreshUsing());
-                $this->app[Kernel::class]->setArtisan(null);
-                RefreshDatabaseState::$migrated = true;
-            }
-
-            // Para SQLite: usar transações normais como o RefreshDatabase padrão
-            $this->baseBeginDatabaseTransaction();
-
+        // Para PostgreSQL: usar truncamento em vez de transações para evitar conflito
+        if (config('database.default') === 'pgsql') {
+            $this->truncateAllTables();
             return;
         }
 
-        $this->ensurePostgresConnection();
-
-        // Mudança: Apenas limpar tabelas em vez de fazer wipe completo
-        // Isso evita problemas com foreign keys e é mais rápido
-        $this->truncateAllTables();
-
-        RefreshDatabaseState::$migrated = false;
-
-        $this->baseRefreshTestDatabase();
-    }
-
-    public function beginDatabaseTransaction(): void
-    {
-        // Para SQLite: usar comportamento padrão do RefreshDatabase
-        if (config('database.default') === 'sqlite') {
-            $this->baseBeginDatabaseTransaction();
-            return;
+        // Para SQLite: migrar apenas na primeira vez
+        if (! RefreshDatabaseState::$migrated) {
+            $this->artisan('migrate:fresh', $this->migrateFreshUsing());
+            $this->app[Kernel::class]->setArtisan(null);
+            RefreshDatabaseState::$migrated = true;
         }
 
-        // Para outros drivers, usar comportamento padrão
-        $this->baseBeginDatabaseTransaction();
+        // Para SQLite: deixar o RefreshDatabase padrão gerenciar as transações
     }
 
     protected function truncateAllTables(): void

@@ -10,13 +10,13 @@ use App\Models\Membership;
 use App\Models\Plan;
 use App\Models\Role;
 use App\Models\User;
-use Tests\Concerns\RefreshesPostgresDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class ApiKeyIntegrationTest extends TestCase
 {
-    use RefreshesPostgresDatabase;
+    use RefreshDatabase;
 
     protected function bootTenant(): array
     {

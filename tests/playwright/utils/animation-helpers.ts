@@ -2,19 +2,19 @@ import { Page, Locator } from '@playwright/test';
 
 /**
  * Helpers para aguardar animações e transições CSS
- * 
+ *
  * Útil para casos onde é necessário aguardar animações específicas
  * após interações (cliques, mudanças de estado, etc).
  */
 
 /**
  * Aguarda animações CSS completarem
- * 
+ *
  * Verifica se há animações ativas no documento e aguarda até que terminem.
- * 
+ *
  * @param page - Página do Playwright
  * @param timeout - Timeout em milissegundos
- * 
+ *
  * @example
  * ```typescript
  * await target.switchElement.click();
@@ -40,12 +40,12 @@ export async function waitForAnimationsToComplete(
 
 /**
  * Aguarda transição CSS de um elemento específico
- * 
+ *
  * Útil para aguardar transições de estado (ex: toggle switches, modals, etc).
- * 
+ *
  * @param locator - Locator do elemento
  * @param timeout - Timeout em milissegundos
- * 
+ *
  * @example
  * ```typescript
  * await switchElement.click();
@@ -64,9 +64,9 @@ export async function waitForElementTransition(
           el.removeEventListener('transitionend', handleTransitionEnd);
           resolve();
         };
-        
+
         el.addEventListener('transitionend', handleTransitionEnd, { once: true });
-        
+
         // Fallback timeout
         setTimeout(() => {
           el.removeEventListener('transitionend', handleTransitionEnd);
@@ -82,20 +82,20 @@ export async function waitForElementTransition(
 
 /**
  * Aguarda um pequeno delay para garantir que a UI atualizou
- * 
+ *
  * ÚTIL APENAS quando não há outra forma de aguardar (ex: animações CSS,
  * atualizações de estado que não disparam eventos, etc).
- * 
+ *
  * ⚠️ PREFIRA sempre esperas baseadas em condições quando possível.
- * 
+ *
  * @param page - Página do Playwright
  * @param ms - Milissegundos a aguardar (padrão: 300ms)
- * 
+ *
  * @example
  * ```typescript
  * // PREFERIR:
  * await waitForCondition(page, () => element.isVisible());
- * 
+ *
  * // APENAS SE NECESSÁRIO:
  * await smallDelay(page, 300);
  * ```
@@ -104,6 +104,11 @@ export async function smallDelay(
   page: Page,
   ms: number = 300
 ): Promise<void> {
+  if (!page) {
+    console.warn('⚠️ Page is null in smallDelay, using setTimeout fallback');
+    await new Promise(resolve => setTimeout(resolve, ms));
+    return;
+  }
   await page.waitForTimeout(ms);
 }
 

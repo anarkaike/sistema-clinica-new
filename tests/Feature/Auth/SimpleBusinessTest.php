@@ -3,16 +3,16 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\MarketVertical;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class SimpleBusinessTest extends TestCase
 {
+    use RefreshesPostgresDatabase;
     public function test_simple_business_creation(): void
     {
-        // Limpar tabelas na ordem correta (respeitando foreign keys)
-        \DB::table('memberships')->delete();
-        \DB::table('business_units')->delete();
-        \DB::table('businesses')->delete();
+        // Transações já limpam automaticamente com RefreshDatabase
+        // Não precisa deletar manualmente
 
         $marketVertical = MarketVertical::factory()->create();
 

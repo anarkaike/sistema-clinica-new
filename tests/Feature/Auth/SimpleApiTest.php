@@ -3,17 +3,16 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\MarketVertical;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class SimpleApiTest extends TestCase
 {
+    use RefreshesPostgresDatabase;
     public function test_api_without_transaction(): void
     {
-        // Limpar tabelas antes do teste
-        \DB::table('businesses')->delete();
-        \DB::table('business_units')->delete();
-        \DB::table('users')->delete();
-        \DB::table('memberships')->delete();
+        // Transações já limpam automaticamente com RefreshDatabase
+        // Não precisa deletar manualmente
 
         $marketVertical = MarketVertical::factory()->create();
 

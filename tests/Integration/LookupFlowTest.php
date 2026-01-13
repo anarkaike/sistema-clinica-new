@@ -10,12 +10,12 @@ use App\Models\Plan;
 use App\Models\Role;
 use App\Models\User;
 use App\Repositories\LookupRepository;
-use Tests\Concerns\RefreshesPostgresDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class LookupFlowTest extends TestCase
 {
-    use RefreshesPostgresDatabase;
+    use RefreshDatabase;
 
     protected function bootTenant(): array
     {
