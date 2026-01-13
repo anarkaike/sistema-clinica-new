@@ -2,20 +2,20 @@
   "cookies": [
     {
       "name": "XSRF-TOKEN",
-      "value": "eyJpdiI6IndSVGVpcDdLbzdvcVBWUnFhclZHQ3c9PSIsInZhbHVlIjoiOWNheUZQMC9zUmdOU1MwbGdtYU1lMStyeXg1M3FSMDVjRXFhQ2hVSEIxT0QzS3VIYTQ5OWhDdm9YSUpkVDdXcVdub2FOT1hpL3FCMzRvNDk3QTBVTFF3QjhXdG8rMEZCSTA2K1UzbnBZc2RXSjQvanh3QmxlSTdRVU1HcDJ5ZGMiLCJtYWMiOiIxZGE0MjdiYWRmYmY5ZjAzZTJhM2I1YWJjY2YzMzdjODZjMzNhYjFhODhjYTM0MGZiNDAyN2U3YjcwMzQxZWZiIiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6Iko0MHRLQmllTVFOb2Vmamd2emd2c1E9PSIsInZhbHVlIjoiQU11engzcVlpeXFybHlMWHhwaEY1T053bjBwY04wY2FhMGVMdHFlMlYwSTBOSnhWcFY1UitEcnhPSFkzeWhESEMrakFMTHZWc0Nxa3FOeEZqQWh1RVJDa3RYeFpBS1BYeVJOYVI2VlMyOXVKeXZka1RRYmNlNVFZS0V6V2lBUWgiLCJtYWMiOiIwM2M2NDQwNzMyYWRhZDZmODQ5M2RlNTZhYTQyMTIyZWE1NjFlZTA4ZGU0ZWVhNjI4ZjRmODM1NjIxOGY4MTQ1IiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1768272195.120757,
+      "expires": 1768272269.025722,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "laravel-session",
-      "value": "eyJpdiI6IjMxU3hIREt4NGxCR0FJKzA2a0VGVnc9PSIsInZhbHVlIjoib25BekF0WjR2Rk0rbi9UMzJYanZBZEtkNTJsU1g4T0E1RUtyNzJCdkI5MDZJM01xRE5ES3gzTVBYZ2xiY2J5cEVmMEZUR1ZNREYyTUNQem1OOGtXZThYT040OUd3MGk5NTZTSWd6ekE0dG1iNSs3eXZZT2NGTndGckRDYXpPaUIiLCJtYWMiOiIwMjAyNTM1MTdjYmNhMDk4YTc3OGYwNjI5MDgzYmQ1MmRlOGEyZmIzOWJmNTY1NWZjMjAwMmNjYTIwMmU1ZDQ2IiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6ImlPakwyRXlSeVJLNkJxc1NzSGVTbHc9PSIsInZhbHVlIjoiWG1Mdm5TTWFyWHlWUXNpRkZ0QTRYdmE0SzQ5TzBhV0Y1WklySkVjWnRXRmpDc1h2ZjVlSklUUWREN1JDd1YwcitSVVh5aUd6S0o4T1RZWTgreVl3NHV0YzB3R1laR01aQmVpNkltTHZlaXpGa29BWXAzRlh6NlRjSUY2dzIvcDIiLCJtYWMiOiJiNWI4NmUxZjkxYTU4YTRiYmEyYmY5Mzg0YTNhYTllNzMxMzVkMzJjM2UxYjUzOTE2MDdiYzdhNzE0OWVlOTU3IiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1768272195.121789,
+      "expires": 1768272269.025838,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
@@ -27,7 +27,7 @@
       "localStorage": [
         {
           "name": "auth:session",
-          "value": "{\"token\":\"377|UxjL2hzSqNkfNQTUfVloryhf092AGFv4VWjour0ec88a3a65\",\"user\":{\"id\":1,\"name\":\"Demo Administrador\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":1,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":1,\"name\":\"Satterfield and Sons 9e4757b5-28bc-45c1-b3c7-f097e4fd6c78\",\"domain\":\"satterfield-and-sons-9e4757b5-28bc-45c1-b3c7-f097e4fd6c78-fn\",\"slug\":\"satterfield-and-sons-9e4757b5-28bc-45c1-b3c7-f097e4fd6c78-mk2n3b\",\"colors\":[],\"images\":[]},\"membership\":{\"membership_id\":1,\"business_id\":1,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"},\"authenticated\":true}"
+          "value": "{\"token\":\"382|TPQTQVKPLOveZqnLQlOeJT9bYtP04jdi0IswhoKm788cb2bd\",\"user\":{\"id\":1,\"name\":\"Demo Administrador\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":1,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":1,\"name\":\"Satterfield and Sons 9e4757b5-28bc-45c1-b3c7-f097e4fd6c78\",\"domain\":\"satterfield-and-sons-9e4757b5-28bc-45c1-b3c7-f097e4fd6c78-fn\",\"slug\":\"satterfield-and-sons-9e4757b5-28bc-45c1-b3c7-f097e4fd6c78-mk2n3b\",\"colors\":[],\"images\":[]},\"membership\":{\"membership_id\":1,\"business_id\":1,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"},\"authenticated\":true}"
         },
         {
           "name": "userLocale",
@@ -47,7 +47,7 @@
         },
         {
           "name": "auth:token",
-          "value": "377|UxjL2hzSqNkfNQTUfVloryhf092AGFv4VWjour0ec88a3a65"
+          "value": "382|TPQTQVKPLOveZqnLQlOeJT9bYtP04jdi0IswhoKm788cb2bd"
         },
         {
           "name": "ui:submenu:dashboard",

@@ -7,12 +7,12 @@ use App\Models\BusinessUnit;
 use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class UserRegistrationEdgeCasesTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshesPostgresDatabase;
 
     public function test_register_user_with_role_id_creates_membership_with_specific_role(): void
     {

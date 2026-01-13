@@ -8,13 +8,13 @@ use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\BusinessRegistrationService;
-use Tests\Concerns\RefreshesPostgresDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class BusinessRegistrationFlowTest extends TestCase
 {
-    use RefreshesPostgresDatabase;
+    use RefreshDatabase;
 
     protected BusinessRegistrationService $service;
 

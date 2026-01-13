@@ -5,6 +5,7 @@
  * Execução: node .ai-doc/kernel/scripts/system/__tests__/persona-lock.test.js
  */
 
+import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -103,7 +104,7 @@ function cleanupStaleLocks(active, windows, STALE_HOURS = 8) {
 // Testes
 describe('cleanupStaleLocks', () => {
     // Teste 1: Lock sem window_id deve ser liberado
-    describe('Lock sem window_id', () => {
+    it('Lock sem window_id', () => {
         const active = [{
             persona: 'AI-TEST',
             state: { status: 'locked', window_id: null, session_id: 'sess-1' }
@@ -111,12 +112,12 @@ describe('cleanupStaleLocks', () => {
         const windows = {};
         const { released } = cleanupStaleLocks(active, windows);
 
-        assert(released.includes('AI-TEST'), 'Deve liberar persona sem window_id');
-        assert(active[0].state.status === 'idle', 'Status deve ser idle');
+        expect(released.includes('AI-TEST')).toBe(true);
+        expect(active[0].state.status).toBe('idle');
     });
 
     // Teste 2: Lock com janela inexistente deve ser liberado
-    describe('Lock com janela inexistente', () => {
+    it('Lock com janela inexistente', () => {
         const active = [{
             persona: 'AI-ORPHAN',
             state: { status: 'locked', window_id: 'janela-fantasma', session_id: 'sess-2' }
@@ -124,12 +125,12 @@ describe('cleanupStaleLocks', () => {
         const windows = {}; // Nenhuma janela registrada
         const { released } = cleanupStaleLocks(active, windows);
 
-        assert(released.includes('AI-ORPHAN'), 'Deve liberar persona com janela inexistente');
-        assert(active[0].state.status === 'idle', 'Status deve ser idle');
+        expect(released.includes('AI-ORPHAN')).toBe(true);
+        expect(active[0].state.status).toBe('idle');
     });
 
     // Teste 3: Lock com janela que não confirma deve ser liberado
-    describe('Lock com janela que não confirma', () => {
+    it('Lock com janela que não confirma', () => {
         const active = [{
             persona: 'AI-WRONG',
             state: { status: 'locked', window_id: 'winds-1', session_id: 'sess-3' }
@@ -139,11 +140,11 @@ describe('cleanupStaleLocks', () => {
         };
         const { released } = cleanupStaleLocks(active, windows);
 
-        assert(released.includes('AI-WRONG'), 'Deve liberar persona quando janela não confirma');
+        expect(released.includes('AI-WRONG')).toBe(true);
     });
 
     // Teste 4: Lock muito antigo (> 8h) deve ser liberado
-    describe('Lock muito antigo (> 8h)', () => {
+    it('Lock muito antigo (> 8h)', () => {
         const nineHoursAgo = new Date(Date.now() - 9 * 60 * 60 * 1000).toISOString();
         const active = [{
             persona: 'AI-OLD',
@@ -159,11 +160,11 @@ describe('cleanupStaleLocks', () => {
         };
         const { released } = cleanupStaleLocks(active, windows);
 
-        assert(released.includes('AI-OLD'), 'Deve liberar persona locked há mais de 8h');
+        expect(released.includes('AI-OLD')).toBe(true);
     });
 
     // Teste 5: Lock válido NÃO deve ser liberado
-    describe('Lock válido não deve ser liberado', () => {
+    it('Lock válido não deve ser liberado', () => {
         const oneHourAgo = new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString();
         const active = [{
             persona: 'AI-VALID',
@@ -179,21 +180,21 @@ describe('cleanupStaleLocks', () => {
         };
         const { released } = cleanupStaleLocks(active, windows);
 
-        assert(!released.includes('AI-VALID'), 'Não deve liberar persona com lock válido');
-        assert(active[0].state.status === 'locked', 'Status deve permanecer locked');
+        expect(released.length).toBe(0);
+        expect(active[0].state.status).toBe('locked');
     });
 
     // Teste 6: Persona idle não deve ser afetada
-    describe('Persona idle não deve ser afetada', () => {
+    it('Persona idle não deve ser afetada', () => {
         const active = [{
             persona: 'AI-IDLE',
-            state: { status: 'idle' }
+            state: { status: 'idle', window_id: null, session_id: 'sess-6' }
         }];
         const windows = {};
         const { released } = cleanupStaleLocks(active, windows);
 
-        assert(!released.includes('AI-IDLE'), 'Não deve processar persona idle');
-        assert(active[0].state.status === 'idle', 'Status deve permanecer idle');
+        expect(released.length).toBe(0);
+        expect(active[0].state.status).toBe('idle');
     });
 });
 

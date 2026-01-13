@@ -8,10 +8,10 @@ use App\Models\Plan;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Services\ServiceCategoryService;
-use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
+use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class ServiceCategoryFlowTest extends TestCase

@@ -6,7 +6,7 @@ use App\Jobs\ProcessFinanceOutboxJob;
 use App\Models\FinanceEventOutbox;
 use App\Services\Finance\Outbox\FinanceOutboxDispatcher;
 use App\Services\Telemetry\InsightsRecorder;
-use Tests\Concerns\RefreshesPostgresDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Bus;
 use Mockery;
 use RuntimeException;
@@ -14,7 +14,7 @@ use Tests\TestCase;
 
 class ProcessFinanceOutboxJobTest extends TestCase
 {
-    use RefreshesPostgresDatabase;
+    use RefreshDatabase;
 
     protected function tearDown(): void
     {
@@ -56,8 +56,12 @@ class ProcessFinanceOutboxJobTest extends TestCase
             ->once()
             ->andThrow(new RuntimeException('boom'));
 
+        $this->app->instance(FinanceOutboxDispatcher::class, $dispatcher);
+
         $recorder = Mockery::mock(InsightsRecorder::class);
         $recorder->shouldReceive('record')->once();
+
+        $this->app->instance(InsightsRecorder::class, $recorder);
 
         $job = new ProcessFinanceOutboxJob();
         $job->handle($dispatcher, $recorder);

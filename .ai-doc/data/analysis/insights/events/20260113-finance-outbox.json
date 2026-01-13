@@ -12,5 +12,89 @@
             "remaining": 0,
             "chunk": null
         }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-13T01:07:16+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-13T01:29:58+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-13T01:39:03+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-13T01:39:52+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-13T01:40:18+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-13T01:40:47+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
     }
 ]
