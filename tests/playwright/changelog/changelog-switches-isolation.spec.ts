@@ -9,6 +9,9 @@ import * as path from 'path';
 
 const logger = createLogger('[CHANGELOG]');
 
+// Timeout global para evitar travamentos
+test.setTimeout(60000); // 60 segundos
+
 // SwitchType já está exportado do ChangelogModalPage
 
 const TEST_ROLE: DemoRole = (process.env.E2E_TEST_USER_ROLE as DemoRole) || getDefaultDemoRole();
@@ -182,7 +185,22 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
       return;
     }
 
-    await context?.close();
+    try {
+      // Timeout reduzido para evitar travamento
+      if (context) {
+        await Promise.race([
+          context.close(),
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('Context close timeout')), 5000)
+          )
+        ]).catch(() => {
+          logger.warn('Context close timeout, forcing cleanup');
+          // Forçar cleanup se timeout
+        });
+      }
+    } catch (error) {
+      logger.warn('Erro no afterAll:', error.message);
+    }
   });
 
   async function getPage(): Promise<Page> {

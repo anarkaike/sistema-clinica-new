@@ -30,11 +30,39 @@ class ApiKey extends Model
 
     protected $guarded = ['plain_secret'];
 
+    protected $hidden = ['plain_secret'];
+
     protected $casts = ['scopes' => 'array', 'last_used_at' => 'datetime', 'expires_at' => 'datetime', 'revoked_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function business()
     {
         return $this->belongsTo(\App\Models\Business::class, 'business_id', 'business_id');
+    }
+
+    /**
+     * Override performInsert to exclude plain_secret from being persisted
+     */
+    protected function performInsert(\Illuminate\Database\Eloquent\Builder $query)
+    {
+        // Remove plain_secret dos atributos antes do insert
+        $attributes = $this->getAttributes();
+        unset($attributes['plain_secret']);
+        $this->setRawAttributes($attributes);
+
+        return parent::performInsert($query);
+    }
+
+    /**
+     * Override performUpdate to exclude plain_secret from being persisted
+     */
+    protected function performUpdate(\Illuminate\Database\Eloquent\Builder $query)
+    {
+        // Remove plain_secret dos atributos antes do update
+        $attributes = $this->getAttributes();
+        unset($attributes['plain_secret']);
+        $this->setRawAttributes($attributes);
+
+        return parent::performUpdate($query);
     }
 
     /**

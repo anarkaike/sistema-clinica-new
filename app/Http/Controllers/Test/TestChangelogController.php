@@ -28,34 +28,31 @@ class TestChangelogController extends Controller
             'email' => ['nullable', 'email'],
         ]);
 
-        $email = $validated['email'] ?? 'demo.admin@demo.teste';
+        try {
+            if (!empty($validated['email'])) {
+                // Reset para usuário específico
+                $user = User::where('email', $validated['email'])->first();
+                if ($user) {
+                    UserChangelogView::where('user_id', $user->id)->delete();
+                    Log::info('Changelog views reset for user', ['email' => $validated['email'], 'user_id' => $user->id]);
+                }
+            } else {
+                // Reset para todos os usuários
+                UserChangelogView::truncate();
+                Log::info('All changelog views reset');
+            }
 
-        $user = User::where('email', $email)->first();
+            return response()->json([
+                'success' => true,
+                'message' => 'Changelog views reset successfully'
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error resetting changelog views', ['error' => $e->getMessage()]);
 
-        if (! $user) {
             return response()->json([
                 'success' => false,
-                'message' => 'Usuário não encontrado para reset do changelog',
-            ], 404);
+                'message' => 'Error resetting changelog views: ' . $e->getMessage()
+            ], 500);
         }
-
-        $startedAt = microtime(true);
-        $deleted = UserChangelogView::where('user_id', $user->id)->delete();
-        $durationMs = (int) round((microtime(true) - $startedAt) * 1000);
-
-        Log::info('[E2E][ChangelogReset] Reset executado', [
-            'user_id' => $user->id,
-            'email' => $user->email,
-            'deleted_rows' => $deleted,
-            'duration_ms' => $durationMs,
-        ]);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Status do changelog resetado com sucesso',
-            'user_id' => $user->id,
-            'deleted' => $deleted,
-            'duration_ms' => $durationMs,
-        ]);
     }
 }
