@@ -54,9 +54,10 @@ class QueryOptimizationService
             'service',
             'businessUnit',
             'user',
-            'patientFeedbacks' => function ($q) {
-                $q->select('appointment_id', 'rating', 'feedback', 'created_at');
-            }
+            // Temporariamente desabilitado para debug de transações abortadas
+            // 'patientFeedbacks' => function ($q) {
+            //     $q->select('appointment_id', 'rating', 'feedback', 'created_at');
+            // }
         ])->select([
             'appointments.appointment_id',
             'user_patient_id',

@@ -22,7 +22,7 @@ class ProductPolicy
 
     public function create(User $user): bool
     {
-        return $this->userBusinessId($user) !== null;
+        return $user->business_id !== null;
     }
 
     public function update(User $user, Product $model): bool
