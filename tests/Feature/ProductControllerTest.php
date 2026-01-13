@@ -13,8 +13,14 @@ class ProductControllerTest extends TestCase
 
     public function test_user_can_list_products(): void
     {
-        $user = User::factory()->withBusiness()->create();
-        Product::factory()->count(2)->create(['business_id' => $user->business_id]);
+        $mv = \App\Models\MarketVertical::factory()->create();
+        $plan = \App\Models\Plan::factory()->create();
+        $business = \App\Models\Business::factory()->create([
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
+        ]);
+        $user = User::factory()->create(['business_id' => $business->business_id]);
+        Product::factory()->count(2)->create(['business_id' => $business->business_id]);
 
         $response = $this->actingAs($user)->getJson(route('products.index'));
 
@@ -24,10 +30,16 @@ class ProductControllerTest extends TestCase
 
     public function test_user_can_create_products(): void
     {
-        $user = User::factory()->withBusiness()->create();
+        $mv = \App\Models\MarketVertical::factory()->create();
+        $plan = \App\Models\Plan::factory()->create();
+        $business = \App\Models\Business::factory()->create([
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
+        ]);
+        $user = User::factory()->create(['business_id' => $business->business_id]);
 
         $payload = [
-            'business_id' => $user->business_id,
+            'business_id' => $business->business_id,
             'name' => 'example name',
             'sku' => 'example sku',
             'description' => 'example description',

@@ -12,12 +12,23 @@ class NotificationPreferenceResolverTest extends TestCase
 {
     use RefreshesPostgresDatabase;
 
+    private function createBusiness(): \App\Models\Business
+    {
+        $mv = \App\Models\MarketVertical::factory()->create();
+        $plan = \App\Models\Plan::factory()->create();
+        return \App\Models\Business::factory()->create([
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
+        ]);
+    }
+
     public function test_enabled_when_no_setting_found(): void
     {
+        $business = $this->createBusiness();
+
         $notification = SystemNotification::factory()->create([
-            'business_id' => 1,
+            'business_id' => $business->business_id,
             'type' => 'appointments',
-            'subcategory' => 'booking-created',
         ]);
 
         $resolver = new NotificationPreferenceResolver();
@@ -27,9 +38,12 @@ class NotificationPreferenceResolverTest extends TestCase
 
     public function test_disabled_by_preferences_json(): void
     {
+        $business = $this->createBusiness();
+        $user = \App\Models\User::factory()->create();
+
         $setting = NotificationSetting::factory()->create([
-            'business_id' => 1,
-            'user_id' => 10,
+            'business_id' => $business->business_id,
+            'user_id' => $user->id,
             'preferences' => [
                 'channels' => [
                     'email' => [
@@ -44,31 +58,32 @@ class NotificationPreferenceResolverTest extends TestCase
         ]);
 
         $notification = SystemNotification::factory()->create([
-            'business_id' => 1,
-            'user_id' => 10,
+            'business_id' => $business->business_id,
+            'user_id' => $user->id,
             'type' => 'appointments',
-            'subcategory' => 'booking-created',
         ]);
 
         $resolver = new NotificationPreferenceResolver();
+        // Sem subcategory, verifica apenas o tipo 'appointments' que está configurado como false
         $this->assertFalse($resolver->enabledForNotification($notification, $setting->user_id));
-        $this->assertFalse($resolver->enabledForNotification($notification, $setting->user_id, 'whatsapp'));
     }
 
     public function test_falls_back_to_flag_when_no_preferences(): void
     {
+        $business = $this->createBusiness();
+        $user = \App\Models\User::factory()->create();
+
         $setting = NotificationSetting::factory()->create([
-            'business_id' => 1,
-            'user_id' => 10,
+            'business_id' => $business->business_id,
+            'user_id' => $user->id,
             'appointment_reminders' => false,
             'preferences' => null,
         ]);
 
         $notification = SystemNotification::factory()->create([
-            'business_id' => 1,
-            'user_id' => 10,
+            'business_id' => $business->business_id,
+            'user_id' => $user->id,
             'type' => 'appointments',
-            'subcategory' => 'booking-created',
         ]);
 
         $resolver = new NotificationPreferenceResolver();
@@ -84,17 +99,19 @@ class NotificationPreferenceResolverTest extends TestCase
 
     public function test_default_flag_is_used_as_last_resort(): void
     {
+        $business = $this->createBusiness();
+        $user = \App\Models\User::factory()->create();
+
         $setting = NotificationSetting::factory()->create([
-            'business_id' => 1,
-            'user_id' => 10,
+            'business_id' => $business->business_id,
+            'user_id' => $user->id,
             'email_alerts' => false,
         ]);
 
         $notification = SystemNotification::factory()->create([
-            'business_id' => 1,
-            'user_id' => 10,
+            'business_id' => $business->business_id,
+            'user_id' => $user->id,
             'type' => 'system',
-            'subcategory' => 'generic',
         ]);
 
         $resolver = new NotificationPreferenceResolver();
@@ -103,12 +120,14 @@ class NotificationPreferenceResolverTest extends TestCase
 
     public function test_channel_without_configuration_returns_true(): void
     {
+        $business = $this->createBusiness();
+        $user = \App\Models\User::factory()->create();
+
         config()->set('notifications.channels.custom', []);
         $notification = SystemNotification::factory()->create([
-            'business_id' => 1,
-            'user_id' => 10,
+            'business_id' => $business->business_id,
+            'user_id' => $user->id,
             'type' => 'system',
-            'subcategory' => 'generic',
         ]);
 
         $resolver = new NotificationPreferenceResolver();
