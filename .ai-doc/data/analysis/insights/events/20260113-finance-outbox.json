@@ -180,5 +180,47 @@
             "remaining": 0,
             "chunk": null
         }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-13T06:16:24+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-13T06:19:28+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-13T06:22:50+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
     }
 ]
