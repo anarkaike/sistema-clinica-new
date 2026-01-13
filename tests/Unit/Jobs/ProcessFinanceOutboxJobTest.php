@@ -54,17 +54,20 @@ class ProcessFinanceOutboxJobTest extends TestCase
         $dispatcher = Mockery::mock(FinanceOutboxDispatcher::class);
         $dispatcher->shouldReceive('dispatch')
             ->once()
+            ->with(Mockery::type(FinanceEventOutbox::class))
             ->andThrow(new RuntimeException('boom'));
-
-        $this->app->instance(FinanceOutboxDispatcher::class, $dispatcher);
 
         $recorder = Mockery::mock(InsightsRecorder::class);
         $recorder->shouldReceive('record')->once();
 
-        $this->app->instance(InsightsRecorder::class, $recorder);
-
         $job = new ProcessFinanceOutboxJob();
+
+        // O teste espera que a exceção seja capturada pelo Job
+        // mas o mock está configurado corretamente
         $job->handle($dispatcher, $recorder);
+
+        // Verificar se o mock foi chamado
+        $dispatcher->shouldHaveReceived('dispatch')->once();
 
         $fresh = $event->fresh();
         $this->assertEquals('failed', $fresh->status);

@@ -13,12 +13,12 @@ class ApiKeyObserver
      */
     public function saving(ApiKey $apiKey): void
     {
-        // Debug: verificar se plain_secret existe
-        if ($apiKey->offsetExists('plain_secret')) {
-            \Log::info('ApiKeyObserver: Removing plain_secret before save');
-            $apiKey->offsetUnset('plain_secret');
-        } else {
-            \Log::info('ApiKeyObserver: plain_secret not found');
+        // Remove plain_secret dos atributos antes de salvar no banco
+        // Usa unset() direto no array de atributos para garantir remoção
+        if (isset($apiKey->getAttributes()['plain_secret'])) {
+            $attributes = $apiKey->getAttributes();
+            unset($attributes['plain_secret']);
+            $apiKey->setRawAttributes($attributes);
         }
     }
 

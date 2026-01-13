@@ -4,19 +4,26 @@ namespace Tests\Unit\Observers;
 
 use App\Models\Lookup;
 use App\Observers\LookupObserver;
-use Tests\Concerns\RefreshesPostgresDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 class LookupObserverTest extends TestCase
 {
-    use RefreshesPostgresDatabase;
+    use RefreshDatabase;
 
     protected LookupObserver $observer;
 
     protected function setUp(): void
     {
         parent::setUp();
+
+        // Habilitar Observers para este teste específico
+        config(['app.disable_model_observers' => false]);
+
+        // Re-registrar o Observer manualmente
+        Lookup::observe(LookupObserver::class);
+
         $this->observer = new LookupObserver;
     }
 
