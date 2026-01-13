@@ -53,4 +53,9 @@ class SystemNotification extends Model
     {
         return $this->belongsTo(\App\Models\Lookup::class, 'subcategory_lookup_id', 'lookup_id');
     }
+
+    public function getSubcategoryAttribute()
+    {
+        return $this->subcategoryLookup?->value ?? null;
+    }
 }
