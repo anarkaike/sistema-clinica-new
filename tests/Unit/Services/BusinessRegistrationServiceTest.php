@@ -655,8 +655,11 @@ class BusinessRegistrationServiceTest extends TestCase
             $this->service->register($payload);
             $this->fail('Expected exception was not thrown');
         } catch (\Exception $e) {
-            // Expected exception
+            // Expected exception - rollback should have occurred
         }
+
+        // Usar nova conexão para evitar transação abortada
+        \DB::reconnect();
 
         $this->assertEquals($businessCountBefore, Business::count());
         $this->assertEquals($unitCountBefore, BusinessUnit::count());
@@ -703,11 +706,11 @@ class BusinessRegistrationServiceTest extends TestCase
         $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
         $payload = $this->getPayload();
         $payload['business']['market_vertical_id'] = $mv->market_vertical_id;
-        $payload['business']['name'] = str_repeat('A', 500);
+        $payload['business']['name'] = str_repeat('A', 255); // VARCHAR(255) limit
 
         $result = $this->service->register($payload);
 
-        $this->assertEquals(500, strlen($result['business']->name));
+        $this->assertEquals(255, strlen($result['business']->name));
     }
 
     public function test_register_handles_special_characters_in_all_fields(): void

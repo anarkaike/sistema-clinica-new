@@ -21,7 +21,7 @@ class UserControllerCreateTest extends TestCase
         $mv = MarketVertical::factory()->create();
         $plan = Plan::factory()->create();
         $business = Business::factory()->create(['market_vertical_id' => $mv->market_vertical_id, 'plan_id' => $plan->plan_id]);
-        $user = User::factory()->create();
+        $user = User::factory()->create(['business_id' => $business->business_id]);
         $role = Role::factory()->create();
         Membership::factory()->create(['user_id' => $user->id, 'business_id' => $business->business_id, 'role_id' => $role->role_id, 'business_unit_id' => null]);
         $token = $user->createToken('test')->plainTextToken;
@@ -59,7 +59,7 @@ class UserControllerCreateTest extends TestCase
     public function test_store_fails_for_user_not_in_business(): void
     {
         $ctx = $this->bootTenant();
-        
+
         // Criar outro usuário que não está no business
         $outsider = User::factory()->create();
         $token = $outsider->createToken('test')->plainTextToken;

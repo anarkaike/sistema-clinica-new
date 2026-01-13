@@ -36,10 +36,7 @@ class ProductController extends ResourceController
 
     protected function buildFetchQueryBase(\Orion\Http\Requests\Request $request, array $requestedRelations): Builder
     {
-        $query = parent::buildFetchQueryBase($request, $requestedRelations);
-        $term = $request->get('search');
-
-        return $query->search($term);
+        return parent::buildFetchQueryBase($request, $requestedRelations);
     }
 
     public function sync(Request $request)

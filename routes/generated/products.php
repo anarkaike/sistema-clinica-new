@@ -1,9 +1,8 @@
 <?php
 
-Route::middleware(['auth:sanctum', 'tenant'])
-    ->prefix('api')
-    ->name('products.')
-    ->group(function () {
-        Route::apiResource('products', \App\Http\Controllers\Api\ProductController::class);
-        Route::post('products/sync', [\App\Http\Controllers\Api\ProductController::class, 'sync'])->name('sync');
-    });
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(function () {
+    Route::get('products/sync', [\App\Http\Controllers\Api\ProductController::class, 'sync']);
+    Route::apiResource('products', \App\Http\Controllers\Api\ProductController::class);
+});

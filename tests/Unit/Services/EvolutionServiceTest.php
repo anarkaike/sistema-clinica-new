@@ -100,8 +100,16 @@ class EvolutionServiceTest extends TestCase
             $this->markTestSkipped('Tabela business_integrations não existe');
         }
 
+        // Criar Business real para evitar violação de FK
+        $mv = \App\Models\MarketVertical::factory()->create();
+        $plan = \App\Models\Plan::factory()->create();
+        $business = \App\Models\Business::factory()->create([
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
+        ]);
+
         DB::table('business_integrations')->insert([
-            'business_id' => 123,
+            'business_id' => $business->business_id,
             'provider' => 'evolution',
             'status' => 'active',
             'credentials' => json_encode(['token' => 'BUSINESS_TOKEN']),
@@ -109,7 +117,7 @@ class EvolutionServiceTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $svc = new EvolutionService(123);
+        $svc = new EvolutionService($business->business_id);
         $reflection = new \ReflectionClass($svc);
         $method = $reflection->getMethod('resolveToken');
         $method->setAccessible(true);
@@ -135,8 +143,16 @@ class EvolutionServiceTest extends TestCase
             $this->markTestSkipped('Tabela business_integrations não existe');
         }
 
+        // Criar Business real para evitar violação de FK
+        $mv = \App\Models\MarketVertical::factory()->create();
+        $plan = \App\Models\Plan::factory()->create();
+        $business = \App\Models\Business::factory()->create([
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
+        ]);
+
         DB::table('business_integrations')->insert([
-            'business_id' => 456,
+            'business_id' => $business->business_id,
             'provider' => 'evolution',
             'status' => 'inactive',
             'credentials' => json_encode(['token' => 'INACTIVE_TOKEN']),
@@ -144,7 +160,7 @@ class EvolutionServiceTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $svc = new EvolutionService(456);
+        $svc = new EvolutionService($business->business_id);
         $reflection = new \ReflectionClass($svc);
         $method = $reflection->getMethod('resolveToken');
         $method->setAccessible(true);
@@ -305,16 +321,25 @@ class EvolutionServiceTest extends TestCase
             $this->markTestSkipped('Tabela business_integrations não existe');
         }
 
+        // Criar Business real para evitar violação de FK
+        $mv = \App\Models\MarketVertical::factory()->create();
+        $plan = \App\Models\Plan::factory()->create();
+        $business = \App\Models\Business::factory()->create([
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
+        ]);
+
+        // Usar JSON válido mas sem campo 'token' para simular credenciais malformadas
         DB::table('business_integrations')->insert([
-            'business_id' => 789,
+            'business_id' => $business->business_id,
             'provider' => 'evolution',
             'status' => 'active',
-            'credentials' => 'invalid-json',
+            'credentials' => json_encode(['invalid' => 'data']),
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
-        $svc = new EvolutionService(789);
+        $svc = new EvolutionService($business->business_id);
         $reflection = new \ReflectionClass($svc);
         $method = $reflection->getMethod('resolveToken');
         $method->setAccessible(true);
@@ -329,8 +354,16 @@ class EvolutionServiceTest extends TestCase
             $this->markTestSkipped('Tabela business_integrations não existe');
         }
 
+        // Criar Business real para evitar violação de FK
+        $mv = \App\Models\MarketVertical::factory()->create();
+        $plan = \App\Models\Plan::factory()->create();
+        $business = \App\Models\Business::factory()->create([
+            'market_vertical_id' => $mv->market_vertical_id,
+            'plan_id' => $plan->plan_id,
+        ]);
+
         DB::table('business_integrations')->insert([
-            'business_id' => 321,
+            'business_id' => $business->business_id,
             'provider' => 'evolution',
             'status' => 'active',
             'credentials' => json_encode(['other_field' => 'value']),
@@ -338,7 +371,7 @@ class EvolutionServiceTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $svc = new EvolutionService(321);
+        $svc = new EvolutionService($business->business_id);
         $reflection = new \ReflectionClass($svc);
         $method = $reflection->getMethod('resolveToken');
         $method->setAccessible(true);

@@ -35,6 +35,7 @@ class AuthServiceProvider extends ServiceProvider
         \App\Models\PersonalAccessToken::class => \App\Policies\PersonalAccessTokenPolicy::class,
         \App\Models\PlanModule::class => \App\Policies\PlanModulePolicy::class,
         \App\Models\Plan::class => \App\Policies\PlanPolicy::class,
+        \App\Models\Product::class => \App\Policies\ProductPolicy::class,
         \App\Models\ProfessionalService::class => \App\Policies\ProfessionalServicePolicy::class,
         \App\Models\RolePermission::class => \App\Policies\RolePermissionPolicy::class,
         \App\Models\Role::class => \App\Policies\RolePolicy::class,
