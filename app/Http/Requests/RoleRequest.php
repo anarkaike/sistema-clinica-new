@@ -24,6 +24,9 @@ class RoleRequest extends Request
 
     public function updateRules(): array
     {
-        return ['role_name' => [Rule::unique('roles', 'role_name')->ignore($this->route('role'))], 'slug' => [Rule::unique('roles', 'slug')->ignore($this->route('role'))]];
+        return [
+            'role_name' => [Rule::unique('roles', 'role_name')->ignore($this->route('role'), 'role_id')],
+            'slug' => [Rule::unique('roles', 'slug')->ignore($this->route('role'), 'role_id')],
+        ];
     }
 }

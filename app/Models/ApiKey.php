@@ -24,6 +24,11 @@ class ApiKey extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'api_key_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'name', 'secret_hash', 'last_four', 'scopes', 'last_used_at', 'expires_at', 'revoked_at', 'created_by', 'updated_by'];

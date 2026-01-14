@@ -23,6 +23,11 @@ class Membership extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'membership_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['user_id', 'business_id', 'business_unit_id', 'role_id', 'status'];

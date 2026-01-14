@@ -23,6 +23,11 @@ class UserChangelogView extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'user_changelog_view_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['user_id', 'business_id', 'version', 'viewed_at', 'is_opened', 'is_viewed', 'is_tested', 'is_readed', 'open_count', 'feedback'];

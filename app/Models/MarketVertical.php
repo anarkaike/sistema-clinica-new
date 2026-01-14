@@ -21,6 +21,11 @@ class MarketVertical extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'market_vertical_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['name', 'key', 'is_active', 'created_by', 'updated_by', 'deleted_by'];

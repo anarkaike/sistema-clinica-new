@@ -17,6 +17,11 @@ class Lookup extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'lookup_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['type', 'value', 'label', 'display_order', 'is_active', 'metadata', 'color_hex'];

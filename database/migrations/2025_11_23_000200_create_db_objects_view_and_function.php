@@ -26,19 +26,21 @@ JOIN users u ON u.id = up.user_id
 JOIN memberships m ON m.user_id = up.user_id;
 SQL);
 
+        DB::statement('DROP FUNCTION IF EXISTS get_patient_stats(INTEGER[], INTEGER);');
+
         DB::statement(<<<'SQL'
-CREATE OR REPLACE FUNCTION get_patient_stats(
+CREATE FUNCTION get_patient_stats(
   p_user_patient_ids INTEGER[],
   p_business_id INTEGER
 )
 RETURNS TABLE (
-  user_patient_id INTEGER,
+  user_patient_id BIGINT,
   qtd_procedures BIGINT,
   total_spent NUMERIC
 ) AS $$
 BEGIN
   RETURN QUERY
-  SELECT 
+  SELECT
     up.user_patient_id,
     COALESCE((SELECT COUNT(*) FROM appointments a WHERE a.user_patient_id = up.user_patient_id AND a.business_id = p_business_id AND a.deleted_at IS NULL), 0)::BIGINT AS qtd_procedures,
     COALESCE((SELECT SUM(s.final_amount) FROM sales s WHERE s.user_patient_id = up.user_patient_id AND s.business_id = p_business_id AND s.deleted_at IS NULL), 0)::NUMERIC AS total_spent

@@ -23,6 +23,11 @@ class PatientFeedback extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'patient_feedback_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'business_unit_id', 'appointment_id', 'user_patient_id', 'rating', 'comment', 'created_by', 'updated_by', 'deleted_by'];

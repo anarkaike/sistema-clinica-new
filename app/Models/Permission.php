@@ -19,6 +19,11 @@ class Permission extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'permission_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['permission_name', 'slug', 'description'];

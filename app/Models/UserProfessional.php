@@ -19,6 +19,11 @@ class UserProfessional extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'user_professional_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['user_id', 'bio', 'specialization', 'license_number'];

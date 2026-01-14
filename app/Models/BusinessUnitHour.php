@@ -20,6 +20,11 @@ class BusinessUnitHour extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'business_unit_hour_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['business_unit_id', 'day_of_week', 'opening_time', 'closing_time', 'is_closed'];

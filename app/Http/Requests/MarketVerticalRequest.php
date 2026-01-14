@@ -19,6 +19,9 @@ class MarketVerticalRequest extends Request
 
     public function updateRules(): array
     {
-        return ['name' => [Rule::unique('market_verticals', 'name')->ignore($this->route('market_vertical'))], 'key' => [Rule::unique('market_verticals', 'key')->ignore($this->route('market_vertical'))]];
+        return [
+            'name' => [Rule::unique('market_verticals', 'name')->ignore($this->route('market_vertical'), 'market_vertical_id')],
+            'key' => [Rule::unique('market_verticals', 'key')->ignore($this->route('market_vertical'), 'market_vertical_id')],
+        ];
     }
 }

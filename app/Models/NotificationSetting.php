@@ -23,6 +23,11 @@ class NotificationSetting extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'notification_setting_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['business_unit_id', 'business_id', 'user_id', 'email_alerts', 'msg_alerts', 'appointment_reminders', 'marketing_emails', 'preferences'];

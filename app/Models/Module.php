@@ -19,6 +19,11 @@ class Module extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'module_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['module_name', 'module_key', 'description', 'created_by', 'updated_by', 'deleted_by'];

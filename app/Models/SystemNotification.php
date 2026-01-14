@@ -23,6 +23,11 @@ class SystemNotification extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'notification_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'business_unit_id', 'user_id', 'title', 'message', 'type', 'status', 'status_lookup_id', 'category_lookup_id', 'subcategory_lookup_id', 'read_at', 'related_entity_type', 'related_entity_id'];

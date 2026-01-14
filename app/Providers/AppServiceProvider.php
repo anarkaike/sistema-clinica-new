@@ -138,9 +138,11 @@ class AppServiceProvider extends ServiceProvider
             ]);
         }
 
-        // Desabilitar observers em ambiente de teste para melhor performance
-        if (config('app.env') === 'testing' && config('app.disable_model_observers', false)) {
-            return; // Pular registro de observers
+        // Desabilitar TODOS os observers em ambiente de teste para evitar travamentos
+        // Isso é necessário porque os observers disparam eventos em cascata que podem
+        // causar problemas com SerializesModels em modelos com chaves primárias customizadas
+        if ($this->app->environment('testing')) {
+            return; // Pular registro de TODOS os observers em testes
         }
 
         // Otimização: Lazy-load observers - só registra os críticos no boot

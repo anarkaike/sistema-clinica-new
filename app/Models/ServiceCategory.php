@@ -25,6 +25,11 @@ class ServiceCategory extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'service_categorie_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['market_vertical_id', 'business_id', 'business_unit_id', 'name', 'image', 'color', 'icon', 'is_active', 'created_by', 'updated_by', 'deleted_by'];

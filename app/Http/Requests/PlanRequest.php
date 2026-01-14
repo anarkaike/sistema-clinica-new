@@ -19,6 +19,6 @@ class PlanRequest extends Request
 
     public function updateRules(): array
     {
-        return ['name' => [Rule::unique('plans', 'name')->ignore($this->route('id'))]];
+        return ['name' => [Rule::unique('plans', 'name')->ignore($this->route('plan'), 'plan_id')]];
     }
 }

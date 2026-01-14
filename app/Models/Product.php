@@ -23,6 +23,11 @@ class Product extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'product_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = [
