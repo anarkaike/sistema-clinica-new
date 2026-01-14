@@ -23,7 +23,7 @@ export type SwitchType = 'Visto' | 'Testado' | 'Lido';
  * ```
  */
 export class ChangelogModalPage {
-  constructor(private page: Page) {}
+  constructor(private page: Page) { }
 
   /**
    * Retorna o locator do modal
@@ -161,44 +161,34 @@ export class ChangelogModalPage {
    * @returns Locator do switch
    */
   async findSwitchInCard(card: Locator, switchType: SwitchType): Promise<Locator> {
-    const label = card.locator(`text=${switchType}`).first();
-    await label.waitFor({ state: 'attached', timeout: 3000 }).catch(() => undefined);
+    // 1. Tentar primeiro pelo data-switch (mais robusto)
+    const switchByAttr = card.locator(`button[data-switch="${switchType}"]`).first();
+    const countAttr = await switchByAttr.count().catch(() => 0);
 
-    const labelVisible = await label.isVisible({ timeout: 1000 }).catch(() => false);
-    if (!labelVisible) {
-      throw new Error(`Label "${switchType}" não encontrado ou não visível no card.`);
-    }
-
-    // Tentar encontrar o botão próximo ao label
-    const candidates: Locator[] = [
-      label.locator('xpath=following-sibling::button[1]'),
-      label.locator('xpath=following-sibling::*[1]//button'),
-      label.locator('xpath=parent::*//button[contains(@class, "rounded-full")]'),
-      label.locator('xpath=ancestor::*[contains(@class, "flex")][1]//button[contains(@class, "rounded-full")]'),
-      card.locator(`text=${switchType}`).locator('xpath=following::button[contains(@class, "h-6") or contains(@class, "w-11")][1]'),
-      card.locator(`text=${switchType}`).locator('xpath=following::button[1]'),
-    ];
-
-    for (const candidate of candidates) {
-      const first = candidate.first();
-      const count = await first.count().catch(() => 0);
-      if (count > 0) {
-        const visible = await first.isVisible({ timeout: 1000 }).catch(() => false);
-        if (visible) {
-          const hasToggleClasses = await first.evaluate((el: HTMLElement) => {
-            return el.classList.contains('rounded-full') && 
-                   (el.classList.contains('h-6') || el.classList.contains('w-11') || 
-                    el.offsetWidth === 44 || el.offsetHeight === 24);
-          }).catch(() => false);
-
-          if (hasToggleClasses) {
-            return first;
-          }
-        }
+    if (countAttr > 0) {
+      if (await switchByAttr.isVisible({ timeout: 500 }).catch(() => false)) {
+        return switchByAttr;
       }
     }
 
-    throw new Error(`Switch "${switchType}" não encontrado no card.`);
+
+    if (await switchByAttr.isVisible({ timeout: 1000 }).catch(() => false)) {
+      return switchByAttr;
+    }
+
+    // 2. Fallback: Procurar pelo label seguido pelo botão ToggleSwitch
+    const label = card.locator(`text=${switchType}`).first();
+    if (await label.isVisible({ timeout: 1000 }).catch(() => false)) {
+      const parent = label.locator('..');
+      const btn = parent.locator('button.rounded-full').first();
+      if (await btn.isVisible({ timeout: 1000 }).catch(() => false)) {
+        return btn;
+      }
+    }
+
+    // Se nenhum for encontrado com visibilidade, retorna o locator por atributo
+    // para que o Playwright lance um erro de visibilidade claro se falhar
+    return switchByAttr;
   }
 
   /**

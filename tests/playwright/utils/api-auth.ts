@@ -60,6 +60,7 @@ export async function authenticateViaAPI(
     }
 
     logger.info(`Token obtido via API - User ID: ${userId}, Business ID: ${businessId}`);
+    logger.info(`Membership injected: ${JSON.stringify(membership)}`);
 
     // 3. Navegar para qualquer página (para ter um contexto de navegador)
     await page.goto(`${BASE_URL}/login`, { waitUntil: 'domcontentloaded', timeout: 15000 });

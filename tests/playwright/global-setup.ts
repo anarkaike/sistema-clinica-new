@@ -128,13 +128,13 @@ async function runSeedsIfNeeded(): Promise<void> {
 
         // Caso contrário, executar seeders
         console.log('🌱 [GLOBAL-SETUP] Executando InitialAccessSeeder...');
-        execSync('php artisan db:seed --class=InitialAccessSeeder --force', {
+        execSync('php artisan db:seed --class=InitialAccessSeeder --force --env=testing', {
             cwd: PROJECT_ROOT,
             stdio: 'pipe',
         });
 
         console.log('🌱 [GLOBAL-SETUP] Executando UsersDemoSeeder...');
-        execSync('php artisan db:seed --class=UsersDemoSeeder --force', {
+        execSync('php artisan db:seed --class=UsersDemoSeeder --force --env=testing', {
             cwd: PROJECT_ROOT,
             stdio: 'pipe',
         });

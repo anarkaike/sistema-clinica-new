@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col md:flex-row space-y-3 my-2 md:space-y-0 items-center justify-between text-sm text-neutral-600" data-cy="pagination-wrapper">
+  <div class="flex flex-col md:flex-row space-y-3 my-2 md:space-y-0 items-center justify-between text-sm text-neutral-600" data-cy="pagination-wrapper" data-cy-pagination="bar" data-testid="pagination-bar">
     <div class="flex items-center gap-2" data-cy="pagination-info">
       <span class="text-[12px] md:text-md">{{ t('pagination.page') }} {{ page }} {{ t('pagination.of') }} {{ pages }}</span>
       <span>·</span>

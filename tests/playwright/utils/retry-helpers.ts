@@ -18,7 +18,7 @@ const DEFAULT_RETRY_OPTIONS: Required<RetryOptions> = {
   maxAttempts: 6,
   delayBetweenAttempts: 500,
   timeout: 10_000,
-  onRetry: () => {},
+  onRetry: () => { },
 };
 
 /**
@@ -42,7 +42,7 @@ const DEFAULT_RETRY_OPTIONS: Required<RetryOptions> = {
  */
 export async function waitForConditionWithRetry(
   condition: () => Promise<boolean>,
-  options: RetryOptions = {}
+  options: RetryOptions & { page?: Page | null } = {}
 ): Promise<boolean> {
   const opts = { ...DEFAULT_RETRY_OPTIONS, ...options };
   const startTime = Date.now();
@@ -61,7 +61,7 @@ export async function waitForConditionWithRetry(
     // Não fazer delay na última tentativa
     if (attempt < opts.maxAttempts) {
       opts.onRetry(attempt, opts.maxAttempts);
-      await smallDelay(null as any, opts.delayBetweenAttempts);
+      await smallDelay(options.page as Page, opts.delayBetweenAttempts);
     }
   }
 
@@ -101,7 +101,7 @@ export async function waitForStateChange<T>(
       const currentState = await getState();
       return currentState === expectedState;
     },
-    options
+    { ...options, page }
   );
 }
 
@@ -145,7 +145,7 @@ export async function waitForLocatorStateWithRetry(
         return expectedState === 'detached' || expectedState === 'hidden';
       }
     },
-    options
+    { ...options, page: locator.page() }
   );
 }
 

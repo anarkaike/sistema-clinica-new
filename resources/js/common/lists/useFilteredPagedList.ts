@@ -50,7 +50,9 @@ export function useFilteredPagedList<T>(
     const all = Array.from((byIdRef?.value || new Map()).values())
     const scoped = scopeFn(all, businessId)
     const filtered = term ? scoped.filter(u => matchFn(u, term)) : scoped
-    return { total: filtered.length, per_page: per }
+    const total = filtered.length
+    const total_pages = Math.ceil(total / per) || 1
+    return { total, per_page: per, total_pages }
   })
 
   return { items, meta }
