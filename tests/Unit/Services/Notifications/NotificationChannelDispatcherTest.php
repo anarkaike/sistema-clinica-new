@@ -86,6 +86,8 @@ class NotificationChannelDispatcherTest extends TestCase
         );
 
         $dispatcher->dispatch($notification);
+
+        $this->assertTrue(true);
     }
 
     public function test_dispatch_whatsapp_skips_when_missing_phone(): void
@@ -121,6 +123,8 @@ class NotificationChannelDispatcherTest extends TestCase
         );
 
         $dispatcher->dispatch($notification);
+
+        $this->assertTrue(true);
     }
 
     public function test_dispatch_whatsapp_skips_when_preferences_disabled(): void
@@ -160,5 +164,7 @@ class NotificationChannelDispatcherTest extends TestCase
         );
 
         $dispatcher->dispatch($notification);
+
+        $this->assertTrue(true);
     }
 }

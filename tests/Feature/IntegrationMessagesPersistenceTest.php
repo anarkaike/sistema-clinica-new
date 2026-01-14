@@ -13,9 +13,7 @@ class IntegrationMessagesPersistenceTest extends TestCase
 
     public function test_audio_persists_integration_message_row()
     {
-        if (config('database.default') === 'sqlite') {
-            $this->markTestSkipped('Persistência desabilitada em sqlite');
-        }
+
         Http::fake([
             '*' => function ($request) {
                 return Http::response(['status' => 'sent', 'key' => ['id' => 'MSG123']], 200);

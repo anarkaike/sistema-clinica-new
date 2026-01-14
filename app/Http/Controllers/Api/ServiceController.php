@@ -41,6 +41,8 @@ class ServiceController extends ResourceController
         return ['service_id', 'name', 'description', 'created_at', 'updated_at', 'business_id', 'is_active'];
     }
 
+
+    
     public function exposedScopes(): array
     {
         return ['forBusiness', 'changedSince', 'excludeIds', 'onlyDeleted'];
