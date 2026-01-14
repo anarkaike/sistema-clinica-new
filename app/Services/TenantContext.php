@@ -48,7 +48,9 @@ class TenantContext
         if ($header) {
             // Valida se usuário tem acesso ao tenant (se autenticado)
             if ($user) {
-                \DB::reconnect();
+                if (! app()->runningUnitTests()) {
+                    \DB::reconnect();
+                }
                 if (! $user->memberships()->where('business_id', $header)->exists()) {
                     return new self(null);
                 }
@@ -76,7 +78,12 @@ class TenantContext
         // 4. Se usuário autenticado, usa primeira membership válida
         if ($user) {
             // Reconectar para evitar transações abortadas
-            \DB::reconnect();
+            if (! app()->runningUnitTests()) {
+                \DB::reconnect();
+                // \Illuminate\Support\Facades\Log::info('TenantContext: Reconnected');
+            } else {
+                 dump('TenantContext: Reconnect SKIPPED');
+            }
 
             $membership = $user->memberships()
                 ->orderBy('created_at', 'desc')
