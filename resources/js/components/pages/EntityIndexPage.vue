@@ -30,7 +30,7 @@
             <div class="flex gap-2 items-center">
               <LoadingOutlined v-if="syncing" class="w-5 h-5" />
               <a-tooltip v-else :title="(syncLabel && syncLabel.length) ? syncLabel : t('common.sync')">
-                <RefreshCcw @click="onSyncNow" class="w-5 h-5 cursor-pointer" />
+                <RefreshCcw data-cy="sync-button" @click="onSyncNow" class="w-5 h-5 cursor-pointer" />
               </a-tooltip>
               <span class="text-xs text-neutral-500">{{ (lastSyncText && lastSyncText.length) ? lastSyncText : t('common.lastSync') }}: {{ lastSyncLabel }}</span>
             </div>

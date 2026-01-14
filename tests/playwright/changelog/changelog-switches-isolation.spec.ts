@@ -143,7 +143,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
 
   test.beforeEach(async ({ request }) => {
     const creds = getDemoCredentials(TEST_ROLE);
-    await resetChangelogViews(request, { email: creds.email }).catch((error) => {
+    await resetChangelogViews(request, creds.email).catch((error) => {
       logger.warn('Falha ao resetar status do changelog antes do teste:', error.message);
     });
   });
@@ -235,6 +235,16 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
       const changelogModal = new ChangelogModalPage(page);
 
       try {
+        // Interceptar rota do changelog para forçar erro
+        await page.route('**/api/**/changelog**', async (route) => {
+          console.log('Interceptando rota changelog para forçar erro 500');
+          await route.fulfill({
+            status: 500,
+            contentType: 'application/json',
+            body: JSON.stringify({ message: 'Simulated Server Error' })
+          });
+        });
+
         await changelogModal.open();
       } catch (error) {
         test.skip(true, (error as Error).message);

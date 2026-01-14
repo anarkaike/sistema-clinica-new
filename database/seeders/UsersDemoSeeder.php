@@ -92,6 +92,24 @@ class UsersDemoSeeder extends Seeder
             }
         }
 
+        // Criar 50 usuários aleatórios para testar paginação
+        $randomUsers = User::factory()->count(50)->create([
+            'business_id' => $business->business_id,
+            'email_verified_at' => now(),
+        ]);
+        
+        // Selecionar uma role que não seja admin-saas para que apareçam na lista
+        $randomRole = $roles->where('slug', '!=', 'admin-saas')->first() ?? $roles->first();
+
+        foreach ($randomUsers as $randomUser) {
+            Membership::create([
+                'user_id' => $randomUser->id,
+                'business_id' => $business->business_id,
+                'role_id' => $randomRole->role_id,
+                'status' => 'active',
+            ]);
+        }
+
         // Exibir credenciais criadas
         $this->displayDemoCredentials($createdUsers);
     }
