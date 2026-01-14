@@ -2,43 +2,29 @@
 
 namespace Tests\Concerns;
 
-use Illuminate\Contracts\Console\Kernel;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\RefreshDatabaseState;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 /**
- * Trait para refresh de banco PostgreSQL em testes.
+ * Trait para testes com banco PostgreSQL.
  *
  * IMPORTANTE: Este projeto usa APENAS PostgreSQL para testes.
  * SQLite NÃO é suportado.
+ *
+ * Usa DatabaseTransactions para melhor performance e evitar
+ * travamentos causados por locks no migrate:fresh.
+ *
+ * REQUISITO: O banco de dados de teste deve estar com as migrações
+ * aplicadas ANTES de rodar os testes. Execute:
+ *   php artisan migrate --env=testing
  */
 trait RefreshesPostgresDatabase
 {
-    use RefreshDatabase {
-        refreshTestDatabase as baseRefreshTestDatabase;
-    }
+    use DatabaseTransactions;
 
-    protected function refreshTestDatabase(): void
-    {
-        if (! RefreshDatabaseState::$migrated) {
-            $this->artisan('migrate:fresh', $this->migrateFreshUsing());
-            $this->app[Kernel::class]->setArtisan(null);
-            RefreshDatabaseState::$migrated = true;
-        }
-
-        $this->beginDatabaseTransaction();
-    }
-
-    protected function beginDatabaseTransaction(): void
-    {
-        $database = $this->app->make('db');
-        $connection = $database->connection();
-
-        $connection->beginTransaction();
-
-        $this->beforeApplicationDestroyed(function () use ($database) {
-            $connection = $database->connection();
-            $connection->rollBack();
-        });
-    }
+    /**
+     * The database connections that should have transactions.
+     *
+     * @var array<string>
+     */
+    protected $connectionsToTransact = ['pgsql'];
 }

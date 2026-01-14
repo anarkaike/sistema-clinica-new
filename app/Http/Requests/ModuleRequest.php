@@ -19,6 +19,9 @@ class ModuleRequest extends Request
 
     public function updateRules(): array
     {
-        return ['module_name' => [Rule::unique('modules', 'module_name')->ignore($this->route('id'))], 'module_key' => [Rule::unique('modules', 'module_key')->ignore($this->route('id'))]];
+        return [
+            'module_name' => [Rule::unique('modules', 'module_name')->ignore($this->route('module'), 'module_id')],
+            'module_key' => [Rule::unique('modules', 'module_key')->ignore($this->route('module'), 'module_id')],
+        ];
     }
 }

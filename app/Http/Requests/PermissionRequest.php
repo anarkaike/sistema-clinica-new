@@ -19,6 +19,9 @@ class PermissionRequest extends Request
 
     public function updateRules(): array
     {
-        return ['permission_name' => [Rule::unique('permissions', 'permission_name')->ignore($this->route('id'))], 'slug' => [Rule::unique('permissions', 'slug')->ignore($this->route('id'))]];
+        return [
+            'permission_name' => [Rule::unique('permissions', 'permission_name')->ignore($this->route('permission'), 'permission_id')],
+            'slug' => [Rule::unique('permissions', 'slug')->ignore($this->route('permission'), 'permission_id')],
+        ];
     }
 }

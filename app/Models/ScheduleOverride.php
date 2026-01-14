@@ -21,6 +21,11 @@ class ScheduleOverride extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'schedule_override_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'business_unit_id', 'user_id', 'start_time', 'end_time', 'reason', 'notes', 'created_by', 'updated_by'];

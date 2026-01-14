@@ -23,6 +23,11 @@ class BusinessUnit extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'business_unit_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'name', 'email', 'phone', 'address', 'timezone', 'opening_time', 'closing_time', 'currency', 'tax_rate', 'created_by', 'updated_by', 'deleted_by'];

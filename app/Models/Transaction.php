@@ -23,6 +23,11 @@ class Transaction extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'transaction_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'business_unit_id', 'sale_id', 'amount', 'payment_method', 'status_lookup_id', 'transaction_date', 'external_payment_id', 'payment_metadata', 'created_by', 'updated_by', 'deleted_by'];

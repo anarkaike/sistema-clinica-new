@@ -21,6 +21,11 @@ class Role extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'role_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['role_name', 'slug', 'description', 'is_admin_saas'];

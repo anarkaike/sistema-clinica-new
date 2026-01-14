@@ -23,6 +23,11 @@ class CalendarIntegration extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'calendar_integration_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'business_unit_id', 'user_id', 'integration_type', 'provider', 'access_token', 'refresh_token', 'token_expiry', 'calendar_id', 'last_sync_status', 'last_sync_error', 'is_active', 'created_by', 'updated_by', 'deleted_by'];

@@ -23,6 +23,11 @@ class UserWorkSchedule extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'user_work_schedule_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'business_unit_id', 'user_id', 'day_of_week', 'period_type', 'start_time', 'end_time', 'created_by', 'updated_by', 'deleted_by'];

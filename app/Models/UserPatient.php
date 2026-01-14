@@ -21,6 +21,11 @@ class UserPatient extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'user_patient_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['user_id', 'emergency_contact_name', 'emergency_contact_phone', 'notes_private', 'notes_public', 'origin', 'address_street', 'address_number', 'address_complement', 'address_neighborhood', 'address_city', 'address_state', 'address_zip_code'];

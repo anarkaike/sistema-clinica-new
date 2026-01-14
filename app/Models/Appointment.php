@@ -23,6 +23,11 @@ class Appointment extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'appointment_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['user_patient_id', 'business_id', 'business_unit_id', 'user_id', 'service_id', 'sale_item_id', 'start_time', 'end_time', 'service_start_time', 'service_end_time', 'status_lookup_id', 'source', 'notes_private', 'notes_public', 'created_by', 'updated_by', 'deleted_by'];

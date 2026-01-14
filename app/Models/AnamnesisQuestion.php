@@ -21,6 +21,11 @@ class AnamnesisQuestion extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'anamnesis_question_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['market_vertical_id', 'created_by_business_id', 'created_by_business_unit_id', 'question_text', 'question_type', 'options', 'display_order', 'is_required', 'is_active', 'created_by', 'updated_by', 'deleted_by'];

@@ -21,6 +21,11 @@ class ServicePackageItem extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'service_package_item_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['service_package_id', 'service_id', 'quantity', 'unit_price', 'discount_amount', 'total_price', 'created_by', 'updated_by', 'deleted_by'];

@@ -19,6 +19,11 @@ class Plan extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'plan_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['name', 'description', 'price', 'billing_cycle', 'is_active', 'created_by', 'updated_by'];

@@ -23,6 +23,11 @@ class AppointmentIntegration extends Model
 
     protected $keyType = 'int';
 
+    public function getRouteKeyName(): string
+    {
+        return 'appointment_integration_id';
+    }
+
     public $timestamps = true;
 
     protected $fillable = ['business_id', 'business_unit_id', 'appointment_id', 'calendar_integration_id', 'external_event_id', 'created_by', 'updated_by', 'deleted_by'];
