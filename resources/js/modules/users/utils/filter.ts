@@ -32,14 +32,14 @@ export function userMatches(u: User, term: string) {
  */
 export function scopeByBusiness(users: User[], businessId: number | null | undefined): User[] {
   if (!businessId) return users
-  
+
   try {
     const auth = useAuthStore(pinia)
-    
+
     // Verifica se o usuário logado é admin-saas
     const userRole = auth.user?.role || auth.membership?.role || null
     const isAdminSaas = userRole === 'admin-saas'
-    
+
     return users.filter((u: User) => {
       // Filtra por business_id via membership
       let belongsToBusiness = false
@@ -50,9 +50,9 @@ export function scopeByBusiness(users: User[], businessId: number | null | undef
         // (a API usa forBusiness scope que filtra via memberships)
         belongsToBusiness = true
       }
-      
+
       if (!belongsToBusiness) return false
-      
+
       // Filtra usuários admin-saas: usuários não admin-saas não veem outros usuários admin-saas
       if (!isAdminSaas) {
         // Verifica se o usuário tem role admin-saas através da membership
@@ -60,14 +60,14 @@ export function scopeByBusiness(users: User[], businessId: number | null | undef
         if (userMembershipRoleSlug === 'admin-saas') {
           return false
         }
-        
+
         // Também verifica se o role tem is_admin_saas = true
         const roleIsAdminSaas = u.membership?.role?.is_admin_saas
         if (roleIsAdminSaas === true) {
           return false
         }
       }
-      
+
       return true
     })
   } catch (e) {

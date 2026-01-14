@@ -122,10 +122,16 @@ test.describe('Gestão completa de usuários na plataforma', () => {
         });
 
         test('Exibe barra de paginação com controles funcionais', async ({ page }) => {
-            const pagination = page.locator('[data-cy="pagination-bar"], [data-cy="pagination-wrapper"]');
+            // Aguarda a lista ou container de conteúdo carregar
+            await page.waitForSelector('[data-cy="entity-body-content"]', { timeout: 15000 }).catch(() => null);
+
+            // Tenta múltiplos seletores para a barra de paginação
+            const pagination = page.locator('[data-cy="pagination-bar"], [data-cy="pagination-wrapper"], [data-testid="pagination-bar"]').first();
             await expect(pagination).toBeVisible({ timeout: 15000 });
 
-            const pageText = page.locator('text=/Página \\d+ de \\d+|page|página/i');
+            // Verifica se o texto da página está presente
+            // Busca por texto que contenha "Página", "Page" ou o formato de numeração
+            const pageText = page.locator('text=/Página|Page|1 de/i').first();
             await expect(pageText).toBeVisible({ timeout: 10000 });
         });
 

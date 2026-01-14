@@ -758,7 +758,7 @@ const markVersionsAsViewed = async (versions: string[]) => {
   }
 
   try {
-    await postJSON('/v1/changelog/mark-multiple-viewed', { versions })
+    await postJSON('v1/changelog/mark-multiple-viewed', { versions })
     console.log('✅ Versões marcadas como vistas:', versions)
   } catch (err) {
     console.error('❌ Erro ao marcar versões como vistas:', err)
@@ -780,7 +780,7 @@ const fetchChangelog = async () => {
     // Garantir que a store de auth está pronta antes de fazer a requisição
     await ensureAuthStoreReady()
 
-    const response = await getJSON('/v1/changelog')
+    const response = await getJSON('v1/changelog')
 
     // A API retorna { success: true, data: { ... } }
     // getJSON retorna res.data, então temos { success: true, data: { ... } }
@@ -819,7 +819,7 @@ const fetchChangelog = async () => {
 
 const loadVersionData = async (version: string) => {
   try {
-    const response = await getJSON(`/v1/changelog/${version}/data`)
+    const response = await getJSON(`v1/changelog/${version}/data`)
     const data = response?.data || response
 
     if (data) {
@@ -862,7 +862,7 @@ const loadVersionData = async (version: string) => {
 const incrementOpenCount = async (version: string) => {
   try {
     console.log('Incrementando open_count para versão:', version)
-    const response = await postJSON('/v1/changelog/increment-open-count', { version })
+    const response = await postJSON('v1/changelog/increment-open-count', { version })
     console.log('Resposta do increment-open-count:', response)
 
     // Atualiza o estado local com os dados retornados diretamente
@@ -927,7 +927,7 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
 
   try {
     console.log(`Atualizando ${field} para versão ${version}:`, value)
-    const response = await postJSON('/v1/changelog/update-status', {
+    const response = await postJSON('v1/changelog/update-status', {
       version,
       [field]: value,
     })
@@ -1084,7 +1084,7 @@ const updateFeedback = async (version: string, field: string, value: any) => {
       try {
         const currentStatus = getVersionStatusRef(version)
         const feedback = currentStatus.feedback ? { ...currentStatus.feedback } : {}
-        const response = await postJSON('/v1/changelog/update-status', {
+        const response = await postJSON('v1/changelog/update-status', {
           version,
           feedback,
         })

@@ -68,11 +68,7 @@ const userFilterCategories = computed(() => ([
 const syncing = ref(false)
 
 const auth = useAuthStore(pinia)
-const businessId = computed(() => {
-  const bid = auth.businessId
-  console.log('[DEBUG INDEX] Auth Business ID:', bid)
-  return bid
-})
+const businessId = computed(() => auth.businessId)
 const store = useUsersCatalog(pinia)
 const { records } = storeToRefs(store)
 const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches as any, scopeFn: ((arr, bid) => scopeByBusiness(arr, bid)) as any })

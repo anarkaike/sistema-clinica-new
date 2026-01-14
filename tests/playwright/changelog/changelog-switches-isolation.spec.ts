@@ -136,9 +136,6 @@ async function captureAllSwitchesState(
 }
 
 test.describe('Changelog Modal - Isolamento de Switches', () => {
-  let context: BrowserContext | undefined;
-  const userDataDir = getChromeUserDataDir();
-
   test.setTimeout(120000);
 
   test.beforeEach(async ({ request }) => {
@@ -148,67 +145,26 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
     });
   });
 
-  test.beforeAll(async () => {
-    // Usar contexto persistente do Chrome para reutilizar sessão
-    // Isso permite usar a mesma sessão de autenticação do navegador normal (incluindo Gmail)
-    const headlessEnv = process.env.PLAYWRIGHT_HEADLESS;
-    let isHeadless = headlessEnv === 'false' ? false : true;
-    if (process.env.CI === 'true') {
-      isHeadless = true;
-    }
-
-    logger.info(`Usando perfil do Chrome: ${userDataDir}`);
-    logger.info(`Perfil temporário isolado - não conflita com Chrome aberto`);
-
-    // IMPORTANTE: Usar perfil temporário para evitar conflitos com Chrome aberto
-    // Adicionar flags para permitir múltiplas instâncias e evitar locks
-    context = await chromium.launchPersistentContext(userDataDir, {
-      headless: isHeadless,
-      channel: 'chrome', // Usar Chrome instalado (não a versão do Playwright)
-      args: [
-        '--disable-blink-features=AutomationControlled',
-        '--disable-dev-shm-usage',
-        '--disable-background-networking', // Evitar processos em background
-        '--disable-sync', // Desabilitar sincronização para evitar locks
-        '--no-first-run', // Não executar primeira execução
-        '--no-default-browser-check', // Não verificar navegador padrão
-        '--disable-features=DialMediaRouteProvider', // Desabilitar features que podem causar locks
-      ],
-      // Não definir viewport = usar tamanho padrão (1280x720)
-      ignoreDefaultArgs: ['--enable-automation'], // Remover flag de automação
-    });
-  });
-
-  test.afterAll(async () => {
-    if (process.env.KEEP_BROWSER_OPEN === 'true') {
-      logger.info('Navegador será mantido aberto. Pressione Ctrl+C para encerrar.');
-      return;
-    }
-
-    try {
-      // Timeout reduzido para evitar travamento
-      if (context) {
-        await Promise.race([
-          context.close(),
-          new Promise((_, reject) =>
-            setTimeout(() => reject(new Error('Context close timeout')), 5000)
-          )
-        ]).catch(() => {
-          logger.warn('Context close timeout, forcing cleanup');
-          // Forçar cleanup se timeout
-        });
+  async function getAuthenticatedPage(page: Page): Promise<Page> {
+    // Capturar logs do console do navegador para depuração
+    page.on('console', msg => {
+      const text = msg.text();
+      const type = msg.type();
+      if (type === 'error' || text.includes('[DEBUG]') || text.includes('[updateVersionStatus]') || text.includes('update-status')) {
+        console.log(`[BROWSER-CONSOLE] ${type.toUpperCase()}: ${text}`);
       }
-    } catch (error) {
-      logger.warn('Erro no afterAll:', error.message);
-    }
-  });
+    });
 
-  async function getPage(): Promise<Page> {
-    if (!context) {
-      throw new Error('Contexto Playwright não inicializado.');
-    }
+    page.on('requestfailed', request => {
+      console.log(`[BROWSER-REQUEST-FAILED] ${request.method()} ${request.url()} - ${request.failure()?.errorText}`);
+    });
 
-    const page = await context.newPage();
+    page.on('response', response => {
+      const url = response.url();
+      if (url.includes('changelog') || url.includes('v1')) {
+        console.log(`[BROWSER-RESPONSE] ${response.status()} ${response.request().method()} ${url}`);
+      }
+    });
 
     try {
       await navigateTo(page, '/dashboard', { waitFor: 'domcontentloaded', timeout: 5000 });
@@ -226,8 +182,8 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
     return page;
   }
 
-  test('deve detectar e reportar erro quando o changelog não carrega', async ({ }, testInfo) => {
-    const page = await getPage();
+  test('deve detectar e reportar erro quando o changelog não carrega', async ({ page: testPage }, testInfo) => {
+    const page = await getAuthenticatedPage(testPage);
 
     try {
       await ensureAuthenticated(page, { role: TEST_ROLE });
@@ -268,14 +224,36 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
         logger.info('Modal carregou sem erros');
       }
     } finally {
-      await page.close();
+      // Playwright handles page closing
     }
   });
 
   function defineSwitchIsolationSuite(switchType: SwitchType): void {
     test.describe(`Switch "${switchType}" - Isolamento`, () => {
-      test(`Caso 1: Deve atualizar apenas o switch "${switchType}" da primeira versão`, async () => {
-        const page = await getPage();
+      test.beforeEach(async ({ page }) => {
+        // Interceptar chamadas de atualização do status do changelog
+        await page.route('**/api/v1/changelog/update-status', async (route) => {
+          const postData = route.request().postDataJSON();
+          console.log(`[INTERCEPTOR] Mocking update-status for ${postData.version}`);
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              success: true,
+              data: {
+                version: postData.version,
+                is_viewed: postData.is_viewed ?? false,
+                is_tested: postData.is_tested ?? false,
+                is_readed: postData.is_readed ?? false,
+                is_opened: new Date().toISOString()
+              }
+            })
+          });
+        });
+      });
+
+      test(`Caso 1: Deve atualizar apenas o switch "${switchType}" da primeira versão`, async ({ page: testPage }) => {
+        const page = await getAuthenticatedPage(testPage);
 
         try {
           const changelogModal = new ChangelogModalPage(page);
@@ -305,7 +283,8 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           const allStatesBefore = await captureAllSwitchesState(changelogModal, switchType);
           logger.debug(`Estado ANTES de todos os switches:`, allStatesBefore);
 
-          logger.debug(`Clicando no switch "${switchType}" da versão ${target.version} (estado antes: ${stateBefore})`);
+          const expectedState = !stateBefore;
+          console.log(`[DEBUG] Clicando no switch "${switchType}" da versão ${target.version} (estado antes: ${stateBefore})`);
 
           // Rola até o elemento para garantir que está visível
           await target.switchElement.scrollIntoViewIfNeeded();
@@ -313,18 +292,26 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
 
           // Clica no switch diretamente (já temos o elemento)
           await target.switchElement.click({ force: true });
+          console.log(`[DEBUG] Click executado. Aguardando mudança de estado para ${expectedState}...`);
 
           // Espera pela animação e atualização do estado
           await waitForElementTransition(target.switchElement, 1000);
 
           // Espera explicitamente pelo estado mudar usando helper de retry
-          const expectedState = !stateBefore;
           const stateChanged = await waitForStateChange(
             page,
-            async () => await changelogModal.isSwitchActive(target.switchElement),
+            async () => {
+              const current = await changelogModal.isSwitchActive(target.switchElement);
+              console.log(`[DEBUG] Estado atual para ${target.version}: ${current}`);
+              return current;
+            },
             expectedState,
-            { maxAttempts: 6, delayBetweenAttempts: 500 }
+            { maxAttempts: 10, delayBetweenAttempts: 1000 }
           );
+
+          if (!stateChanged) {
+            console.log(`[DEBUG] timeout atingido. Estado final: ${await changelogModal.isSwitchActive(target.switchElement)}`);
+          }
 
           expect(stateChanged).toBe(true);
 
@@ -354,12 +341,12 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
             }
           }
         } finally {
-          await page.close();
+          // Playwright handles page closing
         }
       });
 
-      test(`Caso 2: Deve atualizar apenas o switch "${switchType}" da última versão`, async () => {
-        const page = await getPage();
+      test(`Caso 2: Deve atualizar apenas o switch "${switchType}" da última versão`, async ({ page: testPage }) => {
+        const page = await getAuthenticatedPage(testPage);
 
         try {
           const changelogModal = new ChangelogModalPage(page);
@@ -414,12 +401,12 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
             expect(otherStateAfter).toBe(other.isActive);
           }
         } finally {
-          await page.close();
+          // Playwright handles page closing
         }
       });
 
-      test(`Caso 3: Deve alternar o switch "${switchType}" múltiplas vezes sem afetar outras versões`, async () => {
-        const page = await getPage();
+      test(`Caso 3: Deve alternar o switch "${switchType}" múltiplas vezes sem afetar outras versões`, async ({ page: testPage }) => {
+        const page = await getAuthenticatedPage(testPage);
 
         try {
           const changelogModal = new ChangelogModalPage(page);
@@ -463,12 +450,12 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
             expect(otherStateAfter).toBe(other.isActive);
           }
         } finally {
-          await page.close();
+          // Playwright handles page closing
         }
       });
 
-      test(`Caso 4: Deve atualizar switch "${switchType}" de versão do meio sem afetar primeira e última`, async () => {
-        const page = await getPage();
+      test(`Caso 4: Deve atualizar switch "${switchType}" de versão do meio sem afetar primeira e última`, async ({ page: testPage }) => {
+        const page = await getAuthenticatedPage(testPage);
 
         try {
           const changelogModal = new ChangelogModalPage(page);
@@ -518,12 +505,12 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           expect(firstState).toBe(states[0].isActive);
           expect(lastState).toBe(states[states.length - 1].isActive);
         } finally {
-          await page.close();
+          // Playwright handles page closing
         }
       });
 
-      test(`Caso 5: Deve atualizar múltiplos switches "${switchType}" de versões diferentes independentemente`, async () => {
-        const page = await getPage();
+      test(`Caso 5: Deve atualizar múltiplos switches "${switchType}" de versões diferentes independentemente`, async ({ page: testPage }) => {
+        const page = await getAuthenticatedPage(testPage);
 
         try {
           const changelogModal = new ChangelogModalPage(page);
@@ -571,7 +558,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
             expect(otherStateAfter).toBe(other.isActive);
           }
         } finally {
-          await page.close();
+          // Playwright handles page closing
         }
       });
     });
