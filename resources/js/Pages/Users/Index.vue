@@ -16,7 +16,7 @@
     <template #header-actions>
       <CreateUpdateButton :label="t('users.newUser')" icon="Plus" @click="onCreateUser" />
     </template>
-    <template #toolbar>
+    <template #pre-body-content>
       <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
@@ -68,7 +68,11 @@ const userFilterCategories = computed(() => ([
 const syncing = ref(false)
 
 const auth = useAuthStore(pinia)
-const businessId = computed(() => Number(auth?.user?.business_id || 0))
+const businessId = computed(() => {
+  const bid = auth.businessId
+  console.log('[DEBUG INDEX] Auth Business ID:', bid)
+  return bid
+})
 const store = useUsersCatalog(pinia)
 const { records } = storeToRefs(store)
 const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches as any, scopeFn: ((arr, bid) => scopeByBusiness(arr, bid)) as any })
