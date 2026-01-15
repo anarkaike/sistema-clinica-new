@@ -84,7 +84,7 @@
               </div>
             </div>
             <div class="flex items-center gap-2" @click.stop>
-              <span class="text-xs text-neutral-600 dark:text-neutral-400">Lido</span>
+              <span class="text-xs text-neutral-600 dark:text-neutral-400" :data-label-switch="version.version + ':Lido'">Lido</span>
               <ToggleSwitch
                 data-cy="changelog-switch"
                 data-switch="Lido"
@@ -99,7 +99,7 @@
               />
             </div>
             <div class="flex items-center gap-2" @click.stop>
-              <span class="text-xs text-neutral-600 dark:text-neutral-400">Testado</span>
+              <span class="text-xs text-neutral-600 dark:text-neutral-400" :data-label-switch="version.version + ':Testado'">Testado</span>
               <ToggleSwitch
                 data-cy="changelog-switch"
                 data-switch="Testado"

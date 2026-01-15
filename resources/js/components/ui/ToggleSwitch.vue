@@ -1,5 +1,6 @@
 <template>
   <button 
+    v-bind="$attrs"
     @click="!loading && $emit('update:modelValue', !modelValue)" 
     :disabled="loading"
     :class="['h-6 w-11 rounded-full transition relative flex items-center', modelValue ? 'bg-violet-600' : 'bg-neutral-300', loading ? 'opacity-70 cursor-wait' : 'cursor-pointer']"
