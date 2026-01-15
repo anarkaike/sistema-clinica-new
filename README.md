@@ -570,6 +570,146 @@ Para rodar serviços nativamente na máquina do jeito antigo (requer PHP, Node e
 
 ---
 
+## 🔐 Segurança e Variáveis de Ambiente
+
+### 📋 Configuração de Variáveis de Ambiente
+
+O projeto utiliza variáveis de ambiente para configuração sensível. **NUNCA commite arquivos `.env` no repositório**.
+
+#### Setup Inicial
+
+1. **Copie o arquivo de exemplo**:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Configure as variáveis obrigatórias**:
+   ```bash
+   # Aplicação
+   APP_KEY=                    # Gerado via: php artisan key:generate
+   APP_ENV=local              # local, staging, production
+   APP_DEBUG=true             # false em produção
+   APP_URL=http://localhost:8000
+
+   # Banco de Dados
+   DB_CONNECTION=pgsql
+   DB_HOST=localhost
+   DB_PORT=5432
+   DB_DATABASE=sistema_clinica
+   DB_USERNAME=postgres
+   DB_PASSWORD=sua_senha_aqui
+
+   # AI Services (Opcional)
+   AI_GEMINI_API_KEY=sua_chave_gemini_aqui
+   AI_OPENAI_API_KEY=sua_chave_openai_aqui
+
+   # Email (Produção)
+   MAILERSEND_API_KEY=sua_chave_mailersend_aqui
+
+   # Storage S3 (Produção)
+   AWS_ACCESS_KEY_ID=sua_access_key_aqui
+   AWS_SECRET_ACCESS_KEY=sua_secret_key_aqui
+   AWS_DEFAULT_REGION=us-east-1
+   AWS_BUCKET=seu_bucket_aqui
+   ```
+
+3. **Gere a chave da aplicação**:
+   ```bash
+   php artisan key:generate
+   ```
+
+#### Variáveis Críticas
+
+| Variável | Descrição | Obrigatório | Ambiente |
+|:---------|:----------|:------------|:---------|
+| `APP_KEY` | Chave de criptografia Laravel | ✅ Sim | Todos |
+| `DB_PASSWORD` | Senha do banco de dados | ✅ Sim | Todos |
+| `AI_GEMINI_API_KEY` | Google Gemini API (IA) | ⚠️ Opcional | Dev/Prod |
+| `AI_OPENAI_API_KEY` | OpenAI API (IA) | ⚠️ Opcional | Dev/Prod |
+| `MAILERSEND_API_KEY` | Envio de emails transacionais | ⚠️ Prod | Produção |
+| `AWS_ACCESS_KEY_ID` | S3 Storage (arquivos) | ⚠️ Prod | Produção |
+| `AWS_SECRET_ACCESS_KEY` | S3 Storage (arquivos) | ⚠️ Prod | Produção |
+
+> 📖 **Documentação completa**: Ver [SECURITY.md](SECURITY.md) para políticas de segurança e melhores práticas.
+
+---
+
+### 🛡️ Proteções de Segurança Ativas
+
+Este repositório possui proteções automáticas contra commits acidentais de credenciais:
+
+#### Pre-commit Hooks (git-secrets)
+
+**Status**: ✅ Configurado
+
+O `git-secrets` bloqueia automaticamente commits que contenham:
+- ✅ AWS Access Keys e Secret Keys
+- ✅ Google Gemini API Keys (`AIzaSy...`)
+- ✅ OpenAI API Keys (`sk-proj-...`)
+- ✅ MailerSend API Keys (`mlsn....`)
+- ✅ Supabase Tokens (`sbp_...`)
+- ✅ Render API Tokens (`rnd_...`)
+- ✅ ClickUp API Keys (`pk_...`)
+
+**Teste de funcionamento**:
+```bash
+# Criar arquivo com credencial fake
+echo "AIzaSyTest123456789012345678901234567" > test-secret.txt
+
+# Tentar commitar (deve ser bloqueado)
+git add test-secret.txt
+git commit -m "test"
+# ❌ Resultado esperado: Commit bloqueado!
+
+# Limpar teste
+rm test-secret.txt
+```
+
+#### GitHub Secrets Scanning (Recomendado)
+
+Para ativar detecção automática de credenciais no GitHub:
+
+1. Acesse: https://github.com/anarkaike/sistema-clinica-new/settings/security_analysis
+2. Ative **Secret scanning**
+3. Ative **Push protection**
+4. Ative **Dependabot alerts**
+
+> 📖 **Guia completo**: Ver documentação em `.gemini/antigravity/brain/.../github-secrets-scanning-guide.md`
+
+---
+
+### 🔒 Boas Práticas de Segurança
+
+1. **Nunca commite credenciais**
+   - Use `.env` files (já em `.gitignore`)
+   - Use variáveis de ambiente
+   - Use secrets managers em produção
+
+2. **Rotação de credenciais**
+   - API keys: a cada 90 dias
+   - Senhas de banco: a cada 6 meses
+   - APP_KEY: após incidentes de segurança
+
+3. **Senhas fortes**
+   - Mínimo 16 caracteres
+   - Mix de letras, números e símbolos
+   - Use gerenciadores de senha
+
+4. **Mantenha dependências atualizadas**
+   ```bash
+   composer update
+   npm update
+   ```
+
+5. **Revise código antes de commitar**
+   ```bash
+   git diff --cached
+   ```
+
+> 📖 **Mais informações**: Ver [SECURITY.md](SECURITY.md) para política completa de segurança.
+
+---
+
 ## 🔑 Ambiente Demo (Dados Pré-populados)
 
 O **Ambiente Demo** é um cenário pronto para uso imediato, populado automaticamente pelos [Seeders](docs/40--tech-manual/20--project-architecture-patterns/database-patterns/factories-seeders.md) durante a instalação (`migrate --seed`).
