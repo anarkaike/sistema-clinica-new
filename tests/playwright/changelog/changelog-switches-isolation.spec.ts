@@ -54,45 +54,54 @@ async function collectSwitchStates(
   changelogModal: ChangelogModalPage,
   switchType: SwitchType
 ): Promise<SwitchCollection> {
-  const { cards, count } = await changelogModal.findVersionCards();
-  const states: SwitchState[] = [];
+  const maxRetries = 3;
+  let states: SwitchState[] = [];
+  let lastCount = 0;
 
-  logger.debug(`Procurando switches "${switchType}" em ${count} cards...`);
+  for (let retry = 0; retry < maxRetries; retry++) {
+    // Aguarda um momento para o conteúdo do modal renderizar completamente
+    await smallDelay(changelogModal['page'], 1500 * (retry + 1));
 
-  for (let i = 0; i < count; i++) {
-    const card = cards.nth(i);
+    const { cards, count } = await changelogModal.findVersionCards();
+    lastCount = count;
+    states = [];
 
-    // Verifica se o card está visível antes de processar
-    const cardVisible = await card.isVisible({ timeout: 1000 }).catch(() => false);
-    if (!cardVisible) {
-      logger.debug(`Card ${i + 1} não está visível, pulando...`);
-      continue;
+    logger.info(`Coleta ${retry + 1}: Procurando switches "${switchType}" em ${count} cards...`);
+
+    for (let i = 0; i < count; i++) {
+      const card = cards.nth(i);
+
+      // Garantir que o card está visível
+      const cardVisible = await card.isVisible({ timeout: 2000 }).catch(() => false);
+      if (!cardVisible) {
+        continue;
+      }
+
+      const switchElement = await changelogModal.findSwitchInCard(card, switchType).catch(() => null);
+      if (!switchElement) {
+        continue;
+      }
+
+      const { version } = await changelogModal.getVersionInfo(card, i);
+      const visible = await switchElement.isVisible({ timeout: 2000 }).catch(() => false);
+      if (!visible) {
+        continue;
+      }
+
+      const isActive = await changelogModal.isSwitchActive(switchElement);
+      states.push({ version, isActive, switchElement });
     }
 
-    // Procura o switch diretamente pelo atributo data-switch
-    const switchElement = await changelogModal.findSwitchInCard(card, switchType).catch(() => null);
-
-    if (!switchElement) {
-      logger.debug(`Card ${i + 1} não tem switch "${switchType}", pulando...`);
-      continue;
+    if (states.length > 0) {
+      break;
     }
 
-    const { version } = await changelogModal.getVersionInfo(card, i);
-
-    const visible = await switchElement.isVisible({ timeout: 2000 }).catch(() => false);
-    if (!visible) {
-      logger.debug(`Switch "${switchType}" encontrado mas não está visível no card ${i + 1} (versão: ${version})`);
-      continue;
-    }
-
-    const isActive = await changelogModal.isSwitchActive(switchElement);
-    states.push({ version, isActive, switchElement });
-    logger.debug(`Switch "${switchType}" encontrado para versão ${version} (ativo: ${isActive})`);
+    logger.warn(`Coleta ${retry + 1} falhou - nenhum switch "${switchType}" encontrado em ${count} cards. Tentando novamente...`);
   }
 
-  logger.info(`Switches visíveis (${switchType}): ${states.length} de ${count} cards`);
+  logger.info(`Switches visíveis (${switchType}): ${states.length} de ${lastCount} cards`);
 
-  return { states, totalCards: count };
+  return { states, totalCards: lastCount };
 }
 
 /**
@@ -412,12 +421,33 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
           await smallDelay(page, 300);
 
           for (let i = 0; i < 3; i++) {
+            const currentState = await changelogModal.isSwitchActive(target.switchElement);
+            const expectedState = !currentState;
+
+            console.log(`[DEBUG] Clicando vez ${i + 1} no switch "${switchType}" (estado atual: ${currentState})`);
+
             await target.switchElement.click({ force: true });
-            await waitForElementTransition(target.switchElement, 800);
+
+            // Aguarda o spinner disparar (pode ser rápido) e depois sumir
+            await smallDelay(page, 200);
+            const success = await changelogModal.waitForSwitchNotLoading(target.switchElement, 10000);
+
+            if (!success) {
+              console.log(`[DEBUG] Switch ainda está carregando após 10s na vez ${i + 1}`);
+            }
+
+            // Aguarda o estado mudar no DOM
+            const actualState = await waitForStateChange(
+              page,
+              async () => await changelogModal.isSwitchActive(target.switchElement),
+              expectedState,
+              { maxAttempts: 5, delayBetweenAttempts: 500 }
+            );
+
+            console.log(`[DEBUG] Vez ${i + 1} concluída. Estado esperado: ${expectedState}, Estado real: ${actualState}`);
           }
 
-          // Espera final para garantir que o estado está atualizado
-          await smallDelay(page, 500);
+          // Verificação final
           const finalState = await changelogModal.isSwitchActive(target.switchElement);
           expect(finalState).toBe(!initialState);
 

@@ -131,9 +131,7 @@ export class ChangelogModalPage {
    */
   async findVersionCards(): Promise<{ cards: Locator; count: number }> {
     const candidateLocators: Locator[] = [
-      this.page
-        .locator('[data-testid="card-header"]')
-        .filter({ has: this.page.locator('text=Visto, text=Testado, text=Lido') }),
+      // Priorizar o card-header que contém os botões
       this.page.locator('[data-testid="card-header"]'),
       this.page.locator('.changelog-modal [data-testid="card"]'),
       this.page.locator('.changelog-modal .ant-card-head'),
@@ -171,7 +169,7 @@ export class ChangelogModalPage {
 
     // 2. Tentar pelo data-label-switch que acabamos de adicionar
     // Precisamos da versão para ser preciso
-    const versionLabel = card.locator('a-tag').first();
+    const versionLabel = card.locator('.ant-tag, text=/\\d+\\.\\d+\\.\\d+/').first();
     const versionText = await versionLabel.textContent().catch(() => '');
     if (versionText) {
       const version = versionText.trim();
@@ -259,6 +257,23 @@ export class ChangelogModalPage {
   }
 
   /**
+   * Aguarda o switch parar de carregar (sumir o spinner)
+   * 
+   * @param switchElement - Locator do switch
+   * @param timeout - Timeout em ms
+   */
+  async waitForSwitchNotLoading(switchElement: Locator, timeout = 5000): Promise<boolean> {
+    try {
+      // O spinner é um SVG com a classe animate-spin
+      const spinner = switchElement.locator('svg.animate-spin');
+      await spinner.waitFor({ state: 'hidden', timeout });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /**
    * Alterna um switch (clica nele)
    * 
    * @param card - Locator do card da versão
@@ -294,7 +309,7 @@ export class ChangelogModalPage {
    */
   async getVersionInfo(card: Locator, index: number): Promise<{ version: string; card: Locator }> {
     const selectors = [
-      'a-tag',
+      '.ant-tag',
       '[data-testid="version-label"]',
       '[data-version]',
       'text=/\\d+\\.\\d+\\.\\d+/',
