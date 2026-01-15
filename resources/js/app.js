@@ -106,7 +106,7 @@ import { useAuthStore } from './stores/auth';
 import { useThemeStore } from './stores/theme';
 // Otimização: Lazy load ApexCharts - só carrega quando necessário
 import '../css/apex-overrides.css'
-import '@vueup/vue-quill/dist/vue-quill.snow.css'
+// Removed: import '@vueup/vue-quill/dist/vue-quill.snow.css' (migrated to TipTap)
 import { setupVueQuery } from './app/bootstrap/queryClient'
 import { VueQueryDevtools } from '@tanstack/vue-query-devtools'
 import { useUsersCatalog } from './modules/users/catalog/users.store'
