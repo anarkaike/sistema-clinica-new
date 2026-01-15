@@ -14,11 +14,13 @@ const messagesDir = path.resolve(__dirname, '../resources/js/i18n/messages');
 const sourceLocale = 'pt-BR';
 const targetLocales = ['en-US', 'es-ES', 'de-DE', 'fr-FR', 'it-IT', 'ja-JP', 'zh-CN'];
 
-// Use provided API key
-const GEMINI_API_KEY = 'AIzaSyCgoyGiwxu91soLQGwUrz4UsHAMQa1PYVg';
+// Use environment variable for API key
+const GEMINI_API_KEY = process.env.AI_GEMINI_API_KEY || '';
 
 if (!GEMINI_API_KEY) {
-    console.error('[ai-translate] Gemini API key not found in .env');
+    console.error('[ai-translate] ❌ Gemini API key not found in environment');
+    console.error('[ai-translate] Please set AI_GEMINI_API_KEY environment variable');
+    console.error('[ai-translate] Example: export AI_GEMINI_API_KEY=your_api_key_here');
     process.exit(1);
 }
 
