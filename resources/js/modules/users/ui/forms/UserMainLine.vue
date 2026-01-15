@@ -2,7 +2,7 @@
   <div class="text-xs/4 flex justify-between items-center pr-2" v-bind="$attrs">
     <div :key="localForm.name" class="relative top-[3px] md:top-0">
       <template v-if="localForm.name">
-        <span v-html="t('users.registeredNewUser', { name: localForm.name })"></span>
+        <span v-html="safeUserRegistrationText"></span>
       </template>
       <template v-else>
         {{ t('users.newUser') }}
@@ -47,8 +47,10 @@ import { useI18n } from 'vue-i18n'
 import { User } from '@modules/users/domain/model'
 import { CheckCircleOutlined, PauseCircleOutlined, UserOutlined, MailOutlined, PhoneOutlined } from '@ant-design/icons-vue'
 import { useRoleOptions } from '@modules/roles/data/options'
+import { useSanitize } from '@composables/useSanitize'
 
 const { t } = useI18n()
+const { safe } = useSanitize()
 
 const props = defineProps<{
   modelValue: User
@@ -69,5 +71,10 @@ const roleLabel = computed(() => {
   const role = Array.isArray(opts) ? opts.find((r: any) => r.value === localForm.value.role) : null
   return role?.label || null
 })
+
+// Sanitiza a tradução interpolada para prevenir XSS
+const safeUserRegistrationText = computed(() => 
+  safe(computed(() => t('users.registeredNewUser', { name: localForm.value.name })))
+)
 </script>
 
