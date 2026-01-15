@@ -161,33 +161,43 @@ export class ChangelogModalPage {
    * @returns Locator do switch
    */
   async findSwitchInCard(card: Locator, switchType: SwitchType): Promise<Locator> {
-    // 1. Tentar primeiro pelo data-switch (mais robusto)
+    // 1. Tentar primeiro pelo data-switch (mais robusto com v-bind="$attrs")
     const switchByAttr = card.locator(`button[data-switch="${switchType}"]`).first();
-    const countAttr = await switchByAttr.count().catch(() => 0);
 
-    if (countAttr > 0) {
-      if (await switchByAttr.isVisible({ timeout: 500 }).catch(() => false)) {
-        return switchByAttr;
-      }
-    }
-
-
-    if (await switchByAttr.isVisible({ timeout: 1000 }).catch(() => false)) {
+    // Se encontrarmos pelo atributo e estiver visível, ótimo
+    if (await switchByAttr.isVisible({ timeout: 500 }).catch(() => false)) {
       return switchByAttr;
     }
 
-    // 2. Fallback: Procurar pelo label seguido pelo botão ToggleSwitch
-    const label = card.locator(`text=${switchType}`).first();
-    if (await label.isVisible({ timeout: 1000 }).catch(() => false)) {
+    // 2. Tentar pelo data-label-switch que acabamos de adicionar
+    // Precisamos da versão para ser preciso
+    const versionLabel = card.locator('a-tag').first();
+    const versionText = await versionLabel.textContent().catch(() => '');
+    if (versionText) {
+      const version = versionText.trim();
+      const labelByAttr = card.locator(`span[data-label-switch="${version}:${switchType}"]`).first();
+      if (await labelByAttr.isVisible({ timeout: 500 }).catch(() => false)) {
+        // O switch deve ser o próximo irmão ou estar no mesmo container
+        const parent = labelByAttr.locator('..');
+        const btn = parent.locator('button').first();
+        if (await btn.isVisible({ timeout: 500 }).catch(() => false)) {
+          return btn;
+        }
+      }
+    }
+
+    // 3. Fallback: Procurar pelo label de texto exato seguido pelo botão
+    const label = card.locator(`text="${switchType}"`).first();
+    if (await label.isVisible({ timeout: 500 }).catch(() => false)) {
       const parent = label.locator('..');
-      const btn = parent.locator('button.rounded-full').first();
-      if (await btn.isVisible({ timeout: 1000 }).catch(() => false)) {
+      const btn = parent.locator('button').first();
+      if (await btn.isVisible({ timeout: 500 }).catch(() => false)) {
         return btn;
       }
     }
 
-    // Se nenhum for encontrado com visibilidade, retorna o locator por atributo
-    // para que o Playwright lance um erro de visibilidade claro se falhar
+    // Se nenhum for encontrado com visibilidade rápida, retorna o locator por atributo
+    // para que o Playwright aplique seu próprio retry logic se necessário
     return switchByAttr;
   }
 
