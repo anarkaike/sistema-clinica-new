@@ -69,22 +69,15 @@ async function collectSwitchStates(
       continue;
     }
 
-    // Verifica se o card tem o texto do switch (indica que tem o switch)
-    const hasSwitchLabel = await card.locator(`text=${switchType}`).first().isVisible({ timeout: 500 }).catch(() => false);
-    if (!hasSwitchLabel) {
-      logger.debug(`Card ${i + 1} não tem label "${switchType}", pulando...`);
+    // Procura o switch diretamente pelo atributo data-switch
+    const switchElement = await changelogModal.findSwitchInCard(card, switchType).catch(() => null);
+
+    if (!switchElement) {
+      logger.debug(`Card ${i + 1} não tem switch "${switchType}", pulando...`);
       continue;
     }
 
     const { version } = await changelogModal.getVersionInfo(card, i);
-    const switchElement = await changelogModal.findSwitchInCard(card, switchType).catch((error) => {
-      logger.warn(`Erro ao encontrar switch "${switchType}" no card ${i + 1} (versão: ${version}):`, error.message);
-      return null;
-    });
-
-    if (!switchElement) {
-      continue;
-    }
 
     const visible = await switchElement.isVisible({ timeout: 2000 }).catch(() => false);
     if (!visible) {
@@ -231,25 +224,8 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
   function defineSwitchIsolationSuite(switchType: SwitchType): void {
     test.describe(`Switch "${switchType}" - Isolamento`, () => {
       test.beforeEach(async ({ page }) => {
-        // Interceptar chamadas de atualização do status do changelog
-        await page.route('**/api/v1/changelog/update-status', async (route) => {
-          const postData = route.request().postDataJSON();
-          console.log(`[INTERCEPTOR] Mocking update-status for ${postData.version}`);
-          await route.fulfill({
-            status: 200,
-            contentType: 'application/json',
-            body: JSON.stringify({
-              success: true,
-              data: {
-                version: postData.version,
-                is_viewed: postData.is_viewed ?? false,
-                is_tested: postData.is_tested ?? false,
-                is_readed: postData.is_readed ?? false,
-                is_opened: new Date().toISOString()
-              }
-            })
-          });
-        });
+        // Sem interceptação para testar o backend real
+        logger.debug(`Iniciando suite de isolamento para ${switchType}`);
       });
 
       test(`Caso 1: Deve atualizar apenas o switch "${switchType}" da primeira versão`, async ({ page: testPage }) => {
@@ -564,7 +540,7 @@ test.describe('Changelog Modal - Isolamento de Switches', () => {
     });
   }
 
-  defineSwitchIsolationSuite('Visto');
+  // Removido 'Visto' pois não é um switch (é um indicador automático)
   defineSwitchIsolationSuite('Testado');
   defineSwitchIsolationSuite('Lido');
 });

@@ -25,10 +25,12 @@ class ChangelogController
     public function index(Request $request): JsonResponse
     {
         try {
+            Log::info('ChangelogController@index - Início');
             $user = $request->user();
             $businessId = $request->header('X-Business-Id') ? (int) $request->header('X-Business-Id') : null;
 
             if (! $user) {
+                Log::warning('ChangelogController@index - Usuário não autenticado');
                 return $this->unauthorizedResponse(__('api.unauthorized'));
             }
 
@@ -160,10 +162,12 @@ class ChangelogController
     public function markAsViewed(Request $request): JsonResponse
     {
         try {
+            Log::info('ChangelogController@markAsViewed - Início', ['data' => $request->all()]);
             $user = $request->user();
             $businessId = $request->header('X-Business-Id') ? (int) $request->header('X-Business-Id') : null;
 
             if (! $user) {
+                Log::warning('ChangelogController@markAsViewed - Usuário não autenticado');
                 return $this->unauthorizedResponse(__('api.unauthorized'));
             }
 
@@ -199,10 +203,12 @@ class ChangelogController
     public function markMultipleAsViewed(Request $request): JsonResponse
     {
         try {
+            Log::info('ChangelogController@markMultipleAsViewed - Início', ['data' => $request->all()]);
             $user = $request->user();
             $businessId = $request->header('X-Business-Id') ? (int) $request->header('X-Business-Id') : null;
 
             if (! $user) {
+                Log::warning('ChangelogController@markMultipleAsViewed - Usuário não autenticado');
                 return $this->unauthorizedResponse(__('api.unauthorized'));
             }
 
@@ -228,9 +234,11 @@ class ChangelogController
             ], __('changelog.marked_multiple_as_viewed'));
         } catch (\Illuminate\Validation\ValidationException $e) {
             return $this->validationErrorResponse($e->errors());
-        } catch (\Exception $e) {
-            Log::error('Erro ao marcar múltiplas versões como vistas', [
+        } catch (\Throwable $e) {
+            Log::error('Erro ao marcar múltiplas versões como vistas - CRÍTICO', [
                 'error' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
                 'trace' => $e->getTraceAsString(),
             ]);
 
