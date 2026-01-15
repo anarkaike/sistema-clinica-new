@@ -123,19 +123,26 @@ test.describe('Tela de Login e Registro', () => {
     expect(isStillOnLogin || hasErrors).toBeTruthy();
   });
 
-  test.skip('deve registrar um novo business com sucesso', async ({ page }) => {
-    // SKIP: Este teste cria dados no banco e pode causar sobrecarga.
-    // Para testar registro completo, rode manualmente com dados únicos.
-    // O formulário de registro é validado nos testes de validação abaixo.
+  test('deve acessar formulário de registro e validar campos disponíveis', async ({ page }) => {
+    // Este teste valida que o formulário de registro está acessível e funcional
+    // sem criar dados no banco (usa apenas navegação e validação de elementos)
 
     await ensureLoggedOut(page);
     const registerPage = new RegisterPage(page);
     await registerPage.goto();
 
     // Verificar que formulário de registro está acessível
-    await registerPage.form.waitFor({ state: 'visible', timeout: 5000 });
+    await registerPage.form.waitFor({ state: 'visible', timeout: 10000 });
+
+    // Verificar campos principais estão visíveis
     await registerPage.businessNameField.waitFor({ state: 'visible' });
     await registerPage.userEmailField.waitFor({ state: 'visible' });
+    await registerPage.passwordField.waitFor({ state: 'visible' });
+    await registerPage.passwordConfirmationField.waitFor({ state: 'visible' });
+
+    // Verificar que está na página correta
+    const currentUrl = page.url();
+    expect(currentUrl).toMatch(/\/register|page=register/);
   });
 
   test('deve validar formato de email no registro', async ({ page }) => {

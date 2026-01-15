@@ -139,6 +139,12 @@ async function runSeedsIfNeeded(): Promise<void> {
             stdio: 'pipe',
         });
 
+        console.log('🌱 [GLOBAL-SETUP] Executando PatientsDemoSeeder...');
+        execSync('php artisan db:seed --class=PatientsDemoSeeder --force --env=testing', {
+            cwd: PROJECT_ROOT,
+            stdio: 'pipe',
+        });
+
         // Salvar flag de seeders executados
         writeFileSync(SEEDED_FLAG, JSON.stringify({
             timestamp: Date.now(),

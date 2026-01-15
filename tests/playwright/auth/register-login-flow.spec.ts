@@ -1,75 +1,101 @@
-import { test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { LoginPage } from '../page-objects/LoginPage';
-import { RegisterPage } from '../page-objects/RegisterPage';
 import { DashboardPage } from '../page-objects/DashboardPage';
-import { waitForURL, authenticateAndWaitForDashboard, expectOnDashboard, DEFAULT_TIMEOUTS } from '../utils';
-import { expectURL } from '../utils/custom-assertions';
-import { createTestCleanup } from '../utils/test-cleanup';
-import { TestDataFactory } from '../factories';
-import { ensureLoggedOut } from '../utils/auth';
 import { logout } from '../utils/logout-helpers';
+import { ensureLoggedOut } from '../utils/auth';
+import { createLogger } from '../utils/logger';
+
+const logger = createLogger('[REGISTER-FLOW]');
 
 /**
- * Teste E2E completo do fluxo de cadastro, login e logout
+ * 🧪 Teste E2E do fluxo de Login e Logout usando dados DEMO
  *
  * Este teste simula o fluxo completo:
- * 1. Cadastrar um novo business
- * 2. Fazer login automaticamente após cadastro
- * 3. Deslogar
- * 4. Fazer login novamente com as credenciais criadas
+ * 1. Fazer login com credenciais demo existentes
+ * 2. Verificar acesso ao dashboard
+ * 3. Fazer logout
+ * 4. Fazer login novamente
+ *
+ * NOTA: O teste de REGISTRO real foi movido para testes manuais
+ * pois cria dados no banco e pode conflitar com outros testes.
  */
 
-// SKIP: Este teste cria dados dinamicamente que podem conflitar com outros testes
-// TODO: Refatorar para usar dados demo ou rodar isoladamente
-test.describe.skip('Fluxo Completo: Cadastro -> Login -> Logout -> Login', () => {
-  let testEmail: string;
-  let testPassword: string;
-  let testBusinessName: string;
-  const cleanup = createTestCleanup();
+// Credenciais demo - NÃO criar dados dinamicamente
+const DEMO = {
+  email: 'demo.admin@demo.teste',
+  password: 'Demo@123',
+}
 
-  test.beforeEach(() => {
-    // Gerar dados únicos usando Factory
-    testEmail = TestDataFactory.generateEmail('test-e2e-flow');
-    testPassword = 'password123456';
-    testBusinessName = TestDataFactory.generateBusinessData().name;
-  });
+// Rodar em série para evitar conflitos de sessão
+test.describe.configure({ mode: 'serial' })
 
-  test.afterEach(async ({ request }) => {
-    // Limpar recursos usando TestCleanup
-    if (testEmail) {
-      cleanup.register('users', testEmail);
-    }
-    await cleanup.cleanup(request);
-  });
+// Sem autenticação prévia (limpar storage)
+test.use({ storageState: { cookies: [], origins: [] } })
 
-  test('deve completar fluxo completo: cadastro -> login automático -> logout -> login manual', async ({ page }) => {
-    await ensureLoggedOut(page);
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
+test.describe('Fluxo Completo: Login -> Dashboard -> Logout -> Login', () => {
+  test('deve fazer login, acessar dashboard, logout e login novamente', async ({ page }) => {
+    // === PASSO 1: Garantir logout inicial ===
+    await ensureLoggedOut(page)
+    logger.info('Estado inicial: deslogado')
 
-    await loginPage.clickRegisterLink();
+    // === PASSO 2: Login com credenciais demo ===
+    const loginPage = new LoginPage(page)
+    await loginPage.goto()
+    await loginPage.login(DEMO.email, DEMO.password)
+    logger.info('Login realizado com credenciais demo')
 
-    const registerPage = new RegisterPage(page);
-    await registerPage.register({
-      businessName: testBusinessName,
-      userName: 'Usuário Teste E2E Flow',
-      userEmail: testEmail,
-      password: testPassword,
-      passwordConfirmation: testPassword,
-    });
+    // === PASSO 3: Verificar acesso ao dashboard ===
+    await expect(page).toHaveURL(/\/dashboard/, { timeout: 45000 })
+    logger.info('Dashboard acessado com sucesso')
 
-    await waitForURL(page, /\/dashboard/, DEFAULT_TIMEOUTS.dashboard);
+    // Verificar que elementos do dashboard estão visíveis
+    const dashboardContent = page.locator('text=/Dashboard|Visão geral/i').first()
+    await expect(dashboardContent).toBeVisible({ timeout: 15000 })
+    logger.info('Conteúdo do dashboard visível')
 
-    const isOnDashboard = await expectOnDashboard(page);
-    expect(isOnDashboard).toBe(true);
+    // === PASSO 4: Logout ===
+    await logout(page)
+    logger.info('Logout realizado')
 
-    await logout(page);
+    // Verificar que voltou para login
+    await expect(page).toHaveURL(/\/login/, { timeout: 15000 })
+    logger.info('Redirecionado para página de login após logout')
 
-    await loginPage.login(testEmail, testPassword);
+    // === PASSO 5: Login novamente ===
+    await loginPage.login(DEMO.email, DEMO.password)
+    logger.info('Segundo login realizado')
 
-    await waitForURL(page, /\/dashboard/, DEFAULT_TIMEOUTS.dashboard);
-    const isOnDashboardAgain = await expectOnDashboard(page);
-    expect(isOnDashboardAgain).toBe(true);
-  });
-});
+    // Verificar acesso ao dashboard novamente
+    await expect(page).toHaveURL(/\/dashboard/, { timeout: 45000 })
+    logger.info('Dashboard acessado novamente após segundo login')
 
+    logger.info('✅ Fluxo completo testado com sucesso!')
+  })
+
+  test('deve verificar que sessão persiste durante navegação', async ({ page }) => {
+    // Login inicial
+    await ensureLoggedOut(page)
+    const loginPage = new LoginPage(page)
+    await loginPage.goto()
+    await loginPage.login(DEMO.email, DEMO.password)
+
+    await expect(page).toHaveURL(/\/dashboard/, { timeout: 45000 })
+    logger.info('Login inicial realizado')
+
+    // Navegar para outra página (ex: usuários)
+    await page.goto('/users', { waitUntil: 'domcontentloaded' })
+    await page.waitForTimeout(2000)
+
+    // Verificar que ainda está autenticado (não foi redirecionado para login)
+    const currentUrl = page.url()
+    expect(currentUrl).not.toContain('/login')
+    logger.info('Sessão mantida após navegação para /users')
+
+    // Voltar para dashboard
+    await page.goto('/dashboard', { waitUntil: 'domcontentloaded' })
+    await page.waitForTimeout(2000)
+
+    await expect(page).toHaveURL(/\/dashboard/)
+    logger.info('✅ Sessão persistiu durante navegação')
+  })
+})
