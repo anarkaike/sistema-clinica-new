@@ -32,19 +32,29 @@
           </div>
         </template>
       </GlobalButton>
-      <div v-if="mobileMenuInfo" class="text-[10px] text-neutral-500 dark:text-neutral-400 text-right -mr-[50px]" v-html="mobileMenuInfo === 'compact' ? 'Visão <br />Compacta' : 'Visão <br />Padrão'">
+      <div v-if="mobileMenuInfo" class="text-[10px] text-neutral-500 dark:text-neutral-400 text-right -mr-[50px]" v-html="safeMobileMenuText">
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import { useI18n } from 'vue-i18n'
+import { useSanitize } from '@composables/useSanitize'
+
 const { t } = useI18n()
-defineProps({
+const { safe } = useSanitize()
+
+const props = defineProps({
   title: { type: String, required: true },
   subtitle: { type: String, default: '' },
   mobileMenuInfo: { type: String, default: 'normal' }
 })
+
+// Sanitiza o texto do mobile menu para prevenir XSS
+const safeMobileMenuText = safe(computed(() => 
+  props.mobileMenuInfo === 'compact' ? 'Visão <br />Compacta' : 'Visão <br />Padrão'
+))
 </script>
