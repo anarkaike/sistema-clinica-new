@@ -6,7 +6,11 @@ import { router } from '@inertiajs/vue3'
 export const http = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
   timeout: 10000,
-  validateStatus: (status) => (status >= 200 && status < 300) || status === 304
+  validateStatus: (status) => (status >= 200 && status < 300) || status === 304,
+  headers: {
+    'Accept': 'application/json',
+    'Content-Type': 'application/json'
+  }
 })
 
 configureAxiosAuth(http, (url) => router.visit(url))
@@ -16,7 +20,7 @@ http.interceptors.response.use(async (res) => {
     const etag = res.headers?.etag
     const key = res.config?.url ? buildKey(res.config.url as string, (res.config as any).params) : null
     if (etag && key) await setEtag(key, etag)
-  } catch {}
+  } catch { }
   return res
 })
 

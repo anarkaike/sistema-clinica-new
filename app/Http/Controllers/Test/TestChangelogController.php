@@ -33,7 +33,7 @@ class TestChangelogController extends Controller
                 // Reset para usuário específico
                 $user = User::where('email', $validated['email'])->first();
                 if ($user) {
-                    UserChangelogView::where('user_id', $user->id)->delete();
+                    UserChangelogView::withTrashed()->where('user_id', $user->id)->forceDelete();
                     Log::info('Changelog views reset for user', ['email' => $validated['email'], 'user_id' => $user->id]);
                 }
             } else {

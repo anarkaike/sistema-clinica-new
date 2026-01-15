@@ -40,7 +40,8 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
 
     public function markAsViewed(int $userId, ?int $businessId, string $version): UserChangelogView
     {
-        $view = UserChangelogView::where('user_id', $userId)
+        $view = UserChangelogView::withTrashed()
+            ->where('user_id', $userId)
             ->where('version', $version)
             ->when($businessId !== null, function ($query) use ($businessId) {
                 $query->where('business_id', $businessId);
@@ -49,9 +50,15 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
             })
             ->first();
 
+        if ($view && $view->trashed()) {
+             $view->restore();
+        }
+
         if (! $view) {
+            \Illuminate\Support\Facades\Log::info('markAsViewed - Criando nova view', ['user_id' => $userId, 'version' => $version]);
             $view = $this->createViewSafely($userId, $businessId, $version);
         } else {
+            \Illuminate\Support\Facades\Log::info('markAsViewed - Garantindo view marcada', ['view_id' => $view->user_changelog_view_id]);
             $this->ensureMarkedAsViewed($view);
         }
 
@@ -113,7 +120,8 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
         ]);
 
         try {
-            $view = UserChangelogView::where('user_id', $userId)
+            $view = UserChangelogView::withTrashed()
+                ->where('user_id', $userId)
                 ->where('version', $version)
                 ->when($businessId !== null, function ($query) use ($businessId) {
                     $query->where('business_id', $businessId);
@@ -121,6 +129,10 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
                     $query->whereNull('business_id');
                 })
                 ->first();
+
+            if ($view && $view->trashed()) {
+                $view->restore();
+            }
 
             if (! $view) {
                 $view = $this->createViewSafely($userId, $businessId, $version);
@@ -161,7 +173,8 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
     public function updateVersionStatus(int $userId, ?int $businessId, string $version, array $data): UserChangelogView
     {
         try {
-            $view = UserChangelogView::where('user_id', $userId)
+            $view = UserChangelogView::withTrashed()
+                ->where('user_id', $userId)
                 ->where('version', $version)
                 ->when($businessId !== null, function ($query) use ($businessId) {
                     $query->where('business_id', $businessId);
@@ -169,6 +182,10 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
                     $query->whereNull('business_id');
                 })
                 ->first();
+
+            if ($view && $view->trashed()) {
+                $view->restore();
+            }
 
             if (! $view) {
                 $view = $this->createViewSafely($userId, $businessId, $version, [
@@ -229,8 +246,15 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
         try {
             return UserChangelogView::create($payload);
         } catch (QueryException $e) {
+            \Illuminate\Support\Facades\Log::warning('QueryException no createViewSafely - Verificando unique constraint', [
+                'error' => $e->getMessage(),
+                'user_id' => $userId,
+                'business_id' => $businessId,
+                'version' => $version,
+            ]);
             if ($this->isUniqueConstraintException($e)) {
-                return UserChangelogView::where('user_id', $userId)
+                $view = UserChangelogView::withTrashed()
+                    ->where('user_id', $userId)
                     ->where('version', $version)
                     ->when($businessId !== null, function ($query) use ($businessId) {
                         $query->where('business_id', $businessId);
@@ -238,6 +262,12 @@ class UserChangelogViewRepository implements UserChangelogViewRepositoryInterfac
                         $query->whereNull('business_id');
                     })
                     ->firstOrFail();
+
+                if ($view->trashed()) {
+                    $view->restore();
+                }
+
+                return $view;
             }
 
             throw $e;
