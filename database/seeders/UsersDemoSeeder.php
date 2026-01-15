@@ -92,22 +92,40 @@ class UsersDemoSeeder extends Seeder
             }
         }
 
-        // Criar 50 usuários aleatórios para testar paginação
-        $randomUsers = User::factory()->count(50)->create([
-            'business_id' => $business->business_id,
-            'email_verified_at' => now(),
-        ]);
-        
+        // Criar usuários aleatórios para testar paginação (total ~50 na role padrão)
         // Selecionar uma role que não seja admin-saas para que apareçam na lista
         $randomRole = $roles->where('slug', '!=', 'admin-saas')->first() ?? $roles->first();
+        
+        $currentCount = Membership::where('business_id', $business->business_id)
+            ->where('role_id', $randomRole->role_id)
+            ->count();
 
-        foreach ($randomUsers as $randomUser) {
-            Membership::create([
-                'user_id' => $randomUser->id,
-                'business_id' => $business->business_id,
-                'role_id' => $randomRole->role_id,
-                'status' => 'active',
-            ]);
+        $needed = 50 - $currentCount;
+
+        if ($needed > 0) {
+            $this->command->info("Criando {$needed} usuários aleatórios para paginação...");
+            
+            // Criar em lotes para evitar problemas de memória/tempo
+            // Usar sequence para garantir emails únicos se o factory falhar
+            $randomUsers = User::factory()
+                ->count($needed)
+                ->sequence(fn ($sequence) => ['email' => "random.pag.{$sequence->index}.{$business->business_id}@demo.teste"])
+                ->create([
+                    'business_id' => $business->business_id,
+                    'email_verified_at' => now(),
+                    'password' => Hash::make(self::DEMO_PASSWORD), // Senha conhecida para facilitar
+                ]);
+
+            foreach ($randomUsers as $randomUser) {
+                Membership::create([
+                    'user_id' => $randomUser->id,
+                    'business_id' => $business->business_id,
+                    'role_id' => $randomRole->role_id,
+                    'status' => 'active',
+                ]);
+            }
+        } else {
+            $this->command->info("Já existem usuários suficientes para paginação ({$currentCount}).");
         }
 
         // Exibir credenciais criadas
