@@ -10,9 +10,10 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
+use OwenIt\Auditing\Contracts\Auditable;
 use Spiritix\LadaCache\Database\LadaCacheTrait;
 
-class User extends Authenticatable
+class User extends Authenticatable implements Auditable
 {
     use HasApiTokens;
     use HasFactory;
@@ -21,6 +22,27 @@ class User extends Authenticatable
     use SoftDeletes;
     use SyncScopes;
     use TenantOwned;
+    use \OwenIt\Auditing\Auditable;
+
+    /**
+     * Atributos auditados para compliance LGPD
+     * Rastreia mudanças em dados sensíveis de usuários
+     */
+    protected $auditInclude = [
+        'name',
+        'email',
+        'cpf',
+        'phone',
+        'is_active',
+    ];
+
+    /**
+     * Exclui campos sensíveis do audit
+     */
+    protected $auditExclude = [
+        'password',
+        'remember_token',
+    ];
 
     protected $table = 'users';
 

@@ -140,6 +140,21 @@ Route::middleware(['api'])->group(function () {
         Route::get('{version}/data', [\App\Http\Controllers\Api\ChangelogController::class, 'getVersionData']);
     });
 
+    // Rotas de Auditoria (Compliance LGPD)
+    Route::prefix('v1/audits')->middleware('auth:sanctum')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Api\AuditController::class, 'index']);
+        Route::get('/for-model', [\App\Http\Controllers\Api\AuditController::class, 'forModel']);
+        Route::get('/stats', [\App\Http\Controllers\Api\AuditController::class, 'stats']);
+        Route::get('/export/csv', [\App\Http\Controllers\Api\AuditController::class, 'exportCsv']);
+        Route::get('/export/json', [\App\Http\Controllers\Api\AuditController::class, 'exportJson']);
+    });
+
+    // Rotas de Activity Log
+    Route::prefix('v1/activity-logs')->middleware('auth:sanctum')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Api\ActivityLogController::class, 'index']);
+        Route::get('/for-subject', [\App\Http\Controllers\Api\ActivityLogController::class, 'forSubject']);
+    });
+
     Route::post('browser-logs', [\App\Http\Controllers\BrowserLogController::class, 'store']);
 
     // AI Translation endpoint (local/testing only)

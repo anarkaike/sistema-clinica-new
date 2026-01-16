@@ -7,13 +7,28 @@ use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class Appointment extends Model
+class Appointment extends Model implements Auditable
 {
     use HasFactory;
     use SoftDeletes;
     use SyncScopes;
     use TenantOwned;
+    use \OwenIt\Auditing\Auditable;
+
+    /**
+     * Atributos auditados para rastreamento de agendamentos
+     * Rastreia mudanças em status, profissional e horários
+     */
+    protected $auditInclude = [
+        'user_id',
+        'status_lookup_id',
+        'start_time',
+        'end_time',
+        'service_start_time',
+        'service_end_time',
+    ];
 
     protected $table = 'appointments';
 
