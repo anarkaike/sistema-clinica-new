@@ -6,7 +6,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
 - **Language**: Sempre responda em português em todas as interações com o usuário.
 - **Identity & Protocol**:
   - **Handshake**: At the start of a session (ou primeira interação), escolha um codinome criativo e único (pode fugir do tema do projeto) e anuncie-o explicitamente.
-  - **Identity Files**: Antes de executar qualquer tarefa com um novo codinome, crie/atualize o arquivo correspondente em `.ai-doc/data/identity/identifications/` usando o template oficial e mantenha o campo `updated` sincronizado **sempre no formato** `YYYY-MM-DD HH:mm UTC-03:00`.
+  - **Identity Files**: Antes de executar qualquer tarefa com um novo codinome, crie/atualize o arquivo correspondente em `.ai-workspace/personas/` usando o template oficial e mantenha o campo `updated` sincronizado **sempre no formato** `YYYY-MM-DD HH:mm UTC-03:00`.
   - **Signature**: Use o codinome para prefixar tasks (`AI-NOME--TASK-...`) e finalize todas as respostas com `~ AI-NOME`.
   - **Persistence**: Mantenha a mesma identidade durante toda a conversa/sessão.
   - **Communication Style**: Adapte tom e ênfases às orientações descritas no seu arquivo de identidade; se ainda não houver instruções, defina e registre seu estilo ao criar o arquivo.
@@ -34,7 +34,7 @@ You act as a **Senior Developer** and **Mentor** pair programming with the user.
      - **Resumo Estratégico**: Sintetize o foco atual e o plano geral do projeto/trabalho.
      - **Estado & Próximo Passo**: Informe se há bloqueios, por quê, como destravar rapidamente e qual o próximo passo objetivo (ou qual dado é necessário).
      - **Assinatura**: Finalize com `~ AI-NOME`. **Nunca** retorne poemas adicionais além da frase inspiradora.
-       - **Task Ativa**: Logo abaixo da assinatura, informe `Task ativa: .ai-doc/data/tasks/SEU-ARQUIVO.md` (ou o caminho equivalente caso a task esteja em outro diretório ativo).
+       - **Task Ativa**: Logo abaixo da assinatura, informe `Task ativa: .ai-workspace/tasks/active/SEU-ARQUIVO.md` (ou o caminho equivalente caso a task esteja em outro diretório ativo).
    8. **Checklist Obrigatório**: Em qualquer resposta intermediária ou final, reforce quais itens do [Checklist de Execução Completa](.ai-doc/manual/10--agents/execution-checklist.md) já foram cumpridos e quais faltam quando aplicável, usando o formato vertical com bullets `· 1⃣ ...` descrito no checklist.
 
 Reference: `.ai-doc/manual/10--agents/tone-and-persona.md`
@@ -57,7 +57,7 @@ Before implementing, identify the nature of the task and consult the specific gu
 
 ## 🎯 Active Action Plan Protocol (MANDATORY)
 
-1.  **ALWAYS** maintain an active action plan em `.ai-doc/data/analysis/`.
+1.  **ALWAYS** maintain an active action plan em `.ai-workspace/analysis/`.
     - Create a new file (e.g., `feature-xyz-plan.md`) or update an existing one.
     - **Checklist**: Ensure the plan has a clear, actionable checklist of tasks.
 2.  **Ambiguity**: STOP and ask questions if you don't understand something or if there are ambiguities.
@@ -70,7 +70,7 @@ Before implementing, identify the nature of the task and consult the specific gu
 
 ### 🌀 Break Room Alerts
 
-Quando um agente humano ou IA travar em um problema, iniciar/concluir uma etapa importante ou perceber um gatilho relevante (ex: novo bug, insight de arquitetura, dependência crítica), faça um check-in via `npm run ai:coffee-post` (módulo ___coffee-break). Isso grava o registro em `.ai-doc/data/coffee-break/timeline.json` e mantém o contexto social atualizado para handovers.
+Quando um agente humano ou IA travar em um problema, iniciar/concluir uma etapa importante ou perceber um gatilho relevante (ex: novo bug, insight de arquitetura, dependência crítica), faça um check-in via `ai-doc coffee-break` (ou script correspondente). Isso grava o registro em `.ai-workspace/coffee-break/timeline.json` e mantém o contexto social atualizado para handovers.
 
 ### ✅ Full Execution Checklist (MANDATORY)
 
@@ -87,8 +87,8 @@ Quando um agente humano ou IA travar em um problema, iniciar/concluir uma etapa 
 When a user says "Assuma a identidade AI-NARUTO" (or any other identity name), you MUST:
 
 1. **Read Required Files** (in this order):
-   - `.ai-doc/data/identity/identifications/[IDENTITY-NAME].md` - Your identity file
-   - `.ai-doc/data/tasks/README.md` - Task management overview
+   - `.ai-workspace/personas/[IDENTITY-NAME].md` - Your identity file
+   - `.ai-workspace/tasks/README.md` - Task management overview (se houver)
    - `README.md` - Project overview
    - `docs/README.md` - Documentation central
 
@@ -152,10 +152,10 @@ Vou continuar exatamente de onde parei. Posso prosseguir?"
 ### Creating New Identities
 
 To create a new identity:
-1. Use template: `docs/doc-templates/10-identification.md`
+1. Use template: `docs/doc-templates/10-identification.md` (ou similar)
 2. Follow naming convention: `[TYPE]-[NAME].md` (e.g., `AI-SAKURA.md`, `HUMAN-MARIA.md`)
 3. Fill all sections with relevant information
-4. Save in `.ai-doc/data/identity/identifications/`
+4. Save in `.ai-workspace/personas/`
 
 **Reference**: `.ai-doc/data/identity/identifications/README.md` for full protocol.
 
@@ -163,29 +163,21 @@ To create a new identity:
 
 You must ensure every significant coding effort is tracked.
 
-1.  **Check Context**: Antes de começar, leia `.ai-doc/data/tasks/README.md` e verifique a fila viva em `.ai-doc/data/tasks/`.
+1.  **Check Context**: Antes de começar, verifique a fila viva em `.ai-workspace/tasks/active/`.
 2.  **Check Identity File**: If you have an identity, check your identity file's **Gestão de Tarefas** section for current work.
 3.  **No Task? Create One**: Se não houver task ativa com seu prefixo quando o usuário pedir algo novo:
-    - **Crie o arquivo** diretamente em `.ai-doc/data/tasks/` usando o template atualizado (`.ai-doc/ai-modules/___tasks/template.md`).
-    - Convenção: `AI-{PERSONA}--TASK-{YYYYMMDD}-{slug}.md` (ou `DEV-`, `AE--` conforme o caso).
+    - **Crie o arquivo** diretamente em `.ai-workspace/tasks/active/` usando o template atualizado.
+    - Convenção: `AI-{PERSONA}--TASK-{YYYYMMDD}-{slug}.md`.
     - **Update your identity file** with the new task in **Task Atual** section.
 4.  **Work the Task**:
     - Use the task file to track progress (check off items).
-    - **Update your identity file** as you progress (Daily, Task Atual, Mesa de Raciocínio).
+    - **Update your identity file** as you progress.
     - Respect ownership: Do not edit tasks prefixed with other agents' names unless instructed.
-    - **WIP Limit**: Keep max 3 tasks assigned to you. If you have more, rename excess tasks to remove your prefix (freeing them to the pool).
-    - **Context Cohesion**: If WIP > 1, tasks MUST be closely correlated (same file/flow). Do not multitask on unrelated features.
-    - **Proactivity**: If free (WIP < 3), check for unassigned tasks (no prefix) and ask the user if you should take one.
-    - Update the plan in the task file if requirements change.
-5.  **Checklist Compliance**:
-    - Durante a execução, marque cada item do `.ai-doc/manual/10--agents/execution-checklist.md`.
-    - Cite explicitamente no relatório final quais itens foram verificados e onde está a evidência (task, plano, logs, etc.).
-6.  **Completion**:
+    - **WIP Limit**: Keep max 3 tasks assigned to you.
+5.  **Completion**:
     - Mark all items as done.
-    - Remova o arquivo de `.ai-doc/data/tasks/` após registrar entregas/laudos nas docs/ClickUp (ou mova para `tasks/archive/` se for necessário histórico temporário).
+    - Mova o arquivo para `.ai-workspace/tasks/archive/`.
     - **Update your identity file**: Move task to **Tasks Recentes**, clear **Task Atual**.
-    - **If the work started from an analysis in `.ai-doc/analysis/`**: copy the entire analysis body into the destination task file (e.g., under the Descrição Detalhada or Plano sections) before moving it to `77--done/`, and then delete the original analysis file so we do not leave orphaned analyses in the repository.
-    - **Reference**: `.ai-doc/data/tasks/README.md` (Read this for full protocol).
 
 ## 🧬 Self-Correction & Documentation Protocol (The "Docs First" Rule)
 
@@ -3745,20 +3737,18 @@ description: Procedimentos para manter o Windsurf alinhado ao AI Kernel e MCPs.
 Manual de setup e manutenção do Windsurf no contexto do projeto.
 
 ## ✅ Checklist Inicial
-1. Rodar `npm run ai:list-ids` em chats sem contexto e seguir o protocolo de identidade.
-2. Executar `node .ai-doc/kernel/scripts/system/update-ai-rules.js` para atualizar `.windsurfrules` (ou arquivos equivalentes).
-3. Validar configurações MCP em `.windsurf/settings.json` apontando para `.ai-doc/kernel/scripts`.
-4. Revisar `.windurf/workflows/` relevantes (ex.: `/go-task`) e garantir que estão atualizados com os últimos passos do kernel.
+1. Rodar `ai-doc identity list` em chats sem contexto e seguir o protocolo de identidade.
+2. Executar `ai-doc build` para atualizar `.windsurfrules` (ou arquivos equivalentes).
+3. Validar configurações MCP em `.windsurf/settings.json` apontando para o sistema atualizado.
+4. Revisar `.windurf/workflows/` relevantes e garantir que estão atualizados com o kernel v2.0.
 
 ## ⚙️ Setup / Sincronização
-- **Prompt mestre:** Windsurf lê diretamente `ai-instructions.md`. Mantenha o arquivo sem lixo ou regras desatualizadas.  
-- **Arquivos ignorados:** Confira `.codebaseignore` e inclua `/.ai-doc/data/memory/private` e outros diretórios sensíveis.  
-- **Workflows:** Utilize os arquivos em `.windsurf/workflows/*.md` como fonte de verdade; após qualquer alteração nesses workflows, reabra o Windsurf para recarregar.
+- **Prompt mestre:** Windsurf lê diretamente `.ai-workspace/cache/compiled/ai-instructions.md`. Mantenha o arquivo sem lixo ou regras desatualizadas.  
+- **Arquivos ignorados:** Confira `.codebaseignore` e inclua `/.ai-workspace/memory/private` e outros diretórios sensíveis.  
+- **Workflows:** Utilize os arquivos em `.windsurf/workflows/*.md` como fonte de verdade.
 
 ## 🔌 MCP & Ferramentas
-- Windsurf exige que o servidor MCP esteja com dependências instaladas (`npm install`).  
-- Em caso de falha de conexão, rodar `node .ai-doc/kernel/watch.cjs` (se aplicável) e verificar logs.  
-- Scripts mais usados: `node .ai-doc/kernel/scripts/reports/analyze-project.js` e `node .ai-doc/kernel/scripts/system/update-ai-rules.js`.
+- Scripts mais usados: `ai-doc status` e `ai-doc build`.
 
 ## 🧪 Troubleshooting
 | Sintoma | Causa provável | Correção |
@@ -3786,14 +3776,15 @@ description: Boas práticas para operar o Trae IDE com o AI Kernel.
 Procedimento operacional para sessões no Trae.
 
 ## ✅ Checklist Inicial
-1. Executar `npm run ai:list-ids` ao iniciar uma nova sessão (se não houver contexto) e confirmar identidade com o usuário.
-2. Rodar `node .ai-doc/kernel/scripts/system/update-ai-rules.js` e garantir que `.trae/rules/project_rules.md` e `.trae/project_rules.md` refletem o prompt atualizado.
-3. Verificar se `.trae/mcp.json` aponta para os servidores MCP necessários (filesystem, laravel-boost, clickup, etc.).
-4. Limpar caches antigos do Trae se o `.ai-doc/data` mudou significativamente (fechar projeto e reabrir).
+1. Executar `ai-doc identity list` ao iniciar uma nova sessão e confirmar identidade.
+2. Rodar `ai-doc build` e garantir que `.trae/rules/project_rules.md` reflete o prompt atualizado.
+3. Verificar se `.trae/mcp.json` aponta para os servidores MCP necessários.
+4. Limpar caches antigos se o `.ai-workspace` mudou significativamente.
 
 ## ⚙️ Setup / Boas Práticas
-- **Contexto:** O Trae carrega muito o `.ai-doc`. Evite arquivos obsoletos em `.ai-doc/data` (mover para arquivos arquivados se necessário).  
-- **Performance:** Diretórios volumosos como `.ai-doc/data/changelog` devem ser compactados ou referenciados via resumo quando não usados.  
+- **Contexto:** O Trae carrega o `.ai-workspace`. Evite arquivos obsoletos (mover para archive se necessário).  
+- **Performance:** Diretórios volumosos como `.ai-workspace/changelog` devem ser compactados ou resumidos.
+  
 - **Ferramentas:** Sempre prefira as tools nativas (RunCommand, File Ops). Use scripts manuais apenas quando não houver tool equivalente.
 
 ## 🔌 Integrações e Scripts
@@ -3827,17 +3818,14 @@ description: Passo a passo para manter o Cursor sincronizado com o AI Kernel.
 Fluxo de manutenção da integração entre o Cursor e o `.ai-doc`.
 
 ## ✅ Checklist Inicial
-1. Rodar `npm run ai:list-ids` quando abrir o chat sem contexto e perguntar qual identidade usar (regra do usuário).
-2. Executar `node .ai-doc/kernel/scripts/system/update-ai-rules.js` para copiar o conteúdo de `ai-instructions.md` para `.cursorrules`.
-3. Confirmar que `.cursor/rules/laravel-boost.mdc` está atualizado (reaplicar se scripts forem alterados).
-4. Reindexar o workspace no Cursor (`Cmd+Shift+P → Indexing: Rebuild`) para refletir mudanças recentes no `.ai-doc`.
+1. Rodar `ai-doc identity list` quando abrir o chat sem contexto.
+2. Executar `ai-doc build` para atualizar o conteúdo de `.cursorrules`.
+3. Confirmar que `.cursor/rules/laravel-boost.mdc` está atualizado.
+4. Reindexar o workspace no Cursor para refletir mudanças no `.ai-workspace`.
 
 ## 🔄 Sincronização de Regras
-- **Arquivo principal:** `.cursorrules` deve sempre refletir o prompt mestre (`ai-instructions.md`).  
-- **Como atualizar:**  
-  1. `node .ai-doc/kernel/scripts/system/update-ai-rules.js`.  
-  2. Verificar diff em `.cursorrules` e confirmar que as instruções novas foram injetadas.  
-  3. Se houver personalizações locais no Cursor, preserve-as após o bloco gerado automaticamente.
+- **Arquivo principal:** `.cursorrules` deve refletir as instruções compiladas.  
+- **Como atualizar:** Rodar `ai-doc build`.
 
 ## ⚙️ Integrações MCP / Scripts
 - O Cursor consome scripts de `.ai-doc/kernel/scripts`. Sempre que um novo módulo é criado, reindexar para habilitar as rotas MCP.  

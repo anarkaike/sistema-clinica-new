@@ -10,7 +10,7 @@ const enUS: MessageSchema = {
     CardsTab: {
       CardColor: {
         text: {
-          conteudo_do_card: 'Conteudo do card'
+          conteudo_do_card: 'Card content'
         }
       }
     },
@@ -24,8 +24,8 @@ const enUS: MessageSchema = {
     FormTab: {
       UploadProgressExamples: {
         text: {
-          simulacao_de_progresso: 'Simulacao de progresso',
-          progresso_com_multiple: 'Progresso com multiple'
+          simulacao_de_progresso: 'Progress simulation',
+          progresso_com_multiple: 'Progress with multiple'
         }
       }
     }
@@ -467,7 +467,7 @@ const enUS: MessageSchema = {
     phone: 'Phone',
     timezone: 'Timezone',
     timezones: {
-      sao_paulo_utc3: 'São Paulo (UTC-3)'
+      sao_paulo_utc3: 'Sao Paulo (UTC-3)'
     },
     address: 'Full Address',
     openingHours: 'Opening Hours',
@@ -676,22 +676,22 @@ const enUS: MessageSchema = {
   },
   common: {
     density: {
-      title: 'Densidade do Layout',
+      title: 'Layout Density',
       compact: {
-        title: 'Compacto',
-        description: 'Mais informações em menos espaço'
+        title: 'Compact',
+        description: 'More information in less space'
       },
       normal: {
         title: 'Normal',
-        description: 'Equilíbrio entre conteúdo e espaçamento'
+        description: 'Balance between content and spacing'
       },
       spacious: {
-        title: 'Espaçoso',
-        description: 'Mais espaço entre elementos'
+        title: 'Spacious',
+        description: 'More space between elements'
       },
       auto: {
-        title: 'Automático',
-        description: 'Usa a preferência do seu perfil'
+        title: 'Automatic',
+        description: 'Uses your profile preference'
       }
     },
     name: 'Name',
@@ -704,7 +704,7 @@ const enUS: MessageSchema = {
       preenchimento: 'Filler',
       lipo: 'Lipo',
       modeladora360: 'Modeladora 360',
-      limpeza: 'Reinigung',
+      limpeza: 'Cleaning',
     },
     footerStats: {
       appointmentTotal: '{count} appointments',
@@ -2546,148 +2546,148 @@ const enUS: MessageSchema = {
       listSubtitle: 'Initial structure for filters and table.'
     },
     dashboardV2: {
-      balance: 'Saldo',
-      perPatient: 'por paciente',
-      viewType: 'Tipo de visualização',
-      lineTitle: 'Evolução de Receita e Agendamentos',
-      lineSubtitle: 'Detalhe dos últimos 6 meses',
-      nextBirthdays: 'Próximos aniversários',
-      nextBirthdaysSubtitle: 'Lista de aniversariantes em breve',
-      emptyTitle: 'Nada por aqui!',
-      emptyDesc: 'Nenhum aniversário neste período',
-      financeBalance: 'Balanço financeiro',
-      financeBalanceSubtitle: 'Resumo anual de entradas e saídas',
-      currentBalance: 'Saldo atual',
-      income: 'Receitas',
-      expenses: 'Despesas',
-      cashflowTitle: 'Fluxo de caixa',
-      cashflowSubtitle: 'Resumo anual de fluxo',
-      donutTitle: 'Procedimentos mais realizados',
-      donutSubtitle: 'Análise detalhada por tipo',
-      lastAppointments: 'Últimos atendimentos',
-      lastAppointmentsSubtitle: 'Status e valores dos atendimentos',
-      unknown: 'Indefinido',
-      viewFull: 'Ver completo',
-      viewCompact: 'Ver compacto'
+      balance: 'Balance',
+      perPatient: 'per patient',
+      viewType: 'View Type',
+      lineTitle: 'Revenue and Appointments Evolution',
+      lineSubtitle: 'Detail of the last 6 months',
+      nextBirthdays: 'Upcoming birthdays',
+      nextBirthdaysSubtitle: 'List of upcoming birthdays',
+      emptyTitle: 'Nothing here!',
+      emptyDesc: 'No birthdays in this period',
+      financeBalance: 'Financial Balance',
+      financeBalanceSubtitle: 'Annual summary of income and expenses',
+      currentBalance: 'Current balance',
+      income: 'Income',
+      expenses: 'Expenses',
+      cashflowTitle: 'Cash Flow',
+      cashflowSubtitle: 'Annual flow summary',
+      donutTitle: 'Most Performed Procedures',
+      donutSubtitle: 'Detailed analysis by type',
+      lastAppointments: 'Last Appointments',
+      lastAppointmentsSubtitle: 'Appointment status and values',
+      unknown: 'Unknown',
+      viewFull: 'View full',
+      viewCompact: 'View compact'
     },
     validation: {
-      minChars: 'Mínimo de {count} caracteres',
-      maxChars: 'Máximo de {count} caracteres',
-      required: 'Campo obrigatório',
-      required_fields: 'Preencha os campos obrigatórios',
-      invalid: 'Valor inválido',
-      requiredField: '{field} é obrigatório',
-      invalidType: 'Tipo inválido',
-      invalidString: 'Texto inválido',
-      invalidNumber: 'Número inválido',
-      email: 'E-mail inválido',
-      url: 'URL inválida',
-      minItems: 'Selecione pelo menos {count} itens',
-      maxItems: 'Selecione no máximo {count} itens',
-      tooSmall: 'Valor muito pequeno',
-      tooBig: 'Valor muito grande'
+      minChars: 'Minimum of {count} characters',
+      maxChars: 'Maximum of {count} characters',
+      required: 'Required field',
+      required_fields: 'Fill in the required fields',
+      invalid: 'Invalid value',
+      requiredField: '{field} is required',
+      invalidType: 'Invalid type',
+      invalidString: 'Invalid text',
+      invalidNumber: 'Invalid number',
+      email: 'Invalid e-mail',
+      url: 'Invalid URL',
+      minItems: 'Select at least {count} items',
+      maxItems: 'Select at most {count} items',
+      tooSmall: 'Value too small',
+      tooBig: 'Value too large'
     },
     pagination: {
-      page: 'Página',
-      of: 'de',
-      prev: 'Anterior',
-      itemsPerPage: 'Itens por página',
-      next: 'Próximo'
+      page: 'Page',
+      of: 'of',
+      prev: 'Previous',
+      itemsPerPage: 'Items per page',
+      next: 'Next'
     },
     filters: {
-      title: 'Filtros',
-      searchPlaceholder: 'Buscar...',
-      period: 'Período',
-      aesthetic: 'Estética',
-      dermatology: 'Dermatologia',
-      clearAll: 'Limpar filtros',
-      clear: 'Limpar',
-      noneActive: 'Nenhum filtro ativo',
-      selectCategoryHint: 'Selecione uma categoria ao lado para começar',
+      title: 'Filters',
+      searchPlaceholder: 'Search...',
+      period: 'Period',
+      aesthetic: 'Aesthetic',
+      dermatology: 'Dermatology',
+      clearAll: 'Clear filters',
+      clear: 'Clear',
+      noneActive: 'No active filters',
+      selectCategoryHint: 'Select a category on the side to start',
       summary: 'Resumo',
       select: 'Selecionar'
     },
     avatar: {
-      profile: 'Perfil',
-      settings: 'Configurações',
-      logout: 'Sair'
+      profile: 'Profile',
+      settings: 'Settings',
+      logout: 'Logout'
     },
     themeBuilder: {
       tabs: {
-        full: 'Tema completo',
-        filtered: 'Por paleta e aparência'
+        full: 'Full theme',
+        filtered: 'By palette and appearance'
       },
-      themeLabel: 'Tema',
-      copyJson: 'Copiar JSON',
-      allPalettes: 'Todas',
-      applyAdjustments: 'Aplicar Ajustes',
+      themeLabel: 'Theme',
+      copyJson: 'Copy JSON',
+      allPalettes: 'All',
+      applyAdjustments: 'Apply Adjustments',
       appearances: {
-        light: 'Claro',
-        highContrast: 'Alto Contraste',
-        solid: 'Sólido',
-        outline: 'Contorno',
-        soft: 'Suave',
-        ghost: 'Fantasma',
-        dark: 'Escuro',
-        christmas: 'Natal',
-        newYear: 'Ano Novo'
+        light: 'Light',
+        highContrast: 'High Contrast',
+        solid: 'Solid',
+        outline: 'Outline',
+        soft: 'Soft',
+        ghost: 'Ghost',
+        dark: 'Dark',
+        christmas: 'Christmas',
+        newYear: 'New Year'
       },
       colorFields: {
-        text: 'Texto:',
-        shadow: 'Sombra:',
-        title: 'Título:',
-        subtitle: 'Subtítulo:',
-        background: 'Fundo:',
-        border: 'Borda:',
-        icon: 'Ícone Principal:',
-        emphasis: 'Ênfase:'
+        text: 'Text:',
+        shadow: 'Shadow:',
+        title: 'Title:',
+        subtitle: 'Subtitle:',
+        background: 'Background:',
+        border: 'Border:',
+        icon: 'Main Icon:',
+        emphasis: 'Emphasis:'
       },
-      title: 'Construtor de Tema',
-      paletteLabel: 'Paleta de Cores:',
-      appearanceLabel: 'Aparência',
-      bg1: 'Fundo 1',
-      bg2: 'Fundo 2',
-      bg3: 'Fundo 3',
-      copied: 'Copiado!',
-      globalAppearance: 'Aparência Global',
+      title: 'Theme Builder',
+      paletteLabel: 'Color Palette:',
+      appearanceLabel: 'Appearance',
+      bg1: 'Background 1',
+      bg2: 'Background 2',
+      bg3: 'Background 3',
+      copied: 'Copied!',
+      globalAppearance: 'Global Appearance',
       componentExamples: {
-        subtitle: 'Testes de visualização de componentes do tema',
-        cardTitle: 'Título do Card',
-        cardSubtitle: 'Subtítulo do Card',
-        cardContent: 'Conteúdo do Card',
-        cardOtherContent: 'Outro conteúdo do Card'
+        subtitle: 'Theme component visualization tests',
+        cardTitle: 'Card Title',
+        cardSubtitle: 'Card Subtitle',
+        cardContent: 'Card Content',
+        cardOtherContent: 'Other Card content'
       },
       main: {
-        name: 'Nome do Tema:',
-        description: 'Descrição do tema',
-        status: 'Status do Tema:',
-        active: 'Ativo',
-        inactive: 'Inativo',
-        primary: 'Cor Primária:',
-        secondary: 'Cor Secundária:',
-        bright: 'Cor de Destaque:',
-        background: 'Cor de Fundo:',
-        reset: 'Redefinir'
+        name: 'Theme Name:',
+        description: 'Theme description',
+        status: 'Theme Status:',
+        active: 'Active',
+        inactive: 'Inactive',
+        primary: 'Primary Color:',
+        secondary: 'Secondary Color:',
+        bright: 'Highlight Color:',
+        background: 'Background Color:',
+        reset: 'Reset'
       }
     },
     stat: {
-      vsPrevMonth: 'vs mês anterior',
-      noChange: 'Sem variação',
-      improved: 'Melhorou em relação ao período anterior',
-      worsened: 'Piorou em relação ao período anterior'
+      vsPrevMonth: 'vs previous month',
+      noChange: 'No change',
+      improved: 'Improved compared to the previous period',
+      worsened: 'Worsened compared to the previous period'
     },
     time: {
-      selectTime: 'Selecionar horário',
-      rangeLabel: 'Intervalo de Horário'
+      selectTime: 'Select time',
+      rangeLabel: 'Time Range'
     },
     date: {
-      selectLabel: 'Selecionar data'
+      selectLabel: 'Select date'
     },
     report: {
-      label: 'Relatório'
+      label: 'Report'
     },
     business_units: {
-      title: 'Unidade'
+      title: 'Unit'
     },
     Modules: {
       Services: {
@@ -2695,9 +2695,9 @@ const enUS: MessageSchema = {
           Forms: {
             ServiceRecommendationsLine: {
               text: {
-                sem_recomendacoes_pre_pos: 'Sem Recomendações Pré/Pós Sessão',
-                sem_recomendacoes_pre_sessao: 'Sem Recomendações Pré Sessão',
-                sem_recomendacoes_pos_sessao: 'Sem Recomendações Pós Sessão'
+                sem_recomendacoes_pre_pos: 'No Pre/Post Session Recommendations',
+                sem_recomendacoes_pre_sessao: 'No Pre Session Recommendations',
+                sem_recomendacoes_pos_sessao: 'No Post Session Recommendations'
               }
             }
           }
@@ -2708,9 +2708,9 @@ const enUS: MessageSchema = {
           Forms: {
             SaleRecommendationsLine: {
               text: {
-                sem_recomendacoes_pre_pos: 'Sem recomendacoes pre pos',
-                sem_recomendacoes_pre_venda: 'Sem recomendacoes pre venda',
-                sem_recomendacoes_pos_venda: 'Sem recomendacoes pos venda'
+                sem_recomendacoes_pre_pos: 'No pre-post recommendations',
+                sem_recomendacoes_pre_venda: 'No pre-sale recommendations',
+                sem_recomendacoes_pos_venda: 'No post-sale recommendations'
               }
             }
           }
@@ -2721,17 +2721,17 @@ const enUS: MessageSchema = {
       Settings: {
         SettingsPage: {
           text: {
-            periodo_de_teste: 'Período de Teste'
+            periodo_de_teste: 'Trial Period'
           }
         },
         Tabs: {
           GeneralSettingsTab: {
             label: {
-              fundo_do_login: 'Fundo do Login'
+              fundo_do_login: 'Login Background'
             }
           },
           CompanySettingsTab: {
-            confirmDeletePeriod: 'Tem certeza que deseja excluir o período {start} - {end}?'
+            confirmDeletePeriod: 'Are you sure you want to delete the period {start} - {end}?'
           }
         }
       }
@@ -2784,7 +2784,7 @@ const enUS: MessageSchema = {
     Sales: {
       Edit: {
         text: {
-          itens_da_venda: 'Itens da venda'
+          itens_da_venda: 'Sale items'
         }
       }
     },
@@ -2792,56 +2792,56 @@ const enUS: MessageSchema = {
       Components: {
         BackgroundPicker: {
           text: {
-            cria_uma_copia_exata: 'Cria uma copia exata',
-            camada_e_a_insere: 'Camada e a insere',
-            copia_as_configuracoes_desta: 'Copia as configuracoes desta',
-            para_a_area_de: 'Para a area de',
-            aplica_o_estilo_copiado: 'Aplica o estilo copiado',
-            camada_substituindo_configuracoes: 'Camada substituindo configuracoes',
-            mover_para_cima: 'Mover para cima',
-            move_esta_camada_para: 'Move esta camada para',
-            superior_alterando_a_renderizacao: 'Superior alterando a renderizacao',
-            mover_para_baixo: 'Mover para baixo',
-            inferior_alterando_a_renderizacao: 'Inferior alterando a renderizacao',
-            alterna_a_exibicao_desta: 'Alterna a exibicao desta',
-            no_resultado_final: 'No resultado final',
-            remove_permanentemente_esta: 'Remove permanentemente esta',
-            camada_da_composicao: 'Camada da composicao',
-            nenhuma_camada_adicionada: 'Nenhuma camada adicionada',
-            clique_para_enviar: 'Clique para enviar',
-            selecione_uma_camada_para: 'Selecione uma camada para',
-            use_o_menu_lateral: 'Use o menu lateral',
-            voce_tem_certeza_que: 'Voce tem certeza que',
-            esta_acao_nao_pode: 'Esta acao nao pode',
-            voce_esta_prestes_a: 'Voce esta prestes a'
+            cria_uma_copia_exata: 'Creates an exact copy',
+            camada_e_a_insere: 'Layer and inserts it',
+            copia_as_configuracoes_desta: 'Copies the settings of this',
+            para_a_area_de: 'To the clipboard',
+            aplica_o_estilo_copiado: 'Applies the copied style',
+            camada_substituindo_configuracoes: 'Layer replacing settings',
+            mover_para_cima: 'Move up',
+            move_esta_camada_para: 'Move this layer to',
+            superior_alterando_a_renderizacao: 'Superior changing the rendering',
+            mover_para_baixo: 'Move down',
+            inferior_alterando_a_renderizacao: 'Inferior changing the rendering',
+            alterna_a_exibicao_desta: 'Toggles the display of this',
+            no_resultado_final: 'In the final result',
+            remove_permanentemente_esta: 'Permanently removes this',
+            camada_da_composicao: 'Layer from composition',
+            nenhuma_camada_adicionada: 'No layer added',
+            clique_para_enviar: 'Click to upload',
+            selecione_uma_camada_para: 'Select a layer to',
+            use_o_menu_lateral: 'Use the side menu',
+            voce_tem_certeza_que: 'Are you sure that',
+            esta_acao_nao_pode: 'This action cannot',
+            voce_esta_prestes_a: 'You are about to'
           },
           heading: {
-            resumo_das_camadas: 'Resumo das camadas'
+            resumo_das_camadas: 'Layers summary'
           },
           label: {
-            arquivo_de_imagem: 'Arquivo de imagem',
-            seletor_de_cor: 'Seletor de cor',
-            editor_de_gradiente: 'Editor de gradiente'
+            arquivo_de_imagem: 'Image file',
+            seletor_de_cor: 'Color picker',
+            editor_de_gradiente: 'Gradient editor'
           }
         },
         CardsTab: {
           CardColor: {
             text: {
-              conteudo_do_card: 'Conteudo do card'
+              conteudo_do_card: 'Card content'
             }
           }
         },
         Components2: {
           ComponentExamples: {
             text: {
-              configuracao_padrao_do_componente: 'Configuracao padrao do componente'
+              configuracao_padrao_do_componente: 'Default component configuration'
             }
           }
         },
         GradientPicker: {
           text: {
-            transparencia_do_ponto: 'Transparencia do ponto',
-            preview_do_gradiente: 'Preview do gradiente'
+            transparencia_do_ponto: 'Point transparency',
+            preview_do_gradiente: 'Gradient preview'
           }
         }
       }

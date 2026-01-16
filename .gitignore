@@ -60,3 +60,6 @@ docs-to-mv
 .npm-cache
 .ai-doc/data/orchestration/*
 audio-service
+
+
+_legacy_v1_ai-doc

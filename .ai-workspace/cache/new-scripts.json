@@ -1,0 +1,15 @@
+{
+  "scripts": {
+    "ai:status": "ai-doc status",
+    "ai:build": "ai-doc build",
+    "ai:sync": "ai-doc sync",
+    "ai:identity:list": "ai-doc identity list",
+    "ai:identity:create": "ai-doc identity create",
+    "ai:module:list": "ai-doc module list",
+    "ai:soul:status": "ai-doc soul status",
+    "ai:heuristics": "ai-doc heuristics",
+    "ai:reply": "ai-doc build && echo 'Instruções atualizadas. Prossiga com o chat.'",
+    "ai:scrum:daily": "node ~/.ai-doc/kernel/modules/core/scripts/scrum/create-daily.js",
+    "ai:coffee-post": "node ~/.ai-doc/kernel/modules/core/scripts/social/post.js"
+  }
+}
