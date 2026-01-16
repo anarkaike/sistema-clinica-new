@@ -2,30 +2,30 @@
   "cookies": [
     {
       "name": "XSRF-TOKEN",
-      "value": "eyJpdiI6InAwVjBXVWc2K2R3VDErenJ6VTNyQnc9PSIsInZhbHVlIjoiaFNvSzB3T0ZMUXFCMEpnbDdZYTlyUEFqQm1RZ016MnAxUi9aM1JsS2xMbUF3emI5NnF5ZWROVnNoVlBGdlZiVWdpV1FsNUVnM0dqZE9SSmpxOGpJTENLK1hLMGo2WHR3dWVzR2cvNVRKSXRRRnZ1REs4ODFHTmF0NnBWOHcyK0UiLCJtYWMiOiJkNzJmMjUwMWNkOWEyOGYwZGVlZDc5OTExMTg2YzRkZmIzMmUwZDBhNjVhNTM2ZDQ3OGZmYmU2ZGMyMDkzMTM5IiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6IlppRS9ZdXdPT0lnTW93RVBKbUtaU3c9PSIsInZhbHVlIjoiUGhLSUVHSFRob0ZxYk5zWHJVRDFYNkFTZVZWV01PdlBFaFprRktxbnh4YUZ3bmlXK0pRY05icUpUbk9GSTBaWWU4M0w0Z25TOEt5bWRvaEJoamdqem5GcWJ0VXNkWGNwRjFCQzNKSXBjLzhUS1Fhdi9HRVp5RWwxa3pXbjhxbDYiLCJtYWMiOiJlZmEwNWYxYWI0MGU4YzEyZWNiMjhlY2I3ZDE5NmIzMjhjYjlkMWJhOTBmNDFlNzIyNTg4N2I5N2ZiOTg3NzYyIiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1768558882.056011,
+      "expires": 1768565542.208277,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "laravel-session",
-      "value": "eyJpdiI6IkVHZDdXejRJNFRSTVZROS9qSFpsTWc9PSIsInZhbHVlIjoiZjQwM0xwSEM1UE5jeVJHQ2FtOHhudTRiajFWL3QvQkFRdWgxQkMrbllPSlB6dGV3RHVMaTVETEl4Uy90dEtsYTk5a2UxTWVxR1lkZlA1UmdjdUk4d3I5d2ZSTmdlYzMzb09GZjRlcElqZVRhN2JMVCsvWWN3NTllZ2ZPMS9xUTYiLCJtYWMiOiI2MTM0ODI0NmEyNDJmMGNjMGRiNTM1N2Y3OWNjMGMzNTExMDFhMTQ5MjExMzBkYWY0ZmY1NDAzMTMzMjhlNjg3IiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6IlBFMnZDTE5qT3I1VzY3TE5UdUliMUE9PSIsInZhbHVlIjoiY2VQandnZXJCY0JXUFRUTGpCZ1ZFN1NRSnFsRDg0WmdnaUlHUW1QVk42bGZjeG1oTFhJRW9ZellOOGVPNXJvSFdzTTk1NjE3VS94dWZrckVMa1pURmhpUnJhVDlCSnN1MnVYVW9SUERKYS9DT2xLcGRJZ29uSUJ3WEMyaVhKZDUiLCJtYWMiOiI2ZDBkMWNiOTU4ZTIwMTJmNTQ0ZTQ3ZmFlODNkNjlkYTliNGVkOTU5NThlNDcxYzY2OTQxMjQxOTU5OWQwODczIiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1768558882.056107,
+      "expires": 1768565542.208352,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
     },
     {
-      "name": "hOvijIMCsO421ryqVQewxhydKYYa7eb0wT9ohDwk",
-      "value": "eyJpdiI6IlJqK3hsOFRVR0tQNjBYSCswZ09vamc9PSIsInZhbHVlIjoiZEhBbFZNV3VXc1AwTG5EQnJRbjBOWVdGY2N2U3p2TjhsaERDZHl0ay9RQ0o3Ni9kR3dmRTJMK093blpjTW9ibG5RVnFrcGFlUCtPbFJkRzY5VzMyZlJNUUVzc1FCVmRDVjNPZTE5UEs1UkFPdDRVSjBDUDRCYjhQdm5OQi9BVTVQUk90aE92OFVic01KSWdDbFRkNHdwcGROVENWcHViMWorZVRKWTZKS0hkeFdYUnlFUHRTZkRaeHU0cWJFTlZvRWN0VEh1aHVBQkFFbkNYL3hyeHhqSzdBWlBKcDdYS1U2R1VxYmxlZUZxMTBLR1FkcnVVY0tLT3lGWW11RXE3L2FJdHpYcnhaSk9qS1FVMmhOZTQ3NXlEZU9wam5LanNQampZU0pCeTFaNElJMXBpTGNXWXAxdlVXME5sQ1VpTlAybFRpUTBaZUZLQkRiUXIrK0lta1ZuczJpMG5pS255VStpWHlNSXZuNUd1TmZlZUNaMys4NDlhR2F4U2p2NjdmeHJiZmh6MGNVRWVNeUlJSWRhYXkyamtna3pnQ3RxL05UUmIzSlhVa2xvekRsMGdkVHB1Ulo1ek1mS0hueFhQWm94ZXpDZXlONTl2SU5ZVjVVUzR4L0E9PSIsIm1hYyI6IjUyZTQxYjNjMDFjNDRiOTMxNjkwOTBkZjAxN2M2NzQxYWZjYTI4YWU2ODIwOGU0OGE5MWFhYWYwNDQ0ZDY2NmEiLCJ0YWciOiIifQ%3D%3D",
+      "name": "Rj6i5sSsGJA2j324VAWfWudcZ1vlmAII2oLt1I1T",
+      "value": "eyJpdiI6IkgrZWVOVy8rbitySlhkK3NzUjdZT1E9PSIsInZhbHVlIjoiM2dmRWg0ZDYwSHZjK0hGell4c1FHUjBVVVE2RDN3dG5saW9nR3hiL3A4MW5FL1dHQ0RBQlFncVV6QzdUWjFyU3NLVmozQU9qSzNrYjhDWEt1ZjJXVWpFekZtY0dHQ2dlcC9GZzBKSnpIMVhSY211a2xTZ1drT05KNysxNUhJRWkrd3ljRHVKQUJ4MndkTm93WDhCVUdsK0RNSFdWVlk5THF3ejdxeDdrQ2Mxd3A2YjduV08ycURRZGpUaUJmVm5VT2xzR2xVR2RDb09hM2NPbTBVcFNTaGdRUjZ3dEYvekNYZXhBQzhJTG03ODNSdTFWNU15bEpMLy93UE9hSnYxVVMyUGJtOUFCVjdkRm03RUlBdHJrR3hDUDlxb05BWjVaWXBGcXQ4TkN5K3YyaitpdjZ2R013eWFuaWo2ZFJWU0FnakJwNXhPdjcwY1EzZ3Brc3Y2QVdXaU85RU8zUXM2LzhlbXNOZTVHcHp0NTc2azlqN0RQN05URUw4cjVFQ2UyQUpqa1RicHl5bDNUU3NwaEFWSUN1VlRwYmFDUGNnMXdpT2ZTNEIyZUQxSmIrZnVrN05QNkFBUkR1eUxlN3BlRFhQSVZBM1d0dEptdkx5T2phZWZZTGc9PSIsIm1hYyI6IjgwZDNmODYwOGNiMDRhNzNmZWVlZDA4MGY3MmJiMzFjM2RlOTc5NjUzODk4ZTU3NzYzNGJkNmYyM2ZkMDkyYmYiLCJ0YWciOiIifQ%3D%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1768558882.056131,
+      "expires": 1768565542.208375,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
@@ -37,7 +37,7 @@
       "localStorage": [
         {
           "name": "auth:session",
-          "value": "{\"token\":\"447|9E8xstpjhisHC2oMOi9D3wf06ca86v6eJyM0GIgV624ab5c5\",\"user\":{\"id\":877,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":1729,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":1729,\"name\":\"Estrada Comercial Ltda. 5d4872ea-ccad-4365-a993-6afdf796d0b5\",\"domain\":\"estrada-comercial-ltda-5d4872ea-ccad-4365-a993-6afdf796d0b5-\",\"slug\":\"estrada-comercial-ltda-5d4872ea-ccad-4365-a993-6afdf796d0b5-nk30v3\",\"colors\":[],\"images\":[]},\"membership\":{\"membership_id\":420,\"business_id\":1729,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"},\"authenticated\":true}"
+          "value": "{\"token\":\"485|gzn9Dod4UmfvSAWsvr81K02OWsu9lOKf6LZEmQfi5da9de3d\",\"user\":{\"id\":877,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":1729,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":1729,\"name\":\"Madeira e Ortiz e Associados b112b5bd-0851-4d8f-8431-f74b2b4893b9\",\"domain\":\"madeira-e-ortiz-e-associados-b112b5bd-0851-4d8f-8431-f74b2b4\",\"slug\":\"madeira-e-ortiz-e-associados-b112b5bd-0851-4d8f-8431-f74b2b4893b9-i44vy6\",\"colors\":[],\"images\":[]},\"membership\":{\"membership_id\":420,\"business_id\":1729,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"},\"authenticated\":true}"
         },
         {
           "name": "userLocale",
@@ -57,7 +57,7 @@
         },
         {
           "name": "auth:token",
-          "value": "447|9E8xstpjhisHC2oMOi9D3wf06ca86v6eJyM0GIgV624ab5c5"
+          "value": "485|gzn9Dod4UmfvSAWsvr81K02OWsu9lOKf6LZEmQfi5da9de3d"
         },
         {
           "name": "ui:submenu:dashboard",
