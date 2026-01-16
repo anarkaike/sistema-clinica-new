@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { ref, watch, computed } from 'vue';
+import { ref, computed } from 'vue';
 import { i18n } from '../i18n';
 
 // Função auxiliar para obter o idioma salvo no localStorage
@@ -11,7 +11,7 @@ const getSavedLocale = () => {
 export const useLocaleStore = defineStore('locale', () => {
   // Inicializa com o valor salvo ou o padrão
   const current = ref<string>(getSavedLocale());
-  
+
   const availableLocales = [
     { code: 'pt-BR', name: 'Português (Brasil)' },
     { code: 'es-ES', name: 'Español (España)' },
@@ -37,42 +37,46 @@ export const useLocaleStore = defineStore('locale', () => {
 
   // Define o idioma atual
   async function setLocale(locale: string) {
+    console.log('[LocaleStore] 🌍 setLocale chamado com:', locale)
+    console.log('[LocaleStore] 📍 Locale atual antes da mudança:', current.value)
+
     if (!availableLocales.some(l => l.code === locale)) {
-      console.warn(`Locale ${locale} is not available`);
+      console.warn(`[LocaleStore] ⚠️ Locale ${locale} is not available`)
       return false;
     }
-    
+
     try {
       // Atualiza o estado local
+      console.log('[LocaleStore] 🔄 Atualizando current.value...')
       current.value = locale;
-      
+      console.log('[LocaleStore] ✅ current.value atualizado para:', current.value)
+
       // Atualiza o localStorage
       if (typeof window !== 'undefined') {
+        console.log('[LocaleStore] 💾 Salvando no localStorage...')
         localStorage.setItem('userLocale', locale);
         document.documentElement.lang = locale.split('-')[0];
+        console.log('[LocaleStore] ✅ LocalStorage atualizado:', localStorage.getItem('userLocale'))
+        console.log('[LocaleStore] ✅ document.documentElement.lang:', document.documentElement.lang)
       }
-      
+
       // Atualiza o i18n
+      console.log('[LocaleStore] 🌐 Atualizando i18n.global.locale...')
+      console.log('[LocaleStore] 📍 i18n.global.locale antes:', i18n.global.locale.value)
       i18n.global.locale.value = locale as any;
-      
+      console.log('[LocaleStore] ✅ i18n.global.locale depois:', i18n.global.locale.value)
+
       // A configuração do dayjs foi movida para app.js
       // para evitar conflitos com o Ant Design Vue
-      
+
       return true;
     } catch (error) {
-      console.error('[Locale] Error setting locale:', error);
+      console.error('[LocaleStore] ❌ Error setting locale:', error);
       return false;
     }
   }
 
-  // Observa mudanças no idioma para persistir
-  watch(current, async (newLocale) => {
-    if (newLocale) {
-      await setLocale(newLocale);
-    }
-  }, { immediate: true });
-
-  return { 
+  return {
     current,
     locale, // Propriedade computada para compatibilidade
     availableLocales,

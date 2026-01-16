@@ -1,0 +1,93 @@
+# Experiência Laravel - Pitfalls
+
+insights:
+  - id: n-plus-one-eloquent
+    category: performance
+    severity: high
+    learned_from: "projeto-clinica"
+    abstracted: true
+    insight: |
+      Em projetos Laravel com muitos relacionamentos Eloquent,
+      sempre usar `with()` para eager loading. O padrão de
+      lazy loading causa N+1 queries silenciosas que degradam
+      performance significativamente.
+    trigger: "Quando criar query com relacionamentos"
+    action: "Sugerir eager loading com with()"
+    code_example: |
+      // ❌ Ruim (N+1)
+      $users = User::all();
+      foreach ($users as $user) {
+          echo $user->profile->name; // Query por usuário
+      }
+      
+      // ✅ Bom (Eager Loading)
+      $users = User::with('profile')->get();
+      foreach ($users as $user) {
+          echo $user->profile->name; // Sem queries extras
+      }
+    confidence: 0.95
+    times_applied: 0
+    created_at: "2026-01-16"
+    
+  - id: mass-assignment-vulnerability
+    category: security
+    severity: critical
+    learned_from: "projeto-clinica"
+    abstracted: true
+    insight: |
+      Sempre definir $fillable ou $guarded em Models Laravel.
+      Mass assignment sem proteção permite que usuários maliciosos
+      modifiquem campos sensíveis (is_admin, role, etc).
+    trigger: "Quando criar novo Model"
+    action: "Verificar se $fillable ou $guarded está definido"
+    code_example: |
+      // ❌ Vulnerável
+      class User extends Model {
+          // Sem proteção
+      }
+      
+      // ✅ Seguro
+      class User extends Model {
+          protected $fillable = ['name', 'email'];
+          // ou
+          protected $guarded = ['id', 'is_admin'];
+      }
+    confidence: 0.98
+    times_applied: 0
+    created_at: "2026-01-16"
+    
+  - id: migration-rollback-safety
+    category: database
+    severity: medium
+    learned_from: "projeto-clinica"
+    abstracted: true
+    insight: |
+      Sempre implementar método down() em migrations.
+      Migrations sem rollback causam problemas em ambientes
+      de desenvolvimento e staging quando precisa reverter.
+    trigger: "Quando criar migration"
+    action: "Implementar down() com operação reversa"
+    code_example: |
+      public function up() {
+          Schema::create('users', function (Blueprint $table) {
+              $table->id();
+              $table->string('name');
+          });
+      }
+      
+      public function down() {
+          Schema::dropIfExists('users');
+      }
+    confidence: 0.90
+    times_applied: 0
+    created_at: "2026-01-16"
+
+meta:
+  total_insights: 3
+  stack: laravel
+  category_breakdown:
+    performance: 1
+    security: 1
+    database: 1
+  last_updated: "2026-01-16"
+  soul_version: "1.0.0"
