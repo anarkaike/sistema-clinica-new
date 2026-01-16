@@ -120,7 +120,7 @@
             <!-- Conteúdo de texto -->
             <div
               class="changelog-description prose prose-sm max-w-none dark:prose-invert mb-4"
-              v-html="version.description"
+              v-html="sanitizeHtml(version.description)"
             ></div>
           </div>
 
@@ -321,6 +321,7 @@ import { useI18n } from 'vue-i18n'
 import { LoadingOutlined } from '@ant-design/icons-vue'
 import { getJSON, postJSON } from '@services/http'
 import { humanizeDate } from '@utils/humanizeDate'
+import { sanitizeHtml } from '@utils/sanitize'
 import AppModal from '@components/ui/AppModal.vue'
 import SecondaryButton from '@components/ui/buttons/SecondaryButton.vue'
 import PrimaryButton from '@components/ui/buttons/PrimaryButton.vue'

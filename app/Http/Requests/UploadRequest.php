@@ -26,6 +26,7 @@ class UploadRequest extends Request
                 'required',
                 'file',
                 'mimes:jpeg,jpg,png,webp,svg',
+                'mimetypes:image/jpeg,image/png,image/webp,image/svg+xml',
                 'max:5120',
             ],
         ];

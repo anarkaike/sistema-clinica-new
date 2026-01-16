@@ -90,16 +90,16 @@ Route::middleware(['api'])->group(function () {
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
     Route::get('api-keys/sync', [\App\Http\Controllers\Api\ApiKeyController::class, 'sync']);
 
-    Route::post('auth/login', [\App\Http\Controllers\Api\AuthController::class, 'token']); // Alias para compatibilidade
-    Route::post('v1/auth/token', [\App\Http\Controllers\Api\AuthController::class, 'token']);
+    Route::post('auth/login', [\App\Http\Controllers\Api\AuthController::class, 'token'])->middleware('throttle:login');
+    Route::post('v1/auth/token', [\App\Http\Controllers\Api\AuthController::class, 'token'])->middleware('throttle:login');
     Route::post('v1/auth/register-business', [\App\Http\Controllers\Auth\BusinessRegistrationController::class, 'store'])
-        ->middleware([\App\Http\Middleware\ApiAuditLogger::class]);
+        ->middleware(['apiAuditLogger', 'throttle:registration']);
     Route::post('v1/auth/register-user', [\App\Http\Controllers\Auth\UserRegistrationController::class, 'store'])
-        ->middleware([\App\Http\Middleware\ApiAuditLogger::class]);
-    Route::post('v1/auth/forgot-password', [\App\Http\Controllers\Api\PasswordResetController::class, 'request']);
-    Route::get('v1/auth/forgot-password/verify', [\App\Http\Controllers\Api\PasswordResetController::class, 'verify']);
-    Route::post('v1/auth/forgot-password/reset', [\App\Http\Controllers\Api\PasswordResetController::class, 'reset']);
-    Route::post('v1/auth/forgot-password/cancel', [\App\Http\Controllers\Api\PasswordResetController::class, 'cancel']);
+        ->middleware(['apiAuditLogger', 'throttle:registration']);
+    Route::post('v1/auth/forgot-password', [\App\Http\Controllers\Api\PasswordResetController::class, 'request'])->middleware('throttle:login');
+    Route::get('v1/auth/forgot-password/verify', [\App\Http\Controllers\Api\PasswordResetController::class, 'verify'])->middleware('throttle:login');
+    Route::post('v1/auth/forgot-password/reset', [\App\Http\Controllers\Api\PasswordResetController::class, 'reset'])->middleware('throttle:login');
+    Route::post('v1/auth/forgot-password/cancel', [\App\Http\Controllers\Api\PasswordResetController::class, 'cancel'])->middleware('throttle:login');
     Route::post('v1/auth/logout', [\App\Http\Controllers\Api\AuthController::class, 'logout'])->middleware('auth:sanctum');
     Route::get('v1/auth/session', [\App\Http\Controllers\Api\AuthController::class, 'session'])->middleware('auth:sanctum');
 
@@ -128,8 +128,8 @@ Route::middleware(['api'])->group(function () {
     Route::post('v1/integrations/evolution/messages/media', [\App\Http\Controllers\Api\Integrations\EvolutionMessageController::class, 'sendMedia']);
     Route::post('v1/integrations/evolution/messages/audio', [\App\Http\Controllers\Api\Integrations\EvolutionMessageController::class, 'sendAudio']);
 
-    Route::post('v1/uploads', [\App\Http\Controllers\Api\UploadController::class, 'store'])->middleware('auth:sanctum');
-    Route::post('v1/uploads/sign', [\App\Http\Controllers\Api\UploadController::class, 'sign'])->middleware('auth:sanctum');
+    Route::post('v1/uploads', [\App\Http\Controllers\Api\UploadController::class, 'store'])->middleware(['auth:sanctum', 'throttle:uploads']);
+    Route::post('v1/uploads/sign', [\App\Http\Controllers\Api\UploadController::class, 'sign'])->middleware(['auth:sanctum', 'throttle:uploads']);
 
     Route::prefix('v1/changelog')->middleware('auth:sanctum')->group(function () {
         Route::get('/', [\App\Http\Controllers\Api\ChangelogController::class, 'index']);

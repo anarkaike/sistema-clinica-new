@@ -37,7 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
         \Illuminate\Auth\AuthServiceProvider::class,
         \Illuminate\Queue\QueueServiceProvider::class,
         \App\Providers\AuthServiceProvider::class,
-    ])-\u003ewithMiddleware(function (Middleware $middleware): void {
+    ])->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
             \App\Http\Middleware\SecurityHeaders::class,
             \App\Http\Middleware\TenantRequestContext::class,

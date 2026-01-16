@@ -96,6 +96,18 @@ class AppServiceProvider extends ServiceProvider
 
             return Limit::perMinute(120)->by($key);
         });
+
+        RateLimiter::for('login', function ($request) {
+            return Limit::perMinute(5)->by($request->ip());
+        });
+
+        RateLimiter::for('registration', function ($request) {
+            return Limit::perHour(10)->by($request->ip());
+        });
+
+        RateLimiter::for('uploads', function ($request) {
+            return Limit::perMinute(20)->by($request->user()?->id ?: $request->ip());
+        });
         if (config('app.env') === 'production') {
             URL::forceScheme('https');
         }
