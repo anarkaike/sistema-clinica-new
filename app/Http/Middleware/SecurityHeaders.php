@@ -74,19 +74,19 @@ class SecurityHeaders
 
             // Scripts: permite inline e eval (necessário para Vue.js em dev)
             // TODO: Remover 'unsafe-inline' e 'unsafe-eval' em produção usando nonces
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval'" . (config('app.env') !== 'production' ? " http://localhost:5173" : ""),
 
             // Estilos: permite inline (necessário para Tailwind e componentes)
-            "style-src 'self' 'unsafe-inline'",
+            "style-src 'self' 'unsafe-inline'" . (config('app.env') !== 'production' ? " http://localhost:5173" : ""),
 
             // Imagens: permite data URIs e HTTPS externo
-            "img-src 'self' data: https:",
+            "img-src 'self' data: https:" . (config('app.env') !== 'production' ? " http://localhost:5173" : ""),
 
             // Fontes: permite data URIs
-            "font-src 'self' data:",
+            "font-src 'self' data:" . (config('app.env') !== 'production' ? " http://localhost:5173" : ""),
 
-            // Conexões (AJAX, WebSocket): apenas mesmo domínio
-            "connect-src 'self'",
+            // Conexões (AJAX, WebSocket): permite localhost:5173 para Vite HMR
+            "connect-src 'self'" . (config('app.env') !== 'production' ? " http://localhost:5173 ws://localhost:5173" : ""),
 
             // Frames: apenas mesmo domínio
             "frame-src 'self'",
