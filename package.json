@@ -205,5 +205,8 @@
   },
   "aiI18n": {
     "srcRoot": "resources/js"
+  },
+  "overrides": {
+    "hono": ">=4.11.4"
   }
 }
