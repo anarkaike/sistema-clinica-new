@@ -1,5 +1,5 @@
 <template>
-  <input v-if="type==='color'" type="color" v-model="model" :disabled="disabled" :style="inputStyle" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white" />
+  <input v-if="type==='color'" type="color" v-model="model" :disabled="disabled" :style="inputStyle" class="mt-1 w-[calc(100%-15px)] border rounded h-7 px-1 py-0 bg-white" v-bind="attrs" />
   <BackgroundPicker
     v-else-if="type==='background'"
     v-model:modelValue="model"
@@ -17,6 +17,7 @@
     :theme="theme"
     :input-class="inputClass"
     :min-width="minWidth"
+    v-bind="attrs"
   />
   <FieldInputCpf
     v-else-if="type==='cpf'"
@@ -26,6 +27,7 @@
     :theme="theme"
     :input-class="inputClass"
     :min-width="minWidth"
+    v-bind="attrs"
   />
   <FieldInputCnpj
     v-else-if="type==='cnpj'"
@@ -35,6 +37,7 @@
     :theme="theme"
     :input-class="inputClass"
     :min-width="minWidth"
+    v-bind="attrs"
   />
   <FieldInputCpfCnpj
     v-else-if="type==='cpf-cnpj'"
@@ -44,6 +47,7 @@
     :theme="theme"
     :input-class="inputClass"
     :min-width="minWidth"
+    v-bind="attrs"
   />
   <FieldInputPhone
     v-else-if="props.type==='phone'"
@@ -55,6 +59,7 @@
     :input-class="inputClass"
     :min-width="minWidth"
     :mask="phoneMask"
+    v-bind="attrs"
   />
   <FieldTextEditor
     v-else-if="type==='richtext'"
@@ -62,6 +67,7 @@
     :placeholder="placeholder"
     :disabled="disabled"
     :theme="theme"
+    v-bind="attrs"
   />
   <FieldToggle
     v-else-if="type==='switch' || type==='checkbox'"
@@ -73,8 +79,9 @@
     :labelPosition="labelPosition"
     :theme="theme"
     class="inline-block"
+    v-bind="attrs"
   />
-  <input v-if="type === 'password'" type="password" :value="model" @input="e => { model = e.target.value; emit('update:value', e.target.value); emit('change', e.target.value) }" :placeholder="compProps.placeholder" :disabled="compProps.disabled" :class="[inputClass, 'w-full']" @keypress="handleKeypress" @paste="handlePaste" />
+  <input v-if="type === 'password'" type="password" :value="model" @input="e => { model = e.target.value; emit('update:value', e.target.value); emit('change', e.target.value) }" :placeholder="compProps.placeholder" :disabled="compProps.disabled" :class="[inputClass, 'w-full']" @keypress="handleKeypress" @paste="handlePaste" v-bind="attrs" />
   <component v-else-if="!isSelectWithIcon && type !== 'phone'" :is="compName" v-model:value="model" v-bind="compProps" :class="inputClass" @keypress="handleKeypress" @paste="handlePaste">
     <template v-if="type==='textarea' && rows">
       <slot />
@@ -90,10 +97,16 @@
   </component>
   <div v-else class="relative">
     <Icon v-if="iconLeft" :name="iconLeft" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10" :class="iconClass" />
-    <input v-if="type === 'password'" type="password" :value="model" @input="e => { model = e.target.value; emit('update:value', e.target.value); emit('change', e.target.value) }" :placeholder="compProps.placeholder" :disabled="compProps.disabled" :class="[inputClass, 'has-prefix-icon']" @keypress="handleKeypress" @paste="handlePaste" />
+    <input v-if="type === 'password'" type="password" :value="model" @input="e => { model = e.target.value; emit('update:value', e.target.value); emit('change', e.target.value) }" :placeholder="compProps.placeholder" :disabled="compProps.disabled" :class="[inputClass, 'has-prefix-icon']" @keypress="handleKeypress" @paste="handlePaste" v-bind="attrs" />
   <component v-else-if="type !== 'phone'" :is="compName" v-model:value="model" v-bind="compProps" :class="[inputClass, 'has-prefix-icon']" @keypress="handleKeypress" @paste="handlePaste" />
   </div>
 </template>
+
+<script>
+export default {
+  inheritAttrs: false
+}
+</script>
 
 <script setup>
 import { ref, computed, watch } from 'vue'

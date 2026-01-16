@@ -20,6 +20,36 @@ class ChangelogController
     ) {}
 
     /**
+     * Obtém e valida o business_id do header
+     */
+    private function getValidatedBusinessId(Request $request): ?int
+    {
+        $businessIdHeader = $request->header('X-Business-Id');
+        $businessId = null;
+
+        if ($businessIdHeader) {
+            $headerValue = trim((string) $businessIdHeader);
+            if ($headerValue !== '' && $headerValue !== 'null' && $headerValue !== '0' && is_numeric($headerValue)) {
+                $businessId = (int) $headerValue;
+                if ($businessId <= 0) {
+                    $businessId = null;
+                }
+            }
+        }
+
+        // Valida se o business_id existe
+        if ($businessId !== null && ! Business::where('business_id', $businessId)->exists()) {
+            Log::warning('Business não encontrado no header X-Business-Id - usando null', [
+                'business_id_invalid' => $businessId,
+                'path' => $request->path(),
+            ]);
+            $businessId = null;
+        }
+
+        return $businessId;
+    }
+
+    /**
      * Retorna o changelog completo e identifica versões não vistas pelo usuário
      */
     public function index(Request $request): JsonResponse
@@ -27,7 +57,7 @@ class ChangelogController
         try {
             Log::info('ChangelogController@index - Início');
             $user = $request->user();
-            $businessId = $request->header('X-Business-Id') ? (int) $request->header('X-Business-Id') : null;
+            $businessId = $this->getValidatedBusinessId($request);
 
             if (! $user) {
                 Log::warning('ChangelogController@index - Usuário não autenticado');
@@ -164,7 +194,7 @@ class ChangelogController
         try {
             Log::info('ChangelogController@markAsViewed - Início', ['data' => $request->all()]);
             $user = $request->user();
-            $businessId = $request->header('X-Business-Id') ? (int) $request->header('X-Business-Id') : null;
+            $businessId = $this->getValidatedBusinessId($request);
 
             if (! $user) {
                 Log::warning('ChangelogController@markAsViewed - Usuário não autenticado');
@@ -205,7 +235,7 @@ class ChangelogController
         try {
             Log::info('ChangelogController@markMultipleAsViewed - Início', ['data' => $request->all()]);
             $user = $request->user();
-            $businessId = $request->header('X-Business-Id') ? (int) $request->header('X-Business-Id') : null;
+            $businessId = $this->getValidatedBusinessId($request);
 
             if (! $user) {
                 Log::warning('ChangelogController@markMultipleAsViewed - Usuário não autenticado');
@@ -260,53 +290,14 @@ class ChangelogController
         ]);
 
         try {
-            $user = $request->user();
-            $businessIdHeader = $request->header('X-Business-Id');
-
-            // Tratamento mais robusto do business_id
-            $businessId = null;
-            if ($businessIdHeader) {
-                $headerValue = trim((string) $businessIdHeader);
-                if ($headerValue !== '' && $headerValue !== 'null' && $headerValue !== '0' && is_numeric($headerValue)) {
-                    $businessId = (int) $headerValue;
-                    if ($businessId <= 0) {
-                        $businessId = null;
-                    }
-                }
-            }
+            $businessId = $this->getValidatedBusinessId($request);
 
             Log::info('incrementOpenCount - Início', [
                 'user_id' => $user?->id,
-                'business_id_header' => $businessIdHeader,
                 'business_id' => $businessId,
                 'version' => $request->input('version'),
                 'all_headers' => $request->headers->all(),
             ]);
-
-            if (! $user) {
-                Log::warning('incrementOpenCount - Usuário não autenticado');
-
-                return $this->unauthorizedResponse(__('api.unauthorized'));
-            }
-
-            $request->validate([
-                'version' => 'required|string|max:50',
-            ], [], [
-                'version' => __('changelog.version'),
-            ]);
-
-            $version = $request->input('version');
-
-            // Valida se o business_id existe (se fornecido) - se não existir, usa null
-            if ($businessId !== null && ! Business::where('business_id', $businessId)->exists()) {
-                Log::warning('Business não encontrado ao incrementar open_count - usando null', [
-                    'user_id' => $user->id,
-                    'business_id_invalid' => $businessId,
-                    'version' => $version,
-                ]);
-
-                $businessId = null; // Define como null se não existir
-            }
 
             Log::info('Incrementando open_count', [
                 'user_id' => $user->id,
@@ -408,24 +399,10 @@ class ChangelogController
     public function updateVersionStatus(Request $request): JsonResponse
     {
         try {
-            $user = $request->user();
-            $businessIdHeader = $request->header('X-Business-Id');
-
-            // Tratamento mais robusto do business_id
-            $businessId = null;
-            if ($businessIdHeader) {
-                $headerValue = trim((string) $businessIdHeader);
-                if ($headerValue !== '' && $headerValue !== 'null' && $headerValue !== '0' && is_numeric($headerValue)) {
-                    $businessId = (int) $headerValue;
-                    if ($businessId <= 0) {
-                        $businessId = null;
-                    }
-                }
-            }
+            $businessId = $this->getValidatedBusinessId($request);
 
             Log::info('updateVersionStatus - Início', [
                 'user_id' => $user?->id,
-                'business_id_header' => $businessIdHeader,
                 'business_id' => $businessId,
                 'version' => $request->input('version'),
                 'request_data' => $request->all(),
@@ -458,17 +435,6 @@ class ChangelogController
 
             $version = $request->input('version');
             $data = [];
-
-            // Valida se o business_id existe (se fornecido) - se não existir, usa null
-            if ($businessId !== null && ! Business::where('business_id', $businessId)->exists()) {
-                Log::warning('Business não encontrado ao atualizar status da versão - usando null', [
-                    'user_id' => $user->id,
-                    'business_id_invalid' => $businessId,
-                    'version' => $version,
-                ]);
-
-                $businessId = null; // Define como null se não existir
-            }
 
             // Garante que is_opened não possa ser atualizado via API
             if ($request->has('is_opened')) {
@@ -595,7 +561,7 @@ class ChangelogController
     {
         try {
             $user = $request->user();
-            $businessId = $request->header('X-Business-Id') ? (int) $request->header('X-Business-Id') : null;
+            $businessId = $this->getValidatedBusinessId($request);
 
             if (! $user) {
                 return $this->unauthorizedResponse(__('api.unauthorized'));
