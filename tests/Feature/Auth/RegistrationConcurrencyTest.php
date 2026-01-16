@@ -19,6 +19,7 @@ class RegistrationConcurrencyTest extends TestCase
 
         $responses = [];
         $users = [];
+        $initialCount = \App\Models\User::count();
 
         // Simular 5 registros simultâneos
         for ($i = 0; $i < 5; $i++) {
@@ -43,7 +44,7 @@ class RegistrationConcurrencyTest extends TestCase
         }
 
         // Verificar que todos os usuários foram criados
-        $this->assertDatabaseCount('users', 5);
+        $this->assertEquals($initialCount + 5, \App\Models\User::count());
         foreach ($users as $userData) {
             $this->assertDatabaseHas('users', ['email' => $userData['email']]);
         }
@@ -52,6 +53,7 @@ class RegistrationConcurrencyTest extends TestCase
     public function test_concurrent_business_registrations_handle_unique_constraints(): void
     {
         $marketVertical = \App\Models\MarketVertical::factory()->create();
+        $initialCount = \App\Models\Business::count();
 
         // Tentar registrar 3 businesses com mesmo nome simultaneamente
         $payload = [
@@ -82,7 +84,7 @@ class RegistrationConcurrencyTest extends TestCase
             ->assertJsonValidationErrors(['business.name']);
 
         // Apenas um business deve ter sido criado
-        $this->assertDatabaseCount('businesses', 1);
+        $this->assertEquals($initialCount + 1, \App\Models\Business::count());
     }
 
     public function test_concurrent_user_registrations_with_same_email_handle_unique_constraints(): void
@@ -91,6 +93,8 @@ class RegistrationConcurrencyTest extends TestCase
         $business = Business::factory()->create([
             'market_vertical_id' => $marketVertical->market_vertical_id,
         ]);
+        
+        $initialCount = \App\Models\User::count();
 
         $payload = [
             'name' => 'Concurrent User',
@@ -111,6 +115,6 @@ class RegistrationConcurrencyTest extends TestCase
             ->assertJsonValidationErrors(['email']);
 
         // Apenas um usuário deve ter sido criado
-        $this->assertDatabaseCount('users', 1);
+        $this->assertEquals($initialCount + 1, \App\Models\User::count());
     }
 }

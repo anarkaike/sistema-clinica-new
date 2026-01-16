@@ -1,5 +1,5 @@
 <template>
-  <div class="dashboard">
+  <div class="dashboard" data-cy="dashboard">
     <h1>Visão geral</h1>
     <p>Bem-vindo ao sistema!</p>
   </div>

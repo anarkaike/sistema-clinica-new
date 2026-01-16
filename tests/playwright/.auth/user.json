@@ -2,20 +2,30 @@
   "cookies": [
     {
       "name": "XSRF-TOKEN",
-      "value": "eyJpdiI6IjdlMFczWnhjNWxmRmIvcUorYlQ2T1E9PSIsInZhbHVlIjoidDB1bW5SNWZRWnJYbUJSU0lMLzVIYS9lYkpTd1VIUWMwR1ZuRzlYZ0VxUVY1aHBFcWRieW52ODB0V0wwZGg5eGs1cVh2OXdkc00yUjFhUG5jUllKaG1YWW9LbGZPc3k4R0JoMnkvNHBPVFh5L2RlMkdCdFd2ZS82TDNyT0NtT1giLCJtYWMiOiIwNjU1MjdmZWZkNGYxMWM3MWZkZGU1ZmVhYzE1NWI3MjViMzI3OGQ2OTI5ZDViODE3YzEwNTdhNDgwZTM1YjRiIiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6InAwVjBXVWc2K2R3VDErenJ6VTNyQnc9PSIsInZhbHVlIjoiaFNvSzB3T0ZMUXFCMEpnbDdZYTlyUEFqQm1RZ016MnAxUi9aM1JsS2xMbUF3emI5NnF5ZWROVnNoVlBGdlZiVWdpV1FsNUVnM0dqZE9SSmpxOGpJTENLK1hLMGo2WHR3dWVzR2cvNVRKSXRRRnZ1REs4ODFHTmF0NnBWOHcyK0UiLCJtYWMiOiJkNzJmMjUwMWNkOWEyOGYwZGVlZDc5OTExMTg2YzRkZmIzMmUwZDBhNjVhNTM2ZDQ3OGZmYmU2ZGMyMDkzMTM5IiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1768520443.36523,
+      "expires": 1768558882.056011,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "laravel-session",
-      "value": "eyJpdiI6IkdHNVE0Q2dZZ3hrTCtRVTVSVGx0R3c9PSIsInZhbHVlIjoic3JKNUloZW9wYXNqWmRkRGpRTXlxTkVEUitQMnRIdmRtSHB6b05FSnpaU0NMRnN6ZVNKVzNIWEZTL1lqY05sNmgwanVuTUZ3VS8wWXNDdjJPNW95Q0dGZFFSMHRtMjJzcUFoVlFyN0dRSHVPRllJYjFBRzVndm5SdjRjekF0MCsiLCJtYWMiOiJmMDg1MDg3MDFmMjlmYjBkYjZhNzdjY2I0ZGVmOTI3NTU5NzE1NGEwZjEyZGE3ZTEwZDU1NjQyYzJhZTQ3ZjIxIiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6IkVHZDdXejRJNFRSTVZROS9qSFpsTWc9PSIsInZhbHVlIjoiZjQwM0xwSEM1UE5jeVJHQ2FtOHhudTRiajFWL3QvQkFRdWgxQkMrbllPSlB6dGV3RHVMaTVETEl4Uy90dEtsYTk5a2UxTWVxR1lkZlA1UmdjdUk4d3I5d2ZSTmdlYzMzb09GZjRlcElqZVRhN2JMVCsvWWN3NTllZ2ZPMS9xUTYiLCJtYWMiOiI2MTM0ODI0NmEyNDJmMGNjMGRiNTM1N2Y3OWNjMGMzNTExMDFhMTQ5MjExMzBkYWY0ZmY1NDAzMTMzMjhlNjg3IiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1768520443.36529,
+      "expires": 1768558882.056107,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "hOvijIMCsO421ryqVQewxhydKYYa7eb0wT9ohDwk",
+      "value": "eyJpdiI6IlJqK3hsOFRVR0tQNjBYSCswZ09vamc9PSIsInZhbHVlIjoiZEhBbFZNV3VXc1AwTG5EQnJRbjBOWVdGY2N2U3p2TjhsaERDZHl0ay9RQ0o3Ni9kR3dmRTJMK093blpjTW9ibG5RVnFrcGFlUCtPbFJkRzY5VzMyZlJNUUVzc1FCVmRDVjNPZTE5UEs1UkFPdDRVSjBDUDRCYjhQdm5OQi9BVTVQUk90aE92OFVic01KSWdDbFRkNHdwcGROVENWcHViMWorZVRKWTZKS0hkeFdYUnlFUHRTZkRaeHU0cWJFTlZvRWN0VEh1aHVBQkFFbkNYL3hyeHhqSzdBWlBKcDdYS1U2R1VxYmxlZUZxMTBLR1FkcnVVY0tLT3lGWW11RXE3L2FJdHpYcnhaSk9qS1FVMmhOZTQ3NXlEZU9wam5LanNQampZU0pCeTFaNElJMXBpTGNXWXAxdlVXME5sQ1VpTlAybFRpUTBaZUZLQkRiUXIrK0lta1ZuczJpMG5pS255VStpWHlNSXZuNUd1TmZlZUNaMys4NDlhR2F4U2p2NjdmeHJiZmh6MGNVRWVNeUlJSWRhYXkyamtna3pnQ3RxL05UUmIzSlhVa2xvekRsMGdkVHB1Ulo1ek1mS0hueFhQWm94ZXpDZXlONTl2SU5ZVjVVUzR4L0E9PSIsIm1hYyI6IjUyZTQxYjNjMDFjNDRiOTMxNjkwOTBkZjAxN2M2NzQxYWZjYTI4YWU2ODIwOGU0OGE5MWFhYWYwNDQ0ZDY2NmEiLCJ0YWciOiIifQ%3D%3D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1768558882.056131,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
@@ -27,7 +37,7 @@
       "localStorage": [
         {
           "name": "auth:session",
-          "value": "{\"token\":\"6569|KHuGxZbULTohfg5kiT8dnQmTqtbxjXhuCLtyrNWu16ff33e8\",\"user\":{\"id\":2,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":1,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":1,\"name\":\"Carroll-Schmeler 42b7508a-6287-4110-891c-077fc69651fb\",\"domain\":\"carroll-schmeler-42b7508a-6287-4110-891c-077fc69651fb-e9xm1x\",\"slug\":\"carroll-schmeler-42b7508a-6287-4110-891c-077fc69651fb-j5os7r\",\"colors\":[],\"images\":[]},\"membership\":{\"membership_id\":2,\"business_id\":1,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"},\"authenticated\":true}"
+          "value": "{\"token\":\"447|9E8xstpjhisHC2oMOi9D3wf06ca86v6eJyM0GIgV624ab5c5\",\"user\":{\"id\":877,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":1729,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":1729,\"name\":\"Estrada Comercial Ltda. 5d4872ea-ccad-4365-a993-6afdf796d0b5\",\"domain\":\"estrada-comercial-ltda-5d4872ea-ccad-4365-a993-6afdf796d0b5-\",\"slug\":\"estrada-comercial-ltda-5d4872ea-ccad-4365-a993-6afdf796d0b5-nk30v3\",\"colors\":[],\"images\":[]},\"membership\":{\"membership_id\":420,\"business_id\":1729,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"},\"authenticated\":true}"
         },
         {
           "name": "userLocale",
@@ -47,7 +57,7 @@
         },
         {
           "name": "auth:token",
-          "value": "6569|KHuGxZbULTohfg5kiT8dnQmTqtbxjXhuCLtyrNWu16ff33e8"
+          "value": "447|9E8xstpjhisHC2oMOi9D3wf06ca86v6eJyM0GIgV624ab5c5"
         },
         {
           "name": "ui:submenu:dashboard",

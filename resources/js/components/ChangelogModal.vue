@@ -793,10 +793,11 @@ const fetchChangelog = async () => {
     if (data) {
       hydrateFromData(data, { markViewed: true })
 
-      await Promise.all(unviewedVersions.value.map(async (version) => {
+      // Serializar o carregamento para evitar race conditions no updateVersionStatusValue
+      for (const version of unviewedVersions.value) {
         await incrementOpenCount(version.version)
         await loadVersionData(version.version)
-      }))
+      }
     } else {
       unviewedVersions.value = []
     }

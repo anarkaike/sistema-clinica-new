@@ -140,6 +140,13 @@ import {
     Rows,
     Grid2X2,
     Square,
+    RefreshCw,
+    FileDown,
+    Minus,
+    ArrowUpRight,
+    XOctagon,
+    Book,
+    Palette,
 } from 'lucide-vue-next'
 
 // Exportar todos os ícones como objeto
@@ -281,6 +288,13 @@ export const icons = {
     Rows,
     Grid2X2,
     Square,
+    RefreshCw,
+    FileDown,
+    Minus,
+    ArrowUpRight,
+    XOctagon,
+    Book,
+    Palette,
 }
 
 // Type para autocomplete

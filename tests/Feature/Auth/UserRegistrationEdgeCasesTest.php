@@ -90,10 +90,10 @@ class UserRegistrationEdgeCasesTest extends TestCase
         ]);
 
         // Criar role patient
-        $patientRole = Role::create([
-            'slug' => 'patient',
-            'role_name' => 'Paciente',
-        ]);
+        $patientRole = Role::firstOrCreate(
+            ['slug' => 'patient'],
+            ['role_name' => 'Paciente']
+        );
 
         $payload = [
             'name' => 'Usuario Patient',
@@ -124,10 +124,10 @@ class UserRegistrationEdgeCasesTest extends TestCase
         ]);
 
         // Criar apenas role admin (não patient)
-        $adminRole = Role::create([
-            'slug' => 'admin',
-            'role_name' => 'Administrador',
-        ]);
+        $adminRole = Role::firstOrCreate(
+            ['slug' => 'admin'],
+            ['role_name' => 'Administrador']
+        );
 
         $payload = [
             'name' => 'Usuario Fallback',

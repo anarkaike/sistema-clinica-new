@@ -58,7 +58,7 @@ class UserObserverRegistrationTest extends TestCase
         ]);
 
         // Garantir que role admin não existe
-        Role::where('slug', 'admin')->delete();
+        Role::where('slug', 'admin')->forceDelete();
 
         $user = User::create([
             'name' => 'Test User',
