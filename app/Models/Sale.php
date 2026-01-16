@@ -7,13 +7,26 @@ use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class Sale extends Model
+class Sale extends Model implements Auditable
 {
     use HasFactory;
     use SoftDeletes;
     use SyncScopes;
     use TenantOwned;
+    use \OwenIt\Auditing\Auditable;
+
+    /**
+     * Atributos auditados para compliance financeiro
+     * Rastreia mudanças em valores e status de vendas
+     */
+    protected $auditInclude = [
+        'total_amount',
+        'discount_amount',
+        'final_amount',
+        'status_lookup_id',
+    ];
 
     protected $table = 'sales';
 

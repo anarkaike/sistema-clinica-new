@@ -22,6 +22,12 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withSchedule(function (Schedule $schedule): void {
         $schedule->command('logs:prune')->hourly();
+        
+        // Limpar audits com mais de 2 anos (compliance LGPD)
+        $schedule->command('audit:clean --days=730')->daily();
+        
+        // Limpar activity logs com mais de 1 ano
+        $schedule->command('activitylog:clean --days=365')->daily();
     })
     ->withProviders([
         \Illuminate\Foundation\Providers\ConsoleSupportServiceProvider::class,
