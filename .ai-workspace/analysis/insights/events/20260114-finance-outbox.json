@@ -1,0 +1,72 @@
+[
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-14T01:44:43+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-14T06:35:15+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-14T07:43:35+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-14T08:14:05+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    },
+    {
+        "source": "finance_outbox",
+        "type": "dispatcher",
+        "severity": "info",
+        "message": "Finance outbox dispatch finished — processed: 1, failed: 0, skipped: 0, remaining: 0",
+        "timestamp": "2026-01-14T08:15:24+00:00",
+        "metadata": {
+            "processed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "remaining": 0,
+            "chunk": null
+        }
+    }
+]
