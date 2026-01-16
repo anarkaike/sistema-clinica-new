@@ -30,13 +30,15 @@ class UserObserver
                     ->exists();
                 if (! $exists) {
                     // Obter role admin padrão
-                    $adminRole = \App\Models\Role::where('slug', 'admin')->first();
+                    $adminRole = \App\Models\Role::withTrashed()->where('slug', 'admin')->first();
+                    
                     if (!$adminRole) {
-                        $adminRole = \App\Models\Role::firstOrCreate([
+                        $adminRole = \App\Models\Role::create([
                             'slug' => 'admin',
-                        ], [
                             'role_name' => 'Administrador',
                         ]);
+                    } elseif ($adminRole->trashed()) {
+                         $adminRole->restore();
                     }
 
                     Membership::query()->create([

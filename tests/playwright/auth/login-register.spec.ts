@@ -72,11 +72,31 @@ test.describe('Tela de Login e Registro', () => {
     await loginPage.goto();
 
     // Realizar login usando Page Object com credenciais demo
-    await loginPage.login(DEMO.email, DEMO.password);
+    await loginPage.fillForm(DEMO.email, DEMO.password);
 
-    // Aguardar redirecionamento e conteúdo do dashboard (Vue/Inertia pode demorar)
-    await expect(page).toHaveURL(/\/dashboard/, { timeout: 45_000 });
-    await expect(page.locator(DASHBOARD_SELECTOR).first()).toBeVisible({ timeout: 45_000 });
+    // Clicar no botão e aguardar resposta (navegação ou erro)
+    await loginPage.submitButton.click();
+
+    // Aguardar navegação OU mensagem de erro (race condition)
+    const result = await Promise.race([
+      page.waitForURL(/\/dashboard/, { timeout: 45_000 }).then(() => 'success'),
+      page.waitForSelector('text=/falhou|inválido|incorreto|failed|invalid/i', { timeout: 45_000 }).then(() => 'error'),
+    ]).catch(() => 'timeout');
+
+    if (result === 'error') {
+      const errorMsg = await loginPage.getErrorMessage();
+      throw new Error(`Login falhou com erro: ${errorMsg}`);
+    }
+
+    if (result === 'timeout') {
+      const currentUrl = page.url();
+      await page.screenshot({ path: `tests/playwright/.artifacts/login-timeout-${Date.now()}.png`, fullPage: true });
+      throw new Error(`Timeout aguardando navegação. URL atual: ${currentUrl}`);
+    }
+
+    // Verificar que está no dashboard
+    await expect(page).toHaveURL(/\/dashboard/);
+    await expect(page.locator(DASHBOARD_SELECTOR).first()).toBeVisible({ timeout: 10_000 });
   });
 
   test('deve exibir erro ao tentar login com credenciais inválidas', async ({ page }) => {

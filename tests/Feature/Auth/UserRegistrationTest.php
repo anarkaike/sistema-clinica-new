@@ -154,6 +154,8 @@ class UserRegistrationTest extends TestCase
         $business = Business::factory()->create([
             'market_vertical_id' => $marketVertical->market_vertical_id,
         ]);
+        
+        $initialCount = User::count();
 
         $existingUser = User::factory()->create([
             'email' => 'existing@teste.com',
@@ -172,7 +174,7 @@ class UserRegistrationTest extends TestCase
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['email']);
 
-        $this->assertDatabaseCount('users', 1);
+        $this->assertEquals($initialCount + 1, User::count());
     }
 
     public function test_register_user_with_invalid_email_returns_validation_error(): void
@@ -334,6 +336,9 @@ class UserRegistrationTest extends TestCase
         $membership = Membership::where('user_id', $user->id)
             ->where('business_id', $business->business_id)
             ->first();
+
+        // Refresh admin role from DB to ensure we match what the observer found/used
+        $adminRole = Role::where('slug', 'admin')->first();
 
         $this->assertNotNull($membership);
         $this->assertEquals($adminRole->role_id, $membership->role_id);

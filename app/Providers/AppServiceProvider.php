@@ -98,7 +98,9 @@ class AppServiceProvider extends ServiceProvider
         });
 
         RateLimiter::for('login', function ($request) {
-            return Limit::perMinute(5)->by($request->ip());
+            // Em ambiente de testes, permitir mais requisições para E2E
+            $perMinute = $this->app->environment('testing') ? 100 : 5;
+            return Limit::perMinute($perMinute)->by($request->ip());
         });
 
         RateLimiter::for('registration', function ($request) {
