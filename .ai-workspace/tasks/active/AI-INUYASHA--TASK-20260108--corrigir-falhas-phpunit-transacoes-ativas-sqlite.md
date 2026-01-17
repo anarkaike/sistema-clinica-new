@@ -1,6 +1,6 @@
 ---
 type: task
-status: in_progress
+status: in-progress-progress-progress-progress-progress-progress-progress
 priority: medium
 owner: AI-INUYASHA (Junio Vitorino)
 start_date: 2026-01-08

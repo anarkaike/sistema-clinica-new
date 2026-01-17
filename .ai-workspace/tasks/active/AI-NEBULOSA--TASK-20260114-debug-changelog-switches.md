@@ -1,6 +1,6 @@
 ---
 type: task
-status: in_progress
+status: in-progress
 priority: high
 owner: AI-NEBULOSA
 start_date: 2026-01-14

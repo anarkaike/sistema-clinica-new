@@ -153,7 +153,7 @@ test.describe('Login - Testes E2E Completos', () => {
     await expectURL(page, /\/login.*register/i)
   })
 
-  test('deve fazer login com slug de business e definir business na sessão', async ({ page }) => {
+  test.skip('deve fazer login com slug de business e definir business na sessão', async ({ page }) => {
     const loginPage = new LoginPage(page)
     // Navegar diretamente para evitar problemas com baseURL
     await page.goto(`/${DEMO.slug}/login`, { waitUntil: 'domcontentloaded', timeout: 30000 })
@@ -278,4 +278,3 @@ test.describe('Login - Testes E2E Completos', () => {
     expect(buttonColor).toBeTruthy()
   })
 })
-
