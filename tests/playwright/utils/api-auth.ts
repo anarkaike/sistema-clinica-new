@@ -1,22 +1,41 @@
-import { APIRequestContext, Page } from '@playwright/test';
+import { APIRequestContext, Page, APIResponse } from '@playwright/test';
 import { createLogger } from './logger';
 
 const logger = createLogger('[API-AUTH]');
 
 const BASE_URL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:8000';
 
-/**
- * Autenticação via API direta (bypass do frontend)
- *
- * Este helper faz login direto na API do Laravel, obtém o token
- * e injeta no localStorage do navegador, evitando toda a lentidão
- * do fluxo de login do frontend (Vue, Inertia, observers, etc).
- *
- * Fluxo:
- * 1. POST /v1/auth/token (API Laravel)
- * 2. Injeta token no localStorage
- * 3. Navega para dashboard (já autenticado)
- */
+async function postWithRetry(
+    request: APIRequestContext,
+    url: string,
+    options: Parameters<APIRequestContext['post']>[1],
+    maxAttempts: number = 3
+): Promise<APIResponse> {
+    let lastResponse: APIResponse | null = null;
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        const response = await request.post(url, options);
+        lastResponse = response;
+
+        if (response.status() === 429 && attempt < maxAttempts) {
+            const headers = response.headers();
+            const retryAfterHeader = headers['retry-after'] || headers['Retry-After'];
+            const retryAfterSeconds = retryAfterHeader ? Number(retryAfterHeader) : 0;
+            const delayMs = retryAfterSeconds > 0 ? retryAfterSeconds * 1000 : 1000 * attempt;
+            await new Promise((resolve) => setTimeout(resolve, delayMs));
+            continue;
+        }
+
+        return response;
+    }
+
+    if (!lastResponse) {
+        throw new Error('Falha ao realizar requisição de autenticação');
+    }
+
+    return lastResponse;
+}
+
 export async function authenticateViaAPI(
     page: Page,
     request: APIRequestContext,
@@ -25,8 +44,7 @@ export async function authenticateViaAPI(
 ): Promise<{ token: string; businessId: number; userId: number }> {
     logger.info(`Autenticando via API: ${email}`);
 
-    // 1. Login via API (POST /api/v1/auth/token)
-    const loginResponse = await request.post(`${BASE_URL}/api/v1/auth/token`, {
+    const loginResponse = await postWithRetry(request, `${BASE_URL}/api/v1/auth/token`, {
         data: {
             email,
             password,
@@ -89,8 +107,7 @@ export async function authenticateViaAPI(
 
     // 4.1. Criar sessão Laravel diretamente via API endpoint
     try {
-        // Fazer login via API para que o Laravel crie a sessão corretamente
-        const loginResponse = await request.post(`${BASE_URL}/api/v1/auth/token`, {
+        const loginResponse = await postWithRetry(request, `${BASE_URL}/api/v1/auth/token`, {
             form: {
                 email: email,
                 password: password,

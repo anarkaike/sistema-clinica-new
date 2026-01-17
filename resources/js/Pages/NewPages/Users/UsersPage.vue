@@ -115,11 +115,8 @@ const { filterCounts }                    = useFilterCounts({
 const usersStats = computed(() => {
   const allUsers = Array.from(records.value.values())
 
-  // Filtrar usuários pelo business atual
   const businessUsers = allUsers.filter(user => {
-    // Verificar diferentes possíveis estruturas de business_id
     return user.business_id === businessId.value ||
-           user.businessId === businessId.value ||
            user.membership?.business_id === businessId.value
   })
 
