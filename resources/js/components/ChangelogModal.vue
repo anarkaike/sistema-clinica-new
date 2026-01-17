@@ -810,6 +810,11 @@ const fetchChangelog = async () => {
     if (err?.response?.status === 401) {
       error.value = 'Você precisa estar autenticado para ver o changelog. Por favor, faça login novamente.'
       console.error('Erro 401: Token de autenticação inválido ou expirado')
+    } else if (err?.response?.status === 404) {
+      // Erro 404 pode acontecer se a rota não existir ou se o usuário não tiver permissão
+      // Não exibir erro para o usuário, apenas logar silenciosamente
+      console.warn('Changelog não disponível (404). Isso pode ser normal se a funcionalidade estiver desabilitada.')
+      error.value = null // Não mostrar erro para o usuário
     } else {
       error.value = err.response?.data?.message || 'Erro ao carregar changelog'
     }
@@ -817,6 +822,7 @@ const fetchChangelog = async () => {
     loading.value = false
     isFetching = false
   }
+
 }
 
 const loadVersionData = async (version: string) => {
