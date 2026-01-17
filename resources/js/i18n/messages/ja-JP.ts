@@ -684,7 +684,12 @@ const jaJP: MessageSchema = {
     editSubtitle: '患者情報を更新する',
     searchPlaceholder: '名前、メール、電話で患者を検索...',
     filters: {
-      origin: '流入元'
+      origin: '流入元',
+      status: 'ステータス'
+    },
+    status: {
+      active: '有効',
+      inactive: '無効'
     },
     sections: {
       userData: 'ユーザーデータ',
@@ -707,7 +712,7 @@ const jaJP: MessageSchema = {
   users: {
     placeholders: {
       role: 'admin',
-      name: 'Fulano da Silva'
+      name: '山田太郎'
     },
     registeredNewUser: '新規ユーザー「<b>{name}</b>」が登録されました',
     tooltips: {
@@ -793,11 +798,11 @@ const jaJP: MessageSchema = {
     phone: '電話番号',
     role: '役割',
     labels: {
-      notAvailable: '[MISSING]'
+      notAvailable: '利用不可'
     },
     overview: {
-      title: '[MISSING]',
-      lastAccess: '[MISSING]',
+      title: 'アカウント概要',
+      lastAccess: '最終アクセス',
       memberSince: '入会日',
       currentPlan: '現在のプラン',
       currentBusiness: '現在のビジネス',
