@@ -6,5 +6,9 @@
   "AI-SIERRA": {
     "color": "#4facfe",
     "icon": "🐯"
+  },
+  "AI-STRANGE": {
+    "color": "#ff6a88",
+    "icon": "🔥"
   }
 }

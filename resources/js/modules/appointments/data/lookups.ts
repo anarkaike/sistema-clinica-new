@@ -10,3 +10,13 @@ export async function getAppointmentStatusOptions(idMode: 'id' | 'value' = 'id')
 export function useAppointmentStatusOptions(idMode: 'id' | 'value' = 'id') {
   return useLookupsByType('appointment_status', { onlyActive: true, sort: 'display_order', idMode })
 }
+
+export async function getAppointmentSourceOptions(idMode: 'id' | 'value' = 'id') {
+  const rows = await getLookupsByType('appointment_source', { onlyActive: true, sort: 'display_order' })
+  return toOptions(rows, idMode)
+}
+
+export function useAppointmentSourceOptions(idMode: 'id' | 'value' = 'id') {
+  return useLookupsByType('appointment_source', { onlyActive: true, sort: 'display_order', idMode })
+}
+
