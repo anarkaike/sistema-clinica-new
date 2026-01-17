@@ -129,7 +129,7 @@ const submit = () => {
           emit('close')
           clearEditingEntity()
         },
-        onError: (error) => {
+        onError: (error: any) => {
           // Verificar se é erro de validação Zod (frontend)
           if (error?.issues) {
             formErrors.fromZodError(error)
@@ -159,7 +159,7 @@ const submit = () => {
         emit('close')
         clearEditingEntity()
       },
-      onError: (error) => {
+      onError: (error: any) => {
         // Verificar se é erro de validação Zod (frontend)
         if (error?.issues) {
           formErrors.fromZodError(error)

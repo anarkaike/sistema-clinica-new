@@ -6,7 +6,6 @@ import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { useMutation } from '@tanstack/vue-query'
 import { CreateUserInputFrontend, UpdateUserInputFrontend } from '../domain/validation'
 import { ZodError } from 'zod'
-import { translateZodError } from '@/common/i18n/zod'
 
 const q = createEntityQueries<User>({
   keys: usersKeys,

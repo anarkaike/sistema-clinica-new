@@ -86,6 +86,15 @@ const statusText = computed(() => {
   }
 })
 
+const getNotificationIcon = (notification: Notification) => {
+  switch (notification.type) {
+    case 'appointment': return 'Calendar'
+    case 'patient': return 'User'
+    case 'dashboard': return 'LayoutDashboard'
+    case 'info': default: return 'Info'
+  }
+}
+
 // Methods
 const connect = () => {
   if (eventSource.value) {
@@ -147,7 +156,8 @@ const setupEventHandlers = () => {
   eventSource.value.onmessage = (event) => {
     try {
       const data = JSON.parse(event.data)
-      lastEventId.value = event.lastEventId || Date.now()
+      const rawId = event.lastEventId
+      lastEventId.value = rawId ? Number(rawId) : Date.now()
 
       handleSseEvent(data)
     } catch (error) {

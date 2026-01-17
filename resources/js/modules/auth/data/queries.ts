@@ -12,7 +12,7 @@ export function useRefreshToken() {
 export function useLogin() {
   return useMutation({
     mutationKey:  authKeys.login,
-    mutationFn:   async (p: { username: string; password: string }) => await login(p)
+    mutationFn:   async (p: { username: string; password: string }) => await login({ email: p.username, password: p.password })
   })
 }
 
