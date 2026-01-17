@@ -1,0 +1,3 @@
+patients.filters.status
+patients.status.active
+patients.status.inactive

@@ -951,7 +951,12 @@ const deDE: MessageSchema = {
     editSubtitle: 'Patientendaten aktualisieren',
     searchPlaceholder: 'Patienten suchen nach Name, E-Mail, Telefon...',
     filters: {
-      origin: 'Herkunft'
+      origin: 'Herkunft',
+      status: 'Status'
+    },
+    status: {
+      active: 'Aktiv',
+      inactive: 'Inaktiv'
     },
     sections: {
       userData: 'Benutzerdaten',
