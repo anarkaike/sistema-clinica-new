@@ -62,6 +62,10 @@ export default defineConfig({
     // URL base da aplicação
     baseURL: resolvedBaseURL,
 
+    extraHTTPHeaders: {
+      'X-Playwright-Test': '1',
+    },
+
     // Timeouts para ações e navegação (reduzidos para falhar rápido)
     actionTimeout: 5_000, // Timeout para ações (click, fill, etc)
     navigationTimeout: 15_000, // Timeout para navegação

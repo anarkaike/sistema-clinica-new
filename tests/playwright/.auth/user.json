@@ -2,20 +2,20 @@
   "cookies": [
     {
       "name": "XSRF-TOKEN",
-      "value": "eyJpdiI6Ii9VWVVvWkNxTG1xajhpMUR3a2FjUEE9PSIsInZhbHVlIjoiSlFIb1UzL2hQRmpCNW8vWVNwRzB3OEdZT2ZlVFc5NWEzNlVLMWN3WGtRWC80S3NTbGd0T2RZOWZmcVpOMjFpREs1R1kzV2ZHMHBQQ1JCZ2RlcS9FcGdRTWkzUjgzSXVJZkpmc3N0bzdVZU1HcGdQNEdYWHl1N29qWG5pU0lPUFEiLCJtYWMiOiJlMmY0OGZkOWY2MzZiMjhkYTcyNzMzNmE1NjZiOTFlZmE3MzFhNTE0ZGNkZWEzNDdhNWIzNzM0OTM0MTFiZDIxIiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6IlZjNzAvMkh6SHNnVUcvdzNQektNYnc9PSIsInZhbHVlIjoicnpBTk5xTHlPQldIWWZiRUplK1h5aTg5enljNHBhaEZ0Z2ZESC9zdG9kVU41SWFIZk1vYVE5SmVIME9JRzNzUDZ1VnJoeXhHK0NGOVZJdSt1a0sySjd1b3pqUDYyQi9La3dtQmVxSW5nTnN2VS9RMWZ4d0pWcDZXanF0UHRRNnciLCJtYWMiOiJlOTBjYjNjNWIwNTY0YjBmYTA2ZDkxYTE3MjExMDMxNDg3YWExZjYzNGQ4NGI1YzU4MWE4NjY1MDNhMjcxOGRlIiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1768638256.780999,
+      "expires": 1768640276.930686,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
     },
     {
       "name": "laravel-session",
-      "value": "eyJpdiI6IjdWTXhXaGVPVzZSV0lENVVDY2VMQUE9PSIsInZhbHVlIjoiaUNDVXo4TFpkNldtL2xkaHhmUnBYSWlLZHhCZ3JMdmRjWk8xUERPSzdScFZYeEtDK2lQOUN3WTJnQjh1VmtLMjRlVng3cGJhYkZDMHkyS2t1YzlQR2g4UnBTNElKVnhyS2tkWUVENnNOTTBFUmdvTjBHOGZLL3hsYTdwVFF3M0EiLCJtYWMiOiIwMjZiNmFlMDMwMjU1Zjg1ZGQ2Mzc4ZTg2Y2YxMThmYzdmZDMxYjY3YmJkY2E4YzNjZmVlMjdjOGMzMzc4NDY2IiwidGFnIjoiIn0%3D",
+      "value": "eyJpdiI6Ik13amZHQkNDckNOWlVWTytxTmx6WXc9PSIsInZhbHVlIjoiSGoyVi8yTjYySkJmMkVNTUY0TXlNWngxVUFLck1sanZnSkoyWFJ6Z2QwVnZpdzF0d2d6OGl1dFp0QjRuS3dVQnBxQ2d2NFFRbEFxL01RNHhzRFVabEJyNU0xYVg5VWZZVnZnUStYeGlXR2RmK0JyeW5NcHJOWEs0NEp6NkRJYTkiLCJtYWMiOiJiMjA2YjMxMGVmNTQxY2VkNDAzMDQ0ZTBmZjQ1Nzg1NmNiMmIyZjczMzJmMzk4NTY3MTk4N2ZiMTIxZjFhMDhiIiwidGFnIjoiIn0%3D",
       "domain": "localhost",
       "path": "/",
-      "expires": 1768638256.781119,
+      "expires": 1768640276.930752,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
@@ -27,7 +27,7 @@
       "localStorage": [
         {
           "name": "auth:session",
-          "value": "{\"token\":\"7104|BYr0fxNdg80CuGrkqrcHrPR6PoIwbeYPzYFukEuC1fd3f47f\",\"user\":{\"id\":2,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":1,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":1,\"name\":\"Carroll-Schmeler 42b7508a-6287-4110-891c-077fc69651fb\",\"domain\":\"carroll-schmeler-42b7508a-6287-4110-891c-077fc69651fb-e9xm1x\",\"slug\":\"carroll-schmeler-42b7508a-6287-4110-891c-077fc69651fb-j5os7r\",\"colors\":[],\"images\":[]},\"membership\":{\"membership_id\":2,\"business_id\":1,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"},\"authenticated\":true}"
+          "value": "{\"token\":\"7129|THazmvQgNfPYYrRyTQ1mnVl2mG7bdFCO3v7BkAdZf0c88a3e\",\"user\":{\"id\":2,\"name\":\"Demo Admin\",\"email\":\"demo.admin@demo.teste\",\"preferred_locale\":null,\"business_id\":1,\"business_unit_id\":null,\"role\":\"admin\"},\"business\":{\"business_id\":1,\"name\":\"Carroll-Schmeler 42b7508a-6287-4110-891c-077fc69651fb\",\"domain\":\"carroll-schmeler-42b7508a-6287-4110-891c-077fc69651fb-e9xm1x\",\"slug\":\"carroll-schmeler-42b7508a-6287-4110-891c-077fc69651fb-j5os7r\",\"colors\":[],\"images\":[]},\"membership\":{\"membership_id\":2,\"business_id\":1,\"business_unit_id\":null,\"status\":\"active\",\"role\":\"admin\"},\"authenticated\":true}"
         },
         {
           "name": "userLocale",
@@ -47,7 +47,7 @@
         },
         {
           "name": "auth:token",
-          "value": "7104|BYr0fxNdg80CuGrkqrcHrPR6PoIwbeYPzYFukEuC1fd3f47f"
+          "value": "7129|THazmvQgNfPYYrRyTQ1mnVl2mG7bdFCO3v7BkAdZf0c88a3e"
         },
         {
           "name": "ui:submenu:dashboard",
