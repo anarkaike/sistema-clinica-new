@@ -1,7 +1,7 @@
 # AI Instructions - UNIVERSAL CONTEXT
 # Gerado por AI-DOC Kernel v2.0
 # Alvo: Suporte multi-agente (Cursor, Trae, Windsurf, Claude, Gemini, Antigravity)
-# Data: 2026-01-16T15:32:39.199Z
+# Data: 2026-01-16T21:02:44.005Z
 
 
 ## [MÓDULO] CORE

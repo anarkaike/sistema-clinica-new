@@ -43,8 +43,8 @@ O usuário reportou que ícones no rodapé dos cards estão aparecendo como cír
   - [x] Garantir que o console esteja limpo de erros de ícones e atributos.
 
 ## 📏 Definição de Pronto (DoD)
-- [ ] Ícones aparecendo corretamente no Dashboard.
-- [ ] Console sem warnings de "Icon not found".
+- [x] Ícones aparecendo corretamente no Dashboard.
+- [x] Console sem warnings de "Icon not found".
 - [ ] Console sem warnings de "Extraneous non-props attributes".
 - [ ] Changelog marcando múltiplas versões sem erro 500.
 - [ ] Laudo final gerado após navegação no Chrome.
