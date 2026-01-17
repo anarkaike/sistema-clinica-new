@@ -5,6 +5,17 @@ const logger = createLogger('[API-AUTH]');
 
 const BASE_URL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:8000';
 
+type AuthCacheEntry = {
+    token: string;
+    user: any;
+    business: any;
+    membership: any;
+    businessId: number;
+    userId: number;
+};
+
+const authCache = new Map<string, AuthCacheEntry>();
+
 async function postWithRetry(
     request: APIRequestContext,
     url: string,
@@ -36,12 +47,67 @@ async function postWithRetry(
     return lastResponse;
 }
 
+async function applyAuthToPage(page: Page, entry: AuthCacheEntry): Promise<void> {
+    const { token, user, business, membership } = entry;
+
+    await page.goto(`${BASE_URL}/login`, {
+        waitUntil: 'domcontentloaded',
+        timeout: 15000,
+    });
+
+    await page.evaluate(({ token, user, business, membership }) => {
+        const sessionData = {
+            token,
+            user,
+            business,
+            membership,
+            authenticated: true,
+        };
+
+        window.localStorage.setItem('auth:session', JSON.stringify(sessionData));
+        window.localStorage.setItem('auth:token', token);
+    }, {
+        token,
+        user,
+        business,
+        membership,
+    });
+
+    logger.info('Dados de autenticação injetados no localStorage');
+    await page.setExtraHTTPHeaders({
+        'X-Frontend-Auth': token,
+        'X-Playwright-Auth': token,
+    });
+
+    await page.goto(`${BASE_URL}/dashboard`, { waitUntil: 'domcontentloaded', timeout: 15000 });
+    logger.info('Navegação para dashboard concluída com headers personalizados');
+
+    await page.waitForSelector('[data-cy="dashboard"]', { timeout: 10000 }).catch(() => {
+        logger.warn('Dashboard não carregou completamente, mas continuando...');
+    });
+
+    logger.info('Ambiente autenticado pronto para testes');
+}
+
 export async function authenticateViaAPI(
     page: Page,
     request: APIRequestContext,
     email: string = 'demo.admin@demo.teste',
     password: string = 'Demo@123'
 ): Promise<{ token: string; businessId: number; userId: number }> {
+    const cacheKey = `${BASE_URL}|${email}`;
+    const cached = authCache.get(cacheKey);
+
+    if (cached) {
+        logger.info(`Reutilizando sessão em cache para ${email}`);
+        await applyAuthToPage(page, cached);
+        return {
+            token: cached.token,
+            businessId: cached.businessId,
+            userId: cached.userId,
+        };
+    }
+
     logger.info(`Autenticando via API: ${email}`);
 
     const loginResponse = await postWithRetry(request, `${BASE_URL}/api/v1/auth/token`, {
@@ -50,7 +116,7 @@ export async function authenticateViaAPI(
             password,
         },
         headers: {
-            'Accept': 'application/json',
+            Accept: 'application/json',
             'Content-Type': 'application/json',
         },
         timeout: 30000,
@@ -80,83 +146,17 @@ export async function authenticateViaAPI(
     logger.info(`Token obtido via API - User ID: ${userId}, Business ID: ${businessId}`);
     logger.info(`Membership injected: ${JSON.stringify(membership)}`);
 
-    // 3. Navegar para qualquer página (para ter um contexto de navegador)
-    await page.goto(`${BASE_URL}/login`, { waitUntil: 'domcontentloaded', timeout: 15000 });
-
-    // 4. Injetar dados de autenticação no localStorage E na sessão Laravel
-    await page.evaluate(({ token, user, business, membership }) => {
-        // Formato esperado pelo frontend (auth:session)
-        const sessionData = {
-            token,
-            user,
-            business,
-            membership,
-            authenticated: true,
-        };
-
-        window.localStorage.setItem('auth:session', JSON.stringify(sessionData));
-        window.localStorage.setItem('auth:token', token);
-    }, {
+    const entry: AuthCacheEntry = {
         token,
         user,
         business,
         membership,
-    });
+        businessId,
+        userId,
+    };
 
-    logger.info('Dados de autenticação injetados no localStorage');
-
-    // 4.1. Criar sessão Laravel diretamente via API endpoint
-    try {
-        const loginResponse = await postWithRetry(request, `${BASE_URL}/api/v1/auth/token`, {
-            form: {
-                email: email,
-                password: password,
-            }
-        });
-
-        if (loginResponse.status() === 200) {
-            const loginData = await loginResponse.json();
-            logger.info('Sessão Laravel criada via API login');
-
-            // Usar o token da resposta (pode ser diferente do token anterior)
-            const sessionToken = loginData.token;
-
-            // Injetar token da sessão no localStorage
-            await page.evaluate(({ token, user, business, membership }) => {
-                const sessionData = {
-                    token,
-                    user,
-                    business,
-                    membership,
-                    authenticated: true,
-                };
-                window.localStorage.setItem('auth:session', JSON.stringify(sessionData));
-                window.localStorage.setItem('auth:token', token);
-            }, {
-                token: sessionToken,
-                user,
-                business,
-                membership,
-            });
-        }
-    } catch (error) {
-        logger.warn('Erro ao criar sessão Laravel via API:', error);
-    }
-
-    // 5. Navegar para dashboard (agora já autenticado)
-    // Adicionar headers personalizados para o middleware funcionar
-    await page.setExtraHTTPHeaders({
-        'X-Frontend-Auth': token, // Token do frontend para o middleware
-        'X-Playwright-Auth': token, // Para testes específicos
-    });
-
-    await page.goto(`${BASE_URL}/dashboard`, { waitUntil: 'domcontentloaded', timeout: 15000 });
-    logger.info('Navegação para dashboard concluída com headers personalizados');
-
-    // 6. Aguardar app Vue carregar
-    await page.waitForSelector('[data-cy="dashboard"]', { timeout: 10000 }).catch(() => {
-        logger.warn('Dashboard não carregou completamente, mas continuando...');
-    });
+    authCache.set(cacheKey, entry);
+    await applyAuthToPage(page, entry);
 
     return {
         token,
