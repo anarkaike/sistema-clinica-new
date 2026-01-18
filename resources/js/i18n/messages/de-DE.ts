@@ -17,7 +17,7 @@ const deDE: MessageSchema = {
     CollapseTab: {
       CollapseTab: {
         text: {
-          background_f7f7f7_border_radius: 'Background f7f7f7 border radius'
+          background_f7f7f7_border_radius: 'Hintergrund f7f7f7 Rahmenradius'
         }
       }
     },
@@ -142,6 +142,7 @@ const deDE: MessageSchema = {
         label: 'Status'
       },
       roles: {
+        title: 'Benutzerrollen',
         createTitle: 'Profil Erstellen',
         createSubtitle: 'Ein neues Profil registrieren',
         editTitle: 'Profil Bearbeiten',
@@ -152,12 +153,12 @@ const deDE: MessageSchema = {
         placeholders: {
           roleName: 'Admin',
           slug: 'admin',
-          description: 'Descrição do perfil'
+          description: 'Profilbeschreibung'
         }
       },
       role: {
         label: 'Profil',
-        placeholder: 'Wählen Sie um um Profil'
+        placeholder: 'Profil auswählen'
       },
       name: {
         label: 'Name',
@@ -198,7 +199,7 @@ const deDE: MessageSchema = {
     sendResetLink: 'Link zum Zurücksetzen des Passworts senden',
     creatingSession: 'Sitzung wird erstellt...',
     resetLinkSent: 'Link zum Zurücksetzen gesendet',
-    resetLinkError: 'Fehler beim Senden do Links'
+    resetLinkError: 'Fehler beim Senden des Links'
   },
   app: {
     footer: 'ClinicaCare 2023',
@@ -389,28 +390,28 @@ const deDE: MessageSchema = {
   },
   appearance: {
     colors: {
-      red: 'Red',
+      red: 'Rot',
       orange: 'Orange',
-      amber: 'Amber',
-      yellow: 'Yellow',
-      lime: 'Lime',
-      green: 'Green',
-      emerald: 'Emerald',
-      teal: 'Teal',
+      amber: 'Bernstein',
+      yellow: 'Gelb',
+      lime: 'Hellgrün',
+      green: 'Grün',
+      emerald: 'Smaragd',
+      teal: 'Blaugrün',
       cyan: 'Cyan',
-      sky: 'Sky',
-      blue: 'Blue',
+      sky: 'Himmelblau',
+      blue: 'Blau',
       indigo: 'Indigo',
-      violet: 'Violet',
-      purple: 'Purple',
-      fuchsia: 'Fuchsia',
-      pink: 'Pink',
-      rose: 'Rose',
-      slate: 'Slate',
-      gray: 'Gray',
-      zinc: 'Zinc',
+      violet: 'Violett',
+      purple: 'Lila',
+      fuchsia: 'Fuchsie',
+      pink: 'Rosa',
+      rose: 'Rosé',
+      slate: 'Schiefer',
+      gray: 'Grau',
+      zinc: 'Zink',
       neutral: 'Neutral',
-      stone: 'Stone'
+      stone: 'Stein'
     },
     light: 'Hell',
     dark: 'Dunkel'
@@ -796,8 +797,8 @@ const deDE: MessageSchema = {
     },
     monthsShort: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
     weekdaysShort: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
-    error: 'Error',
-    yes: 'Yes',
+    error: 'Fehler',
+    yes: 'Ja',
     no: 'Nein',
     copy: 'Kopieren',
     prev: 'Zurück',
@@ -991,7 +992,7 @@ const deDE: MessageSchema = {
     },
     placeholders: {
       role: 'admin',
-      name: 'Fulano da Silva'
+      name: 'Max Mustermann'
     },
     registeredNewUser: 'Neuer Benutzer registriert "<b>{name}</b>"',
     tooltips: {
@@ -1003,7 +1004,7 @@ const deDE: MessageSchema = {
       },
       overviewRole: {
         title: 'Zugriffsebene',
-        description: 'Zeigt das Profil e as permissões do usuário.'
+        description: 'Zeigt die Benutzerrolle und die damit verbundenen Berechtigungen.'
       },
       overviewStatus: {
         title: 'Abonnementstatus',
@@ -1293,7 +1294,7 @@ const deDE: MessageSchema = {
       single: '{count} Sitzung'
     },
     placeholders: {
-      name: 'Drenagem linfática'
+      name: 'Lymphdrainage'
     },
     selectService: 'Dienstleistung auswählen',
     created: 'Dienstleistung erfolgreich erstellt',
@@ -1899,16 +1900,18 @@ const deDE: MessageSchema = {
     catalog: {
       tabs: {
         buttons: 'Schaltflächen',
+        modals: 'Modale',
+        form: 'Formulare',
         avatar: 'Avatar',
         tabs: 'Tabs',
         tagsBadges: 'Tags & Badges',
-        icons: 'Symbole',
-        modals: 'Modale',
-        form: 'Formulare',
         notifications: 'Benachrichtigungen',
         collapse: 'Einklappen',
         stats: 'Statistiken',
-        charts: 'Diagramme'
+        charts: 'Grafiken',
+        icons: 'Icons',
+        tags: 'Tags',
+        cards: 'Cards'
       },
       title: 'Komponentenkatalog',
       subtitle: 'Übersicht der UI-Komponenten'
@@ -1936,7 +1939,7 @@ const deDE: MessageSchema = {
       },
       default: {
         title: 'Standard-Schaltflächen-Erscheinungsbild nach Funktion',
-        subtitle: 'Standardstile für Schaltflächen com spezifischen Funktionalitäten',
+        subtitle: 'Standardstile für Schaltflächen mit spezifischen Funktionalitäten',
         register: 'Registrieren',
         update: 'Aktualisieren',
         primary: 'Primär',
@@ -2093,7 +2096,7 @@ const deDE: MessageSchema = {
       off: 'Aus',
       switchSmall: 'Kleiner Schalter',
       choiceTitle: 'Auswahl',
-      choiceSubtitle: 'Radio- e Kontrollkästchen-Gruppe',
+      choiceSubtitle: 'Radio- und Kontrollkästchen-Gruppe',
       radioHorizontal: 'Radio horizontal',
       radioVertical: 'Radio vertikal',
       radioButtons: 'Radio mit Schaltflächen',
@@ -2103,7 +2106,7 @@ const deDE: MessageSchema = {
       optionB: 'Option B',
       optionC: 'Option C',
       scaleTitle: 'Skala',
-      scaleSubtitle: 'Bewertung e Schieberegler',
+      scaleSubtitle: 'Bewertung und Schieberegler',
       rateBasic: 'Basis Bewertung',
       rateAllowHalf: 'Halbe Sterne zulassen',
       sliderBasic: 'Basis Schieberegler',
@@ -2117,7 +2120,7 @@ const deDE: MessageSchema = {
       uploadWithAccept: 'Upload mit Dateityp-Beschränkung',
       uploadWithMaxCount: 'Upload mit maximaler Anzahl',
       selectMaxTag: {
-        title: 'Select maxTag',
+        title: 'MaxTag auswählen',
         subtitle: 'Tag-Limits',
         count2: 'maxTagCount=2',
         textLength4: 'maxTagTextLength=4',
@@ -2154,7 +2157,7 @@ const deDE: MessageSchema = {
       },
       select: {
         title: 'Auswahl (Select)',
-        subtitle: 'Select, TreeSelect and Cascader',
+        subtitle: 'Auswahl, Baumauswahl und Cascader',
         simple: 'Einfaches Select',
         multiple: 'Mehrfachauswahl',
         tags: 'Tags Select',
@@ -2192,7 +2195,7 @@ const deDE: MessageSchema = {
         value: 'Wert'
       },
       datesTitle: 'Daten',
-      datesSubtitle: 'Datum, Zeit e Bereichseingabe',
+      datesSubtitle: 'Datum, Zeit und Bereichseingabe',
       dateDay: 'Datum (Tag)',
       range: 'Bereich',
       week: 'Woche',
@@ -2931,9 +2934,7 @@ const deDE: MessageSchema = {
     specialization: 'Spezialisierung',
     licenseNumber: 'Lizenznummer',
     bio: 'Biografie'
-  },
-  Phone: 'Telefon',
-  'Enter phone': 'Telefonnummer eingeben'
+  }
 };
 
 export default deDE;

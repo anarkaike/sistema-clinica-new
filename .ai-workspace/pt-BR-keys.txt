@@ -107,7 +107,6 @@ Components.CardsTab.CardColor.text.conteudo_do_card
 Components.CollapseTab.CollapseTab.text.background_f7f7f7_border_radius
 Components.FormTab.UploadProgressExamples.text.progresso_com_multiple
 Components.FormTab.UploadProgressExamples.text.simulacao_de_progresso
-Enter phone
 Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pos_venda
 Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pre_pos
 Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pre_venda
@@ -117,7 +116,6 @@ Modules.Services.Ui.Forms.ServiceRecommendationsLine.text.sem_recomendacoes_pre_
 NewPages.Settings.SettingsPage.text.periodo_de_teste
 NewPages.Settings.Tabs.CompanySettingsTab.confirmDeletePeriod
 NewPages.Settings.Tabs.GeneralSettingsTab.label.fundo_do_login
-Phone
 Sales.Edit.text.itens_da_venda
 ThemeBuilder.Components.BackgroundPicker.heading.resumo_das_camadas
 ThemeBuilder.Components.BackgroundPicker.label.arquivo_de_imagem
@@ -422,6 +420,7 @@ components.cardsTab.title
 components.catalog.subtitle
 components.catalog.tabs.avatar
 components.catalog.tabs.buttons
+components.catalog.tabs.cards
 components.catalog.tabs.charts
 components.catalog.tabs.collapse
 components.catalog.tabs.form
@@ -430,6 +429,7 @@ components.catalog.tabs.modals
 components.catalog.tabs.notifications
 components.catalog.tabs.stats
 components.catalog.tabs.tabs
+components.catalog.tabs.tags
 components.catalog.tabs.tagsBadges
 components.catalog.title
 components.charts.annotations.appointmentsGoal100
@@ -1102,6 +1102,7 @@ entities.user.roles.placeholders.roleName
 entities.user.roles.placeholders.slug
 entities.user.roles.roleName
 entities.user.roles.slug
+entities.user.roles.title
 entities.user.status.label
 experience.actions.feedback
 experience.actions.npsSurvey
