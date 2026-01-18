@@ -18,7 +18,7 @@ const languagePatterns = {
     },
     'en-US': {
         patterns: ['tion', 'ing', 'the', 'and', 'or'],
-        commonWords: ['the', 'and', 'or', 'to', 'of', 'in', 'for', 'on', 'at', 'by']
+        commonWords: ['the', 'and', 'or', 'to', 'of', 'in', 'for', 'on', 'at', 'by', 'a', 'an']
     },
     'de-DE': {
         patterns: ['ü', 'ö', 'ä', 'ß', 'ung', 'keit', 'schaft'],

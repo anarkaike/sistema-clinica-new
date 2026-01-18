@@ -142,7 +142,8 @@ const jaJP: MessageSchema = {
         label: 'ステータス'
       },
       roles: {
-        createTitle: 'プロフィールを作成',
+        title: 'ユーザーロール',
+        createTitle: 'ロール作成',
         createSubtitle: '新しいプロフィールを登録',
         editTitle: 'プロフィールを編集',
         editSubtitle: 'プロフィールを更新',
@@ -2233,16 +2234,18 @@ const jaJP: MessageSchema = {
     catalog: {
       tabs: {
         buttons: 'ボタン',
+        modals: 'モーダル',
+        form: 'フォーム',
         avatar: 'アバター',
         tabs: 'タブ',
         tagsBadges: 'タグとバッジ',
-        icons: 'アイコン',
-        modals: 'モーダル',
-        form: 'フォーム',
         notifications: '通知',
         collapse: 'アコーディオン',
         stats: '統計',
-        charts: 'チャート'
+        charts: 'チャート',
+        icons: 'アイコン',
+        tags: 'タグ',
+        cards: 'カード'
       },
       title: 'コンポーネントカタログ',
       subtitle: 'UIコンポーネントの概要'
@@ -2931,9 +2934,7 @@ const jaJP: MessageSchema = {
     specialization: '専門分野',
     licenseNumber: '登録番号',
     bio: 'プロフィール/略歴'
-  },
-  Phone: '電話番号',
-  'Enter phone': '電話番号を入力'
+  }
 };
 
 export default jaJP;
