@@ -3,8 +3,8 @@
     <a-popover v-model:open="popoverOpen" placement="bottomLeft" trigger="click" :overlayClassName="'icon-picker-popover'">
       <template #content>
         <div class="w-[400px] max-h-[400px] overflow-y-auto bg-white">
-          <a-input
-            v-model:value="searchQuery"
+          <FieldInput
+            v-model="searchQuery"
             :placeholder="t('components.icons.search')"
             class="mb-3 bg-white"
             allowClear
@@ -41,6 +41,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import Icon from '@components/ui/Icon.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 import * as LucideIcons from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
 

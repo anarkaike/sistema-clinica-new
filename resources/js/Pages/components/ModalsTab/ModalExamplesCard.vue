@@ -9,10 +9,10 @@
     <AppModal v-model:open="openModalSlot" :title="t('components.modals.newUser')" :subtitle="t('components.modals.quickRegister')" icon="UserPlus" size="md">
       <a-form layout="vertical" class="space-y-3">
         <a-form-item :label="t('components.form.name')">
-          <a-input v-model:value="form1.name" :placeholder="t('components.form.yourName')" />
+          <FieldInput v-model="form1.name" :placeholder="t('components.form.yourName')" />
         </a-form-item>
         <a-form-item :label="t('components.form.email')">
-          <a-input v-model:value="form1.email" :placeholder="t('components.form.emailPlaceholder')" />
+          <FieldInput v-model="form1.email" :placeholder="t('components.form.emailPlaceholder')" />
         </a-form-item>
       </a-form>
       <template #footer>
@@ -29,10 +29,10 @@
     <AppModal v-model:open="openDrawerSlot" variant="drawer" placement="right" :title="t('components.modals.newUser')" :subtitle="t('components.modals.quickRegister')" icon="UserPlus" size="lg">
       <a-form layout="vertical" class="space-y-3">
         <a-form-item :label="t('components.form.name')">
-          <a-input v-model:value="form2.name" :placeholder="t('components.form.yourName')" />
+          <FieldInput v-model="form2.name" :placeholder="t('components.form.yourName')" />
         </a-form-item>
         <a-form-item :label="t('components.form.email')">
-          <a-input v-model:value="form2.email" :placeholder="t('components.form.emailPlaceholder')" />
+          <FieldInput v-model="form2.email" :placeholder="t('components.form.emailPlaceholder')" />
         </a-form-item>
       </a-form>
       <template #footer>
@@ -54,6 +54,7 @@ import { Input, Button, Tag } from 'ant-design-vue'
 import Card from '@components/ui/Card.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import AppModal from '@components/ui/AppModal.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 import { openModal } from '@composables/useAppModal'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()

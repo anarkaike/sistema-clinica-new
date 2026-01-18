@@ -2,14 +2,14 @@
   <Card :title="t('components.tags.title')" :subtitle="t('components.tags.subtitle')" headerIcon="Wrench">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="space-y-3">
-        <a-input v-model:value="tagText" :placeholder="t('components.tags.tagText')" />
+        <FieldInput v-model="tagText" :placeholder="t('components.tags.tagText')" />
         <a-select v-model:value="tagColor" :options="tagColors" style="width: 200px" />
         <a-switch v-model:checked="tagClosable" /><span class="ml-2 text-sm">{{ t('components.tags.closable') }}</span>
         <div class="mt-2">
           <a-switch v-model:checked="badgeDot" /><span class="ml-2 text-sm">{{ t('components.tags.dot') }}</span>
         </div>
-        <a-input-number v-model:value="badgeCount" :min="0" :max="500" :placeholder="t('components.tags.count')" />
-        <a-input-number v-model:value="overflowCount" :min="0" :max="999" :placeholder="t('components.tags.overflowCount')" />
+        <FieldInput type="number" v-model="badgeCount" :min="0" :max="500" :placeholder="t('components.tags.count')" />
+        <FieldInput type="number" v-model="overflowCount" :min="0" :max="999" :placeholder="t('components.tags.overflowCount')" />
         <a-select v-model:value="badgeStatus" :options="badgeStatuses" style="width: 200px" />
       </div>
       <div class="space-y-4">
@@ -33,6 +33,7 @@
 <script setup>
 import { ref } from 'vue'
 import Card from '@components/ui/Card.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 const tagColors = [
   { label: 'default', value: undefined },
   { label: 'pink', value: 'pink' },

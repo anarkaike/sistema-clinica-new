@@ -6,11 +6,11 @@
         <a-select v-model:value="placement" :options="placements" style="width: 200px" />
         <a-select v-model:value="category" :options="categoryOptions" style="width: 240px" :placeholder="t('components.notifications.category')" />
         <a-select v-model:value="subcategory" :options="subcategoryOptions" style="width: 240px" :placeholder="t('components.notifications.subcategory')" />
-        <a-input-number v-model:value="duration" :min="0" :max="20" :placeholder="t('components.notifications.duration')" />
+        <FieldInput type="number" v-model="duration" :min="0" :max="20" :placeholder="t('components.notifications.duration')" />
         <a-switch v-model:checked="closable" /><span class="ml-2 text-sm">closable</span>
-        <a-input v-model:value="bg" placeholder="background" />
-        <a-input v-model:value="messageText" placeholder="message" />
-        <a-input v-model:value="descText" placeholder="description" />
+        <FieldInput v-model="bg" placeholder="background" />
+        <FieldInput v-model="messageText" placeholder="message" />
+        <FieldInput v-model="descText" placeholder="description" />
       </div>
       <div class="space-y-2">
         <div class="text-sm">{{ t('components.notifications.actions') }}</div>
@@ -31,6 +31,7 @@
 import { ref, computed } from 'vue'
 import * as notify from '@components/ui/notify'
 import Card from '@components/ui/Card.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 import { useNotificationCategoryOptions, useNotificationSubcategoryOptions } from '@modules/notifications/data/lookups'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()

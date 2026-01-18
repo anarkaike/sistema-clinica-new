@@ -3,7 +3,7 @@
     <template #popover>
       <div class="min-w-[240px]">
         <div v-if="filterable" class="mb-2">
-          <a-input v-model:value="q" :placeholder="t('filters.searchPlaceholder')" allowClear />
+          <FieldInput v-model="q" :placeholder="t('filters.searchPlaceholder')" allowClear />
         </div>
         <div class="space-y-1 max-h-[150px] overflow-y-auto">
           <div
@@ -31,6 +31,7 @@
 <script setup>
 import GlobalButton from './GlobalButton.vue'
 import Icon from '../Icon.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
